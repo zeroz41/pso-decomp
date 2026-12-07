@@ -96,7 +96,7 @@ void TOKey::run_task() {
 }
 
 void TOKey::debug_draw_key_id() {
-    set_params[0] = set_params[0] % 256;
+    set_params[0] %= 256;
     if (set_params[0] < 0 || set_params[0] > 0xFF) {
         switch_id = -1;
         mode = KEY_MODE_NONE;

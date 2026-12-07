@@ -53,7 +53,7 @@ f32 air_car_lane_speed_scale_table[5];
 StripBufferPair *air_car_buffer_pair_table[6];
 
 NJS_OBJECT *get_city_common_model(s32 i) {
-    return (NJS_OBJECT *)city_common_model_archive->models[i].model;
+    return city_common_model_archive->models[i].model;
 }
 
 NJS_MOTION *get_city_common_motion(s32 i) {
@@ -136,14 +136,11 @@ s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame) {
     return r;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     s32 i;
     s32 j;
     Lane *lane;
-    m_name = TObjCityAirCar_Ctrl::class_name;
+    m_name = class_name;
     pad_1C = 0;
     pad_20 = 0.0f;
     rare_car_counter = 20;
@@ -156,8 +153,6 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
         }
     }
 }
-
-#pragma pop
 
 TObjCityAirCar_Ctrl::~TObjCityAirCar_Ctrl() {}
 
@@ -219,7 +214,7 @@ void TObjCityAirCar_Ctrl::run_task() {
 void TObjCityAirCar_Ctrl::render() {}
 
 TObjCityAirCar_Car::TObjCityAirCar_Car(TObject *parent, s32 lane, s32 model_type, f32 path_speed) : TObjBase(parent) {
-    m_name = TObjCityAirCar_Car::class_name;
+    m_name = class_name;
     path_frame = 0.0f;
     this->lane = lane;
     this->model_type = model_type;

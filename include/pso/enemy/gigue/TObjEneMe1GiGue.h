@@ -132,7 +132,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     s32 get_barrier_duration();
     s32 get_rotation_y();
     Vec *update_and_get_pos();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void delete_barrier();
     static void load_resources();
     void load_params_from_table(s32 i);

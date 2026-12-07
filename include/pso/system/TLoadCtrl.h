@@ -14,8 +14,8 @@ struct TLoadCtrl : public TObject {
         // Only passed to start_loading: picks LOADING_MODE_FLOOR_MAP1/MAP2 by the area entrance, else
         // LOADING_MODE_NOW_LOADING.
         LOADING_MODE_FLOOR = 2,
-        LOADING_MODE_FLOOR_MAP1 = 3, // TAdFloorLoadGC
-        LOADING_MODE_FLOOR_MAP2 = 4, // TAdFloorLoadGC
+        LOADING_MODE_FLOOR_MAP1 = 3, // TAdFloorLoadGC: the tube to an earlier floor
+        LOADING_MODE_FLOOR_MAP2 = 4, // TAdFloorLoadGC: the tube to the same or a later floor
     };
 
     TLoadCtrl(TObject *parent);

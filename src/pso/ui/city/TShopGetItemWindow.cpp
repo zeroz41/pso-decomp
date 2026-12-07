@@ -73,9 +73,6 @@ void clear_all_shop_stock(void) {
     lbl_805D6244 = 0;
 }
 
-#pragma push
-#pragma opt_dead_code off
-
 void init_shop_world_context(void) {
     s32 section_id;
     TObjPlayer *player;
@@ -112,8 +109,6 @@ void init_shop_world_context(void) {
     clear_shop_tool_flags();
     lbl_805D6244 = 0;
 }
-
-#pragma pop
 
 void calc_item_count(TObjPlayer *player, s32 *count) {
     s32 level;
@@ -160,7 +155,7 @@ TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, 
     number_input = 0;
     help_window = 0;
     sequence = owner;
-    ((TItemData *)(&displayed_item_colored))->init();
+    displayed_item_colored.init();
 }
 
 TShopGetItemWindow::~TShopGetItemWindow() {

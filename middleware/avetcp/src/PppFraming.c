@@ -9,6 +9,7 @@
 #include <avetcp/netcfg.h>
 #include <avetcp/BufferRef.h>
 #include <avetcp/IPv6.h>
+#include <avetcp/NetTcpState.h>
 
 #include "types.h"
 #include <avetcp/NetworkTransport.h>
@@ -150,12 +151,12 @@ void lobby_timer_start(PppFsmTimer *timer) {
     if (timer != NULL) {
         state = timer->state;
         if ((state == 1) && (timer != NULL) && (state == 1)) {
-            timer->state = 0U;
+            timer->state = 0;
         }
         period = timer->period;
-        if (period != 0U) {
+        if (period != 0) {
             timer->timeout = period;
-            if (timer->timeout == 0U) {
+            if (timer->timeout == 0) {
                 timer->timeout = 1U;
             }
             get_time_ms(&timer->start_time);
@@ -168,35 +169,23 @@ void lobby_timer_start(PppFsmTimer *timer) {
 
 s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
 {
-  struct TcpWireHeader
-  {
-    u16 src_port;   /* the TCP header (RFC 793) */
-    u16 dst_port;
-    u32 seq;
-    u32 ack;
-    u8 data_offset; /* in the high 4 bits, in words */
-    u8 flags;
-    u16 window;
-    u16 checksum;
-    u16 urgent;
-  } hdr;
+  TcpHdr hdr;
   u8 *p;
   u16 size;
   u16 rem;
   u8 flags;
   u8 cb;
   u32 pad;
-  s32 ret;
+  s32 ret = ppp_buffer_read(pp, &hdr, 20);
   u8 c;
   u32 n;
-  ret = ppp_buffer_read(pp, &hdr, 20);
   (void) (&pad);
-  record->src_port = hdr.src_port;
-  record->dst_port = hdr.dst_port;
+  record->src_port = hdr.sport;
+  record->dst_port = hdr.dport;
   record->seq = hdr.seq;
   record->ack = hdr.ack;
   flags = hdr.flags;
-  cb = hdr.data_offset;
+  cb = hdr.off;
   record->urg = flags & 0x20;
   record->ack_flag = flags & 0x10;
   record->psh = flags & 0x8;
@@ -204,9 +193,9 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   record->syn = flags & 0x2;
   record->fin = flags & 0x1;
   cb = (cb & 0xf0) >> 2;
-  record->window = hdr.window;
-  record->checksum = hdr.checksum;
-  record->urgent = hdr.urgent;
+  record->window = hdr.win;
+  record->checksum = hdr.sum;
+  record->urgent = hdr.urp;
   record->mss = 0;
   record->option_len = cb - 20;
   if ((((u16) ret) < 20) || (20 > cb))
@@ -425,7 +414,7 @@ s32 ppp_poll_input(void)
       ppp_rx_frame_ptr = 0;
       continue;
     }
-    if ((c == 0x7d) != 0U)
+    if (c == 0x7d)
     {
       ppp_rx_escape_pending |= 1;
       continue;
@@ -667,10 +656,9 @@ s32 ppp_link_input(u8 *src, int len, int id) {
 s32 ppp_init_protocols(s32 ignored)
 {
     PppProtoBlocks *G;
-    s32 z;
+    s32 z = 0;
     PppProtoBlocks *blocks;
     PppProtoBlocks *q;
-    z = 0;
     ppp_rx_read_ptr = NULL;
     G = &ppp_proto_blocks;
     q = G;
@@ -1177,11 +1165,11 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         return self->data;
     case 2:
         w = self->handle;
-        k = (s16)(w >> 24);
+        k = w >> 24;
         if (network_buffer_pool_state.count < k) {
             return 0;
         }
-        j = (s16)((w >> 16) & 0xff);
+        j = (w >> 16) & 0xff;
         sub = (u8 *)network_buffer_pool_state.ents + k * (s32)sizeof(NetBufferPoolEntry);
         rec = sub;
         sub = rec + j * (s32)sizeof(NetBufferSegment);
@@ -1209,7 +1197,6 @@ void set_value_and_enable(NetBufferRef *ref, void *data) {
 }
 
 #pragma push
-#pragma opt_common_subs on
 #pragma opt_propagation off
 void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
     switch (src->kind) {
@@ -1380,4 +1367,3 @@ NetPacket *alloc_free_entry(void) {
     }
     return 0;
 }
-

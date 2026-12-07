@@ -19,8 +19,6 @@ ModelDrawContext default_model_draw_context;
 // Const for its users, but placed in .sdata (not .sdata2) in the DOL.
 __declspec(section ".sdata") ModelDrawContext *const model_draw_context = &default_model_draw_context;
 
-#pragma push
-#pragma scheduling off
 // Binds motion->motion[0] to context 0 and motion->motion[1] to context 1, to
 // be blended by blend_factor.
 void bind_motion_blend_channels(NJS_MOTION_LINK *motion, f32 blend_factor) {
@@ -30,7 +28,6 @@ void bind_motion_blend_channels(NJS_MOTION_LINK *motion, f32 blend_factor) {
     bind_motion_channel_samplers(motion->motion[0], motion->frame[0]);
     motion_blend_factor = blend_factor;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -83,8 +80,6 @@ s32 blend_motion_poses(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling off
-#pragma peephole off
 // Applies node's blended pose (bind_motion_blend_channels) to the current
 // matrix.
 void apply_motion_node_transform(NJS_OBJECT *node) {
@@ -92,8 +87,7 @@ void apply_motion_node_transform(NJS_OBJECT *node) {
     f32 scl[3];
     s32 ang[3];
     f32 quat[4];
-    s32 kind;
-    kind = blend_motion_poses(node, pos, ang, scl, quat);
+    s32 kind = blend_motion_poses(node, pos, ang, scl, quat);
     post_translate_matrix(pos);
     switch (kind) {
     case 0:
@@ -156,12 +150,9 @@ void select_motion_sampler(const NJS_MOTION *motion, f32 frame) {
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling off
 void select_motion_context(s32 index) {
     current_motion_context = &motion_contexts[index];
 }
-#pragma pop
 
 u32 find_motion_key_partition_u32(const void *keys, u32 stride, u32 count, u32 frame) {
     u32 lo = 0;
@@ -190,15 +181,12 @@ u32 find_motion_key_partition_u16(const void *keys, u32 stride, u32 count, u32 f
 }
 
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 void find_motion_key_interval_u16(const void *keys, u32 stride, u32 count, f32 frame, void *key0, void *key1, f32 *rate) {
-    u32 i;
-    const u16 *a;
+    u32 i = find_motion_key_partition_u16(keys, stride, count, (u32)frame);
+    const u16 *a = (const u16 *)((const u8 *)keys + i * stride);
     const u16 *b;
     s32 d;
-    i = find_motion_key_partition_u16(keys, stride, count, (u32)frame);
-    a = (const u16 *)((const u8 *)keys + i * stride);
     if (i < count - 1) {
         b = (const u16 *)((const u8 *)keys + (i + 1) * stride);
     } else {
@@ -238,13 +226,10 @@ void find_motion_key_interval(const void *keys, u32 stride, u32 count, f32 frame
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling off
 void bind_motion_context(NJS_MOTION *motion, f32 frame) {
     select_motion_context(0);
     bind_motion_channel_samplers(motion, frame);
 }
-#pragma pop
 
 // Selects the motion and the channel samplers its type has keys for.
 void bind_motion_channel_samplers(const NJS_MOTION *motion, f32 frame) {
@@ -280,8 +265,7 @@ void compose_motion_node_matrix(NJS_OBJECT *node) {
     f32 scl[3];
     s32 ang[3];
     f32 quat[4];
-    s32 kind;
-    kind = sample_motion_node_transform(node, pos, ang, scl, quat);
+    s32 kind = sample_motion_node_transform(node, pos, ang, scl, quat);
     post_translate_matrix(pos);
     switch (kind) {
     case 0:
@@ -298,9 +282,6 @@ void compose_motion_node_matrix(NJS_OBJECT *node) {
 }
 
 #pragma push
-#pragma optimization_level 3
-#pragma peephole off
-#pragma scheduling off
 #pragma use_lmw_stmw off
 // Samples node's pose from the current row (or takes the node's own for
 // channels without keys, and for NJD_EVAL_SKIP nodes, which take no row) and

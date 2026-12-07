@@ -5,8 +5,8 @@
 
 class TItemWeaponRainbowBaton : public TItemWeapon {
 public:
-    TItemWeaponRainbowBaton(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponRainbowBaton(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponRainbowBaton();
     virtual void emit_marker_effects();
 };

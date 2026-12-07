@@ -30,7 +30,7 @@ void MaterialShadeFade::start_fade_out() {
 }
 
 void MaterialShadeFade::set_rate_from_divisor(s32 divisor) {
-    this->rate = (f32)(2.0f / (f32)divisor);
+    this->rate = 2.0f / (f32)divisor;
 }
 
 void MaterialShadeFade::reset_color() {
@@ -58,7 +58,7 @@ void MaterialShadeFade::calc_recoil_offsets() {
         if (current > 2.0f) {
             this->color.a = 0.0f;
         } else {
-            this->color.a = (f32)(current - 2.0f);
+            this->color.a = current - 2.0f;
         }
         this->color.r = 0.0f;
         this->color.g = 0.0f;
@@ -78,15 +78,14 @@ void MaterialShadeFade::calc_recoil_offsets() {
 s32 MaterialShadeFade::decay_value_toward_floor() {
     f32 phase;
     phase = this->phase;
-    this->phase = (f32)(phase - this->rate);
+    this->phase = phase - this->rate;
     this->calc_recoil_offsets();
     return this->phase <= 0.0f;
 }
 
 s32 MaterialShadeFade::advance_toward_max() {
-    f32 current;
-    current = phase;
-    phase = (f32)(current + this->rate);
+    f32 current = phase;
+    phase = current + this->rate;
     this->calc_recoil_offsets();
     return phase >= 2.0f;
 }

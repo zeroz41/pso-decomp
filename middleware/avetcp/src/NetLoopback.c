@@ -8,13 +8,17 @@ s16 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
 s16 forward_loopback_packet(s16 id, u8 *addr, NetPacket *arr);
 s32 release_loopback_slot(s16 id, u8 *addr);
 
-s32 loopback_shutdown(void) {
-    u8 unused[8];
+/* Releases the loopback link handler and clears its configuration; the counterpart of register_loopback_handlers. */
+static inline s16 unregister_loopback_handlers(void) {
     clear_table_entry_locked(network_loopback_state.handler);
     network_loopback_state.handler = -1;
     term_loopback_config(&network_loopback_state);
     network_loopback_state.slot_count = 0;
     return 0;
+}
+
+s32 loopback_shutdown(void) {
+    return unregister_loopback_handlers();
 }
 
 s16 init_loopback(void) {

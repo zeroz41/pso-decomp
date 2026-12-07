@@ -13,7 +13,7 @@ const char *TBoss1DragonDemo::name = "TBoss1DragonDemo";
 
 TBoss1DragonDemo::TBoss1DragonDemo(TObject *parent, s32 *flag, f32 frame_step) : TObject(parent) {
     CameraPlayback playback;
-    m_name = TBoss1DragonDemo::name;
+    m_name = name;
     this->frame_step = frame_step;
     this->frame = 0.0f;
     this->flag = flag;

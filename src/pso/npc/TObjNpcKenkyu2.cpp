@@ -37,7 +37,7 @@ void TObjNpcKenkyu2::free_static_model() {
     }
 }
 
-void *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcKenkyu2(control, set_data);
 }

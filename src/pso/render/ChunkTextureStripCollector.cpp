@@ -13,8 +13,6 @@ StripUvRef *plist_strip_write_ptr;
 s16 *plist_strip_uv_write_ptr;
 s32 plist_texture_matches_filter;
 
-extern "C" {
-
 void TObjEnemy::clear_lobby_object_state() {
     EnemyStateRecord record;
     if (this->exchange_object_state(&record, 1) != 0) {
@@ -35,7 +33,6 @@ StripBufferPair::StripBufferPair(NJS_OBJECT *model, s32 texture_filter) {
     plist_strip_uv_write_ptr = uvs;
     plist_texture_matches_filter = 0;
     collect_model_strips_by_texture(model, texture_filter);
-}
 }
 
 StripBufferPair::~StripBufferPair() {
@@ -84,7 +81,7 @@ void StripBufferPair::count_plist_strips_by_texture(s16 *plist, s32 texture_filt
         if ((c & 0xFF) < NJD_TINYOFF) {
             continue;
         }
-        c = c & 0xFF;
+        c &= 0xFF;
         if (c < NJD_MATOFF) {
             if ((*plist++ & NJD_TID_MASK) == texture_filter) {
                 plist_texture_matches_filter = 1;

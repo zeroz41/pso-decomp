@@ -51,7 +51,7 @@ TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec
     u32 model_id;
     BmlResource *resource;
     s32 i;
-    m_name = TBoss6Demo11_TYPE1_DEAD::name;
+    m_name = name;
     this->plot = plot;
     VecCopy(&position, &death_origin);
     resource = TBoss6PlotFalz::get_scene_archive();
@@ -188,7 +188,7 @@ void TBoss6Demo11_TYPE1_DEAD::render_fade_model() {
     } else {
         fade = (f32)(204 - timer) / 13.0f;
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }

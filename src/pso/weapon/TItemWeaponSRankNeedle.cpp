@@ -15,14 +15,14 @@ const s32 needle_spread_angles[6] = {
 
 TItemWeaponSRankNeedle::~TItemWeaponSRankNeedle() {}
 
-TItem *TItemWeaponSRankNeedle::create(u8 *item) {
+TItem *TItemWeaponSRankNeedle::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankNeedle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;

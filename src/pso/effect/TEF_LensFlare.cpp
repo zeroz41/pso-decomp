@@ -2,8 +2,6 @@
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/TEF_LensFlare.h"
 #include "pso/effect/sprite/TQuadSprite.h"
-#include "pso/effect/TEF_PvrWave.h"
-#include "pso/render/TTextureWave.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixVector.h>
@@ -25,6 +23,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
 
+#pragma opt_propagation off
+
 __declspec(section ".rodata") extern const char lens_flare_class_name_string[] = "TEF_LensFlare";
 const char *TEF_LensFlare::class_name = lens_flare_class_name_string;
 
@@ -37,12 +37,6 @@ LensFlareElement lens_flare_reflected_element_descriptors[10] = {
     { 6, 1.8f, 1.5f, 0.0f, 0.7f, -10.8f },  { 2, 0.0f, 4.0f, 2.0f, 0.4f, -10.9f },
 };
 
-void TEF_PvrWave::run_task() {
-    wave->update_texture_wave_image();
-}
-
-void TEF_PvrWave::render() {}
-
 void TEF_LensFlare::run_task() {}
 
 TEF_LensFlare::TEF_LensFlare(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -50,9 +44,6 @@ TEF_LensFlare::TEF_LensFlare(TObject *parent, ObjectSetData *set_data) : TObjBas
     apply_object_set_data(set_data);
     elements = lens_flare_reflected_element_descriptors;
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TEF_LensFlare::render() {
     Vec *sprite_pos;
@@ -83,7 +74,7 @@ void TEF_LensFlare::render() {
         dir.x = position.x - camera_ctrl_instance->pos.x;
         dir.y = position.y - camera_ctrl_instance->pos.y;
         dir.z = position.z - camera_ctrl_instance->pos.z;
-        if (0.0f != vec_squared_length(&dir)) {
+        if (vec_squared_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         push_matrix_from(&identity_matrix);
@@ -244,8 +235,6 @@ void TEF_LensFlare::render() {
     }
 }
 
-#pragma pop
-
 TEF_LensFlare::~TEF_LensFlare() {}
 
 TObjBase *TEF_LensFlare::create(ObjectSetData *set_data) {
@@ -260,5 +249,8 @@ int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
     if (player == NULL) {
         return 0;
     }
-    return (u32)__cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
+    if (horizontal_distance_squared(&player->position, &position) < range_sq) {
+        return 0;
+    }
+    return 1;
 }

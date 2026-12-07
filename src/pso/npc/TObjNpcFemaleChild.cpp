@@ -36,7 +36,7 @@ void TObjNpcFemaleChild::release_static_instance() {
     }
 }
 
-void *TObjNpcFemaleChild::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcFemaleChild::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcFemaleChild(control, set_data);
 }

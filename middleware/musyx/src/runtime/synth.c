@@ -536,8 +536,7 @@ void LowPrecisionHandler(u32 i) {
         ccents += sv->pitchADSRRange * (sv->pitchADSR.currentVolume >> 16) >> 7;
     }
 
-    cpitch = convert_cents(sv, ccents);
-    cpitch += sv->sweepOff[0] + sv->sweepOff[1];
+    cpitch = convert_cents(sv, ccents) + (sv->sweepOff[0] + sv->sweepOff[1]);
     cpitch = ((cpitch >> 16) * inpGetDoppler(sv)) >> 13;
     sv->curPitch = cpitch;
 
@@ -819,7 +818,6 @@ void HandleFaderTermination(SynthMasterFader *smf) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 #pragma opt_common_subs on
-#pragma bool off
 
 static inline void HandleVoices(void) {
     SynthJobTab *jTab = &synthJobTable[synthJobTableIndex];

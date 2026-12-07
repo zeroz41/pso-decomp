@@ -9,10 +9,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma common off
 CreationIconState creation_icon_states[7];
 f32 TObjCMIcon::horizontal_scroll_offset;
-#pragma common reset
 
 extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon";
 __declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };
@@ -40,12 +38,11 @@ TObjCMIcon *TObjCMIcon::create(TObject *object) {
 #pragma fp_contract on
 
 void TObjCMIcon::run_task() {
-    CreationIconState *p;
+    CreationIconState *p = creation_icon_states;
     CreationIconGroup *g;
     s32 i;
     f32 v;
     f32 x;
-    p = creation_icon_states;
     for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, p++) {
         if (p->hidden == 0) {
             if ((p->fade += 0.16666667f) > 1.0f) {
@@ -91,7 +88,7 @@ void TObjCMIcon::render() {
     s32 i;
     s32 j;
     s32 id;
-    CreationIconState *e;
+    CreationIconState *e = creation_icon_states;
     CreationIconGroup *g;
     s32 n;
     s32 tid;
@@ -101,7 +98,6 @@ void TObjCMIcon::render() {
     f32 z;
     f32 depth;
     f32 x0;
-    e = creation_icon_states;
     for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, e++) {
         k = e->fade * e->fade;
         id = i;
@@ -149,8 +145,7 @@ void TObjCMIcon::copy_icon_state(CreationIconState *dst, CreationIconState *src)
 
 void TObjCMIcon::init_icon_table() {
     CreationIconState *entry;
-    s32 i;
-    i = 0;
+    s32 i = 0;
     entry = creation_icon_states;
     do {
         copy_icon_state(entry, &creation_initial_icon_state);
@@ -182,5 +177,5 @@ void TObjCMIcon::reset_icon_flags() {
 }
 
 void TObjCMIcon::set_screen_position(const vec2f *pos) {
-    copy_vec2(&cm_icon_screen_position, (void *)pos);
+    copy_vec2(&cm_icon_screen_position, const_cast<vec2f *>(pos));
 }

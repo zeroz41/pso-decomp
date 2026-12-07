@@ -79,6 +79,9 @@ struct MovieFrameInfo {
     void copy(MovieFrameInfo *src);
 };
 
+// The player's work buffer; init_sfd_player gives up when the player needs more.
+enum MovieWorkBufferSize { MOVIE_WORK_BUFFER_SIZE = 0x420000 };
+
 // One Sofdec playback: the player handle, its parameters and the 0x420000-byte work buffer.
 struct MovieState {
     s32 pad_00; // zeroed by the constructor, never read

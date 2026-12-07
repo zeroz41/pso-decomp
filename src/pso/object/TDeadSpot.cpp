@@ -28,9 +28,6 @@
 
 const char *dead_spot_class_name = "TDeadSpot";
 
-#pragma push
-#pragma opt_common_subs off
-
 #pragma fp_contract on
 
 TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale)
@@ -151,8 +148,6 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
 #pragma fp_contract reset
 
 TDeadSpot::~TDeadSpot() {}
-
-#pragma pop
 
 void TDeadSpot::run_task() {
     ParticleStripVertex *p;

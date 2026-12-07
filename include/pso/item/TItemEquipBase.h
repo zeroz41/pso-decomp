@@ -16,8 +16,10 @@ struct TechniqueBoostParam;
 // apply_equip_effects starts for them.
 typedef enum {
     EQUIP_EFFECT_MODEL_REQUESTED = 0x1,
-    EQUIP_EFFECT_TIMER_EVENT = 0x2, // TItemTimerEvent::start_event_by_index
+    // The trap vision lock TItemToolTrapVision takes (TItemTimerEvent::start_event_by_index).
+    EQUIP_EFFECT_TIMER_EVENT = 0x2,
     EQUIP_EFFECT_TIMER_EVENT_STARTED = 0x4,
+    // 0x8 and 0x80-0x20000 hold StatusImmunityLocks effects 0-6 (lock_effect).
     EQUIP_EFFECT_STATUS_CLEANSE = 0x8,
     EQUIP_EFFECT_STATUS_CLEANSE_STARTED = 0x10,
     EQUIP_EFFECT_ATTACK_ITEM_EFFECT = 0x20, // PlayerAttackController::set_item_effect
@@ -40,7 +42,7 @@ typedef enum {
 // units and mags. It keeps the stat bonuses the item gives its owner and the
 // model drawn on the owner while equipped.
 struct TItemEquipBase : public TItem {
-    TItemEquipBase(TObject *parent, u8 *item);
+    TItemEquipBase(TObject *parent, TItemData *item);
     virtual ~TItemEquipBase();
     virtual void set_attach_slot(s8 slot);
     virtual void equip();
@@ -81,7 +83,9 @@ struct TItemEquipBase : public TItem {
     void reset();
     void request_item_model();
 
-    EquipStatBonus stat_bonus;
+    // What the item adds to its owner's stats: apply_equip_effects fills it and
+    // add_equip_stats hands each stat to TObjPlayer::add_<stat>.
+    player_stats stat_bonus;
     AttackParams attack_bonus;
     ActorParamBlock param_bonus;
     EquipHpTpBonus hp_tp_bonus;

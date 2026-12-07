@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowMenuIconLine.h"
 
 struct TWindowSubEquipList : public TWindowMenuIconLine {
-    TWindowSubEquipList(u8 *parent, s32 client);
+    TWindowSubEquipList(const NJS_POINT2 *position, s32 client);
     virtual ~TWindowSubEquipList();
     static const char *class_name;
     virtual void render();

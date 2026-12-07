@@ -4,6 +4,9 @@
 #include "pso/system/memory.h"
 #include <string.h>
 
+// The block header just before the data of an allocation.
+#define HEAP_NODE_OF(data) ((heap_node *)((data) - sizeof(heap_node)))
+
 THeap *obj_heap;
 THeap *alt_heap;
 
@@ -78,32 +81,28 @@ void *THeap::heap_zalloc(size_t size) {
 }
 
 void THeap::heap_free(void *ptr) {
-#define heap_ptr &ptr_u8[-sizeof(heap_node)]
-#define ptr_heap ((heap_node *)heap_ptr)
-    const u8 *ptr_u8 = (u8 *)ptr;
+    const u8 *data = (u8 *)ptr;
     if (ptr == NULL) {
         return;
     } else {
         heap_node *prev_node = heap_nodes;
         heap_node *node;
 
-        for (; node = prev_node->next, node < ptr_heap; prev_node = node)
+        for (; node = prev_node->next, node < HEAP_NODE_OF(data); prev_node = node)
             ;
 
-        if (((u8 *)&ptr_heap->next + ptr_heap->remaining_size) == (u8 *)&node->next) {
-            ptr_heap->next = node->next;
-            ptr_heap->remaining_size += node->remaining_size;
+        if (((u8 *)&HEAP_NODE_OF(data)->next + HEAP_NODE_OF(data)->remaining_size) == (u8 *)&node->next) {
+            HEAP_NODE_OF(data)->next = node->next;
+            HEAP_NODE_OF(data)->remaining_size += node->remaining_size;
         } else {
-            ptr_heap->next = node;
+            HEAP_NODE_OF(data)->next = node;
         }
 
-        if (((u8 *)&prev_node->next + prev_node->remaining_size) == heap_ptr) {
-            prev_node->next = ptr_heap->next;
-            prev_node->remaining_size += ptr_heap->remaining_size;
+        if (((u8 *)&prev_node->next + prev_node->remaining_size) == (u8 *)HEAP_NODE_OF(data)) {
+            prev_node->next = HEAP_NODE_OF(data)->next;
+            prev_node->remaining_size += HEAP_NODE_OF(data)->remaining_size;
         } else {
-            prev_node->next = ptr_heap;
+            prev_node->next = HEAP_NODE_OF(data);
         }
     }
-#undef ptr_heap
-#undef heap_ptr
 }

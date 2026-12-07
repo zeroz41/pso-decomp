@@ -39,8 +39,6 @@ void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src) {
     *dst = *src;
@@ -62,8 +60,7 @@ void TPlyInventoryItem::init() {
     m_present[0] = 0;
     m_present[1] = -1;
     m_flags = 0;
-    m_present[3] = 0;
-    m_present[2] = 0;
+    m_present[2] = m_present[3] = 0;
     m_data.init();
 }
 

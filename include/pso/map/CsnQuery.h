@@ -35,7 +35,7 @@ LAYOUT_ASSERT(WallRayResultHeaderOffset, offsetof(WallRayResult, header) == 0);
 extern CsnGroup **scene_collision_data;
 
 CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask);
-CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask);
+CsnGroup *select_ground_query_groups(Vec *origin, u32 mask);
 // The deepest wall the rays of query reach within its radius, NULL for none.
 WallRayResult *query_wall_radial(WallRayQuery *query);
 // Line of sight: the hit record when a wall lies between from and to.
@@ -74,7 +74,7 @@ CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **cache, u32 mask);
 CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to);
 CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask);
 s32 evaluate_ground_triangles(Vec *origin, u32 mask, CsnGroup **groups);
-s32 prepare_wall_query_polygons(const Vec *pos, f32 r, u32 mask);
+s32 prepare_wall_query_polygons(Vec *pos, f32 r, u32 mask);
 WallRayResult *query_prepared_wall_polygons(WallRayQuery *query);
 s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit);
 struct CsnContact;

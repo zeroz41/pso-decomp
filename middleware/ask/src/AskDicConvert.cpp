@@ -9,14 +9,14 @@ enum AskPoolPlacement { ask_pool_storage };
 inline void *operator new(size_t, void *storage, AskPoolPlacement) { return storage; }
 
 u8 *ask_text_write_ptr;
-u8 candidate_number_label[4];
+__declspec(section ".sdata") u8 candidate_number_label[4];
 s32 ask_page_node_index;
 s32 ask_page_node_count;
 AskTextNode *ask_page_node_head;
 s32 ask_page_text_limit;
 s32 ask_free_list_ready_flag;
 s32 ask_free_cell_count;
-AskFreeLink *ask_free_list;
+AskPoolCell *ask_free_list;
 s32 lbl_805D78B4;
 
 u8 *input_code_end;
@@ -218,7 +218,7 @@ s32 write_entry_group_text(s32 start, s32 count, AskTextNode *node, u16 *buf) {
     return n + render_input_entries_text((s32)(start + node->len), (s32)(count - node->len), buf, 0);
 }
 
-inline s32 count_entry_groups(AskTextNode *p) {
+inline s32 count_entry_groups(const AskTextNode *p) {
     s32 n = 0;
     while (p != NULL) {
         while (p->flags & 1) {
@@ -297,10 +297,7 @@ void render_ask_text_page(void) {
 extern "C" AskTextNode *advance_ask_text_entries(AskTextNode *chain, s32 count) {
     s32 i;
     for (i = 0; i != count; i++) {
-        while (chain->flags & 1) {
-            chain = chain->next;
-        }
-        chain = chain->next;
+        chain = next_text_group(chain);
     }
     return chain;
 }
@@ -319,32 +316,25 @@ s32 measure_entry_group_len(AskTextNode *node) {
 }
 
 extern "C" s32 count_ask_text_entries(const AskTextNode *chain) {
-    s32 n = 0;
-    while (chain != NULL) {
-        while (chain->flags & 1) {
-            chain = chain->next;
-        }
-        chain = chain->next;
-        n++;
-    }
-    return n;
+    return count_entry_groups(chain);
 }
 
 AskTextNode *next_ask_text_entry(AskTextNode *chain) {
-    while (chain->flags & 1) {
-        chain = chain->next;
+    return next_text_group(chain);
+}
+
+inline AskTextNode *detach_text_run(AskTextNode *p) {
+    AskTextNode *next;
+    while (p->flags & 1) {
+        p = p->next;
     }
-    return chain->next;
+    next = p->next;
+    p->next = NULL;
+    return next;
 }
 
 extern "C" AskTextNode *detach_ask_text_tail(AskTextNode *chain) {
-    AskTextNode *next;
-    while (chain->flags & 1) {
-        chain = chain->next;
-    }
-    next = chain->next;
-    chain->next = NULL;
-    return next;
+    return detach_text_run(chain);
 }
 
 inline s32 render_group_text(s32 start, s32 count, AskTextNode *node, u16 *buf) {
@@ -451,17 +441,6 @@ void pack_entry_text_chain(s32 start, AskTextNode *node) {
 }
 
 
-#pragma push
-#pragma opt_dead_assignments off
-inline AskTextNode *detach_text_run(AskTextNode *p) {
-    AskTextNode *next;
-    while (p->flags & 1) {
-        p = p->next;
-    }
-    next = p->next;
-    p->next = NULL;
-    return next;
-}
 AskTextNode *get_next_node(AskQueueNode *p) {
     AskQueueNode *best = NULL;
     AskTextNode *ret;
@@ -480,7 +459,6 @@ AskTextNode *get_next_node(AskQueueNode *p) {
     best->score = best->text == NULL ? 0 : calc_ask_entry_score(best->entry, best->text->attribute);
     return ret;
 }
-#pragma pop
 
 inline AskTextNode *build_entry_text(s32 idx, s32 len, s32 mode) {
     AskTextNode *first;
@@ -777,8 +755,7 @@ build:
 
 u16 jis_to_sjis(u16 jis) {
     u8 lo;
-    u8 hi;
-    hi = jis >> 8;
+    u8 hi = jis >> 8;
     lo = jis;
     if (jis < 0x2121 || jis > 0x7E7E) {
         return 0;
@@ -1029,12 +1006,10 @@ inline s32 sjis_code_kind(u16 c, s32 lo) {
 
 s32 encode_char_with_attr(u16 *out, u16 ch, s32 attr) {
   s32 hi;
-  u16 c;
+  u16 c = ch;
   s32 lo;
   int lo_byte;
-  u16 a;
-  c = ch;
-  a = (attr & 0xF) << 12;
+  u16 a = (attr & 0xF) << 12;
   lo_byte = ch & 0xFF;
   hi = (ch >> 8) & 0xFF;
   lo = lo_byte;
@@ -1097,7 +1072,7 @@ inline void return_ask_pool_cell(void *storage) {
     AskPoolCell *cell = static_cast<AskPoolCell *>(storage);
     new (&cell->free, ask_pool_storage) AskFreeLink;
     cell->free.next = ask_free_list;
-    ask_free_list = &cell->free;
+    ask_free_list = cell;
     ask_free_cell_count += 1;
 }
 
@@ -1159,68 +1134,61 @@ void free_ask_segment_chain(AskSegment *p) {
     }
 }
 
-inline AskFreeLink *pop_free_block() {
-    AskFreeLink *p = ask_free_list;
+inline AskPoolCell *pop_free_block() {
+    AskPoolCell *p = ask_free_list;
     if (p == NULL) {
         return NULL;
     }
-    ask_free_list = ask_free_list->next;
+    ask_free_list = ask_free_list->free.next;
     ask_free_cell_count--;
     return p;
 }
 
 AskQueueNode *alloc_ask_queue_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->queue, ask_pool_storage) AskQueueNode;
-    return reinterpret_cast<AskQueueNode *>(p);
+    return &cell->queue;
 }
 
 AskTextNode *alloc_ask_text_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
-    u8 *bytes = reinterpret_cast<u8 *>(cell);
-    const u8 attribute_high = bytes[offsetof(AskTextNode, attribute)];
-    const u8 attribute_low = bytes[offsetof(AskTextNode, attribute) + 1];
+    // The node keeps the attribute its cell last held; new_raw_text_node sets none.
+    const u16 attribute = cell->text.attribute;
     new (&cell->text, ask_pool_storage) AskTextNode;
-    bytes[offsetof(AskTextNode, attribute)] = attribute_high;
-    bytes[offsetof(AskTextNode, attribute) + 1] = attribute_low;
-    return reinterpret_cast<AskTextNode *>(p);
+    cell->text.attribute = attribute;
+    return &cell->text;
 }
 
 AskSegment *alloc_ask_segment(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->segment, ask_pool_storage) AskSegment;
-    return reinterpret_cast<AskSegment *>(p);
+    return &cell->segment;
 }
 AskEntryNode *alloc_ask_entry_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->entry, ask_pool_storage) AskEntryNode;
-    return reinterpret_cast<AskEntryNode *>(p);
+    return &cell->entry;
 }
 
 AskItemNode *alloc_ask_item_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->item, ask_pool_storage) AskItemNode;
-    return reinterpret_cast<AskItemNode *>(p);
+    return &cell->item;
 }
 
 void release_ask_pool_cell(void *storage) {
@@ -1235,10 +1203,10 @@ void init_block_free_list() {
     if (ask_free_list_ready_flag == 0 && ask_free_cell_count == 2000) {
         return;
     }
-    ask_free_list = &ask_block_pool[0].free;
+    ask_free_list = &ask_block_pool[0];
     for (p = ask_block_pool; p < &ask_block_pool[1999]; p++) {
         new (&p->free, ask_pool_storage) AskFreeLink;
-        p->free.next = &(p + 1)->free;
+        p->free.next = p + 1;
     }
     new (&p->free, ask_pool_storage) AskFreeLink;
     p->free.next = NULL;
@@ -1828,19 +1796,15 @@ const u8 *find_keyword_entry(u16 *start, u16 *end) {
     const u8 *p;
     u16 *s;
     s32 rem;
-    s32 len;
+    s32 len = end - start;
     s32 n;
-    len = end - start;
     p = ask_keyword_table;
     while (*p != 0) {
         n = *p++;
         if (len == n) {
             s = start;
             for (rem = len; rem > 0;) {
-                c = *s++;
-                if (c >= 0x61U && c <= 0x7AU) {
-                    c -= 0x20;
-                }
+                c = ascii_to_upper(*s++);
                 if (*p != c) {
                     break;
                 }
@@ -2056,20 +2020,17 @@ extern AskRequestStorage learned_name_request;
 
 #pragma push
 #pragma optimization_level 2
-void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmdp, AskEntryNode *listp) {
+void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmd, AskEntryNode *listp) {
   AskEntryNode *list = listp;
   s32 *buf;
   AskRequest *obj = (0, &learned_name_request.request);
-  AskTextNode *cmd = (AskTextNode *) cmdp;
   const AskItemNode *p;
   s32 r;
-  AskTextNode *q2;
   u32 prev;
   AskRequest *request;
   s32 pad;
   s32 *pp = &pad;
-  q2 = cmd;
-  if (q2->key == (-1))
+  if (cmd->key == (-1))
   {
     p = 0;
   }
@@ -2081,7 +2042,7 @@ void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmdp, AskEntryNode *
     }
   }
   buf = ask_text_buffer.ids;
-  if ((list == 0) || (list == ((AskEntryNode *) (-1))))
+  if ((list == 0) || (list == ((AskEntryNode *)-1)))
   {
     if (p)
     {
@@ -2126,13 +2087,11 @@ void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmdp, AskEntryNode *
 #pragma pop
 
 u16 *get_entry_text(s32 start, s32 len) {
-    u16 *out;
+    u16 *out = ask_text_page_buffer;
     s32 n;
-    s32 end;
+    s32 end = start + len;
     s32 r;
     AskTextNode *node;
-    out = ask_text_page_buffer;
-    end = start + len;
     while (start < end && (n = get_slot_entry_length(start)) != 0) {
         if (start == ask_text_cursor_pos) {
             if (ask_page_preview_enabled == 1 || ask_state >= 3) {
@@ -2182,12 +2141,10 @@ void free_slot_node_chain(s32 slot, s32 mode) {
 s32 build_all_entry_text(void) {
     s32 r;
     AskTextNode *node;
-    u16 *out;
+    u16 *out = ask_text_page_buffer;
     s32 total;
-    s32 i;
+    s32 i = 0;
     s32 n;
-    out = ask_text_page_buffer;
-    i = 0;
     total = 0;
     while ((n = get_slot_entry_length(i)) != 0) {
         if (i == ask_text_cursor_pos) {
@@ -2254,7 +2211,6 @@ inline s32 is_digit_1_to_3(s32 d) {
     return r;
 }
 
-#define n ((s16)num)
 AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s32 mode) {
     const u8 *s = input;
     const FormatNumberTextAllModesTable *t = &ask_number_text_table;
@@ -2269,7 +2225,7 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     s32 rem;
     s32 set;
 
-    if (mode >= 2 && n > 0xD) {
+    if (mode >= 2 && (s16)num > 0xD) {
         return NULL;
     }
     o->key = mode;
@@ -2279,14 +2235,14 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     mp = reinterpret_cast<const u8 *const *>(reinterpret_cast<const u8 *>(&t->sets) + mode * sizeof(t->sets[0]));
     mark = p;
     up = &t->sets[2];
-    for (i = 0; i < n; i++, s++) {
+    for (i = 0; i < (s16)num; i++, s++) {
         d = *s - '0';
         if (mode < 2) {
             *p++ = (*mp)[d * 2];
             *p++ = (*mp)[d * 2 + 1];
             continue;
         }
-        rem = n - i - 1;
+        rem = (s16)num - i - 1;
         pos = rem % 4;
         if (d != 0 && !(mode == 2 && d == 1 && (u32)(pos - 1) <= 1)) {
             set = is_digit_1_to_3(d) ? mode - 1 : 1;
@@ -2325,10 +2281,7 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     *p = 0;
     return reinterpret_cast<AskTextRecord *>(p + 1);
 }
-#undef n
 
-#pragma push
-#pragma opt_common_subs off
 inline AskTextRecord *format_number_result(const u8 *input, s32 length, AskTextRecord *output, s32 mode) {
     return format_number_text(input, length, output, mode);
 }
@@ -2341,7 +2294,6 @@ s32 format_number_current_mode(const u8 *input, s32 length, AskTextRecord *outpu
     }
     return 1;
 }
-#pragma pop
 
 s32 is_learning_enabled() {
     return ask_learning_enabled;
@@ -2626,11 +2578,7 @@ void clear_record_values(u8 *p) {
         if (*p <= 0xB) {
             p++;
         }
-        for (; p < end; p += 2) {
-            if (*p <= 0x38) {
-                break;
-            }
-        }
+        p = skip_entry_text(p, end);
     }
 }
 
@@ -2722,15 +2670,13 @@ AskTextRecord *find_insert_position(u8 *buffer, s32 key, s32 n, s32 len) {
 
 void collect_matching_entries(u8 *data, s32 key, s32 sub_key, s32 *cnt, s32 *total, u8 *buf, s32 flags) {
     u8 *p;
-    u8 *end;
+    u8 *end = data + record_size(data);
     u8 *rec;
     s32 size;
     u8 *text;
     AskTextRecord *out;
     s32 sub;
     s32 value;
-    u8 unused[8];
-    end = data + (u16)(data[0] + (data[1] << 8));
     p = data + 3 + data[2];
     while (p < end) {
         rec = p;
@@ -2800,12 +2746,10 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
     u8 *found;
     u8 *text;
     AskTextRecord *out;
-    u8 unused[8];
-    s32 start_best;
+    s32 start_best = *best;
     s32 sub;
     s32 value;
-    start_best = *best;
-    end = data + (u16)(data[0] + (data[1] << 8));
+    end = data + record_size(data);
     p = data + 3 + data[2];
     while (p < end) {
         rec = p;
@@ -2950,15 +2894,6 @@ inline s32 merge_duplicate_entry(AskQueryEntry *begin, AskQueryEntry *e) {
     }
     return 0;
 }
-inline u8 *skip_record_args(u8 *p, u8 *end) {
-    for (; p < end; p += 2) {
-        if (*p <= 0x38) {
-            break;
-        }
-    }
-    return p;
-}
-
 s32 parse_record_query_entries(u8 *data, AskQueryEntry *cur, s32 n, s32 *max) {
   u8 *end;
   AskQueryEntry *e = cur;
@@ -2995,7 +2930,7 @@ s32 parse_record_query_entries(u8 *data, AskQueryEntry *cur, s32 n, s32 *max) {
         break;
       }
     }
-    data = skip_record_args(data, end);
+    data = skip_entry_text(data, end);
   }
 
   return n;
@@ -3006,12 +2941,11 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, AskNameLookupResult *out) {
     s16 cnt;
     s16 pre;
     s32 idx;
-    s32 first;
+    s32 first = 1;
     u8 *page;
     u8 *p;
     u8 *found;
     u8 n;
-    first = 1;
     out->prefix_length = 0;
     out->match_length = 0;
     idx = find_name_index(reinterpret_cast<const char *>(name));

@@ -42,6 +42,9 @@ void gba_download_create_graph();
 void gba_download_free_buffer();
 void gba_download_alloc_buffer();
 void gba_download_load_file(const char *filename);
+// Copies the image cached in ARAM into gba_download_data_buffer; gba_download_data_size stays 0 when the image
+// is over 256 KB or there is no buffer. Its argument is not read.
+void gba_download_load_from_aram(s32 unused);
 u8 gba_download_update_graph();
 void gba_calc_joyboot_checksum();
 s32 gba_start_joyboot();

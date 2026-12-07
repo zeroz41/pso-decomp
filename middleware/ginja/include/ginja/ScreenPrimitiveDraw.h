@@ -16,14 +16,15 @@ typedef struct ScreenColorVertex {
     u32 color;
 } ScreenColorVertex;
 
-typedef struct ScreenTexturedVertex {
+// Ninja's textured screen vertex (njDrawTexture's polygon): texture coordinates u, v.
+typedef struct NJS_TEXTURE_VTX {
     f32 x;
     f32 y;
     f32 w;
-    f32 s;
-    f32 t;
+    f32 u;
+    f32 v;
     u32 color;
-} ScreenTexturedVertex;
+} NJS_TEXTURE_VTX;
 
 // ScreenSpaceMatrix.c
 void load_screen_space_matrix(void);
@@ -53,7 +54,7 @@ void setup_tex_gen(void);
 void draw_screen_color_strip(ScreenColorVertex *vertices, s32 count, s32 blended);
 
 // TexturedVertexDraw.c: the same with the current render context's texture.
-void draw_screen_textured_strip(ScreenTexturedVertex *vertices, s32 count, s32 blended);
+void draw_screen_textured_strip(NJS_TEXTURE_VTX *vertices, s32 count, s32 blended);
 
 #ifdef __cplusplus
 }

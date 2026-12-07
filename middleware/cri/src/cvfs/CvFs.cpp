@@ -13,7 +13,7 @@ s32 cvfs_init_count;
 u32 cvfs_path_buffer[75];
 // CVFS version banner: the first string of this file's pool.
 char *const volatile cvfs_version_pointer = "\nCVFS/GC Ver.2.24 Build:Jun 13 2002 19:00:27\n";
-s8 fs_default_device_name[12];
+s8 fs_default_device_name[9];
 TLobbyEntry cvfs_entry_table[32];
 CvFsHandle si_type_info_table[40];
 extern const char cvfs_device_path_format[6] = "%s:%s";
@@ -157,7 +157,7 @@ void cvFsInit(void) {
         for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
             cvfs_entry_table[i].name[0] = 0;
         }
-        memset(fs_default_device_name, 0, 9);
+        memset(fs_default_device_name, 0, sizeof(fs_default_device_name));
     }
 }
 
@@ -418,8 +418,7 @@ s32 cvFsGetFileSize(const char *name) {
 
 s32 cvFsGetStat(CvFsHandle *handle) {
     s32 (*operation)(void *);
-    s32 result;
-    result = 3;
+    s32 result = 3;
     if (handle == NULL) {
         if (cvfs_completion_callback != NULL) {
             cvfs_completion_callback(cvfs_completion_context, "cvFsGetStat #1:handle error", 0);
@@ -550,8 +549,7 @@ void cvFsClose(CvFsHandle *handle) {
         operation = handle->vtbl->close;
         if (operation != NULL) {
             operation(handle->fd);
-            handle->fd = NULL;
-            handle->vtbl = NULL;
+            cvfs_free_handle(handle);
             return;
         }
         if (cvfs_completion_callback != NULL) {
@@ -737,7 +735,7 @@ void cvFsFinish(void) {
         for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
             cvfs_entry_table[i].name[0] = 0;
         }
-        memset(fs_default_device_name, 0, 9);
+        memset(fs_default_device_name, 0, sizeof(fs_default_device_name));
         (fs_default_device_name)[0] = 0;
     }
 }

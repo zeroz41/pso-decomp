@@ -72,8 +72,6 @@ NJS_OBJECT *lbl_805D50A0;
 TBreakUpMdlData *breakup_model_ptr;
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 extern "C" {
 
@@ -153,12 +151,12 @@ s32 TObjEneDubchik::undo_large_move() {
 
 void TObjEneDubchik::set_invuln_flags() {
     bodies->flags |= COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
-    set_actor_flags((u32)ACTOR_FLAG_INVULNERABLE);
+    set_actor_flags(ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneDubchik::clear_invuln_flags() {
     bodies->flags &= ~(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
-    clear_actor_flags((u32)ACTOR_FLAG_INVULNERABLE);
+    clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
 }
 
 void AttackParams::set_attack_range(f32 range) {
@@ -247,10 +245,6 @@ inline const char *dubchik_bml_filename();
 inline const char *dubchik_v2_gvm_filename();
 inline const char *dubchik_gvm_filename();
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneDubchik::load_resources() {
     SampledMotionPoints **t;
     NJS_OBJECT *nodes[3];
@@ -260,8 +254,7 @@ void TObjEneDubchik::load_resources() {
     NJS_OBJECT *mdl;
     NJS_OBJECT *n;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_resource =
-            load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, (const char *)dubchik_bml_filename());
+        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, dubchik_bml_filename());
     } else {
         dubchik_resource = new BmlResource(5, &bm_ene_dubchik_resource_descriptor, 0, 0, NULL);
     }
@@ -317,8 +310,6 @@ void TObjEneDubchik::load_resources() {
     }
 }
 
-#pragma pop
-
 void TObjEneDubchik::free_resources() {
     if (breakup_model_ptr != NULL) {
         delete breakup_model_ptr;
@@ -352,7 +343,7 @@ void TObjEneDubchik::free_resources() {
     }
 }
 
-void *TObjEneDubchik::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDubchik::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDubchik(control, set_data);
 }
@@ -413,9 +404,6 @@ void TObjEneDubchik::run_synced_state_handler() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDubchik::render() {
     s32 detail;
     s32 drew;
@@ -437,7 +425,7 @@ void TObjEneDubchik::render() {
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
             scale_matrix(0, 1.3f, 1.3f, 1.3f);
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
@@ -475,8 +463,6 @@ void TObjEneDubchik::render() {
     }
 }
 
-#pragma pop
-
 void TObjEneDubchik::run_demo_task() {}
 
 void TObjEneDubchik::update_proximity_state() {
@@ -490,7 +476,7 @@ void TObjEneDubchik::update_proximity_state() {
         break;
     case MODE_CHASE:
         if (this->is_actor_cadence_frame(30)) {
-            find_target_in_range((f32)(50.0f + this->search_range));
+            find_target_in_range(50.0f + this->search_range);
         }
         current_target = target;
         if (current_target == NULL) {
@@ -506,14 +492,14 @@ void TObjEneDubchik::update_proximity_state() {
                     this->update_if_active(MODE_SHOOT);
                     return;
                 }
-                find_target_in_range((f32)(50.0f + this->search_range));
+                find_target_in_range(50.0f + this->search_range);
                 return;
             }
         } else if (current_target != NULL) {
             if (xz_distance_squared(&position, &target->position) <
                 (this->attack_params->get_attack_range() * this->attack_params->get_attack_range())) {
                 this->attack_count = (this->attack_count + 1);
-                if ((s16)this->attack_count > 3) {
+                if (this->attack_count > 3) {
                     this->attack_count = 0;
                     this->target_nearest_player(40.0f);
                 }
@@ -521,7 +507,7 @@ void TObjEneDubchik::update_proximity_state() {
                 return;
             }
         } else if (this->is_actor_cadence_frame(30)) {
-            this->find_target_in_range((f32)(50.0f + this->search_range));
+            this->find_target_in_range(50.0f + this->search_range);
         }
         break;
     }
@@ -681,7 +667,7 @@ void TObjEneDubchik::update_fall_apart() {
         render_model_and_set_attach_points();
         for (i = 0; i < ARRAY_COUNT(part_offsets); i++) {
             if (parts[i] == NULL && random_ratio() >= 0.5f) {
-                parts[i] = new TDubchikPart(i, this, (s32)variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
+                parts[i] = new TDubchikPart(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
                                             &part_offsets[i]);
                 behavior_flags |= 0x20000 << i;
             }
@@ -703,7 +689,7 @@ void TObjEneDubchik::update_fall_apart() {
         velocity.x *= 0.75f;
         velocity.z *= 0.75f;
         if (requested_action == 14) {
-            if ((s32)variant != 0 || reassemble_count >= 5) {
+            if (variant != 0 || reassemble_count >= 5) {
                 start_dying();
             } else {
                 velocity.x = velocity.z = 0.0f;
@@ -835,8 +821,8 @@ void TObjEneDubchik::update_scratch() {
         }
         check_object_collisions();
         check_enemy_body_collisions(this);
-        h0 = dubchik_scratch_trail0_points[collapsed]->lookup((f32)frame);
-        h1 = dubchik_scratch_trail1_points[collapsed]->lookup((f32)frame);
+        h0 = dubchik_scratch_trail0_points[collapsed]->lookup(frame);
+        h1 = dubchik_scratch_trail1_points[collapsed]->lookup(frame);
         push_matrix();
         set_matrix_identity(0);
         post_translate_matrix(&position.x);
@@ -966,7 +952,7 @@ void TObjEneDubchik::update_shoot() {
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             state = SHOOT_STEP_NEXT_SHOT;
         }
@@ -975,7 +961,7 @@ void TObjEneDubchik::update_shoot() {
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             if (shot_count > 0) {
                 state = SHOOT_STEP_NEXT_SHOT;
@@ -1142,7 +1128,7 @@ s32 TObjEneDubchik::update_movement_status() {
 
 void TObjEneDubchik::clear_state7_flag() {
     if (next_action == MODE_APPEAR) {
-        behavior_flags &= 0xFFFFFFFE;
+        behavior_flags &= ~0x1;
         update_if_active(MODE_WAIT);
     }
 }
@@ -1152,7 +1138,7 @@ void TObjEneDubchik::set_flag_start_effect() {
     if (!(flags & 0x04000000)) {
         behavior_flags = flags | 0x04000000;
         behavior_flags |= 1;
-        behavior_flags &= 0xFF7FFFFF;
+        behavior_flags &= ~0x800000;
         timer = 30;
         create_dead_spot(&body_center, timer, 2.0f);
     }

@@ -45,11 +45,11 @@ void TItemWeaponEvilCurst::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(5, &joint_position) != 0) {
             owner = this->owner;
-            TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, ((TItemWeapon *)this)->get_tp());
+            TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, get_tp());
             this->roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }
 
@@ -83,16 +83,16 @@ void TItemWeaponEvilCurst::transform_model_node() {
         rotate_matrix_y(0, swing_angle);
         return;
     case 2:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 3:
         rotate_matrix_y(0, -swing_angle);
         return;
     case 4:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 6:
-        TItem::begin_effect_render();
+        begin_effect_render();
         break;
     case 0:
     case 5:
@@ -113,8 +113,8 @@ void TItemWeaponEvilCurst::draw_held_model() {
         if (get_joint_position(5, &joint_position) != 0) {
             push_matrix();
             TEquippedWeaponDrawTask::save_model_render_state();
-            model_render_flags &= 0xFFFFFFEF;
-            TEquippedWeaponDrawTask::set_fade_alpha((f32)this->get_owner_alpha());
+            model_render_flags &= ~0x10;
+            TEquippedWeaponDrawTask::set_fade_alpha(this->get_owner_alpha());
             post_translate_matrix(&joint_position.x);
             rotate_matrix_y(0, this->owner->rotation.y);
             effect_model->evalflags |= NJD_EVAL_UNIT_POS | NJD_EVAL_BREAK;
@@ -141,7 +141,7 @@ void TItemWeaponEvilCurst::on_equipped() {
 
 TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {}
 
-TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(12);
@@ -150,7 +150,7 @@ TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWea
     floor_area = -1;
 }
 
-TItem *TItemWeaponEvilCurst::create(u8 *item) {
+TItem *TItemWeaponEvilCurst::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponEvilCurst(tl_05, item);
     }

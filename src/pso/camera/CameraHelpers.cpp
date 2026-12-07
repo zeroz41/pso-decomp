@@ -27,7 +27,7 @@ s32 approach_camera_scalar(f32 *current, f32 *target, f32 rate) {
 
 void step_camera_scalar(const f32 *current, const f32 *target, f32 *output, f32 step) {
     f32 distance = fabs_float(*current - *target);
-    if (0.0f == distance || distance <= step) {
+    if (distance == 0.0f || distance <= step) {
         *output = *target;
         return;
     }
@@ -68,7 +68,7 @@ BOOL approach_camera_vector(Vec *current, Vec *target, f32 rate) {
 }
 
 s32 approach_camera_angle(s32 angle, s32 target, s32 rate) {
-    if (angle_difference_abs(target, angle) < (s32)(rate * 0x7F)) {
+    if (angle_difference_abs(target, angle) < (rate * 0x7F)) {
         return target;
     }
     return approach_angle_limited(angle, target, rate * 0x7F);

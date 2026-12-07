@@ -6,14 +6,14 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDragonsClaw::create(u8 *item) {
+TItem *TItemWeaponDragonsClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDragonsClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 6, 5);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(13);
@@ -21,7 +21,6 @@ TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TIte
 
 TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
 
-extern "C" {
 void TItemWeaponDragonsClaw::on_equipped() {
     this->roll_technique();
     this->roll_technique();
@@ -41,11 +40,10 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(0, &origin) != 0) {
             owner = this->owner;
-            TTecFoie::create(owner, &origin, owner->rotation.y, ((TItemWeapon *)this)->get_tp() + 2);
+            TTecFoie::create(owner, &origin, owner->rotation.y, get_tp() + 2);
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
-}
 }

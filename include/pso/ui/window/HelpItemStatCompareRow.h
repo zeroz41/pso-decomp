@@ -36,10 +36,4 @@ public:
 
 LAYOUT_ASSERT(HelpItemStatCompareRow_size, sizeof(HelpItemStatCompareRow) == 0x24);
 
-extern "C" {
-// HelpItemStatCompareRow::HelpItemStatCompareRow(PointLayoutRecord *, s32). init_window_layout_entries cannot use new: calc_bar_width
-// stays pure (slot 0 of the vtable), so the class is abstract.
-void *__ct__22HelpItemStatCompareRowFP17PointLayoutRecordl(void *p, PointLayoutRecord *rec, s32 client);
-}
-
 #endif

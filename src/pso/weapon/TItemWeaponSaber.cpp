@@ -4,15 +4,15 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponSaber::create(u8 *item) {
+TItem *TItemWeaponSaber::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSaber(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSaber::TItemWeaponSaber(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    if (item[2] >= 5U) {
+TItemWeaponSaber::TItemWeaponSaber(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    if (item->data1.data_u8[2] >= 5U) {
         set_color_node(-1);
     }
 }

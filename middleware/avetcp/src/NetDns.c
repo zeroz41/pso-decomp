@@ -23,7 +23,7 @@ s32 append_to_list(DnsHost *o, DnsAddr *n);
 NetworkAddress *find_next_active_record(DnsQuery *a);
 void reset_connection_requests(DnsPtr *o, s16 status);
 
-extern void dns_resend_query(void *);
+extern void dns_resend_query(DnsQuery *e);
 extern void dns_complete_query(DnsQuery *self, s16 a, s16 b);
 
 #include <stddef.h>
@@ -250,10 +250,8 @@ extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *l
 s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req);
 DnsHost *dns_alloc_host(void);
 static inline DnsHost *dns_find_host(DnsResolverState *g, char *name, s16 len) {
-    s16 j;
-    DnsHost *p;
-    j = 0;
-    p = g->hosts;
+    s16 j = 0;
+    DnsHost *p = g->hosts;
     for (; j < g->nhosts; j++, p++) {
         if (p->state == 1 && NetMemcmp(p->name, name, len) == 0) {
             return p;
@@ -262,10 +260,8 @@ static inline DnsHost *dns_find_host(DnsResolverState *g, char *name, s16 len) {
     return NULL;
 }
 static inline DnsBuffer *dns_alloc_buffer(DnsResolverState *g) {
-    s16 i;
-    DnsBuffer *p;
-    i = 0;
-    p = g->buffers;
+    s16 i = 0;
+    DnsBuffer *p = g->buffers;
     for (; i < g->nbuffers; i++, p++) {
         if (p->used == 0) {
             p->used = 1;
@@ -273,6 +269,9 @@ static inline DnsBuffer *dns_alloc_buffer(DnsResolverState *g) {
         }
     }
     return NULL;
+}
+static inline void dns_free_buffer(DnsBuffer *p) {
+    p->used = 0;
 }
 static inline NetworkAddress *dns_next_server(DnsResolverState *g, DnsQuery *a) {
     s16 t, n, i;
@@ -322,14 +321,13 @@ static inline s16 dns_send_query(DnsQuery *e, NetworkAddress *dst) {
 #pragma opt_common_subs on
 s16 dns_open_addr(char *name, s16 len, s32 type)
 {
-  DnsResolverState *g;
+  DnsResolverState *g = &dns_resolver_state;
   DnsQuery *q;
   DnsLookupRequest *req;
   DnsHost *host;
   DnsAddr *node;
   NetworkAddress *server;
   s16 r;
-  g = &dns_resolver_state;
   if (name == NULL) {
     return -2;
   }
@@ -587,14 +585,10 @@ extern void dns_tick_queries(void)
     }
 }
 
-extern void dns_resend_query(void *arg)
+extern void dns_resend_query(DnsQuery *e)
 {
-    DnsQuery *e = (DnsQuery *)arg;
     DnsResolverState *base;
     NetworkAddress *found;
-    u8 y[4];
-    send_buffs tmp;
-    u8 x[4];
     s16 ret;
     s16 *dp;
 
@@ -606,9 +600,7 @@ extern void dns_resend_query(void *arg)
     dp = &base->nservers;
     base->server = e->status % *dp;
     e->timer = base->timeouts[e->status / *dp];
-    tmp.len = e->msg->len;
-    tmp.buff = e->msg->data;
-    ret = udp_send(e->socket, NULL, found, 0, NULL, 1, &tmp);
+    ret = dns_send_query(e, found);
     if (ret < 0) {
         e->timer = 1;
         e->status = e->status + 1;
@@ -686,9 +678,8 @@ extern void dns_expire_cache(void) {
 static inline DnsQuery *find_query_for_request(DnsResolverState *base, NetworkReceivePrefix *req) {
     s16 count;
     s16 key;
-    s16 i;
+    s16 i = 0;
     DnsQuery *e;
-    i = 0;
     key = req->socket;
     e = base->queries;
     count = base->nqueries;
@@ -708,7 +699,6 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   DnsQuery *e;
   s16 reply_len;
   DnsBuffer *s;
-  s32 pad[2];
   if (((UdpDatagram *)req)->port != 53)
   {
     return 1;
@@ -744,11 +734,11 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   e->reply->len = reply_len;
   if (dns_parse_reply(e) < 0)
   {
-    e->reply->used = 0;
+    dns_free_buffer(e->reply);
     e->reply = NULL;
     return 1;
   }
-  e->reply->used = 0;
+  dns_free_buffer(e->reply);
   e->reply = NULL;
   if (e->outstanding == 0)
   {
@@ -848,9 +838,8 @@ s32 dns_encode_name(u8 *dst, char *src, s32 max)
     s8 c;
     s16 i;
     u8 n;
-    u8 *len;
+    u8 *len = dst;
     s32 ret;
-    len = dst;
     n = 0;
     i = 0;
     dst++;
@@ -888,9 +877,9 @@ s16 dns_parse_reply(DnsQuery *self)
 {
   volatile u32 pad[2];
   s32 len;
-  DnsQuery *s;
-  DnsBuffer *p;
-  DnsQueryHeader *hdr;
+  DnsQuery *s = self;
+  DnsBuffer *p = s->reply;
+  DnsQueryHeader *hdr = (DnsQueryHeader *)p->data;
   u8 *qname;
   u16 cnt;
   s16 n;
@@ -898,9 +887,6 @@ s16 dns_parse_reply(DnsQuery *self)
   u8 *cur;
   s32 rcode;
   s32 r;
-  s = self;
-  p = s->reply;
-  hdr = (DnsQueryHeader *)p->data;
   len = p->len;
   if (hdr->id != (u16) s->id)
   {
@@ -1087,16 +1073,14 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
 extern s32 dns_expand_name(DnsQuery *self, u8 *p, s32 n, u8 *dst)
 {
   s32 offset;
-  s32 count;
-  s16 limit;
+  s32 count = 0;
+  s16 limit = (s16) n;
   u8 *data;
   u8 c;
   u8 *d;
   u8 c2;
   u8 *s;
   s32 len;
-  count = 0;
-  limit = (s16) n;
   while ((s16) count < limit)
   {
     c = *p;
@@ -1142,10 +1126,8 @@ extern s32 dns_expand_name(DnsQuery *self, u8 *p, s32 n, u8 *dst)
 
 static inline void cancel_ptr_queries(DnsPtr *o, s16 b) {
     DnsResolverState *base = &dns_resolver_state;
-    s16 i;
-    DnsQuery *e;
-    i = 0;
-    e = base->queries;
+    s16 i = 0;
+    DnsQuery *e = base->queries;
     while (i < base->nqueries) {
         if (e->req.ptr.entry == o) {
             e->status = -0x42;
@@ -1195,20 +1177,14 @@ static inline s32 close_query_socket(DnsQuery *query, s32 id) {
     return r;
 }
 s32 close_and_reset_connection(DnsQuery *self) {
-    DnsBuffer *message;
-    DnsBuffer *reply;
-    s32 temp_r3;
-    s32 result;
-    result = close_query_socket(self, self->socket);
+    s32 result = close_query_socket(self, self->socket);
     lock_at_sem();
-    message = self->msg;
-    if (message != NULL) {
-        message->used = 0;
+    if (self->msg != NULL) {
+        dns_free_buffer(self->msg);
         self->msg = NULL;
     }
-    reply = self->reply;
-    if (reply != NULL) {
-        reply->used = 0;
+    if (self->reply != NULL) {
+        dns_free_buffer(self->reply);
         self->reply = NULL;
     }
     self->req.lookup.cb = NULL;
@@ -1619,10 +1595,9 @@ s16 dns_name_length(void *arg)
 {
   int label_len;
   u8 *s;
-  s16 i;
+  s16 i = 0;
   s8 c;
   s8 n;
-  i = 0;
   s = (u8 *) arg;
   while (i < 0xff)
   {

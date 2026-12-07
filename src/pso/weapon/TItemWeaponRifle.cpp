@@ -10,17 +10,17 @@
 
 TItemWeaponRifle::~TItemWeaponRifle() {}
 
-TItem *TItemWeaponRifle::create(u8 *item) {
+TItem *TItemWeaponRifle::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRifle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRifle::TItemWeaponRifle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRifle::TItemWeaponRifle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
     barrel_scale = 1.0f;
-    if (item[2] >= 5U) {
+    if (item->data1.data_u8[2] >= 5U) {
         set_color_node(-1);
     }
 }

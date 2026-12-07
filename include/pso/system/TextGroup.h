@@ -444,7 +444,7 @@ enum text_multi_confirm_id {
 };
 
 enum text_player_status_id {
-    TEXT_PLAYER_STATUS_UNKNOWN = 0, // "???"
+    TEXT_PLAYER_STATUS_HIDDEN = 0, // "???": in place of a class or section ID the card's v2_flags hide
     TEXT_PLAYER_STATUS_TYPE = 1,
     TEXT_PLAYER_STATUS_ID = 2,
     TEXT_PLAYER_STATUS_TIME = 3,

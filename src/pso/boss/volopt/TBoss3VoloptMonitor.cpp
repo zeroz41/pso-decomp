@@ -92,7 +92,7 @@ static NJS_TEXNAME volopt_monitor_texture_entries[25] = {
 
 static NJS_TEXLIST volopt_monitor_texture_table = { volopt_monitor_texture_entries, 25 };
 
-static BossStats *volopt_monitor_stats;
+static player_stats *volopt_monitor_stats;
 static AttackParams *volopt_monitor_stats_b;
 static ActorParamBlock *volopt_monitor_object_params;
 static MonitorStatTable *volopt_monitor_stat_table;
@@ -163,9 +163,8 @@ TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
 
 void TBoss3VoloptMonitor::init_params() {
     movementParameters = &volopt_monitor_movement;
-    volopt_monitor_stats->hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
-    recalc_combat_stats((player_stats *)volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params,
-                        1.0f, 1.0f);
+    volopt_monitor_stats->stats.hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
+    recalc_combat_stats(volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params, 1.0f, 1.0f);
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
@@ -180,7 +179,7 @@ void TBoss3VoloptMonitor::init_params() {
     clear_lobby_object_state();
 }
 
-void *TBoss3VoloptMonitor::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptMonitor::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptMonitor(tl_04, set_data);
 }
 
@@ -194,7 +193,7 @@ void TBoss3VoloptMonitor::load_resources() {
         volopt_monitor_screen_meshes[i] =
             get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
-    volopt_monitor_stats = (BossStats *)register_boss(35);
+    volopt_monitor_stats = register_boss(35);
     volopt_monitor_stats_b = dispatch_shared_handler_b(35);
     volopt_monitor_object_params = register_object(35);
     volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(35);

@@ -16,13 +16,14 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 
+#pragma inline_depth(1)
+
 char *get_chat_shortcut_text(s32 *text) {
     return (char *)text;
 }
 
 void submit_chat_text(char *text) {
-    TObjBase *player;
-    player = (TObjBase *)get_player_by_client_id(local_client_id);
+    TObjBase *player = (TObjBase *)get_player_by_client_id(local_client_id);
     if (player != NULL && *text != 0) {
         capture_chat_sensor(text);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -63,10 +64,6 @@ void send_chat_shortcut(s32 index) {
     chat_accept_submission(get_chat_shortcut(index));
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
-
 void clear_chat_shortcut(s32 i) {
     void **p = ((void **)get_chat_shortcut(i));
     *p = 0;
@@ -95,6 +92,7 @@ s32 is_chat_shortcut_set(s32 index) {
 }
 
 ChatShortcut *get_chat_shortcut(s32 index) {
-    u8 *p = (u8 *)((ChatShortcut *)get_character_save_record(0xFFFF) + index);
-    return (ChatShortcut *)(p + offsetof(CharacterSaveRecord, chat_shortcuts));
+    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
+    ChatShortcut *shortcuts = record->chat_shortcuts;
+    return &shortcuts[index];
 }

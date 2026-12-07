@@ -25,12 +25,11 @@ TDeadSpotEmitter::~TDeadSpotEmitter() {}
 void TDeadSpotEmitter::place_emitter() {
     Vec stack;
     f32 x;
-    s32 angle;
-    angle = random_angle();
+    s32 angle = random_angle();
     x = radius * sin_table_lookup((int)(angle & 0xFFFFFFFFu));
     stack.y = 0.0f;
     stack.x = x;
-    stack.z = radius * cos_table_lookup((int)angle);
+    stack.z = radius * cos_table_lookup(angle);
     vec3_add_to(&stack, &position);
     emitter->set_position(&stack);
 }
@@ -54,14 +53,10 @@ TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, T
 
 TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TDeadSpotGroundEmitter::place_emitter() {
     Vec stack;
     f32 x;
-    s32 angle;
-    angle = random_angle();
+    s32 angle = random_angle();
     x = radius * sin_table_lookup(angle);
     stack.y = 0.0f;
     stack.x = x;
@@ -70,5 +65,3 @@ void TDeadSpotGroundEmitter::place_emitter() {
     TObjBoss2Tunnel::adjust_to_ground(&stack, &stack);
     emitter->set_position(&stack);
 }
-
-#pragma pop

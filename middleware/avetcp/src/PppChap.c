@@ -127,6 +127,10 @@ s32 PP_chap_local(PppProtoBlocks *blocks) {
     return 0;
 }
 
+static inline void chap_session_down(PppProtoBlocks *blocks) {
+    update_connection_state(&blocks->chap);
+    update_connection_state(&blocks->lcp);
+}
 
 void chap_input(PppFsm *self, PppFrame *source) {
     PppHeader hdr;
@@ -145,24 +149,24 @@ void chap_input(PppFsm *self, PppFrame *source) {
                 if (lobby_session_flags & 2) {
                     blocks = self->blocks;
                     lobby_timer_stop(&self->timer);
-                    flags = self->flags & 0xFFFFFFEF;
+                    flags = self->flags & ~0x10;
                     self->flags = flags;
                     if (!(flags & 0x10)) {
                         self->state = 5;
                     }
-                    blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFEF);
-                    blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+                    blocks->auth_pending &= ~0x10;
+                    blocks->auth_pending &= ~0x20;
                     start_ipcp_after_auth(blocks);
                     return;
                 }
                 blocks = self->blocks;
                 lobby_timer_stop(&self->timer);
-                flags = self->flags & 0xFFFFFFDF;
+                flags = self->flags & ~0x20;
                 self->flags = flags;
                 if (!(flags & 0x10)) {
                     self->state = 5;
                 }
-                blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+                blocks->auth_pending &= ~0x20;
                 start_ipcp_after_auth(blocks);
                 return;
             }
@@ -171,20 +175,18 @@ void chap_input(PppFsm *self, PppFrame *source) {
             lobby_timer_stop(&self->timer);
             blocks = self->blocks;
             lobby_timer_stop(&self->timer);
-            flags = self->flags & 0xFFFFFFEF;
+            flags = self->flags & ~0x10;
             self->flags = flags;
             if (!(flags & 0x10)) {
                 self->state = 5;
             }
-            blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFEF);
-            blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+            blocks->auth_pending &= ~0x10;
+            blocks->auth_pending &= ~0x20;
             start_ipcp_after_auth(blocks);
             return;
         case 4:
             lobby_timer_stop(&self->timer);
-            blocks = self->blocks;
-            update_connection_state(&blocks->chap);
-            update_connection_state(&blocks->lcp);
+            chap_session_down(self->blocks);
             self->abort = 1;
             ppp_auth_failed = 1;
             break;
@@ -192,17 +194,17 @@ void chap_input(PppFsm *self, PppFrame *source) {
     }
 }
 
-s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
+s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
     PppChap *options = fsm->chap;
 
-    if (NetStringLength((const char *)((void *)source)) >= 128) {
+    if (NetStringLength(source) >= 128) {
         source[127] = 0;
     }
-    if (NetStringLength((const char *)((void *)chap_secret)) >= 128) {
+    if (NetStringLength(chap_secret) >= 128) {
         chap_secret[127] = 0;
     }
-    NetCopyString(ppp_chap_authentication_state.peer_id, (const char *)source);
-    NetCopyString(ppp_chap_authentication_state.secret, (const char *)chap_secret);
+    NetCopyString(ppp_chap_authentication_state.peer_id, source);
+    NetCopyString(ppp_chap_authentication_state.secret, chap_secret);
     options->name = ppp_chap_authentication_state.peer_id;
     options->secret = ppp_chap_authentication_state.secret;
     return 0;
@@ -211,7 +213,6 @@ s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
 void chap_request_timeout(PppFsm *c) {
     PppFrame *buf;
     PppChap *chap = c->chap;
-    PppProtoBlocks *sub;
 
     if (chap->active != 0) {
         if (c->retries != 0) {
@@ -220,9 +221,7 @@ void chap_request_timeout(PppFsm *c) {
             return;
         }
         chap->msg = "Request retry exceeded";
-        sub = c->blocks;
-        update_connection_state(&sub->chap);
-        update_connection_state(&sub->lcp);
+        chap_session_down(c->blocks);
         c->abort = 1;
         return;
     }
@@ -233,9 +232,7 @@ void chap_request_timeout(PppFsm *c) {
         c->retries--;
         return;
     }
-    sub = c->blocks;
-    update_connection_state(&sub->chap);
-    update_connection_state(&sub->lcp);
+    chap_session_down(c->blocks);
     c->abort = 1;
 }
 
@@ -357,10 +354,6 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
 #pragma opt_common_subs on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-static inline void chap_session_down(PppProtoBlocks *blocks) {
-    update_connection_state(&blocks->chap);
-    update_connection_state(&blocks->lcp);
-}
 static inline PppChap *chap_options(PppFsm *connection) {
     return connection->chap;
 }

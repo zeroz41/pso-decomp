@@ -83,9 +83,6 @@ void TAdLoadQuestLineGC::render_by_state() {
 }
 
 #pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #pragma pool_data off
 
 void TAdLoadQuestLineGC::draw_frame_lines() {

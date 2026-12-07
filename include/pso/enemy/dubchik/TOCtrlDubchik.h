@@ -11,14 +11,14 @@ struct TFontSmallTask;
 struct TOCtrlDubchik : public TObjEnemy {
     // mode, by what the handler run_task picks does.
     enum mode_id {
-        MODE_WAITING = 0,              // update_waiting
+        MODE_WAITING = 0,              // update_waiting: hovers high until a Dubchik of its room goes down
         MODE_PARTS_SPREAD = 1,         // update_bobbing: part_spread grows to 1
-        MODE_EFFECT_GROW = 2,          // update_effect_grow: effect_scale grows to 1
+        MODE_EFFECT_GROW = 2,          // update_effect_grow: effect_scale grows to 1, then it is hittable
         MODE_SPIN = 3,                 // update_spin
         MODE_EFFECT_SHRINK_UNUSED = 4, // decay_timer_and_finish: effect_scale shrinks to 0
         // decay_timer_and_clear_flag: part_spread shrinks to 0; only set by the EFFECT_SHRINK_UNUSED handler
         MODE_PARTS_CLOSE = 5,
-        MODE_DESTROY = 6, // complete_and_destroy, once it is dead
+        MODE_DESTROY = 6, // complete_and_destroy once it is dead: brings down its room's Dubchiks
     };
 
     TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data);
@@ -51,7 +51,7 @@ struct TOCtrlDubchik : public TObjEnemy {
     void decay_timer_and_clear_flag();
     void decay_timer_and_finish();
     virtual void run_task();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void destroy_instance();
     static void load_shared_resource();
     static TFontSmallTask *create_font(Vec *pos, s32 color, s32 life, const char *text);

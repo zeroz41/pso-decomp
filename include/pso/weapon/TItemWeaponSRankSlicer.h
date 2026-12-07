@@ -5,11 +5,11 @@
 
 class TItemWeaponSRankSlicer : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankSlicer(TObject *parent, u8 *item);
+    TItemWeaponSRankSlicer(TObject *parent, TItemData *item);
     virtual ~TItemWeaponSRankSlicer();
     virtual void emit_marker_effects();
 };
 
-TItem *create_s_rank_slicer_weapon(u8 *item);
+TItem *create_s_rank_slicer_weapon(TItemData *item);
 
 #endif

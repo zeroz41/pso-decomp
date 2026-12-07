@@ -221,8 +221,6 @@ s16 NetUdpBind(s16 id, NetworkAddress* localAddress, s32 port) {
     return 0;
 }
 
-#pragma push
-#pragma opt_dead_assignments off
 s16 NetUdpCreate(void) {
     s16 index = 0;
     UdpControlBlock* entry = udp_runtime_state.entries;
@@ -248,8 +246,6 @@ s16 NetUdpCreate(void) {
     }
     return -0x104;
 }
-
-#pragma pop
 
 static inline s16 IsUdpPortInUse(u16 port) {
     s16 index = 0;

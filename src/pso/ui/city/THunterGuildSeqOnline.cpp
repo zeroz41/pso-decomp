@@ -280,7 +280,7 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
             choice_menu = NULL;
             display_guild_message(GUILD_TEXT_JOB_CANCELLED, 1);
             exit_action = HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE;
-            if ((s32)quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL] != -1) {
+            if (quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL] != -1) {
                 quest_thread = TQuestThread::create_in_root(quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL]);
             }
             set_state(HUNTER_GUILD_ONLINE_CLOSE);
@@ -337,8 +337,7 @@ void THunterGuildSeqOnline_Server::close_window() {
 }
 
 void THunterGuildSeqOnline_Server::open_quest_list() {
-    TQuestListOnline *l;
-    l = new TQuestListOnline(tl_05, this, player);
+    TQuestListOnline *l = new TQuestListOnline(tl_05, this, player);
     if (l != 0) {
         display_guild_message(GUILD_TEXT_RECOMMENDATIONS_REGISTERED, 1);
         l->cancelled_callback = on_quest_list_cancelled;

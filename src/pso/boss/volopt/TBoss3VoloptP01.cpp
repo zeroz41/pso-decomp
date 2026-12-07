@@ -87,8 +87,8 @@ void TObjVoloptShutter::close() {
 }
 
 void TBoss3VoloptP01::load_model(s32 index) {
-    model = TBoss3VoloptP01::resource_bundle->models[index].model;
-    texlist = TBoss3VoloptP01::resource_bundle->models[index].texlist;
+    model = resource_bundle->models[index].model;
+    texlist = resource_bundle->models[index].texlist;
 }
 
 s32 TBoss3VoloptP01::get_shared_value(s32 index) {
@@ -139,7 +139,7 @@ TBoss3VoloptP01::TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 gr
 }
 
 void TBoss3VoloptP01::init_params() {
-    motion_list = TBoss3VoloptP01::resource_bundle->motions;
+    motion_list = resource_bundle->motions;
     action_table = volopt_p01_action_table;
     set_action_table(action_table);
     init_collision_body_parts(this, &volopt_p01_collision_parts, 1);
@@ -170,14 +170,14 @@ TBoss3VoloptP01::~TBoss3VoloptP01() {
     free_collision_body_parts(this);
 }
 
-void *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptP01(tl_04, set_data);
 }
 
 void TBoss3VoloptP01::init_breakup_effect() {
-    TBoss3VoloptP01::resource_bundle = boss3_volopt_resources;
-    TBoss3VoloptP01::breakup_model = new TBreakUpMdlData(TBoss3VoloptP01::resource_bundle->models[17].model);
-    volopt_p01_chunk_list = find_model_node(TBoss3VoloptP01::resource_bundle->models[17].model, 13);
+    resource_bundle = boss3_volopt_resources;
+    breakup_model = new TBreakUpMdlData(resource_bundle->models[17].model);
+    volopt_p01_chunk_list = find_model_node(resource_bundle->models[17].model, 13);
     volopt_p01_boss_stat_handle_a = register_boss(34);
     volopt_p01_shared_handler_b = dispatch_shared_handler_b(34);
     volopt_p01_object_handle = register_object(34);
@@ -186,8 +186,8 @@ void TBoss3VoloptP01::init_breakup_effect() {
 }
 
 void TBoss3VoloptP01::destroy() {
-    delete TBoss3VoloptP01::breakup_model;
-    TBoss3VoloptP01::breakup_model = NULL;
+    delete breakup_model;
+    breakup_model = NULL;
 }
 
 void TBoss3VoloptP01::run_task() {
@@ -369,8 +369,7 @@ void TBoss3VoloptP01::update_breakup() {
         advance_animation();
         timer--;
         if (timer < 0) {
-            create_breakup_mdl(TBoss3VoloptP01::breakup_model, &volopt_p01_breakup_params, texlist, &body_center,
-                               rotation.y);
+            create_breakup_mdl(breakup_model, &volopt_p01_breakup_params, texlist, &body_center, rotation.y);
             trigger_dell_biter_events(&body_center);
             behavior_flags |= BEHAVIOR_FLAG_BROKEN;
             play_sound_effect(0x4003AD07, &position, 0, 0);
@@ -658,9 +657,6 @@ s32 TBoss3VoloptP01::update_rise() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TBoss3VoloptP01::update_sink() {
     y_offset -= 2.9333334f;
     if (y_offset <= -40.0f) {
@@ -671,8 +667,6 @@ s32 TBoss3VoloptP01::update_sink() {
     }
     return 0;
 }
-
-#pragma pop
 
 void TBoss3VoloptP01::enter_state_machine() {
     if (!test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {

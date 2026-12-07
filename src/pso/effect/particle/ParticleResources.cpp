@@ -28,14 +28,14 @@ void free_system() {
 void TParticleCtrl::free_all() {
     delete[] particle_area_entry_table;
     particle_area_entry_table = 0;
-    if (TParticleCtrl::regular_bml_resource != NULL) {
-        delete TParticleCtrl::regular_bml_resource;
-        TParticleCtrl::regular_bml_resource = NULL;
+    if (regular_bml_resource != NULL) {
+        delete regular_bml_resource;
+        regular_bml_resource = NULL;
     }
-    if (TParticleCtrl::texture_list != NULL) {
-        release_texture_list(TParticleCtrl::texture_list);
-        safe_free(TParticleCtrl::texture_list);
-        TParticleCtrl::texture_list = NULL;
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
     }
 }
 
@@ -63,7 +63,7 @@ extern char particle_texture_file_name[];
 
 void load_particle_entry_resources(void) {
     char name[32];
-    s32 area;
+    floor_area area;
     memset(name, 0, sizeof(name));
     strcpy(name, particle_entry_file_name);
     area = get_current_floor_area();

@@ -38,14 +38,14 @@
 // Rappy's fan (TItemWeaponRappysFan) and the TItemWeaponRikasClaw weapon: its own TU, since its
 // 2.0f literal is followed by a 4-byte pad before the next pool.
 
-TItem *TItemWeaponRappysFan::create(u8 *item) {
+TItem *TItemWeaponRappysFan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRappysFan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRappysFan::TItemWeaponRappysFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRappysFan::TItemWeaponRappysFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     hit_callback = TObjPlayer::spawn_particle_at_entity_slot;
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
@@ -94,14 +94,14 @@ void TObjPlayer::spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *w
     }
 }
 
-TItem *TItemWeaponRikasClaw::create(u8 *item) {
+TItem *TItemWeaponRikasClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRikasClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRikasClaw::TItemWeaponRikasClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRikasClaw::TItemWeaponRikasClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     spin_angle = ANGLE_DEGREES(75);
 }

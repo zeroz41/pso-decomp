@@ -12,15 +12,15 @@
 const char *TChCrTagInformation::class_name = "TChCrTagInformation";
 
 int TChCrCharSelect::get_instance() {
-    return TChCrCharSelect::selected_slot_index;
+    return selected_slot_index;
 }
 
 int TChCrCharSelect::get_selected_char() {
-    return TChCrCharSelect::selected_char_index;
+    return selected_char_index;
 }
 
 TChCrTagInformation *TChCrTagInformation::create_default() {
-    return TChCrTagInformation::create(0);
+    return create(0);
 }
 
 TChCrTagInformation *TChCrTagInformation::create(s32 index) {
@@ -28,7 +28,7 @@ TChCrTagInformation *TChCrTagInformation::create(s32 index) {
 }
 
 TChCrTagInformation::TChCrTagInformation(TObject *parent, s32 index) : TChCrTag(parent, index) {
-    m_name = TChCrTagInformation::class_name;
+    m_name = class_name;
     m_fade_in_step = 0.06666667f;
     m_fade_out_step = -0.06666667f;
     m_highlight_in_step = 0.06666667f;
@@ -73,9 +73,8 @@ void TChCrTagInformation::render() {
 }
 
 void TChCrTagInformation::draw_char_info_sprites() {
-    f32 alpha;
+    f32 alpha = 0.0f;
     s32 c;
-    alpha = 0.0f;
     if (m_fade >= 0.5f) {
         alpha = (m_fade - 0.5f) / 0.5f;
     }
@@ -110,5 +109,5 @@ void TChCrTagInformation::draw_char_info_sprites() {
 }
 
 char_select_input_mode_id TChCrCharSelect::get_selected_index() {
-    return TChCrCharSelect::input_mode;
+    return input_mode;
 }

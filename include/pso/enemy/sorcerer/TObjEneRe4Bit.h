@@ -9,7 +9,9 @@
 struct TObjEneRe4Sorcerer;
 
 struct TObjEneRe4Bit : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action (INIT: handle_state_message).
+    // The mode numbers of Bee R and Bee L, named after their handlers in dispatch_action (INIT:
+    // handle_state_message). MODE_WAIT moves to MODE_RAISE after set_state_flag_and_mode and to MODE_LOWER after
+    // set_attack_flag.
     enum mode_id {
         MODE_INIT = 0,
         MODE_WAIT = 1, // handle_event: until the Sorcerer asks it to raise or lower
@@ -49,8 +51,8 @@ struct TObjEneRe4Bit : public TObjEneDD_ST {
     void run_death_reaction();
     void run_hit_reaction();
     void run_miss_reaction();
-    void apply_defense_stat_status(StatStatusReceipt *);
-    void apply_attack_stat_status(StatStatusReceipt *);
+    void apply_defense_stat_status(DirectAttackPayload *);
+    void apply_attack_stat_status(DirectAttackPayload *);
     void clear_harmful_statuses();
     void apply_shock_status();
     void apply_movement_ailment(CollisionBody *);

@@ -133,7 +133,7 @@ void TMedicalCenterSequence::open_greeting_window() {
 
 void TMedicalCenterSequence::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        if (player->get_recovery_need_flags() != 0U || (player->is_alive_and_ready() && !player->are_traps_full())) {
+        if (player->get_recovery_need_flags() != 0 || (player->is_alive_and_ready() && !player->are_traps_full())) {
             set_state(MEDICAL_CENTER_FEE_PROMPT);
             return;
         }
@@ -198,7 +198,7 @@ void TMedicalCenterSequence::show_fee_prompt() {
     s32 id;
     display_shop_message(SHOP_TEXT_MEDICAL_CENTER_FEE, 1);
     id = player->get_entity_id();
-    yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(43)), id, NULL, NULL);
+    yes_no_menu = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
     ((TWindowAddition *)yes_no_menu)->set_position_xy(get_scale(), get_scale());
     set_state(MEDICAL_CENTER_FEE_CONFIRM);
 }
@@ -223,28 +223,28 @@ TMedicalCenterMes::TMedicalCenterMes(TObject *parent, TObjPlayer *player) : TObj
     this->player = player;
     if (this->player != NULL) {
         s32 slot = get_client_split_screen_slot(this->player->get_entity_id());
-        TMedicalCenterMes::slot_flags[(u16)slot] = 1;
+        slot_flags[(u16)slot] = 1;
     }
 }
 
 TMedicalCenterMes::~TMedicalCenterMes() {
     if (player != NULL) {
         s32 slot = get_client_split_screen_slot(player->get_entity_id());
-        TMedicalCenterMes::slot_flags[(u16)slot] = 0;
+        slot_flags[(u16)slot] = 0;
     }
 }
 
 void TMedicalCenterMes::init_slot_flags() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
-        TMedicalCenterMes::slot_flags[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_flags); i++) {
+        slot_flags[i] = 0;
     }
 }
 
 void TMedicalCenterMes::clear_slot_flags() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
-        TMedicalCenterMes::slot_flags[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_flags); i++) {
+        slot_flags[i] = 0;
     }
 }
 
@@ -289,5 +289,5 @@ void TMedicalCenterMes::run_task() {
 }
 
 s32 TMedicalCenterMes::get_slot_flag(u16 client) {
-    return TMedicalCenterMes::slot_flags[(u16)get_client_split_screen_slot(client)];
+    return slot_flags[get_client_split_screen_slot(client)];
 }

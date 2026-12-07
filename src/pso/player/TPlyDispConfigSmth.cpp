@@ -26,11 +26,6 @@
 #include "pso/item/ItemType.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-extern "C" {
-
-s32 is_trap_stock_empty(void *, s32);
-}
-
 s32 LockOnPaletteOverride::is_active() {
     return active;
 }
@@ -300,8 +295,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
 }
 
 void TPlyDispConfigSmth::init() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     bank = 0;
     do {
         m_tags[i].init();
@@ -320,8 +314,6 @@ void TPlyDispConfigSmth::bswap() {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
     s32 i;
     gc_tag *tag;
@@ -339,11 +331,10 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
         i += 1;
     } while (i < ACTION_PALETTE_SLOT_COUNT);
 }
-}
 
 int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
     s32 i;
-    ActionPaletteTag *tag;
+    gc_tag *tag;
     if (bank == 0) {
         tag = m_tags;
     } else {
@@ -360,7 +351,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
 s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row) {
     LockOnPaletteOverride *forced;
     s32 slot;
-    ActionPaletteTag *tag;
+    gc_tag *tag;
 
     if (player != NULL && player->lock_on_cursor != NULL) {
         forced = &player->lock_on_cursor->palette_override;

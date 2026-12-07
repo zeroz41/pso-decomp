@@ -100,16 +100,16 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
         switch ((s8)c) {
         case '#':
         case 0:
-            m_height = m_height + glyph_size;
+            m_height += glyph_size;
             break;
         case '!':
-            m_height = m_height + logo_size;
+            m_height += logo_size;
             break;
         case '@':
-            m_height = m_height + logo_size;
+            m_height += logo_size;
             break;
         default:
-            m_height = m_height + line_height;
+            m_height += line_height;
             break;
         }
         m_line_count++;
@@ -122,9 +122,8 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
 TAdEndText::~TAdEndText() {}
 
 void TAdEndText::run_task() {
-    u32 count;
+    u32 count = m_line_count;
     u32 i;
-    count = m_line_count;
     if (font_loaded_flag == 1) {
         count -= 9;
     }
@@ -158,7 +157,7 @@ void TAdEndText::run_task() {
             break;
         }
     }
-    m_scroll = m_scroll + m_speed;
+    m_scroll += m_speed;
     if (m_line_pos[m_line_count].y < end_y) {
         font_loaded_flag = 1;
     }
@@ -166,11 +165,10 @@ void TAdEndText::run_task() {
 
 void TAdEndText::render() {
     f32 hi;
-    f32 lo;
+    f32 lo = fade_top;
     f32 y;
     u32 i;
     s32 col;
-    lo = fade_top;
     hi = fade_out_start;
     for (i = 0; i < m_line_count; i++) {
         col = -1;

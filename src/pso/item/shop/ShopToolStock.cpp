@@ -9,7 +9,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/memory.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/system/ByteBlocks.h"
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
@@ -24,8 +23,6 @@ s32 shop_tool_flags[4];
 TItemData *shop_tool_stock_buffers[4];
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const ShopToolCode shop_tool_group_subtype_table[16] = {
     { 0, 0 }, { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 1 }, { 1, 2 }, { 6, 0 },  { 6, 1 },
@@ -110,13 +107,11 @@ void clear_shop_tool_flags(void) {
 
 void generate_shop_common_tool_pool(s32 shop) {
     TItemData it;
-    TItemData *arr;
+    TItemData *arr = shop_tool_stock_buffers[shop];
     ShopToolCommonTable *t;
     u8 *p;
     s32 i;
-    s32 row;
-    arr = shop_tool_stock_buffers[shop];
-    row = classify_tool_shop_level_bracket(shop_tool_stock_level);
+    s32 row = classify_tool_shop_level_bracket(shop_tool_stock_level);
     if (row >= 0) {
         t = lobby_tool_random_rel->common;
         row *= t->count;
@@ -138,16 +133,14 @@ void generate_shop_rare_tool_pool(s32 shop) {
     ShopPool pool;
     ShopToolPoolTable *t;
     s32 j;
-    TItemData *arr;
-    s32 n;
+    TItemData *arr = shop_tool_stock_buffers[shop];
+    s32 n = get_shop_rare_tool_pool_count(shop_tool_stock_level);
     ShopToolPoolEntry *e;
     s32 orig;
     s32 i;
     s32 b;
     s32 c;
     u8 k;
-    arr = shop_tool_stock_buffers[shop];
-    n = get_shop_rare_tool_pool_count(shop_tool_stock_level);
     if (n > 0) {
         pool.clear();
         i = get_tool_pool_table_row(shop_tool_stock_level);
@@ -191,12 +184,11 @@ void generate_shop_technique_pool(s32 shop) {
     ShopPool pool;
     ShopToolPoolEntry *e;
     s32 n;
-    TItemData *arr;
+    TItemData *arr = shop_tool_stock_buffers[shop];
     ShopToolPoolTable *t;
     s32 i;
     s32 c;
     u8 k;
-    arr = shop_tool_stock_buffers[shop];
     n = get_shop_technique_pool_count(shop_tool_stock_level);
     if (n > 0) {
         pool.clear();

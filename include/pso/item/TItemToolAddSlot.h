@@ -5,10 +5,10 @@
 
 class TItemToolAddSlot : public TItemObject {
 public:
-    TItemToolAddSlot(TObject *parent, u8 *item);
+    TItemToolAddSlot(TObject *parent, TItemData *item);
     virtual ~TItemToolAddSlot();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

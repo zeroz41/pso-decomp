@@ -93,8 +93,7 @@ void bswap_16(u16 *val) {
 }
 
 s32 open_afs_file_wait_render(s32 id, const char *name, void *buf, s32 size) {
-    s32 handle;
-    handle = ADXF_LoadPartitionNw(id, name, 0, buf);
+    s32 handle = ADXF_LoadPartitionNw(id, name, 0, buf);
     if (handle >= 0) {
         for (;;) {
             if (ADXF_GetPtStat(id) == 3) {
@@ -109,8 +108,7 @@ s32 open_afs_file_wait_render(s32 id, const char *name, void *buf, s32 size) {
 }
 
 s32 open_afs_file_wait_input(s32 id, const char *name, void *buf, s32 size) {
-    s32 handle;
-    handle = ADXF_LoadPartitionNw(id, name, 0, buf);
+    s32 handle = ADXF_LoadPartitionNw(id, name, 0, buf);
     if (handle >= 0) {
         for (;;) {
             if (ADXF_GetPtStat(id) == 3) {
@@ -154,7 +152,7 @@ void TObjPlayer::render_tree(NJS_OBJECT *model) {
             chunk_model_node_callback(node);
         }
         if (node->child != NULL) {
-            TObjPlayer::render_tree(node->child);
+            render_tree(node->child);
         }
         pop_matrix();
         node = node->sibling;
@@ -233,7 +231,7 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
         goto bad;
     }
     if (destination == NULL) {
-        buf = (void *)alloc(size);
+        buf = alloc(size);
     } else {
         buf = destination;
     }
@@ -243,7 +241,7 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
     if (size_out != 0) {
         *size_out = size;
     }
-    move_data((buf), (p), size);
+    move_data(buf, p, size);
     DCFlushRange(buf, size);
     p += size;
     *offset += size;
@@ -262,7 +260,7 @@ next:
         p += 8;
         *offset += 4;
         while (size != 0) {
-            move_data(((&b0)), (p), 1);
+            move_data(&b0, p, 1);
             p++;
             *offset += 1;
             size--;
@@ -273,18 +271,18 @@ next:
                 off = b0 & 0x3F;
                 break;
             case 0x80:
-                move_data(((&b1)), (p), 1);
+                move_data(&b1, p, 1);
                 p++;
                 size--;
                 *offset += 1;
                 off = ((b0 << 8) & 0x3F00) | b1;
                 break;
             case 0xC0:
-                move_data(((&b1)), (p), 1);
+                move_data(&b1, p, 1);
                 size--;
-                move_data(((&b2)), (p + 1), 1);
+                move_data(&b2, p + 1, 1);
                 size--;
-                move_data(((&b3)), (p + 2), 1);
+                move_data(&b3, p + 2, 1);
                 p += 3;
                 size--;
                 *offset += 3;
@@ -339,23 +337,23 @@ void draw_tri_fan_3d(NJS_POINT3COL *fan, s32 count, u32 flags) {
 }
 
 void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
-    ColorLineList tmp;
-    ColorLineVertex v[2];
-    u32 c[2];
+    NJS_POINT2COL tmp;
+    NJS_POINT2 v[2];
+    NJS_COLOR c[2];
     u32 tex;
     NJS_POINT2 *pts;
     s32 i;
     s16 *cols;
     if (!(flags & 2)) {
-        tmp.verts = v;
-        tmp.colors = c;
+        tmp.p = v;
+        tmp.col = c;
         tmp.tex = poly->tex;
-        tmp.count = 2;
-        draw_color_lines(reinterpret_cast<ColorLineList *>(poly), count, flags | 0x10, depth);
-        copy_vec2((&v[0]), &poly->p[0]);
-        copy_vec2((&v[1]), &poly->p[poly->num - 1]);
-        copy_u32(&c[0], &poly->col[0].color);
-        copy_u32(&c[1], &poly->col[poly->num - 1].color);
+        tmp.num = 2;
+        draw_color_lines(poly, count, flags | 0x10, depth);
+        copy_vec2(&v[0], &poly->p[0]);
+        copy_vec2(&v[1], &poly->p[poly->num - 1]);
+        copy_u32(&c[0].color, &poly->col[0].color);
+        copy_u32(&c[1].color, &poly->col[poly->num - 1].color);
         draw_color_lines(&tmp, 2, flags, depth);
         return;
     }
@@ -385,27 +383,27 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
     draw_2d_stub();
 }
 
-void ColorLineList::draw_strip_swap_color(s32 count, s32 flags, f32 scale) {
+void draw_strip_swap_color(NJS_POINT2COL *poly, s32 count, s32 flags, f32 scale) {
     s32 i;
     u32 x;
-    u32 *p;
+    NJS_COLOR *p;
     if (!(flags & 2)) {
-        draw_polygon_2d((NJS_POINT2COL *)this, count, flags, scale);
+        draw_polygon_2d(poly, count, flags, scale);
         return;
     }
-    p = colors;
+    p = poly->col;
     for (i = 0; i < count; i++) {
-        x = *p;
-        *p = (x << 8) | (x >> 24);
+        x = p->color;
+        p->color = (x << 8) | (x >> 24);
         p++;
     }
-    draw_polygon_2d((NJS_POINT2COL *)this, count, flags, scale);
+    draw_polygon_2d(poly, count, flags, scale);
     {
-        u32 *q = colors;
+        NJS_COLOR *q = poly->col;
         u32 y;
         for (i = 0; i < count; i++) {
-            y = *q;
-            *q = (y >> 8) | (y << 24);
+            y = q->color;
+            q->color = (y >> 8) | (y << 24);
             q++;
         }
     }
@@ -453,7 +451,7 @@ void draw_line_list(NJS_POINT3COL *l, s32 count, u32 flags) {
     reset_line_width();
 }
 
-void draw_color_lines(ColorLineList *l, s32 count, s32 flags, f32 scale) {
+void draw_color_lines(NJS_POINT2COL *l, s32 count, s32 flags, f32 scale) {
     u32 c;
     load_screen_space_matrix();
     if (flags & 4) {
@@ -469,16 +467,16 @@ void draw_color_lines(ColorLineList *l, s32 count, s32 flags, f32 scale) {
     }
     while (count > 0) {
         count--;
-        gx_write_f32x3(scale * l->verts[count].x, scale * l->verts[count].y, scale);
-        c = l->colors[count];
+        gx_write_f32x3(scale * l->p[count].x, scale * l->p[count].y, scale);
+        c = l->col[count].color;
         gx_write_u32((c << 8) | (c >> 24));
     }
     draw_2d_stub();
 }
 
-void draw_window_vertices(WindowVertex *vertices, s32 count, u32 surface_id, s32 blended) {
+void draw_window_vertices(NJS_TEXTURE_VTX *vertices, s32 count, u32 surface_id, s32 blended) {
     select_texture_by_surface_id(surface_id);
-    draw_screen_textured_strip((ScreenTexturedVertex *)vertices, count, blended);
+    draw_screen_textured_strip(vertices, count, blended);
 }
 
 void camera_renderer_setup_nop(NJS_CAMERA *camera, s32 angle) {}

@@ -42,13 +42,12 @@ WindowDescriptor window_snapshot_layout = {
     3,
 };
 
-TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position)
-    : TWindowBase((u8 *)&window_snapshot_layout, (s16)4, (u8 *)position) {
+TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase(&window_snapshot_layout, 4, position) {
     WindowTextEntry *entry_1;
-    m_name = TWindowSnapShot::class_name;
-    this->result_flags = 0U;
+    m_name = class_name;
+    this->result_flags = 0;
     if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
     TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_CANCEL));
@@ -66,7 +65,7 @@ void TWindowSnapShot::run_task() {
     }
     update_window();
     this->update_fade();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
 }
 
 void TWindowSnapShot::render() {
@@ -81,16 +80,15 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(
-            &context->inner_x,
-            (const char *)(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT)), -1, 0,
-            1000000.0f);
+        draw_window_text(&context->inner_x,
+                         get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT), -1, 0,
+                         1000000.0f);
     }
 }
 
 void TWindowSnapShot::play_open_sound() {
     play_sound_effect(0x52F16, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
 }
 
 const char *get_player_motion_filename(void) {

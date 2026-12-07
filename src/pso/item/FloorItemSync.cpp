@@ -36,7 +36,6 @@
 #include "pso/system/task/TObject.h"
 
 #include "pso/object/base/TObjChara.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/network/client_id.h"
 #include "pso/item/item_create.h"
@@ -58,8 +57,6 @@ void set_floor_items_synced_flag(void);
 }
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
@@ -68,13 +65,13 @@ LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
 
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
     for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
-        bswap_16((&header->next_drop_number_per_floor[i]));
+        bswap_16(&header->next_drop_number_per_floor[i]);
     }
     for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
-        bswap_32((&header->next_item_id_per_player[i]));
+        bswap_32(&header->next_item_id_per_player[i]);
     }
     for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
-        bswap_32((&header->floor_item_count_per_floor[i]));
+        bswap_32(&header->floor_item_count_per_floor[i]);
     }
 }
 
@@ -311,7 +308,7 @@ void respawn_missing_floor_items(s32 floor) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32)floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
+    if ((floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
@@ -413,7 +410,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32)floor_item_counts_by_floor[floor] < 50)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && (floor_item_counts_by_floor[floor] < 50)) {
         return 0;
     }
     return 1;
@@ -459,7 +456,7 @@ void reset_map(void) {
     TObjPlayer *p;
     for (i = 0; i != TLobby::get_lobby_flag(); i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, COLLISION_BODY_INTERACT) && p->m_up == tl_05) {
+        if (p != NULL && p->test_elt_flag(0, COLLISION_BODY_INTERACT) && p->m_up == tl_05) {
             p->TObject::queue_destruction();
         }
     }

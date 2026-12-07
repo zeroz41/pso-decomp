@@ -5,7 +5,7 @@
 #include "pso/ui/window/HeadingEntry.h"
 
 void TWindowMenuIconLine::clear_decided() {
-    this->state_flags = (u16)(this->state_flags & 0xFFFFFFFD);
+    this->state_flags &= ~0x2;
     if (this->status_display != NULL) {
         this->status_display->set_state(HEADING_STATE_ACTIVE);
     }

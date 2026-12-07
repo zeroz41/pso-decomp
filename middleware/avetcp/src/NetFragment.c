@@ -104,8 +104,7 @@ NetPacket *fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident
 static inline NetFragment *frag_pool_take_entry(NetFragment **pb, s16 *pn) {
     s16 n;
     s16 i;
-    NetFragment *ent;
-    ent = *pb;
+    NetFragment *ent = *pb;
     n = *pn;
     for (i = 0; i < n; i++) {
         if (ent->used == 0) {
@@ -122,10 +121,9 @@ static inline NetFragment *frag_pool_take_entry(NetFragment **pb, s16 *pn) {
 static inline s16 frag_chain_contig_check(NetFragPacket *node, s16 *pn, NetFragPool *g) {
     s16 lim;
     NetFragment *f;
-    u32 acc;
+    u32 acc = 0;
     s16 n;
     s16 cnt;
-    acc = 0;
     f = node->first;
     cnt = *pn;
     n = 0;
@@ -262,7 +260,7 @@ NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len
     if (frag_chain_contig_check(node, nfrags, g) < 0) {
         return 0;
     }
-    pkt = (NetPacket *)alloc_free_entry();
+    pkt = alloc_free_entry();
     if (pkt == 0) {
         fragment_flush();
         return 0;
@@ -556,8 +554,7 @@ s32 fragment_flush(void) {
     s16 n;
     s16 n2;
     NetFragment *e2;
-    NetFragPool *base;
-    base = &packet_fragment_pool_state;
+    NetFragPool *base = &packet_fragment_pool_state;
     n = base->npackets;
     e = base->packets;
     while (n > 0) {

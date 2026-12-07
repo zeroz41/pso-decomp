@@ -110,12 +110,11 @@ void TTitleMenu::render() {
 }
 
 void TTitleMenu::handle_cursor_input() {
-    ControllerInputContext *input;
-    input = &controller_physical_port_bank.controllers[0];
+    ControllerInputContext *input = &controller_physical_port_bank.controllers[0];
     color.a = 1.0f;
     if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-        cursor = cursor - 1;
+        cursor -= 1;
         if (cursor < 0) {
             cursor = 3;
         }
@@ -123,7 +122,7 @@ void TTitleMenu::handle_cursor_input() {
     }
     if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-        cursor = cursor + 1;
+        cursor += 1;
         if (cursor >= 4) {
             cursor = 0;
         }
@@ -144,7 +143,7 @@ void TTitleMenu::update_title_prompt() {
         state = TITLE_MENU_CURSOR;
     }
     wave = 1.0f + sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)((frame % 120) * 3))));
-    color.a = (f32)(wave / 2.0f);
+    color.a = wave / 2.0f;
 }
 
 s32 TTitleMenu::get_cursor() {

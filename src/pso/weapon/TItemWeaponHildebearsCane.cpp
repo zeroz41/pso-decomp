@@ -16,14 +16,14 @@ s32 TItemWeapon::get_tp() {
     return (this->previous_technique_roll);
 }
 
-TItem *TItemWeaponHildebearsCane::create(u8 *item) {
+TItem *TItemWeaponHildebearsCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHildebearsCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHildebearsCane::TItemWeaponHildebearsCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHildebearsCane::TItemWeaponHildebearsCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
     open_state = WEAPON_OPEN_STATE_CLOSED;
@@ -98,6 +98,6 @@ void TItemWeaponHildebearsCane::emit_marker_effects() {
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }

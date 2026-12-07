@@ -40,10 +40,8 @@ const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 
 extern "C" {
 extern const f32 fog_ctrl_zero = 0.0f;
-// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
-extern const f32 fog_range_adjust_max_width = 640.0f;
+extern const f32 fog_range_adjust_max_width;
 #define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
-#define FOG_MAX  (*(const f32 *)&fog_range_adjust_max_width)
 }
 
 s32 area_fog_row_table[AREA_COUNT] = {
@@ -70,7 +68,7 @@ void init_scene_fog_system(void) {
         fog_default_entry.waves[i] = FOG_ZERO;
         fog_default_entry.wave_phases[i] = 0;
     }
-    fog_default_entry.waves[6] = FOG_MAX;
+    fog_default_entry.waves[6] = fog_range_adjust_max_width;
     fog_entry_array = new FogEntry[128];
     for (i = 0; i < 128; i++) {
         copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
@@ -145,9 +143,6 @@ void TFogCtrl::release_fog_entries() {
 
 void TFogCtrl::on_entries_released() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     s32 i;
     f32 zero;
@@ -179,8 +174,6 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     dirty = 0;
     apply_slot_params(0);
 }
-
-#pragma pop
 
 TFogCtrl::~TFogCtrl() {
     reset_scene_fog();
@@ -284,7 +277,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     s32 k;
     FogSlot *f = slots[i];
     f->entry = entry;
-    copy_fog_entry(&f->params, TFogCtrl::get_entry(entry));
+    copy_fog_entry(&f->params, get_entry(entry));
     f->scroll = FOG_ZERO;
     for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;
@@ -333,7 +326,7 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     color = row->color;
     end = row->end;
     start = row->start;
-    width = FOG_MAX;
+    width = fog_range_adjust_max_width;
     if (FOG_ZERO != row->waves[2]) {
         t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
                                                                                (f32)row->wave_phases[2])));
@@ -358,11 +351,6 @@ s32 TFogCtrl::get_param() {
     return locked;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::request_transition(s32 slot, s32 flags) {
     if (flags & 1) {
         mode = MODE_SWAP_SLOTS;
@@ -373,13 +361,6 @@ void TFogCtrl::request_transition(s32 slot, s32 flags) {
     request_to = 2;
     request_selected = slot;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
@@ -393,13 +374,6 @@ s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
         return 0;
@@ -411,13 +385,6 @@ s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     request_transition(1, flags);
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::restore_fog(s32 flags) {
     s32 current;
@@ -442,21 +409,14 @@ s32 TFogCtrl::restore_fog(s32 flags) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::apply_fog_entry() {
     GXFogAdjTable tbl;
     set_scene_fog_type(2);
     set_scene_fog_color((color << 8) | (color >> 24));
     set_scene_fog_distances(start, end);
     if (!is_split_screen()) {
-        if (width >= FOG_MAX) {
-            width = FOG_MAX;
+        if (width >= fog_range_adjust_max_width) {
+            width = fog_range_adjust_max_width;
         } else if (width <= FOG_ZERO) {
             width = FOG_ZERO;
         }
@@ -474,13 +434,6 @@ void TFogCtrl::apply_fog_entry() {
     end_effect_render();
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::clear_active_flag() {
     s32 dirty_flags;
 
@@ -496,13 +449,6 @@ void TFogCtrl::clear_active_flag() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::update_all() {
     s32 i;
     if (!is_split_screen()) {
@@ -514,13 +460,6 @@ void TFogCtrl::update_all() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::clear_split_screen_fog() {
     TFogCtrl *fog;
     if (is_split_screen() == 1) {
@@ -531,46 +470,18 @@ void TFogCtrl::clear_split_screen_fog() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 FogEntry *TFogCtrl::get_entry(int a0) {
     return &fog_entry_array[a0];
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src) {
     *dst = *src;
     return dst;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::get_current_entry() {
     return slots[0]->entry;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     if (!is_split_screen()) {
@@ -584,13 +495,6 @@ s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     if (!is_split_screen()) {
         view = 0;
@@ -600,8 +504,6 @@ s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     }
     return 0;
 }
-
-#pragma pop
 
 s32 TFogCtrl::update_all(s32 flags) {
     s32 i;
@@ -670,4 +572,9 @@ s32 TQuestVmDownLoadServer::poll_serial_access() {
 
 s32 TQuestVmDownLoadServer::get_serial_access() {
     return TAdEnterSerialAccessGC::parse_serial_value();
+}
+
+extern "C" {
+// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
+const f32 fog_range_adjust_max_width = 640.0f;
 }

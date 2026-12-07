@@ -25,7 +25,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 /* Colours of the "\tC0".."\tC9" text control codes (parse_text_control_codes), ARGB. */
@@ -51,6 +50,10 @@ s32 menu_font_char_advance_table[191] = {
 const char *nec_font_eor_class_name = "TNECFontEORFunction";
 
 u8 *menu_font_glyph_data;
+
+// The menu font's palette, loaded as one TLUT.
+enum MenuFontPaletteEntries { MENU_FONT_PALETTE_ENTRIES = 128 };
+
 s16 *menu_font_palette;
 s32 menu_font_upload_flags;
 MenuGlyphEntry *menu_font_glyph_table;
@@ -89,9 +92,9 @@ void load_menu_font(void) {
     load_texture_list(menu_font_texture_list);
     for (m = 0; m < 2; m++) {
         menu_font_glyph_pixel_buffers[m] = menu_font_texture_list[0].textures[m].texture->surface->header.pixels;
-        clear_words(menu_font_glyph_pixel_buffers[m], 0x2000);
+        clear_words(menu_font_glyph_pixel_buffers[m], MENU_FONT_PAGE_SIZE / sizeof(u32));
     }
-    menu_font_palette = new s16[128];
+    menu_font_palette = new s16[MENU_FONT_PALETTE_ENTRIES];
     clear_words((u32 *)menu_font_palette, 64);
     menu_font_palette[0] = 0xFFF;
     menu_font_palette[1] = 0x3FFF;
@@ -134,7 +137,7 @@ void free_menu_font() {
 }
 
 void draw_menu_font_string_white(const char *text, f32 x, f32 y) {
-    draw_menu_font_string(text, -1, (u32)(0), x, y, 0.5f);
+    draw_menu_font_string(text, -1, 0, x, y, 0.5f);
 }
 
 void draw_menu_text(f32 x, f32 y, const char *text, u32 color) {
@@ -151,7 +154,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
     s32 c;
     unsigned char hi;
     u8 lo;
-    int code;
+    u16 code;
     u8 w;
     if ((*s) == 0) {
         return;
@@ -162,7 +165,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
     quad.x0 = x;
     quad.y0 = y;
     set_default_alpha_blend();
-    reset_gauge((0));
+    reset_gauge(0);
     flags &= 1;
     while ((*s) != 0) {
         s = parse_text_control_codes(s, &mb, 0);
@@ -189,9 +192,9 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
                 lo = hi;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w = bind_menu_font_glyph(((u16(*)(u32))map_char_to_font_code)(code), &quad, color);
+            code = hi << 8;
+            code |= lo;
+            w = bind_menu_font_glyph(map_char_to_font_code(code), &quad, color);
             set_glyph_quad_extents(w, &quad);
             draw_textured_quad_at_depth(&quad.x0, scale);
             quad.x0 += (f32)w;
@@ -219,8 +222,8 @@ u8 bind_menu_font_glyph(u16 glyph, TexturedQuad *pos, s32 color) {
     MenuGlyphEntry *entry = find_cached_glyph(glyph);
     entry->epoch = menu_font_upload_epoch;
     set_draw_texture_and_color(entry->page, color);
-    pos->u0 = (f32)((f32)entry->x / 256.0f);
-    pos->v0 = (f32)((f32)entry->y / 256.0f);
+    pos->u0 = (f32)entry->x / 256.0f;
+    pos->v0 = (f32)entry->y / 256.0f;
     return entry->width;
 }
 
@@ -272,8 +275,7 @@ MenuGlyphEntry *find_cached_glyph(u16 code) {
 }
 
 s32 upload_glyph_if_needed(u16 code, MenuGlyphEntry *free_slot, MenuGlyphEntry **pending_slot) {
-    u8 slot_epoch;
-    slot_epoch = free_slot->epoch;
+    u8 slot_epoch = free_slot->epoch;
     if (slot_epoch == menu_font_upload_epoch) {
         return 0;
     }
@@ -311,7 +313,7 @@ void upload_font_glyph(u16 c, MenuGlyphEntry *g) {
             src++;
         }
     }
-    DCStoreRange(tex, 0x8000);
+    DCStoreRange(tex, MENU_FONT_PAGE_SIZE);
     menu_font_upload_flags |= 1;
 }
 
@@ -332,7 +334,7 @@ void pack_ci4_texels(u8 *dst, u32 pixel) {
 
 u16 map_char_to_font_code(u16 c) {
     if (c & 0x80) {
-        c = c - 1;
+        c--;
     }
     if (c < 0x9F) {
     } else if (c < 0x8140) {
@@ -391,7 +393,7 @@ u32 calc_fullwidth_text_width(const char *s) {
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == NULL) {
         return 0;
@@ -413,9 +415,9 @@ u32 calc_fullwidth_text_width(const char *s) {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += (u8)((u32(*)(u32))get_font_char_advance)(code);
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(code);
         }
     }
     if (max < (f32)w) {
@@ -429,7 +431,7 @@ u32 calc_text_width(const char *s) {
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == 0) {
         return 0;
@@ -446,14 +448,14 @@ u32 calc_text_width(const char *s) {
             w += 9;
         } else {
             if ((c & 0xE0) == 0x80) {
-                lo = (u8)(*(s++));
+                lo = *(s++);
             } else {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += (u8)get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(map_char_to_font_code(code));
         }
     }
     if (max < ((f32)w)) {
@@ -462,12 +464,12 @@ u32 calc_text_width(const char *s) {
     return max;
 }
 
-u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
+u32 calc_single_line_text_width(const char *s) {
     f32 max = 0.0f;
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == NULL) {
         return 0;
@@ -485,9 +487,9 @@ u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(map_char_to_font_code(code));
         }
     }
     if (0.0f < (f32)w) {
@@ -503,7 +505,7 @@ void set_glyph_quad_extents(u8 advance, TexturedQuad *quad) {
     quad->v1 = 0.0703125f + quad->v0;
 }
 
-const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
+char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
     while (*p == '\t') {
         switch (*++p) {
         case 'J':
@@ -526,10 +528,10 @@ const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
             break;
         }
     }
-    return p;
+    return const_cast<char *>(p);
 }
 
-TNECFontEORFunction::TNECFontEORFunction() : TObject((TObject *)(&end_of_render_root)) {
+TNECFontEORFunction::TNECFontEORFunction() : TObject(&end_of_render_root) {
     this->m_name = nec_font_eor_class_name;
 }
 
@@ -537,12 +539,13 @@ TNECFontEORFunction::~TNECFontEORFunction() {}
 
 void TNECFontEORFunction::run_task() {
     if (menu_font_upload_flags & 2) {
-        DCFlushRange(menu_font_palette, 128);
-        init_and_load_tlut(0, 2, 128, menu_font_palette);
-        menu_font_upload_flags &= 0xFFFFFFFD;
+        // The entry count is passed as the byte count, so only the palette's first half is flushed.
+        DCFlushRange(menu_font_palette, MENU_FONT_PALETTE_ENTRIES);
+        init_and_load_tlut(0, 2, MENU_FONT_PALETTE_ENTRIES, menu_font_palette);
+        menu_font_upload_flags &= ~0x2;
     }
     if (menu_font_upload_flags & 1) {
-        menu_font_upload_flags &= 0xFFFFFFFE;
+        menu_font_upload_flags &= ~0x1;
         menu_font_upload_epoch += 1;
     }
 }

@@ -11,7 +11,7 @@ struct TObjNpcHosa2 : public TObjNpcMale {
     virtual ~TObjNpcHosa2();
     static void close_dialog_window();
     static void load_shared_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *shared_model_resource;
 };

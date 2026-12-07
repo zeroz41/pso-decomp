@@ -11,6 +11,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/ui/window/TWindowFukidasi.h"
+#include "pso/ui/chat/SymbolChatPayload.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/CameraViewParams.h"
@@ -65,8 +66,48 @@ WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
 WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
+int WindowTextEntry::is_fully_shown() {
+    return flags & 0x10;
+}
+
+int TWindowFukidasi::is_balloon_visible() {
+    return (this->balloon_flags >> 5) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag() {
+    this->balloon_flags &= 0xfffffffb;
+}
+
+int TWindowFukidasi::is_active() {
+    return (this->balloon_flags >> 2) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag_20() {
+    this->balloon_flags &= 0xffffffdf;
+}
+
+int TWindowFukidasi::is_flag_set() {
+    return this->balloon_flags & 0x1;
+}
+
+void TWindowFukidasi::set_balloon_visible() {
+    this->balloon_flags |= 0x20;
+}
+
+void TWindowFukidasi::set_flag() {
+    this->balloon_flags |= 0x1;
+}
+
+void TWindowFukidasi::clear_visible_flag() {
+    this->balloon_flags &= 0xfe;
+}
+
+void TWindowFukidasi::set_active() {
+    balloon_flags |= 0x4;
+}
+
 void TWindowFukidasi::clear_flag2c_bit100() {
-    this->window_flags &= 0xfffffeff;
+    this->window_flags &= ~0x100;
 }
 
 void TWindowFukidasi::set_flag2c_bit200() {
@@ -74,7 +115,7 @@ void TWindowFukidasi::set_flag2c_bit200() {
 }
 
 void TWindowFukidasi::clear_flag2c_bit200() {
-    this->window_flags &= 0xfffffdff;
+    this->window_flags &= ~0x200;
 }
 
 void TWindowFukidasi::set_flag2c_bit100() {
@@ -82,14 +123,14 @@ void TWindowFukidasi::set_flag2c_bit100() {
 }
 
 TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 scale)
-    : TWindowAddition((u8 *)&window_fukidasi_addition_params, (s16)client, (u8 *)get_zero_vec2()) {
+    : TWindowAddition(&window_fukidasi_addition_params, (s16)client, get_zero_vec2()) {
     init_balloon(speaker, text, client, scale);
 }
 
 TWindowFukidasi::~TWindowFukidasi() {
     if (this->is_flag_set()) {
         this->clear_visible_flag();
-        TWindowCtrl::release_slot((s8 *)&this->slot);
+        TWindowCtrl::release_slot(&this->slot);
     }
     if (this->name != NULL) {
         delete[] this->name;
@@ -117,7 +158,7 @@ void TWindowFukidasi::run_task() {
         state = STATE_SHOWN;
     case STATE_SHOWN:
         if (balloon_flags & 8) {
-            hide_ticks = (s16)((hide_ticks)-1);
+            hide_ticks -= 1;
             display_age += 0.1f;
             this->sort_depth += 0.1f;
             if ((hide_ticks) < 0) {
@@ -140,8 +181,8 @@ void TWindowFukidasi::run_task() {
     case STATE_CLOSE:
         this->clear_flag();
         this->clear_flag2c_bit100();
-        this->window_flags = (s32)((this->window_flags) & 0xFFFFFFFE);
-        balloon_flags = (u8)(balloon_flags | 0x10);
+        this->window_flags &= ~0x1;
+        balloon_flags |= 0x10;
         state = STATE_CLOSING;
     case STATE_CLOSING:
         if (this->approach(0.0f) != 0) {
@@ -191,8 +232,8 @@ void TWindowFukidasi::render() {
     v->scale[1] /= TCameraCtrl::get_fov();
     off[0] = 3.0f * tail_scale;
     off[1] = 2.5f * tail_scale;
-    draw_body(v, (u32)(0xFF000000), off, 0.0299f + draw_depth);
-    draw_tail(v, (u32)(0xFF000000), off, 0.01495f + draw_depth);
+    draw_body(v, 0xFF000000, off, 0.0299f + draw_depth);
+    draw_tail(v, 0xFF000000, off, 0.01495f + draw_depth);
     off[0] = 0.0f;
     off[1] = 0.0f;
     draw_body(v, static_cast<u32>(balloon_color), off, 0.01495f + draw_depth);
@@ -319,9 +360,6 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     f32 pos[2];
     TexturedQuad q;
@@ -334,7 +372,7 @@ void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     char *name_text;
     name_text = name;
     if ((name_text != 0) && (context->open_tick >= 0)) {
-        textW = (f32)((u32)get_name_text_width(name_text));
+        textW = (f32)(u32)get_name_text_width(name_text);
         if (context->open_tick < 6) {
             alpha = (s32)(0.16666667f * ((f32)((s32)(context->open_tick * 0xFF))));
         } else {
@@ -399,8 +437,6 @@ void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     }
 }
 
-#pragma pop
-
 void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32 scale) {
     u32 len;
 
@@ -412,7 +448,7 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     this->speaker_id = speaker;
     this->client_index = client;
     if (str != NULL) {
-        len = bounded_strlen(str, (u32)24);
+        len = bounded_strlen(str, 24);
         this->name = new char[len + 1];
         strncpy(this->name, str, len + 1);
     } else {
@@ -431,22 +467,22 @@ void TWindowFukidasi::init_flags(s32 flags) {
     this->display_age = 0.0f;
     this->set_depth(60000.0f);
     if (this->is_closed()) {
-        this->window_flags = (s32)(this->window_flags | 1);
+        this->window_flags |= 1;
     }
-    this->balloon_flags = (u8)(this->balloon_flags & ~0x50);
+    this->balloon_flags &= ~0x50;
     if (flags & 2) {
-        this->balloon_flags = (u8)(this->balloon_flags | 8);
+        this->balloon_flags |= 8;
     } else {
-        this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFF7);
+        this->balloon_flags &= ~0x8;
     }
     if (flags & 0x20) {
-        this->balloon_flags = (u8)(this->balloon_flags | 2);
+        this->balloon_flags |= 2;
         this->set_flag();
         this->set_flag2c_bit200();
         this->slot = 4;
         return;
     }
-    this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFFD);
+    this->balloon_flags &= ~0x2;
 }
 
 // Dead-stripped from the DOL: no code of it survives, only its literal (1e6,
@@ -482,12 +518,12 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     if (flags & 0x80) {
         entry->flags |= 0x200;
     } else {
-        entry->flags &= 0xFFFFFDFF;
+        entry->flags &= ~0x200;
     }
     entry->color = 0xFF000000;
-    length = bounded_strlen(str, (u32)256);
+    length = bounded_strlen(str, 256);
     hide_ticks = (s16)__fmadds(3.3f, (f32)length, 55.5f);
-    if (TWindowSubStatusDisp::get_card_window_scale((int)((s32)client_index)) > 0.0f) {
+    if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
         open_tick = 0;
     }
     play_sound_effect(0x53705, 0, 0, 0);
@@ -496,7 +532,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     }
 }
 
-void TWindowFukidasi::open(u32 *symbol, s32 flags) {
+void TWindowFukidasi::open(SymbolChatPayload *payload, s32 flags) {
     s32 restart;
     u8 current;
 
@@ -522,8 +558,8 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
             open_tick = 0;
         }
     }
-    set_symbol_chat_parts(&entry_list, symbol);
-    TWindowSubSymbolChat::play_symbol_sound(((u32)*symbol >> 5U) & 0xF);
+    set_symbol_chat_parts(&entry_list, payload);
+    TWindowSubSymbolChat::play_symbol_sound((payload->appearance >> 5U) & 0xF);
     hide_ticks = 90;
 }
 
@@ -897,7 +933,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
-    return (u32)__cntlzw((uaddr)draw_resolved_window(&o->x, target_size, 4)) >> 5;
+    return draw_resolved_window(&o->x, target_size, 4) == NULL ? 1 : 0;
 }
 
 #pragma fp_contract reset
@@ -942,7 +978,7 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    return (u32)__cntlzw((uaddr)draw_resolved_window(o, target_size, 4)) >> 5;
+    return draw_resolved_window(o, target_size, 4) == NULL ? 1 : 0;
 }
 
 s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
@@ -957,7 +993,7 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
     t = (1.0f / 32768.0f) * (f32)rand();
     out[1] = __fmadds(t, h, y);
-    return (u32)__cntlzw((uaddr)draw_resolved_window(out, target_size, 4)) >> 5;
+    return draw_resolved_window(out, target_size, 4) == NULL ? 1 : 0;
 }
 
 void TWindowFukidasi::place_rect_at_head_or_slot() {
@@ -1012,7 +1048,7 @@ s32 TWindowFukidasi::approach(f32 target) {
         this->tail_scale = target;
         return 1;
     }
-    this->tail_scale = (f32)(this->tail_scale + x);
+    this->tail_scale += x;
     return 0;
 }
 
@@ -1056,7 +1092,7 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
     if (content_kind != CONTENT_TEXT) {
         return 0;
     }
-    return (u32)__cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
+    return strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text) == 0 ? 1 : 0;
 }
 
 #pragma fp_contract on
@@ -1070,7 +1106,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     init_flags(flags);
     switch (content_kind) {
     case CONTENT_TEXT:
-        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
+        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), 256);
         hide_ticks = (s16)FUSED_MUL_ADD(3.3f, (f32)n, 55.5f);
         break;
     case CONTENT_SYMBOL_CHAT:

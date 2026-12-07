@@ -33,7 +33,7 @@ static const MultiChgGameModePositions multi_chg_game_mode_position_table = {
 };
 
 TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) {
-    m_name = TAdMultiChgGameModeGC::class_name;
+    m_name = class_name;
     pad_1C = 0;
     selection = MENU_END_GAME;
     prev_selection = -1;
@@ -69,8 +69,7 @@ void TAdMultiChgGameModeGC::run_task() {
     set_default_camera();
     selection = select_cursor->selection_index();
     if (prev_selection != selection) {
-        guide_text->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_CHANGE, selection)));
+        guide_text->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_CHANGE, selection));
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
@@ -100,7 +99,7 @@ void TAdMultiChgGameModeGC::run_task() {
 s32 TAdMultiChgGameModeGC::check_players_ready(void *_w0) {
     u32 slot;
 
-    for (slot = 0U; slot < 4U; slot++) {
+    for (slot = 0; slot < 4U; slot++) {
         if (is_multiplayer_character_slot_selected(slot) &&
             (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
             return 1;

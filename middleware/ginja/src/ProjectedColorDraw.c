@@ -3,15 +3,10 @@
 #include <ginja/ProjectedColorDraw.h>
 #include <dolphin/gx.h>
 
-#pragma scheduling off
-
-
 void end_projected_color_draw(void) {
     end_primitive_draw();
 }
 
-#pragma push
-#pragma scheduling off
 void draw_projected_quads(ProjectedVertex *vertices, s32 n) {
     s32 i;
     f32 one;
@@ -20,9 +15,8 @@ void draw_projected_quads(ProjectedVertex *vertices, s32 n) {
     for (i = 0; i != n; i++) {
         f32 x;
         f32 y;
-        f32 w;
+        f32 w = one / vertices->z;
         u32 c;
-        w = one / vertices->z;
         y = vertices->y * w;
         x = vertices->x * w;
         GXPosition3f32(x, y, w);
@@ -31,7 +25,6 @@ void draw_projected_quads(ProjectedVertex *vertices, s32 n) {
         vertices++;
     }
 }
-#pragma pop
 
 void setup_projected_color_draw(s32 mode) {
     load_screen_space_matrix();

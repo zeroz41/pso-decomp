@@ -36,7 +36,9 @@ struct EpsilonBodySharedParams {
 
 class TObjEneEpsilonBody : public TObjEneEpsilon {
 public:
-    // The mode numbers, named after their handlers in dispatch_action (REST: rest_frames).
+    // The mode numbers, named after their handlers in dispatch_action (REST: rest_frames). STATE_REST lets
+    // update_attack_pattern send the guards; run_hit_reaction enters STATE_FADE and run_death_reaction
+    // STATE_DESTROY.
     enum state_id {
         STATE_WAIT = 0,
         STATE_FADE_IN = 1,
@@ -208,6 +210,6 @@ extern AttackParams *epsilon_body_shared_handler_b;
 extern ActorParamBlock *epsilon_body_registered_object_handle;
 extern EpsilonBodySharedParams *epsilon_body_shared_params;
 
-void *create_TObjEneEpsilonBody(EnemyPlacement *set_data);
+TObjEnemy *create_TObjEneEpsilonBody(EnemyPlacement *set_data);
 
 #endif

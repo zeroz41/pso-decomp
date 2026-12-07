@@ -58,11 +58,8 @@
 #include "pso/object/container/TContainerAncient01R.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/quest/QuestFloorDesignation.h"
-
-struct ItemParamWords {
-    u8 pad[0x30];
-    s32 data[3];
-};
+#include "pso/object/base/ObjectSetData.h"
+#include "pso/item/item_create.h"
 
 static const char *fe_obj_hako01_hahen02_model_names[4] = {
     "fe_obj_hako01_hahen02.gj",
@@ -223,7 +220,7 @@ void free_forest_box_resources() {
         safe_free(forest_box_textures);
         forest_box_textures = NULL;
     }
-    if (forest_box_model_archive != 0U) {
+    if (forest_box_model_archive != NULL) {
         delete forest_box_model_archive;
         forest_box_model_archive = NULL;
     }
@@ -259,7 +256,7 @@ void free_container_breakup_resources() {
         safe_free(container_breakup_textures);
         container_breakup_textures = NULL;
     }
-    if (container_breakup_model_archive != 0U) {
+    if (container_breakup_model_archive != NULL) {
         delete container_breakup_model_archive;
         container_breakup_model_archive = NULL;
     }
@@ -303,7 +300,7 @@ f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPay
 
 f32 TObjContainerBase::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+    if ((this->entity_id >= 0x1000U) && (set_entry != NULL) &&
         (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = MODE_BROKEN;
         this->access_object_saved_state(&saved_state, 0);
@@ -338,7 +335,7 @@ void TObjContainerBase::render() {
 #pragma pool_data off
 
 void TObjContainerBase::debug_print_item_box_info() {
-    ItemParamWords item;
+    ObjectSetData set_data;
     if (this->scale.x > container_item_zero) {
         this->random_item = 1;
     } else {
@@ -351,10 +348,10 @@ void TObjContainerBase::debug_print_item_box_info() {
         set_debug_text_color(0xFF00FF);
         debug_printf_at(0x13001C, container_fixed_item_message);
         debug_printf_at(0x130020, container_item_parameter_message);
-        item.data[0] = set_params[0];
-        item.data[1] = set_params[1];
-        item.data[2] = set_params[2];
-        debug_print_item_param(&item);
+        set_data.set_params[0] = set_params[0];
+        set_data.set_params[1] = set_params[1];
+        set_data.set_params[2] = set_params[2];
+        debug_print_item_param(&set_data);
     }
     set_debug_text_color(0xF0F0F0FF);
 }
@@ -417,7 +414,7 @@ void play_container_break_sound(const TObjContainerBase *container) {
 }
 
 void TObjContainerBase::request_configured_item_drop(TObjContainerBase *container) {
-    container->request_box_item_drop(&position, random_item);
+    send_6xA2_box_drop_request(container, &position, random_item);
 }
 
 TObjContainerItem::TObjContainerItem(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
@@ -444,7 +441,7 @@ TObjBase *TObjContainerItem::create(ObjectSetData *set_data) {
 void TObjContainerItem::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -494,7 +491,7 @@ void TObjContainerItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
             this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
@@ -532,7 +529,7 @@ TObjBase *TObjContainerEnemy::create(ObjectSetData *set_data) {
 void TObjContainerEnemy::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -645,7 +642,7 @@ TObjBase *TObjContainerNoItem::create(ObjectSetData *set_data) {
 void TObjContainerNoItem::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -654,7 +651,7 @@ void TObjContainerNoItem::update_state() {
 }
 
 void TObjContainerNoItem::draw_model() {
-    if (forest_box_model_archive != 0U) {
+    if (forest_box_model_archive != NULL) {
         switch (this->mode) {
         case MODE_BROKEN:
             break;
@@ -673,7 +670,7 @@ void TObjContainerNoItem::draw_model() {
 
 f32 TObjContainerNoItem::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+    if ((this->entity_id >= 0x1000U) && (set_entry != NULL) &&
         (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = MODE_BROKEN;
         this->access_object_saved_state(&saved_state, 0);
@@ -739,7 +736,7 @@ TObjContainerAbeItem::~TObjContainerAbeItem() {
 void TObjContainerAbeItem::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -764,34 +761,19 @@ void TObjContainerAbeItem::draw_model() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerAbeItem::spawn_break_effects() const {
     TObjChipParams a = container_break_particle_parameters;
-    f32 za;
-    f32 ya;
-    f32 xa;
-    xa = position.x;
-    ya = position.y;
-    za = position.z;
-    a.pos.x = xa;
-    a.pos.y = ya;
-    a.pos.z = za;
-    a.floor_y = ya;
+    a.pos.x = position.x;
+    a.pos.y = position.y;
+    a.pos.z = position.z;
+    a.floor_y = position.y;
     a.model = get_container_breakup_model(0);
     a.textures = container_breakup_textures;
     TObjChipParams b = container_break_small_debris_parameters;
-    f32 zb;
-    f32 yb;
-    f32 xb;
-    xb = position.x;
-    yb = position.y;
-    zb = position.z;
-    b.pos.x = xb;
-    b.pos.y = yb;
-    b.pos.z = zb;
-    b.floor_y = yb;
+    b.pos.x = position.x;
+    b.pos.y = position.y;
+    b.pos.z = position.z;
+    b.floor_y = position.y;
     b.model = get_container_breakup_model(1);
     b.textures = container_breakup_textures;
     spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
@@ -800,8 +782,6 @@ void TObjContainerAbeItem::spawn_break_effects() const {
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
 }
-
-#pragma pop
 
 void TObjContainerAbeItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
@@ -843,7 +823,7 @@ TObjContainerAbeEnemy::~TObjContainerAbeEnemy() {
 void TObjContainerAbeEnemy::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -892,35 +872,20 @@ f32 TObjContainerAbeEnemy::receive_physical_attack(TObjChara *, f32) {
     return container_item_zero;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerAbeEnemy::spawn_break_effects() const {
     if (this->mode != MODE_BROKEN) {
         TObjChipParams a = container_break_debris_desc;
-        f32 za;
-        f32 ya;
-        f32 xa;
-        xa = position.x;
-        ya = position.y;
-        za = position.z;
-        a.pos.x = xa;
-        a.pos.y = ya;
-        a.pos.z = za;
-        a.floor_y = ya;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = get_container_breakup_model(0);
         a.textures = container_breakup_textures;
         TObjChipParams b = container_break_debris_desc_b;
-        f32 zb;
-        f32 yb;
-        f32 xb;
-        xb = position.x;
-        yb = position.y;
-        zb = position.z;
-        b.pos.x = xb;
-        b.pos.y = yb;
-        b.pos.z = zb;
-        b.floor_y = yb;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = get_container_breakup_model(1);
         b.textures = container_breakup_textures;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
@@ -930,8 +895,6 @@ void TObjContainerAbeEnemy::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerAbeEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {

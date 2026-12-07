@@ -222,7 +222,6 @@ void TObjVoloptCage::update_capture() {
 }
 
 void TObjVoloptCage::update_collision_state() {
-    s32 count;
     switch (state) {
     case STATE_LEAVE:
         break;
@@ -231,8 +230,7 @@ void TObjVoloptCage::update_collision_state() {
         timer = 30;
         state = STATE_RUN;
     case STATE_RUN:
-        count = countdown;
-        countdown = count - 1;
+        countdown--;
         this->check_object_collisions();
         if ((timer -= 1) <= 0) {
             actorFlags &= ~ACTOR_FLAG_HIT;

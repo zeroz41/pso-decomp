@@ -70,7 +70,6 @@ int fclose(FILE* file) {
         free((FILE*)file->buffer);
     return ((flush_result || close_result) ? -1 : 0);
 }
-#pragma dont_inline off
 
 int __msl_strnicmp(const char* str1, const char* str2, int n) {
     int i;

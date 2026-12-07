@@ -155,9 +155,6 @@ TObjOnlineEnding *TObjOnlineEnding::create(TObject *parent) {
     return new TObjOnlineEnding(parent);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     s32 i;
     TObjPlayer *player;
@@ -212,11 +209,11 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     restore_player_cameras();
     switch (ending_variant) {
     case 0:
-        play_area_music((char *)"ENDING_LOOP.adx");
+        play_area_music("ENDING_LOOP.adx");
         break;
     default:
     case 1:
-        play_area_music((char *)"CUBE_ENDING_LOOP.adx");
+        play_area_music("CUBE_ENDING_LOOP.adx");
         break;
     }
     reset_hex_line_params();
@@ -225,8 +222,6 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     elapsed_frames = 0;
     scene_state = SCENE_STATE_START;
 }
-
-#pragma pop
 
 TObjOnlineEnding::~TObjOnlineEnding() {
     close_window();
@@ -314,8 +309,8 @@ void TObjOnlineEnding::create_result_window() {
     result_window = NULL;
     if (is_challenge_mode()) {
         if (current_challenge_stage() == challenge_set_stage_count(RECORD_SET_CURRENT) - 1) {
-            result_window = new TWindowChallengeResult(reinterpret_cast<const char *>(get_lobby_name()),
-                                                       get_challenge_total_time(), get_card_window_value());
+            result_window =
+                new TWindowChallengeResult(get_lobby_name(), get_challenge_total_time(), get_card_window_value());
         }
     }
 }

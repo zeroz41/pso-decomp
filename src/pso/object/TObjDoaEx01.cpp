@@ -48,9 +48,8 @@ NJS_OBJECT *doa_ex01_alpha_model_node;
 NJS_OBJECT *doa_ex01_alpha_model_sibling;
 
 void TObjDoaEx01::load_resources() {
-    BmlResource *resource;
+    BmlResource *resource = new BmlResource(1, &doa_ex01_resource_descriptor, 0, 0, NULL);
     NJS_OBJECT *alpha_node;
-    resource = new BmlResource(1, &doa_ex01_resource_descriptor, 0, 0, NULL);
     doa_ex01_resource_bundle = resource;
     alpha_node = get_bml_model(resource, 0)->child->sibling->child->child;
     doa_ex01_alpha_model_node = alpha_node;
@@ -108,7 +107,7 @@ void TObjDoaEx01::draw_model() {
         set_texture_list(get_bml_texlist(doa_ex01_resource_bundle, 0));
         push_matrix();
         post_translate_matrix(&this->position.x);
-        rotate_matrix_y(0, (this->rotation.y));
+        rotate_matrix_y(0, this->rotation.y);
         animation_frame = this->animation_frame;
         if (animation_frame > 0.0f) {
             draw_ginja_model_with_motion(get_bml_model(doa_ex01_resource_bundle, 0),
@@ -152,7 +151,7 @@ void TObjDoaEx01::draw_object_tree(NJS_OBJECT *obj) {
         if (obj == doa_ex01_alpha_model_node || obj == doa_ex01_alpha_model_sibling) {
             begin_effect_render();
             saved_model_render_flags = model_render_flags;
-            model_render_flags = model_render_flags | 0x10;
+            model_render_flags |= 0x10;
             set_constant_material(&glow_color);
             draw_ginja_model(obj->model);
             set_constant_material(&chunk_material_color_half_alpha_f32);
@@ -247,17 +246,11 @@ void TObjDoaEx01::update_open() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjDoaEx01::update_closing() {
-    this->animation_frame = (f32)(this->animation_frame - this->animation_step);
+    this->animation_frame -= this->animation_step;
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
         this->object_state = DOOR_CLOSED;
         clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
-
-#pragma pop

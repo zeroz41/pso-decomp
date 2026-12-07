@@ -25,8 +25,8 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     // How the box is mounted (mount_type, from the set data's variant); names from the debug display.
     enum mount_type_id {
         MOUNT_TYPE_NORMAL = 0, // on the floor: Recons leave upward
-        MOUNT_TYPE_BOTTOM = 1, // rotated 180 degrees: Recons leave downward
-        MOUNT_TYPE_SIDE = 2,   // rotated 90 degrees: Recons leave forward
+        MOUNT_TYPE_BOTTOM = 1, // hanging upside down (rotated 180 degrees): Recons leave downward
+        MOUNT_TYPE_SIDE = 2,   // on a wall (rotated 90 degrees): Recons leave forward
     };
 
     TObjEneRecobox(TObject *parent, EnemyPlacement *set_data);
@@ -68,7 +68,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     static void release_static_instance();
     static void load_resources();
     Vec *get_position_ptr();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static BmlResource *get_bml_resource();
     static EnemyMoveParams movement;
     f32 get_recon_rotate_rad();

@@ -8,8 +8,8 @@
 // Made by TItemWeaponFlameVisit::create (weapon_factory_table+0x54).
 class TItemWeaponFlameVisit : public TItemWeapon {
 public:
-    TItemWeaponFlameVisit(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponFlameVisit(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponFlameVisit();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 

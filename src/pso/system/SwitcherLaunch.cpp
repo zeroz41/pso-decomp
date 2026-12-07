@@ -40,8 +40,7 @@ s32 lbl_805D4EC4;
 
 void launch_browser(s32 use_modem_url) {
     s32 url_index;
-    s32 modem_ready;
-    modem_ready = 0;
+    s32 modem_ready = 0;
     init_modem_check_params();
     if (has_broadband_adapter() != 0) {
         modem_ready = 1;
@@ -56,9 +55,8 @@ void launch_browser(s32 use_modem_url) {
 
 s32 launch_switcher_dol(const char *url) {
     char buf[256];
-    s32 r;
+    s32 r = get_resource_file_size(switcher_dol_filename);
     u8 *v;
-    r = get_resource_file_size(switcher_dol_filename);
     read_disc_file(switcher_dol_filename, v = resource_decompress_buffer);
     VISetBlack(1);
     VIFlush();
@@ -69,15 +67,10 @@ s32 launch_switcher_dol(const char *url) {
     GXDrawDone();
     memset(buf, 0, sizeof(buf) - 1);
     strcpy(buf, url);
-    set_shared_memory_data((u8 *)buf, strlen(buf) + 1);
+    set_shared_memory_data(buf, strlen(buf) + 1);
     launch_iwanaga_dol((DolHeader *)v, r);
     return 1;
 }
-
-#pragma push
-// O2 preserves the retail argument setup with the shared declarations.
-#pragma optimization_level 2
-#pragma dont_inline on
 
 void init_disc_error_messages(void) {
     s32 z = 0;
@@ -95,8 +88,6 @@ void init_disc_error_messages(void) {
     set_disc_error_message(2, disc_error_wrong_disc_text);
     set_disc_error_message(3, disc_error_read_failed_text);
 }
-
-#pragma pop
 
 void select_dial_image(s32, s32 x) {
     launch_switcher_dol(dial_image_urls[x ? 1 : 0]);

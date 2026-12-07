@@ -5,8 +5,8 @@
 
 class TItemWeaponAgito : public TItemWeapon {
 public:
-    TItemWeaponAgito(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponAgito(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponAgito();
     virtual void emit_marker_effects();
 };

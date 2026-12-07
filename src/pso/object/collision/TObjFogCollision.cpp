@@ -67,8 +67,7 @@ int TObjFogCollision::debug_draw_enabled() {
 }
 
 void TObjFogCollision::init_params() {
-    s32 level;
-    level = this->set_params[0];
+    s32 level = this->set_params[0];
     if (level < 0) {
         this->set_params[0] = 0;
         return;
@@ -247,7 +246,7 @@ void TObjFogCollisionPoison::init_params() {
     f32 multiplier;
 
     this->poison_damage = (s32)floor_to_float(this->scale.y);
-    switch ((s32)game_difficulty_selection) {
+    switch (game_difficulty_selection) {
     default:
     case DIFFICULTY_NORMAL:
         multiplier = 1.0f;
@@ -315,13 +314,12 @@ void TObjFogCollisionPoison::play_poison_persistent_sound() {
 }
 
 void TObjFogCollisionPoison::record_poison_hit(u16 client) {
-    record_fog_collision_hit(client, this->set_params[0], (s32)((int)((u8)(this->set_params[1] == 0))));
+    record_fog_collision_hit(client, this->set_params[0], this->set_params[1] == 0);
 }
 
 void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(client & 0xFFFF);
     s16 v;
-    p = get_player_by_client_id(client & 0xFFFF);
     if (p->is_valid_target()) {
         v = p->get_actor_hp() - this->poison_damage;
         if (v < 0) {
@@ -335,7 +333,7 @@ s32 TObjFogCollisionPoison::check_switch() {
     s32 switch_mode;
 
     switch_mode = get_switch_mode();
-    return (u8)((u8)(switch_mode == is_current_floor_switch_set((u16)this->set_params[2])));
+    return (u8)(switch_mode == is_current_floor_switch_set((u16)this->set_params[2]));
 }
 
 void TObjFogCollisionPoison::draw_debug_text() {
@@ -366,7 +364,7 @@ void TObjFogCollisionPoison::create() {
 
 // One manager per client: registers itself in fog_collision_poison_instances[index].
 TObjFogCollision_Manager::TObjFogCollision_Manager(TObject *parent, s32 index) : TObject(parent) {
-    m_name = TObjFogCollision_Manager::class_name;
+    m_name = class_name;
     player = index;
     fog_collision_poison_instances[player] = this;
     hit_count = 0;

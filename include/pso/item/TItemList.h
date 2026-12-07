@@ -7,6 +7,7 @@
 
 struct Vec;
 struct TItem;
+struct TItemData;
 class TPlyItem;
 struct TObjPlayer;
 class TPlyInventoryItem;
@@ -57,6 +58,6 @@ extern TItem **player_owner_collect_cursor;
 extern PendingItemDrop *player_item_collect_cursor;
 extern TPlyInventoryItem *owned_item_export_cursor;
 extern s32 inventory_search_item_id;
-extern void *inventory_search_item_data;
+extern TItemData *inventory_search_item_data;
 
 #endif

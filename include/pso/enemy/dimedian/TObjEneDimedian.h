@@ -43,7 +43,7 @@ struct TObjEneDimedian : public TObjEneBeastBase {
     MaterialShadeFade body_fade;         // raised while appearing, decayed by beast_retire_corpse
     TAttackTraceStrip *attack_trails[2]; // fed by update_attack_trail from the claw samples
     RenderFadeState camera_fades[4];     // one per camera (render indexes it by camera mode)
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_boss_objects();
 };

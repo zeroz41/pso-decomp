@@ -57,7 +57,7 @@ struct TQuestListChallenge : public TShopWindowBase {
 
 LAYOUT_ASSERT(QuestListStageEntry_size, sizeof(QuestListStageEntry) == 0x10);
 LAYOUT_ASSERT(TQuestListChallenge_size, sizeof(TQuestListChallenge) == 0x5C);
-LAYOUT_ASSERT(TQuestListChallenge_state, offsetof(TQuestListChallenge, state) == 0x20);
+LAYOUT_ASSERT(TQuestListChallenge_state_offset, offsetof(TQuestListChallenge, state) == 0x20);
 LAYOUT_ASSERT(TQuestListChallenge_callbacks, offsetof(TQuestListChallenge, on_cancel) == 0x28);
 LAYOUT_ASSERT(TQuestListChallenge_windows, offsetof(TQuestListChallenge, confirmation) == 0x34);
 LAYOUT_ASSERT(TQuestListChallenge_entries, offsetof(TQuestListChallenge, entries) == 0x58);

@@ -29,15 +29,11 @@ void disable_scene_fog(void) {
     scene_fog_enable_flag = 0;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_scene_fog_color(u32 color) {
     scene_fog_color.r = (color & 0xFF000000) >> 24;
     scene_fog_color.g = (color & 0x00FF0000) >> 16;
     scene_fog_color.b = (color & 0x0000FF00) >> 8;
 }
-#pragma pop
 
 void set_scene_fog_distances(f32 start, f32 end) {
     scene_fog_start_distance = start;
@@ -59,8 +55,6 @@ void apply_scene_fog(void) {
              scene_projection_state.far_z, scene_fog_color);
 }
 
-#pragma push
-#pragma scheduling off
 void reset_scene_fog(void) {
     set_scene_fog_color(0xFFFFFFFF);
     set_scene_fog_distances(0.0f, 1000000.0f);
@@ -68,4 +62,3 @@ void reset_scene_fog(void) {
     enable_scene_fog();
     apply_scene_fog();
 }
-#pragma pop

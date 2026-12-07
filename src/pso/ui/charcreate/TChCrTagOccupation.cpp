@@ -12,7 +12,7 @@ const char *chcr_tag_occupation_class_name = "TChCrTagOccupation";
 void TChCrTagOccupation::create_all() {
     s32 i;
     for (i = 0; i < 3; i++) {
-        TChCrTagOccupation::create(i);
+        create(i);
     }
 }
 

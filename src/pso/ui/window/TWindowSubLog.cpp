@@ -40,7 +40,7 @@ void TWindowMainMenu::clear_log_active() {
 }
 
 TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
-    m_name = TWindowSubLog::class_name;
+    m_name = class_name;
     parent_menu = static_cast<TWindowMainMenu *>(parent);
     this->client = client;
     TWindowCtrl::hide_client_status_window(this->client);

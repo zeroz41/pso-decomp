@@ -50,8 +50,8 @@ void TWindowSubTradeMessage::run_task() {
 void TWindowSubTradeMessage::render() {}
 
 TWindowMessage *TWindowSubTradeMessage::create_message_window(const char *text) {
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(91), trade_message_window_dimensions, 1, playerIndex);
+    TWindowMessage *window =
+        TWindowMessage::create(get_window_layout_position(91), trade_message_window_dimensions, 1, playerIndex);
     window->append_line(text, 0x82);
     return window;
 }

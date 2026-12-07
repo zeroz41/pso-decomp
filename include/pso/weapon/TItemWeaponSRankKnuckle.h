@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankKnuckle : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankKnuckle(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankKnuckle(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankKnuckle();
     virtual void on_equipped(); // equip hook: sets the owner's EVP
     virtual void on_unequipped();

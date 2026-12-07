@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankClaw : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankClaw(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankClaw(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankClaw();
     virtual void draw_held_model();
 };

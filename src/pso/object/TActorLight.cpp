@@ -50,7 +50,7 @@ void TActorLight::run_task() {
         frac = (f32)age / mid;
         amb1 = __fmadds(frac, peak - scene_light_state.ambient, scene_light_state.ambient);
         inten1 = __fmadds(frac, intensity - scene_light_state.intensity, scene_light_state.intensity);
-        publish_actor_light_scalars((u16)source->get_entity_id(), inten1, amb1);
+        publish_actor_light_scalars(source->get_entity_id(), inten1, amb1);
         copy_argb(&unused, &baseColor);
         approach_vector_fixed_distance(&direction, &desired, &direction, step);
         approach_rgb_clamped(&unused, &color, 0.1f);
@@ -60,11 +60,11 @@ void TActorLight::run_task() {
         frac = ((f32)age - mid) / mid;
         amb2 = __fmadds(frac, scene_light_state.ambient - peak, peak);
         inten2 = __fmadds(frac, scene_light_state.intensity - intensity, intensity);
-        publish_actor_light_scalars((u16)source->get_entity_id(), inten2, amb2);
+        publish_actor_light_scalars(source->get_entity_id(), inten2, amb2);
         approach_vector_fixed_distance(&direction, &baseDir, &direction, step);
         approach_rgb_clamped(&color, &baseColor, 0.1f);
     }
-    publish_light_direction_color((u16)source->get_entity_id(), &direction, &color);
+    publish_light_direction_color(source->get_entity_id(), &direction, &color);
     age++;
     if (duration < age) {
         queue_destruction();
@@ -137,7 +137,7 @@ const f64 actor_light_half[1] = { 0.5 };
 }
 
 s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
-    if (actor == 0U) {
+    if (actor == NULL) {
         return 0;
     }
     if (obj_is_hit_receivable(actor)) {
@@ -171,7 +171,7 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
     for (i = TLobby::get_game_mode(); i < TLobby::get_lobby_flag(); i++) {
         pd = TObjPlayer::get_player_data(i);
         if (pd != 0 && (pd->actorFlags & ACTOR_FLAG_ENEMY)) {
-            c = (CollisionBody *)target->find_actor_body_contact(pd, range);
+            c = target->find_actor_body_contact(pd, range);
             if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
@@ -200,7 +200,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            c = (CollisionBody *)target->find_actor_body_contact(pl, 10000.0f);
+            c = target->find_actor_body_contact(pl, 10000.0f);
             if (c != NULL) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pl;
@@ -235,7 +235,7 @@ TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *ta
     for (i = TLobby::get_game_mode(); i < TLobby::get_lobby_flag(); i++) {
         pd = TObjPlayer::get_player_data(i);
         if (pd != 0 && (pd->actorFlags & ACTOR_FLAG_ENEMY) && pd->get_entity_id() != player->get_entity_id()) {
-            c = (CollisionBody *)target->find_actor_body_contact(pd, range);
+            c = target->find_actor_body_contact(pd, range);
             if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
@@ -278,7 +278,7 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, 
                     }
                 }
                 if (ok != 0 && ((pd->actorFlags & ACTOR_FLAG_ENEMY) || (pd->actorFlags & ACTOR_FLAG_PLAYER))) {
-                    c = (CollisionBody *)target->find_actor_body_contact(pd, 10000.0f);
+                    c = target->find_actor_body_contact(pd, 10000.0f);
                     if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                         technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                         technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
@@ -294,7 +294,7 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, 
         for (j = 0; j < 4; j++) {
             e = find_entity_by_id(j);
             if (e != 0 && e->get_entity_id() != player->get_entity_id() && (e->actorFlags & ACTOR_FLAG_PLAYER)) {
-                c = (CollisionBody *)target->find_actor_body_contact(e, 10000.0f);
+                c = target->find_actor_body_contact(e, 10000.0f);
                 if (c != 0) {
                     technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                     technique_contact_query_results.actors[technique_contact_query_results.count] = e;
@@ -364,7 +364,7 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
         if (pd->actorFlags & ACTOR_FLAG_ENEMY) {
             if (pd->get_entity_id() == source->get_entity_id())
                 continue;
-            c = (CollisionBody *)collidable->find_actor_body_contact(pd, range);
+            c = collidable->find_actor_body_contact(pd, range);
             if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
@@ -425,7 +425,7 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
                 continue;
             if (pd->get_entity_id() == source->get_entity_id())
                 continue;
-            c = (CollisionBody *)collidable->find_actor_body_contact(pd, range);
+            c = collidable->find_actor_body_contact(pd, range);
             if (c != 0 && ((pd->actorFlags & ACTOR_FLAG_ENEMY) || (pd->actorFlags & ACTOR_FLAG_PLAYER)) &&
                 ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
@@ -443,7 +443,7 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
                 continue;
             if (e->get_entity_id() == source->get_entity_id())
                 continue;
-            c = (CollisionBody *)collidable->find_actor_body_contact(e, 10000.0f);
+            c = collidable->find_actor_body_contact(e, 10000.0f);
             if (c != 0 && (e->actorFlags & ACTOR_FLAG_PLAYER)) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = e;

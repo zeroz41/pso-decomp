@@ -88,7 +88,7 @@ void draw_bottom_bar() {
     buffer_8[6] = 0.5f;
     buffer_8[7] = 1.0f;
     do {
-        draw_textured_quad_at_depth((&buffer_8[0]), 0.5f);
+        draw_textured_quad_at_depth(&buffer_8[0], 0.5f);
         i += 1;
         buffer_8[0] += 64.0f;
         buffer_8[2] += 64.0f;
@@ -161,33 +161,33 @@ void draw_tiled_background() {
 }
 
 void draw_split_screen_dividers() {
-    ColorLineVertex verts[4];
-    ColorLineList d;
-    u32 cols[4];
-    d.verts = verts;
-    d.colors = cols;
+    NJS_POINT2 verts[4];
+    NJS_POINT2COL d;
+    NJS_COLOR cols[4];
+    d.p = verts;
+    d.col = cols;
     d.tex = NULL;
-    d.count = 4;
-    d.verts[0].x = 160.0f;
-    d.verts[0].y = 240.0f;
-    d.colors[0] = 0xFF000000;
-    d.verts[1].x = 480.0f;
-    d.verts[1].y = 240.0f;
-    d.colors[1] = 0xFF000000;
-    d.verts[2].x = 480.0f;
-    d.verts[2].y = 480.0f;
-    d.colors[2] = 0xFF000000;
-    d.verts[3].x = 160.0f;
-    d.verts[3].y = 480.0f;
-    d.colors[3] = 0xFF000000;
-    d.draw_strip_swap_color(4, 0x16, -2.0f);
-    d.verts[0].x = 0.0f;
-    d.verts[0].y = 0.0f;
-    d.verts[1].x = 640.0f;
-    d.verts[1].y = 0.0f;
-    d.verts[2].x = 640.0f;
-    d.verts[2].y = 240.0f;
-    d.verts[3].x = 0.0f;
-    d.verts[3].y = 240.0f;
-    d.draw_strip_swap_color(4, 0x16, -2.0f);
+    d.num = 4;
+    d.p[0].x = 160.0f;
+    d.p[0].y = 240.0f;
+    d.col[0].color = 0xFF000000;
+    d.p[1].x = 480.0f;
+    d.p[1].y = 240.0f;
+    d.col[1].color = 0xFF000000;
+    d.p[2].x = 480.0f;
+    d.p[2].y = 480.0f;
+    d.col[2].color = 0xFF000000;
+    d.p[3].x = 160.0f;
+    d.p[3].y = 480.0f;
+    d.col[3].color = 0xFF000000;
+    draw_strip_swap_color(&d, 4, 0x16, -2.0f);
+    d.p[0].x = 0.0f;
+    d.p[0].y = 0.0f;
+    d.p[1].x = 640.0f;
+    d.p[1].y = 0.0f;
+    d.p[2].x = 640.0f;
+    d.p[2].y = 240.0f;
+    d.p[3].x = 0.0f;
+    d.p[3].y = 240.0f;
+    draw_strip_swap_color(&d, 4, 0x16, -2.0f);
 }

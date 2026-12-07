@@ -69,7 +69,7 @@ void TBoss6Type1::init_effect_slot_1() {
 }
 
 void TBoss6Type1::update_appear() {
-    if ((s32)action_timer < 30) {
+    if (action_timer < 30) {
         update_appear_position(action_timer, 30);
     }
     if (--action_timer < 0) {
@@ -78,10 +78,10 @@ void TBoss6Type1::update_appear() {
 }
 
 void TBoss6Type1::init_attack_timers() {
-    if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
+    if (target_mode == TARGET_MODE_BEFORE_SCREAM) {
         action_duration = 90;
         action_timer = 90;
-    } else if ((s32)low_hp_flag != 0) {
+    } else if (low_hp_flag != 0) {
         action_timer = action_duration = low_hp_float_time;
     } else {
         action_timer = action_duration = float_time;
@@ -91,8 +91,8 @@ void TBoss6Type1::init_attack_timers() {
 }
 
 void TBoss6Type1::choose_next_action() {
-    if ((s32)action_timer == 0) {
-        if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
+    if (action_timer == 0) {
+        if (target_mode == TARGET_MODE_BEFORE_SCREAM) {
             if (is_scream_threshold_reached()) {
                 send_flow_action_if_idle(this, ACTION_SCREAM);
                 return;
@@ -124,7 +124,7 @@ void TBoss6Type1::tick_countdown() {
 }
 
 void TBoss6Type1::start_attack() {
-    if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
+    if (target_mode == TARGET_MODE_BEFORE_SCREAM) {
         action_duration = 30;
         action_timer = 30;
     } else {
@@ -155,7 +155,7 @@ void TBoss6Type1::init_state_90() {
 }
 
 void TBoss6Type1::update_kakusan() {
-    if ((s32)action_timer == 62) {
+    if (action_timer == 62) {
         fire_kakusan_shots();
     }
     if (--action_timer < 0) {
@@ -187,7 +187,7 @@ void TBoss6Type1::update_action_timer() {
 void TBoss6Type1::set_phase_timer_3E() {
     action_duration = 62;
     if ((s32)action_state == ACTION_SWORD) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     action_duration = 62;
@@ -214,7 +214,7 @@ void TBoss6Type1::update_timer_state() {
 void TBoss6Type1::init_attack_timer() {
     action_duration = 62;
     if ((s32)action_state == ACTION_SWORD_MV) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     pick_sword_move_target(&target_position.v);
@@ -244,7 +244,7 @@ void TBoss6Type1::init_action_timer() {
     action_duration = 62;
     state = action_state;
     if ((state == ACTION_SWORD_U) || (state == ACTION_SWORD_D)) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     calc_grid_cell_position(&target_position.v);
@@ -317,7 +317,7 @@ void TBoss6Type1::update_fllsr_mv() {
     } else {
         decrease_field_clamped_min();
     }
-    if ((s32)action_timer >= 30) {
+    if (action_timer >= 30) {
         sound = 0x4003B50C;
         if (laser_scale > 0.0f) {
             sound = 0x4003AD0D;
@@ -393,7 +393,7 @@ void TBoss6Type1::idle_chal_float() {
         do_attack();
         return;
     }
-    if ((s32)action_timer == 0) {
+    if (action_timer == 0) {
         if (is_raised()) {
             send_flow_action_if_idle(this, ACTION_GOTO_CENTOP);
             return;
@@ -450,7 +450,7 @@ void TBoss6Type1::act_centop_u() {
 }
 
 void TBoss6Type1::trigger_falz_phase() {
-    if (((s32)action_timer == 0) && is_normal_difficulty()) {
+    if ((action_timer == 0) && is_normal_difficulty()) {
         send_ret_rnd();
     }
 }
@@ -505,7 +505,7 @@ void TBoss6Type1::advance_plot_to_state2() {
 }
 
 void TBoss6Type1::update_attack_state() {
-    if ((s32)action_timer == 0) {
+    if (action_timer == 0) {
         if (is_delta_threshold_reached()) {
             send_flow_action_if_idle(this, ACTION_TKOF_CENTOP);
             return;
@@ -516,7 +516,7 @@ void TBoss6Type1::update_attack_state() {
 
 void TBoss6Type1::update_hit_timer() {
     play_persistent_sound(0x40032614, this, NULL, 0, 0);
-    if ((s32)action_timer == 60) {
+    if (action_timer == 60) {
         play_sound_effect(0x39403, &position, 0, 1);
     }
     if (action_timer > 0) {
@@ -651,7 +651,7 @@ void TBoss6Type1::reset_effects() {
 }
 
 void TBoss6Type1::update_state() {
-    if ((s32)action_timer == 0) {
+    if (action_timer == 0) {
         if (is_normal_difficulty()) {
             send_ret_rnd();
             return;
@@ -681,7 +681,7 @@ void TBoss6Type1::act_put_mine() {
 }
 
 void TBoss6Type1::update_if_ready() {
-    if (((s32)action_timer == 0) || (is_timer_expired() != 0)) {
+    if ((action_timer == 0) || (is_timer_expired() != 0)) {
         send_ret_rnd();
     }
 }

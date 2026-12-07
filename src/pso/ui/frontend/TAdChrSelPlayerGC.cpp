@@ -253,9 +253,9 @@ void TAdChrSelPlayerGC::run_task() {
             pending_state = 0;
         } else {
             if (spin_model == 1) {
-                rotation.y = rotation.y - 0x100;
+                rotation.y -= 0x100;
             }
-            animation_ticks = animation_ticks + 1;
+            animation_ticks += 1;
             t = animation_ticks;
             if (t == 900 || t == 1800) {
                 set_cursor_index_1();
@@ -281,13 +281,13 @@ void TAdChrSelPlayerGC::init_model_animation() {
     this->set_action_table(chr_sel_player_actions);
     this->set_motion_list(multi_ply_chr_select_resource_bundle->motions);
     set_cursor_index(0);
-    set_animation((this->requested_action));
+    set_animation(this->requested_action);
 }
 
 void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
     s16 requested_action;
 
-    this->requested_action = (s16)(index * 3);
+    this->requested_action = index * 3;
     requested_action = this->requested_action;
     if ((requested_action < 0) || (requested_action > 8)) {
         this->requested_action = 0;

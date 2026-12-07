@@ -19,8 +19,6 @@ GXTexMapID list_texture_map_table[10] = {
 };
 GXTexObj list_texture_tex_obj;
 
-#pragma push
-#pragma scheduling off
 f32 xyz_distance(const Vec *a, const Vec *b) {
     f32 x = (a->z - b->z) * (a->z - b->z) + ((a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y));
     f32 r;
@@ -40,7 +38,6 @@ f32 xyz_distance(const Vec *a, const Vec *b) {
     }
     return r;
 }
-#pragma pop
 
 void calc_box_bounds(Vec *corners, Vec *min, Vec *max) {
     s32 i;
@@ -86,19 +83,13 @@ asm void rotate_current_matrix_x_ps(s32 angle) {
 #include "orig_asm/GinjaDrawUtil/rotate_current_matrix_x_ps.inc"
 }
 
-#pragma push
-#pragma scheduling off
 void load_current_pos_matrix(s32 index) {
     GXLoadPosMtxImm(*current_matrix, gx_pos_mtx_index_table[index]);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 void load_current_tex_matrix(s32 index) {
     GXLoadTexMtxImm(*current_matrix, tex_matrix_id_table[index], GX_MTX3x4);
 }
-#pragma pop
 
 void load_list_texture(s32 index, s32 wrap_s, s32 wrap_t, s32 map) {
     GinjaTextureState *texture = current_render_context->textures->textures[index].texture;

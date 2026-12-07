@@ -2,18 +2,19 @@
 #include "pso/item/ItemUseEffects.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/item/TItemObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-TItem *TItemToolUseEffect::create(u8 *item) {
+TItem *TItemToolUseEffect::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolUseEffect(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolUseEffect::TItemToolUseEffect(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolUseEffect::TItemToolUseEffect(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolUseEffect::~TItemToolUseEffect() {}
 
@@ -37,7 +38,7 @@ void TItemToolUseEffect::no_effect() {}
 
 // The Star Atomizer's effect (see send_nearby_player_ids).
 void TItemToolUseEffect::send_nearby_players() {
-    owner->send_nearby_player_ids(10000.0f);
+    send_nearby_player_ids(owner, 10000.0f);
 }
 
 void TItemToolUseEffect::restore_tp() {

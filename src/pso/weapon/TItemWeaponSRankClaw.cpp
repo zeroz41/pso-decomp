@@ -6,14 +6,14 @@
 
 TItemWeaponSRankClaw::~TItemWeaponSRankClaw() {}
 
-TItem *TItemWeaponSRankClaw::create(u8 *item) {
+TItem *TItemWeaponSRankClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankClaw::TItemWeaponSRankClaw(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankClaw::TItemWeaponSRankClaw(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 

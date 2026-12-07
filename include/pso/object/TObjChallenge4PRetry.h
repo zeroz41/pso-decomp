@@ -12,14 +12,14 @@ public:
     // state, in TObjChallengeRetry's words (update_giveup acts only in Pioneer 2; nothing sets the
     // confirm step, which TObjChallengeRetry returns to when the menu is cancelled).
     enum state_id {
-        STATE_WAIT_IN_PIONEER2 = 0,
-        STATE_CONFIRM_UNUSED = 1,
-        STATE_RETRY_MENU = 2,
-        STATE_LOSS_SEQUENCE = 3,
-        STATE_DESTROY_COUNTDOWN = 4,
+        STATE_WAIT_IN_PIONEER2 = 0,  // until no player has actor flag 0x02000000
+        STATE_CONFIRM_UNUSED = 1,    // the menu was closed: A opens it again
+        STATE_RETRY_MENU = 2,        // the designated client picks the retry option
+        STATE_LOSS_SEQUENCE = 3,     // waits for the option (get_challenge4p_retry_choice)
+        STATE_DESTROY_COUNTDOWN = 4, // 30 frames, then start_challenge_countdown
     };
 
-    s32 state;
+    state_id state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
     s32 selection_sent; // set once the retry choice went out
     s32 countdown;

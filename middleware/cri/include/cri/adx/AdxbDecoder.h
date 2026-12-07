@@ -67,7 +67,6 @@ struct AdxbDecoder {
     s32 max_sample_units; // max_samples / 96
 
     static AdxbDecoder *alloc_record(s32 channels, u8 *buffer, s32 size, s32 wrap_offset);
-    void clear_record();
     void invoke_notify_callback();
     void set_max_samples(s32 limit);
     void set_source(u8 *data, s32 size);
@@ -121,6 +120,9 @@ void adxb_exec_one_spsd(AdxbDecoder *adxb);
 void adxb_exec_one_aiff(AdxbDecoder *adxb);
 void adxb_exec_one_au(AdxbDecoder *adxb);
 void adxb_exec_one_wav(AdxbDecoder *adxb);
+void adxb_exec_wav_split16(AdxbDecoder *adxb);
+void adxb_exec_wav_pcm8(AdxbDecoder *adxb);
+void adxb_exec_wav_pcm16(AdxbDecoder *adxb);
 void adxb_decode_au_pcm8(AdxbDecoder *o);
 
 // Decodes the ADX, SPSD, WAVE, AIFF or AU header at hdr into the handle; returns the
@@ -143,6 +145,7 @@ void adxb_set_read_callback(AdxbDecoder *adxb, s16 *(*read)(void *, s32 *, s32 *
 // The callbacks a new handle starts with: decode into the handle's own output buffer.
 s16 *adxb_default_read(void *obj, s32 *pos, s32 *avail, s32 *remaining);
 void adxb_default_done(void *obj, s32 bytes, s32 samples);
+void adxb_destroy(AdxbDecoder *adxb);
 }
 void process_byteswapped_pcm_transfer(AdxbDecoder *o);
 extern "C" {

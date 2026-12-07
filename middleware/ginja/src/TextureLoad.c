@@ -232,14 +232,10 @@ s32 load_texture_list(NJS_TEXLIST *list) {
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void bswap32_in_place(u32 *p) {
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
 }
-#pragma pop
 
 void gvm_stream_begin(void *buf) {
     gvm_stream_base = (u8 *)buf;
@@ -247,8 +243,7 @@ void gvm_stream_begin(void *buf) {
 }
 
 void *gvm_stream_read(s32 stride) {
-    u8 *prevCursor;
-    prevCursor = gvm_stream_cursor;
+    u8 *prevCursor = gvm_stream_cursor;
     gvm_stream_cursor = prevCursor + stride;
     return prevCursor;
 }
@@ -263,26 +258,20 @@ void gvm_stream_seek(s32 offset, s32 whence) {
         return;
     }
 }
-#pragma push
-#pragma scheduling off
-#pragma peephole off
-void copy_u16_bytes(s8 *dst, s8 *src) {
-    s32 hi = src[0];
+void copy_u16_bytes(void *dst, const void *src) {
+    s8 *d = (s8 *)dst;
+    const s8 *s = (const s8 *)src;
+    s32 hi = s[0];
     s32 lo;
-    dst[0] = hi;
-    lo = src[1];
-    dst[1] = lo;
+    d[0] = hi;
+    lo = s[1];
+    d[1] = lo;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void copy_4word_struct(void *dst, void *src) {
     s8 *d = (s8 *)dst;
     s8 *s = (s8 *)src;
-    s32 t;
-    t = s[0];
+    s32 t = s[0];
     d[0] = t;
     t = s[1];
     d[1] = t;
@@ -291,7 +280,6 @@ void copy_4word_struct(void *dst, void *src) {
     t = s[3];
     d[3] = t;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -307,8 +295,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
     s32 count;
     u8* record;
     NJS_TEXNAME* texture;
-    s32 index;
-    index = 0;
+    s32 index = 0;
     off = 0;
     flags = header->flags;
     names = flags & 1;
@@ -320,7 +307,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
     while (index < count) {
         record = (u8*)gvm_stream_read(stride);
         texture = (NJS_TEXNAME*)((u8*)list->textures + off);
-        copy_u16_bytes((s8 *)&image, (s8 *)record);
+        copy_u16_bytes(&image, record);
         texture->attr = (texture->attr & 0xFFFF0000) | image;
         record += 2;
         if (names) {
@@ -389,7 +376,7 @@ void seek_gvrt_chunk(void) {
 #pragma use_lmw_stmw off
 s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     s32 id;
-    s32 tlut_name;
+    s32 tlut_name = -1;
     s32 slot;
     GvrTextureChunk *chunk;
     s32 r;
@@ -398,7 +385,6 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     void *data;
     GvmTextureHeader *header;
     s32 n;
-    tlut_name = -1;
     reset_texture_error();
     if (buf == NULL) {
         texture_error.code = 1;
@@ -456,22 +442,14 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void bswap_u32(u32 *p) {
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 u32 bswap32_value(u32 v) {
     return ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v & 0xFF0000) >> 8) | ((v & 0xFF000000) >> 24);
 }
-#pragma pop
 
 void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out) {
     u32 magic;

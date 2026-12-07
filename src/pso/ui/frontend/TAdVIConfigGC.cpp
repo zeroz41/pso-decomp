@@ -43,7 +43,7 @@ s32 WarpPartyCheck::find_active_player() {
             }
         }
     }
-    return (u16)0;
+    return 0;
 }
 
 // Ticks the names of the players on this floor within the radius init() set (in the
@@ -91,8 +91,7 @@ void WarpPartyCheck::open_player_names_window() {
         win->close();
         win = 0;
     }
-    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos,
-                                           (s32)local_client_id);
+    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos, local_client_id);
     if (win != 0) {
         win->disable_input();
         win->set_close_flag();
@@ -115,8 +114,7 @@ s32 WarpPartyCheck::get_all_in_range() {
 }
 
 void WarpPartyCheck::update_visibility() {
-    s32 count;
-    count = count_members();
+    s32 count = count_members();
     if (member_count != count) {
         member_count = count;
         open_player_names_window();
@@ -199,14 +197,14 @@ void TAdVIConfigGC::run_task() {
 TAdVIConfigGC::~TAdVIConfigGC() {}
 
 TAdVIConfigGC::TAdVIConfigGC(TObject *parent) : TAdYesNoBaseGC(parent) {
-    m_name = TAdVIConfigGC::class_name;
+    m_name = class_name;
     set_default_choice(0);
     answered = 0;
 }
 
 // Sits between the TAdVIConfigGC constructor and the TAdYesNoBaseGC::on_yes_chosen/9 copies that end this unit.
 s32 TLogo::check_progressive_ready() {
-    if (VIGetDTVStatus() == 0U) {
+    if (VIGetDTVStatus() == 0) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

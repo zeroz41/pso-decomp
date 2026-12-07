@@ -8,14 +8,14 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-TItem *TItemWeaponHildebluesCane::create(u8 *item) {
+TItem *TItemWeaponHildebluesCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHildebluesCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
     open_state = WEAPON_OPEN_STATE_CLOSED;
@@ -86,10 +86,10 @@ void TItemWeaponHildebluesCane::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(0, &muzzle) != 0) {
             owner = this->owner;
-            TTecGiBarta::create_ex(owner, &muzzle, owner->rotation.y, (((TItemWeapon *)this)->get_tp()));
+            TTecGiBarta::create_ex(owner, &muzzle, owner->rotation.y, get_tp());
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }

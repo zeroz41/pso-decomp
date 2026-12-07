@@ -80,13 +80,13 @@ void free_chat_log_lines(void) {
 TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 30, client) {
     NJS_POINT2 extent;
     f32 bar_width;
-    m_name = TWindowMessageLog::class_name;
+    m_name = class_name;
     set_message_log_window(this);
     bar_width = this->target_size[0] - 8.0f;
     extent.y = 0.0f;
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
-    this->window_flags = (s32)(this->window_flags | 0x80);
+    this->window_flags |= 0x80;
     this->pending_scroll = 0.0f;
     this->load_chat_history();
 }
@@ -111,8 +111,7 @@ void TWindowMessageLog::run_task() {
 }
 
 void TWindowMessageLog::render() {
-    WindowDrawContext *draw_context;
-    draw_context = get_draw_context();
+    WindowDrawContext *draw_context = get_draw_context();
     draw_window_frame(draw_context);
     draw_visible_window_entries(this, &entry_list, draw_context);
     draw_window_scrollbar(scroll_bar, draw_context, scroll_offset);
@@ -148,12 +147,9 @@ void post_chat_log_message(u16 id, const char *text) {
 }
 
 void chat_log_add_line(const char *text) {
-    size_t num;
-    s32 slot;
-    char *buffer;
-    num = strlen(text);
-    slot = find_free_chat_log_slot();
-    buffer = (char *)scroll_win_chat_log_heap->heap_alloc(num + 1);
+    size_t num = strlen(text);
+    s32 slot = find_free_chat_log_slot();
+    char *buffer = (char *)scroll_win_chat_log_heap->heap_alloc(num + 1);
     if (buffer == NULL) {
         do {
             chat_log_remove_line(0);
@@ -176,7 +172,7 @@ void cache_last_chat_line(const char *text) {
     }
     if (text != NULL) {
         lacks_language_tag = chat_text_lacks_language_tag(text);
-        size = (s32)measure_string_len(text) + 1;
+        size = measure_string_len(text) + 1;
         if (lacks_language_tag != 0) {
             size += 2;
         }
@@ -216,10 +212,8 @@ s32 chat_text_lacks_language_tag(const char *text) {
 }
 
 void chat_log_remove_line(s32 index) {
-    char **destination;
-    char *line;
-    destination = &chat_log_lines[index];
-    line = *destination;
+    char **destination = &chat_log_lines[index];
+    char *line = *destination;
     if (line != NULL) {
         scroll_win_chat_log_heap->heap_free(line);
         *destination = NULL;
@@ -241,8 +235,6 @@ s32 find_free_chat_log_slot() {
     return ARRAY_COUNT(chat_log_lines) - 1;
 }
 
-extern "C" {
-
 // Grows or shrinks the window to a new height over 3 ticks.
 void TWindowMessageLog::set_target_height(f32 height) {
     if (height != target_size[1]) {
@@ -252,7 +244,7 @@ void TWindowMessageLog::set_target_height(f32 height) {
 }
 
 void TWindowMessageLog::append_line(const char *shared_text_buffer) {
-    ((TWindowMessage *)(this))->append_line(shared_text_buffer, 0x502);
+    TWindowMessage::append_line(shared_text_buffer, 0x502);
     update_scroll_position();
 }
 
@@ -276,9 +268,9 @@ void TWindowMessageLog::update_scroll_animation() {
     f32 pending;
 
     pending = this->pending_scroll;
-    if (0.0f != pending) {
-        this->target_scroll_y = (f32)(this->target_scroll_y + pending);
-        this->scroll_offset[1] = (f32)(this->scroll_offset[1] + this->pending_scroll);
+    if (pending != 0.0f) {
+        this->target_scroll_y += pending;
+        this->scroll_offset[1] += this->pending_scroll;
         this->pending_scroll *= 0.0f;
         clamp_scroll_offset();
     }
@@ -291,9 +283,9 @@ void TWindowMessageLog::update_fade_offset() {
     old_height = this->frame_size[1];
     update_fade();
     height_change = this->frame_size[1] - old_height;
-    if (0.0f != height_change) {
-        this->target_scroll_y = (f32)(this->target_scroll_y - height_change);
-        this->scroll_offset[1] = (f32)(this->scroll_offset[1] - height_change);
+    if (height_change != 0.0f) {
+        this->target_scroll_y -= height_change;
+        this->scroll_offset[1] -= height_change;
         clamp_scroll_offset();
     }
 }
@@ -302,10 +294,8 @@ void TWindowMessageLog::update_scroll_position() {
     NJS_POINT2 extent;
     WindowTextEntry *first_entry;
     WindowTextEntry *last_entry;
-    s32 first_line;
-    s32 last_line;
-    first_line = this->next_line;
-    last_line = first_line - 1;
+    s32 first_line = this->next_line;
+    s32 last_line = first_line - 1;
     if (last_line < 0) {
         last_line = this->line_count - 1;
     }
@@ -322,7 +312,7 @@ void TWindowMessageLog::clamp_scroll_offset() {
     range.x = 0.0f;
     range.y = this->frame_size[1] - 20.0f;
     if (scroll_bar->clamp_offset(scroll_offset, &range) != 0) {
-        this->target_scroll_y = (f32)this->scroll_offset[1];
+        this->target_scroll_y = this->scroll_offset[1];
     }
 }
 
@@ -342,7 +332,6 @@ char *TWindowMessageLog::get_active_photon_object(u16 id) {
         name = 0;
     }
     return name;
-}
 }
 
 void TWindowMessageLog::load_chat_history() {

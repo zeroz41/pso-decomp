@@ -32,7 +32,7 @@ const char *TOCapsuleAncient01::class_name = "TOCapsuleAncient01";
 BmlResource *TOCapsuleAncient01::model_resource;
 
 void TOCapsuleAncient01::animate() {
-    spin_angle = spin_angle + ANGLE_DEGREES(3);
+    spin_angle += ANGLE_DEGREES(3);
 }
 
 // Episode II's online mode and split screen do without the capsule.
@@ -70,7 +70,7 @@ void TOCapsuleAncient01::load_resources() {
 
 void TOCapsuleAncient01::unload_resources() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

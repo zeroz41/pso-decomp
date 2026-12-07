@@ -30,8 +30,6 @@
 #include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TAdPlyStatusGC *ply_status_gc_instance;
 CharacterPreview *ply_status_preview;
@@ -69,13 +67,13 @@ TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_
 }
 
 TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(parent) {
-    m_name = TAdPlyStatusGC::class_name;
+    m_name = class_name;
     state = STATE_CLOSED;
     prev_state = state;
     window = NULL;
     ply_status_preview = NULL;
     window_offset_index = offset_index;
-    TAdPlyStatusGC::is_shown = 1;
+    is_shown = 1;
     buttons[0].kind = 2;
     buttons[0].from.x = 432.0f;
     buttons[0].from.y = 421.0f;
@@ -96,7 +94,7 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[1].duration = 30;
     create_guide_button(this, buttons);
     {
-        TAdGuideButtonGC *guide_button = TAdPlyStatusGC::get_player_index();
+        TAdGuideButtonGC *guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -129,7 +127,7 @@ void TAdPlyStatusGC::close_window() {
         window = NULL;
     }
     {
-        TAdGuideButtonGC *guide_button = TAdPlyStatusGC::get_player_index();
+        TAdGuideButtonGC *guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -139,12 +137,12 @@ void TAdPlyStatusGC::close_window() {
 void TAdPlyStatusGC::update_shown() {
     TAdGuideButtonGC *guide_button;
     s32 port;
-    TAdPlyStatusGC::is_shown = 1;
-    if ((s32)TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
+    is_shown = 1;
+    if ((s32)window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }
-        guide_button = TAdPlyStatusGC::get_player_index();
+        guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[0]);
@@ -159,13 +157,13 @@ void TAdPlyStatusGC::update_shown() {
 void TAdPlyStatusGC::update_hidden() {
     TAdGuideButtonGC *guide_button;
     s32 port;
-    TAdPlyStatusGC::is_shown = 0;
+    is_shown = 0;
     if (window != NULL) {
         window->close();
         window = NULL;
     }
-    if ((s32)TAdPlyStatusGC::window_offset_index < 3) {
-        guide_button = TAdPlyStatusGC::get_player_index();
+    if ((s32)window_offset_index < 3) {
+        guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[1]);
@@ -182,7 +180,7 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
     if (load_result > 0) {
         if (state == STATE_CLOSED) {
             new_state = STATE_HIDDEN;
-            if ((s32)TAdPlyStatusGC::is_shown != 0) {
+            if ((s32)is_shown != 0) {
                 new_state = STATE_SHOWN;
             }
             state = new_state;
@@ -213,7 +211,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
     memset(text[1], 0, sizeof(text[1]));
     memset(text[2], 0, sizeof(text[2]));
     c = 0;
-    switch (TAdPlyStatusGC::window_offset_index) {
+    switch (window_offset_index) {
     case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
     case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
         record = get_character_save_record(0xFFFF);
@@ -252,12 +250,12 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         }
         flags = card.v2_flags;
         if (flags & 2) {
-            sprintf(text[0], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, TEXT_PLAYER_STATUS_UNKNOWN));
+            sprintf(text[0], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, TEXT_PLAYER_STATUS_HIDDEN));
         } else {
             sprintf(text[0], ":%s", get_class_name_text(card.char_class));
         }
         if (flags & 1) {
-            sprintf(text[1], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, TEXT_PLAYER_STATUS_UNKNOWN));
+            sprintf(text[1], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, TEXT_PLAYER_STATUS_HIDDEN));
         } else {
             sprintf(text[1], ":%s", get_section_id_name(card.section_id));
         }
@@ -265,17 +263,16 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
     }
 }
 
-void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
-    WindowDrawContext *draw_context = (WindowDrawContext *)context;
+void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
     char text[3][16];
     StatusPortraitQuad quad;
     NJS_POINT2 labels[3];
     NJS_POINT2 values[3];
     s32 i;
 
-    ((TWindowBase *)window)->draw_window_frame(draw_context);
+    window->draw_window_frame(draw_context);
     if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
-        ply_status_preview->get_status_sub()->textures->texaddr != 0) {
+        ply_status_preview->get_status_sub()->textures->texture != NULL) {
         quad = ply_status_portrait_quad;
         quad.values[0] = ply_status_portrait_quad.values[0] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[2] = ply_status_portrait_quad.values[2] + ply_status_window_offset_table[window_offset_index].x;

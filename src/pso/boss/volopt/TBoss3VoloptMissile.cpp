@@ -58,9 +58,7 @@ TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s
     model = boss3_volopt_resources->models[22].model;
     textures = boss3_volopt_resources->models[22].texlist;
     age = 0;
-    trail_rotation.z = 0;
-    trail_rotation.y = 0;
-    trail_rotation.x = 0;
+    trail_rotation.x = trail_rotation.y = trail_rotation.z = 0;
     trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, 274, 2);
     volopt_missile_expire_tick = (s32)TBoss3VoloptP02::get_float_param(3) + 240;
 }
@@ -79,7 +77,7 @@ void TBoss3VoloptMissile::run_task() {
         subtract_vector(&steer, &position);
         vec_set_length(&steer, TBoss3VoloptP02::get_float_param(1));
         vec3_add_to(&velocity, &steer);
-        vec_set_length((Vec *)&velocity, TBoss3VoloptP02::get_float_param(0));
+        vec_set_length(&velocity, TBoss3VoloptP02::get_float_param(0));
     }
     VecCopy(&prev_position, &position);
     vec3_add_to(&position, &velocity);

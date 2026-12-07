@@ -23,7 +23,7 @@ TObjBoss5PillarDemo *TObjBoss5PillarDemo::create() {
 }
 
 TObjBoss5PillarDemo::TObjBoss5PillarDemo(TObject *parent, Vec *pos) : TObjBoss5Pillar(parent, pos) {
-    m_name = TObjBoss5PillarDemo::name;
+    m_name = name;
     this->frame_step = 0.5f;
     this->models[0] = boss5_common_bml_resource->models[3].model;
     this->models[1] = boss5_common_bml_resource->models[4].model;

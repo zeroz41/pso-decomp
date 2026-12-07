@@ -7,8 +7,8 @@ class TItemWeaponDelsabersBuster : public TItemWeapon {
 public:
     virtual ~TItemWeaponDelsabersBuster();
     virtual void update_weapon();
-    TItemWeaponDelsabersBuster(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDelsabersBuster(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

@@ -6,10 +6,10 @@
 // Turns into one of the items its ItemPMT entry lists, picked at random.
 class TItemToolRandomItem : public TItemObject {
 public:
-    TItemToolRandomItem(TObject *parent, u8 *item);
+    TItemToolRandomItem(TObject *parent, TItemData *item);
     virtual ~TItemToolRandomItem();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

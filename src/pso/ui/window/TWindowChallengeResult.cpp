@@ -49,13 +49,13 @@ void measure_message_text_width_default(WindowTextEntry *entry) {
 }
 
 TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_seconds, s32 death_count)
-    : TWindowBase((u8 *)&challenge_result_window_descriptor, 4, (u8 *)get_window_layout_position(63)) {
+    : TWindowBase(&challenge_result_window_descriptor, 4, get_window_layout_position(63)) {
     s32 i;
     WindowTextEntry *e;
     TWindowLayoutNumber *count;
     s32 hours;
 
-    m_name = TWindowChallengeResult::class_name;
+    m_name = class_name;
     for (i = 0; i < ARRAY_COUNT(challenge_result_labels); i++) {
         e = (WindowTextEntry *)get_array_entry(i * 2);
         set_text_entry_string(e, challenge_result_labels[i], 0);
@@ -66,19 +66,19 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     e = (WindowTextEntry *)get_array_entry(3);
     text_builder_reset();
     hours = clear_seconds / 3600;
-    clear_seconds = clear_seconds % 3600;
+    clear_seconds %= 3600;
     if (hours > 99) {
         text_builder_append(challenge_time_limit_text);
     } else {
         append_padded_number(hours, 2);
         text_builder_append(":");
         s32 minutes = clear_seconds / 60;
-        clear_seconds = clear_seconds % 60;
+        clear_seconds %= 60;
         append_padded_number(minutes, 2);
         text_builder_append(":");
         append_padded_number(clear_seconds, 2);
     }
-    set_text_entry_string(e, (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(e, get_shared_text_buffer(), 0x20);
     count = static_cast<TWindowLayoutNumber *>(get_array_entry(5));
     count->value = death_count;
     count->calc_size();

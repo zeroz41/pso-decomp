@@ -16,25 +16,12 @@ s32 set_texture_list(NJS_TEXLIST *texlist) {
     return 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma scheduling off
-#pragma peephole off
-
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 s32 set_texture_num(s32 i) {
     GinjaTextureState *texture = current_render_context->textures->textures[i].texture;
     current_render_context->texture_header = &texture->surface->header;
     current_render_context->tlut_name = texture->tlut_name;
     return 1;
 }
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 
 void reset_texture_error(void) {
     texture_error.entry_index = -1;
@@ -43,7 +30,6 @@ void reset_texture_error(void) {
     texture_error.pad_0C = 0;
     texture_error.pad_10 = 0;
 }
-#pragma pop
 
 void copy_texture_data_and_flush(void *buf, const void *src, u32 size) {
     move_data(buf, src, size);
@@ -55,8 +41,8 @@ s32 copy_texture_pixel_range(GinjaTextureHeader *header, const void *src, s32 of
     u32 copyMax;
     u32 copyStart;
     u32 copyLen;
-    copyStart = offsetRaw & 0xFFFFFFFC;
-    copyMax = lengthRaw & 0xFFFFFFFC;
+    copyStart = offsetRaw & ~0x3;
+    copyMax = lengthRaw & ~0x3;
     if (copyMax == 0) {
         return 0;
     }
@@ -71,18 +57,13 @@ s32 copy_texture_pixel_range(GinjaTextureHeader *header, const void *src, s32 of
     copy_texture_data_and_flush((void *)(copyStart + (uaddr)header->pixels), src, copyLen);
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 copy_texture_pixels(GinjaTextureHeader *header, const void *src) {
     copy_texture_data_and_flush(header->pixels, src, header->size);
     return 0;
 }
-#pragma pop
 
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
     GinjaTextureState *texture;
@@ -128,8 +109,7 @@ s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
 s32 create_texture_state(u32 id, u32 tlut_name, GvrTextureDesc *desc) {
     GinjaTextureState *texture;
     GinjaSurfaceState *surface;
-    s32 slot;
-    slot = find_free_texture_slot(&texture, &surface);
+    s32 slot = find_free_texture_slot(&texture, &surface);
     if (slot < 0) {
         return -1;
     }
@@ -153,13 +133,9 @@ s32 create_texture_state(u32 id, u32 tlut_name, GvrTextureDesc *desc) {
     return slot;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_texlist_texture(NJS_TEXLIST *list, s32 index, s32 slot) {
     list->textures[index].texture = texture_states + slot;
 }
-#pragma pop
 
 s32 reload_texture_slot_pixels(s32 slot, const void *src) {
     GinjaSurfaceState *surface = texture_states[slot].surface;
@@ -174,15 +150,11 @@ s32 reload_texture_slot_pixels(s32 slot, const void *src) {
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
 void release_texture_slot(s32 slot) {
     release_texture_state(&texture_states[slot]);
 }
-#pragma pop
 
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 s32 bind_texlist_texture(NJS_TEXLIST *list, s32 index, u32 id, u32 tlut_name, GvrTextureDesc *desc, s32 *slot) {
     switch (reference_loaded_texture(id, tlut_name, desc->format, slot)) {
@@ -207,8 +179,6 @@ void notify_texture_state_ready(GinjaTextureState *state) {
 
 }
 
-#pragma push
-#pragma scheduling off
 s32 select_texture_by_surface_id(u32 id) {
     s32 index;
     GinjaTextureState *texture;
@@ -221,7 +191,6 @@ s32 select_texture_by_surface_id(u32 id) {
     current_render_context->tlut_name = texture->tlut_name;
     return 1;
 }
-#pragma pop
 
 s32 reload_texture_state_pixels(GinjaTextureState *texture, const void *src, u32 use_header) {
     GinjaSurfaceState *surface = texture->surface;
@@ -251,11 +220,6 @@ s32 reload_list_texture_pixels(s32 index, const void *src, u32 use_header) {
     return r;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma scheduling off
-#pragma peephole off
-#pragma scheduling off
 s32 release_texture_state(GinjaTextureState *texture) {
     GinjaSurfaceState *surface;
     if (texture->surface == NULL) {
@@ -275,4 +239,3 @@ s32 release_texture_state(GinjaTextureState *texture) {
     clear_unreferenced_texture_entry(texture);
     return 1;
 }
-#pragma pop

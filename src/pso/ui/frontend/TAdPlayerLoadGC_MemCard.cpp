@@ -24,8 +24,6 @@
 #include "dolphin/os/OSTime.h"
 #include <dolphin/vi.h>
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 u32 card_slot_state_flags;
 s32 lbl_805D5E34;
@@ -94,8 +92,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     s32 check_status;
     s32 error;
     if ((card_slot_state_flags & (0x400 << channel)) &&
-        ((result_code = CARDGetResultCode(channel), ((result_code == CARD_RESULT_IOERROR) != 0)) ||
-         (result_code == CARD_RESULT_WRONGDEVICE))) {
+        ((result_code = CARDGetResultCode(channel)) == CARD_RESULT_IOERROR || result_code == CARD_RESULT_WRONGDEVICE)) {
         error = MEMCARD_RESULT_DAMAGED;
         if (result_code == CARD_RESULT_WRONGDEVICE) {
             error = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
@@ -113,7 +110,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     if (sectorSize == 0x2000) {
         if (!(card_slot_state_flags & (4 << channel))) {
             mount_memcard(channel);
-            if ((u32)TAdPlayerLoadGC::get_load_result(channel) == (u32)MEMCARD_RESULT_DAMAGED) {
+            if ((u32)get_load_result(channel) == MEMCARD_RESULT_DAMAGED) {
                 card_result_code = MEMCARD_RESULT_DAMAGED;
                 return 0;
             }
@@ -298,12 +295,12 @@ void TAdPlayerLoadGC::load_banner_files() {
         banner_buffers[i] = NULL;
     }
     banner_file_buf = NULL;
-    banner_file_buf = xmalloc(0x1800);
+    banner_file_buf = xmalloc(CARD_SAVE_BANNER_SIZE);
     if (banner_file_buf == NULL) {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
-        banner_buffers[i] = xmalloc(2048);
+        banner_buffers[i] = xmalloc(CARD_SAVE_ICON_SIZE);
         if (banner_buffers[i] == NULL) {
             return;
         }
@@ -344,7 +341,7 @@ s32 verify_card_save_header(CardSaveDescriptor *file, void *image) {
     u32 crc = h->crc;
     u32 calc;
     h->crc = 0;
-    calc = calc_crc32_bitwise((u8 *)h, sizeof(*h));
+    calc = calc_crc32_bitwise(h, sizeof(*h));
     h->crc = crc;
     if (calc != crc) {
         return MEMCARD_RESULT_BAD_HEADER_CRC;
@@ -437,7 +434,7 @@ s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file
         h->size = t;
         size = file->size;
         h->crc = 0;
-        h->crc = calc_crc32_bitwise((u8 *)h, sizeof(*h));
+        h->crc = calc_crc32_bitwise(h, sizeof(*h));
     }
     memcpy(image, h, sizeof(*h));
     memcpy((u8 *)image + sizeof(*h), file->data, file->size);
@@ -615,7 +612,7 @@ s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
         switch (probe_result) {
         case CARD_RESULT_READY:
             if (!(card_slot_state_flags & (4 << chan))) {
-                if (((s32)mount_memcard(chan)) == 0) {
+                if ((mount_memcard(chan)) == 0) {
                     card_result_code = MEMCARD_RESULT_OK;
                     return 1;
                 }
@@ -635,12 +632,11 @@ s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
         card_result_code = MEMCARD_RESULT_NO_CARD;
         return MEMCARD_RESULT_NO_CARD;
     }
-    if ((TAdPlayerLoadGC::probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) ||
-        (TAdPlayerLoadGC::probe_and_check_card(chan) == 0)) {
+    if ((probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) || (probe_and_check_card(chan) == 0)) {
         card_result_code = MEMCARD_RESULT_NO_CARD;
         return MEMCARD_RESULT_NO_CARD;
     }
-    if (!(card_slot_state_flags & (4 << chan)) && (((s32)mount_memcard(chan)) != 0)) {
+    if (!(card_slot_state_flags & (4 << chan)) && ((mount_memcard(chan)) != 0)) {
         card_result_code = MEMCARD_RESULT_NO_CARD;
         return MEMCARD_RESULT_NO_CARD;
     }
@@ -665,9 +661,8 @@ s32 TAdPlayerLoadGC::find_card_file(s32 chan, const char *name) {
         card_result_code = MEMCARD_RESULT_NO_FILE;
         return MEMCARD_RESULT_NO_FILE;
     }
-    if (TAdPlayerLoadGC::probe_card_slot(chan) == 0 || poll_memcard_result(chan) != 0 ||
-        TAdPlayerLoadGC::probe_and_check_card(chan) == 0 ||
-        TAdPlayerLoadGC::check_memcard_status(chan) != MEMCARD_RESULT_OK) {
+    if (probe_card_slot(chan) == 0 || poll_memcard_result(chan) != 0 || probe_and_check_card(chan) == 0 ||
+        check_memcard_status(chan) != MEMCARD_RESULT_OK) {
         card_result_code = MEMCARD_RESULT_NO_FILE;
         return MEMCARD_RESULT_NO_FILE;
     }
@@ -723,7 +718,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
         card_result_code = MEMCARD_RESULT_NO_CARD;
         return MEMCARD_RESULT_NO_CARD;
     }
-    switch (TAdPlayerLoadGC::check_memcard_status(chan)) {
+    switch (check_memcard_status(chan)) {
     case MEMCARD_RESULT_BUSY:
         card_result_code = MEMCARD_RESULT_BUSY;
         return MEMCARD_RESULT_BUSY;
@@ -734,7 +729,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
     case MEMCARD_RESULT_OK:
         break;
     }
-    switch (TAdPlayerLoadGC::find_card_file(chan, name)) {
+    switch (find_card_file(chan, name)) {
     case MEMCARD_RESULT_NO_FILE:
         card_result_code = MEMCARD_RESULT_NO_FILE;
         return MEMCARD_RESULT_NO_FILE;
@@ -868,7 +863,7 @@ s32 init_memcard(s32, s32 chan, u8 *workArea, s32) {
         return MEMCARD_RESULT_BAD_CHANNEL;
     }
     for (i = 0; i < CARD_NUM_CHANS; i++) {
-        memcard_work_areas[i] = workArea + i * 0xA000;
+        memcard_work_areas[i] = workArea + i * CARD_WORKAREA_SIZE;
         mount_memcard(i);
     }
     card_result_code = MEMCARD_RESULT_OK;
@@ -985,10 +980,10 @@ u8 calc_day_in_cycle(DateStamp *date) {
     DateToSeconds(date, (int *)&seconds);
     if (seconds >= 0x5CB417D1U) {
         cycle_seconds = seconds - 0x5CB417D1U;
-        cycle_seconds = cycle_seconds % 0x26EE7FU;
+        cycle_seconds %= 0x26EE7FU;
     } else {
         cycle_seconds = 0x5CB417D1U - seconds;
-        cycle_seconds = cycle_seconds % 0x26EE7FU;
+        cycle_seconds %= 0x26EE7FU;
         cycle_seconds = 0x26EE7FU - cycle_seconds;
     }
     return (u8)(cycle_seconds / 86400U);
@@ -1001,9 +996,6 @@ u8 calc_day_of_week(u16 year, u8 month, u8 day) {
     }
     return (year + (year >> 2) - 15 + (13 * month + 8) / 5 + day) % 7;
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void DateToSeconds(DateStamp *ds, int *out) {
     s32 tbl[12];
@@ -1018,8 +1010,6 @@ void DateToSeconds(DateStamp *ds, int *out) {
     d += ds->day - 1;
     *out = ds->second + ((ds->minute + ((ds->hour + d * 24) * 60))) * 60;
 }
-
-#pragma pop
 
 int getDateStamp(DateStamp *out) {
     OSCalendarTime cal;

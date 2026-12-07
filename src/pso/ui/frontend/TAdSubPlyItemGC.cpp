@@ -12,14 +12,11 @@
 
 const char *TAdSubPlyItemGC::name = "TAdSubPlyItemGC";
 
-u8 level_text_buffer[64];
-
-#pragma push
-#pragma opt_common_subs off
+char level_text_buffer[64];
 
 TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
     u32 i;
-    m_name = TAdSubPlyItemGC::name;
+    m_name = name;
     for (i = 0; i < ARRAY_COUNT(alpha); i++) {
         alpha[i] = 0;
         visible[i] = 0;
@@ -28,14 +25,12 @@ TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
     }
 }
 
-#pragma pop
-
 TAdSubPlyItemGC::~TAdSubPlyItemGC() {}
 
 void TAdSubPlyItemGC::run_task() {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(level_pos); i++) {
-        level_pos[i].x = (180.0f + name_pos[i].x) - (f32)calc_text_width((char *)format_level_text(levels[i]));
+        level_pos[i].x = (180.0f + name_pos[i].x) - (f32)calc_text_width(format_level_text(levels[i]));
         level_pos[i].y = 20.0f + name_pos[i].y;
         if (visible[i] != 0) {
             alpha[i] += 0xB;
@@ -49,7 +44,7 @@ void TAdSubPlyItemGC::set_entry_text(PlayerSlotLabel *e) {
     strncpy(names[i], e->name, sizeof(names[i]) - 1);
     levels[i] = e->level;
     copy_vec2(&name_pos[i], &e->position);
-    level_pos[i].x = (180.0f + name_pos[i].x) - (f32)calc_text_width((char *)format_level_text(levels[i]));
+    level_pos[i].x = (180.0f + name_pos[i].x) - (f32)calc_text_width(format_level_text(levels[i]));
     level_pos[i].y = 20.0f + name_pos[i].y;
     alpha[i] = 0;
     visible[i] = 1;
@@ -62,9 +57,9 @@ void TAdSubPlyItemGC::hide_all_entries() {
     }
 }
 
-u8 *TAdSubPlyItemGC::format_level_text(int level) {
+char *TAdSubPlyItemGC::format_level_text(int level) {
     memset(level_text_buffer, 0, sizeof(level_text_buffer));
-    sprintf((char *)level_text_buffer, "LV%d", level);
+    sprintf(level_text_buffer, "LV%d", level);
     return level_text_buffer;
 }
 
@@ -78,10 +73,10 @@ void TAdSubPlyItemGC::render() {
                 draw_menu_text_scaled(1.0f + pos[i].x, name_pos[i].y, 0.39f, names[i], (alpha[i] << 24) | 0x111111);
                 draw_menu_text_scaled(pos[i].x, pos[i].y, 0.4f, names[i], (alpha[i] << 24) | 0xFFFFFF);
                 if (levels[i] != 0) {
-                    draw_menu_text_scaled(1.0f + level_pos[i].x, level_pos[i].y, 0.39f,
-                                          (const char *)format_level_text(levels[i]), (alpha[i] << 24) | 0x111111);
-                    draw_menu_text_scaled(level_pos[i].x, level_pos[i].y, 0.4f,
-                                          (const char *)format_level_text(levels[i]), (alpha[i] << 24) | 0xFFFFFF);
+                    draw_menu_text_scaled(1.0f + level_pos[i].x, level_pos[i].y, 0.39f, format_level_text(levels[i]),
+                                          (alpha[i] << 24) | 0x111111);
+                    draw_menu_text_scaled(level_pos[i].x, level_pos[i].y, 0.4f, format_level_text(levels[i]),
+                                          (alpha[i] << 24) | 0xFFFFFF);
                 }
             }
         }

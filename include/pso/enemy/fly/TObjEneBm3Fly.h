@@ -33,7 +33,8 @@ enum {
 
 struct TObjEneBm3Fly : public TObjEneDD_ST {
     // The mode numbers, named after their handlers in dispatch_action (ATTACK sets attacking, BREAKUP shatters the
-    // fly into a breakup model, DESTROY queues its destruction).
+    // fly into a breakup model, DESTROY queues its destruction). run_death_reaction picks STATE_BREAKUP after a
+    // ranged hit and STATE_DEATH_FALL otherwise.
     enum state_id {
         STATE_LAUNCH = 0,
         STATE_ORBIT = 1,

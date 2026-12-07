@@ -15,20 +15,20 @@
 
 TItemWeaponSRankCard::~TItemWeaponSRankCard() {}
 
-TItem *TItemWeaponSRankCard::create(u8 *item) {
+TItem *TItemWeaponSRankCard::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankCard(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     fan_flags = 0;
 }
 
 void TItemWeaponSRankCard::draw_held_model() {
-    if (test_weapon_flags(WEAPON_FLAG_ACTION_DONE) == 0U) {
+    if (test_weapon_flags(WEAPON_FLAG_ACTION_DONE) == 0) {
         draw_weapon_model();
     }
 }

@@ -31,11 +31,9 @@ s32 PlayerTechniqueState::technique_count() {
 }
 
 void PlayerTechniqueState::reset_tech_state() {
-    s32 n;
-    u8 v;
+    s32 n = technique_count();
+    u8 v = get_item_count_max();
     s32 i;
-    n = technique_count();
-    v = get_item_count_max();
     for (i = 0; i < n; i++) {
         levels[i] = v;
         caps[i] = v;
@@ -127,7 +125,7 @@ s32 PlayerTechniqueState::check_technique_level(s16 technique, u8 level) {
 }
 
 s32 is_valid_technique_slot(u8 slot) {
-    return (u8)((u8)(slot <= 15U));
+    return (u8)(slot <= 15U);
 }
 
 s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
@@ -137,10 +135,10 @@ s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
     if ((technique >= 0) && (technique < TECHNIQUE_COUNT)) {
         valid = 1;
     }
-    return (u8)((u8)valid);
+    return (u8)valid;
 }
 
-bool TObjPlayer::is_slot_within_limit(s8 cls, s16 tech, u8 level) {
+bool is_slot_within_limit(s8 cls, s16 tech, u8 level) {
     if (TObjPlayer::is_invalid_slot(level)) {
         return 1;
     }
@@ -148,7 +146,7 @@ bool TObjPlayer::is_slot_within_limit(s8 cls, s16 tech, u8 level) {
 }
 
 s32 TObjPlayer::is_invalid_slot(u8 level) {
-    return (u8)((u8)(level == 0xFF));
+    return (u8)(level == 0xFF);
 }
 
 s32 TObjPlayer::validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech) {

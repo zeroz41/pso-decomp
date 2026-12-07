@@ -57,8 +57,7 @@ TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(objec
 TObjNewFloorWin::~TObjNewFloorWin() {}
 
 void TObjNewFloorWin::open_window() {
-    const NJS_POINT2 *pos;
-    pos = get_window_layout_position(61);
+    const NJS_POINT2 *pos = get_window_layout_position(61);
     if (client < 0) {
         window = create_window_menu_default(pos, 1);
     } else {

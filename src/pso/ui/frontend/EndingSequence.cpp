@@ -77,10 +77,10 @@ TEndingMovie::TEndingMovie() : TObject(tl_04) {
     case DIFFICULTY_NORMAL:
     case DIFFICULTY_HARD:
     case DIFFICULTY_VERY_HARD:
-        new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 1, 0);
+        new TMovie(tl_00, "ending_normal.sfd", finish_movie, 0, 1, 0);
         break;
     case DIFFICULTY_ULTIMATE:
-        new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 0, 0);
+        new TMovie(tl_00, "ending_normal.sfd", finish_movie, 0, 0, 0);
         break;
     }
 }
@@ -107,14 +107,14 @@ NJS_TEXLIST *get_shared_capture_texture_list(void) {
 
 TItemWeaponSBerillsHands::~TItemWeaponSBerillsHands() {}
 
-TItem *create_s_berills_hands_weapon(u8 *item) {
+TItem *create_s_berills_hands_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSBerillsHands(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     if (get_item_index() == 1) {
         set_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);

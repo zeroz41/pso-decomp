@@ -49,7 +49,7 @@ TObjBoss5PillarSmoke *TObjBoss5Pillar::create_smoke(TObject *parent, NJS_OBJECT 
 
 TObjBoss5PillarSmoke::TObjBoss5PillarSmoke(TObject *parent, NJS_OBJECT *node) : TObject(parent) {
     s32 i;
-    m_name = TObjBoss5PillarSmoke::name;
+    m_name = name;
     this->count = 0;
     this->particles_a = NULL;
     this->particles_b = NULL;
@@ -126,8 +126,7 @@ void pillar_smoke_node_callback(NJS_OBJECT *node) {
 
 void place_pillar_smoke_at_node(TObjBoss5PillarSmoke *smoke, NJS_OBJECT *node) {
     Vec position;
-    s32 idx;
-    idx = boss5_pillar_demo_index - 1;
+    s32 idx = boss5_pillar_demo_index - 1;
     boss5_pillar_demo_index += 1;
     if (idx >= 0 && idx < smoke->count) {
         TCameraCtrl::transform_to_view(&pillar_smoke_node_origin, &position);

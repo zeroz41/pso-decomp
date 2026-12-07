@@ -85,7 +85,7 @@ void TPhotonYoulla::run_task() {
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
     }
-    if ((100.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 100.0f) && (requested_action == 1)) {
         spawn_photon_blast_attachment_effects(6);
         frame = 0;
         set_requested_action(0);
@@ -93,16 +93,16 @@ void TPhotonYoulla::run_task() {
     last_action = requested_action;
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    frame = frame + 1;
+    frame += 1;
     if ((f32)frame > 116.0f) {
         alpha = material_color.a;
         if (alpha > -1.0f) {
             material_color.a = alpha - 0.15f;
         }
     }
-    if (123.0f == (f32)frame) {
+    if ((f32)frame == 123.0f) {
         queue_destruction();
     }
 }

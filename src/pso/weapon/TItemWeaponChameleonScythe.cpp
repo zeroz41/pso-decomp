@@ -6,14 +6,14 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponChameleonScythe::create(u8 *item) {
+TItem *TItemWeaponChameleonScythe::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponChameleonScythe(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponChameleonScythe::TItemWeaponChameleonScythe(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponChameleonScythe::TItemWeaponChameleonScythe(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 

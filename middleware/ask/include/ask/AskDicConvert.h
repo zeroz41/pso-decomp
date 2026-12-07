@@ -42,7 +42,9 @@ void render_ask_text_page(void);
 void reset_entry_text_accumulator(void);
 void seek_ask_text_page(s32 pos, s32 mode);
 
-struct AskFreeLink { AskFreeLink *next; };
+union AskPoolCell;
+
+struct AskFreeLink { AskPoolCell *next; };
 
 // Every block is either free or occupied by one live node.
 union AskPoolCell {
@@ -70,5 +72,8 @@ struct FormatNumberTextAllModesTable {
     u8 kanji_digits[24];
     const u8 *sets[3];
 };
+
+// The number in front of each conversion candidate ("  1."; the page writer sets the digit).
+extern u8 candidate_number_label[];
 
 #endif

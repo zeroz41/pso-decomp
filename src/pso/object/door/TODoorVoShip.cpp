@@ -51,10 +51,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     view_range = 400.0f;
     model_radius = 200.0f;
     light_flags = SEAL_LIGHTS;
-    light_color.b = 0.0f;
-    light_color.g = 0.0f;
-    light_color.r = 0.0f;
-    light_color.a = 0.0f;
+    light_color.a = light_color.r = light_color.g = light_color.b = 0.0f;
     if (get_story_flag(STORY_FLAG_FOREST_MONUMENT) != 0) {
         light_flags &= ~SEAL_LIGHT_1;
     }
@@ -82,7 +79,7 @@ void TODoorVoShip::load_shared_resource() {
 
 void TODoorVoShip::free_static_data() {
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -98,7 +95,7 @@ void TODoorVoShip::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         set_texture_list(texlist);
-        draw_chunk_model_with_shape_motion(model, motion, (NJS_MOTION *)shape_motion, (f32)animation_frame);
+        draw_chunk_model_with_shape_motion(model, motion, shape_motion, animation_frame);
         set_texture_list(light_texlist);
         u32 flags = model_render_flags;
         saved_model_render_flags = flags;

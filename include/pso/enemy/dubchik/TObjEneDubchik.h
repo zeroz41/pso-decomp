@@ -70,7 +70,7 @@ public:
     TObjEneDubchik(TObject *parent, EnemyPlacement *set_data);
     virtual s32 update_shock_clock();
     virtual ~TObjEneDubchik();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_resources();
     void target_nearest_player(f32);

@@ -16,14 +16,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "AngleUnits.h"
 
-struct TevChannelTable {
-    GXTevColorChan chan[4];
-};
-
-struct TevSwapSelTable {
-    GXTevSwapSel sel[4];
-};
-
 static const TevChannelTable tev_channel_table = { GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA };
 static const TevSwapSelTable tev_swap_sel_table = { GX_TEV_SWAP1, GX_TEV_SWAP2, GX_TEV_SWAP3, GX_TEV_SWAP0 };
 
@@ -127,11 +119,12 @@ void set_shadow_material_state() {
 
 NJS_ARGB saved_model_draw_color;
 NJS_ARGB lbl_8050BED0; // no reference in the game
-f32 scratch_vec[8];
-f32 scratch_vec2[8];
-u32 scratch_vec3[8];
-u32 scratch_vec4[8];
-f32 scratch_vec5[16];
+// Each scratch block starts on a 32-byte boundary.
+Vec scratch_vec ATTRIBUTE_ALIGN(32);
+Vec scratch_vec2 ATTRIBUTE_ALIGN(32);
+Vec scratch_vec3 ATTRIBUTE_ALIGN(32);
+Vec scratch_vec4 ATTRIBUTE_ALIGN(32);
+f32 scratch_vec5[16] ATTRIBUTE_ALIGN(32);
 u32 scratch_rotation[16];
 NJS_ARGB player_feedback_light_color;
 NJS_ARGB color_draw_saved_color;
@@ -251,17 +244,15 @@ void set_depth_buffer_settings_3() {
 
 void restore_saved_depth_alpha_state(void) {
     depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
-    GXSetAlphaCompare((GXCompare)depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetAlphaCompare(depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(depth_buffer_settings.z_before_tex);
-    GXSetZMode(depth_buffer_settings.z_compare, (GXCompare)depth_buffer_settings.z_func,
-               depth_buffer_settings.z_update);
+    GXSetZMode(depth_buffer_settings.z_compare, depth_buffer_settings.z_func, depth_buffer_settings.z_update);
     set_material_alpha_compare_reference(depth_buffer_settings.alpha_ref);
 }
 
 u32 calc_pulse_flash_color(u8 r, u8 g, u8 b, s32 frame, s32 period, s32 start, s32 peak, s32 end) {
     f32 t;
-    s32 phase;
-    phase = frame % period;
+    s32 phase = frame % period;
     if (phase < start || phase > end) {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
@@ -393,7 +384,7 @@ f32 approach_vector_fixed_distance(const Vec *from, const Vec *to, Vec *out, f32
     d.y = to->y - from->y;
     d.z = to->z - from->z;
     len = vector_length(&d);
-    if (len <= step || 0.0f == len) {
+    if (len <= step || len == 0.0f) {
         out->x = to->x;
         out->y = to->y;
         out->z = to->z;
@@ -439,10 +430,9 @@ void direction_to_rotation_yx(Vec *dir, s32 *rot_a, s32 *rot_b) {
     *rot_b = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->z * dir->z + dir->x * dir->x));
 }
 
-void direction_to_rotation_xz(u8 *dir, s32 *rot_a, s32 *rot_b) {
-    Vec *v = (Vec *)dir;
-    *rot_b = -(s32)(RADIANS_TO_ANGLE * atan2_float(v->x, v->y));
-    *rot_a = RADIANS_TO_ANGLE * atan2_float(v->z, newton_sqrtf(v->x * v->x + v->y * v->y));
+void direction_to_rotation_xz(const Vec *dir, s32 *rot_a, s32 *rot_b) {
+    *rot_b = -(s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->y));
+    *rot_a = RADIANS_TO_ANGLE * atan2_float(dir->z, newton_sqrtf(dir->x * dir->x + dir->y * dir->y));
 }
 
 void direction_to_rotation_xy(Vec *dir, s32 *rot_a, s32 *rot_b) {

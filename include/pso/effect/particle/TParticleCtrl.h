@@ -35,7 +35,7 @@ public:
     // Moves the emitter.
     void set_position(Vec *pos);
     // Queues the emitter's destruction; nothing when it is NULL.
-    static void release(void *emitter);
+    static void release(TParticleCtrl *emitter);
     // Who owns the effect; a client id of NO_ENTITY_ID leaves it unchanged.
     void set_owner_id(u16 id);
     void set_tint_color(s32 tint);

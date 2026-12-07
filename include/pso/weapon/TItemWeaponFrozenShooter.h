@@ -6,8 +6,8 @@
 // The frozen shooter weapon class, made by TItemWeaponFrozenShooter::create.
 class TItemWeaponFrozenShooter : public TItemWeapon {
 public:
-    TItemWeaponFrozenShooter(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponFrozenShooter(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponFrozenShooter();
     virtual void emit_marker_effects();
     virtual void on_equipped();

@@ -17,22 +17,20 @@ void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) {
 
 TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
 
-TItem *TItemWeaponPArmsBlade::create(u8 *item) {
+TItem *TItemWeaponPArmsBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPArmsBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWeaponPArmsBlade::draw_held_model() {
-    s32 saved;
-    NJS_OBJECT *saved_model;
-    saved = get_photon_color_id();
-    saved_model = item_model;
+    s32 saved = get_photon_color_id();
+    NJS_OBJECT *saved_model = item_model;
     if (is_rand_below_threshold() == 0) {
         set_photon_color_id(8);
         item_render_state.set(4);
@@ -57,5 +55,8 @@ void TItemWeaponPArmsBlade::draw_held_model() {
 }
 
 s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
-    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32)rand()) < 0.3f)) >> 5;
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.3f) {
+        return 0;
+    }
+    return 1;
 }

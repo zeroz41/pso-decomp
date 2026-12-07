@@ -75,8 +75,7 @@ s32 get_normalized_mode() {
 }
 
 void challenge_set_boss_warp_disabled(s32 disabled) {
-    s32 value;
-    value = disabled;
+    s32 value = disabled;
     if (!is_challenge_mode_active()) {
         challenge4p_mode_state.boss_warp_disabled = 0;
         return;
@@ -438,14 +437,12 @@ s32 challenge_check_all_players_dead(void) {
 }
 
 s32 get_challenge_award_rank(s32 total, u16 card, s32 slot) {
-    s32 lo;
-    s32 hi;
+    s32 lo = challenge_set_min_time(slot);
+    s32 hi = challenge_set_max_time(slot);
     ChallengeStageRank *rank;
     s32 i;
     ChallengeRankThreshold *e;
     ChallengeRecord *record;
-    lo = challenge_set_min_time(slot);
-    hi = challenge_set_max_time(slot);
     if (get_character_save_record(card) == NULL) {
         return -4;
     }
@@ -548,11 +545,10 @@ s32 calc_min_challenge_progress() {
 s32 record_challenge_stage_clear(s32 seed, u16 card) {
     s32 result;
     s32 total;
-    s32 id;
+    s32 id = resolve_challenge_record_set(RECORD_SET_CURRENT);
     ChallengeRecord *record;
     s32 next;
     ChallengeStageRank *e;
-    id = resolve_challenge_record_set(RECORD_SET_CURRENT);
     result = -4;
     record_challenge_stage_time(seed, card, id);
     total = get_challenge_set_time(card, id);
@@ -563,7 +559,7 @@ s32 record_challenge_stage_clear(s32 seed, u16 card) {
         result = get_challenge_award_rank(total, card, id);
         next = result + 1;
         e = challenge_set_rank(record, id);
-        if ((s32)decode_challenge_count((u32)(e->rank)) < next) {
+        if (decode_challenge_count((u32)e->rank) < next) {
             e->rank = encode_challenge_value(next);
         }
     }
@@ -590,7 +586,7 @@ s32 TLobby::get_clamped_time_limit() {
 }
 
 s32 TLobby::is_value_out_of_range(s32 seed) {
-    if ((seed < TLobby::get_clamped_time_limit()) || (seed > 0x8C9F)) {
+    if ((seed < get_clamped_time_limit()) || (seed > 0x8C9F)) {
         return 1;
     }
     return 0;
@@ -693,7 +689,7 @@ void setup_split_screen(void) {
         split_screen_challenge_created = 1;
         split_screen_flag = 0;
         set_split_screen_name("Area00");
-        i = 0U;
+        i = 0;
         do {
             player = get_player_by_client_id(i);
             char_data = TAdSinglePlyChrSelectGC::get_char_index(i);
@@ -721,30 +717,22 @@ void save_challenge_tombstone_spot(s32 client) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-extern "C" {
-extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
-    volatile TObjTombstoneSpot *output = destination;
-    const volatile TObjTombstoneSpot *input = source;
-    output->phase = input->phase;
-    output->layout = input->layout;
-    output->floor = input->floor;
-    output->pad_3 = input->pad_3;
+void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
+    destination->phase = source->phase;
+    destination->layout = source->layout;
+    destination->floor = source->floor;
+    destination->pad_3 = source->pad_3;
 #ifdef __MWERKS__
     __memcpy(&destination->position, &source->position, sizeof(Vec));
 #else
     destination->position = source->position;
 #endif
 }
-}
-
-#pragma pop
 
 void spawn_player_tombstones2() {
     s32 i;
     ChallengeClientRecords *r;
-    const TObjTombstoneSpot *t;
+    TObjTombstoneSpot *t;
     reset_tombstone_values();
     for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) {
         r = &challenge4p_mode_state.client_records[i];
@@ -849,10 +837,6 @@ void TChallenge4P::run_task() {
 // The constructor and destructor address the vtable from the unit's data block,
 // so they are compiled after it.
 #pragma defer_codegen on
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_max_size(16)
 
 TChallenge4P::TChallenge4P(TObject *parent) : TObject(parent) {
     m_name = challenge4p_class_name;

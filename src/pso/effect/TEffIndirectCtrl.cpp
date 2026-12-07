@@ -28,6 +28,10 @@ const char *indinfo_dat_filename = "indinfo.dat";
 const char *TEffIndirectCtrl::class_name = "TEffIndirectCtrl";
 
 TEffIndirectSource *TEffIndirectCtrl::source_buffers[8];
+
+// indirect.dat holds the eight source textures, one after the other.
+enum IndirectDatSize { INDIRECT_DAT_SIZE = sizeof(TEffIndirectSource) * ARRAY_COUNT(TEffIndirectCtrl::source_buffers) };
+
 TEffIndirectCtrl *indirect_effect_ctrl_table[6];
 TEffIndirectRecipe *indirect_recipe_buffer;
 u8 indirect_effect_ctrl_count;
@@ -57,7 +61,7 @@ void load_indirect_info() {
     indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(INDIRECT_RECIPE_COUNT * sizeof(TEffIndirectRecipe));
     memset(indirect_recipe_buffer, 0, INDIRECT_RECIPE_COUNT * sizeof(TEffIndirectRecipe));
 
-    indirect_effect_tile_buffer = (u16 *)xmalloc(0x2000);
+    indirect_effect_tile_buffer = (u16 *)xmalloc(64 * 64 * sizeof(u16));
     if (indirect_effect_tile_buffer != NULL) {
         i = 0;
         do {
@@ -76,7 +80,7 @@ u32 get_indirect_tile_coord(u8 x, u8 y, s32 width) {
     if (indirect_effect_tile_buffer != NULL) {
         return indirect_effect_tile_buffer[x + (y << 6)];
     }
-    return 0U;
+    return 0;
 }
 
 void TEffIndirectCtrl::free_buffers() {
@@ -92,12 +96,11 @@ void TEffIndirectCtrl::free_buffers() {
 
 void load_indirect_dat() {
     s32 i;
-    s32 fail;
+    s32 fail = 0;
     s32 j;
     u8 *buf;
     u8 *p;
     s32 k;
-    fail = 0;
     for (i = 0; i < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); i++) {
         TEffIndirectCtrl::source_buffers[i] = NULL;
     }
@@ -115,10 +118,10 @@ void load_indirect_dat() {
             }
         }
     }
-    p = (u8 *)xmalloc(0x8100);
+    p = (u8 *)xmalloc(INDIRECT_DAT_SIZE);
     if (p != NULL) {
         buf = p;
-        if (read_disc_file(indirect_dat_filename, p) == 0x8100) {
+        if (read_disc_file(indirect_dat_filename, p) == INDIRECT_DAT_SIZE) {
             for (k = 0; k < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); k++) {
                 memcpy(TEffIndirectCtrl::source_buffers[k], p, sizeof(TEffIndirectSource));
                 p += sizeof(TEffIndirectSource);
@@ -172,22 +175,19 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
     s32 pym;
     s16 off16;
     u32 first;
-    u32 flags;
-    s32 count;
+    u32 flags = 0;
+    s32 count = 0;
     u32 start;
     u32 at;
     s32 axis;
     s32 line;
     s32 k;
-    s32 offset;
+    s32 offset = (s32)(((f32)(u8)amplitude) * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)phase))));
     s32 i;
     s32 j;
     s32 v;
     u32 idx;
     u32 w;
-    flags = 0;
-    count = 0;
-    offset = (s32)(((f32)(u8)amplitude) * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)phase))));
     if (scroll_x != 0) {
         flags |= 1;
         count = 1;
@@ -219,7 +219,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
     off16 = offset;
     for (axis = 0; axis < count; axis++) {
         first = flags & 1;
-        start = (u32)((first) ? (pxm) : (pym));
+        start = first ? pxm : pym;
         for (line = 0; line < 64; line++) {
             off16++;
             off16--;
@@ -304,7 +304,7 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
                                 (f32)row);
             v = *pixels;
             if ((s16)v != 0xFF) {
-                v = v + off;
+                v += off;
                 if ((s16)v >= 0xFF) {
                     v = 254;
                 }
@@ -363,8 +363,8 @@ TEffIndirectCtrl::~TEffIndirectCtrl() {
 }
 
 void TEffIndirectCtrl::copy_and_flush_texture(u8 *source) {
-    memcpy(pixels, source, 0x1000);
-    DCFlushRange(pixels, 0x1000);
+    memcpy(pixels, source, sizeof(source_buffers[0]->pixels));
+    DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }
 
 void TEffIndirectCtrl::run_task() {
@@ -395,23 +395,23 @@ void TEffIndirectCtrl::eff_indirect_update_and_flush() {
     copy_and_flush_texture(get_indirect_source_pixels(source_index));
     update_indirect_texture_wave(pixels, (s32)horizontal_amplitude, vertical_amplitude, horizontal_phase,
                                  vertical_phase, recipe->phase_step);
-    DCFlushRange(pixels, 0x1000);
+    DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }
 
 void TEffIndirectCtrl::update_eff_indirect() {
     copy_and_flush_texture(get_indirect_source_pixels(source_index));
     deform_indirect_texture_wave(pixels, (s32)horizontal_amplitude, vertical_amplitude, horizontal_phase,
                                  vertical_phase, recipe->phase_step);
-    DCFlushRange(pixels, 0x1000);
+    DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }
 
 void TEffIndirectCtrl::update_scroll_mode() {
     s32 rate;
     copy_and_flush_texture(get_indirect_source_pixels(source_index));
     rate = (s32)horizontal_amplitude;
-    scroll_phase = scroll_phase + recipe->variation;
+    scroll_phase += recipe->variation;
     deform_indirect_texture_scroll(pixels, horizontal_phase, vertical_phase, rate, scroll_phase);
-    DCFlushRange(pixels, 0x1000);
+    DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }
 
 void setup_indirect_tev_alternate(TEffIndirectCtrl *ctrl, s32 unused, s32 sampler, s32 scale) {

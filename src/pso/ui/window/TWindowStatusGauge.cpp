@@ -143,8 +143,7 @@ void TWindowStatusGauge::draw_status_gauge_bar(WindowDrawContext *ctx, NJS_POINT
 
 void TWindowStatusGauge::draw_gauge_frame(WindowDrawContext *ctx, NJS_POINT2 *pos, f32 depth) {
     TexturedQuad q;
-    f32 w;
-    w = this->length - -2.0f;
+    f32 w = this->length - -2.0f;
     q.x0 = -1.0f + pos->x;
     q.y0 = -1.0f + pos->y;
     q.x1 = 20.0f + q.x0;
@@ -191,14 +190,3 @@ void TWindowStatusGauge::calc_bar_width() {
     }
     this->width = v;
 }
-
-void TWindowLayoutEntry::render(WindowDrawContext *) {}
-
-void TWindowLayoutEntry::update() {}
-
-TWindowLayoutEntry::TWindowLayoutEntry(s32 client) {
-    this->flags = 0;
-    this->client = client;
-}
-
-TWindowLayoutEntry::~TWindowLayoutEntry() {}

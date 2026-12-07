@@ -17,13 +17,13 @@ void set_texture_palette_bank(GinjaTextureState *texture, s32 bank);
 void set_context_texture_palette_bank(s32 index, s32 bank);
 
 
-// A GVPL palette chunk: the palette's GX format and entry count, then its entries.
+// A GVPL palette chunk: the palette's GX format, bank, first entry and entry count, then its entries.
 typedef struct GvplChunk {
     u32 magic;
     u32 size;
     u16 format;
-    s16 pad_0A;
-    s16 pad_0C;
+    s16 bank;
+    s16 offset;
     s16 entry_count;
     u8 data[1];
 } GvplChunk;
@@ -32,8 +32,8 @@ typedef struct GvplChunk {
 typedef struct GvplPalette {
     void *data;
     u16 format;
-    s16 pad_06;
-    s16 pad_08;
+    s16 bank;
+    s16 offset;
     s16 entry_count;
 } GvplPalette;
 

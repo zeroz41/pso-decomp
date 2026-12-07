@@ -158,7 +158,7 @@ void TObjEneRe7Berura::load_static_resources() {
     u8 *buf;
     s32 i;
     void *p;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         r = load_enemy_bml_resource_named(&ene_berura_bml_descriptor, "bm_ene_re7_berura_a.bml");
     } else {
         r = load_enemy_bml_resource(&ene_berura_bml_descriptor);
@@ -194,7 +194,7 @@ void TObjEneRe7Berura::load_static_resources() {
             re7_berura_shared_resource->motions[re7_berura_animation_definitions[e->action].motion].motion;
         set_motion_packed_rotation();
         bind_motion_context(ent, e->launch_frame);
-        TObjEneRe7Berura::capture_arm_matrices(m, e);
+        capture_arm_matrices(m, e);
         clear_motion_packed_rotation();
         e->first_object = find_model_node(m, e->first_node);
         e->last_object = find_model_node(m, e->last_node);
@@ -229,7 +229,7 @@ void TObjEneRe7Berura::load_static_resources() {
     vecs[0].x = 10.0f;
     vecs[2].x = 10.0f;
     sampled->sample(
-        (NJS_OBJECT *)re7_berura_shared_resource->models->model,
+        re7_berura_shared_resource->models->model,
         (NJS_MOTION *)re7_berura_shared_resource->motions[re7_berura_animation_definitions[2].motion].motion, pair,
         vecs);
     for (i = 0; i < 1; i++) {
@@ -252,7 +252,7 @@ void TObjEneRe7Berura::load_static_resources() {
     }
 }
 
-void *TObjEneRe7Berura::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneRe7Berura::create(EnemyPlacement *set_data) {
     return new TObjEneRe7Berura(tl_04, set_data);
 }
 
@@ -313,7 +313,7 @@ void TObjEneRe7Berura::init_enemy() {
     current_arm = 1;
     punch = spawn_punch();
     arm_fade.reset_color();
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         arm_fade.set_rate_from_divisor(10);
     }
     for (i = 0; i < 2; i++) {
@@ -365,7 +365,7 @@ void TObjEneRe7Berura::run_task() {
     }
     if (update_status_effects() != 4) {
         update_action_state();
-        texture_scroll = texture_scroll + texture_scroll_speed;
+        texture_scroll += texture_scroll_speed;
         texture_scroll = (u8)texture_scroll;
     }
     update_collision_center();
@@ -382,11 +382,11 @@ void TObjEneRe7Berura::run_death_reaction() {
 }
 
 void TObjEneRe7Berura::run_hit_reaction() {
-    if ((status_flags & BERURA_NO_FLINCH) || ((s32)(referenceHp - hp) < (s32)((s16)hpmax / 5))) {
+    if ((status_flags & BERURA_NO_FLINCH) || ((s32)(referenceHp - hp) < (s32)(hpmax / 5))) {
         clear_attack_receipts();
         return;
     }
-    if ((s16)mode != STATE_DAMAGE) {
+    if (mode != STATE_DAMAGE) {
         transition_enemy_state(STATE_DAMAGE);
     }
 }
@@ -416,8 +416,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     f32 s;
     f32 limit;
     f32 d;
-    f32 best;
-    best = 0.0f;
+    f32 best = 0.0f;
     id = NO_ENTITY_ID;
     limit = cos_table_lookup(ANGLE_DEGREES(15));
     s = sin_table_lookup(rotation.y);
@@ -429,7 +428,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
             VecCopy(&v, &p->position);
             subtract_vector(&v, &body_center);
             v.y = 0.0f;
-            d = normalize_vector_xz((&v));
+            d = normalize_vector_xz(&v);
             if (d < 400.0f && d > best && __fmadds(s, v.x, c * v.z) > limit &&
                 csnLookAt(&body_center, &p->body_center) == 0) {
                 id = p->get_entity_id();
@@ -476,7 +475,7 @@ s32 TObjEneRe7Berura::collect_node_matrices(NJS_OBJECT *obj, s32 idx) {
         }
         idx++;
         if (!(flags & NJD_EVAL_BREAK)) {
-            idx = TObjEneRe7Berura::collect_node_matrices(obj->child, idx);
+            idx = collect_node_matrices(obj->child, idx);
         }
         pop_matrix();
         obj = obj->sibling;
@@ -620,7 +619,7 @@ void TObjEneRe7Berura::play_band_sound() {
 
 s32 TObjEneRe7Berura::check_death_trigger() {
     if (is_confused()) {
-        transition_enemy_state((s16)STATE_CONFUSED);
+        transition_enemy_state(STATE_CONFUSED);
         return 1;
     }
     return 0;
@@ -673,7 +672,7 @@ void TObjEneRe7Berura::handle_message_transition(s32 msg) {
     case ENEMY_STATE_UPDATE:
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state((s16)STATE_FADE_IN);
+        transition_enemy_state(STATE_FADE_IN);
         break;
     }
 }
@@ -687,7 +686,7 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         set_intangible();
         flags = status_flags;
         status_flags = flags & ~(BERURA_HIDDEN | BERURA_NO_FLINCH);
-        status_flags = status_flags | BERURA_BODY_FADE;
+        status_flags |= BERURA_BODY_FADE;
         this->set_next_mode(STATE_EMERGE);
         body_fade.start_fade_in();
         play_area_se_with_particle(&position);
@@ -695,7 +694,7 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (body_fade.advance_toward_max() != 0) {
-            transition_enemy_state((s16)STATE_EMERGE);
+            transition_enemy_state(STATE_EMERGE);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -755,7 +754,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
                 accum += 0.5f;
                 texture_scroll_speed = floor_to_float(accum);
                 if (texture_scroll_speed >= 12) {
-                    counter = counter | 2;
+                    counter |= 2;
                     texture_scroll_speed = 12;
                 }
             }
@@ -842,7 +841,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
                 update_velocity();
                 step = NO_TARGET_STEP_TARGET_FOUND;
             } else {
-                counter = counter + 1;
+                counter += 1;
                 if (counter > 60) {
                     counter = 0;
                     step = NO_TARGET_STEP_FADE_OUT;
@@ -904,7 +903,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
         case WALK_STEP_PICK_DIRECTION:
             if (enemy_has_live_target() != 0) {
                 target_angle =
-                    (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                    (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             } else {
                 target_angle = rotation.y;
             }
@@ -919,15 +918,15 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
             update_ground_contact();
             break;
         case WALK_STEP_WALK:
-            if (TObjEneDD::check_v2_mode()) {
+            if (check_v2_mode()) {
                 if (acquire_target_in_view() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
                     counter = WALK_STEP_TARGET_IN_VIEW;
                 } else {
                     if (enemy_has_live_target() != 0) {
-                        target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE *
-                                                       atan2_float(destination_direction.x, destination_direction.z));
+                        target_angle = (u16)(s32)(RADIANS_TO_ANGLE *
+                                                  atan2_float(destination_direction.x, destination_direction.z));
                     } else {
                         target_angle = rotation.y;
                     }
@@ -937,7 +936,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                 accum += 0.28f;
                 if (accum >= 20.0f) {
                     accum = 0.0f;
-                    step = step + 1;
+                    step += 1;
                     if ((step >= 2) && (destination_distance > 80.0f) && is_arm_ready() &&
                         (acquire_target_in_view() != 0)) {
                         step = 0;
@@ -975,7 +974,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         for (s32 i = 0; i < 2; i++) {
             hand_emitters[i] = 0;
         }
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             re7_berura_animation_definitions[4].speed = 2.0f;
             re7_berura_animation_definitions[3].speed = 2.0f;
         } else {
@@ -1121,7 +1120,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             if (is_passing_frame(16.0f) && (enemy_check_target_valid() != 0)) {
                 if (current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     if (current_target->receive_physical_attack(this, 1.0f) > 0.0f) {
-                        if (TObjEneDD::check_v2_mode()) {
+                        if (check_v2_mode()) {
                             if (random_ratio() <= 0.1f) {
                                 TObjEneDD::inflict_paralysis(this, current_target);
                             }
@@ -1150,7 +1149,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             }
             break;
         case MELEE_STEP_REST:
-            counter = counter + 1;
+            counter += 1;
             if (counter >= 50) {
                 step = MELEE_STEP_TURN;
                 requested_action = 1;
@@ -1163,12 +1162,8 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
-    s32 t;
-    s32 v;
+    int v; // an int step, not s32 like target_angle
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
@@ -1188,10 +1183,9 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        step = step + 1;
-        t = target_angle;
-        if (t > 0) {
-            target_angle = t - 0xB;
+        step += 1;
+        if (target_angle > 0) {
+            target_angle -= 0xB;
             v = (target_angle > 0x100) ? 0x100 : target_angle;
             if (turn_total > 0) {
                 rotation.y += v;
@@ -1211,7 +1205,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         status_flags &= ~BERURA_NO_FLINCH;
-        dizzy_level = dizzy_level + 1;
+        dizzy_level += 1;
         node1_color = -1;
         texture_scroll_speed = 12;
         reset_turn_total();
@@ -1219,15 +1213,13 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     }
 }
 
-#pragma pop
-
 void TObjEneRe7Berura::state_patrol(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        status_flags = status_flags & ~(BERURA_HIDDEN | BERURA_BODY_FADE);
-        status_flags = status_flags | BERURA_NO_FLINCH;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE);
+        status_flags |= BERURA_NO_FLINCH;
         set_next_mode(STATE_CONFUSED);
         step = 0;
         target_angle = rotation.y + 0x3800;
@@ -1242,12 +1234,12 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         if (!is_motion_blending()) {
             play_speed = 1.6f;
         }
-        rotation.y = rotation.y + 0x280;
+        rotation.y += 0x280;
         update_ground_contact();
         check_collisions();
         break;
     case ENEMY_STATE_LEAVE:
-        status_flags = status_flags & ~BERURA_NO_FLINCH;
+        status_flags &= ~BERURA_NO_FLINCH;
         break;
     }
 }
@@ -1325,7 +1317,7 @@ void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
     case 2:
         berura_node_saved_render_flags = model_render_flags;
-        model_render_flags &= 0xFFFF7FFF;
+        model_render_flags &= ~0x8000;
         break;
     case 3:
         model_render_flags = berura_node_saved_render_flags;
@@ -1363,7 +1355,7 @@ void TObjEneRe7Berura::advance_state(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
     case 25:
         berura_node_saved_render_flags = model_render_flags;
-        model_render_flags &= 0xFFFF7FFF;
+        model_render_flags &= ~0x8000;
         break;
     case 26:
         model_render_flags = berura_node_saved_render_flags;
@@ -1405,7 +1397,7 @@ void TObjEneRe7Berura::render() {
         }
         update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         model_render_flags &= ~0x810;
         toggle_particle_effect();
         for (i = 0; i < 2; i++) {
@@ -1446,13 +1438,13 @@ void TObjEneRe7Berura::render() {
                     draw_arms = 0;
                 }
                 if (draw_arms != 0) {
-                    set_chunk_model_node_callback(TObjEneRe7Berura::demo_frame_callback);
+                    set_chunk_model_node_callback(demo_frame_callback);
                     draw();
                     set_chunk_model_node_callback(0);
                 }
                 fade->clear_flag_and_notify();
             } else {
-                set_chunk_model_node_callback(TObjEneRe7Berura::demo_frame_callback);
+                set_chunk_model_node_callback(demo_frame_callback);
                 if (visible == 1) {
                     draw();
                 } else {
@@ -1471,7 +1463,7 @@ void TObjEneRe7Berura::render() {
                         draw_body = 0;
                     }
                     if (draw_body != 0) {
-                        set_chunk_model_node_callback(TObjEneRe7Berura::advance_state);
+                        set_chunk_model_node_callback(advance_state);
                         draw();
                         set_chunk_model_node_callback(0);
                     }
@@ -1479,7 +1471,7 @@ void TObjEneRe7Berura::render() {
                 }
             } else if (cam != 0) {
                 fade->set_flags_and_apply_damage_color();
-                set_chunk_model_node_callback(TObjEneRe7Berura::advance_state);
+                set_chunk_model_node_callback(advance_state);
                 draw();
                 set_chunk_model_node_callback(0);
                 fade->clear_flag_and_notify();

@@ -10,15 +10,17 @@ enum game_mode_scene_id {
     GAME_MODE_SCENE_STORY_SELECT = 4,
     GAME_MODE_SCENE_SELECT_GAME_MODE = 5,
     GAME_MODE_SCENE_SINGLE_PLY_CHR_SELECT = 6,
-    GAME_MODE_SCENE_MULTI_PLY_CHR_SELECT = 7,
+    GAME_MODE_SCENE_MULTI_PLY_CHR_SELECT = 7, // TAdMultiPlyChrSelectGC mode 0
     GAME_MODE_SCENE_TIME_SET = 8,
     GAME_MODE_SCENE_MULTI_SAVE = 9,
     GAME_MODE_SCENE_MULTI_CONFIRM = 10,
     GAME_MODE_SCENE_MULTI_CHG_GAME_MODE = 11,
-    GAME_MODE_SCENE_MULTI_SEL_GAME_MODE = 12,
-    // The game set-up screen again, from the change menu ("Returning to Game Set Up Selection screen").
+    GAME_MODE_SCENE_MULTI_SEL_GAME_MODE = 12, // TAdMultiSelGameModeGC mode 0
+    // The game set-up screen again, from the change menu ("Returning to Game Set Up Selection screen"):
+    // TAdMultiSelGameModeGC mode 1 (set_mode_state_0d).
     GAME_MODE_SCENE_MULTI_SEL_GAME_MODE_CHANGE = 13,
     // The multi-player character select with the "Save Character Data" title, from the change menu's "Ending game."
+    // once check_players_ready: TAdMultiPlyChrSelectGC mode 1.
     GAME_MODE_SCENE_MULTI_PLY_CHR_SAVE = 14,
     GAME_MODE_SCENE_ENTER_SERIAL_ACCESS = 15,
     GAME_MODE_SCENE_ENTER_PASSWORD = 16,
@@ -29,13 +31,14 @@ enum game_mode_scene_id {
     GAME_MODE_SCENE_EX_NET_CONFIRM = 21,
     GAME_MODE_SCENE_TRIAL_MODEM_CHK = 22,
     GAME_MODE_SCENE_TRIAL_AGREEMENT = 23,
-    // The multi-player character select again, from the change menu ("Returning to Character Selection screen").
+    // The multi-player character select again, from the change menu ("Returning to Character Selection screen"),
+    // after reset_slot_selections: TAdMultiPlyChrSelectGC mode 2.
     GAME_MODE_SCENE_MULTI_PLY_CHR_CHANGE = 24,
     GAME_MODE_SCENE_ENTER_PPP_PASS = 25,
     GAME_MODE_SCENE_PSO_PASS_SAVE = 26,
     GAME_MODE_SCENE_SYSTEM_FILE_CHECK = 27,
     GAME_MODE_SCENE_EP3_EXIST = 28,
-    GAME_MODE_SCENE_NONE = 29,
+    GAME_MODE_SCENE_NONE = 29, // the start value: no scene
 };
 
 // Scene change request (game_mode_scene_change_state): the open_*_scene functions set the next scene and

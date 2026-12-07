@@ -81,7 +81,7 @@ void TBoss2Joint::apply_poison_status() {}
 TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor,
                          TBoss2JointMaterial *body_material, TBoss2JointMaterial *rim_material)
     : TObjEneDD(parent) {
-    m_name = TBoss2Joint::name;
+    m_name = name;
     init_common_from(static_cast<TObjBase *>(parent));
     this->entity_id = entity_id;
     this->set_index = set_index;
@@ -91,9 +91,6 @@ TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Ve
     initialize_enemy_state(RT_INDEX_DE_ROL_LE);
     init_params();
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TBoss2Joint::init_params() {
     init_position_vectors();
@@ -118,8 +115,6 @@ void TBoss2Joint::init_params() {
     flash = 0.0f;
     copy_argb(&flash_color, (NJS_ARGB *)joint_flash_colors);
 }
-
-#pragma pop
 
 TBoss2Joint::~TBoss2Joint() {
     free_collision_body_parts(this);
@@ -210,9 +205,6 @@ void TBoss2Joint::start_flash(s32 kind) {
     copy_argb(&flash_color, (NJS_ARGB *)&joint_flash_colors[kind]);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss2Joint::update_flash_color() {
     f32 t;
     if (joint_flags & SHELL_BROKEN) {
@@ -236,8 +228,6 @@ void TBoss2Joint::update_flash_color() {
         color |= joint_white_rgb;
     }
 }
-
-#pragma pop
 
 void TBoss2Joint::start_pad_flash() {
     start_flash(FLASH_PAD);

@@ -17,7 +17,6 @@
 #include "fused.h"
 
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 LAYOUT_ASSERT(WallPolygonSize, sizeof(WallPolygon) == 0x28);
 
@@ -87,17 +86,13 @@ CsnHit *csnVectorUnder(Vec *origin, CsnGroup **cached_groups, u32 mask) {
         } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
             hit = NULL;
         }
-    } else {
-        if (evaluate_ground_triangles(origin, mask, cached_groups) != 0) {
-            goto done;
-        }
+    } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
         if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
             hit = NULL;
         } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
             hit = NULL;
         }
     }
-done:
     csn_debug_hook_query_name("csnVectorUnder(Use Buffer)");
     return hit;
 }
@@ -142,22 +137,19 @@ WallRayResult *query_prepared_wall_polygons(WallRayQuery *query) {
 
 CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
     Vec d;
-    s32 n;
+    s32 n = 0;
     CsnGroup *w;
-    CsnGroup **src;
-    CsnGroup **dst;
+    CsnGroup **src = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    CsnGroup **dst = csn_query_groups;
     f32 len;
     f32 lenSq;
     f32 inv;
     f32 r;
     f32 dsq;
-    n = 0;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    dst = csn_query_groups;
     vsub(a, b, &d);
     len = vector_length(&d);
     lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
+    if (lenSq == 0.0f) {
         lenSq = 1e-5f;
     }
     inv = 1.0f / lenSq;
@@ -184,9 +176,6 @@ CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
     return csn_query_groups[0];
 }
 
-#pragma push
-#pragma scheduling off
-
 void WallPolygon::copy_wall_polygon(const CsnFace *source) {
     // The first two indices are one aligned word in each record.
     *reinterpret_cast<u32 *>(face.vertex) = *reinterpret_cast<const u32 *>(source->vertex);
@@ -197,21 +186,17 @@ void WallPolygon::copy_wall_polygon(const CsnFace *source) {
     face.radius = source->radius;
 }
 
-#pragma pop
-
-s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
-    const volatile Vec *pos = origin;
+s32 prepare_wall_query_polygons(Vec *pos, f32 r, u32 mask) {
     s32 i;
     s32 count;
     s32 cnt;
     CsnFace *face;
     CsnModel *model;
     WallPolygon *out;
-    CsnGroup **src;
+    CsnGroup **src = TObjMapCsn::get_collision_controller()->get_collision_groups();
     CsnGroup *g;
     s32 n;
     CsnGroup **dst;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
     if (src == NULL) {
         return 0;
     }
@@ -220,9 +205,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
     while ((g = *src++) != NULL) {
         if (g->flags & mask) {
             f32 b;
-            const volatile f32 &center_z = g->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
+            f32 dz = g->center.z - pos->z;
             f32 dx = g->center.x - pos->x;
             b = r + g->radius;
             b *= b;
@@ -243,9 +226,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
         count = model->face_count;
         face = model->faces;
         for (i = 0; i < count; face++, i++) {
-            const volatile f32 &center_z = face->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
+            f32 dz = face->center.z - pos->z;
             f32 dx = face->center.x - pos->x;
             f32 b = r + face->radius;
             b *= b;
@@ -265,21 +246,18 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
 
 CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
     Vec d;
-    s32 n;
+    s32 n = 0;
     CsnGroup *w;
-    CsnGroup **src;
-    CsnGroup **dst;
+    CsnGroup **src = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    CsnGroup **dst = csn_query_groups;
     f32 len;
     f32 lenSq;
     f32 inv;
     f32 r;
     f32 dsq;
-    n = 0;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    dst = csn_query_groups;
     vsub(from, to, &d);
     lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
+    if (lenSq == 0.0f) {
         lenSq = 1e-5f;
     }
     inv = 1.0f / lenSq;
@@ -305,28 +283,23 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
     return csn_query_groups[0];
 }
 
-CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
-    const volatile Vec *position = origin;
+CsnGroup *select_ground_query_groups(Vec *position, u32 mask) {
     f32 dx;
     f32 dz;
     f32 r;
     int capacityReached;
     s32 count = 0;
-    CsnGroup **input;
+    CsnGroup **input = TObjMapCsn::get_collision_controller()->get_collision_groups();
     CsnGroup *group;
     float zSquared;
-    CsnGroup **output;
+    CsnGroup **output = csn_query_groups;
     float zDelta;
-    input = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    output = csn_query_groups;
     while ((group = *(input++)) != 0) {
         if (group->flags & mask) {
-            const volatile f32 *groupZ = &group->center.z;
-            f32 centerZ = *groupZ;
-            zDelta = centerZ - position->z;
+            zDelta = group->center.z - position->z;
             dz = zDelta;
             r = group->radius;
-            r = r * r;
+            r *= r;
             dx = group->center.x - position->x;
             zSquared = dz * dz;
             if (__fmadds(dx, dx, zSquared) <= r) {
@@ -348,11 +321,9 @@ CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mas
     f32 dz;
     f32 dx;
     s32 n = 0;
-    CsnGroup **it;
+    CsnGroup **it = TObjMapCsn::get_collision_controller()->get_collision_groups();
     CsnGroup *m;
-    CsnGroup **first;
-    it = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    first = out_groups;
+    CsnGroup **first = out_groups;
     while ((m = *it++) != 0) {
         if ((m->flags & mask) && !(m->flags & 0x40000000)) {
             dz = m->center.z - origin->z;
@@ -513,12 +484,11 @@ s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
 
 s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
     Vec end;
-    s32 i;
+    s32 i = 0;
     s32 n;
     Vec *off;
     CsnContact *hit;
     f32 d;
-    i = 0;
     r->header.hit_mask = 0;
     r->index = -1;
     r->depth = -1.0f;
@@ -635,9 +605,10 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
                 continue;
             }
             dx = poly->center.x - ox;
-            t = poly->radius * poly->radius;
-            dz = (0, poly->center.z - oz);
-            if (FUSED_MUL_ADD(dx, dx, (dz * dz)) > t) {
+            t = poly->radius;
+            t *= t;
+            dz = poly->center.z - oz;
+            if (FUSED_MUL_ADD(dx, dx, dz * dz) > t) {
                 continue;
             }
             if (poly->normal.y < GT_EPS_NY) {
@@ -741,14 +712,13 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
     f32 x;
     f32 z;
     f32 cx;
-    f32 cz;
+    f32 cz = c->z;
     f32 ddx;
     f32 ddz;
     f32 proj;
     f32 dx;
     f32 dz;
     f32 dist;
-    cz = c->z;
     cx = c->x;
     x = cx - o->x;
     z = cz - o->z;

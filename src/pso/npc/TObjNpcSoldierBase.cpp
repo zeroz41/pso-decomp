@@ -36,7 +36,7 @@ void TObjNpcSoldierBase::release_static_instance() {
     }
 }
 
-void *TObjNpcSoldierBase::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcSoldierBase::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcSoldierBase(control, set_data);
 }

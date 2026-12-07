@@ -38,9 +38,6 @@ __declspec(section ".data") f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f
 }
 
 const char *obj_challenge_retry_class_name = "TObjChallengeRetry";
-void build_6x9D_packet(u8 *packet);
-void build_6x97_packet(u8 *packet);
-extern "C" {
 
 TObjChallengeRetry *TObjChallengeRetry::create(TObject *parent) {
     return new TObjChallengeRetry(parent);
@@ -196,11 +193,8 @@ void TObjChallengeRetry::handle_loss_sequence() {
 }
 
 void TObjChallengeRetry::update_destroy_countdown() {
-    s32 countdown;
     play_default_effect();
-    countdown = this->countdown - 1;
-    this->countdown = countdown;
-    if (countdown <= 0) {
+    if (--countdown <= 0) {
         confirm_challenge_retry();
         send_45_and_close_windows();
         close_window_2c();
@@ -214,8 +208,7 @@ s32 TObjChallengeRetry::is_designated_client() {
 }
 
 void TObjChallengeRetry::play_player_default_effect() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->check_player_flag1()) {
         send_impose_hold(player, -1);
     }
@@ -232,8 +225,7 @@ void TObjChallengeRetry::show_ctrl_and_play_effect() {
 }
 
 void TObjChallengeRetry::send_45_and_close_windows() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && player->check_player_flag1()) {
         send_release_hold(player);
     }
@@ -282,7 +274,6 @@ void TObjChallengeRetry::close_message() {
         this->message->close();
         this->message = NULL;
     }
-}
 }
 
 s32 is_ready_to_draw() {
@@ -382,10 +373,9 @@ void G_SetChallengeTime_6x95::bswap() {
     bswap_32(&unused[1]);
 }
 
-void build_6x97_packet(u8 *packet) {
-    G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
-    header->size = 5;
+void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
+    packet->header.subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
+    packet->header.size = 5;
 }
 
 void bswap_client_id_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
@@ -401,10 +391,9 @@ void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet)
     send_subcommand(packet);
 }
 
-void build_6x9D_packet(u8 *packet) {
-    G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
-    header->size = 2;
+void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet) {
+    packet->header.subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
+    packet->header.size = 2;
 }
 
 void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {

@@ -6,6 +6,7 @@ struct NJS_POINT2;
 
 struct TItemData;
 #include "pso/ui/window/TWindowLayoutRect.h"
+struct TypeLayoutRecord;
 
 struct TItem;
 
@@ -23,7 +24,7 @@ public:
     s32 style;
     s32 suffix_style;
 
-    ItemListRow(u8 *rec, s32 client);
+    ItemListRow(TypeLayoutRecord *rec, s32 client);
     virtual ~ItemListRow();
     virtual void update();
     virtual void render(WindowDrawContext *context);
@@ -72,9 +73,5 @@ LAYOUT_ASSERT(ItemListRow_label_offset, offsetof(ItemListRow, label) == 0x20);
 // The pixel origin of item icon index on the HUD sprite sheet (status_disp_item_icon_coord_table).
 const NJS_POINT2 *get_entry_ptr(int index);
 void draw_item_list_icon(WindowDrawContext *context, ItemListPosition *position, s32 icon, s32 style, f32 depth);
-extern "C" {
-// ItemListRow::ItemListRow(u8 *, s32), called by init_window_layout_entries.
-void *__ct__11ItemListRowFPUcl(void *p, u8 *rec, s32 client);
-}
 
 #endif

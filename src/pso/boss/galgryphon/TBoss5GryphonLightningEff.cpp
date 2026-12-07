@@ -21,7 +21,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixTransforms.h>
 
-extern "C" {
 const char *gryphon_lightning_eff_name = "TBoss5GryphonLightningEff";
 NJS_TEXLIST *inazuma_texture_list; // f512_inazuma.gvm: two bolt textures
 
@@ -32,15 +31,12 @@ void TBoss5GryphonLightningEff::set_two_sided() {
 s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
     LightningStripSegment *p = (LightningStripSegment *)vertices;
     s32 i;
-    s16 flags;
+    s16 flags = this->frame;
     f32 base;
-    f32 u;
-    f32 step;
+    f32 u = 0.0f;
+    f32 step = this->length / (this->point_count - 1);
     f32 v0;
     f32 v1;
-    flags = this->frame;
-    u = 0.0f;
-    step = this->length / (this->point_count - 1);
     base = 64.0f * (f32)(flags & 7);
     v0 = base / 512.0f;
     v1 = (64.0f + base) / 512.0f;
@@ -58,7 +54,7 @@ s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
 }
 
 void TBoss5GryphonLightningEff::render() {
-    ParticleStripVertex strip[26];
+    NJS_TEXTURE_VTX strip[26];
     Vec points[13];
     f32 widths[13];
     f32 heights[13];
@@ -72,10 +68,10 @@ void TBoss5GryphonLightningEff::render() {
     set_additive_blend();
     project_lightning_points(points, widths, heights);
     build_lightning_strip(strip, points, widths, heights);
-    draw_window_vertices((WindowVertex *)strip, this->point_count * 2, calc_segment_uvs(strip), 1);
+    draw_window_vertices(strip, this->point_count * 2, calc_segment_uvs(strip), 1);
     if (this->two_sided == 1) {
         build_lightning_strip(strip, points, heights, widths);
-        draw_window_vertices((WindowVertex *)strip, this->point_count * 2, calc_segment_uvs(strip), 1);
+        draw_window_vertices(strip, this->point_count * 2, calc_segment_uvs(strip), 1);
     }
     set_default_alpha_blend();
     end_effect_render();
@@ -94,7 +90,6 @@ void TBoss5GryphonLightningEff::run_task() {
 }
 
 TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
-}
 
 extern const f32 gryphon_lightning_points_per_unit;
 
@@ -112,7 +107,7 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     subtract_vector(&this->direction, &this->origin);
     this->length = normalize_vector_safe(&this->direction);
     this->point_count = this->length * gryphon_lightning_points_per_unit;
-    this->point_count = this->point_count + 1;
+    this->point_count += 1;
     if (this->point_count < 2) {
         this->point_count = 2;
     }

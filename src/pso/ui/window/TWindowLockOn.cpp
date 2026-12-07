@@ -80,8 +80,8 @@ WindowDescriptor lock_on_window_descriptor = {
 };
 
 TWindowLockOn::TWindowLockOn(s32 player, u16 id)
-    : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
-    this->m_name = TWindowLockOn::class_name;
+    : TWindowBase(&lock_on_window_descriptor, player, get_window_layout_position(30)) {
+    this->m_name = class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale = 0.7f;
         this->height_scale = 0.7f;
@@ -119,7 +119,7 @@ void TWindowLockOn::run_task() {
 void TWindowLockOn::render() {
     WindowDrawContext *context;
 
-    context = setup_window_draw_context((f32 *)&scale);
+    context = setup_window_draw_context(&scale);
     draw_window_frame(context);
     if (target_position[0] == frame_position[0] && target_position[1] == frame_position[1] &&
         target_size[0] == frame_size[0] && target_size[1] == frame_size[1]) {
@@ -231,9 +231,6 @@ void TWindowLockOn::update_for_item(TItem *item) {
     tween_ticks = 0;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     static const char *type_names[LOCK_ON_ENEMY_TYPE_COUNT] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
     static u32 type_colors[LOCK_ON_ENEMY_TYPE_COUNT] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
@@ -258,8 +255,8 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     if (!is_split_screen()) {
         target_size[1] += 29.0f;
     }
-    if (enemy->has_target_attribute(0x40)) {
-        kind = LOCK_ON_ENEMY_TYPE_UNKNOWN;
+    if (enemy->has_target_attribute(TARGET_ATTRIBUTE_HIDDEN)) {
+        kind = LOCK_ON_ENEMY_TYPE_HIDDEN;
     } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_NATIVE)) {
         kind = LOCK_ON_ENEMY_TYPE_NATIVE;
     } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_A_BEAST)) {
@@ -269,7 +266,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_DARK)) {
         kind = LOCK_ON_ENEMY_TYPE_DARK;
     } else {
-        kind = LOCK_ON_ENEMY_TYPE_UNKNOWN;
+        kind = LOCK_ON_ENEMY_TYPE_HIDDEN;
     }
     e = (WindowTextEntry *)get_array_entry(2);
     TWindowDuelResult::set_default_status(e, type_names[kind]);
@@ -293,8 +290,6 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
 }
-
-#pragma pop
 
 void TWindowLockOn::update_photon_blast_marker() {
     update_photon_blast_player_marker(static_cast<WindowSpritePart *>(get_array_entry(0)), target_id);
@@ -360,9 +355,8 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
 }
 
 void TWindowLockOn::validate_target() {
-    u16 id;
+    u16 id = target_id;
     TObjCollidable *target;
-    id = target_id;
     if (id != NO_ENTITY_ID) {
         target = find_entity_by_id(id);
         if (target == NULL || !target->all_parents_unqueued_for_destruction()) {

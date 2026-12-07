@@ -83,15 +83,15 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "fused.h"
 
 s32 TBoss6PlotFalz::is_phase_reached() {
-    TBoss6PlotFalz *p = TBoss6PlotFalz::instance;
+    TBoss6PlotFalz *p = instance;
     if (!p) {
         return 0;
     }
-    return TBoss6PlotFalz::instance->get_scene_state() >= STATE_DEMO_END ? 1 : 0;
+    return instance->get_scene_state() >= STATE_DEMO_END ? 1 : 0;
 }
 
 s32 TBoss6PlotFalz::is_flag_set() {
-    return (u8)((u8)(TBoss6PlotFalz::instance != 0));
+    return (u8)(instance != 0);
 }
 
 s32 TBoss6PlotFalz::get_next_point(s16 *set_index_out, u16 *entity_id_out) {
@@ -100,7 +100,7 @@ s32 TBoss6PlotFalz::get_next_point(s16 *set_index_out, u16 *entity_id_out) {
     }
     *set_index_out = this->set_index + next_child_index;
     *entity_id_out = this->entity_id + next_child_index;
-    next_child_index = next_child_index + 1;
+    next_child_index += 1;
     return 1;
 }
 
@@ -175,11 +175,6 @@ __declspec(section ".rodata") static Vec boss6_plot_falz_warp_origin = { 0.0f, 0
 const Vec boss6_plot_falz_type1_default_target = { 0.0f, 0.0f, 0.0f };
 const Vec boss6_plot_falz_type2_default_target = { -10000.0f, 0.0f, 0.0f };
 
-extern "C" {
-
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6PlotFalz::update_random_shake() {
     if (shake_active != 0) {
         s32 n = shake_timer - 1;
@@ -191,14 +186,12 @@ void TBoss6PlotFalz::update_random_shake() {
     }
 }
 
-#pragma pop
-
 s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     u32 v;
     TObjPlayer *p;
     s32 hp;
     v = damage;
-    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL || !TBoss6PlotFalz::is_active(p)) {
+    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL || !is_active(p)) {
         return 0;
     }
     hp = p->get_actor_hp();
@@ -210,7 +203,7 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     }
     hp -= v;
     send_6x2F_change_player_hp(NO_ENTITY_ID, client, hp);
-    p->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(p, v));
+    p->gain_photon_blast_charge(p->calc_photon_blast_charge(v));
     return v;
 }
 
@@ -236,7 +229,7 @@ s32 TBoss6PlotFalz::sort_active_players() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p) && p->hp != 0) {
+        if (p != NULL && is_active(p) && p->hp != 0) {
             boss6_plot_falz_player_order_table[n] = p->get_entity_id();
             vals[n] = p->hp;
             n++;
@@ -267,7 +260,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p)) {
+        if (p != NULL && is_active(p)) {
             ids[n] = p->get_entity_id();
             n++;
         }
@@ -362,7 +355,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
+            if (is_in_olga_flow_area(p)) {
                 VecCopy(&v, &p->position);
                 v.y += k;
                 spawn_particle_effect(&v, 41);
@@ -370,10 +363,9 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
         }
     }
 }
-}
 
 void TBoss6PlotFalz::award_exp_and_destroy() {
-    TBoss6PlotFalz::spawn_player_hit_effects();
+    spawn_player_hit_effects();
     if (is_split_screen()) {
         distribute_experience();
     } else {
@@ -511,39 +503,37 @@ f32 TBoss6PlotFalz::cosine_ease(f32 t) {
 }
 
 f32 TBoss6PlotFalz::get_value() {
-    if (!TBoss6PlotFalz::is_type1_active() || (TBoss6PlotFalz::type1_instance == NULL)) {
+    if (!is_type1_active() || (type1_instance == NULL)) {
         return 0.0f;
     }
-    return TBoss6PlotFalz::type1_instance->position.y;
+    return type1_instance->position.y;
 }
 
 s32 TBoss6PlotFalz::is_boss_active() {
-    if ((TBoss6PlotFalz::type2_instance == NULL) ||
-        (TBoss6PlotFalz::type2_instance->get_state() == TBoss6Type2::ACTION_DEAD)) {
+    if ((type2_instance == NULL) || (type2_instance->get_state() == TBoss6Type2::ACTION_DEAD)) {
         return 0;
     }
     return 1;
 }
 
 s32 TBoss6PlotFalz::is_type1_active() {
-    if ((TBoss6PlotFalz::type1_instance == NULL) ||
-        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == TBoss6Type1::ACTION_DEAD)) {
+    if ((type1_instance == NULL) || (type1_instance->get_gravity_attack_state() == TBoss6Type1::ACTION_DEAD)) {
         return 0;
     }
     return 1;
 }
 
 void TBoss6PlotFalz::destroy_static_instance() {
-    if (TBoss6PlotFalz::type2_instance != NULL) {
-        TBoss6PlotFalz::type2_instance->queue_destruction();
-        TBoss6PlotFalz::type2_instance = NULL;
+    if (type2_instance != NULL) {
+        type2_instance->queue_destruction();
+        type2_instance = NULL;
     }
 }
 
 void TBoss6PlotFalz::queue_instance_destruction() {
-    if (TBoss6PlotFalz::type1_instance != NULL) {
-        TBoss6PlotFalz::type1_instance->queue_destruction();
-        TBoss6PlotFalz::type1_instance = NULL;
+    if (type1_instance != NULL) {
+        type1_instance->queue_destruction();
+        type1_instance = NULL;
     }
 }
 
@@ -555,7 +545,7 @@ void TBoss6PlotFalz::release_object() {
 }
 
 s32 TBoss6PlotFalz::get_target_pos_a(Vec *position) {
-    if (TBoss6PlotFalz::type2_instance == NULL) {
+    if (type2_instance == NULL) {
         VecCopy(position, &boss6_plot_falz_type2_default_target);
         return 0;
     }
@@ -564,7 +554,7 @@ s32 TBoss6PlotFalz::get_target_pos_a(Vec *position) {
 }
 
 s32 TBoss6PlotFalz::get_target_pos_b(Vec *position) {
-    if (TBoss6PlotFalz::type1_instance == NULL) {
+    if (type1_instance == NULL) {
         VecCopy(position, &boss6_plot_falz_type1_default_target);
         return 0;
     }
@@ -574,26 +564,26 @@ s32 TBoss6PlotFalz::get_target_pos_b(Vec *position) {
 
 void TBoss6PlotFalz::spawn_type2() {
     Boss6BodySpawnParams params;
-    if (TBoss6PlotFalz::type2_instance == NULL) {
+    if (type2_instance == NULL) {
         params.owner = this;
         params.variant = spawn_variant;
         copy_set_entry(&params.set_entry, &set_entry);
         params.set_entry.room = 1;
         params.set_entry.enemy_index = set_index + 0x1FF;
         params.set_entry.id = entity_id + 0x1FF;
-        TBoss6PlotFalz::type2_instance = TBoss6Type2::create(&params);
+        type2_instance = TBoss6Type2::create(&params);
     }
 }
 
 void TBoss6PlotFalz::spawn_type1() {
     Boss6BodySpawnParams params;
-    if (TBoss6PlotFalz::type1_instance == NULL) {
+    if (type1_instance == NULL) {
         params.owner = this;
         params.variant = spawn_variant;
         copy_set_entry(&params.set_entry, &set_entry);
         params.set_entry.enemy_index = set_index + 512;
         params.set_entry.id = entity_id + 512;
-        TBoss6PlotFalz::type1_instance = TBoss6Type1::create(&params);
+        type1_instance = TBoss6Type1::create(&params);
     }
 }
 
@@ -610,8 +600,8 @@ f32 TBoss6Mine::next_random_float(s32 *seed) {
 
 s32 next_random_seed(s32 seed) {
     seed = seed * 0x41C64E6D + 12345;
-    seed = seed / 0x10000;
-    seed = seed % 0x8000;
+    seed /= 0x10000;
+    seed %= 0x8000;
     return seed & 0x7FFF;
 }
 
@@ -629,7 +619,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_in_olga_flow_area(p) && p->is_locally_controlled()) {
+        if (is_in_olga_flow_area(p) && p->is_locally_controlled()) {
             d = xyz_distance(&p->position, pos);
             if (!(d >= range)) {
                 start_pad_rumble_client((s16)((f32)amount * (1.0f - d / range)), kind, (s16)p->get_entity_id());
@@ -655,12 +645,12 @@ void TBoss6PlotFalz::set_fade_material_color(f32 f) {
 }
 
 void TBoss6PlotFalz::update_camera_target() {
-    if (TBoss6PlotFalz::fade_amount > 0.0f) {
+    if (fade_amount > 0.0f) {
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;
     }
-    TBoss6PlotFalz::fade_amount = -1.0f;
+    fade_amount = -1.0f;
 }
 
 void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
@@ -674,11 +664,11 @@ __declspec(section ".sdata2") const s32 plot_falz_tint_render_flags[1] = { 0x881
 
 void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
     NJS_ARGB color;
-    if ((-1.0f != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) ||
-        (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
+    if ((-1.0f != fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) || (g < 0.0f) ||
+        (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
         fade = 0.0f;
     }
-    TBoss6PlotFalz::fade_amount = fade;
+    fade_amount = fade;
     if (0.0f != fade) {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
@@ -688,9 +678,9 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         set_chunk_material_override_pair(0, NJD_FST_UA);
         set_chunk_blend(0x2500);
         color.a = 1.0f;
-        color.r = FUSED_SUB_MUL(1.0f, TBoss6PlotFalz::fade_amount, 1.0f - r);
-        color.g = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - g, 1.0f);
-        color.b = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - b, 1.0f);
+        color.r = FUSED_SUB_MUL(1.0f, fade_amount, 1.0f - r);
+        color.g = __fnmsubs(fade_amount, 1.0f - g, 1.0f);
+        color.b = __fnmsubs(fade_amount, 1.0f - b, 1.0f);
         set_constant_material(&color);
     }
 }
@@ -707,8 +697,6 @@ s32 is_normal_difficulty(void) {
 int TBoss6PlotFalz::get_phase() {
     return plot_falz_phase;
 }
-
-extern "C" {
 
 void TBoss6PlotFalz::update_active_flag() {
     plot_falz_phase = 0;
@@ -797,7 +785,6 @@ void TBoss6PlotFalz::refresh_players_equipment() {
         }
     }
 }
-}
 
 void place_players_in_warp_circle(void) {
     s32 step;
@@ -827,7 +814,6 @@ void place_players_in_warp_circle(void) {
 }
 
 void place_players_in_warp_circle(void);
-extern "C" {
 
 void TBoss6EmptyWarp::init_warp() {
     place_players_in_warp_circle();
@@ -867,7 +853,6 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     player->save_previous_position();
     player->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
-}
 }
 
 BmlResource *boss6_scene_archive;
@@ -937,17 +922,14 @@ TBoss6PlotFalz::~TBoss6PlotFalz() {
         fade->queue_destruction();
         fade = NULL;
     }
-    TBoss6PlotFalz::end_cutscene_camera();
-    TBoss6PlotFalz::refresh_players_equipment();
+    end_cutscene_camera();
+    refresh_players_equipment();
     restore_player_cameras();
-    TBoss6PlotFalz::queue_instance_destruction();
-    TBoss6PlotFalz::destroy_static_instance();
-    TBoss6PlotFalz::instance = NULL;
-    TBoss6PlotFalz::fade_amount = -1.0f;
+    queue_instance_destruction();
+    destroy_static_instance();
+    instance = NULL;
+    fade_amount = -1.0f;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
@@ -955,9 +937,9 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     AttackParams *attack_params;
     ActorParamBlock *resistance_params;
 
-    m_name = TBoss6PlotFalz::name;
+    m_name = name;
     reset_child_ids();
-    TBoss6PlotFalz::instance = this;
+    instance = this;
     apply_set_data(set_data);
     copy_set_entry(&set_entry, set_data);
     set_entry.child_count = 0;
@@ -968,18 +950,16 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     VecCopy(&body_center, &position);
-    velocity.z = 0.0f;
-    velocity.y = 0.0f;
-    velocity.x = 0.0f;
+    velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
     base_params = register_boss(44);
     attack_params = dispatch_shared_handler_b(44);
     resistance_params = register_object(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
-    actorFlags = (s32)(actorFlags | ACTOR_FLAG_HIDDEN);
+    actorFlags |= ACTOR_FLAG_HIDDEN;
     set_visible_flag();
-    TBoss6PlotFalz::update_active_flag();
+    update_active_flag();
     state_timer = 0;
     shake_active = 0;
     shake_timer = 0;
@@ -987,16 +967,14 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     fade = create_boss4_fade();
     tube = NULL;
     ensure_tube();
-    TBoss6PlotFalz::type1_instance = NULL;
-    TBoss6PlotFalz::type2_instance = NULL;
+    type1_instance = NULL;
+    type2_instance = NULL;
     wait_demo = 0;
-    TBoss6PlotFalz::fade_amount = -1.0f;
+    fade_amount = -1.0f;
     spawn_variant = 0;
     state_index = -1;
     set_state(STATE_FALL_ELEV);
 }
-
-#pragma pop
 
 void TBoss6PlotFalz::free_all() {
     TBoss4DarkFalz::free_global_instance();
@@ -1019,7 +997,7 @@ void TBoss6PlotFalz::load_resources() {
     }
 }
 
-void *TBoss6PlotFalz::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss6PlotFalz::create(EnemyPlacement *set_data) {
     return new TBoss6PlotFalz(new TObjControl(tl_04), set_data);
 }
 

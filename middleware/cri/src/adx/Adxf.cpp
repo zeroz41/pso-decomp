@@ -62,13 +62,12 @@ inline s32 check_partition_range(s32 partition, s32 file_index) {
     return 0;
 }
 s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *offset, s32 *size) {
-    s32 st;
+    s32 st = check_partition_range(archive, file_id);
     AdxfPartitionInfo *e;
     u16 *arr;
     s32 sum;
     s32 i;
     AdxfPartitionInfo *next;
-    st = check_partition_range(archive, file_id);
     if (st < 0) {
         *mode = 0;
         *offset = -1;
@@ -417,21 +416,19 @@ void ADXF_CloseAll(void) {
 }
 
 void ADXF_Close(AdxfHandle *adxf) {
-    {
-        AdxfLogEntry *e;
-        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
-        u16 seq;
-        e = &adxf_log_entries[i];
-        adxf_log_write_index = i;
-        seq = ++adxf_log_header.close_sequence;
-        e->type = 3;
-        e->phase = 0;
-        e->seq = seq;
-        e->handle = adxf;
-        e->b = -1;
-        e->c = -1;
-        adxf_log_write_index = i + 1;
-    }
+    AdxfLogEntry *e;
+    s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
+    u16 seq;
+    e = &adxf_log_entries[i];
+    adxf_log_write_index = i;
+    seq = ++adxf_log_header.close_sequence;
+    e->type = 3;
+    e->phase = 0;
+    e->seq = seq;
+    e->handle = adxf;
+    e->b = -1;
+    e->c = -1;
+    adxf_log_write_index = i + 1;
     if (adxf != NULL) {
         adx_lock();
         if ((s32)(u8)adxf->state == 2) {
@@ -654,9 +651,8 @@ u8 adxf_open_file_buffer[0x2080];
 // ADXF_LoadPartitionNw (named by its messages)
 s32 ADXF_LoadPartitionNw(s32 id, const char *name, s32 mode, void *ptinfo) {
     AdxfPartitionInfo *e = (AdxfPartitionInfo *)ptinfo;
-    s32 r;
+    s32 r = adxf_chk_prm_pt(id, e);
     u8 *buf;
-    r = adxf_chk_prm_pt(id, e);
     if (r < 0) {
         return r;
     }

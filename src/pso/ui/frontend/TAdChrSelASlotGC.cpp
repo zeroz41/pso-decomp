@@ -77,7 +77,7 @@ TAdChrSelASlotGC *TAdMultiPlyChrSelectGC::get_or_create_slot_window(TObject *par
 }
 
 TAdChrSelASlotGC::TAdChrSelASlotGC(TObject *parent, TAdChrSelASlotGC_mode mode) : TObject(parent) {
-    m_name = TAdChrSelASlotGC::name;
+    m_name = name;
     init(mode);
     create_children(mode);
 }
@@ -165,21 +165,21 @@ void TAdChrSelASlotGC::create_children(TAdChrSelASlotGC_mode new_mode) {
     switch (new_mode) {
     case CHR_SEL_A_SLOT_MODE_PLATE_A:
         this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOT_A);
-        plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
+        plate_a = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout));
         this->player_items = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
     case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
         this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOTS_A_AND_B);
-        plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
-        plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
+        plate_a = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout));
+        plate_b = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout_b));
         this->player_items = new TAdSubPlyItemGC(this);
         this->player_items_b = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
     case CHR_SEL_A_SLOT_MODE_PLATE_B:
         this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOTS_A_AND_B);
-        plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
+        plate_b = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout_b));
         this->player_items_b = new TAdSubPlyItemGC(this);
         return;
     }
@@ -631,7 +631,7 @@ void TAdChrSelASlotGC::set_state() {
 
 void TAdChrSelASlotGC::update_load_state() {
     if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
-        if ((u32)(TAdPlayerLoadGC::get_load_result(0) + 0x10000) == (u32)(MEMCARD_RESULT_DAMAGED + 0x10000)) {
+        if ((u32)(TAdPlayerLoadGC::get_load_result(0) + 0x10000) == (MEMCARD_RESULT_DAMAGED + 0x10000)) {
             this->state = STATE_SAVE_FAILED;
             return;
         }
@@ -651,11 +651,12 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -666,9 +667,8 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     return w;
 }
 
-TWindowMessageYesNo *TAdChrSelASlotGC::open_create_character_prompt(NJS_POINT2 *pos) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
+TWindowMessageYesNo *TAdChrSelASlotGC::open_create_character_prompt(const NJS_POINT2 *pos) {
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
                                                              TEXT_CHARACTER_CARD_ERRORS_CREATE_NEW_CHARACTER_PROMPT),
                                     pos, 196.0f);
@@ -677,7 +677,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_create_character_prompt(NJS_POINT2 *
     return w;
 }
 
-TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(NJS_POINT2 *pos, s32 client_id) {
+TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(const NJS_POINT2 *pos, s32 client_id) {
     TWindowMessageYesNo *window;
 
     play_sound_effect(0x53F06, 0, 0, 0);
@@ -691,9 +691,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(NJS_POINT2 *pos, s32 c
     return window;
 }
 
-TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(NJS_POINT2 *pos, s32 client_id) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(const NJS_POINT2 *pos, s32 client_id) {
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     w->open_yes_no_prompt_with_text(
         get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_DELETE_AND_CREATE_PROMPT),
         pos, 193.0f);
@@ -701,9 +700,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(NJS_POINT2 
     return w;
 }
 
-TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(NJS_POINT2 *pos, s32 client_id) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(const NJS_POINT2 *pos, s32 client_id) {
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     memset(char_select_format_message_buffer, 0, sizeof(char_select_format_message_buffer));
     sprintf(char_select_format_message_buffer,
             get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_MESETA_NEEDED_PROMPT),
@@ -715,15 +713,15 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(NJS_POINT2 *
 
 TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 client_id) {
     NJS_POINT2 pos;
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
@@ -735,15 +733,15 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 clien
 
 TWindowMessageYesNo *TAdChrSelASlotGC::open_confirm_message(s32 kind, s32 client_id) {
     NJS_POINT2 pos;
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
@@ -758,11 +756,12 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -780,11 +779,12 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -802,11 +802,12 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
-                                                                           : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
+                                                                ? &chr_sel_a_slot_left_message_pos
+                                                                : &chr_sel_a_slot_message_pos));
         break;
     case 1:
-        copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
+        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -826,10 +827,9 @@ PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const C
     chr_select_a_slot_entry.slot = index;
     chr_select_a_slot_entry.name =
         e != NULL ? e->name
-                  : reinterpret_cast<const char *>(
-                        get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA));
+                  : get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA);
     chr_select_a_slot_entry.level = e != NULL ? e->level + 1 : 0;
-    copy_vec2(&chr_select_a_slot_entry.position, (void *)pos);
+    copy_vec2(&chr_select_a_slot_entry.position, const_cast<CharacterSlotPosition *>(pos));
     return &chr_select_a_slot_entry;
 }
 

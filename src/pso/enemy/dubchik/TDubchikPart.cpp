@@ -135,7 +135,7 @@ void TDubchikPart::render() {
     post_translate_matrix(&pos.x);
     rotate_matrix_y(0, rot_y);
     scale_matrix(0, 1.3f, 1.3f, 1.3f);
-    model_render_flags &= 0xFFFFFBFF;
+    model_render_flags &= ~0x400;
     draw_chunk_object(part_model);
     pop_matrix();
 }

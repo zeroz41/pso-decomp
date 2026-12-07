@@ -12,14 +12,14 @@
 
 TItemWeaponHolyRay::~TItemWeaponHolyRay() {}
 
-TItem *TItemWeaponHolyRay::create(u8 *item) {
+TItem *TItemWeaponHolyRay::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHolyRay(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHolyRay::TItemWeaponHolyRay(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHolyRay::TItemWeaponHolyRay(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = TItemShoot::spawn_shoot_particle_attached;
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;

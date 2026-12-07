@@ -61,7 +61,7 @@ TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon
 TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos,
                                            u16 target_client_id)
     : TObject(parent) {
-    m_name = TBoss5GryphonTornado::class_name;
+    m_name = class_name;
     VecCopy(&this->position, pos);
     this->target_client_id = target_client_id;
     this->gryphon = gryphon;
@@ -89,8 +89,6 @@ TBoss5GryphonTornado::~TBoss5GryphonTornado() {
         this->particles[0] = NULL;
     }
 }
-
-extern "C" {
 
 void TBoss5GryphonTornado::run_task() {
     Vec v;
@@ -178,7 +176,6 @@ void TBoss5GryphonTornado::run_task() {
 }
 
 void TBoss5GryphonTornado::render() {}
-}
 
 void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
     TObjPlayer *player;

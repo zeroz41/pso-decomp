@@ -108,7 +108,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     TAdGuideTxtGC *guide;          // 0x34
     static void try_load_system_file();
     static s32 wait_for_card_load(s32 chan);
-    static s32 check_slot_flags(s32 slot, u32 mask);
+    static u32 check_slot_flags(s32 slot, u32 mask);
     void cleanup();
     virtual void run_task();
     static s32 get_chr_select_state();
@@ -140,15 +140,13 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static void set_card_load_sequence_state(card_load_sequence_state_id state);
     static void set_save_slot(int a0);
     static void clear_flags(s32 flags);
-    static s32 check_flag(s32 flags);
+    static u32 check_flag(s32 flags);
     static void set_state(int a0);
     static void set_chr_select_state(int a0);
     void *init_guild_card_tag();
-    s32 try_acquire_slot();
-    void reset_creation_parts();
     static s32 map_button_code(s32 code);
     static void render(void *self);
-    TWindowMenu *create_chr_warp(NJS_POINT2 *pos);
+    TWindowMenu *create_chr_warp(const NJS_POINT2 *pos);
     void close_and_change_scene();
     void handle_card_select();
     void handle_card_select2();

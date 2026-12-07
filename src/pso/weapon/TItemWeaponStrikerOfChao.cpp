@@ -13,14 +13,14 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponStrikerOfChao::create(u8 *item) {
+TItem *TItemWeaponStrikerOfChao::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponStrikerOfChao(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     swing_angle = 0;
     swing_rising = 1;

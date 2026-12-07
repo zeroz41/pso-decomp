@@ -25,11 +25,11 @@ const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 static const NJS_POINT2 short_cut_list_icon_line_size = { 405.0f, 188.0f };
 
 // index: the shortcut slot; its page (index / 4) picks the list page, its column the cursor.
-TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
-    : TWindowMenuIconLine(parent, 4, local_client_id) {
+TWindowSubShortCutList::TWindowSubShortCutList(const NJS_POINT2 *position, s32 index)
+    : TWindowMenuIconLine(position, 4, local_client_id) {
     s32 row;
     s32 col;
-    m_name = TWindowSubShortCutList::class_name;
+    m_name = class_name;
     row = index / 4;
     col = index % 4;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LIST_TITLE));
@@ -65,7 +65,7 @@ void TWindowSubShortCutList::render() {
 
 TWindowSubShortCutList *TWindowSubShortCutList::create(const NJS_POINT2 *position, s32 index) {
     set_menu_icon_line_params(&short_cut_list_icon_line_size, 4);
-    return new TWindowSubShortCutList(reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(position)), index);
+    return new TWindowSubShortCutList(position, index);
 }
 
 void TWindowSubShortCutList::refresh_entries() {
@@ -90,12 +90,12 @@ void TWindowSubShortCutList::refresh_entries() {
             break;
         case CHAT_SHORTCUT_KIND_WORD_SELECT:
             TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
-                                      reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
+                                      get_shared_text_buffer(), (u16)local_client_id);
             draw_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
             SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
-            const char *d = (const char *)preset->get_symbol_chat_data();
+            const char *d = preset->get_symbol_chat_data();
             draw_entry(index, 17, d, index);
             break;
         }

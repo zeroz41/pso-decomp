@@ -35,7 +35,6 @@ public:
     void update_target_near_flag();
     void select_move_speed();
     virtual void run_hit_reaction();
-    s32 test_elt_flag(s32, s32);
     s32 countChildren();
     void link_into_group_chain();
     void unlink_enemy_group_relations();

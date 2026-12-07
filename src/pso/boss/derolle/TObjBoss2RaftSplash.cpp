@@ -43,7 +43,7 @@ void TObjBoss2CeilJunk::create_particle(const Vec *position, s32 particle_index)
 
 TObjBoss2RaftSplash::TObjBoss2RaftSplash(TObject *parent, const Vec *position, const Vec *offset, f32 *speed)
     : TObject(parent) {
-    m_name = TObjBoss2RaftSplash::name;
+    m_name = name;
     interval = boss2_tunnel_max_scroll_speed * (3.0f + rand_signed_unit());
     elapsed = interval * ((1.0f / 32768.0f) * (f32)rand());
     VecCopy(&this->position, position);

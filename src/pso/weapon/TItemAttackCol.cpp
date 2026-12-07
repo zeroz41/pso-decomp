@@ -60,9 +60,9 @@ TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params)
     body.center.y = 0.0f;
     body.center.z = 0.0f;
     body.defense = 0.0f;
-    bodies = &body;
-    body_count = 1;
-    VecCopy(&position, &params->position);
+    body_set.colliders = &body;
+    body_set.count = 1;
+    VecCopy(&body_set.position, &params->position);
     memset(hits, 0, sizeof(hits));
     hit_count = 0;
     hits_left = params->hits;
@@ -91,12 +91,12 @@ void TItemAttackColBase::check_hits() {
     s32 i;
     ActorBodyHit *hit;
     reset_global_table();
-    collect_enemy_body_contacts((CollisionBodySet *)&bodies);
+    collect_enemy_body_contacts(&body_set);
     if (hits_objects != 0) {
-        collect_object_body_contacts((CollisionBodySet *)&bodies);
+        collect_object_body_contacts(&body_set);
     }
     if (hits_players != 0) {
-        collect_player_body_contacts((CollisionBodySet *)&bodies);
+        collect_player_body_contacts(&body_set);
     }
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
         hit = TObjOnlineEnding::get_attack_entry(i);
@@ -114,10 +114,8 @@ void TItemAttackColBase::check_hits() {
 }
 
 void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source) {
-    volatile ActorBodyHit *output = destination;
-    const volatile ActorBodyHit *input = source;
-    output->target = input->target;
-    output->body = input->body;
+    destination->target = source->target;
+    destination->body = source->body;
 }
 
 s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
@@ -178,9 +176,9 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     f32 dealt;
     target = (TObjChara *)hit->target;
     player = get_player_by_client_id(this->client_id);
-    item = find_item_by_id((this->item_id));
+    item = find_item_by_id(this->item_id);
     target_body = &hit->target->bodies[hit->body];
-    if ((player != NULL) && (item != 0U) &&
+    if ((player != NULL) && (item != NULL) &&
         (target->calc_distance_accuracy_penalty(player, target_body, NULL, this->accuracy) != 0)) {
         kind = this->attack_kind;
         dealt = 0.0f;
@@ -197,7 +195,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
             break;
         }
         damage = (s32)dealt;
-        player->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(player, damage));
+        player->gain_photon_blast_charge(player->calc_photon_blast_charge(damage));
         player->apply_camera_shake(target, damage);
         sound.clear();
         sound.group = item->get_item_group();
@@ -251,7 +249,7 @@ void TItemAttackCol::create(TObject *parent, WeaponEffectDescriptor *params) {
 }
 
 TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) : TItemAttackColBase(parent, params) {
-    m_name = TItemAttackCol::name;
+    m_name = name;
     VecCopy(&start_position, &params->position);
     if (params->flags & ATTACK_COL_FLAG_AIMED) {
         VecCopy(&velocity, &params->direction);
@@ -271,7 +269,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     velocity.x *= params->speed;
     velocity.y *= params->speed;
     velocity.z *= params->speed;
-    rotation_y = rotation[1];
+    body_set.facing = rotation[1];
     range_sq = params->range * params->range;
     model = params->model;
     texlist = params->texlist;
@@ -294,7 +292,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
             0,
             20.0f,
         };
-        star_light = spawn_star_light_2d(&position, &star, this);
+        star_light = spawn_star_light_2d(&body_set.position, &star, this);
     } else {
         star_light = NULL;
     }
@@ -304,7 +302,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     if (params->flags & ATTACK_COL_FLAG_INSTANT) {
         check_object_hits();
         if (hit_wall != NULL) {
-            hit_wall(item_id, &position, &velocity);
+            hit_wall(item_id, &body_set.position, &velocity);
         }
         particle = NULL;
         trail_particle = NULL;
@@ -314,7 +312,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     } else {
         check_hits();
         if (params->particle != -1) {
-            particle = create_particle_emitter(&position, params->particle);
+            particle = create_particle_emitter(&body_set.position, params->particle);
             if (particle != NULL) {
                 s32 yaw = params->rotation_y;
                 Angle3 direction = particle_direction;
@@ -325,12 +323,13 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
             particle = NULL;
         }
         if (params->trail_particle != -1) {
-            trail_particle = create_particle_emitter(&position, params->trail_particle);
+            trail_particle = create_particle_emitter(&body_set.position, params->trail_particle);
         } else {
             trail_particle = NULL;
         }
         if (params->flags & ATTACK_COL_FLAG_REFRACTION_PARTICLE) {
-            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 414, PARTICLE_FLAG_REFRACTION);
+            continuous_particle =
+                spawn_continuous_particle_effect_with_flags(&body_set.position, 414, PARTICLE_FLAG_REFRACTION);
         } else {
             continuous_particle = NULL;
         }
@@ -370,41 +369,41 @@ void TItemAttackCol::run_task() {
     }
     this->move_by_velocity();
     if (star_light != NULL) {
-        star_light->copy_position(&position);
+        star_light->copy_position(&body_set.position);
     }
     if (particle != NULL) {
-        particle->set_position(&position);
+        particle->set_position(&body_set.position);
     }
     if (trail_particle != NULL) {
-        trail_particle->set_position(&position);
+        trail_particle->set_position(&body_set.position);
     }
     if (continuous_particle != NULL) {
-        continuous_particle->set_position(&position);
+        continuous_particle->set_position(&body_set.position);
     }
     check_hits();
-    if ((range_sq <= vec_distance_squared(&position, &start_position)) || hit_wall_flags.test_flags_any(1)) {
+    if ((range_sq <= vec_distance_squared(&body_set.position, &start_position)) || hit_wall_flags.test_flags_any(1)) {
         queue_destruction();
     }
 }
 
 void TItemAttackCol::render() {
-    if (!this->all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == 0U) {
+    if (!this->all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == NULL) {
         return;
     }
     {
         if (model != NULL) {
-            if (texlist != 0U) {
+            if (texlist != NULL) {
                 set_texlist(texlist);
             }
             begin_effect_render();
             attack_collider_render_owner = this;
             attack_collider_active_count = 0;
             push_matrix();
-            post_translate_matrix(&position.x);
+            post_translate_matrix(&body_set.position.x);
             rotate_matrix_by_node_angles(rotation, 1);
             rotate_matrix_by_node_angles(spin, 1);
             scale_current_matrix(&scale.x);
-            draw_node_tree_with_callback(model, TItemAttackCol::add_to_active_list);
+            draw_node_tree_with_callback(model, add_to_active_list);
             pop_matrix();
             attack_collider_render_owner = 0;
             end_effect_render();
@@ -413,16 +412,15 @@ void TItemAttackCol::render() {
 }
 
 void TItemAttackCol::move_with_collision(Vec *to) {
-    CsnHit *hit;
-    hit = csnVector(&position, to, 0x8100);
+    CsnHit *hit = csnVector(&body_set.position, to, 0x8100);
     if (hit != NULL) {
         hit_wall_flags.set(1);
-        VecCopy(&position, &hit->contact->point);
+        VecCopy(&body_set.position, &hit->contact->point);
         if (hit_wall != NULL) {
-            hit_wall(item_id, &position, &velocity);
+            hit_wall(item_id, &body_set.position, &velocity);
         }
     } else {
-        VecCopy(&position, to);
+        VecCopy(&body_set.position, to);
     }
 }
 
@@ -430,7 +428,7 @@ void TItemAttackCol::move_by_velocity() {
     Vec next;
 
     VecCopy(&next, &velocity);
-    vec3_add_to(&next, &position);
+    vec3_add_to(&next, &body_set.position);
     move_with_collision(&next);
 }
 
@@ -481,7 +479,7 @@ void TItemAttackCol::check_object_hits() {
     s32 i;
     ActorBodyHit *hit;
     reset_global_table();
-    collect_object_body_contacts((CollisionBodySet *)&bodies);
+    collect_object_body_contacts(&body_set);
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
         hit = TObjOnlineEnding::get_attack_entry(i);
         if (try_add_hit_target(hit) != 0) {

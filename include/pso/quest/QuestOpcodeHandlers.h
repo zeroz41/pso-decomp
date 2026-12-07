@@ -103,14 +103,6 @@ struct QuestNpcVisualRecord {
     u8 remaining[76];
 };
 
-struct RunToCoordMove {
-    u16 f0;
-    u16 id;
-    f32 x;
-    f32 z;
-    u8 pad[4];
-};
-
 void parse_message_tag();
 void append_unit_list_name();
 void append_card_window_text();

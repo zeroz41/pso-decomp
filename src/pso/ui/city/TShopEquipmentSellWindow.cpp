@@ -32,12 +32,6 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/ItemType.h"
 
-#pragma inline_depth(1)
-
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 const char *TShopEquipmentSellWindow::class_name = "TShopEquipmentSellWindow";
 
 TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player,
@@ -133,15 +127,14 @@ void TShopEquipmentSellWindow::update_state() {
 
 void TShopEquipmentSellWindow::build_sell_list() {
     TItem *items[32];
-    s32 n;
+    s32 n = this->player->inventory_objects->count_matching_items(items);
     s32 i;
     s32 v;
     TItemList *list;
-    n = this->player->inventory_objects->count_matching_items(items);
     this->entry_count = 0;
     for (i = 0; i < n; i++) {
         if (items[i] != NULL) {
-            v = TShopEquipmentSellWindow::get_item_data_value(items[i]);
+            v = get_item_data_value(items[i]);
             if (v > 0 && items[i]->copy_to_item_data(&this->entries[this->entry_count].data) != 0) {
                 this->entries[this->entry_count].item = items[i];
                 this->entries[this->entry_count].data.data2.price = v / 8;
@@ -189,7 +182,7 @@ void TShopEquipmentSellWindow::build_sell_list() {
         this->help_window->set_displayed_item_by_id(this->entries[v].data.id);
     }
     if (this->owned_window == NULL) {
-        this->owned_window = create_window_quantity((u16)get_player_entity_id());
+        this->owned_window = create_window_quantity(get_player_entity_id());
         list = this->player->inventory_objects->set_mode_and_refresh_object(&this->entries[0].data);
         if (list != NULL) {
             this->owned_window->set_entry_count(list->get_owner_if_alive());

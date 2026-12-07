@@ -16,8 +16,8 @@ public:
     virtual void emit_marker_effects();
     virtual void update_idle();
     virtual void update_attack();
-    TItemWeaponShot(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponShot(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponShot();
     s32 muzzle_joints[5]; // 0x1F8: get_joint_position joints of the shots (inferred name)
     s32 barrel_nodes[4];  // 0x20C: rotated by +/-barrel_angle in transform_model_node (inferred name)

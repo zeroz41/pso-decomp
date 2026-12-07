@@ -10,14 +10,14 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponYasminkov9000M::create(u8 *item) {
+TItem *TItemWeaponYasminkov9000M::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponYasminkov9000M(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov9000M::TItemWeaponYasminkov9000M(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponYasminkov9000M::TItemWeaponYasminkov9000M(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
@@ -52,8 +52,8 @@ void TItemWeaponYasminkov9000M::emit_marker_effects() {
     } else {
         launch_shot(&muzzles[1], 0, 0, 1);
     }
-    spawn_particle_effect((const Vec *)&muzzles[0], 9);
-    spawn_particle_effect((const Vec *)&muzzles[1], 9);
+    spawn_particle_effect(&muzzles[0], 9);
+    spawn_particle_effect(&muzzles[1], 9);
 }
 
 void TItemWeaponYasminkov9000M::update_weapon() {

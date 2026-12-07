@@ -292,7 +292,7 @@ void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
             set.set_params[1] = request->set_params[1];
             set.set_params[2] = request->set_params[2];
             item.unpack_from_item(&set);
-            if (0.0f == set.scale.z) {
+            if (set.scale.z == 0.0f) {
                 const u8 data0 = item.data1.data_u8[0];
                 const u8 data1 = item.data1.data_u8[1];
                 item.init();

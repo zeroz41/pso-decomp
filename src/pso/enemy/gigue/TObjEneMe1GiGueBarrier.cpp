@@ -68,16 +68,16 @@ void TObjEneMe1GiGueBarrier::run_task() {
     VecCopy(&position, gigue->update_and_get_pos());
     rotation.y = owner->get_rotation_y();
     advance_animation();
-    timer = timer - 1;
+    timer -= 1;
     switch (phase) {
     case PHASE_OPEN:
         if (motion_flags & MOTION_HELD) {
             phase = PHASE_HOLD;
             requested_action = 1;
             if (get_current_floor_area() == AREA_TOWER) {
-                play_sound_effect(0x4003A316, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
+                play_sound_effect(0x4003A316, &position, 0, 0);
             } else {
-                play_sound_effect(0x3A346, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
+                play_sound_effect(0x3A346, &position, 0, 0);
             }
         }
         break;

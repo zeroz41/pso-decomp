@@ -44,25 +44,15 @@ TObjBoss2CeilJunk *TObjBoss2CeilJunk::create(const Vec *position) {
     return new TObjBoss2CeilJunk(tl_05, position);
 }
 
-#pragma push
-#pragma opt_dead_assignments off
-
 TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TObjBase(parent) {
-    static const f32 ceil_junk_kind_count = 6.0f;
-    const volatile f32 *scale;
-    f32 fraction;
-    f32 random;
-    m_name = TObjBoss2CeilJunk::name;
+    m_name = name;
     VecCopy(&this->position, position);
-    random = (f32)rand();
-    fraction = (1.0f / 32768.0f) * random;
-    scale = &ceil_junk_kind_count;
-    kind = (s32)(*scale * fraction);
+    kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
     if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
         state = STATE_FALLING_INTO_WATER;
     } else {
         state = STATE_FALLING_ONTO_GROUND;
-        home_position.y = prev_position.y + TObjBoss2CeilJunk::height_offset_table[kind];
+        home_position.y = prev_position.y + height_offset_table[kind];
     }
     rotation.y = random_angle();
     rotation.x = (s32)(4096.0f * rand_signed_unit());
@@ -72,8 +62,6 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     fade_timer = 0;
     alpha = 1.0f;
 }
-
-#pragma pop
 
 TObjBoss2CeilJunk::~TObjBoss2CeilJunk() {}
 
@@ -112,7 +100,7 @@ void TObjBoss2CeilJunk::run_task() {
                 p.y += 5.0f;
                 break;
             }
-            TObjBoss2CeilJunk::create_particle(&p, id);
+            create_particle(&p, id);
         }
         break;
     case STATE_SINKING:
@@ -131,8 +119,8 @@ void TObjBoss2CeilJunk::run_task() {
             hit = 0;
             n = TLobby::get_game_mode();
             top = position.y - velocity.y;
-            bottom = position.y - TObjBoss2CeilJunk::height_offset_table[kind];
-            rad = 10.0f + TObjBoss2CeilJunk::radius_table[kind];
+            bottom = position.y - height_offset_table[kind];
+            rad = 10.0f + radius_table[kind];
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (pl->is_valid_target()) {
@@ -150,7 +138,7 @@ void TObjBoss2CeilJunk::run_task() {
             if (position.y <= home_position.y) {
                 position.y = home_position.y;
                 hit = 1;
-                TObjBoss2CeilJunk::create_particle(&position, 352);
+                create_particle(&position, 352);
             }
             if (hit != 0) {
                 velocity.y *= -0.5f;
@@ -185,7 +173,7 @@ void TObjBoss2CeilJunk::render() {
     float shadow_scale;
     if (state == STATE_FALLING_ONTO_GROUND) {
         Vec s;
-        f32 t = TObjBoss2CeilJunk::radius_table[kind];
+        f32 t = radius_table[kind];
         shadow_scale = 0.2f * t;
         s.y = 1.0f;
         s.x = (s.z = shadow_scale);

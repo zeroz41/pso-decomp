@@ -40,7 +40,7 @@ void TObjPlayer::set_flag_10000() {
 TItemLockCountCtrl *item_timer_event_instance;
 
 void TObjPlayer::clear_state_flags(s32 mask) {
-    state_flags = state_flags & ~mask;
+    state_flags &= ~mask;
 }
 
 void clear_timer_flag_unless_android(TObjPlayer *player) {
@@ -106,7 +106,7 @@ TItemTimerEventConfusionCurse::~TItemTimerEventConfusionCurse() {}
 TItemTimerEventParalysisCurse::~TItemTimerEventParalysisCurse() {}
 
 TItemTimerEvent::TItemTimerEvent(TItemHeapObject *parent, u16 client, s32 period) : TItemHeapObject(parent) {
-    m_name = TItemTimerEvent::class_name;
+    m_name = class_name;
     client_id = client;
     player = 0;
     interval = period;
@@ -117,7 +117,7 @@ TItemTimerEvent::TItemTimerEvent(TItemHeapObject *parent, u16 client, s32 period
 TItemTimerEvent::~TItemTimerEvent() {}
 
 void TItemTimerEvent::run_task() {
-    this->player = get_player_by_client_id((u16)this->client_id);
+    this->player = get_player_by_client_id(this->client_id);
     if (this->player == NULL) {
         queue_destruction();
         return;

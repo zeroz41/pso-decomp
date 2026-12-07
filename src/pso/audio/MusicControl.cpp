@@ -41,6 +41,14 @@ u32 ar_stack_index[6] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 // [0] and [1] play the music, [2] the cue stream ("can't create ADXT-BGM #%d", "can't create ADXT-SE #%d").
 AdxtPlayer *adxt_players[3] = { NULL, NULL, NULL };
 
+// The work areas of each music player (stereo) and of the cue player (mono).
+enum BgmStreamWorkSize { BGM_STREAM_WORK_SIZE = 0x2D1E4 };
+
+enum SeStreamWorkSize { SE_STREAM_WORK_SIZE = 0xA924 };
+
+// The work area handed to gcrna_bridge_init_buffers.
+enum AdxRnaWorkSize { ADX_RNA_WORK_SIZE = 0xA000 };
+
 void *se_stream_buffer;
 u8 *adx_rna_work_buffer;
 s32 music_active;
@@ -215,11 +223,11 @@ void musyx_free_hook(void *p) {
 void init_adx_audio_system(void) {
     s32 i;
 
-    bgm_stream_buffers[0] = xmalloc(0x2D1E4);
-    bgm_stream_buffers[1] = xmalloc(0x2D1E4);
-    se_stream_buffer = xmalloc(0xA924);
-    adx_rna_work_buffer = static_cast<u8 *>(xmalloc(0xA000));
-    gcrna_bridge_init_buffers(adx_rna_work_buffer, 0xA000, 5);
+    bgm_stream_buffers[0] = xmalloc(BGM_STREAM_WORK_SIZE);
+    bgm_stream_buffers[1] = xmalloc(BGM_STREAM_WORK_SIZE);
+    se_stream_buffer = xmalloc(SE_STREAM_WORK_SIZE);
+    adx_rna_work_buffer = static_cast<u8 *>(xmalloc(ADX_RNA_WORK_SIZE));
+    gcrna_bridge_init_buffers(adx_rna_work_buffer, ADX_RNA_WORK_SIZE, 5);
     adxt_init();
     setup_adx_file_systems(NULL);
     init_runtime_threads(NULL);
@@ -235,7 +243,7 @@ void init_adx_audio_system(void) {
     sndInit(48, 48, 48, 4, 1, 0xC00000);
     adxt_set_error_callback(adxt_error_callback_stub, 0);
     for (i = 0; i < 2; i++) {
-        adxt_players[i] = adx_create_stream_player(2, bgm_stream_buffers[i], 0x2D1E4);
+        adxt_players[i] = adx_create_stream_player(2, bgm_stream_buffers[i], BGM_STREAM_WORK_SIZE);
         if (adxt_players[i] == NULL) {
             file_debug_printf("can't create ADXT-BGM #%d", i);
         } else {
@@ -243,13 +251,13 @@ void init_adx_audio_system(void) {
         }
     }
     for (i = 0; i < 1; i++) {
-        adxt_players[2 + i] = adx_create_stream_player(1, (&se_stream_buffer)[i], 0xA924);
+        adxt_players[2 + i] = adx_create_stream_player(1, (&se_stream_buffer)[i], SE_STREAM_WORK_SIZE);
         if (adxt_players[2 + i] == NULL) {
             file_debug_printf("can't create ADXT-SE #%d", i);
         }
     }
-    bgm_stream_buffer_total_size = 0x5A3C8;
-    se_stream_buffer_size = 0xA924;
+    bgm_stream_buffer_total_size = 2 * BGM_STREAM_WORK_SIZE;
+    se_stream_buffer_size = SE_STREAM_WORK_SIZE;
     music_active = 0;
     music_state = MUSIC_STATE_STOPPED;
     lbl_805D62EC = NULL;
@@ -314,7 +322,7 @@ void update_music_fade(void) {
     }
 }
 
-void play_area_music(char *name) {
+void play_area_music(const char *name) {
     s32 flag;
     update_all_zones(name);
     release_bgm_resource();
@@ -521,11 +529,13 @@ void start_bgm_stream(s32 index) {
         return;
     }
     if (bgm_stream_active == 0) {
-        void *buf;
+        u8 *buf;
         TLoadCtrl::step();
-        /* the original marks the stream busy while evaluating the call's arguments */
-        read_disc_file_sectors(bgm_stream_files[index], (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
-        ADXT_StartMemIdx(adxt_players[1], (u8 *)buf, 0);
+        // the stream is marked busy before the read starts
+        bgm_stream_active = 1;
+        buf = (u8 *)bgm_stream_buffers[0];
+        read_disc_file_sectors(bgm_stream_files[index], buf);
+        ADXT_StartMemIdx(adxt_players[1], buf, 0);
         adxt_set_output_vol(adxt_players[1], get_music_base_gain());
         adxt_pause(adxt_players[1], 0);
     }
@@ -540,8 +550,7 @@ void release_bgm_resource() {
 }
 
 void set_music_streams_volume(s32 total) {
-    s32 value;
-    value = total;
+    s32 value = total;
     if (value <= -320) {
         value = -999;
     }
@@ -552,8 +561,7 @@ void set_music_streams_volume(s32 total) {
 }
 
 void set_cue_stream_gain(s32 gain) {
-    s32 value;
-    value = gain;
+    s32 value = gain;
     if (value <= -320) {
         value = -999;
     }

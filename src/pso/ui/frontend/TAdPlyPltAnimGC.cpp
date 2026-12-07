@@ -38,14 +38,14 @@ void free_player_prate() {
 }
 
 TAdPlyPltAnimGC *TAdPlyPltAnimGC::get_or_create(TObject *parent, s32 index) {
-    if (TAdPlyPltAnimGC::instances[index] == NULL) {
-        TAdPlyPltAnimGC::instances[index] = new TAdPlyPltAnimGC(parent, index);
+    if (instances[index] == NULL) {
+        instances[index] = new TAdPlyPltAnimGC(parent, index);
     }
-    return TAdPlyPltAnimGC::instances[index];
+    return instances[index];
 }
 
 TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
-    m_name = TAdPlyPltAnimGC::class_name;
+    m_name = class_name;
     frame = -1;
     state = 0;
     quad.u0 = 0.0f;
@@ -58,9 +58,9 @@ TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
 
 TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TAdPlyPltAnimGC::instances); i++) {
-        if (TAdPlyPltAnimGC::instances[i] != NULL) {
-            TAdPlyPltAnimGC::instances[i] = NULL;
+    for (i = 0; i < ARRAY_COUNT(instances); i++) {
+        if (instances[i] != NULL) {
+            instances[i] = NULL;
         }
     }
 }

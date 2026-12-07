@@ -13,12 +13,12 @@
 
 const char *TObjBoss5FloorGrass::name = "TObjBoss5FloorGrass";
 
-void *TObjBoss5FloorGrass::create() {
+TObjBoss5FloorGrass *TObjBoss5FloorGrass::create() {
     return new TObjBoss5FloorGrass(tl_02);
 }
 
 TObjBoss5FloorGrass::TObjBoss5FloorGrass(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5FloorGrass::name;
+    m_name = name;
 }
 
 TObjBoss5FloorGrass::~TObjBoss5FloorGrass() {}

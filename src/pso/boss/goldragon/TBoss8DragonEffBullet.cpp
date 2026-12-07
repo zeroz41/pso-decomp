@@ -22,7 +22,7 @@ const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_stri
 TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 bullet_mode,
                                              u16 entity_id)
     : TObject(parent) {
-    m_name = TBoss8DragonEffBullet::name;
+    m_name = name;
     VecCopy(&position, source);
     VecCopy(&direction, target);
     subtract_vector(&direction, &position);

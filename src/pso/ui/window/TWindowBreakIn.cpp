@@ -36,11 +36,11 @@ WindowDescriptor window_break_in_layout = {
 };
 
 s32 is_guild_card_receive_active(void) {
-    return ((u16)short_mail_flags >> 1U) & 1;
+    return (short_mail_flags >> 1U) & 1;
 }
 
 s32 is_com_card_active(void) {
-    return ((u16)short_mail_flags >> 2U) & 1;
+    return (short_mail_flags >> 2U) & 1;
 }
 
 s32 TWindowSubShortMail::is_active() {
@@ -48,12 +48,11 @@ s32 TWindowSubShortMail::is_active() {
 }
 
 s32 is_trade_active(void) {
-    return ((u16)short_mail_flags >> 3U) & 1;
+    return (short_mail_flags >> 3U) & 1;
 }
 
-TWindowBreakIn::TWindowBreakIn()
-    : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
-    m_name = TWindowBreakIn::class_name;
+TWindowBreakIn::TWindowBreakIn() : TWindowBase(&window_break_in_layout, 4, get_window_layout_position(170)) {
+    m_name = class_name;
 }
 
 TWindowBreakIn::~TWindowBreakIn() {}
@@ -70,22 +69,14 @@ void TWindowBreakIn::render() {
 }
 
 void TWindowBreakIn::update_entry_visibility() {
-    TWindowLayoutEntry *entry7;
-    TWindowLayoutEntry *entry6;
-    TWindowLayoutEntry *entry5;
-    TWindowLayoutEntry *entry4;
-    TWindowLayoutEntry *entry3;
-    TWindowLayoutEntry *entry2;
-    TWindowLayoutEntry *entry1;
-    TWindowLayoutEntry *entry0;
-    entry7 = (TWindowLayoutEntry *)this->get_array_entry(7);
-    entry6 = (TWindowLayoutEntry *)this->get_array_entry(6);
-    entry5 = (TWindowLayoutEntry *)this->get_array_entry(5);
-    entry4 = (TWindowLayoutEntry *)this->get_array_entry(4);
-    entry3 = (TWindowLayoutEntry *)this->get_array_entry(3);
-    entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
-    entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
-    entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
+    TWindowLayoutEntry *entry7 = (TWindowLayoutEntry *)this->get_array_entry(7);
+    TWindowLayoutEntry *entry6 = (TWindowLayoutEntry *)this->get_array_entry(6);
+    TWindowLayoutEntry *entry5 = (TWindowLayoutEntry *)this->get_array_entry(5);
+    TWindowLayoutEntry *entry4 = (TWindowLayoutEntry *)this->get_array_entry(4);
+    TWindowLayoutEntry *entry3 = (TWindowLayoutEntry *)this->get_array_entry(3);
+    TWindowLayoutEntry *entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
+    TWindowLayoutEntry *entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
+    TWindowLayoutEntry *entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
     if (is_guild_card_receive_active()) {
         if (entry7 != NULL) {
             entry7->show();

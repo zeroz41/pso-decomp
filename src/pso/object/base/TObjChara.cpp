@@ -20,7 +20,7 @@
 #include "pso/system/vector.h"
 
 #include "pso/system/byteswap.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <stdlib.h>
 
 #include "pso/network/protocol/protocol_types.h"
@@ -130,6 +130,8 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
 
+#pragma opt_loop_invariants off
+
 class TObjPlayer;
 
 s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
@@ -217,7 +219,7 @@ s32 get_current_floor(void) {
 
 f32 SubtractiveRng::next_ratio() {
     const u32 sample = static_cast<u32>(next());
-    return (f32)(sample >> 16) / *(const volatile f32 *)&subtractive_rng_ratio_divisor;
+    return (f32)(sample >> 16) / *(const f32 *)&subtractive_rng_ratio_divisor;
 }
 
 BOOL is_split_screen(void) {
@@ -333,14 +335,9 @@ s16 TObjPlayer::get_ata() {
     return this->ata;
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 TObjChara::get_status_effect_timer(s32 i) {
     return this->status_effects[i].timer;
 }
-
-#pragma pop
 
 s16 TObjChara::test_immunity_flags(s32 mask) {
     return (s16)(this->immunity_flags & mask);
@@ -366,12 +363,7 @@ s16 TObjChara::get_actor_attack_params_atp_min() {
     return this->attack_params->get_atp_min();
 }
 
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-#pragma scheduling off
-
-void obj_copyVec2_0(StatStatusReceipt *d, StatStatusReceipt *s) {
+void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s) {
     d->kind = s->kind;
     d->power = s->power;
 }
@@ -416,18 +408,9 @@ s32 TObjChara::obj_isState2_324() {
     return this->control_state == CONTROL_STATE_REMOTE;
 }
 
-#pragma pop
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-
 void TObjChara::clear_attack_credit_slot(s32 index) {
     attack_credit_slots[index] = 0xFFFF;
 }
-
-#pragma pop
-#pragma push
-#pragma scheduling off
 
 u16 TObjChara::get_attack_credit_slot(s32 index) {
     return attack_credit_slots[index];
@@ -440,8 +423,6 @@ void TObjChara::set_attack_credit_slot(s32 index, u16 id) {
 s32 TObjChara::get_status_effect_type(s32 i) {
     return this->status_effects[i].type;
 }
-
-#pragma pop
 
 void StatusEffect::clear() {
     this->type = 0;
@@ -493,9 +474,6 @@ s16 TObjChara::get_eic() {
     return this->element_resist[ELEMENT_ICE];
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 TObjChara::is_locally_controlled() {
     return (u8)(this->control_state == CONTROL_STATE_LOCAL);
 }
@@ -507,14 +485,9 @@ Vec *VecCopy(Vec *dst, const Vec *src) {
     return dst;
 }
 
-#pragma pop
-
 void TObjChara::get_pos(Vec *out) {
     VecCopy(out, &this->body_center);
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     s32 i;
@@ -576,8 +549,6 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     clear_immunity_flags();
 }
 
-#pragma pop
-
 TObjChara::~TObjChara() {}
 
 void TObjChara::reset_motion_fields() {
@@ -637,9 +608,9 @@ CsnHit *TObjChara::update_actor_ground_y_at(Vec *pos) {
 
 void TObjChara::calc_attach_pos() {
     if (this->stat_block != NULL) {
-        this->body_center.x = (f32)this->position.x;
-        this->body_center.y = (f32)__fmadds(0.5f, this->stat_block->proportions, this->position.y);
-        this->body_center.z = (f32)this->position.z;
+        this->body_center.x = this->position.x;
+        this->body_center.y = __fmadds(0.5f, this->stat_block->proportions, this->position.y);
+        this->body_center.z = this->position.z;
         return;
     }
     VecCopy(&this->body_center, &this->position);
@@ -909,9 +880,6 @@ void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading) {
     enemy->velocity.z = stack.z;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void move_with_wall_slide(TObjChara *actor) {
     Vec next;
     Vec direction;
@@ -939,7 +907,7 @@ void move_with_wall_slide(TObjChara *actor) {
         velocity_x_squared = actor->velocity.x * actor->velocity.x;
         velocity_z_squared = actor->velocity.z * actor->velocity.z;
         speed = newton_sqrtf(velocity_x_squared + velocity_z_squared);
-        if (__fmadds(actor->velocity.x, (tangent_x = tangent.x), actor->velocity.z * tangent.z) >= 0.0f) {
+        if (__fmadds(actor->velocity.x, tangent_x = tangent.x, actor->velocity.z * tangent.z) >= 0.0f) {
             actor->velocity.x = tangent_x * speed;
             actor->velocity.z = tangent.z * speed;
         } else {
@@ -964,8 +932,6 @@ void move_with_wall_slide(TObjChara *actor) {
     }
 }
 
-#pragma pop
-
 f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
     if (enemy->is_actor_cadence_frame(30)) {
         if (select_enemy_destination(enemy, dest, flags) != 0) {
@@ -979,9 +945,8 @@ f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
 
 f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) {
     Vec v;
-    f32 dist_sq;
+    f32 dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
     s32 ang;
-    dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
     if ((dist_sq < (speed * speed)) || this->is_actor_cadence_frame(150)) {
         v.x = v.y = 0.0f;
         v.z = 1.0f;
@@ -1001,7 +966,7 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
         enemy_set_heading_velocity(speed, this, this->rotation.y);
         move_with_wall_slide(this);
         dist_sq = horizontal_distance_squared(&this->move_destination, &this->body_center);
-        this->move_timer = this->move_timer + 1;
+        this->move_timer += 1;
     }
     return dist_sq;
 }
@@ -1096,8 +1061,8 @@ s32 TObjChara::is_target_in_attack_range() {
                         dist = v.x * v.x + v.z * v.z;
                         range = (target->bodies[i].radius + get_attack_range()) *
                                 (target->bodies[i].radius + get_attack_range());
-                        ang = ((s32)angle_difference_abs(this->rotation.y,
-                                                         (s32)(angle_units_per_radian * atan2_float(v.x, v.z))));
+                        ang = angle_difference_abs(this->rotation.y,
+                                                   (s32)(angle_units_per_radian * atan2_float(v.x, v.z)));
                         if (dist < range && ang < get_attack_angle()) {
                             return 1;
                         }
@@ -1105,8 +1070,7 @@ s32 TObjChara::is_target_in_attack_range() {
                 }
             } else {
                 dist = calc_xz_distance_sq(this, t, &out);
-                ang = ((s32)angle_difference_abs(this->rotation.y,
-                                                 (s32)(angle_units_per_radian * atan2_float(out.x, out.z))));
+                ang = angle_difference_abs(this->rotation.y, (s32)(angle_units_per_radian * atan2_float(out.x, out.z)));
                 if (target->bodies != NULL) {
                     prod =
                         (target->bodies->radius + get_attack_range()) * (target->bodies->radius + get_attack_range());
@@ -1180,7 +1144,7 @@ s32 TObjChara::update_action_hold_status() {
     f32 evp_scale;
     s32 timer_left;
 
-    if (this->test_actor_flags(ACTOR_FLAG_ACTION_HOLD) && ((u16)this->entity_id >= FIRST_ENEMY_ID)) {
+    if (this->test_actor_flags(ACTOR_FLAG_ACTION_HOLD) && (this->entity_id >= FIRST_ENEMY_ID)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             this->clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
@@ -1189,7 +1153,7 @@ s32 TObjChara::update_action_hold_status() {
     }
     if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
         timer_left = this->add_status_effect_timer(STATUS_SLOT_AILMENT_A, -1);
-        if ((u16)this->entity_id < FIRST_ENEMY_ID) {
+        if (this->entity_id < FIRST_ENEMY_ID) {
             if (timer_left <= 0) {
                 this->spawn_paralysis_feedback_effect(1);
                 this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 45);
@@ -1220,7 +1184,7 @@ s32 TObjChara::update_action_hold_status() {
 s32 TObjChara::update_slow_status() {
     s32 remaining;
 
-    if (this->test_actor_flags(ACTOR_STATUS_SLOW) && ((u16)this->entity_id < FIRST_ENEMY_ID)) {
+    if (this->test_actor_flags(ACTOR_STATUS_SLOW) && (this->entity_id < FIRST_ENEMY_ID)) {
         remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
             if ((remaining % 45) == 0) {
@@ -1296,7 +1260,7 @@ s32 TObjChara::update_shock_clock() {
         }
         this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
         low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
-        if ((u16)this->entity_id >= FIRST_ENEMY_ID) {
+        if (this->entity_id >= FIRST_ENEMY_ID) {
             evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
             fv = (f32)this->get_base_evp();
             this->adjust_evp((s32)(fv * evp_scale));
@@ -1424,7 +1388,7 @@ s32 TObjChara::select_melee_contact_body(TObjChara *attacker, f32 factor) {
             subtract_vector(&point, &attacker->position);
             dist2 = point.x * point.x + point.z * point.z;
             r2 = attacker->get_attack_range() * attacker->get_attack_range();
-            r2 = r2 * r2;
+            r2 *= r2;
             diff = angle_difference_abs(attacker->rotation.y,
                                         (s32)(angle_units_per_radian * atan2_float(point.x, point.z)));
             if (r2 < dist2 || attacker->get_attack_angle() < diff) {
@@ -1478,7 +1442,7 @@ void TObjChara::show_miss_popup(Vec *pos) {
 
 void TObjChara::try_apply_damage(const Vec *pos, s32 damage) {
     if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN) && !this->is_locally_controlled() && (pos != NULL) &&
-        ((s16)damage >= 0) && ((TObjPlayer::get_player_count() == 0) || ((u16)this->entity_id >= FIRST_ENEMY_ID))) {
+        ((s16)damage >= 0) && ((TObjPlayer::get_player_count() == 0) || (this->entity_id >= FIRST_ENEMY_ID))) {
         // CodeWarrior: the original moves pos into place before extending damage; a plain (s16) cast reverses that.
 #ifdef __MWERKS__
         TObjEneEpsilonGuard::create_damage_font(pos, -1, 20, (s16)(s64)damage);
@@ -1595,7 +1559,7 @@ void TObjPlayer::spawn_recovery_effect() {
 void TObjChara::apply_poison_status() {
     f32 evp_scale;
 
-    if (!this->has_target_attribute(TARGET_ATTRIBUTE_MACHINE) && ((u16)this->entity_id < FIRST_ENEMY_ID) &&
+    if (!this->has_target_attribute(TARGET_ATTRIBUTE_MACHINE) && (this->entity_id < FIRST_ENEMY_ID) &&
         !this->test_immunity_flags(ACTOR_STATUS_POISON)) {
         this->spawn_poison_effect(0);
         if (this->get_status_effect_type(STATUS_SLOT_AILMENT_A) == ATTACK_KIND_PARALYSIS) {
@@ -1620,7 +1584,7 @@ void TObjChara::apply_paralysis() {
             adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
         }
         this->set_status_effect_type(STATUS_SLOT_AILMENT_A, ATTACK_KIND_PARALYSIS);
-        if ((u16)this->entity_id >= FIRST_ENEMY_ID) {
+        if (this->entity_id >= FIRST_ENEMY_ID) {
             this->set_status_effect_amount(STATUS_SLOT_AILMENT_A, -0.15f);
             adjust_evp((s32)(-0.15f * (f32)this->get_base_evp()));
             this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 210);
@@ -1634,7 +1598,7 @@ void TObjChara::apply_paralysis() {
 }
 
 void TObjChara::apply_slow_status() {
-    if (((u16)this->entity_id <= 0x1000U) && !this->test_immunity_flags(ACTOR_STATUS_SLOW)) {
+    if ((this->entity_id <= 0x1000U) && !this->test_immunity_flags(ACTOR_STATUS_SLOW)) {
         this->spawn_slow_effect(0);
         switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
         case ATTACK_KIND_ICE:
@@ -1679,7 +1643,7 @@ void TObjChara::apply_movement_ailment(CollisionBody *body) {
             break;
         }
         this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_ICE);
-        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, (f32)(-0.3f));
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, -0.3f);
         this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 150);
         actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
         actorFlags |= ACTOR_STATUS_FREEZE;
@@ -1741,7 +1705,7 @@ void TObjChara::clear_harmful_statuses() {
         adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_AILMENT_MASK;
     this->low_game_flags = this->actorFlags & ACTOR_STATUS_AILMENT_MASK;
     this->status_effects[STATUS_SLOT_AILMENT_A].clear();
     this->status_effects[STATUS_SLOT_AILMENT_B].clear();
@@ -1761,12 +1725,12 @@ void TObjChara::clear_harmful_statuses() {
     }
 }
 
-void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
+void TObjChara::apply_attack_stat_status(DirectAttackPayload *receipt) {
     f32 new_amount;
     f32 scale;
     f32 status_effect_amount;
 
-    if ((s32)receipt->kind != ATTACK_KIND_JELLEN) {
+    if (receipt->kind != ATTACK_KIND_JELLEN) {
         new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
         new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
@@ -1798,7 +1762,7 @@ void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
     }
 }
 
-void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
+void TObjChara::apply_defense_stat_status(DirectAttackPayload *receipt) {
     f32 scale;
     f32 new_amount;
     f32 status_effect_amount;
@@ -1861,7 +1825,7 @@ void TObjChara::clear_all_status_effects() {
         this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_AILMENT_MASK;
     low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
     this->status_effects[STATUS_SLOT_AILMENT_A].clear();
     this->status_effects[STATUS_SLOT_AILMENT_B].clear();
@@ -1871,14 +1835,14 @@ void TObjChara::clear_all_status_effects() {
     this->status_effects[STATUS_SLOT_ATTACK].clear();
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
     this->status_effects[STATUS_SLOT_DEFENSE].clear();
-    clear_actor_flags((u32)ACTOR_FLAG_ACTION_HOLD);
+    clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
     this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
 }
 
 void TObjChara::apply_action_hold_status(f32 power) {
     set_status_effect_type(STATUS_SLOT_ACTION_HOLD, ATTACK_KIND_ACTION_HOLD);
     set_status_effect_timer(STATUS_SLOT_ACTION_HOLD, (s32)power);
-    set_actor_flags((u32)ACTOR_FLAG_ACTION_HOLD);
+    set_actor_flags(ACTOR_FLAG_ACTION_HOLD);
 }
 
 void TObjChara::run_idle_action() {}
@@ -1911,7 +1875,6 @@ int TObjChara::deliver_attack_hits(f32) {
 
 #pragma push
 #pragma fp_contract on
-#pragma opt_loop_invariants off
 
 f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     Vec hit;
@@ -2034,7 +1997,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         this->sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * total)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * total)));
     }
     record_local_damage_if_enabled(this, attacker, (s32)total);
     empty_post_damage_hook(this, attacker);
@@ -2067,7 +2030,7 @@ void TObjChara::apply_knockback_from_attacker(TObjBase *attacker, f32) {
 
 f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload, CollisionBody *coll, s32 tech,
                                      s32 anti_level) {
-    StatStatusReceipt info;
+    DirectAttackPayload info;
     Vec pos;
     s32 immune;
     u16 aid;
@@ -2075,7 +2038,8 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     f32 dmg;
     f32 f;
     f32 heal;
-    obj_copyVec2_0(&info, (StatStatusReceipt *)&payload);
+    TObjChara *attacker;
+    obj_copyVec2_0(&info, &payload);
     if (info.power < 0.0f) {
         info.power = 0.0f;
     }
@@ -2097,6 +2061,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         return 0.0f;
     }
+    attacker = (TObjChara *)att;
     attach_mine_trap(att);
     if (obj_isState2_324()) {
         if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 3 || info.kind == ATTACK_KIND_DEBAND) {
@@ -2105,7 +2070,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             immune = 1;
         }
     } else if (this->attacker_id < FIRST_ENEMY_ID && get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (((TObjChara *)att)->obj_isState2_324()) {
+        if (attacker->obj_isState2_324()) {
             if (this->is_locally_controlled() || obj_isState3_324()) {
                 if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
                     immune = 0;
@@ -2122,7 +2087,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         immune = 0;
     }
     if (this->attacker_id < FIRST_OBJECT_ID) {
-        mst = ((TObjChara *)att)->stat_block->stats.mst;
+        mst = attacker->stat_block->stats.mst;
         if (mst < 0.0f) {
             mst = 0.0f;
         }
@@ -2286,7 +2251,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->apply_switch_attack();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_attack_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2300,7 +2265,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->trigger_switch_attack();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_defense_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2314,7 +2279,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->enemy_spawn_jellen_effect();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_attack_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2328,7 +2293,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->enemy_spawn_zalure_effect();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_defense_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2414,7 +2379,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         this->sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * dmg)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
     empty_post_damage_hook(this, att);
@@ -2921,7 +2886,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * dmg)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
     return dmg;
@@ -2946,13 +2911,13 @@ void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_heigh
         if (enemy->position.y <= y) {
             enemy->position.y = y;
             enemy->velocity.y = 0.0f;
-            enemy->actorFlags = (s32)(enemy->actorFlags | ACTOR_FLAG_ON_GROUND);
+            enemy->actorFlags |= ACTOR_FLAG_ON_GROUND;
             return;
         }
-        enemy->actorFlags = (s32)(enemy->actorFlags & ~ACTOR_FLAG_ON_GROUND);
+        enemy->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         return;
     }
-    enemy->actorFlags = (s32)(enemy->actorFlags & ~ACTOR_FLAG_ON_GROUND);
+    enemy->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
 }
 
 s32 TObjChara::is_actor_cadence_frame(s32 x) {
@@ -2993,13 +2958,11 @@ u16 find_nearest_visible_player(TObjChara *searcher, Vec *direction, f32 range) 
 
 u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
     Vec pos;
-    f32 best;
+    f32 best = range * range;
     f32 dist;
-    u16 result;
+    u16 result = NO_ENTITY_ID;
     s32 i;
     TObjCollidable *p;
-    best = range * range;
-    result = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == NULL) {
@@ -3043,9 +3006,6 @@ s32 subtract_actor_hp(TObjChara *actor, s32 amount) {
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 add_actor_hp(TObjChara *actor, s16 amount) {
     if (amount < 0) {
         return 0;
@@ -3058,8 +3018,6 @@ s32 add_actor_hp(TObjChara *actor, s16 amount) {
     return 1;
 }
 
-#pragma pop
-
 void TObjChara::set_hp_clamped(s16 value) {
     this->hp = value;
     clamp_hp_value(&this->hp);
@@ -3067,8 +3025,7 @@ void TObjChara::set_hp_clamped(s16 value) {
 
 s32 TObjChara::clamp_hp_value(s16 *value) {
     s16 hpmax;
-    s16 current;
-    current = *value;
+    s16 current = *value;
     if (current < 0) {
         *value = 0;
         return 0;
@@ -3091,12 +3048,10 @@ s32 add_actor_hp_bonus(TObjChara *actor, s32 amount) {
 }
 
 int TObjPlayer::get_hp_material_points() {
-    int raw_bonus;
-    s16 bonus;
-    raw_bonus = this->hp_bonus;
-    bonus = raw_bonus;
+    int raw_bonus = this->hp_bonus;
+    s16 bonus = raw_bonus;
     if (bonus < 0) {
-        return 0U;
+        return 0;
     }
     if (bonus <= 250) {
         return (u8)bonus;
@@ -3139,12 +3094,10 @@ s32 add_actor_tp_bonus(TObjChara *actor, s32 amount) {
 }
 
 int TObjPlayer::get_tp_materials_clamped() {
-    int raw_bonus;
-    s16 bonus;
-    raw_bonus = this->tp_bonus;
-    bonus = raw_bonus;
+    int raw_bonus = this->tp_bonus;
+    s16 bonus = raw_bonus;
     if (bonus < 0) {
-        return 0U;
+        return 0;
     }
     if (bonus <= 250) {
         return (u8)bonus;
@@ -3155,12 +3108,11 @@ int TObjPlayer::get_tp_materials_clamped() {
 s32 TObjChara::add_actor_exp(s32 amount) {
     player_stats *stats;
     int max_exp;
-    player_stats *first_stats;
-    first_stats = this->stat_block;
-    first_stats->exp = first_stats->exp + amount;
+    player_stats *first_stats = this->stat_block;
+    first_stats->exp += amount;
     stats = this->stat_block;
     max_exp = 99999999;
-    if (max_exp < (s32)stats->exp) {
+    if (max_exp < stats->exp) {
         stats->exp = max_exp;
         return 0;
     }
@@ -3177,7 +3129,7 @@ s32 TObjChara::consume_timer_field(s32 amount) {
 }
 
 s32 TObjPlayer::add_capped_counter_999(s32 amount) {
-    this->kill_count = (s16)(this->kill_count + amount);
+    this->kill_count += amount;
     if (this->kill_count > 999) {
         this->kill_count = 999;
         return 0;
@@ -3194,7 +3146,7 @@ s32 TObjPlayer::add_meseta(s32 amount) {
     int maximum;
     this->stat_block->meseta += amount;
     maximum = limit;
-    if (maximum < (s32)this->stat_block->meseta) {
+    if (maximum < this->stat_block->meseta) {
         this->stat_block->meseta = maximum;
         return 0;
     }
@@ -3217,7 +3169,7 @@ void TObjEnemy::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
 
     (void)&subtractive_rng_ratio_divisor;
     push_matrix();
-    direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
+    direction_to_rotation_xz(&ground_normal, &rotationX, &rotationZ);
     translate_matrix(0, position.x, 0.3f + position.y, position.z);
     rotate_matrix_z(0, rotationZ);
     rotate_matrix_x(0, rotationX);
@@ -3286,10 +3238,7 @@ void TObjChara::spend_photon_blast_charge(f32) {}
 
 void TObjChara::gain_photon_blast_chain_charge(f32) {}
 
-void TObjChara::send_status_effect_add(StatStatusReceipt) {}
-
-#pragma push
-#pragma opt_pointer_analysis on
+void TObjChara::send_status_effect_add(DirectAttackPayload) {}
 
 void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 damage) {
     if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) &&
@@ -3297,8 +3246,6 @@ void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 d
         record_damage_stats(victim, attacker, damage);
     }
 }
-
-#pragma pop
 
 void empty_post_damage_hook(void *defender, void *attacker) {}
 
@@ -3551,9 +3498,9 @@ s16 TObjPlayer::clamp_tp() {
 }
 
 void TObjPlayer::apply_velocity() {
-    this->position.x = (f32)(this->position.x + this->velocity.x);
-    this->position.y = (f32)(this->position.y + this->velocity.y);
-    this->position.z = (f32)(this->position.z + this->velocity.z);
+    this->position.x += this->velocity.x;
+    this->position.y += this->velocity.y;
+    this->position.z += this->velocity.z;
 }
 
 void TObjChara::clear_velocity() {
@@ -3566,11 +3513,11 @@ s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f3
     f32 chance;
 
     if ((attacker->get_entity_id() >= FIRST_ENEMY_ID) && (target->get_entity_id() < FIRST_ENEMY_ID)) {
-        chance = 0.75f - ((f32)(actor)->get_eth() / 100.0f);
+        chance = 0.75f - ((f32)actor->get_eth() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+    } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         chance = 0.025f;
     } else {
         chance = 0.06666667f;
@@ -3584,11 +3531,11 @@ s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f
     chance = base_chance;
     if ((attacker->get_entity_id() >= FIRST_ENEMY_ID) && (attacker->get_entity_id() < FIRST_OBJECT_ID) &&
         (target->get_entity_id() < FIRST_ENEMY_ID)) {
-        chance = 0.75f - ((f32)(actor)->get_eic() / 100.0f);
+        chance = 0.75f - ((f32)actor->get_eic() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if (((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) && (0.2f < chance)) {
+    } else if ((game_difficulty_selection == DIFFICULTY_ULTIMATE) && (0.2f < chance)) {
         chance = 0.2f;
     } else if (0.4f < chance) {
         chance = 0.4f;
@@ -3648,7 +3595,6 @@ void TObjChara::spawn_confusion_feedback_effect(s32 play_sound) {
     }
 }
 
-extern "C" {
 void TObjChara::play_shock_feedback(s32 play_sound) {
     TParticleCtrl *effect;
     if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
@@ -3727,5 +3673,4 @@ s32 TObjChara::check_heavy_damage_flag(f32 dmg) {
         return 1;
     }
     return 0;
-}
 }

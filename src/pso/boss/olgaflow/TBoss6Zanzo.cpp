@@ -11,8 +11,6 @@
 #include "pso/boss/olgaflow/TBoss6Zanzo.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 const char *TBoss6Zanzo::name = "TBoss6Zanzo";
 
 TBoss6Zanzo *TBoss6Zanzo::create(TObject *parent, s32 points, s32 frames) {
@@ -22,7 +20,7 @@ TBoss6Zanzo *TBoss6Zanzo::create(TObject *parent, s32 points, s32 frames) {
 TBoss6Zanzo::TBoss6Zanzo(TObject *object, s32 points, s32 trail_length) : TObject(object) {
     Boss6TrailFrame *p;
     Boss6TrailFrame *end;
-    m_name = TBoss6Zanzo::name;
+    m_name = name;
     point_count = points;
     if (point_count < 2)
         point_count = 2;
@@ -139,14 +137,9 @@ void TBoss6Zanzo::draw_trail() {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_boss6_trail_point(Boss6TrailPoint *dest, const Boss6TrailPoint *source) {
     *dest = *source;
 }
-
-#pragma pop
 
 void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *source) {
     Boss6TrailPoint *src;

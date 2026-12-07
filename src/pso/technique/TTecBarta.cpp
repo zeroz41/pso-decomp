@@ -100,7 +100,7 @@ void TTecShot::spawn_miss_effect() {}
 // The facing form starts 5 units higher.
 TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecBarta::class_name;
+    m_name = class_name;
     init_parameters();
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
@@ -117,7 +117,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
 
 TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecBarta::class_name;
+    m_name = class_name;
     init_parameters();
     collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ATTACK;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -211,9 +211,9 @@ void TTecBarta::init_parameters() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base +
                              tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
+            params.power *= technique_scale_table[TECHNIQUE_BARTA].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -258,10 +258,6 @@ void TTecBarta::create_particle_emitters() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecBarta::update_technique_by_state() {
     s32 handle;
 
@@ -296,5 +292,3 @@ void TTecBarta::update_technique_by_state() {
         break;
     }
 }
-
-#pragma pop

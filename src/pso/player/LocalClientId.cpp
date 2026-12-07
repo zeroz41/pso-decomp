@@ -41,13 +41,7 @@ s32 has_nonfinite_position(f32 *xz) {
 
 // The validators pass the two packed floats of a position subcommand (x, z).
 s32 is_xz_nonfinite(f32 *xz) {
-    u8 result;
-
-    result = 0;
-    if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
-        result = 1;
-    }
-    return result;
+    return is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1]);
 }
 
 void FloorTransition::init_range(s32 floor) {

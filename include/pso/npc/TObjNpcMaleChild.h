@@ -11,7 +11,7 @@ struct TObjNpcMaleChild : public TObjNpcMale {
     virtual ~TObjNpcMaleChild();
     static void release_static_instance();
     static void load_shared_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *shared_model_resource;
 };

@@ -36,7 +36,7 @@ void TObjNpcFemaleFat::free_static_model() {
     }
 }
 
-void *TObjNpcFemaleFat::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcFemaleFat::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcFemaleFat(control, set_data);
 }

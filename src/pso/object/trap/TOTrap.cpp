@@ -34,7 +34,7 @@ s32 TOTrap::is_any_player_matching_stat() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            if (((s16)p->get_room() == (s16)get_room()) && can_see_traps(p)) {
+            if ((p->get_room() == get_room()) && can_see_traps(p)) {
                 return 1;
             }
         }
@@ -47,13 +47,13 @@ void TOTrap::update_holding() {
 
     calc_attach_pos();
     refresh_collision_body_centers();
-    if ((s32)this->set_params[0] < 0) {
+    if (this->set_params[0] < 0) {
         TObjChara *p;
         this->receive_physical_attack(this->target, 1.0f);
-        p = (TObjChara *)this->target;
+        p = this->target;
         if (p != NULL) {
             u32 v = p->get_entity_id();
-            if (v < (u32)FIRST_ENEMY_ID) {
+            if (v < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(v);
                 if (pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
@@ -72,8 +72,7 @@ void TOTrap::update_springing() {
         pl = get_player_by_client_id(this->player);
         this->target = pl;
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
-                this->dist * this->dist) {
+            if (horizontal_distance_squared(&this->target->position, &position) < this->dist * this->dist) {
                 this->mode = MODE_HOLDING;
                 if (pl->is_locally_controlled()) {
                     send_6x2C_impose_hold(this->dist, pl, &position, this->set_params[0], 0);
@@ -99,8 +98,7 @@ void TOTrap::find_target_player() {
     if (this->player != (u16)NO_ENTITY_ID) {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
-                this->range * this->range) {
+            if (horizontal_distance_squared(&this->target->position, &position) < this->range * this->range) {
                 this->mode = MODE_SPRINGING;
             }
         } else {
@@ -131,15 +129,14 @@ f32 TOTrap::receive_physical_attack(TObjChara *source, f32) {
     QuestObjectEntry saved;
     TObjPlayer *pl;
     u16 id;
-    if (this->entity_id >= (u32)FIRST_OBJECT_ID && this->set_entry != NULL &&
-        access_object_saved_state(&saved, 1) != 0) {
+    if (this->entity_id >= FIRST_OBJECT_ID && this->set_entry != NULL && access_object_saved_state(&saved, 1) != 0) {
         this->mode = MODE_DESTROYED;
         saved.flags = this->mode;
         access_object_saved_state(&saved, 0);
         send_object_state_update(&saved);
         if (source != NULL) {
             id = ((TObjBase *)source)->get_entity_id();
-            if (id < (u32)FIRST_ENEMY_ID) {
+            if (id < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(id);
                 if (pl != NULL && pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
@@ -185,8 +182,6 @@ void TOTrap::run_task() {
 #include <ginja/TextureState.h>
 #include "pso/player/PlayerSlots.h"
 
-#pragma explicit_unused_unused_members on
-
 void TOTrap::render() {
     if (!is_any_teammate_in_state()) {
         this->visible = this->update_object_view_visibility(400.0f, 20.0f);
@@ -208,7 +203,7 @@ void TOTrap::render() {
 TOTrap::~TOTrap() {}
 
 TOTrap::TOTrap(TObject *parent) : TObjChara(parent) {
-    m_name = TOTrap::class_name;
+    m_name = class_name;
     range = dist = 0.0f;
     player = NO_ENTITY_ID;
     visible = 1;

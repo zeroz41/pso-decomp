@@ -43,10 +43,6 @@
 #pragma push
 #pragma defer_codegen off
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 NJS_OBJECT *CharacterPreview::get_hair_model() {
     return part_models[0];
 }
@@ -88,7 +84,7 @@ void TAdPlyStatusGC::set_status_index(int index) {
 }
 
 void TAdPlyStatusGC::close_window(s32 index) {
-    TAdPlyStatusGC::window_offset_index = index;
+    window_offset_index = index;
     if (window != NULL) {
         window->close();
         window = NULL;
@@ -404,7 +400,7 @@ void TAdTimeSetGC::close_scene() {
 }
 
 void TAdTimeSetGC::run_state_8() {
-    if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
         change_state(STATE_CHARACTER_FILE_DELETED);
     }
 }
@@ -439,7 +435,7 @@ void TAdTimeSetGC::enter_state_10() {
 }
 
 void TAdTimeSetGC::advance_when_load_done() {
-    if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
         change_state(STATE_GUILD_CARD_FILE_DELETED);
     }
 }
@@ -811,7 +807,7 @@ s32 TAdTimeSetGC::check_capacity() {
     s32 files = count_flags();
     s32 blocks = count_selected_flags();
     s32 free_files = get_memcard_free_files(0);
-    s32 free_blocks = (s32)TAdPlayerLoadGC::query_memcard_capacity(0, 0);
+    s32 free_blocks = TAdPlayerLoadGC::query_memcard_capacity(0, 0);
 
     if (files > free_files || blocks > free_blocks) {
         return 0;
@@ -1070,7 +1066,7 @@ T_ATS_DrawCalendar *T_ATS_DrawCalendar::create() {
 }
 
 T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
-    m_name = T_ATS_DrawCalendar::name;
+    m_name = name;
     visible = 0;
     copy_vec2(&pos, time_set_calendar_pos);
 }

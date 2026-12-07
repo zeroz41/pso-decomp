@@ -11,14 +11,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponBelraCannon::create(u8 *item) {
+TItem *TItemWeaponBelraCannon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponBelraCannon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     shot_speed = 7.0f;
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);

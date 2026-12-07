@@ -5,6 +5,8 @@
 #include "types.h"
 #include "dolphin/mtx.h"
 
+class TParticleCtrl;
+
 // A Bringer's rifle shot: a row of particles along the shot's step, more of them the
 // more the shot crosses the view.
 class TItemEffBringer : public TItemShoot {
@@ -16,7 +18,7 @@ public:
     static TItemShoot *create(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
     static const char *class_name;
 
-    void *particles[10];
+    TParticleCtrl *particles[10];
     s32 particle_count;
     Vec particle_step; // the shot's step divided among the particles
 };

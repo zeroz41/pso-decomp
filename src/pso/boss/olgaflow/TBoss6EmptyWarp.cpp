@@ -14,17 +14,20 @@
 const char *TBoss6EmptyWarp::name = "TBoss6EmptyWarp";
 
 // Full-screen quad drawn over the view by TBoss6EmptyWarp::render.
-f32 empty_warp_overlay_vertices[8] = {
-    0.0f, 0.0f, 640.0f, 0.0f, 640.0f, 480.0f, 0.0f, 480.0f,
+NJS_POINT2 empty_warp_overlay_vertices[4] = {
+    { 0.0f, 0.0f },
+    { 640.0f, 0.0f },
+    { 640.0f, 480.0f },
+    { 0.0f, 480.0f },
 };
 extern const f32 empty_warp_overlay_zero_vec[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-void *TBoss6EmptyWarp::create() {
+TBoss6EmptyWarp *TBoss6EmptyWarp::create() {
     return new TBoss6EmptyWarp(tl_02);
 }
 
 TBoss6EmptyWarp::TBoss6EmptyWarp(TObject *parent) : TObject(parent) {
-    m_name = TBoss6EmptyWarp::name;
+    m_name = name;
     TBoss6PlotFalz::freeze_all_players();
     warp_delay = 0;
 }
@@ -38,14 +41,14 @@ void TBoss6EmptyWarp::run_task() {
         queue_destruction();
         return;
     }
-    warp_delay = warp_delay + 1;
+    warp_delay += 1;
     if (warp_delay > 3) {
-        TBoss6EmptyWarp::init_warp();
+        init_warp();
         if (TBoss6Thanks::is_ship_door_ready()) {
             TBoss6Thanks::create();
-            play_area_music((char *)("T2.adx"));
+            play_area_music("T2.adx");
         } else {
-            play_area_music((char *)("HALL.adx"));
+            play_area_music("HALL.adx");
         }
         queue_destruction();
     }
@@ -58,12 +61,12 @@ void TBoss6EmptyWarp::render() {
 }
 
 void draw_empty_warp_overlay(void) {
-    ColorLineList list;
-    list.colors = (u32 *)empty_warp_overlay_zero_vec;
+    NJS_POINT2COL list;
+    list.col = (NJS_COLOR *)empty_warp_overlay_zero_vec;
     list.tex = NULL;
-    list.count = 4;
-    list.verts = (ColorLineVertex *)empty_warp_overlay_vertices;
+    list.num = 4;
+    list.p = empty_warp_overlay_vertices;
     set_depth_buffer_settings_1();
-    list.draw_strip_swap_color(4, 2, -1.0f);
+    draw_strip_swap_color(&list, 4, 2, -1.0f);
     restore_saved_depth_alpha_state();
 }

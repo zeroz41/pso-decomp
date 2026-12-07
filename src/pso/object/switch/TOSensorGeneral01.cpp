@@ -112,32 +112,32 @@ void TOSensorGeneral01::render() {
 }
 
 void TOSensorGeneral01::update_switch_on() {
-    head_angle = head_angle + 0x28F;
-    lamp_timer = lamp_timer - 1;
+    head_angle += 0x28F;
+    lamp_timer -= 1;
     if (lamp_timer < 0) {
         lamp_timer = 0;
         lamps_dark = 0;
-        rotation.y = rotation.y + ANGLE_DEGREES(18);
+        rotation.y += ANGLE_DEGREES(18);
         position.y += 1.0f;
         return;
     }
     if ((f32)lamp_timer < 30.0f) {
         lamps_dark = 1;
-        rotation.y = rotation.y + 0x147;
+        rotation.y += 0x147;
         return;
     }
     if ((f32)lamp_timer < 60.0f) {
         lamps_dark = 2;
-        rotation.y = rotation.y + 0x147;
+        rotation.y += 0x147;
         return;
     }
     if ((f32)lamp_timer < 90.0f) {
         lamps_dark = 3;
-        rotation.y = rotation.y + 0x147;
+        rotation.y += 0x147;
     }
 }
 
 void TOSensorGeneral01::update_switch_off() {
-    rotation.y = rotation.y + 0x147;
-    head_angle = head_angle + 0x28F;
+    rotation.y += 0x147;
+    head_angle += 0x28F;
 }

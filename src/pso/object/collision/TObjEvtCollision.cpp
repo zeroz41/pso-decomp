@@ -20,14 +20,12 @@ TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : T
     m_name = evt_collision_class_name;
     apply_object_set_data(set_data);
     trigger_radius = scale.x;
-    event_id = (s32)set_params[0];
+    event_id = set_params[0];
     countdown = 3;
     disallow_rendering();
 }
 
 TObjEvtCollision::~TObjEvtCollision() {}
-
-extern "C" {
 
 void TObjEvtCollision::run_task() {
     G_FloorEvent_6x67 pkt;
@@ -58,17 +56,16 @@ s32 TObjEvtCollision::is_any_player_in_range(f32 range_sq) {
 
     if (is_split_screen()) {
         for (i = 0; i < 4; i += 1) {
-            player = static_cast<TObjPlayer *>(get_player_by_client_id(i));
+            player = get_player_by_client_id(i);
             if ((player != NULL) && (xyz_distance_squared(&player->position, &position) < range_sq)) {
                 return 1;
             }
         }
     } else {
-        local_player = static_cast<TObjPlayer *>(get_player_by_client_id(local_client_id));
+        local_player = get_player_by_client_id(local_client_id);
         if ((local_player != NULL) && (xyz_distance_squared(&local_player->position, &position) < range_sq)) {
             return 1;
         }
     }
     return 0;
-}
 }

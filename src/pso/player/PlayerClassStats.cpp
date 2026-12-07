@@ -36,11 +36,10 @@ extern const stats player_class_base_stats_09 = { 35, 0, 35, 22, 18, 35, 10 };
 extern const stats player_class_base_stats_10 = { 13, 53, 35, 20, 10, 15, 10 };
 extern const stats player_class_base_stats_11 = { 18, 20, 36, 16, 13, 40, 10 };
 
-stats *player_class_base_stat_tables[CHAR_CLASS_COUNT] = {
-    (stats *)&player_class_base_stats_00, (stats *)&player_class_base_stats_01, (stats *)&player_class_base_stats_02,
-    (stats *)&player_class_base_stats_03, (stats *)&player_class_base_stats_04, (stats *)&player_class_base_stats_05,
-    (stats *)&player_class_base_stats_06, (stats *)&player_class_base_stats_07, (stats *)&player_class_base_stats_08,
-    (stats *)&player_class_base_stats_09, (stats *)&player_class_base_stats_10, (stats *)&player_class_base_stats_11,
+const stats *player_class_base_stat_tables[CHAR_CLASS_COUNT] = {
+    &player_class_base_stats_00, &player_class_base_stats_01, &player_class_base_stats_02, &player_class_base_stats_03,
+    &player_class_base_stats_04, &player_class_base_stats_05, &player_class_base_stats_06, &player_class_base_stats_07,
+    &player_class_base_stats_08, &player_class_base_stats_09, &player_class_base_stats_10, &player_class_base_stats_11,
 };
 
 LAYOUT_ASSERT(StatsSize, sizeof(stats) == 14);

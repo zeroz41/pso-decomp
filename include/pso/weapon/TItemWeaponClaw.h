@@ -6,8 +6,8 @@
 class TItemWeaponClaw : public TItemWeapon {
 public:
     virtual ~TItemWeaponClaw();
-    TItemWeaponClaw(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponClaw(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual void draw_held_model();
 };
 

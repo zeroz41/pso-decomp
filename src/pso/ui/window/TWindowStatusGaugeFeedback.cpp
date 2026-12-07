@@ -66,13 +66,12 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
     f32 scale;
     f32 lo;
     f32 hi;
-    f32 used;
+    f32 used = this->y / 21.0f + this->x / context->inner_w;
     f32 avail;
     f32 cur;
     f32 ratio;
     f32 sz;
     s32 col;
-    used = this->y / 21.0f + this->x / context->inner_w;
     used *= 7.5f;
     avail = 17.0f * ((f32)context->open_tick - used);
     if (avail <= 0.0f) {
@@ -125,9 +124,6 @@ void TWindowStatusGaugeFeedback::calc_bar_width() {
     shown = (s16)target;
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy4(void *destination, const void *source) {
     u8 *dst = static_cast<u8 *>(destination);
     const u8 *src = static_cast<const u8 *>(source);
@@ -136,8 +132,6 @@ void copy4(void *destination, const void *source) {
     dst[2] = src[2];
     dst[3] = src[3];
 }
-
-#pragma pop
 
 void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {
     ColorBytes c;

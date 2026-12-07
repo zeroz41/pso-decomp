@@ -54,11 +54,11 @@ TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
         menu = create_titled_window_menu(get_window_layout_position(24), 3,
                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     }
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAYER_PARAMETER)), 0x36,
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAYER_PARAMETER), 0x36,
                          TWindowSubStatusDisp::PAGE_PLAYER_PARAMETER);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ONLINE_SCORE)), 0x36,
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ONLINE_SCORE), 0x36,
                          TWindowSubStatusDisp::PAGE_ONLINE_SCORE);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFFLINE_SCORE)), 0x36,
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFFLINE_SCORE), 0x36,
                          TWindowSubStatusDisp::PAGE_OFFLINE_SCORE);
     (menu)->set_flag70_bit10();
     (menu)->update_layout_height(202.0f);

@@ -194,13 +194,13 @@ void TBreakUpMdl::run_task() {
     for (i = 0; i < piece_count; i++) {
         piece = &pieces[i];
         piece->pos.x = __fmadds(piece->velocity.x, speed, piece->pos.x);
-        piece->pos.y = piece->pos.y + piece->velocity.y;
+        piece->pos.y += piece->velocity.y;
         piece->pos.z = __fmadds(piece->velocity.z, speed, piece->pos.z);
-        piece->velocity.y = piece->velocity.y - gravity;
-        piece->angle[0] = piece->angle[0] + piece->spin;
-        piece->angle[1] = piece->angle[1] + piece->spin / 2;
+        piece->velocity.y -= gravity;
+        piece->angle[0] += piece->spin;
+        piece->angle[1] += piece->spin / 2;
     }
-    speed = speed * params.damping;
+    speed *= params.damping;
 }
 
 void TBreakUpMdl::render() {

@@ -11,8 +11,8 @@ public:
     virtual void start_attack_effect();
     virtual void update_weapon();
     virtual ~TItemWeaponSRankHarisen();
-    TItemWeaponSRankHarisen(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankHarisen(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     Vec scale; // model scale (scale_current_matrix); y is animated
 };
 

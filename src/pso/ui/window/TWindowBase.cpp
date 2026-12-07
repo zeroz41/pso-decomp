@@ -73,9 +73,6 @@ f32 TWindowBase::get_close_progress() {
     return 1.0f;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 f32 TWindowBase::get_normalized_progress() {
     s32 progress_ticks;
     if (window_flags & 0x2000) {
@@ -88,10 +85,8 @@ f32 TWindowBase::get_normalized_progress() {
     return (f32)progress_ticks / 7.5f;
 }
 
-#pragma pop
-
 void TWindowBase::reparent_to_main_ctrl() {
-    set_parent(reinterpret_cast<TObject *>(get_main_window_root()));
+    set_parent(get_main_window_root());
 }
 
 void TWindowBase::save_position() {
@@ -101,7 +96,7 @@ void TWindowBase::save_position() {
     frame_size[1] = target_size[1];
 }
 
-void TWindowBase::slide_to(f32 *pos) {
+void TWindowBase::slide_to(NJS_POINT2 *pos) {
     copy_vec2(target_position, pos);
     tween_ticks = 3;
 }
@@ -111,7 +106,7 @@ void TWindowBase::set_size(f32 *size) {
     copy_vec2(frame_size, target_size);
 }
 
-void TWindowBase::snap_to(f32 *pos) {
+void TWindowBase::snap_to(NJS_POINT2 *pos) {
     copy_vec2(target_position, pos);
     copy_vec2(frame_position, target_position);
 }
@@ -120,11 +115,14 @@ s32 TWindowBase::is_open_and_unblocked() {
     if (this->is_closed()) {
         return 0;
     }
-    return (s32)((u32)__cntlzw(this->window_flags & 4) >> 5);
+    if (this->window_flags & 4) {
+        return 0;
+    }
+    return 1;
 }
 
 void hide_window(TWindowBase *window) {
-    window->window_flags = (s32)(window->window_flags & 0xFFFFFFF8);
+    window->window_flags &= ~0x7;
     window->closing_tick = 0;
     window->disallow_rendering();
 }
@@ -179,17 +177,17 @@ void TWindowBase::request_show() {
 
     state_flags = window_flags;
     if (state_flags & 1) {
-        window_flags = (s32)(state_flags & 0xFFFFFFFB);
+        window_flags = state_flags & ~0x4;
         return;
     }
     if (state_flags & 2) {
-        window_flags = (s32)(state_flags | 4);
+        window_flags = state_flags | 4;
         return;
     }
     if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
         open_tick = 0;
     }
-    window_flags = (s32)(window_flags | 3);
+    window_flags |= 3;
     if (!(window_flags & 0x20)) {
         play_sound_effect(0x53703, 0, 0, 0);
     }
@@ -197,9 +195,9 @@ void TWindowBase::request_show() {
 }
 
 WindowDrawContext *TWindowBase::setup_window_draw_context(f32 *scale) {
-    WindowDrawContext *context;
+    WindowDrawContext *context =
+        WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
     s32 tick;
-    context = WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
     if (window_flags & 0x40) {
         context->animate_scale();
     }
@@ -223,7 +221,7 @@ WindowDrawContext *TWindowBase::draw_default_entry() {
 }
 
 void TWindowBase::set_depth(f32 depth) {
-    TWindowBase::bring_to_front();
+    bring_to_front();
     this->sort_depth = depth;
     resort_window_order();
 }
@@ -249,8 +247,7 @@ s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, 
     return 1;
 }
 
-TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size,
-                                                           TWindowFukidasi *first) {
+TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first) {
     if (!is_bit8_set()) {
         return NULL;
     }
@@ -260,7 +257,8 @@ TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, 
     if (!this->is_open_and_unblocked()) {
         return NULL;
     }
-    for (TWindowFukidasi *p = first; p != NULL; p = static_cast<TWindowFukidasi *>(p->m_next)) {
+    for (TWindowFukidasi *p = static_cast<TWindowFukidasi *>(first); p != NULL;
+         p = static_cast<TWindowFukidasi *>(p->m_next)) {
         if (p->is_bit8_set() && !p->is_overlapped() && p->is_open_and_unblocked() && p != this &&
             (get_visible_flag() == 0 || p->get_visible_flag() == 0) && is_balloon_overlapping(p, position, size)) {
             return p;
@@ -269,13 +267,13 @@ TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, 
     return NULL;
 }
 
-TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TWindowFukidasi *first) {
+TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
     return find_overlapping_balloon(target_position, target_size, first);
 }
 
-void TWindowBase::init_window(WindowDescriptor *descriptor, u8 *parent, s16 client) {
+void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client) {
     m_name = class_name;
-    copy_vec2(target_position, parent);
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
     copy_vec2(target_size, descriptor);
     save_position();
     sort_depth = descriptor->sort_depth;
@@ -284,7 +282,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, u8 *parent, s16 clie
     resort_window_order();
     tween_ticks = 0;
     client_index = client;
-    init_window_layout_entries(&entry_list, descriptor->layout, (client_index));
+    init_window_layout_entries(&entry_list, descriptor->layout, client_index);
     open_tick = 0;
     closing_tick = 0;
     if (!(window_flags & 1) && !(window_flags & 2)) {
@@ -293,7 +291,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, u8 *parent, s16 clie
     if ((window_flags & 1) && (window_flags & 2) && !(window_flags & 0x20)) {
         play_sound_effect(0x53703, 0, 0, 0);
     }
-    if (TWindowSubStatusDisp::get_card_window_scale((int)(client_index)) <= 0.0f) {
+    if (TWindowSubStatusDisp::get_card_window_scale((int)client_index) <= 0.0f) {
         open_tick = 0x01000000;
     }
 }
@@ -562,9 +560,9 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
 }
 
 void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f32 len) {
-    ColorLineList lines;
-    u32 colors[3];
-    ColorLineVertex pts[3];
+    NJS_POINT2COL lines;
+    NJS_COLOR colors[3];
+    NJS_POINT2 pts[3];
     f32 depth;
     f32 t;
     u8 alpha;
@@ -576,21 +574,21 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     if (len >= window->frame_size[0] - 24.0f) {
         return;
     }
-    lines.verts = pts;
-    lines.colors = colors;
+    lines.p = pts;
+    lines.col = colors;
     lines.tex = NULL;
-    lines.count = 3;
+    lines.num = 3;
     t = len / (r->w - 24.0f);
     depth = r->depth;
-    lines.colors[0] = 0x282828;
-    lines.colors[1] = 0x282828;
-    lines.colors[2] = 0x282828;
+    lines.col[0].color = 0x282828;
+    lines.col[1].color = 0x282828;
+    lines.col[2].color = 0x282828;
     if (t > 0.5f) {
         alpha = 2.0f * (255.0f * (1.0f - t));
     } else {
         alpha = 255.0f * (2.0f * t);
     }
-    lines.colors[1] |= alpha << 24;
+    lines.col[1].color |= alpha << 24;
     pts[0].x = 12.0f + r->x;
     pts[2].x = (r->x + r->w) - 12.0f;
     pts[1].x = pts[0].x + len;
@@ -641,10 +639,8 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
 void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext *context) {
     f32 rem;
     f32 t;
-    f32 z;
-    f32 w;
-    z = -1.0f / context->depth;
-    w = 0.5f * frame_size[0];
+    f32 z = -1.0f / context->depth;
+    f32 w = 0.5f * frame_size[0];
     if (w > 32.0f) {
         w = 32.0f;
     }
@@ -745,7 +741,7 @@ void TWindowBase::update_fade() {
     this->frame_position[1] += (this->target_position[1] - this->frame_position[1]) / (f32)this->tween_ticks;
     this->frame_size[0] += (this->target_size[0] - this->frame_size[0]) / (f32)this->tween_ticks;
     this->frame_size[1] += (this->target_size[1] - this->frame_size[1]) / (f32)this->tween_ticks;
-    this->tween_ticks = (u32)(this->tween_ticks - 1);
+    this->tween_ticks -= 1;
 }
 
 void update_window_scanline(void) {
@@ -772,7 +768,7 @@ void TWindowBase::update_open_close() {
     s32 card_window_flags;
     s32 state_flags;
 
-    if ((s32)open_tick < 0x01000000) {
+    if (open_tick < 0x01000000) {
         card_window_flags = TWindowSubStatusDisp::get_card_window_flags(client_index);
         card_window_flags += open_tick;
         open_tick = card_window_flags + 1;
@@ -788,13 +784,13 @@ void TWindowBase::update_open_close() {
                 if (!(state_flags & 0x20)) {
                     play_sound_effect(0x53704, 0, 0, 0);
                 }
-                window_flags = (s32)(window_flags & ~5);
+                window_flags &= ~5;
                 return;
             }
-            window_flags = (s32)(state_flags & 0xFFFFFFFD);
+            window_flags = state_flags & ~0x2;
         }
     } else {
-        closing_tick = (s16)(closing_tick + 1);
+        closing_tick += 1;
         if ((f32)closing_tick >= 4.5f) {
             if (window_flags & 0x10) {
                 this->disallow_rendering();
@@ -806,12 +802,12 @@ void TWindowBase::update_open_close() {
                 if (!(card_window_flags & 0x20)) {
                     play_sound_effect(0x53703, 0, 0, 0);
                 }
-                window_flags = (s32)(window_flags & 0xFFFFFFFB);
-                window_flags = (s32)(window_flags | 1);
+                window_flags &= ~0x4;
+                window_flags |= 1;
                 open_tick = 0;
                 return;
             }
-            window_flags = (s32)(card_window_flags & 0xFFFFFFFD);
+            window_flags = card_window_flags & ~0x2;
             this->disallow_rendering();
         }
     }
@@ -834,8 +830,9 @@ TWindowBase::~TWindowBase() {
     bring_to_front();
 }
 
-TWindowBase::TWindowBase(u8 *descriptor, s16 client, u8 *parent) : TObject(get_client_window_root(client)) {
-    init_window(reinterpret_cast<WindowDescriptor *>(descriptor), parent, client);
+TWindowBase::TWindowBase(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
+    : TObject(get_client_window_root(client)) {
+    init_window(descriptor, position, client);
 }
 
 extern const char f256_hyouji_a_palette_file[];

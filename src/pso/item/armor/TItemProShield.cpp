@@ -66,24 +66,23 @@ void TItemProShield::free() {
     shield_table = NULL;
 }
 
-TItem *TItemProShield::create(u8 *item) {
+TItem *TItemProShield::create(TItemData *item) {
     if (item != NULL) {
         return new TItemProShield(tl_05, item);
     }
     return NULL;
 }
 
-TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
-    m_name = TItemProShield::name;
+TItemProShield::TItemProShield(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
+    m_name = name;
     set_attach_slot(EQUIP_SLOT_SHIELD);
-    pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item);
+    pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     effect_entry = &shield_table[pmt->block_effect];
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);
     dfp_range = pmt->dfp_range;
     evp_range = pmt->evp_range;
-    TItemData *record = reinterpret_cast<TItemData *>(item);
-    dfp_bonus = TItemData::get_dfp_bonus(record);
-    evp_bonus = TItemData::get_evp_bonus(record);
+    dfp_bonus = TItemData::get_dfp_bonus(item);
+    evp_bonus = TItemData::get_evp_bonus(item);
     shield_flags = 0;
     set_attach_joint(36);
     apply_shield_effect_flags();
@@ -253,14 +252,13 @@ void TItemProShield::apply_shield_effect_flags() {
     }
 }
 
-s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, u8 *item) {
+s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, const TItemData *item) {
     s32 key;
     TObjPlayer *me;
-    s32 count;
+    s32 count = 0;
     u16 i;
     TObjPlayer *other;
     TItem *shield;
-    count = 0;
     me = get_player_by_client_id(idx);
     if (me != NULL && item != NULL) {
         key = me->get_floor();
@@ -269,7 +267,8 @@ s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, u8 *item) {
                 other = get_player_by_client_id(i);
                 if (other != NULL && key == other->get_floor() &&
                     horizontal_distance_squared(&me->position, &other->position) < 2500.0 &&
-                    (shield = other->get_equipped_shield()) != NULL && item[2] == shield->get_item_index()) {
+                    (shield = other->get_equipped_shield()) != NULL &&
+                    item->data1.data_u8[2] == shield->get_item_index()) {
                     count++;
                 }
             }

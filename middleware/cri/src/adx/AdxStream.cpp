@@ -279,11 +279,9 @@ inline AdxStreamFile *adxstm_alloc_ex_file(SjRingBuffer *sj, CvFsHandle *h, s32 
     return p;
 }
 AdxStreamFile *ADXSTM_OpenFnameEx(const char *name, SjRingBuffer *sj) {
-    s32 size;
-    CvFsHandle *h;
+    s32 size = cvFsGetFileSize(name);
+    CvFsHandle *h = cvFsOpen(name, 0, 0);
     AdxStreamFile *p;
-    size = cvFsGetFileSize(name);
-    h = cvFsOpen(name, 0, 0);
     if (h == 0) {
         adxerr_report_pair(adxstm_open_fname_ex_error, name);
         return NULL;
@@ -343,9 +341,8 @@ AdxStreamFile *adxstm_open_fname_attr(const char *name, s32 mode, SjRingBuffer *
 }
 
 AdxStreamFile *ADXSTM_OpenFnameRangeExRt(const char *name, s32 mode, s32 off, s32 nsect, SjRingBuffer *sj) {
-    CvFsHandle *h;
+    CvFsHandle *h = cvFsOpen(name, mode, 0);
     AdxStreamFile *p;
-    h = cvFsOpen(name, mode, 0);
     if (h == 0) {
         adxerr_report_pair(adxstm_open_fname_range_ex_rt_error, name);
         return NULL;
@@ -359,9 +356,8 @@ AdxStreamFile *ADXSTM_OpenFnameRangeExRt(const char *name, s32 mode, s32 off, s3
 }
 
 AdxStreamFile *ADXSTM_OpenFnameRange(const char *name, s32 mode, s32 off, s32 nsect, SjRingBuffer *sj) {
-    CvFsHandle *h;
+    CvFsHandle *h = cvFsOpen(name, mode, 0);
     AdxStreamFile *p;
-    h = cvFsOpen(name, mode, 0);
     if (h == 0) {
         adxerr_report_pair(adxstm_open_fname_rang_error, name);
         return NULL;

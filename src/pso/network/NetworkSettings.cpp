@@ -42,14 +42,14 @@ s32 is_confirmed() {
     s32 adapter_type;
 
     get_network_adapter_type(&adapter_type);
-    return (u32)__cntlzw(1 - adapter_type) >> 5;
+    return adapter_type == 1 ? 1 : 0;
 }
 
 s32 init_work(s32 unused, AccountConfigRecord *info) {
     u8 scratch[64];
     u8 dst[32];
 
-    memset(info, 0, 624);
+    memset(info, 0, sizeof(*info));
     if (!(network_info_flags & NETWORK_INFO_FLAG_LOADED)) {
         return 0;
     }
@@ -102,7 +102,7 @@ s32 init_struct(LanConfigRecord *info) {
 
 s32 is_dhcp_selected(void) {
     u8 state;
-    if (get_network_config_ip_set_type((&state)) != 0) {
+    if (get_network_config_ip_set_type(&state) != 0) {
         return 0;
     }
     if (state == 0) {
@@ -114,13 +114,13 @@ s32 is_dhcp_selected(void) {
 s32 is_pppoe_selected() {
     u8 state;
 
-    if (get_network_config_ip_set_type((&state)) != 0) {
+    if (get_network_config_ip_set_type(&state) != 0) {
         return 0;
     }
     if (state == 0) {
         return 0;
     }
-    return (u32)__cntlzw(1 - state) >> 5;
+    return state == 1 ? 1 : 0;
 }
 
 s32 is_tone_dialing() {
@@ -166,7 +166,7 @@ s32 load_network_info(void) {
     s32 res;
     s32 extra;
     u32 status;
-    s32 found;
+    s32 found = 0;
     void *mem;
     s32 id;
     s32 running;
@@ -175,7 +175,6 @@ s32 load_network_info(void) {
     s32 end;
     s32 i;
     s32 start;
-    found = 0;
     network_info_flags = 0;
     get_network_adapter_type((s32 *)&status);
     if (status == 5) {

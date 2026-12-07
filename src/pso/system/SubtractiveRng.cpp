@@ -97,21 +97,25 @@ void SubtractiveRng::make_shuffle() {
     }
 }
 
-void SubtractiveRng::permute_save_blocks(const u8 *source, u8 *destination, u32 size) {
+void SubtractiveRng::permute_save_blocks(const void *source, void *destination, u32 size) {
+    const u8 *src = (const u8 *)source;
+    u8 *dst = (u8 *)destination;
     u32 block, i;
     memcpy(destination, source, size);
     for (block = 0; block < (size >> 8); block++) {
         for (i = 0; i < ARRAY_COUNT(save_block_shuffle_permutation); i++)
-            destination[(block << 8) + save_block_shuffle_permutation[i]] = source[(block << 8) + i];
+            dst[(block << 8) + save_block_shuffle_permutation[i]] = src[(block << 8) + i];
     }
 }
 
-void SubtractiveRng::unshuffle(const u8 *source, u8 *destination, u32 size) {
+void SubtractiveRng::unshuffle(const void *source, void *destination, u32 size) {
+    const u8 *src = (const u8 *)source;
+    u8 *dst = (u8 *)destination;
     u32 block, i;
     memcpy(destination, source, size);
     for (block = 0; block < (size >> 8); block++) {
         for (i = 0; i < ARRAY_COUNT(save_block_unshuffle_permutation); i++)
-            destination[(block << 8) + save_block_unshuffle_permutation[i]] = source[(block << 8) + i];
+            dst[(block << 8) + save_block_unshuffle_permutation[i]] = src[(block << 8) + i];
     }
 }
 

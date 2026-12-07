@@ -103,7 +103,7 @@ public:
     f32 preview;
 
 public:
-    static s32 validate_character_name(s8 *name);
+    static s32 validate_character_name(char *name);
     s32 is_state_4();
     // Kind of the menu_entries row the cursor is on.
     cm_appearance_kind_id get_selected_menu_entry_kind();
@@ -164,6 +164,10 @@ void enable_dressing_room_mode(void);
 void clear_creation_name_buffer(void);
 void disable_dressing_room_mode(void);
 void init_creation_menu_scene(void);
+
+// A character's name: up to 12 characters (the creation name screen's keyboard limit).
+enum CharacterNameLength { CHARACTER_NAME_LENGTH = 12 };
+
 // The name typed on the creation name screen.
 extern char character_creation_name_buffer[24];
 // Set while character creation runs as the dressing room.

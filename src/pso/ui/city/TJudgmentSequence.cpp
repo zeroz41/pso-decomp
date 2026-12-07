@@ -21,15 +21,15 @@ void TShopWindowBase::send_message(s32 id, s32 flags) {}
 
 void TJudgmentSequence::init_slot_flags() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
-        TJudgmentSequence::slot_flags[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_flags); i++) {
+        slot_flags[i] = 0;
     }
 }
 
 void TJudgmentSequence::release_slot_flags() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
-        TJudgmentSequence::slot_flags[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_flags); i++) {
+        slot_flags[i] = 0;
     }
 }
 
@@ -40,7 +40,7 @@ TJudgmentSequence::TJudgmentSequence(TObject *parent, TObjPlayer *player) : TSho
     counter_camera = NULL;
     judgment_sequence_instance = this;
     set_state(JUDGMENT_RESTORE_PLAYER_STATE);
-    TJudgmentSequence::slot_flags[get_split_screen_slot()] = 1;
+    slot_flags[get_split_screen_slot()] = 1;
 }
 
 TJudgmentSequence::~TJudgmentSequence() {
@@ -54,7 +54,7 @@ TJudgmentSequence::~TJudgmentSequence() {
         meseta_window = NULL;
     }
     judgment_sequence_instance = NULL;
-    TJudgmentSequence::slot_flags[get_split_screen_slot()] = 0;
+    slot_flags[get_split_screen_slot()] = 0;
 }
 
 void TJudgmentSequence::update_state() {

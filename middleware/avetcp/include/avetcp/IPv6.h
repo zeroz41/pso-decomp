@@ -134,7 +134,12 @@ typedef struct Ipv6RawSocket {
 #define IPV6_REASSEMBLY_TIMEOUT 60
 
 typedef struct Ipv6Header {
-    u32 version_class_flow;
+    /* version (4 bits), traffic class (8 bits), flow label (20 bits) */
+    union {
+        u32 version_class_flow;
+        u16 version_class;
+        u8 version;
+    };
     u16 payload_length;
     u8 next_header;
     u8 hop_limit;

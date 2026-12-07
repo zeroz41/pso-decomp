@@ -7,8 +7,8 @@ class TItemWeaponRabbitWand : public TItemWeapon {
 public:
     virtual ~TItemWeaponRabbitWand();
     virtual void transform_model_node();
-    TItemWeaponRabbitWand(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponRabbitWand(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

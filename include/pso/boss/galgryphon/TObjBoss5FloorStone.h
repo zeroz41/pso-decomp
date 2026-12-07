@@ -16,7 +16,7 @@ public:
     virtual void render();
 
 public:
-    static void *create();
+    static TObjBoss5FloorStone *create();
     void trigger_switches_in_range(const Vec *pos, const DragonAttackParams *params);
     static const char *name;
 };

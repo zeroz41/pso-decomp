@@ -90,7 +90,7 @@ void TODoorAncient09::destroy() {
         }
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -196,11 +196,10 @@ void TODoorAncient09::draw_switch_lights() {
     s32 on[2];
     NJS_OBJECT *pairs[2][2];
     NJS_OBJECT *root;
-    u8 lit;
+    u8 lit = 0;
     u8 set;
     NJS_OBJECT **pair;
     s32 i;
-    lit = 0;
     root = model;
     pairs[0][0] = root->child->child;
     pairs[0][1] = root->child->child->sibling;

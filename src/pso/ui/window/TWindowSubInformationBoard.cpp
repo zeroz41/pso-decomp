@@ -49,11 +49,11 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
         this->keyboard->queue_destruction();
         this->keyboard = 0;
     }
-    if (this->dialog_window != 0U) {
+    if (this->dialog_window != NULL) {
         this->dialog_window->close();
         this->dialog_window = 0;
     }
-    if (this->message_window != 0U) {
+    if (this->message_window != NULL) {
         this->message_window->close();
         this->message_window = 0;
     }
@@ -61,11 +61,11 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
         this->page_menu->close();
         this->page_menu = 0;
     }
-    if (this->menu_window != 0U) {
+    if (this->menu_window != NULL) {
         this->menu_window->close();
         this->menu_window = 0;
     }
-    TWindowSubInformationBoard::clear_if_current(&this->board);
+    clear_if_current(&this->board);
 }
 
 void TWindowSubInformationBoard::run_task() {
@@ -89,7 +89,7 @@ void TWindowSubInformationBoard::run_task() {
         } else if (this->menu_window->is_decided()) {
             if (this->message_window != NULL) {
                 this->message_window->close();
-                this->message_window = 0U;
+                this->message_window = NULL;
             }
             this->state = this->menu_window->get_selected_value();
         }
@@ -109,7 +109,7 @@ void TWindowSubInformationBoard::run_task() {
         }
         break;
     case STATE_RELEASE_BOARD:
-        TWindowSubInformationBoard::clear_if_current(&this->board);
+        clear_if_current(&this->board);
         this->state = STATE_OPEN_MENU;
         break;
     case STATE_OPEN_BOARD_PAGES:
@@ -137,7 +137,7 @@ void TWindowSubInformationBoard::run_task() {
     case STATE_WRITE:
         if (this->menu_window != NULL) {
             this->menu_window->close();
-            this->menu_window = 0U;
+            this->menu_window = NULL;
         }
         if (this->keyboard == NULL) {
             this->keyboard = open_keyboard();
@@ -176,12 +176,11 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(164), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD)), 6, STATE_VIEW_BOARD);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD)), 6,
-                            STATE_VIEW_BOARD);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     }
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_BOARD_WRITE)), 6, STATE_WRITE);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BOARD_WRITE), 6, STATE_WRITE);
     list->set_flag70_bit10();
     list->update_layout_height(179.0f);
     list->align_menu_entry_positions();
@@ -189,12 +188,11 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
 }
 
 TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
-    TRecvInfoBoard *board;
+    TRecvInfoBoard *board = get_info_board_ptr();
     TInfoBoardEntry *it;
     TWindowMenu *w;
     s32 i;
     s32 n;
-    board = get_info_board_ptr();
     if (board == NULL) {
         return NULL;
     }
@@ -211,7 +209,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         }
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 6, -1);
+        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 6, -1);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -220,16 +218,14 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
 
 TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
     static const f32 size[2] = { 188.0f, 160.0f };
-    TWindowMessage *window;
-    window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(165), size, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(165), size, 1);
     this->shown_index = -1;
     return window;
 }
 
 TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
     static const f32 size[2] = { 206.0f, 180.0f };
-    TWindowMessage *window;
-    window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(167), size, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(167), size, 1);
     this->shown_index = -1;
     return window;
 }
@@ -237,7 +233,7 @@ TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
 TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(this, 198, 5, 4, local_client_id);
     keyboard->set_text(TLobby::get_info_board_text());
-    keyboard->set_sub_position((u8 *)(get_window_layout_position(187)));
+    keyboard->set_sub_position(get_window_layout_position(187));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;

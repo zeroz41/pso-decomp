@@ -9,8 +9,6 @@
 #include "pso/ui/window/TWindowMessagePage.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
-#include "pso/ui/window/TWindowFukidasi.h"
-#include "pso/ui/window/WindowTextEntry.h"
 
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/network/TLobby.h"
@@ -26,7 +24,6 @@
 #include "pso/network/client_id.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/system/ControllerInputState.h"
 
@@ -44,19 +41,18 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
         GuildCardEntry *card = get_received_guild_card_tags();
         text_builder_reset();
         text_builder_append(card->get_name());
-        text_builder_append(
-            static_cast<const char *>(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVE_GUILD_CARD_PROMPT)));
-        message->append_line((get_shared_text_buffer()), 2);
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVE_GUILD_CARD_PROMPT));
+        message->append_line(get_shared_text_buffer(), 2);
         timer = 0;
     } else {
-        message->append_line((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GUILD_CARD_INVENTORY_FULL)), 0);
+        message->append_line(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GUILD_CARD_INVENTORY_FULL), 0);
         timer = 900;
     }
     if ((player = get_player_by_client_id(local_client_id)) != NULL) {
         player->reset_equip_slots();
     }
     TWindowCtrl::disable_client_main_menu(local_client_id);
-    TWindowCtrl::hide_client_lock_on_window((local_client_id));
+    TWindowCtrl::hide_client_lock_on_window(local_client_id);
     state = STATE_START;
 }
 
@@ -143,43 +139,3 @@ void TWindowGetComCard::run_task() {
 }
 
 void TWindowGetComCard::render() {}
-
-int WindowTextEntry::is_fully_shown() {
-    return flags & 0x10;
-}
-
-int TWindowFukidasi::is_balloon_visible() {
-    return (this->balloon_flags >> 5) & 0x1;
-}
-
-void TWindowFukidasi::clear_flag() {
-    this->balloon_flags &= 0xfffffffb;
-}
-
-int TWindowFukidasi::is_active() {
-    return (this->balloon_flags >> 2) & 0x1;
-}
-
-void TWindowFukidasi::clear_flag_20() {
-    this->balloon_flags &= 0xffffffdf;
-}
-
-int TWindowFukidasi::is_flag_set() {
-    return this->balloon_flags & 0x1;
-}
-
-void TWindowFukidasi::set_balloon_visible() {
-    this->balloon_flags |= 0x20;
-}
-
-void TWindowFukidasi::set_flag() {
-    this->balloon_flags |= 0x1;
-}
-
-void TWindowFukidasi::clear_visible_flag() {
-    this->balloon_flags &= 0xfe;
-}
-
-void TWindowFukidasi::set_active() {
-    balloon_flags |= 0x4;
-}

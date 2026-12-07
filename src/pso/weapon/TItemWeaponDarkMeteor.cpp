@@ -10,14 +10,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *create_dark_meteor_weapon(u8 *item) {
+TItem *create_dark_meteor_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDarkMeteor(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_z = 0;
     shot_callback = TItemShoot::spawn_shoot_particle;
@@ -34,13 +34,12 @@ void TItemWeaponDarkMeteor::update_idle() {
 }
 
 void TItemWeaponDarkMeteor::transform_model_node() {
-    u32 player_list;
-    player_list = get_model_node_counter();
+    u32 player_list = get_model_node_counter();
     switch (player_list) {
     case 2:
     case 5:
     case 8:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 1:
         rotate_matrix_z(0, rotation_z);

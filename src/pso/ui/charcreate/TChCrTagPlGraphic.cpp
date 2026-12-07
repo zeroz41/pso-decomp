@@ -34,7 +34,7 @@ void TChCrTagPlGraphic::create_matching_tags() {
     for (i = 0; i < ARRAY_COUNT(tag_player_graphic_match_value_table); i++) {
         for (j = 0; j < ARRAY_COUNT(tag_player_graphic_layout_table); j++) {
             if (tag_player_graphic_layout_table[j].m_depth == tag_player_graphic_match_value_table[i]) {
-                TChCrTagPlGraphic::create(j);
+                create(j);
             }
         }
     }
@@ -55,7 +55,7 @@ TChCrTagPlGraphic::TChCrTagPlGraphic(TObject *parent, s32 index) : TChCrTag(pare
     e = &tag_player_graphic_layout_table[m_index];
     m_depth = e->m_depth;
     m_scale = e->m_scale;
-    copy_vec2(&pos, (void *)&e->pos);
+    copy_vec2(&pos, const_cast<vec2f *>(&e->pos));
 }
 
 TChCrTagPlGraphic::~TChCrTagPlGraphic() {}
@@ -115,9 +115,6 @@ void TChCrTagPlGraphic::render() {
     restore_saved_depth_alpha_state();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrTagPlGraphic::draw_class_illustration() {
     vec2f position;
     vec2f size;
@@ -127,8 +124,7 @@ void TChCrTagPlGraphic::draw_class_illustration() {
     if (!(m_alpha <= 0.0f)) {
         copy_vec2(&position, &pos);
         value = m_scale;
-        size.y = value;
-        size.x = value;
+        size.x = size.y = value;
         alpha = m_alpha;
         id = m_index * 2 + 0x66;
         draw_ui_sprite_shaded(id, &position, &size, m_depth, alpha, alpha);
@@ -136,5 +132,3 @@ void TChCrTagPlGraphic::draw_class_illustration() {
         draw_ui_sprite_shaded(id + 1, &position, &size, m_depth, alpha, alpha);
     }
 }
-
-#pragma pop

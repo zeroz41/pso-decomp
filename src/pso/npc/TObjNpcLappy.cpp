@@ -45,13 +45,13 @@ TObjNpcLappy::TObjNpcLappy(TObject *parent, EnemyPlacement *set_data) : TObjNpcB
 
 TObjNpcLappy::~TObjNpcLappy() {}
 
-void *TObjNpcLappy::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcLappy::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcLappy(control, set_data);
 }
 
 void TObjNpcLappy::request_action(s32) {
-    if ((s16)this->mode != MODE_WANDERING) {
+    if (this->mode != MODE_WANDERING) {
         this->requested_action = MOTION_STAND;
         return;
     }

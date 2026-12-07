@@ -163,7 +163,7 @@ void TObjMotion::set_animation(s16 action) {
     play_mode = entry->mode;
     frame_count = current_motion->nbFrame;
     frame = 0.0f;
-    motion_flags = motion_flags & ~MOTION_BLENDING;
+    motion_flags &= ~MOTION_BLENDING;
     action_flags = entry->flags;
     blend.motion[0] = current_motion;
     blend.frame[0] = 0.0f;
@@ -216,7 +216,7 @@ void TObjMotion::change_action(s16 action) {
         }
     } else {
         if (frame >= frame_count - 1.0f) {
-            frame = frame - 1.0f;
+            frame -= 1.0f;
         }
         play_mode = MOTION_MODE_BLEND;
         motion_flags |= MOTION_BLENDING | MOTION_STARTED_BLEND;
@@ -439,11 +439,10 @@ f32 TObjMotion::get_root_motion_step(f32 *dx, f32 *dz) {
     f32 d;
     f32 end;
     f32 start;
-    NJS_MDATA2 *root;
+    NJS_MDATA2 *root = (NJS_MDATA2 *)current_motion->mdata;
     NJS_MKEY_F *k;
     s32 n;
     s32 i;
-    root = (NJS_MDATA2 *)current_motion->mdata;
     t = frame;
     i = 0;
     k = (NJS_MKEY_F *)root->p[0];
@@ -484,7 +483,7 @@ f32 TObjMotion::get_root_motion_step(f32 *dx, f32 *dz) {
 }
 
 int TObjMotion::is_motion_held() {
-    return (motion_flags >> 4) & 1;
+    return (motion_flags & MOTION_HELD) != 0;
 }
 
 void TDrawableModel::draw_model() {
@@ -495,8 +494,7 @@ void TMotionModel::play_forward() {
     f32 count;
     f32 last;
     f32 next;
-    s32 cur_state;
-    cur_state = state;
+    s32 cur_state = state;
     next = frame + speed;
     switch (cur_state) {
     case STATE_LOOP:
@@ -520,8 +518,7 @@ void TMotionModel::play_forward() {
 
 void TMotionModel::play_backward() {
     f32 next;
-    s32 cur_state;
-    cur_state = state;
+    s32 cur_state = state;
     next = frame - speed;
     switch (cur_state) {
     case STATE_LOOP:

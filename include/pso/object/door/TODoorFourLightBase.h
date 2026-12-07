@@ -32,7 +32,7 @@ struct TODoorFourLightBase : public TODoorBase {
 
     void clamp_light_index();
     void render_lights();
-    void draw_node_tree(u8 *node_data);
+    void draw_node_tree(NJS_OBJECT *node);
 };
 
 LAYOUT_ASSERT(TODoorFourLightBase_size, sizeof(TODoorFourLightBase) == 0xFC);

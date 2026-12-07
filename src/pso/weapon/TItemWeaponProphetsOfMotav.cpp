@@ -7,14 +7,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponProphetsOfMotav::create(u8 *item) {
+TItem *TItemWeaponProphetsOfMotav::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponProphetsOfMotav(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(2);
 }

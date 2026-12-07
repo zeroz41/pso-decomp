@@ -30,7 +30,7 @@ void load_static_resource_callbacks(void) {
 }
 
 void free_static_resource_callbacks(void) {
-    call_funcs_reverse(static_resource_callback_table, (unsigned int)(sizeof(static_resource_callback_table)));
+    call_funcs_reverse(static_resource_callback_table, (unsigned int)sizeof(static_resource_callback_table));
 }
 
 void create_boss8_demo_objects(void) {

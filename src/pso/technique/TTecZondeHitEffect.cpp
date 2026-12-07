@@ -13,7 +13,7 @@ TTecZondeHitEffect::TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *p
 TTecZondeHitEffect::~TTecZondeHitEffect() {}
 
 void TTecZondeHitEffect::run_task() {
-    m_timer = m_timer + 1;
+    m_timer += 1;
     if (m_timer >= 70) {
         queue_destruction();
     }

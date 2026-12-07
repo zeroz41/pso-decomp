@@ -116,10 +116,10 @@ void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
         return;
     }
     p = get_viewport_offset(view);
-    pos->x = pos->x + (p->x + TCameraCtrl::get_split_offset_x(view));
-    pos->y = pos->y + (p->y + TCameraCtrl::get_split_offset(view));
-    pos->x = pos->x / TCameraCtrl::get_view_scale();
-    pos->y = pos->y / TCameraCtrl::get_fov();
+    pos->x += p->x + TCameraCtrl::get_split_offset_x(view);
+    pos->y += p->y + TCameraCtrl::get_split_offset(view);
+    pos->x /= TCameraCtrl::get_view_scale();
+    pos->y /= TCameraCtrl::get_fov();
 }
 
 WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth) {
@@ -154,8 +154,8 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
         cam = TCameraCtrl::get_camera_no();
         if (cam != CAMERA_VIEW_FULL_SCREEN) {
             adjust_pos_for_split_screen((NJS_POINT2 *)pivot, cam);
-            this->scale[0] = this->scale[0] / TCameraCtrl::get_view_scale();
-            this->scale[1] = this->scale[1] / TCameraCtrl::get_fov();
+            this->scale[0] /= TCameraCtrl::get_view_scale();
+            this->scale[1] /= TCameraCtrl::get_fov();
         }
     }
     this->x = __fnmsubs(0.5f, this->w, this->pivot[0]);
@@ -226,8 +226,8 @@ void WindowDrawContext::animate_scale() {
 }
 
 void WindowDrawContext::shrink_clip_right() {
-    this->inner_w = (f32)(this->inner_w - 5.0f);
-    this->clip_x1 = (f32)(this->clip_x1 - 5.0f);
+    this->inner_w -= 5.0f;
+    this->clip_x1 -= 5.0f;
 }
 
 void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) {
@@ -255,8 +255,8 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
     f32 step;
     if (ticks != 0) {
         step = 0.22222222f;
-        scale[0] = scale[0] * __fmadds(2.3f, step * (f32)ticks, 1.0f);
-        scale[1] = scale[1] * (1.0f - (step * (f32)ticks));
+        scale[0] *= __fmadds(2.3f, step * (f32)ticks, 1.0f);
+        scale[1] *= 1.0f - (step * (f32)ticks);
     }
 }
 
@@ -264,11 +264,11 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
 #pragma fp_contract on
 
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
-    if (1.0f != scale[0]) {
+    if (scale[0] != 1.0f) {
         quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
         quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
     }
-    if (1.0f != scale[1]) {
+    if (scale[1] != 1.0f) {
         quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
         quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
     }
@@ -280,10 +280,10 @@ void WindowDrawContext::transform_quad(TexturedQuad *quad) {
 #pragma fp_contract on
 
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
-    if (1.0f != scale[0]) {
+    if (scale[0] != 1.0f) {
         q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
     }
-    if (1.0f != scale[1]) {
+    if (scale[1] != 1.0f) {
         q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
     }
 }

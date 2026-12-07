@@ -6,14 +6,14 @@
 #include "pso/item/TItem.h"
 #include "pso/ui/TLevelSelect.h"
 
-TItem *TItemToolFluid::create(u8 *item) {
+TItem *TItemToolFluid::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolFluid(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolFluid::TItemToolFluid(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolFluid::TItemToolFluid(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolFluid::~TItemToolFluid() {}
 

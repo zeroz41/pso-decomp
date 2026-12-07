@@ -58,7 +58,7 @@ struct TLoadCtrlProgram {
 };
 
 void start_music_crossfade(s32 frames);
-void play_area_music(char *name);
+void play_area_music(const char *name);
 void update_music_fade(void);
 
 // The music streams' playback (music_state).

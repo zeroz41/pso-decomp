@@ -9,7 +9,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/TLanguage.h"
 #include "pso/network/TProtocol.h"
 #include "pso/system/TGStream.h"
 #include "pso/network/TLobby.h"
@@ -38,7 +37,7 @@
 
 // A GVM texture archive's header ("GVMH").
 
-u8 *language_read_cursor;
+u8 *gvm_read_cursor;
 
 TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     phase = 0;
@@ -50,20 +49,20 @@ TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     texture_list = list;
 }
 
-void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
+void TTextureWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
     GvrTexture *header;
 
-    this->image_data = (GvrTexture *)image;
+    this->image_data = image;
     this->displacement_map = displacement_map;
     this->width = (s32)this->image_data->width;
     this->height = (s32)this->image_data->height;
     header = this->image_data;
     this->texture_id = (s32)header->global_index[0];
-    this->texture_id = (s32)(this->texture_id | (header->global_index[1] << 16));
+    this->texture_id |= header->global_index[1] << 16;
     this->output = (GvrTexture *)alloc((this->height * (this->width * 2)) + 32);
     this->texture_list->textures = &this->texture_name;
     this->texture_list->nbTexture = 1;
-    set_render_rect(&this->texture_input, this->output->texels, 5, (int)this->width, (int)this->height);
+    set_render_rect(&this->texture_input, this->output->texels, 5, this->width, this->height);
     set_texture_name(&this->texture_name, &this->texture_input, this->texture_id, 0x40800000);
     psoLoadTexture(this->texture_list);
 }
@@ -81,7 +80,7 @@ void TTextureWave::advance_wrapped_cursor() {
     cursor = this->phase;
     width = this->width;
     if (cursor >= width) {
-        this->phase = (s32)(cursor - width);
+        this->phase = cursor - width;
     }
 }
 
@@ -135,31 +134,31 @@ void TTextureWave::update_texture_wave_image() {
     }
 }
 
-s32 TLanguage::read_u16_le() {
-    s32 lo = *language_read_cursor++;
-    lo |= *language_read_cursor++ << 8;
+s32 read_u16_le() {
+    s32 lo = *gvm_read_cursor++;
+    lo |= *gvm_read_cursor++ << 8;
     return lo;
 }
 
-s32 TLanguage::read_u32_le() {
-    s32 v = *language_read_cursor++;
-    v |= *language_read_cursor++ << 8;
-    v |= *language_read_cursor++ << 16;
-    v |= *language_read_cursor++ << 24;
+s32 read_u32_le() {
+    s32 v = *gvm_read_cursor++;
+    v |= *gvm_read_cursor++ << 8;
+    v |= *gvm_read_cursor++ << 16;
+    v |= *gvm_read_cursor++ << 24;
     return v;
 }
 
-void TLanguage::read_into_buffer(void *destination, s32 length) {
-    move_data(destination, language_read_cursor, length);
-    language_read_cursor += length;
+void read_into_buffer(void *destination, s32 length) {
+    move_data(destination, gvm_read_cursor, length);
+    gvm_read_cursor += length;
 }
 
-int TLanguage::read_file_header(u8 *cursor, GvmFileHeader *hdr) {
-    language_read_cursor = cursor;
-    TLanguage::read_into_buffer(hdr, 4);
-    hdr->size = TLanguage::read_u32_le();
-    hdr->flags = TLanguage::read_u16_le();
-    hdr->count = TLanguage::read_u16_le();
+int read_file_header(u8 *cursor, GvmFileHeader *hdr) {
+    gvm_read_cursor = cursor;
+    read_into_buffer(hdr, 4);
+    hdr->size = read_u32_le();
+    hdr->flags = read_u16_le();
+    hdr->count = read_u16_le();
     bswap_32(&hdr->size);
     bswap_16(&hdr->flags);
     bswap_16(&hdr->count);
@@ -191,7 +190,7 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
         buf = tmp_buf_use_req("LoadPvmFileTls");
     }
     TGStream::gsSctLoadFile(name, buf);
-    count = TLanguage::read_file_header(buf, &hdr);
+    count = read_file_header(buf, &hdr);
     if (count == 0) {
         if (big != NULL) {
             safe_free(big);
@@ -208,19 +207,19 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
     str = (char *)(ent + count);
     for (; i < count; i++, ent++, str += 32) {
         ent->filename = str;
-        language_read_cursor += 2;
+        gvm_read_cursor += 2;
         if (hdr.flags & 1) {
-            TLanguage::read_into_buffer(str, 28);
+            read_into_buffer(str, 28);
             str[28] = 0;
         }
         if (hdr.flags & 2) {
-            language_read_cursor += 2;
+            gvm_read_cursor += 2;
         }
         if (hdr.flags & 4) {
-            language_read_cursor += 2;
+            gvm_read_cursor += 2;
         }
         if (hdr.flags & 8) {
-            language_read_cursor += 4;
+            gvm_read_cursor += 4;
         }
     }
     load_gvm_texture_archive(buf, res);
@@ -284,7 +283,7 @@ s32 psoLoadTexturePvmFile(const char *name, NJS_TEXLIST *texlist) {
         }
         allocated = 1;
     } else {
-        buf = (u8 *)tmp_buf_use_req("LoadTexturePvm");
+        buf = tmp_buf_use_req("LoadTexturePvm");
     }
     TGStream::gsSctLoadFile(path, buf);
     ret = load_gvm_texture_archive(buf, texlist);

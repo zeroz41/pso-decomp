@@ -7,7 +7,7 @@
 #include "pso/system/task/TMainTask.h"
 
 // The 640x480 screen corners the fade quad is drawn over.
-f32 TBoss4Fade::fullscreen_vertices[4][2] = {
+NJS_POINT2 TBoss4Fade::fullscreen_vertices[4] = {
     { 0.0f, 0.0f },
     { 640.0f, 0.0f },
     { 640.0f, 480.0f },
@@ -26,7 +26,7 @@ TBoss4Fade *create_boss4_fade() {
 }
 
 TBoss4Fade::TBoss4Fade(TObject *parent) : TObject(parent) {
-    m_name = TBoss4Fade::name;
+    m_name = name;
     frames[0].active = 0;
     frames[1].active = 0;
     write_index = 0;
@@ -46,17 +46,17 @@ void TBoss4Fade::render() {
     s32 i = write_index ^ 1;
     if (frames[i].active != 0) {
         c = (frames[i].color & (~0xFF000000)) | (((u32)(255.0f * frames[i].alpha)) << 24);
-        q.colors = q.col;
-        q.col[3] = c;
-        q.col[2] = c;
+        q.col = q.colors;
+        q.colors[3].color = c;
+        q.colors[2].color = c;
         first_slot = 0;
-        q.col[1] = c;
-        q.col[first_slot] = c;
+        q.colors[1].color = c;
+        q.colors[first_slot].color = c;
         q.tex = NULL;
-        q.count = 4;
-        q.verts = (ColorLineVertex *)TBoss4Fade::fullscreen_vertices;
+        q.num = 4;
+        q.p = fullscreen_vertices;
         set_depth_buffer_settings_1();
-        q.draw_strip_swap_color(4, 6, -1.0f);
+        draw_strip_swap_color(&q, 4, 6, -1.0f);
         restore_saved_depth_alpha_state();
     }
 }

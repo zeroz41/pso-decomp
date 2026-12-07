@@ -46,14 +46,14 @@ TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidabl
     half_depth = 0.5f * scale.z;
     collision_group.radius = half_width * half_width + half_depth * half_depth;
     collision_group.flags = set_params[1];
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->add_object(this);
+    if (get_collision_controller() != NULL) {
+        get_collision_controller()->add_object(this);
     }
 }
 
 TObjMapCsn::~TObjMapCsn() {
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->remove_object(this);
+    if (get_collision_controller() != NULL) {
+        get_collision_controller()->remove_object(this);
     }
 }
 
@@ -70,11 +70,9 @@ s32 TObjMapCsn::build_box_triangles() {
     Vec *p2;
     s32 j;
     s32 i;
-    s8 *idx;
+    s8 *idx = map_csn_box_triangle_indices;
     CsnFace *t;
-    Vec *nrm;
-    idx = map_csn_box_triangle_indices;
-    nrm = map_csn_box_face_normals;
+    Vec *nrm = map_csn_box_face_normals;
     t = collision_faces;
     corners[0].x = -(0.5f * scale.x);
     corners[0].y = 0.0f;
@@ -101,7 +99,7 @@ s32 TObjMapCsn::build_box_triangles() {
     corners[7].y = 0.0f;
     corners[7].z = -(0.5f * scale.z);
     push_matrix_from(identity_matrix);
-    translate_matrix_vec3(0, (u8 *)&position);
+    translate_matrix_vec3(0, &position);
     rotate_matrix_y(0, rotation.y);
     for (i = 0; i < ARRAY_COUNT(corners); i++) {
         matrix_mult_vec(0, &corners[i], &collision_vertices[i]);

@@ -37,8 +37,9 @@ extern "C" {
 static const u8 equip_kind_tab_label_colors[4] = { 1, 2, 2, 1 };
 }
 
-TWindowSubEquipKind::TWindowSubEquipKind(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 31, client) {
-    m_name = TWindowSubEquipKind::class_name;
+TWindowSubEquipKind::TWindowSubEquipKind(const NJS_POINT2 *position, s32 client)
+    : TWindowMenuIconLine(position, 31, client) {
+    m_name = class_name;
     create_menu_scroll_bar();
     trade_state = 4;
     state_timer = 0;
@@ -76,7 +77,7 @@ void TWindowSubEquipKind::render() {
 
 TWindowSubEquipKind *create_equip_kind_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
     set_menu_icon_line_params(size, 31);
-    return new TWindowSubEquipKind((u8 *)position, client);
+    return new TWindowSubEquipKind(position, client);
 }
 
 void TWindowMenuIconLine::populate_judgment_item_list() {
@@ -84,8 +85,7 @@ void TWindowMenuIconLine::populate_judgment_item_list() {
     TItem *item;
     u32 i;
     u32 count;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(list);
         for (i = 0; i < count; i++) {
@@ -106,13 +106,12 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
     TItem *item;
     u32 n;
     u32 i;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
             item = find_item_by_id(ids[i]);
-            if ((item != NULL) && (kind == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0U)) {
+            if ((item != NULL) && (kind == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0)) {
                 add_list_entry(item, ids[i]);
             }
         }
@@ -128,8 +127,7 @@ void TWindowMenuIconLine::add_armor_equip_candidates(u16 kind, u16 sub) {
     TItem *item;
     u32 n;
     u32 i;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
@@ -182,11 +180,10 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
 
 void TWindowMenuIconLine::build_item_shortcut_list() {
     u32 ids[32];
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     u32 count;
     TItem *item;
     u32 i;
-    player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(reinterpret_cast<s32 *>(ids));
         for (i = 0; i < count; i++) {
@@ -205,7 +202,7 @@ void TWindowMenuIconLine::build_item_shortcut_list() {
 void TWindowMenuIconLine::build_battle_stat_list() {
     u32 stat;
 
-    stat = 0U;
+    stat = 0;
     do {
         add_battle_stat_entry(stat, get_battle_item_id(stat), 1);
         stat += 1;
@@ -222,8 +219,7 @@ void TWindowMenuIconLine::build_usable_item_list() {
     TItem *item;
     u32 i;
     u32 count;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(list);
         for (i = 0; i < count; i++) {
@@ -345,10 +341,9 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
 void mark_unequippable_items(TWindowSubEquipKind *window) {
     u8 equip_buf[8];
     s16 i;
-    u8 *item;
+    u8 *item = (u8 *)get_player_by_client_id(window->client_index);
     ItemListRow *e;
     TItem *t;
-    item = (u8 *)get_player_by_client_id(window->client_index);
     if (item != NULL) {
         for (i = 0; i < window->entry_capacity; i++) {
             e = static_cast<ItemListRow *>(window->get_array_entry(i));
@@ -361,8 +356,6 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
         }
     }
 }
-
-extern "C" {
 
 void TWindowSubEquipKind::draw_tab_label(WindowDrawContext *context) {
     NJS_POINT2 pos;
@@ -385,10 +378,10 @@ void TWindowSubEquipKind::draw_tab_label(WindowDrawContext *context) {
         draw_window_tab(context, &pos.x, 0.0f, col);
         pos.x += 80.0f;
         pos.y += 4.0f;
-        set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), 100000.0f);
+        set_text_draw_params(context, 0, 0, -1.0f / (0.1794f + context->depth), 100000.0f);
         msg = TWindowSubStatusDisp::get_message_10(status_disp_tab_label_message_ids[trade_state]);
         pos.x = __fnmsubs(0.5f, (f32)calc_text_width(msg), pos.x);
-        draw_window_text((f32 *)&pos, msg, (0xFF000000), 0, 100000.0f);
+        draw_window_text((f32 *)&pos, msg, 0xFF000000, 0, 100000.0f);
     }
 }
 
@@ -397,5 +390,4 @@ void TWindowSubEquipKind::set_trade_state(s16 trade_state) {
     if (this->trade_state == 3) {
         state_timer = 60;
     }
-}
 }

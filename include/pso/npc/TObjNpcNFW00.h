@@ -9,7 +9,7 @@ struct TObjNpcNFW00 : public TObjNpcFemale {
     virtual ~TObjNpcNFW00();
     static void free_resources();
     static void load_assets();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static NJS_OBJECT **named_object_resource;
     static NJS_TEXLIST *texture_gvm_handle;

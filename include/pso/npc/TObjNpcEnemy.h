@@ -57,7 +57,7 @@ struct TObjNpcEnemy : public TObjNpcBase {
     void set_npc_data(TObjNpcEnemyEntry *data);
     void update_state();
     virtual void render();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
 
     static const char *name;
     static CollisionBody collision_body_parts;

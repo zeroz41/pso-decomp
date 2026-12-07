@@ -4,13 +4,8 @@
 #include "types.h"
 #include "pso/ui/frontend/TAdEnterBaseGC.h"
 
-struct TAdEnterPasswordGCInputBuffer {
-    char value;
-    u8 remaining[8];
-};
-
 struct TAdEnterPasswordGC : public TAdEnterBaseGC {
-    static TAdEnterPasswordGCInputBuffer input_buffer;
+    static char input_buffer[9]; // the room password: up to 8 characters and its terminator
     static const char *class_name;
     TAdEnterPasswordGC(TObject *parent);
     virtual ~TAdEnterPasswordGC();
@@ -26,7 +21,5 @@ struct TAdEnterPasswordGC : public TAdEnterBaseGC {
 };
 
 LAYOUT_ASSERT(TAdEnterPasswordGC_size, sizeof(TAdEnterPasswordGC) == 0x44);
-
-// TAdEnterPasswordGC::input_buffer: layout known from its uses only.
 
 #endif

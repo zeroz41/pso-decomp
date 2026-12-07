@@ -21,9 +21,6 @@ extern s32 pad_slot_state_buffer[0x78];
 
 u32 keyboard_pad_button_count = 12;
 
-#pragma push
-#pragma scheduling off
-
 void init_pad_slots_and_read(s32 unused_a, s32 unused_b, s32 unused_c) {
     keyboard_control_pad_slots[0].conn = pad_slot_state_buffer;
     keyboard_control_pad_slots[1].conn = &pad_slot_state_buffer[30];
@@ -79,8 +76,7 @@ void read_pads(void) {
 #pragma pop
 
 PadSlot *get_pad_slot(u32 device) {
-    s32 slot;
-    slot = 0;
+    s32 slot = 0;
     switch (device) {
     case 1:
     case 2:
@@ -113,7 +109,6 @@ PadSlot *get_pad_slot(u32 device) {
     }
     return &keyboard_control_pad_slots[slot];
 }
-#pragma pop
 
 s32 map_pad_buttons(u16 released) {
     s32 r = 0;

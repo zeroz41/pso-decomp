@@ -25,14 +25,14 @@ s16 TObjPlayer::get_kill_count() {
     return this->kill_count;
 }
 
-TItem *TItemWeaponSealedJSword::create(u8 *item) {
+TItem *TItemWeaponSealedJSword::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSealedJSword(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSealedJSword::TItemWeaponSealedJSword(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponSealedJSword::TItemWeaponSealedJSword(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponSealedJSword::~TItemWeaponSealedJSword() {}
 

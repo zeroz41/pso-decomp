@@ -36,11 +36,8 @@ TBoss6Kakusan *TBoss6Type1::create_kakusan(Vec *pos, Vec *dir, u16 target_client
     return new TBoss6Kakusan(this, pos, dir, target_client, speed);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_client, f32 radius) : TObject(parent) {
-    m_name = TBoss6Kakusan::name;
+    m_name = name;
     this->target_client = target_client;
     this->radius = radius;
     if (this->radius <= 0.0f) {
@@ -54,7 +51,7 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     VecCopy(&prev_position, &position);
     f32 param = dispatch_shared_handler_a(43)->values.floats[1];
     damage = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         damage = 20;
     }
     homing_weight = dispatch_shared_handler_a(47)->values.floats[4];
@@ -67,8 +64,6 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     frame = 0;
 }
-
-#pragma pop
 
 TBoss6Kakusan::~TBoss6Kakusan() {
     if (particle != NULL) {
@@ -90,14 +85,14 @@ void TBoss6Kakusan::run_task() {
         return;
     VecCopy(&prev_position, &position);
     if ((s8)boss6_kakusan_homing_start_initialized == 0) {
-        TBoss6Kakusan::homing_start_frame = 7;
+        homing_start_frame = 7;
         boss6_kakusan_homing_start_initialized = 1;
     }
-    if ((s8)TBoss6Kakusan::homing_end_frame_initialized == 0) {
+    if ((s8)homing_end_frame_initialized == 0) {
         boss6_kakusan_homing_end_frame = 37;
-        TBoss6Kakusan::homing_end_frame_initialized = 1;
+        homing_end_frame_initialized = 1;
     }
-    if (frame >= TBoss6Kakusan::homing_start_frame && frame <= boss6_kakusan_homing_end_frame) {
+    if (frame >= homing_start_frame && frame <= boss6_kakusan_homing_end_frame) {
         speed = vector_length(&velocity);
         if (!(speed <= 1e-05f)) {
             player = get_player_by_client_id(target_client);
@@ -129,7 +124,7 @@ void TBoss6Kakusan::run_task() {
         particle->set_position(&position);
         VecCopy(&step, &position);
         subtract_vector(&step, &prev_position);
-        direction_to_rotation_xz((u8 *)&step, &rot.x, &rot.z);
+        direction_to_rotation_xz(&step, &rot.x, &rot.z);
         rot.y = 0;
         particle->set_direction(&rot);
     }

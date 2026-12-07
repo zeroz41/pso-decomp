@@ -9,7 +9,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TPlyDispData.h"
 
-// One TU: its .sdata holds enable_v2_features, its .data the TUnk_8048DF58 vtable.
+// One TU: its .sdata holds enable_v2_features, its .data the TGlobalNewDeleteObject vtable.
 int enable_v2_features = 1;
 
 void *alloc(u32 size) {
@@ -56,8 +56,8 @@ player_stats *TObjChara::get_stats() {
     return stat_block;
 }
 
-// The unit's global TUnk_8048DF58: __sinit constructs it and registers its destructor.
-TUnk_8048DF58 lbl_805005A4;
+// The unit's global TGlobalNewDeleteObject: __sinit constructs it and registers its destructor.
+TGlobalNewDeleteObject global_new_delete_object;
 #pragma push
 #pragma force_active on
 u8 lbl_805005C0[16];

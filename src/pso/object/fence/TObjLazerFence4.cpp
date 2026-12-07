@@ -83,10 +83,8 @@ TObjLazerFence4::~TObjLazerFence4() {
 }
 
 TObjBase *TObjLazerFence4::create(ObjectSetData *set_data) {
-    return new TObjLazerFence4((TObject *)tl_05, set_data);
+    return new TObjLazerFence4(tl_05, set_data);
 }
-
-extern "C" {
 
 void TObjLazerFence4::run_task() {
     switch (this->state) {
@@ -114,7 +112,7 @@ void TObjLazerFence4::render() {
 
 void TObjLazerFence4::wait_for_switch() {
     animation_frame += 0.9f;
-    if (animation_frame > (f32)(u32)(motion->nbFrame - 1)) {
+    if (animation_frame > (f32)(motion->nbFrame - 1)) {
         animation_frame = 0.0f;
     }
     if (is_current_floor_switch_set(id) == 1) {
@@ -131,8 +129,7 @@ void TObjLazerFence4::reset_if_door_closed() {
 }
 
 void TObjLazerFence4::draw_model() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         set_ginja_model_texture_slot(beam_nodes[i], color_slot);
         i += 1;
@@ -192,5 +189,4 @@ s32 TObjLazerFence4::update_object_view_visibility(f32 far_depth, f32 radius) {
         return this->visibility;
     }
     return TObjBase::update_object_view_visibility(far_depth, radius);
-}
 }

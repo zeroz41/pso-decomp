@@ -15,11 +15,10 @@ void reset_info_board() {
 }
 
 void set_info_board_text(char *text) {
-    char *board_text;
-    board_text = get_character_save_record(0xFFFFU)->info_board_text;
+    char *board_text = get_character_save_record(0xFFFFU)->info_board_text;
     mask_profanity_words(text, get_shared_text_buffer());
-    strncpy(board_text, get_shared_text_buffer(), 171);
-    board_text[171] = 0;
+    strncpy(board_text, get_shared_text_buffer(), SHORT_MAIL_TEXT_SIZE - 1);
+    board_text[SHORT_MAIL_TEXT_SIZE - 1] = 0;
     info_board_state_flags |= 1;
 }
 
@@ -32,14 +31,14 @@ void flush_pending_send() {
         if (TLobby::protocol_instance != NULL) {
             TLobby::protocol_instance->send_text_packet_D9(TLobby::get_info_board_text());
         }
-        info_board_state_flags &= 0xFFFFFFFE;
+        info_board_state_flags &= ~0x1;
     }
 }
 
 void request_info_board(TRecvInfoBoard *buffer) {
     if (information_board_response_buffer == NULL) {
         information_board_response_buffer = buffer;
-        info_board_state_flags &= 0xFFFFFFFD;
+        info_board_state_flags &= ~0x2;
         if (TLobby::protocol_instance != NULL) {
             TLobby::protocol_instance->send_info_board_request();
         }

@@ -5,14 +5,14 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponElysion::create(u8 *item) {
+TItem *TItemWeaponElysion::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponElysion(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponElysion::TItemWeaponElysion(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponElysion::TItemWeaponElysion(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

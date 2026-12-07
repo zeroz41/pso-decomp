@@ -1,6 +1,8 @@
 #include "types.h"
 #include "pso/player/PlayerDataLoad.h"
 #include "pso/system/memory.h"
+#include <dolphin/os/OSThread.h>
+#include <dolphin/card.h>
 #include "pso/network/TLobby.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
@@ -8,7 +10,8 @@
 u8 *player_data_load_buffer;
 
 void alloc_buffer() {
-    player_data_load_buffer = (u8 *)xmalloc(0x14000);
+    // The card library's work areas for both slots (init_memcard).
+    player_data_load_buffer = (u8 *)xmalloc(CARD_NUM_CHANS * CARD_WORKAREA_SIZE);
 }
 
 void free_player_data_load_buffer(void) {

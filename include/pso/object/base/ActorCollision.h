@@ -41,7 +41,7 @@ int set_battle_param_slot(int slot, TObjCollidable *actor);
 CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src);
 void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src);
 // The sphere of a body on the ground plane (y 0); 1 when written to *out.
-s32 test_collider_sphere_overlap_xz(Vec origin, const CollisionBody *body, CollisionSphere *out);
+s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSphere *out);
 // Pushes the actor out of the other actor's body it ran into (a sphere or a
 // box); 1 when it moved.
 s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);

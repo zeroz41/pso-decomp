@@ -17,12 +17,12 @@ void TItemWeaponMorningGlory::draw_held_model() {
     update_trail_slot(2);
 }
 
-TItemWeaponMorningGlory::TItemWeaponMorningGlory(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMorningGlory::TItemWeaponMorningGlory(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 6, 5);
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-TItem *TItemWeaponMorningGlory::create(u8 *item) {
+TItem *TItemWeaponMorningGlory::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMorningGlory(tl_05, item);
     }

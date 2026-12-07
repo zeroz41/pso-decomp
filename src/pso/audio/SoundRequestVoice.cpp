@@ -211,9 +211,9 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
 
 void SoundRequestVoice::clamp_params() {
     volume = (((fade + extra) + base) + spatial) + 0x7F;
-    pan = (s32)(64 - (panExtra + panSpatial));
-    surround = (s32)((surroundExtra + surroundSpatial) + 64);
-    volume = (s32)(volume + owner->voice_volume_adjustment);
+    pan = 64 - (panExtra + panSpatial);
+    surround = (surroundExtra + surroundSpatial) + 64;
+    volume += owner->voice_volume_adjustment;
     if (volume < 0) {
         volume = 0;
     }
@@ -239,19 +239,19 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
     case 0:
         if ((voice->previousVolume) != voice->volume) {
             voice->previousVolume = voice->volume;
-            sndFXCtrl((int)(voice->token), 7, (int)((u8)voice->volume));
+            sndFXCtrl((int)voice->token, 7, (int)(u8)voice->volume);
         }
         if ((voice->previousPan) != voice->pan) {
             voice->previousPan = voice->pan;
-            sndFXCtrl((int)(voice->token), 10, (int)((u8)voice->pan));
+            sndFXCtrl((int)voice->token, 10, (int)(u8)voice->pan);
         }
         if (voice->bank == 5) {
-            sndFXCtrl((int)(voice->token), 131, (int)(0U));
+            sndFXCtrl((int)voice->token, 131, 0);
             return;
         }
         if ((voice->previousSurround) != voice->surround) {
             voice->previousSurround = voice->surround;
-            sndFXCtrl((int)(voice->token), 131, (int)((u8)voice->surround));
+            sndFXCtrl((int)voice->token, 131, (int)(u8)voice->surround);
         }
         break;
     }
@@ -384,9 +384,9 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
         break;
     }
     if (sound->flags & 0x80) {
-        sound->pitchMoving = num * ((s32)((sound->owner->advance_rng() >> 16) & 0x3FFF) - 0x2000) / den;
+        sound->pitchMoving = num * (((sound->owner->advance_rng() >> 16) & 0x3FFF) - 0x2000) / den;
         sound->pitchVelocity = min + (mask & sound->owner->advance_rng());
-        if ((s32)(sound->owner->advance_rng() & 0x3F) < 0x20) {
+        if ((sound->owner->advance_rng() & 0x3F) < 0x20) {
             sound->pitchVelocity = -sound->pitchVelocity;
         }
     }
@@ -730,7 +730,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
         break;
     }
     if (v->flags & 0x40) {
-        v->pitchMoving = num * ((s32)((v->owner->advance_rng() >> 16) & 0x3F00) - 0x2000 + extra) / den;
+        v->pitchMoving = num * (((v->owner->advance_rng() >> 16) & 0x3F00) - 0x2000 + extra) / den;
     }
 }
 
@@ -764,7 +764,7 @@ void SoundRequestVoice::update_random_flip_flag() {
         break;
     }
     if (flags & 0x100) {
-        delay = (s16)(owner->advance_rng() & 1);
+        delay = owner->advance_rng() & 1;
     }
 }
 
@@ -810,7 +810,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
                 gba_joyboot_states[0].device_present == 0) {
                 OSRestoreInterrupts(level);
             }
-            send_sound_request_reverb((v));
+            send_sound_request_reverb(v);
             v->state = SOUND_VOICE_PLAYING;
             break;
         case SOUND_VOICE_FREE:
@@ -845,7 +845,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
                 calc_sound_spatial_params(v);
             }
             v->refresh--;
-            send_sound_request_reverb((v));
+            send_sound_request_reverb(v);
             v->clamp_params();
             v->update();
             if (sndFXCheck(v->token) == 0xFFFFFFFF) {
@@ -871,8 +871,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
 }
 
 s32 set_voice_pitch_slide(SoundRequestVoice *voice, s32 target, s32 duration) {
-    s32 duration_ticks;
-    duration_ticks = duration;
+    s32 duration_ticks = duration;
     if (duration_ticks <= 0) {
         duration_ticks = 0x88888888;
     }
@@ -889,7 +888,7 @@ void SoundRequestVoice::update() {
     if ((u32)(pitchDuration + 0x77780000) == 0x8888U) {
         pitchRemaining = 0;
         pitchDuration = 0;
-        pitchSlide = (s32)pitchTarget;
+        pitchSlide = pitchTarget;
     }
     duration = pitchDuration;
     if (duration > 0) {
@@ -897,18 +896,18 @@ void SoundRequestVoice::update() {
         if (remaining <= 0) {
             pitchRemaining = 0;
             pitchDuration = 0;
-            pitchSlide = (s32)pitchTarget;
+            pitchSlide = pitchTarget;
         } else {
-            pitchSlide = (s32)((s32)(pitchTarget * (duration - remaining)) / duration);
-            pitchRemaining = (s32)(pitchRemaining - owner->get_ms());
+            pitchSlide = pitchTarget * (duration - remaining) / duration;
+            pitchRemaining -= owner->get_ms();
         }
     }
-    pitch = (s32)(pitchStatic + pitchMoving + pitchSlide);
-    pitch = (s32)(pitch + 0x2000);
-    if ((s32)pitch < 0) {
+    pitch = pitchStatic + pitchMoving + pitchSlide;
+    pitch += 0x2000;
+    if (pitch < 0) {
         pitch = 0;
     }
-    if ((s32)pitch > 0x3FFF) {
+    if (pitch > 0x3FFF) {
         pitch = 0x3FFF;
     }
 }

@@ -19,14 +19,14 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-TItem *TItemWeaponTwinBlaze::create(u8 *item) {
+TItem *TItemWeaponTwinBlaze::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTwinBlaze(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(10);
     floor_area = -1;
@@ -35,8 +35,7 @@ TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWea
 TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {}
 
 void TItemWeaponTwinBlaze::update_weapon() {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     if ((area != floor_area) && this->is_model_shown()) {
         floor_area = area;
         if (is_item_area_enabled(area)) {

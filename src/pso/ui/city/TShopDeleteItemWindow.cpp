@@ -1,7 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -47,7 +44,7 @@ TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *o
     number_input = 0;
     help_window = 0;
     sequence = owner;
-    ((TItemData *)(&displayed_item_colored))->init();
+    displayed_item_colored.init();
 }
 
 TShopDeleteItemWindow::~TShopDeleteItemWindow() {
@@ -105,9 +102,6 @@ void TShopDeleteItemWindow::update_state() {
         return;
     }
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 void TShopDeleteItemWindow::open_item_list() {
     s32 base;
@@ -177,10 +171,6 @@ void TShopDeleteItemWindow::open_item_list() {
     set_state(SHOP_DELETE_ITEM_SELECT);
 }
 
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
-
 void TShopDeleteItemWindow::update_item_select() {
     TItemData item;
     s32 count;
@@ -219,8 +209,6 @@ void TShopDeleteItemWindow::update_item_select() {
         }
     }
 }
-
-#pragma pop
 
 void TShopDeleteItemWindow::handle_number_input() {
     if (number_input != NULL && number_input->is_confirmed()) {

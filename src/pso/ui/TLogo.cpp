@@ -141,7 +141,7 @@ TLogo::~TLogo() {}
 void TLogo::run_task() {
     switch (state) {
     case LOGO_SEQUENCE_CHECK_VIDEO_MODE:
-        if (TLogo::check_progressive_ready() != 0) {
+        if (check_progressive_ready() != 0) {
             if (is_logo_clear_flag_set()) {
                 vi_config = new TAdVIConfigGC(this);
                 state = LOGO_SEQUENCE_VI_CONFIG;

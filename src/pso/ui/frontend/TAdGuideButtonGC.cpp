@@ -103,8 +103,8 @@ void TAdGuideButtonGC::update_trail_quads() {
 void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
     s32 i;
     this->kind = spec->kind;
-    copy_vec2((&this->from), &spec->from);
-    copy_vec2((&this->to), &spec->to);
+    copy_vec2(&this->from, &spec->from);
+    copy_vec2(&this->to, &spec->to);
     this->alpha_step = spec->alpha_step;
     this->duration = spec->duration;
     this->label = spec->label;

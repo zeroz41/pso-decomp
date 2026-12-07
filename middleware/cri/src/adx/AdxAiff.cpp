@@ -20,12 +20,6 @@ const char *wav_data_chunk_id = "data";
 
 AudioStreamInputState audio_stream_input_pool[16];
 
-extern "C" {
-void adxb_exec_wav_pcm16(AdxbDecoder *adxb);
-void adxb_exec_wav_split16(AdxbDecoder *adxb);
-void adxb_exec_wav_pcm8(AdxbDecoder *adxb);
-
-void decode_audio_stream_step(AudioStreamInputState *st);
 u8 *AudioStreamInputState::get_header() {
     return header;
 }
@@ -96,9 +90,8 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
     SjChunk b;
     SjChunk b2;
     AdxbDecoder *h;
-    SjRingBuffer *s;
+    SjRingBuffer *s = st->source;
     s32 n;
-    s = st->source;
     h = st->decoder;
     s->interface->get_chunk(s, 1, 0x1000, &b);
     if (b.size < 16) {
@@ -233,11 +226,10 @@ void decode_audio_stream_step(AudioStreamInputState *st) {
 
 s16 *audio_stream_get_write_window(void *state_ptr, s32 *out_offset, s32 *out_available, s32 *out_remaining) {
     AudioStreamInputState *state = (AudioStreamInputState *)state_ptr;
-    SjRingBuffer *h;
+    SjRingBuffer *h = state->rings[0];
     s32 i;
     s32 t;
     s32 v;
-    h = state->rings[0];
     for (i = 0; i < state->decoder->get_channels(); i++) {
         state->rings[i]->interface->get_chunk(state->rings[i], 0, 0x4000, &state->out_chunks[i]);
     }
@@ -285,13 +277,13 @@ s32 audio_stream_get_state(AudioStreamInputState *st) {
     return st->state;
 }
 
-void AudioStreamInputState::reset_entry() {
-    if (this != NULL) {
-        if (decoder != NULL) {
-            decoder->clear_record();
+void audio_stream_destroy(AudioStreamInputState *st) {
+    if (st != NULL) {
+        if (st->decoder != NULL) {
+            adxb_destroy(st->decoder);
         }
         adx_lock();
-        memset(this, 0, sizeof(AudioStreamInputState));
+        memset(st, 0, sizeof(AudioStreamInputState));
         adx_unlock();
     }
 }
@@ -348,8 +340,7 @@ void adxb_init(void) {
     memset(audio_stream_input_pool, 0, sizeof(audio_stream_input_pool));
 }
 void adxb_exec_one_wav(AdxbDecoder *adxb) {
-    s16 encoding;
-    encoding = adxb->encoding;
+    s16 encoding = adxb->encoding;
     if (encoding == 2) {
         adxb_exec_wav_split16(adxb);
         return;
@@ -514,13 +505,8 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     return n;
 }
 
-}
-
-typedef void (*RecoveredCallback_1268626c296b)(void *);
-
 s32 (*ahx_exec_callback)();
-RecoveredCallback_1268626c296b ahx_notify_callback;
-extern s32 (*ahx_exec_callback)();
+void (*ahx_notify_callback)(void *);
 
 
 LAYOUT_ASSERT(WavFmtChunkSize, sizeof(WavFmtChunk) == 0x18);

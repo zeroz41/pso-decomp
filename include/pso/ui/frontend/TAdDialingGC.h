@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
+#include <avetcp/PppApi.h>
 
 struct TAdDialingGC : public TObject {
     // How the connection is made (chosen in the constructor).
@@ -32,9 +33,8 @@ struct TAdDialingGC : public TObject {
     dial_step_id dial_step;
     s32 frame;
     u32 m_28;
-    u8 _pad2C[0x4];
-    s16 selection;
-    u8 _pad32[0x36];
+    NetLinkStatus link_status; // update_selection has ppp_stat fill it each frame
+    u8 _pad64[0x4];
     s16 prev_selection;
     u8 pad_6A[0x32];
     s32 status_code;

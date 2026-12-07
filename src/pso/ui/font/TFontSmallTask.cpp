@@ -65,10 +65,9 @@ void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size) {
 }
 
 void LeaderSelection::find_leader_section_id(s32 client_id) {
-    s32 count;
+    s32 count = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
-    count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && client_id == player->get_entity_id()) {
@@ -187,7 +186,7 @@ void TFontSmallTask::render() {
         return;
     }
     if (view != NO_ENTITY_ID) {
-        s32 cam = (u16)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
+        s32 cam = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         if (cam != view) {
             return;
         }
@@ -265,8 +264,7 @@ void TFontSmallTask::render() {
 }
 
 f32 TFontSmallTask::calc_font_scale() {
-    f32 view_scale;
-    view_scale = TCameraCtrl::get_view_scale();
+    f32 view_scale = TCameraCtrl::get_view_scale();
     if (view_scale >= 1.0) {
         return 1.4f;
     }
@@ -278,5 +276,5 @@ s32 get_player_status_color(TObjPlayer *player) {
 }
 
 void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);
+    set_card_window_flags(client_id, card_status_bits << 13, (s32)0xFFFF1FFF);
 }

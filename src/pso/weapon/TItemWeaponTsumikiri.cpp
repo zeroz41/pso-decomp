@@ -10,14 +10,14 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-TItem *create_photon_field_weapon(u8 *item) {
+TItem *create_photon_field_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTsumikiri(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     if (get_item_group() == WEAPON_GROUP_BERDYSH) {
         effect_radius = 70.0f;
@@ -43,11 +43,6 @@ void TItemWeaponTsumikiri::emit_marker_effects() {
     update_active_game_effect();
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TItemWeaponTsumikiri::activate_effect(s32 item) {
     if (owner != NULL && is_current_area_item_enabled()) {
         s32 owner_floor = owner->get_floor();
@@ -57,5 +52,3 @@ void TItemWeaponTsumikiri::activate_effect(s32 item) {
         }
     }
 }
-
-#pragma pop

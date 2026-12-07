@@ -13,7 +13,7 @@ const char *TAdGameStartBackGC::class_name = "TAdGameStartBackGC";
 NJS_TEXLIST *game_start_background_texture_list;
 
 TAdGameStartBackGC::TAdGameStartBackGC(TObject *parent) : TObject(parent) {
-    m_name = TAdGameStartBackGC::class_name;
+    m_name = class_name;
     m_origin.x = 106.0f;
     m_origin.y = 192.0f;
     m_alpha = 0xFF;
@@ -42,13 +42,13 @@ void TAdGameStartBackGC::run_task() {
     f32 center;
     s32 frame;
     s32 alpha;
-    m_frame = m_frame + 1;
+    m_frame += 1;
     frame = m_frame;
     if (frame < 10) {
         m_scale_x = FUSED_SUB_MUL(5.0f, 0.4f, (f32)frame);
         m_scale_y = __fnmsubs(0.4f, (f32)m_frame, 5.0f);
     } else if (frame > 28) {
-        m_alpha = m_alpha - 0x19;
+        m_alpha -= 0x19;
         alpha = m_alpha;
         if (alpha < 0) {
             alpha = 0;
@@ -78,7 +78,7 @@ void TAdGameStartBackGC::render() {
 void TAdGameStartBackGC::render_background_status() {
     begin_screen_draw(1);
     set_texture_list(game_start_background_texture_list);
-    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, (m_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&m_quad.x0, 0.79f);
     end_screen_draw();
 }

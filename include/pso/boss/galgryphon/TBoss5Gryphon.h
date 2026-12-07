@@ -338,7 +338,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void play_se(s32 se_id);
     void shift_position_history();
     static void cleanup();
-    static void *create(EnemyPlacement *data);
+    static TObjEnemy *create(EnemyPlacement *data);
     // the seed of the next lightning or dive
     void set_random_param(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);
     void calc_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step); // fills the circle view

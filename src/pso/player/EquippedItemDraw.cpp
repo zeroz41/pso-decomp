@@ -38,7 +38,7 @@ void EquippedItemDrawQueue::push(s32 id) {
     s32 n = count;
     if (n < ARRAY_COUNT(item_ids)) {
         item_ids[n] = (u32)id;
-        count = count + 1;
+        count += 1;
     }
 }
 

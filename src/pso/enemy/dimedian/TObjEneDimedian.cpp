@@ -336,8 +336,7 @@ extern "C" const char dimedian_walk_motion_filename[28] = "walk_bm1_s_wala_body.
 extern "C" const char dimedian_bml_filename[24] = "bm_ene_df3_dimedian.bml";
 extern "C" const char dimedian_class_name[16] = "TObjEneDimedian";
 
-extern "C" {
-extern const char dimedian_a_bml_filename[26];
+extern "C" const char dimedian_a_bml_filename[26];
 const char *dimedian_model_name_table[4] = {
     dimedian_sl_body_model_filename,
     dimedian_ssl_body_model_filename,
@@ -383,7 +382,7 @@ CollisionBody dimedian_collision_body_table[3] = {
 };
 // clang-format on
 
-void *TObjEneDimedian::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDimedian::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDimedian(control, set_data);
 }
@@ -420,7 +419,7 @@ void TObjEneDimedian::free_boss_objects() {
     }
     if (dimedian_resource_ptr != NULL) {
         delete dimedian_resource_ptr;
-        dimedian_resource_ptr = 0U;
+        dimedian_resource_ptr = NULL;
     }
 }
 
@@ -475,7 +474,6 @@ void TObjEneDimedian::load_resources() {
 }
 
 extern "C" __declspec(section ".rodata") const char dimedian_a_bml_filename[26] = "bm_ene_df3_dimedian_a.bml";
-}
 
 s16 *dimedian_resource_handles[3];
 s32 dimedian_last_draw_tick[3];

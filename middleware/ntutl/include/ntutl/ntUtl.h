@@ -4,7 +4,7 @@
 #include "types.h"
 #include <ntutl/SharedMemory.h>
 
-s32 set_shared_memory_data(u8 *source, u32 size);
+s32 set_shared_memory_data(const void *data, u32 size);
 void launch_iwanaga_dol(DolHeader *dol_image, s32 param);
 void init_shared_memory();
 s32 set_disc_error_message(s32 index, const char *text);

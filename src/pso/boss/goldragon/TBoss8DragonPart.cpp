@@ -35,7 +35,7 @@ void TBoss8DragonPart::run_task() {
     }
     if (this->player_controlled != 0) {
         this->freeze_player_at_self();
-        this->controlTimer = this->controlTimer + 1;
+        this->controlTimer += 1;
     } else if (is_online() && (this->run_mode_locked == 0)) {
         old_state = this->run_mode;
         if (this->is_local_floor_leader()) {
@@ -47,7 +47,7 @@ void TBoss8DragonPart::run_task() {
             this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {

@@ -50,7 +50,7 @@ CollisionBody TBoss6MagMine::collision_body_parts[1] = {
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
 TBoss6Type2 *TBoss6PlotFalz::get_type2() {
-    return TBoss6PlotFalz::type2_instance;
+    return type2_instance;
 }
 
 s32 TBoss6Type2::get_variant() {
@@ -59,8 +59,7 @@ s32 TBoss6Type2::get_variant() {
 
 void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
     Boss6MagMineSetData set_data;
-    TBoss6PlotFalz *boss;
-    boss = TBoss6PlotFalz::get_instance();
+    TBoss6PlotFalz *boss = TBoss6PlotFalz::get_instance();
     if (boss == NULL || boss->get_scene_state() != TBoss6PlotFalz::STATE_VS_TYPE2) {
         return;
     }
@@ -78,13 +77,10 @@ TBoss6MagMine *TBoss6MagMine::create(Boss6MagMineSetData *set_data) {
     return new TBoss6MagMine(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 *params;
-    m_name = TBoss6MagMine::class_name;
+    m_name = class_name;
     VecCopy(&position, &set_data->origin);
     VecCopy(&destination, &set_data->destination);
     add_target_attributes(TARGET_ATTRIBUTE_DARK);
@@ -98,8 +94,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6MagMine::collision_body_parts,
-                              ARRAY_COUNT(TBoss6MagMine::collision_body_parts));
+    init_collision_body_parts(this, collision_body_parts, ARRAY_COUNT(collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
@@ -135,8 +130,6 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
         particle_emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
-
-#pragma pop
 
 TBoss6MagMine::~TBoss6MagMine() {
     if (particle_emitter != NULL) {
@@ -209,10 +202,6 @@ void TBoss6MagMine::state_0() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TBoss6MagMine::state_1() {
     position.x = destination.x;
     position.z = destination.z;
@@ -224,11 +213,6 @@ void TBoss6MagMine::state_1() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6MagMine::state_2() {
     f32 frame;
     if (is_player_in_range() != 0) {
@@ -239,13 +223,11 @@ void TBoss6MagMine::state_2() {
     if (frame >= 10.0f) {
         motion_frame = frame - 10.0f;
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
     if (state_timer >= 150) {
         state = STATE_EXPLODE;
     }
 }
-
-#pragma pop
 
 void TBoss6MagMine::state_3() {
     explode();
@@ -262,10 +244,9 @@ void TBoss6MagMine::state_4() {
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {
@@ -301,9 +282,8 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
     DirectAttackPayload attack;
     s32 variant;
     s32 power;
-    s32 status;
+    s32 status = 0;
     TBoss6Type2 *type2;
-    status = 0;
     if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) &&
         ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
         variant = type2->get_variant();
@@ -365,7 +345,7 @@ void TBoss6MagMine::copy_pos() {
 }
 
 void TBoss6MagMine::run_hit_reaction() {
-    actorFlags = actorFlags & ~ACTOR_FLAG_HIT;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
 }
 

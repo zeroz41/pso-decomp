@@ -188,13 +188,9 @@ void init_projection_state(void) {
     select_render_context(0);
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 GXTlutRegion *get_tlut_region(u32 index) {
     return &gx_tlut_region_table[index];
 }
-#pragma pop
 
 s32 calc_framebuffer_size_bytes(GXRenderModeObj *render_mode) {
     GXRenderModeObj tv_mode;
@@ -228,15 +224,13 @@ void get_render_mode_for_tv_format(GXRenderModeObj *render_mode, GXRenderModeObj
 }
 
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 void init_sin_cos_table(void) {
     s32 j;
     SinCosPair *p;
     s32 i;
-    SinCosPair *table;
+    SinCosPair *table = (SinCosPair *)OSGetArenaLo();
     f32 angle;
-    table = (SinCosPair *)OSGetArenaLo();
     OSSetArenaLo(table + 0x10000);
     sin_cos_table = table;
     p = table;

@@ -22,7 +22,7 @@
 #include "pso/system/TextGroup.h"
 
 void TAdDialingGC::open() {
-    TAdDialingGC::instance = NULL;
+    instance = NULL;
     load_title_midashi_texture();
     load_player_tex_texture();
 }
@@ -30,11 +30,11 @@ void TAdDialingGC::open() {
 void TAdDialingGC::close() {
     free_player_tex_texture();
     free_title_midashi_texture();
-    TAdDialingGC::instance = NULL;
+    instance = NULL;
 }
 
 void TAdDialingGC::create() {
-    if (TAdDialingGC::instance == NULL) {
+    if (instance == NULL) {
         new TAdDialingGC(tl_window);
     }
 }
@@ -44,8 +44,8 @@ TAdDialingGC *TAdDialingGC::instance;
 const char *TAdDialingGC::name = "TAdDialingGC";
 
 TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
-    m_name = TAdDialingGC::name;
-    TAdDialingGC::instance = this;
+    m_name = name;
+    instance = this;
     if (is_pppoe_selected()) {
         this->dial_mode = DIAL_MODE_PPPOE;
     } else if (has_broadband_adapter() == 1) {
@@ -56,14 +56,14 @@ TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
     this->dial_step = DIAL_STEP_START;
     this->frame = 0;
     this->m_28 = 0;
-    this->selection = 0;
+    this->link_status.state = 0;
     this->prev_selection = 0;
     this->wait_frames = 0;
     this->dial_flags = 0;
 }
 
 TAdDialingGC::~TAdDialingGC() {
-    TAdDialingGC::instance = 0;
+    instance = 0;
 }
 
 void TAdDialingGC::run_task() {
@@ -160,34 +160,34 @@ void TAdDialingGC::update_status_display() {
         refresh_display();
         return;
     case CONNECT_RESULT_PPP_INIT_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_PPP_OPEN_ERROR);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_PPP_OPEN_ERROR);
         return;
     case CONNECT_RESULT_NO_PHONE_NUMBER:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_NO_CARRIER);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_NO_CARRIER);
         return;
     case CONNECT_RESULT_PPP_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_SERVER_CONNECT_FAILED);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_SERVER_CONNECT_FAILED);
         return;
     case CONNECT_RESULT_NO_LINE:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_PHONE_LINE);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_PHONE_LINE);
         return;
     case CONNECT_RESULT_NO_MODEM_ADAPTER:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_MODEM_ADAPTER);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_MODEM_ADAPTER);
         return;
     case CONNECT_RESULT_LINE_BUSY:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_LINE_BUSY);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_LINE_BUSY);
         return;
     case CONNECT_RESULT_CANCELLED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECT);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECT);
         return;
     case CONNECT_RESULT_LOGIN_REJECTED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
         return;
     case CONNECT_RESULT_DEVICE_ERROR:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     case CONNECT_RESULT_DEVICE_ERROR_UNUSED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     case CONNECT_RESULT_OK:
     case CONNECT_RESULT_DNS_FAILED:
@@ -203,22 +203,22 @@ void TAdDialingGC::update_status_display() {
 void TAdDialingGC::handle_state() {
     switch (this->status_code) {
     case CONNECT_RESULT_DNS_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
         return;
     case CONNECT_RESULT_DHCP_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
         return;
     case CONNECT_RESULT_BAD_IP_ADDRESS:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
         return;
     case CONNECT_RESULT_NO_BROADBAND_SETTINGS:
         refresh_display();
         return;
     case CONNECT_RESULT_LINK_TIMEOUT:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
         return;
     default:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     }
 }
@@ -226,25 +226,25 @@ void TAdDialingGC::handle_state() {
 void TAdDialingGC::update_status_message() {
     switch (this->status_code) {
     case CONNECT_RESULT_DNS_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
         return;
     case CONNECT_RESULT_DHCP_FAILED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
         return;
     case CONNECT_RESULT_BAD_IP_ADDRESS:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
         return;
     case CONNECT_RESULT_NO_BROADBAND_SETTINGS:
         refresh_display();
         return;
     case CONNECT_RESULT_LOGIN_REJECTED:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
         return;
     case CONNECT_RESULT_LINK_TIMEOUT:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
         return;
     default:
-        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
+        update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     }
 }
@@ -256,18 +256,18 @@ void TAdDialingGC::update_dialing_display(int id) {
 void TAdDialingGC::update() {
     switch (this->dial_mode) {
     case DIAL_MODE_MODEM:
-        if ((s32)this->dial_step != DIAL_STEP_START) {
+        if (this->dial_step != DIAL_STEP_START) {
             update_state_display();
         }
         break;
     case DIAL_MODE_PPPOE:
-        if ((s32)this->dial_step == DIAL_STEP_RESULT) {
+        if (this->dial_step == DIAL_STEP_RESULT) {
             update_status_message();
             return;
         }
         break;
     case DIAL_MODE_BROADBAND:
-        if ((s32)this->dial_step == DIAL_STEP_RESULT) {
+        if (this->dial_step == DIAL_STEP_RESULT) {
             handle_state();
         }
         break;
@@ -275,13 +275,13 @@ void TAdDialingGC::update() {
 }
 
 void TAdDialingGC::set_dial_result(s32 status) {
-    if (TAdDialingGC::instance != 0) {
-        TAdDialingGC::instance->status_code = status;
-        TAdDialingGC::instance->dial_step = DIAL_STEP_RESULT;
-        switch (TAdDialingGC::instance->dial_mode) {
+    if (instance != 0) {
+        instance->status_code = status;
+        instance->dial_step = DIAL_STEP_RESULT;
+        switch (instance->dial_mode) {
         case DIAL_MODE_MODEM:
-            TAdDialingGC::instance->spawn_title_screen();
-            TAdDialingGC::instance->show_guide_button();
+            instance->spawn_title_screen();
+            instance->show_guide_button();
             break;
         case DIAL_MODE_PPPOE:
         case DIAL_MODE_BROADBAND:
@@ -291,8 +291,8 @@ void TAdDialingGC::set_dial_result(s32 status) {
             case CONNECT_RESULT_RESET:
                 return;
             }
-            TAdDialingGC::instance->spawn_title_screen();
-            TAdDialingGC::instance->show_guide_button();
+            instance->spawn_title_screen();
+            instance->show_guide_button();
             break;
         }
     }
@@ -308,21 +308,21 @@ void TAdDialingGC::show_guide_button() {
         spec.from.y = 421.0f;
         spec.to.y = 421.0f;
         create_guide_button(this, &spec);
-        this->dial_flags = (s32)(this->dial_flags | 2);
+        this->dial_flags |= 2;
     }
 }
 
 void TAdDialingGC::update_state_display() {
     if (this->dial_step == DIAL_STEP_RESULT) {
-        switch (this->selection) {
+        switch (this->link_status.state) {
         case 0:
             this->update_status_display();
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
         case 6:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_ATTEMPT_FAILED);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_ATTEMPT_FAILED);
             break;
         case 8:
             this->update_status_display();
@@ -336,23 +336,23 @@ void TAdDialingGC::update_state_display() {
         }
     }
     if (this->dial_step == DIAL_STEP_CONNECTING) {
-        switch (this->selection) {
+        switch (this->link_status.state) {
         case 0:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
         case 2:
             init_dialog();
             draw_dialing_status();
             break;
         case 3:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_SENDING_USER_NAME);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_SENDING_USER_NAME);
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
         case 6:
         case 8:
-            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
+            update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
         case 1:
         case 5:
@@ -363,13 +363,13 @@ void TAdDialingGC::update_state_display() {
 }
 
 void TAdDialingGC::update_selection() {
-    this->prev_selection = this->selection;
-    if ((s32)net_session_mode != NET_SESSION_MODEM) {
-        this->selection = 0;
+    this->prev_selection = this->link_status.state;
+    if (net_session_mode != NET_SESSION_MODEM) {
+        this->link_status.state = 0;
         return;
     }
-    ppp_stat((NetLinkStatus *)&this->_pad2C);
-    if ((s16)this->prev_selection != this->selection) {
+    ppp_stat(&this->link_status);
+    if (this->prev_selection != this->link_status.state) {
         this->frame = 0;
     }
 }
@@ -389,7 +389,7 @@ void TAdDialingGC::spawn_title_screen() {
             new TAdTitleGC(this, 5);
         }
         create_draw_line_ctrl(this, 17, 0.0f);
-        this->dial_flags = (s32)(this->dial_flags | 1);
+        this->dial_flags |= 1;
     }
 }
 
@@ -437,15 +437,12 @@ void TAdDialingGC::update_idle_dial_state() {
 }
 
 void TAdDialingGC::update_state() {
-    s32 status;
-
     switch (this->dial_step) {
     case DIAL_STEP_START:
         this->dial_step = DIAL_STEP_CONNECTING;
         return;
     case DIAL_STEP_RESULT:
-        status = this->status_code;
-        switch (status) {
+        switch (this->status_code) {
         case CONNECT_RESULT_OK:
         case CONNECT_RESULT_CANCELLED:
         case CONNECT_RESULT_RESET:
@@ -463,15 +460,12 @@ void TAdDialingGC::update_state() {
 }
 
 void TAdDialingGC::update_dial_state() {
-    s32 status;
-
     switch (this->dial_step) {
     case DIAL_STEP_START:
         this->dial_step = DIAL_STEP_CONNECTING;
         return;
     case DIAL_STEP_RESULT:
-        status = this->status_code;
-        switch (status) {
+        switch (this->status_code) {
         case CONNECT_RESULT_OK:
         case CONNECT_RESULT_CANCELLED:
         case CONNECT_RESULT_RESET:

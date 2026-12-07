@@ -57,8 +57,7 @@ s16 NetIPv6Init(void) {
 
 static inline s16 process_options_header(u8 *ext, s16 rem, u8 *ip, s16 len, s16 iface) {
     s32 options_len;
-    u8 *options;
-    options = ext + 2;
+    u8 *options = ext + 2;
     options_len = ((ext[1] + 1) << 3) - 2;
     if ((s16)options_len > rem) {
         return -1;
@@ -347,7 +346,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   Ipv6Route *hit;
   u8 *hop_limit;
   u8 *prev;
-  s16 l;
+  s16 l = lim;
   s16 flag;
   s16 h6;
   u16 flags;
@@ -355,7 +354,6 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   u8 *dst;
   s32 adv;
   s16 sent;
-  l = lim;
   tot = l - 40;
   hop_limit = &params.hop_limit;
   rem = tot;
@@ -452,7 +450,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   e->fragment_count = 0;
   e->total_bytes = tot;
   e->fragments[e->fragment_count].length = (s16) tot;
-  set_value_and_enable(&e->fragments[e->fragment_count].buffer, (p + 40));
+  set_value_and_enable(&e->fragments[e->fragment_count].buffer, p + 40);
   e->fragment_count = e->fragment_count + 1;
   NetMemcpy(&params.source, self + 8, sizeof(params.source));
   NetMemcpy(&params.destination, self + 0x18, sizeof(params.destination));
@@ -572,13 +570,13 @@ s16 ipv6_transmit(NetPacket *packet, NetIPv6SendParameters *params, s16 iface, u
   }
   if (params->traffic_class_bits)
   {
-    *((u16 *) slot) |= (params->traffic_class_bits) & 0xFF0;
+    slot->version_class |= (params->traffic_class_bits) & 0xFF0;
   }
   else
   {
-    *((u16 *) slot) |= base->traffic_class;
+    slot->version_class |= base->traffic_class;
   }
-  *((u8 *) slot) = 0x60;
+  slot->version = 0x60;
   slot->payload_length = used;
   slot->next_header = params->next_header;
   if (params->hop_limit)

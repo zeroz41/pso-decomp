@@ -122,7 +122,7 @@ void TItemData::copy_from(TItemData *src) {
     data1.data_u8[3] = src->data1.data_u8[3];
     data1.data_u8[4] = src->data1.data_u8[4];
     data1.data_u8[5] = src->data1.data_u8[5];
-    __memcpy(&data1.data_u8[6], &src->data1.data_u8[6], 6);
+    __memcpy(data1.weapon.attributes, src->data1.weapon.attributes, sizeof(data1.weapon.attributes));
     id = src->id;
     data2.data_u32 = src->data2.data_u32;
 }

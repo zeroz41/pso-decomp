@@ -76,8 +76,7 @@ void apply_story_quest_unlock_rules(void *unusedDifficulty) {
 }
 
 void clear_episode1_quest_availability(void *unusedDifficulty) {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         clear_story_flag(episode1_story_quest_flag_pairs[i].available_flag);
         i += 1;

@@ -8,7 +8,7 @@
 const char *TWindowMainMenu4P::class_name = "TWindowMainMenu4P";
 
 TWindowMainMenu4P::TWindowMainMenu4P(TObject *parent, s32 client) : TWindowMainMenu(parent, client) {
-    m_name = TWindowMainMenu4P::class_name;
+    m_name = class_name;
 }
 
 TWindowMainMenu4P::~TWindowMainMenu4P() {}
@@ -23,7 +23,7 @@ void TWindowMainMenu4P::render() {}
 void TWindowMainMenu4P::open_main_menu() {
     u8 *player;
     if (!(this->menu_flags & 1)) {
-        player = (u8 *)(get_player_by_client_id(client_index));
+        player = (u8 *)get_player_by_client_id(client_index);
         if (player != NULL) {
             if (((TObjPlayer *)player)->is_android()) {
                 this->open(main_menu_4p_android_entries);
@@ -37,7 +37,7 @@ void TWindowMainMenu4P::open_main_menu() {
 
 void TWindowMainMenu4P::close_main_menu() {
     if (this->menu_flags & 1) {
-        TWindowMainMenu::close_and_clear_flags();
+        close_and_clear_flags();
     }
 }
 

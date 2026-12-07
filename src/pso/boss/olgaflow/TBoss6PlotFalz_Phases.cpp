@@ -38,7 +38,7 @@ void TBoss6PlotFalz::advance_intro_timer() {
     if (state_timer == 105) {
         play_sound_effect(0x40030F00, 0, 0, 0);
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
     if (state_timer > 300) {
         set_state(STATE_DEMO_START);
     }
@@ -47,7 +47,7 @@ void TBoss6PlotFalz::advance_intro_timer() {
 // --- DEMO_START ---
 void TBoss6PlotFalz::init_proto1_adx() {
     play_area_music("proto1.adx");
-    TBoss6PlotFalz::freeze_all_players();
+    freeze_all_players();
     shake_active = 0;
     state_timer = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_APPEARED);
@@ -61,7 +61,7 @@ void TBoss6PlotFalz::tick_demo_start() {
 }
 
 void TBoss6PlotFalz::tick_timeout() {
-    TBoss6PlotFalz::refresh_players_equipment();
+    refresh_players_equipment();
     if (++state_timer > 500) {
         set_state(STATE_VS_TYPE1);
     }
@@ -69,15 +69,15 @@ void TBoss6PlotFalz::tick_timeout() {
 
 // --- VS_TYPE1 ---
 void TBoss6PlotFalz::enter_active_state() {
-    TBoss6PlotFalz::end_cutscene_camera();
-    TBoss6PlotFalz::refresh_players_equipment();
+    end_cutscene_camera();
+    refresh_players_equipment();
     shake_active = 1;
     state_timer = 0;
     spawn_type1();
 }
 
 void TBoss6PlotFalz::update_phase() {
-    if (!TBoss6PlotFalz::is_type1_active() || is_ready()) {
+    if (!is_type1_active() || is_ready()) {
         send_6xA3_action(STATE_DEMO_DED_T1);
     }
 }
@@ -88,9 +88,9 @@ void TBoss6PlotFalz::update_vs_type1() {}
 void TBoss6PlotFalz::reset_and_recreate() {
     Vec target;
     get_target_pos_b(&target);
-    TBoss6PlotFalz::queue_instance_destruction();
+    queue_instance_destruction();
     stop_audio_streams();
-    TBoss6PlotFalz::freeze_all_players();
+    freeze_all_players();
     shake_active = 0;
     state_timer = 0;
     TBoss6Demo11_TYPE1_DEAD::create(this, &target);
@@ -104,7 +104,7 @@ void TBoss6PlotFalz::set_state4_if_ready() {
 
 void TBoss6PlotFalz::update_demo_ded_t1() {
     f32 f;
-    TBoss6PlotFalz::refresh_players_equipment();
+    refresh_players_equipment();
     if (state_timer > 247) {
         f = (f32)(state_timer - 247) / 8.0f;
         if (f > 1.0f) {
@@ -142,9 +142,9 @@ void TBoss6PlotFalz::update_cutscene_fade() {
         apply_fade_alpha(0, (f32)(270 - t) / 225.0f);
     }
     if (state_timer == 45) {
-        TBoss6PlotFalz::end_cutscene_camera();
+        end_cutscene_camera();
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
 }
 
 // --- DEMO_APP_T2 ---
@@ -153,7 +153,7 @@ void TBoss6PlotFalz::stop_adx_audio() {
         wait_demo->queue_destruction();
     }
     wait_demo = NULL;
-    TBoss6PlotFalz::freeze_all_players();
+    freeze_all_players();
     stop_audio_streams();
     play_area_music("proto2.adx");
     state_timer = 0;
@@ -167,7 +167,7 @@ void TBoss6PlotFalz::advance_phase_if_ready() {
 }
 
 void TBoss6PlotFalz::advance_timer() {
-    TBoss6PlotFalz::refresh_players_equipment();
+    refresh_players_equipment();
     if (++state_timer > 408) {
         this->set_state(STATE_VS_TYPE2);
     }
@@ -175,15 +175,15 @@ void TBoss6PlotFalz::advance_timer() {
 
 // --- VS_TYPE2 ---
 void TBoss6PlotFalz::enter_vs_type2() {
-    TBoss6PlotFalz::end_cutscene_camera();
-    TBoss6PlotFalz::refresh_players_equipment();
+    end_cutscene_camera();
+    refresh_players_equipment();
     shake_active = 0;
     state_timer = 0;
     spawn_type2();
 }
 
 void TBoss6PlotFalz::check_action_7() {
-    if (!TBoss6PlotFalz::is_boss_active() || is_ready()) {
+    if (!is_boss_active() || is_ready()) {
         send_6xA3_action(STATE_DEMO_END);
     }
 }
@@ -196,8 +196,8 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
     u16 out[4];
     s32 i;
 
-    if (TBoss6PlotFalz::type2_instance != NULL) {
-        TBoss6PlotFalz::type2_instance->get_phase_values(&local_attacker_id, &attacker_id, out);
+    if (type2_instance != NULL) {
+        type2_instance->get_phase_values(&local_attacker_id, &attacker_id, out);
         i = 0;
         do {
             set_attack_credit_slot(i, out[i]);
@@ -205,9 +205,9 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
         } while (i < ARRAY_COUNT(out));
     }
     get_target_pos_a(&target);
-    TBoss6PlotFalz::destroy_static_instance();
+    destroy_static_instance();
     stop_audio_streams();
-    TBoss6PlotFalz::freeze_all_players();
+    freeze_all_players();
     shake_active = 0;
     state_timer = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_DEFEATED);
@@ -225,14 +225,14 @@ void TBoss6PlotFalz::update_plot_timer() {
             set_state(STATE_OL_ENDING);
             return;
         }
-        TBoss6PlotFalz::end_cutscene_camera();
+        end_cutscene_camera();
         award_exp_and_destroy();
     }
 }
 
 // --- OL_ENDING ---
 void TBoss6PlotFalz::reset_ending_state() {
-    TBoss6PlotFalz::freeze_all_players();
+    freeze_all_players();
     shake_active = 0;
     state_timer = 0;
     TObjOnlineEnding::create(this);
@@ -240,7 +240,7 @@ void TBoss6PlotFalz::reset_ending_state() {
 
 void TBoss6PlotFalz::update_ol_ending() {
     if (++state_timer > 454) {
-        TBoss6PlotFalz::end_cutscene_camera();
+        end_cutscene_camera();
         award_exp_and_destroy();
     }
 }

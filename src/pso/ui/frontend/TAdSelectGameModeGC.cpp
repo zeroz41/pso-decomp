@@ -38,8 +38,8 @@ const SelectGameModeButtonRects select_game_mode_button_rect = { { { 185.0f, 198
 s32 TAdSelectGameModeGC::cached_mode_value;
 
 TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
-    m_name = TAdSelectGameModeGC::name;
-    TAdSelectGameModeGC::cached_mode_value = 0;
+    m_name = name;
+    cached_mode_value = 0;
     cursor = 0;
     guide = 0;
     new TAdBackGC(this);
@@ -60,10 +60,8 @@ TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
         cursor->append_entry(&b.x[1]);
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(0, reinterpret_cast<const char *>(
-                           get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, TEXT_GAME_MODE_SELECT_TITLE)));
-    guide->set_line(1, reinterpret_cast<const char *>(
-                           get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, TEXT_GAME_MODE_SELECT_FIRST_GUIDE)));
+    guide->set_line(0, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, TEXT_GAME_MODE_SELECT_TITLE));
+    guide->set_line(1, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, TEXT_GAME_MODE_SELECT_FIRST_GUIDE));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
 
@@ -72,12 +70,11 @@ TAdSelectGameModeGC::~TAdSelectGameModeGC() {}
 void TAdSelectGameModeGC::run_task() {
     s32 mode_data;
     TAdMultiChgGameModeGC::set_default_camera();
-    if ((s32)TAdSelectGameModeGC::cached_mode_value != cursor->selection_index()) {
-        guide->set_line(
-            1, reinterpret_cast<const char *>(get_localized_text_entry(
-                   TEXT_GROUP_GAME_MODE_SELECT, cursor->selection_index() + TEXT_GAME_MODE_SELECT_FIRST_GUIDE)));
+    if ((s32)cached_mode_value != cursor->selection_index()) {
+        guide->set_line(1, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT,
+                                                    cursor->selection_index() + TEXT_GAME_MODE_SELECT_FIRST_GUIDE));
     }
-    TAdSelectGameModeGC::cached_mode_value = cursor->selection_index();
+    cached_mode_value = cursor->selection_index();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
@@ -85,7 +82,7 @@ void TAdSelectGameModeGC::run_task() {
         return;
     }
     if (cursor->confirmation_result() == 1) {
-        mode_data = TAdSelectGameModeGC::get_mode_data();
+        mode_data = get_mode_data();
         switch (mode_data) {
         case 0:
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
@@ -100,26 +97,26 @@ void TAdSelectGameModeGC::run_task() {
 void TAdSelectGameModeGC::setup_views(void) {
     s32 mode_data;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        mode_data = TAdSelectGameModeGC::get_mode_data();
+        mode_data = get_mode_data();
         switch (mode_data) {
         case 0:
-            TAdSelectGameModeGC::enable_camera();
+            enable_camera();
             return;
         case 1:
             set_split_screen_views(TAdMultiPlyChrSelectGC::count_selected_slots());
             return;
         }
     } else {
-        TAdSelectGameModeGC::enable_camera();
+        enable_camera();
     }
 }
 
 void TAdSelectGameModeGC::call_enable_camera() {
-    TAdSelectGameModeGC::enable_camera();
+    enable_camera();
 }
 
 void TAdSelectGameModeGC::render() {}
 
-int on_local_player_created(void *p) {
+int on_local_player_created(TObjPlayer *player) {
     return sync_char_select_state();
 }

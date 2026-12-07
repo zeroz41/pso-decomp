@@ -140,7 +140,7 @@ void TLoadCtrl::run_task() {
         if (++m_frame_count == 2) {
             switch (loading_mode) {
             case LOADING_MODE_NOW_LOADING:
-                new TNowLoading(this, (Vec *)&now_loading_pos);
+                new TNowLoading(this, &now_loading_pos);
                 break;
             case LOADING_MODE_QUEST:
                 new TAdLoadQuestGC(this);

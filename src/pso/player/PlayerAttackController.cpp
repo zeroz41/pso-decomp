@@ -188,7 +188,7 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
         kind = player->get_action_palette_entry(channel);
         player->set_action_palette_state_mode(ACTION_PALETTE_MODE_ATTACK);
         set_queued_kind(kind);
-        TWindowCtrl::dispatch_to_child((u16)player->get_entity_id(), channel);
+        TWindowCtrl::dispatch_to_child(player->get_entity_id(), channel);
     }
 }
 
@@ -200,8 +200,7 @@ s32 is_valid_attack_kind(s16 kind) {
 }
 
 s16 PlayerAttackController::get_validated_attack_kind() {
-    s16 kind;
-    kind = attack_kind;
+    s16 kind = attack_kind;
     if (!is_valid_attack_kind(kind)) {
         kind = PLAYER_ATTACK_KIND_NORMAL;
     }
@@ -209,8 +208,7 @@ s16 PlayerAttackController::get_validated_attack_kind() {
 }
 
 s16 PlayerAttackController::get_validated_queued_kind() {
-    s16 kind;
-    kind = queued_kind;
+    s16 kind = queued_kind;
     if (!is_valid_attack_kind(kind)) {
         kind = PLAYER_ATTACK_KIND_NORMAL;
     }

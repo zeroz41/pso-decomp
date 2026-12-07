@@ -26,14 +26,12 @@ void __init_user(void) {
     __init_cpp();
 }
 
-#pragma peephole off
 void __init_cpp(void) {
     voidfunctionptr* constructor;
     for (constructor = _ctors; *constructor; constructor++) {
         (*constructor)();
     }
 }
-#pragma peephole reset
 
 void _ExitProcess(void) {
     PPCHalt();

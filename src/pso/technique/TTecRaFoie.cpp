@@ -73,9 +73,6 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s3
     play_cast_sound();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
@@ -90,8 +87,6 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTe
     spawn_effects(0);
     play_cast_sound();
 }
-
-#pragma pop
 
 TTecRaFoie::~TTecRaFoie() {}
 
@@ -111,7 +106,7 @@ void TTecRaFoie::update_detonation(Vec *pos) {
     if (age != 10) {
         return;
     }
-    new TFireExplosion((Vec *)&target, band, 10, tl_particle, (f32)level);
+    new TFireExplosion(&target, band, 10, tl_particle, (f32)level);
     switch (band) {
     case 0:
         h = play_sound_effect(0x4002A803, &target, 0, 0);
@@ -166,7 +161,7 @@ void TTecRaFoie::run_task() {
         return;
     }
     chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-    if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+    if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
         update_detonation(&chara->body_center);
     }
 }
@@ -230,14 +225,11 @@ TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f
 
 TFireExplosion::~TFireExplosion() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TFireExplosion::run_task() {
     Vec target;
     f32 s;
-    age = age + 1;
-    anim_frame = anim_frame + 1;
+    age += 1;
+    anim_frame += 1;
     if (anim_frame >= 16) {
         anim_frame = 0;
     }
@@ -317,13 +309,11 @@ void TTecRaFoie::calc_area_parameters() {
                              tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
+        params.power *= technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
-
-#pragma pop
 
 void TTecRaFoie::spawn_effects(Vec *) {
     TParticleCtrl *emitter;
@@ -344,7 +334,7 @@ void TTecRaFoie::spawn_effects(Vec *) {
     }
     if (m_targets.count != 0) {
         chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-        if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+        if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
             spawn_particle_effect(&point, 57);
             emitter = spawn_particle_effect(&point, 26);

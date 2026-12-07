@@ -30,7 +30,8 @@ struct DelbiterMovementParameters {
 };
 
 struct TObjEneDellBiter : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action.
+    // The mode numbers, named after their handlers in dispatch_action. STATE_INIT is the constructor's state and
+    // moves on to STATE_HIDDEN at once.
     enum state_id {
         STATE_INIT = 0,
         STATE_HIDDEN = 1,
@@ -112,7 +113,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
 
     TObjEneDellBiter(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDellBiter();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void retarget_attacker();
     s32 render_model_if_visible();
     virtual void update_body_colliders();

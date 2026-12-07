@@ -44,12 +44,11 @@ TWindowMenuMainMenu *TWindowMainMenu::create_menu(const NJS_POINT2 *position, s3
 }
 
 TWindowMenuMainMenu::TWindowMenuMainMenu(const NJS_POINT2 *position, s32 client)
-    : TWindowBase((u8 *)&window_menu_main_menu_params, (s16)client, (u8 *)position) {
+    : TWindowBase(&window_menu_main_menu_params, (s16)client, position) {
     s32 i;
-    TMainMenuEntry *entry;
-    entry = entries;
+    TMainMenuEntry *entry = entries;
     i = 0;
-    m_name = TWindowMenuMainMenu::class_name;
+    m_name = class_name;
     state_flags = 4;
     selected_slot = 0;
     parked_row_count = 0;
@@ -76,7 +75,7 @@ void TWindowMenuMainMenu::run_task() {
     TMainMenuEntry *entry;
     flags = state_flags;
     if (flags & 8) {
-        state_flags = (u8)(flags | 4);
+        state_flags = flags | 4;
     }
     entry = entries;
     i = 0;
@@ -91,7 +90,7 @@ void TWindowMenuMainMenu::run_task() {
     update_fade();
     flags_after = state_flags;
     if (flags_after & 8) {
-        state_flags = (u8)(flags_after & 0xFFFFFFF3);
+        state_flags = flags_after & ~0xC;
     }
 }
 
@@ -103,9 +102,9 @@ void TWindowMenuMainMenu::render() {
 
 void TWindowMenuMainMenu::handle_navigation_input() {
     ControllerInputContext *window_choice_setting;
-    if (TWindowBase::is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() &&
+    if (is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() &&
         !(this->state_flags & 4)) {
-        window_choice_setting = &controller_input_state.controllers[is_player_input_active((this->client_index))];
+        window_choice_setting = &controller_input_state.controllers[is_player_input_active(this->client_index)];
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             play_cursor_sound(-1);
@@ -142,7 +141,7 @@ void TWindowMenuMainMenu::play_cursor_sound(int delta) {
 }
 
 void TWindowMenuMainMenu::handle_confirm() {
-    TMainMenuEntry *item = slots[(s8)selected_slot];
+    TMainMenuEntry *item = slots[selected_slot];
     if (item != NULL) {
         if (item->flags & 2) {
             play_sound_effect(0x53F06, 0, 0, 0);
@@ -155,7 +154,7 @@ void TWindowMenuMainMenu::handle_confirm() {
 
 void TWindowMenuMainMenu::handle_cancel() {
     play_sound_effect(0x52F16, 0, 0, 0);
-    this->state_flags = (u8)(this->state_flags | 2);
+    this->state_flags |= 2;
 }
 
 void TWindowMenuMainMenu::update_slide_position() {
@@ -169,8 +168,8 @@ void TWindowMenuMainMenu::update_slide_position() {
 
 WindowDrawContext *TWindowMenuMainMenu::setup_content_frame() {
     f32 v;
-    WindowDrawContext *r;
-    r = WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
+    WindowDrawContext *r =
+        WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
     if (is_not_split_screen()) {
         v = 51.0f;
     } else {
@@ -268,8 +267,7 @@ void TWindowMenuMainMenu::draw_frame(WindowDrawContext *frame) {
 
 void TWindowMenuMainMenu::draw_entries_reversed(WindowDrawContext *context) {
     s32 drawn;
-    TMainMenuEntry *row;
-    row = &entries[7];
+    TMainMenuEntry *row = &entries[7];
     drawn = 0;
     do {
         row->draw_item_labels(context);
@@ -297,9 +295,8 @@ void TWindowMenuMainMenu::set_target_y(f32 target_y) {
 
 TMainMenuEntry *TWindowMenuMainMenu::append_child_rows(int id) {
     NJS_POINT2 row;
-    s32 n;
+    s32 n = find_free_item_slot();
     TMainMenuEntry *slot;
-    n = find_free_item_slot();
     if (n >= ARRAY_COUNT(slots)) {
         return 0;
     }
@@ -330,7 +327,7 @@ TMainMenuEntry *TWindowMenuMainMenu::update_if_active(s32 id) {
 }
 
 s32 TWindowMenuMainMenu::is_not_split_screen() {
-    return (u32)__cntlzw(is_split_screen()) >> 5;
+    return is_split_screen() ? 0 : 1;
 }
 
 void TWindowMenuMainMenu::get_row_position(NJS_POINT2 *row, int index) {
@@ -376,14 +373,13 @@ TMainMenuEntry *TWindowMenuMainMenu::find_free_slot() {
 TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     s32 i;
     TMainMenuEntry *entry;
-    s32 icon;
-    icon = id;
+    s32 icon = id;
     if (icon == 27) {
         icon = 26;
     }
     entry = entries;
     for (i = 0; i < 8; i++, entry++) {
-        if (entry->is_item_active() && ((s8)entry->icon == icon)) {
+        if (entry->is_item_active() && (entry->icon == icon)) {
             return entry;
         }
     }
@@ -395,7 +391,7 @@ int TWindowMenuMainMenu::get_menu_flag() {
 }
 
 int TWindowMenuMainMenu::is_flag_set() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 void TWindowMenuMainMenu::clear_menu_flags() {

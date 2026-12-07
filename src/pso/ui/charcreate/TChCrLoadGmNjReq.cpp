@@ -43,7 +43,7 @@ TChCrLoadGmNjReq *create_ch_cr_load_gm_nj_req(TObject *parent, TChCrLoadGmNjReqA
 }
 
 TChCrLoadGmNjReq::TChCrLoadGmNjReq(TObject *parent, TChCrLoadGmNjReqArgs *args) : TObject(parent) {
-    m_name = TChCrLoadGmNjReq::class_name;
+    m_name = class_name;
     load_slot = args->load_slot;
     completion_flags = args->completion_flags;
     model_out = args->model_out;
@@ -65,8 +65,7 @@ TChCrLoadGmNjReq::~TChCrLoadGmNjReq() {
 }
 
 void TChCrLoadGmNjReq::run_task() {
-    s32 timer;
-    timer = lifetime_remaining - 1;
+    s32 timer = lifetime_remaining - 1;
     lifetime_remaining = timer;
     if (timer < 0) {
         queue_destruction();
@@ -100,10 +99,9 @@ void TChCrLoadGmNjReq::start_character_load_task() {
 }
 
 void TChCrLoadGmNjReq::update_model_load() {
-    s32 timer;
+    s32 timer = load_timer - 1;
     NJS_OBJECT *bml_model;
     BmlResource *request;
-    timer = load_timer - 1;
     load_timer = timer;
     if (timer < 0) {
         if (loaded_bml != NULL) {

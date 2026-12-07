@@ -33,9 +33,6 @@ const char *TBoss7Joint::name = "TBoss7Joint";
 
 EnemyMoveParams boss7_joint_params = { 225.0f, 0.0f, 0x600 };
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7Joint::clear_harmful_statuses() {}
 
 void TBoss7Joint::apply_shock_status() {}
@@ -61,7 +58,7 @@ void TBoss7Joint::refresh_target() {}
 void TBoss7Joint::dispatch_action(u32, s32) {}
 
 TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index) : TObjEneDD(parent) {
-    m_name = TBoss7Joint::name;
+    m_name = name;
     init_common_from(static_cast<TObjBase *>(parent));
     entity_id = id;
     this->set_index = set_index;
@@ -88,8 +85,6 @@ s32 TBoss7Joint::init_params() {
     return shell_hp = TBoss7Joint_get_shell_max_hp();
 }
 
-#pragma pop
-
 TBoss7Joint::~TBoss7Joint() {
     clear_collision_bodies();
 }
@@ -109,7 +104,7 @@ void TBoss7Joint::run_task() {
 
 void TBoss7Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
-    if (is_part_active() != 0U) {
+    if (is_part_active() != 0) {
         TBoss7DeRolLeC::spawn_offset_particle(&position, 15.0f, 12.0f);
         static_cast<TBoss7DeRolLeC *>(m_up)->apply_damage_and_set_effect(damage, attacker_id);
     } else {
@@ -119,7 +114,7 @@ void TBoss7Joint::run_hit_reaction() {
             init_boss_stats();
         }
     }
-    hp = (s16)hpmax;
+    hp = hpmax;
     static_cast<TBoss7DeRolLeC *>(m_up)->mark_hit_received();
     clear_attack_receipts();
 }
@@ -152,7 +147,7 @@ void TBoss7Joint::enable_body_collision() {
 }
 
 void TBoss7Joint::init_boss_stats() {
-    part_flags = part_flags | 1;
+    part_flags |= 1;
     reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
     hp = 20000;
     hpmax = 20000;
@@ -160,7 +155,7 @@ void TBoss7Joint::init_boss_stats() {
     play_sound_effect(0x3A312, &position, 0, 0);
 }
 
-int TBoss7Joint::is_part_active() {
+u32 TBoss7Joint::is_part_active() {
     return part_flags & 0x1;
 }
 

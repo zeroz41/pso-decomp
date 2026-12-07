@@ -41,7 +41,6 @@ LAYOUT_ASSERT(RawIpv6Receive_src_offset, offsetof(RawIpv6Receive, src) == 8);
 LAYOUT_ASSERT(RawIpv6Receive_dst_offset, offsetof(RawIpv6Receive, dst) == 0x18);
 LAYOUT_ASSERT(RawIpv6Receive_size, sizeof(RawIpv6Receive) == 0x28);
 
-
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =
@@ -65,8 +64,7 @@ s16 AT_TCP_Connect(s32 nh, NetworkAddress *addr, s16 port);
 s32 tcp_pcbbind(s32 nh, NetworkAddress *addr, u16 port);
 s16 AT_UDP_Send(s32 nh, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt);
 s32 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
-s16 copy_ipv4_interface_addresses(s16 iface, NetBufferRef *out, s32 len, void *buf);
-s16 copy_ipv6_interface_addresses(s16 iface, NetBufferRef *out, s32 len, void *buf);
+
 s32 avetcp_term(void) {
     dispatcher_term();
     handler_table_term();
@@ -499,7 +497,7 @@ s32 set_slot_state_and_resume(s16 idx, TcpCompletion cb, s16 state) {
   s += idx;
   if ((cb != 0) && (!(s->waits[0].flags & 8)))
   {
-    socket = (s16)(idx | TCP_SOCKET_TAG);
+    socket = idx | TCP_SOCKET_TAG;
     cb(state, socket);
     s->waits[0].status = state;
     s->waits[0].flags &= ~1;

@@ -11,7 +11,7 @@ struct TObjNpcFemaleMacho : public TObjNpcFemale {
     virtual ~TObjNpcFemaleMacho();
     static void close_dialog_window();
     static void load_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *lobby_resource;
 };

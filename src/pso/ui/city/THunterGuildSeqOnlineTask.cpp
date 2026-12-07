@@ -149,22 +149,22 @@ void begin_file_download(TRecvDownloadHead &file) {
     OnlineQuestDownloadState *s;
     if (online_quest_download_window == NULL) {
         NJS_POINT2 p = download_window_size;
-        online_quest_download_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(44), &p);
+        online_quest_download_window = create_message_window_for_size(get_window_layout_position(44), &p);
         online_quest_download_window->append_line(get_guild_text(GUILD_TEXT_LOADING_ONLINE_QUEST), 1);
         online_quest_download_window->complete_reveal();
         online_quest_download_window->set_depth(37000.0f);
         main_task.begin_frame();
-        ((TMainTask *)((u8 *)&main_task))->run_tl_camera_tasks();
+        main_task.run_tl_camera_tasks();
         main_task.render();
         main_task.render_screen_overlay();
         render_tick();
         main_task.begin_frame();
-        ((TMainTask *)((u8 *)&main_task))->run_tl_camera_tasks();
+        main_task.run_tl_camera_tasks();
         main_task.render();
         main_task.render_screen_overlay();
         render_tick();
         main_task.begin_frame();
-        ((TMainTask *)((u8 *)&main_task))->run_tl_camera_tasks();
+        main_task.run_tl_camera_tasks();
         main_task.render();
         main_task.render_screen_overlay();
         render_tick();
@@ -239,9 +239,9 @@ void handle_quest_download_chunk(TRecvDownload &download) {
         if (online_quest_download_barrier_window == NULL) {
             NJS_POINT2 pos = download_barrier_window_size;
             online_quest_download_barrier_window =
-                create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
+                create_message_window_for_size(get_window_layout_position(190), &pos);
             online_quest_download_barrier_window->append_line(
-                (get_message_text(TEXT_GAME_MESSAGES_WAIT_FOR_OTHER_DOWNLOADS)), (int)1);
+                get_message_text(TEXT_GAME_MESSAGES_WAIT_FOR_OTHER_DOWNLOADS), 1);
             online_quest_download_barrier_window->set_depth(36000.0f);
             online_quest_download_barrier_window->complete_reveal();
         }

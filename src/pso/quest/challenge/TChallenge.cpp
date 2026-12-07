@@ -113,8 +113,6 @@ s32 challenge_set_stage_count(s32 slot) {
     return CHALLENGE_EP2_STAGE_COUNT;
 }
 
-#pragma optimize_for_size off
-
 s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
     if (idx < ARRAY_COUNT(challenge_record_time_offsets)) {
@@ -160,8 +158,6 @@ s32 is_challenge_retry_menu_disabled() {
     }
     return 0;
 }
-
-#pragma optimize_for_size reset
 
 s32 challenge_min_clear_time() {
     s32 time;
@@ -334,9 +330,9 @@ s32 show_challenge_result(s32 clear_time) {
             stage_rank->rank = encode_challenge_value(next_rank);
         }
     }
-    rec.summary.stage_index = challenge_mode_state.stage;
-    rec.summary.reserved = 0;
-    rec.summary.total_time = total;
+    rec.stage_index = challenge_mode_state.stage;
+    rec.reserved = 0;
+    rec.total_time = total;
     client = &challenge_mode_state.client_records[local_client_id].records;
     best_time = &challenge_set_stage_times(client, RECORD_SET_CURRENT)[challenge_mode_state.stage];
     stage_rank = challenge_set_rank(client, RECORD_SET_CURRENT);
@@ -485,7 +481,7 @@ s32 count_challenge_players() {
 
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (get_player_by_client_id(i) != 0U) {
+        if (get_player_by_client_id(i) != NULL) {
             count++;
         }
     }
@@ -520,7 +516,7 @@ void TChallenge::update_card_save_info() {
         return;
     }
     record = get_character_save_record(0xFFFF);
-    player = static_cast<TObjPlayer *>(get_player_by_client_id(local_client_id));
+    player = get_player_by_client_id(local_client_id);
     if (player == NULL) {
         return;
     }
@@ -533,7 +529,7 @@ void TChallenge::update_card_save_info() {
     if (++record->challenge.tombstone.deaths > 9999) {
         record->challenge.tombstone.deaths = 9999;
     }
-    VecCopy((Vec *)&record->challenge.tombstone.position, (const Vec *)&player->position);
+    VecCopy(&record->challenge.tombstone.position, &player->position);
     getDateStamp(&date);
     if (date.year / 100 != 20) {
         stamp = 15;
@@ -632,7 +628,7 @@ void start_challenge_mode() {
         }
         start_lobby_name_request();
         if (lobby_challenge_mode != 0) {
-            challenge_task = static_cast<TChallenge *>(TChallenge::create());
+            challenge_task = TChallenge::create();
             challenge_task_created = 1;
             TObjTombstone::load_resources();
             set_area_title(challenge_start_area_title);
@@ -640,7 +636,7 @@ void start_challenge_mode() {
     }
 }
 
-void *TChallenge::create() {
+TChallenge *TChallenge::create() {
     return new TChallenge(tl_su);
 }
 
@@ -682,29 +678,23 @@ void TChallenge::run_task() {
     frame_count++;
 }
 
-void *challenge_mode_label_table[22] = {
-    (void *)0x6368616c,
-    (void *)0x6c656e67,
-    (void *)0x65000000,
-    (void *)0x53004300,
-    (void *)0x51000000,
-    (void *)&challenge_label_N,
-    (void *)&challenge_label_C,
-    (void *)&challenge_label_0,
-    (void *)&challenge_label_1,
-    (void *)&challenge_label_2,
-    (void *)&challenge_label_3,
-    (void *)&challenge_label_4,
-    (void *)&challenge_label_5,
-    (void *)&challenge_label_6,
-    (void *)&challenge_label_7,
-    (void *)&challenge_label_8,
-    (void *)&challenge_label_E,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
+ChallengeModeLabels challenge_mode_label_table = {
+    "challenge",
+    { "S", "C", "Q" },
+    {
+        challenge_label_N,
+        challenge_label_C,
+        challenge_label_0,
+        challenge_label_1,
+        challenge_label_2,
+        challenge_label_3,
+        challenge_label_4,
+        challenge_label_5,
+        challenge_label_6,
+        challenge_label_7,
+        challenge_label_8,
+        challenge_label_E,
+    },
 };
 
 void TChallenge::initialize_windows() {
@@ -730,7 +720,7 @@ void TChallenge::wait_for_quest() {
     if (destroy_on_phase_change() == 0) {
         update_quest_challenge_state();
         if (is_quest_active()) {
-            ((s32)TAdSinglePlyChrSelectGC::init());
+            (TAdSinglePlyChrSelectGC::init());
             clear_challenge_record_window();
             free_chat_last_line();
             TObjWarnChime::create(this);
@@ -784,10 +774,9 @@ void TChallenge::clear_four_slots() {
 }
 
 void TChallenge::request_missing_challenge_records() {
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 *p;
-    found = 0;
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         if (i != local_client_id) {
             p = &challenge_mode_state.client_records[i].present;
@@ -911,6 +900,6 @@ void TChallenge::create_time_window() {
     create_ch_time_win(tl_07);
     create_new_floor_windows(tl_07);
     if (challenge_mode_state.solo_play_notice_shown == 0) {
-        TObjSoloPlayWin::create((TObject *)tl_07);
+        TObjSoloPlayWin::create(tl_07);
     }
 }

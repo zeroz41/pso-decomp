@@ -39,9 +39,6 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
     play_sifta_cast_sound();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -62,8 +59,6 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
     }
 }
 
-#pragma pop
-
 void TTecSifta::run_task() {
     TObjCollidable *member;
     s32 i;
@@ -81,7 +76,7 @@ void TTecSifta::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member)) {
+                    if (is_parents_unqueued(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }
@@ -118,8 +113,7 @@ void TTecSifta::create_instance(TObjBase *source, Vec *origin, TargetCursorList 
 }
 
 void TTecSifta::update_effect_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_SHIFTA, this->level, NO_ENTITY_ID);
+    TechniqueParams *res = calc_technique_parameters(TECHNIQUE_SHIFTA, this->level, NO_ENTITY_ID);
     params.copy(res);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }

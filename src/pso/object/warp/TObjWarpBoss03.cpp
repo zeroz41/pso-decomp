@@ -20,7 +20,6 @@ TObjWarpBoss03::TObjWarpBoss03(TObject *parent, ObjectSetData *set_data) : TObjA
 
 TObjWarpBoss03::~TObjWarpBoss03() {}
 
-extern "C" {
 void TObjWarpBoss03::run_task() {
     handle_area_selection();
 }
@@ -34,5 +33,4 @@ void TObjWarpBoss03::draw_debug_range() {
     if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         debug_draw_sphere(&position, &debug_color_green_half_alpha, 2.0f * this->warp_range);
     }
-}
 }

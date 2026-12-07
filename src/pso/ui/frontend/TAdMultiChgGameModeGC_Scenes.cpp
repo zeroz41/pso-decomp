@@ -143,55 +143,55 @@ void TAdMultiChgGameModeGC::sync_mode_state() {
 
 void TAdMultiChgGameModeGC::init_title_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_title_scene();
+    open_title_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_story_select_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_story_select_scene();
+    open_story_select_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_time_set_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_time_set_scene();
+    open_time_set_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_multi_save_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_multi_save_scene();
+    open_multi_save_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_enter_password_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_enter_password_scene();
+    open_enter_password_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_trial_agreement_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_trial_agreement_scene();
+    open_trial_agreement_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::open_ep3_exist_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_EP3_EXIST;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::init_level_select_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_level_select_scene();
+    open_level_select_scene();
     render_tick();
 }
 
 void TAdMultiChgGameModeGC::init_dialing_select_phase() {
     init_game_mode_select_scene();
-    TAdMultiChgGameModeGC::open_dialing_select_scene();
+    open_dialing_select_scene();
     render_tick();
 }
 
@@ -316,7 +316,7 @@ void TAdMultiChgGameModeGC::create_mode_scene() {
     case GAME_MODE_SCENE_SYSTEM_FILE_CHECK:
         break;
     default:
-        TAdMultiChgGameModeGC::apply_bgm_col_ctrl("advr.adx");
+        apply_bgm_col_ctrl("advr.adx");
         break;
     }
     switch (multi_chg_game_mode_state) {
@@ -411,145 +411,145 @@ void TAdMultiChgGameModeGC::create_mode_scene() {
 }
 
 void TAdMultiChgGameModeGC::open_title_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_TITLE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_story_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_STORY_SELECT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_select_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_SELECT_GAME_MODE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_single_ply_chr_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_SINGLE_PLY_CHR_SELECT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_PLY_CHR_SELECT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_time_set_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_TIME_SET;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_save_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_SAVE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_CONFIRM;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_CHG_GAME_MODE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_sel_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_SEL_GAME_MODE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_sel_game_mode_change_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_SEL_GAME_MODE_CHANGE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_ply_chr_save_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_PLY_CHR_SAVE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_enter_serial_access_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_ENTER_SERIAL_ACCESS;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_enter_password_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_ENTER_PASSWORD;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_lic_agreement_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_LIC_AGREEMENT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_SN_AK_PASS_CONFIRM;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_ex_net_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_EX_NET_CONFIRM;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_trial_agreement_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_TRIAL_AGREEMENT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_multi_ply_chr_change_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_MULTI_PLY_CHR_CHANGE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_enter_ppp_pass_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_ENTER_PPP_PASS;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_pso_pass_save_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_PSO_PASS_SAVE;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::apply_bgm_col_ctrl(const char *name) {
     if (strcmp((const char *)get_current_slot_entry(), name) != 0) {
-        play_area_music((char *)name);
+        play_area_music(name);
     }
 }
 
 void TAdMultiChgGameModeGC::open_level_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_LEVEL_SELECT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }
 
 void TAdMultiChgGameModeGC::open_dialing_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
+    sync_mode_state();
     multi_chg_game_mode_state = GAME_MODE_SCENE_DIALING_SELECT;
     game_mode_scene_change_state = GAME_MODE_SCENE_CHANGE_DESTROY_CURRENT;
 }

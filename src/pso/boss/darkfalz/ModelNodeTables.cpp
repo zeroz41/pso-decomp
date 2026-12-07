@@ -12,12 +12,11 @@
 #include "pso/network/TLobby.h"
 
 void ModelNodeTables::init(const ModelNodeSpec *specs, s32 spec_count) {
-    BmlResource *h;
+    BmlResource *h = TBoss4DarkFalz::get_dat_resource();
     s32 i;
     const ModelNodeSpec *r;
     NJS_OBJECT *t;
     s32 j;
-    h = TBoss4DarkFalz::get_dat_resource();
     if (h == 0 || specs == NULL || spec_count < 1) {
         return;
     }
@@ -59,5 +58,5 @@ void ModelNodeTables::scroll_strips() {
 }
 
 s32 TBoss4DarkFalz::has_instance() {
-    return (u8)((u8)(dark_falz_controller_instance != 0));
+    return (u8)(dark_falz_controller_instance != 0);
 }

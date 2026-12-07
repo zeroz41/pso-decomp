@@ -27,9 +27,8 @@ TAdPlyPltAnimCtrlGC *TAdPlyPltAnimCtrlGC::get_instance(TObject *parent) {
 }
 
 TAdPlyPltAnimCtrlGC::TAdPlyPltAnimCtrlGC(TObject *parent) : TObject(parent) {
-    s32 index;
-    index = 0;
-    m_name = TAdPlyPltAnimCtrlGC::class_name;
+    s32 index = 0;
+    m_name = class_name;
     state = STATE_IDLE;
     frame = -1;
     do {
@@ -55,7 +54,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case STATE_START_PLATE_0:
         if (this->frame >= ply_plt_anim_time_threshold_table[0]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(0)) != NULL) {
+            if ((p = get_table_value(0)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = STATE_START_PLATE_1;
@@ -63,7 +62,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case STATE_START_PLATE_1:
         if (this->frame >= ply_plt_anim_time_threshold_table[1]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(1)) != NULL) {
+            if ((p = get_table_value(1)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = STATE_START_PLATE_2;
@@ -71,7 +70,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case STATE_START_PLATE_2:
         if (this->frame >= ply_plt_anim_time_threshold_table[2]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(2)) != NULL) {
+            if ((p = get_table_value(2)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = STATE_START_PLATE_3;
@@ -79,7 +78,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case STATE_START_PLATE_3:
         if (this->frame >= ply_plt_anim_time_threshold_table[3]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(3)) != NULL) {
+            if ((p = get_table_value(3)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = STATE_START_PLATE_4;
@@ -87,7 +86,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case STATE_START_PLATE_4:
         if (this->frame >= ply_plt_anim_time_threshold_table[4]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(4)) != NULL) {
+            if ((p = get_table_value(4)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = STATE_WAIT_END;
@@ -110,8 +109,7 @@ void TAdPlyPltAnimCtrlGC::init(void *a1) {
 }
 
 void reset_plate_animations(TAdPlyPltAnimCtrlGC *ctrl) {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     ctrl->state = TAdPlyPltAnimCtrlGC::STATE_IDLE;
     ctrl->frame = -1;
     do {

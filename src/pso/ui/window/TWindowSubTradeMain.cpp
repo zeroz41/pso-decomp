@@ -61,7 +61,7 @@ void TWindowInputNumber::disable_input() {
 
 TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     TObjPlayer *player;
-    this->m_name = TWindowSubTradeMain::class_name;
+    this->m_name = class_name;
     this->state = STATE_INIT;
     this->flags = 0;
     this->timer = 0;
@@ -123,7 +123,7 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
     }
     if (dialog != NULL) {
         reinterpret_cast<TWindowMessageYesNo *>(dialog)->close();
-        dialog = 0U;
+        dialog = NULL;
     }
     if (this->confirm != NULL) {
         this->confirm->close();
@@ -141,11 +141,10 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
 }
 
 void TWindowSubTradeMain::run_task() {
-    s32 player;
+    s32 player = is_player_input_active(this->client_id);
     s32 entry;
     s32 n;
     const char *error_text;
-    player = is_player_input_active(this->client_id);
     if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
         consume_active_flag(this->chat);
     }
@@ -189,10 +188,10 @@ void TWindowSubTradeMain::run_task() {
             this->menu->request_close();
         }
         if (this->offer != NULL) {
-            this->offer->slide_to((f32 *)get_window_layout_position(98));
+            this->offer->slide_to(get_window_layout_position(98));
         }
         if (this->request != NULL) {
-            this->request->slide_to((f32 *)get_window_layout_position(99));
+            this->request->slide_to(get_window_layout_position(99));
         }
         if (this->list == NULL) {
             this->list = this->create_list();
@@ -220,10 +219,10 @@ void TWindowSubTradeMain::run_task() {
             this->list = NULL;
         }
         if (this->offer != NULL) {
-            this->offer->slide_to((f32 *)get_window_layout_position(96));
+            this->offer->slide_to(get_window_layout_position(96));
         }
         if (this->request != NULL) {
-            this->request->slide_to((f32 *)get_window_layout_position(97));
+            this->request->slide_to(get_window_layout_position(97));
         }
         this->state = STATE_OPEN_MENU;
         break;
@@ -235,7 +234,7 @@ void TWindowSubTradeMain::run_task() {
         entry = this->list->get_cursor_value();
         n = get_trade_list_items()->get_item_count(entry);
         if (n <= 1) {
-            TWindowSubTradeMain::draw_request(entry, 1);
+            draw_request(entry, 1);
             this->state = STATE_ADD_ITEM_DONE;
             break;
         }
@@ -249,7 +248,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
-            TWindowSubTradeMain::draw_request(this->list->get_cursor_value(), n);
+            draw_request(this->list->get_cursor_value(), n);
             this->state = STATE_ADD_ITEM_DONE;
         }
         break;
@@ -307,7 +306,7 @@ void TWindowSubTradeMain::run_task() {
         entry = this->request->get_cursor_value();
         n = get_trade_window_state()->get_item_count(entry);
         if (n <= 1) {
-            TWindowSubTradeMain::draw_offer(entry, 1);
+            draw_offer(entry, 1);
             this->state = STATE_CANCEL_CANDIDATE_DONE;
             break;
         }
@@ -321,7 +320,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
-            TWindowSubTradeMain::draw_offer(this->request->get_cursor_value(), n);
+            draw_offer(this->request->get_cursor_value(), n);
             this->state = STATE_CANCEL_CANDIDATE_DONE;
         }
         break;
@@ -533,14 +532,13 @@ void TWindowSubTradeMain::render() {}
 
 TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
     TWindowMenu *titled_window_menu;
-    titled_window_menu =
-        create_titled_window_menu(get_window_layout_position(92), 5,
-                                  (0, TWindowSubStatusDisp::get_message_10(TEXT_MENU_PURPOSE_TITLE)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_ADD_ITEM)), 6,
+    titled_window_menu = create_titled_window_menu(
+        get_window_layout_position(92), 5, TWindowSubStatusDisp::get_message_10(TEXT_MENU_PURPOSE_TITLE), client_id);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_ADD_ITEM), 6,
                                        STATE_ADD_ITEM);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CANDIDATE)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CANDIDATE), 6,
                                        STATE_CANCEL_CANDIDATE);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS), 6,
                                        STATE_VERIFY_ITEMS);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CONFIRMED), 6,
                                        STATE_CONFIRMED, (int)0xFFEE946E);
@@ -553,12 +551,11 @@ TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
 
 TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
     TWindowMenu *titled_window_menu;
-    titled_window_menu =
-        create_titled_window_menu(get_window_layout_position(94), 4,
-                                  (0, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CONFIRMED)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS)), 6,
+    titled_window_menu = create_titled_window_menu(
+        get_window_layout_position(94), 4, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CONFIRMED), client_id);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS), 6,
                                        STATE_VERIFY_ITEMS);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CONFIRMATION)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CONFIRMATION), 6,
                                        STATE_CANCEL_CONFIRMATION);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_FINAL_CONFIRMATION), 6,
                                        STATE_FINAL_CONFIRMATION, (int)0xFFEE946E);
@@ -606,9 +603,8 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_prompt() {
 }
 
 TWindowSubEquipKind *TWindowSubTradeMain::create_trade_window() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id((s8)get_trade_mode());
     TWindowSubEquipKind *w;
-    p = get_player_by_client_id((s8)get_trade_mode());
     if (p == NULL) {
         return 0;
     }
@@ -617,14 +613,13 @@ TWindowSubEquipKind *TWindowSubTradeMain::create_trade_window() {
     w->set_trade_state(0);
     w->refresh_trade_item_list(get_trade_offer_items()->entries);
     w->deactivate();
-    w->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 0));
+    w->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     return w;
 }
 
 TWindowSubEquipKind *TWindowSubTradeMain::open_trade_equip_window() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(client_id);
     TWindowSubEquipKind *w;
-    p = get_player_by_client_id(client_id);
     if (p == NULL) {
         return 0;
     }
@@ -633,7 +628,7 @@ TWindowSubEquipKind *TWindowSubTradeMain::open_trade_equip_window() {
     w->set_trade_state(0);
     w->refresh_trade_item_list(get_trade_window_state()->entries);
     w->deactivate();
-    w->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 1));
+    w->set_depth(get_main_menu_layer_depth(parent_menu, 1));
     return w;
 }
 
@@ -644,7 +639,7 @@ TWindowSubEquipKind *TWindowSubTradeMain::create_list() {
         create_equip_kind_window(get_window_layout_position(100), &trade_list_window_pos, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->refresh_trade_item_list(get_trade_list_items()->entries);
-    equip_kind_window->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 2));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(parent_menu, 2));
     return equip_kind_window;
 }
 
@@ -670,36 +665,36 @@ void TWindowSubTradeMain::set_displayed_item(s32 id) {
 
 void TWindowSubTradeMain::set_labels(s32 labels) {
     if (this->menu != NULL) {
-        update_position_if_changed(this->menu, (NJS_POINT2 *)get_window_layout_position(labels + 92));
+        update_position_if_changed(this->menu, get_window_layout_position(labels + 92));
     }
     if (this->confirm != NULL) {
-        update_position_if_changed(this->confirm, (NJS_POINT2 *)get_window_layout_position(labels + 94));
+        update_position_if_changed(this->confirm, get_window_layout_position(labels + 94));
     }
     if (dialog != NULL) {
-        dialog->move_to(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(labels + 95)));
+        dialog->move_to(get_window_layout_position(labels + 95));
     }
     if (this->offer != NULL) {
         if (this->list != NULL) {
-            update_position_if_changed(this->offer, (NJS_POINT2 *)get_window_layout_position(labels + 98));
+            update_position_if_changed(this->offer, get_window_layout_position(labels + 98));
         } else {
-            update_position_if_changed(this->offer, (NJS_POINT2 *)get_window_layout_position(labels + 96));
+            update_position_if_changed(this->offer, get_window_layout_position(labels + 96));
         }
     }
     if (this->request != NULL) {
         if (this->list != NULL) {
-            update_position_if_changed(this->request, (NJS_POINT2 *)get_window_layout_position(labels + 99));
+            update_position_if_changed(this->request, get_window_layout_position(labels + 99));
         } else {
-            update_position_if_changed(this->request, (NJS_POINT2 *)get_window_layout_position(labels + 97));
+            update_position_if_changed(this->request, get_window_layout_position(labels + 97));
         }
     }
     if (this->list != NULL) {
-        update_position_if_changed(this->list, (NJS_POINT2 *)get_window_layout_position(labels + 100));
+        update_position_if_changed(this->list, get_window_layout_position(labels + 100));
     }
     if (this->input_number != NULL) {
-        update_position_if_changed(this->input_number, (NJS_POINT2 *)get_window_layout_position(labels + 93));
+        update_position_if_changed(this->input_number, get_window_layout_position(labels + 93));
     }
     if (this->help_item != NULL) {
-        update_position_if_changed(this->help_item, (NJS_POINT2 *)get_window_layout_position(labels + 101));
+        update_position_if_changed(this->help_item, get_window_layout_position(labels + 101));
     }
 }
 
@@ -798,7 +793,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
 
 void TWindowSubTradeMain::update_position_if_changed(TWindowBase *window, NJS_POINT2 *position) {
     if (window->target_position[0] != position->x || window->target_position[1] != position->y) {
-        window->slide_to((f32 *)position);
+        window->slide_to(position);
     }
 }
 

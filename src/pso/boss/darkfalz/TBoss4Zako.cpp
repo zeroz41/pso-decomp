@@ -53,12 +53,12 @@ static const f32 one_third = 0.33333334f;
 
 // Counts a spawned minion (get_live_minion_count returns minions_spawned - minions_lost).
 void TBoss4DarkFalz::count_minion_spawned() {
-    minions_spawned = minions_spawned + 1;
+    minions_spawned += 1;
 }
 
 // Counts a minion that died or sank.
 void TBoss4DarkFalz::count_minion_lost() {
-    minions_lost = minions_lost + 1;
+    minions_lost += 1;
 }
 
 s32 TBoss4Zako::is_hunting() {
@@ -76,7 +76,7 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
 #pragma fp_contract on
 
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
-    m_name = TBoss4Zako::name;
+    m_name = name;
     add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     owner->count_minion_spawned();
@@ -221,9 +221,6 @@ void TBoss4Zako::update_rise_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Zako::update_move_to_target_state() {
     Vec d;
     f32 limit;
@@ -261,7 +258,7 @@ void TBoss4Zako::update_move_to_target_state() {
         }
     }
     VecCopy(&velocity, &d);
-    if (0.0f != dist) {
+    if (dist != 0.0f) {
         normalize_vector(&velocity);
     }
     velocity.x *= speed;
@@ -269,15 +266,9 @@ void TBoss4Zako::update_move_to_target_state() {
     vec3_add_to(&position, &velocity);
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Zako::update_surround_player_state() {
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id(target_id);
     s32 ang;
-    pl = get_player_by_client_id(target_id);
     if (pl == NULL) {
         state_timer = 60;
         state = STATE_MOVE_TO_TARGET;
@@ -311,8 +302,6 @@ void TBoss4Zako::update_surround_player_state() {
     }
 }
 
-#pragma pop
-
 void TBoss4Zako::update_sink_state() {
     f32 y;
     position.y += -0.33333334f;
@@ -331,11 +320,6 @@ void TBoss4Zako::set_state3() {
     surfaced = 0;
     state = STATE_SINK;
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline off
-#pragma inline_depth(2)
 
 void TBoss4Zako::apply_contact_damage() {
     DirectAttackPayload hit;
@@ -363,8 +347,6 @@ void TBoss4Zako::apply_contact_damage() {
     p->receive_direct_attack(this, hit, 0, -1, -1);
 }
 
-#pragma pop
-
 TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Uro(new TObjControl(tl_04), set_data);
 }
@@ -372,7 +354,7 @@ TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
 #pragma fp_contract on
 
 TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
-    m_name = TBoss4Uro::name;
+    m_name = name;
     velocity.x = -position.x;
     velocity.y = 0.0f;
     velocity.z = -position.z;
@@ -382,8 +364,8 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     }
     normalize_vector(&velocity);
     speed = FUSED_MUL_ADD(0.41666666f, random_ratio(), 1.6666666f);
-    velocity.x = velocity.x * speed;
-    velocity.z = velocity.z * speed;
+    velocity.x *= speed;
+    velocity.z *= speed;
     target_id = NO_ENTITY_ID;
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
@@ -509,9 +491,6 @@ void TBoss4Uro::update_target_position() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Uro::update_orbit_velocity() {
     f32 tx;
     f32 tz;
@@ -547,8 +526,6 @@ void TBoss4Uro::update_orbit_velocity() {
     }
 }
 
-#pragma pop
-
 void TBoss4Uro::update_sink_state() {
     f32 y;
     position.y += -0.33333334f;
@@ -577,13 +554,10 @@ TBoss4Bishi *TBoss4Bishi::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Bishi(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     s32 id;
     TObjPlayer *pl;
-    m_name = TBoss4Bishi::name;
+    m_name = name;
     if ((id = find_nearest_visible_player(this, 0, 100.0f)) == NO_ENTITY_ID ||
         (pl = get_player_by_client_id(id)) == 0) {
         velocity.x = velocity.z = 0.0f;
@@ -595,7 +569,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     }
     subtract_vector(&velocity, &position);
     velocity.y = 0.0f;
-    if (0.0f == vector_length(&velocity)) {
+    if (vector_length(&velocity) == 0.0f) {
         velocity.x = 1.0f;
         velocity.z = 0.0f;
     } else {
@@ -609,8 +583,6 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     state = STATE_RISE;
     collision->flags |= COLLISION_BODY_ENABLED;
 }
-
-#pragma pop
 
 TBoss4Bishi::~TBoss4Bishi() {}
 

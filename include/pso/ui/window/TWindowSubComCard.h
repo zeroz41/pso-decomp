@@ -116,8 +116,6 @@ struct TWindowSubComCard : public TObject {
     TWindowChoiceSetting *create_choice_search_window();
     // Stores the option `val` picked for the category `key` (0 is the com param) and updates the menus.
     void set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val);
-    s32 reinit(int);
-    s32 init_guild_card_tag(int);
     TWindowMessageYesNo *create_delete_entry_prompt();
     TWindowMenu *create_option_list_window(ChoiceSearchSelection *selections, s32 key);
     void send_short_mail();
@@ -157,8 +155,6 @@ struct TWindowSubComCard : public TObject {
     static ChoiceSearchResultList *get_choice_search_results();
     static void release();
     static TRecvChoiceSearchOptions *get_choice_search_options();
-    s32 get_card_id();
-    int is_active();
     // The local player's own guild card (set by TObjPlayer::set_com_card_window).
     static GuildCardEntry *get_own_guild_card();
     TKeyBoardControl *create_keyboard();
@@ -217,9 +213,7 @@ struct TWindowSubComCard : public TObject {
 };
 
 LAYOUT_ASSERT(TWindowSubComCard_size, sizeof(TWindowSubComCard) == 0x88);
-struct TWindowMenu;
 struct TChallenge;
-extern "C" void add_gray_text_entry(TWindowMenu *list, const char *text, s32 flags, s32 id);
 
 void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id);
 

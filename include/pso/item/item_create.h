@@ -6,6 +6,7 @@
 
 struct TItemData;
 struct FlagWord;
+struct Vec;
 
 // Bit 0 is set on entering Pioneer 2; apply_sync_item_state then respawns floor 0's missing items.
 extern FlagWord floor_item_respawn_requested;
@@ -20,6 +21,7 @@ void handle_select_confirm();
 
 s32 is_valid_drop_floor(s32 floor);
 s32 is_valid_area_id(s32 index);
+class TObjChara;
 struct TObjPlayer;
 struct TObjEnemy;
 struct TItem;
@@ -49,13 +51,16 @@ enum equip_class_flag {
 
 // Whether perm (equip_class_flag bits) allows the player's class type, race and sex.
 int check_class_equip_permission(TObjPlayer *player, s32 perm);
-s32 item_identity_matches(u8 *item, u8 *other);
-s32 compare_item_data_masked(void *item, void *other, s32 mode);
+// Not const: the game declares it on plain item pointers.
+s32 item_identity_matches(TItemData *item, TItemData *other);
+s32 compare_item_data_masked(const TItemData *item, const TItemData *other, s32 mode);
 
 void normalize_drop_area(s32 *p);
 
 // Sends the 6x60 standard drop request for a killed enemy.
 void send_6x60_standard_drop_item_request(TObjEnemy *enemy);
+// Sends the 6xA2 drop request for an opened box.
+void send_6xA2_box_drop_request(TObjChara *box, const Vec *position, s32 random_item);
 
 ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData *item);
 
@@ -65,9 +70,9 @@ void item_class_slot7_load(void);
 TItem *find_unique_combination_target(TObjPlayer *player, TItemData *item);
 
 u8 roll_weapon_special_channel15(u8 stars);
-// Whether `player` meets the item's requirements; *requirement gets the
+// Whether the character meets the item's requirements; *requirement gets the
 // stat it falls short on.
-s32 check_equip_requirements(void *player, TItemData *item, s32 *requirement);
+s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *requirement);
 
 // Builds the item object for `data` with its type's create function.
 TItem *construct_item(TItemData *data);

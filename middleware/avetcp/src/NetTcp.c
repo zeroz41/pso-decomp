@@ -109,8 +109,8 @@ s16 NetTCPInit(void) {
     tcp_protocol_state.backoff[10] = 64;
     tcp_protocol_state.backoff[11] = 64;
     tcp_protocol_state.backoff[12] = 64;
-    NetRegisterTimer(500, (s16)(1), tcp_slowtimo);
-    NetRegisterTimer(100, (s16)(1), tcp_fasttimo);
+    NetRegisterTimer(500, 1, tcp_slowtimo);
+    NetRegisterTimer(100, 1, tcp_fasttimo);
     return 0;
 }
 #pragma pop
@@ -299,7 +299,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
     s32 fin;
     s32 t;
     u8 *optp;
-    u16 b;
+    int b;
     s32 retransmit_length;
     u8 *opt;
     TcpHdr *th = &tp->hdr;
@@ -330,13 +330,13 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
         NetDispatchSocketEvent((s16)(tp - ts->tcbs), tp->event_ctx, 3, 0xc);
         return -6;
     }
-    mss = (s16)AT_IP_GetMssFromDstSrc(&tp->remote, &tp->local);
+    mss = AT_IP_GetMssFromDstSrc(&tp->remote, &tp->local);
     b = tp->maxseg;
-    mss = (s16)(b < mss ? b : mss);
+    mss = b < mss ? b : mss;
     if (mss < 0) {
         return mss;
     }
-    idle = (u32)__cntlzw(tp->snd_una - tp->snd_max) >> 5;
+    idle = tp->snd_max == tp->snd_una;
     if (tp->snd_max == tp->snd_una && tp->idle >= tp->rxtcur) {
         switch (tp->initial_window) {
         case 1:
@@ -346,7 +346,8 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
             tp->snd_cwnd = b * 2;
             break;
         case 3:
-            tp->snd_cwnd = ((s32)(b * 4) < (((s32)(b * 2) > 0x111c) ? (s32)(b * 2) : 0x111c)) ? (b * 4) : ((((s32)(b * 2) > 0x111c) ? (s32)(b * 2) : 0x111c));
+            // RFC 3390 initial window: min(4 * mss, max(2 * mss, 4380))
+            tp->snd_cwnd = (b * 4 < (b * 2 > 4380 ? b * 2 : 4380)) ? b * 4 : (b * 2 > 4380 ? b * 2 : 4380);
             break;
         default:
             tp->snd_cwnd = get_snd_space(tp);
@@ -702,7 +703,7 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     NetMemcpy(ph, p7, 2);
     NetMemcpy(&hdr.urp, p8, 2);
     set_value_and_enable(&pkt->fragments[0].buffer, &hdr);
-    src.sum = ((s16)calc_transport_checksum(src_addr, dst, (s8)(6), pkt, (s16)(1)));
+    src.sum = ((s16)calc_transport_checksum(src_addr, dst, 6, pkt, 1));
     NetMemcpy(ph, &src.sum, 2);
     if (dispatch_by_addr_family(pkt, dst, src_addr, opts.ipv4, &opts.ipv6, 6) < 0) {
         release_entry(pkt);
@@ -733,8 +734,7 @@ extern TcpTcb *tcp_close(TcpTcb *self) {
         idx = self->listener;
         tmp = (u32)idx;
         if (tmp != 0xffff) {
-            TcpTcb *e;
-            e = g->tcbs;
+            TcpTcb *e = g->tcbs;
             e += idx;
             if (e->state == 1) {
                 e->pending -= 1;
@@ -882,7 +882,7 @@ s16 tcp_input(NetPacket *pkt, NetworkAddress *remote, NetworkAddress *local) {
     if (calc_transport_checksum(remote, local, 6, pkt, 0)) {
         goto drop;
     }
-    option_bytes = (s16)(len - (s32)sizeof(TcpHdr));
+    option_bytes = len - (s32)sizeof(TcpHdr);
     blen = option_bytes;
     if ((s16)blen != 0) {
         body = netbuf_ref_data(&p->buffer) + sizeof(TcpHdr);
@@ -1034,7 +1034,7 @@ retry:
                 complete_accept_request(listener_index,
                                      found->accept_cb,
                                      accepted_index, &ent_new->remote,
-                                     (s32)(ent_new)->hdr.sport, (s32)(ent_new)->hdr.dport);
+                                     (s32)ent_new->hdr.sport, (s32)ent_new->hdr.dport);
             }
         }
         found = ent_new;
@@ -1325,7 +1325,7 @@ retry:
                 if ((found->srtt += delta) <= 0) {
                     found->srtt = 1;
                 }
-                if ((s32)(s16)delta < 0L) {
+                if ((s16)delta < 0) {
                     delta = -delta;
                 }
                 delta -= found->rttvar >> 2;
@@ -1636,7 +1636,7 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
     data += sz;
   }
 
-  self->maxseg = ((self->peer_mss) < ((s16) AT_TCP_Mss(self))) ? (self->peer_mss) : ((s16) AT_TCP_Mss(self));
+  self->maxseg = (self->peer_mss < AT_TCP_Mss(self)) ? self->peer_mss : AT_TCP_Mss(self);
   return 0;
 }
 #pragma pop
@@ -2164,8 +2164,7 @@ s32 mark_connection_closed(s16 id)
     if (r < 0) {
         return -4;
     }
-    e = tcp_protocol_state.tcbs;
-    e += id;
+    e = tcp_protocol_state.tcbs + id;
     e->t_state = 0;
     e->flags |= 0x80;
     tcp_close(e);
@@ -2297,11 +2296,9 @@ extern s32 tcp_unlink_listener(s16 idx) {
     TcpTcb *e;
 
     ents = tcp_protocol_state.tcbs;
-    e = ents;
-    e += idx;
+    e = ents + idx;
     if ((l = e->listener) >= 0) {
-        t = ents;
-        t += l;
+        t = ents + l;
         if (t->state == 1) {
             t->pending--;
         }
@@ -2321,8 +2318,7 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
     if (idx < 0 || idx >= (g = &tcp_protocol_state)->count) {
         rc = -4;
     } else {
-        TcpTcb *p;
-        p = g->tcbs + idx;
+        TcpTcb *p = g->tcbs + idx;
         if (p->state != 1) {
             rc = -4;
         } else {
@@ -2449,7 +2445,7 @@ void tcp_init_tcb(s16 idx) {
     }
     t->snd_ssthresh = 0xFFFF;
     t->listener = -1;
-    clear_position((t));
+    clear_position(t);
     NetMemset(t->ip4_opts, 0, sizeof(t->ip4_opts));
     NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;

@@ -22,6 +22,8 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
+#pragma opt_common_subs off
+
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no
 // source arrangement found yet gives the original order 120, 400, 40, 0, 640,
@@ -115,7 +117,7 @@ TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TObjMap
     } else {
         object_state = STATE_WAIT_FOR_SWITCH;
         raisedHeight = position.y;
-        position.y = position.y - hashi_start_drop;
+        position.y -= hashi_start_drop;
         riseSpeed = hashi_rise_speed;
     }
 }
@@ -133,7 +135,7 @@ void TObjHashiBase::run_task() {
         }
         break;
     case STATE_RISING:
-        position.y = position.y + riseSpeed;
+        position.y += riseSpeed;
         if (position.y > (height = raisedHeight)) {
             position.y = height;
             object_state = STATE_RAISED;
@@ -167,12 +169,6 @@ void TObjHashiBase::render() {
         pop_matrix();
     }
 }
-
-// Kept from the old unit: with the pool constants read through their DOL
-// symbols (above), common-subexpression elimination keeps 0.0f in a different
-// register; with literals the function matches without it.
-#pragma push
-#pragma opt_common_subs off
 
 s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     f32 screen[2];
@@ -216,8 +212,6 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     return 1;
 }
 
-#pragma pop
-
 TObjHashi::TObjHashi(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
     model = get_bml_model(bml_resource, 0);
@@ -239,7 +233,7 @@ void TObjHashi::load_shared_resource() {
 
 void TObjHashi::unload_static_data() {
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -251,7 +245,7 @@ TObjBase *TObjHashi::create(ObjectSetData *set_data) {
 TObjHashiVersus1::TObjHashiVersus1(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
     if (!is_current_floor_switch_set((u16)switchId)) {
-        position.y = position.y - scale.x;
+        position.y -= scale.x;
     }
     riseSpeed = scale.y;
     model = get_bml_model(bml_resource, 0);
@@ -273,7 +267,7 @@ void TObjHashiVersus1::load_shared_resource() {
 
 void TObjHashiVersus1::unload_static_data() {
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -285,7 +279,7 @@ TObjBase *TObjHashiVersus1::create(ObjectSetData *set_data) {
 TObjHashiVersus2::TObjHashiVersus2(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
     if (!is_current_floor_switch_set((u16)switchId)) {
-        position.y = position.y - scale.x;
+        position.y -= scale.x;
     }
     riseSpeed = scale.y;
     model_radius = hashi_versus2_model_radius;
@@ -308,7 +302,7 @@ void TObjHashiVersus2::load_shared_resource() {
 
 void TObjHashiVersus2::unload_static_data() {
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }

@@ -38,7 +38,7 @@ s32 TBoss6Tube::previous_scroll_phase;
 f32 TBoss6Tube::scroll_delta;
 
 void TBoss6Tube::load_resources() {
-    TBoss6Tube::reset_state();
+    reset_state();
     boss6_tube_bml_resource = new BmlResource(5, &boss06_tube_dat_resource_descriptor, 0, 0, NULL);
     boss6_tube_texture_list = LoadPvmFileTls("boss06_tube_dat.gvm");
     if (boss6_tube_bml_resource != NULL && boss6_tube_texture_list != NULL) {
@@ -56,7 +56,7 @@ void TBoss6Tube::free_resources() {
         safe_free(boss6_tube_texture_list);
         boss6_tube_texture_list = NULL;
     }
-    TBoss6Tube::reset_state();
+    reset_state();
 }
 
 TBoss6Tube *TBoss6Tube::create(TObject *parent) {
@@ -64,17 +64,17 @@ TBoss6Tube *TBoss6Tube::create(TObject *parent) {
 }
 
 TBoss6Tube::TBoss6Tube(TObject *parent) : TObject(parent) {
-    m_name = TBoss6Tube::name;
+    m_name = name;
     plot_falz = static_cast<TBoss6PlotFalz *>(parent);
     scroll_speed = 0;
     scroll_phase = 0;
-    TBoss6Tube::reset_state();
+    reset_state();
     timer = 0;
     state = STATE_COUNTDOWN;
 }
 
 TBoss6Tube::~TBoss6Tube() {
-    TBoss6Tube::reset_state();
+    reset_state();
 }
 
 void TBoss6Tube::run_task() {
@@ -95,7 +95,7 @@ void TBoss6Tube::run_task() {
 }
 
 void TBoss6Tube::update_timer() {
-    timer = timer + 1;
+    timer += 1;
     if ((s32)timer >= 270) {
         timer = 0;
         state = STATE_WARP;
@@ -113,42 +113,41 @@ void TBoss6Tube::spawn_trap() {
 #pragma fp_contract on
 
 void TBoss6Tube::update_wobble() {
-    scroll_speed = (s32)(scroll_speed + (s32)FUSED_MUL_ADD(-464.0f, (1.0f / 32768.0f) * (f32)rand(), -116.0f));
+    scroll_speed += (s32)FUSED_MUL_ADD(-464.0f, (1.0f / 32768.0f) * (f32)rand(), -116.0f);
     if ((f32)scroll_speed <= 0.0f) {
         scroll_speed = 0;
         scroll_phase = (s32)((f32)scroll_phase + __fmsubs(13107.0f, (1.0f / 32768.0f) * (f32)rand(), 6553.0f));
     }
-    scroll_phase = scroll_phase + scroll_speed;
-    TBoss6Tube::scroll_delta = 0.0f;
-    TBoss6Tube::previous_scroll_phase = scroll_phase;
+    scroll_phase += scroll_speed;
+    scroll_delta = 0.0f;
+    previous_scroll_phase = scroll_phase;
 }
 
 #pragma pop
 
 // Speeds the scroll up by 58 per frame (capped at 13107) with a +-7.5% jitter.
 void TBoss6Tube::accelerate_scroll() {
-    scroll_speed = scroll_speed + 58;
+    scroll_speed += 58;
     if (scroll_speed > 13107) {
         scroll_speed = 13107;
     }
     scroll_speed = scroll_speed + (s32)((0.075f * (2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f))) *
                                         fabs_float((f32)scroll_speed));
-    scroll_phase = scroll_phase + scroll_speed;
+    scroll_phase += scroll_speed;
 }
 
 void TBoss6Tube::reset_state() {
-    TBoss6Tube::previous_scroll_phase = 0;
-    TBoss6Tube::scroll_delta = 0.0f;
+    previous_scroll_phase = 0;
+    scroll_delta = 0.0f;
 }
 
 void TBoss6Tube::update_scroll_delta() {
-    if ((0.0f == TBoss6Tube::scroll_delta) && ((s32)TBoss6Tube::previous_scroll_phase == 0)) {
-        TBoss6Tube::previous_scroll_phase = this->scroll_phase;
+    if ((0.0f == scroll_delta) && ((s32)previous_scroll_phase == 0)) {
+        previous_scroll_phase = this->scroll_phase;
         return;
     }
-    TBoss6Tube::scroll_delta = TBoss6Tube::scale_by_const(
-        TBoss6Tube::calc_tube_progress(TBoss6Tube::previous_scroll_phase - this->scroll_phase));
-    TBoss6Tube::previous_scroll_phase = this->scroll_phase;
+    scroll_delta = scale_by_const(calc_tube_progress(previous_scroll_phase - this->scroll_phase));
+    previous_scroll_phase = this->scroll_phase;
 }
 
 f32 TBoss6Tube::calc_tube_progress(s32 phase) {
@@ -201,7 +200,7 @@ void TBoss6Tube::render() {
         hi = 5600.0f;
         break;
     }
-    start = lo - TBoss6Tube::scale_by_const(TBoss6Tube::calc_tube_progress(scroll_phase));
+    start = lo - scale_by_const(calc_tube_progress(scroll_phase));
     set_texture_list(boss6_tube_texture_list);
     set_draw_list_mask(3);
     for (i = 0; i < ARRAY_COUNT(boss6_tube_model_order); i++) {

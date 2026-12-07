@@ -281,9 +281,6 @@ void init_episode1_floor_map_registry(void) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void init_episode2_floor_map_registry(void) {
     struct FloorAreaIds ids = episode2_floor_area_ids;
     s32 i;
@@ -296,13 +293,10 @@ void init_episode2_floor_map_registry(void) {
     }
 }
 
-#pragma pop
-
 void randomize_adventure_maps(void) {
-    FloorMapSelection *map;
+    FloorMapSelection *map = floor_map_registry;
     s32 main_phase;
     s32 i;
-    map = floor_map_registry;
     select_episode(selected_episode);
     main_phase = get_main_phase();
     if (is_split_screen_active() == 1) {
@@ -361,8 +355,6 @@ void copy_table_entries(u32 *src, u32 size) {
 
 // The floor accessors from here to get_floor_area check only the upper bound: a negative floor indexes before
 // floor_map_registry.
-#pragma push
-#pragma opt_common_subs off
 
 s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
     if (floor > FLOOR_COUNT - 1) {
@@ -373,11 +365,6 @@ s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
     selection->entities = floor_map_registry[floor].entities;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (floor > FLOOR_COUNT - 1) {
@@ -395,8 +382,6 @@ s32 get_floor_map_terrain(s32 floor) {
     }
     return floor_map_registry[floor].terrain;
 }
-
-#pragma pop
 
 void set_floor_map_variant(s32 floor, s32 terrain) {
     if (floor <= FLOOR_COUNT - 1) {

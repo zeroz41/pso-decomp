@@ -159,13 +159,9 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
 #pragma pop
 
 s32 spheres_overlap(CollisionSphere *a, CollisionSphere *b) {
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 reach;
-    dx = b->center.x - a->center.x;
-    dy = b->center.y - a->center.y;
-    dz = b->center.z - a->center.z;
-    reach = a->radius + b->radius;
+    f32 dx = b->center.x - a->center.x;
+    f32 dy = b->center.y - a->center.y;
+    f32 dz = b->center.z - a->center.z;
+    f32 reach = a->radius + b->radius;
     return ((dz * dz) + ((dx * dx) + (dy * dy))) <= (reach * reach);
 }

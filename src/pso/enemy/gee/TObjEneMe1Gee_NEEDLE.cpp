@@ -31,7 +31,7 @@ void TObjEneMe1Gee_NEEDLE::free_global() {}
 
 TObjEneMe1Gee_NEEDLE::TObjEneMe1Gee_NEEDLE(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power)
     : TNeedleShoot(owner, from, to) {
-    m_name = TObjEneMe1Gee_NEEDLE::name;
+    m_name = name;
     this->power = power;
     this->speed = speed;
     linger_frames = 150;
@@ -94,14 +94,9 @@ void TObjEneMe1Gee_NEEDLE::on_wall_hit() {
 }
 
 void TObjEneMe1Gee_NEEDLE::queue_destruction() {
-    s32 remaining;
-    remaining = linger_frames - 1;
+    s32 remaining = linger_frames - 1;
     linger_frames = remaining;
     if (remaining <= 0) {
         TObject::queue_destruction();
     }
-}
-
-Vec *TNeedleShoot::get_shoot_data() {
-    return &prev_pos;
 }

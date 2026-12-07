@@ -47,7 +47,7 @@ void TObjNpcGovernorBase::free_shared_data() {
     }
 }
 
-void *TObjNpcGovernorBase::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcGovernorBase::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcGovernorBase(control, set_data);
 }

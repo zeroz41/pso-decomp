@@ -3,6 +3,8 @@
 
 #include "types.h"
 
-s32 is_single_purchase_shop_item(u8 *p);
+struct TItemData;
+
+s32 is_single_purchase_shop_item(const TItemData *item);
 
 #endif

@@ -5,10 +5,10 @@
 
 class TItemToolTrapVision : public TItemObject {
 public:
-    TItemToolTrapVision(TObject *parent, u8 *item);
+    TItemToolTrapVision(TObject *parent, TItemData *item);
     virtual ~TItemToolTrapVision();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

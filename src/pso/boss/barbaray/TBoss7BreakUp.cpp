@@ -30,7 +30,6 @@ static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 // Returns 1 on the frame the piece falls past the deck into the sea.
 s32 BarbaRayBreakupPiece::update() {
@@ -40,13 +39,12 @@ s32 BarbaRayBreakupPiece::update() {
     f32 z;
     state_id cur_state;
     s32 spin;
-    s32 sank;
-    sank = 0;
+    s32 sank = 0;
     cur_state = state;
     spin = angles[1];
     switch (cur_state) {
     case STATE_FALLING:
-        velocity.y = velocity.y - boss7_breakup_gravity;
+        velocity.y -= boss7_breakup_gravity;
         vec3_add_to(&position, &velocity);
         vy = velocity.y;
         if (vy < boss7_breakup_zero) {
@@ -63,23 +61,23 @@ s32 BarbaRayBreakupPiece::update() {
                 }
             }
         }
-        angles[0] = angles[0] + spin;
-        angles[2] = angles[2] + spin * 2;
+        angles[0] += spin;
+        angles[2] += spin * 2;
         break;
     case STATE_FADING:
-        velocity.y = velocity.y - boss7_breakup_gravity;
+        velocity.y -= boss7_breakup_gravity;
         vec3_add_to(&position, &velocity);
-        opacity = opacity - boss7_breakup_fade_step;
+        opacity -= boss7_breakup_fade_step;
         if (opacity < boss7_breakup_zero) {
             opacity = boss7_breakup_zero;
             state = STATE_DONE;
         }
-        angles[0] = angles[0] + spin;
-        angles[2] = angles[2] + spin * 2;
+        angles[0] += spin;
+        angles[2] += spin * 2;
         break;
     case STATE_SINKING:
         position.y = __fmadds(boss7_breakup_gravity, velocity.y, position.y);
-        position.z = position.z + velocity.z;
+        position.z += velocity.z;
         break;
     }
     return sank;

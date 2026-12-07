@@ -37,21 +37,14 @@ WindowDescriptor party_status_window_params = {
     0xB28,
 };
 
-#pragma push
-#pragma opt_propagation off
-
 TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
-    s32 n = slot_offset + 1;
-    s32 g = local_client_id;
-    u32 slot = (u32)(g + n) & 3;
-    return new TWindowPartyStatus(slot, (u8 *)&party_status_window_params);
+    s32 slot = (local_client_id + slot_offset + 1) & 3;
+    return new TWindowPartyStatus(slot, &party_status_window_params);
 }
 
-#pragma pop
-
-TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
+TWindowPartyStatus::TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
-    m_name = TWindowPartyStatus::class_name;
+    m_name = class_name;
     client_index = (s16)slot;
 }
 
@@ -61,7 +54,7 @@ void TWindowPartyStatus::run_task() {
     update_lockon_window(this);
     draw();
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(172)));
+    update_status_icons(get_window_layout_position(172));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -69,16 +62,14 @@ void TWindowPartyStatus::run_task() {
 }
 
 void TWindowPartyStatus::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_background(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
 }
 
 void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     TexturedQuad quad;
-    f32 depth;
-    depth = -1.0f / this->draw_depth;
+    f32 depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, context->color);

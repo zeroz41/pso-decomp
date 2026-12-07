@@ -12,14 +12,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 
-TItem *TItemWeaponTheSighOfAGod::create(u8 *item) {
+TItem *TItemWeaponTheSighOfAGod::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTheSighOfAGod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(5);
@@ -32,8 +32,6 @@ void TItemWeaponTheSighOfAGod::on_equipped() {
     roll_technique();
 }
 
-extern "C" {
-
 void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     CapturedTargetList *state;
     TargetCursorRecord *record;
@@ -42,7 +40,7 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
 
     if (is_mode_two_and_ready()) {
         get_joint_position(0, &cast_point);
-        state = ((TObjPlayer *)owner)->get_extended_state();
+        state = owner->get_extended_state();
         if (state != 0) {
             targets.count = state->get_captured_target_count();
             record = targets.records;
@@ -57,12 +55,11 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
                 i += 1;
             } while (i != 10);
             if (targets.count != 0) {
-                TTecGiZonde::create(owner, (Vec *)&cast_point, &targets, ((TItemWeapon *)this)->get_tp());
+                TTecGiZonde::create(owner, &cast_point, &targets, get_tp());
             }
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
-}
 }

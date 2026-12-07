@@ -96,14 +96,14 @@ void MagNodeOscillationState::update() {
                 value = minimum;
             }
         } else if (flags & 8) {
-            value = value + speed;
+            value += speed;
             limit = maximum;
             if (limit < value) {
                 value = limit;
                 flags &= ~8;
             }
         } else {
-            value = value - speed;
+            value -= speed;
             if (value < (limit = minimum)) {
                 value = limit;
                 flags |= 8;
@@ -180,10 +180,6 @@ s32 MagStats::has_photon_blast(u8 blast) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void MagStats::add_def(s16 amount) {
     s16 progress;
     s16 level;
@@ -193,7 +189,7 @@ void MagStats::add_def(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            def = def + amount;
+            def += amount;
             return;
         }
         if (level == 200) {
@@ -201,15 +197,10 @@ void MagStats::add_def(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            def = def + amount;
+            def += amount;
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
 
 void MagStats::add_pow(s16 amount) {
     s16 progress;
@@ -220,7 +211,7 @@ void MagStats::add_pow(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            pow = pow + amount;
+            pow += amount;
             return;
         }
         if (level == 200) {
@@ -228,16 +219,10 @@ void MagStats::add_pow(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            pow = pow + amount;
+            pow += amount;
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 void MagStats::add_dex(s16 amount) {
     s16 progress;
@@ -248,7 +233,7 @@ void MagStats::add_dex(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            dex = dex + amount;
+            dex += amount;
             return;
         }
         if (level == 200) {
@@ -256,15 +241,10 @@ void MagStats::add_dex(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            dex = dex + amount;
+            dex += amount;
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
 
 void MagStats::add_mind(s16 amount) {
     s16 progress;
@@ -275,7 +255,7 @@ void MagStats::add_mind(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            mind = mind + amount;
+            mind += amount;
             return;
         }
         if (level == 200) {
@@ -283,12 +263,10 @@ void MagStats::add_mind(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            mind = mind + amount;
+            mind += amount;
         }
     }
 }
-
-#pragma pop
 
 void MagStats::add_iq(s32 amount) {
     iq += amount;
@@ -301,7 +279,7 @@ void MagStats::add_iq(s32 amount) {
 }
 
 void MagStats::add_synchro(s32 amount) {
-    synchro = synchro + amount;
+    synchro += amount;
     if (synchro < 0) {
         synchro = 0;
     }
@@ -385,7 +363,7 @@ s32 TObjPlayer::get_photon_blast_charge() {
 }
 
 int TObjPlayer::is_frozen() {
-    return (state_flags >> 9) & 1;
+    return (state_flags & 0x200) != 0;
 }
 
 s16 MagStats::get_synchro() {
@@ -524,24 +502,21 @@ void TItemMag::cleanup() {
     item_mag_motions = NULL;
 }
 
-TItem *TItemMag::create(u8 *item) {
+TItem *TItemMag::create(TItemData *item) {
     if (item != NULL) {
         return new TItemMag(tl_05, item);
     }
     return NULL;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
-TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemMag::TItemMag(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     s32 i;
     stats.init();
     m_name = item_mag_class_name;
     action_cooldown = 0.0f;
     fullness_frames = 6300.0f;
     feeds_while_full = 2.0f;
-    ((TItemData *)item)->deserialize_mag(&stats);
+    item->deserialize_mag(&stats);
     stats.photon_blast_flags &= ~0x40;
     set_item_index(stats.get_level());
     set_attach_slot(EQUIP_SLOT_MAG);
@@ -552,8 +527,6 @@ TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     }
     load_param_record();
 }
-
-#pragma pop
 
 TItemMag::~TItemMag() {}
 
@@ -682,8 +655,8 @@ void TItemMag::render_equipped_shadow() {
 }
 
 void TItemMag::update_owned() {
-    if (stats.get_level() > 200 || (s16)stats.get_def_level() < 0 || (s16)stats.get_pow_level() < 0 ||
-        (s16)stats.get_dex_level() < 0 || (s16)stats.get_mind_level() < 0) {
+    if (stats.get_level() > 200 || stats.get_def_level() < 0 || stats.get_pow_level() < 0 ||
+        stats.get_dex_level() < 0 || stats.get_mind_level() < 0) {
         refresh_if_current_player();
     }
 }
@@ -984,7 +957,7 @@ s32 TItemMag::feed(TItemData *food) {
                 change.iq = table[4];
                 change.synchro = table[5];
                 owner_watch.set_flags(MAG_EVENT_FED);
-                if (0.0f != fullness_frames) {
+                if (fullness_frames != 0.0f) {
                     feeds_while_full += 1.0f;
                 } else {
                     fullness_frames = 6300.0f;
@@ -1066,7 +1039,7 @@ s8 TItemMag::collect_owner_events() {
             events |= MAG_EVENT_BOSS_AREA;
         }
     }
-    if (100.0f == (f32)owner->get_photon_blast_charge() && !owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
+    if ((f32)owner->get_photon_blast_charge() == 100.0f && !owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
         owner_watch.set_flags(MAG_EVENT_PB_FULL);
         events |= MAG_EVENT_PB_FULL;
     } else if ((f32)owner->get_photon_blast_charge() < 100.0f && owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
@@ -1423,7 +1396,11 @@ s32 TItemMag::evolve_rare_form() {
         dex = get_dex_level();
         mind = get_mind_level();
         def = get_def_level();
-        index = (u32)__cntlzw(check_class_equip_permission(owner, EQUIP_CLASS_ANY_MALE)) >> 5;
+        if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_MALE)) {
+            index = 0;
+        } else {
+            index = 1;
+        }
         index += section * 2;
         if (!check_class_equip_permission(owner, EQUIP_CLASS_ANY_HUNTER)) {
             if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_RANGER)) {
@@ -1801,19 +1778,13 @@ s32 TItemMag::is_owner_frozen() {
 }
 
 u32 TItemMag::is_owner_acting() {
-    u8 acting;
-
-    acting = 0;
-    if (owner->test_action_mask(PLAYER_ACTION_MASK_WALK) || owner->test_action_mask(PLAYER_ACTION_MASK_RUN)) {
-        acting = 1;
-    }
-    return acting;
+    return owner->test_action_mask(PLAYER_ACTION_MASK_WALK) || owner->test_action_mask(PLAYER_ACTION_MASK_RUN);
 }
 
 void TItemMag::tick_fullness_timer() {
-    if (0.0f != fullness_frames) {
+    if (fullness_frames != 0.0f) {
         fullness_frames -= 1.0f;
-        if (0.0f == fullness_frames) {
+        if (fullness_frames == 0.0f) {
             feeds_while_full = 0.0f;
         }
     }
@@ -1937,9 +1908,6 @@ void TItemMag::carry_over_stats(TItemData *data, TItem *mag) {
     data->data1.data_u8[1] = type;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TItemMag::resolve_color() {
     u8 color;
 
@@ -1948,7 +1916,7 @@ void TItemMag::resolve_color() {
     } else {
         color = owner->appearance.costume;
     }
-    color = color % 9;
+    color %= 9;
     if (color >= 7) {
         color = 9.0f * ((1.0f / 32768.0f) * (f32)rand());
     }
@@ -1957,5 +1925,3 @@ void TItemMag::resolve_color() {
     }
     stats.color = color;
 }
-
-#pragma pop

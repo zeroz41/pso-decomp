@@ -31,7 +31,6 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
-extern "C" {
 __declspec(section ".rodata") Angle3 df_demo3_zero_camera_angles = { 0, 0, 0 };
 ModelNodePositionEntry df_demo3_node_capture_entries[2] = { { 0 }, { -1 } };
 CameraPlayback df_demo3_camera_playback = { 0, 6, 0, 0.0f, 1.0f };
@@ -42,7 +41,7 @@ TObjDFDemo3 *TObjDFDemo3::create(TObject *parent, const Vec *position, s32 angle
 
 TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObjBase(parent) {
     BmlResource *cnt;
-    this->m_name = TObjDFDemo3::name;
+    this->m_name = name;
     VecCopy(&this->camera_position, position);
     this->camera_position.y = 0.0f;
     {
@@ -91,9 +90,6 @@ TObjDFDemo3::~TObjDFDemo3() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDFDemo3::run_task() {
     s32 current_timer;
     s32 next_timer;
@@ -115,7 +111,7 @@ void TObjDFDemo3::run_task() {
         }
     }
     if (timer == 134) {
-        particle = (TParticleCtrl *)spawn_particle_effect(&camera_position, 155);
+        particle = spawn_particle_effect(&camera_position, 155);
         if (particle != NULL) {
             particle->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
@@ -133,8 +129,6 @@ void TObjDFDemo3::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TObjDFDemo3::render() {
     f32 a = 1.0f;
@@ -167,5 +161,4 @@ void TObjDFDemo3::render() {
     if (a < 1.0f) {
         end_alpha_blend();
     }
-}
 }

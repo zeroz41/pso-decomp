@@ -63,21 +63,21 @@ void invalidate_creation_visual_record(void) {
 }
 
 void copy_char_name(const char *name) {
-    strncpy(character_creation_name_buffer, name, 12);
-    character_creation_name_buffer[12] = 0;
+    strncpy(character_creation_name_buffer, name, CHARACTER_NAME_LENGTH);
+    character_creation_name_buffer[CHARACTER_NAME_LENGTH] = 0;
 }
 
 void select_char_menu() {
     copy_char_name(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name);
 }
 
-s32 TObjCMMainMenu::validate_character_name(s8 *name) {
-    s8 buf[13];
-    s8 out[16];
+s32 TObjCMMainMenu::validate_character_name(char *name) {
+    char buf[13];
+    char out[16];
     s32 found;
-    s8 *p;
-    s8 *q;
-    strncpy((char *)buf, (const char *)name, sizeof(buf) - 1);
+    char *p;
+    char *q;
+    strncpy(buf, name, sizeof(buf) - 1);
     buf[sizeof(buf) - 1] = 0;
     found = 0;
     p = buf;
@@ -92,7 +92,7 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
         *name = 0;
         return 0;
     }
-    if (contains_profanity((char *)buf) != 0) {
+    if (contains_profanity(buf) != 0) {
         *name = 0;
         return 0;
     }
@@ -106,7 +106,7 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
         p++;
     }
     *q = 0;
-    if (contains_profanity((char *)out) != 0) {
+    if (contains_profanity(out) != 0) {
         *name = 0;
         return 0;
     }
@@ -114,17 +114,14 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
 }
 
 s32 get_current_char_flag() {
-    s32 x = (s8)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
-    return (u32)__cntlzw(-1 - x) >> 5;
+    s32 x = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
+    return x == -1 ? 1 : 0;
 }
 
 void reset_current_char_appearance(void) {
-    CharacterAppearanceFields *character_appearance_fields;
-    character_appearance_fields =
-        (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-    copy_player_visual_record((disp_data_part2 *)character_appearance_fields,
-                              (disp_data_part2 *)get_class_appearance_preset(0));
-    character_appearance_fields->section = -1;
+    disp_data_part2 *record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+    copy_player_visual_record(record, (disp_data_part2 *)get_class_appearance_preset(0));
+    record->section_id = -1;
 }
 
 int char_select_check_stub(void) {
@@ -234,7 +231,7 @@ s32 TCharaMaking::query_state() {
     return creation_main_menu_obj->get_selected_menu_entry_kind();
 }
 
-s32 calc_section_id_from_name(s8 *name) {
+s32 calc_section_id_from_name(char *name) {
     s32 sum = 0;
     s32 i;
     s32 r;
@@ -246,9 +243,6 @@ s32 calc_section_id_from_name(s8 *name) {
         sum = 0;
     return sum;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 f32 calc_character_height(CharacterAppearanceFields *appearance) {
     f32 a;
@@ -263,33 +257,19 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
     return __fmadds(v, a - b, b);
 }
 
-#pragma pop
-
 // Render flags OR'ed into model_render_flags for the hair pass. The original
 // loads them from .sdata2 (lwz) between the pool's 1.0 and 1/255, so they are
 // a const object, not a folded literal.
 static const s32 hair_render_flags[1] = { 0x81C };
 
-#pragma push
-#pragma opt_dead_assignments off
-#pragma opt_propagation off
-
 void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *character_appearance_fields,
                        s32 specialColor) {
     NJS_ARGB color;
-    s32 flags_masked;
-    s32 second;
-    s32 first;
-    s32 flags;
-    flags = model_render_flags;
-    first = chunk_polygon_flags_and_mask;
-    second = chunk_polygon_flags_or_mask;
-    flags_masked = flags & 0xFFFFFFDF;
-    model_render_flags = flags_masked;
-    saved_model_render_flags = flags;
-    saved_chunk_polygon_flags_and_mask = first;
-    saved_chunk_polygon_flags_or_mask = second;
-    model_render_flags = flags_masked | hair_render_flags[0];
+    saved_model_render_flags = model_render_flags;
+    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+    model_render_flags &= ~0x20;
+    model_render_flags |= hair_render_flags[0];
     if (alpha < 1.0f) {
         set_chunk_material_override_pair(-1, NJD_FST_UA);
     }
@@ -308,15 +288,12 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
     model_render_flags = saved_model_render_flags;
 }
 
-#pragma pop
-
 void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields *appearance) {
     draw_colored_hair(1.0f, model, appearance, 0);
 }
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id) {
-    s32 index;
-    index = class_id;
+    s32 index = class_id;
     if ((index < 0) || (index >= ARRAY_COUNT(class_appearance_preset_table))) {
         index = 0;
     }
@@ -355,12 +332,11 @@ s32 validate_player_visual_record(void *record) {
     s32 bad;
     s32 ok;
     s32 flags;
-    CharacterAppearanceFields *d;
+    CharacterAppearanceFields *d = (CharacterAppearanceFields *)record;
     s32 i;
     CharacterClassAppearance *row;
     s32 v;
     s32 lim;
-    d = (CharacterAppearanceFields *)record;
     bad = 0;
     ok = 1;
     flags = 0;
@@ -369,10 +345,8 @@ s32 validate_player_visual_record(void *record) {
     }
     if (bad == 0) {
         char *p;
-        char *end;
-        s32 found;
-        end = d->name + 13;
-        found = 0;
+        char *end = d->name + 13;
+        s32 found = 0;
         for (p = d->name; p < end; p++) {
             if (*p == 0) {
                 found = 1;
@@ -393,8 +367,7 @@ s32 validate_player_visual_record(void *record) {
         }
     }
     if (bad == 0) {
-        char *q;
-        q = d->name;
+        char *q = d->name;
         while (*q == ' ') {
             q++;
         }
@@ -407,7 +380,7 @@ s32 validate_player_visual_record(void *record) {
         ok = 0;
         d->name[3] = 0;
     }
-    if ((u32)(d->nameColor & 0xFF000000) != 0xFF000000) {
+    if ((d->nameColor & 0xFF000000) != 0xFF000000) {
         d->nameColor = -1;
     }
     if (d->section == -1) {
@@ -455,12 +428,12 @@ s32 validate_player_visual_record(void *record) {
 
 void TCharaMaking::clear_flag_bit0() {
     restore_alpha_ref();
-    model_render_flags = (model_render_flags & 0xfffffffe);
+    model_render_flags &= ~0x1;
 }
 
 void TCharaMaking::enable_making() {
     model_render_flags = (model_render_flags | 0x1);
-    set_alpha_ref_override((u8)0x1F);
+    set_alpha_ref_override(0x1F);
 }
 
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,
@@ -469,9 +442,8 @@ void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextu
     CharacterTextureList **hairTextures;
     CharacterTextureList **headTextures;
     CharacterTextureList *source;
-    CharacterClassAppearance *class_entry;
+    CharacterClassAppearance *class_entry = &class_appearance_table[character_display_index(appearance)];
     CharacterTextureList *head_source;
-    class_entry = &class_appearance_table[character_display_index(appearance)];
     hair->present = 0;
     definition = class_entry;
     hairTextures = definition->hairTextures;
@@ -531,18 +503,17 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
                                                              CharacterTextureList *source) {
     if (source->count <= 8) {
         int index;
-        NJS_TEXNAME *slot;
+        NJS_TEXNAME *slot = list.textures = entries;
         const char **entry;
         char *name;
-        slot = list.textures = entries;
         index = 0;
         list.nbTexture = source->count;
         entry = source->entries;
         for (; index < source->count; ++index, ++entry, ++slot) {
             name = names[index];
             strlen(*entry);
-            strncpy(name, *entry, 31);
-            name[31] = 0;
+            strncpy(name, *entry, sizeof(names[0]) - 1);
+            name[sizeof(names[0]) - 1] = 0;
             if (definition->counts[0] > 0) {
                 char *digit = &name[6];
                 if (*digit++ != '0' || *digit != '0') {
@@ -573,13 +544,13 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
                 }
             }
             if (name[4] == 'c') {
-                if (appearance->flags & 1 || (s8)appearance->section == -1)
+                if (appearance->flags & 1 || appearance->section == -1)
                     name[8] = 'z';
                 else
                     name[8] = appearance->section + 'a';
             }
             slot->filename = name;
-            slot->texaddr = 0;
+            slot->texture = NULL;
             slot->attr = 0;
         }
     }
@@ -629,7 +600,7 @@ s32 TCharaMaking::update_main_menu() {
     if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();
         dressing_room = 0;
-        if ((s32)creation_dressing_room_mode_flag == 1) {
+        if (creation_dressing_room_mode_flag == 1) {
             dressing_room = 1;
         }
         TSaveChCr::create(dressing_room);
@@ -663,7 +634,7 @@ TCharaMaking::~TCharaMaking() {
 }
 
 TCharaMaking::TCharaMaking(TObject *parent) : TObject(parent) {
-    m_name = TCharaMaking::name;
+    m_name = name;
     new TCMCharacter(this);
     creation_main_menu_obj = TObjCMMainMenu::create(this);
     light_pitch = ANGLE_DEGREES(30);

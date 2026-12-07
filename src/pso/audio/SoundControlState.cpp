@@ -294,67 +294,65 @@ __declspec(section ".data") SoundEffectRange sound_effect_range_nb_env = { 0x56E
 __declspec(section ".data") SoundEffectRange sound_effect_range_t_enemy = { 0x4FD, 0x557 };
 __declspec(section ".data") SoundEffectRange sound_effect_range_t_env = { 0x4D9, 0x4FC };
 
-SoundEffectBankRoutes sound_effect_bank_range_routes = {
-    {
-        &sound_effect_range_player,
-        &sound_effect_range_weapon,
-        &sound_effect_range_technic,
-        0,
-        0,
-        &sound_effect_range_system,
-        0,
-    },
-    {
-        0,
-        0,
-        &sound_effect_range_f_enemy,
-        &sound_effect_range_b1_enemy,
-        &sound_effect_range_c_enemy,
-        &sound_effect_range_b2_enemy,
-        &sound_effect_range_m_enemy,
-        &sound_effect_range_b3_enemy,
-        &sound_effect_range_a_enemy,
-        &sound_effect_range_b4_enemy,
-        &sound_effect_range_d1_enemy,
-        &sound_effect_range_d2_enemy,
-        &sound_effect_range_j_enemy,
-        &sound_effect_range_b7_enemy,
-        &sound_effect_range_v1_enemy,
-        &sound_effect_range_v2_enemy,
-        &sound_effect_range_w_enemy,
-        &sound_effect_range_b81_enemy,
-        &sound_effect_range_b5_enemy,
-        &sound_effect_range_nb_enemy,
-        &sound_effect_range_t_enemy,
-        &sound_effect_range_b6_enemy,
-    },
-    {
-        0,
-        &sound_effect_range_city,
-        &sound_effect_range_f_env,
-        0,
-        &sound_effect_range_c_env,
-        0,
-        &sound_effect_range_m_env,
-        0,
-        &sound_effect_range_a_env,
-        0,
-        &sound_effect_range_d1_env,
-        &sound_effect_range_d2_env,
-        &sound_effect_range_j_env,
-        0,
-        &sound_effect_range_v1_env,
-        &sound_effect_range_v2_env,
-        &sound_effect_range_w_env,
-        0,
-        0,
-        &sound_effect_range_nb_env,
-        &sound_effect_range_t_env,
-        0,
-    },
-    {
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &sound_effect_range_b82_enemy, 0, 0, 0, 0,
-    },
+SoundEffectRange *sound_effect_group_ranges[SOUND_EFFECT_GROUP_COUNT] = {
+    &sound_effect_range_player,
+    &sound_effect_range_weapon,
+    &sound_effect_range_technic,
+    0,
+    0,
+    &sound_effect_range_system,
+    0,
+};
+SoundEffectRange *sound_effect_area_enemy_ranges[SOUND_ROUTE_COUNT] = {
+    0,
+    0,
+    &sound_effect_range_f_enemy,
+    &sound_effect_range_b1_enemy,
+    &sound_effect_range_c_enemy,
+    &sound_effect_range_b2_enemy,
+    &sound_effect_range_m_enemy,
+    &sound_effect_range_b3_enemy,
+    &sound_effect_range_a_enemy,
+    &sound_effect_range_b4_enemy,
+    &sound_effect_range_d1_enemy,
+    &sound_effect_range_d2_enemy,
+    &sound_effect_range_j_enemy,
+    &sound_effect_range_b7_enemy,
+    &sound_effect_range_v1_enemy,
+    &sound_effect_range_v2_enemy,
+    &sound_effect_range_w_enemy,
+    &sound_effect_range_b81_enemy,
+    &sound_effect_range_b5_enemy,
+    &sound_effect_range_nb_enemy,
+    &sound_effect_range_t_enemy,
+    &sound_effect_range_b6_enemy,
+};
+SoundEffectRange *sound_effect_area_env_ranges[SOUND_ROUTE_COUNT] = {
+    0,
+    &sound_effect_range_city,
+    &sound_effect_range_f_env,
+    0,
+    &sound_effect_range_c_env,
+    0,
+    &sound_effect_range_m_env,
+    0,
+    &sound_effect_range_a_env,
+    0,
+    &sound_effect_range_d1_env,
+    &sound_effect_range_d2_env,
+    &sound_effect_range_j_env,
+    0,
+    &sound_effect_range_v1_env,
+    &sound_effect_range_v2_env,
+    &sound_effect_range_w_env,
+    0,
+    0,
+    &sound_effect_range_nb_env,
+    &sound_effect_range_t_env,
+    0,
+};
+SoundEffectRange *sound_effect_area_enemy_extra_ranges[SOUND_ROUTE_COUNT] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &sound_effect_range_b82_enemy, 0, 0, 0, 0,
 };
 
 u16 sound_bank_file_indices[SOUND_BANK_COUNT][4] = {
@@ -573,13 +571,13 @@ s32 SoundControlState::init_sound_aux_effects() {
         return 1;
     }
     reverb_level = 0.0f;
-    reverb.disabled = 0;
-    reverb.parameterTime = 2.0f;
-    reverb.parameterPreDelay = 0.1f;
-    reverb.parameterDamping = 0.6f;
-    reverb.parameterColoration = 0.9f;
-    reverb.parameterCrossTalk = 0.0f;
-    reverb.parameterMix = 1.0f;
+    reverb.tempDisableFX = 0;
+    reverb.time = 2.0f;
+    reverb.preDelay = 0.1f;
+    reverb.damping = 0.6f;
+    reverb.coloration = 0.9f;
+    reverb.crosstalk = 0.0f;
+    reverb.mix = 1.0f;
     chorus.baseDelay = 15;
     chorus.variation = 0;
     chorus.period = 500;
@@ -620,11 +618,10 @@ s32 SoundControlState::reset_sound_state() {
 }
 
 s32 SoundControlState::update_sound_frame() {
-    s32 t;
+    s32 t = OSGetTick();
     s32 i;
     s32 j;
     s32 n;
-    t = OSGetTick();
     elapsed = t - tick;
     tick = t;
     ms = OSTicksToMilliseconds(elapsed);
@@ -690,7 +687,7 @@ s32 SoundControlState::start_sound_bank_load(int id) {
         }
     }
     for (i = 0; i < ARRAY_COUNT(bank_file_handles); i++) {
-        ADXF_ReadNw(bank_file_handles[i], (s32)(bank_file_sizes[i] / 0x800), ents[id].file_data[i]);
+        ADXF_ReadNw(bank_file_handles[i], bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
         set_entry_params(&bank_file_handles[i], i, bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
     }
     return 0;
@@ -814,51 +811,31 @@ s32 SoundControlState::is_ready() {
     return (u8)(load_state == SOUND_LOAD_READY);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
-    u8 *t = (u8 *)&sound_bank_file_sizes;
     s32 result = -1;
-    ResolveSoundEffectBankRange *r = NULL;
+    SoundEffectRange *r = NULL;
     switch (kind) {
     case 0:
         switch (bank) {
         case SOUND_EFFECT_GROUP_PLAYER:
         case SOUND_EFFECT_GROUP_WEAPON:
         case SOUND_EFFECT_GROUP_TECHNIC:
-        case SOUND_EFFECT_GROUP_SYSTEM: {
-            s32 off = bank * 4;
-            u8 *a = t + 0x728;
-            r = *(ResolveSoundEffectBankRange **)(a + off);
-        } break;
+        case SOUND_EFFECT_GROUP_SYSTEM:
+            r = sound_effect_group_ranges[bank];
+            break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x744;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_enemy_ranges[owner->group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENV:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x79C;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_env_ranges[owner->group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY_EXTRA:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x7F4;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_enemy_extra_ranges[owner->group_state];
             }
             break;
         }
@@ -869,12 +846,6 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
     }
     return result;
 }
-
-#pragma pop
-#pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_assignments on
 
 s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
     s32 i;
@@ -937,13 +908,6 @@ found:
     return i;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
     if (slot < 0 || slot >= 32) {
         return;
@@ -963,8 +927,6 @@ s32 get_sound_voice_state(s32 voice) {
     }
     return -9;
 }
-
-#pragma pop
 
 void SoundControlState::set_reverb_level(f32 level) {
     f32 clamped;

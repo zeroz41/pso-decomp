@@ -23,10 +23,7 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
-extern "C" {
 __declspec(section ".rodata") extern const char TObjResultWin_class_name[];
 __declspec(section ".rodata") extern const char challenge_result_time_format[];
 __declspec(section ".rodata") extern const char challenge_result_total_time_format[];
@@ -49,7 +46,7 @@ __declspec(section ".sdata2") extern const char challenge_result_newline[] = "\n
 void TWindowMenu::disable_input() {
     menu_flags |= 0x40;
 }
-}
+
 const char *TObjResultWin::class_name = TObjResultWin_class_name;
 
 int get_current_lobby_id(void) {
@@ -74,13 +71,13 @@ void TObjResultWin::build_result_text() {
     for (i = 0; i < ARRAY_COUNT(m_text); i++) {
         m_text[i] = 0;
     }
-    c = m_result.summary.stage_index + '1';
+    c = m_result.stage_index + '1';
     split_challenge_time(m_result.current.time, &h, &m, &sec);
     sprintf(tmp, challenge_result_time_format, get_message_text(TEXT_GAME_MESSAGES_CLEAR_TIME),
             get_message_text(TEXT_GAME_MESSAGES_STAGE), c, h, m, sec);
     strncat(m_text, tmp, 48);
-    if (m_result.summary.total_time != 0) {
-        split_challenge_time(m_result.summary.total_time, &h2, &m2, &s2);
+    if (m_result.total_time != 0) {
+        split_challenge_time(m_result.total_time, &h2, &m2, &s2);
         sprintf(tmp, challenge_result_total_time_format, get_message_text(TEXT_GAME_MESSAGES_TOTAL_TIME), h2, m2, s2);
         strncat(m_text, tmp, 48);
     }
@@ -138,8 +135,8 @@ void TObjResultWin::run_task() {
         if (countdown < 0) {
             m_countdown = 0;
         }
-        if ((s32)m_close_requested != 0) {
-            if ((s32)m_countdown == 0) {
+        if (m_close_requested != 0) {
+            if (m_countdown == 0) {
                 m_window->close();
                 queue_destruction();
             }
@@ -150,13 +147,12 @@ void TObjResultWin::run_task() {
 }
 
 void TObjResultWin::create_window() {
-    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)),
-                                      (const f32 *)challenge_result_window_extent, 1);
+    m_window = TWindowMessage::create(get_window_layout_position(65), challenge_result_window_extent, 1);
     if (m_window != NULL) {
         if (TCameraCtrl::get_camera_id() == 4) {
             m_window->set_position_xy(0.75f, 0.75f);
         }
-        m_window->append_line(m_text, (int)0);
+        m_window->append_line(m_text, 0);
         m_window->set_depth(36999.0f);
     }
 }
@@ -174,11 +170,7 @@ TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *resul
 
 ChallengeResultRecord *copy_challenge_result_record(ChallengeResultRecord *destination,
                                                     const ChallengeResultRecord *source) {
-    ResultCopyRecord *d = (ResultCopyRecord *)destination;
-    const ResultCopyRecord *s = (const ResultCopyRecord *)source;
-    d->summary = s->summary;
-    d->previous = s->previous;
-    d->current = s->current;
+    *destination = *source;
     return destination;
 }
 

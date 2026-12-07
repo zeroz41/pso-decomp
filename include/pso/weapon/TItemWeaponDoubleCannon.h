@@ -5,8 +5,8 @@
 
 class TItemWeaponDoubleCannon : public TItemWeapon {
 public:
-    TItemWeaponDoubleCannon(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDoubleCannon(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDoubleCannon();
     virtual void transform_model_node();
     void fire_special_shots();

@@ -36,6 +36,8 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/system/BmlResource.h"
 
+#pragma optimization_level 2
+
 // Owner token for tmp_buf_use_req/tmp_buf_release_if_owner, like TQuestListVM's tmp_buf_owner_name
 static const char online_tmp_buf_owner_name[] = "quest_online";
 const char *quest_list_online_class_name = "TQuestListOnline";
@@ -219,7 +221,7 @@ void TQuestListOnline::show_info_window() {
         }
     }
     if (quest_list_online_selected_quest_info != NULL) {
-        info_window->append_line(quest_list_online_selected_quest_info->text, (int)0x80);
+        info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
     }
     this->set_state(QUEST_LIST_ONLINE_SELECT);
 }
@@ -231,7 +233,7 @@ void TQuestListOnline::handle_list_selection() {
     if (list_window != NULL) {
         s32 sel = list_window->get_cursor_value();
         if (description_window != NULL && sel != selected_index) {
-            description_window->append_line((quest_list_online_quest_list_buffer->entries[sel].short_description),
+            description_window->append_line(quest_list_online_quest_list_buffer->entries[sel].short_description,
                                             (int)0x80);
         }
         if (info_window != NULL && sel != selected_index) {
@@ -243,8 +245,7 @@ void TQuestListOnline::handle_list_selection() {
     if (list_window != NULL && list_window->is_decided()) {
         if (selection_stage == 0) {
             s32 idx = list_window->get_cursor_value();
-            __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag,
-                                                          &quest_list_online_quest_list_buffer->entries[idx].tag);
+            selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
             switch (quest_list_online_quest_list_buffer->entries[idx].tag.m_tag0) {
             case 1:
                 online_quest_list_state = EPISODE_1;
@@ -268,8 +269,7 @@ void TQuestListOnline::handle_list_selection() {
             return;
         } else if (selection_stage == 1) {
             s32 idx = list_window->get_cursor_value();
-            __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag,
-                                                          &quest_list_online_quest_list_buffer->entries[idx].tag);
+            selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
             TLobby::protocol_instance->send_info(selected_entry.tag);
             set_state(QUEST_LIST_ONLINE_WAIT);
             selection_stage++;
@@ -302,10 +302,6 @@ void TQuestListOnline::request_download_buffer() {
     }
 }
 
-#pragma push
-#pragma optimization_level 2
-#pragma dont_inline on
-
 void TQuestListOnline::decompress_quest_list_buffers() {
     quest_bin_decompressed_size =
         prs_decompress_buffer(quest_list_online_bin_download_state.buffer, quest_list_online_decompression_cursor);
@@ -316,8 +312,6 @@ void TQuestListOnline::decompress_quest_list_buffers() {
     online_quest_dat_buffer = quest_list_online_decompression_cursor;
     set_state(QUEST_LIST_ONLINE_DOWNLOADED);
 }
-
-#pragma pop
 
 void TQuestListOnline::handle_quest_confirm() {
     s32 v;
@@ -350,7 +344,7 @@ void TQuestListOnline::handle_quest_confirm() {
             if (this->sequence != NULL) {
                 sequence->display_guild_message(GUILD_TEXT_PARTY_NOT_READY, 1);
             }
-            ((TWindowMenu *)(this->confirm_window))->clear_flag_and_release();
+            (this->confirm_window)->clear_flag_and_release();
             return;
         }
         if (v == 1) {
@@ -492,7 +486,7 @@ u8 TQuestListOnline::get_unlocked_tier() {
         case EPISODE_2:
             return (u8)party_min_cleared_stages(RECORD_SET_EP2);
         default:
-            return 0U;
+            return 0;
         }
     } else {
         if (get_story_flag(STORY_FLAG_DARK_FALZ_FIRST_FORM_DEFEATED) != 0) {

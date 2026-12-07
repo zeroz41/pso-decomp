@@ -32,8 +32,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 // The GX light id of each point light slot.
 int light_type_id_table[3] = { 2, 3, 4 };
@@ -112,19 +110,17 @@ void register_actor_light(s32 id, TObjLight *light) {
     }
 }
 
-void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
-    NJS_ARGB *color_njsargb = (NJS_ARGB *)color;
-    s32 add;
+void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
+    s32 add = 1;
     s32 i;
     ActorLight *e;
-    add = 1;
     if (light_count < ARRAY_COUNT(light_table)) {
         for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             e = &light_table[i];
             if (id == e->id) {
                 light_table[i].id = id;
                 VecCopy(&e->direction, dir);
-                copy_argb(&e->color, color_njsargb);
+                copy_argb(&e->color, color);
                 add = 0;
                 light_table[i].flags |= 2;
                 break;
@@ -136,7 +132,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
         if (add) {
             light_table[light_count].id = id;
             VecCopy(&light_table[light_count].direction, dir);
-            copy_argb(&light_table[light_count].color, color_njsargb);
+            copy_argb(&light_table[light_count].color, color);
             light_table[light_count].flags |= 2;
             light_count++;
         }
@@ -145,10 +141,9 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
 
 void publish_actor_light_scalars(u32 id, f32 intensity, f32 ambient) {
     s32 count = light_count;
-    s32 add;
+    s32 add = 1;
     s32 i;
     ActorLight *e;
-    add = 1;
     if (count < ARRAY_COUNT(light_table)) {
         for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             if (id == light_table[i].id) {
@@ -364,7 +359,7 @@ void init_map_lights(LightEntry *entry) {
     direction.x = entry->direction.x;
     direction.y = entry->direction.y;
     direction.z = entry->direction.z;
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     scene_light_state.direction.x = direction.x;
@@ -390,7 +385,7 @@ void init_menu_scene_lights(LightEntry *entry, s32) {
     direction.x = entry->direction.x;
     direction.y = entry->direction.y;
     direction.z = entry->direction.z;
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     scene_light_state.direction.x = direction.x;
@@ -497,8 +492,7 @@ void TSceneAmbientLight::update_stub() {}
 
 PointLight *TObjLight::alloc_light_slot() {
     s32 i;
-    PointLight **slot;
-    slot = light_slots;
+    PointLight **slot = light_slots;
     for (i = 0; i < ARRAY_COUNT(light_slots); slot++, i++) {
         if (*slot == NULL) {
             *slot = new PointLight(i);

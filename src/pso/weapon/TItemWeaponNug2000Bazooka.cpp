@@ -10,14 +10,14 @@
 
 TItemWeaponNug2000Bazooka::~TItemWeaponNug2000Bazooka() {}
 
-TItem *create_nug2000_bazooka(u8 *item) {
+TItem *create_nug2000_bazooka(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponNug2000Bazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

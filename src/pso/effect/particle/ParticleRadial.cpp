@@ -24,8 +24,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
@@ -135,13 +133,13 @@ void TParticleRadial::render() {
         end.y = start.y + step.y;
         end.z = start.z + step.z;
         len = vector_length(&step);
-        if (0.0f == len) {
+        if (len == 0.0f) {
             return;
         }
         project_world_to_screen(NULL, &start, &start_screen.x);
         project_world_to_screen(NULL, &end, &end_screen.x);
-        end_screen.x = end_screen.x - start_screen.x;
-        end_screen.y = end_screen.y - start_screen.y;
+        end_screen.x -= start_screen.x;
+        end_screen.y -= start_screen.y;
         sprite.angle = (s16)(RADIANS_TO_ANGLE * atan2_float(end_screen.y, end_screen.x));
         sprite.scale_x = param->streak_width * len;
         sprite.scale_y = param->streak_height * len;
@@ -149,14 +147,14 @@ void TParticleRadial::render() {
         sprite.scale_x = size_x;
         sprite.scale_y = size_y;
     }
-    sprite.scale_x = sprite.scale_x * scale_x;
-    sprite.scale_y = sprite.scale_y * scale_y;
+    sprite.scale_x *= scale_x;
+    sprite.scale_y *= scale_y;
     draw_flags = flags;
     if (draw_flags & 0x200) {
         if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
             Angle3 angles = radial_particle_zero_angles;
             Vec at;
-            direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);
+            direction_to_rotation_xz(&step, &angles.x, &angles.z);
             if (param->flags & 4) {
                 at.x = sprite.pos.x + sprite.offset.x;
                 at.y = sprite.pos.y + sprite.offset.y;
@@ -309,7 +307,7 @@ void TParticleRadial::run_task() {
 }
 
 void TParticleRadial::check_radial_particle_retire() {
-    if ((age >= 1.0f) || (0.0f == vec_squared_length(&step))) {
+    if ((age >= 1.0f) || (vec_squared_length(&step) == 0.0f)) {
         queue_destruction();
     }
 }

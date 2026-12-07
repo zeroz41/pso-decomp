@@ -204,24 +204,23 @@ s32 ppp_start(NetConnectCfg *cfg) {
     return -1;
 }
 
-#pragma push
-#pragma cplusplus off
 s16 ppp_get_link_status(NetLinkStatus *status)
 {
   u8 *base;
   IpcpConfig *b;
   u32 *peer_addr;
-  PppFsm *q;
+  PppFsm *ipv6cp;
+  PppFsm *ipcp;
   Ipv6cpConfig *a;
   u32 v0;
   u32 v1;
   lock_mutex(net_thread_state.mutex);
   base = (u8 *)&ppp_proto_blocks;
-  /* The byte offset keeps the block address load after the mutex call. */
-  q = (PppFsm *)(base + offsetof(PppProtoBlocks, ipv6cp));
-  a = q->ipv6cp_config;
-  b = ((PppProtoBlocks *)base)->ipcp.ipcp_config;
-  if (((PppProtoBlocks *)base)->ipcp.state == 5)
+  ipv6cp = &((PppProtoBlocks *)base)->ipv6cp;
+  ipcp = &((PppProtoBlocks *)base)->ipcp;
+  a = ipv6cp->ipv6cp_config;
+  b = ipcp->ipcp_config;
+  if (ipcp->state == 5)
   {
     status->link_up = 1;
   }
@@ -235,7 +234,7 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   status->dns_local_secondary = b->local.want.dns[1];
   status->dns_peer_primary = b->peer.want.dns[0];
   status->dns_peer_secondary = b->peer.want.dns[1];
-  if (q->state == 5)
+  if (ipv6cp->state == 5)
   {
     status->ppp_up = 1;
   }
@@ -258,7 +257,6 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   unlock_mutex(net_thread_state.mutex);
   return 0;
 }
-#pragma pop
 
 /* Copies a connection config block (cfg) into the session state at net_session when not connected; runs the user callback if flag bit 2 is set. */
 s16 NetApplyConnectionConfig(NetConnectCfg *cfg) {
@@ -492,7 +490,7 @@ await_link:
         ok = 1;
         break;
     case 0:
-        rc = pap_connect((u8 *)g->user, (u8 *)g->password, 0x80);
+        rc = pap_connect(g->user, g->password, 0x80);
         if (rc != 0) {
             LOBBY_NOTIFY();
             return 0;
@@ -500,7 +498,7 @@ await_link:
         ok = 1;
         break;
     case 2:
-        rc = chap_connect((u8 *)g->user, (u8 *)g->password, 0x82);
+        rc = chap_connect(g->user, g->password, 0x82);
         if (rc != 0) {
             LOBBY_NOTIFY();
             return 0;
@@ -515,7 +513,7 @@ await_link:
         for (attempt = 0; attempt < 2; attempt++) {
             u16 st = ppp_auth_protocol;
             if (st == 0x80) {
-                rc = pap_connect((u8 *)g->user, (u8 *)g->password, st);
+                rc = pap_connect(g->user, g->password, st);
                 if (rc == 0) {
                     ok = 1;
                     break;
@@ -525,7 +523,7 @@ await_link:
                     return 0;
                 }
             } else if (st == 0x82) {
-                rc = chap_connect((u8 *)g->user, (u8 *)g->password, st);
+                rc = chap_connect(g->user, g->password, st);
                 if (rc == 0) {
                     ok = 1;
                     break;

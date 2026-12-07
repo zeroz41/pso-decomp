@@ -41,7 +41,7 @@ void TObjNpcSoutokufu::close_dialog_window() {
     }
 }
 
-void *TObjNpcSoutokufu::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcSoutokufu::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcSoutokufu(control, set_data);
 }

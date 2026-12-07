@@ -34,7 +34,7 @@ struct TBoss7Joint : public TObjEneDD {
     void store_position();
     void run_task();
     s32 init_params();
-    int is_part_active();
+    u32 is_part_active();
     static const char *name;
 };
 

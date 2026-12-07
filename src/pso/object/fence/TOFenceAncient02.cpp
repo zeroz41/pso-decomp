@@ -56,7 +56,7 @@ void TOFenceAncient02::unload_resources() {
         }
     }
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

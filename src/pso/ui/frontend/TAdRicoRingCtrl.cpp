@@ -74,9 +74,9 @@ TAdRicoRing *TAdRicoRingCtrl::create(TObject *parent) {
 }
 
 TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
-    m_name = TAdRicoRing::class_name;
-    model = get_bml_model(TAdRicoRing::resource_bundle, 0);
-    textures = get_bml_texlist(TAdRicoRing::resource_bundle, 0);
+    m_name = class_name;
+    model = get_bml_model(resource_bundle, 0);
+    textures = get_bml_texlist(resource_bundle, 0);
     scale[3] = 0.0f;
     scale[2] = 0.0f;
     scale[1] = 0.0f;
@@ -173,7 +173,7 @@ void TAdRicoRing::start_anim(f32 duration) {
         flags.clear(2);
     }
     flags.set(1);
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         scale_step[0] = (-1.0f - scale[0]) / duration;
         step = (-1.0f - scale[1]) / duration;
         scale_step[1] = step;
@@ -189,7 +189,7 @@ void TAdRicoRing::start_fade(f32 duration) {
         flags.clear(1);
     }
     flags.set(2);
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         scale_step[0] = (target_scale - scale[0]) / duration;
         step = (target_scale - scale[1]) / duration;
         scale_step[1] = step;
@@ -199,7 +199,7 @@ void TAdRicoRing::start_fade(f32 duration) {
 }
 
 TAdRicoRingCtrl::TAdRicoRingCtrl(TObject *parent) : TObject(parent) {
-    m_name = TAdRicoRingCtrl::class_name;
+    m_name = class_name;
     rings[0] = create(tl_04);
     TAdRicoRing *ring = rings[0];
     if (ring != NULL) {
@@ -227,9 +227,6 @@ TAdRicoRingCtrl::~TAdRicoRingCtrl() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdRicoRingCtrl::run_task() {
     f32 value;
     fade += fade_step;
@@ -243,13 +240,8 @@ void TAdRicoRingCtrl::run_task() {
     }
 }
 
-#pragma pop
-
 // inferred: the ring's base position the fade corners are laid out from
 const f32 rico_ring_base_pos[3] = { 1.8f, 0.3f, -5.0f };
-
-#pragma push
-#pragma opt_common_subs off
 
 void TAdRicoRingCtrl::render() {
     f32 t = fade;
@@ -281,25 +273,18 @@ void TAdRicoRingCtrl::render() {
         rico_ring_quad_z_far = 50.0f + rico_ring_base_pos[2];
     }
     if (rico_ring_quad_vertices_ready == 0) {
-        f32 b = rico_ring_quad_y_top;
-        f32 c = rico_ring_quad_z_near;
-        f32 d = rico_ring_quad_x_max;
-        f32 a = rico_ring_quad_x_min;
-        f32 e = rico_ring_quad_y_bottom;
-        f32 g = rico_ring_quad_z_far;
-        f32 *v = (f32 *)rico_ring_quad_vertices;
-        v[0] = a;
-        v[1] = b;
-        v[2] = c;
-        v[3] = d;
-        v[4] = b;
-        v[5] = c;
-        v[6] = d;
-        v[7] = e;
-        v[8] = g;
-        v[9] = a;
-        v[10] = e;
-        v[11] = g;
+        rico_ring_quad_vertices[0].x = rico_ring_quad_x_min;
+        rico_ring_quad_vertices[0].y = rico_ring_quad_y_top;
+        rico_ring_quad_vertices[0].z = rico_ring_quad_z_near;
+        rico_ring_quad_vertices[1].x = rico_ring_quad_x_max;
+        rico_ring_quad_vertices[1].y = rico_ring_quad_y_top;
+        rico_ring_quad_vertices[1].z = rico_ring_quad_z_near;
+        rico_ring_quad_vertices[2].x = rico_ring_quad_x_max;
+        rico_ring_quad_vertices[2].y = rico_ring_quad_y_bottom;
+        rico_ring_quad_vertices[2].z = rico_ring_quad_z_far;
+        rico_ring_quad_vertices[3].x = rico_ring_quad_x_min;
+        rico_ring_quad_vertices[3].y = rico_ring_quad_y_bottom;
+        rico_ring_quad_vertices[3].z = rico_ring_quad_z_far;
         rico_ring_quad_vertices_ready = 1;
     }
     draw_tri_fan_3d(&rico_ring_quad, 4, 6);
@@ -315,8 +300,6 @@ void TAdRicoRingCtrl::render() {
     }
 }
 
-#pragma pop
-
 void TAdRicoRingCtrl::start_fade_all(f32 duration) {
     s32 i;
     for (i = 0; i != 2; i++) {
@@ -324,7 +307,7 @@ void TAdRicoRingCtrl::start_fade_all(f32 duration) {
             rings[i]->start_fade(duration);
         }
     }
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         fade_step = -1.0f / duration;
     }
 }
@@ -338,7 +321,7 @@ void TAdRicoRingCtrl::start_rings_anim(f32 duration) {
         }
     }
     f32 t = 2.0f + duration;
-    if (0.0f != t) {
+    if (t != 0.0f) {
         fade_step = 1.0f / t;
     }
 }

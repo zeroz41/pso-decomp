@@ -55,7 +55,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/system/TScreenFadeController.h"
-#include "pso/system/ByteBlocks.h"
 #include "pso/map/Episode.h"
 
 extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";
@@ -640,7 +639,7 @@ TQuestThread::TQuestThread(TQuestManager *root, s32 label) : TObject(root) {
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     if (ctx.pc == -1) {
-        ((TObject *)this)->queue_destruction();
+        TObject::queue_destruction();
     }
 }
 
@@ -684,7 +683,7 @@ void TQuestThread::run_task() {
         state = ctx.dispatch();
         break;
     case QST_SUSPEND_RETURN:
-        ((TObject *)this)->queue_destruction();
+        TObject::queue_destruction();
         break;
     case QST_SUSPEND_EXIT:
         queue_destruction(parent);
@@ -710,7 +709,7 @@ void TQuestThread::run_task() {
             }
             if (test_pressed_buttons_packed(pad, BUTTON_START)) {
                 close_windows();
-                ((TObject *)this)->queue_destruction();
+                TObject::queue_destruction();
             }
         }
         break;
@@ -793,42 +792,9 @@ void TQuestThread::destroy_all_in(TObject *parent) {
     }
 }
 
-void QuestVmContext::copy(QuestVmContext *src) {
-    saddr tmp;
-    saddr to;
-    u8 *from;
-    tmp = (saddr)src->code;
-    from = (u8 *)src + 0x30;
-    to = (saddr)((u8 *)this + 0x30);
-    code = (u8 *)tmp;
-    function_table = src->function_table;
-    registers = src->registers;
-    message_window = src->message_window;
-    list_window = src->list_window;
-    result_register = src->result_register;
-    pad_18 = src->pad_18;
-    call_stack_depth = src->call_stack_depth;
-    pc = src->pc;
-    pad_24 = src->pad_24;
-    pad_28 = src->pad_28;
-    message_speaker = src->message_speaker;
-    tmp = *(s32 *)((s8 *)src + 0x30);
-    *(s32 *)((s8 *)this + 0x30) = tmp;
-    *(ByteBlock_20 *)(to + 4) = *(const ByteBlock_20 *)((saddr)from + 4);
-    to = (saddr)((u8 *)this + 0x50);
-    from = (u8 *)src + 0x50;
-    *(ByteBlock_100 *)(to + 4) = *(const ByteBlock_100 *)((saddr)from + 4);
-    pad_154 = src->pad_154;
-    pad_155 = src->pad_155;
-    pad_156 = src->pad_156;
-    pad_158 = src->pad_158;
-    item_name_entry = src->item_name_entry;
-    item_name_select = src->item_name_select;
-    item_ok_window = src->item_ok_window;
-    pack_select_window = src->pack_select_window;
-    pack_select_help_window = src->pack_select_help_window;
-    statistic_arg1 = src->statistic_arg1;
-    statistic_arg2 = src->statistic_arg2;
+QuestVmContext *QuestVmContext::copy(QuestVmContext *src) {
+    *this = *src;
+    return this;
 }
 
 TQuestThreadBoard::TQuestThreadBoard(TQuestManager *root, s32 label) : TObject(NULL) {
@@ -985,9 +951,9 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     m_name = obj_item_name_entry_class_name;
     keyboard = new TKeyBoardControl(this, ITEM_NAME_ENTRY_LENGTH, 0, 1, local_client_id);
     if (keyboard != NULL) {
-        keyboard->set_sub_position((u8 *)get_window_layout_position(191));
-        keyboard->set_soft_position((u8 *)get_window_layout_position(192));
-        keyboard->set_hard_position((u8 *)get_large_vec2());
+        keyboard->set_sub_position(get_window_layout_position(191));
+        keyboard->set_soft_position(get_window_layout_position(192));
+        keyboard->set_hard_position(get_large_vec2());
     }
     prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (prompt_menu != NULL) {
@@ -1055,15 +1021,15 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     selection_menu->set_depth(39000.0f);
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
+    message_window = create_message_window_for_size(get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(TEXT_GAME_MESSAGES_CHOOSE_REWARD_TYPE), 0x81);
+        message_window->append_line(get_message_text(TEXT_GAME_MESSAGES_CHOOSE_REWARD_TYPE), 0x81);
     }
 }
 
 TObjItemNameSelect::~TObjItemNameSelect() {
     if (message_window != nullptr) {
-        ((TWindowBase *)message_window)->close();
+        message_window->close();
         message_window = nullptr;
     }
     if (selection_menu != nullptr) {
@@ -1125,16 +1091,15 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     name_menu->set_status_flag_80();
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
+    message_window = create_message_window_for_size(get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)
-            ->append_line(get_message_text(TEXT_GAME_MESSAGES_REWARD_CONFIRM_PROMPT), 0x81);
+        message_window->append_line(get_message_text(TEXT_GAME_MESSAGES_REWARD_CONFIRM_PROMPT), 0x81);
     }
 }
 
 TObjItemOKWindow::~TObjItemOKWindow() {
     if (message_window != nullptr) {
-        ((TWindowBase *)message_window)->close();
+        message_window->close();
         message_window = nullptr;
     }
     if (name_menu != nullptr) {

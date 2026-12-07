@@ -43,8 +43,6 @@ void dataInitStack(void) {
 }
 
 #pragma push
-#pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 
@@ -196,7 +194,6 @@ void ScanIDListReverse(u16 *start, void *data, u8 dataType, u32 remove) {
 static SynthGroupStack gs[128];
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 static inline void InsertSamples(u16 *ref, void *samples, SynthSDirData *sdir) {
@@ -240,7 +237,6 @@ u32 sndPushGroup(void *prj_data, u16 gid, void *samples, void *sdir, void *pool)
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 

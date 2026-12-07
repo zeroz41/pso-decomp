@@ -52,12 +52,6 @@
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
 
-#ifdef __MWERKS__
-extern "C" {
-void run_task__16TObjCMAssignMenuFv(void *menu);
-}
-#endif
-
 s32 creation_menu_selected_entry;
 cm_main_menu_state_id TObjCMMainMenu::state;
 
@@ -144,8 +138,8 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     if (!(character->flags & 0xA) && character->classId == get_creation_visual_record()->classId) {
         copy_player_visual_record((disp_data_part2 *)character, (disp_data_part2 *)get_creation_visual_record());
     }
-    strncpy(character->name, (const char *)get_name_buffer(), 12);
-    character->name[12] = 0;
+    strncpy(character->name, (const char *)get_name_buffer(), CHARACTER_NAME_LENGTH);
+    character->name[CHARACTER_NAME_LENGTH] = 0;
     character->extraModel = 0;
     character->flags &= ~0xA;
     if (character->section == -1) {
@@ -239,7 +233,7 @@ void TObjCMMainMenu::run_task() {
         }
         break;
     }
-    TObjCMMainMenu::set_speed(30.0f * (1.0f - this->preview));
+    set_speed(30.0f * (1.0f - this->preview));
     get_creation_pad_stick(0, &magnitude);
     if (magnitude > 0.0f || creation_buttons_held(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         if (this->idle_ticks > 0) {
@@ -256,7 +250,7 @@ void TObjCMMainMenu::run_task() {
             this->idle_ticks = 1350;
         }
     }
-    ((TObject *)(this->nodes))->run_tasks();
+    this->nodes->run_tasks();
     after_run_task();
 }
 
@@ -310,10 +304,10 @@ void TObjCMMainMenu::update_confirmation() {
     if (delay < 0) {
         this->delay = 0;
     }
-    if (((s32)creation_resource_ready_state == CREATION_RESOURCES_READY) || ((s32)this->delay == 0)) {
+    if ((creation_resource_ready_state == CREATION_RESOURCES_READY) || (this->delay == 0)) {
         progress = this->progress;
         if (progress < 0.8f) {
-            this->progress = (f32)__fmadds(0.25f, 0.8f - progress, progress);
+            this->progress = __fmadds(0.25f, 0.8f - progress, progress);
         }
         fv = this->progress;
         if (fv > 1.0f) {
@@ -323,7 +317,7 @@ void TObjCMMainMenu::update_confirmation() {
             play_sound_effect(0x52D01, 0, 0, 0);
             this->delay = 7;
             state = CM_MAIN_MENU_FINISH_CONFIRMATION;
-            TObjCMMainMenu::create_fade(7, 1);
+            create_fade(7, 1);
         }
     } else {
         fv = this->progress;
@@ -433,7 +427,7 @@ void TObjCMMainMenu::render() {
     draw_footer_divider();
     draw_name_warning_and_icons();
     draw_character_name();
-    ((TObject *)nodes)->render_nodes();
+    nodes->render_nodes();
     draw_root_menu();
     static void (TObjCMMainMenu::*table[7])() = {
         &TObjCMMainMenu::draw_nothing, 0, &TObjCMMainMenu::draw_confirmation, 0, 0, 0, 0,
@@ -463,13 +457,13 @@ void TObjCMMainMenu::draw_confirmation() {
         alpha = progress / 0.8f;
     }
     vec2f pos;
-    pos.x = 243.0f - TObjCMMainMenu::get_creation_sprite_id(154);
+    pos.x = 243.0f - get_creation_sprite_id(154);
     pos.y = 173.0f;
     draw_ui_sprite(154, &pos, -3.0625f, alpha);
-    pos.x = 242.0f - TObjCMMainMenu::get_creation_sprite_id(150);
+    pos.x = 242.0f - get_creation_sprite_id(150);
     pos.y = 210.0f;
     draw_ui_sprite(150, &pos, -3.0625f, alpha);
-    pos.x = 202.0f - TObjCMMainMenu::get_creation_sprite_id(153);
+    pos.x = 202.0f - get_creation_sprite_id(153);
     pos.y = 246.0f;
     draw_ui_sprite(153, &pos, -3.0625f, alpha);
 
@@ -516,23 +510,23 @@ u32 footer_divider_colors[2][4] = {
     { 0x00C7C7C7, 0x80C7C7C7, 0x80C7C7C7, 0x00C7C7C7 },
     { 0x80C7C7C7, 0x80C7C7C7, 0x80C7C7C7, 0x80C7C7C7 },
 };
-ColorLineVertex footer_divider_vertices[2][4] = {
+NJS_POINT2 footer_divider_vertices[2][4] = {
     { { 275.0f, 0.0f }, { 400.0f, 0.0f }, { 400.0f, 0.0f }, { 275.0f, 0.0f } },
     { { 400.0f, 0.0f }, { 640.0f, 0.0f }, { 640.0f, 0.0f }, { 400.0f, 0.0f } },
 };
 
 void TObjCMMainMenu::draw_footer_divider() {
-    ColorLineList prim;
-    u32 cols[4];
-    f32 s = TObjCMMainMenu::get_scale();
+    NJS_POINT2COL prim;
+    NJS_COLOR cols[4];
+    f32 s = get_scale();
     f32 top = 416.0f * s;
     f32 bot = top + 3.0f * s;
     u32 *src;
-    ColorLineVertex *q;
+    NJS_POINT2 *q;
     s32 i;
     s32 j;
     prim.tex = NULL;
-    prim.count = 4;
+    prim.num = 4;
     for (i = 0; i < 2; i++) {
         q = footer_divider_vertices[i];
         src = footer_divider_colors[i];
@@ -542,11 +536,11 @@ void TObjCMMainMenu::draw_footer_divider() {
         q[2].y = bot;
         for (j = 0; j < 4; j++) {
             u32 c = src[j];
-            cols[j] = (c & 0x00FFFFFF) | ((u32)((f32)(c >> 24) * reveal) << 24);
+            cols[j].color = (c & 0x00FFFFFF) | ((u32)((f32)(c >> 24) * reveal) << 24);
         }
-        prim.colors = cols;
-        prim.verts = q;
-        prim.draw_strip_swap_color(4, 6, -1.8125f);
+        prim.col = cols;
+        prim.p = q;
+        draw_strip_swap_color(&prim, 4, 6, -1.8125f);
     }
 }
 
@@ -556,16 +550,15 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     f32 s;
     f32 step;
     f32 y;
-    if (entries[selected_entry] == CM_MAIN_MENU_ENTRY_CONFIRM &&
-        TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+    if (entries[selected_entry] == CM_MAIN_MENU_ENTRY_CONFIRM && validate_character_name(character->name) == 0) {
         color =
             ((u32)(255.0f * __fnmsubs(0.35f, fabs_float(sin_table_lookup(reveal_ticks << 10)), 1.0f)) << 24) | 0xFFFFFF;
-        s = TObjCMMainMenu::get_scale();
+        s = get_scale();
         step = 19.0f * s;
         y = __fmsubs(396.0f, s, step);
         for (i = 0; i < 2; i++) {
             const char *str = get_message_text(i + TEXT_GAME_MESSAGES_SELECT_CHARACTER_NAME);
-            f32 x = 604.0f - (f32)calc_text_width((char *)str);
+            f32 x = 604.0f - (f32)calc_text_width(str);
             TCameraCtrl::restore_full_screen_view();
             draw_menu_text(x, y, str, color);
             TCameraCtrl::restore_saved_view();
@@ -576,7 +569,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     case CM_MAIN_MENU_ROOT:
         if (is_char_select_active()) {
             if (entries[selected_entry] == CM_MAIN_MENU_ENTRY_CONFIRM &&
-                TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+                validate_character_name(character->name) == 0) {
                 s32 icon_ids[] = { 1 };
                 TObjCMIcon::show_only_creation_icons(1, icon_ids);
             } else if (character->section == -1) {
@@ -621,7 +614,7 @@ void TObjCMMainMenu::draw_character_name() {
     char *name = character->name;
     if ((state == CM_MAIN_MENU_ROOT ||
          (state == CM_MAIN_MENU_SUBMENU && entries[selected_entry] != CM_MAIN_MENU_ENTRY_NAME)) &&
-        validate_character_name((s8 *)name)) {
+        validate_character_name(name)) {
         if ((name_fade += 0.16666667f) > 1.0f) {
             name_fade = 1.0f;
         }
@@ -684,7 +677,7 @@ void TObjCMMainMenu::draw_root_menu() {
         a.y = 80.0f;
         for (i = 0; i < entry_count; i++) {
             k = 0;
-            v = TObjCMMainMenu::get_creation_sprite_id(entries[i] + 0x8F) + 0x90;
+            v = get_creation_sprite_id(entries[i] + 0x8F) + 0x90;
             for (j = 0; j < ARRAY_COUNT(char_creation_root_menu_tab_table); j++) {
                 e = char_creation_root_menu_tab_table[j];
                 if (v < e) {
@@ -730,8 +723,7 @@ void TObjCMMainMenu::draw_root_menu() {
         base = 0.6f * sq;
         for (q = 0; q < entry_count; q++) {
             flag = 0;
-            if (entries[q] == CM_MAIN_MENU_ENTRY_CONFIRM &&
-                TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+            if (entries[q] == CM_MAIN_MENU_ENTRY_CONFIRM && validate_character_name(character->name) == 0) {
                 flag = 1;
             }
             r = flag;
@@ -789,13 +781,13 @@ void TObjCMMainMenu::open_name_menu() {
 }
 
 void TObjCMMainMenu::confirm_selection() {
-    if (validate_character_name((s8 *)character->name) == 0) {
+    if (validate_character_name(character->name) == 0) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     if (character->section == -1) {
-        character->section = calc_section_id_from_name((s8 *)character->name);
+        character->section = calc_section_id_from_name(character->name);
     } else {
         try_pay_fee();
     }
@@ -836,7 +828,7 @@ const char *TObjCMAssignMenu::name = "TObjCMAssignMenu";
 TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, cm_appearance_kind_id kind) : TObject(parent) {
     u32 bit;
     s32 i;
-    m_name = TObjCMAssignMenu::name;
+    m_name = name;
     appearance = creation_player_character;
     enabled = 0;
     this->kind = kind;
@@ -880,113 +872,95 @@ TObjCMAssignMenu *TObjCMAssignMenu::create(TObject *parent, cm_appearance_kind_i
     return new TObjCMAssignMenu(parent, kind);
 }
 
-#pragma push
-#pragma opt_common_subs off
-// CodeWarrior: the original allocates the menu as a local copy of a parameter (r30, between the part offset
-// and the appearance); a member's this always ranks below both, whatever the declaration order.
-#ifdef __MWERKS__
-void run_task__16TObjCMAssignMenuFv(void *menu) {
-#else
 void TObjCMAssignMenu::run_task() {
-    void *menu = this;
-#endif
     s32 step;
     s32 wrap;
     s32 old;
     s16 r;
-    s16 *target;
     s16 v;
     s32 t;
-    f32 fade;
-    s32 off;
-    TObjCMAssignMenu *self = (TObjCMAssignMenu *)menu;
-    u8 *app;
+    s16 *slot;
     s32 delta;
-    self->ticks++;
-    if (self->active == 0) {
-        if ((self->fade += -0.083333336f) <= 0.0f) {
-            self->fade = 0.0f;
-            self->queue_destruction();
+    ticks++;
+    if (active == 0) {
+        if ((fade += -0.083333336f) <= 0.0f) {
+            fade = 0.0f;
+            queue_destruction();
         }
         return;
     }
-    if ((self->fade += 0.16666667f) > 1.0f) {
-        self->fade = 1.0f;
+    if ((fade += 0.16666667f) > 1.0f) {
+        fade = 1.0f;
     }
     delta = 0;
-    if (self->enabled != 0) {
+    if (enabled != 0) {
         if (creation_direction_repeated(BUTTON_RIGHT)) {
             delta = 1;
         } else if (creation_direction_repeated(BUTTON_LEFT)) {
             delta = -1;
         }
-        if (self->pages > 1) {
+        if (pages > 1) {
             if (creation_direction_repeated(BUTTON_DOWN)) {
-                delta = self->columns;
+                delta = columns;
             } else if (creation_direction_repeated(BUTTON_UP)) {
-                delta = -self->columns;
+                delta = -columns;
             }
         }
     }
     if (delta != 0) {
-        app = (u8 *)self->appearance;
-        off = (self->kind * 2) + 0x38;
-        old = *((s16 *)(((s8 *)app) + off));
-        *((s16 *)(((s8 *)app) + off)) = old + delta;
+        // kind picks one of the s16 parts from costume to blue.
+        slot = &appearance->costume + kind;
+        old = *slot;
+        *slot = old + delta;
         if ((delta == 1) || (delta == (-1))) {
-            v = *((s16 *)(((s8 *)app) + off));
-            if (v >= self->limit) {
-                *((s16 *)(((s8 *)app) + off)) = 0;
+            v = *slot;
+            if (v >= limit) {
+                *slot = 0;
             } else if (v < 0) {
-                *((s16 *)(((s8 *)app) + off)) = self->limit - 1;
+                *slot = limit - 1;
             }
         } else {
-            step = self->columns;
-            v = *((s16 *)(((s8 *)app) + off));
+            step = columns;
+            v = *slot;
             r = old % step;
-            wrap = self->item_count;
+            wrap = item_count;
             if (v >= wrap) {
-                *((s16 *)(((s8 *)app) + off)) = r;
+                *slot = r;
             } else {
-                if (self->fade) {
-                }
                 if (v < 0) {
                     t = r;
                     while ((t + step) < wrap) {
                         t += step;
                     }
-                    *((s16 *)(((s8 *)app) + off)) = t;
+                    *slot = t;
                 }
             }
         }
-        target = (s16 *)(((s8 *)app) + off);
-        if ((*target) != old) {
+        if (*slot != old) {
             play_sound_effect(0x54100, 0, 0, 0);
         }
-        self->value = *target;
+        value = *slot;
     }
-    self->calc_grid_layout();
-    if (self->scroll < ((f32)self->page)) {
-        self->scroll += 0.33333334f;
-        if (self->scroll > ((f32)self->page)) {
-            self->scroll = (f32)self->page;
+    calc_grid_layout();
+    if (scroll < ((f32)page)) {
+        scroll += 0.33333334f;
+        if (scroll > ((f32)page)) {
+            scroll = (f32)page;
         }
-    } else if (self->scroll > ((f32)self->page)) {
-        self->scroll -= 0.33333334f;
-        if (self->scroll < ((f32)self->page)) {
-            self->scroll = (f32)self->page;
+    } else if (scroll > ((f32)page)) {
+        scroll -= 0.33333334f;
+        if (scroll < ((f32)page)) {
+            scroll = (f32)page;
         }
     }
-    if ((self->enabled != 0) && creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
+    if ((enabled != 0) && creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TObjCMMainMenu::clear_task_state();
-        self->active = 0;
-    } else if (self->enabled == 0) {
-        self->enabled = 1;
+        active = 0;
+    } else if (enabled == 0) {
+        enabled = 1;
     }
 }
-
-#pragma pop
 
 void TObjCMAssignMenu::calc_grid_layout() {
     s32 index = 0;
@@ -1024,9 +998,6 @@ const vec2f char_creation_assign_slot_marker_scale = { 1.0f, 0.5f };
 const vec2f char_creation_assign_slot_number_scale = { 0.75f, 0.75f };
 const s32 char_creation_assign_sprite_id_table[7] = { 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x29 };
 const s32 char_creation_assign_icon_sprite_id_table[4] = { 0x29, 0x28, 0x27, 0x26 };
-
-#pragma push
-#pragma opt_loop_invariants off
 
 void TObjCMAssignMenu::render() {
     vec2f pos;
@@ -1087,9 +1058,9 @@ void TObjCMAssignMenu::render() {
             if (i == cursor) {
                 sprite = 32;
                 if (creation_resource_ready_state != CREATION_RESOURCES_READY) {
-                    s = alpha * __fmadds(0.2f, fabs_float(sin_table_lookup(ticks << 12)), 0.2f);
+                    s *= __fmadds(0.2f, fabs_float(sin_table_lookup(ticks << 12)), 0.2f);
                 } else {
-                    s = alpha * pulse;
+                    s *= pulse;
                 }
             }
             draw_ui_sprite(sprite, &pos2, -2.4375f, s);
@@ -1126,7 +1097,6 @@ void TObjCMAssignMenu::render() {
     }
 }
 
-#pragma pop
 #pragma fp_contract on
 
 void TObjCMAssignMenu::render_assign_slots() {
@@ -1190,7 +1160,7 @@ void TObjCMAssignMenu::draw_assign_sprites() {
         idx = 0;
         pos.y = 152.0f;
         bit = 1;
-        a = a * a;
+        a *= a;
         for (i = 0; i < item_count; bit <<= 1, idx++, i++, pos.x += step) {
             while (!(bit & item_mask)) {
                 bit <<= 1;
@@ -1216,7 +1186,7 @@ void TObjCMAssignMenu::draw_assign_icons() {
         idx = 0;
         pos.y = 152.0f;
         bit = 1;
-        a = a * a;
+        a *= a;
         for (i = 0; i < item_count; i++, pos.x += step) {
             while (!(bit & item_mask)) {
                 bit <<= 1;
@@ -1233,7 +1203,7 @@ const char *TObjCMHairMenu::name = "TObjCMHairMenu";
 
 TObjCMHairMenu::TObjCMHairMenu(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TObjCMHairMenu::name;
+    m_name = name;
     appearance = creation_player_character;
     initialized = 0;
     selection = 0;
@@ -1530,7 +1500,7 @@ void TObjCMHairMenu::render() {
 const char *TObjCMAutoMkData::name = "TObjCMAutoMkData";
 
 TObjCMAutoMkData::TObjCMAutoMkData(TObject *parent) : TObject(parent) {
-    m_name = TObjCMAutoMkData::name;
+    m_name = name;
     appearance = creation_player_character;
     copy_vec2(&width, &appearance->width);
     fade = 0.0f;
@@ -1547,16 +1517,15 @@ TObjCMAutoMkData *TObjCMAutoMkData::create(TObject *parent) {
 }
 
 void TObjCMAutoMkData::run_task() {
-    f32 x;
+    f32 x = TObjCMMainMenu::get_proportion();
     f32 t;
     s16 *lim;
     s16 *sel;
     s32 i;
     s32 v;
     CharacterAppearanceFields **appearance_slot;
-    x = TObjCMMainMenu::get_proportion();
     if (state != CM_AUTO_MK_CLOSING) {
-        if (1.0f == fade) {
+        if (fade == 1.0f) {
             x += -0.033333335f;
             if (x < 0.0f) {
                 x = 0.0f;
@@ -1607,7 +1576,7 @@ void TObjCMAutoMkData::run_task() {
         sel = &appearance->costume;
         for (i = 0; i <= 4; i++, lim++, sel++) {
             if ((*lim) >= 2) {
-                v = (s16)((0.99f * ((f32)(*lim))) * ((1.0f / 32768.0f) * ((f32)((int)rand()))));
+                v = (s16)((0.99f * ((f32)*lim)) * ((1.0f / 32768.0f) * (f32)rand()));
                 while (v == (*sel)) {
                     v++;
                     if (v >= (*lim)) {
@@ -1617,13 +1586,13 @@ void TObjCMAutoMkData::run_task() {
                 *sel = v;
             }
         }
-        red = (u8)((s32)(__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)((int)rand())), red + 64)));
-        green = (u8)((s32)(__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)((int)rand())), green + 64)));
-        blue = (u8)((s32)(__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)((int)rand())), blue + 64)));
-        if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32)((int)rand())), 0.25f)) >= 1.0f) {
+        red = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), red + 64);
+        green = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), green + 64);
+        blue = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), blue + 64);
+        if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.25f)) >= 1.0f) {
             width -= 1.0f;
         }
-        if ((height += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32)((int)rand())), 0.25f)) >= 1.0f) {
+        if ((height += __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.25f)) >= 1.0f) {
             height -= 1.0f;
         }
         play_sound_effect(0x52D01, 0, 0, 0);
@@ -1635,9 +1604,9 @@ void TObjCMAutoMkData::run_task() {
     case CM_AUTO_MK_BLENDING:
         ticks++;
         t = ((f32)ticks) / 30.0f;
-        (*appearance_slot)->red = (s32)(__fmadds(t, (f32)(red - (*appearance_slot)->red), (f32)appearance->red));
-        appearance->green = (s32)(__fmadds(t, (f32)(green - appearance->green), (f32)(*appearance_slot)->green));
-        appearance->blue = (s32)(__fmadds(t, (f32)(blue - (*appearance_slot)->blue), (f32)appearance->blue));
+        (*appearance_slot)->red = (s32)__fmadds(t, (f32)(red - (*appearance_slot)->red), (f32)appearance->red);
+        appearance->green = (s32)__fmadds(t, (f32)(green - appearance->green), (f32)(*appearance_slot)->green);
+        appearance->blue = (s32)__fmadds(t, (f32)(blue - (*appearance_slot)->blue), (f32)appearance->blue);
         (*appearance_slot)->width = __fmadds(t, width - appearance->width, appearance->width);
         appearance->height = __fmadds(t, height - (*appearance_slot)->height, appearance->height);
         if (ticks >= 30) {
@@ -1659,7 +1628,7 @@ void TObjCMAutoMkData::render() {
 const char *TObjCMProportion::name = "TObjCMProportion";
 
 TObjCMProportion::TObjCMProportion(TObject *parent) : TObject(parent) {
-    m_name = TObjCMProportion::name;
+    m_name = name;
     appearance = creation_player_character;
     initialized = 0;
     active = 1;
@@ -1688,7 +1657,7 @@ void TObjCMProportion::run_task() {
 
     proportion = TObjCMMainMenu::get_proportion();
     if (this->active != 0) {
-        if (1.0f == this->fade) {
+        if (this->fade == 1.0f) {
             proportion += -0.033333335f;
             if (proportion < 0.0f) {
                 proportion = 0.0f;
@@ -1715,7 +1684,7 @@ void TObjCMProportion::run_task() {
         get_creation_pad_stick(&angle, &magnitude);
         d_width = 0.016666668f * (magnitude * sin_table_lookup(angle));
         d_height = 0.016666668f * (magnitude * -cos_table_lookup(angle));
-        if (0.0f == (fabs_float(d_width) + fabs_float(d_height))) {
+        if ((fabs_float(d_width) + fabs_float(d_height)) == 0.0f) {
             if (creation_buttons_held(BUTTON_RIGHT)) {
                 d_width = 0.013333335f;
             } else if (creation_buttons_held(BUTTON_LEFT)) {
@@ -1770,7 +1739,7 @@ void TObjCMProportion::render() {
     proportion_frame_colors[2].color = color;
     proportion_frame_colors[1].color = color;
     proportion_frame_colors[0].color = color;
-    reinterpret_cast<ColorLineList *>(&proportion_frame_strip)->draw_strip_swap_color(4, 5, -2.0f);
+    draw_strip_swap_color(&proportion_frame_strip, 4, 5, -2.0f);
     color = ((s32)(64.0f * alpha) << 24) | 0xFF0000 | 0xFFFF;
     proportion_marker_colors[3].color = color;
     proportion_marker_colors[2].color = color;
@@ -1786,7 +1755,7 @@ void TObjCMProportion::render() {
     proportion_marker_points[1].x = 2.0f + x;
     proportion_marker_points[2].x = 2.0f + x;
     proportion_marker_points[3].x = x - 2.0f;
-    reinterpret_cast<ColorLineList *>(&proportion_marker_strip)->draw_strip_swap_color(4, 6, -2.0f);
+    draw_strip_swap_color(&proportion_marker_strip, 4, 6, -2.0f);
     proportion_marker_points[0].y = y - 2.0f;
     proportion_marker_points[1].x = 230.0f;
     proportion_marker_points[1].y = 2.0f + y;
@@ -1795,7 +1764,7 @@ void TObjCMProportion::render() {
     proportion_marker_points[3].y = y - 2.0f;
     proportion_marker_points[3].x = 410.0f;
     proportion_marker_points[2].x = 410.0f;
-    reinterpret_cast<ColorLineList *>(&proportion_marker_strip)->draw_strip_swap_color(4, 6, -2.0f);
+    draw_strip_swap_color(&proportion_marker_strip, 4, 6, -2.0f);
     draw_creation_ruler_lines(fade);
 }
 
@@ -1821,7 +1790,7 @@ TObjCMName *TObjCMName::create(TObject *parent) {
 }
 
 void TObjCMName::run_task() {
-    f32 pos[2];
+    NJS_POINT2 pos;
     char name[13];
     TKeyBoardControl *kb;
     char *buf;
@@ -1831,16 +1800,16 @@ void TObjCMName::run_task() {
     ticks++;
     if (initialized == 0) {
         if (ticks > 1) {
-            kb = new TKeyBoardControl(this, 12, 0, 0, TChCrEffCtrlPl::get_clamped_player_index());
+            kb = new TKeyBoardControl(this, CHARACTER_NAME_LENGTH, 0, 0, TChCrEffCtrlPl::get_clamped_player_index());
             keyboard = kb;
-            (keyboard)->set_text((char *)appearance->name);
+            (keyboard)->set_text(appearance->name);
             scale = TObjCMMainMenu::get_scale();
-            pos[0] = 148.0f;
-            pos[1] = 137.0f * scale;
-            (keyboard)->set_sub_position((u8 *)pos);
-            pos[0] = 53.0f;
-            pos[1] = 178.0f * scale;
-            (keyboard)->set_soft_position((u8 *)pos);
+            pos.x = 148.0f;
+            pos.y = 137.0f * scale;
+            (keyboard)->set_sub_position(&pos);
+            pos.x = 53.0f;
+            pos.y = 178.0f * scale;
+            (keyboard)->set_soft_position(&pos);
             initialized = 1;
         }
     } else if (active == 0) {
@@ -1853,21 +1822,21 @@ void TObjCMName::run_task() {
             fade = 1.0f;
         }
         if ((keyboard)->is_confirmed()) {
-            buf = (char *)(keyboard)->realloc_buffer();
+            buf = keyboard->realloc_buffer();
             sound = 0x53704;
-            strncpy(name, buf, 12);
-            name[12] = 0;
-            if (TObjCMMainMenu::validate_character_name((s8 *)name) == 0) {
+            strncpy(name, buf, CHARACTER_NAME_LENGTH);
+            name[CHARACTER_NAME_LENGTH] = 0;
+            if (TObjCMMainMenu::validate_character_name(name) == 0) {
                 sound = 0x5280D;
             }
             if (is_name_rejected(name)) {
                 sound = 0x52608;
-                strncpy(name, (char *)appearance->name, 12);
-                name[12] = 0;
+                strncpy(name, (char *)appearance->name, CHARACTER_NAME_LENGTH);
+                name[CHARACTER_NAME_LENGTH] = 0;
             }
             copy_char_name(name);
-            strncpy((char *)appearance->name, name, 12);
-            appearance->name[12] = 0;
+            strncpy((char *)appearance->name, name, CHARACTER_NAME_LENGTH);
+            appearance->name[CHARACTER_NAME_LENGTH] = 0;
             delete[] buf;
             play_sound_effect(sound, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();

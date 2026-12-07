@@ -268,12 +268,10 @@ void voiceRemovePriority(SynthVoice *svoice) {
 #pragma opt_common_subs on
 
 void voiceSetPriority(SynthVoice *svoice, u8 prio) {
-    u32 v;
+    u32 v = svoice->id & 0xFF;
     u16 li;
-    SynthVoiceList *vps;
+    SynthVoiceList *vps = &voicePrioSortVoices[v];
     u16 i;
-    v = svoice->id & 0xFF;
-    vps = &voicePrioSortVoices[v];
     if (vps->user == 1) {
         if (svoice->prio == prio) {
             return;
@@ -679,29 +677,13 @@ s32 voiceKillSound(u32 voiceid) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 
-static inline void voiceKillByMacroInline(u32 vi) {
-    SynthVoice *sv = &synthVoice[vi];
-    if (sv->addr != NULL) {
-        vidRemoveVoiceReferences(sv);
-        sv->cFlags &= ~3;
-        sv->age = 0;
-        voiceFree(sv);
-    }
-
-    if (sv->block != 0) {
-        streamKill(vi);
-    }
-
-    hwBreak(vi);
-}
-
 void synthKillVoicesByMacroReferences(u16 *ref) {
     u32 i;
     u16 id;
 
     for (i = 0; i < synthInfo.voiceNum; ++i) {
         if (synthVoice[i].addr == NULL && synthVoice[i].block == 0) {
-            voiceKillByMacroInline(i);
+            voiceKillInline(i);
         }
     }
 
@@ -711,7 +693,7 @@ void synthKillVoicesByMacroReferences(u16 *ref) {
             while (id <= ref[1]) {
                 for (i = 0; i < synthInfo.voiceNum; ++i) {
                     if (synthVoice[i].addr != NULL && id == synthVoice[i].macroId) {
-                        voiceKillByMacroInline(i);
+                        voiceKillInline(i);
                     }
                 }
                 ++id;
@@ -720,7 +702,7 @@ void synthKillVoicesByMacroReferences(u16 *ref) {
         } else {
             for (i = 0; i < synthInfo.voiceNum; ++i) {
                 if (synthVoice[i].addr != NULL && *ref == synthVoice[i].macroId) {
-                    voiceKillByMacroInline(i);
+                    voiceKillInline(i);
                 }
             }
             ++ref;
@@ -786,8 +768,6 @@ void voiceResetLastStarted(SynthVoice *svoice) {
 }
 
 #pragma pop
-#pragma push
-#pragma opt_common_subs on
 
 void voiceInitLastStarted(void) {
     u32 i;
@@ -803,7 +783,5 @@ void voiceInitLastStarted(void) {
         synth_last_fxstarted[j] = 0xFF;
     }
 }
-
-#pragma pop
 
 }

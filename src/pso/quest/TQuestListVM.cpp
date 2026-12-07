@@ -52,8 +52,7 @@ u32 quest_decrypt_result_size;
 TQuestListVM *quest_list_vm_instance;
 
 void seed_download_rng(s32 seed) {
-    download_rng_seed_pair[1] = seed;
-    download_rng_seed_pair[0] = seed;
+    download_rng_seed_pair[0] = download_rng_seed_pair[1] = seed;
 }
 
 void TWindowMenuIconLine::disable_cancel() {
@@ -668,7 +667,7 @@ void TQuestListVM::close() {
     if (!tmp_buf_is_free()) {
         tmp_buf_release(tmp_buf_owner_name);
     }
-    TQuestListVM::reset();
+    reset();
     queue_destruction();
 }
 
@@ -735,7 +734,7 @@ s32 TQuestListVM::update_load_status() {
     card_mask = 0;
     do {
         if (TAdPlayerLoadGC::probe_card_slot(slot) != 0) {
-            card_mask = card_mask | (1 << slot);
+            card_mask |= 1 << slot;
         }
         slot += 1;
     } while (slot < 2);

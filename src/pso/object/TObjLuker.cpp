@@ -49,7 +49,7 @@ void FlagWord::set_bits(s32 value) {
 }
 
 TObjBase *TObjLuker::create(ObjectSetData *set_data) {
-    return new TObjLuker((TObject *)tl_05, set_data);
+    return new TObjLuker(tl_05, set_data);
 }
 
 TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -186,7 +186,7 @@ void TObjLuker::transfer_to_town() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            flag = 0x830 * 0;
+            flag = 0;
             if (is_split_screen()) {
                 flag = 1;
             } else if (p->obj_isState3_324()) {
@@ -280,7 +280,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         return 1;
     }
     i = 0;
-    range = range * range;
+    range *= range;
     do {
         p = get_player_by_client_id(i);
         if (p != NULL) {
@@ -324,8 +324,6 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
     }
     return ret;
 }
-
-extern "C" {
 
 void TObjLuker::open_destination_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
@@ -398,5 +396,4 @@ void TObjLuker::hide_part(u16 part) {
         windows[part]->suspend_update();
         windows[part]->disallow_rendering();
     }
-}
 }

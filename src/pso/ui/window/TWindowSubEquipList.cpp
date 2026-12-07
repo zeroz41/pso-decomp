@@ -10,8 +10,9 @@
 
 const char *TWindowSubEquipList::class_name = "TWindowSubEquipList";
 
-TWindowSubEquipList::TWindowSubEquipList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 8, client) {
-    m_name = TWindowSubEquipList::class_name;
+TWindowSubEquipList::TWindowSubEquipList(const NJS_POINT2 *position, s32 client)
+    : TWindowMenuIconLine(position, 8, client) {
+    m_name = class_name;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIPMENT_LIST_TITLE));
 }
 
@@ -22,8 +23,7 @@ void TWindowSubEquipList::run_task() {
 }
 
 void TWindowSubEquipList::render() {
-    WindowDrawContext *draw_context;
-    draw_context = get_draw_context();
+    WindowDrawContext *draw_context = get_draw_context();
     draw_window_frame(draw_context);
     draw_visible_window_entries(this, &entry_list, draw_context);
     draw_selected_list_entry(draw_context);
@@ -34,5 +34,5 @@ void TWindowSubEquipList::render() {
 
 TWindowSubEquipList *create_equip_list_window(const NJS_POINT2 *parent, const NJS_POINT2 *position, s32 client) {
     set_menu_icon_line_params(position, 8);
-    return new TWindowSubEquipList((u8 *)parent, client);
+    return new TWindowSubEquipList(parent, client);
 }

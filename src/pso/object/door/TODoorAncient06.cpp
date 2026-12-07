@@ -51,8 +51,7 @@ TODoorAncient06::~TODoorAncient06() {
 }
 
 void TODoorAncient06::load_resources() {
-    BmlResource *resource =
-        new BmlResource(1, (BmlResourceDescriptor *)&door_ancient_567_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &door_ancient_567_resource_descriptor, 0, 0, NULL);
     bml_resource = resource;
     texture_lists = new NJS_TEXLIST *[2];
     texture_lists[0] = LoadPvmFileTls("fs_obj_door07_m_02_r.gvm");
@@ -82,7 +81,7 @@ void TODoorAncient06::destroy() {
         }
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -126,7 +125,7 @@ void TODoorAncient06::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         set_texture_list(texlist);
-        if (motion != NULL && 0.0f != animation_frame) {
+        if (motion != NULL && animation_frame != 0.0f) {
             draw_ginja_model_with_motion(model, motion, animation_frame);
         } else {
             draw_ginja_object(&model_nodes[0]);

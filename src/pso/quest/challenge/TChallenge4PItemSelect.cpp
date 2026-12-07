@@ -58,7 +58,7 @@ TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode
     wait_frames = 90;
     pad_30 = 0;
     for (s32 i = 0; i < ARRAY_COUNT(reward_items); ++i) {
-        (&reward_items[i])->init();
+        reward_items[i].init();
         reward_available[i] = 0;
     }
     challenge4p_result_slot_entries[slot_index] = this;
@@ -119,7 +119,7 @@ void TChallenge4PResult::update_input() {
 }
 
 void TChallenge4PResult::handle_result_code() {
-    switch (challenge_check_rank_time((this->result_code), (this->slot_index))) {
+    switch (challenge_check_rank_time(this->result_code, this->slot_index)) {
     case CHALLENGE_RANK_CHECK_RANK_S:
         handle_third_reward();
         return;
@@ -273,7 +273,7 @@ s32 update_challenge_result_player_locks() {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
             if (player && !(player)->check_player_flag1()) {
-                send_impose_hold(player, (int)(-1));
+                send_impose_hold(player, -1);
                 obj_set_flag_20000(player);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_A);

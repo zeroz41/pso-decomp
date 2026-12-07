@@ -40,9 +40,8 @@ s32 adxt_insert_silence(AdxtPlayer *player, s32 channels, s32 samples) {
     s32 n2;
     SjChunk a;
     SjChunk b;
-    void *p = player->input_sj;
-    sj = (SjRingBuffer *)p;
-    if (p == NULL) {
+    sj = player->input_sj;
+    if (player->input_sj == NULL) {
         return 0;
     }
     blk = channels * 18;
@@ -78,10 +77,10 @@ s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_data_start) {
     s32 a8;
     s32 a9;
     s16 len;
-    u8 b3;
+    s8 b3;
     s8 b4;
     s8 b5;
-    u8 b6;
+    s8 b6;
     if (size < 2) {
         return 0;
     }
@@ -96,8 +95,6 @@ s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_data_start) {
 }
 }
 
-typedef void (*RecoveredCallback_2be3cacebb2e)(void);
-
 
 
 extern "C" {
@@ -106,7 +103,7 @@ s32 adxt_server_stage;
 s32 adxt_resync_count;
 f32 adxt_sync_drift_ms;
 s32 adxt_time_rate;
-RecoveredCallback_2be3cacebb2e adxt_destroy_callback;
+void (*adxt_destroy_callback)(void);
 
 void set_sync_mode_flag(AdxtPlayer *player, s8 flag) {
     player->sync_mode_flag = flag;
@@ -164,9 +161,8 @@ void adx_talk_stub(void) {
 void adxt_pause(AdxtPlayer *player, s32 paused) {
     s32 pos;
     s32 rate;
-    s32 st;
+    s32 st = player->stat;
     s32 save;
-    st = player->stat;
     if (paused != player->pause_flag) {
         adx_lock();
         player->pause_flag = paused;
@@ -526,7 +522,7 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
         gcrna_bridge_destroy(player->rna_handle);
     }
     if (player->input_state != NULL) {
-        player->input_state->reset_entry();
+        audio_stream_destroy(player->input_state);
     }
     if (player->stream_file != NULL) {
         adxstm_close(player->stream_file);
@@ -550,7 +546,7 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
         }
     }
     if (player->amp != NULL) {
-        player->amp->clear_entry();
+        adx_amp_destroy(player->amp);
     }
     memset(player, 0, sizeof(AdxtPlayer));
     player->used = 0;

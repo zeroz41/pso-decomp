@@ -113,7 +113,7 @@ u8 *TPlyCharData::get_technique_levels() {
 }
 
 void TPlyCharData::set_technique_level(s32 tech, u8 level) {
-    TObjPlayer::is_slot_within_limit(m_disp_part2.char_class, tech, level);
+    is_slot_within_limit(m_disp_part2.char_class, tech, level);
     m_tech_levels[tech] = level;
 }
 
@@ -325,7 +325,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     clear_flag_80000();
 }
 
-s32 TNpcPlayer::send_command(s8 cls, s32 count, const TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
+s32 TNpcPlayer::send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
     character->m_inventory.m_num_items = count;
     copy_item_entry_array(count, source, character->m_inventory.get_items());
     init_character_stats_for_level(cls, character, level);
@@ -381,15 +381,13 @@ void init_class_starting_inventory(TPlyCharData *character) {
 }
 
 // The template copy keeps the two reserved presence bytes already in the destination.
-void copy_item_entry_array(s32 count, const TPlyInventoryItem *src, TPlyInventoryItem *dst) {
+void copy_item_entry_array(s32 count, TPlyInventoryItem *src, TPlyInventoryItem *dst) {
     s32 i;
     for (i = 0; i < count; i++) {
-        // The retail copy stores the presence bytes before the flags word.
-        *reinterpret_cast<volatile u8 *>(&dst->m_present[0]) = *reinterpret_cast<const u8 *>(&src->m_present[0]);
-        *reinterpret_cast<volatile u8 *>(&dst->m_present[1]) =
-            *reinterpret_cast<const volatile u8 *>(&src->m_present[1]);
-        *static_cast<volatile u32 *>(&dst->m_flags) = *static_cast<const volatile u32 *>(&src->m_flags);
-        dst->m_data.copy_from(const_cast<TItemData *>(&src->m_data));
+        dst->m_present[0] = src->m_present[0];
+        dst->m_present[1] = src->m_present[1];
+        dst->m_flags = src->m_flags;
+        dst->m_data.copy_from(&src->m_data);
         dst++;
         src++;
     }
@@ -459,8 +457,7 @@ void init_technique_levels(s32 flags, u8 *counts) {
 
 void TPlyCharData::reset_technique_levels() {
     s32 i;
-    u8 *p;
-    p = get_technique_levels();
+    u8 *p = get_technique_levels();
     for (i = 0; i < 20; i++) {
         *p = get_item_count_max();
         p++;

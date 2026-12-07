@@ -49,7 +49,7 @@ TCheckMemoryCard *TCheckMemoryCard::create_system_file_check(TObject *parent, vo
 }
 
 TCheckMemoryCard::TCheckMemoryCard(TObject *parent, void *context, s32 main_ctrl, s32 system_only) : TObject(parent) {
-    m_name = TCheckMemoryCard::class_name;
+    m_name = class_name;
     pad_48 = context;
     system_file_only = system_only;
     use_main_ctrl = main_ctrl;

@@ -18,6 +18,8 @@
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/TObjBoss7TunnelNode.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
@@ -85,10 +87,6 @@ void TObjBoss7Tunnel::create() {
 
 void TObjBoss7Tunnel::free_state() {}
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-
 TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
     render_nodes = new TObject(this);
@@ -112,7 +110,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     kind4_position.z = 0.0f;
     dust_timer = 30;
     for (i = 0; i < 2; i++) {
-        new TObjBoss7RaftSplash((TObject *)this, (const Vec *)&boss7_tunnel_raft_splash_positions[i],
+        new TObjBoss7RaftSplash((TObject *)this, &boss7_tunnel_raft_splash_positions[i],
                                 &TObjBoss2Tunnel::raft_splash_offset_table[i], &scroll_speed);
     }
     new TObjBoss7TunnelNode(render_nodes, 0);
@@ -135,8 +133,6 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
         boss2_tunnel_state_flags |= FLAG_STOPPED;
     }
 }
-
-#pragma pop
 
 TObjBoss7Tunnel::~TObjBoss7Tunnel() {
     if (tunnel_col != NULL) {
@@ -210,7 +206,7 @@ void TObjBoss7Tunnel::run_task_stub() {}
 void TObjBoss7Tunnel::advance_effect_timer() {
     this->scroll_speed += 0.05f;
     if (this->scroll_speed > boss7_tunnel_max_scroll_speed) {
-        this->scroll_speed = (f32)boss7_tunnel_max_scroll_speed;
+        this->scroll_speed = boss7_tunnel_max_scroll_speed;
     }
 }
 
@@ -221,9 +217,6 @@ void TObjBoss7Tunnel::advance_effect_timer() {
 void TObjBoss7Tunnel::double_scroll_speed() {
     scroll_speed *= 2.0f;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_last) {
     Vec position;
@@ -244,8 +237,6 @@ void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_l
         spawn(table[spawn_index], &position);
     }
 }
-
-#pragma pop
 
 #pragma fp_contract on
 
@@ -336,11 +327,11 @@ s32 TObjBoss7Tunnel::check_both() {
 }
 
 s32 TObjBoss7Tunnel::is_phase_active() {
-    return (boss2_tunnel_state_flags >> 12) & 1;
+    return (boss2_tunnel_state_flags & 0x1000) != 0;
 }
 
 s32 TObjBoss7Tunnel::is_swaying_positive_x() {
-    return (boss2_tunnel_state_flags >> 13) & 1;
+    return (boss2_tunnel_state_flags & 0x2000) != 0;
 }
 
 void TObjBoss7Tunnel::start_sway_negative_x() {
@@ -397,7 +388,7 @@ void TObjBoss7Tunnel::spawn_segment_row_a() {
 }
 
 s32 TObjBoss7Tunnel::has_stopped() {
-    return (boss2_tunnel_state_flags >> 15) & 1;
+    return (boss2_tunnel_state_flags & 0x8000) != 0;
 }
 
 TObjBoss7TunnelSegment::TObjBoss7TunnelSegment(TObject *parent, s32 kind, Vec *pos, f32 half_length) : TObject(parent) {
@@ -423,7 +414,7 @@ TObjBoss7TunnelSegment::~TObjBoss7TunnelSegment() {}
 
 void TObjBoss7TunnelSegment::run_task() {
     position.x = controller->get_segment_x();
-    position.z = position.z - controller->get_scroll_speed();
+    position.z -= controller->get_scroll_speed();
     if (kind == 4) {
         controller->copy_position(&position);
     }
@@ -477,7 +468,7 @@ void TObjBoss7TunnelSegment::draw_tunnel_segment() {
 }
 
 s32 TObjBoss7TunnelSegment::is_in_camera_range() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (position.z < -300.0f && 300.0f < position.z) {
             return 0;
         }
@@ -486,13 +477,13 @@ s32 TObjBoss7TunnelSegment::is_in_camera_range() {
 }
 
 void TObjBoss7TunnelSegment::update_collision() {
-    set_matrix_identity((u8 *)matrix);
-    translate_matrix_vec3((u8 *)matrix, (u8 *)&position);
+    set_matrix_identity(matrix);
+    translate_matrix_vec3(matrix, &position);
     rotate_matrix_yxz(matrix, rotation_x, rotation_y, rotation_z);
 }
 
 TObjBoss7TunnelCol::TObjBoss7TunnelCol(TObject *parent) : TObjCollidable(parent) {
-    m_name = TObjBoss7TunnelCol::name;
+    m_name = name;
     copy_collision_body(&collision_body, &TObjBoss7TunnelCol::col_desc);
     position.x = 85.0f;
     position.y = 0.0f;
@@ -524,4 +515,18 @@ void TObjBoss7TunnelNode::run_task() {
     if (last_frame <= frame) {
         frame -= last_frame;
     }
+}
+
+void TObjBoss7TunnelNode::draw_particle_effect() {
+    set_draw_list_mask(3);
+
+    begin_effect_render();
+    set_texture_list(boss7_common_texture_list);
+    set_motion_packed_rotation();
+
+    draw_ginja_model_with_motion(model, motion, frame);
+
+    clear_motion_packed_rotation();
+    end_effect_render();
+    restore_draw_list_mask();
 }

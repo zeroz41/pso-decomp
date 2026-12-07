@@ -21,7 +21,7 @@ TChCrEffCtrlPl::TChCrEffCtrlPl(TObject *parent) : TObject(parent) {
     m_name = name;
     sprite_id = get_clamped_player_index() + 0x8B;
     overlay_sprite_id = get_clamped_player_index() + 0xBC;
-    copy_vec2(&pos, (void *)&start_pos);
+    copy_vec2(&pos, const_cast<vec2f *>(&start_pos));
     fade = 0.0f;
     blink_angle = 0;
 }
@@ -43,7 +43,7 @@ void TChCrEffCtrlPl::run_task() {
         fade = 1.0f;
     }
     overlay_alpha = fade;
-    if (1.0f == fade) {
+    if (fade == 1.0f) {
         s = 1.0f;
         v = sin_table_lookup(blink_angle);
         if ((blink_angle & 0x20000) && v > 0.7f) {
@@ -54,9 +54,6 @@ void TChCrEffCtrlPl::run_task() {
 }
 
 #pragma fp_contract reset
-
-#pragma push
-#pragma opt_common_subs off
 
 void TChCrEffCtrlPl::render() {
     f32 alpha;
@@ -69,5 +66,3 @@ void TChCrEffCtrlPl::render() {
     draw_ui_sprite(overlay_sprite_id, &pos, -1.8125f, overlay_alpha);
     restore_saved_depth_alpha_state();
 }
-
-#pragma pop

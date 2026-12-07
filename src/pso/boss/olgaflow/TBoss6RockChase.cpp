@@ -50,7 +50,7 @@ TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
 }
 
 TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
-    m_name = TBoss6RockChase::name;
+    m_name = name;
     owner = parent;
     this->size_kind = size_kind;
     delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -66,9 +66,6 @@ TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_
 
 TBoss6RockChase::~TBoss6RockChase() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6RockChase::run_task() {
     s32 delay;
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -77,12 +74,12 @@ void TBoss6RockChase::run_task() {
             this->delay = delay - 1;
             return;
         }
-        rotation.y = rotation.y + spin_speed;
+        rotation.y += spin_speed;
         fall_speed += -0.9375f;
         if (fall_speed < -11.25f) {
             fall_speed = -11.25f;
         }
-        position.y = position.y + fall_speed;
+        position.y += fall_speed;
         if (position.y <= 0.0f) {
             position.y = 0.0f;
             fall_speed = 0.0f;
@@ -98,8 +95,6 @@ void TBoss6RockChase::run_task() {
     }
 }
 
-#pragma pop
-
 void TBoss6RockChase::render() {
     push_matrix();
     post_translate_matrix(&position.x);
@@ -113,13 +108,11 @@ void TBoss6RockChase::render() {
 
 void TBoss6RockChase::damage_players_in_range() {
     Vec d;
-    s32 count;
+    s32 count = TLobby::get_game_mode();
     s32 damage;
     s32 i;
     TObjPlayer *player;
-    f32 range;
-    count = TLobby::get_game_mode();
-    range = boss6_rock_chase_model_radius_table[size_kind].radius;
+    f32 range = boss6_rock_chase_model_radius_table[size_kind].radius;
     damage = dispatch_shared_handler_a(44)->values.floats[3];
     if (damage < 1) {
         damage = 20;

@@ -97,7 +97,7 @@ void load_lazer_fence_norm_resources(void) {
         lazer_fence_norm_texture_list = LoadPvmFileTls("fe_obj_lazer2_2.gvm");
         break;
     default:
-        obj = new BmlResource(5, (BmlResourceDescriptor *)&lazer_fence_norm_episode1_resource_descriptor, 0, 0, NULL);
+        obj = new BmlResource(5, &lazer_fence_norm_episode1_resource_descriptor, 0, 0, NULL);
         lazer_fence_norm_bml_resource = obj;
         lazer_fence_norm_texture_list = LoadPvmFileTls("fe_obj_lazer2.gvm");
         break;
@@ -199,7 +199,7 @@ void TObjLazerFenceNorm::draw_model() {
 void TObjLazerFenceNorm::draw_animated_beam() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
-        set_ginja_model_texture_slot(beam_part_models[i], (lazer_fence_texture_slots[scale_level]));
+        set_ginja_model_texture_slot(beam_part_models[i], lazer_fence_texture_slots[scale_level]);
     }
     set_texture_list(lazer_fence_norm_texture_list);
     push_matrix();

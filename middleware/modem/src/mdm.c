@@ -466,8 +466,7 @@ static inline s32 ModemRunCommand(char *command) {
 }
 
 static inline BOOL ModemWriteCommand(u16 command) {
-    BOOL selected;
-    selected = EXISelect(0, 2, 4);
+    BOOL selected = EXISelect(0, 2, 4);
     EXIImm(0, &command, 2, EXI_WRITE, NULL);
     EXISync(0);
     EXIDeselect(0);
@@ -475,8 +474,7 @@ static inline BOOL ModemWriteCommand(u16 command) {
 }
 
 static inline char *ModemBuildCountryCommand(char *buf, const char *country) {
-    char *result;
-    result = strcpy(buf, "AT+GCI=");
+    char *result = strcpy(buf, "AT+GCI=");
     strcat(buf, country);
     strcat(buf, "\r");
     return result;
@@ -604,18 +602,9 @@ s32 MDMATCommand(char *cmd) {
 }
 
 void MDMHangUp(void) {
-    s32 e;
     memset(&modem_connection_info, 0, sizeof(modem_connection_info));
     modem_line_state = 1;
-    e = OSDisableInterrupts();
-    for (;;) {
-        if (EXILock(0, 2, wake_load_thread) == 1) {
-            OSRestoreInterrupts(e);
-            break;
-        }
-        OSSleepThread(&modem_exi_queue);
-        OSRestoreInterrupts(e);
-    }
+    ModemLockExi();
     modem_write_string("ATH0\r");
     EXIUnlock(0);
 }
@@ -741,8 +730,6 @@ s32 ModemRecv(u8 *buf) {
     return len;
 }
 
-#pragma push
-#pragma opt_common_subs off
 s32 ModemSend(u8 *data, s32 length, void (*callback)(s32 sent)) {
     if (modem_send_state.busy != 0) {
         return -4;
@@ -758,7 +745,6 @@ s32 ModemSend(u8 *data, s32 length, void (*callback)(s32 sent)) {
     ModemSendLockCallback(0, NULL);
     return 1;
 }
-#pragma pop
 
 void ModemSendLockCallback(s32, OSContext *) {
     if (EXILock(0, 2U, ModemSendLockCallback) != 0) {

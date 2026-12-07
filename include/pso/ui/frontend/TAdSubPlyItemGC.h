@@ -27,7 +27,7 @@ public:
 public:
     // Draws text with the menu font at (x, y). The floats come first: TAdEnterSerialAccessGC's
     // literal pool has 281.0f before "-" (separator calls), which only that argument order creates.
-    u8 *format_level_text(int level);
+    char *format_level_text(int level);
     // Hides all four lines (clears visible[]).
     void hide_all_entries();
     // Fills line entry->slot from entry and fades it in.

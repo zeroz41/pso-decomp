@@ -46,7 +46,7 @@ void TObjNpcHFW01::free_static_resources() {
     }
 }
 
-void *TObjNpcHFW01::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcHFW01::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcHFW01(control, set_data);
 }

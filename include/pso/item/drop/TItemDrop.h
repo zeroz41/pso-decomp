@@ -8,6 +8,7 @@
 struct SubtractiveRng;
 struct TItemData;
 class LoadUnloadSet;
+class LobbyRuleSettings;
 
 // A {lo, hi} range of a drop table: meseta amounts and technique levels.
 // 0xFF in either end, or hi below lo, is no range.
@@ -132,7 +133,6 @@ struct TItemDrop : public TObject {
     void apply_item_data(TItemData *item);
     void apply_drop_restrictions(TItemData *item);
     void clear_item_if_player_picked_up(TItemData *item);
-    s8 get_max_tech_level();
 
     // create_load_unload_set(item_drop_load_unload_table).
     LoadUnloadSet *load_unload_set;
@@ -144,7 +144,15 @@ struct TItemDrop : public TObject {
     static ItemDropTable *common_probability_table;
     static ItemDropRareTable *rare_item_table_file;
     static u8 *unit_star_classes;
+
+    // How many units fall in each star class 0..12 (count_unit_star_buckets).
+    enum UnitStarClassCount { UNIT_STAR_CLASS_COUNT = 13 };
+
     static u8 *unit_star_bucket_counts;
+
+    // The buffers the current ItemPT and ItemRT tables load into (init_drop_table).
+    enum DropTableBufferSize { DROP_TABLE_BUFFER_SIZE = 3072 };
+
     static void *relocatable_load_buffer;
     static void *second_relocatable_load_buffer;
 };
@@ -158,7 +166,10 @@ void unload_item_drop_globals();
 // A random value below count from rng.
 s32 item_drop_rng_below(SubtractiveRng *rng, u32 count);
 
-u8 default_rule_value_stub(void *lobby);
+// The rules' highest technique disk level, read as a signed byte.
+s8 get_max_tech_level(LobbyRuleSettings *rules);
+
+u8 default_rule_value_stub(LobbyRuleSettings *rules);
 
 struct DifficultyLetters {
     char *n[DIFFICULTY_COUNT];

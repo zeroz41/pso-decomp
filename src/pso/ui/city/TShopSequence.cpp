@@ -40,14 +40,14 @@ void TShopSequence::restore_player_state() {
         if (is_split_screen_active() != 1) {
             client = 0;
             do {
-                TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);
+                TObjPlayer *other = get_player_by_client_id(client);
                 if (other != NULL) {
                     other->deactivate_body_collision();
                 }
                 client += 1;
             } while (client < 4);
         }
-        TWindowCtrl::suppress_slot((u16)player->get_entity_id());
+        TWindowCtrl::suppress_slot(player->get_entity_id());
     }
 }
 
@@ -55,11 +55,11 @@ void TShopSequence::close_window() {
     s32 client;
 
     if (player != NULL) {
-        TWindowCtrl::unsuppress_slot((u16)player->get_entity_id());
+        TWindowCtrl::unsuppress_slot(player->get_entity_id());
         if (is_split_screen_active() != 1) {
             client = 0;
             do {
-                TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);
+                TObjPlayer *other = get_player_by_client_id(client);
                 if (other != NULL) {
                     other->activate_body_collision();
                 }
@@ -103,7 +103,7 @@ void TShopSequence::display_guild_message(s32 index, s32 flags) {
 TWindowMessagePage *TShopSequence::create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
     if (message_window != NULL) {
         if (player != NULL) {
-            return message_window->create_message_window(position, extent, (u16)player->get_entity_id());
+            return message_window->create_message_window(position, extent, player->get_entity_id());
         }
         return message_window->create_window(position, extent);
     }

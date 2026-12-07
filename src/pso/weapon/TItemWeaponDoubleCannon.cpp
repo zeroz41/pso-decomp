@@ -26,14 +26,14 @@ s16 PlayerAttackController::get_hit_count() {
     return hit_count;
 }
 
-TItem *TItemWeaponDoubleCannon::create(u8 *item) {
+TItem *TItemWeaponDoubleCannon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDoubleCannon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_speed = 10.0f;
     rotation_z = 0;
@@ -51,11 +51,11 @@ void TItemWeaponDoubleCannon::transform_model_node() {
     player_list = get_model_node_counter();
     switch (player_list) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, rotation_z);
         return;
     case 4:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, -rotation_z);
         return;
     }
@@ -81,7 +81,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     DelayedWeaponHit atk;
     s32 i;
     CsnHit *hit;
-    ext = (CapturedTargetList *)owner->get_extended_state();
+    ext = owner->get_extended_state();
     if (ext == NULL) {
         return;
     }

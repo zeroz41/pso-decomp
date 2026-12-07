@@ -14,12 +14,12 @@ void TItemWeaponBringersRifle::update_weapon() {
     }
 }
 
-TItemWeaponBringersRifle::TItemWeaponBringersRifle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponBringersRifle::TItemWeaponBringersRifle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     uv_scroll = 2;
     shot_callback = TItemEffBringer::create;
 }
 
-TItem *TItemWeaponBringersRifle::create(u8 *item) {
+TItem *TItemWeaponBringersRifle::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponBringersRifle(tl_05, item);
     }

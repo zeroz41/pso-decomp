@@ -67,8 +67,7 @@ static inline s32 copy_packet_out(u8 *dst, NetPacket *pkt) {
     NetPacketFragment *p;
     u8 *acc;
     s16 n;
-    s32 sum;
-    sum = 0;
+    s32 sum = 0;
     n = (s16)pkt->fragment_count;
     acc = dst;
     p = pkt->fragments + n - 1;

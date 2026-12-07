@@ -49,13 +49,10 @@ TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, c
     return new TBoss6Demo21_TYPE2_DEAD(plot, target);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec *target) : TObject(plot) {
     Vec delta;
     s32 i;
-    m_name = TBoss6Demo21_TYPE2_DEAD::name;
+    m_name = name;
     this->plot = plot;
     VecCopy(&camera_position, &boss6_type2_dead_origin);
     VecCopy(&delta, target);
@@ -94,8 +91,6 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     timer = 0;
 }
 
-#pragma pop
-
 TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
@@ -119,9 +114,6 @@ TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
         capture_13 = NULL;
     }
 }
-
-#pragma push
-#pragma pool_data off
 
 void TBoss6Demo21_TYPE2_DEAD::run_task() {
     Vec points[3];
@@ -238,8 +230,6 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
     }
 }
 
-#pragma pop
-
 void TBoss6Demo21_TYPE2_DEAD::render() {
     draw_fading_model_4();
     draw_fading_model_5();
@@ -249,8 +239,7 @@ void TBoss6Demo21_TYPE2_DEAD::render() {
 
 void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     f32 fade;
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 257) {
         fade = 1.0f;
     } else if (t >= 271) {
@@ -258,7 +247,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     } else {
         fade = (f32)(271 - t) / 14.0f;
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
@@ -292,7 +281,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
             f = (f32)(300 - t) / 15.0f;
         }
     }
-    if (0.0f != f) {
+    if (f != 0.0f) {
         if (f < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(f);
         }
@@ -312,10 +301,8 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
 }
 
 void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
-    f32 f;
-    s32 t;
-    f = 0.0f;
-    t = timer;
+    f32 f = 0.0f;
+    s32 t = timer;
     if (t > 285 && t < 428) {
         if (t >= 300 && t <= 428) {
             f = 1.0f;
@@ -323,7 +310,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
             f = (f32)(t - 285) / 15.0f;
         }
     }
-    if (0.0f != f) {
+    if (f != 0.0f) {
         if (f < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(f);
         }

@@ -7,7 +7,6 @@ struct Vec;
 
 #include "types.h"
 #include <musyx/musyx.h>
-#include <musyx/SoundReverb.h>
 #include <stddef.h>
 
 // The output modes of sndOutputMode, which apply_sound_output_mode also gives the
@@ -70,7 +69,7 @@ public:
     s32 update_sound_frame();
     s32 init_sound_aux_effects();
 
-    SoundReverb reverb;
+    SND_AUX_REVERBHI reverb;
     SND_AUX_CHORUS chorus;
     f32 reverb_level;
     s32 voice_volume_adjustment;
@@ -128,10 +127,5 @@ u16 update_crc16_ccitt(u16 crc, u8 c);
 
 s32 set_voice_pitch_slide(struct SoundRequestVoice *voice, s32 target, s32 duration);
 s32 tick_sound_voice(struct SoundRequestVoice *v);
-
-typedef struct ResolveSoundEffectBankRange {
-    s32 start;
-    s32 end;
-} ResolveSoundEffectBankRange;
 
 #endif

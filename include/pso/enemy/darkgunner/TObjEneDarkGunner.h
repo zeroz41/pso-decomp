@@ -55,7 +55,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
 
     TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDarkGunner();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     // MODE_WAIT: wait motion (upside down on the ceiling with behavior_flags bit 16)
     void update_wait();
     void update_move();          // MODE_MOVE: drop, spin and glide (drop/move motions)

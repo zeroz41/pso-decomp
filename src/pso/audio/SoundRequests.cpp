@@ -103,10 +103,8 @@ void set_cue_stream_user_gain(s32 gain) {
 }
 
 void update_music_stream_gain(s32 user) {
-    unsigned int offset;
-    s32 total;
-    offset = music_gain_offset;
-    total = user + (music_gain_adjust);
+    unsigned int offset = music_gain_offset;
+    s32 total = user + (music_gain_adjust);
     if (music_gain_offset && music_gain_offset) {
     }
     total = offset + total;
@@ -160,8 +158,7 @@ sound_mode_option init_sound_mode() {
 
 void set_sound_output_mode(sound_mode_option mode) {
     s32 mode_id;
-    SystemSaveData *global_state;
-    global_state = TAdSinglePlyChrSelectGC::get_global_state();
+    SystemSaveData *global_state = TAdSinglePlyChrSelectGC::get_global_state();
     if (global_state != NULL) {
         global_state->surround_sound = 0;
     }
@@ -216,7 +213,7 @@ s32 check_sound_pitch_request_range(s32 slot, s32) {
 
 SetSoundPitchRequestSndEnt sound_pitch_requests[40];
 u8 lbl_80514C30[32];
-f32 sound_listener_position[4];
+Vec sound_listener_position;
 
 s32 check_sound_admission(const Vec *position, s32 flags) {
     s32 range;
@@ -342,9 +339,7 @@ void update_lobby_subsystems() {
 // update_sound_request_slots does when there is neither a player nor a camera.
 // Name inferred from that role.
 void clear_sound_listener_position(void) {
-    sound_listener_position[2] = 0.0f;
-    sound_listener_position[1] = 0.0f;
-    sound_listener_position[0] = 0.0f;
+    sound_listener_position.x = sound_listener_position.y = sound_listener_position.z = 0.0f;
 }
 
 s32 check_sound_admission_range(const Vec *pos) {
@@ -354,7 +349,7 @@ s32 check_sound_admission_range(const Vec *pos) {
     if (camera_ctrl_instance == NULL) {
         return 0;
     }
-    f32 dist_sq = xz_distance_squared(pos, (const Vec *)sound_listener_position);
+    f32 dist_sq = xz_distance_squared(pos, &sound_listener_position);
     if (dist_sq < 90000.0f) {
         f32 t = (newton_sqrtf(dist_sq) - 40.0f) / 260.0f;
         return (s32) - (127.0f * (t > 0.0f ? t : 0.0f));
@@ -371,13 +366,11 @@ void update_sound_request_slots(void) {
     if (sound_requests_enabled != 0) {
         p = get_player_by_client_id(local_client_id);
         if (p != NULL) {
-            VecCopy((Vec *)sound_listener_position, &p->position);
+            VecCopy(&sound_listener_position, &p->position);
         } else if (camera_ctrl_instance != NULL) {
-            VecCopy((Vec *)sound_listener_position, &camera_ctrl_instance->pos);
+            VecCopy(&sound_listener_position, &camera_ctrl_instance->pos);
         } else {
-            sound_listener_position[2] = 0.0f;
-            sound_listener_position[1] = 0.0f;
-            sound_listener_position[0] = 0.0f;
+            sound_listener_position.x = sound_listener_position.y = sound_listener_position.z = 0.0f;
         }
         if (sound_request_expiry_suspended == 0) {
             for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {

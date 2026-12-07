@@ -29,7 +29,7 @@ struct TWindowMessageYesNo : public TObject {
     void set_menu_selected_index(s16 index);
     void open_yes_no_prompt_with_text(const char *text, const NJS_POINT2 *pos, f32 width);
     void get_choice_menu_position(NJS_POINT2 *position);
-    void move_to(const NJS_POINT2 *position);
+    void move_to(NJS_POINT2 *position);
     void reparent_to_main_ctrl();
     void disable_choice_input();
     void enable_choice_input();

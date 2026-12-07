@@ -59,9 +59,6 @@ u32 chunk_strip_dirty_flags;
 s32 chunk_previous_strip_flags;
 GC_Mtx chunk_object_current_matrix;
 
-#pragma push
-#pragma peephole off
-#pragma scheduling off
 void copy_matrix3x3_for_chunk_tree(const GC_Mtx *src) {
     GC_Mtx *dst = current_matrix;
     (*dst)[0][0] = (*src)[0][0];
@@ -74,7 +71,6 @@ void copy_matrix3x3_for_chunk_tree(const GC_Mtx *src) {
     (*dst)[2][1] = (*src)[2][1];
     (*dst)[2][2] = (*src)[2][2];
 }
-#pragma pop
 
 void transform_chunk_object_tree(NJS_OBJECT *object, s32 (*draw)(void *model)) {
     u32 flags;
@@ -288,9 +284,8 @@ void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s
     ChunkCachedVertex *v;
     s32 skip;
     s32 n;
-    s32 draw;
+    s32 draw = 1;
     u32 count;
-    draw = 1;
     skip = (info >> 14) & 3;
     count = info & 0x3FFF;
     if (chunk_render_flags != 0) {
@@ -335,12 +330,10 @@ void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s
 }
 
 void draw_strip_list_pos_nrm(s16 *list, ChunkCachedVertex *verts, u32 info) {
-    s32 skip;
+    s32 skip = (info >> 14) & 3;
     s32 n;
-    u32 count;
+    u32 count = info & 0x3FFF;
     ChunkCachedVertex *v;
-    skip = (info >> 14) & 3;
-    count = info & 0x3FFF;
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
@@ -366,16 +359,16 @@ void submit_chunk_material_color(s32 type, s16* data) {
     GXColor fallback = {0, 0, 0, 0x7F};
     GXColor converted;
     GXColor convertedAdd;
-    if ((u32)(((u8)type-0x10)&1)!=0U) {
+    if ((u32)(((u8)type-0x10)&1)!=0) {
         s16 gb=data[0],ar=data[1];
         color.a=(ar>>8)&255;
         color.r=(u8)ar;
         color.g=(gb>>8)&255;
         color.b=(u8)gb;
-        if ((u32)(model_render_flags&0x10)!=0U) {
+        if ((model_render_flags&0x10) != 0) {
             convert_color_f32_to_u8(&model_material_color,&converted);
             GXSetChanMatColor(GX_COLOR0A0, converted);
-        } else if ((u32)(model_render_flags&0x20)!=0U) {
+        } else if ((model_render_flags&0x20) != 0) {
             convert_color_u8_to_f32(&color,&add);
             add.a+=model_material_color.a;
             add.r+=model_material_color.r;
@@ -385,7 +378,7 @@ void submit_chunk_material_color(s32 type, s16* data) {
             GXSetChanMatColor(GX_COLOR0A0, convertedAdd);
         } else GXSetChanMatColor(GX_COLOR0A0, color);
     }
-    if ((u32)(ginja_draw_flags&2)!=0U) GXSetChanMatColor(GX_COLOR0A0, fallback);
+    if ((ginja_draw_flags&2) != 0) GXSetChanMatColor(GX_COLOR0A0, fallback);
 }
 
 void set_chunk_blend(u32 x) {
@@ -420,7 +413,7 @@ void setup_tev_passclr(void) {
 }
 
 void setup_chunk_tev_stages(void) {
-    if ((u32) (model_render_flags & 0x80000) != 0) {
+    if ((model_render_flags & 0x80000) != 0) {
         GXSetNumTevStages(chunk_tev_stage_extra + 1);
         GXSetNumTexGens(chunk_texgen_extra + 1);
     } else {
@@ -484,11 +477,11 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
         material_opaque = 1U;
         alpha_surface = current_render_context->textures->textures[chunk_texture_record_index].texture->surface;
         id = model_render_flags;
-        if (((u32) (id & 0x10) != 0) && (1.0f != model_material_color.a)) {
-            material_opaque = 0U;
+        if (((u32) (id & 0x10) != 0) && (model_material_color.a != 1.0f)) {
+            material_opaque = 0;
         }
-        if (((u32) (id & 0x20) != 0) && (0.0f != model_material_color.a)) {
-            material_opaque = 0U;
+        if (((u32) (id & 0x20) != 0) && (model_material_color.a != 0.0f)) {
+            material_opaque = 0;
         }
         if (alpha_surface->header.format == 0xEU) {
             if ((u32) (id & 0x400000) != 0) {
@@ -502,12 +495,12 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
         if ((u32) (id & 1) != 0) {
             alpha_reasons |= model_alpha_reason;
         }
-        if ((material_opaque != 0U) && (alpha_reasons != 0) && (src_factor == GX_BL_SRCALPHA) && (dst_factor == GX_BL_INVSRCALPHA)) {
+        if ((material_opaque != 0) && (alpha_reasons != 0) && (src_factor == GX_BL_SRCALPHA) && (dst_factor == GX_BL_INVSRCALPHA)) {
             if (chunk_render_flags != 0) {
                 chunk_render_flags |= 0x200;
             }
             GXSetBlendMode(blend_mode, src_factor, dst_factor, GX_LO_CLEAR);
-            if ((u32) (model_render_flags & 0x200000) != 0) {
+            if ((model_render_flags & 0x200000) != 0) {
                 GXSetZCompLoc(GX_FALSE);
                 GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
                 set_chunk_alpha_compare_ref(0);
@@ -528,7 +521,7 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
             } else {
                 GXSetBlendMode(blend_mode, src_factor, dst_factor, GX_LO_CLEAR);
                 GXSetZCompLoc(GX_FALSE);
-                if (material_opaque != 0U) {
+                if (material_opaque != 0) {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
                 } else {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
@@ -552,7 +545,7 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
             GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
         }
     }
-    if ((u32) (model_render_flags & 0x400) != 0) {
+    if ((model_render_flags & 0x400) != 0) {
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
     }
 }
@@ -597,7 +590,7 @@ void dispatch_chunk_polygon_list(s16 *list, ChunkCachedVertex *vertex_buffer) {
         } else {
             strip_size = *(u16 *)list++;
             strip_info = (s16)*list++;
-            if ((u32)(model_render_flags & 0x800) != 0) {
+            if ((model_render_flags & 0x800) != 0) {
                 struct MaskWord {
                     s16 value;
                 } masked;
@@ -651,6 +644,11 @@ void dispatch_chunk_polygon_list(s16 *list, ChunkCachedVertex *vertex_buffer) {
 }
 #pragma pop
 
+// The current matrix after push_reordered_matrix_ps, in paired-single order.
+static inline ChunkPairedMatrix *current_paired_matrix(void) {
+    return (ChunkPairedMatrix *)current_matrix;
+}
+
 s32 dispatch_chunk_vertex_list(u32 *list, ChunkCachedVertex *buffer) {
     u32 info;
     u32 length;
@@ -669,9 +667,9 @@ s32 dispatch_chunk_vertex_list(u32 *list, ChunkCachedVertex *buffer) {
         job.dst = (u8 *)(buffer + (info & 0xFFFF));
         total += job.count;
         if ((type & 0xFF) == 0x29) {
-            transform_chunk_vertices_pos_normal(&job, (ChunkPairedMatrix *)current_matrix);
+            transform_chunk_vertices_pos_normal(&job, current_paired_matrix());
         } else if ((type & 0xFF) == 0x2C) {
-            transform_chunk_vertices_weighted(&job, (ChunkPairedMatrix *)current_matrix, ((type & ~0x8000) >> 8) & 0xFF);
+            transform_chunk_vertices_weighted(&job, current_paired_matrix(), ((type & ~0x8000) >> 8) & 0xFF);
         } else if ((type & 0xFF) == 0x2A) {
             transform_chunk_vertices_pos_normal_color(&job, current_matrix);
         } else if ((type & 0xFF) == 0x23) {
@@ -690,7 +688,7 @@ void setup_model_draw_state(void *model) {
     Mtx34 scale;
     Mtx34 trans;
     Mtx34 m;
-    if ((u32) (ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         disable_scene_fog();
         apply_scene_fog();
     }
@@ -701,7 +699,7 @@ void setup_model_draw_state(void *model) {
     chunk_strip_dirty_flags = -1;
     GXLoadPosMtxImm(identity_matrix, 0);
     GXLoadNrmMtxImm(identity_matrix, 0);
-    if ((u32) (model_render_flags & 0x100000) != 0) {
+    if ((model_render_flags & 0x100000) != 0) {
         PSMTXScale(scale, -0.5f, -0.5f, 0.0f);
         PSMTXTrans(trans, 0.5f, 0.5f, 1.0f);
         PSMTXConcat(scale, identity_matrix, m);
@@ -713,7 +711,7 @@ void setup_model_draw_state(void *model) {
 }
 
 void end_chunk_draw(void) {
-    if ((u32) (ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         enable_scene_fog();
         apply_scene_fog();
     }
@@ -777,12 +775,10 @@ void draw_chunk_object(NJS_OBJECT *child) {
 }
 
 void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
-    s32 skip;
+    s32 skip = (info >> 14) & 3;
     s32 n;
-    u32 count;
+    u32 count = info & 0x3FFF;
     ChunkCachedVertex *v;
-    skip = (info >> 14) & 3;
-    count = info & 0x3FFF;
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
@@ -806,10 +802,9 @@ void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
 void draw_triangle_strips(s16 *list, ChunkCachedVertex *verts, u32 info) {
     s32 skip;
     s32 n;
-    s32 draw;
+    s32 draw = 1;
     u32 count;
     ChunkCachedVertex *v;
-    draw = 1;
     skip = (info >> 14) & 3;
     count = info & 0x3FFF;
     if (chunk_render_flags != 0) {
@@ -863,5 +858,3 @@ void set_chunk_render_flags(u32 flags) {
 void clear_chunk_render_flags(void) {
     chunk_render_flags = 0;
 }
-
-

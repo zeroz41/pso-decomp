@@ -45,9 +45,6 @@ TObjOnlineEndingHexMove *TObjOnlineEndingHexMove::create(TObject *parent) {
     return new TObjOnlineEndingHexMove(parent);
 }
 
-#pragma push
-#pragma scheduling off
-
 EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLineParams *dest,
                                                                const EndingHexLineParams *src) {
     dest->speed = src->speed;
@@ -56,8 +53,6 @@ EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLinePara
     dest->count = src->count;
     return dest;
 }
-
-#pragma pop
 
 TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(parent) {
     s32 i;
@@ -132,7 +127,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 } else {
                     ang -= ANGLE_DEGREES(36);
                 }
-                pkt.value = (s32)(u16)ang;
+                pkt.value = ang & 0xFFFF;
                 break;
             }
             TAdGameStartGC::send_6x92(&pkt);
@@ -147,7 +142,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
     f32 t;
     s32 n;
 
-    if (0.0f != online_ending_hex_line_state.speed) {
+    if (online_ending_hex_line_state.speed != 0.0f) {
         d = online_ending_hex_line_param.speed - TObjOnlineEndingHexLine::hex_line_params.speed;
         if (d * online_ending_hex_line_state.speed < 0.0f) {
             online_ending_hex_line_state.speed = 0.0f;
@@ -162,7 +157,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
             }
         }
     }
-    if (0.0f != online_ending_hex_line_state.scale) {
+    if (online_ending_hex_line_state.scale != 0.0f) {
         d = online_ending_hex_line_param.scale - TObjOnlineEndingHexLine::hex_line_params.scale;
         if (d * online_ending_hex_line_state.scale < 0.0f) {
             online_ending_hex_line_state.scale = 0.0f;
@@ -187,7 +182,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
                 TObjOnlineEndingHexLine::hex_line_params.angle + online_ending_hex_line_state.angle;
         }
     }
-    if (0.0f != online_ending_hex_line_state.count) {
+    if (online_ending_hex_line_state.count != 0.0f) {
         d = online_ending_hex_line_param.count - TObjOnlineEndingHexLine::hex_line_params.count;
         if (d * online_ending_hex_line_state.count < 0.0f) {
             online_ending_hex_line_state.count = 0.0f;
@@ -219,19 +214,19 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     f32 y = (f32)(ending_hex_point->y * 25);
     NJS_POINT2 ctr = ending_hex_screen_center[0];
     ang = hex_line_params.angle;
-    p.x = p.x - ctr.x;
+    p.x -= ctr.x;
     p.y = y;
-    p.y = p.y - ctr.y;
+    p.y -= ctr.y;
     s = sin_table_lookup(ang);
     c = cos_table_lookup(hex_line_params.angle);
     sc = hex_line_params.scale;
     NJS_POINT2 q = p;
     p.x = __fmsubs(c, q.x, s * q.y);
     p.y = __fmadds(s, q.x, c * q.y);
-    p.x = p.x * sc;
-    p.y = p.y * sc;
-    p.x = p.x + ctr.x;
-    p.y = p.y + ctr.y;
+    p.x *= sc;
+    p.y *= sc;
+    p.x += ctr.x;
+    p.y += ctr.y;
     copy_vec2(out, &p);
     return 1;
 }
@@ -246,8 +241,8 @@ void handle_6x92(game_subcommand *subcommand) {
     TAdGameStartGC::bswap_6x92(cmd);
     idx = static_cast<s32>(cmd->client_id);
     v = cmd->value;
-    idx = idx % 4;
-    if (get_player_by_client_id(idx) != 0U) {
+    idx %= 4;
+    if (get_player_by_client_id(idx) != NULL) {
         switch (idx) {
         case ENDING_HEX_PARAM_SPEED:
             if (v < (1.0f / 30.0f) || v > 0.5f) {
@@ -314,7 +309,7 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
 TObjOnlineEndingHexLine::~TObjOnlineEndingHexLine() {}
 
 void TObjOnlineEndingHexLine::run_task() {
-    progress = (f32)(progress + hex_line_params.speed);
+    progress += hex_line_params.speed;
     if (progress >= 1.0f) {
         step_line();
     }
@@ -328,16 +323,14 @@ void TObjOnlineEndingHexLine::render() {
     NJS_POINT2 q0;
     NJS_POINT2 p1;
     NJS_POINT2 p0;
-    ColorLineList d;
-    u32 cols[32];
+    NJS_POINT2COL d;
+    NJS_COLOR cols[32];
     NJS_POINT2 pts[32];
     NJS_POINT2 *pq1 = &q1;
     NJS_POINT2 *pp1 = &p1;
-    s32 n;
+    s32 n = (s32)hex_line_params.count;
     s32 i;
-    s32 last;
-    n = (s32)hex_line_params.count;
-    last = n - 1;
+    s32 last = n - 1;
     for (i = 0; i < n; i++) {
         if (i == 0) {
             calc_rotated_hex_point(&q0, &points[0]);
@@ -352,26 +345,21 @@ void TObjOnlineEndingHexLine::render() {
         } else {
             calc_rotated_hex_point(&pts[i], &points[i]);
         }
-        cols[i] = 0x20FFFFFF;
+        cols[i].color = 0x20FFFFFF;
     }
-    d.verts = reinterpret_cast<ColorLineVertex *>(pts);
-    d.colors = cols;
+    d.p = pts;
+    d.col = cols;
     d.tex = NULL;
-    d.count = n;
+    d.num = n;
     draw_color_lines(&d, n, 0x15, -117.0f);
 }
 
 #pragma pop
 
-#pragma push
-#pragma scheduling off
-
 void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
     point->x = source->x;
     point->y = source->y;
 }
-
-#pragma pop
 
 void TObjOnlineEndingHexLine::step_line() {
     s16 dx;

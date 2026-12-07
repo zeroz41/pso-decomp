@@ -5,24 +5,21 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/map/Episode.h"
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 validate_attack_target_count(s32 *count) {
     u8 valid = 0;
-    if (*count >= 0 && *count <= 10) {
-        valid = 1;
+    if (*count >= 0) {
+        if (*count <= 10) {
+            valid = 1;
+        }
     }
     return valid;
 }
 
-#pragma pop
-
 s32 validate_subcommand_client(G_ClientIDHeader *packet) {
-    if (find_entity_by_id(packet->client_id) == 0U) {
+    if (find_entity_by_id(packet->client_id) == NULL) {
         return 0;
     }
-    return (u32)__cntlzw(packet->is_local(packet->client_id)) >> 5;
+    return packet->is_local(packet->client_id) ? 0 : 1;
 }
 
 s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet) {
@@ -41,7 +38,7 @@ s32 validate_6x1C_disable_pk_mode_for_player(G_ClientIDHeader *packet) {
 }
 
 s32 validate_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *packet) {
-    if (find_entity_by_id(packet->target_entity_id) == 0U) {
+    if (find_entity_by_id(packet->target_entity_id) == NULL) {
         return 0;
     }
     return packet->amount < 0 ? 0 : 1;

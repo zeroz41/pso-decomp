@@ -148,7 +148,7 @@ TBoss3VoloptCore::~TBoss3VoloptCore() {
     TBoss3Volopt::set_camera_focus(NULL);
 }
 
-void *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptCore(tl_04, set_data);
 }
 
@@ -449,7 +449,7 @@ void TBoss3VoloptCore::update_state_spin() {
 }
 
 s32 TBoss3VoloptCore::calc_spin_value() {
-    return (s32)(DEGREES_TO_ANGLE * (f32)((((s32)(u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
+    return (s32)(DEGREES_TO_ANGLE * (f32)((((u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
 }
 
 void TBoss3VoloptCore::update_orbit_position() {

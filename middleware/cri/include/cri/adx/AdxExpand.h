@@ -26,7 +26,6 @@ struct AdxDecoderChannel {
     s32 post_request(s8 *src, s32 nblk, s16 *out_left, s16 *out_right);
     s32 try_post_command(s8 *src, s32 nblk, s16 *out_buf);
     s32 get_state();
-    void clear_record_data();
     void calc_adx_coeffs_at_offset(s32 rate, s32 cutoff);
 };
 LAYOUT_ASSERT(AdxDecoderChannel_size, sizeof(AdxDecoderChannel) == 0x34);
@@ -38,6 +37,7 @@ extern s32 adx_expand_odd_result_flag;
 void start_adx_decoder_channel(AdxDecoderChannel *channel);
 void adx_decoder_channel_set_delay(AdxDecoderChannel *channel, u8 *header, s16 *out_coefs);
 AdxDecoderChannel *adx_allocate_decoder_channel(void);
+void adx_decoder_channel_destroy(AdxDecoderChannel *channel);
 }
 // --- end of C functions
 

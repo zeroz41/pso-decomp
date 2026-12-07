@@ -46,7 +46,7 @@ void TChCrTagName::draw_tag_sprites() {
     }
     bright = FUSED_MUL_ADD(0.75f, s * s, 0.25f);
     t2 = t * t;
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.x += 5.0f;
     pos.y += 9.0f;
     alpha = t2;
@@ -60,7 +60,7 @@ void TChCrTagName::draw_tag_sprites() {
         }
     }
     draw_ui_sprite_shaded(id, &pos, &scale, depth, alpha, bright);
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.x = 169.0f;
     pos.y += 3.0f;
     draw_ui_sprite_shaded(this->m_index + 87, &pos, &scale, depth, t2, bright);
@@ -83,11 +83,11 @@ void TChCrTagName::draw_tag_frame() {
         depth = __fmadds(0.3125f, s, -2.4375f);
     }
     bright = __fmadds(0.75f, s * s, 0.25f);
-    t = t * t;
+    t *= t;
     {
         vec2f scale = name_tag_edge_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         draw_ui_sprite_shaded(65, &pos, &scale, depth, t, bright);
         pos.y += 22.0f;
         draw_ui_sprite_shaded(66, &pos, &scale, depth, t, bright);
@@ -95,7 +95,7 @@ void TChCrTagName::draw_tag_frame() {
     {
         vec2f scale = name_tag_corner_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x += 226.0f;
         draw_ui_sprite_shaded(this->m_index == 0 ? 0x44 : 0x48, &pos, &scale, depth, t, bright);
         pos.y += 22.0f;
@@ -104,7 +104,7 @@ void TChCrTagName::draw_tag_frame() {
     {
         vec2f scale = name_tag_side_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x += 226.0f;
         pos.y += 8.0f;
         draw_ui_sprite_shaded(64, &pos, &scale, depth, t, bright);
@@ -112,7 +112,7 @@ void TChCrTagName::draw_tag_frame() {
     if (this->m_fade < 1.0f) {
         vec2f scale = name_tag_cap_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x -= 3.0f;
         draw_ui_sprite_shaded(63, &pos, &scale, depth, t, bright);
     }
@@ -135,7 +135,7 @@ void TChCrTagName::draw_tag_sprite() {
     } else {
         depth = __fmadds(0.3125f, s, -2.75f);
     }
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.y += 3.0f;
     draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, __fmadds(0.75f, s * s, 0.25f));
 }
@@ -178,9 +178,8 @@ f32 TChCrTagName::calc_highlight_scale() {
 void TChCrTagName::update_slide_in() {
     f32 progress;
     f32 fade;
-    f32 slide;
+    f32 slide = 1.0f;
     f32 start;
-    slide = 1.0f;
     this->pos.x = 58.0f;
     this->pos.y = FUSED_MUL_ADD(27.0f, (f32)this->m_index, 100.0f);
     fade = this->m_fade;
@@ -190,7 +189,7 @@ void TChCrTagName::update_slide_in() {
         progress = (fade - start) / (progress - start);
         slide = 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * progress)));
     }
-    this->pos.x = this->pos.x + FUSED_MUL_ADD(300.0f, slide, -300.0f);
+    this->pos.x += FUSED_MUL_ADD(300.0f, slide, -300.0f);
 }
 
 #pragma fp_contract reset
@@ -198,7 +197,7 @@ void TChCrTagName::update_slide_in() {
 void TChCrTagName::run_task() {
     TChCrTag::run_task();
     update_slide_in();
-    m_frame = m_frame + 1;
+    m_frame += 1;
 }
 
 s32 TChCrTagName::is_selected() {
@@ -243,6 +242,6 @@ TChCrTagName *TChCrTagName::create(s32 index) {
 void TChCrTagName::create_all() {
     s32 i;
     for (i = 0; i < 12; i++) {
-        TChCrTagName::create(i);
+        create(i);
     }
 }

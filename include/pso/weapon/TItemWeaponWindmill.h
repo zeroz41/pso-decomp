@@ -16,8 +16,8 @@ public:
     virtual void update_attack();
     virtual void update_weapon();
     virtual ~TItemWeaponWindmill();
-    TItemWeaponWindmill(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponWindmill(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     void for_each_target_in_range(f32);
 
     s32 rotation;      // 0x1F8: spin angle (rotate_matrix_x)

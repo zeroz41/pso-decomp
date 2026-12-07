@@ -11,9 +11,11 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
+#pragma opt_common_subs off
+
 TAdMultiPlyChrSelectTransitionGC *multi_chr_select_transition_instance;
 
-extern "C" void update_transition_anim_if_active(void *, void *);
+extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *);
 
 TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *parent, s32 client) : TObject(parent) {
     this->parent = parent;
@@ -44,9 +46,6 @@ TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
     multi_chr_select_transition_instance = NULL;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdMultiPlyChrSelectTransitionGC::run_task() {
     this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
     this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
@@ -72,8 +71,6 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
     }
 }
 
-#pragma pop
-
 void TAdMultiPlyChrSelectTransitionGC::render() {}
 
 void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
@@ -95,7 +92,7 @@ void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
     draw_lobby_location_text(this->position1X, this->position1Y, -1.5f, fade1);
 }
 
-extern "C" void update_transition_anim_if_active(void *, void *) {
+extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *) {
     if (multi_chr_select_transition_instance != NULL) {
         multi_chr_select_transition_instance->update_transition_anim();
     }

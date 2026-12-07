@@ -32,13 +32,8 @@ const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";
 TODummyKeyCave01::TODummyKeyCave01(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = dummy_key_cave01_class_name;
     apply_object_set_data(set_data);
-    color.b = 1.0f;
-    color.g = 1.0f;
-    color.r = 1.0f;
-    color.a = 1.0f;
-    key_offset.z = 0.0f;
-    key_offset.y = 0.0f;
-    key_offset.x = 0.0f;
+    color.a = color.r = color.g = color.b = 1.0f;
+    key_offset.x = key_offset.y = key_offset.z = 0.0f;
     pulse_rising = 1;
     init_from_set_data();
     key_angle = 0;
@@ -83,12 +78,12 @@ void TODummyKeyCave01::run_task() {
             }
         }
         if (key_angle < ANGLE_DEGREES(45)) {
-            key_angle = key_angle + 0x333;
+            key_angle += 0x333;
         }
     } else {
         this->texlist = this->off_textures;
         if (key_offset.y < 0.0f) {
-            key_offset.y = key_offset.y - (-0.023333333f);
+            key_offset.y -= -0.023333333f;
             if (0.0f < key_offset.y) {
                 key_offset.y = 0.0f;
             }
@@ -107,7 +102,7 @@ void TODummyKeyCave01::run_task() {
             }
         }
         if (key_angle > 0) {
-            key_angle = key_angle - 0x333;
+            key_angle -= 0x333;
         }
     }
 }
@@ -189,7 +184,7 @@ void TODummyKeyCave01::init_from_set_data() {
     case AREA_RUINS1:
     case AREA_RUINS2:
     case AREA_RUINS3:
-        model = get_bml_model((BmlResource *)key_ancient03_model_archive, 0);
+        model = get_bml_model(key_ancient03_model_archive, 0);
         this->off_textures = key_ancient03_texture_variants[0];
         this->on_textures = key_ancient03_texture_variants[1];
         break;
@@ -235,7 +230,7 @@ TODummyKeyCave01Sound::TODummyKeyCave01Sound(TObject *parent, s32 kind, s32 dela
     m_name = dummy_key_cave01_sound_class_name;
     delay_frames = delay;
     sound_kind = kind;
-    if ((s32)delay_frames <= 0) {
+    if (delay_frames <= 0) {
         play_cave01_key_sound();
         queue_destruction();
     }
@@ -244,8 +239,8 @@ TODummyKeyCave01Sound::TODummyKeyCave01Sound(TObject *parent, s32 kind, s32 dela
 TODummyKeyCave01Sound::~TODummyKeyCave01Sound() {}
 
 void TODummyKeyCave01Sound::run_task() {
-    this->delay_frames = (s32)(this->delay_frames - 1);
-    if ((s32)this->delay_frames == 0) {
+    this->delay_frames -= 1;
+    if (this->delay_frames == 0) {
         play_cave01_key_sound();
         queue_destruction();
     }

@@ -47,15 +47,15 @@ void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) 
 
 void TShopItemTecSequence::init_slot_table() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TShopItemTecSequence::slot_table); i++) {
-        TShopItemTecSequence::slot_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_table); i++) {
+        slot_table[i] = 0;
     }
 }
 
 void TShopItemTecSequence::release_slot_table() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TShopItemTecSequence::slot_table); i++) {
-        TShopItemTecSequence::slot_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(slot_table); i++) {
+        slot_table[i] = 0;
     }
 }
 
@@ -69,12 +69,12 @@ TShopItemTecSequence::TShopItemTecSequence(TObject *parent, TObjPlayer *player) 
     item_tec_sequence_instance = this;
     shop_tec_pending_message = 0;
     shop_tec_pending_state = TOOLS_SHOP_RESTORE_PLAYER_STATE;
-    TShopItemTecSequence::slot_table[get_split_screen_slot()] = 1;
+    slot_table[get_split_screen_slot()] = 1;
 }
 
 TShopItemTecSequence::~TShopItemTecSequence() {
     if (counter_camera != NULL) {
-        ((TObject *)counter_camera)->queue_destruction();
+        counter_camera->queue_destruction();
         counter_camera = NULL;
     }
     if (meseta_window != NULL) {
@@ -87,7 +87,7 @@ TShopItemTecSequence::~TShopItemTecSequence() {
         choice_menu = NULL;
     }
     item_tec_sequence_instance = NULL;
-    TShopItemTecSequence::slot_table[get_split_screen_slot()] = 0;
+    slot_table[get_split_screen_slot()] = 0;
 }
 
 void TShopItemTecSequence::update_state() {

@@ -285,7 +285,7 @@ TPlayerFootStamp::~TPlayerFootStamp() {}
 void TPlayerFootStamp::run_task() {
     s32 i;
     ParticleStripVertex *v;
-    timer = timer - 1;
+    timer -= 1;
     if (timer <= 0) {
         queue_destruction();
         return;

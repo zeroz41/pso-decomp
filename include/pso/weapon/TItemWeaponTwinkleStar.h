@@ -12,8 +12,8 @@ public:
     virtual void update_weapon();
     virtual void emit_marker_effects();
     virtual ~TItemWeaponTwinkleStar();
-    TItemWeaponTwinkleStar(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponTwinkleStar(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     s32 star_angle; // BAMS, +18 degrees per update_weapon
 };
 

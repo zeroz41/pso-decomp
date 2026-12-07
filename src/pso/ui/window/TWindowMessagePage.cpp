@@ -16,7 +16,7 @@ const char *TWindowMessagePage::class_name = "TWindowMessagePage";
 
 TWindowMessagePage::TWindowMessagePage(const NJS_POINT2 *position, s32 rows, s32 client)
     : TWindowMessage(position, rows, client) {
-    this->m_name = TWindowMessagePage::class_name;
+    this->m_name = class_name;
     this->line_mode = 0;
     this->client_index = (s16)client;
     this->page_text = NULL;
@@ -26,7 +26,7 @@ TWindowMessagePage::~TWindowMessagePage() {}
 
 void TWindowMessagePage::run_task() {
     TWindowMessage::run_task();
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active((this->client_index))],
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(this->client_index)],
                                     BUTTON_A) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
         if (this->is_message_window_ready()) {
@@ -38,14 +38,11 @@ void TWindowMessagePage::run_task() {
 }
 
 void TWindowMessagePage::render() {
-    {
-        (void)(this->TWindowMessage::render());
-        return;
-    }
+    TWindowMessage::render();
 }
 
 u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
-    return TWindowMessagePage::create(position, extent, rows, local_client_id);
+    return create(position, extent, rows, local_client_id);
 }
 
 u8 *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client) {

@@ -116,11 +116,8 @@ TOAttackableCol::~TOAttackableCol() {
     free_collision_body_parts(this);
 }
 
-extern "C" {
-
 TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {
-    TObjBase *o;
-    o = new TOAttackableCol(set_data);
+    TObjBase *o = new TOAttackableCol(set_data);
     return o;
 }
 
@@ -148,12 +145,13 @@ void TOAttackableCol::check_door_trigger() {
     s32 done_switch;
 
     required = this->required_switch;
-    if (((required < 0) || (required >= 256) || (is_current_floor_switch_set((u16)required) == 1)) &&
-        ((submit_cursor_candidate(this, -1), (((s32)this->hits_left > 0) == 0)) ||
-         (((s32)this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) &&
-          (done_switch < 256) && (is_current_floor_switch_set((u16)done_switch) == 1)))) {
-        this->hits_left = 0;
-        send_state_change((u16)(1));
+    if (required < 0 || required >= 256 || is_current_floor_switch_set((u16)required) == 1) {
+        submit_cursor_candidate(this, -1);
+        if ((s32)this->hits_left <= 0 || (this->label == 0 && (done_switch = this->done_switch) >= 0 &&
+                                          done_switch < 256 && is_current_floor_switch_set((u16)done_switch) == 1)) {
+            this->hits_left = 0;
+            send_state_change(1);
+        }
     }
 }
 
@@ -165,41 +163,41 @@ void TOAttackableCol::release() {
 f32 TOAttackableCol::apply_hit(TObjChara *player) {
     s32 id;
     s32 kind;
-    s32 is_local_player;
+    s32 is_local_player = 0;
     u32 unused1;
     u32 unused2;
     TObject *thread_a;
     TObject *thread_b;
-    is_local_player = 0;
     if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled()) {
         is_local_player = 1;
     }
     if (is_local_player != 0) {
         id = this->required_switch;
-        if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set(((u16)id))) {
+        if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set((u16)id)) {
             return 0.0f;
         }
-        this->hits_left = (s32)((this->hits_left) - 1);
+        this->hits_left -= 1;
         if (((s32)this->hits_left) <= 0) {
             this->hits_left = 0;
-            send_state_change((u16)(1));
+            send_state_change(1);
             if ((this->label) > 0) {
                 kind = script_kind;
-                if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) &&
+                if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != NULL)) &&
                     quest_mission_manager->all_parents_unqueued_for_destruction()) {
                     thread_a = new TQuestThread(quest_mission_manager, this->label);
-                    if (thread_a != 0U) {
+                    if (thread_a != NULL) {
                         thread_a->set_parent(tl_00);
                     }
-                } else if (((quest_area_manager) != 0U) && quest_area_manager->all_parents_unqueued_for_destruction()) {
+                } else if (((quest_area_manager) != NULL) &&
+                           quest_area_manager->all_parents_unqueued_for_destruction()) {
                     thread_b = new TQuestThread(quest_area_manager, this->label);
-                    if (thread_b != 0U) {
+                    if (thread_b != NULL) {
                         thread_b->set_parent(tl_00);
                     }
                 }
             }
         } else {
-            send_state_change((u16)(0));
+            send_state_change(0);
         }
     }
     spawn_particle_effect(&this->position, 464);
@@ -256,7 +254,6 @@ void TOAttackableCol::send_state_change(u16 state) {
         msg.floor = get_current_floor();
         msg.send();
     }
-}
 }
 
 void handle_6x91_update_attackable_col_state(game_subcommand *subcommand) {
@@ -317,12 +314,12 @@ void TOAttackableCol::init_params() {
     } else if (hits > 256) {
         this->hits_left = 256;
     }
-    this->script_kind = (s32)this->set_params[1];
-    if ((s32)this->script_kind < 0) {
+    this->script_kind = this->set_params[1];
+    if (this->script_kind < 0) {
         this->script_kind = 0;
     }
-    this->label = (s32)this->set_params[2];
-    if ((s32)this->label < 0) {
+    this->label = this->set_params[2];
+    if (this->label < 0) {
         this->label = 0;
     }
     this->required_switch = (s32)this->scale.x;
@@ -335,7 +332,7 @@ void TOAttackableCol::init_params() {
     } else {
         clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
     }
-    if ((s32)this->label == 0) {
+    if (this->label == 0) {
         this->done_switch = (s32)this->scale.z;
         done_value = this->done_switch;
         if ((done_value < 0) || (done_value >= 256)) {

@@ -40,7 +40,7 @@ void rocket_punch_return_timer(TObject *weapon) {
 
 TItemShootRocketPunch::~TItemShootRocketPunch() {}
 
-TItem *TItemWeaponRocketPunch::create(u8 *item) {
+TItem *TItemWeaponRocketPunch::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRocketPunch(tl_05, item);
     }
@@ -53,7 +53,7 @@ void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 targ
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 
-TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = rocket_punch_wall_impact;
@@ -138,13 +138,13 @@ TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const V
 
 TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(owner->get_shot_model(), (NJS_TEXLIST *)owner->get_texlist());
+    set_render_model(owner->get_shot_model(), owner->get_texlist());
 }
 
 void TItemShootRocketPunch::hook() {}
 
 void TItemShootRocketPunch::render() {
-    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
+    if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);

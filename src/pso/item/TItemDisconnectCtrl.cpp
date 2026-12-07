@@ -9,7 +9,7 @@ const char *TItemDisconnectCtrl::name = "TItemDisconnectCtrl";
 s32 item_desync_detected;
 
 TItemDisconnectCtrl::TItemDisconnectCtrl() : TObject(tl_05) {
-    m_name = TItemDisconnectCtrl::name;
+    m_name = name;
     disallow_rendering();
 }
 

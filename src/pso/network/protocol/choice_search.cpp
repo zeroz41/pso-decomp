@@ -12,8 +12,6 @@
 
 #pragma push
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 TRecvChoiceSearchOptions *choice_search_options;
 ChoiceSearchResultList *choice_search_results;
 

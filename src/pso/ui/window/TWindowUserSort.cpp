@@ -5,14 +5,10 @@
 #include "pso/ui/window/TWindowDD.h"
 struct TCameraCtrl;
 
-#include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowUserSort.h"
 
-#include "pso/ui/window/TWindowMainMenu1P.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/player/PlayerSlots.h"
 
 const char *TWindowUserSort::class_name = "TWindowUserSort";
 
@@ -39,47 +35,9 @@ WindowDescriptor window_user_sort_settings = {
     0x23,
 };
 
-void TWindowMainMenu1P::open_main_menu() {
-    u8 *player;
-    if (!(menu_flags & 1)) {
-        player = (u8 *)(get_player_by_client_id(client_index));
-        if (player != NULL) {
-            if (((TObjPlayer *)player)->is_android()) {
-                this->open(main_menu_1p_android_entries);
-            } else {
-                this->open(main_menu_1p_entries);
-            }
-            this->create_char_select_slot();
-            this->on_menu_opened();
-        }
-    }
-}
-
-void TWindowMainMenu1P::close_main_menu() {
-    if (menu_flags & 1) {
-        TWindowMainMenu::close_and_clear_flags();
-    }
-}
-
-void TWindowMainMenu1P::on_menu_opened() {
-    s32 flags;
-
-    flags = menu_flags;
-    if (!(flags & 2)) {
-        menu_flags = (s32)(flags | 2);
-        backdrop.begin_override();
-    }
-}
-
-void TWindowMainMenu1P::on_submenu_closed() {
-    if (close_active_submenu() != 0) {
-        this->create_char_select_slot();
-    }
-}
-
 TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record)
-    : TWindowBase((u8 *)&window_user_sort_settings, (s16)4, (u8 *)position) {
-    m_name = TWindowUserSort::class_name;
+    : TWindowBase(&window_user_sort_settings, 4, position) {
+    m_name = class_name;
     this->record = record;
     entry_list.fill_card_text_entries(record);
 }

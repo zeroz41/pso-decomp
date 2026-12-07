@@ -112,7 +112,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     virtual void dispatch_action(u32 state, s32 reason);
     virtual s32 acquire_target(f32);
     virtual void update_body_colliders();
-    virtual CsnHit *move_xz_on_ground(const Vec *);
+    virtual CsnHit *move_xz_on_ground(Vec *);
     virtual void check_collisions();
     virtual void select_next_attack_state();
     virtual void select_model();
@@ -193,7 +193,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void copy_pos();
     void run_task();
     void setup_enemy();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_resources();
     void state_return_home(s32 msg);

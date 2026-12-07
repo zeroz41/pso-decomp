@@ -70,6 +70,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
+#pragma inline_depth(1)
+
 void TObjPlayer::get_pos(Vec *out) {
     this->get_anim_node_position(58, out);
 }
@@ -87,7 +89,7 @@ s32 TObjPlayer::vfunc_79() {
 }
 
 s32 TObjPlayer::is_in_quest() {
-    return (u8)((u8)(is_quest_active() == 1));
+    return (u8)(is_quest_active() == 1);
 }
 
 void TObjPlayer::set_regen_timer(s32 v) {
@@ -191,7 +193,7 @@ int TObjPlayer::check_flag_4() {
 }
 
 G_SetPlayerInvisible_6x22 &G_SetPlayerInvisible_6x22::operator=(const G_SetPlayerInvisible_6x22 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -216,15 +218,15 @@ player_return_destination TObjPlayer::get_return_destination() {
 }
 
 int TObjPlayer::is_hold_flag_set() {
-    return (this->state_flags >> 30) & 0x1;
+    return (this->state_flags & 0x40000000) != 0;
 }
 
 void TObjPlayer::clear_action_active_flag() {
-    this->state_flags &= 0xfffffffd;
+    this->state_flags &= ~0x2;
 }
 
 int TObjPlayer::is_action_active() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 void PlayerSyncRecord::set_class_flag_2(u8 v) {
@@ -322,14 +324,14 @@ s32 TObjPlayer::clamp_index_to_max(s32 level) {
     max_level = level;
     if (max_level < 0) {
         max_level = 0;
-    } else if (max_level > TObjPlayer::get_max_level()) {
-        max_level = TObjPlayer::get_max_level();
+    } else if (max_level > get_max_level()) {
+        max_level = get_max_level();
     }
     return max_level;
 }
 
 s32 TObjPlayer::clamp_nested_index() {
-    return TObjPlayer::clamp_index_to_max(this->stat_block->level);
+    return clamp_index_to_max(this->stat_block->level);
 }
 
 void TObjPlayer::clear_flag_20000() {
@@ -462,7 +464,7 @@ u8 PlayerSyncRecord::get_power_materials_used() {
 }
 
 int TObjPlayer::is_mounted() {
-    return (state_flags >> 26) & 0x1;
+    return (state_flags & 0x4000000) != 0;
 }
 
 PhotonBlastAim::PhotonBlastAim() {
@@ -480,28 +482,11 @@ s32 TObjPlayer::get_entrance_id() {
     return entrance_id;
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 #pragma defer_codegen on
 
 ContactSurfaceFlags::~ContactSurfaceFlags() {}
 
 ContactSurfaceState::~ContactSurfaceState() {}
-
-#pragma push
-#pragma dont_inline on
 
 PlayerActionPaletteState::~PlayerActionPaletteState() {}
 
@@ -526,8 +511,6 @@ void PlayerActionPaletteState::init_tag() {
     disabled_slots = 0;
     tag.init();
 }
-
-#pragma pop
 
 void PlayerDeathSink::reset() {
     offset = player_zero;
@@ -931,7 +914,7 @@ MovementHold &MovementHold::operator=(MovementHold &src) {
 }
 
 G_RemoveStatusEffect_6x0D &G_RemoveStatusEffect_6x0D::operator=(G_RemoveStatusEffect_6x0D &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&effect, &src.effect, sizeof(effect));
     return *this;
 }
@@ -1030,12 +1013,8 @@ void TObjPlayer::set_shared_flag(int flag) {
 }
 
 #pragma defer_codegen off
-#pragma push
-#pragma dont_inline on
 
 ProtectionTimer::~ProtectionTimer() {}
-
-#pragma pop
 
 EquippedItems::EquippedItems() {
     clear();
@@ -1172,7 +1151,7 @@ s32 FlagWord::get_bits() {
 }
 
 G_ImposeHold_6x2C &G_ImposeHold_6x2C::operator=(G_ImposeHold_6x2C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     frames = src.frames;
     effect_type = src.effect_type;
     __memcpy(&pos, &src.pos, sizeof(pos));
@@ -1288,10 +1267,6 @@ u8 get_item_count_max() {
     return 255;
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PlayerTechniqueState::enable_techniques() {
     flags.clear(2);
 }
@@ -1305,27 +1280,21 @@ void bswap_g_client_id_header(G_ClientIDHeader *header) {
 }
 
 G_LevelUpAllTechniques_6x9B &G_LevelUpAllTechniques_6x9B::operator=(G_LevelUpAllTechniques_6x9B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     num_levels = src.num_levels;
     __copy(unused, src.unused, 3);
     return *this;
 }
 
-void *copy_subcommand_header(void *dst, const void *src) {
-    assign_subcommand_header(dst, const_cast<void *>(src));
+G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src) {
+    assign_subcommand_header(dst, const_cast<G_ClientIDHeader *>(src));
     return dst;
 }
 
-void assign_subcommand_header(void *destination, void *source) {
-    u8 *out = static_cast<u8 *>(destination);
-    const u8 *in = static_cast<const u8 *>(source);
-    out[0] = in[0];
-    out[1] = in[1];
-#ifdef __MWERKS__
-    __memcpy(out + 2, in + 2, 2);
-#else
-    memcpy(out + 2, in + 2, 2);
-#endif
+void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src) {
+    dst->subcommand = src->subcommand;
+    dst->size = src->size;
+    dst->client_id = src->client_id;
 }
 
 void G_LevelUpAllTechniques_6x9B::init() {
@@ -1349,7 +1318,7 @@ void G_AddBattleDamageScores_6x8F::bswap() {
 }
 
 G_AddBattleDamageScores_6x8F &G_AddBattleDamageScores_6x8F::operator=(G_AddBattleDamageScores_6x8F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     target_entity_id = src.target_entity_id;
     amount = src.amount;
     return *this;
@@ -1364,7 +1333,7 @@ void G_AddBattleDamageScores_6x8F::init() {
 
 void G_AddBattleDamageScores_6x8F::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_SetPlayerBattleTeam_6x90::bswap() {
@@ -1373,7 +1342,7 @@ void G_SetPlayerBattleTeam_6x90::bswap() {
 }
 
 G_SetPlayerBattleTeam_6x90 &G_SetPlayerBattleTeam_6x90::operator=(G_SetPlayerBattleTeam_6x90 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     team_number = src.team_number;
     return *this;
 }
@@ -1472,7 +1441,7 @@ void G_ChangePlayerHP_6x2F::bswap() {
 }
 
 G_ChangePlayerHP_6x2F &G_ChangePlayerHP_6x2F::operator=(G_ChangePlayerHP_6x2F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     type = src.type;
     amount = src.amount;
     client_id = src.client_id;
@@ -1501,15 +1470,11 @@ void G_TeleportPlayer_6x24::bswap() {
 }
 
 G_TeleportPlayer_6x24 &G_TeleportPlayer_6x24::operator=(G_TeleportPlayer_6x24 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
 }
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void G_TeleportPlayer_6x24::init() {
     angle_y = 0;
@@ -1551,7 +1516,7 @@ void G_AddStatusEffect_6x0C::bswap() {
 }
 
 G_AddStatusEffect_6x0C &G_AddStatusEffect_6x0C::operator=(G_AddStatusEffect_6x0C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&effect, &src.effect, sizeof(effect));
     return *this;
 }
@@ -1635,7 +1600,7 @@ void G_SetOrClearPlayerFlags_6x2E::bswap() {
 }
 
 G_SetOrClearPlayerFlags_6x2E &G_SetOrClearPlayerFlags_6x2E::operator=(G_SetOrClearPlayerFlags_6x2E &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     and_mask = src.and_mask;
     or_mask = src.or_mask;
     return *this;
@@ -1685,7 +1650,7 @@ void G_FeedMag_6x28::bswap() {
 }
 
 G_FeedMag_6x28 &G_FeedMag_6x28::operator=(G_FeedMag_6x28 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     mag_item_id = src.mag_item_id;
     fed_item_id = src.fed_item_id;
     return *this;
@@ -1709,7 +1674,7 @@ void G_UseItem_6x27::bswap() {
 }
 
 G_UseItem_6x27 &G_UseItem_6x27::operator=(G_UseItem_6x27 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     return *this;
 }
@@ -1740,7 +1705,7 @@ G_CreateInventoryItem_PC_V3_BB_6x2B::operator=(G_CreateInventoryItem_PC_V3_BB_6x
 }
 
 G_CreateInventoryItem_DC_6x2B &G_CreateInventoryItem_DC_6x2B::operator=(G_CreateInventoryItem_DC_6x2B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&item_data, &src.item_data, sizeof(item_data));
     return *this;
 }
@@ -1777,7 +1742,7 @@ void G_DropItem_6x2A::bswap() {
 }
 
 G_DropItem_6x2A &G_DropItem_6x2A::operator=(G_DropItem_6x2A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     amount = src.amount;
     floor = src.floor;
     item_id = src.item_id;
@@ -1808,7 +1773,7 @@ void G_PlaceTrap_6x83::bswap() {
 }
 
 G_PlaceTrap_6x83 &G_PlaceTrap_6x83::operator=(G_PlaceTrap_6x83 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     trap_type = src.trap_type;
     trap_index = src.trap_index;
     return *this;
@@ -1839,7 +1804,7 @@ void G_DeleteMultipleInventoryItems_6xAC::bswap() {
 
 G_DeleteMultipleInventoryItems_6xAC &
 G_DeleteMultipleInventoryItems_6xAC::operator=(G_DeleteMultipleInventoryItems_6xAC &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     num_items = src.num_items;
     item_ids = src.item_ids;
     return *this;
@@ -1862,7 +1827,7 @@ void G_DeleteInventoryItem_6x29::bswap() {
 }
 
 G_DeleteInventoryItem_6x29 &G_DeleteInventoryItem_6x29::operator=(G_DeleteInventoryItem_6x29 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     amount = src.amount;
     return *this;
@@ -1905,7 +1870,7 @@ void G_EquipItem_6x25::bswap() {
 }
 
 G_EquipItem_6x25 &G_EquipItem_6x25::operator=(G_EquipItem_6x25 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     equip_slot = src.equip_slot;
     return *this;
@@ -1932,7 +1897,7 @@ void G_SetAnimationState_6xAE::bswap() {
 }
 
 G_SetAnimationState_6xAE &G_SetAnimationState_6xAE::operator=(G_SetAnimationState_6xAE &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     animation_number = src.animation_number;
     unused = src.unused;
     player_flags = src.player_flags;
@@ -1959,7 +1924,7 @@ void G_SetPosition_6x20::bswap() {
 }
 
 G_SetPosition_6x20 &G_SetPosition_6x20::operator=(G_SetPosition_6x20 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     __memcpy(&pos, &src.pos, sizeof(pos));
     angle_y = src.angle_y;
@@ -1978,12 +1943,12 @@ void G_SetPosition_6x20::init() {
 
 void G_SetAnimationState_6xAE::send_to(u32 client) {
     bswap();
-    ((game_command *)this)->send_to_client(client);
+    send_to_client(client);
 }
 
 void G_SetPosition_6x20::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_SetPlayerFloor_6x1F::bswap() {
@@ -1992,7 +1957,7 @@ void G_SetPlayerFloor_6x1F::bswap() {
 }
 
 G_SetPlayerFloor_6x1F &G_SetPlayerFloor_6x1F::operator=(const G_SetPlayerFloor_6x1F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     return *this;
 }
@@ -2005,7 +1970,7 @@ void G_SetPlayerFloor_6x1F::init() {
 
 void G_SetPlayerFloor_6x1F::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_InterLevelWarp_6x21::bswap() {
@@ -2014,14 +1979,10 @@ void G_InterLevelWarp_6x21::bswap() {
 }
 
 G_InterLevelWarp_6x21 &G_InterLevelWarp_6x21::operator=(const G_InterLevelWarp_6x21 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     return *this;
 }
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void G_InterLevelWarp_6x21::init() {
     floor = 0;
@@ -2106,7 +2067,7 @@ LobbyRuleSettings::LobbyRuleSettings() {
 
 s32 TItem::is_equipped() {
     u8 equipped = 0;
-    if (test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0U && test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
+    if (test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
         equipped = 1;
     }
     return equipped;
@@ -2116,7 +2077,7 @@ s32 TItem::is_stackable() {
     return is_item_stackable(get_item_type(), get_item_group());
 }
 
-void on_inventory_item_added(TItem *item, s32 slot) {}
+void on_inventory_item_added(TItem *item) {}
 
 void TLockOnCursor::set_flags_bit2() {
     flags.set(2);
@@ -2180,7 +2141,7 @@ s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
 }
 
 void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
-    ActionPaletteTag *tag = get_row(row) + index;
+    gc_tag *tag = get_row(row) + index;
     set_action_palette_tag_mode(tag, static_cast<u8>(mode));
     set_action_palette_tag_slot(tag, static_cast<u8>(slot));
 }
@@ -2375,7 +2336,7 @@ s32 TPlyCharData::get_record_byte_at(s32 tech) {
 
 s32 TPlyCharData::get_technique_level(s32 tech) {
     u8 level = m_tech_levels[tech];
-    TObjPlayer::is_slot_within_limit(m_disp_part2.char_class, tech, level);
+    is_slot_within_limit(m_disp_part2.char_class, tech, level);
     return level;
 }
 

@@ -54,9 +54,6 @@ void free_title_midashi_texture() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
     s32 off;
     s32 i;
@@ -78,13 +75,11 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
 
 TAdTitleGC::~TAdTitleGC() {}
 
-#pragma pop
-
 void TAdTitleGC::run_task() {
     if (frames < 10) {
-        frames = frames + 1;
+        frames += 1;
     }
-    alpha = alpha + 0xC;
+    alpha += 0xC;
     if (alpha > 0xFF) {
         alpha = 0xFF;
     }
@@ -106,7 +101,7 @@ void TAdTitleGC::update_title_rects() {
 }
 
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32)(620.0f - (f32)calc_text_width((char *)text));
+    pos[0] = 620.0f - (f32)calc_text_width(text);
     pos[1] = 86.0f;
 }
 
@@ -116,7 +111,7 @@ void TAdTitleGC::render() {
             return;
         }
     } else {
-        if ((s32)this->defer_render() != 0) {
+        if (this->defer_render() != 0) {
             return;
         }
         set_depth_buffer_settings_2();

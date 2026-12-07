@@ -20,9 +20,8 @@ DelDepthMotion::DelDepthMotion(TObjMotion *owner) : actor(owner), motion(-1) {}
 DelDepthMotion::~DelDepthMotion() {}
 
 void DelDepthMotion::set_motion(s32 new_motion) {
-    s32 flag;
+    s32 flag = motion;
     s32 id;
-    flag = motion;
     motion = new_motion & ~0x1000;
     flag &= 0x1000;
     id = motion;
@@ -98,8 +97,7 @@ void DelDepthMotion::update_animation_frame() {
 }
 
 void DelDepthMotion::draw_model_part() {
-    s32 current_motion;
-    current_motion = motion;
+    s32 current_motion = motion;
     if (current_motion != -1) {
         if (current_motion < 6) {
             set_texture_list(get_bml_texlist(TObjEneDelDepth::get_data(), 0));
@@ -128,14 +126,14 @@ s32 DelDepthMotion::get_type() {
 
 int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_HIDDEN);
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIDDEN);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 
 int TObjEneDelDepth::get_flag_bit4() {
-    return (this->actorFlags >> 4) & 0x1;
+    return (this->actorFlags & 0x10) != 0;
 }
 
 f32 TObjEneDelDepth::get_bomb_speed() {

@@ -27,10 +27,9 @@ WindowDescriptor room_window_base_parameters = {
 
 const char *TWindowRoom::class_name = "TWindowRoom";
 
-TWindowRoom::TWindowRoom(char *title)
-    : TWindowBase((u8 *)&room_window_base_parameters, 4, (u8 *)get_window_layout_position(175)) {
+TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters, 4, get_window_layout_position(175)) {
     WindowTextEntry *entry;
-    m_name = TWindowRoom::class_name;
+    m_name = class_name;
     entry = (WindowTextEntry *)this->get_array_entry(0);
     set_text_entry_string(entry, title, 0x60);
     measure_message_text_width_default(entry);
@@ -62,5 +61,5 @@ void TWindowRoom::set_entry_display_value(const char *str) {
 }
 
 void *TWindowRoom::get_title_entry() {
-    return (void *)this->get_array_entry(0);
+    return this->get_array_entry(0);
 }

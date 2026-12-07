@@ -13,8 +13,9 @@
 
 const char *TWindowSubItemList::class_name = "TWindowSubItemList";
 
-TWindowSubItemList::TWindowSubItemList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 36, client) {
-    m_name = TWindowSubItemList::class_name;
+TWindowSubItemList::TWindowSubItemList(const NJS_POINT2 *position, s32 client)
+    : TWindowMenuIconLine(position, 36, client) {
+    m_name = class_name;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     create_menu_scroll_bar();
     reset_selected();
@@ -44,13 +45,12 @@ void TWindowSubItemList::render() {
 
 TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const NJS_POINT2 *position, s32 client) {
     set_menu_icon_line_params(position, 36);
-    return new TWindowSubItemList((u8 *)anchor, client);
+    return new TWindowSubItemList(anchor, client);
 }
 
 void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
-    s16 selected;
+    s16 selected = this->selected_index;
     TWindowLayoutRect *entry;
-    selected = this->selected_index;
     if ((selected >= 0) && !(actor_frame_tick & 0x10)) {
         entry = (TWindowLayoutRect *)get_array_entry((s32)selected);
         if (entry->flags & 1) {

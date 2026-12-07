@@ -45,11 +45,11 @@ void enable_dressing_room_mode(void) {
 }
 
 s32 TObjCMMainMenu::is_state_3() {
-    return TObjCMMainMenu::state == CM_MAIN_MENU_CONFIRMED;
+    return state == CM_MAIN_MENU_CONFIRMED;
 }
 
 s32 TObjCMMainMenu::is_state_4() {
-    return TObjCMMainMenu::state == CM_MAIN_MENU_CANCELLED;
+    return state == CM_MAIN_MENU_CANCELLED;
 }
 
 cm_appearance_kind_id TObjCMMainMenu::get_selected_menu_entry_kind() {
@@ -71,7 +71,7 @@ void init_creation_menu_scene(void) {
     load_keyboard_resources();
     TWindowCtrlMain::reset_all(1);
     new TWindowCtrlMain();
-    p = new BmlResource(1, (BmlResourceDescriptor *)&creation_menu_resource_descriptor, 0, 0, NULL);
+    p = new BmlResource(1, &creation_menu_resource_descriptor, 0, 0, NULL);
     creation_menu_main_obj = p;
     if (p != NULL) {
         load_creation_sprites();

@@ -57,7 +57,7 @@ AsyncFileReadRequest *pop_stack_entry(AsyncFileReadRequest *entry, s16 release) 
 
 void init_download_state() {
     init_download_buffers();
-    async_file_read_sector_buffer = static_cast<u8 *>(alloc(0x800));
+    async_file_read_sector_buffer = static_cast<u8 *>(alloc(ADXF_DEF_SCT_SIZE));
     lobby_stack_entry_list_tail = NULL;
     async_file_read_current_request = NULL;
     lobby_download_state_ptr = 0;
@@ -134,7 +134,7 @@ void process_async_file_reads(void) {
                 move_words(dst, async_file_read_sector_buffer, n / 4);
                 break;
             case 2:
-                copy_u16_array((u16 *)dst, (u16 *)async_file_read_sector_buffer, (n / 2));
+                copy_u16_array((u16 *)dst, (u16 *)async_file_read_sector_buffer, n / 2);
                 break;
             default:
                 move_data(dst, async_file_read_sector_buffer, n);

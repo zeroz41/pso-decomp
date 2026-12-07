@@ -305,7 +305,7 @@ CollisionBody beast_collision_body_table[3] = {
 };
 // clang-format on
 
-void *TObjEneBeast::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBeast::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBeast(control, set_data);
 }
@@ -349,16 +349,12 @@ void free_boss4_rock_pool(void) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneBeast::load_resources() {
     BmlResource *p;
     s32 i;
 
     if (TObjEneDD::check_v2_mode()) {
-        ene_beast_bml_resource =
-            load_enemy_bml_resource_named(&beast_resource_descriptor, (const char *)beast_a_bml_filename);
+        ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, beast_a_bml_filename);
         beast_collision_body_table[0].radius = 10.0f;
         beast_collision_body_table[1].radius = 10.0f;
         beast_collision_body_table[2].radius = 9.0f;
@@ -405,7 +401,6 @@ void TObjEneBeast::load_resources() {
     }
 }
 
-#pragma pop
 // Archive loaded instead of beast_resource_descriptor's when TObjEneDD::check_v2_mode() is set. Defined after
 // load_resources (it follows that function's initialisers and is not pooled there); the declaration above it would
 // otherwise send it to .data.

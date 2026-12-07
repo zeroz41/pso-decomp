@@ -115,36 +115,35 @@ TWindowSubMag::~TWindowSubMag() {
         message->queue_destruction();
         message = NULL;
     }
-    if (photon != 0U) {
+    if (photon != NULL) {
         photon->close();
-        photon = 0U;
+        photon = NULL;
     }
-    if (list2 != 0U) {
+    if (list2 != NULL) {
         list2->close();
-        list2 = 0U;
+        list2 = NULL;
     }
-    if (card != 0U) {
+    if (card != NULL) {
         card->close();
-        card = 0U;
+        card = NULL;
     }
-    if (slotwin != 0U) {
+    if (slotwin != NULL) {
         slotwin->close();
-        slotwin = 0U;
+        slotwin = NULL;
     }
-    if (help != 0U) {
+    if (help != NULL) {
         help->close();
-        help = 0U;
+        help = NULL;
     }
-    if (list != 0U) {
+    if (list != NULL) {
         list->close();
-        list = 0U;
+        list = NULL;
     }
 }
 
 void TWindowSubMag::run_task() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_id);
     s32 port;
-    player = get_player_by_client_id(client_id);
     if (player == NULL) {
         return;
     }
@@ -158,7 +157,7 @@ void TWindowSubMag::run_task() {
         }
         if (help == NULL) {
             help = new TWindowHelpItem(get_window_layout_position(9), client_id);
-            help->set_depth(get_main_menu_layer_depth((u8 *)parent, 5));
+            help->set_depth(get_main_menu_layer_depth(parent, 5));
         }
         if (slotwin == NULL) {
             slotwin =
@@ -239,7 +238,7 @@ void TWindowSubMag::run_task() {
             state = STATE_OPEN_FEED_LIST;
         } else if (TWindowSubItem::is_usable(player)) {
             slots = count_slots();
-            TWindowSubMag::feed_mag(player, list->get_cursor_value(), list2->get_cursor_value());
+            feed_mag(player, list->get_cursor_value(), list2->get_cursor_value());
             state = STATE_UPDATE_STATUS_GAUGES;
         }
         break;
@@ -303,7 +302,7 @@ void TWindowSubMag::run_task() {
             help->lock_page_flip();
         }
         photon = new TWindowSubMagPhoton(get_window_layout_position(10), mag, client_id);
-        photon->set_depth(get_main_menu_layer_depth((u8 *)parent, 3));
+        photon->set_depth(get_main_menu_layer_depth(parent, 3));
         message = create();
         help_blast = -1;
         state = STATE_PHOTON_BLAST;
@@ -334,7 +333,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
     window_layout_position = get_window_layout_position(7);
     equip_kind_window = create_equip_kind_window(window_layout_position, &mag_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
-    equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 0));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 0));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_mag_item_list(2);
     return equip_kind_window;
@@ -347,7 +346,7 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     equip_kind_window =
         create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
-    equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 2));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 2));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_usable_item_list();
     return equip_kind_window;
@@ -372,20 +371,20 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     item = static_cast<TItemMag *>(find_item_by_id(id));
     window = create_titled_window_menu(get_window_layout_position(8), 2,
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
-    window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
+    window->set_depth(get_main_menu_layer_depth(parent, 1));
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS)), 6,
+        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
                             MAG_MENU_ACTION_GIVE_ITEMS);
     } else {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS)), 6,
+        window->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
                                MAG_MENU_ACTION_GIVE_ITEMS);
     }
     mag->deserialize_mag(&stats);
     if (stats.get_photon_blast(0) != -1) {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST)), 6,
+        window->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
                                MAG_MENU_ACTION_PHOTON_BLAST);
     } else {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST)), 6,
+        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
                             MAG_MENU_ACTION_PHOTON_BLAST);
     }
     window->set_flag70_bit10();
@@ -400,7 +399,7 @@ TWindowMessage *TWindowSubMag::create() {
 
     window_layout_position = get_window_layout_position(11);
     object = TWindowMessage::create(window_layout_position, mag_message_window_size, 1, this->client_id);
-    object->set_depth(get_main_menu_layer_depth((u8 *)parent, 4));
+    object->set_depth(get_main_menu_layer_depth(parent, 4));
     object->open_tick = 100000;
     call_if_split_screen(object, this->client_id);
     return object;
@@ -426,18 +425,18 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     append_text_space();
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
-    n = calc_text_width((char *)get_shared_text_buffer());
+    n = calc_text_width(get_shared_text_buffer());
     if (TCameraCtrl::get_camera_id() > 2) {
         scale = 0.85f;
     } else {
         scale = 1.0f;
     }
-    copy_vec2((&pos), (void *)(get_window_layout_position(14)));
+    copy_vec2(&pos, get_window_layout_position(14));
     FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;
     win = TWindowMessage::create(&pos, &size.x, 1, this->client_id);
-    win->set_depth(get_main_menu_layer_depth((u8 *)parent, 6));
+    win->set_depth(get_main_menu_layer_depth(parent, 6));
     win->append_line(get_shared_text_buffer(), 2);
     win->set_position_xy(scale, scale);
     return win;
@@ -485,7 +484,7 @@ void TWindowSubMag::update_mag_help() {
 
     toggle_help_window_on_button(this->message, this->client_id);
     selected_blast = photon->get_selected_blast();
-    if (selected_blast != (s8)this->help_blast) {
+    if (selected_blast != this->help_blast) {
         this->help_blast = (u8)selected_blast;
         if (selected_blast == -1) {
             this->message->append_line(mag_empty_line, 0x80);

@@ -28,7 +28,7 @@ TAdMcCheckGC *TAdMcCheckGC::get_instance(TObject *parent, s32 slot) {
 }
 
 TAdMcCheckGC::TAdMcCheckGC(TObject *object, s32 slot) : TObject(object) {
-    this->m_name = TAdMcCheckGC::name;
+    this->m_name = name;
     card_slot = slot;
     this->check_step = CHECK_STEP_NO_CARD;
     previous_step = check_step;
@@ -119,7 +119,7 @@ void TAdMcCheckGC::run_task() {
         break;
     case CHECK_STEP_DAMAGED:
         if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) != 0) {
-            if ((s32)this->card_slot == 1) {
+            if (this->card_slot == 1) {
                 this->check_step = CHECK_STEP_DONE;
             } else {
                 this->check_step = CHECK_STEP_CORRUPT;

@@ -9,11 +9,12 @@
 struct EnemyPlacement {
     s16 enemy_index;
     s16 child_count;
-    s16 pad_04;
+    s16 floor;
     u16 id;
     s16 room;
     s16 wave;
-    s16 pad_0c[2];
+    s16 wave2; // a second wave number from the set-file row
+    s16 pad_0e;
     Vec position;
     s32 rotation[3];
     f32 parameters[5];

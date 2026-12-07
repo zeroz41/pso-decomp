@@ -24,7 +24,6 @@
 #include "pso/render/psoLoadTexture.h"
 #include "ArrayCount.h"
 
-#pragma const_strings off
 NJS_TEXNAME creation_chara_sprite_entries[20] = {
     { "b256_cm_chara01", 0, 0 },  { "b256_cm_chara02", 0, 0 },  { "b256_cm_chara03", 0, 0 },
     { "b256_cm_chara04", 0, 0 },  { "b256_cm_chara05", 0, 0 },  { "b256_cm_chara06", 0, 0 },
@@ -169,7 +168,6 @@ NJS_TEXANIM creation_sprite_cells_other_language[49] = {
 };
 
 const char *ccconsole_pvm_file_name_table[2] = { "ccconsole_j.pvm", "ccconsole_e.pvm" };
-#pragma const_strings reset
 
 const NJS_POINT3 creation_ruler_line_vertices[32] = {
     { -8.0f, 0.0f, 0.0f },  { 8.0f, 0.0f, 0.0f },  { -8.0f, 10.0f, 0.0f }, { 8.0f, 10.0f, 0.0f },
@@ -241,8 +239,7 @@ void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *sc
 void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha) {
     vec2f scale;
     if (!(alpha <= 0.0f)) {
-        scale.y = 1.0f;
-        scale.x = 1.0f;
+        scale.x = scale.y = 1.0f;
         draw_ui_sprite_scaled(sprite_id, position, &scale, depth, alpha);
     }
 }
@@ -255,12 +252,10 @@ void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *sc
 
 void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
                            f32 brightness) {
-    UISpriteTint tint;
+    NJS_ARGB tint;
     if (!(alpha <= 0.0f)) {
-        tint.alpha = alpha;
-        tint.channels[2] = brightness;
-        tint.channels[1] = brightness;
-        tint.channels[0] = brightness;
+        tint.a = alpha;
+        tint.r = tint.g = tint.b = brightness;
         draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
     }
 }
@@ -268,9 +263,9 @@ void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *sc
 // The pointers are not const: CW keeps each load after the previous store only for non-const
 // pointees (a const position/scale/tint hoists the loads above the stores). The angle and z of the
 // sprite are left unset.
-void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISpriteTint *tint, f32 depth) {
+void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARGB *tint, f32 depth) {
     NJS_SPRITE sprite;
-    if (!(tint->alpha <= 0.0f)) {
+    if (!(tint->a <= 0.0f)) {
         sprite.p.x = position->x;
         sprite.p.y = ui_sprite_scale * position->y;
         sprite.sx = scale->x;
@@ -278,7 +273,7 @@ void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISprit
         sprite.tlist = &creation_sprite_table;
         resolve_creation_sprite_table(&sprite.tanim, &sprite_id);
         copy_argb(&saved_model_draw_color, &model_material_color);
-        set_constant_material((const NJS_ARGB *)tint);
+        set_constant_material(tint);
         draw_with_camera(&sprite, sprite_id, 0x22, depth);
         copy_argb(&model_material_color, &saved_model_draw_color);
     }
@@ -290,7 +285,7 @@ void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec
     s32 id;
     vec2f pos;
     NJS_TEXANIM *cell;
-    copy_vec2(&pos, (void *)position);
+    copy_vec2(&pos, const_cast<vec2f *>(position));
     id = sprite_id;
     resolve_creation_sprite_table(&cells, &id);
     cell = &cells[id];
@@ -308,9 +303,8 @@ s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
 void draw_creation_ruler_lines(f32 fade) {
     NJS_POINT3COL d;
     u32 colors[32];
-    u32 c;
+    u32 c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
     s32 i;
-    c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
     for (i = 0; i < ARRAY_COUNT(colors); i++) {
         colors[i] = c;
     }

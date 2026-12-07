@@ -42,7 +42,7 @@ TBoss6GravBall *TBoss6Type1::create_grav_ball(const Vec *position) {
 
 TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCollidable(owner) {
     s32 i;
-    m_name = TBoss6GravBall::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&ball_position, position);
     age = 0;
@@ -82,8 +82,7 @@ void TBoss6GravBall::run_task() {
 }
 
 void TBoss6GravBall::update_state() {
-    s32 grounded;
-    grounded = clamp_to_ground();
+    s32 grounded = clamp_to_ground();
     if (grounded != 0) {
         drift_to_center();
     }
@@ -149,17 +148,17 @@ void TBoss6GravBall::update_charge_effects() {
             destroy_part(3);
         }
     }
-    charge_age = (s32)(charge_age + 1);
-    age = (s32)(age + 1);
+    charge_age += 1;
+    age += 1;
     switch (owner->get_gravity_attack_state()) {
     case TBoss6Type1::ACTION_DOWN_CENTOP:
     case TBoss6Type1::ACTION_LAND_CENTOP:
     case TBoss6Type1::ACTION_WAITNEXT:
         return;
     case TBoss6Type1::ACTION_BOMB_CENTOP:
-        if ((s32)burst_played == 0) {
-            spawn_particle_effect((&ball_position), 540);
-            spawn_particle_effect((&ball_position), 541);
+        if (burst_played == 0) {
+            spawn_particle_effect(&ball_position, 540);
+            spawn_particle_effect(&ball_position, 541);
             burst_played = 1;
         }
         destroy_part(5);
@@ -226,13 +225,12 @@ void TBoss6GravBall::drift_to_center() {
 
 void TBoss6GravBall::pull_players() {
     Vec v;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *pl;
     s32 id;
     s32 flag;
     f32 d;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
@@ -278,13 +276,12 @@ void TBoss6GravBall::pull_players() {
 
 void TBoss6GravBall::push_players() {
     Vec v;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *pl;
     s32 id;
     s32 flag;
     f32 d;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
@@ -342,8 +339,7 @@ void TBoss6GravBall::clear_emitters() {
 }
 
 void TBoss6GravBall::init_parts() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         destroy_part(i);
         i += 1;
@@ -352,7 +348,7 @@ void TBoss6GravBall::init_parts() {
 
 void TBoss6GravBall::create_emitter(s32 index) {
     if (emitters[index] == NULL) {
-        emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
+        emitters[index] = create_particle_emitter(&ball_position, emitter_id_table[index]);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
@@ -361,7 +357,7 @@ void TBoss6GravBall::create_emitter(s32 index) {
 
 void TBoss6GravBall::create_charge_emitter(s32 index) {
     if (emitters[index] == NULL) {
-        emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
+        emitters[index] = create_particle_emitter(&ball_position, emitter_id_table[index]);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
         }

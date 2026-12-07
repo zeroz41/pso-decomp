@@ -89,13 +89,12 @@ void free_info_icon_texture(void) {
 }
 
 void update_pulse_colors(s32 request) {
-    f32 t;
+    f32 t = __fmadds(1.0f + cos_table_lookup(lobby_pulse_color_phase), 0.25f, 0.5f);
     u32 c0;
     u32 c1;
     s32 i;
     ProjectedVertex *b;
     ProjectedStripVertex *a;
-    t = __fmadds(1.0f + cos_table_lookup(lobby_pulse_color_phase), 0.25f, 0.5f);
     lobby_pulse_color_phase += ANGLE_DEGREES(18);
     c0 = ((u32)(255.0f * t) << 24) | 0xFFFFFF;
     c1 = (u32)(178.0f * t) << 24;
@@ -148,8 +147,7 @@ void draw_loading_overlay(void) {
 }
 
 void render_info_icon_overlay(void) {
-    s32 instance;
-    instance = get_card_load_sequence_state();
+    s32 instance = get_card_load_sequence_state();
     switch (instance) {
     case CARD_LOAD_SEQUENCE_START_CHARACTER_WRITE:
     case CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE:
@@ -168,12 +166,18 @@ void render_info_icon_overlay(void) {
     }
 }
 
+// NowLoading.prs is read into a buffer of NOW_LOADING_PACKED_SIZE bytes and its texture archive unpacked into
+// one of NOW_LOADING_ARCHIVE_SIZE bytes.
+enum NowLoadingArchiveSize { NOW_LOADING_ARCHIVE_SIZE = 0x11000 };
+
+enum NowLoadingPackedSize { NOW_LOADING_PACKED_SIZE = 0x2000 };
+
 void load_now_loading_texture() {
     void *archive;
     void *packed;
     if (!(lobby_request_flags & 2)) {
-        archive = alloc(0x11000);
-        packed = alloc(0x2000);
+        archive = alloc(NOW_LOADING_ARCHIVE_SIZE);
+        packed = alloc(NOW_LOADING_PACKED_SIZE);
         read_disc_file_sectors("NowLoading.prs", packed);
         prs_decompress_buffer(packed, archive);
         load_gvm_texture_archive(archive, &loading_texture_list);
@@ -186,13 +190,9 @@ void load_now_loading_texture() {
 void handle_flag2_request() {
     if (lobby_request_flags & 2) {
         release_texture_list(&loading_texture_list);
-        lobby_request_flags &= 0xFFFFFFFD;
+        lobby_request_flags &= ~0x2;
     }
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 #pragma push
 #pragma fp_contract on
@@ -226,5 +226,4 @@ void draw_loading_compass(void) {
     }
 }
 
-#pragma pop
 #pragma pop

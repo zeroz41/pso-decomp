@@ -6,6 +6,10 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/player/PlayerSlots.h"
+#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/render/NinjaUtil.h"
 
 const char *trade_collision_name = "TObjTradeCollision";
 
@@ -37,3 +41,25 @@ void TObjTradeCollision::run_task() {
 }
 
 void TObjTradeCollision::render() {}
+
+s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
+    f32 radius_sq;
+    s32 player_floor;
+    TObjPlayer *player;
+    player = get_player_by_client_id(client);
+    if (player == 0) {
+        return 0;
+    }
+    if (get_main_phase() != MAIN_PHASE_ONLINE) {
+        return 0;
+    }
+    player_floor = player->get_floor();
+    if (player_floor != get_current_floor()) {
+        return 0;
+    }
+    radius_sq = trade_radius * trade_radius;
+    if (xz_distance_squared(&player->position, &position) < radius_sq) {
+        return 0;
+    }
+    return 1;
+}

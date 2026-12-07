@@ -103,12 +103,12 @@ void TTecGrants::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
+    if (is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
         new TTecGrantsEffect(entity, level, tl_07);
     }
-    frames = frames + 1;
+    frames += 1;
     if (frames > 30) {
-        if ((entity != NULL) && TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
+        if ((entity != NULL) && is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
         queue_destruction();
@@ -264,12 +264,11 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
 TTecGrantsFlash::~TTecGrantsFlash() {}
 
 void TTecGrantsFlash::run_task() {
-    TObjCollidable *entity;
-    entity = find_entity_by_id(owner_id);
+    TObjCollidable *entity = find_entity_by_id(owner_id);
     if (entity != NULL) {
         VecCopy(&position, &entity->position);
     }
-    frame = frame + 1;
+    frame += 1;
     if (frame >= 7) {
         frame = 0;
     }
@@ -317,8 +316,8 @@ void TTecGrants::init_parameters() {
                              tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_GRANTS].power;
+        params.power *= technique_scale_table[TECHNIQUE_GRANTS].power;
     }
 }

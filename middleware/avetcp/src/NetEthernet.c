@@ -38,9 +38,8 @@ s32 dix_clear_links(void) {
     EthernetState *tbl = &ethernet_state;
 #endif
     s16 n;
-    s16 i;
+    s16 i = 0;
     EthLink *ent;
-    i = 0;
     n = tbl->ndrivers;
     ent = tbl->links;
     for (; i < n; i++, ent++) {

@@ -32,7 +32,7 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     rotation.x = 0;
     rotation.y = angle + ANGLE_DEGREES(90);
     rotation.z = ANGLE_DEGREES(90);
-    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
+    particle = spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
     frame = 0;
     this->power = power;
 }
@@ -46,7 +46,7 @@ TDubchikShot::~TDubchikShot() {
 void TDubchikShot::run_task() {
     s32 i;
     vec3_add_to(&pos, &velocity);
-    frame = frame + 1;
+    frame += 1;
     if (!(frame & 3)) {
         if (csnVector(&prev_pos, &pos, -1) != NULL) {
             queue_destruction();

@@ -129,8 +129,7 @@ void create_particle_emitter_pair(Vec *position) {
 }
 
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius) {
-    new TDeadSpotGroundEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration),
-                               radius);
+    new TDeadSpotGroundEmitter(tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration), radius);
 }
 
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius) {
@@ -142,7 +141,7 @@ void spawn_effect_f8(Vec *pos, s32 duration) {
 }
 
 void create_dead_spot(Vec *pos, s32 duration, f32 radius) {
-    new TDeadSpotEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
+    new TDeadSpotEmitter(tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
 }
 
 void spawn_particles_at(Vec *position) {
@@ -243,8 +242,7 @@ void play_area_se_with_particle(Vec *position) {
 }
 
 void play_area_variant_sound(Vec *position) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_CENTRAL_CONTROL_AREA:
     case AREA_JUNGLE_NORTH:
@@ -272,7 +270,7 @@ void play_area_variant_sound(Vec *position) {
         play_sound_effect(0x4003AD3F, position, 0, 0);
         return;
     default:
-        play_sound_effect((int)(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER)), position, 0, 0);
+        play_sound_effect(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER), position, 0, 0);
         return;
     }
 }

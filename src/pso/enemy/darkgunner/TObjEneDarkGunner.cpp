@@ -175,25 +175,8 @@ Vec dark_gunner_child_local_offsets[4] = {
 };
 
 TObjEneDarkGunnerBehaviorParams *dark_gunner_behavior_params;
-
-extern NJS_TEXLIST *dark_gunner_effect_resource;
-
-extern NJS_TEXLIST *dark_gunner_cly_line_texlist;
-
-extern NJS_TEXLIST *dark_gunner_rcly_line_texlist;
-
-extern NJS_OBJECT *dark_gunner_shadow_chunk_object;
-
-extern s32 dark_gunner_polygon_update_tick;
-
-extern s16 *dark_gunner_body_child_polygons;
-
-extern s16 *dark_gunner_cly_line_polygons;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 extern "C" {
 inline f32 max_f32(f32 a, f32 b) {
     if (a > b) {
@@ -217,12 +200,9 @@ inline f32 max_f32_b(f32 a, f32 b) {
 }
 }
 
-#pragma pop
 f32 dark_gunner_shot_speed;
 
 BmlResource *TObjEneDarkGunner::bml_resource; // bm_ene_darkgunner.bml
-
-extern "C" {
 
 NJS_TEXLIST *dark_gunner_effect_resource;
 
@@ -247,12 +227,12 @@ void TeneFakeTecThunderEff::clear_counter() {
 }
 
 void TObjEneDarkGunner::load_model_and_texlist(s32 index) {
-    this->model = get_bml_model(TObjEneDarkGunner::bml_resource, index);
-    this->texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, index);
+    this->model = get_bml_model(bml_resource, index);
+    this->texlist = get_bml_texlist(bml_resource, index);
 }
 
 int TObjEneDarkGunner::is_death_gunner() {
-    return (behavior_flags >> 26) & 0x1;
+    return (behavior_flags & 0x4000000) != 0;
 }
 
 s32 TObjEneDarkGunner::get_int_parameter(s32 index) {
@@ -286,7 +266,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     VecCopy(&move_origin, &position);
     VecCopy(&move_destination, &position);
     load_model_and_texlist(1);
-    motion_list = TObjEneDarkGunner::bml_resource->motions;
+    motion_list = bml_resource->motions;
     action_table = dark_gunner_action_table;
     set_action_table(action_table);
     requested_action = 0;
@@ -317,11 +297,10 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     }
     {
         NpcAnimationBinding atk = dark_gunner_attack_binding_desc;
-        atk.motions = TObjEneDarkGunner::bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x19, TObjEneDarkGunner::bml_resource->models[1].model,
-                                              TObjEneDarkGunner::bml_resource->models[1].texlist, &atk, 10.0f, 0.0f);
+        atk.motions = bml_resource->motions;
+        TObjNpcEnemy::register_animated_chunk(0x19, bml_resource->models[1].model, bml_resource->models[1].texlist,
+                                              &atk, 10.0f, 0.0f);
     }
-}
 }
 
 TObjEneDarkGunner::~TObjEneDarkGunner() {
@@ -362,9 +341,9 @@ void load_darkgunner_effect_resources() {
 }
 
 void TObjEneDarkGunner::cleanup_effects() {
-    if (TObjEneDarkGunner::bml_resource != NULL) {
-        delete TObjEneDarkGunner::bml_resource;
-        TObjEneDarkGunner::bml_resource = NULL;
+    if (bml_resource != NULL) {
+        delete bml_resource;
+        bml_resource = NULL;
     }
     if (dark_gunner_effect_resource != NULL) {
         free_if_valid(dark_gunner_effect_resource);
@@ -374,14 +353,9 @@ void TObjEneDarkGunner::cleanup_effects() {
     TEneEffHamon::free_fish_effects();
 }
 
-void *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
     return new TObjEneDarkGunner(tl_04, set_data);
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-extern "C" {
 
 void TObjEneDarkGunner::run_task() {
     if (dark_gunner_polygon_update_tick != actor_frame_tick) {
@@ -477,10 +451,6 @@ void TObjEneDarkGunner::return_home_or_wait() {
     }
     update_if_active(next_mode);
 }
-}
-
-#pragma pop
-extern "C" {
 
 void TObjEneDarkGunner::update_wait() {
     switch (state) {
@@ -509,12 +479,6 @@ void TObjEneDarkGunner::start_move() {
         behavior_flags |= 0x20000;
     }
 }
-}
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-extern "C" {
 
 void TObjEneDarkGunner::update_move() {
     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
@@ -624,18 +588,12 @@ void TObjEneDarkGunner::update_move() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
-}
-
-#pragma pop
-#pragma push
-#pragma opt_loop_invariants off
-extern "C" {
 
 void TObjEneDarkGunner::update_attack() {
     switch ((s32)state) {
     case STATE_ENTER:
         actorFlags |= 0x200000;
-        behavior_flags &= 0xFFB7FFFF;
+        behavior_flags &= ~0x480000;
         attack_count = 0;
         requested_action = 3;
         play_sound_effect(0x4003B52F, &position, 0, 0);
@@ -735,15 +693,10 @@ void TObjEneDarkGunner::update_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
-}
-
-#pragma pop
-extern "C" {
 
 void TObjEneDarkGunner::run_hit_reaction() {
-    s16 cur_mode;
+    s16 cur_mode = this->mode;
     TObjEneDarkGunCenter *center;
-    cur_mode = this->mode;
     if (cur_mode != MODE_DAMAGE) {
         if ((cur_mode == MODE_ATTACK) && is_death_gunner() &&
             (center = (TObjEneDarkGunCenter *)get_enemy_entity(center_id)) != NULL) {
@@ -759,7 +712,7 @@ void TObjEneDarkGunner::update_damage() {
     f32 speed;
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags = actorFlags & 0xFFDFFFFF;
+        actorFlags &= ~0x200000;
         if (behavior_flags & 0x800000) {
             requested_action = 9;
         } else {
@@ -795,13 +748,13 @@ void TObjEneDarkGunner::update_damage() {
         update_collisions();
         if (action_flags != 8U) {
             clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_UNTARGETABLE);
-            behavior_flags = behavior_flags & 0xFF7FFFFE;
+            behavior_flags &= ~0x800001;
             referenceHp = hp;
             start_move();
         }
         break;
     case STATE_LEAVE:
-        behavior_flags = behavior_flags & 0xFFFFFFFE;
+        behavior_flags &= ~0x1;
         break;
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -809,7 +762,7 @@ void TObjEneDarkGunner::update_damage() {
 }
 
 void TObjEneDarkGunner::update_dying() {
-    behavior_flags &= 0xFF07FFFF;
+    behavior_flags &= ~0xF80000;
     switch ((s32)state) {
     case STATE_ENTER:
         requested_action = 7;
@@ -933,11 +886,6 @@ void TObjEneDarkGunner::render_shadow() {
         pop_matrix();
     }
 }
-}
-
-#pragma push
-#pragma opt_loop_invariants off
-extern "C" {
 
 void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
     Vec p;
@@ -950,16 +898,13 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
         new TEneEffHamon(&p, type, variant, scale);
     }
 }
-}
 
-#pragma pop
-extern "C" {
 int TObjEneDarkGunner::is_on_ground() {
-    return (actorFlags >> 23) & 0x1;
+    return (actorFlags & 0x800000) != 0;
 }
 
 void TObjEneDarkGunner::run_miss_reaction() {
-    this->clear_actor_flags((s32)(0x100U));
+    this->clear_actor_flags(0x100);
     spawn_particle_effect(&body_center, 215);
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }
@@ -972,7 +917,7 @@ void TObjEneDarkGunner::update_state_machine() {
         clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
         timer = resetTimer;
         requested_action = 0;
-        actorFlags = actorFlags & 0xFF9FFFFF;
+        actorFlags &= ~0x600000;
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
@@ -984,7 +929,7 @@ void TObjEneDarkGunner::update_state_machine() {
         timer = left - 1;
         if (left < 0) {
             referenceHp = hp;
-            behavior_flags = behavior_flags & 0xFFFFFFFE;
+            behavior_flags &= ~0x1;
             start_move();
         }
         break;
@@ -1065,7 +1010,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
     case STATE_RUN:
         advance_animation();
         if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, (s32 *)(0), 0.0f);
+            apply_actor_gravity(this, (s32 *)0, 0.0f);
         }
         update_collisions();
         left = hide_timer - 1;
@@ -1075,7 +1020,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
         }
         break;
     case STATE_LEAVE:
-        behavior_flags &= 0xFF7FFFFF;
+        behavior_flags &= ~0x800000;
         break;
     }
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
@@ -1094,7 +1039,7 @@ void TObjEneDarkGunner::update_return_home() {
     case STATE_RUN: {
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, (s32 *)(0), 0.0f);
+            apply_actor_gravity(this, (s32 *)0, 0.0f);
         }
         calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));
         move_with_wall_slide(this);
@@ -1110,13 +1055,6 @@ void TObjEneDarkGunner::update_return_home() {
 void TObjEneDarkGunner::load_params() {
     dark_gunner_shot_speed = get_float_parameter(3);
 }
-}
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
-extern "C" {
 
 void TObjEneDarkGunner::step_along_ground() {
     Vec pos;
@@ -1166,10 +1104,6 @@ void TObjEneDarkGunner::step_along_ground() {
         }
     }
 }
-}
-
-#pragma pop
-extern "C" {
 
 s32 TObjEneDarkGunner::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
@@ -1197,5 +1131,4 @@ void TObjEneDarkGunner::become_death_gunner() {
 void TObjEneDarkGunner::become_dark_gunner() {
     behavior_flags &= ~0x04000000;
     set_param(RT_INDEX_DARK_GUNNER);
-}
 }

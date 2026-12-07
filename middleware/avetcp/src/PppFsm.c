@@ -59,8 +59,7 @@ u16 ppp_fcs16_table[256] = {
 s32 ppp_opened_count;
 
 void fsm_init(PppFsm *fsm) {
-    PppFsmTimer *timer;
-    timer = &fsm->timer;
+    PppFsmTimer *timer = &fsm->timer;
     fsm->max_request_attempts = fsm->proto->max_request_attempts;
     fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
     fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
@@ -508,19 +507,13 @@ s16 fsm_send_config_request(PppFsm *fsm) {
     return ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
 }
 
-#pragma push
-#pragma optimization_level 0
-#pragma opt_propagation on
 static inline PppFrame *ppp_frame_clear_length(PppFrame *frame) {
     u16 *length = &frame->len;
     *length = 0;
     return (PppFrame *)((u8 *)length - offsetof(PppFrame, len));
 }
-#pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation on
 s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *payload) {
     PppFsm *fsm = self;
     PppBuffers *buffers;
@@ -647,8 +640,7 @@ u32 ip_checksum_accumulate(u32 sum, PppFrame* buf, u16 count) {
     s32 odd;
     s16 half;
     s16 i;
-    u8* data;
-    data = buf->data;
+    u8* data = buf->data;
     n = buf->len < count ? buf->len : count;
     if (n & 1) {
         odd = 1;
@@ -719,15 +711,25 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     return hl;
 }
 
+/* Folds a 32-bit one's-complement sum into 16 bits and complements it. */
+static inline u16 ip_fold_checksum(u32 s) {
+    s = (s >> 16) + (s & 0xFFFF);
+    s = (s >> 16) + s;
+    return ~s;
+}
+
+/* The IPv4 header checksum of the first count bytes of a frame. */
+static inline u16 ip_frame_checksum(PppFrame *frame, u16 count) {
+    return ip_fold_checksum(ip_checksum_accumulate(0, frame, count));
+}
+
 PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_checksum) {
     u16 n;
     u8 wire[64];
     IPv4Header *hdr = (IPv4Header *)wire;
     u8 *data;
-    u32 sum;
     u16 f;
     u32 tmp;
-    u8 pad[0x8];
 
     tmp = ip->optlen + (s32)sizeof(*hdr);
     n = tmp;
@@ -766,10 +768,7 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
         u32 m = n;
         NetMemcpy(data, hdr, m);
         if ((u16)preserve_checksum == 0) {
-            sum = ip_checksum_accumulate(0, frame, n);
-            sum = (sum >> 16) + (sum & 0xFFFF);
-            sum = (sum >> 16) + sum;
-            hdr->cksum = ~sum;
+            hdr->cksum = ip_frame_checksum(frame, n);
         }
         NetMemcpy(data, hdr, m);
     }

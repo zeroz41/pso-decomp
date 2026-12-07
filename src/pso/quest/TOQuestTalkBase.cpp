@@ -175,7 +175,7 @@ void TOQuestTalkBase::interact(u16 client) {
     if (quest_label > 0) {
         if (client == local_client_id) {
             player = get_player_by_client_id(client);
-            if (player == NULL || (s32)object_state != STATE_READY) {
+            if (player == NULL || object_state != STATE_READY) {
                 return;
             }
             object_state = STATE_INTERACT;

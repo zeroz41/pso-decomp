@@ -60,7 +60,7 @@ struct TRaderMapCore : public TObjBase {
     static THeap *map_heap;
     static s32 render_mode;
     static TRaderMapCore *instance;
-    static u8 *floor_map_resource;
+    static RadarRegionMap *floor_map_resource;
     static s16 *floor_discovery_table[FLOOR_COUNT];
     static radar_view_mode_id view_mode;
     TRaderMapCore(TObject *parent);
@@ -132,15 +132,14 @@ struct TRaderMapCore : public TObjBase {
     void gather_player_markers();
     void draw_enemy_gate_markers();
     static void draw_backdrop(TRaderMapCore *unused, radar_view_mode_id mode);
-    static void pick_target_position(void *, void *);
     s32 should_show_map();
 };
 
 // A TObject subclass of this unit: its destructor is the unit's last function and its
 // vtable follows TRaderMapCore's. Nothing in the DOL constructs it.
-class TUnk_804C88A8 : public TObject {
+class TRaderMapUnusedObject : public TObject {
 public:
-    virtual ~TUnk_804C88A8();
+    virtual ~TRaderMapUnusedObject();
 };
 
 LAYOUT_ASSERT(RadarPlayerMarkerSize, sizeof(RadarPlayerMarker) == 0x28);

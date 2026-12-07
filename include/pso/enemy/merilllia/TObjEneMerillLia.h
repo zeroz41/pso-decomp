@@ -70,7 +70,7 @@ struct TObjEneMerillLia : public TObjEneBeastBase {
 
     TObjEneMerillLia(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneMerillLia();
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     virtual void beast_idle_update();
     virtual void beast_update_hurt();
     virtual void run_task();

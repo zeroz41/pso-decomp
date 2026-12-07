@@ -284,7 +284,7 @@ void TAdSystemFileCheckGC::enter_state_0() {
 }
 
 void TAdSystemFileCheckGC::confirm_mode_selection() {
-    if (((int)handle_mode_selection()) == 0) {
+    if ((handle_mode_selection()) == 0) {
         set_state(STATE_LOAD_SYSTEM_FILE);
     }
 }
@@ -365,7 +365,7 @@ void TAdSystemFileCheckGC::check_player_load_result() {
 void TAdSystemFileCheckGC::enter_state_6() {}
 
 void TAdSystemFileCheckGC::update_mode_selection_and_save() {
-    if (((int)handle_mode_selection()) == 0) {
+    if ((handle_mode_selection()) == 0) {
         TAdSinglePlyChrSelectGC::refresh_char_slots();
         if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
             set_state(STATE_WAIT_SAVE);
@@ -384,8 +384,7 @@ void TAdSystemFileCheckGC::run_state_7() {
 }
 
 s32 TAdSystemFileCheckGC::handle_mode_selection() {
-    s32 selection;
-    selection = this->status;
+    s32 selection = this->status;
     if (selection & SYSTEM_FILE_STATUS_NO_CARD) {
         set_state(STATE_OPEN_TIME_SET);
         return 1;
@@ -418,7 +417,7 @@ void TAdSystemFileCheckGC::update_mode_selection() {
 
 void TAdSystemFileCheckGC::enter_state_3() {
     if (menu_window != NULL) {
-        ((TWindowBase *)((void *)(menu_window)))->close();
+        menu_window->close();
         menu_window = NULL;
     }
     setup_mode_menu(1);
@@ -446,7 +445,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
     s32 selected_menu_value;
     u8 *window_menu;
     if (handle_mode_selection() == 0) {
-        window_menu = (u8 *)(menu_window);
+        window_menu = (u8 *)menu_window;
         if (window_menu != NULL) {
             if (((TWindowMenu *)window_menu)->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
@@ -457,7 +456,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
                     set_state(STATE_NOTICE_PAGE_2);
                     return;
                 case 1:
-                    if ((s32)this->language == LANGUAGE_JAPANESE) {
+                    if (this->language == LANGUAGE_JAPANESE) {
                         this->language = LANGUAGE_ENGLISH;
                     } else {
                         this->language = LANGUAGE_JAPANESE;
@@ -499,14 +498,14 @@ void TAdSystemFileCheckGC::setup_mode_menu(s32 mode) {
 
 void TAdSystemFileCheckGC::close_menu_window() {
     if (menu_window != 0) {
-        ((TWindowBase *)((void *)(menu_window)))->close();
+        menu_window->close();
         menu_window = 0;
     }
 }
 
 void TAdSystemFileCheckGC::close_window_30() {
     TWindowBase *window_base = (TWindowBase *)message_window;
-    if (window_base != 0U) {
+    if (window_base != NULL) {
         window_base->close();
         message_window = NULL;
     }
@@ -518,8 +517,8 @@ void TAdSystemFileCheckGC::open_message_window(s32 index) {
         this->message_window->close();
         this->message_window = NULL;
     }
-    this->message_window = (TWindowMessage *)create_message_window_for_size(
-        (NJS_POINT2 *)multi_chg_game_mode_window_extent, (NJS_POINT2 *)multi_chg_game_mode_window_size);
+    this->message_window = create_message_window_for_size((NJS_POINT2 *)multi_chg_game_mode_window_extent,
+                                                          (NJS_POINT2 *)multi_chg_game_mode_window_size);
     if (this->message_window != NULL) {
         this->message_window->append_line(get_system_file_check_text(index, this->language), 3);
     }
@@ -619,12 +618,12 @@ void TAdSystemFileCheckGC::close_windows_on_selection() {
     TObject *window;
     if (handle_mode_selection() == 0) {
         window = message_window;
-        if (window != 0U) {
+        if (window != NULL) {
             window->queue_destruction();
             message_window = NULL;
         }
         window = menu_window;
-        if (window != 0U) {
+        if (window != NULL) {
             window->queue_destruction();
             menu_window = NULL;
         }
@@ -635,7 +634,7 @@ void TAdSystemFileCheckGC::close_windows_on_selection() {
 // Message text by id: text_set -1 takes the shared message table, 0 the Japanese table, else English.
 const char *TAdSystemFileCheckGC::get_system_file_check_text(s32 index, s32 text_set) {
     if (text_set == -1) {
-        return get_message_text((index));
+        return get_message_text(index);
     }
     if (text_set == 0) {
         return multi_chg_game_mode_text_table_b[index];

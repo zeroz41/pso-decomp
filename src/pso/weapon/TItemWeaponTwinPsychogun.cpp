@@ -7,14 +7,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponTwinPsychogun::create(u8 *item) {
+TItem *TItemWeaponTwinPsychogun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTwinPsychogun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK |
                      WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
@@ -35,8 +35,8 @@ void TItemWeaponTwinPsychogun::emit_marker_effects() {
         }
         shot_callback = create_shoot_model_rot_z;
         impact_callback = spawn_weapon_impact_effect;
-        ((TItemWeapon *)this)->launch_rare_weapon_special(&gun_point, 1, 3.0f);
-        ((TItemWeapon *)this)->launch_rare_weapon_special(&second_gun_point, 0, 3.0f);
+        launch_rare_weapon_special(&gun_point, 1, 3.0f);
+        launch_rare_weapon_special(&second_gun_point, 0, 3.0f);
     } else {
         shot_callback = create_gun_shot;
         impact_callback = spawn_weapon_impact_effect;

@@ -35,7 +35,7 @@ extern const f32 trade_message_window_size[2] = { 384.0f, 120.0f };
 TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *);
 
 TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(parent) {
-    this->m_name = TWindowSubTrade::class_name;
+    this->m_name = class_name;
     parent_menu = parent;
     client_id = client;
     this->selected_player = 4;
@@ -64,8 +64,7 @@ TWindowSubTrade::~TWindowSubTrade() {
 }
 
 void TWindowSubTrade::run_task() {
-    s32 controller_index;
-    controller_index = is_player_input_active((this->client_id));
+    s32 controller_index = is_player_input_active(this->client_id);
     switch (this->state) {
     case STATE_INIT:
     case STATE_OPEN_PLAYER_LIST:
@@ -118,7 +117,7 @@ void TWindowSubTrade::run_task() {
             this->m_message_window = this->open_player_message_window(
                 this->selected_player, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_SENT));
         }
-        send_6xA6_modify_trade_proposal((this->selected_player));
+        send_6xA6_modify_trade_proposal(this->selected_player);
         this->state = STATE_PROPOSAL_SENT;
     case STATE_PROPOSAL_SENT:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
@@ -160,11 +159,11 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         if (is_trade_range_bit_set(i)) {
             list->add_text_entry(player->get_name(), 7, i);
         } else {
-            add_gray_text_entry(list, (const char *)(player->get_name()), 7, i);
+            add_gray_text_entry(list, player->get_name(), 7, i);
         }
     }
     if (list->get_entry_count() <= 0) {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 7, 0);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(224.0f, 88.0f);
@@ -192,8 +191,8 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
         text_builder_append(player->get_name());
     }
     text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSE_PROMPT));
-    prompt = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+    prompt = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
+    open_yes_no_prompt(prompt, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();

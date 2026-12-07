@@ -13,7 +13,8 @@ class TWindowBase;
 
 class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {
 public:
-    // state, named after the function run_task calls in each state.
+    // state, named after the function run_task calls in each state. STATE_HANDLE_CONFIRM_INPUT suspends the windows
+    // while the lobby connection is lost.
     enum state_id {
         STATE_TALLY_FILE_BLOCKS = 0,
         STATE_CLOSE_WINDOW = 1,

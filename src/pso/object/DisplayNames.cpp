@@ -22,15 +22,14 @@ const s32 floor_destination_text_id_table[AREA_COUNT] = {
 };
 
 const char *enemy_name_for_rt_index(s32 rt_index) {
-    s32 index;
-    index = rt_index;
+    s32 index = rt_index;
     if (index < 0) {
         index = RT_INDEX_UNKNOWN;
     }
     if (index >= RT_INDEX_COUNT) {
         index = RT_INDEX_UNKNOWN;
     }
-    if ((s32)game_difficulty_selection >= DIFFICULTY_ULTIMATE) {
+    if (game_difficulty_selection >= DIFFICULTY_ULTIMATE) {
         return text_language_group_table[TEXT_GROUP_ULTIMATE_ENEMY_NAMES][index];
     }
     return text_language_group_table[TEXT_GROUP_ENEMY_NAMES][index];

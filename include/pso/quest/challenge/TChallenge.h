@@ -28,7 +28,7 @@ struct TChallenge : public TObject {
     void update_active();
     void wait_for_quest();
     void initialize_windows();
-    static void *create();
+    static TChallenge *create();
     static const char *class_name;
     void set_challenge_record_page(s32 mode);
     void show_challenge_record_window(s32 mode);
@@ -51,5 +51,13 @@ struct TChallenge : public TObject {
 
 LAYOUT_ASSERT(TChallenge_size, sizeof(TChallenge) == 0x30);
 
+// The "challenge" name with the S/C/Q and N, C, 0-8, E label strings; nothing in the game reads it.
+struct ChallengeModeLabels {
+    char name[12];
+    char letters[3][2];
+    const char *labels[17];
+};
+
 extern TChallenge *challenge_task;
+extern ChallengeModeLabels challenge_mode_label_table;
 #endif

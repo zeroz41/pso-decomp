@@ -125,7 +125,7 @@ TOChatSensor::TOChatSensor(TObject *parent, ObjectSetData *set_data) : TObjBase(
 TOChatSensor::~TOChatSensor() {}
 
 void TOChatSensor::run_task() {
-    if ((u32)this->kind == KIND_SCRIPT) {
+    if (this->kind == KIND_SCRIPT) {
         switch (this->state) {
         case STATE_LISTENING:
             check_player_proximity();
@@ -162,24 +162,24 @@ void TOChatSensor::init_params() {
     s32 index;
 
     this->kind = (u32)this->rotation.x;
-    if ((u32)this->kind >= KIND_COUNT) {
+    if (this->kind >= KIND_COUNT) {
         this->kind = KIND_SCRIPT;
     }
     this->match_mode = (u32)this->rotation.y;
-    if ((u32)this->match_mode >= MATCH_MODE_COUNT) {
+    if (this->match_mode >= MATCH_MODE_COUNT) {
         this->kind = KIND_SCRIPT;
     }
     x = this->scale.x;
-    this->range_squared = (f32)(x * x);
-    if ((u32)this->kind == KIND_SCRIPT) {
-        this->script_label = (s32)this->set_params[0];
+    this->range_squared = x * x;
+    if (this->kind == KIND_SCRIPT) {
+        this->script_label = this->set_params[0];
     } else {
         this->switch_id = (u16)this->set_params[0];
-        if ((u16)this->switch_id > 256U) {
+        if (this->switch_id > 256U) {
             this->switch_id = 0xFFFF;
         }
     }
-    this->text_index = (s32)this->set_params[1];
+    this->text_index = this->set_params[1];
     index = this->text_index;
     // Index n shows texts[n - 1] and is kept below count, so the table's last
     // text is never shown.
@@ -237,7 +237,7 @@ void TOChatSensor::set_trigger_text(const char *trigger_text) {
 void TOChatSensor::check_player_proximity() {
     TObjPlayer *player;
 
-    player = get_player_by_client_id((local_client_id));
+    player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         if (horizontal_distance_squared(&player->position, &position) < this->range_squared) {
             this->player_inside = 1;
@@ -266,22 +266,19 @@ void TOChatSensorCapture::create_instance(TObject *parent) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     m_name = chat_sensor_capture_class_name;
     s32 i = 0;
     do {
         lifetime[i] = 0;
         messages[i] = new char[CHAT_SENSOR_MESSAGE_SIZE];
-        memset(messages[i], 0, 4);
+        // The size of the pointer, not of the buffer: the first four bytes are cleared, which empties the
+        // string.
+        memset(messages[i], 0, sizeof(messages[i]));
         i += 1;
     } while (i != ARRAY_COUNT(messages));
     chat_sensor_capture_instance = this;
 }
-
-#pragma pop
 
 TOChatSensorCapture::~TOChatSensorCapture() {
     for (int i = 0; i != ARRAY_COUNT(messages); i++)
@@ -293,9 +290,9 @@ void TOChatSensorCapture::run_task() {
     s32 i = 0;
     do {
         if (lifetime[i] != 0) {
-            lifetime[i] = lifetime[i] - 1;
+            lifetime[i] -= 1;
             if (lifetime[i] == 0)
-                memset(messages[i], 0, 4);
+                memset(messages[i], 0, sizeof(messages[i]));
         }
         i += 1;
     } while (i != ARRAY_COUNT(messages));

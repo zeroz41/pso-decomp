@@ -5,11 +5,12 @@
 #include "types.h"
 
 struct TWindowMenu;
+struct TWindowMessage;
 
 class TObjItemNameSelect : public TObject {
 public:
     TWindowMenu *selection_menu;
-    void *message_window;
+    TWindowMessage *message_window;
 
     TObjItemNameSelect(TObject *parent);
     virtual ~TObjItemNameSelect();

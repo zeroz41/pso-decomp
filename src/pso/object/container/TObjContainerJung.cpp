@@ -42,6 +42,7 @@
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
@@ -167,7 +168,7 @@ TObjContainerJung::~TObjContainerJung() {
 void TObjContainerJung::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -200,7 +201,7 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
             this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
@@ -214,35 +215,20 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJung::spawn_break_effects() const {
     if (mode != MODE_BROKEN) {
         TObjChipParams a = container_jung_debris_desc;
-        f32 pz;
-        f32 py;
-        f32 px;
-        px = position.x;
-        py = position.y;
-        pz = position.z;
-        a.pos.x = px;
-        a.pos.y = py;
-        a.pos.z = pz;
-        a.floor_y = py;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = get_bml_model(jungle_container_archive, 1);
         a.textures = jungle_container_textures;
         TObjChipParams b = container_jung_spawn_params;
-        f32 qz;
-        f32 qy;
-        f32 qx;
-        qx = position.x;
-        qy = position.y;
-        qz = position.z;
-        b.pos.x = qx;
-        b.pos.y = qy;
-        b.pos.z = qz;
-        b.floor_y = qy;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = get_bml_model(jungle_container_archive, 2);
         b.textures = jungle_container_textures;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
@@ -252,8 +238,6 @@ void TObjContainerJung::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerJung::load_resources() {
     BmlResource *archive = new BmlResource(5, &container_jung_resource_descriptor, 0, 0, NULL);
@@ -302,7 +286,7 @@ TObjContainerJungEx::~TObjContainerJungEx() {
 void TObjContainerJungEx::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -313,14 +297,14 @@ void TObjContainerJungEx::update_state() {
 void TObjContainerJungEx::draw_model() {
     switch (this->mode) {
     case MODE_INTACT:
-        set_texture_list(TObjContainerJungEx::get_textures(0));
+        set_texture_list(get_textures(0));
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
         scale_matrix(0, 0.85f, 0.85f, 0.85f);
-        draw_ginja_object(TObjContainerJungEx::get_model(0));
+        draw_ginja_object(get_model(0));
         begin_effect_render();
-        draw_ginja_object(TObjContainerJungEx::get_model(3));
+        draw_ginja_object(get_model(3));
         end_effect_render();
         pop_matrix();
     case MODE_BROKEN:
@@ -344,44 +328,27 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJungEx::spawn_break_effects() const {
     TObjChipParams a = container_jung_ex_spawn_params_a;
-    f32 pz;
-    f32 py;
-    f32 px;
-    px = position.x;
-    py = position.y;
-    pz = position.z;
-    a.pos.x = px;
-    a.pos.y = py;
-    a.pos.z = pz;
-    a.floor_y = py;
-    a.model = TObjContainerJungEx::get_model(1);
-    a.textures = TObjContainerJungEx::get_textures(0);
+    a.pos.x = position.x;
+    a.pos.y = position.y;
+    a.pos.z = position.z;
+    a.floor_y = position.y;
+    a.model = get_model(1);
+    a.textures = get_textures(0);
     TObjChipParams b = container_jung_ex_spawn_params_b;
-    f32 qz;
-    f32 qy;
-    f32 qx;
-    qx = position.x;
-    qy = position.y;
-    qz = position.z;
-    b.pos.x = qx;
-    b.pos.y = qy;
-    b.pos.z = qz;
-    b.floor_y = qy;
-    b.model = TObjContainerJungEx::get_model(2);
-    b.textures = TObjContainerJungEx::get_textures(0);
+    b.pos.x = position.x;
+    b.pos.y = position.y;
+    b.pos.z = position.z;
+    b.floor_y = position.y;
+    b.model = get_model(2);
+    b.textures = get_textures(0);
     spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
 }
-
-#pragma pop
 
 TObjBase *TObjContainerJungEx::create(ObjectSetData *set_data) {
     return new TObjContainerJungEx(tl_05, set_data);
@@ -442,7 +409,7 @@ void TObjContainerJungEnemy::load_models() {
 void TObjContainerJungEnemy::update_state() {
     switch (this->mode) {
     case MODE_INTACT:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case MODE_BROKEN:
@@ -493,35 +460,20 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
     return 0.0f;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJungEnemy::spawn_break_effects() const {
     if (mode != MODE_BROKEN) {
         TObjChipParams a = container_jung_enemy_spawn_params_a;
-        f32 za;
-        f32 ya;
-        f32 xa;
-        xa = position.x;
-        ya = position.y;
-        za = position.z;
-        a.pos.x = xa;
-        a.pos.y = ya;
-        a.pos.z = za;
-        a.floor_y = ya;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = large_fragment_model;
         a.textures = texlist;
         TObjChipParams b = container_jung_enemy_spawn_params_b;
-        f32 zb;
-        f32 yb;
-        f32 xb;
-        xb = position.x;
-        yb = position.y;
-        zb = position.z;
-        b.pos.x = xb;
-        b.pos.y = yb;
-        b.pos.z = zb;
-        b.floor_y = yb;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = small_fragment_model;
         b.textures = texlist;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
@@ -531,8 +483,6 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {

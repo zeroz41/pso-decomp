@@ -7,8 +7,8 @@
 class TItemWeaponRod : public TItemWeapon {
 public:
     virtual ~TItemWeaponRod();
-    TItemWeaponRod(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponRod(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

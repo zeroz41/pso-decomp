@@ -55,9 +55,7 @@ TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey
     glow_color.g = 1.0f;
     glow_color.b = 1.0f;
     glow_rising = 0;
-    scale.z = 0.0f;
-    scale.y = 0.0f;
-    scale.x = 0.0f;
+    scale.x = scale.y = scale.z = 0.0f;
 }
 
 TOKeyAncient03::~TOKeyAncient03() {}
@@ -161,13 +159,13 @@ void TOKeyAncient03::update_switch_off() {
             glow_rising = 0;
         }
     } else {
-        glow_color.r = glow_color.r - 0.1f;
+        glow_color.r -= 0.1f;
         if (glow_color.r <= 0.0f) {
             glow_rising = 1;
         }
     }
     if (scale.y < 0.0f) {
-        scale.y = scale.y - -0.023333333f;
+        scale.y -= -0.023333333f;
     }
 }
 

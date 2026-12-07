@@ -204,15 +204,12 @@ void TObjCityDoorBase::city_door_tick_opening() {
         city_door_play_close_sound();
         return;
     }
-    frame = frame + params->speed;
+    frame += params->speed;
     if (frame >= end_frame) {
         frame = end_frame;
         phase = PHASE_OPEN;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjCityDoorBase::city_door_tick_closing() {
     if (check_player_in_range(params->open_range_sq)) {
@@ -227,8 +224,6 @@ void TObjCityDoorBase::city_door_tick_closing() {
         }
     }
 }
-
-#pragma pop
 
 void TObjCityDoorBase::check_ground_or_fall() {
     if (!check_player_in_range(params->close_range_sq)) {
@@ -544,8 +539,7 @@ void TObjCityDoor_Lobby::render() {
 }
 
 void load_city_common_resources(void) {
-    BmlResource *resource =
-        new BmlResource(5, (BmlResourceDescriptor *)&bm_obj_city_common_resource_descriptor.archive, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(5, &bm_obj_city_common_resource_descriptor.archive, 0, 0, NULL);
     city_common_model_archive = resource;
     city_common_texture_list = LoadPvmFileTls(city_common_texture_filename);
 }
@@ -556,7 +550,7 @@ void free_city_common_resources() {
         safe_free(city_common_texture_list);
         city_common_texture_list = NULL;
     }
-    delete (BmlResource *)city_common_model_archive;
+    delete city_common_model_archive;
     city_common_model_archive = NULL;
 }
 

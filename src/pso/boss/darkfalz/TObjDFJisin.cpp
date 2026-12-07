@@ -90,15 +90,14 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-#pragma push
-#pragma opt_common_subs off
+#pragma inline_depth(1)
 
 TObjDFUsoTower *TObjDFUsoTower::create(TObject *parent) {
     return new TObjDFUsoTower(parent);
 }
 
 TObjDFUsoTower::TObjDFUsoTower(TObject *parent) : TObjBase(parent) {
-    m_name = TObjDFUsoTower::name;
+    m_name = name;
     model = (get_bml_model(TOBoss4::model_resource, 5));
     this->texlist = get_bml_texlist(TOBoss4::model_resource, 5);
     VecCopy(&position, &uso_tower_start_position);
@@ -140,13 +139,11 @@ void TObjDFUsoTower::run_task() {
     }
 }
 
-#pragma pop
-
 void TObjDFUsoTower::render() {
     f32 alpha;
 
     alpha = fade_alpha;
-    if (0.0f != alpha) {
+    if (alpha != 0.0f) {
         if (alpha < 1.0f) {
             begin_alpha_blend(alpha);
             set_color_blend_mode(1, 4, 5, 0);
@@ -172,7 +169,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
     NJS_OBJECT *body;
     NJS_TEXLIST *body_textures;
 
-    if (0.0f == alpha) {
+    if (alpha == 0.0f) {
         return;
     }
     if ((u16)client_id == NO_ENTITY_ID) {
@@ -228,7 +225,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
 void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
                             NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
                             CharacterAppearanceFields *appearance, f32 alpha) {
-    if (0.0f != alpha) {
+    if (alpha != 0.0f) {
         TObjDFTenchuFuru::draw_node_tree(body);
         if (alpha < 1.0f) {
             begin_alpha_blend(alpha);
@@ -266,7 +263,6 @@ void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist
     }
 }
 
-extern "C" {
 void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, f32 frame, f32 alpha) {
     TObjPlayer *player;
     NJS_OBJECT *head;
@@ -276,7 +272,7 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
     NJS_TEXLIST *attachment_textures;
     NJS_OBJECT *body;
     NJS_TEXLIST *body_textures;
-    if (0.0f == alpha) {
+    if (alpha == 0.0f) {
         return;
     }
     if (client_id == NO_ENTITY_ID) {
@@ -360,7 +356,7 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
 
 void TObjDFTenchuFuru::register_callback() {
     matrix_node_index = 0;
-    set_chunk_model_node_callback(TObjDFTenchuFuru::capture_matrix_by_frame);
+    set_chunk_model_node_callback(capture_matrix_by_frame);
 }
 
 void TObjDFTenchuFuru::unregister_callback() {
@@ -378,14 +374,13 @@ void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
     }
     matrix_node_index += 1;
 }
-}
 
 TObjDFTenchuFuru *TObjDFTenchuFuru::create(TObject *parent, const Vec *position) {
     return new TObjDFTenchuFuru(parent, position);
 }
 
 TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObject(parent) {
-    m_name = TObjDFTenchuFuru::name;
+    m_name = name;
     timer = 5;
     VecCopy(&pos, position);
     pos.y += 300.0f;
@@ -414,7 +409,7 @@ TObjDFRecover *TObjDFRecover::create(TObject *parent, u16 id, const Vec *positio
 }
 
 TObjDFRecover::TObjDFRecover(TObject *parent, u16 id, const Vec *position) : TObject(parent) {
-    m_name = TObjDFRecover::name;
+    m_name = name;
     target_id = id;
     effect = NULL;
     VecCopy(&cached_position, position);
@@ -443,7 +438,7 @@ void TObjDFRecover::run_task() {
         return;
     }
     VecCopy(&position, &target->body_center);
-    countdown = countdown - 1;
+    countdown -= 1;
     current_phase = phase;
     switch (current_phase) {
     case PHASE_DELAY:
@@ -464,7 +459,7 @@ void TObjDFRecover::run_task() {
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
-            start_pad_rumble_client(0xC0, 15, (int)((s16)target_id));
+            start_pad_rumble_client(0xC0, 15, (int)(s16)target_id);
             countdown = 11;
             phase = PHASE_SPAWN_BALLS;
             return;
@@ -488,7 +483,7 @@ TObjDFRecBall *TObjDFRecBall::create(TObject *parent, const Vec *position, const
 
 TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *target_position) : TObject(parent) {
     s32 angle;
-    m_name = TObjDFRecBall::name;
+    m_name = name;
     VecCopy(&pos, position);
     VecCopy(&target, target_position);
     angle = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -498,7 +493,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     speed = 1.0f;
     timer = 150;
     if ((model = create_particle_emitter(&pos, 175)) != NULL) {
-        ((TParticleCtrl *)model)->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
+        model->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -536,7 +531,7 @@ void TObjDFRecBall::run_task() {
     vel.y = speed * __fmadds(0.9f, vel.y, 0.100000024f * d.y);
     vel.z = speed * __fmadds(0.9f, vel.z, 0.100000024f * d.z);
     vec3_add_to(&pos, &vel);
-    ((TParticleCtrl *)model)->set_position(&pos);
+    model->set_position(&pos);
     if (xyz_distance(&pos, &target) <= speed) {
         queue_destruction();
     }
@@ -547,7 +542,7 @@ TObjDFBeamCursor *TObjDFBeamCursor::create(TObject *parent, const Vec *position)
 }
 
 TObjDFBeamCursor::TObjDFBeamCursor(TObject *parent, const Vec *pos) : TObject(parent) {
-    m_name = TObjDFBeamCursor::name;
+    m_name = name;
     timer = 32;
     VecCopy(&position, pos);
 }
@@ -566,7 +561,7 @@ TObjDFJisin *TBoss4Type2::create_jisin(TObject *parent, s32 angle) {
 }
 
 TObjDFJisin::TObjDFJisin(TObject *parent, s32 angle) : TObject(parent) {
-    m_name = TObjDFJisin::name;
+    m_name = name;
     center.x = 300.0f * sin_table_lookup(angle);
     center.y = 0.0f;
     center.z = -300.0f * cos_table_lookup(angle);
@@ -645,7 +640,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     TObjPlayer *p;
     s32 i;
 
-    m_name = TObjDFHorming::name;
+    m_name = name;
     this->target_id = target_id;
     lifetime = 150;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
@@ -742,7 +737,7 @@ void TObjDFHorming::run_task() {
             if (i == 1) {
                 VecCopy(&d, &body_center);
                 subtract_vector(&d, &prev_position);
-                direction_to_rotation_xz((u8 *)&d, &rotation.x, &rotation.z);
+                direction_to_rotation_xz(&d, &rotation.x, &rotation.z);
                 rotation.y = 0;
                 effects[i]->set_direction(&rotation);
             }
@@ -760,8 +755,7 @@ void TObjDFHorming::queue_destruction(TObject *object) {
 }
 
 void TObjDFHorming::approach_target_height() {
-    f32 dy;
-    dy = target_position.y - body_center.y;
+    f32 dy = target_position.y - body_center.y;
     if (dy > 0.0f) {
         velocity.y += 0.05f;
     } else {
@@ -811,7 +805,7 @@ TObjDFYutai *TBoss4Type3::create_yutai(TObject *parent, s32 kind, u16 player_id)
 }
 
 TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(parent) {
-    m_name = TObjDFYutai::name;
+    m_name = name;
     this->kind = kind;
     this->player_id = player_id;
     switch (this->kind) {
@@ -832,16 +826,13 @@ TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(par
 
 TObjDFYutai::~TObjDFYutai() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDFYutai::run_task() {
     f32 progress;
     if (!is_player_in_boss_area(player_id)) {
         queue_destruction();
         return;
     }
-    t = t + rate;
+    t += rate;
     progress = t;
     if (progress <= 0.0f) {
         t = 0.0f;
@@ -854,18 +845,13 @@ void TObjDFYutai::run_task() {
     }
 }
 
-#pragma pop
-
-#pragma dont_inline off
-#pragma inline_depth(1)
 #pragma fp_contract on
 
 void TObjDFYutai::render() {
     Vec v;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(player_id);
     f32 s;
     f32 w;
-    p = get_player_by_client_id(player_id);
     if (p == NULL || !is_player_in_boss_area(player_id)) {
         return;
     }

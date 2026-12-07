@@ -6,14 +6,14 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 
-TItem *TItemWeaponPanthersClaw::create(u8 *item) {
+TItem *TItemWeaponPanthersClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPanthersClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     scale.x = scale.y = scale.z = 0.0f;
 }
@@ -21,8 +21,7 @@ TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, u8 *item) : TI
 TItemWeaponPanthersClaw::~TItemWeaponPanthersClaw() {}
 
 void TItemWeaponPanthersClaw::draw_held_model() {
-    NJS_OBJECT *saved_model;
-    saved_model = item_model;
+    NJS_OBJECT *saved_model = item_model;
     draw_weapon_at_joint(47);
     update_trail_slot(0);
     update_trail_slot(1);

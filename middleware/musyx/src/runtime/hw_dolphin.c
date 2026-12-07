@@ -10,10 +10,6 @@
 extern "C" {
 
 #define OSCachedToPhysical(caddr) ((uaddr)((u8 *)(caddr) - 0x80000000))
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 static inline void callUserCallback(void) {
     if (salLogicActive) {
         return;
@@ -70,7 +66,6 @@ u32 salInitAi(void (*callback)(void), u32 unk, u32 *outFreq) {
 
     return 0;
 }
-#pragma pop
 
 void salStartAi(void) {
     AIStartDMA();
@@ -117,10 +112,10 @@ void salCtrlDsp(s16 *dest) {
     PPCSync();
     DSPSendMailToDSP(dspCmdFirstSize | 0xBABE0000);
     do {
-    } while (DSPCheckMailToDSP() != 0U);
+    } while (DSPCheckMailToDSP() != 0);
     DSPSendMailToDSP((u32)(uaddr)mail);
     do {
-    } while (DSPCheckMailToDSP() != 0U);
+    } while (DSPCheckMailToDSP() != 0);
 }
 
 u32 salGetStartDelay(void) {

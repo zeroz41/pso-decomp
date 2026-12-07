@@ -64,14 +64,13 @@ void clear_boss1_crater_instances(void) {
 void TObjBoss1Crater::free_resources() {}
 
 f32 calc_nearest_crater_distance(Vec *position) {
-    f32 best;
+    f32 best = 100000000.0f;
     s32 i;
     f32 x;
     f32 z;
     f32 d;
     f32 dx;
     f32 dz;
-    best = 100000000.0f;
     if (TObjBoss1Crater::instance_count == 0) {
         return 0.0f;
     }
@@ -102,14 +101,13 @@ TObjBoss1Crater *TObjBoss1Crater::create(TObject *parent, Vec *pos) {
 }
 
 s32 TObjBoss1Crater::is_count_below_limit() {
-    return TObjBoss1Crater::instance_count < 20;
+    return instance_count < 20;
 }
 
 TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TAttackCollider(parent, owner) {
-    f32 r;
+    f32 r = boss1_crater_attack_params.radius;
     s32 i;
-    r = boss1_crater_attack_params.radius;
-    m_name = TObjBoss1Crater::name;
+    m_name = name;
     bodies->radius = r;
     VecCopy(&position, pos);
     rotation.y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -118,8 +116,8 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     for (i = 0; i < ARRAY_COUNT(hit_timers); i++) {
         hit_timers[i] = 0;
     }
-    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(TObjBoss1Crater::instance_list)) {
-        TObjBoss1Crater::instance_list[TObjBoss1Crater::instance_count++] = this;
+    if (instance_count < ARRAY_COUNT(instance_list)) {
+        instance_list[instance_count++] = this;
     }
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
@@ -143,10 +141,9 @@ TObjBoss1Crater::~TObjBoss1Crater() {
 }
 
 void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, DirectAttackPayload *attack) {
-    s32 off;
+    s32 off = 0;
     s32 i;
     CollisionBody *body;
-    off = 0;
     for (i = 0; i < chara->body_count; i++) {
         body = (CollisionBody *)((u8 *)chara->bodies + off);
         if (body->flags & COLLISION_BODY_HIT) {

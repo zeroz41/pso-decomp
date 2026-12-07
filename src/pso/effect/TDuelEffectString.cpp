@@ -42,10 +42,6 @@ void TDuelEffectString::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TDuelEffectString::render() {
     f32 scale;
     f32 alpha;
@@ -68,8 +64,6 @@ void TDuelEffectString::render() {
     end_screen_draw();
     set_default_alpha_blend();
 }
-
-#pragma pop
 
 #pragma push
 #pragma fp_contract on

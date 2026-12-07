@@ -17,15 +17,16 @@ s32 lbl_805D5D00;
 s32 deferred_packet_buffer_state;
 }
 
-void append_command_to_batch_buffer(TPacket *batch, u8 *cmd) {
+void append_command_to_batch_buffer(TPacket *batch, const void *cmd) {
+    const u8 *src = (const u8 *)cmd;
     s32 n;
     s32 i;
-    if (batch->m_send_size + cmd[1] * 4 > 1460) {
+    if (batch->m_send_size + src[1] * 4 > 1460) {
         return;
     }
-    n = cmd[1] * 4;
+    n = src[1] * 4;
     for (i = 0; i < n; i++) {
-        batch->m_send_buffer[batch->m_send_size++] = *cmd++;
+        batch->m_send_buffer[batch->m_send_size++] = *src++;
     }
 }
 
@@ -38,7 +39,7 @@ void flush_packet_send_buffer(TPacket *packet) {
     if (length > 0) {
         if (length & 3) {
             packet->m_send_size = (length + 3);
-            packet->m_send_size = (s32)(packet->m_send_size & 0xFFFFFFFC);
+            packet->m_send_size &= ~0x3;
         }
         packet->send(packet->m_send_buffer, packet->m_send_size);
     }
@@ -79,10 +80,8 @@ void TLobby::drain_deferred_packets() {
     deferred_packet_buffer_state = 2;
     s32 i;
     while ((i = deferred_packet_buffer_used) < DEFERRED_PACKET_BUFFER_SIZE) {
-        packet *p;
-        u16 n;
-        p = (packet *)(deferred_packet_buffer + i);
-        n = (u16)to_be_uint16_t(p->pkt.header.size);
+        packet *p = (packet *)(deferred_packet_buffer + i);
+        u16 n = (u16)to_be_uint16_t(p->pkt.header.size);
         if (p->pkt.header.command == 0) {
             break;
         }
@@ -102,8 +101,8 @@ void set_card_window_flags(s32 client_id, s32 bits, s32 keep_mask) {
 
     character_save_record = get_character_save_record((u32)client_id);
     if (character_save_record != NULL) {
-        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags & keep_mask);
-        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags | bits);
+        character_save_record->card_window_flags &= keep_mask;
+        character_save_record->card_window_flags |= bits;
     }
 }
 

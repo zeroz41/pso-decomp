@@ -46,7 +46,7 @@ u8 *soft_keyboard_layouts;
 
 void TLanguage::free_alphabet_textures() {
     if (localized_alphabet_list != NULL) {
-        if (localized_alphabet_list->textures->texaddr != 0) {
+        if (localized_alphabet_list->textures->texture != NULL) {
             release_texture_list(localized_alphabet_list);
         }
         safe_free(localized_alphabet_list);
@@ -64,47 +64,47 @@ void TLanguage::free_text_resources() {
 void TLanguage::load_fonts(s32 language) {
     GvplPalette palette;
     palette.data = tmp_buf_use_req(class_name);
-    TLanguage::load_palette_tlut(f256_alphabet_gvp, &palette, 72);
+    load_palette_tlut(f256_alphabet_gvp, &palette, 72);
     tmp_buf_release(class_name);
 
     switch (language) {
     case LANGUAGE_JAPANESE:
-        TLanguage::load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
-        TLanguage::load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
-        TLanguage::load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
-        TLanguage::decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
+        load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
+        load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
+        load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
+        decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
         localized_alphabet_list = LoadPvmFileTls(TextureJapanese_gvm);
         break;
 
     case LANGUAGE_GERMAN:
-        TLanguage::load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
-        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        TLanguage::load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
-        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
+        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
+        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
         localized_alphabet_list = LoadPvmFileTls(TextureGerman_gvm);
         break;
 
     case LANGUAGE_FRENCH:
-        TLanguage::load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
-        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        TLanguage::load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
-        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
+        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
+        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
         localized_alphabet_list = LoadPvmFileTls(TextureFrench_gvm);
         break;
 
     case LANGUAGE_SPANISH:
-        TLanguage::load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
-        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        TLanguage::load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
-        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
+        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
+        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
         localized_alphabet_list = LoadPvmFileTls(TextureSpanish_gvm);
         break;
 
     default:
-        TLanguage::load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
-        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        TLanguage::load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
-        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
+        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
+        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
         localized_alphabet_list = LoadPvmFileTls(TextureEnglish_gvm);
         break;
     }
@@ -174,8 +174,8 @@ s32 TLanguage::set_language(s8 language) {
         return 0;
     }
 
-    TLanguage::free_alphabet_textures();
-    TLanguage::free_text_resources();
+    free_alphabet_textures();
+    free_text_resources();
 
     save_payload = TAdSinglePlyChrSelectGC::get_global_state();
     if (save_payload != NULL) {
@@ -183,8 +183,8 @@ s32 TLanguage::set_language(s8 language) {
     }
 
     current_language = (enum language)(s8)language;
-    TLanguage::load_text_resources((s8)current_language);
-    TLanguage::load_fonts(current_language);
+    load_text_resources((s8)current_language);
+    load_fonts(current_language);
 
     return 1;
 }

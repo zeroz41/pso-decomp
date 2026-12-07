@@ -16,7 +16,6 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#pragma push
 
 #include "types.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
@@ -103,7 +102,7 @@ void TCharSaveSequence::clear_buffer() {
 void TCharSaveSequence::alloc_download_buffer() {
     if (download_buffer == NULL) {
         download_buffer_size = 0x16000;
-        download_buffer = (void *)alloc(download_buffer_size);
+        download_buffer = alloc(download_buffer_size);
     }
 }
 
@@ -183,7 +182,7 @@ void TCharSaveSequence::check_memcard_space() {
     case MEMCARD_RESULT_BUSY:
         break;
     default:
-        if (flag_count <= (s32)TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
+        if (flag_count <= TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
             state = CHAR_SAVE_SETUP;
         } else {
             state = CHAR_SAVE_RETRY_NO_SPACE;
@@ -442,8 +441,6 @@ void TCharSaveSequence::init_warps() {
     menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);
 }
-
-#pragma pop
 
 typedef void (TCharSaveSequence::*Handler)();
 

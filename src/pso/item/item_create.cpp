@@ -494,14 +494,11 @@ void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
     send_subcommand_to_leader(this);
 }
 
-extern "C" {
-
 s32 TItemMenuCtrl::query_flag(s32 flag_bit) {
-    if (TItemMenuCtrl::instance != NULL) {
-        return TItemMenuCtrl::instance->menu_flags.test_flags_any(1 << flag_bit);
+    if (instance != NULL) {
+        return instance->menu_flags.test_flags_any(1 << flag_bit);
     }
     return 0;
-}
 }
 
 void PlayerRequirementStats::clear_fields() {
@@ -578,16 +575,16 @@ TItem *spawn_dropped_item_from_msg(FloorItem *drop, s32 quiet) {
     return item;
 }
 
-void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
+void send_6xA2_box_drop_request(TObjChara *box, const Vec *, s32 random_item) {
     TObjPlayer *p1;
     TObjPlayer *p2;
-    if (this != NULL) {
+    if (box != NULL) {
         p1 = get_player_by_client_id(designated_client_id);
         p2 = get_player_by_client_id(local_client_id);
         if (p1 != 0 && p2 != 0 && is_valid_area_id(get_current_floor_area()) != AREA_PIONEER2_EP1 &&
             (p1->get_floor() != p2->get_floor() || designated_client_id == local_client_id)) {
-            if (this->set_index != -1) {
-                QuestObjectEntry e = quest_object_entries[this->set_index];
+            if (box->set_index != -1) {
+                QuestObjectEntry e = quest_object_entries[box->set_index];
                 if (e.drop_id_base != 0xFFFF) {
                     G_SpecializableItemDropRequest_6xA2 packet;
                     G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = packet;
@@ -595,16 +592,16 @@ void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
                     packet.init();
                     drop.floor = get_current_floor();
                     drop.rt_index = RT_INDEX_BOX;
-                    drop.pos.x = position.x;
-                    drop.pos.z = position.z;
-                    drop.room = room;
+                    drop.pos.x = box->position.x;
+                    drop.pos.z = box->position.z;
+                    drop.room = box->room;
                     drop.ignore_def = random_item;
-                    drop.entity_index = set_index;
+                    drop.entity_index = box->set_index;
                     extended.effective_area = get_current_floor_area();
-                    packet.scale_z = scale.z;
-                    packet.set_params[0] = set_params[0];
-                    packet.set_params[1] = set_params[1];
-                    packet.set_params[2] = set_params[2];
+                    packet.scale_z = box->scale.z;
+                    packet.set_params[0] = box->set_params[0];
+                    packet.set_params[1] = box->set_params[1];
+                    packet.set_params[2] = box->set_params[2];
                     packet.send();
                 }
             }
@@ -655,11 +652,11 @@ extern "C" void clear_drop_request_position(Vec *v) {
     v->z = 0.0f;
 }
 
-TItem *create_armor_for_item(u8 *item) {
+TItem *create_armor_for_item(TItemData *item) {
     if (item != 0) {
-        if (item[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
-            if (item_pro_create_fn_table[item[1]] != 0) {
-                return item_pro_create_fn_table[item[1]](item);
+        if (item->data1.data_u8[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
+            if (item_pro_create_fn_table[item->data1.data_u8[1]] != 0) {
+                return item_pro_create_fn_table[item->data1.data_u8[1]](item);
             }
         }
     }
@@ -677,7 +674,7 @@ TItem *construct_item(TItemData *data) {
                 fn = item_create_fn_table[src->data1.data_u8[0]];
                 if (fn != 0) {
                     observe_item_id(item.id);
-                    return fn((u8 *)&item);
+                    return fn(&item);
                 }
             }
         }
@@ -720,22 +717,20 @@ int check_class_equip_permission(TObjPlayer *player, s32 perm) {
     return 1;
 }
 
-s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
-    TObjPlayer *player_alias;
+s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
+    TObjPlayer *player;
     s32 flags;
     PlayerRequirementStats st;
     u32 k;
     int meseta_limit;
     s32 r;
-    void *player;
-    if ((self == 0) || (item == 0)) {
+    if ((chara == 0) || (item == 0)) {
         if (out != 0) {
             *out |= 0x20;
         }
         return 0;
     }
-    player = self;
-    if (((TObjChara *)player)->obj_isState3_324() || (player_alias = (TObjPlayer *)player)->is_script_controlled()) {
+    if (chara->obj_isState3_324() || (player = static_cast<TObjPlayer *>(chara))->is_script_controlled()) {
         if (out != 0) {
             *out = 0;
         }
@@ -778,12 +773,12 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     switch (item->data1.data_u8[0]) {
     case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
-        if ((weapon = (WeaponParams *)lookup_item_pmt_record((u8 *)item)) != NULL) {
-            if (!check_class_equip_permission((TObjPlayer *)player, (s16)weapon->class_flags)) {
+        if ((weapon = (WeaponParams *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
+            if (!check_class_equip_permission(static_cast<TObjPlayer *>(chara), (s16)weapon->class_flags)) {
                 flags |= 1;
             }
             st.clear_fields();
-            player_alias->build_player_equipment_requirement_stats(&st);
+            player->build_player_equipment_requirement_stats(&st);
             if (st.atp < weapon->atp_required) {
                 flags |= 2;
             }
@@ -802,20 +797,20 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     case ITEM_TYPE_ARMOR:
         if (item->data1.data_u8[1] != ARMOR_GROUP_UNIT) {
             ArmorPmtEntry *armor;
-            if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)item)) != NULL) {
-                if (check_class_equip_permission(player_alias, (s16)armor->class_flags) == ((0, 0))) {
+            if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
+                if (check_class_equip_permission(player, (s16)armor->class_flags) == 0) {
                     flags |= 1;
                 }
-                r = player_alias->get_actor_level_index();
+                r = player->get_actor_level_index();
                 if (r < armor->required_level) {
                     flags |= 0x10;
                 }
             } else {
                 flags |= 0x20;
             }
-        } else if (check_class_equip_permission((TObjPlayer *)player, EQUIP_CLASS_ANY_ANDROID)) {
+        } else if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
             UnitPmtEntry *unit;
-            if ((unit = (UnitPmtEntry *)lookup_item_pmt_record((u8 *)item)) != 0) {
+            if ((unit = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
                 switch (unit->stat) {
                 case UNIT_EFFECT_MST:
 
@@ -841,8 +836,8 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
 
     case ITEM_TYPE_MAG: {
         MagPmtRecord *mag;
-        if ((mag = (MagPmtRecord *)lookup_item_pmt_record((u8 *)item)) != 0) {
-            if (!check_class_equip_permission(player_alias, (s16)mag->class_flags)) {
+        if ((mag = (MagPmtRecord *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
+            if (!check_class_equip_permission(player, (s16)mag->class_flags)) {
                 flags |= 1;
             }
         } else {
@@ -856,7 +851,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
-                u8 lim = get_technique_learn_limit(((TObjPlayer *)player)->appearance.classId, r);
+                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.classId, r);
                 if ((lim == 0xff) || (lim < item->data1.data_u8[2])) {
                     flags |= 1;
                 }
@@ -864,7 +859,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
             break;
 
         case TOOL_GROUP_TRAP_VISION:
-            if (check_class_equip_permission((TObjPlayer *)player, EQUIP_CLASS_ANY_ANDROID)) {
+            if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
                 flags |= 1;
             }
             break;
@@ -969,15 +964,15 @@ ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData 
 
 s32 TItemData::is_item_usable(TObjPlayer *player, TItemData *item) {
     if (item->is_wrapped()) {
-        return (u8)(1U);
+        return 1;
     }
-    if ((u8)item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
         if (((ItemToolPmt *)lookup_item_pmt_record(item->data1.data_u8))->flags & 1) {
-            return (u8)(1U);
+            return 1;
         }
-        return (u8)((u8)(find_eligible_combination_recipe(player, item) != 0));
+        return (u8)(find_eligible_combination_recipe(player, item) != 0);
     }
-    return (u8)((u8)(find_eligible_combination_recipe(player, item) != 0));
+    return (u8)(find_eligible_combination_recipe(player, item) != 0);
 }
 
 void cleanup_game_objects() {
@@ -1010,9 +1005,9 @@ void cleanup_game_objects() {
     item_ground_placement_enabled = 1;
 }
 
-s32 compare_item_data_masked(void *item, void *other, s32 mode) {
-    u8 *a = (u8 *)item;
-    u8 *b = (u8 *)other;
+s32 compare_item_data_masked(const TItemData *item, const TItemData *other, s32 mode) {
+    const u8 *a = item->data1.data_u8;
+    const u8 *b = other->data1.data_u8;
     s32 r;
     s32 m;
     s32 t;
@@ -1069,35 +1064,31 @@ s32 compare_item_data_masked(void *item, void *other, s32 mode) {
     return r;
 }
 
-s32 item_identity_matches(u8 *item, u8 *other) {
-    s32 result;
+s32 item_identity_matches(TItemData *item, TItemData *other) {
     u8 item_type;
     u8 item_group;
-    if (item != NULL && other != NULL && (item_type = item[0], item_type == other[0]) &&
-        (item_group = item[1], item_group == other[1])) {
-        switch ((s32)item_type) {
-        case ITEM_TYPE_WEAPON:
-            item_type = 0x41;
-            return compare_item_data_masked(item, other, 0x41);
-        case ITEM_TYPE_ARMOR:
-            item_type = 1;
-            return compare_item_data_masked(item, other, 1);
-        case ITEM_TYPE_MAG:
-            item_type = 0;
-            return compare_item_data_masked(item, other, 0);
-        case ITEM_TYPE_TOOL:
-            if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
-                item_type = 0x41;
-                return compare_item_data_masked(item, other, 0x41);
+    if (item != NULL && other != NULL) {
+        item_type = item->data1.data_u8[0];
+        if (item_type == other->data1.data_u8[0]) {
+            item_group = item->data1.data_u8[1];
+            if (item_group == other->data1.data_u8[1]) {
+                switch ((s32)item_type) {
+                case ITEM_TYPE_WEAPON:
+                    return compare_item_data_masked(item, other, 0x41);
+                case ITEM_TYPE_ARMOR:
+                    return compare_item_data_masked(item, other, 1);
+                case ITEM_TYPE_MAG:
+                    return compare_item_data_masked(item, other, 0);
+                case ITEM_TYPE_TOOL:
+                    if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
+                        return compare_item_data_masked(item, other, 0x41);
+                    }
+                    return compare_item_data_masked(item, other, 1);
+                case ITEM_TYPE_MESETA:
+                    return compare_item_data_masked(item, other, 0);
+                }
             }
-            item_type = 1;
-            return compare_item_data_masked(item, other, 1);
-        case ITEM_TYPE_MESETA:
-            item_type = 0;
-            return compare_item_data_masked(item, other, 0);
         }
-    } else {
-        result = 0;
     }
     return 0;
 }
@@ -1187,10 +1178,9 @@ void handle_player_event(s32 client, s32 slot) {
     TObjPlayer *player;
     TItem *item;
     player = get_player_by_client_id((u16)client);
-    if ((player != NULL) &&
-        ((player->is_locally_controlled() == 1) ||
-         ((player->obj_isState3_324() == 1) && ((s32)local_client_id == (s32)designated_client_id)) ||
-         ((player->is_script_controlled() == 1) && ((s32)local_client_id == (s32)designated_client_id)))) {
+    if ((player != NULL) && ((player->is_locally_controlled() == 1) ||
+                             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+                             ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
         item = NULL;
         switch (slot) {
         case 0:
@@ -1227,8 +1217,8 @@ void forward_to_player(int id, TItemData *item) {
         player = get_player_by_client_id((u16)id);
         if ((player != NULL) &&
             ((player->is_locally_controlled() == 1) ||
-             ((player->obj_isState3_324() == 1) && ((s32)local_client_id == (s32)designated_client_id)) ||
-             ((player->is_script_controlled() == 1) && ((s32)local_client_id == (s32)designated_client_id)))) {
+             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+             ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
             player->request_inventory_item(item);
             send_6x25_equip_item(player, item->id, 0);
         }
@@ -1300,7 +1290,7 @@ void handle_select_confirm() {
 
     if ((quest_hack_check_a_stub() == 1) || (quest_hack_check_b_stub() == 1)) {
         mark_selected();
-        chr = (TPlyCharData *)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
+        chr = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
         if (chr != NULL) {
             set_first_inventory_item_flag(chr);
         }
@@ -1309,16 +1299,16 @@ void handle_select_confirm() {
 
 void select_confirm_exit_stub(void) {}
 
-ItemCreateFunction get_weapon_factory_for_item(u8 *item) {
-    u8 i = item[1];
+ItemCreateFunction get_weapon_factory_for_item(TItemData *item) {
+    u8 i = item->data1.data_u8[1];
     if (i < ARRAY_COUNT(weapon_factory_table)) {
         return weapon_factory_table[i];
     }
     return create_common_weapon;
 }
 
-ItemCreateFunction get_tool_factory_for_item(u8 *item) {
-    u8 i = item[1];
+ItemCreateFunction get_tool_factory_for_item(TItemData *item) {
+    u8 i = item->data1.data_u8[1];
     if (i < ARRAY_COUNT(item_tool_factory_table)) {
         return item_tool_factory_table[i];
     }
@@ -1334,7 +1324,7 @@ void mark_selected() {
 }
 
 void forward_message(char *buf, TItemData *item) {
-    if (item != 0U) {
+    if (item != NULL) {
         item->format_item_name(buf);
     }
 }

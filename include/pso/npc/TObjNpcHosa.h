@@ -11,7 +11,7 @@ struct TObjNpcHosa : public TObjNpcMale {
     virtual ~TObjNpcHosa();
     static void destroy_static_instance();
     static void load_static_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *static_model_resource;
 };

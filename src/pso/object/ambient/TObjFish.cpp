@@ -87,8 +87,6 @@ extern const char fish_class_name_string[] = "TObjFish";
 
 const char *fish_class_name = fish_class_name_string;
 
-extern "C" {
-
 // clang-format off
 TObjFishAreaResource fish_resource_name_table[FISH_AREA_COUNT] = {
     { { fish_model_name_lobby_suisou_sakana01_yellow_gj, fish_model_name_lobby_suisou_sakana02_red_gj, fish_model_name_lobby_suisou_sakana03_bule_gj, NULL },
@@ -193,7 +191,6 @@ TObjFish::~TObjFish() {
         fish = NULL;
     }
 }
-}
 
 s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     TObjFishEntry *p;
@@ -281,11 +278,9 @@ void TObjFish::run_task() {
         f->velocity.x *= 0.98f;
         f->velocity.z *= 0.98f;
         if (f->mode == TObjFishEntry::MODE_RETURN_TO_TARGET) {
-            f32 ex;
+            f32 ex = f->target.x - f->pos.x;
             f32 ez;
-            f32 ey;
-            ex = f->target.x - f->pos.x;
-            ey = f->target.y - f->pos.y;
+            f32 ey = f->target.y - f->pos.y;
             ez = f->target.z - f->pos.z;
             if (__fmadds(ez, ez, __fmadds(ex, ex, ey * ey)) < 10000.0f) {
                 f->mode = TObjFishEntry::MODE_WANDER;
@@ -389,7 +384,7 @@ void TObjFish::render() {
         f = fish;
         n = (s32)fish_count;
         push_matrix();
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         if (camera_ctrl_instance != NULL) {
             d.x = camera_ctrl_instance->pos.x - position.x;
@@ -398,9 +393,8 @@ void TObjFish::render() {
         }
         while (n-- != 0) {
             s16 a;
-            s16 *pa;
+            s16 *pa = &a;
             f32 r;
-            pa = &a;
             *pa = (s16)f->yaw - f->angle;
             if (*pa > 0) {
                 *pa -= ANGLE_DEGREES(90);
@@ -483,20 +477,19 @@ s32 TObjFish::update_state() {
                 school_state = SCHOOL_APPEARING;
                 this->state_timer = 40;
             }
-            goto Lend;
+            break;
         case SCHOOL_APPEARING:
             this->state_timer = (this->state_timer - 1);
             if (this->state_timer <= 0) {
                 school_state = SCHOOL_SHOWN;
             }
-            goto Lend;
+            break;
         case SCHOOL_SHOWN:
         default:
             if (is_lobby_event_active()) {
                 school_state = SCHOOL_HIDDEN;
             }
         }
-    Lend:
         return (u8)(school_state == SCHOOL_SHOWN);
     }
     return 1U;

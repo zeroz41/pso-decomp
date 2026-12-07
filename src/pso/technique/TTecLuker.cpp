@@ -150,8 +150,8 @@ void CursorAction::set_telepipe() {
 
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
-        TTecLuker::visit_counts[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(visit_counts); i++) {
+        visit_counts[i] = 0;
     }
 }
 
@@ -164,13 +164,13 @@ void reset_telepipe_visit_counts(void) {
 
 void TTecLuker::reset_visit_counts_on_floor_free() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
-        TTecLuker::visit_counts[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(visit_counts); i++) {
+        visit_counts[i] = 0;
     }
 }
 
 TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
-    m_name = TTecLuker::name;
+    m_name = name;
     phase = PHASE_PLACING;
     warp_frames = 0;
     field = NULL;
@@ -258,7 +258,7 @@ void TTecLuker::run_task() {
             if (queue->is_first_slot_placed()) {
                 VecCopy(&pipe_pos, &source->position);
                 if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) &&
-                    ((s8)TTecLuker::visit_counts[sourceId] >= 1)) {
+                    ((s8)visit_counts[sourceId] >= 1)) {
                     queue_destruction();
                     return;
                 }
@@ -269,7 +269,7 @@ void TTecLuker::run_task() {
     case PHASE_OPEN:
         visit_slot = sourceId;
         if (visit_slot < 4U) {
-            TTecLuker::visit_counts[visit_slot] = TTecLuker::visit_counts[visit_slot] + 1;
+            visit_counts[visit_slot] = visit_counts[visit_slot] + 1;
         }
         if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller)) {
             queue_destruction();
@@ -295,7 +295,7 @@ void TTecLuker::run_task() {
         }
         break;
     case PHASE_WARPING:
-        warp_frames = warp_frames + 1;
+        warp_frames += 1;
         if (warp_frames > 10) {
             phase = PHASE_WARP;
             return;
@@ -324,9 +324,8 @@ void TTecLuker::run_task() {
             }
         }
         {
-            s32 i;
+            s32 i = 0;
             TObjPlayer *p;
-            i = 0;
             do {
                 p = get_player_by_client_id(i);
                 if (p != NULL) {
@@ -390,10 +389,6 @@ void TTecLuker::apply_to_target(TObjChara *target) {
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-
 TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(parent) {
     Vec v;
     Vec v2;
@@ -438,12 +433,10 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
     }
 }
 
-#pragma pop
-
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
-        if (TObject::is_parents_unqueued(particles[i])) {
+        if (is_parents_unqueued(particles[i])) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
         }
@@ -456,14 +449,11 @@ TTelepipeEffect::~TTelepipeEffect() {
 
 void TTelepipeEffect::run_task() {
     f32 dist_sq;
-    f32 nearest_sq;
-    s32 j;
+    f32 nearest_sq = 10000.0f;
+    s32 j = get_current_floor_area();
     s32 i;
-    s32 area;
+    s32 area = j;
     TObjBase *player;
-    nearest_sq = 10000.0f;
-    j = get_current_floor_area();
-    area = j;
     if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2)) {
         return;
     }
@@ -479,7 +469,7 @@ void TTelepipeEffect::run_task() {
         }
         if (nearest_sq >= 102400.0f) {
             for (i = 0; i < ARRAY_COUNT(particles); i++) {
-                if (TObject::is_parents_unqueued(particles[i])) {
+                if (is_parents_unqueued(particles[i])) {
                     particles[i]->enable();
                     if (marker != 0) {
                         marker->hide();
@@ -489,7 +479,7 @@ void TTelepipeEffect::run_task() {
             return;
         }
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
-            if (TObject::is_parents_unqueued(particles[i])) {
+            if (is_parents_unqueued(particles[i])) {
                 particles[i]->clear_active_flag();
                 if (marker != 0) {
                     marker->show();
@@ -500,7 +490,7 @@ void TTelepipeEffect::run_task() {
     }
     if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f) {
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
-            if (TObject::is_parents_unqueued(particles[i])) {
+            if (is_parents_unqueued(particles[i])) {
                 particles[i]->enable();
                 if (marker != 0) {
                     marker->hide();
@@ -510,7 +500,7 @@ void TTelepipeEffect::run_task() {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
-        if (TObject::is_parents_unqueued(particles[i])) {
+        if (is_parents_unqueued(particles[i])) {
             particles[i]->clear_active_flag();
             if (marker != 0) {
                 marker->show();
@@ -662,17 +652,16 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
 }
 
 void create_quest_telepipe_for_client(u16 client) {
-    TObjPlayer *player;
-    player = get_player_by_client_id((s32)((u32)client));
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
         TTecLuker::create(player, &player->position, &player->body_center, 0);
     }
 }
 
 void TTecLuker::create_for_player(int client, Vec *pos) {
-    TObjPlayer *player = get_player_by_client_id((s32)((u16)client));
+    TObjPlayer *player = get_player_by_client_id((s32)(u16)client);
     if (player != NULL) {
-        TTecLuker::create(player, pos, pos, LEVEL_PLACED);
+        create(player, pos, pos, LEVEL_PLACED);
     }
 }
 

@@ -30,7 +30,7 @@ TWindowSimpleStatus *get_simple_status_window(s8 i) {
 
 TWindowEffectParty::TWindowEffectParty(TObject *object, u16 source, u16 target, s32 effect_id) : TObject(object) {
     Vec position;
-    m_name = TWindowEffectParty::class_name;
+    m_name = class_name;
     this->source_slot = source;
     set_slot_position(this->source_slot, &this->pos_x);
     this->target_slot = target;
@@ -88,7 +88,7 @@ void TWindowEffectParty::render() {}
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
 // kind: the attack_kind_id of the technique cast on a party member.
-void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
+TWindowEffectParty *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
     s32 id;
     u16 b;
     u16 a;
@@ -115,7 +115,7 @@ void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
     case ATTACK_KIND_DEBAND:
         id = 0x95;
         break;
-    case 0: // TWindowCtrl::create_party_effect: a photon blast
+    case ATTACK_KIND_PHYSICAL: // TWindowCtrl::create_party_effect: a photon blast
         id = 0x97;
         break;
     default:
@@ -138,29 +138,28 @@ void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
     TWindowBase *window;
 
     if (slot <= 0) {
-        copy_vec2(position, (void *)(get_window_layout_position(28)));
+        copy_vec2(position, get_window_layout_position(28));
         position[0] += 228.0f;
         position[1] += 32.0f;
         return;
     }
     window = get_simple_status_window(slot - 1);
     if (window != NULL) {
-        position[0] = (f32)(111.0f + window->target_position[0]);
-        position[1] = (f32)(19.0f + window->target_position[1]);
+        position[0] = 111.0f + window->target_position[0];
+        position[1] = 19.0f + window->target_position[1];
     }
 }
 
 void TWindowEffectParty::calc_effect_position(Vec *out) {
     out->x = this->pos_x;
     out->y = this->pos_y;
-    out->z = (f32)(-1.0f / TWindowCtrlMain::get_scale(local_client_id));
+    out->z = -1.0f / TWindowCtrlMain::get_scale(local_client_id);
 }
 
 s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
     f32 scr;
-    f32 y;
+    f32 y = to_y - pos_y;
     s32 angle;
-    y = to_y - pos_y;
     scr = pos_x;
     scr = to_x - scr;
     if (__fmadds(scr, scr, y * y) < 25.0f) {
@@ -169,8 +168,8 @@ s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
         return 1;
     }
     angle = (s32)(party_marker_angle_scale * atan2_float((f64)y, (f64)scr));
-    pos_x = (f32)__fmadds(5.0f, cos_table_lookup(angle), pos_x);
-    pos_y = (f32)__fmadds(5.0f, sin_table_lookup(angle), pos_y);
+    pos_x = __fmadds(5.0f, cos_table_lookup(angle), pos_x);
+    pos_y = __fmadds(5.0f, sin_table_lookup(angle), pos_y);
     return 0;
 }
 

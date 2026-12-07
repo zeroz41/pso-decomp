@@ -46,6 +46,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/map/FloorPopulation.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
@@ -115,7 +116,7 @@ void WallHitPacket::send() {
 }
 
 void WallHitPacket::byteswap() {
-    G_UpdateObjectState_6x0B::bswap();
+    bswap();
     bswap_16(&update_reason);
     bswap_16(&remaining_hits);
 }
@@ -158,7 +159,7 @@ s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) {
     return 1;
 }
 
-TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_05) {
+TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject(tl_05) {
     m_name = vs2_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(vs2_wall01_bml_resource, index);
@@ -180,8 +181,7 @@ TOVS2::~TOVS2() {
 }
 
 void TOVS2Wall01::load_resources() {
-    BmlResource *resource;
-    resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
     vs2_wall01_bml_resource = resource;
     TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5), get_bml_texlist(resource, 5), 10.0f,
                                  0.0f);
@@ -196,7 +196,7 @@ void TOVS2Wall01::release_model() {
 
 void TOVS2::render() {
     this->visible = this->update_object_view_visibility(this->view_range, this->model_radius);
-    if ((s32)this->visible == 1) {
+    if (this->visible == 1) {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
@@ -266,10 +266,7 @@ TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
-TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) {
+TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara(tl_05) {
     s32 initial_hits;
     m_name = vs2_wall01_class_name;
     apply_object_set_data(set_data);
@@ -288,8 +285,6 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     fade.activate_and_dispatch();
     in_view = 1;
 }
-
-#pragma pop
 
 TOVS2Wall01::~TOVS2Wall01() {
     unregister_object_by_id();
@@ -333,7 +328,7 @@ void TOVS2Wall01::render() {
 
 void TOVS2Wall01::run_task() {
     if (check_demo_mode() == 1) {
-        vs2_wall_run_task_stub((u8 *)this);
+        vs2_wall_run_task_stub(this);
         return;
     }
     switch (this->mode) {
@@ -392,11 +387,6 @@ void TOVS2Wall01::break_wall() {
     play_sound_effect(0x4004BC05, &position, 0, 0);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // Throws the wall's debris chips (models 7-15 of bm_o_vs2.bml, one per call).
 void TOVS2Wall01::spawn_debris(s32 index) {
     TObjChipParams params = vs2_wall_debris_desc;
@@ -429,24 +419,22 @@ void TOVS2Wall01::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-#pragma pop
-
 void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     QuestObjectEntry state;
     WallHitPacket pkt;
     s16 v = mode;
-    WallSetEntry *entry;
+    FloorObjectSetRow *entry;
     if (update_reason == WALL_HIT_BROKEN) {
         v = MODE_BROKEN;
     }
     if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
         state.flags = v;
         access_object_saved_state(&state, 0);
-        entry = (WallSetEntry *)set_entry;
+        entry = (FloorObjectSetRow *)set_entry;
         pkt.init();
         pkt.header.entity_id = entity_id;
         pkt.flags = state.flags;
-        pkt.object_index = entry->set_index;
+        pkt.object_index = entry->placement.set_index;
         pkt.update_reason = update_reason;
         pkt.remaining_hits = hits_left;
         pkt.send();

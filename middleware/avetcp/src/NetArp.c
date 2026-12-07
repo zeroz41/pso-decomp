@@ -34,9 +34,9 @@ s16 arp_add_alias(s16, u8 *);
 s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
 
 void age_arp_cache(void);
-s32 arp_term(void) {
+/* Unhooks ARP from the link layer and the timer and clears its tables. */
+static inline s16 arp_shutdown(void) {
     ArpState *g = &arp_state;
-    s32 tmp[2];
     release_slot_by_id(0x806);
     NetUnregisterTimer(age_arp_cache);
     term_arp_config(g);
@@ -45,6 +45,10 @@ s32 arp_term(void) {
     g->nholds = 0;
     g->naliases = 0;
     return 0;
+}
+
+s32 arp_term(void) {
+    return arp_shutdown();
 }
 
 void arp_start(void) {
@@ -237,10 +241,22 @@ s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c)
   }
   return 0;
 }
+static inline void release_hold(ArpEntry *p) {
+    if (p->hold != NULL) {
+        p->hold->entry = NULL;
+        p->hold->len = 0;
+        p->hold->used = 0;
+    }
+}
+
+static inline void detach_hold(ArpEntry *e) {
+    release_hold(e);
+    e->hold = NULL;
+}
+
 void age_arp_cache(void) {
     ArpEntry* p;
-    s16 n;
-    n = arp_state.nentries;
+    s16 n = arp_state.nentries;
     p = arp_state.entries;
     for (; n > 0; n--, p++) {
         if (p->state != 0) {
@@ -249,12 +265,7 @@ void age_arp_cache(void) {
             }
             if (p->timer == 0 && p->state != 4 && p->state != 8) {
                 if (p->hold != NULL) {
-                    if (p->hold != NULL) {
-                        p->hold->entry = NULL;
-                        p->hold->len = 0;
-                        p->hold->used = 0;
-                    }
-                    p->hold = NULL;
+                    detach_hold(p);
                 }
                 p->state = 0;
                 p->timer = 0;
@@ -292,14 +303,6 @@ static inline ArpEntry *find_arp_entry(ArpState *t, u8 k, void *name) {
     return NULL;
 }
 
-static inline void release_hold(ArpEntry *p) {
-    if (p->hold != NULL) {
-        p->hold->entry = NULL;
-        p->hold->len = 0;
-        p->hold->used = 0;
-    }
-}
-
 static inline void send_arp_request(ArpIface *e, void *name) {
     ArpFields o;
     NetPacket *r = alloc_packet_with_header(&o, e);
@@ -335,8 +338,7 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
             ret = call_handler_by_index(e->handler, e->socket, 0, p->haddr, pkt);
         } else {
             if (p->hold != NULL) {
-                release_hold(p);
-                p->hold = NULL;
+                detach_hold(p);
             }
             arp_hold_packet(p, pkt);
             send_arp_request(e, name);
@@ -355,23 +357,10 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
 
 s16 arp_remove_alias(s16 id, u8 *key) {
     ArpState *tbl = &arp_state;
-    ArpIface *base = tbl->ifaces;
-    s16 ok;
-    ArpIface *e;
+    ArpIface *e = arp_iface_at(tbl, id);
     ArpAlias *p;
     ArpAlias *prev;
     s16 i;
-    u8 pad[8];
-    if (id >= 0 && id < tbl->nifaces) {
-        ok = 1;
-    } else {
-        ok = -1;
-    }
-    if (ok >= 0) {
-        e = base + id;
-    } else {
-        e = NULL;
-    }
     if (e == NULL) {
         return -1;
     }
@@ -460,9 +449,8 @@ s16 arp_add_alias(s16 id, u8 *pkey) {
 }
 
 static inline ArpIface *find_free_arp_iface(ArpIface *base) {
-    ArpIface *p;
+    ArpIface *p = base;
     s16 i;
-    p = base;
     for (i = 0; i < arp_state.nifaces; i++, p++) {
         if (p->used == 0) {
             return p;
@@ -536,14 +524,7 @@ n--;
 }
 if (found == NULL)
 {
-ArpEntry *o_m = best->entry;
-if (o_m->hold != NULL)
-{
-o_m->hold->entry = NULL;
-o_m->hold->len = 0;
-o_m->hold->used = 0;
-}
-o_m->hold = NULL;
+detach_hold(best->entry);
 found = best;
 }
 if (found->cap < ((s16) pkt->total_bytes))
@@ -577,9 +558,8 @@ NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface) {
     s16 len;
     NetPacket *pkt;
     u8 *buf;
-    u16 t;
+    u16 t = iface->hlen * 2 + 8;
     u8 *q;
-    t = iface->hlen * 2 + 8;
     t += iface->plen * 2;
     len = t;
     if ((u32)len > 28U) {
@@ -659,15 +639,6 @@ s32 arp_free_interface(s16 id) {
         return 1;
     }
     return -1;
-}
-
-static inline void detach_hold(ArpEntry *e) {
-    if (e->hold != NULL) {
-        e->hold->entry = NULL;
-        e->hold->len = 0;
-        e->hold->used = 0;
-    }
-    e->hold = NULL;
 }
 
 ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {

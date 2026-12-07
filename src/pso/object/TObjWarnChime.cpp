@@ -67,10 +67,9 @@ void TObjWarnChime::update_player_hp_ratios() {
     s32 changed;
     s32 i;
     TObjPlayer *player;
-    f32 min;
+    f32 min = 1.0f;
     f32 max;
     f32 cur;
-    min = 1.0f;
     changed = 0;
     for (i = 0; i < ARRAY_COUNT(m_player_hp_ratios); i++) {
         player = get_player_by_client_id(i);
@@ -80,7 +79,7 @@ void TObjWarnChime::update_player_hp_ratios() {
         }
         cur = player->get_actor_hp();
         max = player->get_hpmax();
-        if (0.0f == cur) {
+        if (cur == 0.0f) {
             m_player_hp_ratios[i] = 1.0f;
             continue;
         }

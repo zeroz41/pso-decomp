@@ -39,57 +39,6 @@ enum object_flags {
 };
 
 class TObject {
-#ifdef TOBJECT_CPP
-#define _delete_children()                                                                                             \
-    {                                                                                                                  \
-        while (m_down != NULL) {                                                                                       \
-            delete m_down;                                                                                             \
-        }                                                                                                              \
-    }
-#define add_parent(parent, set_parent)                                                                                 \
-    {                                                                                                                  \
-        if (set_parent) {                                                                                              \
-            m_up = parent;                                                                                             \
-        }                                                                                                              \
-        if (parent == NULL) {                                                                                          \
-            m_prev = this;                                                                                             \
-            m_next = NULL;                                                                                             \
-        } else {                                                                                                       \
-            TObject *child = parent->m_down;                                                                           \
-            if (child != NULL) {                                                                                       \
-                m_prev = child->m_prev;                                                                                \
-                m_next = NULL;                                                                                         \
-                child->m_prev->m_next = this;                                                                          \
-                child->m_prev = this;                                                                                  \
-            } else {                                                                                                   \
-                m_prev = this;                                                                                         \
-                parent->m_down = this;                                                                                 \
-                m_next = NULL;                                                                                         \
-            }                                                                                                          \
-        }                                                                                                              \
-    }
-#define remove_parent()                                                                                                \
-    {                                                                                                                  \
-        if (m_up != NULL) {                                                                                            \
-            if (m_prev == this) {                                                                                      \
-                m_up->m_down = NULL;                                                                                   \
-            } else if (m_up->m_down == this) {                                                                         \
-                m_up->m_down = m_next;                                                                                 \
-                m_prev->m_next = NULL;                                                                                 \
-                if (m_next != NULL) {                                                                                  \
-                    m_next->m_prev = m_prev;                                                                           \
-                }                                                                                                      \
-            } else {                                                                                                   \
-                m_prev->m_next = m_next;                                                                               \
-                if (m_next != NULL) {                                                                                  \
-                    m_next->m_prev = m_prev;                                                                           \
-                } else {                                                                                               \
-                    m_up->m_down->m_prev = m_prev;                                                                     \
-                }                                                                                                      \
-            }                                                                                                          \
-        }                                                                                                              \
-    }
-#endif
 public:
     const char *m_name;
     BOOL check_value_equals(const char *name) const;

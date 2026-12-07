@@ -761,7 +761,7 @@ s32 get_technique_level_tier(s32 level) {
 }
 
 void set_technique_boost(TechniqueBoost *boost, u16 client, s32 index) {
-    if (client < (u32)ARRAY_COUNT(technique_boost_tables)) {
+    if (client < ARRAY_COUNT(technique_boost_tables)) {
         technique_boost_tables[client].set(index, boost);
     }
 }

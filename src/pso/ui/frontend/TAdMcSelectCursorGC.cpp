@@ -37,28 +37,28 @@ TAdMcCheckGC::check_step_id TAdMcCheckGC::get_check_step() {
 }
 
 void TAdMcSelectCursorGC::init_resource() {
-    TAdMcSelectCursorGC::texture_entry = &mc_select_cursor_texture_list;
+    texture_entry = &mc_select_cursor_texture_list;
     load_streamed_prs_texture("f256_memorycard_select", &mc_select_cursor_texture_list);
 }
 
 void TAdMcSelectCursorGC::release_cursor_entry() {
-    if (TAdMcSelectCursorGC::texture_entry != NULL) {
-        NJS_TEXNAME *entry = TAdMcSelectCursorGC::texture_entry->textures;
+    if (texture_entry != NULL) {
+        NJS_TEXNAME *entry = texture_entry->textures;
         if (entry->texture != NULL) {
-            release_texture_list(TAdMcSelectCursorGC::texture_entry);
+            release_texture_list(texture_entry);
         }
     }
 }
 
 TAdMcSelectCursorGC *TAdMcSelectCursorGC::get_instance(TObject *parent) {
-    if (TAdMcSelectCursorGC::instance == NULL) {
-        TAdMcSelectCursorGC::instance = new TAdMcSelectCursorGC(parent);
+    if (instance == NULL) {
+        instance = new TAdMcSelectCursorGC(parent);
     }
-    return TAdMcSelectCursorGC::instance;
+    return instance;
 }
 
 TAdMcSelectCursorGC::TAdMcSelectCursorGC(TObject *parent) : TObject(parent) {
-    m_name = TAdMcSelectCursorGC::class_name;
+    m_name = class_name;
     m_138 = 0;
     m_12c = 0;
     m_134 = 0;
@@ -76,8 +76,8 @@ TAdMcSelectCursorGC::TAdMcSelectCursorGC(TObject *parent) : TObject(parent) {
 }
 
 TAdMcSelectCursorGC::~TAdMcSelectCursorGC() {
-    if (TAdMcSelectCursorGC::instance != NULL) {
-        TAdMcSelectCursorGC::instance = NULL;
+    if (instance != NULL) {
+        instance = NULL;
     }
 }
 
@@ -90,7 +90,7 @@ void TAdMcSelectCursorGC::run_task() {
     TAdMcCheckGC *t1;
     s32 i;
     if (selection_locked == 0) {
-        t = TAdMcSelectCursorGC::get_cursor_type(1 - selected_slot);
+        t = get_cursor_type(1 - selected_slot);
         if (test_buttons_press_or_repeat_color(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             if (t->get_check_step() >= TAdMcCheckGC::CHECK_STEP_CORRUPT) {
@@ -109,8 +109,8 @@ void TAdMcSelectCursorGC::run_task() {
             }
         }
     }
-    t1 = TAdMcSelectCursorGC::get_cursor_type(selected_slot);
-    t2 = TAdMcSelectCursorGC::get_cursor_type(1 - selected_slot);
+    t1 = get_cursor_type(selected_slot);
+    t2 = get_cursor_type(1 - selected_slot);
     if (t1 != 0 && t1->get_check_step() == TAdMcCheckGC::CHECK_STEP_NO_CARD) {
         if (t2 != 0 && t2->get_check_step() == TAdMcCheckGC::CHECK_STEP_NO_CARD) {
             cursor_alpha = 0;
@@ -142,7 +142,7 @@ void TAdMcSelectCursorGC::render() {
             return;
         }
     } else {
-        if ((s32)this->defer_render() != 0) {
+        if (this->defer_render() != 0) {
             return;
         }
         set_depth_buffer_settings_2();
@@ -157,8 +157,8 @@ void TAdMcSelectCursorGC::render() {
 
 void TAdMcSelectCursorGC::render_cursor() {
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(TAdMcSelectCursorGC::texture_entry));
-    set_draw_texture_and_color(0, ((this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_entry));
+    set_draw_texture_and_color(0, (this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&quads[0].x0, 0.9f);
     end_screen_draw();
 }

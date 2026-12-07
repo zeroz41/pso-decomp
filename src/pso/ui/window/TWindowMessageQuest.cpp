@@ -15,15 +15,14 @@ const char *TWindowMessageQuest::class_name = "TWindowMessageQuest";
 static const DefaultQuestMessageExtent default_quest_message_extent = { { 384.0f, 80.0f }, 0.0f };
 
 TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMessage(position, 1, local_client_id) {
-    this->m_name = TWindowMessageQuest::class_name;
+    this->m_name = class_name;
     frame_mode = FRAME_QUEST;
 }
 
 TWindowMessageQuest::~TWindowMessageQuest() {}
 
 void TWindowMessageQuest::render() {
-    WindowDrawContext *c;
-    c = get_draw_context();
+    WindowDrawContext *c = get_draw_context();
     switch (frame_mode) {
     case FRAME_QUEST:
         if (c->open_tick < 0) {
@@ -42,8 +41,7 @@ void TWindowMessageQuest::render() {
 }
 
 TWindowMessageQuest *create_quest_message_window() {
-    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(173)),
-                                          &default_quest_message_extent.size);
+    return create_quest_message_window_at(get_window_layout_position(173), &default_quest_message_extent.size);
 }
 
 TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
@@ -63,9 +61,6 @@ int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, 
     }
 }
 
-extern "C" {
-
 void TWindowMessageQuest::set_frame_mode(s32 mode) {
     frame_mode = mode;
-}
 }

@@ -12,10 +12,10 @@
 #include "pso/system/GameModeQueries.h"
 
 int TGameListRow::get_flag_4_bit() {
-    return (this->flags >> 2) & 1;
+    return (this->flags & 0x4) != 0;
 }
 
-TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+TGameListRow::TGameListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
     this->icon = ITEM_LIST_ICON_NONE;
     this->episode = -1;

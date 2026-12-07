@@ -11,12 +11,12 @@
 
 const char *TBoss4CheckEmpty::name = "TBoss4CheckEmpty";
 
-void *TBoss4CheckEmpty::create() {
+TBoss4CheckEmpty *TBoss4CheckEmpty::create() {
     return new TBoss4CheckEmpty(tl_02);
 }
 
 TBoss4CheckEmpty::TBoss4CheckEmpty(TObject *parent) : TObject(parent) {
-    m_name = TBoss4CheckEmpty::name;
+    m_name = name;
     m_wait_frames = 0;
 }
 
@@ -27,11 +27,11 @@ void TBoss4CheckEmpty::run_task() {
         queue_destruction();
         return;
     }
-    this->m_wait_frames = (s32)(this->m_wait_frames + 1);
-    if ((s32)this->m_wait_frames > 90) {
+    this->m_wait_frames += 1;
+    if (this->m_wait_frames > 90) {
         if (TBoss4Thanks::is_door_open_and_ready()) {
             TBoss4Thanks::create();
-            play_area_music((char *)("T1.adx"));
+            play_area_music("T1.adx");
         } else {
             init_music_sequencer(MUSIC_PROGRAM_DARK);
         }

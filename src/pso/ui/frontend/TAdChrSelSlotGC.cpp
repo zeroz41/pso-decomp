@@ -15,15 +15,12 @@ NJS_TEXNAME chr_sel_slot_texnames[1] = { { "f256_slot", 0, 0 } };
 __declspec(section ".data") NJS_TEXLIST chr_sel_slot_texlist = { chr_sel_slot_texnames, 1 };
 const char *TAdChrSelSlotGC::name = "TAdChrSelSlotGC";
 /* per current_language: texture archive and texture list */
-const char *const chr_sel_slot_resource_name_table[5] = { "f256_slot", "f256_slot_eng", "f256_slot_eng",
-                                                          "f256_slot_eng", "f256_slot_eng" };
-NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist,     &chr_sel_slot_texlist_eng,
-                                                     &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng,
-                                                     &chr_sel_slot_texlist_eng, NULL };
+const ChrSelSlotNames chr_sel_slot_resource_name_table = { { "f256_slot", "f256_slot_eng", "f256_slot_eng",
+                                                             "f256_slot_eng", "f256_slot_eng" } };
+const ChrSelSlotTexlists chr_sel_slot_texlist_table = { { &chr_sel_slot_texlist, &chr_sel_slot_texlist_eng,
+                                                          &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng,
+                                                          &chr_sel_slot_texlist_eng } };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include <stddef.h>
 #include "pso/ui/frontend/TAdMcSelectGC.h"
 #include "pso/system/task/TMainTask.h"
@@ -43,8 +40,8 @@ extern const s32 current_language;
 
 void load_chr_sel_slot_texture() {
     update_menu_cursor();
-    ChrSelSlotNames names = *(const ChrSelSlotNames *)chr_sel_slot_resource_name_table;
-    ChrSelSlotTexlists lists = *(const ChrSelSlotTexlists *)chr_sel_slot_texlist_table;
+    ChrSelSlotNames names = chr_sel_slot_resource_name_table;
+    ChrSelSlotTexlists lists = chr_sel_slot_texlist_table;
     NJS_TEXLIST *list = lists.v[current_language];
     chr_sel_slot_texlist_current = list;
     load_streamed_prs_texture(names.v[current_language], list);
@@ -60,12 +57,12 @@ void free_chr_sel_slot_texture() {
 #pragma push
 #pragma fp_contract on
 
-TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject((object)) {
+TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject(object) {
     u32 i;
     u32 j;
     u32 k;
     f32 t;
-    m_name = TAdChrSelSlotGC::name;
+    m_name = name;
     frame = -1;
     enabled = 1;
     for (i = 0; i < ARRAY_COUNT(colors); i++) {
@@ -120,7 +117,7 @@ void TAdChrSelSlotGC::run_task() {
 
 void TAdChrSelSlotGC::init_slot(s32 slot, const CharacterSlotPosition *position) {
     visible[slot] = 1;
-    copy_vec2(&positions[slot], (void *)position);
+    copy_vec2(&positions[slot], const_cast<CharacterSlotPosition *>(position));
     quads[slot].left = positions[slot].x;
     quads[slot].top = positions[slot].y;
     quads[slot].right = 174.0f + positions[slot].x;
@@ -134,7 +131,7 @@ void TAdChrSelSlotGC::hide_slot(s32 i) {
 
 void TAdChrSelSlotGC::init_slot_entry(s32 slot, const CharacterSlotPosition *position) {
     visible[slot + 2] = 1;
-    copy_vec2(&positions[slot + 2], (void *)position);
+    copy_vec2(&positions[slot + 2], const_cast<CharacterSlotPosition *>(position));
     quads[slot + 2].left = positions[slot + 2].x;
     quads[slot + 2].top = positions[slot + 2].y;
     quads[slot + 2].right = 174.0f + positions[slot + 2].x;
@@ -155,12 +152,12 @@ void TAdChrSelSlotGC::reset_all_slots() {
 }
 
 void TAdChrSelSlotGC::render() {
-    if ((s32)this->enabled == 1) {
+    if (this->enabled == 1) {
         if (TMainTask::get_render_pass() == 1) {
             return;
         }
     } else {
-        if ((s32)this->defer_render() != 0) {
+        if (this->defer_render() != 0) {
             return;
         }
         set_depth_buffer_settings_2();
@@ -170,7 +167,7 @@ void TAdChrSelSlotGC::render() {
     draw_slot_icons();
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    if ((s32)this->enabled == 0) {
+    if (this->enabled == 0) {
         restore_saved_depth_alpha_state();
     }
 }

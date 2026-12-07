@@ -6,14 +6,14 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDemolitionComet::create(u8 *item) {
+TItem *TItemWeaponDemolitionComet::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDemolitionComet(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDemolitionComet::TItemWeaponDemolitionComet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDemolitionComet::TItemWeaponDemolitionComet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     z_offset = 0.0f;
     alpha_offset = 1.0f;
 }
@@ -34,7 +34,7 @@ void TItemWeaponDemolitionComet::transform_model_node() {
     switch (get_model_node_counter()) {
     case 2: {
         NJS_ARGB color = { alpha_offset, 0.0f, 0.0f, 0.0f };
-        TItem::begin_offset_material_color(&color);
+        begin_offset_material_color(&color);
         break;
     }
     case 3:

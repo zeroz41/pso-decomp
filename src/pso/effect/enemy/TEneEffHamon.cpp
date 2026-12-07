@@ -40,8 +40,8 @@ TEneEffHamon::TEneEffHamon(const Vec *position, s32 duration, s32 delay, f32 siz
     if (duration <= 0) {
         duration = 1;
     }
-    scale_rate = (f32)(1.0f / (f32)duration);
-    alpha_rate = (f32)(-0.9f / (f32)duration);
+    scale_rate = 1.0f / (f32)duration;
+    alpha_rate = -0.9f / (f32)duration;
 }
 
 TEneEffHamon::~TEneEffHamon() {}
@@ -54,14 +54,13 @@ void TEneEffHamon::init_fish_effects() {
 void TEneEffHamon::free_fish_effects() {}
 
 void TEneEffHamon::run_task() {
-    s32 frames;
-    frames = delay;
+    s32 frames = delay;
     if (frames > 0) {
         delay = (frames - 1);
         return;
     }
-    scale = (f32)(scale + scale_rate);
-    color.a = (f32)(color.a + alpha_rate);
+    scale += scale_rate;
+    color.a += alpha_rate;
     if (color.a <= 0.0f) {
         queue_destruction();
     }

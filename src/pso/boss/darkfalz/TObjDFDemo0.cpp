@@ -59,25 +59,17 @@ TObjDFDemo0 *TObjDFDemo0::create(TObject *parent) {
     return new TObjDFDemo0(parent);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
-    s32 k;
     BmlResource *h;
     s32 i;
     s32 j;
 
-    m_name = TObjDFDemo0::name;
+    m_name = name;
     h = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < ARRAY_COUNT(models); i++) {
-        {
-            s32 t = boss4_type1_model_ids[i];
-            k = t;
-            models[i] = get_bml_model(h, t);
-        }
-        texture_lists[i] = get_bml_texlist(h, k);
+        int id = boss4_type1_model_ids[i]; // an int BML index, not the table's s32
+        models[i] = get_bml_model(h, id);
+        texture_lists[i] = get_bml_texlist(h, id);
         motions[i] = get_bml_motion(h, df_demo0_body_motion_ids[i]);
     }
     loop_frame = -0.5f;
@@ -85,7 +77,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     for (j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
-    strips.init(TObjDFDemo0::model_node_entries, ARRAY_COUNT(TObjDFDemo0::model_node_entries));
+    strips.init(model_node_entries, ARRAY_COUNT(model_node_entries));
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
     df_demo0_camera_playback.play(ANGLE_DEGREES(92));
@@ -93,8 +85,6 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
     timer = 0;
 }
-
-#pragma pop
 
 TObjDFDemo0::~TObjDFDemo0() {
     s32 i;
@@ -216,7 +206,7 @@ void TObjDFDemo0::render() {
     s32 i;
     f32 frame;
 
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             begin_alpha_blend(fade);
         }

@@ -25,7 +25,6 @@ struct TWindowComCard : public TWindowBase {
     void set_display_entry(s32 card_index, GuildCardEntry *cards);
     static TWindowComCard *create_for_card(const NJS_POINT2 *position, s32 index, GuildCardEntry *cards);
     static TWindowComCard *create(const NJS_POINT2 *position, s32 index);
-    void set_help_mode(s32 mode);
 };
 
 LAYOUT_ASSERT(TWindowComCard_size, sizeof(TWindowComCard) == 0x60);

@@ -12,7 +12,6 @@
 #include <cri/svm/CriSvm.h>
 #include "ArrayCount.h"
 
-extern "C" {
 s32 adx_expand_odd_result_flag;
 
 void AdxDecoderChannel::update_receive_check() {
@@ -83,10 +82,10 @@ s32 AdxDecoderChannel::get_state() {
     return state;
 }
 
-void AdxDecoderChannel::clear_record_data() {
-    if (this != NULL) {
-        used = 0;
-        memset(this, 0, sizeof(AdxDecoderChannel));
+void adx_decoder_channel_destroy(AdxDecoderChannel *channel) {
+    if (channel != NULL) {
+        channel->used = 0;
+        memset(channel, 0, sizeof(AdxDecoderChannel));
     }
 }
 
@@ -127,8 +126,6 @@ AdxDecoderChannel *adx_allocate_decoder_channel(void) {
 
 void AdxDecoderChannel::clear_pool() {
     memset(adx_decoder_channel_pool, 0, sizeof(adx_decoder_channel_pool));
-}
-
 }
 
 AdxDecoderChannel adx_decoder_channel_pool[16];

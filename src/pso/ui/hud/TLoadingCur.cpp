@@ -42,7 +42,7 @@ TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     angles.x = 0;
     angles.y = 0;
     angles.z = 0;
-    direction_to_rotation_xz((u8 *)&facing, &angles.x, &angles.z);
+    direction_to_rotation_xz(&facing, &angles.x, &angles.z);
     particle = create_particle_controller_with_angles(&offset, &angles, 22, 1);
 }
 
@@ -54,19 +54,14 @@ TLoadingCur::~TLoadingCur() {
 }
 
 #pragma push
-#pragma opt_propagation off
-
-#pragma push
 #pragma fp_contract on
 
 void TLoadingCur::run_task() {
-    f32 x;
-    f32 y;
+    f32 x = 0.0f;
+    f32 y = x;
     u32 flags;
     ControllerInputContext *p;
     f32 z;
-    x = 0.0f;
-    y = x;
     FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].stick_x);
     FUSED_SUB_FROM(y, 0.0078125f, (f32)controller_input_state.controllers[0].stick_y);
     FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_x);
@@ -108,7 +103,7 @@ void TLoadingCur::run_task() {
     velocity.z *= 0.9f;
     VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos(this)));
     update_camera_facing_offset();
-    if (0.0f != x || 0.0f != y) {
+    if (x != 0.0f || y != 0.0f) {
         if (is_split_screen()) {
             play_persistent_sound(0x53C10, this, &pos, 0, 1);
         } else {
@@ -117,7 +112,6 @@ void TLoadingCur::run_task() {
     }
 }
 
-#pragma pop
 #pragma pop
 
 void TLoadingCur::render() {
@@ -145,9 +139,8 @@ void TLoadingCur::keep_on_screen() {
 }
 
 s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
-    f32 x;
+    f32 x = screen[0];
     f32 y;
-    x = screen[0];
     if (x < 30.0f) {
         push->x = 30.0f - x;
     } else if (x > 610.0f) {
@@ -163,7 +156,10 @@ s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
     } else {
         push->y = 0.0f;
     }
-    return (u32)__cntlzw((u32)(push->x * push->x + push->y * push->y <= 0.0f)) >> 5;
+    if (push->x * push->x + push->y * push->y <= 0.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 Vec calc_loading_cursor_pos(TLoadingCur *cursor) {

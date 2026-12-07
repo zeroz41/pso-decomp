@@ -55,7 +55,7 @@ TODragonfly::TODragonfly() : TObjMapObject(tl_05) {
 TODragonfly::~TODragonfly() {}
 
 void TODragonfly::run_task() {
-    bob_angle = bob_angle + bob_angle_step;
+    bob_angle += bob_angle_step;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     if (check_demo_mode() == 1) {
         update_demo();
@@ -128,8 +128,7 @@ void TODragonfly::update_wander_flight() {
 }
 
 void TODragonfly::update_rest() {
-    s32 wait;
-    wait = wait_timer;
+    s32 wait = wait_timer;
     wait_timer = wait + 1;
     if (30.0f < (f32)wait) {
         if (is_any_player_within_radius_xz(1225.0f) == 1) {
@@ -218,7 +217,7 @@ void TODragonflyCave01::load_resources() {
 
 void TODragonflyCave01::release_static_instance() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

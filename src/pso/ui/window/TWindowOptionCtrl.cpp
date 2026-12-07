@@ -371,8 +371,7 @@ void TWindowOptionCtrl::run_task() {
         break;
     case STATE_OPEN_SERIAL_INFO:
         if (serial_info_window == NULL) {
-            serial_info_window =
-                TWindowOptionCtrl::create_serial_info_window(TWindowOptionCtrl::get_option_entry(207), 1);
+            serial_info_window = create_serial_info_window(get_option_entry(207), 1);
         }
         main_menu->open();
         state = STATE_SERIAL_INFO;
@@ -394,7 +393,7 @@ void TWindowOptionCtrl::render() {}
 TWindowMenu *TWindowOptionCtrl::create_menu() {
     TWindowMenu *menu;
 
-    menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(206), 9);
+    menu = create_window_menu_default(get_option_entry(206), 9);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_LANGUAGE), 6, STATE_OPEN_LANGUAGE);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SOUND), 6, STATE_OPEN_SOUND);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_BGM_TEST), 6, STATE_OPEN_BGM_TEST);
@@ -414,14 +413,13 @@ TWindowMenu *TWindowOptionCtrl::create_menu() {
 
 TWindowCheckBox *TWindowOptionCtrl::create_select_menu_window() {
     TWindowCheckBox *check_box_window;
-    check_box_window = create_check_box_window_for_local_client(
-        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
+    check_box_window = create_check_box_window_for_local_client(get_option_entry(207), &select_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_JAPANESE), 0);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ENGLISH), 1);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_GERMAN), 2);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_FRENCH), 3);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SPANISH), 4);
-    check_box_window->set_selected_index((s16)((s16)current_language));
+    check_box_window->set_selected_index((s16)current_language);
     return check_box_window;
 }
 
@@ -430,7 +428,7 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
     TWindowMenu *list;
 
     unlock_music_flag(MUSIC_ADVR);
-    list = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), MUSIC_TRACK_COUNT);
+    list = create_window_menu_default(get_option_entry(207), MUSIC_TRACK_COUNT);
     list->set_flag70_bit100();
     idx = 0;
     do {
@@ -452,7 +450,7 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
 TWindowCheckBox *TWindowOptionCtrl::create_sound_mode_menu() {
     TWindowCheckBox *check_box_window;
 
-    const NJS_POINT2 *option_position = TWindowOptionCtrl::get_option_entry(207);
+    const NJS_POINT2 *option_position = get_option_entry(207);
     check_box_window = create_check_box_window_for_local_client(option_position, &sound_mode_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_STEREO),
                                     SOUND_MODE_OPTION_STEREO);
@@ -479,12 +477,12 @@ TWindowSoundBalance *TWindowOptionCtrl::create_sound_balance_window() {
 }
 
 TWindowSnapShot *TWindowOptionCtrl::create_snap_shot_window() {
-    return new TWindowSnapShot(TWindowOptionCtrl::get_option_entry(207));
+    return new TWindowSnapShot(get_option_entry(207));
 }
 
 TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
     TWindowMenu *menu;
-    menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), 3);
+    menu = create_window_menu_default(get_option_entry(207), 3);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_OPTION), 6,
                          STATE_OPEN_UDP_OPTION);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PROVIDER_OPTION), 6,
@@ -499,12 +497,11 @@ TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
 TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
     TWindowCheckBox *check_box_window;
 
-    check_box_window = create_check_box_window_for_local_client(
-        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
+    check_box_window = create_check_box_window_for_local_client(get_option_entry(208), &option_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_AUTO), 0);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_ON), 1);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_OFF), 2);
-    check_box_window->set_selected_index((s16)TWindowOptionCtrl::get_udp_option());
+    check_box_window->set_selected_index((s16)get_udp_option());
     return check_box_window;
 }
 
@@ -523,19 +520,19 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
     switch (kind) {
     case 0:
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),
-                                TWindowOptionCtrl::text_or_default(format_entered_serial()), 0);
+                                text_or_default(format_entered_serial()), 0);
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ACCESS_KEY),
-                                TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
+                                text_or_default(format_entered_access_key()), 0);
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PASSWORD),
-                                TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
+                                text_or_default(get_password_input_buffer()), 0);
         break;
     case 1:
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),
-                                TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
+                                text_or_default(format_saved_serial()), 0);
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ACCESS_KEY),
-                                TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
+                                text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PASSWORD),
-                                TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
+                                text_or_default(get_saved_password()), 0);
         break;
     }
     w->complete_reveal();
@@ -573,7 +570,7 @@ void TWindowOptionCtrl::apply_and_close(s32 bgm_index) {
     stop_audio_streams();
     close_option_window();
     play_area_music(get_bgm_filename(bgm_index));
-    this->flags = (u8)(this->flags | 2);
+    this->flags |= 2;
 }
 
 void TWindowOptionCtrl::init_selection_indices() {

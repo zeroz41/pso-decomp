@@ -31,7 +31,7 @@ CollisionBody TObjNpcEnemy::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f,
                                                      { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjNpcEnemy::name = "TObjNpcEnemy";
 
-void *TObjNpcEnemy::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcEnemy::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcEnemy(control, set_data);
 }
@@ -56,14 +56,14 @@ void TObjNpcEnemy::render() {
     TObjNpcEnemyEntry *entry;
 
     if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) &&
-        ((s32)this->visible == 1)) {
+        (this->visible == 1)) {
         select_actor_lighting(this);
         if (is_not_jungle_grass()) {
             model_render_flags |= 1;
         }
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
         push_matrix_from(0);
-        translate_matrix_vec3(0, ((u8 *)&this->position));
+        translate_matrix_vec3(0, &this->position);
         entry = this->entry;
         translate_matrix(0, 0.0f, entry->y_offset, 0.0f);
         rotate_matrix_y(0, this->rotation.y);
@@ -110,7 +110,7 @@ void TObjNpcEnemy::draw_debug_info() {
     debug_printf_at(0x130018, "<- ENEMY NUMBER");
     debug_printf_at(0x13001A, "<- MOTION TEST");
     set_debug_text_color(0xF0F0F0FF);
-    p = TObjNpcEnemy::get_entry_by_index((s16)this->rotation.x);
+    p = get_entry_by_index((s16)this->rotation.x);
     if (p != this->entry) {
         set_npc_data(p);
     }
@@ -171,7 +171,7 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
 
 void TObjNpcEnemy::request_action(s32) {
     TObjNpcEnemyEntry *entry = this->entry;
-    if ((s16)this->mode != MODE_WANDERING) {
+    if (this->mode != MODE_WANDERING) {
         this->requested_action = entry->animation.default_action;
         return;
     }
@@ -280,9 +280,6 @@ void TObjNpcEnemy::register_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &other) {
     motions = other.motions;
     actions = other.actions;
@@ -291,8 +288,6 @@ NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &o
     debug_action_limit = other.debug_action_limit;
     return *this;
 }
-
-#pragma pop
 
 void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,
                                            const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {

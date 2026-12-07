@@ -802,29 +802,24 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
+                     &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     }
     copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
@@ -867,28 +862,23 @@ TPlyCharData *load_npc_player_template(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
     }
@@ -897,7 +887,7 @@ TPlyCharData *load_npc_player_template(s32 index) {
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, TObject *parent) : TObject(parent) {
-    m_name = TNpcPlayer::name;
+    m_name = name;
     chatter_id = PARTNER_REMARK_NONE;
     in_combat = 0;
     zeroed_word = 0;
@@ -949,7 +939,7 @@ void TNpcPlayer::AiParams::copy(AiParams *src) {
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, TObject *parent) : TObject(parent) {
-    m_name = TNpcPlayer::name;
+    m_name = name;
     chatter_id = PARTNER_REMARK_NONE;
     in_combat = 0;
     zeroed_word = 0;
@@ -985,9 +975,8 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, 
 
 TNpcPlayer::~TNpcPlayer() {
     TObjPlayer *player;
-    NpcPlayerView *view;
+    NpcPlayerView *view = leader_view;
     NpcPlayerView *partner;
-    view = leader_view;
     if (view != NULL) {
         delete view;
         leader_view = NULL;
@@ -1004,8 +993,7 @@ TNpcPlayer::~TNpcPlayer() {
 }
 
 void TNpcPlayer::run_task() {
-    NpcPlayerView *owner;
-    owner = leader_view;
+    NpcPlayerView *owner = leader_view;
     if (owner == NULL || self_view == NULL) {
         return;
     }
@@ -1018,7 +1006,7 @@ void TNpcPlayer::run_task() {
         return;
     }
     if (self_view->player->is_inactive() &&
-        ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
+        ((self_view->player == NULL) || (self_view->player->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
         if (!(leader_view->player->actorFlags & ACTOR_FLAG_DEAD)) {
             if (self_view->player->actorFlags & ACTOR_FLAG_DEAD) {
@@ -1057,7 +1045,7 @@ void TNpcPlayer::decide_action() {
             change_ai_state(AI_STATE_IDLE);
             return;
         }
-        ai_flags = ai_flags & ~NPC_AI_RETURNING_TO_LEADER;
+        ai_flags &= ~NPC_AI_RETURNING_TO_LEADER;
         if (select_recovery_action(1) != 0) {
             if (ai_flags & NPC_AI_SELF_NEEDS_RECOVERY) {
                 request_chatter(PARTNER_REMARK_RECOVERING);
@@ -1092,7 +1080,7 @@ void TNpcPlayer::decide_action() {
                 attack_delay = (s16)(10.0f * (roll - threshold));
             }
         }
-        attack_delay = (s16)(attack_delay - 1);
+        attack_delay -= 1;
         if (attack_delay < 0) {
             attack_delay = 0;
         }
@@ -1100,7 +1088,7 @@ void TNpcPlayer::decide_action() {
             if (select_recovery_action(0) != 0) {
                 request_chatter(PARTNER_REMARK_RECOVERING);
                 change_ai_state(AI_STATE_RECOVER);
-                ai_flags = ai_flags & ~NPC_AI_ATTACK_BLOCKER;
+                ai_flags &= ~NPC_AI_ATTACK_BLOCKER;
             } else {
                 if (ai_flags & NPC_AI_ATTACK_BLOCKER) {
                     ai_flags &= ~NPC_AI_ATTACK_BLOCKER;
@@ -1138,11 +1126,11 @@ void TNpcPlayer::decide_action() {
         } else if ((choose_attack_target() != 0) && (attack_delay == 0)) {
             if (ai_flags & NPC_AI_TARGET_IN_REACH) {
                 change_ai_state(AI_STATE_ATTACK);
-                ai_flags = ai_flags & ~NPC_AI_TARGET_IN_REACH;
+                ai_flags &= ~NPC_AI_TARGET_IN_REACH;
             } else {
                 change_ai_state(AI_STATE_MOVE);
             }
-            ai_flags = ai_flags & ~NPC_AI_TARGET_IN_REACH;
+            ai_flags &= ~NPC_AI_TARGET_IN_REACH;
         } else {
             if (escort_leader != 0) {
                 calc_follow_goal();
@@ -1218,9 +1206,8 @@ s32 TNpcPlayer::check_return_to_leader() {
 
 s32 TNpcPlayer::choose_attack_target() {
     s32 i;
-    NpcPlayerView *view;
+    NpcPlayerView *view = self_view->target_list();
     TObjBase *tgt;
-    view = self_view->target_list();
     if (view->target_count >= 3) {
         ai_flags |= NPC_AI_SURROUNDED;
         partner_counters.increment(6);
@@ -1270,7 +1257,7 @@ s32 TNpcPlayer::calc_follow_goal() {
                 z = goal.z - obj_player->position.z;
                 dir.y = 0.0f;
                 dir.z = z;
-                if (0.0f != vector_length(&dir)) {
+                if (vector_length(&dir) != 0.0f) {
                     normalize_vector(&dir);
                 }
                 goal.x = __fnmsubs(ai_params.escort_keep_distance, dir.x, goal.x);
@@ -1423,9 +1410,6 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TNpcPlayer::deliver_partner_action() {
     Vec d;
     f32 len;
@@ -1491,8 +1475,6 @@ void TNpcPlayer::deliver_partner_action() {
         partner_counters.reset(4);
     }
 }
-
-#pragma pop
 
 void TNpcPlayer::send_walk_request() {
     G_WalkToPosition_6x40 m;
@@ -1562,7 +1544,7 @@ void TNpcPlayer::update_combat_action() {
         tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, NO_ENTITY_ID);
         diff = (f32)(self_view->player->get_actor_tp() - tec->tp_cost);
         mx = (f32)self_view->player->get_tpmax();
-        if (diff / mx <= 0.2f && 0.0f != mx) {
+        if (diff / mx <= 0.2f && mx != 0.0f) {
             request_chatter(PARTNER_REMARK_TP_LOW);
         }
         ai_flags &= ~NPC_AI_SURROUNDED;
@@ -1644,10 +1626,9 @@ void TNpcPlayer::update_condition_flags() {
 
 void TNpcPlayer::partner_observe_surroundings() {
     f32 x;
-    TObjPlayer *leader;
+    TObjPlayer *leader = leader_view->player;
     TObjPlayer *self_player;
     NpcPlayerView *view;
-    leader = leader_view->player;
     leader_distance_sq = horizontal_distance_squared(&leader->position, &self_view->player->position);
     if (escort_leader != 0) {
         self_view->try_update_target_flag(leader_view->get_client_id(), ai_params.enemy_lock_on_range);
@@ -1684,11 +1665,11 @@ void TNpcPlayer::partner_observe_surroundings() {
                 still_frames = 0;
                 return;
             }
-            still_frames = (s8)(still_frames + 1);
+            still_frames += 1;
             if (still_frames > 30) {
                 still_frames = 30;
             }
-            stuck_frames = (s8)(stuck_frames + 1);
+            stuck_frames += 1;
         }
     } else {
         view = self_view;
@@ -1714,7 +1695,7 @@ void TNpcPlayer::select_path_waypoint() {
     dir.y = goal.y - actor->body_center.y;
     dir.z = goal.z - actor->body_center.z;
     len = vector_length(&dir);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
     }
     actor = self_view->player;
@@ -1739,7 +1720,7 @@ void TNpcPlayer::select_path_waypoint() {
             waypoint_dir.x = goal.x - waypoint.x;
             waypoint_dir.y = 0.0f;
             waypoint_dir.z = goal.z - waypoint.z;
-            if (0.0f != vector_length(&waypoint_dir)) {
+            if (vector_length(&waypoint_dir) != 0.0f) {
                 normalize_vector(&waypoint_dir);
             }
             ai_flags |= NPC_AI_DETOUR_WAYPOINT;
@@ -1831,10 +1812,6 @@ void TNpcPlayer::select_path_waypoint() {
     detour_frames = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 s32 TNpcPlayer::needs_movement() {
     f32 distance_sq;
     f32 range;
@@ -1850,11 +1827,9 @@ s32 TNpcPlayer::needs_movement() {
     if (distance_sq >= (range * range)) {
         return 1;
     }
-    ai_flags = ai_flags & ~NPC_AI_RETURNING_TO_LEADER;
+    ai_flags &= ~NPC_AI_RETURNING_TO_LEADER;
     return 0;
 }
-
-#pragma pop
 
 void TNpcPlayer::init_follow_target() {
     TObjPlayer *t = leader_view->player;
@@ -1877,7 +1852,7 @@ s32 TNpcPlayer::check_movement_progress() {
     stuck = stuck_frames;
     if (stuck > 30) {
         stuck_frames = 30U;
-        ai_flags = ai_flags | NPC_AI_STUCK;
+        ai_flags |= NPC_AI_STUCK;
         if (partner_counters.get(7) == 0) {
             request_chatter(PARTNER_REMARK_STUCK);
         }
@@ -1888,17 +1863,15 @@ s32 TNpcPlayer::check_movement_progress() {
     if ((stuck == 0) && (ai_flags & NPC_AI_STUCK)) {
         partner_counters.reset(7);
         request_chatter(PARTNER_REMARK_UNSTUCK);
-        ai_flags = ai_flags & ~NPC_AI_STUCK;
+        ai_flags &= ~NPC_AI_STUCK;
     }
     return 1;
 }
 
 s32 NpcPlayerView::check_moved() {
     Vec d;
-    Vec *prev;
-    Vec *pos;
-    prev = player->get_prev_position_ptr();
-    pos = player->get_position_ptr();
+    Vec *prev = player->get_prev_position_ptr();
+    Vec *pos = player->get_position_ptr();
     if (prev == NULL || pos == NULL) {
         return 0;
     }
@@ -1906,7 +1879,7 @@ s32 NpcPlayerView::check_moved() {
     d.y = pos->y - prev->y;
     d.z = pos->z - prev->z;
     if (vector_length(&d) > 0.4f) {
-        status = status | NPC_STATUS_MOVED;
+        status |= NPC_STATUS_MOVED;
         return 1;
     }
     return 0;
@@ -1916,7 +1889,7 @@ s32 NpcPlayerView::can_recover(npc_recovery_kind kind, s32 allow_item) {
     switch (kind) {
     case NPC_RECOVERY_HP:
         if ((allow_item != 0) && (player->find_inventory_item_id(ITEM_TYPE_TOOL, TOOL_GROUP_MATE) != -1)) {
-            condition = condition | NPC_CONDITION_HAS_RECOVERY_ITEM;
+            condition |= NPC_CONDITION_HAS_RECOVERY_ITEM;
             return 1;
         }
         if (player->try_camera_action(TECHNIQUE_RESTA) != 0) {
@@ -1925,7 +1898,7 @@ s32 NpcPlayerView::can_recover(npc_recovery_kind kind, s32 allow_item) {
         break;
     case NPC_RECOVERY_TP:
         if (player->find_inventory_item_id(ITEM_TYPE_TOOL, TOOL_GROUP_FLUID) != -1) {
-            condition = condition | NPC_CONDITION_HAS_RECOVERY_ITEM;
+            condition |= NPC_CONDITION_HAS_RECOVERY_ITEM;
             return 1;
         }
         break;
@@ -1936,7 +1909,7 @@ s32 NpcPlayerView::can_recover(npc_recovery_kind kind, s32 allow_item) {
         break;
     case NPC_RECOVERY_STATUS_CURE_UNUSED:
         if (player->find_inventory_item_id(ITEM_TYPE_TOOL, TOOL_GROUP_STATUS_CURE) != -1) {
-            condition = condition | NPC_CONDITION_HAS_RECOVERY_ITEM;
+            condition |= NPC_CONDITION_HAS_RECOVERY_ITEM;
             return 1;
         }
         if (player->try_camera_action(TECHNIQUE_REVERSER) != 0) {
@@ -1949,7 +1922,7 @@ s32 NpcPlayerView::can_recover(npc_recovery_kind kind, s32 allow_item) {
 
 s32 NpcPlayerView::scan_targets(f32 range) {
     if (scan_nearby_enemies(&player->position, range) != 0) {
-        status = status | NPC_STATUS_ENEMIES_IN_RANGE;
+        status |= NPC_STATUS_ENEMIES_IN_RANGE;
         return 1;
     }
     return 0;
@@ -1960,7 +1933,7 @@ s32 NpcPlayerView::try_update_target_flag(u16 id, f32 range) {
 
     obj_player = player;
     if (find_parts_in_range(&obj_player->position, id, range) != 0) {
-        status = status | NPC_STATUS_ENEMIES_IN_RANGE;
+        status |= NPC_STATUS_ENEMIES_IN_RANGE;
         return 1;
     }
     return 0;
@@ -1972,69 +1945,66 @@ s32 NpcPlayerView::update_conditions() {
     f32 actor_hp;
     f32 actor_tp;
     s32 actorFlags;
-    s32 changed;
-    changed = 0;
+    s32 changed = 0;
     actor_hp = (f32)player->get_actor_hp();
     hp_ratio = actor_hp / (f32)player->get_hpmax();
     if (status & NPC_STATUS_ENEMIES_IN_RANGE) {
         if (hp_ratio <= 0.25f) {
             changed = 1;
-            condition = condition | NPC_CONDITION_HP_LOW;
-            status = status | NPC_STATUS_NEEDS_RECOVERY;
+            condition |= NPC_CONDITION_HP_LOW;
+            status |= NPC_STATUS_NEEDS_RECOVERY;
         }
         if (hp_ratio <= 0.75f) {
             changed = 1;
-            condition = condition | NPC_CONDITION_HP_HURT_IN_COMBAT;
+            condition |= NPC_CONDITION_HP_HURT_IN_COMBAT;
         }
     } else if (hp_ratio <= 0.75f) {
         changed = 1;
-        condition = condition | NPC_CONDITION_HP_LOW;
-        status = status | NPC_STATUS_NEEDS_RECOVERY;
+        condition |= NPC_CONDITION_HP_LOW;
+        status |= NPC_STATUS_NEEDS_RECOVERY;
     }
     if (hp_ratio <= 0.1f) {
         changed = 1;
-        condition = condition | NPC_CONDITION_HP_CRITICAL;
-        status = status | NPC_STATUS_NEEDS_RECOVERY;
+        condition |= NPC_CONDITION_HP_CRITICAL;
+        status |= NPC_STATUS_NEEDS_RECOVERY;
     }
     actorFlags = player->actorFlags;
     if ((actorFlags & ACTOR_STATUS_POISON) || (actorFlags & ACTOR_STATUS_PARALYSIS) ||
         (actorFlags & ACTOR_STATUS_CONFUSE)) {
         changed = 1;
-        condition = condition | NPC_CONDITION_STATUS_AILMENT;
-        status = status | NPC_STATUS_NEEDS_RECOVERY;
+        condition |= NPC_CONDITION_STATUS_AILMENT;
+        status |= NPC_STATUS_NEEDS_RECOVERY;
     }
     actor_tp = (f32)player->get_actor_tp();
     tp_max = (f32)player->get_tpmax();
-    if (((actor_tp / tp_max) <= 0.2f) && (0.0f != tp_max)) {
-        status = status | NPC_STATUS_NEEDS_RECOVERY;
-        condition = condition | NPC_CONDITION_TP_LOW;
+    if (((actor_tp / tp_max) <= 0.2f) && (tp_max != 0.0f)) {
+        status |= NPC_STATUS_NEEDS_RECOVERY;
+        condition |= NPC_CONDITION_TP_LOW;
     }
     return changed;
 }
 
 s32 NpcPlayerView::update_hp_change() {
     s16 damage;
-    s16 actor_hp;
-    s16 hpmax;
+    s16 actor_hp = player->get_actor_hp();
+    s16 hpmax = player->get_hpmax();
     s16 prev_hp;
-    actor_hp = player->get_actor_hp();
-    hpmax = player->get_hpmax();
     if (last_hp <= 0) {
         last_hp = actor_hp;
         return 0;
     }
     prev_hp = last_hp;
-    damage = (s16)(prev_hp - actor_hp);
-    if (prev_hp >= (s32)(actor_hp - 1)) {
+    damage = prev_hp - actor_hp;
+    if (prev_hp >= (actor_hp - 1)) {
         if ((f32)damage > (0.3f * (f32)hpmax)) {
-            condition = condition | NPC_CONDITION_BIG_DAMAGE;
+            condition |= NPC_CONDITION_BIG_DAMAGE;
         } else if ((f32)damage > (0.2f * (f32)hpmax)) {
-            condition = condition | NPC_CONDITION_MEDIUM_DAMAGE;
+            condition |= NPC_CONDITION_MEDIUM_DAMAGE;
         } else if ((f32)damage > (0.01f * (f32)hpmax)) {
-            condition = condition | NPC_CONDITION_SMALL_DAMAGE;
+            condition |= NPC_CONDITION_SMALL_DAMAGE;
         }
     } else {
-        condition = condition | NPC_CONDITION_HEALED;
+        condition |= NPC_CONDITION_HEALED;
     }
     last_hp = actor_hp;
     return damage ? 1 : 0;
@@ -2088,7 +2058,7 @@ s32 NpcPlayerView::is_player_lost() {
     if (v == NULL) {
         return 1;
     }
-    return (u32)__cntlzw(v->all_parents_unqueued_for_destruction()) >> 5;
+    return v->all_parents_unqueued_for_destruction() ? 0 : 1;
 }
 
 NpcPlayerView::~NpcPlayerView() {
@@ -2112,12 +2082,11 @@ s32 NpcPlayerView::is_target_line_clear(u32 id) {
 s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     Vec origin;
     TObjCollidable *actor;
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 c;
     s32 j;
     f32 d;
-    found = 0;
     ((TObjBase *)(player))->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
@@ -2126,7 +2095,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
         targets[j].distance_sq = 0.0f;
     }
     i = TLobby::get_game_mode();
-    range = range * range;
+    range *= range;
     for (; i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
@@ -2171,7 +2140,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
     }
     actor = find_entity_by_id(id);
     if (((TObjBase *)actor)->is_alive()) {
-        range = range * range;
+        range *= range;
         for (i = 0; i < actor->body_count; i++) {
             if (actor->bodies == 0) {
                 break;
@@ -2234,8 +2203,7 @@ s32 NpcPlayerView::probe_obstacles() {
     s32 i;
     TObjCollidable *actor;
     CollisionBody *contact;
-    TObjCollidable *sweep;
-    sweep = probe;
+    TObjCollidable *sweep = probe;
     if (sweep == NULL) {
         return 0;
     }
@@ -2245,7 +2213,7 @@ s32 NpcPlayerView::probe_obstacles() {
          i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
-            contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
+            contact = probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
                 if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
@@ -2267,8 +2235,7 @@ s32 NpcPlayerView::probe_obstacles() {
 }
 
 s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *normal) {
-    CsnHit *hit;
-    hit = csnVector(from, to, 0x2100);
+    CsnHit *hit = csnVector(from, to, 0x2100);
     if (hit != NULL) {
         VecCopy(point, &hit->contact->point);
         VecCopy(normal, &hit->contact->normal);
@@ -2276,9 +2243,6 @@ s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *n
     }
     return 0;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, Vec *out2) {
     Line line;
@@ -2293,7 +2257,7 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     dir.y = 0.0f;
     dir.z = to->z - from->z;
     len = vector_length(&dir);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
     }
     perp.x = d->z;
@@ -2326,7 +2290,7 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     v.x = leader_view->player->body_center.x - hit.x;
     v.z = leader_view->player->body_center.z - hit.z;
     v.y = 0.0f;
-    if (0.0f != vector_length(&v)) {
+    if (vector_length(&v) != 0.0f) {
         normalize_vector(&v);
     }
     out2->x = __fmadds(5.0f, perp.x, hit.x);
@@ -2334,8 +2298,6 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     out2->y = 0.0f;
     return 1;
 }
-
-#pragma pop
 
 void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec *out) {
     Vec dir;
@@ -2346,7 +2308,7 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     dir.x = -d->x;
     dir.y = 0.0f;
     dir.z = -d->z;
-    if (0.0f != vector_length(&dir)) {
+    if (vector_length(&dir) != 0.0f) {
         normalize_vector(&dir);
     }
     VecCopy(&save, &dir);
@@ -2361,7 +2323,7 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     diff.x = to->x - from->x;
     diff.y = 0.0f;
     diff.z = to->z - from->z;
-    if (0.0f != vector_length(&diff)) {
+    if (vector_length(&diff) != 0.0f) {
         normalize_vector(&diff);
     }
     if (vec3_dot(&diff, &a) > 0.0f) {
@@ -2397,26 +2359,26 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         perp.x = to.z;
         perp.y = 0.0f;
         perp.z = -to.x;
-        if (0.0f != vector_length(&perp)) {
+        if (vector_length(&perp) != 0.0f) {
             normalize_vector(&perp);
         }
         toSelf.x = goal.x - info.center.x;
         toSelf.y = 0.0f;
         toSelf.z = goal.z - info.center.z;
-        if (0.0f != vector_length(&toSelf)) {
+        if (vector_length(&toSelf) != 0.0f) {
             normalize_vector(&toSelf);
         }
         if (vec3_dot(&perp, &toSelf) < 0.0f) {
             perp.x = -perp.x;
             perp.z = -perp.z;
         }
-        if (0.0f != vector_length(&to)) {
+        if (vector_length(&to) != 0.0f) {
             normalize_vector(&to);
         }
         perp.x += to.x;
         perp.y += to.y;
         perp.z += to.z;
-        if (0.0f != vector_length(&perp)) {
+        if (vector_length(&perp) != 0.0f) {
             normalize_vector(&perp);
         }
         out->x = __fmadds(r, perp.x, info.center.x);
@@ -2462,7 +2424,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         dir.x = leader_view->player->position.x - info.center.x;
         dir.y = leader_view->player->position.y - info.center.y;
         dir.z = leader_view->player->position.z - info.center.z;
-        if (0.0f != vector_length(&dir)) {
+        if (vector_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         calc_box_escape_axis(&c0, &c1, &c2, &c3, &self_view->player->position, &axis, &dist);
@@ -2579,13 +2541,12 @@ bool TNpcPlayer::is_small_obstacle(f32 size) {
 
 s32 TNpcPlayer::partner_clip_path_point(Vec *from, Vec *to, Vec *out) {
     Vec dir;
-    CsnHit *hit;
-    hit = csnVector(from, to, 0x2100);
+    CsnHit *hit = csnVector(from, to, 0x2100);
     if (hit != NULL) {
         dir.x = to->x - from->x;
         dir.y = 0.0f;
         dir.z = to->z - from->z;
-        if (0.0f != vector_length(&dir)) {
+        if (vector_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         VecCopy(out, &hit->contact->point);
@@ -2610,7 +2571,7 @@ void TNpcPlayer::request_chatter(u32 id) {
 
 void TNpcPlayer::deliver_partner_chatter() {
     u32 id;
-    char *text;
+    const char *text;
     if (chatter_id >= PARTNER_REMARK_COUNT) {
         ai_flags &= ~NPC_AI_CHATTER_PENDING;
         chatter_id = PARTNER_REMARK_NONE;
@@ -2621,7 +2582,7 @@ void TNpcPlayer::deliver_partner_chatter() {
     }
     id = self_view->player->get_entity_id();
     if (id != NO_ENTITY_ID) {
-        text = (char *)get_partner_custom_text(chatter_id, id);
+        text = get_partner_custom_text(chatter_id, id);
         if (text != 0) {
             TWindowCtrl::open(id, text, 0x1B);
         } else {
@@ -2645,7 +2606,7 @@ void TNpcPlayer::handle_action(s32 action) {
         item = self_view->player->find_inventory_item_id(ITEM_TYPE_TOOL, TOOL_GROUP_MATE);
         if (item != -1) {
             try_send_6x27_use_item(self_view->player, item);
-            ai_flags = ai_flags | NPC_AI_CAST_RESTA;
+            ai_flags |= NPC_AI_CAST_RESTA;
         }
         break;
     case NPC_RECOVERY_TP:
@@ -2666,26 +2627,26 @@ void TNpcPlayer::handle_action(s32 action) {
 
 void TNpcPlayer::change_ai_state(ai_state_id state) {
     ai_state = state;
-    ai_flags = ai_flags & ~NPC_AI_TARGET_IN_REACH;
+    ai_flags &= ~NPC_AI_TARGET_IN_REACH;
     switch (state) {
     case AI_STATE_IDLE:
-        ai_flags = ai_flags & ~(NPC_AI_MOVE_STATE | NPC_AI_ATTACK_STATE);
+        ai_flags &= ~(NPC_AI_MOVE_STATE | NPC_AI_ATTACK_STATE);
         VecCopy(&goal, &self_view->player->body_center);
         return;
     case AI_STATE_MOVE:
-        ai_flags = ai_flags & ~NPC_AI_ATTACK_STATE;
-        ai_flags = ai_flags | NPC_AI_MOVE_STATE;
+        ai_flags &= ~NPC_AI_ATTACK_STATE;
+        ai_flags |= NPC_AI_MOVE_STATE;
         return;
     case AI_STATE_ATTACK:
-        ai_flags = ai_flags & ~NPC_AI_MOVE_STATE;
-        ai_flags = ai_flags | NPC_AI_ATTACK_STATE;
+        ai_flags &= ~NPC_AI_MOVE_STATE;
+        ai_flags |= NPC_AI_ATTACK_STATE;
         return;
     case AI_STATE_RECOVER:
         VecCopy(&goal, &self_view->player->body_center);
         return;
     case AI_STATE_MOVE_UNUSED:
-        ai_flags = ai_flags & ~NPC_AI_ATTACK_STATE;
-        ai_flags = ai_flags | NPC_AI_MOVE_STATE;
+        ai_flags &= ~NPC_AI_ATTACK_STATE;
+        ai_flags |= NPC_AI_MOVE_STATE;
     default:
         return;
     }
@@ -2726,22 +2687,15 @@ void TNpcPlayer::dispatch_action(s32 action) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TNpcPlayer::partner_request_physical_attack() {
-    u32 prev_target;
-    u32 target;
-    prev_target = this->self_view->get_prev_target_id();
-    target = this->self_view->get_target_id();
+    u32 prev_target = this->self_view->get_prev_target_id();
+    u32 target = this->self_view->get_target_id();
     if (target != prev_target) {
         partner_counters.set(1, 0);
     }
     partner_counters.reset_if_reached(1, 3);
     send_partner_attack_stage_request();
 }
-
-#pragma pop
 
 void TNpcPlayer::send_partner_attack_stage_request() {
     G_Attack_6x43 cmd43;

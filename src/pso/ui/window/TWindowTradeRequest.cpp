@@ -21,7 +21,7 @@
 const char *TWindowTradeRequest::class_name = "TWindowTradeRequest";
 
 TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
-    m_name = TWindowTradeRequest::class_name;
+    m_name = class_name;
     TObjPlayer *player = get_player_by_client_id(static_cast<s8>(get_trade_mode()));
     text_builder_reset();
     if (player != NULL) {
@@ -46,7 +46,7 @@ TWindowTradeRequest::~TWindowTradeRequest() {
         reinterpret_cast<TWindowMessageYesNo *>(dialog)->close();
         dialog = NULL;
     }
-    TWindowCtrl::show_client_lock_on_window((local_client_id));
+    TWindowCtrl::show_client_lock_on_window(local_client_id);
     TWindowCtrl::enable_client_main_menu(local_client_id);
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -63,8 +63,8 @@ void TWindowTradeRequest::run_task() {
     case STATE_INIT:
     case STATE_PROMPT:
         if (dialog->is_cancelled()) {
-            TWindowTradeRequest::reset_trade();
-            TWindowTradeRequest::close_request_window();
+            reset_trade();
+            close_request_window();
             state = STATE_DECLINED;
             break;
         }
@@ -72,12 +72,12 @@ void TWindowTradeRequest::run_task() {
             slot = dialog->get_selected_value();
             if (slot == 0) {
                 send_trade_proposal_modify();
-                TWindowTradeRequest::close_request_window();
+                close_request_window();
                 state = STATE_ACCEPTED;
             }
             if (slot == 1) {
-                TWindowTradeRequest::reset_trade();
-                TWindowTradeRequest::close_request_window();
+                reset_trade();
+                close_request_window();
                 state = STATE_DECLINED;
             }
         }

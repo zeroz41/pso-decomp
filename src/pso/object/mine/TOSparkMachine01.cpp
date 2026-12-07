@@ -51,17 +51,14 @@ TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
 
 TOSparkMachine01::~TOSparkMachine01() {}
 
-extern "C" {
-
 void TOSparkMachine01::load_static_resource() {
-    BmlResource *archive =
-        new BmlResource(1, (BmlResourceDescriptor *)&bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
+    BmlResource *archive = new BmlResource(1, &bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
     spark_machine01_static_resource = archive;
 }
 
 void TOSparkMachine01::destroy_static_instance() {
     if (spark_machine01_static_resource != NULL) {
-        delete (BmlResource *)spark_machine01_static_resource;
+        delete spark_machine01_static_resource;
         spark_machine01_static_resource = NULL;
     }
 }
@@ -129,5 +126,4 @@ void TOSparkMachine01::update_spark_toggle(s32 i) {
         }
         break;
     }
-}
 }

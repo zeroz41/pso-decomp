@@ -25,9 +25,8 @@ NetworkMessageQueueSlot network_message_queue_slot_table[2];
 
 s32 AT_TerminateRTOS(void) {
     s32 i;
-    s32 lvl;
+    s32 lvl = OSDisableInterrupts();
     NetworkAlarmSlot *s;
-    lvl = OSDisableInterrupts();
     for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         s = &lobby_alarm_slot_table[i];
         if (s->active != 0) {
@@ -170,7 +169,6 @@ void NetReceiveMessage(NetQueueHandle handle, void* destination, s32 size) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma opt_dead_assignments off
 void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 {
   s32 index;
@@ -213,8 +211,6 @@ void clear_slot_for_handle(NetQueueHandle handle) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 s16 create_message_queue(NetQueueHandle *out) {
     NetworkMessageQueueSlot *s;
     s32 i;
@@ -232,7 +228,6 @@ s16 create_message_queue(NetQueueHandle *out) {
     *out = ((NetworkMessageQueueSlot *)((u8 *)network_message_queue_slot_table + off))->handle;
     return 0;
 }
-#pragma pop
 
 void unlock_mutex(NetMutexHandle mutex) {
     OSUnlockMutex(mutex);

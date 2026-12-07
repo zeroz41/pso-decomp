@@ -37,10 +37,6 @@
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 const char *shop_equipment_list_window_class_name = "TShopEquipmentListWindow";
 
 extern "C" {
@@ -134,16 +130,12 @@ void TShopEquipmentListWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopEquipmentListWindow::create_buy_list_windows() {
     TItemData tmp;
     s32 i;
     TItemData *r;
     s32 j;
     s32 k;
-    u8 *e;
     TWindowCost *c;
     this->item_count = get_shop_weapon_stock_count(get_split_screen_slot());
     for (i = 0; i < this->item_count; i++) {
@@ -165,9 +157,8 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
     }
     if (this->item_list != NULL) {
         for (k = 0; k < this->item_count; k++) {
-            e = (u8 *)this + k * sizeof(TItemData);
-            if (*(s32 *)(e + offsetof(TShopEquipmentListWindow, stock[0].data2)) != -1) {
-                this->item_list->add_ground_item((TItemData *)(e + offsetof(TShopEquipmentListWindow, stock)), k);
+            if (stock[k].data2.price != -1) {
+                this->item_list->add_ground_item(&stock[k], k);
             }
         }
         this->item_list->calc_content_extent();
@@ -189,8 +180,6 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
     }
     display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
 }
-
-#pragma pop
 
 s32 TShopEquipmentListWindow::check_purchase_eligibility() {
     u32 res;
@@ -315,7 +304,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 }
                 send_6x25_equip_item(reinterpret_cast<TObjPlayer *>(player), it.id, 0);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();
@@ -332,7 +321,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 it.set_stack_count(1);
                 try_buy_item(player, &it);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();
@@ -350,7 +339,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             it.set_stack_count(1);
             try_buy_item(player, &it);
             update_list(&stock[i]);
-            if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+            if (is_single_purchase_shop_item(&stock[i])) {
                 mark_shop_weapon_sold_out(i, get_split_screen_slot());
             }
             item_list->save_cursor_selection();
@@ -383,7 +372,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
                 c.set_stack_count(1);
                 try_buy_item(player, &c);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 confirm_menu->close();

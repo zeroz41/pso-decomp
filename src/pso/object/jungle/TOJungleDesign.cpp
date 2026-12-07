@@ -79,7 +79,7 @@ void TOJungleDesign::render() {
         set_texture_list(this->texlist);
         push_matrix();
         post_translate_matrix(&this->position.x);
-        rotate_matrix_yxz(0, (this->rotation.x), (this->rotation.y), (this->rotation.z));
+        rotate_matrix_yxz(0, this->rotation.x, this->rotation.y, this->rotation.z);
         draw_ginja_object(this->design_model);
         pop_matrix();
     }

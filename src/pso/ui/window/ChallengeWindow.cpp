@@ -23,7 +23,6 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "ArrayCount.h"
 
-extern "C" {
 __declspec(section ".data") f32 challenge_window_extent[2] = { 240.0f, 200.0f };
 char challenge_progress_text_buffer[256];
 const char *challenge_grade_letter_table[4] = { "", "B", "A", "S" };
@@ -66,8 +65,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     s32 n;
     ChallengeClientRecords *rec;
     s32 i;
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;
@@ -96,11 +94,9 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     }
     challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
 }
-}
 
 void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;
@@ -150,7 +146,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
                 strcat(challenge_progress_text_buffer, get_message_text(TEXT_GAME_MESSAGES_NO_DATA));
                 strcat(challenge_progress_text_buffer, "\n");
             } else {
-                if ((s32)decode_challenge_count(slot->rank) == 0) {
+                if (decode_challenge_count(slot->rank) == 0) {
                     strcat(challenge_progress_text_buffer, "            ");
                 } else {
                     p = challenge_set_stage_times(data, kind);
@@ -159,7 +155,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
                     for (j = 0; j < n; j++, p++) {
                         sum += decode_challenge_time(*p);
                     }
-                    sl = (s32)decode_challenge_count(slot->rank);
+                    sl = decode_challenge_count(slot->rank);
                     split_challenge_time(sum, &h1, &m1, &s1);
                     sprintf(buf2, "%02d'%02d\"%02d %s", h1, m1, s1, challenge_grade_letter_table[sl]);
                     strcat(challenge_progress_text_buffer, buf2);
@@ -173,8 +169,6 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
     }
 }
 
-extern "C" {
 int TWindowMenu::is_decided() {
-    return (this->menu_flags >> 1) & 0x1;
-}
+    return (this->menu_flags & 0x2) != 0;
 }

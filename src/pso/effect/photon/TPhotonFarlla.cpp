@@ -135,7 +135,7 @@ void TPhotonFarlla::run_task() {
     f32 alpha;
     s32 now;
     TObjCollidable *owner_object;
-    frame = frame + 1;
+    frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
         owner_object = find_entity_by_id(owner_id);
@@ -155,12 +155,12 @@ void TPhotonFarlla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    if (140.0f == (f32)frame) {
+    if ((f32)frame == 140.0f) {
         collect_hit_targets();
     }
-    if (130.0f == (f32)frame) {
+    if ((f32)frame == 130.0f) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&burst_pos, &owner_object->position);
@@ -171,7 +171,7 @@ void TPhotonFarlla::run_task() {
         spawn_particle_effect(&burst_pos, 351);
     }
     now = frame;
-    if ((133.0f == (f32)now) || (135.0f == (f32)now)) {
+    if (((f32)now == 133.0f) || ((f32)now == 135.0f)) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&flash_pos, &owner_object->position);

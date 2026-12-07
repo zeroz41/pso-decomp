@@ -6,8 +6,8 @@
 
 class TItemWeaponMonkeyKingBar : public TItemWeapon {
 public:
-    TItemWeaponMonkeyKingBar(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponMonkeyKingBar(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponMonkeyKingBar();
     virtual void transform_model_node();
     virtual void update_idle();

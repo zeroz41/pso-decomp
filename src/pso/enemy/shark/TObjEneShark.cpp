@@ -136,8 +136,7 @@ void TObjEneShark::update_attack_trail() {
 }
 
 void TObjEneShark::apply_clamped_mode_param() {
-    s32 raw_subtype;
-    raw_subtype = subtype;
+    s32 raw_subtype = subtype;
     if (raw_subtype < 0) {
         subtype = SUBTYPE_EVIL_SHARK;
     } else if (raw_subtype > SUBTYPE_GUIL_SHARK) {
@@ -240,7 +239,7 @@ void TObjEneShark::render() {
         case MODE_RETIRE_CORPSE: {
             s16 *p = model->child->sibling->chunk_model->polygon_list;
             s16 t = p[3];
-            model->child->sibling->chunk_model->polygon_list[3] = (u8)(p[3]);
+            model->child->sibling->chunk_model->polygon_list[3] = (u8)p[3];
             v28 = t;
         } break;
         }
@@ -394,7 +393,7 @@ CollisionBody shark_collision_body_table[3] = {
 };
 // clang-format on
 
-void *TObjEneShark::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneShark(parent, setData);
 }

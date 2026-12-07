@@ -18,15 +18,6 @@
 #endif
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TItemData::is_unit() {
     bool result = false;
@@ -175,11 +166,11 @@ void TAdSinglePlyChrSelectGC::set_state(int a0) {
     chr_select_scene_state = a0;
 }
 
-s32 TAdSinglePlyChrSelectGC::check_flag(s32 flags) {
+u32 TAdSinglePlyChrSelectGC::check_flag(s32 flags) {
     if (active_character_save_record != NULL) {
-        return (u8)((u8)((active_character_save_record->flags & flags) != 0));
+        return (u8)((active_character_save_record->flags & flags) != 0);
     }
-    return (u8)(0U);
+    return 0;
 }
 
 void TAdSinglePlyChrSelectGC::clear_flags(s32 flags) {
@@ -207,7 +198,7 @@ void TAdSinglePlyChrSelectGC::set_global_flags(s32 flags) {
 }
 
 int TAdSinglePlyChrSelectGC::get_selection() {
-    return TAdSinglePlyChrSelectGC::selection_index;
+    return selection_index;
 }
 
 void TPlyInventory::clear_item(s32 index) {

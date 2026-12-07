@@ -6,8 +6,6 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/TextureLoad.h>
 
-#pragma scheduling off
-
 u32 light_slot_mask_table[5] = { 1, 2, 4, 8, 16 };
 
 void assert_light_id(s32 light) {

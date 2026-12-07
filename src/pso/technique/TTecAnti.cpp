@@ -26,8 +26,6 @@
 const char *TTecAnti::class_name = "TTecAnti";
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 AntiEmitterRow anti_self_effect_rows[4] = {
     { 0xF, 1, 0x30, 0 },
@@ -101,7 +99,7 @@ void TTecAnti::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
+                    if (is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

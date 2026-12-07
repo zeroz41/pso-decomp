@@ -16,7 +16,6 @@ s32 lobby_net_config_requested_mode;
 
 #pragma push
 #pragma scheduling off
-#pragma opt_dead_assignments off
 // The caller's work buffer is declared 32-byte aligned like lobby_net_config_buffer it lands in; GC/1.3 gives
 // the parameter an aligned home, hence the 32-aligned frame.
 s32 open_network_config(s32 backup_mode, void *buffer ATTRIBUTE_ALIGN_PARAM(32), s32 mode) {

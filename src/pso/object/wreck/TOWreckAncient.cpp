@@ -245,7 +245,7 @@ void TOWreckAncientBrakable::run_task() {
         id = switch_id;
         if ((id >= 0) && (id < 256) && (is_current_floor_switch_set((u16)id) == 1)) {
             state = STATE_BROKEN;
-            play_sound_effect(0x43C11, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+            play_sound_effect(0x43C11, &this->position, 0, 0);
             spawn_particle_effect(&this->position, 69);
             spawn_particle_effect(&this->position, 70);
             spawn_debris();

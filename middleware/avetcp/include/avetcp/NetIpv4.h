@@ -3,6 +3,7 @@
 /* IPv4 routing (ipv4_address_routing_state, PppFraming.c): the routing table, the interfaces and
  * their extra addresses. init_buffer_descriptor_a sets the counts and the arrays. */
 #include "types.h"
+#include <avetcp/BufferRef.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -62,6 +63,7 @@ s32 ipv4_route_delete(u32 dst, u32 mask, u32 gateway, s32 flag);
 u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag);
 s16 bring_down_ipv4_interface(s16 id);
 s16 AT_IP4_IfUp(u32 addr, u32 mask, u32 broadcast, s16 idx);
+s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, void *buf);
 
 #ifdef __cplusplus
 }

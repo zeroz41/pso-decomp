@@ -67,15 +67,15 @@ int TWindowKeyBoardBase::get_flag62_bit8() {
 }
 
 int TWindowKeyBoardSoft::get_flag_bit5() {
-    return (this->state_flags >> 5) & 0x1;
+    return (this->state_flags & 0x20) != 0;
 }
 
 int TWindowKeyBoardSoft::get_flag_bit6() {
-    return (this->state_flags >> 6) & 0x1;
+    return (this->state_flags & 0x40) != 0;
 }
 
 int TWindowKeyBoardSoft::is_cursor_locked() {
-    return (this->state_flags >> 7) & 0x1;
+    return (this->state_flags & 0x80) != 0;
 }
 
 int TWindowKeyBoardSoft::get_flag_bit0() {
@@ -83,7 +83,7 @@ int TWindowKeyBoardSoft::get_flag_bit0() {
 }
 
 TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client)
-    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(186)) {
+    : TWindowBase(&soft_keyboard_window_and_action_data, client, get_window_layout_position(186)) {
     m_name = class_name;
     state_flags = 0;
     layout_page = 0;
@@ -120,8 +120,7 @@ void TWindowKeyBoardSoft::run_task() {
 #pragma pop
 
 void TWindowKeyBoardSoft::render() {
-    WindowDrawContext *ctx;
-    ctx = (WindowDrawContext *)(draw_default_entry());
+    WindowDrawContext *ctx = draw_default_entry();
     draw_key_frames(ctx);
     draw_key_area_borders(ctx);
     draw_key_labels(ctx);
@@ -256,23 +255,23 @@ void TWindowKeyBoardSoft::draw_key_frame(WindowDrawContext *context, f32 x0, f32
 }
 
 void TWindowKeyBoardSoft::draw_key_area_borders(WindowDrawContext *ctx) {
-    ColorLineVertex v[5];
-    u32 col[5];
-    ColorLineList d;
+    NJS_POINT2 v[5];
+    NJS_COLOR col[5];
+    NJS_POINT2COL d;
     f32 depth;
     u8 *res;
 
     depth = 0.0598f + ctx->depth;
     res = soft_keyboard_layouts;
-    d.verts = v;
-    d.colors = col;
+    d.p = v;
+    d.col = col;
     d.tex = NULL;
-    d.colors[0] = (ctx->color & 0xFF000000) | 0xA6B3;
-    d.colors[1] = d.colors[0];
-    d.colors[2] = d.colors[0];
-    d.colors[3] = d.colors[0];
-    d.colors[4] = d.colors[0];
-    d.count = 5;
+    d.col[0].color = (ctx->color & 0xFF000000) | 0xA6B3;
+    d.col[1].color = d.col[0].color;
+    d.col[2].color = d.col[0].color;
+    d.col[3].color = d.col[0].color;
+    d.col[4].color = d.col[0].color;
+    d.num = 5;
     v[0].x = (1.0f + ctx->x) - 1.0f;
     v[0].y = (26.0f + ctx->y) - 1.0f;
     v[1].x = 3.0f + (304.0f + v[0].x);
@@ -475,7 +474,7 @@ f32 TWindowKeyBoardSoft::get_key_reveal_ratio(WindowDrawContext *context, f32 x,
     if (v <= 0.0f) {
         return 0.0f;
     }
-    v = v / (width + height);
+    v /= width + height;
     if (v >= 1.0f) {
         v = 1.0f;
     }
@@ -536,18 +535,17 @@ void TWindowKeyBoardSoft::set_mode3() {
 void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
     s32 first_page;
     s32 last_page;
-    ControllerInputContext *controller;
-    controller = &controller_input_state.controllers[port];
+    ControllerInputContext *controller = &controller_input_state.controllers[port];
     if (test_pressed_buttons_packed(controller, BUTTON_R | BUTTON_L)) {
         play_sound_effect(0x54100, 0, 0, 0);
         calc_cursor_step(&first_page, &last_page);
         if (test_pressed_buttons_packed(controller, BUTTON_R)) {
             this->page_slide = 10.0f;
-            layout_page = layout_page + 1;
+            layout_page += 1;
         }
         if (test_pressed_buttons_packed(controller, BUTTON_L)) {
             this->page_slide = -10.0f;
-            layout_page = layout_page - 1;
+            layout_page -= 1;
         }
         if (layout_page < first_page) {
             layout_page = last_page;
@@ -568,10 +566,10 @@ void TWindowKeyBoardSoft::update_focus_flags() {
     }
     if (layout_page == 0) {
         m_control->composition_flags |= 1;
-        m_control->composition_flags &= 0xFFFFFFBF;
+        m_control->composition_flags &= ~0x40;
         return;
     }
-    m_control->composition_flags &= 0xFFFFFFFE;
+    m_control->composition_flags &= ~0x1;
     m_control->composition_flags |= 0x40;
 }
 
@@ -647,24 +645,23 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
     }
     if (dx > 0) {
         cursor_column +=
-            soft_keyboard_key_columns_to_last[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] + 1;
+            soft_keyboard_key_columns_to_last[soft_keyboard_key_class[cursor_column + cursor_row * 16]] + 1;
     }
     if (dx < 0) {
         cursor_column +=
-            soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] -
-            1;
+            soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[cursor_column + cursor_row * 16]] - 1;
     }
     cursor_row += dy;
-    if ((s8)cursor_column < 0) {
+    if (cursor_column < 0) {
         cursor_column += 16;
     }
-    if ((s8)cursor_column >= 16) {
+    if (cursor_column >= 16) {
         cursor_column -= 16;
     }
-    if ((s8)cursor_row < 0) {
+    if (cursor_row < 0) {
         cursor_row += 7;
     }
-    if ((s8)cursor_row >= 7) {
+    if (cursor_row >= 7) {
         cursor_row -= 7;
     }
 }
@@ -746,7 +743,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
 
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) && (m_control != NULL)) {
-        this->state_flags = (s32)(this->state_flags & 0xFFFFFFEF);
+        this->state_flags &= ~0x10;
         play_sound_effect(0x52F16, 0, 0, 0);
         m_control->handle_backspace();
     }
@@ -815,10 +812,9 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
     f32 key_width;
     s32 count;
     s32 first_col;
-    s32 key;
-    key = calc_key_index(col, row);
+    s32 key = calc_key_index(col, row);
     first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
-    get_key_style((int)key, &count, NULL);
+    get_key_style(key, &count, NULL);
     key_width = calc_key_coord(count);
     return 1.0f + __fmadds(19.0f, (f32)first_col, 0.5f * key_width);
 }

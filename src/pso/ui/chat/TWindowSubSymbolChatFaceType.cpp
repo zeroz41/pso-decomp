@@ -43,7 +43,7 @@ WindowDescriptor symbol_chat_face_type_window_layout = {
 const char *TWindowSubSymbolChatFaceType::class_name = symbol_chat_face_type_class_name_string;
 
 TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *selected)
-    : TWindowBase((u8 *)&symbol_chat_face_type_window_layout, 4, (u8 *)position) {
+    : TWindowBase(&symbol_chat_face_type_window_layout, 4, position) {
     WindowHeading *heading;
     m_name = class_name;
     result_flags = 0;
@@ -57,8 +57,6 @@ TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *pos
 TWindowSubSymbolChatFaceType::~TWindowSubSymbolChatFaceType() {
     delete status_disp;
 }
-
-extern "C" {
 
 void TWindowSubSymbolChatFaceType::run_task() {
     TWindowSubSymbolChatFaceType *window_sub_symbol_chat_face_type = this;
@@ -78,7 +76,7 @@ void TWindowSubSymbolChatFaceType::run_task() {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }
-    if ((f32)(s32)window_sub_symbol_chat_face_type->open_tick >= 7.5f) {
+    if ((f32)window_sub_symbol_chat_face_type->open_tick >= 7.5f) {
         status_disp->update();
     }
     window_sub_symbol_chat_face_type->update_window();
@@ -100,7 +98,6 @@ void TWindowSubSymbolChatFaceType::update_parts_entries() {
         WindowSpritePart *e = (WindowSpritePart *)get_array_entry(i);
         e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*selection);
     }
-}
 }
 
 void draw_face_selection(TWindowSubSymbolChatFaceType *window, WindowDrawContext *context) {
@@ -161,7 +158,7 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
     q.u1 = 0.96484375f;
     ctx->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, depth);
-    size = size + (y - amp);
+    size += y - amp;
     q.x0 = x;
     q.y0 = size;
     q.x1 = 12.0f + q.x0;
@@ -182,12 +179,11 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
 }
 
 void TWindowSubSymbolChatFaceType::handle_input() {
-    ControllerInputContext *input;
-    input = &controller_input_state.controllers[0];
+    ControllerInputContext *input = &controller_input_state.controllers[0];
     if (test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
-        play_sound_effect(0x54100, 0U, 0, 0);
+        play_sound_effect(0x54100, NULL, 0, 0);
         if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->cursor_row = (this->cursor_row - 1);
@@ -205,13 +201,13 @@ void TWindowSubSymbolChatFaceType::handle_input() {
             this->cursor_col = (this->cursor_col - 1);
         }
         if ((s8)this->cursor_col < 0) {
-            this->cursor_col = 0U;
+            this->cursor_col = 0;
         }
         if ((s8)this->cursor_col >= 2) {
             this->cursor_col = 1U;
         }
         if ((s8)this->cursor_row < 0) {
-            this->cursor_row = 0U;
+            this->cursor_row = 0;
         }
         if ((s8)this->cursor_row >= 2) {
             this->cursor_row = 1U;
@@ -221,13 +217,13 @@ void TWindowSubSymbolChatFaceType::handle_input() {
 
 void TWindowSubSymbolChatFaceType::confirm_selection() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     status_disp->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
     if (!is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }

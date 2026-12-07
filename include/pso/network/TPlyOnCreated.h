@@ -3,16 +3,18 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
+struct TObjPlayer;
+
 class TPlyOnCreated : public TObject {
 public:
-    TPlyOnCreated(s32 client, int (*callback)(void *));
+    TPlyOnCreated(s32 client, int (*callback)(TObjPlayer *));
     virtual void run_task();
     virtual ~TPlyOnCreated();
     u16 player_id;
-    int (*callback)(void *);
+    int (*callback)(TObjPlayer *);
 
 public:
-    static void *create(s32 client, int (*callback)(void *));
+    static TPlyOnCreated *create(s32 client, int (*callback)(TObjPlayer *));
     static const char *class_name;
 };
 

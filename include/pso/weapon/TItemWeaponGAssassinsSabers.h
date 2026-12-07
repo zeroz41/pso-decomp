@@ -5,8 +5,8 @@
 
 class TItemWeaponGAssassinsSabers : public TItemWeapon {
 public:
-    TItemWeaponGAssassinsSabers(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponGAssassinsSabers(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponGAssassinsSabers();
     virtual void update_attack();
     virtual void update_idle();

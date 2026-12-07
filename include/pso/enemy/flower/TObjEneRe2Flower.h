@@ -65,7 +65,7 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
     void set_child_flags();
     TObjPlayer *find_target_in_range();
     static void destroy_instance();
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     int is_tower_variant();
 
     s32 base_yaw;      // the stem's yaw; rotation_y - base_yaw turns the head (node 1)

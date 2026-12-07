@@ -25,7 +25,7 @@ TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TO
     static const f32 size[2] = { 552.0f, 220.0f };
     s32 base;
     s32 i;
-    m_name = TAdScrollWinGC::class_name;
+    m_name = class_name;
     scroll_win_texture_handle = get_player_tex_texture_list();
     m_alpha = 0;
     m_window = NULL;
@@ -141,7 +141,7 @@ void TAdScrollWinGC::render() {
 void TAdScrollWinGC::render_status_value() {
     begin_screen_draw(1);
     set_texture_list(scroll_win_texture_handle);
-    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, (m_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&m_marker.x0, 0.1f);
     end_screen_draw();
 }

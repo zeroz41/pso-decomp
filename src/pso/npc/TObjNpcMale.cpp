@@ -20,8 +20,8 @@ void TObjNpcMale::load_resources() {
 }
 
 void TObjNpcMale::free_resources() {
-    if (shared_resource != 0U) {
-        shared_resource = 0U;
+    if (shared_resource != 0) {
+        shared_resource = 0;
     }
 }
 

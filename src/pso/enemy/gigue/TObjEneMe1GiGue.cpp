@@ -261,7 +261,7 @@ void TObjEneMe1GiGue::delete_barrier() {
     }
 }
 
-void *TObjEneMe1GiGue::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1GiGue::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneMe1GiGue(parent, set_data);
 }
@@ -576,12 +576,11 @@ void TObjEneMe1GiGue::update_missile_state() {
         }
         if (!(actorFlags & 0x01000000)) {
             requested_action = 2;
-            goto start;
+        } else {
+            update_if_active(MODE_RUSH_ATTACK);
+            behavior_flags &= ~0x40000;
+            break;
         }
-        update_if_active(MODE_RUSH_ATTACK);
-        behavior_flags &= ~0x40000;
-        break;
-    start:
         state = MISSILE_STEP_WIND_UP;
         advance_animation();
         behavior_flags &= ~0x40000;
@@ -601,7 +600,7 @@ void TObjEneMe1GiGue::update_missile_state() {
             }
             break;
         case MISSILE_STEP_CHARGE:
-            play_persistent_sound((s32)(remap_sound_id(0x3A81D)), this, &position, (s32)(0), (s32)(0));
+            play_persistent_sound(remap_sound_id(0x3A81D), this, &position, 0, 0);
             if (frame >= 20.0f) {
                 capture_shot_origins();
                 if ((particle = spawn_particle_effect(&missileOrigin, 515)) != NULL) {
@@ -681,7 +680,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
             }
             break;
         case MULTI_SHOT_STEP_CHARGE:
-            play_persistent_sound((s32)(remap_sound_id(0x3A820)), this, &position, (s32)(0), (s32)(0));
+            play_persistent_sound(remap_sound_id(0x3A820), this, &position, 0, 0);
             if (frame >= 10.0f) {
                 capture_shot_origins();
                 n = targetCount;
@@ -796,7 +795,7 @@ void TObjEneMe1GiGue::action() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
-        state_timer = state_timer - 1;
+        state_timer -= 1;
         if (state_timer <= 0) {
             update_if_active(MODE_IDLE);
         }
@@ -861,7 +860,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         if (this->flightHeight >= 50.0f) {
             this->state = RUSH_ATTACK_STEP_FLY;
         }
-        play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &this->position, (s32)(0), (s32)(0));
+        play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
         break;
     }
     case RUSH_ATTACK_STEP_FLY:
@@ -888,7 +887,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         if (this->flightHeight > 15.0f) {
             this->turn_toward_direction(this->movementParameters->turn_speed * 2, &this->velocity);
         }
-        play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &this->position, (s32)(0), (s32)(0));
+        play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
         project_actor_to_ground(this, &this->position, 0);
         break;
     case RUSH_ATTACK_STEP_LAND:
@@ -918,7 +917,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 spawn_particle_effect(&this->position, 240);
             }
         }
-        play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &this->position, (s32)(0), (s32)(0));
+        play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
         this->check_object_collisions();
         check_enemy_body_collisions(this);
         this->update_enemy_collision_flags();
@@ -1127,7 +1126,7 @@ void TObjEneMe1GiGue::update_landing_state() {
                 spawn_particle_effect(&position, 240);
             }
         }
-        play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &position, (s32)(0), (s32)(0));
+        play_persistent_sound(remap_sound_id(0x3A819), this, &position, 0, 0);
         update_collisions();
         break;
     case STATE_LEAVE:
@@ -1224,12 +1223,11 @@ void TObjEneMe1GiGue::load_params() {
 
 void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     f32 best;
-    s32 ang;
+    s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
     s32 best_ang;
     s32 i;
     CsnHit *hit;
     f32 d;
-    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
     best = 0.0f;
     best_ang = ang;
     push_matrix_from(&identity_matrix);
@@ -1290,7 +1288,10 @@ s32 TObjEneMe1GiGue::check_vector_bit(Vec *pos) {
     if (hit == NULL) {
         return 0;
     }
-    return (u32)__cntlzw(hit->hit_mask & 4) >> 5;
+    if (hit->hit_mask & 4) {
+        return 0;
+    }
+    return 1;
 }
 
 BmlResource *TObjEneMe1GiGue::get_resource() {

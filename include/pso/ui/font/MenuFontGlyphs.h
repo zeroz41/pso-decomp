@@ -9,6 +9,8 @@ s32 calc_ci4_tile_offset(u32 x, u32 y);
 struct TexturedQuad;
 
 u32 calc_text_width(const char *s);
+// The text's width laid out on one line: line breaks add nothing.
+u32 calc_single_line_text_width(const char *s);
 struct MenuGlyphEntry;
 u8 get_font_char_advance(u16 c);
 u16 map_char_to_font_code(u16 c);

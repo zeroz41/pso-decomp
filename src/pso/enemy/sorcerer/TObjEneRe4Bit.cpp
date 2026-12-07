@@ -47,9 +47,9 @@ __declspec(section ".data") AttackParams *TObjEneRe4Bit_attack_handles[2];
 __declspec(section ".data") ActorParamBlock *TObjEneRe4Bit_resistance_handles[2];
 __declspec(section ".data") void *TObjEneRe4Bit_behavior_params[2];
 
-void TObjEneRe4Bit::apply_defense_stat_status(StatStatusReceipt *) {}
+void TObjEneRe4Bit::apply_defense_stat_status(DirectAttackPayload *) {}
 
-void TObjEneRe4Bit::apply_attack_stat_status(StatStatusReceipt *) {}
+void TObjEneRe4Bit::apply_attack_stat_status(DirectAttackPayload *) {}
 
 void TObjEneRe4Bit::clear_harmful_statuses() {}
 
@@ -208,7 +208,7 @@ void TObjEneRe4Bit::update_homing_velocity() {
     Vec dir;
     f32 s;
     VecCopy(&dir, anchor);
-    dir.y = dir.y + lift_height;
+    dir.y += lift_height;
     subtract_vector(&dir, &body_center);
     s = 0.01f * normalize_vector_safe(&dir);
     homing_velocity.x = 0.9f * __fmadds(dir.x, s, homing_velocity.x);
@@ -391,10 +391,6 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
@@ -423,7 +419,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
                 this->state_step = RAISE_STEP_HOLD;
                 this->cast_state = 2;
             }
-            this->rotation.y = this->rotation.y + 0x1800;
+            this->rotation.y += 0x1800;
             break;
         }
         this->update_homing_velocity();
@@ -434,11 +430,6 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         break;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
@@ -459,14 +450,12 @@ void TObjEneRe4Bit::update_lower_state(s32 reason) {
         if (this->lift_height < 0.0f) {
             this->lift_height = 0.0f;
         }
-        this->rotation.y = this->rotation.y - 0x1800;
+        this->rotation.y -= 0x1800;
         this->update_homing_velocity();
         this->update_position_flag();
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneRe4Bit::update_damage_state(s32 reason) {
     switch (reason) {
@@ -479,11 +468,11 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         }
         return;
     case ENEMY_STATE_UPDATE:
-        this->state_step = this->state_step + 1;
+        this->state_step += 1;
         VecCopy(&this->body_center, this->anchor);
-        this->body_center.y = this->body_center.y + this->lift_height;
-        this->body_center.x = this->body_center.x + calc_elapsed_scaled();
-        this->body_center.z = this->body_center.z + calc_elapsed_scaled();
+        this->body_center.y += this->lift_height;
+        this->body_center.x += calc_elapsed_scaled();
+        this->body_center.z += calc_elapsed_scaled();
         this->update_ground_contact();
         return;
     case ENEMY_STATE_LEAVE:
@@ -508,7 +497,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
         }
         break;
     case ENEMY_STATE_UPDATE:
-        this->state_step = this->state_step + 1;
+        this->state_step += 1;
         if (this->state_step >= 900) {
             flags = this->behavior_flags;
             if (!(flags & 0x10)) {
@@ -557,7 +546,7 @@ void TObjEneRe4Bit::render() {
     textures[3].texture = textures[texture_index].texture;
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     toggle_particle_effect();
     draw = 1;
     if (behavior_flags & 0x200) {

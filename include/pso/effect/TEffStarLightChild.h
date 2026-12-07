@@ -9,14 +9,14 @@
 class TEffStarLightChild : public TObject {
 public:
     static const char *class_name;
-    TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width, f32 speed);
+    TEffStarLightChild(NJS_POINT2 *from, NJS_POINT2 *to, TObject *parent, f32 width, f32 speed);
     virtual ~TEffStarLightChild();
     virtual void run_task();
 
 public:
     virtual void render();
     f32 shrink_distance; // each end moves this far toward the middle per frame
-    ColorLineVertex edges[2];
+    NJS_POINT2 edges[2];
 };
 
 LAYOUT_ASSERT(TEffStarLightChildSize, sizeof(TEffStarLightChild) == 0x30);

@@ -63,7 +63,7 @@ TAdChrSelBSlotGC *TAdChrSelBSlotGC::create(TObject *parent) {
 }
 
 TAdChrSelBSlotGC::TAdChrSelBSlotGC(TObject *parent) : TObject(parent) {
-    m_name = TAdChrSelBSlotGC::name;
+    m_name = name;
     clear_all_fields();
     create_children();
 }
@@ -165,7 +165,7 @@ void TAdChrSelBSlotGC::clear_all_fields() {
 
 void TAdChrSelBSlotGC::create_children() {
     slot_gc = new TAdChrSelSlotGC(this);
-    plate = new TAdPlyChrSelPlateGC(this, &chr_sel_b_slot_plate_layout);
+    plate = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_b_slot_plate_layout));
     player_items = new TAdSubPlyItemGC(this);
     move_plate = new TAdChrSelMovePlateGC(this);
 }
@@ -588,8 +588,7 @@ void TAdChrSelBSlotGC::update_slot_state() {
 
 void TAdChrSelBSlotGC::check_cancel_and_close() {
     TWindowBase *window;
-    s32 port;
-    port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
+    s32 port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
@@ -608,10 +607,9 @@ void TAdChrSelBSlotGC::check_cancel_and_close() {
 }
 
 void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
-    TWindowMessageYesNo *confirm;
+    TWindowMessageYesNo *confirm = format_confirm;
     TWindowBase *window;
     ControllerInputContext *context;
-    confirm = format_confirm;
     if (confirm != NULL) {
         confirm->close();
         format_confirm = NULL;
@@ -860,10 +858,9 @@ PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const C
     chr_select_b_slot_entry.slot = index;
     chr_select_b_slot_entry.name =
         e != NULL ? e->name
-                  : reinterpret_cast<const char *>(
-                        get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA));
+                  : get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA);
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
-    copy_vec2(&chr_select_b_slot_entry.position, (void *)pos);
+    copy_vec2(&chr_select_b_slot_entry.position, const_cast<CharacterSlotPosition *>(pos));
     return &chr_select_b_slot_entry;
 }
 

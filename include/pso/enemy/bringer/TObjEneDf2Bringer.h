@@ -30,7 +30,8 @@ struct BringerParameters {
 };
 
 struct TObjEneDf2Bringer : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action.
+    // The mode numbers, named after their handlers in dispatch_action. STATE_INIT is the constructor's state and
+    // moves on to STATE_HIDDEN at once.
     enum state_id {
         STATE_INIT = 0,
         STATE_HIDDEN = 1,
@@ -123,7 +124,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void init_enemy();
     static void set_entry_value_clamped(s32 index, f32 speed);
     static void free_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static BmlResource *resource_bundle;
     void spawn_offset_particle();

@@ -7,7 +7,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/scene/TScene.h"
 
-void *create_boss4_zako_draw(TObject *parent) {
+TBoss4ZakoDraw *create_boss4_zako_draw(TObject *parent) {
     return new TBoss4ZakoDraw(parent);
 }
 

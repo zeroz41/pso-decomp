@@ -27,7 +27,7 @@ struct game_command_header : game_subcommand {
 };
 
 // The header of a subcommand whose game_command_header size is 0: size is the whole subcommand in
-// bytes. TPsoDataBuf::recv_pso_data_buf steps over such a subcommand by it.
+// bytes. recv_pso_data_buf steps over such a subcommand by it.
 struct extended_game_command_header {
     game_command_header header;
     u32 size;
@@ -68,11 +68,6 @@ struct game_command {
     void bswap() {
         header.bswap();
     };
-
-    // Sends the subcommand to one client; this console's own id runs it here instead.
-    void send_to_client(u32 client_id);
-    // Sends the subcommand to the other clients without running it here.
-    void send();
 };
 
 // An extended game subcommand of up to 1024 bytes.
@@ -484,15 +479,8 @@ struct PsoCommandHandler {
 
 LAYOUT_ASSERT(PsoCommandHandler_size, sizeof(PsoCommandHandler) == 8);
 
-// The subcommands of a received 60, 62, 6C or 6D command. recv_pso_data_buf runs each through
-// pso_command_dispatch_table, the handlers allowed on the current floor area only.
-class TPsoDataBuf {
-public:
-    void recv_pso_data_buf(size_t size);
-};
-
 // The subcommand of a 6C or 6D command, up to 0x8000 bytes.
-class TPsoDataLong : public TPsoDataBuf {
+class TPsoDataLong {
 public:
     union {
         union long_game_command_union pkt;
@@ -501,14 +489,14 @@ public:
 };
 
 // The subcommand of a 60 or 62 command.
-class TPsoData : public TPsoDataBuf {
+class TPsoData {
 public:
     union game_command_union pkt;
 };
 
 // 6C and 6D: a long game subcommand. TProtocol::send_pso_data_long2 sends 6D to one client (header.flags
 // is the client, long_game_command_union::send_to_client); TProtocol::recv_pso_data_long hands the subcommand to
-// TPsoDataBuf::recv_pso_data_buf.
+// recv_pso_data_buf.
 class TRecvPsoDataLong {
 public:
     packet_header header;
@@ -522,7 +510,7 @@ LAYOUT_ASSERT(TRecvPsoDataLongSize, sizeof(TRecvPsoDataLong) == 0x8004);
 
 // 60 and 62: a game subcommand to every client (60) or one (62, header.flags is the client).
 // TProtocol::send_pso_data and send_pso_data2 send them; TProtocol::recv_pso_data hands the subcommand to
-// TPsoDataBuf::recv_pso_data_buf.
+// recv_pso_data_buf.
 class TRecvPsoData {
 public:
     packet_header header;

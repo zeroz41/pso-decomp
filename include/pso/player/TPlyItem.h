@@ -99,7 +99,7 @@ public:
     void set_flag_and_update(TObjPlayer *player);
     s32 count_items_by_id(TItemData *data);
     TItemList *find_first_inventory_entry(TItemData *data);
-    TItemList *set_mode_and_refresh_object(void *data);
+    TItemList *set_mode_and_refresh_object(TItemData *data);
     void destroy_subobjects(TObjPlayer *player);
     TItemList *start_inventory_update(int key);
     // Reduces every item of the type and group (battle rules take the player's traps).
@@ -124,7 +124,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
 s32 check_player_action_allowed();
 s32 selected_character_has_item(s32 item_id);
 void remove_list_entry_by_id(s32 id);
-void *reset(void *p);
+void *reset(TPlyInventoryItem *item);
 void start_placement_search(PositionPlacementQueue *queue, Vec *pos, TObjBase *source);
 
 struct InventorySortEntry {

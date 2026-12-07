@@ -15,8 +15,8 @@ public:
     virtual void update_idle();
     virtual void update_attack();
     virtual void update_weapon();
-    TItemWeaponPartisan(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponPartisan(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     void apply_scale_if_active(f32);
     s32 rotation;           // rotate_matrix_z angle (index 6)
     Vec scale;              // node 3 (index 5)

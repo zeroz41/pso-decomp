@@ -116,74 +116,70 @@ FloorResourceCallbacks field_resource_callbacks[4] = {
 };
 
 void TWindowSubComCard::select_card_entry(GuildCardEntry *card) {
-    GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
+    GuildCardEntry *cards = get_card_slot(0);
     replace_matching_card(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards), 28);
 }
 
 void TWindowSubComCard::update_press(s32 index) {
-    GuildCardEntry *card_entry = TWindowSubComCard::get_card_entry(index);
-    if (TWindowSubComCard::scroll_list(card_entry) == 0) {
-        TWindowSubComCard::select_card_entry(card_entry);
+    GuildCardEntry *card_entry = get_card_entry(index);
+    if (scroll_list(card_entry) == 0) {
+        select_card_entry(card_entry);
     }
 }
 
 void TWindowSubComCard::init_and_press_b(s32 client_id) {
     GuildCardEntry card;
 
-    TWindowSubComCard::handle_press_b(&card, client_id);
+    handle_press_b(&card, client_id);
 }
 
 void TWindowSubComCard::handle_press_b(GuildCardEntry *card, s32 client_id) {
     card->clear();
-    if ((fill_guild_card_from_player(card, client_id) != 0) && (TWindowSubComCard::scroll_list(card) == 0)) {
-        TWindowSubComCard::select_card_entry(card);
+    if ((fill_guild_card_from_player(card, client_id) != 0) && (scroll_list(card) == 0)) {
+        select_card_entry(card);
     }
 }
 
 void TWindowSubComCard::init_and_press_a(s32 id) {
     GuildCardEntry card;
 
-    TWindowSubComCard::handle_press_a(&card, id);
+    handle_press_a(&card, id);
 }
 
 void TWindowSubComCard::handle_press_a(GuildCardEntry *card, s32 id) {
     card->clear();
-    if ((fill_guild_card_from_short_mail(card, id) != 0) && (TWindowSubComCard::scroll_list(card) == 0)) {
-        TWindowSubComCard::select_card_entry(card);
+    if ((fill_guild_card_from_short_mail(card, id) != 0) && (scroll_list(card) == 0)) {
+        select_card_entry(card);
     }
 }
 
 s32 TWindowSubComCard::scroll_list(GuildCardEntry *card) {
-    GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
+    GuildCardEntry *cards = get_card_slot(0);
     return update_matching_card_slot(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards),
                                      28);
 }
 
 void TWindowSubComCard::remove_entry(s32 index) {
-    GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
+    GuildCardEntry *cards = get_card_slot(0);
     remove_guild_card_entry(index, cards, 28);
 }
 
 s32 TWindowSubComCard::init_card() {
-    return has_free_card_slot(TWindowSubComCard::get_card_slot(0), 28);
+    return has_free_card_slot(get_card_slot(0), 28);
 }
 
 void TLobby::send_status_packet() {
-    char lobby[132];
+    TBlockedSenders packet;
 
-    ((TLobby *)lobby)->collect_active_card_ids();
-    protocol_instance->send_c6_packet((TBlockedSenders *)lobby);
+    packet.collect_active_card_ids();
+    protocol_instance->send_c6_packet(&packet);
 }
 
-void TLobby::collect_active_card_ids() {
-    CollectActiveCardIdsL *self = (CollectActiveCardIdsL *)this;
-    GuildCardEntry *card;
-    s32 *p;
+void TBlockedSenders::collect_active_card_ids() {
+    GuildCardEntry *card = TWindowSubComCard::get_card_slot(0);
+    u32 *p = blocked_senders;
     s32 i;
-    s32 n;
-    card = TWindowSubComCard::get_card_slot(0);
-    p = self->ids;
-    n = 0;
+    s32 n = 0;
     i = 0;
     do {
         if (!card->is_active()) {
@@ -194,7 +190,7 @@ void TLobby::collect_active_card_ids() {
         n++;
         card++;
     } while (i < 28);
-    self->count = n;
+    header.flags = n;
     for (i = n; i < 30; i++) {
         *p++ = 0;
     }
@@ -224,39 +220,38 @@ void reset_quest_collision_ids_on_floor_load(void) {
 void TLobby::reset_and_invoke() {
     reset_keyboard_state();
     invoke_callback();
-    TLobby::clear_callback_and_reset_keyboard();
+    clear_callback_and_reset_keyboard();
 }
 
 s32 TLobby::check_disconnect_conditions() {
     apply_phase_keyboard_mode();
-    if (TLobby::run_lobby_load_tables() == 0) {
-        TLobby::reset_and_invoke();
+    if (run_lobby_load_tables() == 0) {
+        reset_and_invoke();
         return 1;
     }
     load_area_gsl();
-    if (TLobby::update_key_machine() == 0) {
+    if (update_key_machine() == 0) {
         close_gsl_archive();
-        TLobby::reset_and_invoke();
+        reset_and_invoke();
         return 1;
     }
     if (load_current_floor_resources() == 0) {
         close_gsl_archive();
-        TLobby::reset_and_invoke();
+        reset_and_invoke();
         return 1;
     }
     close_gsl_archive();
     if (is_area_transfer_pending()) {
-        TLobby::reset_and_invoke();
+        reset_and_invoke();
         return 1;
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    clear_callback_and_reset_keyboard();
     return 0;
 }
 
 s32 TLobby::run_lobby_load_tables() {
     s32 second_result;
-    s32 first_result;
-    first_result = run_load_callback_table(session_resource_callbacks, sizeof(session_resource_callbacks));
+    s32 first_result = run_load_callback_table(session_resource_callbacks, sizeof(session_resource_callbacks));
     if (first_result == 0) {
         return first_result;
     }
@@ -304,7 +299,7 @@ void TLobby::create_tasks() {
     new TWindowCtrlMain();
     new TWindowCtrl(tl_00);
     new TScreenFadeController(tl_fade);
-    TLobby::set_fade_params(0);
+    set_fade_params(0);
     new TCineCtrl(tl_00);
     TRaderMapCore::create();
     restore_floor_telepipes();
@@ -314,7 +309,7 @@ void TLobby::create_tasks() {
     if (get_current_floor_area() == AREA_LOBBY) {
         TLobbyEventTheme::create();
     }
-    if ((get_current_floor_area() == AREA_LOBBY) && TLobby::is_scene_ready()) {
+    if ((get_current_floor_area() == AREA_LOBBY) && is_scene_ready()) {
         TGoGoBallGame::create();
     }
     if ((get_main_phase() == MAIN_PHASE_ONLINE) &&
@@ -364,8 +359,7 @@ GuildCardEntry *TWindowSubComCard::get_own_guild_card() {
 
 void G_SendGuildCard_6x06::send_to(u32 client) {
     bswap();
-    // The packet starts with its header: send it as a whole game command.
-    ((game_command *)&header)->send_to_client(client);
+    send_to_client(client);
 }
 
 void GuildCardEntry::bswap() {

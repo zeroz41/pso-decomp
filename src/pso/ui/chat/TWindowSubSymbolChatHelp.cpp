@@ -31,8 +31,7 @@ WindowDescriptor symbol_chat_help_window_layout = {
 };
 
 TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
-    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4,
-                  reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
+    : TWindowBase(&symbol_chat_help_window_layout, 4, get_window_layout_position(126)) {
     m_name = class_name;
     feature_flags = 0;
     color_selection = selection;
@@ -50,8 +49,7 @@ void TWindowSubSymbolChatHelp::run_task() {
 }
 
 void TWindowSubSymbolChatHelp::render() {
-    WindowDrawContext *entry;
-    entry = draw_default_entry();
+    WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
     draw_help_entries(entry);
 }
@@ -102,19 +100,19 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
         if (this->feature_flags & 1) {
             draw_help_icon(context, 2, -1);
         } else {
-            draw_help_icon(context, 2, (s32)(0xFF808080));
+            draw_help_icon(context, 2, (s32)0xFF808080);
         }
         if (this->feature_flags & 2) {
             draw_help_icon(context, 3, -1);
         } else {
-            draw_help_icon(context, 3, (s32)(0xFF808080));
+            draw_help_icon(context, 3, (s32)0xFF808080);
         }
         if (this->feature_flags & 4) {
             draw_help_icon(context, 4, -1);
             draw_help_icon(context, 5, -1);
         } else {
-            draw_help_icon(context, 4, (s32)(0xFF808080));
-            draw_help_icon(context, 5, (s32)(0xFF808080));
+            draw_help_icon(context, 4, (s32)0xFF808080);
+            draw_help_icon(context, 5, (s32)0xFF808080);
         }
         draw_color_palette(context);
         end_screen_draw();
@@ -126,19 +124,19 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
         if (this->feature_flags & 1) {
             draw_help_entry(context, 2, -1);
         } else {
-            draw_help_entry(context, 2, (s32)(0xFF808080));
+            draw_help_entry(context, 2, (s32)0xFF808080);
         }
         if (this->feature_flags & 2) {
             draw_help_entry(context, 3, -1);
         } else {
-            draw_help_entry(context, 3, (s32)(0xFF808080));
+            draw_help_entry(context, 3, (s32)0xFF808080);
         }
         if (this->feature_flags & 4) {
             draw_help_entry(context, 4, -1);
             draw_help_entry(context, 5, -1);
         } else {
-            draw_help_entry(context, 4, (s32)(0xFF808080));
-            draw_help_entry(context, 5, (s32)(0xFF808080));
+            draw_help_entry(context, 4, (s32)0xFF808080);
+            draw_help_entry(context, 5, (s32)0xFF808080);
         }
         end_screen_draw();
     }
@@ -146,10 +144,8 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
 
 void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 row, s32 color) {
     TexturedQuad q;
-    const HelpIconUv *uv;
-    f32 scale;
-    uv = &symbol_chat_help_icon_uv_table[row];
-    scale = -1.0f / (0.1794f + context->depth);
+    const HelpIconUv *uv = &symbol_chat_help_icon_uv_table[row];
+    f32 scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
     q.x0 = context->inner_x;
     q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
@@ -167,8 +163,7 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
     TexturedQuad q;
     const HelpEntryUv *uv;
     f32 scale;
-    s32 idx;
-    idx = row;
+    s32 idx = row;
     if (row == 2 && *mirror_mode == 1) {
         idx = 6;
     }
@@ -192,10 +187,9 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
 
 void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     TexturedQuad q;
-    f32 scale;
+    f32 scale = -1.0f / (0.1794f + context->depth);
     s32 i;
     s32 t;
-    scale = -1.0f / (0.1794f + context->depth);
     q.u0 = 0.9375f;
     q.v0 = 0.15234375f;
     q.u1 = 0.9921875f;

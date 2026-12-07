@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+struct TypeLayoutRecord;
 
 struct WindowDrawContext;
 
@@ -17,7 +18,7 @@ public:
     char *value;
     s32 color;
 
-    LabelValueRow(u8 *rec, s32 client);
+    LabelValueRow(TypeLayoutRecord *rec, s32 client);
     virtual ~LabelValueRow();
     virtual void update();
     virtual void render(WindowDrawContext *context);
@@ -31,11 +32,5 @@ public:
 };
 
 LAYOUT_ASSERT(LabelValueRow_size, sizeof(LabelValueRow) == 0x28);
-
-extern "C" {
-// LabelValueRow::LabelValueRow(u8 *, s32). init_window_layout_entries cannot use new: calc_bar_width
-// stays pure (slot 0 of the vtable), so the class is abstract.
-void *__ct__13LabelValueRowFPUcl(void *p, u8 *rec, s32 client);
-}
 
 #endif

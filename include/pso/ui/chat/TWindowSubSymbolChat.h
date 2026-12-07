@@ -15,6 +15,7 @@ struct TWindowSubSymbolChatFaceType;
 struct TWindowSubSymbolChatParts;
 struct TWindowSubSymbolChatPartsSet;
 struct TWindowCallBack;
+struct WindowDrawContext;
 struct TWindowSubSymbolChatHelp;
 
 // TWindowSubSymbolChat::selected_value, which holds the window's state. The menus' entry values are
@@ -99,10 +100,8 @@ struct TWindowSubSymbolChat : public TObject {
     static s32 update_layout();
     static void update_symbol_chat_result(s32 index);
     static void play_symbol_sound(s32 sound_index);
-    u8 *get_symbol_chat_data();
     static SymbolChatPreset *get_instance();
-    int is_initialized();
-    static void close_child(void *window, void *frame_context);
+    static void close_child(TWindowCallBack *window, WindowDrawContext *frame_context);
     s32 is_card_confirmed();
     void update_sub_window();
     void update_state();
@@ -111,7 +110,8 @@ struct TWindowSubSymbolChat : public TObject {
     TWindowCheckBox *create_confirm_window();
     TWindowMessageYesNo *open_confirm_prompt();
     TWindowMenu *create_menu();
-    static TWindowMenu *create_menu(TWindowSubSymbolChat *chat);
+    // The "Parts Edit" menu.
+    TWindowMenu *create_parts_edit_menu();
     TWindowSubSymbolChatPartsSet *create_parts_set();
     TWindowSubSymbolChatParts *create_parts();
     void open_menu(TWindowMenu *menu);
@@ -122,8 +122,6 @@ struct TWindowSubSymbolChat : public TObject {
     TWindowChatSymbol *create_chat_symbol_window(s32 index);
     virtual void render();
     virtual void run_task();
-    static void set_flag_bit1(s32 *flags);
-    TWindowSubSymbolChat *commit(s32 *src);
     // The "New Parts" menu.
     TWindowMenu *create_new_parts_menu();
 };
@@ -132,13 +130,5 @@ LAYOUT_ASSERT(TWindowSubSymbolChat_size, sizeof(TWindowSubSymbolChat) == 0x60);
 
 SymbolChatPreset *get_symbol_chat_receive_buffer(void);
 void send_selected_symbol_chat(s32 *preset_index);
-
-// 0x58-byte record held in symbol_chat_receive_buffer; its compiler-generated operator=
-// copies the char array at +4 with __copy and the word array at +0x1C as a block.
-struct SymbolChatPresetCopy {
-    s32 value;
-    u8 pad_4[0x17];
-    u32 pad_1C[0xF];
-};
 
 #endif

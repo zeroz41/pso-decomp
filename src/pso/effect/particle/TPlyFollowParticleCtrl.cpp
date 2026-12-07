@@ -51,7 +51,7 @@ void PlayerFollowParticles::set_owner_id(u16 id) {
 }
 
 TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjCollidable(tl_06) {
-    m_name = TPlyFollowParticleCtrl::class_name;
+    m_name = class_name;
     set_collision_body(&ply_follow_collision_body);
     register_object_by_id();
     bodies->flags &= ~COLLISION_BODY_ENABLED;
@@ -73,7 +73,7 @@ void TPlyFollowParticleCtrl::run_task() {
 }
 
 TPlyPtclObjectLeftHand::TPlyPtclObjectLeftHand(TObjBase *owner) : TPlyFollowParticleCtrl(owner) {
-    m_name = TPlyPtclObjectLeftHand::class_name;
+    m_name = class_name;
 }
 
 TPlyPtclObjectLeftHand::~TPlyPtclObjectLeftHand() {}
@@ -89,7 +89,7 @@ Vec *TPlyPtclObjectLeftHand::get_center() {
 }
 
 TPlyPtclObjectRightHand::TPlyPtclObjectRightHand(TObjBase *owner) : TPlyFollowParticleCtrl(owner) {
-    m_name = TPlyPtclObjectRightHand::class_name;
+    m_name = class_name;
 }
 
 TPlyPtclObjectRightHand::~TPlyPtclObjectRightHand() {}
@@ -126,10 +126,9 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
     if (target == NULL) {
         return NULL;
     }
-    direction.y = 0;
-    direction.x = 0;
+    direction.x = direction.y = 0;
     direction.z = -ANGLE_DEGREES(180);
-    TParticleCtrl *particle = (TParticleCtrl *)create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
+    TParticleCtrl *particle = create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
     if (particle != NULL) {
         particle->set_owner_id(target_id);
     }
@@ -192,9 +191,7 @@ PlayerFollowParticles::PlayerFollowParticles() {
     owner_id = NO_ENTITY_ID;
     for (i = 0; i < ARRAY_COUNT(contact_points); i++) {
         p = &contact_points[i];
-        p->z = 0.0f;
-        p->y = 0.0f;
-        p->x = 0.0f;
+        p->x = p->y = p->z = 0.0f;
     }
 }
 

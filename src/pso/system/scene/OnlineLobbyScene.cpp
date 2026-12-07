@@ -205,7 +205,7 @@ void TAdDialingSelectGC::update_dial_image() {
 }
 
 TAdDialingGC *TAdDialingGC::get_instance(void) {
-    return TAdDialingGC::instance;
+    return instance;
 }
 
 void select_game_player_actions(void) {
@@ -348,7 +348,7 @@ void run_main_frame() {
     take_snapshot();
     run_challenge_frame();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != MEMCARD_RESULT_BUSY)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -401,7 +401,7 @@ void run_lobby_frame() {
     noop();
     take_snapshot();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != MEMCARD_RESULT_BUSY)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -606,11 +606,11 @@ void TLobby::free_objects() {
     }
     clear_enabled_main_warps();
     THunterGuildSeqOffline::reset_quest_result_callbacks();
-    TLobby::clear_counter();
-    TLobby::reset_door_state();
+    clear_counter();
+    reset_door_state();
     TObjDoor::reset_instance();
-    TLobby::set_cleanup_flag();
-    TLobby::reset_quest_counter();
+    set_cleanup_flag();
+    reset_quest_counter();
     clear_ult_map();
 }
 
@@ -664,7 +664,7 @@ void reload_floor_scene() {
 void blocking_vsync() {
     TLoadCtrl::set_poll_input(0);
     begin_gx_frame();
-    if ((s32)blocking_vsync_render_only != 0) {
+    if (blocking_vsync_render_only != 0) {
         main_task.begin_frame();
         main_task.run_tl_camera_tasks();
         main_task.render();

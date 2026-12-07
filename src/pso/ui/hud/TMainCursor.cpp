@@ -205,8 +205,7 @@ TLockOnCursor::TLockOnCursor(TObject *parent, u16 target_id) : TObject(parent) {
 ActionPriorityList::~ActionPriorityList() {}
 
 TLockOnCursor::~TLockOnCursor() {
-    TObject *task;
-    task = get_start_task();
+    TObject *task = get_start_task();
     if (task != NULL) {
         delete task;
     }
@@ -239,7 +238,7 @@ void TLockOnCursor::free_cursor_resources() {
         lock_on_cursor_bml_resource = NULL;
     }
     lock_on_cursor_model = NULL;
-    TLockOnCursor::target_cursor_model = NULL;
+    target_cursor_model = NULL;
 }
 
 void TLockOnCursor::reset_and_spawn_cursors() {
@@ -280,9 +279,6 @@ void TLockOnCursor::run_task() {
     palette_override.clear_active();
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TLockOnCursor::render() {
     s32 i;
     s32 j;
@@ -295,7 +291,7 @@ void TLockOnCursor::render() {
         if (TCameraCtrl::get_camera_no() != TCameraCtrl::get_split_screen_view_index(get_target_id())) {
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x10) {
+    } else if (main_task.get_task_flags() & 0x10) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -308,7 +304,7 @@ void TLockOnCursor::render() {
                     if (o != NULL) {
                         body = &o->bodies[p->flag];
                         if (body != NULL) {
-                            renderSecondaryCursor(body, (s32)(get_cursor_palette_mode(c)), (s32)(c->get_active()));
+                            renderSecondaryCursor(body, (s32)get_cursor_palette_mode(c), (s32)c->get_active());
                         }
                     }
                 }
@@ -317,10 +313,8 @@ void TLockOnCursor::render() {
     }
 }
 
-#pragma pop
-
 void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 action) {
-    f32 offset[3];
+    Vec offset;
     f32 y;
     s32 color_index;
     TObjPlayer *player;
@@ -332,8 +326,8 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 act
                 set_texture_list(&shared_effect_texture_list);
                 y = body->radius;
                 push_matrix();
-                offset_point_toward_camera(&body->center, (Vec *)&offset, y);
-                translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
+                offset_point_toward_camera(&body->center, &offset, y);
+                translate_matrix_vec3(0, &offset);
                 rotate_matrix_y(0, camera_ctrl_instance->yaw);
                 begin_effect_render();
                 push_matrix();
@@ -355,7 +349,7 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 act
 void TLockOnCursor::publish_target_list(s32 slot) {
     s32 count;
     s32 i;
-    LockOnActionSlot *sub;
+    LockOnActionSlot *sub = &action_slots[slot];
     TargetCursorRecord *item;
     s32 n;
     TObjCollidable *ent;
@@ -363,7 +357,6 @@ void TLockOnCursor::publish_target_list(s32 slot) {
     publish_mode_id mode;
     LockOnTargetRecord *cur;
     CursorTarget *list;
-    sub = &action_slots[slot];
     count = 0;
     item = sub->target_list.get_record(0);
     n = sub->target_list.get_count();
@@ -427,7 +420,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
                 set_cursor_palette_slot(&list->palette_tag, sub->get_active());
                 list->set_target_id(item->flag);
                 if (!selection.is_cursor_on_target() && !cur->is_excluded()) {
-                    TMainCursor *cursor = new TMainCursor((TObject *)tl_loc_end, item->id, item->flag,
+                    TMainCursor *cursor = new TMainCursor(tl_loc_end, item->id, item->flag,
                                                           (action_palette_mode)get_cursor_palette_mode(sub),
                                                           (s32)sub->get_active(), get_target_id(), part->radius);
                     if (cursor != NULL) {
@@ -647,10 +640,8 @@ void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_
 }
 
 s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
-    s32 kind;
-    s32 sub;
-    kind = get_action_palette_mode(player, index);
-    sub = player->get_action_palette_entry(index);
+    s32 kind = get_action_palette_mode(player, index);
+    s32 sub = player->get_action_palette_entry(index);
     switch (kind) {
     case ACTION_PALETTE_MODE_INTERACT:
         if (TObjPlayer::is_effect_channel_active(player, ACTION_PALETTE_SLOT_TARGET)) {
@@ -683,7 +674,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
 }
 
 void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
-    u32 eq = (u32)__cntlzw((u32)((u16)selection.target.get_entity_id() - part)) >> 5;
+    u32 eq = selection.target.get_entity_id() == part ? 1 : 0;
     set_target_part(&target_part, part, index, eq + 1);
 }
 
@@ -834,19 +825,17 @@ void LockOnActionSlot::reset_target_list() {
 s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
                                           LockOnNearestTarget *best) {
     f32 dist;
-    s32 slot;
-    s32 found;
+    s32 slot = 0;
+    s32 found = 0;
     s32 i;
     CollisionBody *c;
     s32 yaw;
     s32 stat;
     s32 j;
-    slot = 0;
-    found = 0;
     if (owner == NULL) {
         return 0;
     }
-    if ((u16)owner->get_entity_id() == (u16)candidate->get_entity_id()) {
+    if (owner->get_entity_id() == candidate->get_entity_id()) {
         return 0;
     }
     if (!is_technique_ready()) {
@@ -1018,7 +1007,7 @@ s32 is_active_channel_matching(LockOnActionSlot *slot, u8 type, u8 enabled) {
     return 0;
 }
 
-int check_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
+int check_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled) {
     return matches_type_and_enabled(tag, type, enabled);
 }
 
@@ -1037,15 +1026,14 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
 TMainCursor::~TMainCursor() {}
 
 void TMainCursor::refresh_target_marker() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_owner_player();
     s32 color_index;
-    player = get_owner_player();
     if (player == NULL) {
         queue_destruction();
         return;
     }
-    color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(),
-                                             (u8)this->get_palette_slot());
+    color_index =
+        check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(), this->get_palette_slot());
     if (color_index == -1) {
         queue_destruction();
         return;
@@ -1086,9 +1074,9 @@ void TMainCursor::run_task() {
     }
     switch (this->phase) {
     case MAIN_CURSOR_SHRINKING:
-        height = (f32)(height - 1.0f);
+        height -= 1.0f;
         if (!(height > min_height)) {
-            height = (f32)rest_height;
+            height = rest_height;
             this->phase = MAIN_CURSOR_STEADY;
             if (!is_flag_8_set()) {
                 if (is_unpickable_target()) {
@@ -1130,7 +1118,7 @@ void TMainCursor::render() {
         if (no != cam) {
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x10) {
+    } else if (main_task.get_task_flags() & 0x10) {
         return;
     }
     switch (this->phase) {
@@ -1146,9 +1134,6 @@ void TMainCursor::render() {
     set_texture_list(&shared_effect_texture_list);
     render_marker(this);
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TMainCursor::validate_target() {
     TObjPlayer *t;
@@ -1167,9 +1152,8 @@ void TMainCursor::validate_target() {
         return;
     }
     if (get_target_palette_mode(&target.palette_tag) != ACTION_PALETTE_MODE_INTERACT) {
-        if (TMainCursor::check_visible(&t->action_palettes.m_primary_palette, t,
-                                       get_target_palette_mode(&target.palette_tag),
-                                       get_target_palette_slot(&target.palette_tag)) == -1) {
+        if (check_visible(&t->action_palettes.m_primary_palette, t, get_target_palette_mode(&target.palette_tag),
+                          get_target_palette_slot(&target.palette_tag)) == -1) {
             t->lock_on_cursor->selection.target.set_entity_id(NO_ENTITY_ID);
             this->mark_target_invalid();
             return;
@@ -1244,14 +1228,12 @@ void TMainCursor::validate_target() {
     }
 }
 
-#pragma pop
-
 s32 TMainCursor::is_unpickable_item_target() {
     TObjCollidable *entity;
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());
-    if ((entity != NULL) && ((u32)(entity->test_actor_flags(ACTOR_FLAG_ITEM) + 0x80000000) == 0U) &&
+    if ((entity != NULL) && ((entity->test_actor_flags(ACTOR_FLAG_ITEM) + 0x80000000) == 0) &&
         ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }
@@ -1266,7 +1248,7 @@ void render_marker(TMainCursor *main_cursor) {
     y = main_cursor->height;
     push_matrix();
     offset_point_toward_camera(&main_cursor->position, &offset, main_cursor->size);
-    translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
+    translate_matrix_vec3(0, &offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
     rotate_matrix_z(0, ANGLE_DEGREES(60));
@@ -1301,7 +1283,7 @@ void TMainCursor::update_photon_chair() {
     if (marker.get_alpha() > 0.99999f) {
         save_model_draw_state(&marker);
         begin_constant_color_draw_argb(&marker, 1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
-        draw_chunk_object(TMainCursor::get_cursor_model());
+        draw_chunk_object(get_cursor_model());
         restore_model_draw_state(&marker);
     }
 }
@@ -1388,10 +1370,9 @@ TLOC_Start::~TLOC_Start() {
 }
 
 void TLOC_Start::run_task() {
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id((s32)m_target.get_client_id());
     TLockOnCursor *cur;
     s32 i;
-    pl = get_player_by_client_id((s32)(m_target.get_client_id()));
     if (pl == NULL) {
         return;
     }
@@ -1433,32 +1414,31 @@ void set_action_channel_inactive(gc_tag *tag) {
 }
 
 s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((u8)((tag->tag2 & 1) ^ 1));
+    return (u8)((tag->tag2 & 1) ^ 1);
 }
 
 s32 TMainCursor::check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled) {
     return palette->find_action_slot_for_target(player, type, enabled);
 }
 
-u8 get_action_palette_tag_slot(const ActionPaletteTag *tag) {
+u8 get_action_palette_tag_slot(const gc_tag *tag) {
     return tag->tag1;
 }
 
-u8 get_action_palette_tag_mode(const ActionPaletteTag *tag) {
+u8 get_action_palette_tag_mode(const gc_tag *tag) {
     return tag->tag0;
 }
 
-void set_action_palette_tag_slot(ActionPaletteTag *tag, u8 slot) {
+void set_action_palette_tag_slot(gc_tag *tag, u8 slot) {
     tag->tag1 = slot;
 }
 
-void set_action_palette_tag_mode(ActionPaletteTag *tag, u8 mode) {
+void set_action_palette_tag_mode(gc_tag *tag, u8 mode) {
     tag->tag0 = mode;
 }
 
-int matches_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
-    s32 matched;
-    matched = 0;
+int matches_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled) {
+    s32 matched = 0;
     if ((type == get_action_palette_tag_mode(tag)) && (enabled == get_action_palette_tag_slot(tag))) {
         matched = 1;
     }
@@ -1608,11 +1588,11 @@ void TMainCursor::hide() {
     state_flags.set(2);
 }
 
-u8 get_target_palette_slot(ActionPaletteTag *p) {
+u8 get_target_palette_slot(gc_tag *p) {
     return get_action_palette_tag_slot(p);
 }
 
-u8 get_target_palette_mode(ActionPaletteTag *p) {
+u8 get_target_palette_mode(gc_tag *p) {
     return get_action_palette_tag_mode(p);
 }
 
@@ -1700,7 +1680,7 @@ void TMainCursor::set_palette_slot(u8 slot) {
     set_cursor_palette_slot(&target.palette_tag, slot);
 }
 
-void set_cursor_palette_slot(ActionPaletteTag *tag, u8 slot) {
+void set_cursor_palette_slot(gc_tag *tag, u8 slot) {
     set_action_palette_tag_slot(tag, slot);
 }
 
@@ -1708,7 +1688,7 @@ void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode) {
     set_cursor_palette_mode(&cursor->target.palette_tag, mode);
 }
 
-void set_cursor_palette_mode(ActionPaletteTag *tag, u8 mode) {
+void set_cursor_palette_mode(gc_tag *tag, u8 mode) {
     set_action_palette_tag_mode(tag, mode);
 }
 

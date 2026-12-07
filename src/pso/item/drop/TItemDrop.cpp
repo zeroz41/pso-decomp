@@ -65,8 +65,8 @@ void init_item_drop_globals() {
 }
 
 void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
-    if (is_unsealable_item((u8 *)item) == 1) {
-        item->set_packed_value((u16)0);
+    if (is_unsealable_item(item) == 1) {
+        item->set_packed_value(0);
     }
 }
 
@@ -118,7 +118,7 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
     if (it == NULL) {
         return;
     }
-    if (!TItemDrop::can_drop() && it->is_rare_item()) {
+    if (!can_drop() && it->is_rare_item()) {
         it->init();
         return;
     }
@@ -164,9 +164,9 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
                 it->init();
                 break;
             default:
-                m = ((TItemDrop *)p)->get_max_tech_level();
+                m = get_max_tech_level(p);
                 if (m != 0) {
-                    it->data1.data_u8[2] = it->data1.data_u8[2] % m;
+                    it->data1.data_u8[2] %= m;
                 } else {
                     it->data1.data_u8[2] = 0;
                 }
@@ -222,12 +222,12 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
     item->init();
     item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
     item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
-    TItemDrop::init_drop_table();
+    init_drop_table();
     cnt = unit_star_bucket_counts[stars];
     if (cnt == 0) {
         return;
     }
-    pick = roll_channel_below((s32)cnt, (u32)(0xB));
+    pick = roll_channel_below((s32)cnt, 0xB);
     n = 0;
     for (i = 0; i < 136; i++) {
         if (unit_star_classes[i] == stars) {
@@ -299,18 +299,18 @@ void TItemDrop::init_drop_table() {
 void TItemDrop::count_unit_star_buckets() {
     s32 i;
     u8 v;
-    memset(unit_star_bucket_counts, 0, 13);
-    TItemDrop::init_drop_table();
+    memset(unit_star_bucket_counts, 0, UNIT_STAR_CLASS_COUNT);
+    init_drop_table();
     for (i = 0; i < 136; i++) {
         v = unit_star_classes[i];
-        if (v < 13) {
+        if (v < UNIT_STAR_CLASS_COUNT) {
             unit_star_bucket_counts[v]++;
         }
     }
 }
 
 void TItemDrop::refresh_drop_table_if_changed() {
-    if (item_drop_cached_offset != TItemDrop::calc_drop_offset(leader_selection.get_section_id()) ||
+    if (item_drop_cached_offset != calc_drop_offset(leader_selection.get_section_id()) ||
         drop_table_mode_flags != get_drop_table_mode_flags()) {
         section_id = leader_selection.get_section_id();
         load_drop_tables();
@@ -326,15 +326,15 @@ void TItemDrop::free_unit_star_tables() {
 
 void TItemDrop::alloc_unit_star_tables() {
     unit_star_classes = new u8[136];
-    unit_star_bucket_counts = new u8[13];
-    TItemDrop::count_unit_star_buckets();
+    unit_star_bucket_counts = new u8[UNIT_STAR_CLASS_COUNT];
+    count_unit_star_buckets();
 }
 
 void TItemDrop::unload_drop_tables() {}
 
 void TItemDrop::load_drop_tables() {
     char path[72];
-    item_drop_cached_offset = TItemDrop::calc_drop_offset(section_id);
+    item_drop_cached_offset = calc_drop_offset(section_id);
     drop_table_mode_flags = get_drop_table_mode_flags();
     if (item_drop_cached_offset >= 0 && item_drop_cached_offset <= 160) {
         open_gsl_archive("ItemPT.gsl");
@@ -505,7 +505,7 @@ void TItemDrop::generate_drop_item(s32 area, TItemData *item) {
 s32 TItemDrop::select_rare_box_item(s32 area, TItemData *item) {
     s32 target;
     s32 i;
-    if (rare_item_table_file != NULL && TItemDrop::can_drop() == 1) {
+    if (rare_item_table_file != NULL && can_drop() == 1) {
         target = area + 1;
         for (i = 0; i != rare_item_table_file->box_count; i++) {
             if (target == rare_item_table_file->box_areas[i]) {
@@ -519,8 +519,7 @@ s32 TItemDrop::select_rare_box_item(s32 area, TItemData *item) {
 }
 
 s32 TItemDrop::drop_item(s32 rt_index, TItemData *item) {
-    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (rt_index > 0) &&
-        (rt_index < RT_INDEX_COUNT)) {
+    if ((can_drop() == 1) && (rare_item_table_file != NULL) && (rt_index > 0) && (rt_index < RT_INDEX_COUNT)) {
         return try_generate_rare_item(&rare_item_table_file->enemy_items[rt_index], item);
     }
     return 0;
@@ -528,14 +527,14 @@ s32 TItemDrop::drop_item(s32 rt_index, TItemData *item) {
 
 void TItemDrop::calc_drop_rarity(s32 area, TItemData *item) {
     u8 level;
-    u8 bonus;
+    u32 bonus;
 
     roll_armor_bonuses(item);
-    bonus = (u8)select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
+    bonus = select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
     item->data1.data_u8[2] = (u8)(area + bonus + common_probability_table->armor_level_bias);
     level = item->data1.data_u8[2];
     if (level < 3U) {
-        item->data1.data_u8[2] = 0U;
+        item->data1.data_u8[2] = 0;
     } else {
         item->data1.data_u8[2] = (level - 3);
     }
@@ -576,8 +575,7 @@ void TItemDrop::roll_armor_bonuses(TItemData *item) {
     case ARMOR_GROUP_SHIELD:
         def = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
         if (def != NULL) {
-            f32 r;
-            r = roll_table_ratio(12);
+            f32 r = roll_table_ratio(12);
             item->set_dfp_bonus((s16)(def->dfp_range * r));
             r = roll_table_ratio(13);
             item->set_evp_bonus((s16)(def->evp_range * r));
@@ -599,9 +597,9 @@ void TItemDrop::roll_weapon_special(TItemData *item, s32 area) {
 void TItemDrop::set_flag(TItemData *item) {
     u8 special;
 
-    if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == ITEM_TYPE_WEAPON)) {
+    if ((is_enabled() == 1) && (item->data1.data_u8[0] == ITEM_TYPE_WEAPON)) {
         if (item->is_rare_item()) {
-            item->data1.data_u8[4] = (u8)(item->data1.data_u8[4] | item_unidentified_flag);
+            item->data1.data_u8[4] |= item_unidentified_flag;
             return;
         }
         special = item->data1.data_u8[4];
@@ -686,7 +684,7 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
     item->init();
     item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
     w[0] = 0;
-    memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
+    memcpy(&w[1], common_probability_table->weapon_kind_weights, sizeof(w) - sizeof(w[0]));
     for (i = 1; i < ARRAY_COUNT(w); i++) {
         if ((area + common_probability_table->weapon_tier_bases[i - 1]) < 0) {
             w[i] = 0;
@@ -753,7 +751,7 @@ s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item)
                 item->data1.data_u8[0] = entry->type[0];
                 item->data1.data_u8[1] = entry->type[1];
                 item->data1.data_u8[2] = entry->type[2];
-                switch ((s32)(item->data1.data_u8[0])) {
+                switch ((s32)item->data1.data_u8[0]) {
                 case ITEM_TYPE_WEAPON:
                     attribute_area = roll_channel_below(10, 7);
                     roll_rare_weapon_attributes(item, attribute_area);
@@ -790,7 +788,7 @@ u16 TItemDrop::roll_meseta_range(ItemDropMesetaRange *ranges, s32 row, s32 colum
         return lo;
     }
     {
-        u16 r = roll_channel_below((hi - lo + 1), 5);
+        u16 r = roll_channel_below(hi - lo + 1, 5);
         return r + base;
     }
 }
@@ -806,7 +804,7 @@ u8 TItemDrop::roll_technique_level(ItemDropLevelRange *ranges, s32 row, s32 colu
         return lo;
     }
     {
-        u8 r = roll_channel_below((hi - lo + 1), 4);
+        u8 r = roll_channel_below(hi - lo + 1, 4);
         return r + base;
     }
 }
@@ -822,7 +820,7 @@ u8 TItemDrop::select_weighted_column_u16(u16 *weights, s32 column, s32 count, s3
     if (total == 0) {
         return 0xFF;
     }
-    r = roll_channel_below((s32)total, (u32)(3));
+    r = roll_channel_below((s32)total, 3);
     for (i = 0; i != count; i++) {
         u16 w = weights[column + i * stride];
         if (w != 0) {
@@ -846,7 +844,7 @@ u8 TItemDrop::select_weighted_byte(u8 *weights, s32 column, s32 count, s32 strid
     if (total == 0) {
         return 0xFF;
     }
-    r = roll_channel_below((total), 2);
+    r = roll_channel_below(total, 2);
     for (i = 0; i != count; i++) {
         u8 w = p[i * stride];
         if (w != 0) {
@@ -894,15 +892,14 @@ TItemDrop::TItemDrop(TObject *parent, s8 section) : TObject(parent) {
         b = (u32)(item_drop_u16_scale * (item_drop_rand_reciprocal * (f32)rand()));
         rngs[i] = new SubtractiveRng(a | b);
     }
-    second_relocatable_load_buffer = alloc(3072);
-    relocatable_load_buffer = alloc(3072);
+    second_relocatable_load_buffer = alloc(DROP_TABLE_BUFFER_SIZE);
+    relocatable_load_buffer = alloc(DROP_TABLE_BUFFER_SIZE);
     load_unload_set = create_load_unload_set(item_drop_load_unload_table);
 }
 
 TItemDrop *TItemDrop::create_drop(TObject *parent) {
     u8 section;
-    TPlyCharData *char_data;
-    char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
+    TPlyCharData *char_data = TAdSinglePlyChrSelectGC::get_char_index(0);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
         if (((s8)section >= 0) && ((s8)section < SECTION_ID_COUNT)) {
@@ -912,11 +909,11 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     return NULL;
 }
 
-s8 TItemDrop::get_max_tech_level() {
-    return (s8)((LobbyRuleSettings *)this)->get_max_tech_level();
+s8 get_max_tech_level(LobbyRuleSettings *rules) {
+    return rules->get_max_tech_level();
 }
 
-u8 default_rule_value_stub(void *) {
+u8 default_rule_value_stub(LobbyRuleSettings *) {
     return 0;
 }
 

@@ -67,7 +67,7 @@ s32 TItemObject::get_amount() {
 
 TItemObject::~TItemObject() {}
 
-TItem *TItemObject::create_tool(u8 *item) {
+TItem *TItemObject::create_tool(TItemData *item) {
     if (item != NULL) {
         ItemCreateFunction factory = get_tool_factory_for_item(item);
         return factory(item);
@@ -75,20 +75,20 @@ TItem *TItemObject::create_tool(u8 *item) {
     return NULL;
 }
 
-TItem *TItemObject::create(u8 *item) {
+TItem *TItemObject::create(TItemData *item) {
     if (item != NULL) {
         return new TItemObject(tl_05, item);
     }
     return NULL;
 }
 
-TItemObject::TItemObject(TObject *parent, u8 *item) : TItem(parent, item) {
+TItemObject::TItemObject(TObject *parent, TItemData *item) : TItem(parent, item) {
     s16 type;
 
     m_name = TItemObject_name;
-    pmt = (ItemToolPmt *)lookup_item_pmt_record(item);
-    technique = item[4];
-    set_amount(((TItemData *)item)->get_stack_count());
+    pmt = (ItemToolPmt *)lookup_item_pmt_record(item->data1.data_u8);
+    technique = item->data1.data_u8[4];
+    set_amount(item->get_stack_count());
     if (pmt->flags & 1) {
         add_item_flags(ITEM_FLAG_CONSUMABLE);
     } else {
@@ -172,18 +172,18 @@ void send_star_atomizer_targets(TObjPlayer *player) {
     }
 }
 
-void TObjPlayer::send_nearby_player_ids(f32 range) {
+void send_nearby_player_ids(TObjPlayer *user, f32 range) {
     G_UseStarAtomizer_6x66 cmd;
     s32 j;
     u16 i;
     TObjPlayer *player;
-    if (this != NULL && this->is_local_or_split_screen()) {
+    if (user != NULL && user->is_local_or_split_screen()) {
         cmd.init_header();
         j = 0;
         for (i = 0; i != 4; i++) {
             player = get_player_by_client_id(i);
             if (player != NULL) {
-                if (horizontal_distance_squared(&this->position, &player->position) < range) {
+                if (horizontal_distance_squared(&user->position, &player->position) < range) {
                     cmd.target_client_ids[j++] = player->get_entity_id();
                 } else {
                     cmd.target_client_ids[j++] = -1;

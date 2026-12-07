@@ -39,12 +39,12 @@ TWindowQuantity *create_window_quantity(s32 client) {
 }
 
 TWindowQuantity::TWindowQuantity(s32 client)
-    : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
+    : TWindowBase(&quantity_window_layout, (s16)client, get_window_layout_position(42)) {
     TWindowLayoutRect *e1;
     WindowTextEntry *e0;
     const char *id;
     f32 n;
-    m_name = TWindowQuantity::class_name;
+    m_name = class_name;
     id = get_message_text(TEXT_GAME_MESSAGES_ITEM_QUANTITY);
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));

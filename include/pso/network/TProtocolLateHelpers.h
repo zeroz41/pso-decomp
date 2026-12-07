@@ -77,7 +77,8 @@ extern "C" TPlyJoinLobby *__ct__13TPlyJoinLobbyFRC13TPlyJoinLobby(TPlyJoinLobby 
     dst->unused[2] = src->unused[2];
     dst->unused[3] = src->unused[3];
     do {
-        copy_join_lobby_entry((u8 *)d, (u8 *)s);
+        // The entry copy takes a mutable source (TPlyDispConfig::copy_full does).
+        copy_join_lobby_entry(d, (TPlyJoinLobbyEntry *)s);
         d++;
         s++;
     } while (d < dst->entries + 12);

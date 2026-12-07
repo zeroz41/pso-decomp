@@ -198,7 +198,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     this->bodies[1].offset.y = this->height;
     bodies = this->bodies;
     bodies[1].offset.z = 1.8f * (3.0f * this->scale);
-    TObjCollidable::refresh_collision_body_centers();
+    refresh_collision_body_centers();
     this->update_enemy_collision_flags();
     bodies = this->bodies;
     if ((bodies[0].flags | bodies[1].flags) & COLLISION_BODY_TOUCHES_OBJECT) {
@@ -217,10 +217,6 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     }
     return 0;
 }
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 void TObjEneRe7BeruraPunch::update_flight() {
     Vec target;
@@ -255,8 +251,6 @@ void TObjEneRe7BeruraPunch::update_flight() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
     if (this->fade.decay_value_toward_floor() != 0) {
@@ -310,5 +304,5 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjChara *target, const f32 *hi
 }
 
 int TObjMotion::is_motion_blending() {
-    return (motion_flags >> 2) & 1;
+    return (motion_flags & MOTION_BLENDING) != 0;
 }

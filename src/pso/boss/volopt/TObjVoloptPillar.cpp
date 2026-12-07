@@ -49,7 +49,7 @@ TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl
     m_name = TObjVoloptPillar_name;
     init_collision_body_parts(this, volopt_pillar_collision_body, 1);
     VecCopy(&position, pos);
-    dist = vec_xz_distance(&position, (Vec *)(u8 *)&boss3_volopt_spawn_pos);
+    dist = vec_xz_distance(&position, &boss3_volopt_spawn_pos);
     if (dist < 60.0f) {
         position.y = 90.0f;
     } else {

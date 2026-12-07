@@ -47,14 +47,14 @@ void register_texture_f128_ray(void) {
 }
 
 void TAdRayGC::destroy_instance() {
-    if (TAdRayGC::ray_texture_list != NULL) {
-        release_texture_list(TAdRayGC::ray_texture_list);
-        TAdRayGC::ray_texture_list = NULL;
+    if (ray_texture_list != NULL) {
+        release_texture_list(ray_texture_list);
+        ray_texture_list = NULL;
     }
 }
 
 TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
-    m_name = TAdRayGC::name;
+    m_name = name;
     state = STATE_LEFT;
     frames = -1;
 }
@@ -62,7 +62,7 @@ TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
 TAdRayGC::~TAdRayGC() {}
 
 void TAdRayGC::run_task() {
-    frames = frames + 1;
+    frames += 1;
     switch (state) {
     case STATE_LEFT:
         if (frames > 12) {
@@ -113,7 +113,7 @@ void TAdRayGC::draw_ray_quads(s32 frame, s32 color, side_id side) {
         texture = frame;
         for (i = 0; i < 2; i++) {
             begin_screen_draw(1);
-            set_texture_list(TAdRayGC::ray_texture_list);
+            set_texture_list(ray_texture_list);
             set_draw_texture_and_color(texture, color);
             draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
             end_screen_draw();
@@ -123,7 +123,7 @@ void TAdRayGC::draw_ray_quads(s32 frame, s32 color, side_id side) {
         texture = frame + 20;
         for (i = 2; i < ARRAY_COUNT(TAdRayGC_ray_quad_table); i++) {
             begin_screen_draw(1);
-            set_texture_list(TAdRayGC::ray_texture_list);
+            set_texture_list(ray_texture_list);
             set_draw_texture_and_color(texture, color);
             draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
             end_screen_draw();

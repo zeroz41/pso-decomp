@@ -43,7 +43,7 @@ s32 salChangeADSRState(ADSR_VARS *adsr) {
                     if (adsr->data.dls.sLevel != 0) {
                         adsr->state = 3U;
                         adsr->currentVolume = (s32) (adsr->data.dls.sLevel << 0x10);
-                        adsr->currentDelta = 0U;
+                        adsr->currentDelta = 0;
                     } else {
                     case 4:
                         adsr->currentVolume = 0;
@@ -88,7 +88,7 @@ s32 salChangeADSRState(ADSR_VARS *adsr) {
                             index = 0;
                         }
                         adsr->currentVolume = (s32) (dspAttenuationTab[index] << 0x10);
-                        adsr->currentDelta = 0U;
+                        adsr->currentDelta = 0;
                     } else {
                     case 4:
                         adsr->currentVolume = 0;

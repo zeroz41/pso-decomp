@@ -119,7 +119,7 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
                                                        s32 *arrived, s32 index)
     : TObject(parent) {
     Vec v;
-    m_name = TObjEneBm3FlyNest_CarryFly::name;
+    m_name = name;
     this->origin = origin;
     this->target = target;
     this->arrived = arrived;
@@ -238,7 +238,7 @@ void TObjEneBm3FlyNest::load_resources() {
     TObjEneBm3FlyNest_attachment_point_ptr = NULL;
     bm3_fly_nest_sample_cursor = NULL;
     bm3_fly_nest_attachment_index = 0;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         bm3_fly_nest_bml = load_enemy_bml_resource_named(&bm3_fly_nest_resource_desc, "bm_ene_bm3_fly_a.bml");
     } else {
         bm3_fly_nest_bml = load_enemy_bml_resource(&bm3_fly_nest_resource_desc);
@@ -248,7 +248,7 @@ void TObjEneBm3FlyNest::load_resources() {
     bm3_fly_nest_resist_stats = register_object(1);
     bm3_fly_nest_lobby_params = dispatch_shared_handler_a(1);
     TObjEneBm3Fly::load_resources();
-    TObjEneBm3FlyNest::init_vertex_table();
+    init_vertex_table();
     {
         NpcAnimationBinding anim = { NULL, bm3_flynest_hit_action_table, 0, 8, 10 };
         anim.motions = bm3_fly_nest_bml->motions;
@@ -258,8 +258,8 @@ void TObjEneBm3FlyNest::load_resources() {
     }
 }
 
-void *TObjEneBm3FlyNest::create(EnemyPlacement *set_data) {
-    return new TObjEneBm3FlyNest((TObject *)tl_04, set_data);
+TObjEnemy *TObjEneBm3FlyNest::create(EnemyPlacement *set_data) {
+    return new TObjEneBm3FlyNest(tl_04, set_data);
 }
 
 void TObjEneBm3FlyNest::free_fly() {
@@ -273,9 +273,6 @@ void TObjEneBm3FlyNest::free_fly() {
 BmlResource *TObjEneBm3FlyNest::get_bml_resource() {
     return bm3_fly_nest_bml;
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) : TObjEneDD(parent) {
     s32 i;
@@ -412,7 +409,7 @@ void TObjEneBm3FlyNest::run_death_reaction() {
 void TObjEneBm3FlyNest::run_hit_reaction() {
     s16 m;
 
-    if ((mode == STATE_SPAWN) && TObjEneDD::check_v2_mode()) {
+    if ((mode == STATE_SPAWN) && check_v2_mode()) {
         clear_attack_receipts();
         return;
     }
@@ -449,7 +446,7 @@ void TObjEneBm3FlyNest::update_replenish() {
         return;
     case 1:
         if (replenish_count > 0) {
-            replenish_timer = replenish_timer + 1;
+            replenish_timer += 1;
             if (replenish_timer > replenish_interval) {
                 replenish_timer = 0;
                 n = replenish_count;
@@ -547,7 +544,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
                                                    i + 1);
                 }
             }
-            height_offset = height_offset - FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
+            height_offset -= FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
             descent_wave += 1792;
             if (height_offset < 18.0f && requested_action != 9) {
                 requested_action = 9;
@@ -694,15 +691,12 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
         advance_animation();
         if (is_passing_frame(15.0f)) {
             spawn_child();
-            pending_spawns = pending_spawns - 1;
+            pending_spawns -= 1;
         }
         update_ground_contact();
         break;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjEneBm3FlyNest::update_down_state(s32 reason) {
     Vec pos;
@@ -746,8 +740,6 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneBm3FlyNest::update_state(s32 reason) {
     switch (reason) {
@@ -797,7 +789,7 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
     case ENEMY_STATE_UPDATE:
         if (is_passing_frame(15.0f)) {
             spawn_child();
-            pending_spawns = pending_spawns - 1;
+            pending_spawns -= 1;
         }
         advance_animation();
         update_ground_contact();
@@ -935,7 +927,7 @@ s32 TObjEneBm3FlyNest::has_free_attack_slot(u16 id) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;
@@ -983,7 +975,7 @@ void TObjEneBm3FlyNest::handle_attachment_sample(NJS_OBJECT *object) {
         bm3_fly_nest_sample_cursor = pos + 1;
         forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, pos);
     }
-    TObjEneBm3FlyNest::capture_attachment(object);
+    capture_attachment(object);
 }
 
 void TObjEneBm3FlyNest::render() {
@@ -1044,12 +1036,12 @@ void TObjEneBm3FlyNest::render() {
                 if (mode == STATE_APPEAR) {
                     bm3_fly_nest_attachment_index = 0;
                     bm3_fly_nest_sample_cursor = carry_origins;
-                    set_chunk_model_node_callback(TObjEneBm3FlyNest::handle_attachment_sample);
+                    set_chunk_model_node_callback(handle_attachment_sample);
                 } else {
-                    set_chunk_model_node_callback(TObjEneBm3FlyNest::capture_attachment);
+                    set_chunk_model_node_callback(capture_attachment);
                 }
                 rotate_matrix_y(0, rotation.y);
-                TObjEneDD::enable_model_depth_write();
+                enable_model_depth_write();
                 toggle_particle_effect();
                 if (res == 1) {
                     draw();
@@ -1116,7 +1108,7 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
         post_translate_matrix(&this->position.x);
         translate_matrix(0, 0.0f, -5.0f, 0.0f);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         set_motion_packed_rotation();
         draw_model_motion(this->model, motion, motion_frame);

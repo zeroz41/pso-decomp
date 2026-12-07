@@ -23,7 +23,10 @@ s32 sj_memory_buffer_is_chunk_available(SjMemoryBuffer* sj_memory_buffer, s32 si
     }
     *available_size = n;
     middleware_interrupt_lock_leave();
-    { u32 r = (u32)__cntlzw(requested_size - n) >> 5; return r; }
+    if (n != requested_size) {
+        return 0;
+    }
+    return 1;
 }
 
 void sj_memory_buffer_unget_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, SjChunk* sj_chunk) {
@@ -117,8 +120,6 @@ void sj_memory_buffer_get_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, s32 
     middleware_interrupt_lock_leave();
 }
 
-#pragma optimize_for_size on
-
 s32 sj_memory_buffer_get_available(SjMemoryBuffer* sj_memory_buffer, s32 side) {
     SjErrorCallback error_callback;
 
@@ -156,8 +157,6 @@ void sj_memory_buffer_destroy(SjMemoryBuffer* sj_memory_buffer) {
     }
 }
 
-#pragma push
-#pragma optimize_for_size off
 SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s32 i;
     SjMemoryBuffer *s;
@@ -181,11 +180,9 @@ SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s->read_position = 0;
     return s;
 }
-#pragma pop
 
 void sj_memory_buffer_shutdown(void) {
-    s32 ref_count;
-    ref_count = sj_memory_buffer_init_count - 1;
+    s32 ref_count = sj_memory_buffer_init_count - 1;
     sj_memory_buffer_init_count = ref_count;
     if (ref_count == 0) {
         memset(&sj_memory_buffer_pool, 0, sizeof(sj_memory_buffer_pool));

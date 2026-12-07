@@ -8,7 +8,7 @@
 struct NJS_POINT2;
 
 struct TWindowSimpleStatus : public TWindowBase {
-    TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor);
+    TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor);
     virtual ~TWindowSimpleStatus();
     static const char *class_name;
     void draw_background(WindowDrawContext *ctx);

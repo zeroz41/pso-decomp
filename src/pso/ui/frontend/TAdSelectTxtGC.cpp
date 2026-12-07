@@ -53,7 +53,7 @@ void free_select_gamen_texture() {
 }
 
 TAdSelectTxtGC::TAdSelectTxtGC(TObject *parent, TAdSelectTxtLayout *layout, s32 value) : TObject(parent) {
-    this->m_name = TAdSelectTxtGC::class_name;
+    this->m_name = class_name;
     this->init_slot_entries(layout, value);
 }
 
@@ -72,7 +72,7 @@ void TAdSelectTxtGC::init_slot_entries(TAdSelectTxtLayout *layout, s32 value) {
 TAdSelectTxtGC::~TAdSelectTxtGC() {}
 
 void TAdSelectTxtGC::run_task() {
-    spawn_count = spawn_count + 1;
+    spawn_count += 1;
     if (spawn_count % 3 == 0 && spawn_count / 3 < 8) {
         lines[spawn_count / 3] = new TAdSelectTxtSubGC(this, &entries[spawn_count / 3]);
     }
@@ -140,6 +140,5 @@ void disp_data_part2::clear() {
     for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
         appearance_data[i] = 0;
     }
-    proportions.y = 0.0f;
-    proportions.x = 0.0f;
+    proportions.x = proportions.y = 0.0f;
 }

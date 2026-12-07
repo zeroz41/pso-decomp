@@ -78,13 +78,9 @@ TCameraController *TCameraFixed::create() {
     return new TCameraFixed();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
-    f32 dist;
-    dist = xyz_distance(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
+    f32 dist = xyz_distance(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
     VecCopy(&look_goal, goal);
     VecCopy(&look_at, &camera_ctrl_instance->tgt);
     if (frames == 0) {
@@ -96,7 +92,7 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     d.x = look_goal.x - camera_ctrl_instance->pos.x;
     d.y = look_goal.y - camera_ctrl_instance->pos.y;
     d.z = look_goal.z - camera_ctrl_instance->pos.z;
-    if (0.0f != vector_length(&d)) {
+    if (vector_length(&d) != 0.0f) {
         normalize_vector(&d);
     }
     look_goal.x = __fmadds(d.x, dist, camera_ctrl_instance->pos.x);
@@ -106,8 +102,6 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     frame = 0;
     set_fixed_camera_override(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
 }
-
-#pragma pop
 
 TCameraPan::~TCameraPan() {
     reset_camera_to_local_player();

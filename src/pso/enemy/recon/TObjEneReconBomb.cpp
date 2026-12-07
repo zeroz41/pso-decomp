@@ -74,8 +74,6 @@ TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const V
 
 TObjEneReconBomb::~TObjEneReconBomb() {}
 
-extern "C" {
-
 void TObjEneReconBomb::run_task() {
     Vec pos;
     s32 i;
@@ -128,8 +126,7 @@ void TObjEneReconBomb::run_task() {
         spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID &&
-                !pl->is_actor_dead()) {
+            if (is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID && !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
                     attack.kind = ATTACK_KIND_PHYSICAL;
@@ -167,7 +164,7 @@ void TObjEneReconBomb::render() {
     pop_matrix();
     push_matrix();
     translate_matrix(0, position.x, 0.1f + ground_y, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
+    direction_to_rotation_xz(&ground_normal, &rot_a, &rot_b);
     rotate_matrix_z(0, rot_b);
     rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
     height = position.y - ground_y;
@@ -199,5 +196,4 @@ s32 TObjEneReconBomb::has_player_nearby() {
         }
     }
     return near;
-}
 }

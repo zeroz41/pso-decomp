@@ -31,7 +31,7 @@ const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
 s32 story_select_cursor;
 
 TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
-    m_name = TAdStorySelectGC::class_name;
+    m_name = class_name;
     story_select_cursor = EPISODE_1;
     cursor = 0;
     guide = 0;
@@ -68,10 +68,8 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
         }
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(
-        0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_STORY_SELECT, TEXT_STORY_SELECT_TITLE)));
-    guide->set_line(1, reinterpret_cast<const char *>(
-                           get_localized_text_entry(TEXT_GROUP_STORY_SELECT, TEXT_STORY_SELECT_FIRST_GUIDE)));
+    guide->set_line(0, get_localized_text_entry(TEXT_GROUP_STORY_SELECT, TEXT_STORY_SELECT_TITLE));
+    guide->set_line(1, get_localized_text_entry(TEXT_GROUP_STORY_SELECT, TEXT_STORY_SELECT_FIRST_GUIDE));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
 
@@ -80,13 +78,13 @@ TAdStorySelectGC::~TAdStorySelectGC() {}
 void TAdStorySelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (story_select_cursor != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(
-                               TEXT_GROUP_STORY_SELECT, cursor->selection_index() + TEXT_STORY_SELECT_FIRST_GUIDE)));
+        guide->set_line(1, get_localized_text_entry(TEXT_GROUP_STORY_SELECT,
+                                                    cursor->selection_index() + TEXT_STORY_SELECT_FIRST_GUIDE));
     }
     story_select_cursor = cursor->selection_index();
     switch (cursor->confirmation_result()) {
     case 1:
-        switch (TAdStorySelectGC::get_story_select()) {
+        switch (get_story_select()) {
         case EPISODE_1:
             select_episode(EPISODE_1);
             break;

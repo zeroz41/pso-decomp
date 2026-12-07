@@ -20,8 +20,7 @@
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
 TWindowMessage *TAdYesNoBaseGC::create_message_window() {
-    TWindowMessage *window;
-    window = create_message_window_for_size(&this->message_position, &this->message_size);
+    TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
     window->append_line(get_message_text(), 1);
     return window;
 }
@@ -36,9 +35,9 @@ TWindowMenu *TAdYesNoBaseGC::create_menu_window() {
     return menu;
 }
 
-void TAdYesNoBaseGC::init_parts(void *position, void *size) {
-    copy_vec2(&message_position, position);
-    copy_vec2(&message_size, size);
+void TAdYesNoBaseGC::init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size) {
+    copy_vec2(&message_position, const_cast<NJS_POINT2 *>(position));
+    copy_vec2(&message_size, const_cast<NJS_POINT2 *>(size));
 }
 
 void TAdYesNoBaseGC::run_dialog() {
@@ -114,7 +113,7 @@ TAdYesNoBaseGC::~TAdYesNoBaseGC() {
 TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
     void *o;
     void *o2;
-    m_name = TAdYesNoBaseGC::class_name;
+    m_name = class_name;
     state_frames = 0;
     message_position.x = 46.0f;
     message_position.y = 131.0f;

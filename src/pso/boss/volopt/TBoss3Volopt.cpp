@@ -62,6 +62,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_lifetimes off
+
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",
     "fe_obj_vo_mo_dai_aka.gj",
@@ -222,7 +224,7 @@ BOOL TBoss3VoloptP02::is_mode_0() {
 }
 
 int TBoss3VoloptP01::is_broken() {
-    return (behavior_flags >> 18) & 1;
+    return (behavior_flags & 0x40000) != 0;
 }
 
 void TObject::pause_update() {
@@ -369,9 +371,8 @@ TBoss3Volopt::~TBoss3Volopt() {
 }
 
 void TBoss3Volopt::load_resources() {
-    s32 v2;
+    s32 v2 = TObjEneDD::check_v2_mode();
     BmlResource *resource;
-    v2 = TObjEneDD::check_v2_mode();
     if (v2 != 0) {
         resource = new BmlResource(5, &bm_boss3_volopt_ap_resource_descriptor, 0, 0, NULL);
         boss3_volopt_resources = resource;
@@ -410,7 +411,7 @@ void TBoss3Volopt::free_parts() {
     TBoss3VoloptMonitor::release();
 }
 
-void *TBoss3Volopt::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3Volopt::create(EnemyPlacement *set_data) {
     return new TBoss3Volopt(set_data);
 }
 
@@ -1129,8 +1130,6 @@ void TBoss3Volopt::update_phase2() {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
 #pragma fp_contract on
 
 void TBoss3Volopt::spawn_parts() {
@@ -1161,7 +1160,6 @@ void TBoss3Volopt::spawn_parts() {
 }
 
 #pragma fp_contract reset
-#pragma pop
 
 // Not called anywhere in the game, so the linker drops it; its 400.0f still
 // takes its place in this file's constant pool.
@@ -1208,9 +1206,6 @@ BOOL TBoss3Volopt::is_dead() {
     return volopt_death_active;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 s32 TBoss3Volopt::shuffle_p01_order() {
     s32 count;
     s32 i;
@@ -1241,20 +1236,21 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     return count;
 }
 
-#pragma pop
-
 void TBoss3Volopt::set_primary_p01s(s32 count) {
     s32 i;
     TBoss3VoloptP01 *p01;
+    s16 id; // held signed, like TBoss3VoloptCageShot::entity_id
     if (count == 0) {
         return;
     }
-    p01 = (TBoss3VoloptP01 *)find_entity_by_id(((volatile u16 *)volopt_target_entity_ids)[volopt_p01_order[0]]);
+    id = volopt_target_entity_ids[volopt_p01_order[0]];
+    p01 = (TBoss3VoloptP01 *)find_entity_by_id(id);
     if (p01 != NULL) {
         p01->set_primary(1);
     }
     for (i = 1; i < count; i++) {
-        p01 = (TBoss3VoloptP01 *)find_entity_by_id(((volatile u16 *)volopt_target_entity_ids)[volopt_p01_order[i]]);
+        id = volopt_target_entity_ids[volopt_p01_order[i]];
+        p01 = (TBoss3VoloptP01 *)find_entity_by_id(id);
         if (p01 != NULL) {
             p01->set_primary(0);
         }

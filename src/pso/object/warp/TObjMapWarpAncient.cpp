@@ -92,7 +92,7 @@ TObjMapWarpAncient::TObjMapWarpAncient(TObject *parent, ObjectSetData *set_data)
 TObjMapWarpAncient::~TObjMapWarpAncient() {}
 
 void TObjMapWarpAncient::run_task() {
-    if ((s32)set_params[1] >= 0) {
+    if (set_params[1] >= 0) {
         beam_frame += 4.0f;
         if ((beam_motion->nbFrame - 1) < beam_frame) {
             beam_frame = 0.0f;
@@ -102,7 +102,7 @@ void TObjMapWarpAncient::run_task() {
 }
 
 void TObjMapWarpAncient::draw_debug_destinations() {
-    if ((s32)set_params[1] < 0) {
+    if (set_params[1] < 0) {
         set_debug_text_color(0xFF00FF);
         debug_printf_at(0x130021, "<- ONE WAY (POSITIVE: NORMAL)");
         set_debug_text_color(0xF0F0F0FF);
@@ -120,7 +120,7 @@ void TObjMapWarpAncient::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         begin_effect_render();
-        if ((s32)set_params[1] >= 0) {
+        if (set_params[1] >= 0) {
             set_texture_list(beam_textures);
             draw_ginja_model_with_motion(beam_model, beam_motion, beam_frame);
         }
@@ -144,7 +144,7 @@ TObjGoalWarpAncient::TObjGoalWarpAncient(TObject *parent, ObjectSetData *set_dat
     beam_model = get_ancient_warp_model(1);
     gawa_model = get_ancient_warp_model(3);
     naka_model = get_ancient_warp_model(5);
-    if ((s32)set_params[2] < 0) {
+    if (set_params[2] < 0) {
         beam_textures = get_goal_beam_textures();
     } else {
         beam_textures = get_archive_textures(1);
@@ -153,7 +153,7 @@ TObjGoalWarpAncient::TObjGoalWarpAncient(TObject *parent, ObjectSetData *set_dat
     naka_textures = get_archive_textures(5);
     beam_motion = register_warp(0);
     naka_motion = register_warp(2);
-    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && (s32)set_params[2] >= 0) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] >= 0) {
         queue_destruction();
     }
     if (is_split_screen() == 1) {
@@ -180,7 +180,7 @@ void TObjGoalWarpAncient::run_task() {
 void TObjGoalWarpAncient::debug_print_area_num() {
     TObjAreaWarp::debug_print_area_num();
     set_debug_text_color(0xFF00FF);
-    if ((s32)set_params[2] < 0) {
+    if (set_params[2] < 0) {
         beam_textures = get_goal_beam_textures();
         debug_printf_at(0x130022, "<- GOAL (POSITIVE: START)");
     } else {

@@ -83,8 +83,8 @@ void TObjEneDf2Bringer_Eff_Rush::run_task() {
 void TObjEneDf2Bringer_Eff_Rush::render() {}
 
 void init_bringer_effect_tables(void) {
-    s32 angle;
-    Vec *v;
+    s32 angle = 0;
+    Vec *v = bringer_effect_vec_table;
     f32 green;
     s32 i;
     u32 blue;
@@ -93,8 +93,6 @@ void init_bringer_effect_tables(void) {
     s32 j;
     f32 sn;
     f32 cs;
-    angle = 0;
-    v = bringer_effect_vec_table;
     for (i = 0; i < ARRAY_COUNT(bringer_effect_vec_table); i++) {
         sn = sin_table_lookup(angle);
         cs = cos_table_lookup(angle);
@@ -105,13 +103,13 @@ void init_bringer_effect_tables(void) {
         v++;
     }
 
-    blue = (u8)((u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand())));
+    blue = (u8)(u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
     green = floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
-    c = (((u8)((u32)green)) << 8) | blue;
+    c = (((u8)(u32)green) << 8) | blue;
     p = bringer_effect_color_table;
     for (j = 0; j < ARRAY_COUNT(bringer_effect_color_table); j++) {
         c = ((u16)c) << 8;
-        c |= (u8)((u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand())));
+        c |= (u8)(u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
         *p = c;
         p++;
     }
@@ -158,8 +156,7 @@ void TObjEneDf2BringerRing::update_vertex_colors() {
     s32 i;
     s32 n;
     TrailStripVertex *p;
-    u32 c;
-    c = (u32)floor_to_float(255.0f * alpha) << 24;
+    u32 c = (u32)floor_to_float(255.0f * alpha) << 24;
     n = frame;
     p = vertices;
     for (i = n; i < 12; i++) {
@@ -184,7 +181,7 @@ void TObjEneDf2BringerRing::run_task() {
         update_vertex_positions();
         break;
     case STATE_FADE_OUT:
-        alpha = alpha - 0.05f;
+        alpha -= 0.05f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
             queue_destruction();

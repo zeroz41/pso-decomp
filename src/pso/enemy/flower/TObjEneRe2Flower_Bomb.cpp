@@ -126,7 +126,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
         rot.x = ANGLE_DEGREES(180);
         rot.y = heading;
         rot.z = 0;
-        effect = static_cast<TParticleCtrl *>(spawn_particle_effect_with_rotation(&start_position, &rot, 208, 0x40));
+        effect = spawn_particle_effect_with_rotation(&start_position, &rot, 208, 0x40);
         if (effect != NULL) {
             effect->enable();
         }
@@ -145,13 +145,11 @@ void TObjEneRe2Flower_Bomb::render() {
 // file's pool already holds 30.0.
 s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                                       AreaAttackHistory *history, f32 range) {
-    s32 result;
-    s32 flags;
+    s32 result = 0;
+    s32 flags = 0;
     TObjChara *p;
     s32 i;
     s32 ok;
-    result = 0;
-    flags = 0;
     if (this->owner == 0) {
         return 0;
     }

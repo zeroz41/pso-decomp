@@ -40,7 +40,7 @@ public:
     virtual void close();
     virtual void recv();
     virtual short send(u8 *data);
-    virtual short send(u8 *data, size_t size);
+    virtual short send(void *data, size_t size);
 
     static s16 handle_socket_event(s16 received, NetworkReceivePrefix *event);
 };

@@ -18,8 +18,6 @@ u8 runListNum;
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
-#pragma opt_common_subs on
 void UpdateRoomDistances(void) {
     SND_FVECTOR d;
     SND_ROOM *r;
@@ -49,7 +47,6 @@ void UpdateRoomDistances(void) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 void CheckRoomStatus(void) {
     SND_LISTENER *li;
@@ -181,12 +178,10 @@ void CheckRoomStatus(void) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 static inline void CalcDoorParameters_S3D(SND_DOOR *door) {
     f32 f;
-    f32 v;
-    v = door->open;
+    f32 v = door->open;
     f = (1.f - door->open) * door->dampen;
     door->input.volA = door->fxVol * v;
     door->input.volB = 0;
@@ -229,7 +224,6 @@ void CheckDoorStatus(void) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 static inline f32 sqrtf_S3D(f32 x) {
     static const f64 _half = .5;
@@ -338,7 +332,6 @@ void CalcEmitter(SND_EMITTER *em, f32 *vol, f32 *doppler, f32 *xPan, f32 *yPan, 
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 static inline u8 clip127_S3D(u8 v) {
     if (v > 0x7f) {
@@ -394,7 +387,7 @@ void EmitterShutdown(SND_EMITTER *em) {
     }
     em->flags = (u16)em->flags;
     if (em->vid != 0xFFFFFFFF) {
-        synthSendKeyOff((int)(em->vid));
+        synthSendKeyOff((int)em->vid);
     }
 }
 
@@ -451,9 +444,6 @@ SND_EMITTER default_em_S3D;
 
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 void AddRunningEmitter(SND_EMITTER *em, f32 vol) {
     s32 i;
@@ -497,9 +487,6 @@ void AddRunningEmitter(SND_EMITTER *em, f32 vol) {
 #pragma pop
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 u32 AddStartingEmitter(SND_EMITTER *em, f32 vol, f32 xPan, f32 yPan, f32 zPan, f32 pitch) {
     s32 i;
@@ -552,9 +539,6 @@ u32 AddStartingEmitter(SND_EMITTER *em, f32 vol, f32 xPan, f32 yPan, f32 zPan, f
 #pragma pop
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 #pragma bool off
 void StartContinousEmitters(void) {
@@ -614,7 +598,6 @@ void StartContinousEmitters(void) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 #pragma bool off
 static inline void ClearStartList_S3D(void) {

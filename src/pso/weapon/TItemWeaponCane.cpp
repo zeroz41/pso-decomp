@@ -8,17 +8,17 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponCane::create(u8 *item) {
+TItem *TItemWeaponCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponCane::TItemWeaponCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponCane::TItemWeaponCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale = 1.0f;
     attack_spawned = 0;
-    if (item[2] >= 4U) {
+    if (item->data1.data_u8[2] >= 4U) {
         set_color_node(-1);
     }
 }

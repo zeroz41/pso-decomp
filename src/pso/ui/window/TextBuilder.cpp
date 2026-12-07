@@ -18,8 +18,7 @@ void text_builder_reset(void) {
 }
 
 void text_builder_append(const char *str) {
-    s32 num;
-    num = bounded_strlen(str, (u32)255);
+    s32 num = bounded_strlen(str, 255);
     strncpy(text_builder_write_cursor, str, num);
     text_builder_write_cursor[num] = 0;
     text_builder_write_cursor += num;
@@ -27,9 +26,8 @@ void text_builder_append(const char *str) {
 
 s8 *copy_message_page_text(const s8 *text) {
     const s8 *s = text;
-    s32 sjis;
+    s32 sjis = 0;
     s8 *d;
-    sjis = 0;
     if (current_language == LANGUAGE_JAPANESE) {
         sjis = 1;
     }
@@ -149,7 +147,7 @@ void TWindowSubStatusDisp::append_play_time(u32 time) {
     append_padded_number(h, 2);
     text_builder_append("'");
     u32 m = rem / 60U;
-    rem = rem % 60U;
+    rem %= 60U;
     append_padded_number(m, 2);
     text_builder_append("\"");
     append_padded_number(rem, 2);

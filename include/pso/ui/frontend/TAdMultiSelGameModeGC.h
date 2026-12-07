@@ -51,7 +51,7 @@ public:
     void run_state_1();
     void run_state_0();
 
-    s32 state;                       // 0x1C: run_task's step (state_id)
+    state_id state;                  // 0x1C: run_task's step
     mode_id mode;                    // 0x20: the ctor's mode; update_transition_state picks the next scene by it
     s32 selection;                   // 0x24: the cursor's line this frame
     s32 prev_selection;              // 0x28: last frame's; the guide text follows a change

@@ -20,8 +20,8 @@ void TObjNpcFemale::load_resources() {
 }
 
 void TObjNpcFemale::free_resources() {
-    if (shared_resource != 0U) {
-        shared_resource = 0U;
+    if (shared_resource != 0) {
+        shared_resource = 0;
     }
 }
 

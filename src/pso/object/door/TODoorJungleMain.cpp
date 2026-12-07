@@ -83,10 +83,6 @@ s32 is_any_player_near(TObjBase *door);
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;
@@ -94,7 +90,7 @@ NJS_TEXLIST *door_jungle_main_gvm_texture;
 TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    motion = get_bml_motion(TODoorJungleMain::bml_resource, 0);
+    motion = get_bml_motion(bml_resource, 0);
     animation_step = 1.0f;
     animation_end_frame = 0.0f;
     init_collision_body_parts(this, TODoorJungleMain_collision_body_parts, 1);
@@ -132,7 +128,7 @@ void TODoorJungleMain::run_task() {
         flag = 0;
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
-        if ((f32)(u32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(u32)(motion->nbFrame - 1)) {
+        if ((f32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(motion->nbFrame - 1)) {
             set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
@@ -141,9 +137,9 @@ void TODoorJungleMain::run_task() {
         } else {
             flag = 1;
         }
-        if (animation_end_frame > (f32)(u32)(motion->nbFrame - 1)) {
+        if (animation_end_frame > (f32)(motion->nbFrame - 1)) {
             flag = 0;
-            animation_end_frame = (f32)(u32)(motion->nbFrame - 1);
+            animation_end_frame = (f32)(motion->nbFrame - 1);
         } else {
             play_persistent_sound(0x43220, this, &this->position, 0, 0);
         }
@@ -151,8 +147,8 @@ void TODoorJungleMain::run_task() {
             if (++smoke_timer % 30 == 0) {
                 Vec a = { 40.0f, 0.0f, 0.0f };
                 Vec b = { -40.0f, 0.0f, 0.0f };
-                set_matrix_identity((u8 *)&mtx);
-                translate_matrix_vec3((u8 *)&mtx, (u8 *)&this->position);
+                set_matrix_identity(mtx);
+                translate_matrix_vec3(mtx, &this->position);
                 rotate_matrix_y(mtx, this->rotation.y);
                 matrix_mult_vec(mtx, &a, &a);
                 matrix_mult_vec(mtx, &b, &b);
@@ -206,11 +202,11 @@ void TODoorJungleMain::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         if (door_flags & DOOR_FLAG_UNLOCKED) {
-            draw_ginja_model_with_motion(get_bml_model(TODoorJungleMain::bml_resource, 3), motion, animation_end_frame);
+            draw_ginja_model_with_motion(get_bml_model(bml_resource, 3), motion, animation_end_frame);
         } else {
-            draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, 3));
+            draw_ginja_object(get_bml_model(bml_resource, 3));
             for (i = 0; i < ARRAY_COUNT(ids) - switch_count; i++) {
-                draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, ids[i]));
+                draw_ginja_object(get_bml_model(bml_resource, ids[i]));
             }
         }
         pop_matrix();
@@ -218,7 +214,7 @@ void TODoorJungleMain::render() {
 }
 
 void TODoorJungleMain::load_resources() {
-    TODoorJungleMain::bml_resource = new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
+    bml_resource = new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
     door_jungle_main_gvm_texture = LoadPvmFileTls("o_jungle_doormain.gvm");
 }
 
@@ -228,9 +224,9 @@ void TODoorJungleMain::free_static_resources() {
         safe_free(door_jungle_main_gvm_texture);
         door_jungle_main_gvm_texture = NULL;
     }
-    if (TODoorJungleMain::bml_resource != NULL) {
-        delete (BmlResource *)TODoorJungleMain::bml_resource;
-        TODoorJungleMain::bml_resource = NULL;
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
     }
 }
 
@@ -253,12 +249,11 @@ void unload_jungle_key_slots() {
 }
 
 s32 is_any_player_near(TObjBase *door) {
-    f32 max_dist_sq;
+    f32 max_dist_sq = 2500.0f;
     s32 player_floor;
     s32 client;
     s32 current_floor;
     TObjPlayer *player;
-    max_dist_sq = 2500.0f;
     for (client = 0; client < 4; client++) {
         player = get_player_by_client_id(client);
         if (player != NULL) {
@@ -275,7 +270,7 @@ s32 is_any_player_near(TObjBase *door) {
 
 void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if ((state != NULL) && (state->flags == 1)) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
         if (live == 0) {
             this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
             set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);

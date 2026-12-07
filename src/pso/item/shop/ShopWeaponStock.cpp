@@ -18,9 +18,9 @@
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
 
+#pragma optimization_level 1
+
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;
@@ -31,7 +31,6 @@ s32 shop_weapon_stock_generated_flags[4];
 TItemData *shop_weapon_stock_buffers[4]; // each stock table's generated items, 16 of 0x14 bytes
 
 #pragma push
-#pragma optimization_level 1
 #pragma pool_data off
 
 void load_weapon_random_tables(void) {
@@ -69,9 +68,6 @@ void load_weapon_random_tables(void) {
 
 #pragma pop
 
-#pragma push
-#pragma optimization_level 1
-
 void free_weapon_random_tables(void) {
     s32 i;
     for (i = ARRAY_COUNT(shop_weapon_stock_buffers) - 1; i >= 0; i--) {
@@ -86,11 +82,6 @@ void free_weapon_random_tables(void) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void mark_shop_weapon_sold_out(s32 index, s32 slot) {
     TItemData *arr = shop_weapon_stock_buffers[slot];
     if (index >= 0 && index <= 15) {
@@ -100,25 +91,13 @@ void mark_shop_weapon_sold_out(s32 index, s32 slot) {
     }
 }
 
-#pragma pop
-
 void clear_shop_weapon_flags(void) {
     memset(shop_weapon_stock_generated_flags, 0, sizeof(shop_weapon_stock_generated_flags));
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
-    ItemDataBytes *arr = (ItemDataBytes *)shop_weapon_stock_buffers[tbl];
-    *(ItemDataBytes *)dst = arr[idx];
+    __memcpy(dst, &shop_weapon_stock_buffers[tbl][idx], sizeof(TItemData));
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-#pragma dont_inline on
 
 void generate_shop_weapon_stock(s32 tbl) {
     long long row_offset;
@@ -180,8 +159,8 @@ void generate_shop_weapon_stock(s32 tbl) {
             roll_shop_weapon_special(&item);
             roll_shop_weapon_first_bonus(&item);
             roll_shop_weapon_second_bonus(&item);
-            item.data1.data_u8[10] = 0;
-            item.data1.data_u8[11] = 0;
+            item.data1.weapon.attributes[2].area = 0;
+            item.data1.weapon.attributes[2].percent = 0;
             if (is_duplicate_shop_weapon(&item, tbl) == 1) {
                 stock[shop_weapon_stock_counts[tbl]++].copy_from(&item);
             }
@@ -190,15 +169,10 @@ void generate_shop_weapon_stock(s32 tbl) {
     }
 }
 
-#pragma pop
-
 void generate_shop_weapon_stock_at_level(s32 shop, s32 level) {
     shop_weapon_stock_level = level;
     generate_shop_weapon_stock(shop);
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void roll_shop_weapon_grind(TItemData *item) {
     ShopRollRange *lo;
@@ -229,11 +203,6 @@ void roll_shop_weapon_grind(TItemData *item) {
         item->data1.data_u8[3] = m;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void roll_shop_weapon_special(TItemData *item) {
     ShopPool pool;
@@ -269,11 +238,6 @@ void roll_shop_weapon_special(TItemData *item) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void roll_shop_weapon_first_bonus(TItemData *item) {
     ShopPool pool;
     ShopPoolEntry *e;
@@ -304,31 +268,26 @@ void roll_shop_weapon_first_bonus(TItemData *item) {
     pool.shuffle_n_times(3);
     v = pool.pop();
     if (v != -1) {
-        item->data1.data_u8[6] = v;
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].area = v;
+        item->data1.weapon.attributes[0].percent = 0;
     } else {
-        item->data1.data_u8[6] = 0;
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].area = 0;
+        item->data1.weapon.attributes[0].percent = 0;
         v = 0;
     }
     switch (v) {
     case 0:
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].percent = 0;
         break;
     default:
         x = (s32)((hi + 1) * ((1.0f / 32768.0f) * (f32)rand()));
         if (x < lo) {
             x = lo;
         }
-        item->data1.data_u8[7] = shop_weapon_bonus_table[x];
+        item->data1.weapon.attributes[0].percent = shop_weapon_bonus_table[x];
         break;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void roll_shop_weapon_second_bonus(TItemData *item) {
     ShopPool pool;
@@ -364,27 +323,22 @@ void roll_shop_weapon_second_bonus(TItemData *item) {
             v = 0;
             break;
         }
-    } while (v == item->data1.data_u8[6]);
-    item->data1.data_u8[8] = v;
-    item->data1.data_u8[9] = 0;
+    } while (v == item->data1.weapon.attributes[0].area);
+    item->data1.weapon.attributes[1].area = v;
+    item->data1.weapon.attributes[1].percent = 0;
     switch (v) {
     case 0:
-        item->data1.data_u8[9] = 0;
+        item->data1.weapon.attributes[1].percent = 0;
         break;
     default:
         x = (s32)((hi + 1) * ((1.0f / 32768.0f) * (f32)rand()));
         if (x < lo) {
             x = lo;
         }
-        item->data1.data_u8[9] = shop_weapon_bonus_table[x];
+        item->data1.weapon.attributes[1].percent = shop_weapon_bonus_table[x];
         break;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 is_duplicate_shop_weapon(TItemData *item, s32 tbl) {
     s32 n;
@@ -406,8 +360,6 @@ s32 is_duplicate_shop_weapon(TItemData *item, s32 tbl) {
     return (n <= 1) ? 1 : 0;
 }
 
-#pragma pop
-
 s32 level_to_reward(s32 shop_weapon_stock_level) {
     if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 10)) {
         return 10;
@@ -428,7 +380,7 @@ s32 level_to_reward(s32 shop_weapon_stock_level) {
 }
 
 s32 get_level_tier(s32 level) {
-    if ((s32)shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
+    if (shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
         if ((level >= 1) && (level <= 10)) {
             return 0;
         }

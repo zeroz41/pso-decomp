@@ -1,7 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/window/TWindowShop.h"
@@ -224,7 +221,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     }
     if (this->confirm_window == NULL) {
         this->confirm_window =
-            create_yes_no_window(get_window_layout_position(43), (this->player->get_entity_id()), NULL, NULL);
+            create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->confirm_window->set_ready_flag();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);
@@ -235,8 +232,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
 void TShopKeepItemWindow::update_number_input() {
     f32 scale;
     s32 entity_id;
-    TWindowInputNumber *w;
-    w = this->number_window;
+    TWindowInputNumber *w = this->number_window;
     if ((w != NULL) && w->is_confirmed()) {
         if (this->confirm_window == NULL) {
             entity_id = this->player->get_entity_id();
@@ -263,8 +259,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
     s32 base;
     s32 r;
     s32 i;
-    TWindowMenu *win;
-    win = this->confirm_window;
+    TWindowMenu *win = this->confirm_window;
     if (win != NULL && win->is_decided()) {
         base = get_split_screen_slot();
         r = this->confirm_window->get_selected_value();

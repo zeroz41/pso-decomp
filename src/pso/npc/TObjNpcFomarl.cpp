@@ -20,8 +20,8 @@ void TObjNpcFomarl::load_resources() {
 }
 
 void TObjNpcFomarl::free_resources() {
-    if (shared_resource != 0U) {
-        shared_resource = 0U;
+    if (shared_resource != 0) {
+        shared_resource = 0;
     }
 }
 

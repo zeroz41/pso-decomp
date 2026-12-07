@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma defer_codegen off
 #include "pso/npc/TObjNpcKenkyu.h"
 #include "pso/map/Episode.h"
@@ -31,22 +32,16 @@ extern const char *quest_list_challenge_name;
 extern __declspec(section ".rodata") const ChallengeWindowExtentResource quest_list_challenge_window_extent[1];
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 const char *get_selected_quest_text(void) {
     if (quest_list_challenge_active_instance != NULL) {
-        TWindowMenuIconLine *window = quest_list_challenge_active_instance->list_window;
-        if (window != NULL) {
-            return reinterpret_cast<const char *>(get_quest_list_text(
-                quest_list_challenge_active_instance->text_group,
-                quest_list_challenge_active_instance->entries[window->get_cursor_value()].title_text));
+        if (quest_list_challenge_active_instance->list_window != NULL) {
+            s32 cursor = quest_list_challenge_active_instance->list_window->get_cursor_value();
+            return get_quest_list_text(quest_list_challenge_active_instance->text_group,
+                                       quest_list_challenge_active_instance->entries[cursor].title_text);
         }
     }
     return NULL;
 }
-
-#pragma pop
 
 void TQuestListChallenge::close_windows() {
     if (confirmation != NULL) {
@@ -127,11 +122,6 @@ static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *posit
     return TWindowMessage::create(position, size, rows, client);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline off
-#pragma inline_depth(1)
-
 void TQuestListChallenge::update_selection() {
     s32 sel;
     s32 id;
@@ -181,8 +171,6 @@ void TQuestListChallenge::update_selection() {
     }
 }
 
-#pragma pop
-
 void TQuestListChallenge::create_quest_list_window() {
     s32 id;
     s32 i;
@@ -195,7 +183,7 @@ void TQuestListChallenge::create_quest_list_window() {
             e = get_quest_list_text(text_group, entries[i].title_text);
             list_window->add_list_entry(44, e, i);
         }
-        ((TWindowMenuIconLine *)list_window)->calc_content_extent();
+        list_window->calc_content_extent();
         set_state(QUEST_LIST_CHALLENGE_SELECT);
     }
 }

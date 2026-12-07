@@ -15,8 +15,6 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 
-extern "C" {
-
 void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     Vec pos;
     disp_data_part2 chr;
@@ -55,9 +53,8 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             {
                 TPlyCharData cd;
                 copy_player_visual_record(&cd.m_disp_part2, &chr);
-                TObjPlayer::begin_action_state(&cd);
-                TNpcPlayer::send_command(chr.char_class, t->item_count, (const TPlyInventoryItem *)t->items, t->level,
-                                         &cd);
+                begin_action_state(&cd);
+                TNpcPlayer::send_command(chr.char_class, t->item_count, t->items, t->level, &cd);
                 if (i == local_client_id) {
                     p = create_player_object(i, PLAYER_CONTROL_ROLE_LOCAL, &cd);
                 } else {
@@ -74,13 +71,12 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             p->technique_state.set_all_technique_levels(0xff);
             if (t->techniques != NULL) {
                 for (e = t->techniques; e->level != 0xff; e++) {
-                    TObjPlayer::set_technique_level_clamped(p, e->level, e->technique);
+                    set_technique_level_clamped(p, e->level, e->technique);
                 }
             }
             p->base_stats.meseta = 0;
         }
     }
-}
 }
 
 s32 client_cleared_stages(s32 client, s32 slot) {

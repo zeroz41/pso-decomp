@@ -126,7 +126,7 @@ struct TObjEneIllGill : public TObjEnemy {
     void move_toward_dest_with_detour();
     void render();
     void run_task();
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     static void free_effect();
     static void load_shared_resources();
 };

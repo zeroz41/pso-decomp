@@ -35,11 +35,11 @@ THunterGuildWarning *THunterGuildWarning::instance;
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 
-void *TLobby::create_tl05_object(TObjPlayer *player) {
+TShopSequence *TLobby::create_tl05_object(TObjPlayer *player) {
     return new THunterGuildSeqOnline_Server(tl_05, player);
 }
 
-void *create_lobby_object_05(TObjPlayer *player) {
+TShopSequence *create_lobby_object_05(TObjPlayer *player) {
     return new THunterGuildSeqOnline_Client(tl_05, player);
 }
 
@@ -117,12 +117,12 @@ int is_in_hunter_guild(int client_id) {
     return 0;
 }
 
-void *handle_main_phase(TObjPlayer *player) {
+TShopSequence *handle_main_phase(TObjPlayer *player) {
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         return THunterGuildSeqOffline::create(player);
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if ((s32)local_client_id == (s32)designated_client_id) {
+        if (local_client_id == designated_client_id) {
             return TLobby::create_tl05_object(player);
         }
         return create_lobby_object_05(player);
@@ -157,9 +157,6 @@ s32 get_guild_quest_list_stage(void) {
 int get_selected_quest_id() {
     return TQuestListOnline::get_selected_quest_id();
 }
-
-#pragma push
-#pragma optimization_level 3
 
 party_not_ready_reason_id THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     TObjPlayer *self;
@@ -199,20 +196,18 @@ party_not_ready_reason_id THunterGuildWarning::get_party_not_ready_reason(u16 cl
     return result;
 }
 
-#pragma pop
-
 THunterGuildWarning::THunterGuildWarning(TObject *object, hunter_guild_warning_mode_id initial_mode) : TObject(object) {
     m_name = hunter_guild_warning_name;
     mode = initial_mode;
     timer = 90;
     clear_windows(this);
     open_warning_windows(mode);
-    THunterGuildWarning::instance = this;
+    instance = this;
 }
 
 THunterGuildWarning::~THunterGuildWarning() {
     close_windows();
-    THunterGuildWarning::instance = NULL;
+    instance = NULL;
 }
 
 void THunterGuildWarning::run_task() {
@@ -308,18 +303,18 @@ void clear_guild_warning_on_guild_exit(void) {
 }
 
 s32 THunterGuildWarning::is_active() {
-    return (u8)((u8)(THunterGuildWarning::instance != 0));
+    return (u8)(instance != 0);
 }
 
 void THunterGuildWarning::create_instance(hunter_guild_warning_mode_id mode) {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance == NULL)) {
+    if ((is_split_screen_active() == 1) && (instance == NULL)) {
         new THunterGuildWarning(tl_05, mode);
     }
 }
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) &&
+    if ((is_split_screen_active() == 1) && (instance != NULL) &&
         THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
-        THunterGuildWarning::instance->TObject::queue_destruction();
+        instance->TObject::queue_destruction();
     }
 }

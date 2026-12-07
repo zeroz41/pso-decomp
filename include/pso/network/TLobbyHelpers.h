@@ -90,7 +90,6 @@ void TLobby::set_player_count(int a0) {
 #pragma push
 
 #pragma inline_depth(1)
-#pragma auto_inline off
 #pragma dont_inline off
 
 inline void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
@@ -106,9 +105,9 @@ inline void TLobby::bswap_header_fields(extended_game_command_header *header) {
     header->bswap();
 }
 
-inline void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
-    bswap_client_id_header((G_ClientIDHeader *)packet);
-    ((game_command *)packet)->send_to_client(client_id);
+inline void TLobby::bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) {
+    bswap_client_id_header(&packet->header);
+    packet->send_to_client(client_id);
 }
 
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
@@ -116,9 +115,9 @@ inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
     packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
 
-inline void TLobby::send_packet_60(void *packet) {
-    bswap_client_id_header((G_ClientIDHeader *)packet);
-    send_subcommand(static_cast<game_subcommand *>(packet));
+inline void TLobby::send_packet_60(G_ResumeGame_6x72 *packet) {
+    bswap_client_id_header(&packet->header);
+    send_subcommand(packet);
 }
 
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
@@ -149,10 +148,6 @@ TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
 }
 
 #pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
 
 void TPlyInventoryItem::bswap() {
     bswap_32(&m_flags);
@@ -210,15 +205,13 @@ inline void EnemyStateRecord::bswap() {
     bswap_16(reinterpret_cast<u16 *>(&damage));
 }
 
-u8 *copy_join_lobby_entry(u8 *to, u8 *from) {
-    TPlyJoinLobbyEntry *dst = (TPlyJoinLobbyEntry *)to;
-    TPlyJoinLobbyEntry *src = (TPlyJoinLobbyEntry *)from;
+TPlyJoinLobbyEntry *copy_join_lobby_entry(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src) {
     __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&dst->tag, &src->tag);
     dst->ip_addr = src->ip_addr;
     dst->client_id = src->client_id;
     __memcpy(dst->name, src->name, sizeof(dst->name));
     copy_char_data(&dst->char_data, &src->char_data);
-    return to;
+    return dst;
 }
 
 inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
@@ -233,8 +226,6 @@ inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
     __memcpy(dst->m_tech_levels, src->m_tech_levels, sizeof(dst->m_tech_levels));
     return dst;
 }
-
-#pragma pop
 
 inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
     m_primary_palette.copy(&src->m_primary_palette);
@@ -316,16 +307,16 @@ inline int TWindowMakeTeam::test_flag_1d_bit0() {
     return flags & 1;
 }
 
-u8 *get_access_key_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::access_key_input_buffer;
+char *get_access_key_input_buffer(void) {
+    return TAdEnterSerialAccessGC::access_key_input_buffer;
 }
 
 inline char *TLobby::init_serial_access() {
-    return TAdEnterSerialAccessGC::hex_to_decimal_string((const char *)get_raw_serial_input_buffer());
+    return TAdEnterSerialAccessGC::hex_to_decimal_string(get_raw_serial_input_buffer());
 }
 
-u8 *get_raw_serial_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::raw_serial_buffer;
+char *get_raw_serial_input_buffer(void) {
+    return TAdEnterSerialAccessGC::raw_serial_buffer;
 }
 
 const char *get_connection_message_text(s32 id) {
@@ -336,8 +327,8 @@ inline const char *get_online_message_text(s32 id) {
     return text_language_group_table[TEXT_GROUP_ONLINE_MESSAGES][id];
 }
 
-u8 *get_password_input_buffer(void) {
-    return ((u8 *)&TAdEnterPasswordGC::input_buffer);
+char *get_password_input_buffer(void) {
+    return TAdEnterPasswordGC::input_buffer;
 }
 
 inline void *TProtocol::operator new(size_t size) {

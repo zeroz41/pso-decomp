@@ -35,7 +35,7 @@ void request_active_window_close(void) {
 }
 
 void TWindowTradeRequest::close_request_window() {
-    short_mail_flags &= 0xFFFFFFF7;
+    short_mail_flags &= ~0x8;
     TWindowCtrl *controller = reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance);
     if (controller != NULL) {
         TWindowTradeRequest *request = controller->trade_request;
@@ -47,7 +47,7 @@ void TWindowTradeRequest::close_request_window() {
 }
 
 TWindowComCardFollower::TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
-    : TWindowBase((u8 *)&com_card_follower_window_descriptor, (s16)client, (u8 *)get_zero_vec2()) {
+    : TWindowBase(&com_card_follower_window_descriptor, (s16)client, get_zero_vec2()) {
     parent_window = parent;
     offset.x = ofs->x;
     offset.y = ofs->y;

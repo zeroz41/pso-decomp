@@ -73,8 +73,7 @@ void TObjDeadListWin::refresh_names() {
 
 void TObjDeadListWin::update_countdown() {
     s32 countdown;
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player == NULL) || player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         queue_destruction();
         return;
@@ -95,8 +94,7 @@ void TObjDeadListWin::update_countdown() {
 void TObjDeadListWin::build_dead_list_window() {
     char text[68];
     s32 i;
-    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)),
-                                             (const f32 *)dead_list_window_position, 1);
+    m_window_handle = TWindowMessage::create(get_window_layout_position(60), dead_list_window_position, 1);
     if (m_window_handle != NULL) {
         text[0] = 0;
         strcat(text, dead_list_text_prefix);
@@ -109,6 +107,6 @@ void TObjDeadListWin::build_dead_list_window() {
             }
             i += 1;
         } while (i < ARRAY_COUNT(m_names));
-        m_window_handle->append_line(text, (int)2);
+        m_window_handle->append_line(text, 2);
     }
 }

@@ -45,7 +45,7 @@ void TTecShot::dispatch_all_technique_contacts() {
         queue_destruction();
         return;
     }
-    if ((u16)source->get_entity_id() < 4U) {
+    if (source->get_entity_id() < 4U) {
         if (((TObjPlayer *)source)->pk_state.is_enabled()) {
             list = query_technique_player_contacts(source);
         } else {
@@ -76,7 +76,7 @@ void TTecShot::dispatch_technique_contact(s32) {
         queue_destruction();
         return;
     }
-    if ((u16)source->get_entity_id() < 4U) {
+    if (source->get_entity_id() < 4U) {
         if (((TObjPlayer *)source)->pk_state.is_enabled()) {
             list = query_technique_player_contacts(source);
         } else {
@@ -156,7 +156,7 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
 }
 
 void TTecReverserEff::run_task() {
-    m_timer = m_timer + 1;
+    m_timer += 1;
     if (m_timer == 10) {
         spawn_particle_effect(&m_pos, 56);
     }

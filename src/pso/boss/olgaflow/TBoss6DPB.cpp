@@ -25,17 +25,12 @@
 const char *TBoss6DPB::class_name = "TBoss6DPB";
 const char *TDPBShower::class_name = "TDPBShower";
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 TBoss6DPB *TBoss6Type2::create_dpb(TObject *parent, const Vec *position, f32 radius) {
     return new TBoss6DPB(parent, position, radius);
 }
 
 TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject(parent) {
-    m_name = TBoss6DPB::class_name;
+    m_name = class_name;
 
     owner = (TBoss6Type2 *)parent;
     VecCopy(&this->position, position);
@@ -43,12 +38,12 @@ TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject
     this->radius = radius;
     f32 param = dispatch_shared_handler_a(44)->values.floats[2];
     power = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         power = 20;
     }
     f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
-    if (0.0f == scale) {
+    if (scale == 0.0f) {
         power_scale = 1.0f;
     }
     play_sound_effect(0x40069410, &this->position, 0, 0);
@@ -59,7 +54,7 @@ TBoss6DPB::~TBoss6DPB() {}
 
 void TBoss6DPB::run_task() {
     if (TObjEneDD::query_teammate_state() == 0) {
-        frame = frame + 1;
+        frame += 1;
         if ((f32)frame > 5.0f) {
             apply_shower_damage_to_players();
             play_sound_effect(0x40069411, &position, 0, 0);
@@ -71,17 +66,13 @@ void TBoss6DPB::run_task() {
 
 void TBoss6DPB::render() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6DPB::apply_shower_damage_to_players() {
     Vec v;
     DirectAttackPayload attack;
-    s32 count;
+    s32 count = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
     s32 damage;
-    count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {
@@ -103,8 +94,6 @@ void TBoss6DPB::apply_shower_damage_to_players() {
     }
 }
 
-#pragma pop
-
 void TBoss6DPB::spawn_shower() {
     Vec v = position;
     v.y = 5.0f;
@@ -113,14 +102,12 @@ void TBoss6DPB::spawn_shower() {
     create_TDPBShower(tl_02, &position);
 }
 
-#pragma pop
-
 TDPBShower *create_TDPBShower(TObject *parent, const Vec *position) {
     return new TDPBShower(parent, position);
 }
 
 TDPBShower::TDPBShower(TObject *parent, const Vec *pos) : TObject(parent) {
-    m_name = TDPBShower::class_name;
+    m_name = class_name;
     m_countdown = 5;
     VecCopy(&position, pos);
     position.y += 300.0f;

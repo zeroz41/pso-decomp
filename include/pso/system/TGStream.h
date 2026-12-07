@@ -17,7 +17,7 @@ public:
     static s32 get_resource_file_size(const char *filename);
     static u8 *load_file(const char *name);
     static s32 read_whole_file(const char *name, u8 *dst);
-    static s32 gsSctLoadFile(const char *name, u8 *dst);
+    static s32 gsSctLoadFile(const char *name, void *dst);
     void read_sectors_sync(s32 sector_count, void *destination);
     static void reset();
     s32 get_file_size();
@@ -45,7 +45,7 @@ void reset_gstream_globals(void);
 extern u8 gstream_sector_buffer[0x2000];
 
 void close_gsl_archive(void);
-void open_gsl_archive(char *name);
+void open_gsl_archive(const char *name);
 void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination);
 
 #endif

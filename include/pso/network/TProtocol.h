@@ -45,9 +45,17 @@ public:
 
 public:
     void bswap();
+    // Fills the list with the ids of the active guild cards; header.flags holds their count.
+    void collect_active_card_ids();
 };
 
 LAYOUT_ASSERT(TBlockedSendersSize, sizeof(TBlockedSenders) == 0x7C);
+
+// The serial number goes out as 8 hex digits (the player types it as 10 decimal ones) and the
+// access key as 12 characters; the buffers that carry them have room to spare.
+enum SerialNumberLength { SERIAL_NUMBER_LENGTH = 8 };
+
+enum AccessKeyLength { ACCESS_KEY_LENGTH = 12 };
 
 // 90: the serial number and access key the client answers the port map's 91 greeting with
 // (TProtocol::recv_pso_regist_connect).
@@ -142,9 +150,11 @@ union packet {
 
 // 8A: the name of the lobby the client is in, the answer to TProtocol::send_lobby_name_request.
 // start_lobby_name_request installs receive_lobby_name as the handler before it asks.
+enum LobbyNameLength { LOBBY_NAME_LENGTH = 16 };
+
 struct TRecvLobbyName {
     packet_header header;
-    char name[16];
+    char name[LOBBY_NAME_LENGTH];
 
     void bswap();
 };
@@ -422,7 +432,7 @@ public:
     const u8 next();
 
     virtual void run_task();
-    virtual short send(u8 *data, size_t size);
+    virtual short send(void *data, size_t size);
 
     void some_stub();
     void handle_cmd_90(packet &pkt);
@@ -533,8 +543,8 @@ public:
     int send_login3();
     void send_logout();
     void send_chat(TPlyGuildCardTag &tag, char *mesg);
-    void send_action(GameListEntry &selection, char *action_name, char *password);
-    void send_action(GameListEntry &selection, u8 flags, char *action_name, char *password);
+    void send_action(GameListEntry &selection, const char *action_name, const char *password);
+    void send_action(GameListEntry &selection, u8 flags, const char *action_name, const char *password);
     void send_info(TPlyGuildCardTag &tag);
     void send_game_list();
     void send_text_list();
@@ -549,7 +559,8 @@ public:
     void send_pso_data_long2(u32 flags, long_game_command &packet, size_t size);
     void send_room_change(int idx);
     void send_find_user(TPlyGuildCardTag tag, u32 gc_num);
-    void send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode, s32 episode);
+    void send_create_game(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
+                          s32 episode);
 };
 
 // The bits of lobby_state_flags the game reads: update_periodic_tick sends a keepalive every 900 frames, and

@@ -159,7 +159,7 @@ TItemEffNeedlePos::TItemEffNeedlePos(TObject *parent, TItem *item, const Vec *po
     position.y = __fmadds(1.0f / 32768.0f, rand(), position.y);
     position.z = __fmadds(1.0f / 32768.0f, rand(), position.z);
     rotation[1] = RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z);
-    if (0.0f != dir->y) {
+    if (dir->y != 0.0f) {
         rotation[0] = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->x * dir->x + dir->z * dir->z));
         rotation[2] = 0;
     } else {

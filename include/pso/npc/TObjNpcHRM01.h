@@ -9,7 +9,7 @@ struct TObjNpcHRM01 : public TObjNpcMale {
     virtual ~TObjNpcHRM01();
     static void free_shared_objects();
     static void load_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static NJS_OBJECT **shared_object_resource;
     static NJS_TEXLIST *body_texture_gvm_handle;

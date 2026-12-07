@@ -84,8 +84,8 @@ void TAdMcSelectGC::open() {
 }
 
 TAdMcSelectGC *TAdMcSelectGC::create(TObject *parent) {
-    TAdMcSelectGC::instance = new TAdMcSelectGC(parent);
-    return TAdMcSelectGC::instance;
+    instance = new TAdMcSelectGC(parent);
+    return instance;
 }
 
 TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
@@ -95,7 +95,7 @@ TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
     TAdMcSelectMcGC *mc;
     s32 i;
     s32 j;
-    m_name = TAdMcSelectGC::class_name;
+    m_name = class_name;
     m_28 = 0;
     state = 0;
     m_24 = 0;
@@ -126,8 +126,8 @@ TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
 }
 
 TAdMcSelectGC::~TAdMcSelectGC() {
-    if (TAdMcSelectGC::instance != NULL) {
-        TAdMcSelectGC::instance = NULL;
+    if (instance != NULL) {
+        instance = NULL;
     }
 }
 
@@ -142,7 +142,7 @@ void TAdMcSelectGC::run_task() {
 }
 
 void TAdMcSelectGC::select_if_mc_present() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     if (cursor != NULL) {
         cursor->lock_selection();
     }
@@ -150,7 +150,7 @@ void TAdMcSelectGC::select_if_mc_present() {
 
 s32 TAdMcSelectGC::get_selected_slot_index() {
     s32 index;
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     index = 0;
     if (cursor != NULL) {
         index = cursor->get_slot_index();
@@ -159,7 +159,7 @@ s32 TAdMcSelectGC::get_selected_slot_index() {
 }
 
 void TAdMcSelectGC::update_state() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     if (cursor != NULL) {
         cursor->unlock_selection();
     }

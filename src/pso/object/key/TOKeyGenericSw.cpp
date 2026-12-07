@@ -117,11 +117,11 @@ void TOKeyGenericSw::free_shared_resources() {
         }
     }
     if (key_generic_sw_shared_resource_ptrs[1] != NULL) {
-        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[1];
+        delete key_generic_sw_shared_resource_ptrs[1];
         key_generic_sw_shared_resource_ptrs[1] = NULL;
     }
     if (key_generic_sw_shared_resource_ptrs[0] != NULL) {
-        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[0];
+        delete key_generic_sw_shared_resource_ptrs[0];
         key_generic_sw_shared_resource_ptrs[0] = NULL;
     }
 }

@@ -10,7 +10,7 @@
 
 
 void clear_chunk_strip_blend_flags(void) {
-    chunk_render_flags &= 0xFFFFF9FF;
+    chunk_render_flags &= ~0x600;
 }
 
 void set_chunk_draw_end_callback(void (*callback)(void)) {

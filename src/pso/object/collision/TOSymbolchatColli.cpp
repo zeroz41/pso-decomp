@@ -115,19 +115,17 @@ void TOSymbolchatColli::init_collision_params() {
     set_motion_params(&collision_stats);
     for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         u32 v = set_params[i];
-        u32 hi;
-        u32 lo;
-        hi = v >> 16;
-        lo = (u16)v;
+        u32 hi = v >> 16;
+        u32 lo = (u16)v;
         if (symbolchat_colli_param_table[i] == 0) {
             hi = v >> 16;
             if (lo < 24) {
-                balloon_chats[i] = (u8 *)&symbol_chat_colli_entries[lo].payload;
+                balloon_chats[i] = &symbol_chat_colli_entries[lo].payload;
             } else {
                 balloon_chats[i] = 0;
             }
         } else {
-            balloon_chats[i] = symbolchat_colli_param_table[i];
+            balloon_chats[i] = (SymbolChatPayload *)symbolchat_colli_param_table[i];
         }
         {
             u16 *switch_id = &switch_ids[i];
@@ -148,12 +146,12 @@ s32 TOSymbolchatColli::get_state() {
     if (is_current_floor_switch_set(switch_ids[1]) == 1) {
         return 2;
     }
-    return (u32)__cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
+    return is_current_floor_switch_set(switch_ids[0]) == 1 ? 1 : 0;
 }
 
 void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
     if (state < ARRAY_COUNT(balloon_chats)) {
-        u8 *chat = balloon_chats[state];
+        SymbolChatPayload *chat = balloon_chats[state];
         if (chat != 0) {
             TWindowCtrl::open_balloon(get_entity_id(), chat, 10, player);
         }

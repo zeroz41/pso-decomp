@@ -15,6 +15,8 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/audio/SoundRequests.h"
+#include "pso/system/SoundEffect.h"
 
 const char *TTecDeband::class_name = "TTecDeband";
 
@@ -33,9 +35,6 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluen
     init_params();
     play_state_sound();
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
@@ -56,8 +55,6 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list,
         play_state_sound();
     }
 }
-
-#pragma pop
 
 void TTecDeband::run_task() {
     TObjCollidable *member;
@@ -80,7 +77,7 @@ void TTecDeband::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
+                    if (is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }
@@ -119,12 +116,35 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
 }
 
 void TTecDeband::update_effect_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
+    TechniqueParams *res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
     params.copy(res);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 
 void TTecDeband::init_params() {
     spawn_support_tec_range_effect();
+}
+
+void TTecDeband::play_state_sound() {
+    s32 r;
+    switch (band) {
+    case 0:
+    case 1:
+        r = play_sound_effect(0x4002AA16, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, 0x100, 0);
+        }
+        break;
+    case 2:
+    case 3:
+        play_sound_effect(0x4002AA16, &position, 0, 0);
+        break;
+    case 4:
+    case 5:
+        r = play_sound_effect(0x4002AA16, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, -0x100, 0);
+        }
+        break;
+    }
 }

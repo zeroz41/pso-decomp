@@ -40,7 +40,7 @@ TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *
     hits_objects = 0;
     body.shape = COLLISION_SHAPE_BOX;
     body.half_width = 10.0f;
-    rotation_y = params->rotation_y;
+    body_set.facing = params->rotation_y;
     angle = params->rotation_y;
     length = 0.0f;
     max_length = 200.0f;
@@ -116,23 +116,20 @@ void TItemEffOrgaFlowShot::render() {
 }
 
 void TItemEffOrgaFlowShot::update_position_from_velocity() {
-    f32 radius;
-    radius = 0.5f * length;
+    f32 radius = 0.5f * length;
     body.radius = radius;
     body.half_width = 4.0f + spread;
-    position.x = __fmadds(forward.x, radius, trail[5].x);
-    position.y = trail[5].y;
-    position.z = __fmadds(forward.z, radius, trail[5].z);
+    body_set.position.x = __fmadds(forward.x, radius, trail[5].x);
+    body_set.position.y = trail[5].y;
+    body_set.position.z = __fmadds(forward.z, radius, trail[5].z);
 }
 
 void TItemEffOrgaFlowShot::update_segments() {
-    TrailStripVertex *dst;
-    TrailStripVertex *src;
+    TrailStripVertex *dst = &trail[0];
+    TrailStripVertex *src = &trail[1];
     f32 dx;
     f32 dz;
     s32 i;
-    dst = &trail[0];
-    src = &trail[1];
     trail[1].x = __fmadds(head_dir.x, spread, trail[3].x);
     trail[1].y = __fmadds(head_dir.y, spread, trail[3].y);
     trail[1].z = __fmadds(head_dir.z, spread, trail[3].z);
@@ -156,12 +153,12 @@ void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActi
     packet->header.size = sizeof(*packet) / 4;
 }
 
-void read_be16_field2_forward(void *p) {
-    ((G_ClientIDHeader *)p)->bswap();
+void G_OlgaFlowSubordinateBossActions_6xAD::bswap() {
+    header.bswap();
 }
 
 void G_OlgaFlowSubordinateBossActions_6xAD::send() {
-    read_be16_field2_forward(this);
+    bswap();
     send_subcommand(this);
 }
 
@@ -184,7 +181,7 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(game_subcommand *subcommand)
     if (olga_flow_subordinate_actions_enabled == 0) {
         return;
     }
-    read_be16_field2_forward(command);
+    command->bswap();
     boss = command->actions[0];
     if (boss >= 0) {
         p = &command->actions[1];

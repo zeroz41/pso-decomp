@@ -310,10 +310,10 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     virtual void dispatch_action(u32 state, s32 reason);
     virtual void update_body_colliders(); // refreshes the colliders from the body's offsets
     virtual void enable_body_collision();
-    virtual int vfunc_105();
+    virtual int run_demo_task();
     virtual void render_body();
     static TBoss2DeRolLe *get_instance();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void reset_parts();
     void advance_phase_wrap();

@@ -26,7 +26,6 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/npc/TObjNpcBringer.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
@@ -313,8 +312,8 @@ void TObjNpcBase::update_wandering() {
         rotate_matrix_y(0, angle);
         rotate_vector_by_matrix(0, &v, &v);
         pop_matrix();
-        v.x = v.x * parameters[0];
-        v.z = v.z * parameters[0];
+        v.x *= parameters[0];
+        v.z *= parameters[0];
         vec3_add_to(&v, &home_position);
         if (100.0f < horizontal_distance_squared(&v, &position)) {
             select_enemy_destination(this, v, 0);
@@ -427,7 +426,7 @@ void TObjNpcBase::render() {
         model_render_flags |= 1;
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
         push_matrix_from(0);
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         set_motion_packed_rotation();
         if (draws_chunk_model != 0) {
@@ -463,13 +462,13 @@ void TObjNpcBase::run_task() {
                 set_indexed_flags(0, COLLISION_BODY_ENABLED);
             } else {
                 visible = 0;
-                clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
+                clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             }
         }
         off_flag = disp_off_flag;
         if ((off_flag > 0) && (TQuestThread::get_register(root, off_flag) != 0)) {
             visible = 0;
-            clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
     }
     switch (mode) {
@@ -592,12 +591,4 @@ void G_StopAtPosition_6x3E::init() {
     pos.x = 0.0f;
     header.subcommand = SUBCMD_6x3E_STOP_AT_POSITION;
     header.size = sizeof(G_StopAtPosition_6x3E) / 4;
-}
-
-void TObjNpcBringer::request_action(s32) {
-    if ((s16)this->mode != MODE_WANDERING) {
-        this->requested_action = MOTION_STAND;
-        return;
-    }
-    this->requested_action = MOTION_WALK;
 }

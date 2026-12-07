@@ -10,7 +10,7 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-TItem *TItemWeaponBaranzLauncher::create(u8 *item) {
+TItem *TItemWeaponBaranzLauncher::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponBaranzLauncher(tl_05, item);
     }
@@ -19,7 +19,7 @@ TItem *TItemWeaponBaranzLauncher::create(u8 *item) {
 
 TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life);
 
-TItemWeaponBaranzLauncher::TItemWeaponBaranzLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponBaranzLauncher::TItemWeaponBaranzLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = baranz_launcher_create_shot;
     spin_speed = 0;

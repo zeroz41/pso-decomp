@@ -85,8 +85,6 @@
 #include "pso/boss/galgryphon/TBoss5GryphonLightningHorn.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningWing.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/ActorCollision.h"
@@ -245,8 +243,6 @@ extern Vec gryphon_particle_position_vec;
 typedef void (TBoss5Gryphon::*StateAction)(s32 event); // dispatch_action passes on its event
 }
 const f32 gryphon_max_floor_height = 6.0f;
-#pragma push
-#pragma inline on
 extern "C" {
 static inline StateAction *dispatch_state_actions() {
     static StateAction actions[GAL_GRYPHON_MODE_COUNT] = {
@@ -289,7 +285,6 @@ static inline StateAction *dispatch_state_actions() {
     return actions;
 }
 }
-#pragma pop
 extern "C" {
 CurvePathPoint boss5_gryphon_landing_bezier_points[4] = {
     { { 0.0f, 67.0f, 0.0f }, 0.0f },
@@ -307,8 +302,6 @@ Vec gryphon_left_horn_lightning_offset = { -25.0f, 0.0f, 69.0f };
 Vec gryphon_right_horn_lightning_offset = { 19.0f, 0.0f, 69.0f };
 typedef void (TBoss5Gryphon::*ScriptAction)(Boss5GryphonMotionEntry *, Boss5GryphonActionStep *);
 }
-#pragma push
-#pragma inline on
 extern "C" {
 static inline ScriptAction *script_step_actions() {
     static ScriptAction actions[GAL_GRYPHON_MODE_COUNT] = {
@@ -351,7 +344,6 @@ static inline ScriptAction *script_step_actions() {
     return actions;
 }
 }
-#pragma pop
 extern "C" {
 Vec gryphon_particle_enable_pos = { 0.0f, -10000.0f, 0.0f };
 Vec gryphon_particle_position_vec = { 0.0f, -10000.0f, 0.0f };
@@ -529,7 +521,7 @@ void load_boss5_gryphon_resources(void) {
     TBoss5GryphonLightningEff::load_texture();
 }
 
-void *TBoss5Gryphon::create(EnemyPlacement *data) {
+TObjEnemy *TBoss5Gryphon::create(EnemyPlacement *data) {
     return new TBoss5Gryphon(tl_04, data);
 }
 
@@ -711,7 +703,7 @@ void TBoss5Gryphon::run_task() {
             this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     update_attack_stat_status();
     update_defense_stat_status();
     if (teammate_state == 0) {
@@ -977,7 +969,7 @@ void TBoss5Gryphon::emit_part_attack_effect(int part) {
     p = &bone_positions[gryphon_part_attack_index_table[part]];
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     boss5_attack_floor_in_range(p, &prm);
-    TObjEneDD::emit_enemy_effect(this, p, &prm, attack_history);
+    emit_enemy_effect(p, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     spawn_particle_effect_with_flags(p, effect_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
     spawn_attack_effect(p);
@@ -1091,9 +1083,9 @@ void TBoss5Gryphon::emit_wing_attacks() {
     for (i = 0; i < ARRAY_COUNT(gryphon_effect_scale_table); i++) {
         fx.radius = gryphon_effect_scale_table[i];
         boss5_attack_pillars_in_range(p, &fx);
-        TObjEneDD::emit_enemy_effect(this, p++, &fx, attack_history);
+        emit_enemy_effect(p++, &fx, attack_history);
         boss5_attack_pillars_in_range(p, &fx);
-        TObjEneDD::emit_enemy_effect(this, p++, &fx, attack_history);
+        emit_enemy_effect(p++, &fx, attack_history);
     }
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
@@ -1107,11 +1099,11 @@ void TBoss5Gryphon::emit_flight_body_attacks() {
     point = &bone_positions[11];
     prm.radius = gryphon_thirty;
     boss5_attack_pillars_in_range(point, &prm);
-    TObjEneDD::emit_enemy_effect(this, point, &prm, attack_history);
+    emit_enemy_effect(point, &prm, attack_history);
     point = &bone_positions[0];
     prm.radius = gryphon_fifty;
     boss5_attack_pillars_in_range(point, &prm);
-    TObjEneDD::emit_enemy_effect(this, point, &prm, attack_history);
+    emit_enemy_effect(point, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
@@ -1126,18 +1118,17 @@ void TBoss5Gryphon::emit_run_body_attack() {
     mid.z = __fmadds(0.5f, bone_positions[0].z - bz, bz);
     fill_value_array(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[4], NULL);
-    TObjEneDD::emit_enemy_effect(this, &mid, &prm, attack_history);
+    emit_enemy_effect(&mid, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
 void TBoss5Gryphon::emit_ground_contact_attack() {
     DragonAttackParams desc = gryphon_ground_contact_attack_params;
-    Vec *pos;
-    pos = &bone_positions[14];
+    Vec *pos = &bone_positions[14];
     if (!(bone_positions[14].y > gryphon_fifteen)) {
         fill_value_array(attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[1], NULL);
-        TObjEneDD::emit_enemy_effect(this, pos, &desc, attack_history);
+        emit_enemy_effect(pos, &desc, attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     }
 }
@@ -1146,34 +1137,34 @@ void TBoss5Gryphon::apply_shockwave_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_shockwave_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.shockwave_power;
     boss5_attack_floor_in_range(pos, &desc);
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_tornado_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.tornado_power;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_snarl_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner, f32 scale) {
     DragonAttackParams desc = gryphon_snarl_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.snarl_power * scale;
     desc.radius = inner;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_lightning_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner) {
     DragonAttackParams desc = gryphon_lightning_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.lightning_power;
     desc.radius = inner;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::spawn_ground_splash() {
     Vec pos;
     f32 y;
     CsnHit *hit;
-    VecCopy(&pos, (Vec *)((void *)(&this->position)));
+    VecCopy(&pos, &this->position);
     hit = csnVecterUnder(&pos, 0x16EF);
     if (hit != NULL) {
         y = hit->contact->point.y;
@@ -1762,19 +1753,19 @@ void TBoss5Gryphon::update_demo_state(s32 event) {
             break;
         case DEMO_STEP_DONE:
             VecCopy(&this->position, &boss5_gryphon_demo_position);
-            copy_xyz(&this->rotation, (void *)boss5_gryphon_demo_rotation);
+            copy_xyz(&this->rotation, const_cast<s32 *>(boss5_gryphon_demo_rotation));
             advance_animation();
             return;
         }
         break;
     case ENEMY_STATE_LEAVE:
         VecCopy(&this->position, &boss5_gryphon_demo_position);
-        copy_xyz(&this->rotation, (void *)boss5_gryphon_demo_rotation);
+        copy_xyz(&this->rotation, const_cast<s32 *>(boss5_gryphon_demo_rotation));
         this->position_correction.x = 0.0f;
         this->position_correction.y = 0.0f;
         this->position_correction.z = 0.0f;
         *demo_flag = 0;
-        this->flags = (s32)(this->flags & ~FLAG_NO_BODIES);
+        this->flags &= ~FLAG_NO_BODIES;
         TWindowCtrl::unsuppress_all_slots();
         this->release_cutscene_players();
         break;
@@ -3181,7 +3172,7 @@ void TBoss5Gryphon::scale_size(f32 scale, f32 scale_y, f32 turn_scale) {
 }
 
 void TBoss5Gryphon::refresh_target_periodically() {
-    TBoss5Gryphon::update_linked_ground_position();
+    update_linked_ground_position();
     if (!(this->targetRefreshCounter & 0x1F)) {
         if (enemy_validate_retained_target() != 0) {
             enemy_copy_target_destination();
@@ -3264,10 +3255,7 @@ void TBoss5Gryphon::play_animation_index(s32 index) {
 }
 
 void TBoss5Gryphon::update_target_from_state() {
-    flight_mode_id flight_mode;
-
-    flight_mode = this->flight_mode;
-    switch (flight_mode) {
+    switch (this->flight_mode) {
     default:
     case FLIGHT_MODE_GROUND:
         this->script_entry = this->action_scripts[16];
@@ -3441,14 +3429,9 @@ void TBoss5Gryphon::set_random_param(Boss5GryphonMotionEntry *motion, Boss5Gryph
     motion->args.seed = (s32)(gryphon_u32_range * (gryphon_random_unit_scale * (f32)rand()));
 }
 
-#pragma push
-#pragma scheduling off
-
 f32 TBoss5Gryphon::random_float_in_table_range(Boss5GryphonActionStep *step, s32 i) {
     return random_in_range(step->floats[i].min, step->floats[i].range);
 }
-
-#pragma pop
 
 f32 TBoss5Gryphon::random_in_range(f32 min, f32 range) {
     return __fmadds(range, gryphon_random_unit_scale * (f32)rand(), min);
@@ -3491,10 +3474,9 @@ s32 TBoss5Gryphon::get_random_sign(Boss5GryphonActionStep *step, s32 i) {
 
 void TBoss5Gryphon::update_ground_effects() {
     Vec pts[16];
-    Vec *p;
+    Vec *p = pts;
     Vec *q;
     s32 i;
-    p = pts;
     VecCopy(p++, &this->bone_positions[3]);
     VecCopy(p++, &this->bone_positions[4]);
     VecCopy(p++, &this->bone_positions[5]);
@@ -3649,8 +3631,6 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     return 0;
 }
 
-extern "C" {
-
 void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
     Vec *pos;
     if (boss5_gryphon_render_node_index == boss5_gryphon_bone_capture_node_indices[boss5_gryphon_bone_capture_index]) {
@@ -3660,7 +3640,6 @@ void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
         boss5_gryphon_bone_capture_index += 1;
     }
     boss5_gryphon_render_node_index += 1;
-}
 }
 
 void TBoss5Gryphon::draw_body() {
@@ -3736,7 +3715,7 @@ void TBoss5Gryphon::render_model() {
     scale_matrix(0, 2.0f, 2.0f, 2.0f);
     body_model = this->model;
     this->model = boss5_gryphon_body_bml_resource->models[1].model;
-    TObjMotion::draw();
+    draw();
     this->model = body_model;
     pop_matrix();
 }
@@ -3744,7 +3723,7 @@ void TBoss5Gryphon::render_model() {
 void TBoss5Gryphon::render_with_fade(s32 fade_index) {
     RenderFadeState *fade;
     set_texture_list(this->texlist);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     saved_model_render_flags = model_render_flags;
     set_material_alpha_compare_reference(0);
     if (blocks_camera_view() != 0) {
@@ -3821,8 +3800,6 @@ void TBoss5Gryphon::render_nodes_with_flag() {
     model_render_flags = saved_model_render_flags;
 }
 
-extern "C" {
-
 // Strikes a lightning wing from the left or right horn at a player in its arc, else at the ground beside the boss.
 void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     Vec pos;
@@ -3865,7 +3842,6 @@ void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     mid.z = 0.5f * (pos.z + out.z);
     TBoss5GryphonLightningWing::spawn(this, &pos, &mid, &out, 0x14, 0x11);
 }
-}
 
 s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec *out) {
     TObjPlayer *p;
@@ -3888,11 +3864,11 @@ s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec 
     }
     ang = angle_diff_s16((s32)(RADIANS_TO_ANGLE * atan2_float(px - org->x, pz - org->z)), this->rotation.y);
     if (left != 0) {
-        if ((f32)(s32)(u16)ang > 45056.0f) {
+        if ((f32)(ang & 0xFFFF) > 45056.0f) {
             return 0;
         }
     } else {
-        if ((f32)(s32)(u16)ang < 20480.0f) {
+        if ((f32)(ang & 0xFFFF) < 20480.0f) {
             return 0;
         }
     }

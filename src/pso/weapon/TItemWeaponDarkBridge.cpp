@@ -19,14 +19,14 @@ TItemTimerEventParalysisCurse::TItemTimerEventParalysisCurse(TItemHeapObject *pa
     chance = rate;
 }
 
-TItem *TItemWeaponDarkBridge::create(u8 *item) {
+TItem *TItemWeaponDarkBridge::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDarkBridge(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkBridge::TItemWeaponDarkBridge(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDarkBridge::TItemWeaponDarkBridge(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     owner_tp = -1;
     update_count = 0;
 }
@@ -66,5 +66,5 @@ void TItemWeaponDarkBridge::update_weapon() {
             add_actor_tp(owner, half);
         }
     }
-    update_count = update_count + 1;
+    update_count += 1;
 }

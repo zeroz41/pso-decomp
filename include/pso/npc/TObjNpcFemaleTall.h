@@ -11,7 +11,7 @@ struct TObjNpcFemaleTall : public TObjNpcFemale {
     virtual ~TObjNpcFemaleTall();
     static void destroy_instance();
     static void load_resource_instance();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *instance;
 };

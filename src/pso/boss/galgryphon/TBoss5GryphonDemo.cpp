@@ -33,7 +33,7 @@ void set_camera_capture_overlay_alpha(int alpha) {
 
 TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_step) : TObject(parent) {
     CameraPlayback c;
-    this->m_name = TBoss5GryphonDemo::name;
+    this->m_name = name;
     this->frame_step = frame_step;
     this->frame = 0.0f;
     this->done_flag = done_flag;
@@ -53,8 +53,7 @@ TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_
 TBoss5GryphonDemo::~TBoss5GryphonDemo() {}
 
 void TBoss5GryphonDemo::run_task() {
-    CameraPlayback *scripted_camera_playback;
-    scripted_camera_playback = get_scripted_camera_playback();
+    CameraPlayback *scripted_camera_playback = get_scripted_camera_playback();
     set_camera_capture_overlay_alpha(0x8F);
     if ((scripted_camera_playback->flags & CameraPlayback::FLAG_DONE) || *this->done_flag == 0) {
         restore_player_cameras();

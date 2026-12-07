@@ -115,6 +115,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 #include "pso/player/PlayerSlots.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 BmlResource *container_ancient01_bml_resource;
 BmlResource *container_ancient01_r_bml_resource;
@@ -166,13 +167,13 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     this->set_action_table(this->action_table);
     this->motion_list = container_ancient01_bml_resource->motions;
     this->requested_action = 0;
-    this->set_animation((this->requested_action));
-    this->set_requested_action((int)(this->requested_action));
-    this->actorFlags = (s32)(this->actorFlags | (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT));
+    this->set_animation(this->requested_action);
+    this->set_requested_action((int)this->requested_action);
+    this->actorFlags |= ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
-    center.y = (f32)__fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
+    center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
     this->mode = MODE_WAIT_FOR_PLAYER;
     this->init_state_vectors();
@@ -186,7 +187,7 @@ TContainerAncient01::~TContainerAncient01() {
 void TContainerAncient01::load_resources() {
     BmlResource *p;
     container_ancient01_bml_resource = NULL;
-    if (TContainerAncient01::is_global_state_in_table()) {
+    if (is_global_state_in_table()) {
         p = new BmlResource(5, &container_ancient01_resource_descriptor_2, 0, 0, NULL);
         container_ancient01_effect_id_table[0] = 560;
         container_ancient01_bml_resource = p;
@@ -219,7 +220,7 @@ void TContainerAncient01::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32)this->opened == 0) {
+        if (this->opened == 0) {
             switch (this->mode) {
             case MODE_WAIT_FOR_PLAYER:
                 this->update_wait_for_player();
@@ -232,23 +233,23 @@ void TContainerAncient01::run_task() {
                 break;
             default:
                 this->mode = MODE_WAIT_FOR_PLAYER;
-                this->requested_action = (s16)this->mode;
-                this->frame_timer = (f32)(-1.0f);
+                this->requested_action = this->mode;
+                this->frame_timer = -1.0f;
                 this->update_wait_for_player();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
+            this->frame_timer = frame_timer + ancient01_one[0];
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32)(position.y - 0.025f);
+                position.y -= 0.025f;
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32)(y - 0.025f);
+                this->open_scale.y = y - 0.025f;
             }
         }
     }
@@ -267,13 +268,13 @@ void TContainerAncient01::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32)this->opened != 0) {
+        if (this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
             draw_ginja_object(this->model);
         } else {
-            draw_ginja_model_with_motion((this->model), (this->current_motion), this->frame);
+            draw_ginja_model_with_motion(this->model, this->current_motion, this->frame);
         }
         pop_matrix();
     }
@@ -301,7 +302,7 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
 f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
 
-    if ((u16)this->entity_id >= 0x1000U) {
+    if (this->entity_id >= 0x1000U) {
         reset_state();
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = 1;
@@ -313,13 +314,13 @@ f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TContainerAncient01::open_container() {
-    if ((s32)opened == 0) {
+    if (opened == 0) {
         opened = 1;
         clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
-        if (!TContainerAncient01::is_global_state_in_table()) {
-            request_box_item_drop(&position, 1);
+        if (!is_global_state_in_table()) {
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         set_flag8();
     }
@@ -337,20 +338,19 @@ void TContainerAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
 }
 
 void TContainerAncient01::init_state_vectors() {
-    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = 300.0f + (this->scale.x - ancient01_one[0]);
+    this->active_limit = 210.0f + (this->scale.y - ancient01_one[0]);
+    this->range = 400.0f + (this->scale.z - ancient01_one[0]);
     this->spawns_per_second = this->set_params[2] + 4;
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y =
-        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y = (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
     this->upper_effect_position.y =
-        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+        __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32)ancient01_one[0];
-    this->open_scale.y = (f32)ancient01_one[0];
-    this->open_scale.z = (f32)ancient01_one[0];
+    this->open_scale.x = ancient01_one[0];
+    this->open_scale.y = ancient01_one[0];
+    this->open_scale.z = ancient01_one[0];
 }
 
 void TContainerAncient01::update_wait_for_player() {
@@ -386,7 +386,7 @@ void TContainerAncient01::update_spawning() {
     if (60.0f <= (this->frame_timer)) {
         this->mode = MODE_BLAST;
         this->requested_action = this->mode;
-        this->frame_timer = (f32)(-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 
@@ -395,7 +395,7 @@ void TContainerAncient01::update_blast() {
     u32 phase;
     f32 t;
     this->advance_animation();
-    if (10.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -415,10 +415,10 @@ void TContainerAncient01::update_blast() {
             break;
         }
     }
-    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || this->frame_timer == 12.0f || this->frame_timer == 14.0f) {
         spawn_effect(&this->upper_effect_position, 125);
     }
-    if (40.0f == this->frame_timer) {
+    if (this->frame_timer == 40.0f) {
         spawn_effect(&this->lower_effect_position, 126);
     }
     period = (u32)(30.0f / (f32)this->spawns_per_second);
@@ -506,7 +506,7 @@ void TContainerAncient01R::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32)this->opened == 0) {
+        if (this->opened == 0) {
             switch (this->mode) {
             case MODE_WAIT_FOR_PLAYER:
                 this->check_open_trigger();
@@ -519,23 +519,23 @@ void TContainerAncient01R::run_task() {
                 break;
             default:
                 this->mode = MODE_WAIT_FOR_PLAYER;
-                this->requested_action = (s16)this->mode;
-                this->frame_timer = (f32)(-1.0f);
+                this->requested_action = this->mode;
+                this->frame_timer = -1.0f;
                 this->check_open_trigger();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
+            this->frame_timer = frame_timer + ancient01_one[0];
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32)(position.y - 0.025f);
+                position.y -= 0.025f;
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32)(y - 0.025f);
+                this->open_scale.y = y - 0.025f;
             }
         }
     }
@@ -554,13 +554,13 @@ void TContainerAncient01R::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32)this->opened != 0) {
+        if (this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
             draw_ginja_object(this->model);
         } else {
-            draw_ginja_model_with_motion((this->model), (this->current_motion), this->frame);
+            draw_ginja_model_with_motion(this->model, this->current_motion, this->frame);
         }
         pop_matrix();
     }
@@ -587,7 +587,7 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
 
 f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if ((u16)this->entity_id >= 0x1000U) {
+    if (this->entity_id >= 0x1000U) {
         this->hit_count = (this->hit_count + 1);
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = this->hit_count;
@@ -605,7 +605,7 @@ void TContainerAncient01R::open_container() {
         trigger_spawn(&this->position, container_ancient01_open_effect_table[0]);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[1]);
         if (!TContainerAncient01::is_global_state_in_table()) {
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         set_flag8();
     }
@@ -625,22 +625,21 @@ void TContainerAncient01R::apply_saved_state(QuestObjectEntry *state, s32 live) 
 }
 
 void TContainerAncient01R::init_positions() {
-    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = 300.0f + (this->scale.x - ancient01_one[0]);
+    this->active_limit = 210.0f + (this->scale.y - ancient01_one[0]);
+    this->range = 400.0f + (this->scale.z - ancient01_one[0]);
     this->spawns_per_second = (this->set_params[2] + 4);
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y =
-        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y = (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
     this->upper_effect_position.y =
-        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+        __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32)ancient01_one[0];
-    this->open_scale.y = (f32)ancient01_one[0];
-    this->open_scale.z = (f32)ancient01_one[0];
+    this->open_scale.x = ancient01_one[0];
+    this->open_scale.y = ancient01_one[0];
+    this->open_scale.z = ancient01_one[0];
     this->hp = (s16)this->rotation.z;
-    if ((s16)this->hp < 1) {
+    if (this->hp < 1) {
         this->hp = 1;
     }
     this->hit_count = 0;
@@ -680,7 +679,7 @@ void TContainerAncient01R::update_spawning() {
     if (60.0f <= (this->frame_timer)) {
         this->mode = MODE_BLAST;
         this->requested_action = this->mode;
-        this->frame_timer = (f32)(-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 
@@ -690,7 +689,7 @@ void TContainerAncient01R::update_blast() {
     u32 rem;
 
     this->advance_animation();
-    if (10.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -710,10 +709,10 @@ void TContainerAncient01R::update_blast() {
             break;
         }
     }
-    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || this->frame_timer == 12.0f || this->frame_timer == 14.0f) {
         trigger_spawn(&this->upper_effect_position, 125);
     }
-    if (40.0f == this->frame_timer) {
+    if (this->frame_timer == 40.0f) {
         trigger_spawn(&this->lower_effect_position, 126);
     }
     period = (u32)(30.0f / (f32)this->spawns_per_second);

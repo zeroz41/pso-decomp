@@ -69,7 +69,7 @@ static const Vec tec_megid_offset_vec = { 0.0f, 0.0f, -5.0f };
 // The facing form: the technique starts at `pos` and flies along the y angle `angle`.
 TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecMegid::class_name;
+    m_name = class_name;
     init_parameters();
     pad_178 = 0.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -86,7 +86,7 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
 // The aimed form: the technique flies from `pos` towards `target`.
 TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecMegid::class_name;
+    m_name = class_name;
     init_parameters();
     pad_178 = 0.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -184,9 +184,9 @@ void TTecMegid::init_parameters() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base +
                              tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_MEGID].power;
+            params.power *= technique_scale_table[TECHNIQUE_MEGID].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -231,10 +231,6 @@ void TTecMegid::spawn_particle_emitters() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecMegid::update_by_state() {
     s32 handle;
 
@@ -269,5 +265,3 @@ void TTecMegid::update_by_state() {
         break;
     }
 }
-
-#pragma pop

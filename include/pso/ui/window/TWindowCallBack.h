@@ -7,7 +7,7 @@
 
 struct TWindowCallBack : public TWindowBase {
     static const char *class_name;
-    TWindowCallBack(u8 *position, u8 *scale, WindowCallback callback_function);
+    TWindowCallBack(const NJS_POINT2 *position, const NJS_POINT2 *scale, WindowCallback callback_function);
     virtual ~TWindowCallBack();
     void render();
     void run_task();

@@ -49,14 +49,14 @@ void drill_launcher_return_timer(TObject *weapon) {
 
 TItemShootDrillLauncher::~TItemShootDrillLauncher() {}
 
-TItem *TItemWeaponDrillLauncher::create(u8 *item) {
+TItem *TItemWeaponDrillLauncher::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDrillLauncher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = drill_launcher_create_shot;
     shot_speed = 9.0f;
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
@@ -71,23 +71,23 @@ void TItemWeaponDrillLauncher::update_weapon() {
     NJS_OBJECT *second;
     NJS_OBJECT *angled;
     projectile_spin = (projectile_spin + ANGLE_DEGREES(36));
-    second = (NJS_OBJECT *)this->second_model;
+    second = this->second_model;
     if (second != NULL) {
         angled = second->child;
-        angled->evalflags = (u32)(angled->evalflags & ~NJD_EVAL_UNIT_ANG);
-        angled->ang[1] = (s32)projectile_spin;
+        angled->evalflags &= ~NJD_EVAL_UNIT_ANG;
+        angled->ang[1] = projectile_spin;
     }
     switch (recoil_phase) {
     case RECOIL_RETURNING:
-        recoil_angle = (s32)(recoil_angle + ANGLE_DEGREES(20));
-        if ((s32)recoil_angle >= 0) {
+        recoil_angle += ANGLE_DEGREES(20);
+        if (recoil_angle >= 0) {
             recoil_angle = 0;
             recoil_phase = RECOIL_AT_REST;
         }
         return;
     case RECOIL_SWINGING_BACK:
-        recoil_angle = (s32)(recoil_angle - ANGLE_DEGREES(20));
-        if ((s32)recoil_angle <= -ANGLE_DEGREES(70)) {
+        recoil_angle -= ANGLE_DEGREES(20);
+        if (recoil_angle <= -ANGLE_DEGREES(70)) {
             recoil_angle = -ANGLE_DEGREES(70);
             recoil_phase = RECOIL_BACK;
             return;
@@ -100,15 +100,14 @@ void TItemWeaponDrillLauncher::update_weapon() {
 }
 
 void TItemWeaponDrillLauncher::transform_model_node() {
-    s32 player_list;
-    player_list = get_model_node_counter();
+    s32 player_list = get_model_node_counter();
     if ((player_list > 0) && (player_list < 4)) {
         rotate_matrix_z(0, recoil_angle);
         return;
     }
     if (player_list == 4) {
-        if (second_model != 0U) {
-            if ((s32)projectile_visible == 1) {
+        if (second_model != NULL) {
+            if (projectile_visible == 1) {
                 draw_ginja_object(second_model);
             }
         }
@@ -163,18 +162,18 @@ void TItemShootDrillLauncher::render() {
     NJS_OBJECT *render_node;
     NJS_OBJECT *object;
 
-    if (TItemShootModel::is_owner_alive()) {
-        object = (NJS_OBJECT *)(this->model);
+    if (is_owner_alive()) {
+        object = this->model;
         if ((object != NULL) && (this->texture_list != NULL)) {
             render_node = object->child->sibling;
-            render_node->evalflags = (u32)(render_node->evalflags & ~NJD_EVAL_UNIT_SCL);
+            render_node->evalflags &= ~NJD_EVAL_UNIT_SCL;
             render_node->scl[0] = 10.0f;
             push_matrix();
             set_texlist(this->texture_list);
             post_translate_matrix(&this->m_pos.x);
             rotate_matrix_y(0, this->rot.y);
             rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
-            draw_ginja_object((this->model));
+            draw_ginja_object(this->model);
             pop_matrix();
             render_node->scl[0] = 1.0f;
         }

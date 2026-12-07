@@ -72,8 +72,7 @@ TObjBase *TOMineIcon04::create(ObjectSetData *set_data) {
 }
 
 void TOMineIcon04::play_trigger_sound() {
-    u32 area;
-    area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     switch (area) {
     case AREA_FOREST1:
     case AREA_FOREST2:
@@ -119,4 +118,4 @@ void TOMineIcon04::spawn_blast_particle() {
     spawn_particle_effect(&body_center, 140);
 }
 
-void TOMineIcon04::vfunc_84() {}
+void TOMineIcon04::run_demo_task() {}

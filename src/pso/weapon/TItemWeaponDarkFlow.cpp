@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponDarkFlow::create(u8 *item) {
+TItem *TItemWeaponDarkFlow::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDarkFlow(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
@@ -42,10 +42,10 @@ void TItemWeaponDarkFlow::emit_marker_effects() {
             play_sound_effect(0x4001A642, &owner->position, 0, 0);
             return;
         }
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {

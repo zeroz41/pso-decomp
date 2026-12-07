@@ -24,11 +24,11 @@ const char *TBoss7PhotonBullet::name = "TBoss7PhotonBullet";
 
 TBoss7PhotonPad::TBoss7PhotonPad(TObject *parent, const Vec *shot_origin, const Vec *direction, s32 shot_level)
     : TObject(parent) {
-    m_name = TBoss7PhotonPad::name;
+    m_name = name;
     origin = shot_origin;
     level = shot_level;
     VecCopy(&pos, direction);
-    rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(-(boss7_photon_bullet_level_table[level].spread / 2)));
+    rotate_xz_pair_by_angle(&pos.x, &pos.z, -(boss7_photon_bullet_level_table[level].spread / 2));
     shots = boss7_photon_bullet_level_table[level].shots;
     timer = 0;
 }
@@ -45,7 +45,7 @@ void TBoss7PhotonPad::run_task() {
         timer = boss7_photon_bullet_level_table[level].interval;
         rotate_xz_pair_by_angle(
             &pos.x, &pos.z,
-            (s32)(boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
+            (boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();
@@ -57,7 +57,7 @@ void TBoss7PhotonPad::render() {}
 
 TBoss7PhotonBullet::TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const Vec *origin, const Vec *aim, f32 scale)
     : TAttackCollider(parent, owner) {
-    m_name = TBoss7PhotonBullet::name;
+    m_name = name;
     VecCopy(&position, VecCopy(&travel, origin));
     VecCopy(&this->aim, aim);
     bodies->radius = 3.0f;
@@ -83,9 +83,6 @@ TBoss7PhotonBullet::~TBoss7PhotonBullet() {
         effects[1]->queue_destruction();
     }
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 void TBoss7PhotonBullet::run_task() {
     s32 i;
@@ -118,7 +115,7 @@ void TBoss7PhotonBullet::run_task() {
     }
     if (position.x <= boss7_deck_max_x && position.x >= boss7_deck_min_x) {
         DirectAttackPayload attack = boss7_photon_bullet_attack[0];
-        attack.power = TBoss7PhotonBullet::get_target_pos_y();
+        attack.power = get_target_pos_y();
         if (deliver_direct_no_history(&boss7_photon_bullet_hit_args, &attack) != 0) {
             queue_destruction();
             return;
@@ -129,8 +126,6 @@ void TBoss7PhotonBullet::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TBoss7PhotonBullet::render() {
     if (grounded & 1) {

@@ -169,9 +169,6 @@ struct TWindowHelpItem : public TWindowBase {
     void set_displayed_item_data(TItemData *item, s32 id);
     void set_items_and_refresh(TItemData *item, s32 id);
     void update_cursor_selection();
-    void update_visible_flags();
-    static void draw_number_value(void *entry, f32 *pos, s32 value, s32 color, s32 percent);
-    void set_compare_color(s32 count);
     s32 is_item_already_equipped();
     void format_description_with_price();
     void refresh_copied_items();

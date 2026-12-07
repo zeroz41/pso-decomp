@@ -49,16 +49,15 @@ void TObjRain::render() {
 
 void TObjRain::init_drops() {
     s32 angle;
-    Drop *d;
+    Drop *d = drops;
     s32 i;
     f32 radius;
     f32 x;
     f32 z;
-    d = drops;
     for (i = 0; i < count; i++, d++) {
         radius = 150.0f * ((1.0f / 32768.0f) * (f32)rand());
         angle = (s32)(DEGREES_TO_ANGLE * __fnmsubs(150.0f, (1.0f / 32768.0f) * (f32)rand(), -15.0f));
-        angle -= (s32)camera_ctrl_instance->yaw;
+        angle -= camera_ctrl_instance->yaw;
         x = radius * cos_table_lookup(angle);
         z = radius * sin_table_lookup(angle);
         d->position.x = camera_ctrl_instance->pos.x + x;
@@ -101,7 +100,7 @@ void TObjRain::draw_streaks() {
     for (i = 0; i < count; drop++, i++) {
         if (drop->active != 0) {
             set_line_width(5);
-            VecCopy((Vec *)rain_streak_line_list.p, &drop->position);
+            VecCopy(rain_streak_line_list.p, &drop->position);
             Vec pos = drop->position;
             if (xz_distance_squared(&camera_ctrl_instance->pos, &pos) < 90000.0f) {
                 Vec dir = drop->velocity;
@@ -110,7 +109,7 @@ void TObjRain::draw_streaks() {
                 dir.y *= 12.0f;
                 dir.z *= 12.0f;
                 subtract_vector(&pos, &drop->velocity);
-                VecCopy((Vec *)(rain_streak_line_list.p + 1), &pos);
+                VecCopy(rain_streak_line_list.p + 1, &pos);
                 draw_line_list(&rain_streak_line_list, 1, 5);
             }
         }

@@ -95,8 +95,4 @@ struct WindowPos {
     f32 y;
 };
 
-struct ByteBlock_100 {
-    u8 bytes[256];
-};
-
 #endif

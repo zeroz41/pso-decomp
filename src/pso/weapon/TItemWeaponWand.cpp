@@ -8,14 +8,14 @@
 
 TItemWeaponWand::~TItemWeaponWand() {}
 
-TItem *TItemWeaponWand::create(u8 *item) {
+TItem *TItemWeaponWand::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponWand::TItemWeaponWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponWand::TItemWeaponWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 void TItemWeaponWand::emit_marker_effects() {
     if ((get_item_index() < 4U) && (get_attack_stage() == 0)) {

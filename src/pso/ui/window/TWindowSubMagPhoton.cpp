@@ -57,7 +57,7 @@ WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
 };
 
 TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *mag_state, s32 client)
-    : TWindowBase((u8 *)&TWindowSubMagPhoton::layout_descriptor, client, (u8 *)position) {
+    : TWindowBase(&TWindowSubMagPhoton::layout_descriptor, client, position) {
     m_name = class_name;
     copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
     save_position();
@@ -72,9 +72,8 @@ TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *
 TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
 
 void TWindowSubMagPhoton::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
     if (this->get_active_flag() == 0) {
         update_selection_input();
         context = &controller_input_state.controllers[controller_index];
@@ -88,13 +87,12 @@ void TWindowSubMagPhoton::run_task() {
         }
     }
     update_window();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
     this->cursor_frame = (this->cursor_frame + 1);
 }
 
 void TWindowSubMagPhoton::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_window_frame(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
     draw_cursor(ctx);
@@ -109,8 +107,8 @@ void TWindowSubMagPhoton::draw_cursor(WindowDrawContext *context) {
 void TWindowSubMagPhoton::update_selection_input() {
     u8 index;
     u8 index_after;
-    ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    ControllerInputContext *window_choice_setting =
+        &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
@@ -145,13 +143,13 @@ void TWindowSubMagPhoton::update_selection_input() {
 
 void TWindowSubMagPhoton::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
 }
 
 void TWindowSubMagPhoton::handle_cancel() {
     if (get_active_flag() == 0) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

@@ -45,11 +45,11 @@ const char *TBoss2PhotonPad::name = "TBoss2PhotonPad";
 const char *TBoss2PhotonBullet::name = "TBoss2PhotonBullet";
 
 TBoss2PhotonPad::TBoss2PhotonPad(TObject *parent, Vec *start, Vec *dir, s32 level) : TObject(parent) {
-    m_name = TBoss2PhotonPad::name;
+    m_name = name;
     origin = start;
     this->level = level;
     VecCopy(&pos, dir);
-    rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(-(bullet_level_param_table[this->level].spread / 2)));
+    rotate_xz_pair_by_angle(&pos.x, &pos.z, -(bullet_level_param_table[this->level].spread / 2));
     shots = bullet_level_param_table[this->level].shots;
     timer = 0;
 }
@@ -65,7 +65,7 @@ void TBoss2PhotonPad::run_task() {
         }
         timer = bullet_level_param_table[level].interval;
         rotate_xz_pair_by_angle(&pos.x, &pos.z,
-                                (s32)(bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
+                                (bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();
@@ -77,7 +77,7 @@ void TBoss2PhotonPad::render() {}
 
 TBoss2PhotonBullet::TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *pos, Vec *dir, f32 speed)
     : TAttackCollider(parent, owner) {
-    m_name = TBoss2PhotonBullet::name;
+    m_name = name;
     VecCopy(&travel, pos);
     VecCopy(&position, &travel);
     VecCopy(&aim, dir);
@@ -105,7 +105,7 @@ void TBoss2PhotonBullet::run_task() {
         if (fall >= 3.0f) {
             fall = 3.0f;
         }
-        travel.y = travel.y - fall;
+        travel.y -= fall;
         travel.x = __fmadds(2.0f, aim.x, travel.x);
         travel.z = __fmadds(2.0f, aim.z, travel.z);
     } else {

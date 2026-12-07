@@ -12,8 +12,8 @@ public:
     virtual void emit_marker_effects();
     virtual void update_weapon();
     virtual ~TItemWeaponHarisenBattleFan();
-    TItemWeaponHarisenBattleFan(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponHarisenBattleFan(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     Vec scale; // model scale (scale_current_matrix); y is animated
 };
 

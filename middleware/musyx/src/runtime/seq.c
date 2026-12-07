@@ -318,8 +318,6 @@ void seqFreeKeyOffNote(SynthSeqNote *note) {
     seqNoteFree = note;
 }
 
-#pragma push
-#pragma opt_common_subs on
 u32 GetPublicId(u32 seqId) {
     u32 pub_id;
     SynthSeqInstance *si;
@@ -345,7 +343,6 @@ u32 GetPublicId(u32 seqId) {
     seqInstance[seqId].publicId = pub_id;
     return pub_id;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs on
@@ -435,7 +432,8 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
     nseq->syncActive = 0;
     nseq->normtab = norm;
     nseq->drumtab = drum;
-    nseq->arrbase = (SynthSeqArr *)song;
+    arr = (SynthSeqArr *)song;
+    nseq->arrbase = arr;
     nseq->groupID = sgid;
     BuildTransTab(nseq->normTrans, nseq->normtab);
     BuildTransTab(nseq->drumTrans, nseq->drumtab);
@@ -488,7 +486,6 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
         }
     }
 
-    arr = (SynthSeqArr *)song;
     if (arr->info & 0x80000000) {
         nseq->trackSectionTab = (u8 *)ARR_PTR(arr, arr->tsTab);
     } else {
@@ -577,8 +574,7 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
 #pragma push
 #pragma opt_common_subs on
 void HandleMasterTrack(u8 secIndex) {
-    SynthSeqSection *section;
-    section = &seqCurrent->section[secIndex];
+    SynthSeqSection *section = &seqCurrent->section[secIndex];
     if (section->mTrack.base != NULL) {
         while (section->mTrack.addr->time != -1) {
             if (section->mTrack.addr->time > section->time[section->timeIndex].high) {
@@ -1451,8 +1447,7 @@ static inline u32 GetNextEventTime(SynthSeqSection *section) {
 }
 
 static inline SynthSeqEvent *GetGlobalEvent(SynthSeqSection *section) {
-    SynthSeqEvent *ev;
-    ev = section->globalEventRoot;
+    SynthSeqEvent *ev = section->globalEventRoot;
     if (ev != NULL && ((section->globalEventRoot = ev->next) != NULL)) {
         section->globalEventRoot->prev = NULL;
     }
@@ -1611,7 +1606,6 @@ void seqHandle(u32 deltaTime) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void ClearNotes(void) {
     SynthSeqNote *ln = NULL;
     s32 i;

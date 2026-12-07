@@ -4,6 +4,8 @@
 #include "pso/ui/window/TWindowMainMenu1P.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/player/PlayerSlots.h"
 #include "fused.h"
 
 const NJS_POINT2 window_layout_rect_table[210] = {
@@ -76,7 +78,7 @@ const NJS_POINT2 window_layout_position_table[92] = {
 const char *TWindowMainMenu1P::class_name = "TWindowMainMenu1P";
 
 TWindowMainMenu1P::TWindowMainMenu1P(TObject *parent, s32 client) : TWindowMainMenu(parent, client) {
-    this->m_name = TWindowMainMenu1P::class_name;
+    this->m_name = class_name;
     transition_x = 0;
     transition_y = 0;
     backdrop.screen.projection.center_x = 320.0f;
@@ -114,54 +116,92 @@ void TWindowMainMenu1P::update_backdrop_transition() {
     s32 flags_after;
     flags_now = menu_flags;
     if (!(flags_now & 1)) {
-        transition_x = (u8)((transition_x)-1);
-        transition_y = (u8)((transition_y) + -1);
+        transition_x -= 1;
+        transition_y -= 1;
         if (((s8)transition_x) < 0) {
-            transition_x = 0U;
+            transition_x = 0;
         }
         if (((s8)transition_y) < 0) {
-            transition_y = 0U;
+            transition_y = 0;
         }
         if ((((s8)transition_x) == 0) && (((s8)transition_y) == 0)) {
             flags_after = menu_flags;
             if (flags_after & 2) {
-                menu_flags = (s32)(flags_after & 0xFFFFFFFD);
+                menu_flags = (s32)(flags_after & ~0x2);
                 end_view_override();
             }
         }
     } else if (flags_now & 8) {
-        transition_x = (u8)((transition_x) + 1);
-        transition_y = (u8)((transition_y)-1);
-        if (((f32)((s8)transition_x)) > 6.0f) {
+        transition_x += 1;
+        transition_y -= 1;
+        if (((f32)(s8)transition_x) > 6.0f) {
             transition_x = 6U;
         }
         if (((s8)transition_y) < 0) {
-            transition_y = 0U;
+            transition_y = 0;
         }
     } else {
-        transition_x = (u8)((transition_x) + 1);
-        transition_y = (u8)((transition_y) + 1);
-        if (((f32)((s8)transition_x)) > 3.0f) {
+        transition_x += 1;
+        transition_y += 1;
+        if (((f32)(s8)transition_x) > 3.0f) {
             transition_x = 3U;
         }
-        if (((f32)((s8)transition_y)) > 3.0f) {
+        if (((f32)(s8)transition_y) > 3.0f) {
             transition_y = 3U;
         }
     }
-    backdrop.screen.projection.center_x = (f32)FUSED_MUL_ADD(26.666666f, (f32)((s8)transition_x), 320.0f);
-    backdrop.screen.projection.center_y = (f32)FUSED_SUB_MUL(240.0f, 37.333332f, (f32)((s8)transition_y));
-    TWindowCtrlMain::set_left(53.333332f * ((f32)((s8)transition_x)), client_index);
-    TWindowCtrlMain::set_bottom(FUSED_SUB_MUL(480.0f, 74.666664f, (f32)((s8)transition_y)), client_index);
-    backdrop.view_scale[0] = (f32)((640.0f - (backdrop.screen.projection.center_x)) / 320.0f);
-    backdrop.view_scale[1] = (f32)((backdrop.screen.projection.center_y) / 240.0f);
+    backdrop.screen.projection.center_x = FUSED_MUL_ADD(26.666666f, (f32)(s8)transition_x, 320.0f);
+    backdrop.screen.projection.center_y = FUSED_SUB_MUL(240.0f, 37.333332f, (f32)(s8)transition_y);
+    TWindowCtrlMain::set_left(53.333332f * ((f32)(s8)transition_x), client_index);
+    TWindowCtrlMain::set_bottom(FUSED_SUB_MUL(480.0f, 74.666664f, (f32)(s8)transition_y), client_index);
+    backdrop.view_scale[0] = (640.0f - (backdrop.screen.projection.center_x)) / 320.0f;
+    backdrop.view_scale[1] = (backdrop.screen.projection.center_y) / 240.0f;
     tilt = backdrop.view_scale[1];
     if ((backdrop.view_scale[0]) < (backdrop.view_scale[1])) {
         backdrop.view_scale[0] = backdrop.view_scale[1];
     }
-    backdrop.view_scale[1] = (f32)(0.85f * (backdrop.view_scale[0]));
+    backdrop.view_scale[1] = 0.85f * (backdrop.view_scale[0]);
     if ((menu_flags) & 2) {
         backdrop.apply_if_overridden();
     }
 }
 
 #pragma pop
+
+void TWindowMainMenu1P::open_main_menu() {
+    u8 *player;
+    if (!(menu_flags & 1)) {
+        player = (u8 *)get_player_by_client_id(client_index);
+        if (player != NULL) {
+            if (((TObjPlayer *)player)->is_android()) {
+                this->open(main_menu_1p_android_entries);
+            } else {
+                this->open(main_menu_1p_entries);
+            }
+            this->create_char_select_slot();
+            this->on_menu_opened();
+        }
+    }
+}
+
+void TWindowMainMenu1P::close_main_menu() {
+    if (menu_flags & 1) {
+        close_and_clear_flags();
+    }
+}
+
+void TWindowMainMenu1P::on_menu_opened() {
+    s32 flags;
+
+    flags = menu_flags;
+    if (!(flags & 2)) {
+        menu_flags = flags | 2;
+        backdrop.begin_override();
+    }
+}
+
+void TWindowMainMenu1P::on_submenu_closed() {
+    if (close_active_submenu() != 0) {
+        this->create_char_select_slot();
+    }
+}

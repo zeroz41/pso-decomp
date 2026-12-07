@@ -19,11 +19,6 @@ extern NJS_POINT3COL creation_ruler_line_desc;
 
 void draw_creation_ruler_lines(f32 fade);
 
-struct UISpriteTint {
-    f32 alpha;
-    f32 channels[3];
-};
-
 // One corner of the sprite draw_compass_sprite draws.
 struct CompassSpriteVertex {
     f32 x, y, z;
@@ -33,11 +28,9 @@ struct CompassSpriteVertex {
 
 void draw_compass_sprite(const NJS_SPRITE *sprite, s32 index, s32 color, s32 flags, f32 depth);
 // The one caller (TChCrEffTagStr::render) passes three more floats in f3-f5 that the body never reads.
-extern "C" {
 void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha, f32,
                                  f32, f32);
-}
-void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISpriteTint *tint, f32 depth);
+void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARGB *tint, f32 depth);
 void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
                            f32 brightness);
 void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha);
@@ -51,7 +44,5 @@ void free_creation_sprites(void);
 void load_creation_sprites(void);
 
 #include <stddef.h>
-LAYOUT_ASSERT(UISpriteTintSize, sizeof(UISpriteTint) == 0x10);
-LAYOUT_ASSERT(UISpriteTintAlphaOffset, offsetof(UISpriteTint, alpha) == 0);
 LAYOUT_ASSERT(UISpriteScaleSize, sizeof(vec2f) == 8);
 #endif

@@ -61,7 +61,7 @@ TOCapsuleLabo::~TOCapsuleLabo() {
 }
 
 void TOCapsuleLabo::animate() {
-    spin_angle = spin_angle + ANGLE_DEGREES(3);
+    spin_angle += ANGLE_DEGREES(3);
 }
 
 // The body, its first child the lid (turned by spin_angle) and the lid's
@@ -113,7 +113,7 @@ void TOCapsuleLabo::load_resources() {
 
 void TOCapsuleLabo::unload_resources() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

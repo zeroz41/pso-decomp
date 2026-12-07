@@ -136,8 +136,8 @@ void PlayerTrapCounts::clear() {
     }
 }
 
-bool PlayerTrapCounts::is_empty(s32 kind) {
-    return counts[kind] <= 0;
+s32 PlayerTrapCounts::is_empty(s32 kind) {
+    return counts[kind] <= 0 ? 1 : 0;
 }
 
 void PlayerSonarStock::set_count(s32 value) {

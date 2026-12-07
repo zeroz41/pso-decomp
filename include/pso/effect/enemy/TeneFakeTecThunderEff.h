@@ -9,16 +9,6 @@
 extern NJS_TEXLIST fake_tec_texlist;
 extern u32 fake_tec_texture;
 
-// A screen-space vertex of the bolt's strip.
-struct TeneFakeTecThunderVertex {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 u;
-    f32 v;
-    u32 color;
-};
-
 // An enemy's lightning bolt (Dark Gunner, Dubchik): a jittering strip of up
 // to 17 points from *from to *to, drawn additively while active.
 class TeneFakeTecThunderEff : public TObject {

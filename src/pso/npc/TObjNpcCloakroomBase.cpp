@@ -49,7 +49,7 @@ void TObjNpcCloakroomBase::destroy_static_instance() {
     }
 }
 
-void *TObjNpcCloakroomBase::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcCloakroomBase::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcCloakroomBase(control, set_data);
 }

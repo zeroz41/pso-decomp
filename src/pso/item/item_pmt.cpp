@@ -24,7 +24,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-void *item_pmt;
+RelocatedFile *item_pmt; // ItemPMT.prs; item_pmt_tbl is its root
 
 ItemPmt *item_pmt_tbl;
 TItemDrop *item_mgr;
@@ -62,7 +62,7 @@ void unload_items() {
 }
 
 void free_item_pmt() {
-    delete (RelocatedFile *)item_pmt;
+    delete item_pmt;
     item_pmt = NULL;
     item_pmt_tbl = NULL;
 }
@@ -164,7 +164,7 @@ u8 get_weapon_class_motion_type(u8 group) {
     if (group < WEAPON_GROUP_COUNT) {
         return item_pmt_tbl->weapon_motion_types[group];
     }
-    return 0U;
+    return 0;
 }
 
 f32 get_item_price_coefficient(u8 type, u8 sub) {
@@ -188,10 +188,9 @@ f32 get_item_price_coefficient(u8 type, u8 sub) {
 u8 roll_weapon_special_for_stars(u8 stars) {
     u32 n;
     s32 key;
-    u8 result;
+    u8 result = 0;
     u32 c;
     s32 i;
-    result = 0;
     if (stars < 4U) {
         n = roll_item_channel_below(weapon_special_roll_channel_table[stars], 0xF);
         key = stars + 1;
@@ -353,10 +352,9 @@ s32 get_weapon_special_star_count(u8 special) {
 }
 
 ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
-    s32 idx;
+    s32 idx = 0;
     WeaponParams *weapon;
     ArmorPmtRecord *armor;
-    idx = 0;
     switch ((u8)item_type) {
     case ITEM_TYPE_WEAPON:
         weapon = get_item_pmt_record((u8)type, (u8)id);
@@ -383,9 +381,8 @@ ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
 }
 
 void drop_meseta_from_slot(s32 slot, TItemData *item) {
-    s32 floor_slot;
+    s32 floor_slot = slot;
     s32 idx;
-    floor_slot = slot;
     if (item_mgr != NULL) {
         normalize_drop_area(&floor_slot);
         idx = floor_slot - 1;
@@ -395,9 +392,8 @@ void drop_meseta_from_slot(s32 slot, TItemData *item) {
 }
 
 void drop_item(s32 slot, TItemData *item) {
-    s32 floor_slot;
+    s32 floor_slot = slot;
     s32 off;
-    floor_slot = slot;
     if (item_mgr != NULL) {
         normalize_drop_area(&floor_slot);
         off = floor_slot - 1;
@@ -407,9 +403,8 @@ void drop_item(s32 slot, TItemData *item) {
 }
 
 void drop_item_from_slot(s32 rt_index, s32 slot, TItemData *item) {
-    s32 floor_slot;
+    s32 floor_slot = slot;
     s32 idx;
-    floor_slot = slot;
     if (item_mgr != NULL) {
         normalize_drop_area(&floor_slot);
         idx = floor_slot - 1;
@@ -495,13 +490,14 @@ TechniqueBoostParam *get_shield_pmt_entry(u8 index) {
     return item_pmt_tbl->technique_boosts[index];
 }
 
-s32 is_unsealable_item(u8 *id) {
+s32 is_unsealable_item(TItemData *item) {
     ItemPmtCodeList *l = item_pmt_tbl->unsealable_items;
     s32 n = l->count;
     ItemPmtCode *e = l->codes;
     s32 i;
     for (i = 0; i != n; i++) {
-        if (id[0] == e->code[0] && id[1] == e->code[1] && id[2] == e->code[2]) {
+        if (item->data1.data_u8[0] == e->code[0] && item->data1.data_u8[1] == e->code[1] &&
+            item->data1.data_u8[2] == e->code[2]) {
             return 1;
         }
         e++;

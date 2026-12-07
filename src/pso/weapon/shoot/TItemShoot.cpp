@@ -101,7 +101,7 @@ TItemShoot *TItemShoot::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos,
 }
 
 TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) : TObject(tl_05) {
-    m_name = TItemShoot::class_name;
+    m_name = class_name;
     VecCopy(&m_pos, pos);
     VecCopy(&m_dir, VecCopy(&end_pos, dir));
     m_life = life;
@@ -113,7 +113,7 @@ TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 l
     m_dir.y *= scale;
     m_dir.z *= scale;
     rot.y = (s32)(RADIANS_TO_ANGLE * atan2_float(m_dir.x, m_dir.z));
-    direction_to_rotation_xz((u8 *)&m_dir, &rot.x, &rot.z);
+    direction_to_rotation_xz(&m_dir, &rot.x, &rot.z);
     star_light = NULL;
     m_owner_item_id = owner->get_item_id();
     disallow_rendering();
@@ -143,7 +143,7 @@ void TItemShoot::run_task() {
 }
 
 s32 TItemShootModel::is_owner_alive() {
-    if (find_equipped_item(m_owner_item_id) == 0U) {
+    if (find_equipped_item(m_owner_item_id) == NULL) {
         return 0;
     }
     return all_parents_unqueued_for_destruction() ? 1 : 0;
@@ -151,7 +151,7 @@ s32 TItemShootModel::is_owner_alive() {
 
 TItemShoot *TItemShootModel::create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShootModel *model = NULL;
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         model = new TItemShootModel(owner, pos, dir, life);
     }
     return model;
@@ -159,10 +159,10 @@ TItemShoot *TItemShootModel::create_shoot_model(TItemWeapon *owner, const Vec *p
 
 TItemShootModel::TItemShootModel(TItemWeapon *weapon, const Vec *pos, const Vec *dir, f32 life)
     : TItemShoot(weapon, pos, dir, life) {
-    m_name = TItemShootModel::class_name;
+    m_name = class_name;
     model = weapon->second_model;
     texture_list = weapon->get_texlist();
-    if (0.0f != m_dir.y) {
+    if (m_dir.y != 0.0f) {
         f32 horiz = newton_sqrtf(m_dir.x * m_dir.x + m_dir.z * m_dir.z);
         rot.x = -(s32)(RADIANS_TO_ANGLE * atan2_float(m_dir.y, horiz));
         rot.z = 0;
@@ -193,7 +193,7 @@ void TItemShootModel::render() {
 
 TItemShootParticle *TItemShootParticle::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos, const Vec *dir,
                                                              f32 life) {
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         return new TItemShootParticle(owner, pos, dir, life);
     }
     return NULL;
@@ -255,9 +255,9 @@ TItemShoot *TItemShootGun::create(TItemWeapon *owner, const Vec *pos, const Vec 
     return result;
 }
 
-TItemShootGun::TItemShootGun(void *owner, const Vec *pos, const Vec *endpoint, f32 life)
-    : TItemShootModel((TItemWeapon *)owner, pos, endpoint, life) {
-    TItemWeapon *weapon = (TItemWeapon *)owner;
+TItemShootGun::TItemShootGun(TItem *owner, const Vec *pos, const Vec *endpoint, f32 life)
+    : TItemShootModel(static_cast<TItemWeapon *>(owner), pos, endpoint, life) {
+    TItemWeapon *weapon = static_cast<TItemWeapon *>(owner);
     m_name = item_shoot_gun_class_name;
     NJS_ARGB color = weapon->get_weapon_color();
     StarLightParameters params = gun_shot_star_light_parameters;
@@ -296,7 +296,7 @@ void TItemShootGun::render() {
 
 TItemShoot *create_shoot_model_rot_z(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShootModelRotZ *model = NULL;
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         model = new TItemShootModelRotZ(owner, pos, dir, life);
     }
     return model;

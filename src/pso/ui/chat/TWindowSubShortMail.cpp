@@ -213,7 +213,7 @@ void TWindowSubShortMail::run_task() {
         mail_list->clear_decided();
         state = SHORT_MAIL_MAIL_LIST;
     case SHORT_MAIL_MAIL_LIST:
-        if (TWindowSubShortMail::is_active()) {
+        if (is_active()) {
             refresh_mail_list(mail_list);
         }
         update_mail_count();
@@ -240,7 +240,7 @@ void TWindowSubShortMail::run_task() {
         action_menu->clear_transition_flag();
         state = SHORT_MAIL_ACTION_MENU;
     case SHORT_MAIL_ACTION_MENU:
-        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
+        if (is_active() && refresh_mail_list(mail_list) == 0) {
             state = SHORT_MAIL_OPEN_MAIL_LIST;
         } else if (action_menu->is_cancelled()) {
             state = SHORT_MAIL_OPEN_MAIL_LIST;
@@ -286,7 +286,7 @@ void TWindowSubShortMail::run_task() {
         if (keyboard == NULL) {
             keyboard = create_keyboard();
         }
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+        keyboard->set_position(get_window_layout_position(187));
         keyboard->clear_keyboard_flag60_bit1();
         keyboard->show();
         state = SHORT_MAIL_KEYBOARD;
@@ -298,7 +298,7 @@ void TWindowSubShortMail::run_task() {
         }
         break;
     case SHORT_MAIL_OPEN_SEND_CONFIRM:
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(188)));
+        keyboard->set_position(get_window_layout_position(188));
         keyboard->hide();
         confirm_window = open_confirm_prompt(this, client_id);
         state = SHORT_MAIL_SEND_CONFIRM;
@@ -325,7 +325,7 @@ void TWindowSubShortMail::run_task() {
         confirm_window = open_confirm_dialog();
         state = SHORT_MAIL_DELETE_CONFIRM;
     case SHORT_MAIL_DELETE_CONFIRM:
-        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
+        if (is_active() && refresh_mail_list(mail_list) == 0) {
             state = SHORT_MAIL_OPEN_MAIL_LIST;
         } else if (confirm_window->is_cancelled()) {
             state = SHORT_MAIL_OPEN_ACTION_MENU;
@@ -404,7 +404,7 @@ void TWindowSubShortMail::run_task() {
             keyboard = create_keyboard();
             keyboard->set_text(get_card_window_area());
         }
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+        keyboard->set_position(get_window_layout_position(187));
         keyboard->clear_keyboard_flag60_bit1();
         keyboard->show();
         state = SHORT_MAIL_RESPONSE_KEYBOARD;
@@ -416,7 +416,7 @@ void TWindowSubShortMail::run_task() {
         }
         break;
     case SHORT_MAIL_OPEN_RESPONSE_CONFIRM:
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(188)));
+        keyboard->set_position(get_window_layout_position(188));
         keyboard->hide();
         if (confirm_window == NULL) {
             confirm_window = open_delete_confirm_dialog();
@@ -427,8 +427,8 @@ void TWindowSubShortMail::run_task() {
             state = SHORT_MAIL_OPEN_RESPONSE_KEYBOARD;
         } else if (confirm_window->is_child_visible()) {
             if (confirm_window->get_selected_value() == 0) {
-                void *b = keyboard->realloc_buffer();
-                set_short_mail_text((char *)b);
+                char *b = keyboard->realloc_buffer();
+                set_short_mail_text(b);
                 ::operator delete[](b);
                 state = SHORT_MAIL_OPEN_MAIN_MENU;
             } else {
@@ -455,12 +455,10 @@ TWindowMenuIconLine *TWindowSubShortMail::create_list_item() {
 
 s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
     s32 n;
-    u32 id;
+    u32 id = mail_list->get_cursor_value();
     s32 i;
-    s16 sel;
+    s16 sel = -1;
     ShortMailEntry *e;
-    id = mail_list->get_cursor_value();
-    sel = -1;
     TLobby::clear_lobby_flag();
     mail_list->save_cursor_selection();
     mail_list->reset_list();
@@ -481,8 +479,7 @@ s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
             this->message_window = 0;
         }
     } else if (this->message_window == 0) {
-        this->message_window = reinterpret_cast<TWindowMessage *>(
-            TWindowMessage::create(get_window_layout_position(156), short_mail_text_window_size, 1));
+        this->message_window = TWindowMessage::create(get_window_layout_position(156), short_mail_text_window_size, 1);
         this->mail_id = -1;
     }
     if (sel == -1) {
@@ -499,23 +496,23 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
     list = create_titled_window_menu_default(get_window_layout_position(154), 3,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL)), 6, SHORT_MAIL_OPEN_CARD_LIST);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6, SHORT_MAIL_OPEN_CARD_LIST);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL)), 6,
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6,
                             SHORT_MAIL_OPEN_CARD_LIST);
     }
     if (TLobby::get_short_mail_ctrl() > 0) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL)), 6,
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
                              SHORT_MAIL_OPEN_MAIL_LIST);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL)), 6,
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
                             SHORT_MAIL_OPEN_MAIL_LIST);
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE)), 6,
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
                              SHORT_MAIL_ANSWER_SERVICE);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE)), 6,
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
                             SHORT_MAIL_ANSWER_SERVICE);
     }
     list->set_flag70_bit10();
@@ -530,15 +527,13 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
     list = create_titled_window_menu_default(get_window_layout_position(157), 3,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_ACTION_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY)), 6, SHORT_MAIL_OPEN_KEYBOARD);
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH)), 6, SHORT_MAIL_SEARCH);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY), 6, SHORT_MAIL_OPEN_KEYBOARD);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY)), 6,
-                            SHORT_MAIL_OPEN_KEYBOARD);
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH)), 6,
-                            SHORT_MAIL_SEARCH);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY), 6, SHORT_MAIL_OPEN_KEYBOARD);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
     }
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE)), 6, SHORT_MAIL_OPEN_DELETE_CONFIRM);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, SHORT_MAIL_OPEN_DELETE_CONFIRM);
     list->set_flag70_bit10();
     list->update_layout_height(206.0f);
     list->align_menu_entry_positions();
@@ -548,16 +543,15 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
 TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(tl_00, 198, 5, 4, local_client_id);
     keyboard->set_composer_flag62_bit4();
-    keyboard->set_sub_position(reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(187))));
+    keyboard->set_sub_position(get_window_layout_position(187));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;
 }
 
 TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, int client_id) {
-    TWindowMessageYesNo *dialog;
-    dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+    TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
+    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL_PROMPT)),
                        get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
@@ -566,11 +560,10 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, i
 }
 
 TWindowMenu *TWindowSubShortMail::create_confirm_menu_window(void) {
-    TWindowMenu *menu;
-    menu = create_window_menu_default(get_window_layout_position(160), 2);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_ON_OFF)), 6,
+    TWindowMenu *menu = create_window_menu_default(get_window_layout_position(160), 2);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_ON_OFF), 6,
                          SHORT_MAIL_OPEN_ANSWER_ON_OFF);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHANGE_RESPONSE)), 6,
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHANGE_RESPONSE), 6,
                          SHORT_MAIL_OPEN_RESPONSE_KEYBOARD);
     menu->set_flag70_bit10();
     menu->update_layout_height(206.0f);
@@ -584,11 +577,11 @@ TWindowMenu *TWindowSubShortMail::create_window(void) {
     window_layout_position = get_window_layout_position(161);
     list = create_window_menu_default(window_layout_position, 2);
     if (get_flag_bit0() != 0) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON)), 0, 0);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON), 0, 0);
         list->add_text_entry(get_card_window_area(), 0, 0);
     } else {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF)), 0, 0);
-        add_gray_text_entry(list, (const char *)(get_card_window_area()), 0, 0);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF), 0, 0);
+        add_gray_text_entry(list, get_card_window_area(), 0, 0);
     }
     list->disable_input();
     list->set_status_flag_80();
@@ -602,8 +595,8 @@ TWindowMenu *TWindowSubShortMail::open_menu(void) {
 
     window_layout_position = get_window_layout_position(162);
     menu = create_window_menu_default(window_layout_position, 2);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON)), 6, 1);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF)), 6, 0);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON), 6, 1);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF), 6, 0);
     if (get_flag_bit0() == 0) {
         menu->set_selected_index(1);
     }
@@ -615,8 +608,8 @@ TWindowMenu *TWindowSubShortMail::open_menu(void) {
 TWindowMessageYesNo *TWindowSubShortMail::open_confirm_dialog() {
     TWindowMessageYesNo *dialog;
 
-    dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+    dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
+    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)), get_window_layout_position(159),
                        206.0f);
     dialog->set_menu_selected_index(0);
@@ -627,8 +620,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_dialog() {
 TWindowMessageYesNo *TWindowSubShortMail::open_delete_confirm_dialog() {
     TWindowMessageYesNo *dialog;
 
-    dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+    dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
+    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_RESPONSE_OK_PROMPT)),
                        get_window_layout_position(163), 206.0f);
     dialog->set_menu_selected_index(0);
@@ -660,7 +653,7 @@ void TWindowSubShortMail::close() {
 
     src = this->keyboard->realloc_buffer();
     mask_profanity_words(src, get_shared_text_buffer());
-    TLobby::send_simple_mail(this->target_card_id, (get_shared_text_buffer()));
+    TLobby::send_simple_mail(this->target_card_id, get_shared_text_buffer());
     delete[] src;
     short_mail_ctrl = TLobby::get_short_mail_ctrl();
     for (i = 0; i < short_mail_ctrl; i += 1) {

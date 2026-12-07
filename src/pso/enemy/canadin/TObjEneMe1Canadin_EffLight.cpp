@@ -25,7 +25,7 @@ const char *TObjEneMe1Canadin_EffDischarge::name = "TObjEneMe1Canadin_EffDischar
 const char *TObjEneMe1Canadin_EffLight::name = "TObjEneMe1Canadin_EffLight";
 
 TObjEneMe1Canadin_EffLineFade::TObjEneMe1Canadin_EffLineFade(TObject *parent, Vec *from, Vec *to) : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffLineFade::class_name;
+    m_name = class_name;
     VecCopy(&points[0], from);
     VecCopy(&points[1], to);
     colors[0].rgba = 0xFFFF0033;
@@ -57,11 +57,8 @@ void TObjEneMe1Canadin_EffLineFade::render() {
     draw_line_list(&lines, 1, 5);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 TObjEneMe1Canadin_EffLine::TObjEneMe1Canadin_EffLine(TObject *parent, Vec *from, Vec *to) : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffLine::name;
+    m_name = name;
     tracked_from = from;
     tracked_to = to;
     VecCopy(&start, tracked_from);
@@ -71,14 +68,12 @@ TObjEneMe1Canadin_EffLine::TObjEneMe1Canadin_EffLine(TObject *parent, Vec *from,
     timer = 5.0f * ((1.0f / 32768.0f) * (f32)rand());
 }
 
-#pragma pop
-
 TObjEneMe1Canadin_EffLine::~TObjEneMe1Canadin_EffLine() {}
 
 void TObjEneMe1Canadin_EffLine::run_task() {
     VecCopy(&start, tracked_from);
     VecCopy(&end, tracked_to);
-    timer = timer + 1;
+    timer += 1;
     if (timer > 5) {
         timer = 0;
         new TObjEneMe1Canadin_EffLineFade(m_up, &start, &end);
@@ -97,7 +92,7 @@ void TObjEneMe1Canadin_EffLine::render() {
 
 TObjEneMe1Canadin_EffDischarge::TObjEneMe1Canadin_EffDischarge(TObjEneMe1Canadin *parent, Vec *from, Vec *to)
     : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffDischarge::name;
+    m_name = name;
     owner = parent;
     VecCopy(&seg_start, from);
     VecCopy(&target, to);
@@ -139,8 +134,8 @@ void TObjEneMe1Canadin_EffDischarge::run_task() {
             f32 t = travelled - flat_length;
             seg_end.y = __fmadds(t, arc_curve * t, start_height);
         }
-        seg_end.x = seg_end.x + step.x;
-        seg_end.z = seg_end.z + step.z;
+        seg_end.x += step.x;
+        seg_end.z += step.z;
     }
     VecCopy(&v, &seg_end);
     subtract_vector(&v, &seg_start);
@@ -157,7 +152,7 @@ void TObjEneMe1Canadin_EffDischarge::render() {}
 
 TObjEneMe1Canadin_EffLight::TObjEneMe1Canadin_EffLight(TObject *parent, s32 count) : TObject(parent) {
     s32 i;
-    m_name = TObjEneMe1Canadin_EffLight::name;
+    m_name = name;
     capacity = count;
     head = 0;
     tail = 0;
@@ -183,10 +178,10 @@ TObjEneMe1Canadin_EffLight::~TObjEneMe1Canadin_EffLight() {
 
 s32 TObjEneMe1Canadin_EffLightPoint::fade_alpha_step(f32 scale, s32 step) {
     s32 a;
-    if (0.0f == width) {
+    if (width == 0.0f) {
         return 1;
     }
-    width = width * scale;
+    width *= scale;
     if (width < 0.01f) {
         width = 0.0f;
         return 1;
@@ -235,9 +230,8 @@ void TObjEneMe1Canadin_EffLight::render() {
     u32 c;
     s32 j;
     s32 k;
-    s32 last;
+    s32 last = head - 1;
     s32 n;
-    last = head - 1;
     if (tail == last) {
         return;
     }
@@ -294,5 +288,5 @@ void TObjEneMe1Canadin_EffLight::render() {
         }
     }
     set_additive_blend();
-    draw_trail_strip(vertices, (n * 2), 1);
+    draw_trail_strip(vertices, n * 2, 1);
 }

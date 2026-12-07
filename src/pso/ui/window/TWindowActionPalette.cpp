@@ -121,10 +121,10 @@ void TWindowLayoutEntry::show() {
 }
 
 TWindowActionPalette::TWindowActionPalette(s32 slot)
-    : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
+    : TWindowBase(&twindow_action_palette_layout, (s16)slot, get_window_layout_position(31)) {
     u32 i;
 
-    this->m_name = TWindowActionPalette::class_name;
+    this->m_name = class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale.x = 0.5f;
         this->scale.y = 0.5f;
@@ -147,14 +147,13 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
 TWindowActionPalette::~TWindowActionPalette() {}
 
 void TWindowActionPalette::run_task() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     TPlyDispConfigSmth *palette;
     s32 slot;
     u16 v;
     u16 target;
     u8 cnt;
     WindowSpritePart *help;
-    player = get_player_by_client_id(client_index);
     if (player == NULL || (palette = player->refresh_effect()) == NULL) {
         return;
     }
@@ -223,10 +222,8 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     TexturedQuad top_row;
     TexturedQuad frame;
     TexturedQuad bottom_row;
-    f32 scale;
-    f32 depth;
-    scale = get_transition_progress();
-    depth = -1.0f / this->draw_depth;
+    f32 scale = get_transition_progress();
+    f32 depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);
@@ -314,7 +311,7 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
             icon->color = 0xFF404040;
         }
         static_cast<TWindowLayoutNumber *>(get_array_entry(5))->hide();
-        ActionPaletteTag *cur = &resources[idx];
+        gc_tag *cur = &resources[idx];
         if (mode != get_action_palette_tag_mode(cur) || get_action_palette_tag_slot(cur) != slot) {
             set_action_palette_tag_mode(cur, mode);
             set_action_palette_tag_slot(cur, slot);
@@ -325,8 +322,7 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
 
 void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
     WindowSpritePart *sprite = (WindowSpritePart *)get_array_entry(1);
-    sprite->set_sprite_uv_from_pixels(TWindowActionPalette::bank_panel_uv_origins[state][0],
-                                      TWindowActionPalette::bank_panel_uv_origins[state][1]);
+    sprite->set_sprite_uv_from_pixels(bank_panel_uv_origins[state][0], bank_panel_uv_origins[state][1]);
 }
 
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
@@ -420,10 +416,10 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
     }
     icon->u1 = 50.0f + icon->u0;
     icon->v1 = 43.0f + icon->v0;
-    icon->u0 = icon->u0 / 256.0f;
-    icon->v0 = icon->v0 / 256.0f;
-    icon->u1 = icon->u1 / 256.0f;
-    icon->v1 = icon->v1 / 256.0f;
+    icon->u0 /= 256.0f;
+    icon->v0 /= 256.0f;
+    icon->u1 /= 256.0f;
+    icon->v1 /= 256.0f;
 }
 
 #pragma push

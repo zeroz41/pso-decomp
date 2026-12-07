@@ -102,6 +102,10 @@ void increment_ref_and_set_flag(void *context);
 void LoadBinModelCallBack(void *context);
 void LoadBinMotionCallBack(void *context);
 
+// The shared temporary buffer tmp_buf_use_req hands out (lobby_download_buffer); a file larger than it
+// is reported as an overflow.
+enum TmpBufSize { TMP_BUF_SIZE = 0x40000 };
+
 s32 tmp_buf_is_free();
 s32 tmp_buf_release(const char *name);
 void tmp_buf_release_if_owner(const char *name);

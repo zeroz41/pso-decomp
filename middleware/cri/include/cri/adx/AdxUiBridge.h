@@ -7,7 +7,6 @@
 struct AdxtPlayer;
 
 extern "C" {
-void VIWaitForRetrace(void);
 // Runs the SVM group 4 server callbacks.
 void flush_input(void);
 void gcrna_bridge_init_buffers(u8 *buffer, u32 size, s32 count);

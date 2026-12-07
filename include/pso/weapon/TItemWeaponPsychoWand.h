@@ -12,8 +12,8 @@
 // TItemWeaponPsychoWand::create.
 class TItemWeaponPsychoWand : public TItemWeapon {
 public:
-    TItemWeaponPsychoWand(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponPsychoWand(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponPsychoWand();
     virtual void activate_effect(s32);
     virtual void update_idle();

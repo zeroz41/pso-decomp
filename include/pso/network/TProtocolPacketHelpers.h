@@ -49,17 +49,10 @@ inline void TSendClientConfig::bswap() {
     header.bswap();
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 inline TPlyClientConfig &TPlyClientConfig::operator=(const TPlyClientConfig &other) {
     __memcpy(this, &other, sizeof(*this));
     return *this;
 }
-
-#pragma pop
 
 inline void TSendDownloadHead::bswap() {
     header.bswap();

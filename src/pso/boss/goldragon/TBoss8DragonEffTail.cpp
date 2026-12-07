@@ -37,8 +37,7 @@ BmlResource *boss8_eff_tail_bml_resource;
 NJS_TEXLIST *dragon_tail_gvm_texture_handle;
 
 void TBoss8DragonEffTail::load_statics() {
-    boss8_eff_tail_bml_resource =
-        load_enemy_bml_resource((BmlResourceDescriptor *)&bm_obj_boss1_common_j_resource_descriptor);
+    boss8_eff_tail_bml_resource = load_enemy_bml_resource(&bm_obj_boss1_common_j_resource_descriptor);
     dragon_tail_gvm_texture_handle = LoadPvmFileTls(obj_boss1_common_j_texture_filename);
 }
 
@@ -57,7 +56,7 @@ TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
     CollisionBody *data;
     s32 i;
     data = boss8_dragon_eff_tail_init_data;
-    m_name = TBoss8DragonEffTail::name;
+    m_name = name;
     for (i = 1; i < 17; i++) {
         copy_collision_body(&bodies[i], data);
     }

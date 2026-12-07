@@ -66,10 +66,6 @@ NJS_OBJECT *TTecSlicer::get_model() {
 
 TSlicerHistory::~TSlicerHistory() {}
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-
 TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *position, int angle) : TObjBase(tl_05) {
     s8 part;
     CapturedTargetList *captured;
@@ -91,7 +87,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     direction.x = sin_table_lookup(angle);
     direction.y = 0.0f;
     direction.z = cos_table_lookup(angle);
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     currentPlayer = player;
@@ -122,16 +118,11 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     targetPart = 0;
 }
 
-#pragma pop
-
 TTecSlicer::~TTecSlicer() {
     if (star != NULL) {
         star->queue_destruction();
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TTecSlicer::run_task() {
     NJS_ARGB *color;
@@ -165,8 +156,6 @@ void TTecSlicer::run_task() {
     currentPlayer = NULL;
 }
 
-#pragma pop
-
 void TTecSlicer::render() {
     if (!all_parents_unqueued_for_destruction() || update_object_view_visibility(400.0f, 20.0f) == 0 ||
         find_equipped_item(weaponHandle) == NULL) {
@@ -177,7 +166,7 @@ void TTecSlicer::render() {
         model_render_flags |= 0x10;
         set_constant_material(&argb);
     }
-    if (texlist != 0U && model != NULL) {
+    if (texlist != NULL && model != NULL) {
         set_texlist(texlist);
         begin_effect_render();
         push_matrix();
@@ -231,8 +220,7 @@ void TTecSlicer::init_launch_angles(TObjPlayer *player, s32 angle) {
 
 // Starts the slicer halfway between the two joints it was thrown from.
 void TTecSlicer::set_launch_midpoint(TObjPlayer *player, Vec *first, Vec *second) {
-    f32 t;
-    t = first->x + second->x;
+    f32 t = first->x + second->x;
     t *= 0.5f;
     position.x = t;
     t = first->y + second->y;
@@ -332,7 +320,7 @@ TSlicerHistory::TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARG
 }
 
 void TSlicerHistory::run_task() {
-    color.a = color.a - 0.2f;
+    color.a -= 0.2f;
     if (color.a < 0.0f) {
         color.a = 0.0f;
         queue_destruction();

@@ -121,7 +121,7 @@ void TOCtrlDubchik::destroy_instance() {
     }
 }
 
-void *TOCtrlDubchik::create(EnemyPlacement *set_data) {
+TObjEnemy *TOCtrlDubchik::create(EnemyPlacement *set_data) {
     return new TOCtrlDubchik(tl_05, set_data);
 }
 
@@ -168,7 +168,7 @@ void TOCtrlDubchik::render() {
         pop_matrix();
     }
     push_matrix();
-    direction_to_rotation_xz((u8 *)&ground_normal, &rot_x, &rot_z);
+    direction_to_rotation_xz(&ground_normal, &rot_x, &rot_z);
     translate_matrix(0, shadow_pos.x, 0.3f + shadow_pos.y, shadow_pos.z);
     rotate_matrix_z(NULL, rot_z);
     rotate_matrix_x(NULL, rot_x);
@@ -176,8 +176,7 @@ void TOCtrlDubchik::render() {
     rotate_matrix_x(NULL, -ANGLE_DEGREES(90));
     shadow_scale = __fnmsubs(0.025f, hover_height - 20.0f, 1.0f);
     scale[2] = 1.0f;
-    scale[1] = shadow_scale;
-    scale[0] = shadow_scale;
+    scale[0] = scale[1] = shadow_scale;
     scale_current_matrix(scale);
     draw_blob_shadow(0);
     pop_matrix();
@@ -300,7 +299,7 @@ void TOCtrlDubchik::complete_and_destroy() {
 }
 
 void TOCtrlDubchik::kill_room_dubchiks() {
-    s32 area;
+    floor_area area;
     s32 i;
     TObjEnemy *p;
     spawn_particle_effect(&position, 69);
@@ -328,7 +327,7 @@ f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionB
         } else {
             VecCopy(&pos, &body_center);
         }
-        TOCtrlDubchik::create_font(&pos, (s32)0xFFFF0000, 20, "MISS");
+        create_font(&pos, (s32)0xFFFF0000, 20, "MISS");
     }
     return 0.0f;
 }

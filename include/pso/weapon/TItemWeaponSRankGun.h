@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankGun : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankGun(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankGun(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankGun();
 };
 

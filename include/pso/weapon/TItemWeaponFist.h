@@ -11,8 +11,8 @@ public:
     virtual void on_equipped();
     virtual void on_unequipped();
     virtual void transform_model_node();
-    TItemWeaponFist(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponFist(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 extern s32 knuckle_marker_joint_table[];

@@ -72,7 +72,6 @@
 #include "pso/system/byteswap.h"
 
 // The placement ordinals show_score_results prints; their strings open the unit's .sdata2.
-#pragma push
 
 char *lobby_rank_ordinal_text_table[] = { "1st", "2nd", "3rd", "4th" };
 TPlayerBattleCtrl *battle_mode_data_ptr;
@@ -284,7 +283,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
             }
         }
         sprintf(battle_intro_message_buffer, text[6], names[0].s, names[1].s, names[2].s, names[3].s);
-        ((TWindowMessage *)(window_4c))->append_line(battle_intro_message_buffer, 0x80);
+        (window_4c)->append_line(battle_intro_message_buffer, 0x80);
         timer = 240;
         state_20 = INTRO_WAIT_FOR_TEAM_MATCHUP;
         break;
@@ -568,7 +567,7 @@ void TPlayerBattleCtrl::update_duel_result() {
 }
 
 void TPlayerBattleCtrl::end_battle_mode_cleanup() {
-    switch (((TPlayerBattleCtrl *)this)->state_20) {
+    switch (state_20) {
     case STEP_ENTER:
         if (lobby_idle_timeout_window != NULL) {
             delete lobby_idle_timeout_window;
@@ -966,7 +965,7 @@ void record_local_battle_placement(void *battle_ctrl) {
     slot = -1;
     for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         pl = get_player_by_client_id(duel_result_table[i].client_id);
-        if (pl != NULL && local_client_id == (u16)pl->get_entity_id()) {
+        if (pl != NULL && local_client_id == pl->get_entity_id()) {
             slot = duel_result_table[i].place;
             break;
         }
@@ -1050,7 +1049,7 @@ void TPlayerBattleCtrl::init_battle_round() {
     TWindowCtrl::set_timer_window_time(time_limit);
     TOMineTrap::destroy_matching_traps();
     char_select_slot = get_active_disconnect_count();
-    char_select_slot = char_select_slot + 1;
+    char_select_slot += 1;
     clamped_slot = 0xFFFF;
     if (char_select_slot < clamped_slot) {
         clamped_slot = char_select_slot;
@@ -1150,14 +1149,14 @@ void send_6x7D_set_battle_mode_data(void *) {
         }
     }
     msg.send_to_leader();
-    ((game_command *)&msg)->send();
+    msg.game_subcommand::send();
 }
 
 void finish_chr_select_scene_init(void) {
     init_scene_objects();
     TObjPlayer *player = get_local_player();
     if (player != NULL) {
-        player->send_selected_spawn_position(battle_mode_data_table[(u16)player->get_entity_id()]);
+        player->send_selected_spawn_position(battle_mode_data_table[player->get_entity_id()]);
         reset_cameras_to_actor(player, 0);
     }
     ((TLobby *)tl_05)->destroy_matching_children();
@@ -1165,8 +1164,7 @@ void finish_chr_select_scene_init(void) {
 }
 
 void TLobby::destroy_matching_children() {
-    TObject *down;
-    down = this->m_down;
+    TObject *down = this->m_down;
     while (down != NULL) {
         if (down->check_value_equals(dead_spot_class_name)) {
             down->queue_destruction();
@@ -1233,10 +1231,9 @@ void TPlayerBattleCtrl::request_timed_event() {
 
 void TPlayerBattleCtrl::send_battle_mode_state() {
     G_SetBattleModeData_6x7D m;
-    TObjPlayer *p;
+    TObjPlayer *p = get_local_player();
     s32 score;
     s32 on;
-    p = get_local_player();
     if (p != NULL) {
         score = TLobby::calc_local_battle_score(this);
         build_6x7D_set_battle_mode_data(&m);

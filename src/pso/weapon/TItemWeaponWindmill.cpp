@@ -30,14 +30,14 @@ void charge_ready_timer(TObject *weapon) {
 
 TItemShootWindmill::~TItemShootWindmill() {}
 
-TItem *TItemWeaponWindmill::create(u8 *item) {
+TItem *TItemWeaponWindmill::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponWindmill(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     shot_callback = create_shoot_model;
     rotation = 0;
@@ -107,7 +107,7 @@ void TItemWeaponWindmill::emit_marker_effects() {
         for_each_target_in_range(324.0f);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponWindmill::activate_effect(s32) {
@@ -137,7 +137,7 @@ void TItemShootWindmill::hook() {
 }
 
 void TItemShootWindmill::render() {
-    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
+    if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);

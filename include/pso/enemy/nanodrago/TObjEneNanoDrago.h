@@ -107,7 +107,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     void update_circling_state();
     static void load_resources();
     static void free_resources();
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
 
     s16 growth_count;
     Vec moveDestination;

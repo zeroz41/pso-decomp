@@ -5,14 +5,14 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/weapon/TItemWeapon.h"
 
-TItem *TItemToolGrinder::create(u8 *item) {
+TItem *TItemToolGrinder::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolGrinder(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolGrinder::TItemToolGrinder(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolGrinder::TItemToolGrinder(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolGrinder::~TItemToolGrinder() {}
 

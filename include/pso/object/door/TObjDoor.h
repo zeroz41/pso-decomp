@@ -22,8 +22,8 @@ struct TObjDoor : public TObjCollidable {
     // state: the index into run_task's and render's per-state tables.
     enum state_id {
         STATE_LOCKED = 0,        // waiting for switchId
-        STATE_UNLOCK_CAMERA = 1, // the fixed camera shot of the door unlocking
-        STATE_CLOSED = 2,
+        STATE_UNLOCK_CAMERA = 1, // the fixed camera shot of the door unlocking, cameraTicks frames
+        STATE_CLOSED = 2,        // opens when a player comes within 70
         STATE_CLOSING = 3,
         STATE_OPENING = 4,
         STATE_OPEN = 5,
@@ -61,7 +61,7 @@ struct TObjDoor : public TObjCollidable {
     void draw_closing();
     void draw_opening();
     void draw_model();
-    // run_task's update per state.
+    // run_task's update per state_id.
     void update_locked_pulse();
     void update_anim();
     void draw_closed_glow();

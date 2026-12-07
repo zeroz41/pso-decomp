@@ -10,14 +10,14 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
-TItem *TItemWeaponRainbowBaton::create(u8 *item) {
+TItem *TItemWeaponRainbowBaton::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRainbowBaton(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

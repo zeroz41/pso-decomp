@@ -22,12 +22,12 @@
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 
-void *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
+TWindowEffectLight *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
     return new TWindowEffectLight(position, effect_kind, player_id);
 }
 
 TWindowEffectLight::TWindowEffectLight(void *position, s16 kind, u32 id) : TObject(tl_window) {
-    this->m_name = TWindowEffectLight::class_name;
+    this->m_name = class_name;
     copy_vec2(&x, position);
     WindowDrawContext::adjust_pos_for_split_screen(reinterpret_cast<NJS_POINT2 *>(&x),
                                                    TCameraCtrl::get_split_screen_view_index(id));

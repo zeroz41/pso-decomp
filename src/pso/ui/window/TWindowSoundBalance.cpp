@@ -43,11 +43,11 @@ const char *TWindowSoundBalance::class_name = "TWindowSoundBalance";
 #pragma fp_contract on
 
 TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
-    : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
+    : TWindowBase(&window_sound_balance_settings, 4, position) {
     WindowTextEntry *e;
     SystemSaveData *st;
 
-    this->m_name = TWindowSoundBalance::class_name;
+    this->m_name = class_name;
     this->result_flags = 0;
     this->selection = 0;
     this->music_gain = 1;
@@ -94,9 +94,6 @@ void TWindowSoundBalance::run_task() {
     update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowSoundBalance::render() {
     WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
@@ -106,11 +103,8 @@ void TWindowSoundBalance::render() {
     apply_balance(entry);
 }
 
-#pragma pop
-
 void TWindowSoundBalance::handle_lr_input() {
-    ControllerInputContext *input;
-    input = &controller_input_state.controllers[0];
+    ControllerInputContext *input = &controller_input_state.controllers[0];
     if (test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP | BUTTON_DOWN, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
@@ -122,10 +116,10 @@ void TWindowSoundBalance::handle_lr_input() {
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->selection = (this->selection + 1);
         }
-        if ((s8)this->selection < 0) {
-            this->selection = 0U;
+        if (this->selection < 0) {
+            this->selection = 0;
         }
-        if ((s8)this->selection > 1) {
+        if (this->selection > 1) {
             this->selection = 1U;
         }
     }
@@ -168,13 +162,13 @@ void TWindowSoundBalance::handle_gain_input() {
 
 void TWindowSoundBalance::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
 }
 
 void TWindowSoundBalance::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

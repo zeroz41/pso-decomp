@@ -18,6 +18,7 @@ u16 dspCmdFirstSize;
 u16 *dspCmdList;
 u32 dspHRTFOn;
 void *dspHrtfHistoryBuffer;
+#define DSP_HRTF_HISTORY_SIZE 0x100
 s32 *dspSurround;
 void *dspITDBuffer;
 DSPvoice *dspVoice;
@@ -26,7 +27,6 @@ SND_MESSAGE_CALLBACK salMessageCallback;
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
     u32 i;
@@ -42,8 +42,8 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
             memset(dspSurround, 0, 160 * sizeof(s32));
             DCFlushRange(dspSurround, 160 * sizeof(long));
             if ((dspVoice = (DSPvoice *)salMalloc(salNumVoices * sizeof(DSPvoice)))) {
-                if ((dspITDBuffer = salMalloc(salNumVoices * 64))) {
-                    DCInvalidateRange(dspITDBuffer, salNumVoices * 64);
+                if ((dspITDBuffer = salMalloc(salNumVoices * DSP_ITD_BUFFER_SIZE))) {
+                    DCInvalidateRange(dspITDBuffer, salNumVoices * DSP_ITD_BUFFER_SIZE);
                     itdPtr = (uaddr)dspITDBuffer;
                     for (i = 0; i < salNumVoices; ++i) {
                         dspVoice[i].state = 0;
@@ -63,7 +63,7 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
                         dspVoice[i].pb->itd.bufferHi = ((u32)itdPtr >> 16);
                         dspVoice[i].pb->itd.bufferLo = ((u16)itdPtr);
                         dspVoice[i].itdBuffer = (void *)itdPtr;
-                        itdPtr += 0x40;
+                        itdPtr += DSP_ITD_BUFFER_SIZE;
                         dspVoice[i].virtualSampleID = 0xFFFFFFFF;
                         DCStoreRangeNoSync(dspVoice[i].pb, sizeof(_PB));
                         for (j = 0; j < 5; ++j) {
@@ -77,12 +77,13 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
                             return 0;
                         }
 
-                        if (!(dspStudio[i].main[0] = (s32 *)salMalloc(0x3c00))) {
+                        // the studio's eight mix buffers: main[2], auxA[3], auxB[3]
+                        if (!(dspStudio[i].main[0] = (s32 *)salMalloc(8 * DSP_STUDIO_BUFFER_SIZE))) {
                             return 0;
                         }
 
-                        memset(dspStudio[i].main[0], 0, 0x3c00);
-                        DCFlushRangeNoSync(dspStudio[i].main[0], 0x3c00);
+                        memset(dspStudio[i].main[0], 0, 8 * DSP_STUDIO_BUFFER_SIZE);
+                        DCFlushRangeNoSync(dspStudio[i].main[0], 8 * DSP_STUDIO_BUFFER_SIZE);
                         dspStudio[i].main[1] = dspStudio[i].main[0] + 0x1e0;
                         dspStudio[i].auxA[0] = dspStudio[i].main[1] + 0x1e0;
                         dspStudio[i].auxA[1] = dspStudio[i].auxA[0] + 0x1e0;
@@ -97,7 +98,7 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
                         DCFlushRangeNoSync(dspStudio[i].spb, sizeof(_SPB));
                     }
                     salActivateStudio(0, 1, defaultStudioDPL2 ? SND_STUDIO_TYPE_DPL2 : SND_STUDIO_TYPE_STD);
-                    if (!(dspHrtfHistoryBuffer = salMalloc(0x100))) {
+                    if (!(dspHrtfHistoryBuffer = salMalloc(DSP_HRTF_HISTORY_SIZE))) {
                         return 0;
                     }
 
@@ -114,17 +115,16 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
 #pragma pop
 
 void salInitHRTFBuffer(void) {
-    memset(dspHrtfHistoryBuffer, 0, 0x100);
-    DCFlushRangeNoSync(dspHrtfHistoryBuffer, 0x100);
+    memset(dspHrtfHistoryBuffer, 0, DSP_HRTF_HISTORY_SIZE);
+    DCFlushRangeNoSync(dspHrtfHistoryBuffer, DSP_HRTF_HISTORY_SIZE);
 }
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
-    memset(dspStudio[studio].main[0], 0, 0x3c00);
-    DCFlushRangeNoSync(dspStudio[studio].main[0], 0x3c00);
+    memset(dspStudio[studio].main[0], 0, 8 * DSP_STUDIO_BUFFER_SIZE);
+    DCFlushRangeNoSync(dspStudio[studio].main[0], 8 * DSP_STUDIO_BUFFER_SIZE);
     memset(dspStudio[studio].spb, 0, sizeof(_SPB));
     dspStudio[studio].hostDPopSum.l = dspStudio[studio].hostDPopSum.r =
         dspStudio[studio].hostDPopSum.s = 0;
@@ -133,10 +133,10 @@ void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     dspStudio[studio].hostDPopSum.lB = dspStudio[studio].hostDPopSum.rB =
         dspStudio[studio].hostDPopSum.sB = 0;
     DCFlushRangeNoSync(dspStudio[studio].spb, sizeof(_SPB));
-    memset(dspStudio[studio].auxA[0], 0, 0x780);
-    DCFlushRangeNoSync(dspStudio[studio].auxA[0], 0x780);
-    memset(dspStudio[studio].auxB[0], 0, 0x780);
-    DCFlushRangeNoSync(dspStudio[studio].auxB[0], 0x780);
+    memset(dspStudio[studio].auxA[0], 0, DSP_STUDIO_BUFFER_SIZE);
+    DCFlushRangeNoSync(dspStudio[studio].auxA[0], DSP_STUDIO_BUFFER_SIZE);
+    memset(dspStudio[studio].auxB[0], 0, DSP_STUDIO_BUFFER_SIZE);
+    DCFlushRangeNoSync(dspStudio[studio].auxB[0], DSP_STUDIO_BUFFER_SIZE);
     dspStudio[studio].voiceRoot = NULL;
     dspStudio[studio].alienVoiceRoot = NULL;
     dspStudio[studio].state = 1;
@@ -154,7 +154,6 @@ void salDeactivateStudio(u8 i) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u16 targetVol,
                          u16 *resetFlags, u16 resetMask) {
@@ -197,7 +196,6 @@ u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 
@@ -289,7 +287,6 @@ u16 dspSRCCycles[3][3] = {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 
@@ -490,8 +487,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
             pb->src.last_samples[2] = 0;
             pb->src.last_samples[3] = 0;
             if ((dsp_vptr->flags & 0x80000000) != 0) {
-              memset(dsp_vptr->itdBuffer, 0, 0x40);
-              DCFlushRange(dsp_vptr->itdBuffer, 0x40);
+              memset(dsp_vptr->itdBuffer, 0, DSP_ITD_BUFFER_SIZE);
+              DCFlushRange(dsp_vptr->itdBuffer, DSP_ITD_BUFFER_SIZE);
               pb->itd.targetShiftL = dsp_vptr->itdShiftL;
               pb->itd.shiftL = dsp_vptr->itdShiftL;
               pb->itd.targetShiftR = dsp_vptr->itdShiftR;
@@ -587,10 +584,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               case 0:
               case 1:
               case 4: {
-                u32 bn;
-                u32 bo;
-                bn = dsp_vptr->smp_info.loop / 14;
-                bo = dsp_vptr->smp_info.loop - (bn * 0xE);
+                u32 bn = dsp_vptr->smp_info.loop / 14;
+                u32 bo = dsp_vptr->smp_info.loop - (bn * 0xE);
                 loopAddr = base + bn * 16 + 2 + bo;
                 endAddr = dsp_vptr->smp_info.loop + dsp_vptr->smp_info.loopLength - 1;
                 bn = endAddr / 14;
@@ -626,10 +621,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               case 1:
               case 4:
               case 5: {
-                u32 bn;
-                u32 bo;
-                bn = dsp_vptr->smp_info.length / 14;
-                bo = dsp_vptr->smp_info.length - (bn * 0xE);
+                u32 bn = dsp_vptr->smp_info.length / 14;
+                u32 bo = dsp_vptr->smp_info.length - (bn * 0xE);
                 tmp_addr = base + bn * 16 + 2 + bo;
                 zeroAddr = (dspARAMZeroBuffer * 2) + 2;
               } break;
@@ -688,10 +681,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               pb->adpcmLoop.loop_pred_scale = dsp_vptr->streamLoopPS;
               if ((dsp_vptr->smp_info.compType == 5) &&
                   (dsp_vptr->vSampleInfo.inLoopBuffer == 0) && (pb->streamLoopCnt != 0)) {
-                u32 bn;
-                u32 bo;
-                bn = (dsp_vptr->vSampleInfo.loopBufferLength - 1) / 14;
-                bo = (dsp_vptr->vSampleInfo.loopBufferLength - 1) - (bn * 14);
+                u32 bn = (dsp_vptr->vSampleInfo.loopBufferLength - 1) / 14;
+                u32 bo = (dsp_vptr->vSampleInfo.loopBufferLength - 1) - (bn * 14);
                 tmp_addr = (dsp_vptr->vSampleInfo.loopBufferAddr * 2) + bn * 16 + 2 + bo;
                 dsp_vptr->smp_info.addr = dsp_vptr->vSampleInfo.loopBufferAddr;
                 pb->addr.endAddressHi = tmp_addr >> 0x10;
@@ -1323,7 +1314,7 @@ void salHandleAuxProcessing(void) {
                 ai.data.bufferUpdate.right = work + 0xa0;
                 ai.data.bufferUpdate.surround = work + 0x140;
                 sp->auxAHandler(0, &ai, sp->auxAUser);
-                DCFlushRangeNoSync(work, 0x780);
+                DCFlushRangeNoSync(work, DSP_STUDIO_BUFFER_SIZE);
             }
             if (sp->type == SND_STUDIO_TYPE_STD && sp->auxBHandler != NULL) {
                 work = sp->auxB[(salAuxFrame + 2) % 3];
@@ -1331,7 +1322,7 @@ void salHandleAuxProcessing(void) {
                 ai.data.bufferUpdate.right = work + 0xa0;
                 ai.data.bufferUpdate.surround = work + 0x140;
                 sp->auxBHandler(0, &ai, sp->auxBUser);
-                DCFlushRangeNoSync(work, 0x780);
+                DCFlushRangeNoSync(work, DSP_STUDIO_BUFFER_SIZE);
             }
         }
         st++;

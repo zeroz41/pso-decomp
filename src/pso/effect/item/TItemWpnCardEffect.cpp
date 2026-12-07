@@ -129,7 +129,7 @@ void TItemWpnCardEffect::run_task() {
     anchor_card_effect();
     for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != NULL) {
-            ((TParticleCtrl *)particles[i])->set_position(&position);
+            particles[i]->set_position(&position);
         }
     }
     if (age == 0) {
@@ -148,9 +148,9 @@ void TItemWpnCardEffect::run_task() {
 void TItemWpnCardEffect::start_card_effect_flash() {
     particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 441, 0x104);
     if (particles[0] != NULL) {
-        ((TParticleCtrl *)particles[0])->set_scale(1.5f, 1.5f);
+        particles[0]->set_scale(1.5f, 1.5f);
         if (tint != 0) {
-            ((TParticleCtrl *)particles[0])->set_tint_color(tint);
+            particles[0]->set_tint_color(tint);
         }
     }
     spawn_particle_effect(&position, 48);
@@ -159,7 +159,7 @@ void TItemWpnCardEffect::start_card_effect_flash() {
 void TItemWpnCardEffect::start_card_effect_trail() {
     particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
-        ((TParticleCtrl *)(particles[2]))->set_tint_color(0xFFFFFF88);
+        particles[2]->set_tint_color(0xFFFFFF88);
     }
 }
 
@@ -169,7 +169,7 @@ void TItemWpnCardEffect::destroy_effect_objects() {
     s32 i;
     for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != 0) {
-            ((TObject *)particles[i])->queue_destruction();
+            particles[i]->queue_destruction();
             particles[i] = 0;
         }
     }
@@ -228,9 +228,6 @@ void TItemWpnCardModelEffect::start_card_effect_trail() {
     card_flags &= ~1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemWpnCardModelEffect::update_fade() {
     if (card_flags & 1) {
         color.a += 0.25f;
@@ -238,14 +235,12 @@ void TItemWpnCardModelEffect::update_fade() {
             color.a = 0.0f;
         }
     } else {
-        color.a = color.a - 0.25f;
+        color.a -= 0.25f;
         if (color.a < -1.0f) {
             color.a = -1.0f;
         }
     }
 }
-
-#pragma pop
 
 void TItemWpnCardModelEffect::render() {
     TItem *equipped_item;
@@ -277,14 +272,14 @@ TItemWpnCardModelEffect::~TItemWpnCardModelEffect() {}
 
 TItemWeaponGuardianna::~TItemWeaponGuardianna() {}
 
-TItem *create_guardianna(u8 *item) {
+TItem *create_guardianna(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGuardianna(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

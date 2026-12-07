@@ -211,8 +211,7 @@ TObjEneSaver::~TObjEneSaver() {
 void initialize_saver_resources(void) {
     Vec pos;
     Vec dir;
-    BmlResource *r;
-    r = new BmlResource(1, &bm_ene_df1_saver_resource_descriptor, 0, 0, NULL);
+    BmlResource *r = new BmlResource(1, &bm_ene_df1_saver_resource_descriptor, 0, 0, NULL);
     saver_bml_resource = r;
     NJS_OBJECT *scroll_node = r->models[0].model->child->sibling;
     saver_scroll_polygons = scroll_node->chunk_model->polygon_list;
@@ -225,18 +224,18 @@ void initialize_saver_resources(void) {
     saver_attack_trail_points = new SampledMotionPoints(2, 15.0f, 60.0f, 1.0f);
     saver_jump_trail_points = new SampledMotionPoints(2, 11.0f, 27.0f, 1.0f);
     saver_nail_trail_points = new SampledMotionPoints(2, 0.0f, 7.0f, 1.0f);
-    saver_attack_trail_points->sample_two_nodes(
-        saver_bml_resource->models[0].model,
-        (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 32, 33);
-    saver_jump_trail_points->sample_two_nodes(
-        saver_bml_resource->models[0].model,
-        (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 32, 33);
+    saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model,
+                                                (saver_bml_resource->motions[saver_action_table[2].motion].motion), 32,
+                                                33);
+    saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model,
+                                              (saver_bml_resource->motions[saver_action_table[4].motion].motion), 32,
+                                              33);
     pos.x = pos.y = pos.z = 0.0f;
     dir.x = -10.0f;
     dir.y = dir.z = 0.0f;
-    saver_nail_trail_points->sample_node_offsets(
-        saver_bml_resource->models[0].model,
-        (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 25, &pos, &dir);
+    saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model,
+                                                 (saver_bml_resource->motions[saver_action_table[3].motion].motion), 25,
+                                                 &pos, &dir);
     player_object_ptr_array = new AttackParams *[3];
     saver_boss_stat_handle = register_boss(82);
     player_object_ptr_array[0] = dispatch_shared_handler_b(87);
@@ -246,7 +245,7 @@ void initialize_saver_resources(void) {
     saver_ai_params = (f32 *)dispatch_shared_handler_a(81);
     NpcAnimationBinding init = saver_init_binding_desc;
     init.motions = saver_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model,
+    TObjNpcEnemy::register_animated_chunk(0x1A, saver_bml_resource->models[0].model,
                                           saver_bml_resource->models[0].texlist, &init,
                                           saver_collision_body_part_table[0].radius, 0.0f);
 }
@@ -274,7 +273,7 @@ void TObjEneSaver::free_resources() {
     }
 }
 
-void *create_ene_saver(EnemyPlacement *set_data) {
+TObjEnemy *create_ene_saver(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneSaver(control, set_data);
 }
@@ -342,13 +341,12 @@ void TObjEneSaver::run_task() {
 }
 
 void TObjEneSaver::render() {
-    s32 v;
-    v = classify_actor_view_detail(300.0f, 600.0f, 30.0f);
+    s32 v = classify_actor_view_detail(300.0f, 600.0f, 30.0f);
     if (v != 0) {
         select_actor_lighting(this);
         set_texture_list(texlist);
         push_matrix_from(NULL);
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         saver_render_node_index = 0;
         saver_render_rotation_x = facing_angle;
@@ -357,7 +355,7 @@ void TObjEneSaver::render() {
         switch (mode) {
         case MODE_DISAPPEAR:
             if (phase == DISAPPEAR_PHASE_FADE_OUT) {
-                scale_matrix_vec3(0, (u8 *)&scale);
+                scale_matrix_vec3(0, &scale);
             }
         case MODE_WAIT_FOR_TARGET:
         case MODE_APPEAR:
@@ -459,13 +457,12 @@ void TObjEneSaver::refresh_target() {
     }
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         u16 best_id;
-        s32 i;
+        s32 i = 0;
         TObjPlayer *p;
         u16 id;
         f32 best;
         f32 d;
         u16 tid;
-        i = 0;
         best_id = NO_ENTITY_ID;
         Vec v = saver_target_zero_vec;
         best = movementParameters->search_range * movementParameters->search_range;
@@ -931,7 +928,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     }
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(p) && p != this && p->get_entity_id() < limit &&
+        if (is_valid_and_active(p) && p != this && p->get_entity_id() < limit &&
             !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) && p->select_melee_contact_body(this, 1.0f) != 0) {
             f32 damage = p->receive_physical_attack(this, 1.0f);
             p->apply_knockback_from_attacker(this, damage);
@@ -1097,7 +1094,7 @@ void TObjEneSaver::state_nail() {
             if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
                 f32 damage = target->receive_physical_attack(this, 1.0f);
                 target->apply_knockback_from_attacker(this, damage);
-                guard_hp = guard_hp + damage;
+                guard_hp += damage;
                 particle_type = 0x10E;
                 if (guard_hp_max < guard_hp) {
                     guard_hp = guard_hp_max;
@@ -1145,8 +1142,7 @@ void TObjEneSaver::state_jump_attack() {
     Vec d;
     TObjPlayer *p;
     Vec *e;
-    u16 id;
-    id = targetId;
+    u16 id = targetId;
     if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
@@ -1170,27 +1166,20 @@ void TObjEneSaver::state_jump_attack() {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         if (is_passing_frame(11.0f)) {
-            TObjChara *t = target;
-            if (t == NULL) {
-                goto fail;
+            if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
+                phase = JUMP_ATTACK_PHASE_LEAP;
+                copy_position_if_valid(this, body_center);
+                VecCopy(&d, &move_destination);
+                subtract_vector(&d, &body_center);
+                {
+                    f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
+                    dist -= 15.0f;
+                    calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
+                }
+                play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
+            } else {
+                phase = JUMP_ATTACK_PHASE_LAND;
             }
-            if (select_enemy_destination(this, t->body_center, 1) == 0) {
-                goto fail;
-            }
-            phase = JUMP_ATTACK_PHASE_LEAP;
-            copy_position_if_valid(this, body_center);
-            VecCopy(&d, &move_destination);
-            subtract_vector(&d, &body_center);
-            {
-                f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
-                dist -= 15.0f;
-                calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
-            }
-            play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
-            goto done;
-        fail:
-            phase = JUMP_ATTACK_PHASE_LAND;
-        done:
             spawn_particle_effect(&position, 243);
         }
         break;
@@ -1292,8 +1281,7 @@ void TObjEneSaver::state_defence() {
         apply_actor_gravity(this, NULL, 0.0f);
         if (last_attacker != NULL) {
             s32 bonus;
-            s32 atp;
-            atp = last_attacker->get_actor_attack_params_atp_min();
+            s32 atp = last_attacker->get_actor_attack_params_atp_min();
             bonus = last_attacker->get_atp();
             guard_hp = __fnmsubs(0.2f, bonus + atp + last_attacker->get_atp_range() - dfp, guard_hp);
             if (guard_hp <= 0) {
@@ -1516,7 +1504,7 @@ void TObjEneSaver::apply_lookup_entry_effect() {
     Vec edge[2];
     Vec *entry;
 
-    entry = saver_attack_trail_points->lookup((f32)this->frame);
+    entry = saver_attack_trail_points->lookup(this->frame);
     if (entry != 0) {
         push_matrix();
         set_matrix_identity(0);

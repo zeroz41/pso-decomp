@@ -25,7 +25,7 @@ const char *TBoss6CrushRock::name = TBoss6CrushRock::class_name_string;
 const char *TBoss6CrushPtcl::name = TBoss6CrushPtcl::class_name_string;
 
 TBoss6PlotFalz *TBoss6PlotFalz::get_instance() {
-    return TBoss6PlotFalz::instance;
+    return instance;
 }
 
 void TBoss6Rock::spawn_crush_rocks(Vec *point, s32 kind) {
@@ -67,8 +67,8 @@ void TBoss6Rock::spawn_crush_rocks(Vec *point, s32 kind) {
 }
 
 TBoss6CrushRock::TBoss6CrushRock(TObject *parent, const Vec *point, s32 model_index) : TObject(parent) {
-    m_name = TBoss6CrushRock::name;
-    model = get_bml_model((BmlResource *)TBoss6Rock::get_resource(), model_index);
+    m_name = name;
+    model = get_bml_model(TBoss6Rock::get_resource(), model_index);
     texture_list = TBoss6Rock::get_texture_list();
     VecCopy(&position, point);
     velocity.x = (0.5f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
@@ -83,9 +83,6 @@ TBoss6CrushRock::TBoss6CrushRock(TObject *parent, const Vec *point, s32 model_in
 }
 
 TBoss6CrushRock::~TBoss6CrushRock() {}
-
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss6CrushRock::run_task() {
     if (!is_falz_alive()) {
@@ -107,8 +104,6 @@ void TBoss6CrushRock::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6CrushRock::render() {
     if (is_falz_alive()) {
@@ -132,7 +127,7 @@ TBoss6CrushPtcl *TBoss6CrushPtcl::create(Vec *point) {
 }
 
 TBoss6CrushPtcl::TBoss6CrushPtcl(TObject *parent, Vec *point) : TObject(parent) {
-    m_name = TBoss6CrushPtcl::name;
+    m_name = name;
     Vec position = *point;
     dust_emitter = create_particle_emitter(&position, 515);
     debris_emitter = create_particle_emitter(&position, 516);

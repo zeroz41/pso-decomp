@@ -71,14 +71,14 @@ NJS_TEXLIST *get_lobby_main_texlist() {
 
 s32 TLobbyEventTheme::started() {
     if (instance != NULL) {
-        return (instance->change_flags >> 1) & 1;
+        return (instance->change_flags & 0x2) != 0;
     }
     return 0;
 }
 
 s32 TLobbyEventTheme::ended() {
     if (instance != NULL) {
-        return (instance->change_flags >> 2) & 1;
+        return (instance->change_flags & 0x4) != 0;
     }
     return 0;
 }

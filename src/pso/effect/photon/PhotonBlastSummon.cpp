@@ -111,7 +111,7 @@ void queue_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 sca
         photon_blast_hit_queue[photon_blast_hit_count].value = entry->power;
         photon_blast_hit_queue[photon_blast_hit_count].identity = identity;
         last_photon_blast_hit_identity = identity;
-        photon_blast_hit_count = photon_blast_hit_count + 1;
+        photon_blast_hit_count += 1;
     }
 }
 
@@ -141,8 +141,6 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TPhotonBlastSummon::update_camera_pose(f32 speed) {
     CameraParams parameters;
@@ -157,12 +155,11 @@ void TPhotonBlastSummon::update_camera_pose(f32 speed) {
 void spawn_photon_blast_opening_effects(s32 kind, s32 owner_id) {
     PhotonOpeningEffect effect;
     Vec pos;
-    TObjCollidable *owner;
+    TObjCollidable *owner = find_entity_by_id(owner_id);
     PhotonBlastEffectSet *set;
     PhotonOpeningEffect *effects;
     s32 count;
     s32 i;
-    owner = find_entity_by_id(owner_id);
     if (owner == NULL) {
         return;
     }
@@ -274,7 +271,7 @@ void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
                 rotate_matrix_y(0, rotation.y);
                 matrix_mult_vec(0, &dir, &dir);
                 pop_matrices(1);
-                direction_to_rotation_xz((u8 *)&dir, &rot.x, &rot.z);
+                direction_to_rotation_xz(&dir, &rot.x, &rot.z);
                 rot.y = 0;
             } else {
                 rot.x = 0;

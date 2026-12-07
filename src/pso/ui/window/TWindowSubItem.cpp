@@ -45,10 +45,6 @@
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
@@ -167,7 +163,7 @@ TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(pa
     parent_menu = parent;
     client_id = client;
     item_list = create_sub_item_list_window(get_window_layout_position(3), &sub_item_list_window_position, client_id);
-    item_list->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 0));
+    item_list->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     item_list->set_flag70_bit10();
     help_window = 0;
     purpose_menu = 0;
@@ -202,9 +198,8 @@ TWindowSubItem::~TWindowSubItem() {
 }
 
 void TWindowSubItem::run_task() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(this->client_id);
     s32 idx;
-    p = get_player_by_client_id(this->client_id);
     if (p != 0) {
         idx = is_player_input_active(this->client_id);
         switch (this->state) {
@@ -224,7 +219,7 @@ void TWindowSubItem::run_task() {
             }
             if (this->help_window == 0) {
                 this->help_window = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
-                this->help_window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 4));
+                this->help_window->set_depth(get_main_menu_layer_depth(this->parent_menu, 4));
                 this->displayed_item = -1;
             }
             item_list->refresh();
@@ -269,7 +264,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             if (this->purpose_menu->is_decided()) {
-                set_cursor_row_for_mode((s32)(this->purpose_menu->get_selected_value()));
+                set_cursor_row_for_mode(this->purpose_menu->get_selected_value());
                 return;
             }
             break;
@@ -278,7 +273,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = STATE_OPEN_PURPOSE_MENU;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 exec_item_command(item_list->get_cursor_value(), this->purpose_menu->get_selected_value());
                 return;
             }
@@ -365,7 +360,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = STATE_OPEN_PURPOSE_MENU;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 p->request_item_drop(item_list->get_cursor_value(), this->amount);
                 this->state = STATE_WAIT_FOR_ACTION;
                 return;
@@ -379,7 +374,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) && TWindowCtrl::is_client_countdown_done(this->client_id)) {
+            if (p != 0 && is_usable(p) && TWindowCtrl::is_client_countdown_done(this->client_id)) {
                 p->send_trap_packet(item_list->get_cursor_value() & 0xF);
                 this->state = STATE_OPEN_ITEM_LIST;
                 return;
@@ -393,7 +388,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) && TBattleProximitySound::create() != 0) {
+            if (p != 0 && is_usable(p) && TBattleProximitySound::create() != 0) {
                 p->sonar_stock.consume(1);
                 this->state = STATE_OPEN_ITEM_LIST;
                 return;
@@ -438,7 +433,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = STATE_OPEN_PURPOSE_MENU;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 p->request_meseta_drop(this->amount);
                 this->state = STATE_WAIT_FOR_ACTION;
                 return;
@@ -466,12 +461,12 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
                                   TWindowSubStatusDisp::get_message_10(TEXT_MENU_PURPOSE_TITLE), this->client_id);
     if (item_id == -0xFF) {
         this->add_meseta_purpose_actions(titled_window_menu);
-    } else if ((s32)(item_id & 0xFFFFFFF0) == -0x10) {
+    } else if ((s32)(item_id & ~0xF) == -0x10) {
         this->draw_slot(titled_window_menu, item_id);
     } else {
         add_item_purpose_actions(this, titled_window_menu, item_id);
     }
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 1));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 1));
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -486,7 +481,7 @@ TWindowMenu *TWindowSubItem::create_menu_window() {
                                        ITEM_SORT_AUTOMATICALLY);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT_MANUALLY), 6,
                                        ITEM_SORT_MANUALLY);
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 2));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 2));
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -498,7 +493,7 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
 
     window = new TWindowInputNumber(get_window_layout_position(5), 1, maximum, 1, (s16)this->client_id);
     window->create(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AMOUNT_TITLE));
-    window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 3));
+    window->set_depth(get_main_menu_layer_depth(this->parent_menu, 3));
     window->set_value(224.0f);
     window->set_flag_10();
     return window;
@@ -517,11 +512,10 @@ void TWindowSubItem::add_meseta_purpose_actions(TWindowMenu *titled_window_menu)
 void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
     s32 id;
 
-    id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + ITEM_PURPOSE_SET_TRAP;
+    id = ((item_id & 0xF) == 4 ? 1 : 0) + ITEM_PURPOSE_SET_TRAP;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu,
-                            (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET)), 6,
-                            id);
+        add_gray_text_entry(titled_window_menu, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET),
+                            6, id);
         return;
     }
     titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET), 0x26,
@@ -530,20 +524,19 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
     s16 requirement;
-    TItem *item;
+    TItem *item = find_item_by_id(item_id);
     TObjPlayer *player;
-    item = find_item_by_id(item_id);
     if (item != 0) {
-        if (item->get_usable_action_flags(2, 0) != 0U) {
-            if ((item->get_usable_action_flags(1, 0) != 0U) || (get_current_floor_area() == AREA_LOBBY)) {
+        if (item->get_usable_action_flags(2, 0) != 0) {
+            if ((item->get_usable_action_flags(1, 0) != 0) || (get_current_floor_area() == AREA_LOBBY)) {
                 add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_USE), 6, ITEM_PURPOSE_USE);
             } else {
                 list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_USE), 6, ITEM_PURPOSE_USE);
             }
         }
         item->get_item_type();
-        if (item->get_usable_action_flags(8, 0) != 0U) {
-            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
+        if (item->get_usable_action_flags(8, 0) != 0) {
+            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
                 if (get_current_floor_area() == AREA_LOBBY) {
                     add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_REMOVE), 6,
                                         ITEM_PURPOSE_REMOVE);
@@ -566,7 +559,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
                 }
             }
         }
-        if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0U)) {
+        if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0)) {
             add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6, ITEM_PURPOSE_DROP);
         } else {
             list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6, ITEM_PURPOSE_DROP);
@@ -610,7 +603,7 @@ void TWindowSubItem::exec_item_command(s32 item_id, s32 command) {
     s32 t;
 
     player = get_player_by_client_id(this->client_id);
-    if ((player != NULL) && (item = find_item_by_id(item_id), ((item == NULL) == 0))) {
+    if ((player != NULL) && (item = find_item_by_id(item_id)) != NULL) {
         switch (command) {
         case ITEM_PURPOSE_DROP:
             break;
@@ -647,11 +640,11 @@ void TWindowSubItem::close_windows(item_sort_mode mode) {
         case ITEM_SORT_MANUALLY:
             if (this->confirm_menu != NULL) {
                 this->confirm_menu->close();
-                this->confirm_menu = 0U;
+                this->confirm_menu = NULL;
             }
             if (this->purpose_menu != NULL) {
                 this->purpose_menu->close();
-                this->purpose_menu = 0U;
+                this->purpose_menu = NULL;
             }
             this->state = STATE_MANUAL_SORT_SELECT;
             break;
@@ -659,24 +652,17 @@ void TWindowSubItem::close_windows(item_sort_mode mode) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TWindowSubItem::use_selected_item() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(this->client_id);
+    TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player != NULL) {
         player->swap_inventory_items(this->item_list->get_cursor_value(), this->item_list->get_selected_entry());
     }
 }
 
-#pragma pop
-
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     TItemData d;
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id(window_sub_item->client_id);
     TItem *armor;
-    pl = get_player_by_client_id(window_sub_item->client_id);
     if (pl == NULL) {
         return 0;
     }

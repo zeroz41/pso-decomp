@@ -10,14 +10,14 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponYasminkov2000H::create(u8 *item) {
+TItem *TItemWeaponYasminkov2000H::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponYasminkov2000H(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov2000H::TItemWeaponYasminkov2000H(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponYasminkov2000H::TItemWeaponYasminkov2000H(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;

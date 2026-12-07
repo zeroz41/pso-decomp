@@ -121,7 +121,7 @@ void TAdAgreementBaseGC::update_state() {
 
 TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
     return TAdEnterSerialAccessGC::create_callback(&agreement_text_window_pos, &agreement_text_window_size,
-                                                   TAdAgreementBaseGC::draw_agreement_text);
+                                                   draw_agreement_text);
 }
 
 void TAdAgreementBaseGC::on_cancel() {
@@ -131,12 +131,12 @@ void TAdAgreementBaseGC::on_cancel() {
 #pragma push
 #pragma fp_contract on
 
-void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) {
+void TAdAgreementBaseGC::draw_agreement_text(TWindowCallBack *window, WindowDrawContext *frame_context) {
     NJS_POINT2 pos[2];
     u32 i;
-    ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
+    window->draw_window_frame(frame_context);
     for (i = 0; i < 2; i++) {
-        pos[i].x = 320.0f - (f32)(calc_text_width((char *)(get_localized_text_entry(TEXT_GROUP_AGREEMENT, i))) >> 1);
+        pos[i].x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_AGREEMENT, i)) >> 1);
         pos[i].y = FUSED_MUL_ADD(20.0f, (f32)i, 394.0f);
         draw_menu_text_scaled(pos[i].x, pos[i].y, 0.8f, get_localized_text_entry(TEXT_GROUP_AGREEMENT, i), -1);
     }

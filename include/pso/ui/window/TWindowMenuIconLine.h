@@ -16,8 +16,8 @@ struct TObjPlayer;
 
 class TWindowMenuIconLine : public TWindowAddition {
 public:
-    TWindowMenuIconLine(u8 *parent, u32 count, s16 client, u8 *descriptor);
-    TWindowMenuIconLine(u8 *parent, u32 count, s16 client);
+    TWindowMenuIconLine(const NJS_POINT2 *position, u32 count, s16 client, WindowDescriptor *descriptor);
+    TWindowMenuIconLine(const NJS_POINT2 *position, u32 count, s16 client);
     virtual ~TWindowMenuIconLine();
     static const char *class_name;
     virtual void run_task();

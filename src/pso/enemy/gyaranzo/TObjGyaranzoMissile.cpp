@@ -75,9 +75,8 @@ TObjGyaranzoMissile::~TObjGyaranzoMissile() {
 }
 
 void TObjGyaranzoMissile::run_task() {
-    TObjChara *chased;
+    TObjChara *chased = (TObjChara *)find_active_entity_by_id(target_id);
     f32 dist;
-    chased = (TObjChara *)find_active_entity_by_id(target_id);
     if (chased != NULL) {
         Vec d = chased->body_center;
         subtract_vector(&d, &position);
@@ -133,10 +132,9 @@ void TObjGyaranzoMissile::render() {
 }
 
 void TObjGyaranzoMissile::explode() {
-    TObjCollidable *owner;
+    TObjCollidable *owner = find_entity_by_id(owner_id);
     s32 i;
     TObjChara *target;
-    owner = find_entity_by_id(owner_id);
     bodies->radius = 6.0f;
     clear_battle_param_slots();
     check_object_collisions();
@@ -147,7 +145,7 @@ void TObjGyaranzoMissile::explode() {
             if (target == NULL) {
                 break;
             }
-            if (TObjCollidable::is_valid_and_active(target)) {
+            if (is_valid_and_active(target)) {
                 DirectAttackPayload hit = gyaranzo_missile_explosion_attack[0];
                 hit.power = get_gyaranzo_missile_int_parameter(2);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);

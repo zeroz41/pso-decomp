@@ -144,7 +144,7 @@ void TPhotonGolla::run_task() {
     Vec pos;
     s32 now;
     TObjCollidable *owner_object;
-    frame = frame + 1;
+    frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
@@ -155,7 +155,7 @@ void TPhotonGolla::run_task() {
         pos.y += 30.0f;
         new TPhotonMagicSquare(this, 3, &pos, 250, 0.5f);
     }
-    if ((50.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 50.0f) && (requested_action == 1)) {
         begin_photon_summon_camera(5);
         frame = 0;
         set_requested_action(0);
@@ -165,7 +165,7 @@ void TPhotonGolla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     if (frame == 80) {
         VecCopy(&beam_origin, &attachments[2].pos);

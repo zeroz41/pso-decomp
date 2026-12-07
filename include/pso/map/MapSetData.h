@@ -37,7 +37,7 @@ EventShuffleTable *construct_event_shuffle_table(EventShuffleTable *table, s32 c
 void select_event_shuffle_table(s16 id);
 void init_item_drop_rng(void);
 void bswap_event_table_entry(EventShuffleTableIndexEntry *entry);
-void copy_event_table_entry(void *dst, void *src);
+void copy_event_table_entry(EventShuffleTableIndexEntry *to, EventShuffleTableIndexEntry *from);
 void bswap_item_data_record(AppendRecord *record);
 void bswap_table_header(ItemDataTableHeader *header);
 void copy_challenge_random_event(ChallengeRandomEvent *dst, ChallengeRandomEvent *src);
@@ -89,10 +89,13 @@ struct PickWeightedEntryEntry {
     u8 pad;
 };
 
-struct TLobbyHdr2 {
+// Head of the destroy event data: offsets of the id-sorted index and of the entries, and the index's length.
+struct EventShuffleTableHeader {
     s32 table;
     s32 data;
     s32 count;
+
+    void bswap();
 };
 
 struct EventShuffleTableIndexEntry {
@@ -103,7 +106,7 @@ struct EventShuffleTableIndexEntry {
 
 // Gives each EnemySetRecord row of a set-file buffer its actor id and set index, reserving the ids of
 // its child enemies as well.
-void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor);
+void reserve_enemy_set_actor_ids(EnemySetRecord *records, s32 count, s32 floor);
 
 struct LoadEnemySetFileName {
     char s[32];

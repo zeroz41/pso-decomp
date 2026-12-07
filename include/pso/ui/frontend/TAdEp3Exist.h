@@ -4,6 +4,7 @@
 #include "types.h"
 
 struct TWindowCallBack;
+struct WindowDrawContext;
 #include "pso/system/task/TObject.h"
 
 class TAdSelectCurGC;
@@ -23,7 +24,7 @@ struct TAdEp3Exist : public TObject {
     static const char *name;
     TAdEp3Exist(TObject *parent);
     virtual ~TAdEp3Exist();
-    static void draw_message_window(void *window, void *frame_context);
+    static void draw_message_window(TWindowCallBack *window, WindowDrawContext *frame_context);
     virtual TWindowCallBack *create_callback_window(); // creates the message callback window
     TAdScrollWinGC *scroll_window;                     // 0x1C: the scrolling text window
     TAdSelectCurGC *cursor;                            // 0x20: the one-entry cursor

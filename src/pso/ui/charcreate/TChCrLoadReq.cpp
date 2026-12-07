@@ -22,7 +22,7 @@ const char *TChCrLoadReq::name = "TChCrLoadReq";
 
 // A node tree is valid when no node, child, sibling or model pointer lies in the low 2 MB.
 s32 is_node_tree_valid(NJS_OBJECT *object) {
-    if (object->evalflags & 0xFFFFE000) {
+    if (object->evalflags & ~0x1FFF) {
         return 0;
     }
     static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0;
@@ -54,7 +54,7 @@ TChCrLoadReq *create_ch_cr_load_req(TObject *parent, const CharacterPreviewLoadA
 }
 
 TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
-    m_name = TChCrLoadReq::name;
+    m_name = name;
     inputs.appearance = &player->appearance;
     inputs.completion_flags = &player->model_load_flags;
     inputs.load_slot = player->get_entity_id();
@@ -67,21 +67,18 @@ TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
 }
 
 void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source) {
-    // Preserve the retail word-by-word load and store order.
-    volatile CharacterPreviewLoadArgs *destination = this;
-    const volatile CharacterPreviewLoadArgs *input = source;
-    destination->appearance = input->appearance;
-    destination->completion_flags = input->completion_flags;
-    destination->load_slot = input->load_slot;
-    destination->body_model = input->body_model;
-    destination->part_models = input->part_models;
-    destination->body_textures = input->body_textures;
-    destination->other_textures = input->other_textures;
-    destination->head_textures = input->head_textures;
+    appearance = source->appearance;
+    completion_flags = source->completion_flags;
+    load_slot = source->load_slot;
+    body_model = source->body_model;
+    part_models = source->part_models;
+    body_textures = source->body_textures;
+    other_textures = source->other_textures;
+    head_textures = source->head_textures;
 }
 
 TChCrLoadReq::TChCrLoadReq(TObject *parent, const CharacterPreviewLoadArgs *args) : TObject(parent) {
-    m_name = TChCrLoadReq::name;
+    m_name = name;
     inputs.copy_from(args);
     reset_request();
 }
@@ -122,17 +119,15 @@ void TChCrLoadReq::run_task() {
 
 void TChCrLoadReq::update_load_progress() {
     if (timer > 0x1512) {
-        if (!is_load_slot_free()) {
-            timer = 0x1512;
-            goto claim;
+        if (is_load_slot_free()) {
+            return;
         }
-    } else {
-    claim:
-        if (try_claim_load_slot() != 0) {
-            request_model_loads();
-            request_texture_loads();
-            state = STATE_WAIT_REQUESTED_LOADS;
-        }
+        timer = 0x1512;
+    }
+    if (try_claim_load_slot() != 0) {
+        request_model_loads();
+        request_texture_loads();
+        state = STATE_WAIT_REQUESTED_LOADS;
     }
 }
 
@@ -146,7 +141,7 @@ void TChCrLoadReq::try_advance_state() {
 void TChCrLoadReq::close_and_destroy() {
     if (all_preview_loads_complete()) {
         load_preview_models();
-        *inputs.completion_flags &= 0xFFFFFF7F;
+        *inputs.completion_flags &= ~0x80;
         release_load_slot();
         queue_destruction();
     }

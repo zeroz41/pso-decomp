@@ -26,8 +26,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
@@ -83,7 +81,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
     step.y = __fmadds(src->rise_range, (1.0f / 32768.0f) * (f32)rand(), src->rise_min);
     step.z = 0.0f;
     rotate_vec_xz(&step, &step, (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
-    if (0.0f == src->gravity && 0.0f == src->rise_min && 0.0f == src->speed_min) {
+    if (src->gravity == 0.0f && src->rise_min == 0.0f && src->speed_min == 0.0f) {
         sprite.angle = 0;
         speed = 0.0f;
     } else {
@@ -136,7 +134,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
     step.y = __fmadds(entry->rise_range, (1.0f / 32768.0f) * (f32)rand(), entry->rise_min);
     step.z = 0.0f;
     rotate_vec_xz(&step, &step, (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
-    if (0.0f == entry->gravity && 0.0f == entry->rise_min && 0.0f == entry->speed_min) {
+    if (entry->gravity == 0.0f && entry->rise_min == 0.0f && entry->speed_min == 0.0f) {
         sprite.angle = 0;
         speed = 0.0f;
     } else {
@@ -239,7 +237,7 @@ void TParticleBallistic::render() {
         at.y = sprite.pos.y + sprite.offset.y;
         at.z = sprite.pos.z + sprite.offset.z;
         Angle3 angles = ballistic_zero_angles;
-        direction_to_rotation_xz((u8 *)&velocity, &angles.x, &angles.z);
+        direction_to_rotation_xz(&velocity, &angles.x, &angles.z);
         push_matrix();
         post_translate_matrix(&at.x);
         scale_matrix(0, sprite.scale_x, sprite.scale_x, sprite.scale_x);
@@ -394,7 +392,7 @@ void TParticleBallistic::run_task() {
     col.argb.b = 254.0f * ch[2];
     sprite.color = col.color;
     p = param;
-    if (0.0f == p->gravity && 0.0f == p->rise_min && 0.0f == p->speed_min) {
+    if (p->gravity == 0.0f && p->rise_min == 0.0f && p->speed_min == 0.0f) {
         sprite.angle += (s32)(DEGREES_TO_ANGLE * p->bounce);
     } else if (!(p->flags & 4)) {
         tilt = step.y * (p->tilt * step.x);
@@ -449,7 +447,7 @@ void TParticleBallistic::retire_ballistic_particle_if_done() {
         offset.x = sprite.pos.x - origin.x;
         offset.y = sprite.pos.y - origin.y;
         offset.z = sprite.pos.z - origin.z;
-        if (0.0f == vec_squared_length(&offset)) {
+        if (vec_squared_length(&offset) == 0.0f) {
             queue_destruction();
             return;
         }

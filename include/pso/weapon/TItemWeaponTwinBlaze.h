@@ -5,8 +5,8 @@
 
 class TItemWeaponTwinBlaze : public TItemWeapon {
 public:
-    TItemWeaponTwinBlaze(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponTwinBlaze(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponTwinBlaze();
     virtual void on_equipped();
     virtual void on_unequipped();

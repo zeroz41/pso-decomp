@@ -15,11 +15,11 @@ NJS_TEXLIST *TAdGameStartShadowGC::texture_list;
 TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {
     TAdGameStartShadowGC *self = this;
     u32 i;
-    self->m_name = TAdGameStartShadowGC::name;
+    self->m_name = name;
     self->m_color = -1;
     self->m_alpha = 0;
     self->m_frame = -1;
-    TAdGameStartShadowGC::texture_list = get_multiplay_texture_list();
+    texture_list = get_multiplay_texture_list();
     for (i = 0; i < ARRAY_COUNT(self->m_quads); i++) {
         self->m_quads[i].x0 = 128.0f * (f32)i;
         self->m_quads[i].x1 = 128.0f + self->m_quads[i].x0;
@@ -66,7 +66,7 @@ void TAdGameStartShadowGC::run_task() {
         }
         m_alpha = faded;
     }
-    m_color = (s32)((m_alpha << 24) | 0xFF0000 | 0xFFFF);
+    m_color = (m_alpha << 24) | 0xFF0000 | 0xFFFF;
 }
 
 void TAdGameStartShadowGC::render() {
@@ -78,7 +78,7 @@ void TAdGameStartShadowGC::render() {
 void TAdGameStartShadowGC::draw_band() {
     u32 i;
     begin_screen_draw(1);
-    set_texture_list(TAdGameStartShadowGC::texture_list);
+    set_texture_list(texture_list);
     set_draw_texture_and_color(0, m_color);
     for (i = 0; i < ARRAY_COUNT(m_quads); i++) {
         draw_textured_quad_at_depth(&m_quads[i].x0, 0.74f);

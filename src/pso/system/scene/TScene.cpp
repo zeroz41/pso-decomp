@@ -105,7 +105,8 @@ void (*render_callback)(void);
 s32 lbl_805D5FF8;
 void *map_rel_load_buffer;
 void *collision_file_buffer;
-void *texture_animation_buffer;
+// The area's .tam file: records of s16 words (flags, byte size, ...), ended by -1.
+s16 *texture_animation_buffer;
 void *supplementary_rel_buffer;
 s32 lbl_805D600C;
 s32 map_rel_load_size_limit;
@@ -114,8 +115,16 @@ s32 texture_animation_size_limit;
 s32 loaded_floor_rel_file_index;
 void *floor_bin_buffer;
 s32 floor_bin_file_size;
-void *material_info_buffer;
+SceneMaterialInfoFile *material_info_buffer;
 s32 scene_file_buffer_size;
+
+// In the lobby the floor's files go into buffers of a fixed size, when they fit: the collision file
+// (c.rel), the map (n.rel) and the small texture animation, floor and material files.
+enum LobbyCollisionBufferSize { LOBBY_COLLISION_BUFFER_SIZE = 0x10000 };
+
+enum LobbyMapBufferSize { LOBBY_MAP_BUFFER_SIZE = 0x80000 };
+
+enum LobbySmallFileBufferSize { LOBBY_SMALL_FILE_BUFFER_SIZE = 256 };
 
 void TScene::load_current_floor() {
     FloorSceneFiles *tbl;
@@ -144,7 +153,7 @@ void TScene::load_current_floor() {
         ent = tbl[res.terrain].map_name;
     }
     copy_name((char *)current_floor_name);
-    TScene::load_scene_rel_file(ent);
+    load_scene_rel_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
@@ -156,11 +165,11 @@ void TScene::load_current_floor() {
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
-    TScene::load_scene_data(ent);
-    TScene::load_supplementary_t_rel(ent);
-    TScene::load_map_texture_archive(ent);
-    TScene::load_floor_bin_file(ent);
-    TScene::load_file_to_buffer(ent);
+    load_scene_data(ent);
+    load_supplementary_t_rel(ent);
+    load_map_texture_archive(ent);
+    load_floor_bin_file(ent);
+    load_file_to_buffer(ent);
     floor_scene_ready_flag = 1;
     reflection_pass_active = 0;
     map_section_render_callback = 0;
@@ -182,8 +191,8 @@ void TScene::load_scene_data(const char *name) {
     replace_file_extension(filename, (char *)name, "c.rel");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 0x10000U)) {
-            lobby_buffer = alloc(0x10000);
+        if ((size > 0) && ((u32)size <= LOBBY_COLLISION_BUFFER_SIZE)) {
+            lobby_buffer = alloc(LOBBY_COLLISION_BUFFER_SIZE);
             collision_file_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 scene_collision_data = (CsnGroup **)load_relocatable_file(filename, lobby_buffer);
@@ -208,9 +217,8 @@ void TScene::load_scene_data(const char *name) {
 
 void TScene::load_scene_rel_file(const char *name) {
     char id[40];
-    s32 area;
+    floor_area area = get_current_floor_area();
     s32 size;
-    area = get_current_floor_area();
     scene_material_root = NULL;
     size = 0;
     map_rel_load_buffer = NULL;
@@ -225,8 +233,8 @@ void TScene::load_scene_rel_file(const char *name) {
         size = get_resource_file_size(id);
     }
     if (area == AREA_LOBBY) {
-        if (size > 0 && (u32)size <= 0x80000U) {
-            map_rel_load_buffer = alloc(0x80000);
+        if (size > 0 && (u32)size <= LOBBY_MAP_BUFFER_SIZE) {
+            map_rel_load_buffer = alloc(LOBBY_MAP_BUFFER_SIZE);
             if (map_rel_load_buffer != NULL) {
                 scene_material_root = (SceneMaterialRoot *)load_relocatable_file(id, map_rel_load_buffer);
                 map_rel_load_size_limit = 0x80000;
@@ -269,10 +277,10 @@ void TScene::load_supplementary_t_rel(const char *name) {
 
 void TScene::load_map_texture_archive(const char *name) {
     char filename[32];
-    s32 area;
+    floor_area area;
     s32 size;
-    void *lobby_buffer;
-    void *buffer;
+    s16 *lobby_buffer;
+    s16 *buffer;
 
     area = get_current_floor_area();
     texture_animation_buffer = NULL;
@@ -287,8 +295,8 @@ void TScene::load_map_texture_archive(const char *name) {
         size = get_resource_file_size(filename);
     }
     if (area == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 256U)) {
-            lobby_buffer = alloc(256);
+        if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
+            lobby_buffer = static_cast<s16 *>(alloc(LOBBY_SMALL_FILE_BUFFER_SIZE));
             texture_animation_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
@@ -296,7 +304,7 @@ void TScene::load_map_texture_archive(const char *name) {
             }
         }
     } else if (size > 0) {
-        buffer = alloc(size);
+        buffer = static_cast<s16 *>(alloc(size));
         texture_animation_buffer = buffer;
         if (buffer != NULL) {
             read_disc_file(filename, buffer);
@@ -317,8 +325,8 @@ void TScene::load_floor_bin_file(const char *name) {
     }
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if (size > 0 && (u32)size <= 256U) {
-            floor_bin_buffer = alloc(256);
+        if (size > 0 && (u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE) {
+            floor_bin_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             if (floor_bin_buffer != NULL) {
                 read_disc_file(filename, floor_bin_buffer);
                 floor_bin_file_size = 256;
@@ -336,16 +344,16 @@ void TScene::load_floor_bin_file(const char *name) {
 void TScene::load_file_to_buffer(const char *name) {
     char filename[32];
     s32 size;
-    void *lobby_buffer;
-    void *buffer;
+    SceneMaterialInfoFile *lobby_buffer;
+    SceneMaterialInfoFile *buffer;
 
     material_info_buffer = NULL;
     scene_file_buffer_size = 0;
     replace_file_extension(filename, (char *)name, "i.bin");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 256U)) {
-            lobby_buffer = alloc(256);
+        if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
+            lobby_buffer = static_cast<SceneMaterialInfoFile *>(alloc(LOBBY_SMALL_FILE_BUFFER_SIZE));
             material_info_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
@@ -353,7 +361,7 @@ void TScene::load_file_to_buffer(const char *name) {
             }
         }
     } else if (size > 0) {
-        buffer = alloc(size);
+        buffer = static_cast<SceneMaterialInfoFile *>(alloc(size));
         material_info_buffer = buffer;
         if (buffer != NULL) {
             read_disc_file(filename, buffer);
@@ -363,8 +371,7 @@ void TScene::load_file_to_buffer(const char *name) {
 }
 
 void TScene::free_scene_resources() {
-    void *buffer;
-    buffer = material_info_buffer;
+    void *buffer = material_info_buffer;
     if (buffer != NULL) {
         safe_free(buffer);
         material_info_buffer = NULL;
@@ -698,7 +705,7 @@ s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
     s16 *p;
     s16 n = 0;
     TextureUvAnimation *rec = NULL;
-    p = static_cast<s16 *>(texture_animation_buffer);
+    p = texture_animation_buffer;
     while (p[0] != -1) {
         if (p[0] & 1) {
             n = p[2];
@@ -723,7 +730,7 @@ s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
 }
 
 s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
-    s16 *p = static_cast<s16 *>(texture_animation_buffer);
+    s16 *p = texture_animation_buffer;
     while (p[0] != -1) {
         if (p[0] & 1) {
             p += p[1] / 2 + 2;
@@ -813,7 +820,7 @@ void TScene::init_material_nodes() {
 void TScene::release_material_nodes() {}
 
 SceneMaterialInfo *TScene::find_material_entry_by_id(u16 id) {
-    SceneMaterialInfoFile *t = static_cast<SceneMaterialInfoFile *>(material_info_buffer);
+    SceneMaterialInfoFile *t = material_info_buffer;
     if (t != 0) {
         SceneMaterialInfo *p = t->entries;
         s32 i;
@@ -837,11 +844,6 @@ void TScene::reset_root_flags() {
     }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TScene::render() {
     static void (TScene::*tbl[4])() = {
         &TScene::cull_sections_within_map_radius,
@@ -862,8 +864,6 @@ void TScene::render() {
         set_material_alpha_compare_reference(0xBF);
     }
 }
-
-#pragma pop
 
 s32 TScene::get_cull_mode() {
     if (floor_bin_buffer != NULL) {
@@ -1041,7 +1041,7 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
             draw_ginja_object(node);
         }
         if (e->flags & 0x10) {
-            TScene::apply_single_screen_state();
+            apply_single_screen_state();
         }
         if (e->flags & 2) {
             model_render_flags &= ~1;
@@ -1127,7 +1127,7 @@ void TScene::render_animated_map_section(SceneMaterialSection *scene_material_se
             draw_ginja_model_with_motion(node, e->motion, e->frame);
         }
         if (e->flags & 0x10) {
-            TScene::apply_single_screen_state();
+            apply_single_screen_state();
         }
         if (e->flags & 2) {
             model_render_flags &= ~1;
@@ -1163,65 +1163,67 @@ void TScene::cull_sections_within_map_radius() {
 
     sec = scene_material_root->sections;
     for (i = 0; i < scene_material_root->count; i++) {
+        f32 dist;
+        f32 dot;
         if (sec->flags & 0x80000) {
             update_room_object_visibility(sec);
             sec++;
-        } else {
-            f32 dist;
-            f32 dot;
-            p.x = sec->position.x;
-            p.y = 0.0f;
-            p.z = sec->position.z;
-            d.x = p.x - camera_ctrl_instance->pos.x;
-            d.y = 0.0f;
-            d.z = p.z - camera_ctrl_instance->pos.z;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z;
-            if (dist < sec->radius * sec->radius) {
+            continue;
+        }
+        p.x = sec->position.x;
+        p.y = 0.0f;
+        p.z = sec->position.z;
+        d.x = p.x - camera_ctrl_instance->pos.x;
+        d.y = 0.0f;
+        d.z = p.z - camera_ctrl_instance->pos.z;
+        dist = d.x * d.x + d.y * d.y + d.z * d.z;
+        if (dist < sec->radius * sec->radius) {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
+        }
+        if (dist > far2) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        normalize_vector(&d);
+        dot = vec3_dot(&dir, &d);
+        if (dot < 0.0f) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        if (dot >= 0.0f && dot < 0.5f) {
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                 sec->flags |= 0x10000;
                 sec++;
                 visible_section_count++;
-            } else if (dist > far2) {
-                sec->flags &= ~0x10000;
-                sec++;
-            } else {
-                normalize_vector(&d);
-                dot = vec3_dot(&dir, &d);
-                if (dot < 0.0f) {
-                    sec->flags &= ~0x10000;
-                    sec++;
-                } else if (dot >= 0.0f && dot < 0.5f) {
-                    push_matrix_from(identity_matrix);
-                    rotate_matrix_y(0, camera_ctrl_instance->fov);
-                    rotate_vector_by_matrix(0, &dir, &up);
-                    normalize_vector(&up);
-                    pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                        sec->flags |= 0x10000;
-                        sec++;
-                        visible_section_count++;
-                    } else {
-                        push_matrix_from(identity_matrix);
-                        rotate_matrix_y(0, -camera_ctrl_instance->fov);
-                        rotate_vector_by_matrix(0, &dir, &up);
-                        normalize_vector(&up);
-                        pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                            sec->flags |= 0x10000;
-                            sec++;
-                            visible_section_count++;
-                        } else {
-                            goto clear;
-                        }
-                    }
-                } else {
-                    sec->flags |= 0x10000;
-                    sec++;
-                    visible_section_count++;
-                }
+                continue;
             }
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, -camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
+                sec->flags |= 0x10000;
+                sec++;
+                visible_section_count++;
+                continue;
+            }
+        } else {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
         }
-        continue;
-    clear:
         sec->flags &= ~0x10000;
         sec++;
     }
@@ -1233,12 +1235,11 @@ s32 TScene::check_object_in_view_cone(SceneMaterialSection *section, Vec *pos, V
     Vec b;
     f32 r2;
     f32 g2;
-    f32 k;
+    f32 k = 0.0f;
     f32 z;
     f32 x;
     f32 dist2;
     f32 d;
-    k = 0.0f;
     x = section->position.x;
     a.x = x;
     a.y = k;
@@ -1322,65 +1323,67 @@ void TScene::cull_sections() {
 
     sec = scene_material_root->sections;
     for (i = 0; i < scene_material_root->count; i++) {
+        f32 dist;
+        f32 dot;
         if (sec->flags & 0x80000) {
             update_room_object_visibility(sec);
             sec++;
-        } else {
-            f32 dist;
-            f32 dot;
-            p.x = sec->position.x;
-            p.y = 0.0f;
-            p.z = sec->position.z;
-            d.x = p.x - camera_ctrl_instance->pos.x;
-            d.y = 0.0f;
-            d.z = p.z - camera_ctrl_instance->pos.z;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z;
-            if (dist < sec->radius * sec->radius) {
+            continue;
+        }
+        p.x = sec->position.x;
+        p.y = 0.0f;
+        p.z = sec->position.z;
+        d.x = p.x - camera_ctrl_instance->pos.x;
+        d.y = 0.0f;
+        d.z = p.z - camera_ctrl_instance->pos.z;
+        dist = d.x * d.x + d.y * d.y + d.z * d.z;
+        if (dist < sec->radius * sec->radius) {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
+        }
+        if (dist > s_far * s_far) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        normalize_vector(&d);
+        dot = vec3_dot(&dir, &d);
+        if (dot < 0.0f) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        if (dot >= 0.0f && dot < 0.5f) {
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                 sec->flags |= 0x10000;
                 sec++;
                 visible_section_count++;
-            } else if (dist > s_far * s_far) {
-                sec->flags &= ~0x10000;
-                sec++;
-            } else {
-                normalize_vector(&d);
-                dot = vec3_dot(&dir, &d);
-                if (dot < 0.0f) {
-                    sec->flags &= ~0x10000;
-                    sec++;
-                } else if (dot >= 0.0f && dot < 0.5f) {
-                    push_matrix_from(identity_matrix);
-                    rotate_matrix_y(0, camera_ctrl_instance->fov);
-                    rotate_vector_by_matrix(0, &dir, &up);
-                    normalize_vector(&up);
-                    pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                        sec->flags |= 0x10000;
-                        sec++;
-                        visible_section_count++;
-                    } else {
-                        push_matrix_from(identity_matrix);
-                        rotate_matrix_y(0, -camera_ctrl_instance->fov);
-                        rotate_vector_by_matrix(0, &dir, &up);
-                        normalize_vector(&up);
-                        pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                            sec->flags |= 0x10000;
-                            sec++;
-                            visible_section_count++;
-                        } else {
-                            goto clear;
-                        }
-                    }
-                } else {
-                    sec->flags |= 0x10000;
-                    sec++;
-                    visible_section_count++;
-                }
+                continue;
             }
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, -camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
+                sec->flags |= 0x10000;
+                sec++;
+                visible_section_count++;
+                continue;
+            }
+        } else {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
         }
-        continue;
-    clear:
         sec->flags &= ~0x10000;
         sec++;
     }
@@ -1420,10 +1423,6 @@ void TScene::cull_sections() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-
 void TScene::update_room_visibility_from_camera() {
     Vec dir;
     Vec fwd;
@@ -1433,10 +1432,9 @@ void TScene::update_room_visibility_from_camera() {
     RoomVisibilityEntry *e;
     s16 *ids;
     SceneMaterialSection *room;
-    s32 sec;
+    s32 sec = find_section_at_position(&camera_ctrl_instance->pos);
     s32 i;
     f32 d;
-    sec = find_section_at_position(&camera_ctrl_instance->pos);
     if (sec < 0) {
         cull_sections_within_map_radius();
         return;
@@ -1455,8 +1453,8 @@ void TScene::update_room_visibility_from_camera() {
     if (room != NULL) {
         room->flags |= 0x10000;
     }
-    tbl = (RoomVisibilityTable *)((u8 *)tbl + tbl->count * sizeof(RoomVisibilityEntry));
-    ids = (s16 *)tbl->entries;
+    // the room id lists follow the entries
+    ids = (s16 *)((u8 *)tbl->entries + tbl->count * sizeof(RoomVisibilityEntry));
     for (j = 0; j < e->count; j++) {
         room = find_scene_room_by_id(ids[e->start + j]);
         if (room != NULL) {
@@ -1506,8 +1504,6 @@ void TScene::update_room_visibility_from_camera() {
     }
 }
 
-#pragma pop
-
 void TScene::update_records_in_range() {
     f32 r;
     f32 r2;
@@ -1527,9 +1523,8 @@ void TScene::update_records_in_range() {
 
 void TScene::update_room_object_visibility(SceneMaterialSection *room) {
     SceneMaterialStatic *object;
-    s32 i;
+    s32 i = 0;
     SceneMaterialAnimated *anim;
-    i = 0;
     room->flags |= 0x10000;
     for (object = room->objects; i < room->count; i++, object++) {
         if (object->node != NULL) {
@@ -1643,16 +1638,14 @@ void TScene::tick_material_fmt1() {
     }
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
+        SceneMaterialStatic *o2 = room->objects;
         s32 k;
-        o2 = room->objects;
         for (k = 0; k < room->count; k++, o2++) {
             o2->flags &= ~0x20000;
         }
         {
-            SceneMaterialAnimated *a2;
+            SceneMaterialAnimated *a2 = room->animated;
             s32 k2;
-            a2 = room->animated;
             for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
                 a2->flags &= ~0x20000;
             }
@@ -1740,16 +1733,14 @@ void TScene::tick_material_fmt2() {
     }
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
+        SceneMaterialStatic *o2 = room->objects;
         s32 k;
-        o2 = room->objects;
         for (k = 0; k < room->count; k++, o2++) {
             o2->flags &= ~0x20000;
         }
         {
-            SceneMaterialAnimated *a2;
+            SceneMaterialAnimated *a2 = room->animated;
             s32 k2;
-            a2 = room->animated;
             for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
                 a2->flags &= ~0x20000;
             }
@@ -1772,7 +1763,7 @@ void TScene::tick_material_fmt2() {
                 uv->v += uv->dv;
                 if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
                     if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                        uv->buffer->offset_position((s32)uv->u, (s32)uv->v);
                     }
                     uv->u -= (f32)(s32)uv->u;
                     uv->v -= (f32)(s32)uv->v;
@@ -1806,7 +1797,7 @@ void TScene::tick_material_fmt2() {
                 uv->v += uv->dv;
                 if (uv->u >= 1.0f || uv->v >= 1.0f) {
                     if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                        uv->buffer->offset_position((s32)uv->u, (s32)uv->v);
                     }
                     uv->u -= (f32)(s32)uv->u;
                     uv->v -= (f32)(s32)uv->v;
@@ -1895,7 +1886,7 @@ void set_current_floor_area(s32 floor) {
 }
 
 s32 is_boss_area() {
-    s32 area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     s32 i = 0;
     while (boss_area_id_table[i] != -1) {
         if (area == boss_area_id_table[i++])
@@ -1915,7 +1906,7 @@ s32 is_warp_excluded_area(s32 area) {
 
 s32 TContainerAncient01::is_global_state_in_table() {
     GroupSelectionAreaList t = group_selection_area_id_table;
-    s32 area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     s32 i;
     for (i = 0; t.areas[i] != -1;) {
         if (area == t.areas[i++]) {

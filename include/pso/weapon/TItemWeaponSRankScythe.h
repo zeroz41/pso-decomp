@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankScythe : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankScythe(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankScythe(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankScythe();
     virtual void transform_model_node();
     virtual void update_idle();

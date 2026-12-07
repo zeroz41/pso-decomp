@@ -46,38 +46,6 @@ enum cm_appearance_kind_id {
     CM_APPEARANCE_KIND_HAIR = 4,
 };
 
-// Ninja chunk model (NJS_CNK_MODEL): vertex chunk list, polygon chunk list, bounds.
-struct CreationShapeModel {
-    s32 *vertex_list;
-    s16 *polygon_list;
-    f32 center[3];
-};
-
-// A Ninja model node (NJS_OBJECT) of the character's shape, without its child links.
-struct CreationShapeNode {
-    u32 eval_flags;
-    CreationShapeModel *model;
-    f32 pos[3];
-    s32 ang[3];
-    f32 scl[3];
-};
-
-struct CreationModelNodeState {
-    CreationShapeNode *node;
-    u32 flags;
-};
-
-struct CreationHeadModelStates {
-    CreationModelNodeState nodes[5];
-};
-
-struct CreationBodyModelStates {
-    CreationModelNodeState nodes[65];
-};
-
-LAYOUT_ASSERT(CreationHeadModelStates_size, sizeof(CreationHeadModelStates) == 0x28);
-LAYOUT_ASSERT(CreationBodyModelStates_size, sizeof(CreationBodyModelStates) == 0x208);
-
 f32 calc_character_height(CharacterAppearanceFields *appearance);
 
 // The appearance may come from a live record or a serialized player save.

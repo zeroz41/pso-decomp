@@ -136,10 +136,9 @@ BOOL disable_all_channels(BOOL final) {
 
 void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
     KeyboardChannelState *state = &keyboard_pad_state_table[chan];
-    u8 unused[8];
-    OSContext tmp;
     void (*type_cb)(s32);
     void (*cb)(s32, s32);
+    OSContext tmp;
     if (keyboard_polling_disabled != 0) {
         return;
     }
@@ -151,7 +150,8 @@ void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
     } else {
         state->err = 0;
     }
-    if ((type_cb = state->type_callback) != NULL) {
+    if (state->type_callback != NULL) {
+        type_cb = state->type_callback;
         state->type_callback = NULL;
         type_cb(chan);
     }
@@ -168,11 +168,10 @@ void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
 
 void on_keyboard_type_event(s32 chan, u32 type) {
     KeyboardChannelState *state = &keyboard_pad_state_table[chan];
-    u8 unused[8];
-    OSContext tmp;
-    OSContext *old;
     void (*type_cb)(s32);
     void (*cb)(s32, s32);
+    OSContext tmp;
+    OSContext *old;
 
     if (keyboard_polling_disabled != 0) {
         return;
@@ -187,7 +186,8 @@ void on_keyboard_type_event(s32 chan, u32 type) {
     } else {
         state->err = -1;
     }
-    if ((type_cb = state->type_callback) != NULL) {
+    if (state->type_callback != NULL) {
+        type_cb = state->type_callback;
         state->type_callback = NULL;
         type_cb(chan);
     }
@@ -218,20 +218,16 @@ s32 start_get_type_async(s32 chan, s32 out_bytes, s32 in_bytes, KeyboardTypeCall
 
 void update_pressed_keys(KeyboardChannelState *state) {
     s32 n;
+    s32 i;
     memcpy(state->prev, state->cur, sizeof(state->prev));
     if (state->in[4] == 1 || state->in[4] == 2) {
         return;
     }
     n = 0;
-    if (state->in[4] != 0) {
-        n = 1;
-        state->cur[0] = state->in[4];
-    }
-    if (state->in[5] != 0) {
-        ((u8 *)state)[n++ + offsetof(KeyboardChannelState, cur)] = state->in[5];
-    }
-    if (state->in[6] != 0) {
-        ((u8 *)state)[n++ + offsetof(KeyboardChannelState, cur)] = state->in[6];
+    for (i = 4; i < 7; i++) {
+        if (state->in[i] != 0) {
+            state->cur[n++] = state->in[i];
+        }
     }
     for (; n < ARRAY_COUNT(state->cur); n++) {
         state->cur[n] = 0;
@@ -248,14 +244,13 @@ static inline s32 push_key_to_queue(KeyboardChannelState *state, u8 key) {
 }
 
 void update_key_events(s32 chan) {
-    KeyboardChannelState *state;
+    KeyboardChannelState *state = &keyboard_pad_state_table[chan];
     u8 key;
     s32 j;
     s32 i;
     s32 j2;
     u8 key2;
     s32 i2;
-    state = &keyboard_pad_state_table[chan];
     if (state->err == -1) {
         memset(state->prev, 0, sizeof(state->prev));
         memset(state->cur, 0, sizeof(state->cur));
@@ -330,8 +325,7 @@ void disable_channel_polling(s32 chan) {
 }
 
 static inline u32 verify_keyboard_checksum(u32 *resp) {
-    u32 sum;
-    sum = resp[0] >> 24;
+    u32 sum = resp[0] >> 24;
     sum ^= (u8)(resp[0] >> 16);
     sum ^= (u8)(resp[0] >> 8);
     sum ^= (u8)resp[0];
@@ -341,16 +335,29 @@ static inline u32 verify_keyboard_checksum(u32 *resp) {
     return sum == (u8)resp[1];
 }
 
+/* Maps a polled keyboard response to its error code: -128 when no keyboard, -3 on a bad response or checksum. */
+static inline s32 keyboard_response_error(u32 *resp) {
+    s32 err;
+    if (resp[0] & 0x20000000) {
+        err = -128;
+    } else if (resp[0] & 0x10000000) {
+        err = -3;
+    } else {
+        if (!verify_keyboard_checksum(resp)) {
+            err = -3;
+        } else {
+            err = 0;
+        }
+    }
+    return err;
+}
+
 s32 poll_keyboard_port(s32 chan, u8 *out) {
     u32 resp[2];
-    u8 unused[4];
     u32 bit;
-    s32 enabled;
-    KeyboardChannelState *state;
-    s32 err;
+    s32 enabled = OSDisableInterrupts();
+    KeyboardChannelState *state = &keyboard_pad_state_table[chan];
     s32 ret;
-    enabled = OSDisableInterrupts();
-    state = &keyboard_pad_state_table[chan];
     bit = 0x80000000U >> chan;
     if (state->type != 1 && state->type != 2) {
         state->err = -1;
@@ -367,18 +374,7 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
     } else if (!SIGetResponse(chan, resp) || (resp[0] & 0x80000000)) {
         state->err = -3;
     } else {
-        if (resp[0] & 0x20000000) {
-            err = -128;
-        } else if (resp[0] & 0x10000000) {
-            err = -3;
-        } else {
-            if (!verify_keyboard_checksum(resp)) {
-                err = -3;
-            } else {
-                err = 0;
-            }
-        }
-        state->err = err;
+        state->err = keyboard_response_error(resp);
         switch (state->err) {
         case -128:
             SIDisablePolling(bit);
@@ -386,7 +382,7 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
             state->type = 0;
             break;
         case 0:
-            memcpy(state->in, resp, 8);
+            memcpy(state->in, resp, sizeof(resp));
             break;
         }
     }

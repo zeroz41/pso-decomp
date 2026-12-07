@@ -35,7 +35,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
     f32 z;
     CollisionBody *body;
     s32 i;
-    m_name = TBoss5GryphonColli_C::name;
+    m_name = name;
     entity_id = alloc_object_ids(0);
     VecCopy(&local_position, pos);
     body_count = count;
@@ -100,7 +100,7 @@ void TBoss5GryphonColli_C::render() {}
 
 TBoss5GryphonColli::TBoss5GryphonColli(TObject *parent) : TObject(parent) {
     Vec offset;
-    m_name = TBoss5GryphonColli::name;
+    m_name = name;
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = 30.0f;

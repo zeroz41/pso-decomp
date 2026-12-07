@@ -23,7 +23,7 @@
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
 
 int TWindowMenuIconLine::is_input_disabled() {
-    return (this->state_flags >> 6) & 0x1;
+    return (this->state_flags & 0x40) != 0;
 }
 
 int TWindowLayoutEntry::is_flag_4_set() const {
@@ -34,20 +34,19 @@ s32 ItemListRow::get_item() {
     return item;
 }
 
-TWindowCheckBox::TWindowCheckBox(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 5, client) {
+TWindowCheckBox::TWindowCheckBox(const NJS_POINT2 *position, s32 client) : TWindowMenuIconLine(position, 5, client) {
     init_check_box(client);
 }
 
 TWindowCheckBox::~TWindowCheckBox() {}
 
 void TWindowCheckBox::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     WindowHeading *status;
     WindowScrollBar *window_scroll_bar;
     ControllerInputContext *input;
     ControllerInputContext *input2;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
@@ -115,7 +114,7 @@ TWindowCheckBox *create_check_box_window_for_local_client(const NJS_POINT2 *layo
 
 TWindowCheckBox *TWindowCheckBox::create(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
     set_menu_icon_line_params(size, 5);
-    return new TWindowCheckBox((u8 *)position, client);
+    return new TWindowCheckBox(position, client);
 }
 
 TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
@@ -128,7 +127,7 @@ TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, co
 }
 
 void TWindowCheckBox::init_check_box(s32 client) {
-    this->m_name = TWindowCheckBox::class_name;
+    this->m_name = class_name;
     this->client_index = client;
 }
 

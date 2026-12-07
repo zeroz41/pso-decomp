@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 
 #include "pso/ui/window/TWindowWordSelectMode.h"
@@ -80,9 +81,6 @@ TWindowDDValueList *TWindowDD::ws_data_table;
 s16 *ws_word_string_index;
 const char *TWindowDD::class_name = "TWindowDD";
 
-#pragma push
-#pragma opt_common_subs off
-
 void load_word_select_data(void) {
     s32 i;
     s16 *list;
@@ -113,15 +111,15 @@ void load_word_select_data(void) {
         TWindowDD::window_mode = LANGUAGE_JAPANESE;
     }
     ws_data_load();
-    TWindowDD::work_buffer = new char[128];
-    window_dd_buffer_a = new char[128];
-    memset(TWindowDD::work_buffer, 0, 128);
-    memset(window_dd_buffer_a, 0, 128);
-    window_dd_buffer_b = new char[288];
-    memset(window_dd_buffer_b, 0, 288);
+    TWindowDD::work_buffer = new char[WINDOW_DD_BUFFER_SIZE];
+    window_dd_buffer_a = new char[WINDOW_DD_BUFFER_SIZE];
+    memset(TWindowDD::work_buffer, 0, WINDOW_DD_BUFFER_SIZE);
+    memset(window_dd_buffer_a, 0, WINDOW_DD_BUFFER_SIZE);
+    window_dd_buffer_b = new char[CLIENT_SLOT_COUNT * PLAYER_NAME_BUFFER_SIZE];
+    memset(window_dd_buffer_b, 0, CLIENT_SLOT_COUNT * PLAYER_NAME_BUFFER_SIZE);
     TWindowDD::player_name_buffers = new char *[CLIENT_SLOT_COUNT];
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * 24;
+        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * PLAYER_NAME_BUFFER_SIZE;
         TWindowDD::player_name_buffers[i][0] = 0;
     }
     word_select_word_storage = new s16[128];
@@ -164,21 +162,19 @@ void load_word_select_data(void) {
     init_ws_data_tables();
 }
 
-extern "C" {
-
 void TWindowDD::free_buffers() {
     clear_window_dd_nodes();
-    if (TWindowDD::word_select_lists != NULL) {
-        delete[] TWindowDD::word_select_lists;
-        TWindowDD::word_select_lists = NULL;
+    if (word_select_lists != NULL) {
+        delete[] word_select_lists;
+        word_select_lists = NULL;
     }
     if (word_select_word_storage != NULL) {
         delete[] word_select_word_storage;
         word_select_word_storage = NULL;
     }
-    if (TWindowDD::player_name_buffers != NULL) {
-        delete[] TWindowDD::player_name_buffers;
-        TWindowDD::player_name_buffers = NULL;
+    if (player_name_buffers != NULL) {
+        delete[] player_name_buffers;
+        player_name_buffers = NULL;
     }
     if (window_dd_buffer_b != NULL) {
         delete[] window_dd_buffer_b;
@@ -188,13 +184,13 @@ void TWindowDD::free_buffers() {
         delete[] window_dd_buffer_a;
         window_dd_buffer_a = NULL;
     }
-    if (TWindowDD::work_buffer != NULL) {
-        delete[] TWindowDD::work_buffer;
-        TWindowDD::work_buffer = NULL;
+    if (work_buffer != NULL) {
+        delete[] work_buffer;
+        work_buffer = NULL;
     }
-    if (TWindowDD::ws_data_fr != NULL) {
-        TLobby::free_nodes_with_id(TWindowDD::ws_data_fr);
-        TWindowDD::ws_data_fr = NULL;
+    if (ws_data_fr != NULL) {
+        TLobby::free_nodes_with_id(ws_data_fr);
+        ws_data_fr = NULL;
     }
     if (ws_data_de != NULL) {
         TLobby::free_nodes_with_id(ws_data_de);
@@ -225,7 +221,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
     m_name = class_name;
     menu_index = (floor = remembered_word_select_id);
     build_item_list();
-    *TWindowDD::work_buffer = 0;
+    *work_buffer = 0;
     enemies_active = 0;
     {
         player = get_player_by_client_id(local_client_id);
@@ -234,7 +230,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
             s32 r;
             v = player->get_room();
             if (is_boss_area()) {
-                r = TWindowDD::check_all_ready(floor);
+                r = check_all_ready(floor);
             } else {
                 r = is_room_free_of_active_enemies(floor, v);
             }
@@ -243,7 +239,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
             }
         }
     }
-    TWindowDD::build_player_word_lists();
+    build_player_word_lists();
     output = result;
     message.init();
     final_message.init();
@@ -291,14 +287,14 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         a.y = word_page_label_y;
         b.x = word_label_hidden_x;
         b.y = word_page_label_y;
-        labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a.x, &b.x, word_page_select_label, 4);
+        labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a, &b, word_page_select_label, 4);
     }
     {
         a.x = next_word_page_label_x;
         a.y = next_word_page_label_y;
         b.x = word_label_hidden_right_x;
         b.y = next_word_page_label_y;
-        labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a.x, &b.x, word_page_next_label, 4);
+        labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a, &b, word_page_next_label, 4);
     }
     {
         a.x = word_prompt_x;
@@ -306,19 +302,19 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         b.x = word_prompt_x;
         b.y = word_prompt_hidden_y;
         TWindowDD_WS_String *prompt = TWindowDD_WS_String::create(
-            word_prompt_width, &a.x, &b.x, get_word_select_token_text(WORD_SELECT_WORD_PROMPT_SELECT_FORM), 5);
+            word_prompt_width, &a, &b, get_word_select_token_text(WORD_SELECT_WORD_PROMPT_SELECT_FORM), 5);
         labels[2] = prompt;
         if (prompt != 0) {
             prompt->fit_width_to_text();
         }
     }
-    TWindowDD::format_message(&message, TWindowDD::work_buffer, local_client_id);
+    format_message(&message, work_buffer, local_client_id);
     {
         a.x = message_label_x;
         a.y = message_label_y;
         b.x = word_label_hidden_x;
         b.y = message_label_y;
-        text = TWindowDD_WS_String::create(message_label_width, &a.x, &b.x, TWindowDD::work_buffer, 0);
+        text = TWindowDD_WS_String::create(message_label_width, &a, &b, work_buffer, 0);
         labels[3] = text;
         if (text != 0) {
             text->fit_width_to_text();
@@ -348,34 +344,14 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
     pad_104 = 0;
 }
 
-#pragma pop
-
 TWindowDD::~TWindowDD() {
     close_all_windows();
 }
-}
-
-#pragma push
-#pragma optimization_level 1
 
 void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src) {
-    u32 a, b;
-    body->count = src->count;
-    body->type = src->type;
-    b = ((u32 *)src->ids)[0];
-    a = ((u32 *)src->ids)[1];
-    ((u32 *)body->ids)[0] = b;
-    ((u32 *)body->ids)[1] = a;
-    b = ((u32 *)src->ids)[2];
-    a = ((u32 *)src->ids)[3];
-    ((u32 *)body->ids)[2] = b;
-    ((u32 *)body->ids)[3] = a;
-    body->numeric_parameter = src->numeric_parameter;
-    body->reserved = src->reserved;
+    *body = *src;
 }
 
-#pragma pop
-extern "C" {
 void TWindowDD::run_task() {
     TWindowDD_WS_Word *cur;
     s32 done;
@@ -402,27 +378,27 @@ void TWindowDD::run_task() {
             if (mode_window != 0) {
                 switch (mode_window->get_selected_row()) {
                 case 0:
-                    TWindowDD::play_sound();
+                    play_sound();
                     finish_word_select();
                     copy_chat_entry(output, &final_message);
                     break;
                 case 1:
-                    TWindowDD::play_se();
+                    play_se();
                     done = 1;
                     result_flags |= 2;
                     break;
                 case 2:
-                    TWindowDD::play_se();
+                    play_se();
                     this->set_state();
                     break;
                 }
             }
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             done = 1;
             result_flags |= 2;
-        } else if (TWindowDD::apply_both_choices(&menu_index, 0x40) != 0) {
-            TWindowDD::spawn_window();
+        } else if (apply_both_choices(&menu_index, 0x40) != 0) {
+            spawn_window();
             done = 1;
         }
         if (done != 0) {
@@ -438,7 +414,7 @@ void TWindowDD::run_task() {
         switch (pending_transition) {
         case WORD_SELECT_TRANSITION_NONE:
             if (dialog_locked != 1 && TWindowDD_check_input_mask(&menu_index, 0x80)) {
-                TWindowDD::spawn_window();
+                spawn_window();
                 dialog_state = WORD_SELECT_CONFIRMING;
                 mode_window->set_clamped_selection(word_windows[depth]->get_selected_row());
                 cur->disable_input();
@@ -530,13 +506,12 @@ void TWindowDD::run_state() {
 void TWindowDD::begin_word_select_state() {
     TWindowDDStateEntry *entry;
     TWindowDDStateEntry *next_entry;
-    word_select_state next;
+    word_select_state next = next_state;
     s32 entry_flags;
     TWindowDD_WS_Word *word_window;
     TWindowDD_WS_Word *created;
-    next = next_state;
     if ((next == WORD_SELECT_STATE_TARGET) || (next == WORD_SELECT_STATE_TOPIC)) {
-        TWindowDD::build_player_word_lists();
+        build_player_word_lists();
     }
     dialog_locked = 0;
     if (next_state == WORD_SELECT_STATE_FIXED_PHRASE || next_state == WORD_SELECT_STATE_LIST_ALL_PHRASE ||
@@ -615,14 +590,11 @@ void TWindowDD::advance_word_select_level() {
 }
 
 void TWindowDD::apply_entry_layout() {
-    TWindowDDStateEntry *prev;
-    TWindowDDStateEntry *entry;
-    TWindowDD_WS_Word *w;
+    TWindowDDStateEntry *prev = get_state_entry(state);
+    TWindowDDStateEntry *entry = get_state_entry(level_states[depth - 1]);
+    TWindowDD_WS_Word *w = init_last_child();
     TWindowDD_WS_Word *child;
     s32 id;
-    prev = get_state_entry(state);
-    entry = get_state_entry(level_states[depth - 1]);
-    w = init_last_child();
     if (w != NULL) {
         if (entry->flags & 1) {
             w->target_size[0] = wide_word_page_width;
@@ -724,12 +696,10 @@ s32 TWindowDD::update_close_flag() {
     }
     return 0;
 }
-}
 
 s32 TWindowDD::update_numeric_parameter_input() {
     word_select_number_kind kind;
-    s32 result;
-    result = 0;
+    s32 result = 0;
     if (number_window == NULL) {
         kind = classify_id(get_current_child_index());
         if (kind != WORD_SELECT_NUMBER_NONE) {
@@ -764,7 +734,7 @@ void TWindowDD::handle_form_state() {
     s16 id;
     refresh_word_select_child_list();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         id = word_windows[depth]->get_selected_id();
         message.type = get_word_message_type(this, id);
         next_state = get_word_next_state(this, id);
@@ -774,7 +744,7 @@ void TWindowDD::handle_form_state() {
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         set_state();
     }
 }
@@ -782,7 +752,7 @@ void TWindowDD::handle_form_state() {
 void TWindowDD::handle_fixed_phrase_state() {
     this->update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         if (state == WORD_SELECT_STATE_FIXED_PHRASE) {
             next_state = WORD_SELECT_STATE_TARGET;
             list_ids[1] = WORD_SELECT_LIST_TARGETS;
@@ -793,24 +763,23 @@ void TWindowDD::handle_fixed_phrase_state() {
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
 
 void TWindowDD::handle_answer_state() {
-    s32 done;
-    done = 0;
+    s32 done = 0;
     message.type = WORD_SELECT_MESSAGE_PHRASE;
     switch (dialog_locked) {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             done = !update_close_flag();
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             selection_confirmed = 0;
             apply_entry_layout();
         }
@@ -824,7 +793,7 @@ void TWindowDD::handle_answer_state() {
         if (list_ids[1] == WORD_SELECT_LIST_TARGETS) {
             next_state = WORD_SELECT_STATE_TARGET;
         } else {
-            switch (TWindowDD::window_mode) {
+            switch (window_mode) {
             case LANGUAGE_JAPANESE:
                 store_selected_word_plain();
                 message.init();
@@ -849,13 +818,13 @@ void TWindowDD::handle_question_word_state() {
     refresh_word_select_child_list();
     update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         next_state = WORD_SELECT_STATE_QUESTION_PHRASE;
         begin_word_select_state();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -863,14 +832,14 @@ void TWindowDD::handle_question_word_state() {
 void TWindowDD::handle_question_phrase_state() {
     this->update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         next_state = WORD_SELECT_STATE_TARGET;
         list_ids[1] = WORD_SELECT_LIST_TARGETS;
         begin_word_select_state();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -878,13 +847,13 @@ void TWindowDD::handle_question_phrase_state() {
 void TWindowDD::handle_japanese_topic_state() {
     refresh_word_select_child_list();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         store_selected_word_plain();
         begin_word_select_state();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_sound();
+        play_sound();
         apply_entry_layout();
     }
 }
@@ -908,10 +877,10 @@ void TWindowDD::handle_japanese_noun_state() {
         refresh_word_select_child_list();
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             apply_entry_layout();
         }
         break;
@@ -926,16 +895,15 @@ void TWindowDD::handle_japanese_noun_state() {
 }
 
 void TWindowDD::handle_japanese_predicate_state() {
-    s32 done;
-    done = 0;
+    s32 done = 0;
     switch (dialog_locked) {
     case 0:
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             done = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             apply_entry_layout();
         }
         break;
@@ -958,13 +926,13 @@ void TWindowDD::handle_japanese_predicate_state() {
 void TWindowDD::handle_topic_state() {
     refresh_word_select_child_list();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         store_selected_word();
         begin_word_select_state();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -988,7 +956,7 @@ void TWindowDD::handle_subject_state() {
     refresh_word_select_child_list();
     update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         if (static_cast<s16>(word_windows[depth]->get_selected_id()) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
             next_state = WORD_SELECT_STATE_DESCRIPTION_SUBJECT;
             message.type = WORD_SELECT_MESSAGE_DESCRIPTION;
@@ -1002,7 +970,7 @@ void TWindowDD::handle_subject_state() {
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -1011,13 +979,13 @@ void TWindowDD::handle_verb_state() {
     refresh_word_select_child_list();
     update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         next_state = WORD_SELECT_STATE_OBJECT;
         begin_word_select_state();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -1031,10 +999,10 @@ void TWindowDD::handle_object_state() {
         refresh_word_select_child_list();
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             done = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             apply_entry_layout();
         }
         break;
@@ -1057,10 +1025,10 @@ void TWindowDD::handle_description_subject_state() {
         refresh_word_select_child_list();
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             apply_entry_layout();
         }
         break;
@@ -1083,10 +1051,10 @@ void TWindowDD::handle_description_state() {
         refresh_word_select_child_list();
         update_selection_state();
         if (test_input_flag_4()) {
-            TWindowDD::play_sound();
+            play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
-            TWindowDD::play_se();
+            play_se();
             apply_entry_layout();
         }
         break;
@@ -1103,12 +1071,12 @@ void TWindowDD::handle_description_state() {
 void TWindowDD::handle_target_state() {
     update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         finish_word_select();
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }
@@ -1117,7 +1085,7 @@ void TWindowDD::handle_end_mark_state() {
     refresh_word_select_child_list();
     update_selection_state();
     if (test_input_flag_4()) {
-        TWindowDD::play_sound();
+        play_sound();
         if (state == WORD_SELECT_STATE_JAPANESE_VERB_END_MARK) {
             if (static_cast<s16>(word_windows[depth]->get_selected_id()) == WORD_SELECT_WORD_QUESTION_MARK) {
                 next_state = WORD_SELECT_STATE_TARGET;
@@ -1132,7 +1100,7 @@ void TWindowDD::handle_end_mark_state() {
         return;
     }
     if (is_word_select_cancel_input()) {
-        TWindowDD::play_se();
+        play_se();
         apply_entry_layout();
     }
 }

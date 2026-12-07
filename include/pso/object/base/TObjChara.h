@@ -5,7 +5,7 @@
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/item/WeaponAttribute.h"
-#include "pso/object/base/StatStatusReceipt.h"
+#include "pso/object/base/DirectAttackPayload.h"
 #include "pso/object/base/ElementId.h"
 #include "pso/object/base/StatusEffectSlot.h"
 
@@ -38,17 +38,14 @@ struct StatusEffect {
     s32 timer; // frames left
 };
 
-struct DirectAttackPayload {
-    s32 kind; // an attack_kind_id (AttackKind.h), not a technique id
-    f32 power;
-};
-
 // TObjChara::target_attribute_mask bits: the kind of target a weapon's attribute bonus (WeaponAttribute::area) hits.
 enum target_attribute {
     TARGET_ATTRIBUTE_NATIVE = 0x1,
     TARGET_ATTRIBUTE_A_BEAST = 0x2,
     TARGET_ATTRIBUTE_MACHINE = 0x4, // also androids
     TARGET_ATTRIBUTE_DARK = 0x8,
+    // Olga Flow's, whose attribute changes: the lock-on window shows "???" for its type (LOCK_ON_ENEMY_TYPE_HIDDEN)
+    TARGET_ATTRIBUTE_HIDDEN = 0x40,
 };
 
 // TObjChara::control_state: what drives the actor. TObjPlayer::setup_control_role picks it from the player's
@@ -198,8 +195,8 @@ public:
     virtual void apply_movement_ailment(CollisionBody *body);
     virtual void apply_shock_status();
     virtual void clear_harmful_statuses();
-    virtual void apply_attack_stat_status(StatStatusReceipt *receipt);
-    virtual void apply_defense_stat_status(StatStatusReceipt *receipt);
+    virtual void apply_attack_stat_status(DirectAttackPayload *receipt);
+    virtual void apply_defense_stat_status(DirectAttackPayload *receipt);
     virtual void cure_poison_ailment();
     virtual void cure_paralysis();
     virtual void clear_all_status_effects();
@@ -231,8 +228,7 @@ public:
     // Spends photon blast charge; TObjPlayer forwards it to subtract_photon_blast_charge (param name inferred).
     virtual void spend_photon_blast_charge(f32 charge);
     virtual void gain_photon_blast_chain_charge(f32 amount);
-    virtual void send_status_effect_add(StatStatusReceipt effect);
-    void request_box_item_drop(const Vec *position, s32 random_item);
+    virtual void send_status_effect_add(DirectAttackPayload effect);
     virtual Vec *get_center();
     virtual void reset_motion_fields();
     u16 get_attack_credit_slot(s32 index);
@@ -340,6 +336,6 @@ s32 add_actor_tp(TObjChara *actor, s16 amount);
 s32 add_actor_hp_bonus(TObjChara *actor, s32 amount);
 s32 add_actor_tp_bonus(TObjChara *actor, s32 amount);
 
-void obj_copyVec2_0(StatStatusReceipt *d, StatStatusReceipt *s);
+void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 
 #endif

@@ -37,12 +37,11 @@ void NetStoreCurrentThread(NetThreadHandle *thread) {
 }
 
 void net_sleep_ms(s32 ms) {
-    s32 level;
+    s32 level = OSDisableInterrupts();
     s32 i;
     NetworkAlarmSlot *slot;
     OSAlarm *alarm;
     s64 ticks;
-    level = OSDisableInterrupts();
     for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         if (lobby_alarm_slot_table[i].active == 0) {
             break;
@@ -132,17 +131,13 @@ s16 AT_CreateTask(NetThreadEntry entry, NetThreadHandle *out_key) {
     if (i >= n) {
         return -1;
     }
-    {
-        s32 off = i * sizeof(NetworkThreadSlot);
-        NetworkThreadSlot *slot = (NetworkThreadSlot *)((u8 *)tbl + off);
-        slot->entry = entry;
-        slot = (NetworkThreadSlot *)((u8 *)lobby_thread_pool_base + off);
-        if (OSCreateThread((OSThread *)((u8 *)lobby_thread_pool_base + off + offsetof(NetworkThreadSlot, thread)), run_current_thread_callback, NULL,
-                           slot->stack + slot->stack_size, slot->stack_size, net_default_thread_priority, 1) == 1) {
-            lobby_thread_pool_base[i].active = 1;
-            *out_key = lobby_thread_pool_base[i].key;
-            return 0;
-        }
+    tbl[i].entry = entry;
+    if (OSCreateThread(&lobby_thread_pool_base[i].thread, run_current_thread_callback, NULL,
+                       lobby_thread_pool_base[i].stack + lobby_thread_pool_base[i].stack_size,
+                       lobby_thread_pool_base[i].stack_size, net_default_thread_priority, 1) == 1) {
+        lobby_thread_pool_base[i].active = 1;
+        *out_key = lobby_thread_pool_base[i].key;
+        return 0;
     }
     return -1;
 }
@@ -247,8 +242,7 @@ void NetMemcpy(void *destination, const void *source, int size) {
 }
 
 s16 check_connection_status(PppFsm *fsm) {
-    PppProtoBlocks *blocks;
-    blocks = fsm->blocks;
+    PppProtoBlocks *blocks = fsm->blocks;
     if ((is_timed_out() != 0) || (blocks->phase == 4)) {
         fsm->abort = 0;
         return -1;
@@ -337,7 +331,7 @@ s16 NetIPv6CPSetInterfaceIdentifier(Ipv6cpOptions *state, u8 *ident) {
     } else {
         state->current.words[0] = 0;
         state->current.words[1] = 0;
-        state->current.mask = (s16) (state->current.mask & 0xFFFFFFFD);
+        state->current.mask &= ~0x2;
     }
     return 0;
 }
@@ -418,15 +412,13 @@ s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *bits;
     Ipv6cpOptions *p;
     s32 cnt;
-    uaddr m;
     s16 r;
     u32 bit;
     s32 f;
     u8 pair[2];
-    m = (uaddr)self->opts;
+    bits = self->ipv6cp_config;
     cnt = src->len;
-    bits = (Ipv6cpConfig *)m;
-    p = (Ipv6cpOptions *)m;
+    p = &bits->local;
     if (src->id != self->id) {
         return -1;
     }
@@ -516,8 +508,7 @@ s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
   u8 pair[2];
   s16 state;
   s16 res;
-  Ipv6cpConfig *opts;
-  opts = self->ipv6cp_config;
+  Ipv6cpConfig *opts = self->ipv6cp_config;
   m = opts;
   cnt = src->len;
   state = 2;
@@ -712,8 +703,7 @@ void append_masked_ipv6cp_options(PppFrame **self, Ipv6cpOptionSet *opts, s32 ma
 void append_ipv6cp_option(PppFrame **pbuf, Ipv6cpOptionSet *opts, s32 type, s32 total_len, PppFrame **src) {
     u8 *p;
     PppFrame *b;
-    s16 n;
-    n = total_len - 2;
+    s16 n = total_len - 2;
     if (*pbuf != NULL) {
         b = *pbuf;
     } else {

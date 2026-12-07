@@ -91,7 +91,7 @@ s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
     u16 to = to_angle;
     s16 diff;
     s32 turn;
-    diff = (s16)(to - from);
+    diff = to - from;
     if (diff > -0x3000 && diff < 0x3000) {
         turn = (diff >> 4) - (diff >> 5);
     } else {
@@ -113,7 +113,7 @@ void PlayerShrinkPacket::initialize() {
 }
 
 PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
-    copy_subcommand_header(this, &source);
+    copy_subcommand_header(&header, &source.header);
     scalar = source.scalar;
     return this;
 }
@@ -134,7 +134,7 @@ void PlayerRestoreSizePacket::initialize() {
 }
 
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
-    copy_subcommand_header(this, &source);
+    copy_subcommand_header(&header, &source.header);
     return this;
 }
 
@@ -289,7 +289,7 @@ void TPlayerLobbyMarker::render() {
         copy_argb(&saved_model_draw_color, &model_material_color);
         set_texture_list(&shared_effect_texture_list);
         model_render_flags |= 0x11;
-        translate_matrix_vec3(0, reinterpret_cast<u8 *>(get_marker_position(&player->marker_position)));
+        translate_matrix_vec3(0, get_marker_position(&player->marker_position));
         rotate_matrix_y(NULL, camera_ctrl_instance->yaw + rotation);
         scale_matrix(NULL, 1.3f, 1.3f, 1.3f);
         set_constant_material(&player_lobby_marker_color_table[get_material_index()]);
@@ -428,7 +428,7 @@ TParticleCtrl *TPlayerParticleOwner::get_particle() {
 }
 
 TObjPlayer *TPlayerSoul::get_player() {
-    return (TObjPlayer *)get_player_by_client_id(player_id);
+    return get_player_by_client_id(player_id);
 }
 
 void TObjPlayer::revive_or_spawn_marker() {
@@ -510,7 +510,7 @@ void TPlayerLevelFeedback::run_task() {
 }
 
 void TPlayerReadyCallback::run_task() {
-    TObjPlayer *player = (TObjPlayer *)get_player_by_client_id(player_id);
+    TObjPlayer *player = get_player_by_client_id(player_id);
     if (player != NULL && player->model_load_flags == 0) {
         void (*fn)(TObjPlayer *) = callback;
         if (fn != NULL) {
@@ -520,11 +520,11 @@ void TPlayerReadyCallback::run_task() {
     }
 }
 
-void *TPlyOnCreated::create(s32 client, int (*callback)(void *)) {
+TPlyOnCreated *TPlyOnCreated::create(s32 client, int (*callback)(TObjPlayer *)) {
     return new TPlyOnCreated(client, callback);
 }
 
-TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(void *)) : TObject(tl_06) {
+TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(TObjPlayer *)) : TObject(tl_06) {
     m_name = class_name;
     player_id = client;
     this->callback = callback;
@@ -533,7 +533,7 @@ TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(void *)) : TObject(tl_0
 void TPlyOnCreated::run_task() {
     TObjPlayer *player = get_player_by_client_id(player_id);
     if (player != NULL) {
-        int (*fn)(void *) = callback;
+        int (*fn)(TObjPlayer *) = callback;
         if (fn != NULL) {
             fn(player);
         }
@@ -541,7 +541,7 @@ void TPlyOnCreated::run_task() {
     }
 }
 
-void *TPlyOnCountOver::create(u16 player_id, s16 count, void (*callback)(TObjPlayer *)) {
+TPlyOnCountOver *TPlyOnCountOver::create(u16 player_id, s16 count, void (*callback)(TObjPlayer *)) {
     return new TPlyOnCountOver(player_id, count, callback);
 }
 
@@ -585,22 +585,13 @@ void set_arrival_override_pos(u16 slot, s32 heading, const Vec *pos) {
     VecCopy(&player_arrival_overrides[slot].pos, pos);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void set_arrival_override_coords(u16 slot, s32 heading, f32 x, f32 y, f32 z) {
-    s32 offset;
-    ArrivalOverride *entry;
-    offset = slot * sizeof(ArrivalOverride);
-    ((ArrivalOverride *)((u8 *)player_arrival_overrides + offset))->active = 1;
-    entry = (ArrivalOverride *)((u8 *)player_arrival_overrides + offset);
-    entry->heading = heading;
-    entry->pos.x = x;
-    entry->pos.y = y;
-    entry->pos.z = z;
+    player_arrival_overrides[slot].active = 1;
+    player_arrival_overrides[slot].heading = heading;
+    player_arrival_overrides[slot].pos.x = x;
+    player_arrival_overrides[slot].pos.y = y;
+    player_arrival_overrides[slot].pos.z = z;
 }
-
-#pragma pop
 
 void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
                                  ActorParamBlock *resistance_stats) {
@@ -724,9 +715,6 @@ void PlayerAppearFade::begin() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void PlayerAppearFade::update() {
     f32 alpha;
     TObjPlayer *player;
@@ -771,14 +759,9 @@ void PlayerAppearFade::update() {
     }
 }
 
-#pragma pop
-
 void PlayerDeathSink::update_offset() {
     offset = height * progress;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void PlayerDeathSink::calc_height(TObjPlayer *player) {
     Vec node;
@@ -791,8 +774,6 @@ void PlayerDeathSink::calc_height(TObjPlayer *player) {
         height = -4.0f;
     }
 }
-
-#pragma pop
 
 TForceOperate::TForceOperate(TObject *parent, u16 id) : TObject(parent) {
     m_name = class_name;

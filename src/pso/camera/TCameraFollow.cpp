@@ -31,10 +31,6 @@
 __declspec(section ".rodata") Vec follow_camera_init_eye_offset = { 0.0f, 0.0f, 45.42f };
 __declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f, 45.42f };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 #include <stddef.h>
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/MatrixStack.h>
@@ -63,7 +59,7 @@ s32 TWindowCtrl::get_flag_bit3() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16)instance->flags >> 3U) & 1;
+    return (instance->flags >> 3U) & 1;
 }
 
 s32 get_camera_reset_button(s32 client_id) {
@@ -129,8 +125,7 @@ void TCameraFollow::run_task() {
         return;
     }
     if (!is_split_screen()) {
-        TObjPlayer *local;
-        local = get_player_by_client_id(local_client_id);
+        TObjPlayer *local = get_player_by_client_id(local_client_id);
         if (local != NULL) {
             if (this->actor->get_floor() != local->get_floor()) {
                 reset_cameras_to_actor(get_player_by_client_id(local_client_id), 0);
@@ -217,13 +212,11 @@ void TCameraFollow::compute_follow_target() {
     Vec o;
     Vec d;
     f32 k;
-    Vec *prev;
-    Vec *pos;
+    Vec *prev = this->actor->get_prev_position_ptr();
+    Vec *pos = this->actor->get_position_ptr();
     f32 x;
     f32 y;
     f32 z;
-    prev = this->actor->get_prev_position_ptr();
-    pos = this->actor->get_position_ptr();
     d.x = pos->x - prev->x;
     d.y = pos->y - prev->y;
     d.z = pos->z - prev->z;
@@ -259,10 +252,8 @@ TCameraController *TCameraFollow::create() {
 
 void TCameraFollow::init_pose() {
     Vec v = follow_camera_init_eye_offset;
-    TObjPlayer *player;
-    s32 area;
-    player = get_player_by_client_id(local_client_id);
-    area = get_current_floor_area();
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    s32 area = get_current_floor_area();
     if (player != NULL) {
         this->yaw = player->rotation.y + ANGLE_DEGREES(180);
         push_matrix_from(identity_matrix);
@@ -327,7 +318,7 @@ void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
             d.x = this->position.x - this->target.x;
             d.y = this->position.y - this->target.y;
             d.z = this->position.z - this->target.z;
-            if (0.0f != vec_squared_length(&d)) {
+            if (vec_squared_length(&d) != 0.0f) {
                 normalize_vector(&d);
             }
             this->position.x = hit->contact->point.x - d.x;
@@ -455,12 +446,10 @@ void TCameraFollow::update_follow_motion_state() {
     s32 follow;
     s32 moving;
     s32 locked_on;
-    Vec *prev;
-    Vec *pos;
+    Vec *prev = this->actor->get_prev_position_ptr();
+    Vec *pos = this->actor->get_position_ptr();
     TLockOnCursor *cursor;
     TObjPlayer *player;
-    prev = this->actor->get_prev_position_ptr();
-    pos = this->actor->get_position_ptr();
     if (prev == NULL || pos == NULL) {
         return;
     }
@@ -564,9 +553,6 @@ void begin_conversation_camera() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TCameraFollow::is_side_obstructed(s32 heading) {
     Vec eye;
     Vec candidate;
@@ -591,8 +577,6 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
         return 1;
     return csnVector(&candidate, &camera_ctrl_instance->tgt, 0x100) ? 1 : 0;
 }
-
-#pragma pop
 
 void end_conversation_camera() {
     TCameraFollow *camera;
@@ -645,8 +629,7 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
 
 void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 client_id) {
     TObjPlayer *player;
-    s32 angle;
-    angle = ANGLE_DEGREES(180);
+    s32 angle = ANGLE_DEGREES(180);
     player = NULL;
     if (is_split_screen()) {
         if (client_id != CAMERA_ALL_VIEWS) {
@@ -711,7 +694,7 @@ void TCameraFollow::update_manual_camera() {
         fy = 0.0f;
     }
     len = newton_sqrtf(__fmadds(fx, fx, fy * fy));
-    if (0.0f != len) {
+    if (len != 0.0f) {
         len *= 0.0078125f;
     }
     if (len > 1.0f) {

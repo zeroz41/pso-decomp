@@ -151,7 +151,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
     if (((TItem *)weapon)->get_item_type() != ITEM_TYPE_WEAPON) {
         return;
     }
-    if (weapon->test_weapon_flags(WEAPON_FLAG_STATUS_SPECIAL_ATTACK | WEAPON_FLAG_SPECIAL_AS_HEAVY) != 0U) {
+    if (weapon->test_weapon_flags(WEAPON_FLAG_STATUS_SPECIAL_ATTACK | WEAPON_FLAG_SPECIAL_AS_HEAVY) != 0) {
         update_battle_control_on_unlock(player, target, pos, phase);
         return;
     }
@@ -365,7 +365,7 @@ void handle_symbol_chat_action(TObjPlayer *player, TObjBase *target, Vec *pos, s
         player->update_battle_control_if_unlocked();
     }
     if (phase == 1) {
-        TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect(&player->body_center, 103);
+        TParticleCtrl *particle = spawn_particle_effect(&player->body_center, 103);
         if (particle != NULL) {
             particle->set_scale(0.2f, 0.3f);
         }
@@ -395,7 +395,7 @@ void handle_action(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase) {
         player->update_battle_control_if_unlocked();
     }
     if (phase == 1) {
-        TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect(&player->body_center, 168);
+        TParticleCtrl *particle = spawn_particle_effect(&player->body_center, 168);
         if (particle != NULL) {
             particle->set_scale(0.2f, 0.3f);
         }
@@ -427,7 +427,7 @@ TMirrorPairParticle::TMirrorPairParticle(TObject *parent, Vec *pos, s32 start_an
     frames_left = 10;
     update_inward_orbit_point();
     Angle3 dir = inward_orbit_particle_dir;
-    particle = (TParticleCtrl *)spawn_continuous_particle_with_direction(&point, &dir, 10);
+    particle = spawn_continuous_particle_with_direction(&point, &dir, 10);
 }
 
 TMirrorPairParticle::~TMirrorPairParticle() {
@@ -480,7 +480,7 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         s->dir.y = origin->y - s->pos.y;
         s->dir.z = origin->z - s->pos.z;
         s->len = vector_length(d);
-        if (0.0f != s->len) {
+        if (s->len != 0.0f) {
             normalize_vector(d);
         }
     }

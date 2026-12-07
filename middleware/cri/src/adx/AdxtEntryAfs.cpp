@@ -11,8 +11,6 @@
 
 #include "types.h"
 
-#pragma readonly_strings on
-
 extern "C" {
 u8 adx_stream_ring_buffer_storage[64];
 u8 adx_stream_ring_buffer[1024];
@@ -62,8 +60,7 @@ s32 get_stream_queued_count(AdxtPlayer *player) {
 s32 adxt_entry_count;
 
 void adxt_start_seamless(AdxtPlayer *player) {
-    LscStream *lsc;
-    lsc = player->lsc_stream;
+    LscStream *lsc = player->lsc_stream;
     adxt_stop_decoding(player);
     adx_lock();
     start_stream_playback(player, player->input_ring);
@@ -82,8 +79,7 @@ void ADXT_EntryAfs(AdxtPlayer *player, s32 partition_id, s32 file_id) {
     s32 a;
     s32 b;
     s32 c;
-    LscStream *h;
-    h = player->lsc_stream;
+    LscStream *h = player->lsc_stream;
     if (ADXF_GetFnameRangeEx(partition_id, file_id, music_stream_afs_filename_buffer, &a, &b, &c) == 0) {
         lsc_enqueue_range(h, music_stream_afs_filename_buffer, a, b, c);
         return;

@@ -64,11 +64,10 @@ void TObjSoloPlayWin::update_close_timer() {
 }
 
 void TObjSoloPlayWin::open_result_window() {
-    m_result_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(62)),
-                                             (const f32 *)solo_play_result_window_extent, 1);
+    m_result_window = TWindowMessage::create(get_window_layout_position(62), solo_play_result_window_extent, 1);
     if (m_result_window != 0) {
         m_result_window->set_depth(70200.0f);
-        m_result_window->append_line((get_message_text(TEXT_GAME_MESSAGES_CHALLENGE_NEEDS_OTHER_USERS)), (int)2);
+        m_result_window->append_line(get_message_text(TEXT_GAME_MESSAGES_CHALLENGE_NEEDS_OTHER_USERS), 2);
     }
 }
 

@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponImperialPick::create(u8 *item) {
+TItem *TItemWeaponImperialPick::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponImperialPick(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
 }
 
@@ -32,7 +32,7 @@ void TItemWeaponImperialPick::update_attack() {
     f32 fhi;
     if (this->owner != NULL) {
         speed = ((TObjChara *)(this->owner))->get_frame();
-        flag = ((TObjPlayer *)(this->owner))->test_motion_blending();
+        flag = (this->owner)->test_motion_blending();
         ok = 1;
         if (this->owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {
             flo = 15.6f;

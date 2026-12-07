@@ -70,10 +70,6 @@ LAYOUT_ASSERT(GyaranzoYawOffset, offsetof(TObjEneGyaranzo, rotation) == 0x5c);
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 NJS_OBJECT *gyaranzo_model_resources[22];
 
 NJS_OBJECT *gyaranzo_resource_ptrs[13];
@@ -203,9 +199,6 @@ TObjEneGyaranzo::~TObjEneGyaranzo() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneGyaranzo::load_resources() {
     s32 i;
 
@@ -244,8 +237,6 @@ void TObjEneGyaranzo::load_resources() {
     }
 }
 
-#pragma pop
-
 void TObjEneGyaranzo::free_static_instances() {
     if (gyaranzo_bml_resource != NULL) {
         delete gyaranzo_bml_resource;
@@ -257,8 +248,8 @@ void TObjEneGyaranzo::free_static_instances() {
     }
 }
 
-void *TObjEneGyaranzo::create(EnemyPlacement *set) {
-    TObjControl *control = new TObjControl((TObject *)tl_04);
+TObjEnemy *TObjEneGyaranzo::create(EnemyPlacement *set) {
+    TObjControl *control = new TObjControl(tl_04);
     return new TObjEneGyaranzo(control, set);
 }
 
@@ -375,8 +366,6 @@ void TObjEneGyaranzo::update_target_selection() {
     }
 }
 
-#pragma push
-
 void TObjEneGyaranzo::render() {
     s32 detail;
     RenderFadeState *fade;
@@ -430,14 +419,12 @@ void TObjEneGyaranzo::render() {
             end_effect_render();
             if (!(actorFlags & ACTOR_FLAG_DEAD) && (draw_shadow != 0)) {
                 Vec shadow_scale = { 3.0f, 3.0f, 3.0f };
-                TObjEnemy::draw_ground_shadow(&shadow_scale, 0);
+                draw_ground_shadow(&shadow_scale, 0);
             }
             fade->clear_flag_and_notify();
         }
     }
 }
-
-#pragma pop
 
 void TObjEneGyaranzo::run_demo_task() {}
 
@@ -849,15 +836,10 @@ void TObjEneGyaranzo::spawn_missile_volley() {
 
 #pragma pool_data reset
 
-#pragma push
-#pragma scheduling off
-
 void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
     id = source->id;
     distance_squared = source->distance_squared;
 }
-
-#pragma pop
 
 void TObjEneGyaranzo::select_targets() {
     s32 count;
@@ -880,7 +862,7 @@ void TObjEneGyaranzo::select_targets() {
     }
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (!TObjCollidable::is_valid_and_active(p))
+        if (!is_valid_and_active(p))
             continue;
         if (p == this)
             continue;

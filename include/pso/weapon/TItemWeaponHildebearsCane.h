@@ -13,8 +13,8 @@ public:
     virtual void update_weapon();
     virtual void update_attack();
     virtual void emit_marker_effects();
-    TItemWeaponHildebearsCane(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponHildebearsCane(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     s32 open_angle; // BAMS, 0 to 60 degrees, rotate_matrix_x in transform_model_node
     weapon_open_state open_state;
 };

@@ -100,10 +100,9 @@ s32 is_sound_enabled(void) {
 s32 play_packed_sound_once(u32 id, const Vec *position, s32 offset, s32 options) {
     s32 r;
     s32 m;
-    s32 flags;
+    s32 flags = 0;
     s32 v;
     s32 h;
-    flags = 0;
     if (position == 0) {
         flags |= 0xE;
     }
@@ -144,10 +143,9 @@ s32 play_packed_sound_once(u32 id, const Vec *position, s32 offset, s32 options)
 s32 normalize_sound_request(u32 id, const void *actor, const Vec *position, s32 offset, s32 options) {
     s32 r;
     s32 m;
-    s32 flags;
+    s32 flags = 0;
     s32 v;
     s32 h;
-    flags = 0;
     if (position == 0) {
         flags |= 0xE;
     }

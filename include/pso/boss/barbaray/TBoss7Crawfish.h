@@ -29,7 +29,9 @@ struct TBoss7Crawfish : public TObjEnemy {
         MOTION_COUNT = 6,
     };
 
-    // mode, named after run_task's handlers and the motion change_state starts for the mode.
+    // mode, named after run_task's handlers and the motion change_state starts for the mode. MODE_ATTACK counts
+    // params->wait_time down, MODE_AIM turns to the nearest visible player and MODE_WALK runs until
+    // try_move_by_delta is blocked.
     enum mode_id {
         MODE_ATTACK = 0,  // update_attack_state
         MODE_AIM = 1,     // aim_at_nearest_player

@@ -85,7 +85,7 @@ s32 TObjEneBalClawBody::get_int_parameter(s32 i) {
 }
 
 int TObjEneBalClawBody::is_form_1() {
-    return (behavior_flags >> 24) & 0x1;
+    return (behavior_flags & 0x1000000) != 0;
 }
 
 void TObjEneBalClaw::set_attack_distance_flag() {
@@ -102,7 +102,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     s32 i;
     m_name = balclaw_body_class_name;
     apply_set_data(set_data);
-    VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
+    VecCopy(&move_origin, VecCopy(&move_destination, &position));
     motion_list = balclaw_bml_resource->motions;
     action_table = balclaw_body_actions;
     set_action_table(action_table);
@@ -164,7 +164,7 @@ TObjEneBalClawBody::~TObjEneBalClawBody() {
     }
 }
 
-void *TObjEneBalClawBody::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBalClawBody::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBalClawBody(control, set_data);
 }
@@ -268,7 +268,7 @@ void TObjEneBalClawBody::update_attack_distance_state() {
             break;
         case MODE_CHASE:
             if (target != NULL) {
-                d = xz_distance_squared(&((TObjChara *)target)->position, &position);
+                d = xz_distance_squared(&target->position, &position);
                 old = range_band;
                 switch (old) {
                 case RANGE_BAND_NEAR:
@@ -359,7 +359,7 @@ void TObjEneBalClawBody::update_chase() {
         this->requested_action = v;
         this->state = STATE_RUN;
         if (this->target != NULL) {
-            VecCopy(&this->move_destination, &((TObjChara *)this->target)->body_center);
+            VecCopy(&this->move_destination, &this->target->body_center);
         }
         break;
     case STATE_RUN:
@@ -370,8 +370,7 @@ void TObjEneBalClawBody::update_chase() {
         play_persistent_sound(0x4003B235, this, &this->position, 0, 0);
         this->velocity.y = 0.0f;
         {
-            update_enemy_wander_move(this, ((TObjChara *)this->target)->body_center, 1,
-                                     this->movementParameters->move_speed);
+            update_enemy_wander_move(this, this->target->body_center, 1, this->movementParameters->move_speed);
         }
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         this->advance_animation();
@@ -455,7 +454,7 @@ void TObjEneBalClawBody::run_death_sequence() {
             this->velocity.y = this->hover_height / 11.666666f;
             this->state = DEATH_SEQUENCE_STEP_DESCEND;
         }
-        play_sound_effect(0x4003AD37, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+        play_sound_effect(0x4003AD37, &this->position, 0, 0);
         break;
     case DEATH_SEQUENCE_STEP_FALL_DOWN:
         this->advance_animation();
@@ -480,7 +479,7 @@ void TObjEneBalClawBody::run_death_sequence() {
         this->state = DEATH_SEQUENCE_STEP_FADE_OUT;
     case DEATH_SEQUENCE_STEP_FADE_OUT:
         this->advance_animation();
-        if ((&this->fade)->decay_value_toward_floor() == 1) {
+        if (this->fade.decay_value_toward_floor() == 1) {
             spawn_dead_spot_kind0_scale7_5(&this->position, 0);
             this->send_entity_set_flags();
             this->queue_destruction();
@@ -499,8 +498,7 @@ void TObjEneBalClawBody::update_attack() {
         if (this->attacker_id < FIRST_ENEMY_ID) {
             this->targetId = this->attacker_id;
             this->target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
-            if (this->target != NULL &&
-                (((TObjChara *)this->target)->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
+            if (this->target != NULL && (this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
                 this->targetId = NO_ENTITY_ID;
                 this->target = NULL;
             }
@@ -520,7 +518,7 @@ void TObjEneBalClawBody::update_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, ((TObjChara *)this->target)->body_center, 0.7f);
+            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
             {
                 Vec n1 = this->body_center;
                 n1.x += this->velocity.x;
@@ -530,17 +528,16 @@ void TObjEneBalClawBody::update_attack() {
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
-            this->target_distance_sq =
-                xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
+            this->target_distance_sq = xz_distance_squared(&this->body_center, &this->target->body_center);
             if (this->target_distance_sq <=
                 this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 7;
                 this->state = ATTACK_STEP_STRIKE;
-                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                    &this->body_center, &this->attack_effect_angle, 299, 2);
+                this->effects[2] =
+                    spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 299, 2);
                 this->effects[2]->enable();
-                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                    &this->body_center, &this->attack_effect_angle, 300, 2);
+                this->effects[3] =
+                    spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 300, 2);
                 this->effects[3]->enable();
             }
         }
@@ -568,7 +565,7 @@ void TObjEneBalClawBody::update_attack() {
             this->effects[3]->enable();
         }
         this->velocity.y = 0.0f;
-        calc_velocity_toward_destination(this, this->body_center, ((TObjChara *)this->target)->body_center, 0.7f);
+        calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
         {
             Vec n2 = this->body_center;
             n2.x += this->velocity.x;
@@ -580,11 +577,10 @@ void TObjEneBalClawBody::update_attack() {
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         if (this->is_passing_frame(10.0f)) {
             play_sound_effect(0x4003B034, &this->position, 0, 0);
-            if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
-                ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
-                ((TObjChara *)this->target)->apply_knockback_from_attacker(this, 3.0f);
-                if (!(((TObjChara *)this->target)->actorFlags & ACTOR_FLAG_DEAD) &&
-                    ((TObjChara *)(this->target))->get_actor_hp() > 0) {
+            if (this->target->select_melee_contact_body(this, 1.0f) != 0) {
+                this->target->receive_physical_attack(this, 1.0f);
+                this->target->apply_knockback_from_attacker(this, 3.0f);
+                if (!(this->target->actorFlags & ACTOR_FLAG_DEAD) && this->target->get_actor_hp() > 0) {
                     send_6x2F_change_player_hp(this->entity_id, this->targetId, 1);
                 }
             }
@@ -634,7 +630,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, ((TObjChara *)this->target)->body_center, 0.7f);
+            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
             {
                 Vec n1 = this->body_center;
                 n1.x += this->velocity.x;
@@ -644,8 +640,7 @@ void TObjEneBalClawBody::update_combined_attack() {
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
-            this->target_distance_sq =
-                xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
+            this->target_distance_sq = xz_distance_squared(&this->body_center, &this->target->body_center);
             if (this->target_distance_sq <=
                 this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 2;
@@ -659,7 +654,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, ((TObjChara *)this->target)->body_center, 0.7f);
+            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
             move_with_wall_slide(this);
             {
                 Vec n2 = this->body_center;
@@ -670,13 +665,13 @@ void TObjEneBalClawBody::update_combined_attack() {
                 }
             }
             if (this->is_passing_frame(10.0f)) {
-                if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
+                if (this->target->select_melee_contact_body(this, 1.0f) != 0) {
                     if (this->random_ratio() <= 0.1f) {
                         DirectAttackPayload q = { ATTACK_KIND_POISON, 0.0f };
-                        ((TObjChara *)this->target)->receive_direct_attack(this, q, 0, -1, -1);
+                        this->target->receive_direct_attack(this, q, 0, -1, -1);
                     }
-                    ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
-                    ((TObjChara *)this->target)->apply_knockback_from_attacker(this, 3.0f);
+                    this->target->receive_physical_attack(this, 1.0f);
+                    this->target->apply_knockback_from_attacker(this, 3.0f);
                 }
                 this->melee_hit_count++;
             }
@@ -724,7 +719,7 @@ void TObjEneBalClawBody::update_appear() {
     case STATE_RUN:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        if ((&this->fade)->advance_toward_max() == 1) {
+        if (this->fade.advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
             this->behavior_flags = cleared;
@@ -755,9 +750,6 @@ void TObjEneBalClawBody::update_wait() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneBalClawBody::set_form(s32 form) {
     Vec a;
     Vec b;
@@ -784,7 +776,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
         this->set_model(0);
         this->clear_all_status_effects();
         if (!(this->behavior_flags & 0x40000)) {
-            this->hp = this->hp / (this->child_count + 1);
+            this->hp /= this->child_count + 1;
             if (this->hp <= 0) {
                 this->hp = 1;
             }
@@ -792,10 +784,8 @@ void TObjEneBalClawBody::set_form(s32 form) {
             if (this->set_entry != NULL) {
                 this->behavior_flags |= 0x40000;
                 for (i = 0; i < 4; i++) {
-                    id = this->entity_id + i;
-                    id2 = this->set_index + i;
-                    id++;
-                    id2++;
+                    id = this->entity_id + 1 + i;
+                    id2 = this->set_index + 1 + i;
                     this->calc_slot_offset_position(i, &a, &angA);
                     TObjEneBalClawClaw::create_from_body(this, id, id2, &a, angA, this->hp);
                 }
@@ -811,7 +801,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
                 }
             }
             if (n > 0) {
-                this->hp = this->hp / (n + 1);
+                this->hp /= n + 1;
                 for (j = 0; j < this->child_count; j++) {
                     if ((ent = get_enemy_entity(this->child_ids[j])) != NULL) {
                         ent->set_hp_clamped(this->hp);
@@ -828,8 +818,6 @@ void TObjEneBalClawBody::set_form(s32 form) {
     this->form_timer = 0;
 }
 
-#pragma pop
-
 void TObjEneBalClawBody::render() {
     s32 shadow;
     s32 detail;
@@ -844,7 +832,7 @@ void TObjEneBalClawBody::render() {
             select_actor_lighting(this);
             toggle_particle_effect();
             push_matrix();
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 show_claw_arms(4);
                 post_translate_matrix(&position.x);
@@ -858,8 +846,8 @@ void TObjEneBalClawBody::render() {
                 rotate_matrix_x(0, rotation.x);
                 rotate_matrix_y(0, rotation.y);
                 if (behavior_flags & 4) {
-                    if ((&fade)->has_visible_opacity()) {
-                        (&fade)->set_flags_and_apply_damage_color();
+                    if (fade.has_visible_opacity()) {
+                        fade.set_flags_and_apply_damage_color();
                         visible = 1;
                         if (defer_render() != 0) {
                             visible = 0;
@@ -871,7 +859,7 @@ void TObjEneBalClawBody::render() {
                                 draw_motion_model();
                             }
                         }
-                        (&fade)->clear_flag_and_notify();
+                        fade.clear_flag_and_notify();
                     } else {
                         shadow = 0;
                     }
@@ -1081,7 +1069,7 @@ void TObjEneBalClawBody::update_retreat() {
         this->actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         this->requested_action = this->is_form_1() ? 1 : 6;
         Vec d = this->body_center;
-        subtract_vector(&d, &((TObjChara *)this->target)->body_center);
+        subtract_vector(&d, &this->target->body_center);
         this->pick_open_direction((f32 *)&d, 60.0f, 30.0f);
         this->state = STATE_RUN;
         break;
@@ -1093,7 +1081,7 @@ void TObjEneBalClawBody::update_retreat() {
         }
         if (this->is_actor_cadence_frame(90)) {
             Vec d2 = this->body_center;
-            subtract_vector(&d2, &((TObjChara *)this->target)->body_center);
+            subtract_vector(&d2, &this->target->body_center);
             this->pick_open_direction((f32 *)&d2, 60.0f, 30.0f);
         }
         VecCopy(&this->move_origin, &this->body_center);
@@ -1125,7 +1113,7 @@ void TObjEneBalClawBody::update_return_home() {
         }
         this->requested_action = mode;
         this->state = STATE_RUN;
-        VecCopy(&this->move_destination, (const Vec *)&this->home_position);
+        VecCopy(&this->move_destination, &this->home_position);
         break;
     case STATE_RUN: {
         this->velocity.y = 0.0f;

@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 
 class TTitleScene;
+struct TitleQuad;
 
 // The title screen's background layer: the logo, the pulse and the rotating
 // rings, animated from a frame counter.
@@ -13,7 +14,8 @@ public:
     virtual ~TTitleBackground();
     virtual void render();
     virtual void run_task();
-    void rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius);
+    // Not const: x is stored before y is read.
+    void rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius);
     void draw_title_background_pulse(f32 depth, s32 frame);
     void draw_title_rings(f32 depth, s32 frame);
     TTitleScene *scene;

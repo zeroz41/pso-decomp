@@ -48,7 +48,6 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-#pragma inline_depth(1)
 // Joint index per guard slot and the joint-local point the guard angle is measured from (update_guard_anchor).
 // 20 rows of per-guard attack flags (update_attack_pattern).
 // Guard slot visiting order {2, 0, 1, 3} (select_slot_target).
@@ -179,7 +178,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (guard_ids[i] != 0) {
-            TObjCollidable *guard = (TObjCollidable *)find_entity_by_id(guard_ids[i]);
+            TObjCollidable *guard = find_entity_by_id(guard_ids[i]);
             if (guard != NULL) {
                 guard->queue_destruction();
             }
@@ -187,7 +186,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
 }
 
-void *create_TObjEneEpsilonBody(EnemyPlacement *set_data) {
+TObjEnemy *create_TObjEneEpsilonBody(EnemyPlacement *set_data) {
     return new TObjEneEpsilonBody(tl_04, set_data);
 }
 
@@ -256,7 +255,7 @@ void TObjEneEpsilonBody::run_death_reaction() {
 }
 
 void TObjEneEpsilonBody::run_hit_reaction() {
-    if ((s16)this->mode != STATE_FADE) {
+    if (this->mode != STATE_FADE) {
         if (!(flags & 2) && !(flags & 0x40)) {
             transition_enemy_state(STATE_FADE);
         }
@@ -279,9 +278,6 @@ void TObjEneEpsilonBody::check_collisions() {
     update_position();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneEpsilonBody::init_params() {
     move_speed = 0.5f + parameters[0];
     if (move_speed < 0.0f) {
@@ -303,14 +299,12 @@ void TObjEneEpsilonBody::init_params() {
     guard_phase_frames *= 30.0f;
 }
 
-#pragma pop
-
 void TObjEneEpsilonBody::update_guard_flag() {
     if (update_linked_position(400.0f) == 1) {
-        this->flags = (s32)(this->flags & 0xFFFFFF7F);
+        this->flags &= ~0x80;
         return;
     }
-    this->flags = (s32)(this->flags | 0x80);
+    this->flags |= 0x80;
 }
 
 void TObjEneEpsilonBody::run_demo_task() {}
@@ -407,7 +401,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             }
             if (target_player != NO_ENTITY_ID) {
                 TObjPlayer *player = TObjPlayer::get_player_data(target_player);
-                if (TObjCollidable::is_valid_and_active(player)) {
+                if (is_valid_and_active(player)) {
                     if (check_path_obstructed(this, &player->body_center) == 1) {
                         action_timer = FIRE_SHOT_STEP_PICK_TARGET;
                         target_player = NO_ENTITY_ID;
@@ -433,7 +427,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                 target_slot++;
                 target_player = select_slot_target(target_slot);
                 if (target_player != NO_ENTITY_ID) {
-                    if (TObjCollidable::is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
+                    if (is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
                         VecCopy(d, &position);
                         d->y += 10.0f;
                         if (project_actor_to_ground(this, d, 0) != 0) {
@@ -474,7 +468,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             if (fire_timer <= 0) {
                 TObjPlayer *player;
                 s32 i;
-                new TFireExplosion(40.0f, d, 0, (TObject *)tl_07);
+                new TFireExplosion(40.0f, d, 0, tl_07);
                 play_sound_effect(0x4003A348, &position, 0, 0);
                 for (i = 0; i < 4; i++) {
                     player = get_player_by_client_id(i);
@@ -744,7 +738,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
             play_persistent_sound(0x4003A349, this, &position, 0, 0);
             break;
         case WARP_STEP_SHRINK:
-            effect_scale = effect_scale - 0.033333335f;
+            effect_scale -= 0.033333335f;
             if (effect_scale <= 0.0f) {
                 effect_scale = 0.0f;
                 action_step = WARP_STEP_DONE;
@@ -842,12 +836,12 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         case FADE_STEP_FLASH_DOWN:
             flash_level -= 34;
             if (flash_level <= 34U) {
-                flash_level = 0U;
+                flash_level = 0;
                 action_step = FADE_STEP_DONE;
             }
             break;
         default:
-            flash_level = 0U;
+            flash_level = 0;
             action_step = FADE_STEP_DONE;
             break;
         }
@@ -896,8 +890,6 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
     }
 }
 
-#pragma push
-
 void TObjEneEpsilonBody::render() {
     s32 detail;
     s32 i;
@@ -919,10 +911,10 @@ void TObjEneEpsilonBody::render() {
             detail = 0;
         }
         if (detail != 0) {
-            TObjEneDD::draw_ground_shadow(0, 0);
+            draw_ground_shadow(0, 0);
             this->defer_render();
             draw_with_fade(detail);
-            if ((s16)this->mode == STATE_WARP) {
+            if (this->mode == STATE_WARP) {
                 if (this->flags & 0x200) {
                     this->render_body_effect();
                 }
@@ -934,15 +926,13 @@ void TObjEneEpsilonBody::render() {
                 i += 1;
             } while (i < 4);
         }
-        if ((s16)this->mode == STATE_FIRE) {
+        if (this->mode == STATE_FIRE) {
             if (this->flags & 0x100) {
                 draw_debug_line();
             }
         }
     }
 }
-
-#pragma pop
 
 #pragma pool_data off
 
@@ -997,7 +987,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     r->update();
     if (r->updateFromCamera(&body_center) != 0) {
         r->set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -1006,13 +996,13 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     } else if (fade.has_visible_opacity()) {
         if (fade.has_partial_opacity()) {
             fade.set_flags_and_apply_damage_color();
-            if (!((s32)main_task.get_task_flags() & 0x200)) {
+            if (!(main_task.get_task_flags() & 0x200)) {
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 return;
             }
-        } else if ((s32)main_task.get_task_flags() & 0x200) {
+        } else if (main_task.get_task_flags() & 0x200) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -1030,9 +1020,9 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     post_translate_matrix(&position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     if (flags & 2) {
-        set_chunk_model_node_callback(TObjEneEpsilonBody::record_camera_angle_samples);
+        set_chunk_model_node_callback(record_camera_angle_samples);
     }
     toggle_particle_effect();
     epsilon_guard_camera_sample_read_ptr = guard_position;
@@ -1067,7 +1057,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
 }
 
 void TObjEneEpsilonBody::render_body_effect() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
+    if (main_task.get_task_flags() & 0x200) {
         push_matrix();
         post_translate_matrix(&position.x);
         translate_matrix(0, 0.0f, 24.0f, 0.0f);
@@ -1185,7 +1175,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
     }
     for (id = 0; id < count; id++) {
         player = TObjPlayer::get_player_data(id);
-        if (!TObjCollidable::is_valid_and_active(player))
+        if (!is_valid_and_active(player))
             continue;
         if (player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))
             continue;

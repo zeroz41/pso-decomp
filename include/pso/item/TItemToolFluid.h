@@ -5,10 +5,10 @@
 
 class TItemToolFluid : public TItemObject {
 public:
-    TItemToolFluid(TObject *parent, u8 *item);
+    TItemToolFluid(TObject *parent, TItemData *item);
     virtual ~TItemToolFluid();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     // The TP the three kinds give (by item index).
     s16 get_max_tp();
     s16 calc_large_tp();

@@ -36,7 +36,7 @@ void TObjNpcFemaleBase::free_static_data() {
     }
 }
 
-void *TObjNpcFemaleBase::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcFemaleBase::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcFemaleBase(control, set_data);
 }

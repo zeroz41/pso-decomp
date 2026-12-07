@@ -28,10 +28,6 @@
 const char *TWindowMenuInfomation::class_name = "TWindowMenuInfomation";
 static const NJS_POINT2 choice_setting_popup_extent = { 425.0f, 188.0f };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 ChoiceSettingPopupLayout choice_setting_popup_layout_entries = { 1, 0, { LAYOUT_RECORD_LABEL_VALUE_ROW } };
 WindowDescriptor choice_setting_popup_window_descriptor = {
     { 0.0f, 0.0f },
@@ -49,7 +45,7 @@ s32 LabelValueRow::get_entry_id() {
 }
 
 TWindowMenuInfomation::TWindowMenuInfomation(const NJS_POINT2 *position, s32 rows)
-    : TWindowAddition((u8 *)&choice_setting_popup_window_descriptor, 4, (u8 *)position) {
+    : TWindowAddition(&choice_setting_popup_window_descriptor, 4, position) {
     init_entries((u32)rows);
 }
 
@@ -146,7 +142,7 @@ TWindowMenuInfomation *create_information_counter_window(s32 rows) {
 void TWindowMenuInfomation::init_entries(u32 rows) {
     u32 i;
     WindowTextEntry *entry;
-    m_name = TWindowMenuInfomation::class_name;
+    m_name = class_name;
     next_entry = 0;
     index = 0;
     entry_capacity = (s16)rows;
@@ -207,8 +203,6 @@ static void get_scroll_clip(TWindowMenuInfomation *window, f32 *clip) {
         clip[1] -= 6.0f;
     }
 }
-
-extern "C" {
 
 void TWindowMenuInfomation::create_sub_window(const char *title) {
     WindowHeading *heading;
@@ -277,9 +271,8 @@ void TWindowMenuInfomation::draw() {
 }
 
 void TWindowMenuInfomation::request_close() {
-    if (!(this->state_flags & 8) && !TWindowMenuInfomation::is_open()) {
+    if (!(this->state_flags & 8) && !is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 4);
     }
-}
 }

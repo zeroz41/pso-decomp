@@ -33,14 +33,14 @@
 // Gi Gue bazooka (TItemWeaponGiGueBazooka), TItemWeaponNeisClaw and the fire-explosion spawners: its own
 // TU, since its 10.0f literal sits between two 4-byte pads.
 
-TItem *TItemWeaponNeisClaw::create(u8 *item) {
+TItem *TItemWeaponNeisClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponNeisClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     spin_angle = -ANGLE_DEGREES(170);
     second_spin_angle = -ANGLE_DEGREES(40);
@@ -78,14 +78,14 @@ void TItemWeaponNeisClaw::transform_model_node() {
     }
 }
 
-TItem *TItemWeaponGiGueBazooka::create(u8 *item) {
+TItem *TItemWeaponGiGueBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGiGueBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
     spin_angle = -ANGLE_DEGREES(40);
     second_spin_angle = -ANGLE_DEGREES(30);
@@ -145,7 +145,7 @@ void TObjPlayer::spawn_fire_explosion(TItemWeapon *weapon, const Vec *position) 
 void TObjPlayer::spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity) {
     TItemWeapon *weapon = (TItemWeapon *)find_item_by_id(id);
     if (weapon != NULL) {
-        TObjPlayer::spawn_fire_explosion(weapon, &hit->target->bodies[hit->body].center);
+        spawn_fire_explosion(weapon, &hit->target->bodies[hit->body].center);
     }
 }
 

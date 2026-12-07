@@ -62,11 +62,11 @@ void *card_work_area __attribute__((aligned(32)));
 static inline void get_game_name_and_company(s32 card_channel, u8 *game_name, u8 *company) {
     if (get_or_set_channel_flag(card_channel, 2) != 1) {
         const DVDDiskID *disk_id = CARDGetDiskID(card_channel);
-        memcpy(game_name, disk_id->gameName, 4);
-        memcpy(company, disk_id->company, 2);
+        memcpy(game_name, disk_id->gameName, sizeof(disk_id->gameName));
+        memcpy(company, disk_id->company, sizeof(disk_id->company));
     } else {
-        memcpy(game_name, card_game_name, 4);
-        memcpy(company, card_company, 2);
+        memcpy(game_name, card_game_name, sizeof(card_disk_id.gameName));
+        memcpy(company, card_company, sizeof(card_disk_id.company));
     }
 }
 
@@ -316,8 +316,7 @@ void update_card_write(s32 file) {
         }
         {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
-            s32 rc;
-            rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
+            s32 rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
@@ -368,8 +367,7 @@ void update_card_write(s32 file) {
         }
         {
             CardFileEntry *entry = (CardFileEntry *)((u8 *)card_open_files + off);
-            s32 rc;
-            rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
+            s32 rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
@@ -445,8 +443,7 @@ void update_card_read(s32 file) {
         }
         {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
-            s32 rc;
-            rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
+            s32 rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
@@ -574,12 +571,11 @@ void update_card_open(s32 file) {
 #pragma opt_propagation off
 void update_card_create(s32 file) {
   s32 *channel;
-  s32 off;
+  s32 off = file * sizeof(card_open_files[0]);
   s32 *st;
   s32 id;
   s32 res;
   CardFileEntry *rec;
-  off = file * sizeof(card_open_files[0]);
   channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
   // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
   st = &load_request_slots[0].step;

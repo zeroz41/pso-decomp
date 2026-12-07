@@ -48,10 +48,11 @@ struct TWindowSubTechnique : public TObject {
     static void get_selection(s16 *tp, s32 *hold_status, s32 client);
     static s32 update_selection(s16 *tp, s32 *hold_status, s32 client);
     static void get_current_selection(s16 *tp, s32 *hold_status, s32 client);
-    static s32 lookup_technique(s32 technique, s32 client);
+    // Technique ids are shorts: run_task and TWindowShortListCtrl narrow the selected menu value to pass one.
+    static s32 lookup_technique(s16 technique, s32 client);
     TWindowMenu *create_title_window(s32 category);
-    static s32 is_technique_available(s32 sub, s32 client);
-    static void draw_technique_row(s32 id, s32 client, TWindowMenu *list);
+    static s32 is_technique_available(s16 sub, s32 client);
+    static void draw_technique_row(s16 id, s32 client, TWindowMenu *list);
 };
 
 LAYOUT_ASSERT(TWindowSubTechnique_size, sizeof(TWindowSubTechnique) == 0x40);

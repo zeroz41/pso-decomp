@@ -25,8 +25,7 @@ void clear_all_story_flags(void) {
 }
 
 void load_quest_story_flags(u16 client) {
-    CharacterSaveRecord *character_save_record;
-    character_save_record = get_character_save_record(client);
+    CharacterSaveRecord *character_save_record = get_character_save_record(client);
     if (character_save_record != NULL) {
         memcpy(quest_story_flags_by_difficulty, character_save_record->quest_story_flags,
                sizeof(character_save_record->quest_story_flags));

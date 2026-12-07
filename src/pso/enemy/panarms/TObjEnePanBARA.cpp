@@ -359,7 +359,7 @@ void TObjEnePanBARA::update_linked_effect() {
         push_matrix();
         shadow_position.y += 0.2f;
         post_translate_matrix(&shadow_position.x);
-        direction_to_rotation_xz((u8 *)&ground_normal, &tilt_x, &tilt_z);
+        direction_to_rotation_xz(&ground_normal, &tilt_x, &tilt_z);
         rotate_matrix_z(NULL, tilt_z);
         rotate_matrix_y(NULL, rotation.y);
         rotate_matrix_x(NULL, tilt_x + ANGLE_DEGREES(90));
@@ -414,44 +414,18 @@ void TObjEnePanBARA::start_split() {
     set_state(STATE_SPLIT);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::init_state() {
     update_offset_from_parent();
     set_state(STATE_MOVE_TO_TARGET);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::do_action_2() {
     set_state(STATE_WAIT);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::start_merge() {
     set_state(STATE_MERGE);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::reset_split() {
     if (state != STATE_RESET) {
@@ -459,18 +433,9 @@ void TObjEnePanBARA::reset_split() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::die_with_body() {
     run_death_reaction();
 }
-
-#pragma pop
 
 void TObjEnePanBARA::set_state(s32 next) {
     PanBARAStateFn enter;
@@ -488,22 +453,10 @@ void TObjEnePanBARA::set_state(s32 next) {
     }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::set_links(TObjEnePanarms *body, TObjEnePanBARA *partner) {
     this->body = body;
     this->partner = partner;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     f32 x;
@@ -523,23 +476,9 @@ void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::calc_default_part_position() {
     calc_part_position(&position, &rotation.y);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::update_offset_from_parent() {
     f32 x;
@@ -557,13 +496,6 @@ void TObjEnePanBARA::update_offset_from_parent() {
     this->rejoin_rotation += panbara_parent_rotation_table[this->half_index];
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     Vec dir = *delta;
     Vec t;
@@ -574,7 +506,7 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     f32 c;
     f32 nx;
     dir.y = 0.0f;
-    if (0.0f == vector_length(&dir)) {
+    if (vector_length(&dir) == 0.0f) {
         return 0;
     }
     VecCopy(&t, &position);
@@ -605,13 +537,6 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TObjEnePanBARA::find_target_in_front() {
     Vec direction;
     s32 ret;
@@ -631,18 +556,10 @@ s32 TObjEnePanBARA::find_target_in_front() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::attack_target_player(s32 id) {
-    TObjChara *player;
+    TObjChara *player = get_player_by_client_id(id);
     f32 roll;
     s32 level;
-    player = get_player_by_client_id(id);
     if (player != NULL) {
         if (this->half_index == 0) {
             DirectAttackPayload attack = panbara_melee_attack_payload[0];
@@ -671,13 +588,6 @@ void TObjEnePanBARA::attack_target_player(s32 id) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::spawn_periodic_particle() {
     Vec point;
     if (!(frame_count & 7)) {
@@ -687,21 +597,12 @@ void TObjEnePanBARA::spawn_periodic_particle() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::reset_state() {
     collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     move_speed = 0.0f;
     visible = 0;
     collision_enabled = 0;
 }
-
-#pragma pop
 
 void TObjEnePanBARA::snap_to_parent_position() {
     VecCopy(&position, &body->position);
@@ -714,7 +615,7 @@ void TObjEnePanBARA::init_split() {
     collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 0;
-    this->hp = (s16)((this->body->hp + 1) / 2);
+    this->hp = (this->body->hp + 1) / 2;
     this->split_hp = (s32)this->hp;
     this->heal_called = 0;
     clear_motion_flags(MOTION_HELD);
@@ -990,7 +891,7 @@ void TObjEnePanBARA::update_dead() {
             spawn_dead_spot_kind1_scale15(&shadow_position, 6);
         }
         this->position.y += -0.15625f;
-        if ((s32)this->action_timer < 0) {
+        if (this->action_timer < 0) {
             set_state(STATE_VANISHED);
         }
     }
@@ -1046,7 +947,7 @@ void TObjEnePanBARA::update_chase_target() {
     step.x *= this->move_speed;
     step.z *= this->move_speed;
     try_move_with_detour(&step);
-    if (0.0f == this->move_speed) {
+    if (this->move_speed == 0.0f) {
         set_state(STATE_RETREAT);
         return;
     }
@@ -1168,7 +1069,7 @@ void TObjEnePanBARA::update_call_partner() {
     }
     this->rotation.y = approach_angle_limited(
         this->rotation.y,
-        (int)((s32)__fmadds(6144.0f, sin_table_lookup((int)(this->action_timer << 12)), (f32)this->partner_angle)),
+        (s32)__fmadds(6144.0f, sin_table_lookup((int)(this->action_timer << 12)), (f32)this->partner_angle),
         ANGLE_DEGREES(24));
     if (!(this->action_timer & 0x3F)) {
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);
@@ -1262,7 +1163,7 @@ void TObjEnePanBARA::update_heal() {
     if (--this->action_timer == 0) {
         set_requested_action(4);
     }
-    if (-15.0f == (f32)this->action_timer) {
+    if ((f32)this->action_timer == -15.0f) {
         level = dispatch_shared_handler_a(51)->values.integers[0]; // Resta level
         if (level < 0 || level > 14) {
             level = 0;
@@ -1322,8 +1223,8 @@ void TObjEnePanarms::spawn_npc_pair() {
 
 int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_HIDDEN);
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIDDEN);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }

@@ -37,26 +37,20 @@ TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle
     return new TObjDFDemo2(parent, position, angle, variant);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 variant) : TObjBase(parent) {
-    s32 k;
     BmlResource *archive;
     s32 i;
 
-    this->m_name = TObjDFDemo2::name;
+    this->m_name = name;
     VecCopy(&this->camera_position, position);
     this->angle = angle;
     this->variant = variant;
     archive = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < ARRAY_COUNT(parts); i++) {
-        s32 t = boss4_zanzo_bml_index_table[i];
-        k = t;
-        this->parts[i].model = get_bml_model(archive, t);
-        this->parts[i].texlist = get_bml_texlist(archive, k);
-        this->parts[i].motion = get_bml_motion(archive, TObjDFDemo2::motion_index_table[i]);
+        int id = boss4_zanzo_bml_index_table[i]; // an int BML index, not the table's s32
+        this->parts[i].model = get_bml_model(archive, id);
+        this->parts[i].texlist = get_bml_texlist(archive, id);
+        this->parts[i].motion = get_bml_motion(archive, motion_index_table[i]);
     }
     this->frame = -0.5f;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
@@ -70,14 +64,12 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     this->timer = 0;
 }
 
-#pragma pop
-
 TObjDFDemo2::~TObjDFDemo2() {}
 
 void TObjDFDemo2::run_task() {
     TParticleCtrl *effect;
     if (timer == 144) {
-        effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 195);
+        effect = spawn_particle_effect(&camera_position, 195);
         if (effect != NULL) {
             effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
@@ -86,7 +78,7 @@ void TObjDFDemo2::run_task() {
     }
     while (timer >= 180) {
         if (variant != 0 || timer <= 220) {
-            effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 334);
+            effect = spawn_particle_effect(&camera_position, 334);
             if (effect != NULL) {
                 effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
@@ -102,9 +94,8 @@ void TObjDFDemo2::run_task() {
 }
 
 void TObjDFDemo2::render() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     s32 i;
-    alpha = 1.0f;
     if (variant == 0) {
         if (timer >= 240) {
             return;

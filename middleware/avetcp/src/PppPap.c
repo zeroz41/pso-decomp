@@ -124,9 +124,7 @@ void PP_pap_local(PppProtoBlocks *blocks) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 u8 pap_read_byte_buffer[8];
 static inline PapOptions *pap_options(PppFsm *connection) {
     return connection->pap;
@@ -137,7 +135,6 @@ static inline u8 **pap_message_buffer(void) {
     return value;
 }
 static inline s16 pap_read_reply_message(PapOptions *options, u8 actual_id, u8 expected_id, PppFrame *source) {
-    s32 result;
     u8 **destination;
     s32 copied;
     u32 available;
@@ -153,12 +150,7 @@ static inline s16 pap_read_reply_message(PapOptions *options, u8 actual_id, u8 e
             copied = (s16)ppp_buffer_copy_out(source, *destination, requested);
             (*destination)[copied] = 0;
             options->message = *destination;
-            result = 1;
-            if (copied < requested || requested < (s16)available) {
-            } else {
-                result = 0;
-            }
-            return result;
+            return copied < requested || requested < (s16)available;
         }
         return 0;
     }
@@ -178,8 +170,7 @@ static inline void pap_auth_done(PppFsm *self, u32 pending_bit) {
 void PP_pap_proc(PppFsm *self, PppFrame *source) {
     PppFsm *connection;
     PppHeader header;
-    PapOptions *options;
-    options = pap_options(self);
+    PapOptions *options = pap_options(self);
     if (fsm_read_header(&header, &source)) {
         return;
     }
@@ -215,20 +206,19 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
 
 #pragma pop
 
-s32 pap_set_secret(u8 *source, u8 *pap_password, PppFsm *ppp_fsm) {
+s32 pap_set_secret(char *source, char *pap_password, PppFsm *ppp_fsm) {
     PppPapAuthenticationState *g;
-    PapOptions *opts;
+    PapOptions *opts = ppp_fsm->pap;
     u32 n;
     u32 m;
-    opts = ppp_fsm->pap;
     g = &ppp_pap_authentication_state;
-    n = NetStringLength((const char *)(source));
+    n = NetStringLength(source);
     if (n >= ARRAY_COUNT(g->peer_id)) {
         n = ARRAY_COUNT(g->peer_id) - 1;
     }
     NetMemcpy(g->peer_id, source, n);
     g->peer_id[n] = 0;
-    m = NetStringLength((const char *)(pap_password));
+    m = NetStringLength(pap_password);
     if (m >= ARRAY_COUNT(g->password)) {
         m = ARRAY_COUNT(g->password) - 1;
     }
@@ -256,12 +246,9 @@ void PP_pap_down(PppFsm *fsm) {
     }
 }
 
-void handle_request_timeout(PppFsm *self) {
-    PppFsm *fsm;
-    PapOptions *opts;
+void handle_request_timeout(PppFsm *fsm) {
+    PapOptions *opts = fsm->pap;
 
-    fsm = (PppFsm *)self;
-    opts = fsm->pap;
     if (fsm->retries != 0) {
         opts->message = (u8 *)"Request timeout";
         fsm_send_config_request(fsm);
@@ -353,7 +340,7 @@ zero:
         ptr = (u8 *)" Invalid username or password";
         st = 3;
     }
-    n = (s16)NetStringLength((const char *)(ptr));
+    n = (s16)NetStringLength((const char *)ptr);
     ent = ppp_buffer_from_bytes(ptr, n);
     *ent->data = n - 1;
     ppp_fsm_send_packet(fsm, st, header->id, ent);

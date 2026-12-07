@@ -35,14 +35,14 @@ void expire_weapon_casing(TObject *p) {
 
 TWeaponCasing::~TWeaponCasing() {}
 
-TItem *TItemWeaponInfernoBazooka::create(u8 *item) {
+TItem *TItemWeaponInfernoBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponInfernoBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = BAZOOKA_RECOIL_AT_REST;
@@ -57,7 +57,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     s32 rotation[3];
     if (this->recoil_state == BAZOOKA_RECOIL_SLIDING_BACK) {
         ::approach_value(&barrel_offset, -0.5f, -2.0f);
-        if (-2.0f == barrel_offset) {
+        if (barrel_offset == -2.0f) {
             this->recoil_state = BAZOOKA_RECOIL_RETURNING;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
@@ -70,7 +70,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
         }
     } else if (this->recoil_state == BAZOOKA_RECOIL_RETURNING) {
         ::approach_value(&barrel_offset, 0.2f, 0.0f);
-        if (0.0f == barrel_offset) {
+        if (barrel_offset == 0.0f) {
             this->recoil_state = BAZOOKA_RECOIL_AT_REST;
         }
     }
@@ -81,9 +81,6 @@ void TItemWeaponInfernoBazooka::transform_model_node() {
         translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation)
     : TObject(parent) {
@@ -96,10 +93,8 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
     this->velocity.z *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
 }
 
-#pragma pop
-
 void TWeaponCasing::run_task() {
-    if (find_equipped_item(item_id) == 0U) {
+    if (find_equipped_item(item_id) == NULL) {
         queue_destruction();
         return;
     }

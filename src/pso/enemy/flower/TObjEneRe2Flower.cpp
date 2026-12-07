@@ -123,7 +123,7 @@ void load_re2_flower_resources(void) {
                                           re2_flower_zero);
 }
 
-void *TObjEneRe2Flower::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *setData) {
     return new TObjEneRe2Flower(tl_04, setData);
 }
 
@@ -354,10 +354,9 @@ void TObjEneRe2Flower::start_hit_cooldown() {
 
 TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     s32 n;
-    TObjPlayer *result;
+    TObjPlayer *result = NULL;
     TObjPlayer *p;
     s32 i;
-    result = NULL;
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -383,7 +382,7 @@ s32 TObjEneRe2Flower::is_rare_variant() {
 }
 
 int TObjEneRe2Flower::is_tower_variant() {
-    return (flags >> 11) & 0x1;
+    return (flags & 0x800) != 0;
 }
 
 s32 TObjEneRe2Flower::remap_sound_for_variant(s32 sound_id) {
@@ -591,9 +590,9 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         if (is_passing_frame(12.0f)) {
             VecCopy(&pos, &node_points[0]);
             pos.y = 12.0f + position.y;
-            if (is_tower_variant() || TObjEneDD::check_v2_mode()) {
+            if (is_tower_variant() || check_v2_mode()) {
                 TTecMegid::create_ex(this, &pos, rotation.y,
-                                     TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
+                                     clamp_frame_index(re2_flower_movement_params->values.integers[0]));
             } else {
                 new TObjEneRe2Flower_Bomb(this, &pos, rotation.y);
             }
@@ -680,7 +679,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step >= 30) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -729,12 +728,12 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
-            if (next_mode == 8) {
+            if (next_mode == STATE_SELF_DESTRUCT) {
                 transition_enemy_state(next_mode);
             } else if (hp < hpmax / 4) {
-                transition_enemy_state(8);
+                transition_enemy_state(STATE_SELF_DESTRUCT);
             } else if (random_ratio() < 0.3f) {
-                transition_enemy_state(6);
+                transition_enemy_state(STATE_CURSE);
             } else {
                 transition_enemy_state(next_mode);
             }
@@ -772,7 +771,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
-            transition_enemy_state(11);
+            transition_enemy_state(STATE_DESTROY);
         }
     case ENEMY_STATE_LEAVE:
         return;

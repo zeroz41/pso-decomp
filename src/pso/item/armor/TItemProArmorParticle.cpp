@@ -33,7 +33,7 @@ TItemTimerEventArmorParticle::TItemTimerEventArmorParticle(TItemHeapObject *pare
     particle_id = particle;
 }
 
-TItemProArmorParticle::TItemProArmorParticle(TObject *parent, u8 *item) : TItemProArmor(parent, item) {
+TItemProArmorParticle::TItemProArmorParticle(TObject *parent, TItemData *item) : TItemProArmor(parent, item) {
     u8 index;
     m_name = item_pro_armor_particle_class_name;
     last_area = -1;
@@ -95,8 +95,7 @@ TItemEffArmorParticle::TItemEffArmorParticle(TObject *parent, s32 item_id, u16 c
     item_generation = get_item_system_generation();
     player = get_player_by_client_id(client);
     if (player != NULL) {
-        this->particle =
-            (TParticleCtrl *)spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
+        this->particle = spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
         if (this->particle != NULL) {
             this->particle->set_owner_id(this->client);
         }
@@ -127,18 +126,13 @@ void TItemEffArmorParticle::run_task() {
         if (player != NULL) {
             if (item != NULL) {
                 if (item->get_mode() == ITEM_MODE_EQUIPPED) {
-                    if (!player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-                        if (!item->is_hidden()) {
-                            particle->clear_active_flag();
-                        } else {
-                            goto enable_particle;
-                        }
+                    if (!player->test_actor_flags(ACTOR_FLAG_DEAD) && !item->is_hidden()) {
+                        particle->clear_active_flag();
                     } else {
-                    enable_particle:
                         particle->enable();
                     }
                     active = 1;
-                    ((TParticleCtrl *)particle)->set_position(&player->body_center);
+                    particle->set_position(&player->body_center);
                 }
             }
         }

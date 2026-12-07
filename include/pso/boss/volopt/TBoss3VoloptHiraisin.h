@@ -36,7 +36,7 @@ struct TBoss3VoloptHiraisin : public TObjEnemyCustom {
     void dispatch_state();
     static void destroy();
     static void init_models();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void init_params();
     void load_params_from_table(s32 index);
     // Body 0's COLLISION_BODY_NO_LOCK_ON: the lock-on cursor skips the body while it is set.

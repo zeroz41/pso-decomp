@@ -27,10 +27,6 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/TextGroup.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 extern TSaveChCrStateActions save_chcr_state_actions[];
 
 const char *TSaveChCr::class_name = "TSaveChCr";
@@ -44,7 +40,7 @@ TSaveChCr *TSaveChCr::create(s32 mode) {
 }
 
 TSaveChCr::TSaveChCr(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TSaveChCr::class_name;
+    m_name = class_name;
     this->mode = mode;
     read_fail_count = 0;
     status_checked = 0;
@@ -61,9 +57,6 @@ TSaveChCr::~TSaveChCr() {
         owned_window = NULL;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TSaveChCr::run_task() {
     TSaveChCrStateActions *entry;
@@ -82,8 +75,6 @@ void TSaveChCr::run_task() {
         timer = 0;
     }
 }
-
-#pragma pop
 
 void TSaveChCr::set_state(state_id next_state) {
     if (state_index != next_state) {
@@ -169,7 +160,7 @@ s32 TSaveChCr::poll_memcard_status() {
         this->status_checked = 0;
         return CARD_STATUS_CHECK_FAILED;
     }
-    if ((s32)this->status_checked != 0) {
+    if (this->status_checked != 0) {
         return this->card_status;
     }
     status = 0;
@@ -233,10 +224,10 @@ void TSaveChCr::close_and_advance_step2() {
 void TSaveChCr::update_save_status() {
     s32 result;
 
-    if ((s32)this->timer <= 0) {
+    if (this->timer <= 0) {
         this->status_checked = 0;
         this->card_status = poll_memcard_status();
-        if ((s32)this->card_status != 0) {
+        if (this->card_status != 0) {
             set_state(STATE_SAVE_FILE_MISSING);
             return;
         }

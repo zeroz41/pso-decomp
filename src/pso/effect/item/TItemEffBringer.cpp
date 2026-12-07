@@ -21,7 +21,7 @@
 const char *TItemEffBringer::class_name = "TItemEffBringer";
 
 TItemShoot *TItemEffBringer::create(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    if ((0.0f != life) && (owner != NULL)) {
+    if ((life != 0.0f) && (owner != NULL)) {
         return new TItemEffBringer(owner, pos, dir, life);
     }
     return NULL;

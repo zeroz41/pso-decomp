@@ -144,7 +144,7 @@ void load_memcard_file(void) {
     }
     do {
         r = TAdPlayerLoadGC::get_card_file_info(slot, memcard_file_099_name, &stat);
-    } while ((u32)r == (u32)MEMCARD_RESULT_BUSY);
+    } while ((u32)r == MEMCARD_RESULT_BUSY);
     if (r != MEMCARD_RESULT_OK) {
         return;
     }

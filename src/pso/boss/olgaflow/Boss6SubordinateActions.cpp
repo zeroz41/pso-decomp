@@ -37,8 +37,8 @@ void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
 }
 
 void send_6xAD_grid_positions(s32 index, Vec *points, s32 count) {
-    u8 a;
-    u8 b;
+    s8 a;
+    s8 b;
     u8 buf[68];
     Vec *p;
     s32 j;
@@ -51,11 +51,11 @@ void send_6xAD_grid_positions(s32 index, Vec *points, s32 count) {
     p = points;
     j = 1;
     for (i = 0; i < count; i++, p++, j += 2) {
-        TBoss6Type2::world_to_grid_pos(p, (s8 *)&a, (s8 *)&b);
+        TBoss6Type2::world_to_grid_pos(p, &a, &b);
         buf[j] = a;
         buf[j + 1] = b;
     }
-    send_6xAD_olga_flow_subordinate_boss_actions((buf));
+    send_6xAD_olga_flow_subordinate_boss_actions(buf);
 }
 
 void send_subordinate_actions_group0(const s32 *ids, s32 cnt, s32 force) {

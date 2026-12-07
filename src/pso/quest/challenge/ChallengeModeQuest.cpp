@@ -23,10 +23,6 @@
 #include "IntLimits.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // The shortest clear time any challenge allows, less one: below every valid time.
 s32 challenge_time_limit_sentinel;
 s8 challenge_time_limit_initialized;
@@ -41,7 +37,7 @@ s32 party_min_cleared_stages(s32 slot) {
 
     fewest = challenge_set_stage_count(slot);
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
-        if (get_player_by_client_id(i) != 0U) {
+        if (get_player_by_client_id(i) != NULL) {
             if (challenge_mode_state.client_records[i].present == 0) {
                 return -1;
             }
@@ -240,7 +236,7 @@ s32 challenge_all_players_dead() {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        player = (TObjPlayer *)get_player_by_client_id(i);
+        player = get_player_by_client_id(i);
         if ((player != NULL) && !player->check_player_state_flag_2()) {
             return 0;
         }
@@ -257,7 +253,7 @@ s32 challenge_any_player_dead() {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        player = (TObjPlayer *)get_player_by_client_id(i);
+        player = get_player_by_client_id(i);
         if ((player != NULL) && player->check_player_state_flag_2()) {
             challenge_mode_state.failed = 1;
             return 1;

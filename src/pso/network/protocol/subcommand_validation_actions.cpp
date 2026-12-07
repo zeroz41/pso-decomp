@@ -17,7 +17,7 @@ s32 validate_6x4B_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
     if (hp < 0) {
         return 0;
     }
-    return (u32)__cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
+    return is_xz_nonfinite(packet->velocity.xz) ? 0 : 1;
 }
 
 s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
@@ -29,7 +29,7 @@ s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
     if (hp < 0) {
         return 0;
     }
-    return (u32)__cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
+    return is_xz_nonfinite(packet->velocity.xz) ? 0 : 1;
 }
 
 s32 validate_6x4D_player_died(G_ClientIDHeader *packet) {

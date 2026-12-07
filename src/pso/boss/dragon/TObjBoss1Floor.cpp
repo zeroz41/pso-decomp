@@ -58,14 +58,14 @@ void TObjBoss1MokoHill_Solo::render() {
 void TObjBoss1Floor::load_resources() {}
 
 void TObjBoss1Floor::create_instance() {
-    void *obj = new TObjBoss1Floor((TObject *)tl_02);
+    void *obj = new TObjBoss1Floor(tl_02);
 }
 
 void TObjBoss1Floor::free_resources() {}
 
 TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TObjBoss1Floor::name;
+    m_name = name;
     this->position.x = 0.0f;
     this->position.y = 0.0f;
     this->position.z = 0.0f;

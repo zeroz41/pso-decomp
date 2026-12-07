@@ -11,7 +11,8 @@ class TParticleCtrl;
 // Field and function names shared with its twin TBoss4Thanks (darkfalz) where the bodies line up.
 struct TBoss6Thanks : public TObject {
     // run_task's states, as TBoss4Thanks::state_id: it waits for a player to come near (mark_done), then for the second
-    // motion to start (advance_thanks_state), then fades out once the first motion is back (update_fade_out).
+    // motion to start (advance_thanks_state), then fades out once the first motion is back (update_fade_out) and
+    // destroys itself.
     enum state_id {
         STATE_WAIT_PLAYER = 0,
         STATE_WAIT_MOTION = 1,

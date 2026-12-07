@@ -38,8 +38,6 @@
 #include "pso/item/PhotonBlast.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *TPhotonEstlla::class_name = "TPhotonEstlla";
 extern const PhotonLineParams photon_estlla_line_packet_init = {
@@ -159,14 +157,14 @@ void TPhotonEstlla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    if (90.0f == timer) {
+    if (timer == 90.0f) {
         spawn_line();
     }
     if (timer > 105.0f) {
         if (color.a > -1.0f) {
-            color.a = color.a - 0.15f;
+            color.a -= 0.15f;
         }
     }
     if (started != 0) {

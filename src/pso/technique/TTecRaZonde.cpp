@@ -70,10 +70,6 @@ void TTecResta::play_launch_sound() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-
 TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 ang;
     s32 i;
@@ -105,13 +101,13 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         bolt_points[i].z = __fmadds(r, sin_table_lookup(ang), position.z);
     }
     for (j = 0; j < 7; j++) {
-        VecCopy(&a, (const Vec *)&bolt_points[j]);
-        VecCopy(&b, (const Vec *)&bolt_points[j + 1]);
-        b.x = b.x - a.x;
-        b.y = b.y - a.y;
-        b.z = b.z - a.z;
+        VecCopy(&a, &bolt_points[j]);
+        VecCopy(&b, &bolt_points[j + 1]);
+        b.x -= a.x;
+        b.y -= a.y;
+        b.z -= a.z;
         len = vector_length(&b);
-        if (0.0f != len) {
+        if (len != 0.0f) {
             normalize_vector(&b);
         }
         new TTecZondeEff(tl_07, &a, &b, 0x14000000, 6, len, 5.0f);
@@ -157,8 +153,6 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         sourceId = this->source->get_entity_id();
     }
 }
-
-#pragma pop
 
 void TTecRaZonde::run_task() {
     s32 i;
@@ -218,9 +212,9 @@ void TTecRaZonde::calc_damage() {
                              tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
+        params.power *= technique_scale_table[TECHNIQUE_RAZONDE].power;
     }
 }
 

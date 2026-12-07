@@ -48,25 +48,20 @@ WindowTextEntry::~WindowTextEntry() {
     if (text != NULL) {
         old_flags = flags;
         if (old_flags & 0x20) {
-            flags = old_flags & 0xFFFFFFDF;
+            flags = old_flags & ~0x20;
             delete[] text;
         }
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void WindowTextEntry::update() {
     if (!(flags & 8)) {
-        reveal_pos = reveal_pos + reveal_step;
+        reveal_pos += reveal_step;
         if (reveal_pos > 900000.0f) {
             reveal_pos = 900000.0f;
         }
     }
 }
-
-#pragma pop
 
 void WindowTextEntry::render(WindowDrawContext *context) {
     f32 t;
@@ -92,11 +87,11 @@ void WindowTextEntry::render(WindowDrawContext *context) {
         if (len > reveal_pos) {
             len = reveal_pos;
         }
-        set_text_draw_params(context, (!(flags & 0x100)), (flags & 0x80), scale, clip);
+        set_text_draw_params(context, !(flags & 0x100), flags & 0x80, scale, clip);
         if (flags & 4) {
             fully_shown = draw_small_font_string_clipped((f32 *)&pt, text, color, len);
         } else {
-            fully_shown = draw_window_text((f32 *)&pt, text, color, ((flags >> 9) & 1), len);
+            fully_shown = draw_window_text((f32 *)&pt, text, color, (flags >> 9) & 1, len);
         }
         if (fully_shown != 0) {
             flags |= 0x10;
@@ -110,16 +105,13 @@ void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *t
     set_text_entry_string(entry, text, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     s32 num;
     u16 old_flags;
     if (entry->text != NULL) {
         old_flags = entry->flags;
         if (old_flags & 0x20) {
-            entry->flags = old_flags & 0xFFFFFFDF;
+            entry->flags = old_flags & ~0x20;
             delete[] entry->text;
         }
     }
@@ -128,20 +120,16 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
         entry->text = new char[num + 1];
         strncpy(entry->text, str, num);
         *(char *)(num + (uaddr)entry->text) = 0;
-        entry->flags = entry->flags | 0x20;
+        entry->flags |= 0x20;
     } else {
         entry->text = (char *)str;
     }
     if (entry->reveal_step > TEXT_ENTRY_ZERO) {
         entry->reveal_pos = TEXT_ENTRY_ZERO;
     }
-    entry->flags = entry->flags & ~0x2D1;
-    entry->flags = entry->flags | (flags & 0x2C1);
+    entry->flags &= ~0x2D1;
+    entry->flags |= flags & 0x2C1;
 }
-
-#pragma pop
-
-extern "C" {
 
 void WindowTextEntry::measure_text(f32 max_width) {
     s32 sjis;
@@ -166,7 +154,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
     } else {
         limit = max_width;
     }
-    sjis = (u32)__cntlzw(current_language) >> 5;
+    sjis = current_language == LANGUAGE_JAPANESE ? 1 : 0;
     small = (this->flags >> 2) & 1;
     if (small) {
         adv = TEXT_ENTRY_SMALL_ADVANCE;
@@ -181,7 +169,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
     p = this->text;
     x = maxx;
     while (*p != 0) {
-        p = const_cast<char *>(parse_text_control_codes(p, &sjis, NULL));
+        p = parse_text_control_codes(p, &sjis, NULL);
         ch = *p;
         if (ch == 0) {
             continue;
@@ -235,5 +223,4 @@ void WindowTextEntry::measure_text(f32 max_width) {
 
 void WindowTextEntry::reveal_all() {
     reveal_pos = 900000.0f;
-}
 }

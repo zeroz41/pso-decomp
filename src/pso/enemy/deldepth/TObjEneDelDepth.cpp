@@ -162,11 +162,11 @@ void TObjEneDelDepth::setup_draw_material(f32 opacity, f32 red, f32 green, f32 b
 }
 
 void TObjEneDelDepth::setup_draw_material_default(f32 opacity) {
-    TObjEneDelDepth::setup_draw_material(opacity, 0.0f, 0.0f, 0.0f);
+    setup_draw_material(opacity, 0.0f, 0.0f, 0.0f);
 }
 
 void TObjEneDelDepth::reset_globals() {
-    model_render_flags &= 0xFFFF77DF;
+    model_render_flags &= ~0x8820;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
     set_chunk_blend(0x2500);
@@ -175,8 +175,8 @@ void TObjEneDelDepth::reset_globals() {
     model_render_flags = saved_model_render_flags;
 }
 
-void *TObjEneDelDepth::create(EnemyPlacement *setData) {
-    return new TObjEneDelDepth(new TObjControl((TObject *)tl_04), setData);
+TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *setData) {
+    return new TObjEneDelDepth(new TObjControl(tl_04), setData);
 }
 
 void TObjEneDelDepth::load_assets() {
@@ -191,14 +191,14 @@ void TObjEneDelDepth::load_assets() {
     {
         NpcAnimationBinding info = { NULL, deldepth_motion_actions, 0, 0, 6 };
         info.motions = shared_resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x47, shared_resource->models[0].model,
+        TObjNpcEnemy::register_animated_chunk(0x47, shared_resource->models[0].model,
                                               shared_resource->models[0].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
     {
         NpcAnimationBinding info = { NULL, deldepth_motion_actions_b, 0, 0, 1 };
         info.motions = shared_resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x48, shared_resource->models[1].model,
+        TObjNpcEnemy::register_animated_chunk(0x48, shared_resource->models[1].model,
                                               shared_resource->models[1].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
@@ -223,22 +223,21 @@ TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TOb
 }
 
 void TObjEneDelDepth::init() {
-    this->texlist = get_bml_texlist(shared_resource = TObjEneDelDepth::get_data(), 0);
+    this->texlist = get_bml_texlist(shared_resource = get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
-    VecCopy(&this->prev_position,
-            (const Vec *)(VecCopy(&this->home_position, (const Vec *)(VecCopy(&this->center, &this->position)))));
+    VecCopy(&this->prev_position, VecCopy(&this->home_position, VecCopy(&this->center, &this->position)));
     this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
     this->set_action_table(deldepth_motion_actions);
     this->set_motion_list(shared_resource->motions);
     this->set_animation(0);
     this->set_requested_action(0);
-    VecCopy((Vec *)((u8 *)&this->body_center), &this->position);
+    VecCopy(&this->body_center, &this->position);
     this->velocity.z = 0.0f;
     this->velocity.y = 0.0f;
     velocity.x = 0.0f;
     this->target = 0;
     this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
-    this->referenceHp = (s16)this->hp;
+    this->referenceHp = this->hp;
     register_by_id();
     this->movementParameters = 0;
     this->set_param(RT_INDEX_DELDEPTH);
@@ -249,17 +248,12 @@ void TObjEneDelDepth::init() {
     this->clear_lobby_object_state();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepth::update_target_depth() {
-    this->bombSpeed = (f32)(0.6f + this->parameters[0]);
+    this->bombSpeed = 0.6f + this->parameters[0];
     if (this->bombSpeed < 0.0f) {
         this->bombSpeed = 0.0f;
     }
 }
-
-#pragma pop
 
 TObjEneDelDepth::~TObjEneDelDepth() {
     free_collision_body_parts(this);
@@ -269,7 +263,7 @@ TObjEneDelDepth::~TObjEneDelDepth() {
 }
 
 void TObjEneDelDepth::run_task() {
-    TObjEneDelDepth::Action fn;
+    Action fn;
     if (check_demo_mode()) {
         update_target_depth();
         return;
@@ -314,12 +308,12 @@ void TObjEneDelDepth::render() {
     v.y += this->drawOffsetY;
     post_translate_matrix(&v.x);
     rotate_matrix_y(0, this->rotation.y);
-    scale_matrix_vec3(0, (u8 *)&this->drawScale);
+    scale_matrix_vec3(0, &this->drawScale);
     this->motionController->draw_model_part();
     pop_matrix();
     end_effect_render();
     if (this->opacity < 1.0f) {
-        TObjEneDelDepth::reset_globals();
+        reset_globals();
     }
     if (!(this->groundFlags & 0x4000)) {
         Vec s = { 2.0f, 2.0f, 2.0f };
@@ -328,14 +322,14 @@ void TObjEneDelDepth::render() {
 }
 
 s32 TObjEneDelDepth::draw_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
-        if (push_reflection_matrix((Vec *)(&this->groundPoint)) != 0) {
+    if (main_task.get_task_flags() & 0x20) {
+        if (push_reflection_matrix(&this->groundPoint) != 0) {
             push_matrix();
             Vec v = this->position;
             v.y += this->drawOffsetY;
             post_translate_matrix(&v.x);
             rotate_matrix_y(0, this->rotation.y);
-            scale_matrix_vec3(0, (u8 *)&this->drawScale);
+            scale_matrix_vec3(0, &this->drawScale);
             this->motionController->draw_model_part();
             pop_matrix();
             restore_render_scissor(1);
@@ -348,7 +342,7 @@ s32 TObjEneDelDepth::draw_if_visible() {
 void TObjEneDelDepth::render_in_demo() {}
 
 void TObjEneDelDepth::set_action_state(action_id i) {
-    TObjEneDelDepth::Action fn;
+    Action fn;
     action = i;
     fn = deldepth_actions[action].enter;
     (void)(fn != NULL);
@@ -455,8 +449,8 @@ void TObjEneDelDepth::try_relocate_on_timer() {
     if (--this->timer <= 0) {
         if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
-                this->position.x = (f32)this->home_position.x;
-                this->position.z = (f32)this->home_position.z;
+                this->position.x = this->home_position.x;
+                this->position.z = this->home_position.z;
                 this->relocationAttempts = 5;
             }
             set_default_depth_offset();
@@ -469,7 +463,7 @@ void TObjEneDelDepth::try_relocate_on_timer() {
 
 void TObjEneDelDepth::init_draw_params() {
     this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
-    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->progress = 0.0f;
     this->drawOffsetY = -2.5f;
 }
@@ -495,7 +489,7 @@ void TObjEneDelDepth::update_surface() {
     if ((this->progress += 0.033333335f) > 1.0f) {
         if (find_nearest_visible_player(this, NULL, 200.0f) != NO_ENTITY_ID) {
             this->set_action_state(ACTION_SLIDE);
-            play_sound_effect(0x4003A822, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+            play_sound_effect(0x4003A822, &this->position, 0, 0);
         } else {
             this->set_action_state(ACTION_SHRINK);
         }
@@ -596,15 +590,15 @@ void TObjEneDelDepth::update_movement() {
         }
     }
     this->progress -= fabs_float(this->movementSpeed);
-    VecCopy((Vec *)&this->prev_position, (const Vec *)&this->position);
+    VecCopy(&this->prev_position, &this->position);
     for (k = 1; k < 15; k++) {
         f32 s;
         f32 c;
         f32 d;
         this->position.x = __fmadds(this->movementSpeed, this->direction.x, this->position.x);
         this->position.z = __fmadds(this->movementSpeed, this->direction.z, this->position.z);
-        VecCopy(&p, (const Vec *)&this->position);
-        VecCopy(&n, (const Vec *)&this->direction);
+        VecCopy(&p, &this->position);
+        VecCopy(&n, &this->direction);
         normalize_vector(&n);
         d = 1.3f * TObjEneDelDepth_collision_body_parts[0].radius;
         p.x = __fmadds(d, n.x, p.x);
@@ -615,10 +609,10 @@ void TObjEneDelDepth::update_movement() {
             hit = csnVector(&this->prev_position, &p, 0x88E0);
             if (hit != 0) {
                 Vec w;
-                VecCopy(&p, (const Vec *)&this->position);
+                VecCopy(&p, &this->position);
                 w.x = hit->contact->normal.z;
                 w.z = -hit->contact->normal.x;
-                normalize_vector_xz((&w));
+                normalize_vector_xz(&w);
                 if (FUSED_MUL_ADD(n.x, w.x, n.z * w.z) >= 0.0f) {
                     n.x = w.x;
                     n.z = w.z;
@@ -656,9 +650,9 @@ void TObjEneDelDepth::update_movement() {
         this->direction.z = __fmadds(s, this->direction.x, c * this->direction.z);
         normalize_vector(&this->direction);
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
-        VecCopy((Vec *)&this->position, (const Vec *)&this->prev_position);
+        VecCopy(&this->position, &this->prev_position);
     }
-    if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
+    if (this->progress <= 0.0f && this->movementSpeed == 0.0f) {
         Vec q;
         if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(ACTION_EMERGE);
@@ -672,16 +666,16 @@ void TObjEneDelDepth::update_movement() {
 #pragma fp_contract reset
 
 void TObjEneDelDepth::enter_state8() {
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_INVULNERABLE);
+    this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     this->attackTimer = 8;
     this->motionController->set_motion(10);
-    play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+    play_sound_effect(0x4003A820, &this->position, 0, 0);
     this->set_draw_mode(DRAW_MODE_UNTARGETABLE);
 }
 
 void TObjEneDelDepth::update_state() {
     if (this->motionController->is_state_complete() == 1) {
-        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_INVULNERABLE);
+        this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         if (get_flag_bit4() != 0) {
             set_action_state(ACTION_SPIN_SEARCH);
             return;
@@ -691,18 +685,18 @@ void TObjEneDelDepth::update_state() {
 }
 
 void TObjEneDelDepth::enter_appear_state() {
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_INVULNERABLE);
+    this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     this->attackTimer = 20;
-    play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+    play_sound_effect(0x4003A820, &this->position, 0, 0);
     this->motionController->set_motion(11);
     this->set_draw_mode(DRAW_MODE_UNTARGETABLE);
 }
 
 void TObjEneDelDepth::try_enter_appear() {
     if (this->motionController->is_state_complete() == 1) {
-        this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_INVULNERABLE);
+        this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->set_action_state(ACTION_SLIDE);
-        play_sound_effect(0x4003A822, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+        play_sound_effect(0x4003A822, &this->position, 0, 0);
     }
 }
 
@@ -721,10 +715,9 @@ void TObjEneDelDepth::enter_look_around() {
 void TObjEneDelDepth::update_look_around() {
     Vec v;
     Vec w;
-    f32 f;
+    f32 f = sin_table_lookup(this->angle);
     s32 lim;
     u16 id;
-    f = sin_table_lookup(this->angle);
     if (f < 0.0f) {
         f = 0.0f;
     }
@@ -768,7 +761,7 @@ void TObjEneDelDepth::init_depth() {
     this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         // Reverses the turn direction (multiplies by -1).
-        this->turnSpeed = this->turnSpeed * 0xFFFFFFFF;
+        this->turnSpeed *= 0xFFFFFFFF;
     }
     this->motionController->set_motion(0);
     this->set_draw_mode(DRAW_MODE_TARGETABLE);
@@ -778,7 +771,7 @@ void TObjEneDelDepth::update_spin_search() {
     Vec sp;
     s32 r = 0;
     s32 t;
-    this->rotation.y = this->rotation.y + this->turnSpeed;
+    this->rotation.y += this->turnSpeed;
     if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
         t = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
@@ -786,7 +779,7 @@ void TObjEneDelDepth::update_spin_search() {
             r = 1;
         }
     }
-    this->timer = this->timer - 1;
+    this->timer -= 1;
     if (r != 0 || this->timer < 0) {
         this->set_action_state(ACTION_ATTACK_CAST);
     }
@@ -860,7 +853,7 @@ void TObjEneDelDepth::update_bomb_drop() {
         }
         pop_matrix();
         clear_motion_packed_rotation();
-        play_sound_effect(0x4003A81D, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+        play_sound_effect(0x4003A81D, &this->position, 0, 0);
         TObjEneDelDepthBomb::create(this, this, &out, tune_params->techniqueLevel);
     }
     if (--this->timer <= 0) {
@@ -882,7 +875,7 @@ void TObjEneDelDepth::enter_attack_cast() {
 void TObjEneDelDepth::update_attack_cast() {
     this->attackTimer--;
     if (this->attackTimer <= 0 && this->attackTimer == 0) {
-        if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecMegid::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);
         } else {
             TTecBarta::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);
@@ -898,7 +891,7 @@ void TObjEneDelDepth::update_attack_cast() {
 }
 
 void TObjEneDelDepth::init_state() {
-    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
@@ -918,11 +911,11 @@ void TObjEneDelDepth::update_state_flag() {
 }
 
 void TObjEneDelDepth::start_attack_motion() {
-    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
-    play_sound_effect(0x4003A321, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+    play_sound_effect(0x4003A321, &this->position, 0, 0);
     if (this->motionController->get_type() < 6) {
         this->motionController->set_motion(4);
     } else {
@@ -950,7 +943,7 @@ void TObjEneDelDepth::update_ai_state() {
                 return;
             }
             this->set_action_state(ACTION_SLIDE);
-            play_sound_effect(0x4003A822, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+            play_sound_effect(0x4003A822, &this->position, 0, 0);
         }
     }
 }
@@ -971,16 +964,13 @@ void TObjEneDelDepth::init_move() {
     this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepth::update_death_fade() {
     EnemyStateRecord record;
     switch (this->actionPhase) {
     case DEATH_FADE_PHASE_WAIT:
         if (--this->timer <= 0) {
             this->actionPhase = DEATH_FADE_PHASE_FADE_OUT;
-            play_sound_effect(0x4003A321, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+            play_sound_effect(0x4003A321, &this->position, 0, 0);
             this->timer = 5;
         }
         break;
@@ -1004,8 +994,6 @@ void TObjEneDelDepth::update_death_fade() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneDelDepth::enter_fall_to_ground() {
     drawOffsetY = -2.5f;
@@ -1032,12 +1020,12 @@ void TObjEneDelDepth::update_fall_to_ground() {
     tries = 4;
     this->fallVelocity.y += -0.075f;
     do {
-        VecCopy(&a, (const Vec *)&this->position);
+        VecCopy(&a, &this->position);
         vec3_add_to(&a, &this->fallVelocity);
         VecCopy(&b, &a);
         b.y += k + fabs_float(this->fallVelocity.y);
         if (project_actor_to_ground(this, &b, 0) != 0) {
-            VecCopy((Vec *)&this->position, &a);
+            VecCopy(&this->position, &a);
             if (!(this->position.y > b.y)) {
                 this->position.y = b.y;
                 done = 1;
@@ -1052,7 +1040,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
     } while (tries > 0);
     if (tries == 0) {
         this->fallVelocity.x = this->fallVelocity.z = 0.0f;
-        VecCopy(&c, (const Vec *)&this->position);
+        VecCopy(&c, &this->position);
         c.y += 5.0f + fabs_float(this->fallVelocity.y);
         if (project_actor_to_ground(this, &c, 0) != 0) {
             if (!(this->position.y > c.y)) {
@@ -1149,9 +1137,6 @@ void TObjEneDelDepthBomb::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepthBomb::render() {
     Vec shadowScale;
     s32 rotationX;
@@ -1171,7 +1156,7 @@ void TObjEneDelDepthBomb::render() {
     pop_matrix();
     push_matrix();
     translate_matrix(0, position.x, 0.1f + groundHeight, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
+    direction_to_rotation_xz(&ground_normal, &rotationX, &rotationZ);
     rotate_matrix_z(0, rotationZ);
     rotate_matrix_x(0, rotationX + ANGLE_DEGREES(90));
     f32 height = position.y - groundHeight;
@@ -1187,8 +1172,6 @@ void TObjEneDelDepthBomb::render() {
     draw_blob_shadow(0);
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjEneDelDepthBomb::render_check_stub() {
     return 0;

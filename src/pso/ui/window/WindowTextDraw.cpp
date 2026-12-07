@@ -30,18 +30,15 @@ void set_text_draw_params(WindowDrawContext *context, s32 clip, s32 mode, f32 de
 }
 
 s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
-    s32 glyph;
-    s32 adv;
+    u16 glyph;
+    u8 adv;
     s32 ok;
     f32 x;
     f32 y;
-    char ch;
-    s32 code;
+    u16 code;
     s32 col;
     s32 flag;
     TexturedQuad q;
-    // The original caller passes the advance in a full word.
-    typedef void (*SetGlyphExtent)(s32, TexturedQuad *);
     col = color;
     ok = 1;
     flag = 0;
@@ -83,35 +80,35 @@ s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
             continue;
         }
         if (flag != 0 && ((code & 0xE0) == 0x80 || (code & 0xE0) == 0xE0)) {
-            code = (u16)(code << 8);
+            code <<= 8;
             code |= (u8)*s++;
         }
         if (width <= 0.0f) {
             ok = 0;
             continue;
         }
-        glyph = ((s32(*)(s32))map_char_to_font_code)(code);
-        adv = ((s32(*)(s32))get_font_char_advance)(glyph);
-        if (x + (f32)(u8)adv > text_draw_right_limit_x) {
+        glyph = map_char_to_font_code(code);
+        adv = get_font_char_advance(glyph);
+        if (x + (f32)adv > text_draw_right_limit_x) {
             x = pos[0];
             y += 20.0f;
         }
-        if ((glyph & 0xFFFF) == 0x20) {
-            x += (f32)(s32)(u8)adv;
-            width -= (f32)(s32)(u8)adv;
+        if (glyph == ' ') {
+            x += (s32)adv;
+            width -= (s32)adv;
             continue;
         }
         q.x0 = x;
         q.y0 = y;
-        reinterpret_cast<SetGlyphExtent>(set_glyph_quad_extents)(adv, &q);
-        if ((f32)(u8)adv > width) {
+        set_glyph_quad_extents(adv, &q);
+        if ((f32)adv > width) {
             ok = 0;
             q.x1 = q.x0 + width;
         }
         if (text_clip_enabled_flag == 0 || text_draw_clip_context->is_point_in_bounds(&q)) {
-            ((void (*)(s32, TexturedQuad *, s32))bind_menu_font_glyph)(glyph, &q, col);
-            reinterpret_cast<SetGlyphExtent>(set_glyph_quad_extents)(adv, &q);
-            if ((f32)(u8)adv > width) {
+            bind_menu_font_glyph(glyph, &q, col);
+            set_glyph_quad_extents(adv, &q);
+            if ((f32)adv > width) {
                 q.x1 = q.x0 + width;
             }
             if (text_clip_enabled_flag != 0) {
@@ -120,8 +117,8 @@ s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
             text_draw_clip_context->transform_quad(&q);
             draw_textured_quad_at_depth(&q.x0, text_draw_depth);
         }
-        x += (f32)(u8)adv;
-        width -= (f32)(u8)adv;
+        x += (f32)adv;
+        width -= (f32)adv;
     }
     end_render_forward();
     return ok;
@@ -180,8 +177,6 @@ s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width
     return ok;
 }
 
-extern "C" {
 void TWindowKeyBoardBase::set_input_mode(s32 mode) {
     m_input_mode = mode;
-}
 }

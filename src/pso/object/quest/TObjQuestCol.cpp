@@ -394,9 +394,7 @@ Vec quest_col_apc_warp_target_pos;
 TObjQuestColApcINW::TObjQuestColApcINW(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col_apc_inw_name;
     party_radius = scale.y;
-    warp_pos.z = 0.0f;
-    warp_pos.y = 0.0f;
-    warp_pos.x = 0.0f;
+    warp_pos.x = warp_pos.y = warp_pos.z = 0.0f;
 }
 
 int TObjQuestColApcINW::is_triggered() {
@@ -495,9 +493,8 @@ void TQuestColCtrl::delete_by_param(s32 id) {
 }
 
 TObjQuestColBase *TQuestColCtrl::find_by_id(u16 id) {
-    TObject *next;
+    TObject *next = quest_collision_task_root->m_down;
     TObjQuestColBase *cur;
-    next = quest_collision_task_root->m_down;
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = static_cast<TObjQuestColBase *>(next);
         next = cur->m_next;

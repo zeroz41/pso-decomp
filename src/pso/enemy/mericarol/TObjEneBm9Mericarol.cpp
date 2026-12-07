@@ -195,7 +195,7 @@ void TObjEneBm9Mericarol::load_resources() {
     }
 }
 
-void *TObjEneBm9Mericarol::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm9Mericarol::create(EnemyPlacement *set_data) {
     return new TObjEneBm9Mericarol(tl_04, set_data);
 }
 
@@ -391,7 +391,7 @@ void TObjEneBm9Mericarol::run_death_reaction() {
 }
 
 void TObjEneBm9Mericarol::run_hit_reaction() {
-    if ((s16)this->mode != STATE_DAMAGED) {
+    if (this->mode != STATE_DAMAGED) {
         if (this->flags & 0x20) {
             clear_attack_receipts();
             return;
@@ -470,7 +470,7 @@ TObjEneBm9Mericarol::phase_id TObjEneBm9Mericarol::get_phase() {
 }
 
 void TObjEneBm9Mericarol::play_move_sound() {
-    play_persistent_sound((s32)(remap_sound_for_area(0x3A810)), this, &position, 0, 0);
+    play_persistent_sound(remap_sound_for_area(0x3A810), this, &position, 0, 0);
 }
 
 void TObjEneBm9Mericarol::state_hidden(s32 reason) {
@@ -591,7 +591,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
                     target = enemy_nearest_visible_enemy(destination_distance - 30.0f);
                 }
                 if (target == NO_ENTITY_ID) {
-                    target = enemy_find_nearest_player_in_range((f32)(destination_distance - 30.0f));
+                    target = enemy_find_nearest_player_in_range(destination_distance - 30.0f);
                 }
                 if (target != NO_ENTITY_ID) {
                     enemy_set_target_id(target);
@@ -793,7 +793,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 play_sound_effect(remap_sound_for_area(0x3AD0E), &position, 0, 0);
                 return;
             }
-            rush_delay = rush_delay - 1;
+            rush_delay -= 1;
             if (rush_delay <= 0) {
                 requested_action = 1;
                 state_step = RUSH_STEP_RUSH;
@@ -827,7 +827,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 hit_wall = 1;
             }
             check_attack_hits();
-            rush_distance = rush_distance + rush_speed;
+            rush_distance += rush_speed;
             if (rush_distance >= 200.0f) {
                 hit_wall = 1;
             }
@@ -840,7 +840,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             }
             break;
         case RUSH_STEP_SLIDE:
-            state_timer = state_timer + 1;
+            state_timer += 1;
             slide_speed *= 0.9f;
             if (state_timer >= 10) {
                 requested_action = 3;
@@ -1053,7 +1053,7 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        state_step = state_step + 1;
+        state_step += 1;
         play_move_sound();
         return;
     case ENEMY_STATE_LEAVE:
@@ -1235,7 +1235,7 @@ void TObjEneBm9Mericarol::render() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     set_alpha_ref_override(0);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     translate_matrix(0, 0.0f, draw_offset_y, 0.0f);
     mericarol_node_counter = 0;
     toggle_particle_effect();
@@ -1243,7 +1243,7 @@ void TObjEneBm9Mericarol::render() {
         plist = model->child->sibling->sibling->sibling->chunk_model->polygon_list;
         saved = plist[5];
         plist[5] = (u8)plist[5];
-        set_chunk_model_node_callback(TObjEneBm9Mericarol::update_particle_effect);
+        set_chunk_model_node_callback(update_particle_effect);
     }
     if (flags & 8) {
         if (appear_fade.has_visible_opacity()) {
@@ -1313,7 +1313,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         set_alpha_ref_override(0);
         draw_chunk_object(model);
@@ -1359,18 +1359,18 @@ void TObjEneBm9Mericarol::play_step_effect() {
         }
         if (is_passing_frame(5.0f) || is_passing_frame(15.0f) || is_passing_frame(25.0f)) {
             if (surface_mask != 0) {
-                TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
+                TParticleCtrl *spray = spawn_particle_effect(&hit->contact[2].point, 73);
                 if (spray != NULL) {
                     attach_particle_model(spray, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0,
                                           1, 1.0f);
                     spray->set_scale(5.0f, 1.0f);
                 }
-                TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);
+                TParticleCtrl *ripple = spawn_particle_effect(&hit->contact[2].point, 164);
                 if (ripple != NULL) {
                     ripple->set_scale(5.0f, 1.5f);
                 }
             } else {
-                TParticleCtrl *dust = (TParticleCtrl *)spawn_particle_effect(&position, 243);
+                TParticleCtrl *dust = spawn_particle_effect(&position, 243);
                 if (dust != NULL) {
                     dust->set_scale(5.0f, 2.0f);
                 }

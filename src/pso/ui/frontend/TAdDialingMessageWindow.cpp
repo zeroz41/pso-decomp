@@ -11,7 +11,7 @@ const NJS_POINT2 dialing_rectangle_pos = { 0.0f, 28.0f };
 const NJS_POINT2 dialing_rectangle_size = { 640.0f, 84.0f };
 
 TAdDialingMessageWindow::TAdDialingMessageWindow(const char *message, u32 delay) : TObject(tl_fadeafter) {
-    m_name = TAdDialingMessageWindow::name;
+    m_name = name;
     flags = 0;
     this->message = message;
     timer = new TAdDialingMessageTimer(tl_camera, this, delay);
@@ -61,7 +61,7 @@ TAdDialingMessageTimer::~TAdDialingMessageTimer() {}
 void TAdDialingMessageTimer::run_task() {
     if (window != NULL) {
         if (countdown != 0) {
-            countdown = countdown - 1;
+            countdown -= 1;
             if (countdown == 0 && window != NULL) {
                 window->set_flag_and_notify();
             }

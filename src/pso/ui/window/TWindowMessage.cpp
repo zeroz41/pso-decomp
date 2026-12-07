@@ -37,10 +37,10 @@ WindowDescriptor message_window_settings = {
 };
 
 TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
-    : TWindowAddition((u8 *)&message_window_settings, (s16)client, (u8 *)position) {
+    : TWindowAddition(&message_window_settings, (s16)client, position) {
     u32 i;
     TWindowMessageLine *line;
-    m_name = TWindowMessage::class_name;
+    m_name = class_name;
     oldest_line = 0;
     reveal_line = 0;
     next_line = 0;
@@ -73,7 +73,7 @@ void TWindowMessage::run_task() {
     this->advance_reveal_cursor();
     update_window();
     this->update_fade();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
 }
 
 void TWindowMessage::render() {
@@ -84,19 +84,17 @@ void TWindowMessage::render() {
 
 void set_message_window_size(const void *extent, u32 rows) {
     const f32 *size = static_cast<const f32 *>(extent);
-    NJS_POINT2 *dst = (NJS_POINT2 *)&message_window_settings;
-    dst->x = size[0];
-    dst->y = size[1];
+    message_window_settings.size[0] = size[0];
+    message_window_settings.size[1] = size[1];
     message_window_layout_entries.rows = rows;
 }
 
 TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size) {
-    return TWindowMessage::create(pos, (const f32 *)size,
-                                  (s32)((s32)((s32)round_away_from_zero((size->y - 20.0f) / 20.0f) + 2)));
+    return TWindowMessage::create(pos, (const f32 *)size, (s32)round_away_from_zero((size->y - 20.0f) / 20.0f) + 2);
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s32 rows) {
-    return TWindowMessage::create(pos, size, (u32)rows, 4);
+    return create(pos, size, (u32)rows, 4);
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *position, const f32 *size, u32 rows, s32 client) {
@@ -195,8 +193,6 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     return 1;
 }
 
-extern "C" {
-
 #pragma push
 #pragma fp_contract on
 
@@ -215,8 +211,8 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
         x = 0.5f * (target_size[0] - 8.0f);
-        x -= (f32)calc_text_width((char *)label);
-        FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width((char *)sep));
+        x -= (f32)calc_text_width(label);
+        FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width(sep));
         e->x = x;
     }
     return r;
@@ -224,14 +220,10 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
 
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowMessage::update_scroll() {
     f32 distance;
-    f32 target;
+    f32 target = target_scroll_y;
     f32 step;
-    target = target_scroll_y;
     distance = target - scroll_offset[1];
     step = 0.15f * distance;
     if (step < 15.0f) {
@@ -244,13 +236,9 @@ void TWindowMessage::update_scroll() {
     scroll_offset[1] += step;
 }
 
-#pragma pop
-
 void TWindowMessage::retire_scrolled_lines() {
-    WindowTextEntry *e;
-    TWindowMessageLine *m;
-    e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
-    m = &lines[oldest_line];
+    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
+    TWindowMessageLine *m = &lines[oldest_line];
     while (e->get_text() != 0 && e->y + e->height < scroll_offset[1]) {
         scroll_up_line(e);
         m->flags = 0;
@@ -307,9 +295,8 @@ void TWindowMessage::update_line_timers() {
 }
 
 void TWindowMessage::advance_reveal_cursor() {
-    WindowTextEntry *e;
+    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
     s32 t;
-    e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
     while (e->get_text() != 0 && (e->flags & 0x10)) {
         t = reveal_line + 1;
         reveal_line = t;
@@ -329,9 +316,8 @@ void TWindowMessage::advance_reveal_cursor() {
 
 void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
     f32 d;
-    s32 i;
+    s32 i = 0;
     WindowTextEntry *line;
-    i = 0;
     d = 2.0f + entry->height;
     this->target_scroll_y -= d;
     this->scroll_offset[1] -= d;
@@ -343,5 +329,4 @@ void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
     entry->y = 0.0f;
     entry->height = 0.0f;
     TWindowDuelResult::set_default_status(entry, 0);
-}
 }

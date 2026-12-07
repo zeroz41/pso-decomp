@@ -73,31 +73,31 @@ void TAdLoadQuestCellGC::render_state() {
 
 // Fills the screen with dark blue stripes, 4 pixels on and 4 off, 120 rows deep.
 static void draw_quest_load_scanlines(void) {
-    ColorLineVertex pos[4];
-    ColorLineList d;
-    u32 col[4];
+    NJS_POINT2 pos[4];
+    NJS_POINT2COL d;
+    NJS_COLOR col[4];
     u32 i;
     f32 y;
     f32 y2;
-    d.verts = pos;
-    d.colors = col;
+    d.p = pos;
+    d.col = col;
     d.tex = NULL;
-    d.count = 4;
+    d.num = 4;
     for (i = 0; i < 120; i++) {
-        d.verts[0].x = 0.0f;
+        d.p[0].x = 0.0f;
         y = 8.0f * (f32)i;
-        d.verts[0].y = y;
-        d.colors[0] = 0xFF001A36;
-        d.verts[1].x = 640.0f;
+        d.p[0].y = y;
+        d.col[0].color = 0xFF001A36;
+        d.p[1].x = 640.0f;
         y2 = 4.0f + y;
-        d.verts[1].y = y;
-        d.colors[1] = 0xFF001A36;
-        d.verts[2].x = 640.0f;
-        d.verts[2].y = y2;
-        d.colors[2] = 0xFF001A36;
-        d.verts[3].x = 640.0f;
-        d.verts[3].y = y2;
-        d.colors[3] = 0xFF001A36;
+        d.p[1].y = y;
+        d.col[1].color = 0xFF001A36;
+        d.p[2].x = 640.0f;
+        d.p[2].y = y2;
+        d.col[2].color = 0xFF001A36;
+        d.p[3].x = 640.0f;
+        d.p[3].y = y2;
+        d.col[3].color = 0xFF001A36;
         draw_color_lines(&d, 4, 3, -500.0f);
     }
 }

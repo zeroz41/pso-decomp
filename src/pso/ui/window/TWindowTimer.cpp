@@ -35,8 +35,8 @@ WindowDescriptor window_timer_layout = {
 
 const char *TWindowTimer::class_name = "TWindowTimer";
 
-TWindowTimer::TWindowTimer() : TWindowBase((u8 *)&window_timer_layout, 4, (u8 *)(get_zero_vec2())) {
-    m_name = TWindowTimer::class_name;
+TWindowTimer::TWindowTimer() : TWindowBase(&window_timer_layout, 4, get_zero_vec2()) {
+    m_name = class_name;
     flags = 0;
     update_chat_parts();
     save_position();
@@ -77,25 +77,24 @@ void TWindowTimer::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowTimer::set_time(u32 secs) {
-    WindowTextEntry *entry;
+    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
     u32 hours;
     u32 mins;
-    entry = (WindowTextEntry *)get_array_entry(0);
     text_builder_reset();
     hours = secs / 3600;
     secs %= 3600;
     if (hours > 9) {
         text_builder_append("9'59\"59");
     } else {
-        append_padded_number((hours), 1);
+        append_padded_number(hours, 1);
         text_builder_append("'");
         mins = secs / 60;
         secs %= 60;
-        append_padded_number((mins), 2);
+        append_padded_number(mins, 2);
         text_builder_append("\"");
-        append_padded_number((secs), 2);
+        append_padded_number(secs, 2);
     }
-    set_text_entry_string(entry, (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(entry, get_shared_text_buffer(), 0x20);
     entry->reveal_all();
 }
 
@@ -108,7 +107,7 @@ void TWindowTimer::draw(s32 minutes, s32 seconds) {
     append_padded_number(minutes, 3);
     text_builder_append("\tC7:\tC3");
     append_padded_number(seconds, 3);
-    set_text_entry_string(array_entry, (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(array_entry, get_shared_text_buffer(), 0x20);
     array_entry->reveal_all();
 }
 
@@ -122,7 +121,7 @@ void TWindowTimer::update_chat_parts() {
     } else {
         window_layout_position = get_window_layout_position(34);
     }
-    copy_vec2(target_position, (void *)window_layout_position);
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(window_layout_position));
 }
 
 #pragma push

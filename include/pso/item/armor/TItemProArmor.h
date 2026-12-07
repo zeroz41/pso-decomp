@@ -19,7 +19,7 @@ enum {
 // An equipped armor (frame): the DFP/EVP bonuses and the slot count kept in
 // its item data, and the timer effect some armors start on their owner.
 struct TItemProArmor : public TItemEquipBase {
-    TItemProArmor(TObject *parent, u8 *item);
+    TItemProArmor(TObject *parent, TItemData *item);
     virtual ~TItemProArmor();
     virtual void update_owned();
     virtual void update_equipped();
@@ -35,7 +35,7 @@ struct TItemProArmor : public TItemEquipBase {
     static void carry_over_stats(TItemData *data, TItem *item);
     // The armor entry of construct_item's table: a TItemProArmor or, for the
     // ARMOR_MODEL_PARTICLE, a TItemProArmorParticle; NULL without data.
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     // The armor entries of the item class load/unload table: nothing to do.
     static void free();
     static void load_data();

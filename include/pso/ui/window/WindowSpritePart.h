@@ -45,12 +45,4 @@ LAYOUT_ASSERT(WindowSpritePartSize, sizeof(WindowSpritePart) == 0x38);
 LAYOUT_ASSERT(WindowSpritePartUvOffset, offsetof(WindowSpritePart, u0) == 0x1C);
 LAYOUT_ASSERT(WindowSpritePartKindOffset, offsetof(WindowSpritePart, kind) == 0x34);
 
-extern "C" {
-// The two WindowSpritePart constructors. init_window_layout_entries cannot use new: calc_bar_width
-// stays pure (slot 0 of the vtable), so the class is abstract.
-void *__ct__16WindowSpritePartFP22SpritePartLayoutRecordl(void *p, SpritePartLayoutRecord *source, s32 client);
-void *__ct__16WindowSpritePartFP28DirectSpritePartLayoutRecordl(void *p, DirectSpritePartLayoutRecord *source,
-                                                                s32 client);
-}
-
 #endif

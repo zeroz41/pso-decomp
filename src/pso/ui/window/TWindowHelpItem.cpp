@@ -52,8 +52,6 @@
 #include "pso/player/PlayerClassFlags.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 
@@ -181,10 +179,9 @@ WindowDescriptor window_help_item_layout = {
 };
 
 void TWindowHelpItem::unlock_page_flip() {
-    u8 flags;
-    flags = this->help_flags;
+    u8 flags = this->help_flags;
     if (flags & 2) {
-        this->help_flags = (u8)(flags & 0xFFFFFFFB);
+        this->help_flags = flags & ~0x4;
     }
 }
 
@@ -221,9 +218,9 @@ const char *get_help_text_string(s32 id) {
 }
 
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
-    : TWindowBase((u8 *)&window_help_item_layout, (s16)idx, (u8 *)pos) {
+    : TWindowBase(&window_help_item_layout, (s16)idx, pos) {
     this->m_name = class_name;
-    copy_vec2(target_position, (void *)pos);
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(pos));
     this->save_position();
     this->help_flags = 0;
     page_indicator = new PageIndicator(0, 3, client_index);
@@ -260,7 +257,7 @@ void TWindowHelpItem::run_task() {
     }
     update_window();
     this->update_fade();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
     if (!(this->help_flags & 8)) {
         toggle_help_window_on_button(this, this->client_index);
     }
@@ -280,18 +277,18 @@ void TWindowHelpItem::render() {
 }
 
 void TWindowHelpItem::update_cursor_selection() {
-    this->help_flags = (u8)(this->help_flags | 1);
-    if ((s32)this->primary_id != -1) {
+    this->help_flags |= 1;
+    if (this->primary_id != -1) {
         active_item = primary_item;
-        this->active_id = (s32)this->primary_id;
+        this->active_id = this->primary_id;
         return;
     }
-    if ((s32)this->secondary_id != -1) {
+    if (this->secondary_id != -1) {
         active_item = secondary_item;
-        this->active_id = (s32)this->secondary_id;
+        this->active_id = this->secondary_id;
         return;
     }
-    this->help_flags = (u8)(this->help_flags & 0xFE);
+    this->help_flags &= 0xFE;
     active_item = NULL;
     this->active_id = -1;
 }
@@ -329,8 +326,7 @@ void TWindowHelpItem::set_displayed_item_data(TItemData *item, s32 id) {
 }
 
 void TWindowHelpItem::set_displayed_item_colored(TItemData *item) {
-    s32 id;
-    id = -0x100;
+    s32 id = -0x100;
     if (item == NULL) {
         id = -1;
     }
@@ -401,7 +397,7 @@ void TWindowHelpItem::dispatch_item_help() {
     help_flags |= 2;
     unlock_page_flip();
     if (active_item == NULL) {
-        if ((s32)primary_id == -0xFF) {
+        if (primary_id == -0xFF) {
             help_flags &= ~2;
             lock_page_flip();
             init_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESETA_DESCRIPTION));
@@ -409,7 +405,7 @@ void TWindowHelpItem::dispatch_item_help() {
             help_flags &= ~2;
             lock_page_flip();
             init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE,
-                                               ((s32)primary_id & 0xF) + TEXT_BATTLE_MODE_FIRE_TRAP_DESCRIPTION));
+                                               (primary_id & 0xF) + TEXT_BATTLE_MODE_FIRE_TRAP_DESCRIPTION));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;
@@ -480,7 +476,7 @@ void TWindowHelpItem::show_weapon_requirements() {
         d = (WindowTextEntry *)get_array_entry(9);
         e = (TWindowLayoutNumber *)get_array_entry(10);
         f = (WindowTextEntry *)get_array_entry(11);
-        pmt = (WeaponParams *)lookup_item_pmt_record((u8 *)active_item);
+        pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
             b->hide();
@@ -544,7 +540,7 @@ void TWindowHelpItem::show_armor_requirements() {
         d = (WindowTextEntry *)get_array_entry(9);
         e = (TWindowLayoutNumber *)get_array_entry(10);
         f = (WindowTextEntry *)get_array_entry(11);
-        item = (u8 *)lookup_item_pmt_record((u8 *)active_item);
+        item = (u8 *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
             b->hide();
@@ -630,7 +626,7 @@ void TWindowHelpItem::update_requirements() {
     }
     update_stat_comparison();
     entry = (TWindowLayoutNumber *)get_array_entry(10);
-    pmt = (WeaponParams *)lookup_item_pmt_record((u8 *)active_item);
+    pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
     if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
         return;
     }
@@ -653,16 +649,15 @@ void TWindowHelpItem::update_level_requirement() {
     s32 requirement;
     TWindowLayoutNumber *level_value;
     ArmorPmtEntry *item_pmt_record;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
-        if (player->get_stats() != 0U) {
+        if (player->get_stats() != NULL) {
             update_stat_comparison();
             level_value = (TWindowLayoutNumber *)get_array_entry(10);
-            item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)active_item);
+            item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
             if (check_equip_requirements(player, active_item, &requirement) != 0 || !(requirement & 1)) {
                 if (item_pmt_record->required_level != 0) {
-                    level_value->value = (s32)(player->get_actor_level_index() + 1);
+                    level_value->value = player->get_actor_level_index() + 1;
                 }
             }
         }
@@ -764,8 +759,7 @@ void TWindowHelpItem::show_weapon_attributes() {
             if (is_item_already_equipped()) {
                 set_percentage_rows(NULL, &HelpItemStatCompareRow::set_compare_value);
             } else {
-                set_percentage_rows((WeaponAttribute *)&primary_item->data1.data_u8[6],
-                                    &HelpItemStatCompareRow::set_compare_value);
+                set_percentage_rows(primary_item->data1.weapon.attributes, &HelpItemStatCompareRow::set_compare_value);
             }
             e->update_visible_flags();
         }
@@ -779,15 +773,18 @@ void TWindowHelpItem::update_stat_disp2() {
     HelpItemStatCompareRow *machine_row;
     HelpItemStatCompareRow *dark_row;
     HelpItemStatCompareRow *hit_row;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     TItemData *item;
-    player = get_player_by_client_id(client_index);
-    if ((player != 0) &&
-        (native_row = (HelpItemStatCompareRow *)get_array_entry(0),
-         abeast_row = (HelpItemStatCompareRow *)get_array_entry(1),
-         machine_row = (HelpItemStatCompareRow *)get_array_entry(2),
-         dark_row = (HelpItemStatCompareRow *)get_array_entry(3),
-         hit_row = (HelpItemStatCompareRow *)get_array_entry(4), (item = primary_item, (item == NULL) == 0))) {
+    if (player == 0) {
+        return;
+    }
+    native_row = (HelpItemStatCompareRow *)get_array_entry(0);
+    abeast_row = (HelpItemStatCompareRow *)get_array_entry(1);
+    machine_row = (HelpItemStatCompareRow *)get_array_entry(2);
+    dark_row = (HelpItemStatCompareRow *)get_array_entry(3);
+    hit_row = (HelpItemStatCompareRow *)get_array_entry(4);
+    item = primary_item;
+    if (item != NULL) {
         if (check_equip_requirements(player, item, &requirement) != 0) {
             native_row->set_compare_enabled(1);
             abeast_row->set_compare_enabled(1);
@@ -1144,20 +1141,19 @@ s32 TWindowHelpItem::are_status_entries_ready() {
 }
 
 void TWindowHelpItem::refresh_copied_items() {
-    s32 id;
+    s32 id = this->secondary_id;
     s32 displayed_id;
     u8 *item;
     u8 *displayed;
-    id = this->secondary_id;
     if (id != -1) {
-        item = (u8 *)(find_item_by_id(id));
+        item = (u8 *)find_item_by_id(id);
         if (item != NULL) {
             ((TItem *)item)->copy_to_item_data(&this->item_copy);
         }
     }
     displayed_id = this->primary_id;
     if (displayed_id != -1) {
-        displayed = (u8 *)(find_item_by_id(displayed_id));
+        displayed = (u8 *)find_item_by_id(displayed_id);
         if (displayed != NULL) {
             ((TItem *)displayed)->copy_to_item_data(&this->displayed_item);
         }
@@ -1190,15 +1186,15 @@ void TWindowHelpItem::show_item_description() {
     m_callback = &TWindowHelpItem::idle_update;
     e = (WindowTextEntry *)this->get_array_entry(0);
     this->format_description_with_price();
-    set_text_entry_string((e), (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(e, get_shared_text_buffer(), 0x20);
     e->reveal_all();
     e2 = (HelpItemRarityStarRow *)this->get_array_entry(1);
-    e2->stars = (u8)(active_item)->calc_display_grade();
+    e2->stars = (u8)active_item->calc_display_grade();
 }
 
 void TWindowHelpItem::update_tech_disk_details() {
     s32 requirement;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     WindowTextEntry *e0;
     WindowSpritePart *e1;
     WindowTextEntry *e2;
@@ -1206,7 +1202,6 @@ void TWindowHelpItem::update_tech_disk_details() {
     WindowTextEntry *e4;
     TWindowLayoutNumber *e5;
     WindowTextEntry *e6;
-    player = get_player_by_client_id(this->client_index);
     if (player != 0) {
         init_window_layout_entries(&this->entry_list, &help_item_tech_disk_window_layout_table, this->client_index);
         m_callback = &TWindowHelpItem::update_tech_disk_stats;
@@ -1265,7 +1260,7 @@ void TWindowHelpItem::update_tech_disk_stats() {
 
 void TWindowHelpItem::update_displayed_item() {
     this->format_description_with_price();
-    this->init_text((get_shared_text_buffer()));
+    this->init_text(get_shared_text_buffer());
 }
 
 void TWindowHelpItem::init_text(const char *str) {
@@ -1289,9 +1284,7 @@ void TWindowHelpItem::format_description_with_price() {
 
 s32 TWindowHelpItem::is_item_already_equipped() {
     TItem *item;
-    s32 field;
-    u32 diff;
-    field = this->primary_id;
+    s32 field = this->primary_id;
     if (field == -1) {
         return 0;
     }
@@ -1299,9 +1292,8 @@ s32 TWindowHelpItem::is_item_already_equipped() {
     if (item == 0) {
         return 0;
     }
-    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0U) {
+    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0) {
         return 0;
     }
-    diff = (u32)item->get_owner_client() - (u32)(s32)this->client_index;
-    return (s32)((u32)__cntlzw(diff) >> 5);
+    return this->client_index == item->get_owner_client() ? 1 : 0;
 }

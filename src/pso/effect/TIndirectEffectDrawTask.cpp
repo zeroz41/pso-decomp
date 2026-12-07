@@ -55,8 +55,6 @@ const char *player_battle_ctrl_text_english[7] = {
 };
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 static TIndirectEffectDrawTask *indirect_draw_task;
 
@@ -76,7 +74,7 @@ void TIndirectEffectDrawTask::clear_instance_on_floor_free() {
 void TIndirectEffectDrawTask::queue_record(IndirectDrawRecord *record) {
     if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 16) {
         indirect_draw_task->store_record(record);
-        indirect_draw_task->entry_count = indirect_draw_task->entry_count + 1;
+        indirect_draw_task->entry_count += 1;
     }
 }
 

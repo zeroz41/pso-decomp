@@ -51,7 +51,7 @@ void TBattleProximitySound::run_task() {
             f = newton_sqrtf(min) > 200.0f ? newton_sqrtf(min) : 200.0f;
             f -= 200.0f;
             min = FUSED_SUB_MUL(1.0f, 0.00076923077f, f);
-            set_sound_pitch_request(play_sound_effect(0x23230, NULL, 0, 0), (256.0f * min), 0);
+            set_sound_pitch_request(play_sound_effect(0x23230, NULL, 0, 0), 256.0f * min, 0);
             timer = (s32)(-53.0f * min) + 60;
         }
     }
@@ -60,8 +60,7 @@ void TBattleProximitySound::run_task() {
 #pragma fp_contract reset
 
 s32 TBattleProximitySound::create() {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     if ((area != AREA_BATTLE1) && (area != AREA_BATTLE2)) {
         return 0;
     }

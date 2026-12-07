@@ -92,18 +92,14 @@ struct SoundEffectRange {
     s32 end;
 };
 
-struct SoundEffectBankRoutes {
-    SoundEffectRange *common[SOUND_EFFECT_GROUP_COUNT];
-    SoundEffectRange *area_effects[SOUND_ROUTE_COUNT];
-    SoundEffectRange *area_backgrounds[SOUND_ROUTE_COUNT];
-    SoundEffectRange *extra_effects[SOUND_ROUTE_COUNT];
-};
-
 extern "C" {
 extern u32 sound_bank_file_sizes[153];
 extern const char *sound_bank_filenames[153];
 extern u16 sound_bank_file_crc16[152];
-extern SoundEffectBankRoutes sound_effect_bank_range_routes;
+extern SoundEffectRange *sound_effect_group_ranges[SOUND_EFFECT_GROUP_COUNT];
+extern SoundEffectRange *sound_effect_area_enemy_ranges[SOUND_ROUTE_COUNT];
+extern SoundEffectRange *sound_effect_area_env_ranges[SOUND_ROUTE_COUNT];
+extern SoundEffectRange *sound_effect_area_enemy_extra_ranges[SOUND_ROUTE_COUNT];
 extern u16 sound_bank_file_indices[SOUND_BANK_COUNT][4];
 extern s16 *sound_bank_load_routes[SOUND_ROUTE_COUNT];
 extern u16 sound_bank_group_ids[SOUND_BANK_COUNT];

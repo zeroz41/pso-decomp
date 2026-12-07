@@ -9,7 +9,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixVector.h>
@@ -31,7 +31,7 @@ f32 acosf(f32 x) {
 }
 
 void TBoss2Fin::init_effect_table() {
-    TObjEZRopeSegment *seg = TBoss2Fin::effect_table;
+    TObjEZRopeSegment *seg = effect_table;
     s32 i;
     for (i = 0; i < 2; i++) {
         seg->count = 6;
@@ -50,7 +50,7 @@ void TBoss2Fin::release_effect_table() {}
 TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : TObjEZRopeBase(parent) {
     s32 i;
     TObjEZRopeCollider *collider;
-    m_name = TBoss2Fin::name;
+    m_name = name;
     anchor_a = first_anchor;
     anchor_b = second_anchor;
     collider = rope_colliders;
@@ -62,7 +62,7 @@ TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : T
     }
     collider->radius = -1.0f;
     init_link_points();
-    init_ropes(TBoss2Fin::effect_table, rope_ends, rope_colliders);
+    init_ropes(effect_table, rope_ends, rope_colliders);
 }
 
 TBoss2Fin::~TBoss2Fin() {}
@@ -100,10 +100,10 @@ void TBoss2Fin::render() {
     for (; seg->count >= 2; pt++, seg++, end++) {
         for (j = seg->count - 1; j > 0; j--, pt++) {
             push_matrix();
-            translate_matrix_vec3(NULL, (u8 *)pt);
+            translate_matrix_vec3(NULL, pt);
             VecCopy(&v, pt + 1);
             subtract_vector(&v, pt);
-            if (0.0f == vector_length(&v)) {
+            if (vector_length(&v) == 0.0f) {
                 v.x = 0.0f;
                 v.y = -1.0f;
                 v.z = 0.0f;
@@ -111,7 +111,7 @@ void TBoss2Fin::render() {
                 normalize_vector(&v);
             }
             yaw = 0;
-            if (0.0f != fabs_float(v.x) + fabs_float(v.z)) {
+            if (fabs_float(v.x) + fabs_float(v.z) != 0.0f) {
                 yaw = RADIANS_TO_ANGLE * atan2_float(-v.x, -v.z);
                 rotate_matrix_y(0, yaw);
             }

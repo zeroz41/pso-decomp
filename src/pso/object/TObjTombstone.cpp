@@ -10,7 +10,6 @@
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/object/DisplayNames.h"
 #include <ginja/TextureState.h>
@@ -73,18 +72,18 @@ Vec tombstone_position_table[4];
 }
 
 s32 TCameraCtrl::get_viewport_x() {
-    return TCameraCtrl::viewport_x;
+    return viewport_x;
 }
 
 s32 TCameraCtrl::get_viewport_y() {
-    return TCameraCtrl::viewport_y;
+    return viewport_y;
 }
 
 TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTombstoneRecord *record) {
     return new TObjTombstone(parent, client, record);
 }
 
-TObjTombstone *TObjTombstone::create_tombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot) {
+TObjTombstone *TObjTombstone::create_tombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) {
     return new TObjTombstone(parent, client, spot);
 }
 
@@ -93,7 +92,7 @@ void TObjTombstone::load_resources() {
     if (tombstone_shared_resource_object == NULL) {
         res = new BmlResource(1, &tombstone_resource_descriptor, 0, 0, NULL);
         tombstone_shared_resource_object = res;
-        TObjTombstone::reset_matrix();
+        reset_matrix();
     }
 }
 
@@ -101,7 +100,7 @@ void TObjTombstone::destroy() {
     if (tombstone_shared_resource_object != NULL) {
         delete tombstone_shared_resource_object;
         tombstone_shared_resource_object = NULL;
-        TObjTombstone::reset_matrix();
+        reset_matrix();
     }
 }
 
@@ -119,17 +118,15 @@ TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRec
 }
 
 // Spawns the tombstone from a short spot record (TObjTombstone::create_tombstone).
-TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot) : TObjCollidable(parent) {
+TObjTombstone::TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) : TObjCollidable(parent) {
     TObjTombstoneRecord record;
     this->m_name = tombstone_class_name;
     if (tombstone_shared_resource_object == NULL) {
         return;
     }
-    volatile TObjTombstoneRecord &output = record;
-    const volatile TObjTombstoneSpot *input = spot;
-    output.phase = input->phase;
-    output.layout = input->layout;
-    output.floor = input->floor;
+    record.phase = spot->phase;
+    record.layout = spot->layout;
+    record.floor = spot->floor;
     VecCopy(&record.position, &spot->position);
     setup(client, &record);
     reset_entries_and_format_name();
@@ -163,7 +160,7 @@ void TObjTombstone::run_task() {
     if (is_player_nearby() != 0) {
         drop_recovery_items();
     }
-    this->age = this->age + 1;
+    this->age += 1;
     tombstone_first_run_flag = 0;
 }
 
@@ -227,7 +224,7 @@ void TObjTombstone::drop_recovery_items() {
     rate = tombstone_base_matrix.count;
     sum = *rate;
     for (i = 1; i < 5; i++) {
-        if (0.0f != sum && roll <= sum) {
+        if (sum != 0.0f && roll <= sum) {
             count = i;
             break;
         }
@@ -248,7 +245,7 @@ void TObjTombstone::drop_recovery_items() {
         rate = tombstone_base_matrix.kind;
         sum = rate[0];
         for (j = 0; j < 6; j++, rate++) {
-            if (0.0f != sum && roll <= sum) {
+            if (sum != 0.0f && roll <= sum) {
                 kind = j;
                 break;
             }
@@ -355,14 +352,13 @@ void TObjTombstone::format_quoted_name() {
 }
 
 void TObjTombstone::format_date_text() {
-    char *text;
+    char *text = this->labels[5];
     s32 month;
     s32 day;
     s32 hour;
     s32 minute;
     s32 year;
     u32 d;
-    text = this->labels[5];
     text[0] = 0;
     if (this->client_id != local_client_id) {
         return;
@@ -414,10 +410,13 @@ void TObjTombstone::render() {
 }
 
 s32 TObjTombstone::check_height_ready() {
-    if (TObjTombstone::check_all_players_active() == 0) {
+    if (check_all_players_active() == 0) {
         return 0;
     }
-    return (u32)__cntlzw(this->local_distance > 500.0f) >> 5;
+    if (this->local_distance > 500.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 TObjTombstone::check_all_players_active() {
@@ -473,7 +472,7 @@ void TObjTombstone::draw_name_labels() {
     f32 a;
     f32 b;
     u32 alpha;
-    if (0.0f == this->label_fade)
+    if (this->label_fade == 0.0f)
         return;
     VecCopy(&pos, &this->position);
     pos.y += 14.0f;
@@ -507,7 +506,7 @@ void TObjTombstone::draw_name_labels() {
         NJS_POINT2 p = screen;
         name = this->labels[i];
         if (strlen(name) != 0) {
-            p.x = __fnmsubs(0.5f, TWindowSubStatusDisp::calc_text_width(name), p.x);
+            p.x = __fnmsubs(0.5f, calc_single_line_text_width(name), p.x);
             if (a > 0.0f) {
                 s32 j;
                 for (j = 0; j < ARRAY_COUNT(tombstone_name_label_offset_table); j++) {
@@ -525,8 +524,7 @@ void TObjTombstone::draw_name_labels() {
 
 void TObjTombstone::update_fade_by_distance() {
     f32 dist;
-    TObjPlayer *player;
-    player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()));
+    TObjPlayer *player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()));
     if (player != NULL) {
         dist = xyz_distance(&player->position, &this->position);
         if (dist <= 40.0f) {
@@ -567,19 +565,17 @@ s32 TObjTombstone::project_to_screen(NJS_POINT2 *screen, const Vec *point) const
 }
 
 s32 TObjTombstone::is_other_tombstone_closer() {
-    f32 best;
+    f32 best = 50.0f;
     f32 d;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     Vec *ppos;
     s32 i;
-    best = 50.0f;
-    player = get_player_by_client_id(local_client_id);
     if (player == NULL) {
         return 0;
     }
     ppos = &player->position;
     for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
-        if (i != this->client_id && -10000.0f != tombstone_position_table[i].y) {
+        if (i != this->client_id && tombstone_position_table[i].y != -10000.0f) {
             Vec v = tombstone_position_table[i];
             subtract_vector(&v, ppos);
             v.y = 0.0f;
@@ -589,7 +585,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
             }
         }
     }
-    if (50.0f == best) {
+    if (best == 50.0f) {
         return 0;
     }
     Vec w = this->position;
@@ -624,18 +620,16 @@ void TObjTombstone::reset_matrix() {
 }
 
 void TObjTombstoneDropRates::copy_matrix(const TObjTombstoneDropRates *src) {
-    volatile TObjTombstoneDropRates *out = this;
-    const volatile TObjTombstoneDropRates *in = src;
-    out->count[0] = in->count[0];
-    out->count[1] = in->count[1];
-    out->count[2] = in->count[2];
-    out->count[3] = in->count[3];
-    out->kind[0] = in->kind[0];
-    out->kind[1] = in->kind[1];
-    out->kind[2] = in->kind[2];
-    out->kind[3] = in->kind[3];
-    out->kind[4] = in->kind[4];
-    out->kind[5] = in->kind[5];
+    count[0] = src->count[0];
+    count[1] = src->count[1];
+    count[2] = src->count[2];
+    count[3] = src->count[3];
+    kind[0] = src->kind[0];
+    kind[1] = src->kind[1];
+    kind[2] = src->kind[2];
+    kind[3] = src->kind[3];
+    kind[4] = src->kind[4];
+    kind[5] = src->kind[5];
 }
 
 // Sets the drop rates (called by qst_op_set_cmode_grave_rates), unless

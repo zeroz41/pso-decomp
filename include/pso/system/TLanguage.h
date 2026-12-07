@@ -3,7 +3,6 @@
 
 #include "types.h"
 
-struct GvmFileHeader;
 struct GvplPalette;
 
 struct TLanguage {
@@ -16,10 +15,6 @@ struct TLanguage {
     // Loads a GVPL palette file into `palette` and from it the TLUT `tlut_name`.
     static void load_palette_tlut(const char *filename, GvplPalette *palette, s32 tlut_name);
     static void decode_font_data(const char *filename, GvplPalette *palette, s32 tlut_name, s32 inverted_tlut_name);
-    static int read_file_header(u8 *cursor, GvmFileHeader *header);
-    static void read_into_buffer(void *destination, s32 length);
-    static s32 read_u32_le();
-    static s32 read_u16_le();
 
     // The loaded language's text file: two words, the language text resources and the group table.
     static void **text_resource;

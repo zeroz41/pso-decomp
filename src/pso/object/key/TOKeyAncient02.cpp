@@ -55,9 +55,7 @@ TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey
     } else {
         mode = KEY_MODE_ONCE;
     }
-    scale.z = 1.0f;
-    scale.y = 1.0f;
-    scale.x = 1.0f;
+    scale.x = scale.y = scale.z = 1.0f;
 }
 
 TOKeyAncient02::~TOKeyAncient02() {
@@ -148,7 +146,7 @@ void TOKeyAncient02::render() {
         object = object->child;
         push_matrix();
         post_translate_matrix(object->pos);
-        scale_matrix_vec3(NULL, (u8 *)&scale);
+        scale_matrix_vec3(NULL, &scale);
         begin_effect_render();
         draw_ginja_model(object->model);
         end_effect_render();

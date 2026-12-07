@@ -22,7 +22,7 @@ struct TObjEneMe3SinowZoaParams {
 };
 
 struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action.
+    // The mode numbers, named after their handlers in dispatch_action. TObjEneMe3Stelth uses the same slots.
     enum mode_id {
         MODE_RESET = 0,
         MODE_FADE_IN = 1,
@@ -216,7 +216,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     static void load_resources();
     static void free_resources();
     // The enemy factory entry: builds the real Sinow Zoa for a set entry.
-    static void *create_real(EnemyPlacement *set_data);
+    static TObjEnemy *create_real(EnemyPlacement *set_data);
     // Ground effects on motion frames 12 and 28 (state_chase_target, state_sword).
     void spawn_footstep_effects();
     void spawn_ground_effect_on_frame_23();

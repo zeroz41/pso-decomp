@@ -65,8 +65,7 @@ extern u32 network_info_unparsed_config_length;
 #pragma peephole off
 s32 parse_netinfo(char *buf, u32 len, NetworkInfoConfig *config) {
     u32 i;
-    u32 start;
-    start = 0;
+    u32 start = 0;
     network_info_unparsed_config_length = 0;
     if (strncmp(buf, network_info_file_header, strlen(network_info_file_header)) != 0) {
         return -1;
@@ -229,7 +228,6 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
 #pragma pop
 
 #pragma push
-#pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_decimal(char *s, u32 n) {
     char buf[32];
@@ -246,7 +244,6 @@ s32 parse_network_info_config_decimal(char *s, u32 n) {
 #pragma pop
 
 #pragma push
-#pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_hex(char *s, u32 n) {
     char buf[32];
@@ -290,14 +287,11 @@ extern NetworkInfoCipherPoolBinding network_info_cipher_pool_binding;
 extern NetworkInfoCipherWorkspace network_info_cipher_workspace;
 
 #pragma push
-#pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 s32 parse_hex_string(char *s) {
     char c;
     s32 i;
-    s32 v;
-    v = 0;
+    s32 v = 0;
     i = 0;
     while ((c = s[i]) >= '0' && c <= 'f') {
         if (c >= '0' && c <= '9') {
@@ -326,7 +320,8 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
     bind_network_info_cipher_pool((u32 *)&network_info_cipher_workspace, 1);
     key = allocate_network_info_cipher_key(key_data);
     for (i = 0; i < size; i += 16) {
-        if (decrypt_network_info_cipher_blocks(key, payload + i, 16, payload + i) != 0) {
+        NetworkInfoCipherBlock *block = (NetworkInfoCipherBlock *)(payload + i);
+        if (decrypt_network_info_cipher_blocks(key, block, 16, block) != 0) {
             return -1;
         }
     }
@@ -339,7 +334,6 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 void copy_network_info_cipher_block(u32 *dst, u32 *src) {
     s32 i;
@@ -351,8 +345,6 @@ void copy_network_info_cipher_block(u32 *dst, u32 *src) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void decrypt_network_info_cipher_round(u32 *key, u32 *block) {
     u32 t = block[3];
     block[3] = ~(block[0] ^ ((key[1] - block[1]) >> 1));
@@ -364,7 +356,6 @@ void decrypt_network_info_cipher_round(u32 *key, u32 *block) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 void decrypt_network_info_cipher_block(u32 *key, NetworkInfoCipherBlock *src, NetworkInfoCipherBlock *dst) {
     u32 block[4];
@@ -379,7 +370,6 @@ void decrypt_network_info_cipher_block(u32 *key, NetworkInfoCipherBlock *src, Ne
 
 #pragma push
 #pragma scheduling off
-#pragma optimization_level 1
 void bind_network_info_cipher_pool(u32 *p, s32 n) {
     network_info_cipher_pool_binding.pool = p;
     if (n > 16) {
@@ -391,8 +381,6 @@ void bind_network_info_cipher_pool(u32 *p, s32 n) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void clear_network_info_cipher_pool(void) {
     *network_info_cipher_pool_binding.pool = 0;
     network_info_cipher_pool_binding.pool = 0;
@@ -404,7 +392,7 @@ void clear_network_info_cipher_pool(void) {
 #pragma scheduling off
 #pragma peephole off
 #pragma optimization_level 2
-s32 decrypt_network_info_cipher_blocks(u32 *key, u8 *src, s32 len, u8 *dst) {
+s32 decrypt_network_info_cipher_blocks(u32 *key, NetworkInfoCipherBlock *src, s32 len, NetworkInfoCipherBlock *dst) {
     s32 i;
     NetworkInfoCipherBlock *p;
     NetworkInfoCipherBlock *q;
@@ -414,10 +402,10 @@ s32 decrypt_network_info_cipher_blocks(u32 *key, u8 *src, s32 len, u8 *dst) {
     if ((len & 0xF) != 0) {
         return -2;
     }
-    p = (NetworkInfoCipherBlock *)src;
-    q = (NetworkInfoCipherBlock *)dst;
+    p = src;
+    q = dst;
     for (i = 0; i < (len >> 4); i++) {
-        decrypt_network_info_cipher_block(key, (NetworkInfoCipherBlock *)(p++), (NetworkInfoCipherBlock *)(q++));
+        decrypt_network_info_cipher_block(key, p++, q++);
     }
     return 0;
 }
@@ -431,9 +419,8 @@ u32 *allocate_network_info_cipher_key(u8 *key_data) {
     s32 i;
     u32 *b;
     u32 *a;
-    s32 n;
+    s32 n = *network_info_cipher_pool_binding.pool >> 16;
     NetworkInfoCipherKey *slot;
-    n = *network_info_cipher_pool_binding.pool >> 16;
     for (i = 0; i <= n; i++) {
         if (i == n) {
             return NULL;
@@ -460,8 +447,6 @@ u32 *allocate_network_info_cipher_key(u8 *key_data) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void release_network_info_cipher_key(u32 *mask) {
     *network_info_cipher_pool_binding.pool &= ~*mask;
 }

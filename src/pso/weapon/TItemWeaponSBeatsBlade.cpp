@@ -9,14 +9,14 @@
 
 TItemWeaponSBeatsBlade::~TItemWeaponSBeatsBlade() {}
 
-TItem *TItemWeaponSBeatsBlade::create(u8 *item) {
+TItem *TItemWeaponSBeatsBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSBeatsBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSBeatsBlade::TItemWeaponSBeatsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSBeatsBlade::TItemWeaponSBeatsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
     set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
 }

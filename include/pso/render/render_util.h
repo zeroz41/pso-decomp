@@ -2,6 +2,7 @@
 #define PSO_RENDER_RENDER_UTIL_H
 
 #include "types.h"
+#include <dolphin/gx/GXEnum.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/date.h"
@@ -13,13 +14,13 @@
 
 // The z and alpha-compare state every draw list starts from.
 struct DepthAlphaState {
-    s32 alpha_compare;  // GXCompare for the first alpha test
-    u8 z_before_tex;    // GXSetZCompLoc
-    u8 z_compare;       // GXSetZMode compare enable
-    s32 z_func;         // GXSetZMode GXCompare
-    u8 z_update;        // GXSetZMode update enable
-    u8 alpha_ref;       // reference for the material alpha compare
-    u32 draw_list_mask; // Ginja draw-list mask
+    GXCompare alpha_compare; // the first alpha test
+    u8 z_before_tex;         // GXSetZCompLoc
+    u8 z_compare;            // GXSetZMode compare enable
+    GXCompare z_func;        // GXSetZMode compare function
+    u8 z_update;             // GXSetZMode update enable
+    u8 alpha_ref;            // reference for the material alpha compare
+    u32 draw_list_mask;      // Ginja draw-list mask
 
     void copy(DepthAlphaState *src);
 };
@@ -42,6 +43,16 @@ u32 calc_gx_tile_index(u32 x, u32 y, s16 width);
 void init_tev_swap();
 void set_tev_swap_mode(u8 table);
 void set_tev_swap_channels(u8 r, u8 g, u8 b, u8 a);
+
+// The channels set_tev_swap_channels picks from by index, copied whole onto its stack.
+struct TevChannelTable {
+    GXTevColorChan chan[4];
+};
+
+// The swap tables set_tev_swap_mode picks from by index, copied whole onto its stack.
+struct TevSwapSelTable {
+    GXTevSwapSel sel[4];
+};
 
 void set_cull_none();
 void set_cull_front();
@@ -77,7 +88,7 @@ void set_additive_blend();
 s32 clamp_s32(s32 value, s32 min, s32 max);
 void get_current_date_stamp(CardWriteDate *out);
 void direction_to_rotation_yx(Vec *dir, s32 *rot_a, s32 *rot_b);
-void direction_to_rotation_xz(u8 *dir, s32 *rot_a, s32 *rot_b);
+void direction_to_rotation_xz(const Vec *dir, s32 *rot_a, s32 *rot_b);
 void direction_to_rotation_xy(Vec *dir, s32 *rot_a, s32 *rot_b);
 s32 lerp_angle_half(s32 from, s32 to);
 // out = b - a.

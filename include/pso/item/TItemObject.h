@@ -12,7 +12,7 @@ struct TItemData;
 // A tool: a stackable item used from the inventory. Each kind of tool is a
 // subclass whose apply_use_effect does what using it does.
 struct TItemObject : public TItem {
-    TItemObject(TObject *parent, u8 *item);
+    TItemObject(TObject *parent, TItemData *item);
     virtual ~TItemObject();
     virtual Vec *get_center();
     virtual void update_owned();
@@ -28,9 +28,9 @@ struct TItemObject : public TItem {
     // Copies what an item of this class keeps when it is replaced by a new
     // item code (replace_item_with_new_code) into the new item's data.
     static void carry_over_stats(TItemData *data, TItem *item);
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     // Builds the tool an item code names, through the tool factory table.
-    static TItem *create_tool(u8 *item);
+    static TItem *create_tool(TItemData *item);
     void set_amount(s32 amount);
     u8 get_technique();
     u8 get_pmt_amount();
@@ -54,5 +54,8 @@ void handle_6x66_use_star_atomizer(game_subcommand *subcommand);
 struct TObjPlayer;
 
 void send_star_atomizer_targets(TObjPlayer *player);
+
+// The Star Atomizer's effect: tells the players within range of user; nothing for a NULL user.
+void send_nearby_player_ids(TObjPlayer *user, f32 range);
 
 #endif

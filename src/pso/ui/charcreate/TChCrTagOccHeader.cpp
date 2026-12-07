@@ -48,7 +48,7 @@ s32 TChCrTagOccHeader::is_selected() {
 
 void TChCrTagOccHeader::run_task() {
     TChCrTag::run_task();
-    m_frame = m_frame + 1;
+    m_frame += 1;
 }
 
 void TChCrTagOccHeader::render() {
@@ -58,12 +58,12 @@ void TChCrTagOccHeader::render() {
 void TChCrTagOccHeader::draw_header() {
     vec2f pos = { 393.0f, 82.0f };
     vec2f scale;
-    f32 intensity;
+    f32 intensity = (m_fade) * (m_highlight);
     f32 alpha;
     f32 depth;
     s32 n;
     s32 id;
-    intensity = (m_fade) * (m_highlight);
+    f32 glow;
     if (intensity <= 0.0f) {
         return;
     }
@@ -73,7 +73,7 @@ void TChCrTagOccHeader::draw_header() {
         depth = -3.0625f;
     }
     alpha = intensity / 0.4f;
-    alpha = alpha * alpha;
+    alpha *= alpha;
     if (alpha > 1.0f) {
         alpha = 1.0f;
     }
@@ -102,15 +102,15 @@ void TChCrTagOccHeader::draw_header() {
     } else {
         id = (m_index) + 0xad;
     }
-    intensity = intensity;
+    glow = intensity;
     if (is_selected()) {
         f32 s = sin_table_lookup((m_frame) << 9);
-        intensity = __fmadds(0.25f, s, intensity);
-        if (intensity < 0.0f) {
-            intensity = 0.0f;
-        } else if (intensity > 1.0f) {
-            intensity = 1.0f;
+        glow = __fmadds(0.25f, s, glow);
+        if (glow < 0.0f) {
+            glow = 0.0f;
+        } else if (glow > 1.0f) {
+            glow = 1.0f;
         }
     }
-    draw_ui_sprite_shaded(id, &pos, &scale, -2.125f, intensity, 1.0f);
+    draw_ui_sprite_shaded(id, &pos, &scale, -2.125f, glow, 1.0f);
 }

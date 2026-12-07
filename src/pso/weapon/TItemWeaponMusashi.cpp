@@ -4,14 +4,14 @@
 
 TItemWeaponMusashi::~TItemWeaponMusashi() {}
 
-TItem *TItemWeaponMusashi::create(u8 *item) {
+TItem *TItemWeaponMusashi::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMusashi(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 

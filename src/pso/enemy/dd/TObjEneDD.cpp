@@ -195,9 +195,6 @@ BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
     return new BmlResource(1, descriptor, 0, 0, NULL);
 }
 
-#pragma push
-#pragma scheduling off
-
 void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     archive_filename = other.archive_filename;
     model_filenames = other.model_filenames;
@@ -205,8 +202,6 @@ void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     model_count = other.model_count;
     motion_count = other.motion_count;
 }
-
-#pragma pop
 
 BmlResource *load_enemy_bml_resource_named(BmlResourceDescriptor *descriptor, const char *archive_filename) {
     BmlResourceDescriptor copy;
@@ -256,7 +251,7 @@ void TObjEneDD::init_common_from(TObjBase *source) {
     reset_state_fields();
     room = source->room;
     set_group = source->set_group;
-    rng.set_seed((int)(this->entity_id + area_random_seed));
+    rng.set_seed(this->entity_id + area_random_seed);
 }
 
 void TObjEnemy::submit_default_cursor_candidate() {
@@ -282,7 +277,7 @@ void TObjEneDD::clear_attack_receipts() {
 }
 
 int TObjEneBm3Fly::was_hit_by_ranged() {
-    return (this->hit_flags >> 1) & 0x1;
+    return (this->hit_flags & 0x2) != 0;
 }
 
 void TObjEnemy::refresh_and_send_entity_flags() {
@@ -392,7 +387,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
 
     best = NO_ENTITY_ID;
     base = TLobby::get_game_mode();
-    count = TObjEneDD::get_enemy_count();
+    count = get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(base + i);
         if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive()) {
@@ -410,8 +405,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy(f32 range) {
     return this->enemy_nearest_visible_enemy_sq(range * range);
 }
 
-CsnHit *TObjEneDD::snap_to_ground_at(u8 *dest) {
-    const Vec *target = reinterpret_cast<const Vec *>(dest);
+CsnHit *TObjEneDD::snap_to_ground_at(Vec *target) {
     Vec probe;
     CsnHit *hit;
     probe.x = target->x;
@@ -474,7 +468,7 @@ void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) 
     this->wall_probe_failures++;
     v.x = n->contact->normal.z;
     v.z = -n->contact->normal.x;
-    normalize_vector_xz((&v));
+    normalize_vector_xz(&v);
     if (FUSED_MUL_ADD(dx, v.x, dz * v.z) >= 0.0f) {
         dx = v.x;
         dz = v.z;
@@ -512,45 +506,38 @@ void TObjEneDD::calc_wall_clamped_destination(Vec *out, f32 dx, f32 dz, f32 dist
     out->z = __fmadds(dz, dist, this->position.z);
 }
 
-// Keep coordinate reads and writes in order if the target aliases position.
-CsnHit *TObjEneDD::try_move_actor_xz_on_ground(const Vec *shot) {
-    volatile Vec &current = position;
-    volatile Vec &previous = prev_position;
-    const volatile Vec &target = *shot;
+CsnHit *TObjEneDD::try_move_actor_xz_on_ground(Vec *shot) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(const_cast<Vec *>(shot)));
+    hit = snap_to_ground_at(shot);
     if (hit != NULL) {
-        previous.x = current.x;
-        previous.y = y;
-        previous.z = current.z;
-        current.x = target.x;
-        current.z = target.z;
+        prev_position.x = position.x;
+        prev_position.y = y;
+        prev_position.z = position.z;
+        position.x = shot->x;
+        position.z = shot->z;
         VecCopy(&ground_normal, &hit->contact->normal);
         ground_probe_failures = 0;
     } else {
-        ground_probe_failures = ground_probe_failures + 1;
+        ground_probe_failures += 1;
     }
     return hit;
 }
 
-CsnHit *TObjEneDD::move_xz_on_ground(const Vec *dest) {
-    volatile Vec &current = position;
-    volatile Vec &previous = prev_position;
-    const volatile Vec &target = *dest;
+CsnHit *TObjEneDD::move_xz_on_ground(Vec *dest) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(const_cast<Vec *>(dest)));
+    hit = snap_to_ground_at(dest);
     if (hit != NULL) {
         VecCopy(&ground_normal, &hit->contact->normal);
     }
-    previous.x = current.x;
-    previous.y = y;
-    previous.z = current.z;
-    current.x = target.x;
-    current.z = target.z;
+    prev_position.x = position.x;
+    prev_position.y = y;
+    prev_position.z = position.z;
+    position.x = dest->x;
+    position.z = dest->z;
     ground_probe_failures = 0;
     return hit;
 }
@@ -607,12 +594,7 @@ void TObjEneDD::move_to_wall_clamped_destination(f32 dx, f32 dz, f32 dist) {
 }
 
 int TObjEneDD::has_move_failures(s32 limit) {
-    u8 failed;
-    failed = 0;
-    if ((wall_probe_failures >= limit) || (ground_probe_failures >= limit)) {
-        failed = 1;
-    }
-    return failed;
+    return (wall_probe_failures >= limit) || (ground_probe_failures >= limit);
 }
 
 void TObjEneDD_ST::set_active() {
@@ -695,11 +677,11 @@ s32 TObjEneDD::has_body_contact() {
 
 void set_collider_contact_high(CollisionBody *body) {
     body->flags |= COLLISION_BODY_HIGH;
-    body->flags &= ~(u32)COLLISION_BODY_LOW;
+    body->flags &= ~COLLISION_BODY_LOW;
 }
 
 void set_collider_contact_low(CollisionBody *body) {
-    body->flags &= ~(u32)COLLISION_BODY_HIGH;
+    body->flags &= ~COLLISION_BODY_HIGH;
     body->flags |= COLLISION_BODY_LOW;
 }
 
@@ -716,12 +698,7 @@ s32 is_player_entity_id(u16 id) {
 }
 
 int is_enemy_entity_id(u16 id) {
-    u8 is_enemy;
-    is_enemy = 0;
-    if ((id >= 0x1000U) && (id < 0x4000U)) {
-        is_enemy = 1;
-    }
-    return is_enemy;
+    return (id >= 0x1000U) && (id < 0x4000U);
 }
 
 s32 TObjBase::is_valid_target() {
@@ -784,35 +761,32 @@ void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *pa
 }
 
 void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
-    TObjEneDD::setup_instance(owner, pos, params, NULL);
+    setup_instance(owner, pos, params, NULL);
 }
 
 void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
     TObjEneDD::setup_instance(owner, &owner->position, params, NULL);
 }
 
-void TObjEneDD::emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
-                                  AreaAttackHistory *attack_history) {
-    obj_ene_dd_instance->set_owner(owner);
+void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {
+    obj_ene_dd_instance->set_owner(this);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
-    // Store the hitbox flags before rereading the radius for dispatch.
-    static_cast<volatile CollisionBody *>(obj_ene_dd_instance->bodies)->flags = 0x9D03;
-    f32 radius = static_cast<const volatile DragonAttackParams *>(params)->radius;
+    obj_ene_dd_instance->bodies->flags = 0x9D03;
+    f32 radius = params->radius;
     if (radius > 100.0f) {
-        obj_ene_dd_instance->area_attack_deliver_physical(const_cast<AreaAttackContact *>(&params->contact),
-                                                          attack_history, radius);
+        obj_ene_dd_instance->area_attack_deliver_physical(&params->contact, attack_history, radius);
         return;
     }
-    obj_ene_dd_instance->call_vt16_with_default(const_cast<AreaAttackContact *>(&params->contact), attack_history);
+    obj_ene_dd_instance->call_vt16_with_default(&params->contact, attack_history);
 }
 
-void TObjEneDD::emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params) {
-    TObjEneDD::emit_enemy_effect(owner, pos, params, NULL);
+void TObjEneDD::emit_effect(const Vec *pos, const DragonAttackParams *params) {
+    emit_enemy_effect(pos, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
-    TObjEneDD::emit_enemy_effect(this, &position, params, NULL);
+    emit_enemy_effect(&position, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
@@ -884,13 +858,13 @@ void TObjEneDD::disable_body_collision() {
 void TObjEneDD::set_intangible() {
     this->set_invulnerable();
     this->disable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags | (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+    this->actorFlags |= (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneDD::clear_intangible() {
     this->clear_invulnerable();
     this->enable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneDD::set_colliders_contact_high() {
@@ -963,7 +937,7 @@ void TObjEneDD::update_primary_light() {
 
 void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale) {
     s32 rot[3];
-    direction_to_rotation_xz((u8 *)normal, &rot[0], &rot[2]);
+    direction_to_rotation_xz(normal, &rot[0], &rot[2]);
     push_matrix();
     post_translate_matrix(&position->x);
     translate_matrix(0, 0.0f, 0.3f, 0.0f);
@@ -983,7 +957,7 @@ void TObjEneDD::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
 }
 
 void TObjEneDD::enable_model_depth_write() {
-    model_render_flags = (model_render_flags & 0xfffffbff);
+    model_render_flags &= ~0x400;
 }
 
 void TObjEneDD::render_minimap_dot() {
@@ -1031,7 +1005,7 @@ void TObjEneDD::release_cutscene_players() {
 }
 
 s32 TObjEneDD::check_v2_mode() {
-    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+    if ((enable_v2_features != 0) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
         return 1;
     }
     return 0;
@@ -1043,7 +1017,7 @@ s32 TObjEneDD::clamp_frame_index(s32 frame) {
 
     idx = frame;
     limit = 14;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         limit = 29;
     }
     if (idx < 0) {
@@ -1062,7 +1036,7 @@ void TObjEneDD::init_lights() {
 }
 
 TObjEneDD_ST::TObjEneDD_ST(TObject *parent) : TObjEneDD(parent) {
-    m_name = TObjEneDD_ST::name;
+    m_name = name;
     this->enemy_clear_target();
     init_float_params();
     enemy_init_acquire_period(30);
@@ -1221,8 +1195,7 @@ void TObjEneDD_ST::turn_and_calc_shot_destination(Vec *shot_pos, s32 iscale, f32
 
     dist = scale;
     turn_toward_target_direction(iscale);
-    this->calc_shot_position(shot_pos, (f32)(sin_table_lookup(this->rotation.y)),
-                             (f32)(cos_table_lookup(this->rotation.y)), dist);
+    this->calc_shot_position(shot_pos, sin_table_lookup(this->rotation.y), cos_table_lookup(this->rotation.y), dist);
 }
 
 void TObjEneDD_ST::turn_and_calc_slide_destination(Vec *out, s32 max_step, f32 distance) {
@@ -1232,7 +1205,7 @@ void TObjEneDD_ST::turn_and_calc_slide_destination(Vec *out, s32 max_step, f32 d
     dist = distance;
     turn_toward_target_direction(max_step);
     dz = cos_table_lookup(this->rotation.y);
-    calc_wall_slide_destination(out, (f32)(sin_table_lookup(this->rotation.y)), (dz), (dist));
+    calc_wall_slide_destination(out, sin_table_lookup(this->rotation.y), dz, dist);
 }
 
 void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32 distance) {
@@ -1240,8 +1213,7 @@ void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32
 
     dist = distance;
     turn_toward_target_direction(max_step);
-    calc_wall_clamped_destination(out, (f32)(sin_table_lookup(this->rotation.y)),
-                                  (f32)((f32)cos_table_lookup(this->rotation.y)), (dist));
+    calc_wall_clamped_destination(out, sin_table_lookup(this->rotation.y), cos_table_lookup(this->rotation.y), dist);
 }
 
 CsnHit *TObjEneDD_ST::enemy_turn_and_move_shot_step(s32 iscale, f32 scale) {
@@ -1269,7 +1241,7 @@ CsnHit *TObjEneDD_ST::enemy_turn_and_move_xz_clamped(s32 max_step, f32 distance)
 }
 
 s32 TObjEneDD_ST::update_status_effects() {
-    if (is_player_entity_id(target_id) && (get_player_by_client_id(target_id) == 0U)) {
+    if (is_player_entity_id(target_id) && (get_player_by_client_id(target_id) == NULL)) {
         this->enemy_clear_target();
     }
     return TObjEneDD::update_status_effects();
@@ -1280,7 +1252,7 @@ s32 TObjEneDD_ST::enemy_check_target_valid() {
     if (id == NO_ENTITY_ID) {
         return 0;
     }
-    if (find_entity_by_id(id) == 0U) {
+    if (find_entity_by_id(id) == NULL) {
         this->enemy_clear_target();
         return 0;
     }
@@ -1292,7 +1264,7 @@ s32 TObjEneDD_ST::enemy_has_live_target() {
     if (id == NO_ENTITY_ID) {
         return 0;
     }
-    if (find_entity_by_id(id) == 0U) {
+    if (find_entity_by_id(id) == NULL) {
         this->enemy_clear_target();
         return 0;
     }

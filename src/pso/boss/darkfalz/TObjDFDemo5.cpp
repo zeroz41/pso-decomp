@@ -36,7 +36,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     BmlResource *res;
     int id;
     s32 i;
-    m_name = TObjDFDemo5::name;
+    m_name = name;
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();
@@ -107,11 +107,9 @@ void TObjDFDemo5::render() {
 }
 
 void TObjDFDemo5::draw_fading_motion() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     f32 part_frame;
-    s32 t;
-    alpha = 1.0f;
-    t = timer;
+    s32 t = timer;
     if (t >= 240) {
         return;
     }

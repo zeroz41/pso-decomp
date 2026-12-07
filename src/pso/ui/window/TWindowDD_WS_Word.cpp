@@ -27,7 +27,7 @@ TWindowDD_WS_WordLayout word_select_page_layout = {
     1,
     { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
-__declspec(section ".data") f32 word_page_position[2] = { word_page_x, word_page_y };
+__declspec(section ".data") NJS_POINT2 word_page_position = { word_page_x, word_page_y };
 WindowDescriptor word_select_page_descriptor = {
     { word_page_width, word_page_height },
     word_page_depth,
@@ -41,7 +41,7 @@ TWindowDD_WS_Word *TWindowDD_WS_Word::create(s32 element_list, s32 rows) {
 }
 
 TWindowDD_WS_Word::TWindowDD_WS_Word(s32 list_id, s32 visible_count)
-    : TWindowBase((u8 *)&word_select_page_descriptor, 4, (u8 *)word_page_position) {
+    : TWindowBase(&word_select_page_descriptor, 4, &word_page_position) {
     m_name = class_name;
     visible_row_count = visible_count;
     strip_point_index = 0;
@@ -121,11 +121,10 @@ void TWindowDD_WS_Word::set_pos_and_data(f32 x) {
 }
 
 void TWindowDD_WS_Word::load_element_list() {
-    TWindowDDValueList *e;
+    TWindowDDValueList *e = TWindowDD::get_element_ptr(element_list_id);
     s32 i;
     s32 n;
     WindowTextEntry *ent;
-    e = TWindowDD::get_element_ptr(element_list_id);
     if (e != NULL) {
         token_count = e->count;
         token_ids = new s16[token_count];
@@ -187,9 +186,6 @@ void TWindowDD_WS_Word::init_and_mark_text_refresh() {
     needs_text_refresh = 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowDD_WS_Word::run_task() {
     s32 count;
     s32 first_visible;
@@ -202,60 +198,60 @@ void TWindowDD_WS_Word::run_task() {
     if (can_accept_input()) {
         if (TWindowDD::apply_both_choices(&state_flags, 0x20) != 0) {
             index = selected_token_index;
-            if (index < (s32)(token_count - 1)) {
+            if (index < (token_count - 1)) {
                 switch (can_scroll(1)) {
                 case 0:
-                    selected_row = (s32)(selected_row + 1);
+                    selected_row += 1;
                     break;
                 case 1:
-                    scroll_offset = (f32)(scroll_offset + window_dd_row_height);
+                    scroll_offset += window_dd_row_height;
                     break;
                 }
                 add_scroll_offset(1);
             } else {
-                add_scroll_offset((int)(-index));
+                add_scroll_offset(-index);
                 selected_row = 0;
                 scroll_offset = 0.0f;
             }
         } else if (TWindowDD::apply_both_choices(&state_flags, 0x10) != 0) {
-            if ((s32)selected_token_index > 0) {
+            if (selected_token_index > 0) {
                 switch (can_scroll(-1)) {
                 case 0:
-                    selected_row = (s32)(selected_row - 1);
+                    selected_row -= 1;
                     break;
                 case 1:
-                    scroll_offset = (f32)(scroll_offset - window_dd_row_height);
+                    scroll_offset -= window_dd_row_height;
                     break;
                 }
                 add_scroll_offset(-1);
             } else {
-                selected_row = (s32)(visible_entry_count - 1);
-                add_scroll_offset((int)((token_count - selected_token_index) - 1));
-                scroll_offset = (f32)(window_dd_row_height * (f32) - (selected_token_index - selected_row));
+                selected_row = visible_entry_count - 1;
+                add_scroll_offset((token_count - selected_token_index) - 1);
+                scroll_offset = window_dd_row_height * (f32) - (selected_token_index - selected_row);
             }
         } else if ((TWindowDD::apply_both_choices(&state_flags, 0x10000) != 0) &&
-                   ((s32)selected_token_index < (s32)(token_count - 1))) {
+                   (selected_token_index < (token_count - 1))) {
             if (needs_scroll()) {
                 rows = visible_row_count;
                 last_row = rows - 1;
                 last_visible = selected_token_index + (rows - (selected_row + 1));
                 count = token_count;
                 steps = last_row;
-                if ((s32)(last_visible + last_row) >= count) {
+                if ((last_visible + last_row) >= count) {
                     steps = (count - last_visible) - 1;
                 }
                 if (steps <= 0) {
                     selected_row = last_row;
-                    add_scroll_offset((int)((token_count - 1) - selected_token_index));
+                    add_scroll_offset((token_count - 1) - selected_token_index);
                 } else {
                     add_scroll_offset(steps);
-                    scroll_offset = (f32)__fmadds((f32)steps, window_dd_row_height, scroll_offset);
+                    scroll_offset = __fmadds((f32)steps, window_dd_row_height, scroll_offset);
                 }
             } else {
-                selected_row = (s32)(token_count - 1);
-                add_scroll_offset((int)((token_count - 1) - selected_token_index));
+                selected_row = token_count - 1;
+                add_scroll_offset((token_count - 1) - selected_token_index);
             }
-        } else if ((TWindowDD::apply_both_choices(&state_flags, 0x20000) != 0) && ((s32)selected_token_index > 0)) {
+        } else if ((TWindowDD::apply_both_choices(&state_flags, 0x20000) != 0) && (selected_token_index > 0)) {
             if (needs_scroll()) {
                 steps_up = visible_row_count - 1;
                 first_visible = selected_token_index - selected_row;
@@ -264,14 +260,14 @@ void TWindowDD_WS_Word::run_task() {
                 }
                 if (steps_up <= 0) {
                     selected_row = 0;
-                    add_scroll_offset((int)(-selected_token_index));
+                    add_scroll_offset(-selected_token_index);
                 } else {
-                    add_scroll_offset((int)(-steps_up));
-                    scroll_offset = (f32)__fnmsubs((f32)steps_up, window_dd_row_height, scroll_offset);
+                    add_scroll_offset(-steps_up);
+                    scroll_offset = __fnmsubs((f32)steps_up, window_dd_row_height, scroll_offset);
                 }
             } else {
                 selected_row = 0;
-                add_scroll_offset((int)(-selected_token_index));
+                add_scroll_offset(-selected_token_index);
             }
         }
     }
@@ -279,8 +275,6 @@ void TWindowDD_WS_Word::run_task() {
     update_fade();
     update_window_entry_list(&entry_list);
 }
-
-#pragma pop
 
 void TWindowDD_WS_Word::use_active_strips() {
     strip_point_index = 0;
@@ -332,8 +326,8 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
 #pragma fp_contract on
 
 void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
-    WindowVertex verts[8];
-    WindowVertex *v;
+    NJS_TEXTURE_VTX verts[8];
+    NJS_TEXTURE_VTX *v;
     s32 tex;
     s32 count;
     f32 y1;
@@ -375,7 +369,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     v0 *= window_dd_texel_scale;
     v1 *= window_dd_texel_scale;
     frac = window_dd_row_height * fractional_part(-scroll_offset / window_dd_row_height);
-    if (0.0f != frac) {
+    if (frac != 0.0f) {
         count = visible_row_count - 1;
         if (frac < 0.0f) {
             part = frac + window_dd_row_height;
@@ -415,7 +409,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
             y0 = y1;
         }
     }
-    if (0.0f != frac) {
+    if (frac != 0.0f) {
         yb = __fmadds(0.5f * frame_size[1], s, c);
         v = verts;
         for (s32 i = 0; i < 4; i++) {
@@ -451,12 +445,11 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
 #pragma fp_contract reset
 
 void TWindowDD_WS_Word::render() {
-    WindowDrawContext *entry;
+    WindowDrawContext *entry = draw_default_entry();
     WindowTextEntry *item;
     s32 idx;
     s32 i;
     s32 j;
-    entry = draw_default_entry();
     calc_inner_rect(entry);
     draw_word_row_strips(entry);
     if (needs_text_refresh != 0) {

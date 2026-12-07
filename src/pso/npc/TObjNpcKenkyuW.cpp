@@ -51,7 +51,7 @@ void TObjNpcKenkyuW::destroy_instance() {
     }
 }
 
-void *TObjNpcKenkyuW::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcKenkyuW::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcKenkyuW(control, set_data);
 }

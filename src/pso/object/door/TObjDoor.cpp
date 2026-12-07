@@ -278,17 +278,12 @@ void TObjDoor::draw_closed_glow() {
 
 void TObjDoor::update_closing() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDoor::update_opening_glow() {
     this->glow -= 0.05f;
     if (this->glow < 0.0f) {
         this->glow = 0.0f;
     }
 }
-
-#pragma pop
 
 void TObjDoor::update_open() {}
 
@@ -306,7 +301,7 @@ void TObjDoor::draw_locked() {
     color.a = this->glow;
     set_constant_material(&color);
     DoorModelSet *g0 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g0->sign->ginja_model, ((u16)this->label));
+    set_ginja_model_texture_slot(g0->sign->ginja_model, (u16)this->label);
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
@@ -340,7 +335,7 @@ void TObjDoor::draw_closed() {
     color.a = this->glow;
     set_constant_material(&color);
     DoorModelSet *g0 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g0->sign->ginja_model, ((u16)this->label));
+    set_ginja_model_texture_slot(g0->sign->ginja_model, (u16)this->label);
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
@@ -383,7 +378,7 @@ void TObjDoor::draw_opening() {
     color.a = this->glow;
     set_constant_material(&color);
     DoorModelSet *g0 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g0->sign->ginja_model, ((u16)this->label));
+    set_ginja_model_texture_slot(g0->sign->ginja_model, (u16)this->label);
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;

@@ -456,20 +456,20 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                 if (TObjEneEpsilonBody::is_orbit_paused() == 1) {
                     flags &= ~4;
                     state_step = ORBIT_STEP_PAUSED;
-                } else if (body->test_flag_20() != 1) {
-                    goto orbit;
+                    break;
                 }
-            } else {
-            orbit:
-                orbit_angle += orbit_angle_step;
-                set_orbit_destination(orbit_angle);
-                update_velocity();
-                this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z,
-                                                  epsilon_guard_movement_params->orbit_speed);
+                if (body->test_flag_20() == 1) {
+                    break;
+                }
             }
+            orbit_angle += orbit_angle_step;
+            set_orbit_destination(orbit_angle);
+            update_velocity();
+            this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z,
+                                              epsilon_guard_movement_params->orbit_speed);
             break;
         case ORBIT_STEP_PAUSED:
-            if ((find_entity_by_id(body_id) != 0U) && !TObjEneEpsilonBody::is_orbit_paused()) {
+            if ((find_entity_by_id(body_id) != NULL) && !TObjEneEpsilonBody::is_orbit_paused()) {
                 flags |= 4;
                 state_step = ORBIT_STEP_ORBIT;
             }
@@ -605,7 +605,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     fade->update();
     if (fade->updateFromCamera(&this->body_center) != 0) {
         fade->set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -613,13 +613,13 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
         }
     } else if (this->mode == STATE_FADE_OUT) {
         this->fade.set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x200) {
+    } else if (main_task.get_task_flags() & 0x200) {
         model_render_flags = saved_model_render_flags;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -631,13 +631,13 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     post_translate_matrix(&this->position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, this->rotation.y);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     epsilon_guard_camera_step = 0;
     epsilon_guard_camera_ctrl_ptr = &this->effect_anchor;
     this->effect_anchor.x = 0.0f;
     this->effect_anchor.y = 0.0f;
     this->effect_anchor.z = 0.0f;
-    set_chunk_model_node_callback(TObjEneEpsilonGuard::advance_camera_ctrl_step);
+    set_chunk_model_node_callback(advance_camera_ctrl_step);
     toggle_particle_effect();
     if (detail == 1) {
         this->TObjMotion::draw();
@@ -661,7 +661,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
 void TObjEneEpsilonGuard::render_guard_effect() {
     f32 scale;
 
-    if ((flags & 0x20) && ((s32)main_task.get_task_flags() & 0x200)) {
+    if ((flags & 0x20) && (main_task.get_task_flags() & 0x200)) {
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);
@@ -713,7 +713,7 @@ s32 TObjEneEpsilonGuard::is_guard_ready() {
     if (flags & 0x20) {
         return 0;
     }
-    return (flags & 4) ? 1 : 0;
+    return (flags & 4) != 0;
 }
 
 s32 TObjEneEpsilonGuard::is_state_flag_set() {
@@ -726,7 +726,7 @@ s32 TObjEneEpsilonGuard::is_state_flag_set() {
     if (flags & 0x20) {
         return 0;
     }
-    return (flags & 4) ? 1 : 0;
+    return (flags & 4) != 0;
 }
 
 s32 TObjEneEpsilonGuard::is_guard_active() {

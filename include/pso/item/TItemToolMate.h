@@ -5,10 +5,10 @@
 
 class TItemToolMate : public TItemObject {
 public:
-    TItemToolMate(TObject *parent, u8 *item);
+    TItemToolMate(TObject *parent, TItemData *item);
     virtual ~TItemToolMate();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

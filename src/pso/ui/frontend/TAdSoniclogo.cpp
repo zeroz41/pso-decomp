@@ -26,9 +26,9 @@ void load_sonic_logo_texture() {
 void free_sonic_logo_texture() {}
 
 TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
-    m_name = TAdSoniclogo::class_name;
+    m_name = class_name;
     m_wait_frames = 0;
-    TAdSoniclogo::state = LOGO_STATE_FADE_IN;
+    state = LOGO_STATE_FADE_IN;
     TLogo::exit_requested_flag = 0;
     init_logo_state(1);
     new TScreenFadeIn(tl_00, request_destroy);
@@ -37,12 +37,12 @@ TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
 TAdSoniclogo::~TAdSoniclogo() {}
 
 void TAdSoniclogo::run_task() {
-    switch (TAdSoniclogo::state) {
+    switch (state) {
     case LOGO_STATE_FADE_IN:
         break;
     case LOGO_STATE_SHOW:
         if (++m_wait_frames > 60) {
-            TAdSoniclogo::state = LOGO_STATE_FADE_OUT;
+            state = LOGO_STATE_FADE_OUT;
             new TScreenFadeOut(tl_00, TLogo::request_exit);
         }
         break;
@@ -57,5 +57,5 @@ void TAdSoniclogo::render() {
 
 void TAdSoniclogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    TAdSoniclogo::state = LOGO_STATE_SHOW;
+    state = LOGO_STATE_SHOW;
 }

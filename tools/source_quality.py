@@ -112,6 +112,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("decl_mismatch", "Declarations that disagree with their definition",
        "s32 draw_sprite(s32 id); defined as void draw_sprite(u8 id)", _NEVER, "linkage",
        fix="include the owner's header in place of the local declaration; if the two disagree, " + _FIX_TYPE),
+    _p("extern_c_member_def", 'extern "C" blocks around member definitions',
+       'extern "C" { void TWidget::update() {', _NEVER, "linkage", sources_only=True,
+       fix='drop the extern "C" block around the members (they keep C++ linkage either way); a free function in '
+           "the block whose symbol is C gets extern \"C\" from its header's prototype"),
     _p("self_param", "self receivers in C++", "void widget_draw(TWidget *self)", _NEVER, "linkage"),
     # a definition under extern "C" whose symbol is mangled, or any extern "C" declaration after a declaration the
     # unit gives C++ linkage: CodeWarrior keeps the first linkage, so the build matches while the source says C
@@ -161,14 +165,31 @@ CATALOG: tuple[Pattern, ...] = (
     _p("scalar_view", "Objects indexed as scalars", "((s16 *)this)[9], ((u32 *)widget)[i]", _NEVER, "layout"),
     _p("byte_view", "Values read a byte at a time", "((u8 *)&value)[3]", _NEVER, "layout",
        fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
+    _p("byte_arg", "Objects passed to functions as bytes", "copy_join_lobby_entry((u8 *)&e, (u8 *)entries)",
+       _NEVER, "layout",
+       fix="give the parameter the object's type, `const TPlyJoinLobbyEntry *`, and pass `&e` (a call through a "
+           "function pointer: the typedef's parameter); a copy of a whole object is an assignment or the class's "
+           "copy constructor"),
+    _p("byte_param_view", "Byte parameters the body reads as a record", "TItem(u8 *item) { ((TItemData *)item)->",
+       _NEVER, "layout", fix="declare the parameter as the record, `TItemData *item`, and pass the record; a raw "
+                             "file or packet becomes records where it is read, with one cast there"),
+    _p("cast_chain", "Pointer casts of byte or void casts", "(TWidget *)(u8 *)&w, (T *)((void *)p)", _NEVER,
+       "layout", fix="one cast to the type wanted, `(TWidget *)p`, or none: the inner cast changes nothing the "
+                     "outer one does not"),
     _p("byte_count", "Byte counts written as numbers", "memcpy(dst, src, 0x30), sys_alloc(0x1C)", _NEVER, "layout",
-       fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element)"),
+       fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element); a count of 4 "
+           "that clears or copies one pointer-sized slot is that slot's size, `memset(messages[i], 0, "
+           "sizeof(*messages[i]))`"),
     _p("size_assert", "Hand-written size asserts", "typedef char check[sizeof(T) == 8 ? 1 : -1];", _NEVER,
        "layout"),
     _p("blob_type", "Size-named blob types", "ByteBlock_28", r"\bByteBlock_?(?:0x)?[0-9A-Fa-f]{1,4}\b", "layout",
        needle=r"ByteBlock"),
     _p("overlay_type", "Structs only reached by casts", "struct PhaseView { u8 pad[0x28]; s32 phase; };", _NEVER,
        "layout"),
+    _p("duplicate_type", "Record types copied under another name", "(RadarDot *)&radar_marker_buffer (RadarMarker's "
+       "fields)", _NEVER, "layout",
+       fix="keep the type the owner header declares, convert every use of the copy and drop the cast; run "
+           "tools/sym_sync.py --write if a mangled name changes"),
     # types
     _p("fp_cast", "Function-pointer casts", "((void (*)(T *))p)(x)",
        r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*(?!\(\s*" + _INT_TYPE + r"\s*\))[\w(*&]",
@@ -204,10 +225,17 @@ CATALOG: tuple[Pattern, ...] = (
        + r"\s*\)\s*[\w.\->]+(?:\s*\([^()]*\))?\s*\)?\s*[-+]", "types"),
     _p("repeat_cast", "Values cast to one type again and again", "((TWidget *)p)->x = ((TWidget *)p)->y;", _NEVER,
        "types"),
+    _p("paren_cast_ident", "Casts of parenthesized names", "(s32)(count), (u8 *)(p->buf), (u32)(0xFF000000)",
+       _NEVER, "types", fix="drop the parentheses, `(s32)count`, and the cast too where the value has that type"),
+    _p("zero_u", "Unsigned zeros as whole values", "if (flags != 0U), x = 0U;, return 0U;", _NEVER, "types",
+       fix="plain `0`; a `0U` that makes a signed compare unsigned (`cmplwi`) means the compared value is "
+           "unsigned: declare it so"),
     # casts judged by the declared type of what they cast (typed_casts()): a local, parameter or file-scope variable
     _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types",
        fix="drop the cast: the value has that type already (u16 id; return id;)"),
-    _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types"),
+    _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types",
+       fix="type the parameter or field the value comes from, `TWidget *w`, and convert its callers; a byte view "
+           "of a `void *` parameter, `((u8 *)w)[i]`, only trades byte_count for void_value"),
     _p("pointer_as_int", "Pointers and addresses cast to integers", "f((saddr)&pos), (u32)widget", _NEVER,
        "types"),
     _p("address_int", "Address-sized integers", "uaddr handler; (saddr)value", _NEVER, "types",
@@ -215,6 +243,9 @@ CATALOG: tuple[Pattern, ...] = (
     _p("fn_cast", "Functions cast to another function type", "(PsoCommandFn)handle_6x48", _NEVER, "types",
        fix="give the function, or the table or parameter holding it, the signature it is called with; "
            + _FIX_TYPE),
+    _p("call_cast", "Calls cast to the type they return", "(const char *)get_guild_text(index)", _NEVER, "types",
+       fix="drop the cast: the function returns that type; where the cast drops a const, `(char *)f()`, the value "
+           "is read only: declare what holds it `const char *`"),
     _p("cross_cast", "Pointers cast to an unrelated class", "TPlayer *p; ((TWidget *)p)->f()", _NEVER, "types"),
     _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void",
        fix="pass the pointer itself, it converts to void * by itself; for const data, a const parameter where the "
@@ -231,7 +262,96 @@ CATALOG: tuple[Pattern, ...] = (
        "types", needle=r"define"),
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),
+    _p("self_qual_call", "Own members called through the class name", "TWindowDD::append_char(buf, &pos)",
+       _NEVER, "decompiler",
+       fix="drop `C::`: a member calls its own class's members unqualified; keep it only to call a virtual "
+           "non-virtually"),
+    _p("base_qual_call", "Inherited members called through the base class name", "TObjEneDD::check_v2_mode(...)",
+       _NEVER, "decompiler",
+       fix="drop `Base::`: a member calls what its class inherits unqualified; keep it only to call a virtual "
+           "non-virtually or to reach a member the class or a class between hides"),
+    _p("self_qual_data", "Own statics, enumerators and types named through the class name",
+       "m_name = TObjBoss7Dust::name;", _NEVER, "decompiler", needle=r"::",
+       fix="drop `C::`: inside a member of C, `name` already finds C's static members, enumerators and nested "
+           "types; keep it only where a local of the same name hides the member"),
+    _p("base_this_cast", "Casts of this to its own base class", "((TItemWeapon *)this)->get_tp()", _NEVER,
+       "types", fix="the member as it is, `get_tp()`, or `TItemWeapon::get_tp()` where the class hides a "
+                    "non-virtual one; a cast of this to a class it derives from changes nothing"),
+    _p("int_double_cast", "Widening casts under another cast", "(f32)(s32)adv for u8 adv", _NEVER, "types",
+       fix="convert the value as it is declared, `(f32)adv`; on assignment to an int drop the outer cast "
+           "(`(s32)(u16)x` -> `(u16)x`); a signed step before a float or a signed compare is real on CW, so write "
+           "the wrap as `x & 0xFFFF`, or fix the declaration (a parameter declared s32 that is an s16)"),
     # decompiler output
+    _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
+       fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
+           "the size of a type that is wrong; then drop the array"),
+    _p("fake_array", "Local arrays only used at element 0", "s16 buf[8]; buf[0] = 1; f(&buf[0]);", _NEVER,
+       "decompiler",
+       fix="a scalar of the element type, `s16 type;` and `&type`; where `&buf[0]` is cast to another type, a "
+           "local of that type; the rest of the array's space belongs to another local or to an inline's locals"),
+    _p("open_coded_inline", "Inline bodies written out again", "tmp.len = e->len; ret = udp_send(e->socket, &tmp);"
+       " beside an inline with that body", _NEVER, "decompiler",
+       fix="call the inline, `ret = dns_send_query(e, found);`, and drop the locals the written-out copy declared for "
+           "it (they are often dummy_local or fake_array hits); a function whose whole body is the inline's calls it"),
+    _p("volatile_pun", "Plain objects read or written as volatile", "*(const volatile f32 *)&divisor, "
+       "((volatile u16 *)ids)[i]", _NEVER, "decompiler",
+       fix="read or write the object as it is declared, `panarms_beam_up_speed`; a volatile that keeps a load or a "
+           "store in place stands for the original's statement order or a local it kept; a hardware register is "
+           "volatile in its own declaration (`vu16 *`) and an integer address cast is not counted"),
+    _p("repeat_define", "Macros defined twice in one file", "#define TOBJECT_CPP ... #define TOBJECT_CPP", _NEVER,
+       "decompiler",
+       fix="drop the second #define: the first already holds wherever the second is reached; a header that needs "
+           "the macro gets it from the first, so keep that one before the first include that tests it"),
+    _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
+       fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
+           "a while as `b test; body; test: ...; bne body`"),
+    _p("once_loop", "Loops that never repeat", "while (busy()) { code = -1; return -1; }", _NEVER, "decompiler",
+       fix="an if: a loop whose body always leaves is a form picked for CW's block order; find the flow the "
+           "original had (the test is often inlined or shared with a real loop)"),
+    _p("this_null", "this tested against NULL", "if (this == NULL || !is_active())", _NEVER, "decompiler",
+       fix="this is never null: the test is a caller's null-checked call written out in the member; give the "
+           "class a static inline that takes the pointer, `if (TObjPlayer::is_active(player))`, or test the "
+           "pointer where the caller has it"),
+    _p("comma_expr", "Comma expressions", "obj = (0, &request); f((0, x))", _NEVER, "decompiler",
+       fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it; "
+           "a condition `(x = y, x OP k)` is `(x = y) OP k` (if the operands come out swapped, nest the ifs); a "
+           "comma that only delays an operation is often an in-place compound, `t *= t`"),
+    _p("self_cast_assign", "Casts of a variable combined with itself", "this->flags = (s32)(this->flags | 0xC00);",
+       _NEVER, "decompiler", fix="the compound assignment, `this->flags |= 0xC00;`: a 32-bit cast of a 32-bit "
+                                 "result changes nothing"),
+    _p("zero_multiply", "Multiplications by zero", "u8 *lo = &p[(page == other) * 0];", _NEVER, "decompiler",
+       fix="the value it is, `p` or `0`; if bytes change, the other operand is code the original runs: write the "
+           "call or statement it belongs to (often an inline whose result goes unused)"),
+    _p("cntlzw_bool", "Leading-zero counts as tests", "(u32)__cntlzw(flags & 4) >> 5", _NEVER, "decompiler",
+       fix="the test it computes, `(flags & 4) == 0`, `!(a < b)`; CW emits the same cntlzw/srwi for it (if a "
+           "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`, `a == b ? 1 : 0` with the "
+           "operands in the subtraction's order; float and flag tests take the if-form)"),
+    _p("pragma_balance", "Unbalanced pragma push and pop", "#pragma push with no #pragma pop", _NEVER, "decompiler",
+       fix="close each `#pragma push` with a `#pragma pop` in the same file, around the code that needs it"),
+    _p("complement_mask", "Masks spelled as the bits they keep", "flags &= 0xFFFFFEFF;", _NEVER, "decompiler",
+       fix="the complement of what is cleared, `flags &= ~0x100;`, by its name where the bit has one "
+           "(`&= ~STATE_ACTIVE`); `(size + 0x1F) & ~0x1F` for an alignment"),
+    _p("yoda_float_cmp", "Float literals on the left of an equality", "0.0f == get_health()", _NEVER, "decompiler",
+       fix="the value first, `get_health() == 0.0f`; CW compares the same either way for == and !=, while an "
+           "ordered compare keeps the order written (fcmpo), so `0.0f < x` is left as it is"),
+    _p("ternary_bool", "Truth values chosen with ?:", "return x == 4 ? 1 : 0;", _NEVER, "decompiler",
+       fix="the test itself, `return x == 4;`, `!c` for `c ? 0 : 1`; where bytes change (CW branches over a ?: "
+           "and sets a plain test) the ?: is the original's: list the line in KEPT_FORMS with the reason"),
+    _p("flag_var_bool", "Truth values built in a local", "r = 0; if (c) { r = 1; } return r;", _NEVER,
+       "decompiler", fix="return the test, `return c;` (`!c` for 1 then 0); in a function that returns an int CW "
+                         "turns a returned test into a bool (`clrlwi`), so there the local can be the original's"),
+    _p("empty_then", "Empty then branches", "if (c) { } else { f(); }", _NEVER, "decompiler",
+       fix="the opposite test, `if (!c) { f(); }`, or the inverted compare on integers (`a > b` for `a <= b`)"),
+    _p("bare_block_body", "Function bodies inside a bare block", "void f() { { g(); } }", _NEVER, "decompiler",
+       fix="drop the inner braces; a local the block declared goes to the top of the body"),
+    _p("dest_cast_assign", "Casts to the type being assigned", "s16 n; n = (s16)(a + b);", _NEVER, "decompiler",
+       sources_only=True, fix="the value alone, `n = a + b;`: the assignment converts to n's type; a float or "
+                              "pointer operand keeps its explicit conversion"),
+    _p("shift_mask_test", "Single-bit tests spelled as a shift", "return (flags >> 8) & 1;", _NEVER, "decompiler",
+       fix="the bit's mask, `return (flags & 0x100) != 0;`, `if (flags & 0x100)`, by its name where the bit has one"),
+    _p("two_step_build", "Values built in two statements", "x = base; x += offset;", _NEVER, "decompiler",
+       fix="one assignment, `x = base + offset;`; where bytes change (CW keeps a pointer's two adds, or the "
+           "first value in its own register) the two statements are the original's: list them in KEPT_FORMS"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -250,7 +370,9 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"goto|(?:block|loop|label|lbl|bb|lab)_?[0-9A-Fa-f]+\s*:"),
     _p("permuter_var", "Permuter variables", "new_var2, phi_r3", r"\bnew_var\d*\b|\bsaved_reg_\w+|\bphi_[rf]\d+\b",
        "decompiler", needle=r"new_var|saved_reg_|phi_"),
-    _p("no_op", "No-op statements", "x = x; if (1), extern \"C\" {}", _NEVER, "decompiler"),
+    _p("no_op", "No-op statements", "x = x; if (1), extern \"C\" {}", _NEVER, "decompiler",
+       fix="delete it; `x = x` on a volatile is a real read and write and is not flagged, so a hit is plain dead "
+           "code (if the bytes change, a register or a load order depended on it: find the real statement)"),
     # names
     _p("data_label", "Address-named data", "lbl_8045A010",
        r"\b(?:lbl|DAT|PTR|dat)_[0-9A-Fa-f]{6,16}\b|\b\w+__data_[0-9A-Fa-f]{6,16}\b", "names"),
@@ -289,6 +411,9 @@ CATALOG: tuple[Pattern, ...] = (
        "placement"),
     _p("duplicate_decl", "Functions declared in more than one header", "void heap_free(void *); (two headers)",
        _NEVER, "placement"),
+    _p("undefined_member", "Members declared but never defined", "static void set_mode(void *, int); (no body)",
+       _NEVER, "placement", fix="drop the declaration: no source defines it and the game has no symbol for it; "
+                                "if a caller needs it, it is another member's name or another overload"),
     _p("misowned_member", "Members that belong to another class", "TWidget::set_sound_volume(int)", _NEVER,
        "placement"),
     _p("misplaced_unit", "Units filed in the wrong folder", "unk/TWidgetTimer.cpp, enemy/wolf/TWidget.cpp", _NEVER,
@@ -306,6 +431,23 @@ CATALOG: tuple[Pattern, ...] = (
        fix="write each fused multiply-add as __fmadds/__fmsubs/__fnmadds/__fnmsubs (__fmadd etc. in double) and drop "
            "the pragma; where only contraction matches (literal order), keep the pragma and spell each fused "
            "operation with a FUSED_ macro from fused.h; configure.py refuses -fp_contract on"),
+    # enum states and events
+    _p("mixed_case_labels", "Bare numbers among a switch's enumerators", "case ENEMY_STATE_UPDATE: ... case 2:",
+       _NEVER, "names",
+       fix="write the enumerator that holds the number, `case ENEMY_STATE_PAD_DECIDE:`; a value the enum lacks gets "
+           "an enumerator named for what sends or sets it; a value nothing sends stays a number only when its "
+           "empty case shapes the switch (LITERAL_LABELS_KEPT, with the reason)"),
+    _p("literal_state_use", "States written as numbers", "transition_enemy_state(4); if (this->mode == 2) with "
+       "enum TObjEneX_state declared", _NEVER, "names",
+       fix="write the enumerator of the class's state enum that holds the value, `transition_enemy_state("
+           "SINOW_ZOA_STATE_REVEAL)`; a count bound (`mode >= NPC_STATE_COUNT`) keeps its compare as CW emits it"),
+    _p("tool_hash_typedef", "Types named after a hash", "typedef void (*RecoveredCallback_1268626c296b)(void *);",
+       r"\b(?:Recovered\w*_[0-9a-f]{8,}|[A-Za-z]\w*_(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{12,})\b", "names",
+       fix="name the type for what it holds, `typedef void (*AhxNotifyCallback)(void *);`, or declare the object with "
+           "its type spelled out where only one object has it"),
+    _p("addr_arrow", "Members reached through the object's own address", "(&fade)->start(); &(&state)->keyboard",
+       r"(?<![\w>)\]])\(\s*&\s*[A-Za-z_][\w.]*(?:\[[^\]\n]*\])*\s*\)\s*->", "decompiler", needle=r"\(\s*&",
+       fix="use the member on the object itself, `fade.start();`, `&state.keyboard`"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -1032,6 +1174,74 @@ def class_bodies(code: str) -> list[tuple[int, str, str]]:
     return out
 
 
+_TEMPLATE_CLASS = re.compile(r"\btemplate\s*<[^{};]*>\s*(?:class|struct|union)\s+([A-Za-z_]\w*)")
+_MEMBER_NOT_COUNTED = re.compile(r"\b(?:virtual|friend|operator|template|typedef|using)\b")
+_STATIC_DATA = re.compile(r"^static\s+(?!_assert\b)([^=(){}]*?)([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*$")
+_QUALIFIED_NAME = re.compile(r"\b([A-Za-z_]\w*)\s*(?:<[^<>(){};]*>)?\s*::\s*([A-Za-z_]\w*)\b")
+
+
+def member_facts(blanked: "_Blanked") -> tuple[list, set]:
+    """(declared, defined): declared is (class, name, static, line) of each member function a class body declares
+    without a body, `static void f(int);`, `void g() const;`, and of each static data member, `static u8 t[4];`;
+    defined is the (class, name) pairs the file defines or names as Class::name. Constructors, destructors,
+    operators, virtuals, friends, templates' members and in-class-initialized constants are left out."""
+    code = blanked()
+    if not _HAS_CLASS.search(code) and "::" not in code:
+        return [], set()
+    templates = set(_TEMPLATE_CLASS.findall(code))
+    declared, defined = [], set()
+    for d in blanked.defs():
+        owner, name = d.owner, d.name.split("::")[-1]
+        if d.in_class and d.scope:
+            defined.add((d.scope.split("::")[-1], name))
+        elif owner:
+            defined.add((owner, name))
+    defined.update(_QUALIFIED_NAME.findall(code))
+    for d in blanked.prototypes():
+        if not d.in_class or not d.scope:
+            continue
+        owner, name = d.scope.split("::")[-1], d.name.split("::")[-1]
+        if owner in templates or name.lstrip("~") == owner or "::" in d.name or name.startswith("~"):
+            continue
+        if code[d.params[0] + 1:d.params[1]].lstrip()[:1] in ("*", "&") or \
+                code[d.params[1] + 1:d.params[1] + 64].lstrip()[:1] in ("(", "["):
+            continue   # a pointer declarator, `f32 (*joint)[4];`, `const f32 (*matrix())[4];`
+        start = max(code.rfind(mark, 0, d.params[0]) for mark in ";{}") + 1
+        head = code[start:d.params[0]]
+        access = _ACCESS.match(head)
+        head = head[access.end():] if access else head
+        if _MEMBER_NOT_COUNTED.search(head) or not head.strip() or head.strip() == d.name:
+            continue   # a macro call (no return type)
+        declared.append((owner, name, bool(re.match(r"\s*static\b", head)), blanked.line(d.params[0])))
+    if "static" in code:
+        for offset, _, owner in blanked.bodies():
+            if owner in templates:
+                continue
+            brace = code.find("{", offset)
+            close = _matching(code, brace)
+            at, start = brace + 1, brace + 1
+            while True:
+                mark = re.compile(r"[{};]").search(code, at, close)
+                if mark is None:
+                    break
+                if mark[0] == "{":   # an inline body or a nested type, with its declarators up to the ;
+                    at = _matching(code, mark.start()) + 1
+                    if re.search(r"\b(?:class|struct|union|enum)\b|=", code[start:mark.start()]):
+                        semi = code.find(";", at, close)
+                        at = semi + 1 if semi >= 0 else close
+                    start = at
+                    continue
+                if mark[0] == ";":
+                    statement = code[start:mark.start()]
+                    access = _ACCESS.match(statement)
+                    statement = " ".join((statement[access.end():] if access else statement).split())
+                    found = _STATIC_DATA.match(statement)
+                    if found and not _MEMBER_NOT_COUNTED.search(statement) and "," not in statement:
+                        declared.append((owner, found[2], True, blanked.line(mark.start())))
+                at = start = mark.end()
+    return declared, defined
+
+
 def local_classes(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, class) of each class a C++ source file declares instead of a header. C files are left out: C code
     keeps a struct only one file uses in that file."""
@@ -1120,13 +1330,30 @@ _CAST_OF = re.compile(r"\(\s*(?:const\s+)?((?:(?:struct|class|union)\s+)?[A-Za-z
                       r"(\(\s*)?(?<![\w.>])((?>[A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*)*))(?(3)\s*\))"
                       r"(?!\s*(?:[\w(\[.:]|->|[-+](?![-+=>])))")
 _BYTE_POINTEE = {"void", "u8", "s8", "char", "uint8_t", "int8_t", "byte"}
+_ADVANCE_OP = r"\s*(?:[-+]=|\+\+|--)"
+
+
+def _advanced(code: str, value: str, start: int, stop: int) -> bool:
+    """Whether code[start:stop] moves value (a name or member chain), or the name the chain starts from, by
+    += -= ++ or --: after `d += 3`, (f32 *)d views the next block of a stream, not the same value again. A plain
+    `=` does not count (`mat = body_material` and a second (s16 *)mat is the same view twice)."""
+    names = {value, re.match(r"\w+", value)[0]}
+    spelled = "|".join(r"\s*(?:->|\.)\s*".join(map(re.escape, re.split(r"->|\.", name))) for name in names)
+    for match in re.finditer(r"(?<![\w.>])(?:(?:\+\+|--)\s*(?:" + spelled + r")\b(?!\s*(?:->|\.|\[))|(?:"
+                             + spelled + r")" + _ADVANCE_OP + ")", code[start:stop]):
+        before = code[start:start + match.start()].rstrip()
+        if not before.endswith(("*", "->", ".")):
+            return True
+    return False
 
 
 def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of one name or member chain to one pointer type that a function body makes more
     than once: the value is declared as one type and used as another. Casts of this (this_cast), to byte and void
     pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out. Casts in two
-    arms of one #if are alternatives, one of which compiles, not a repeat."""
+    arms of one #if are alternatives, one of which compiles, not a repeat; so are two casts of a walker that moves
+    between them (+= -= ++ --): each views the next block of a stream. A const_cast is not a view: it only takes
+    the const off."""
     code = blanked()
     out = []
     arms = None
@@ -1142,10 +1369,17 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
         for match in _CAST_OF.finditer(code, start, stop):
             pointee = re.sub(r"\b(?:struct|class|union)\s+", "", match[1])
             value = re.sub(r"\s+", "", match[4])
+            if blanked.text.startswith("const_cast", match.start()) or blanked.text.startswith("const_cast", match.start() - 1):
+                continue   # only takes const off a const table (copy_xyz's src is not const in the original)
             if pointee not in _BYTE_POINTEE and not re.match(r"(?:this|NULL|nullptr)\b", value):
-                seen[f"({pointee} {match[2]}){value}"].append(match.start())
-        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets
-                if any(other != at and together(at, other) for other in offsets)]
+                seen[f"({pointee} {match[2]}){value}"].append((match.start(), value))
+        for cast, found in seen.items():
+            if len(found) < 2:
+                continue
+            for at, value in found:
+                if any(other != at and together(at, other)
+                       and not _advanced(code, value, min(at, other), max(at, other)) for other, _ in found):
+                    out.append((blanked.line(at), cast))
     return sorted(out)
 
 
@@ -1156,6 +1390,379 @@ _VAR_DECL = re.compile(r"(?:(?<=[;{}(,])|^)\s*(?:(?:const|volatile|static|regist
 _NOT_TYPE = {"return", "goto", "delete", "case", "else", "new", "throw", "typedef", "using", "namespace", "sizeof",
              "do", "if", "while", "for", "switch", "operator", "public", "private", "protected", "virtual", "inline",
              "friend", "template", "typename", "explicit", "default", "extern", "enum", "const", "volatile"}
+# a block-scope array with no initializer: [volatile|register] type [*] name[N]...;
+_LOCAL_ARRAY = re.compile(r"(?<=[;{}])\s*((?:(?:volatile|register|const)\s+)*(?:(?:struct|class|union)\s+)?("
+                          + _TYPE_WORDS + r"))(?:\s+|\s*\*[\s*]*)([A-Za-z_]\w*)\s*(?:\[[^\]\[;={}]+\]\s*)+;")
+
+
+def dummy_locals(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, name) of each local array a function body declares and never names again: stack space that only
+    moves the other locals' offsets (a matching artefact). The space usually belongs to a real local: a struct the
+    code passes by address, or a buffer of a type whose size is wrong. Members of a class defined in the body are
+    not locals."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _LOCAL_ARRAY.finditer(code, start, stop):
+            if re.sub(r"\s+", " ", match[2]).split()[-1] in _NOT_TYPE:
+                continue
+            depth, at = 0, match.start()
+            while at > start:   # the brace that opens the declaration's block: a class body is not a block
+                at -= 1
+                if code[at] == "}":
+                    depth += 1
+                elif code[at] == "{":
+                    if depth == 0:
+                        break
+                    depth -= 1
+            if re.search(r"\b(?:struct|class|union|enum)\b[^;{}()]*$", code[max(start, at - 200):at]):
+                continue
+            name = match[3]
+            uses = re.findall(r"(?<![\w.>])" + re.escape(name) + r"\b", code[start:stop])
+            if len(uses) == 1:
+                out.append((blanked.line(match.start(3)), name))
+    return out
+
+
+# a block-scope one-dimensional array with no initializer: type name[N];
+_ONE_ARRAY = re.compile(r"(?<=[;{}])\s*(?:(?:volatile|register|const)\s+)*(?:(?:struct|class|union)\s+)?("
+                        + _TYPE_WORDS + r")\s+([A-Za-z_]\w*)\s*\[\s*([^\]\[;={}]+?)\s*\]\s*;")
+
+
+_ELEMENT_0 = re.compile(r"\s*\[\s*0\s*\]")
+
+
+def fake_arrays(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, `name[N]`) of each local array of more than one element whose every use is element 0, `buf[0]` or
+    `&buf[0]`: the decompiler sized a scalar local by the stack space after it. The array is the scalar; the space
+    belongs to another local (dummy_local's case) or to an inline's locals."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _ONE_ARRAY.finditer(code, start, stop):
+            if match[1].split()[-1] in _NOT_TYPE:
+                continue
+            size = _integer(match[3])
+            if size is not None and size <= 1:
+                continue
+            name = match[2]
+            uses = [m.end() for m in re.finditer(r"(?<![\w.>])" + re.escape(name) + r"\b", code[match.end():stop])]
+            if uses and all(_ELEMENT_0.match(code, match.end() + at) for at in uses):
+                out.append((blanked.line(match.start(2)), f"{name}[{' '.join(match[3].split())}]"))
+    return out
+
+
+_TOKEN = re.compile(r"[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+[uUlL]*|\d+(?:\.\d*)?(?:[eE][-+]?\d+)?[fFuUlL]*|->|\+\+|--"
+                    r"|<<=?|>>=?|[<>=!+\-*/%&|^]=|&&|\|\||::|\S")
+_STATEMENT_WORDS = {"if", "else", "for", "while", "do", "switch", "case", "return", "break", "continue", "sizeof",
+                    "default", "goto"}
+
+
+def _inline_pattern(code: str, definition: Definition) -> tuple[list, int] | None:
+    """An inline's body as a token pattern: its parameters become ("param", i), which match any expression, and its
+    locals ("local", name), which match one name; local declarations are dropped (`T x = e;` keeps `x = e;`), and a
+    final `return e;` (or `r = e; return r;` for a local r) leaves `e`. None when the body has no call and only one
+    statement, or fewer than three names of its own (numbers count, except in a one-statement body): a field read,
+    a setter or a call forwarding a field alone is too common to say anything (musyx's `mcmdStopSample` is
+    `hwBreak(svoice->id & 0xFF);`, as macHandleActive breaks its voice). The second value is the number of
+    statements."""
+    params = []
+    for part in code[definition.params[0] + 1:definition.params[1]].split(","):
+        names = re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", "", part))
+        if len(names) > 1:
+            params.append(names[-1])
+    body = code[definition.open + 1:definition.end]
+    locals_ = {m[3] for m in _VAR_DECL.finditer(body) if m[1].split()[-1] not in _NOT_TYPE and m[3] not in params}
+    statements, current = [], []
+    for token in _TOKEN.findall(body):
+        current.append(token)
+        if token in (";", "{", "}"):
+            statements.append(current)
+            current = []
+    if current:
+        statements.append(current)
+    kept = []
+    for statement in statements:
+        words = [t for t in statement if t not in ("*", "&", "const", "volatile", "struct", "class", "union")]
+        if len(words) >= 3 and words[1] in locals_ and words[0] not in _STATEMENT_WORDS and \
+                re.fullmatch(r"[A-Za-z_]\w*", words[0]) and words[2] in (";", "=", "["):
+            if words[2] == "=":
+                kept.append(statement[statement.index(words[1]):])
+            continue   # `T x;` declares a local: dropped
+        kept.append(statement)
+    target = None   # where the returned value starts: the caller may store it, `ret = <value>`
+    if kept and kept[-1][:1] == ["return"]:
+        value = kept.pop()[1:-1]
+        if len(value) == 1 and value[0] in locals_ and kept and kept[-1][:2] == [value[0], "="]:
+            value = kept.pop()[2:-1]
+        if value and not (len(value) == 1 and (value[0] in params or value[0] in locals_)):
+            target = sum(map(len, kept))   # (returning a parameter or local back adds nothing to look for)
+            kept.append(value)
+    tokens = [t for s in kept for t in s]
+    fields = {i for i in range(1, len(tokens)) if tokens[i - 1] in ("->", ".")}   # e->timeout is no parameter
+    pattern = [("tok", t) if i in fields else ("param", params.index(t)) if t in params else
+               ("local", t) if t in locals_ else ("tok", t) for i, t in enumerate(tokens)]
+    calls = sum(1 for (kind, a), (_, b) in zip(pattern, pattern[1:]) if kind == "tok" and b == "("
+                and re.fullmatch(r"[A-Za-z_]\w*", a) and a not in _STATEMENT_WORDS)
+    own = {t for kind, t in pattern if kind == "tok" and re.fullmatch(r"[A-Za-z_]\w*|\d\w*", t)}
+    named = {t for t in own if not t[0].isdigit()}
+    if (not calls and len(kept) < 2) or len(own) < 3 or (len(kept) < 2 and len(named) < 3):
+        return None
+    if target is not None:
+        pattern.insert(target, ("target", 0))
+    return pattern, len(kept)
+
+
+def _match_pattern(pattern: list, tokens: list[str], at: int) -> int | None:
+    """The end of a match of an inline's pattern at tokens[at] (see _inline_pattern), or None. A parameter matches
+    one balanced expression, the same text each time; a local matches one name, the same each time."""
+    def match(p: int, t: int, bound: dict) -> int | None:
+        if p == len(pattern):
+            return t
+        kind, value = pattern[p]
+        if kind == "target":   # nothing, or a store of the value: `ret = `, `p->result = `
+            found = match(p + 1, t, bound)
+            for end in range(t, min(len(tokens), t + 12)):
+                if found is not None or tokens[end] in (";", "{", "}", "(", ")", ","):
+                    break
+                if tokens[end] == "=":
+                    found = match(p + 1, end + 1, bound)
+            return found
+        if kind == "tok":
+            return match(p + 1, t + 1, bound) if t < len(tokens) and tokens[t] == value else None
+        if (kind, value) in bound:
+            seen = bound[kind, value]
+            return match(p + 1, t + len(seen), bound) if tokens[t:t + len(seen)] == seen else None
+        if kind == "local":
+            if t < len(tokens) and re.fullmatch(r"[A-Za-z_]\w*", tokens[t]):
+                return match(p + 1, t + 1, {**bound, (kind, value): [tokens[t]]})
+            return None
+        depth = 0
+        for end in range(t, min(len(tokens), t + 40)):
+            token = tokens[end]
+            if token in (";", "{", "}") or (token == "," and depth == 0):
+                return None
+            depth += token in ("(", "[")
+            depth -= token in (")", "]")
+            if depth < 0:
+                return None
+            if depth == 0:
+                found = match(p + 1, end + 1, {**bound, (kind, value): tokens[t:end + 1]})
+                if found is not None:
+                    return found
+        return None
+
+    return match(0, at, {})
+
+
+def open_coded_inlines(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, inline) of each place a function writes out the body of an inline function the same source file
+    defines, its parameters standing for any expressions and its locals for any names (see _inline_pattern): the
+    decompiler's view of an inlined call, whose locals the other function then declares (often as dummy_locals)."""
+    if Path(rel).suffix.lower() in HEADER_SUFFIXES:
+        return []
+    code = blanked()
+    defs = [d for d in blanked.defs() if d.end > d.open]
+    inlines = []
+    for d in defs:
+        if d.in_class:
+            continue
+        head_start = max(code.rfind(c, 0, d.params[0]) for c in ";{}") + 1
+        if re.search(r"\b(?:__)?inline\b", code[head_start:d.params[0]]):
+            found = _inline_pattern(code, d)
+            if found:
+                inlines.append((d, found[0]))
+    if not inlines:
+        return []
+    out = []
+    for d in defs:
+        positions = [(m.start(), m[0]) for m in _TOKEN.finditer(code, d.open + 1, d.end)]
+        tokens = [t for _, t in positions]
+        found = []   # (start, -length, inline order, name): the longest match at a place wins
+        for order, (inline, pattern) in enumerate(inlines):
+            if inline is d or next((v for k, v in pattern if k == "tok"), None) not in tokens:
+                continue
+            at = 0
+            while at < len(tokens):
+                end = _match_pattern(pattern, tokens, at)
+                if end is None:
+                    at += 1
+                    continue
+                found.append((at, at - end, order, inline.name.rsplit("::", 1)[-1]))
+                at = end
+        covered = -1
+        for at, length, _, name in sorted(found):
+            if at > covered:
+                out.append((blanked.line(positions[at][0]), f"{name} open-coded in {d.name.rsplit('::', 1)[-1]}"))
+                covered = at - length - 1
+    return out
+
+
+# a cast to a pointer whose target is volatile: (volatile T *), (const volatile T *), (T *volatile *), (vu16 *)
+_VOLATILE_CAST = re.compile(r"\(\s*((?:(?:const|volatile|struct|class|union)\s+)*[A-Za-z_][\w:]*(?:\s+(?:const|volatile))*"
+                            r"\s*(?:\*\s*(?:(?:const|volatile)\b\s*)*)*\*\s*)\)\s*(?=[&\w(*])")
+_VOLATILE_TYPEDEF = re.compile(r"\bv[us](?:8|16|32|64)\b|\bvf(?:32|64)\b")
+_REGISTER_OPERAND = re.compile(r"\s*(?:\(\s*\w+\s*\)\s*)?\(?\s*(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\b")
+
+
+def volatile_puns(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each cast in game code (src/, include/) that reads or writes a plain object as volatile,
+    `*(const volatile f32 *)&divisor`, `((volatile u16 *)ids)[i]`, `static_cast<volatile Body *>(p)->flags = 0`:
+    a volatile only there to keep a load or a store in place. A hardware register, a cast of an integer address
+    (`(volatile u16 *)0xCC002000`), is not counted; the SDK and middleware keep their own."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    code = blanked()
+    out = []
+    for match in _VOLATILE_CAST.finditer(code):
+        kind = match[1]
+        pointee = kind[:kind.rfind("*")]   # what the outermost pointer points to
+        if not (re.search(r"\bvolatile\b", pointee) or _VOLATILE_TYPEDEF.search(pointee)) or \
+                _REGISTER_OPERAND.match(code, match.end()):
+            continue
+        operand = re.match(r"[&*\s]*[\w.\->]*", code[match.end():match.end() + 60])[0]
+        out.append((blanked.line(match.start()), f"({' '.join(kind.split())}){operand.strip()}"))
+    return out
+
+
+_DIRECTIVE = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif|define|undef)\b[ \t]*([A-Za-z_]\w*)?", re.M)
+
+
+def repeat_defines(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, #define NAME) of each #define of a macro the same file has already defined, with no #undef between,
+    where the first is reached whenever the second is (at the same or an outer level of the same #if branches):
+    `#define TOBJECT_OUT_OF_LINE_HELPERS` before one include and again before the next. The second changes
+    nothing; a macro defined in each branch of an #if/#else is not counted."""
+    out = []
+    path = []        # [conditional group, branch] of each open #if
+    groups = 0
+    defined = {}     # name -> the branch paths it was defined on
+    kept = blanked.kept()
+    for match in _DIRECTIVE.finditer(kept):
+        word, name = match[1], match[2]
+        if word in ("if", "ifdef", "ifndef"):
+            groups += 1
+            path.append((groups, 0))
+        elif word in ("elif", "else") and path:
+            path[-1] = (path[-1][0], path[-1][1] + 1)
+        elif word == "endif" and path:
+            path.pop()
+        elif word == "undef" and name:
+            defined.pop(name, None)
+        elif word == "define" and name:
+            here = tuple(path)
+            if any(here[:len(first)] == first for first in defined.get(name, ())):
+                out.append((kept.count("\n", 0, match.start()) + 1, f"#define {name}"))
+            else:
+                defined.setdefault(name, []).append(here)
+    return out
+
+
+def _integer(text: str) -> int | None:
+    """The value of an integer literal (decimal, hex or octal, with any suffix), or None."""
+    literal = re.fullmatch(r"\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*", text)
+    return int(literal[1], 0) if literal and not re.fullmatch(r"0\d+", literal[1]) else \
+        int(literal[1], 8) if literal else None
+
+
+_GOTO = re.compile(r"\bgoto\s+([A-Za-z_]\w*)\s*;")
+_DECOMP_LABEL = re.compile(r"(?:block|loop|label|lbl|L|bb|jump|case|lab)_?[0-9A-Fa-f]+$")   # decomp_label's
+_GAME_ROOTS = ("src/", "include/")
+
+
+def gotos(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, goto label) of each goto in the game's own code, where it is CW's branch layout written back as jumps
+    (the game is C++ written with structured flow). Middleware keeps its library's own gotos: avetcp is BSD's stack
+    (tcp_input's `goto drop`, slcompress's `goto uncompressed`), and the SDKs use them for cleanup. A goto to a
+    decompiler's numbered label is decomp_label's."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    return [(blanked.line(m.start()), f"goto {m[1]}") for m in _GOTO.finditer(blanked())
+            if not _DECOMP_LABEL.match(m[1])]
+
+
+_LOOP_HEAD = re.compile(r"\b(while|for)\s*\(")
+_LEAVES = re.compile(r"\b(return\b[^;{}]*|break\s*);\s*$")
+
+
+def _depth_zero(body: str, at: int) -> bool:
+    """Whether body[at] is outside every brace of body."""
+    return body.count("{", 0, at) == body.count("}", 0, at)
+
+
+def once_loops(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, loop) of each while or for whose body always leaves: its last statement, outside every brace and not
+    under an if or else, is a return or break, and nothing in it continues. The body runs at most once, so the loop
+    is an if written for CW's block order (`b test; body; test:`). `while (0)` and `do { } while (0)` are no_op's."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _LOOP_HEAD.finditer(code, start, stop):
+            close = _parenthesis(code, match.end() - 1)
+            if close is None:
+                continue
+            brace = re.match(r"\s*\{", code[close + 1:stop])
+            if not brace:
+                continue   # a do-while's tail, or a body without braces
+            open_ = close + brace.end()
+            end = _matching(code, open_)
+            body = code[open_ + 1:end]
+            leave = _LEAVES.search(body)
+            if not leave or not _depth_zero(body, leave.start()) or re.search(r"\bcontinue\b", body):
+                continue
+            prefix = body[:leave.start()].rstrip()
+            if prefix and prefix[-1] not in ";{}":
+                continue   # under an if, else, case or label
+            out.append((blanked.line(match.start()), f"{match[1]} that never repeats"))
+    return out
+
+
+_OPEN_PAREN = re.compile(r"\(")
+_VALUE_KEYWORD = re.compile(r"\b(?:return|if|while|switch|case|else|do|throw)\s*$")
+_ATTRIBUTE_BEFORE = re.compile(r"\b(?:__attribute__|__declspec)\s*\(\s*$")
+
+
+def comma_exprs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each parenthesized comma expression, `(0, x)`, `f((0, x))`, `return (a, b);`: m2c's
+    way of sequencing a statement it could not place into a value. A parenthesis after a name, `)`, `]` or `>` is
+    a call, parameter list or template argument list (a keyword before it is not), and one holding a `;` is a for
+    loop's head; attribute lists are left out."""
+    code = blanked()
+    if "," not in code:
+        return []
+    out = []
+    for match in _OPEN_PAREN.finditer(code):
+        at = match.start()
+        before = code[max(0, at - 64):at]
+        last = before.rstrip()[-1:]
+        if (last and (_word(last) or last in ")]>")) and not _VALUE_KEYWORD.search(before):
+            continue
+        if last == "(" and _ATTRIBUTE_BEFORE.search(before):
+            continue
+        close = _parenthesis(code, at)
+        if close is None or not _top_level(code[at + 1:close], ","):
+            continue
+        out.append((blanked.line(at), _normal(code[at:close + 1])[:80]))
+    return out
+
+
+_CNTLZW = re.compile(r"\b__cntlzw\s*\(")
+_SHIFT_FIVE = re.compile(r"\s*\)?\s*>>\s*5\b")
+
+
+def cntlzw_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each `__cntlzw(x) >> 5`, `(u32)__cntlzw(x) >> 5`: m2c's spelling of `x == 0`, which
+    CW compiles to cntlzw and a shift by 5 (32 leading zeros only for 0). A count of leading zeros used as a count
+    (`31 - __cntlzw(width)`, a switch on it) is not counted."""
+    code = blanked()
+    out = []
+    for match in _CNTLZW.finditer(code):
+        close = _closing(code, match.end() - 1)
+        if close is not None and _SHIFT_FIVE.match(code, close + 1):
+            out.append((blanked.line(match.start()), _normal(code[match.start():close + 1]) + " >> 5"))
+    return out
+
+
 # (T *)x, (T *)&x, (T)(x), (T *)&a->b.c: a cast whose whole operand is a name, its address, or a member's address
 _VAR_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:(?:const|volatile)\s+)*(?:(?:struct|class|union)\s+)?(" + _TYPE_WORDS
                        + r")\s*((?:\*\s*(?:const\b\s*)?)*)\)\s*(\()?\s*(&\s*)?(this|[A-Za-z_]\w*)"
@@ -1271,6 +1878,70 @@ def typed_casts(blanked: "_Blanked", returned: bool = False) -> list[TypedCast]:
                                      indexed, returned))
     blanked._typed = {False: [c for c in out if not c.returned], True: out}
     return blanked._typed[returned]
+
+
+# integer types by (signed, bits); plain char is left out (its signedness is a compiler option)
+_INT_RANGE = {"u8": (0, 8), "s8": (1, 8), "u16": (0, 16), "s16": (1, 16), "u32": (0, 32), "s32": (1, 32),
+              "unsigned char": (0, 8), "signed char": (1, 8), "uint8_t": (0, 8), "int8_t": (1, 8),
+              "short": (1, 16), "signed short": (1, 16), "unsigned short": (0, 16), "uint16_t": (0, 16),
+              "int16_t": (1, 16), "int": (1, 32), "signed": (1, 32), "signed int": (1, 32), "long": (1, 32),
+              "signed long": (1, 32), "unsigned": (0, 32), "unsigned int": (0, 32), "unsigned long": (0, 32),
+              "uint32_t": (0, 32), "int32_t": (1, 32)}
+_ARITH_TYPE = r"(?:(?:unsigned|signed)\s+)?(?:u8|s8|u16|s16|u32|s32|f32|f64|int|short|long|char|float|double|" \
+              r"u?int(?:8|16|32)_t)|unsigned|signed"
+_DOUBLE_CAST = re.compile(r"(?<![\w)\]])\(\s*(" + _ARITH_TYPE + r")\s*\)\s*\(\s*(" + _ARITH_TYPE + r")\s*\)\s*"
+                          r"([A-Za-z_]\w*)\b(?!\s*(?:\(|\[|->|\.(?!\.)|::|\+\+|--))")
+
+
+def _holds(inner: str, declared: str) -> bool:
+    """Whether integer type inner holds every value of integer type declared."""
+    if inner not in _INT_RANGE or declared not in _INT_RANGE:
+        return False
+    (inner_signed, inner_bits), (signed, bits) = _INT_RANGE[inner], _INT_RANGE[declared]
+    return inner_bits >= bits if inner_signed == signed else inner_signed and inner_bits > bits
+
+
+def int_double_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each `(T)(U)v` where U holds every value of v's declared integer type: `(f32)(s32)adv` for
+    `u8 adv`, `(u32)(s32)count` for `u16 count`. The inner cast changes nothing, so the outer one converts v as
+    it is; a decompiler writes the widening it saw as a cast. v is a parameter, a local or a file-scope variable."""
+    code = blanked()
+    defs = [d for d in blanked.defs() if d.end > d.open and d.params[1] > d.params[0]]
+    if not defs:
+        return []
+    globals_ = _global_decls(code)
+    lists = tuple(d.params for d in defs)
+    out = []
+    for start, stop in _outermost((d.params[0], d.end) for d in defs):
+        local = None
+        for match in _DOUBLE_CAST.finditer(code, start, stop):
+            if local is None:
+                local = _declarations(code, start, stop, lists)
+            kind, depth, _, array = local.get(match[3]) or globals_.get(match[3]) or ("", 0, -1, False)
+            inner = " ".join(match[2].split())
+            if kind and not depth and not array and _holds(inner, " ".join(kind.split())):
+                out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
+_PRAGMA_STACK = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+(push|pop)\b", re.M)
+
+
+def pragma_balance(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, pragma) of each `#pragma push` no `#pragma pop` later in the file restores, and each pop with no push
+    before it: a file's pragmas leak into what follows it (the next file of the unit, or an includer)."""
+    kept = blanked.kept()
+    line = _line_index(kept)
+    pushed, out = [], []
+    for match in _PRAGMA_STACK.finditer(kept):
+        if match[1] == "push":
+            pushed.append(match.start())
+        elif pushed:
+            pushed.pop()
+        else:
+            out.append((line(match.start()), "#pragma pop without a push"))
+    out += [(line(at), "#pragma push without a pop") for at in pushed]
+    return sorted(out)
 
 
 def redundant_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
@@ -1538,6 +2209,284 @@ def byte_views(blanked: "_Blanked") -> list[tuple[int, str]]:
             and not (not c.member and c.declared in _BYTE_TYPES and not c.declared_depth)]
 
 
+# an lvalue chain: name, this, members, subscripts
+_LVALUE = r"(?:this|[A-Za-z_]\w*)(?:\s*(?:->|\.(?!\.)|::)\s*[A-Za-z_]\w*|\s*\[[^\[\]]*\])*"
+_LVALUE_END = r"(?!\s*(?:->|\.(?!\.)|::|\[|\w))"
+# (u8 *)&x and (u8 *)(&x): the address of an object as bytes
+_BYTE_ADDRESS = re.compile(r"\(\s*(?:const\s+)?(" + _BYTE_TYPE + r")\s*\*\s*\)\s*(\(\s*)?&\s*(" + _LVALUE + r")"
+                           + _LVALUE_END + r"\s*(?(2)\))")
+# a function-like macro whose body indexes its parameter: it reads the argument a byte at a time
+# (musyx's `#define READ_LE32(bytes) ((bytes)[0] | (bytes)[1] << 8 | ...)`)
+_INDEXING_MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(\s*(\w+)\s*\)[^\n]*\(\s*\2\s*\)\s*\[")
+# callees handed a field's address as the start of a byte stream that runs past the field:
+# NetDhcp's dhcp_request_step, 0x80424088 `addi r3,r31,1736; bl parse_dhcp_lease_times`, starts the option walk
+# at the reply's magic cookie (the options follow it in the packet)
+_BYTE_STREAM_CALLEES = {"parse_dhcp_lease_times"}
+
+
+def _callee(code: str, at: int) -> str | None:
+    """The function whose argument list the offset `at` is in, at its top level: None in a statement, a
+    subscript, a braced list or a parenthesized expression."""
+    depth, index = 0, at - 1
+    while index >= 0:
+        c = code[index]
+        if c in ")]}":
+            depth += 1
+        elif c in "([{":
+            if depth == 0:
+                break
+            depth -= 1
+        elif c == ";" and depth == 0:
+            return None
+        index -= 1
+    if index < 0 or code[index] != "(":
+        return None
+    name = re.search(r"([A-Za-z_]\w*)\s*$", code[max(0, index - 80):index])
+    return name[1] if name and name[1] not in _NOT_CALL else None
+
+
+def byte_args(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, call) of each object handed to a function as bytes, `f((u8 *)&e)`: a whole argument that casts an
+    object's address to a byte pointer. The callee takes bytes where it works on the object. Not counted: a
+    macro of the file that indexes its argument (it reads a value a byte at a time, `READ_LE32((u8 *)&x)`), a
+    `(char *)` cast of an array element (text in a byte buffer, only the signedness changes:
+    `NetCopyString((char *)&hash_input[1], secret)`), and the callees in _BYTE_STREAM_CALLEES."""
+    code = blanked()
+    out = []
+    macros = {m[1] for m in _INDEXING_MACRO.finditer(blanked.kept())} if "define" in blanked.text else set()
+    for match in _BYTE_ADDRESS.finditer(code):
+        start, end = match.start(), match.end()
+        while True:   # through parentheses around the argument, `f(0, ((u8 *)&pos))`
+            open_at = len(code[:start].rstrip()) - 1
+            close = re.compile(r"\s*\)").match(code, end)
+            if (open_at < 1 or code[open_at] != "(" or not close
+                    or code[:open_at].rstrip()[-1:] not in ("(", ",")):
+                break
+            start, end = open_at, close.end()
+        before = code[:start].rstrip()[-1:]
+        after = re.compile(r"\s*([,)])").match(code, end)
+        if before not in ("(", ",") or not after:
+            continue
+        callee = _callee(code, start)
+        if callee is None or callee in macros or callee in _BYTE_STREAM_CALLEES:
+            continue
+        if re.fullmatch(r"char", match[1]) and match[3].rstrip().endswith("]"):
+            continue
+        out.append((blanked.line(match.start()), f"{callee}: {_normal(match[0])}"))
+    return out
+
+
+# (T *)(u8 *)x, (T *)((void *)&x): a pointer cast applied directly to a byte or void pointer cast of a value
+_CAST_CHAIN = re.compile(r"(?<![\w)\]])\(\s*(?:const\s+)?(?:(?:struct|class|union)\s+)?[A-Za-z_][\w:]*\s*\*+\s*\)"
+                         r"\s*(\(\s*)?\(\s*(?:const\s+)?(?:" + _BYTE_TYPE + r"|void)\s*\*\s*\)\s*(\(\s*)?&?\s*"
+                         + _LVALUE + _LVALUE_END + r"\s*(?(2)\))\s*(?(1)\))")
+
+
+def cast_chains(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each pointer cast applied directly to a byte or void pointer cast, `(T *)(u8 *)&x`,
+    `(T *)((void *)p)`: the inner cast changes nothing the outer one does not. Byte arithmetic between the casts,
+    `(T *)((u8 *)p + 0x10)`, is raw_offset's and offset_cast's."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _CAST_CHAIN.finditer(code)]
+
+
+# 0U, 0u, 0UL: an unsigned zero
+_ZERO_U = re.compile(r"(?<![\w.])0(?:[uU][lL]{0,2}|[lL]{1,2}[uU])(?![\w.])")
+_ZERO_U_LEAD = re.compile(r"(?:[!=<>]=|[<>]|(?<![!=<>+\-*/%&|^])=|\breturn|\bcase|[(,])\s*$")
+
+
+def zero_us(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, use) of each unsigned zero, `0U`, that is a whole value: assigned, returned, passed, a case label or
+    one side of a compare. As an operand of arithmetic or of a ?: it can set the expression's type, and is not
+    counted."""
+    code, out = blanked(), []
+    for m in _ZERO_U.finditer(code):
+        before = code[max(0, m.start() - 24):m.start()]
+        lead = _ZERO_U_LEAD.search(before)
+        if not lead or _ARITH_AFTER.match(code, m.end()) or re.match(r"\s*[?:](?!:)", code[m.end():]) \
+                and not lead[0].lstrip().startswith("case"):
+            continue
+        out.append((blanked.line(m.start()), _normal(lead[0] + " " + m[0])))
+    return out
+
+
+# a cast of a name to a pointer to a type: (TItemData *)item, (const Vec *)p
+_NAME_PTR_CAST = re.compile(r"\(\s*(?:const\s+)?(?:(?:struct|class|union)\s+)?([A-Za-z_]\w*)\s*\*\s*\)\s*(\(\s*)?"
+                            r"([A-Za-z_]\w*)\b(?!\s*(?:\[|->|\.(?!\.)|\(|::))")
+_NOT_RECORD = _BYTE_TYPES | set(_INT_RANGE) | {"f32", "f64", "float", "double", "long", "short", "int", "unsigned",
+                                               "signed", "bool", "BOOL", "uaddr", "saddr"}
+
+
+def byte_param_views(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, function: cast) of each byte pointer parameter, `u8 *item`, its function's body casts whole to a pointer
+    to a record type: `(TItemData *)item`, `reinterpret_cast<TItemData *>(item)`. The parameter is that record. A
+    parameter the body also walks or indexes as bytes (`item[4]`, `item + 8`, `item++`) is a buffer and is not
+    counted, nor is a function the file takes as a value, `register_protocol_handler(0x806, arp_handle_packet)`: the
+    callback type it is stored as fixes its parameters. The first cast in a function is the one shown."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        if d.end <= d.open or d.params[1] <= d.params[0] + 1:
+            continue
+        owner, _, bare = d.name.rpartition("::")
+        if bare != owner.rpartition("::")[2] and re.search(r"[(,=&]\s*" + re.escape(bare) + r"\s*[,);]", code):
+            continue   # stored as a callback: its type fixes the parameters
+        params = _declarations(code, d.params[0], d.params[1] + 1, (d.params,))
+        bytes_ = {name for name, (kind, depth, _, array) in params.items()
+                  if depth == 1 and not array and re.sub(r"\bconst\s*", "", kind).strip() in _BYTE_TYPES - {"void"}}
+        if not bytes_:
+            continue
+        body = code[d.open:d.end]
+        seen = set()
+        for m in _NAME_PTR_CAST.finditer(body):
+            name = m[3]
+            if name not in bytes_ or name in seen or m[1] in _NOT_RECORD:
+                continue
+            if m[2] and not re.match(r"\s*\)", body[m.end():]):
+                continue   # (T *)(item + 4): arithmetic inside the parentheses
+            if re.search(r"(?<![\w.>])" + name + r"\s*(?:\[|[-+](?!>)|\+\+|--)|(?:\+\+|--|[-+]\s*)" + name + r"\b"
+                         r"|\*\s*" + name + r"\b(?!\s*\))", body):
+                seen.add(name)
+                continue   # walked or indexed as bytes: a buffer
+            seen.add(name)
+            out.append((blanked.line(d.open + m.start()), f"{d.name}: ({m[1]} *){name}"))
+    return out
+
+
+# x = (T)(x op y);: the assignment of a cast of the variable combined with something
+_SELF_CAST_ASSIGN = re.compile(r"(?<=[;{}])\s*(" + _LVALUE + r")\s*=\s*\(\s*(" + _ARITH_TYPE + r")\s*\)\s*\(\s*("
+                               + _LVALUE + r")\s*(<<|>>|[-+*/%&|^])(?![=&|])")
+_INT32 = {"s32", "u32", "int", "unsigned", "unsigned int", "signed", "signed int", "long", "unsigned long",
+          "signed long", "int32_t", "uint32_t"}
+# binding strength of the binary operators: a tighter operator in the rest keeps `x op= rest` the same value
+_BINDING = {"*": 10, "/": 10, "%": 10, "+": 9, "-": 9, "<<": 8, ">>": 8, "<": 7, ">": 7, "<=": 7, ">=": 7,
+            "==": 6, "!=": 6, "&": 5, "^": 4, "|": 3, "&&": 2, "||": 1, "?": 0}
+_BINARY = re.compile(r"(?<=[\w)\]])\s*(<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^<>?])(?![=&|>])")
+
+
+def self_cast_assigns(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each `x = (T)(x op rest);` where the cast is a 32-bit integer type (a value of 32 bits
+    or fewer comes back unchanged), every operator at the top of `rest` binds tighter than `op`, and `x` is an
+    integer: `op` is a bit operator or a shift, or `x` is declared in the file as an integer of 32 bits or fewer.
+    A cast to a narrower type is a real truncation, and a 16-bit one is left out (CW lays out
+    `rotation.y = (u16)(rotation.y + 0x400)` differently from `+=`)."""
+    code, out = blanked(), []
+    known = None
+    for m in _SELF_CAST_ASSIGN.finditer(code):
+        if _normal(m[1]) != _normal(m[3]) or " ".join(m[2].split()) not in _INT32:
+            continue
+        close = _parenthesis(code, code.index("(", code.index(")", m.end(2)) + 1))
+        if close is None or not re.match(r"\s*;", code[close + 1:]):
+            continue
+        rest = code[m.end():close]
+        level = 0
+        tops = []
+        index = 0
+        while index < len(rest):
+            c = rest[index]
+            if c in "([":
+                level += 1
+            elif c in ")]":
+                level -= 1
+            elif level == 0:
+                op = _BINARY.match(rest, index)
+                if op:
+                    tops.append(op[1])
+                    index = op.end()
+                    continue
+            index += 1
+        if level or any(_BINDING[t] <= _BINDING[m[4]] for t in tops):
+            continue
+        if m[4] not in ("<<", ">>", "&", "|", "^"):
+            if known is None:
+                known = {}
+                for d in blanked.defs():
+                    if d.end > d.open and d.params[1] > d.params[0]:
+                        for name, found in _declarations(code, d.params[0], d.end, (d.params,)).items():
+                            known.setdefault((d.params[0], d.end), {})[name] = found
+                known["*"] = _global_decls(code)
+            scope = next((v for k, v in known.items() if k != "*" and k[0] <= m.start() < k[1]), {})
+            name = m[1].strip()
+            found = scope.get(name) or known["*"].get(name)
+            kind = found and " ".join(found[0].split())
+            if not found or found[1] or found[3] or kind not in _INT_RANGE:
+                continue
+        out.append((blanked.line(m.start(1)), f"{_normal(m[1])} = ({_normal(m[2])})({_normal(m[3])} {m[4]} ...)"))
+    return out
+
+
+# (T)(x), (T *)(p->q), (T)(3): a cast whose operand is a parenthesized name, member chain or number
+_PAREN_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:const\s+)?(?:" + _ARITH_TYPE + r"|bool|(?:(?:struct|class|union)\s+)?"
+                         r"[A-Za-z_][\w:]*\s*\*+)\s*\)\s*\(\s*(?:-\s*)?(?:&\s*)?(?:" + _LVALUE + _LVALUE_END
+                         + r"|(?:0[xX][0-9A-Fa-f]+|\d+(?:\.\d*)?(?:[eE][-+]?\d+)?)[fFuUlL]*)\s*\)(?!\s*[\w(~!])")
+
+
+def paren_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each cast whose operand is a parenthesized name, member chain, address or number: `(T)(x)`,
+    `(int)(voice->token)`, `(u32)(0xFF000000)`. The parentheses group nothing. An all-caps name is left out (a
+    macro's body may need them), and so is a second cast, `(f32)(s32)x` and `(s32)(uaddr)&x`, whose parenthesized
+    operand is a type."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _PAREN_CAST.finditer(code)
+            if not re.search(r"\(\s*-?\s*(?:[A-Z][A-Z0-9_]+|" + _SCALAR + r")\s*\)$", m[0])]
+
+
+# a multiplication by zero: `[i * 0]`, `0 * x`
+_ZERO_TIMES = re.compile(r"(?<![\w.])0[uUlL]*\s*\*(?!=)\s*(?=[\w(])|(?<=[\w)\]])\s*\*\s*0[uUlL]*(?![\w.])")
+
+
+def zero_multiplies(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each multiplication by zero, `&p[(page == other) * 0]`: a value that is always 0,
+    kept to make the compiler evaluate the other operand."""
+    code, out = blanked(), []
+    for m in _ZERO_TIMES.finditer(code):
+        line_start = code.rfind("\n", 0, m.start()) + 1
+        line_end = code.find("\n", m.end())
+        out.append((blanked.line(m.start()), _normal(code[line_start:line_end if line_end >= 0 else None])[:80]))
+    return out
+
+
+# this compared with a null pointer: `this == NULL`, `NULL != this`, `!this`, `(u8 *)this != NULL`
+_THIS_NULL = re.compile(r"\bthis\s*[!=]=\s*(?:NULL|nullptr|0)\b|\b(?:NULL|nullptr|0)\s*[!=]=\s*(?:\([^()]*\)\s*)?"
+                        r"this\b|!\s*this\b(?!\s*(?:->|\.|\[))")
+
+
+def this_nulls(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each test of `this` against a null pointer in a member: `this` is never null in C++, so the
+    test is a null-checked call of the member (the caller's `obj != NULL && obj->f()`) written out in it."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _THIS_NULL.finditer(code)]
+
+
+# the declarator of a member definition, up to its parameter list: Class::name, Class::~Class, Class::operator=
+_MEMBER_HEAD = re.compile(r"((?:[A-Za-z_]\w*\s*::\s*)+(?:~?[A-Za-z_]\w*|operator\s*[^\s\w(][^\s(]*|operator\s*\(\s*\)))\s*$")
+
+
+def extern_c_member_defs(text: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, first member) of each `extern "C" {` block in a C++ source file that defines class members: a
+    member keeps C++ linkage wherever it is defined, so the block does nothing for it. One finding per block."""
+    code, out = blanked(), []
+    for match in _EXTERN_C.finditer(text):
+        at = match.end()
+        if code[match.start():match.start() + 6] != "extern" or code[at:at + 1] != "{":
+            continue
+        stop, begin, index = _matching(code, at), at + 1, at + 1
+        while index < stop:
+            c = code[index]
+            if c == ";" or c == "}":
+                begin = index + 1
+            elif c == "{":
+                head = code[begin:index]
+                params = head.find("(", head.find("operator") + 9 if "operator" in head else 0)
+                member = params > 0 and _MEMBER_HEAD.search(head[:params])
+                if member:
+                    out.append((blanked.line(match.start()), f'extern "C" {{ {_normal(member[1])}'))
+                    break
+                index = begin = _matching(code, index) + 1
+                continue
+            index += 1
+    return out
+
+
 # a name ending in a number: decimal digits, or after a _ a hex number that starts with a digit or is upper case
 # (`bit2000`, `flag_3cc`, `step_4430`; `pict05a` and `float2dec` end in words)
 _NUMBER_TAIL = re.compile(r"(?<=[a-z])\d{3,}$|_(?:\d{3,}|(?=[0-9A-F]*\d)(?:\d[0-9a-f]{2,}|[0-9A-F]{3,}))$")
@@ -1578,13 +2527,16 @@ _LABEL_START = re.compile(r"(?:^|[;{}])\s*$")
 _VAGUE_WORDS = {"unknown", "unk", "stuff", "thing", "something", "smth", "whatever", "mystery", "placeholder"}
 _VAGUE_HINT = re.compile(r"(?i)unk|stuff|thing|smth|whatever|mystery|placeholder")
 _WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
+# The SDK's own names, spelled as its headers spell them: not the game's to rename.
+_SDK_VAGUE = {"GBA_JOYBOOT_UNKNOWN_STATE"}   # libs/dolphin/include/dolphin/gba.h
 
 
 def vague_names(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, identifier) of each identifier holding a word that says nothing (unknown, unk, stuff, thing,
     something, smth, whatever, mystery, placeholder), its words split at _ and case changes. Names offset_member and
     address_type count (`unk_30`, `TUnk_804C88A8`) and names holding an address are theirs; a goto label names a case
-    of the code (`goto unknown;` for an unrecognized format), not a thing nobody has read."""
+    of the code (`goto unknown;` for an unrecognized format), not a thing nobody has read; an SDK name (_SDK_VAGUE) is
+    the SDK's spelling."""
     kept = blanked.kept()
     if not _VAGUE_HINT.search(kept):
         return []
@@ -1595,7 +2547,7 @@ def vague_names(blanked: "_Blanked") -> list[tuple[int, str]]:
     out = []
     for match in _IDENTIFIER.finditer(kept):
         name = match[0]
-        if not _VAGUE_HINT.search(name) or not any(w.lower() in _VAGUE_WORDS for part in name.split("_")
+        if name in _SDK_VAGUE or not _VAGUE_HINT.search(name) or not any(w.lower() in _VAGUE_WORDS for part in name.split("_")
                                                    for w in _WORD.findall(part)):
             continue
         index = bisect.bisect_left(starts, match.end()) - 1   # spans starting before the name ends
@@ -1679,6 +2631,126 @@ def cast_macros(blanked: "_Blanked") -> list[tuple[int, str]]:
                     r"\s*\(?\s*" + re.escape(param) + r"\b", match[3]):
                 out.append((line(match.start()), f"#define {match[1]}"))
                 break
+    return out
+
+
+_VIRTUAL_MEMBER = re.compile(r"\bvirtual\b[^;{}()]*?(~?[A-Za-z_]\w*)\s*\(")
+
+
+def virtual_members(blanked: "_Blanked") -> list[tuple[str, str]]:
+    """(class, member) of each member declared `virtual` in a class body here (a nested class's count as its outer
+    class's)."""
+    code, out = blanked(), []
+    for offset, _, name in blanked.bodies():
+        brace = code.find("{", offset)
+        close = _matching(code, brace) if brace >= 0 else -1
+        if close > brace:
+            out += [(name, match[1]) for match in _VIRTUAL_MEMBER.finditer(code, brace, close)]
+    return out
+
+
+_THIS_FIRST = re.compile(r"\s*(?:\(\s*[\w:]+\s*\*\s*\)\s*)?this\s*[,)]")
+
+
+def self_qualified_calls(blanked: "_Blanked") -> list[tuple[str, str, str, int]]:
+    """(class, member, call, line) of each `C::m(...)` in the body of a member of C, m not C's constructor or
+    destructor and the first argument not this (static_this counts those). A name the body or the parameter list
+    also uses as a variable is left out: there the qualifier picks the member over the local."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or owner + "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in re.finditer(r"(?<![\w:>.])" + re.escape(owner) + r"::(~?\w+)\s*\(", body):
+            name = match[1]
+            if name in (owner, "~" + owner) or _THIS_FIRST.match(body, match.end()):
+                continue
+            uses = code[d.params[0]:d.params[1] + 1] + body
+            if re.search(r"(?<![\w:>.~])" + re.escape(name) + r"\b(?!\s*\()", uses):
+                continue
+            out.append((owner, name, f"{owner}::{name}(...)", blanked.line(d.open + match.start())))
+    return out
+
+
+def base_qualified_calls(blanked: "_Blanked") -> list[tuple[str, str, str, str, int]]:
+    """(class, qualifier, member, call, line) of each `X::m(...)` in the body of a member of a class other than X,
+    m not X's constructor or destructor and the first argument not this. relations() keeps those where X is a base
+    of the class and nothing between them hides m. A name the body or the parameter list also uses as a variable is
+    left out, as in self_qualified_calls()."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in re.finditer(r"(?<![\w:>.~])([A-Za-z_]\w*)::(~?\w+)\s*\(", body):
+            qualifier, name = match[1], match[2]
+            if qualifier == owner or name.lstrip("~") == qualifier or _THIS_FIRST.match(body, match.end()):
+                continue
+            uses = code[d.params[0]:d.params[1] + 1] + body
+            if re.search(r"(?<![\w:>.~])" + re.escape(name) + r"\b(?!\s*\()", uses):
+                continue
+            out.append((owner, qualifier, name, f"{qualifier}::{name}(...)", blanked.line(d.open + match.start())))
+    return out
+
+
+_DECLARED_NAME = re.compile(r"(~?[A-Za-z_]\w*)\s*(?:\(|\[|=|;|,|:(?!:))")
+
+
+def declared_members(blanked: "_Blanked") -> list[tuple[str, str]]:
+    """(class, name) of each name a class body declares at its own level: member functions, data members and
+    using-declarations, read from every statement outside the inline bodies and nested types (a parameter name counts
+    too, which only leaves a base_qual_call out)."""
+    code, out = blanked(), []
+    for offset, _, owner in blanked.bodies():
+        brace = code.find("{", offset)
+        close = _matching(code, brace) if brace >= 0 else -1
+        at, level = brace + 1, []
+        while 0 <= at < close:
+            mark = code.find("{", at, close)
+            stop = close if mark < 0 else mark
+            level.append(code[at:stop])
+            at = -1 if mark < 0 else _matching(code, mark) + 1
+        out += [(owner, match[1]) for match in _DECLARED_NAME.finditer(" ".join(level))
+                if match[1] not in ("public", "private", "protected")]
+        out += [(owner, match[1]) for match in re.finditer(r"\busing\s+[\w:]*::(~?\w+)", " ".join(level))]
+    return out
+
+
+_NOT_TYPES = {"return", "case", "goto", "delete", "throw", "else", "sizeof", "new", "do"}
+
+
+def _declares(text: str, name: str) -> bool:
+    """Whether a parameter list and body declare a local or parameter called name: a type word, `*`, `&` or a
+    template's `>`, then the name, then `;`, `=`, `,`, `[`, `)` or a range-for `:`."""
+    pattern = r"(?:\b(\w+)(?:\s+|\s*[*&]+\s*)|(?<!-)>\s*)" + re.escape(name) + r"\s*(?:[;=,\[)]|:(?!:))"
+    return any(match[1] not in _NOT_TYPES for match in re.finditer(pattern, text))
+
+
+# not a call, `C::x::y` or `C::x<...>`; `C::x < y` and `c ? C::x : y` still count
+_SELF_NAME = re.compile(r"(?<![\w:>.&~])([A-Za-z_]\w*)::(\w+)\b(?!\s*\(|\s*::|<)")
+
+
+def self_qualified_names(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, name) of each `C::x` that is not a call in the body of a member of C: a static member, an enumerator
+    or a nested type named through the class the code is in, `m_name = TObjBoss7Dust::name;`. Left out: a pointer to
+    member, `&C::x`; a longer name, `C::x::y`, `C::x<...>`; and a name the function also declares as a local or a
+    parameter, which hides the member."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or owner + "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in _SELF_NAME.finditer(body):
+            name = match[2]
+            before = body[max(0, match.start() - 16):match.start()].rstrip()
+            if match[1] != owner or name == owner or before.endswith("&"):   # &C::x is a pointer to member
+                continue
+            if _declares(code[d.params[0]:d.params[1] + 1] + body, name):
+                continue
+            out.append((blanked.line(d.open + match.start()), f"{owner}::{name}"))
     return out
 
 
@@ -2148,6 +3220,389 @@ def _in_context(found: Iterable[Finding], text: str) -> list[Finding]:
 
 
 # Checks a parser judges in one file: key -> (path, text, blanked: _Blanked) -> [(line, finding text)].
+
+
+# --- expression shapes the decompiler leaves ------------------------------------------------------------------------
+# m2c spells a mask, a test or a value the way the instructions compute it, not the way the source states it. Where
+# the direct form compiles differently, the original's form is the shape, and KEPT_FORMS lists its line and why.
+
+_COMPLEMENT_MASK = re.compile(r"(?<!&)&=?\s*0[xX](FF[0-9A-Fa-f]{6})[uU]?\b")
+
+
+def complement_masks(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, mask) of each `& 0xFFFFFEFF` and `&= 0xFFFFFFE0`: a 32-bit mask whose top byte is all ones, spelled as
+    the bits it keeps instead of the bits it clears. A mask whose cleared bits are whole bytes (`& 0xFFFF00FF`, a
+    colour channel or a byte field) and all-ones are not counted."""
+    out = []
+    for match in _COMPLEMENT_MASK.finditer(blanked()):
+        cleared = ~int(match[1], 16) & 0xFFFFFFFF
+        if any(((cleared >> shift) & 0xFF) not in (0, 0xFF) for shift in (0, 8, 16, 24)):
+            out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
+_YODA_FLOAT = re.compile(r"(?:[(,?:;{]|&&|\|\||(?<![=!<>+\-*/%&|^])=|\breturn)\s*(-?\d+\.\d*(?:[eE][-+]?\d+)?[fF]?)"
+                         r"\s*([=!]=)\s*(?=[A-Za-z_(*&!~]|-\s*[A-Za-z_(])")
+
+
+def yoda_float_cmps(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each float literal on the left of `==` or `!=` with a value on the right: `0.0f == x`,
+    `(1.0f != get_scale())`. An ordered compare, `0.0f < x`, is not counted: CW's fcmpo takes its operands in the
+    order written, so the literal-first form is the original's where it stands."""
+    return [(blanked.line(m.start(1)), f"{m[1]} {m[2]}") for m in _YODA_FLOAT.finditer(blanked())]
+
+
+_TERNARY_BOOL = re.compile(r"\?\s*(?:(?:1|true)\s*:\s*(?:0|false)|(?:0|false)\s*:\s*(?:1|true))(?![\w.])")
+_ARITHMETIC_NEXT = re.compile(r"\s*(?:<<|>>|[-+*/%^<>]|&(?!&)|\|(?!\|))")
+
+
+def ternary_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, choice) of each `c ? 1 : 0`, `c ? 0 : 1` or `c ? true : false` whose value is used whole: a statement's
+    value, an argument or a condition. One used in arithmetic (`(c ? 1 : 0) + n`) or as a case label is a number and
+    is not counted."""
+    code, out = blanked(), []
+    for match in _TERNARY_BOOL.finditer(code):
+        after = code[match.end():].lstrip()[:1]
+        if after not in (";", ")", ","):
+            continue
+        if after == ")":
+            close = code.index(")", match.end())
+            depth, at = 0, match.start()
+            while at > 0:   # the ( that closes here, and what stands before it
+                at -= 1
+                if code[at] == ")":
+                    depth += 1
+                elif code[at] == "(":
+                    if not depth:
+                        break
+                    depth -= 1
+                elif code[at] in ";{}" and not depth:
+                    break
+            head = code[max(0, at - 16):at].rstrip()
+            call = re.search(r"[\w\]]$", head) and not re.search(r"\b(?:if|while|return|switch)$", head)
+            if not call and _ARITHMETIC_NEXT.match(code, close + 1):
+                continue
+        start = max(code.rfind(";", 0, match.start()), code.rfind("{", 0, match.start()),
+                    code.rfind("}", 0, match.start()))
+        if re.match(r"\s*case\b(?:[^:]|::)*$", code[start + 1:match.start()]):
+            continue
+        out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
+_FLAG_VAR_BOOL = re.compile(r"(?<![\w.>])(\w+)\s*=\s*(0|1|false|true)\s*;\s*if\s*\(([^;{}]*)\)\s*(\{)?\s*"
+                            r"\1\s*=\s*(0|1|false|true)\s*;\s*(?(4)\}\s*)return\s+\1\s*;")
+
+
+def flag_var_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each truth value built in a local and returned: `r = 0; if (c) { r = 1; } return r;`
+    (or 1 then 0). The function returns the test."""
+    out = []
+    for match in _FLAG_VAR_BOOL.finditer(blanked()):
+        if {match[2], match[5]} in ({"0", "1"}, {"false", "true"}):
+            out.append((blanked.line(match.start()), f"{match[1]} = {match[2]}; if (...) {match[1]} = {match[5]};"))
+    return out
+
+
+_EMPTY_THEN = re.compile(r"\bif\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*\{\s*\}\s*else\b")
+
+
+def empty_thens(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, head) of each `if (c) { } else`: an empty branch taken so the other runs under the opposite test."""
+    return [(blanked.line(m.start()), "if (...) { } else") for m in _EMPTY_THEN.finditer(blanked())]
+
+
+def bare_block_bodies(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, function) of each function body that opens with a bare block, `void f() { { ... } }`: the braces
+    group nothing."""
+    code = blanked()
+    return [(blanked.line(d.open), d.name) for d in blanked.defs()
+            if d.end > d.open and re.match(r"\s*\{", code[d.open + 1:d.end])]
+
+
+_DEST_CAST = re.compile(r"(?:^|(?<=[;{}:]))\s*([A-Za-z_]\w*)\s*=\s*\(\s*((?:unsigned|signed)\s+\w+|\w+)\s*\)\s*\(",
+                        re.M)
+_FLOAT_TERM = re.compile(r"\d\.\d*|\d[eE][-+]?\d|\b(?:f32|f64|float|double)\b|\bsqrt|\bsin|\bcos|\batan|\bfabs"
+                         r"|RADIANS|ANGLE|ratio|frand|lerp")
+
+
+def dest_cast_assigns(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each `x = (T)(e);` where x is a local, parameter or file-scope integer declared as T in
+    the file and e is integer arithmetic: the assignment converts to T anyway. Operands with a float term, or with a
+    name the function declares as a pointer, an array or a float, are not counted (that conversion stays explicit)."""
+    code, out, known = blanked(), [], None
+    for match in _DEST_CAST.finditer(code):
+        kind = " ".join(match[2].split())
+        if kind not in _INT_RANGE:
+            continue
+        close = _parenthesis(code, match.end() - 1)
+        if close is None or not re.match(r"\s*;", code[close + 1:]):
+            continue
+        operand = code[match.end():close]
+        if _FLOAT_TERM.search(operand) or "=" in operand.replace("==", "").replace("!=", "").replace(
+                "<=", "").replace(">=", ""):
+            continue
+        if known is None:
+            known = {}
+            for d in blanked.defs():
+                if d.end > d.open and d.params[1] > d.params[0]:
+                    known[(d.params[0], d.end)] = _declarations(code, d.params[0], d.end, (d.params,))
+            known["*"] = _global_decls(code)
+        scope = next((v for k, v in known.items() if k != "*" and k[0] <= match.start() < k[1]), {})
+        found = scope.get(match[1]) or known["*"].get(match[1])
+        if not found or found[1] or found[3] or " ".join(found[0].split()) != kind:
+            continue
+        names = set(re.findall(r"(?<![.>\w])[A-Za-z_]\w*", operand))
+        typed = [scope.get(n) or known["*"].get(n) for n in names]
+        if any(t and (t[1] or t[3] or " ".join(t[0].split()) not in _INT_RANGE) for t in typed):
+            continue
+        out.append((blanked.line(match.start(1)), _normal(code[match.start(1):close + 1])))
+    return out
+
+
+_SHIFT_MASK = r"\(\s*[\w>.\-]+\s*>>\s*(?:0x[0-9a-fA-F]+|\d+)\s*\)\s*&\s*(?:0x)?1\b"
+_SHIFT_MASK_TESTS = (re.compile(r"\breturn\s+(" + _SHIFT_MASK + r")\s*;"),
+                     re.compile(r"(?<![=!<>+\-*/%&|^])=\s*(" + _SHIFT_MASK + r")\s*;"),
+                     re.compile(r"\b(?:if|while)\s*\(\s*(" + _SHIFT_MASK + r")\s*\)"),
+                     re.compile(r"\(\s*(" + _SHIFT_MASK + r")\s*\)\s*\?"))
+
+
+def shift_mask_tests(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each single-bit test spelled as a shift and a mask, `(flags >> 8) & 1`, where the value is a
+    truth value: returned, assigned, tested by if or while, or the condition of `?:`. One used as a number (an
+    argument, an index, a term of a sum) is not counted."""
+    code, out = blanked(), set()
+    for pattern in _SHIFT_MASK_TESTS:
+        out.update((blanked.line(m.start(1)), _normal(m[1])) for m in pattern.finditer(code))
+    return sorted(out)
+
+
+_TWO_STEP_BUILD = re.compile(r"(?<=[;{}:])[ \t]*\n(?:[ \t]*\n)*[ \t]*([A-Za-z_][\w>.\-\[\]]*)\s*=\s*"
+                             r"([^;=\n{}]+);[ \t]*\n[ \t]*\1\s*(\|=|&=|\+=|<<=|\^=)\s*([^;\n]+);", re.M)
+
+
+def two_step_builds(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each value built in two statements on consecutive lines, `x = a;` then `x |= b;` (or
+    `&=`, `+=`, `<<=`, `^=`): `size = count; size <<= 2;`, `p = base; p += offset;`. The value is `x = a | b;`. A
+    second step that reads x again is not counted."""
+    out = []
+    for match in _TWO_STEP_BUILD.finditer(blanked()):
+        name = re.escape(match[1])
+        if re.search(r"(?<![\w.>])" + name + r"(?!\w)", match[4]):
+            continue
+        out.append((blanked.line(match.start(1)), _normal(f"{match[1]} = {match[2]}; {match[1]} {match[3]} ...")))
+    return out
+
+
+# Lines where a shape's direct form compiles to other bytes, so the form written there is the original's and not
+# debt: check -> reason -> file -> its lines. Re-key a file's lines when they move.
+KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
+    "ternary_bool": {
+        "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
+            "middleware/avetcp/src/NetDhcp.c": "1016",
+            "middleware/avetcp/src/PppFsm.c": "66 118 126 142 175 191 239 293 328 363 389 410 417 440 492",
+            "middleware/avetcp/src/PppVj.c": "112",
+            "middleware/ginja/src/MotionContext.c": "300 311 325 350",
+            "middleware/musyx/src/runtime/hw_aramdma.c": "44",
+            "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
+            "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
+            "src/pso/boss/BossPhaseQuery.cpp": "16 18",
+            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5312",
+            "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2705",
+            "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "173",
+            "src/pso/boss/goldragon/TObjBoss8DemoRoom.cpp": "27",
+            "src/pso/boss/olgaflow/TBoss6CrushRock.cpp": "122",
+            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "90",
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1609 1629",
+            "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1136 1896 1921",
+            "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "166",
+            "src/pso/camera/TCameraCtrl.cpp": "1304",
+            "src/pso/camera/TCameraFollow.cpp": "578",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "189",
+            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "300",
+            "src/pso/enemy/lappy/TObjEneLappy.cpp": "1142",
+            "src/pso/enemy/morfos/TObjEneMorfos.cpp": "446",
+            "src/pso/enemy/sorcerer/TObjEneRe4Bit.cpp": "115",
+            "src/pso/item/TItemData.cpp": "159 549",
+            "src/pso/item/item_create.cpp": "1141",
+            "src/pso/item/shop/ShopWeaponStock.cpp": "360",
+            "src/pso/network/TLobby.cpp": "381 2058",
+            "src/pso/network/TLobbyAutoReply.cpp": "25",
+            "src/pso/network/TradeItemList.cpp": "435 1091",
+            "src/pso/network/protocol/subcommand_validation_actions.cpp": "8 36 40 44 48 52 67 77 84 88 114 118 122 126",
+            "src/pso/network/protocol/subcommand_validation_movement.cpp": "29 33 37 44 60 64 68 72 98",
+            "src/pso/network/protocol/subcommand_validation_photon_blast.cpp": "11 18 38",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "37 41 48 76 80 84 112 116 133 137 189 193 218 222 226 254 270 286",
+            "src/pso/network/protocol/subcommand_validation_technique.cpp": "10 14",
+            "src/pso/npc/TNpcPlayer.cpp": "2010",
+            "src/pso/npc/TObjNpcEnemy.cpp": "182",
+            "src/pso/object/TObjControl.cpp": "214",
+            "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "504",
+            "src/pso/object/cave/TORainbowCave01.cpp": "61",
+            "src/pso/object/collision/TObjCollision.cpp": "27",
+            "src/pso/object/door/TODoorCave01.cpp": "132",
+            "src/pso/object/warp/TObjWarpBossMulti.cpp": "739",
+            "src/pso/player/PhotonBlastResults.cpp": "431 432",
+            "src/pso/player/PlayerTrapCounts.cpp": "140",
+            "src/pso/player/TObjPlayer.cpp": "1215 1598 2126 4043 4492 4520 6239 6249",
+            "src/pso/player/TObjPlayerActions.cpp": "4305 4321",
+            "src/pso/player/TObjPlayerTechniqueLevels.cpp": "124",
+            "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
+            "src/pso/player/TPlayerBattleCtrl4P.cpp": "258 853",
+            "src/pso/player/TPlyDispConfigSmth.cpp": "208",
+            "src/pso/player/TPlyOnCountOver.cpp": "669",
+            "src/pso/quest/TQuestListVM.cpp": "771",
+            "src/pso/quest/challenge/TChallenge4P.cpp": "814",
+            "src/pso/render/AltModel.cpp": "22",
+            "src/pso/system/MallocLoadFilePrc.cpp": "127 679",
+            "src/pso/system/save/TSaveChCr.cpp": "139",
+            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "332",
+            "src/pso/ui/chat/SymbolChatPreset.cpp": "210",
+            "src/pso/ui/chat/TWindowChat.cpp": "469",
+            "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "1055",
+            "src/pso/ui/city/THunterGuildWarning.cpp": "115",
+            "src/pso/ui/city/TShopWindowBase.cpp": "47",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "378",
+            "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "852",
+            "src/pso/ui/frontend/TAdChrSelBSlotGC.cpp": "872",
+            "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "255",
+            "src/pso/ui/frontend/TAdEnterSerialAccessGC.cpp": "480",
+            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "75 80",
+            "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "719",
+            "src/pso/ui/hud/TRaderMapCore.cpp": "507",
+            "src/pso/ui/keyboard/KeyboardKeyState.cpp": "183",
+            "src/pso/ui/window/DeferredPackets.cpp": "116",
+            "src/pso/ui/window/KeyboardTextBuffer.cpp": "143 335",
+            "src/pso/ui/window/TObjBagWarnWin.cpp": "228",
+            "src/pso/ui/window/TObjSoloPlayWin.cpp": "101",
+            "src/pso/ui/window/TWindowCtrl.cpp": "101 1161 1192",
+            "src/pso/ui/window/TWindowCtrlMain.cpp": "409 688",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "746 936 981 996 1095",
+            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "636 646",
+            "src/pso/ui/window/TWindowMessagePage.cpp": "74",
+            "src/pso/ui/window/TWindowSubItem.cpp": "680",
+            "src/pso/weapon/shoot/TItemShoot.cpp": "149",
+        },
+        "int-valued ?: in an int function: CW emits cntlzw; srwi 5 for it, a returned test goes through bool (rlwinm)": {
+            "src/pso/network/NetworkSettings.cpp": "45 123",
+            "src/pso/network/protocol/subcommand_validation_actions.cpp": "20 32",
+            "src/pso/network/protocol/subcommand_validation_movement.cpp": "22",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "152 200 214 293 300",
+            "src/pso/npc/TNpcPlayer.cpp": "2061",
+            "src/pso/object/TOHealGeneral.cpp": "277",
+            "src/pso/object/collision/TOSymbolchatColli.cpp": "149",
+            "src/pso/player/TObjPlayer.cpp": "6247",
+            "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
+            "src/pso/ui/charcreate/TCharaMaking.cpp": "118",
+            "src/pso/ui/city/TCheckRoomSequence.cpp": "890",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 612 1260 1286",
+            "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
+            "src/pso/ui/hud/TMainCursor.cpp": "677",
+            "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1923",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1298",
+            "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
+            "src/pso/ui/window/WindowTextEntry.cpp": "157",
+        },
+    },
+    "flag_var_bool": {
+        "int function: returning the test adds a clrlwi to the int local": {
+            "src/pso/item/mag/TItemMag.cpp": "1773",
+        },
+    },
+    "shift_mask_test": {
+        "the mask test compiles to other bytes (another rlwinm sequence or size)": {
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1868 1869",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1138",
+            "src/pso/ui/window/TWindowLayoutNumber.cpp": "45",
+            "src/pso/ui/window/WindowTextEntry.cpp": "158",
+        },
+    },
+    "two_step_build": {
+        "the one-statement form compiles to other bytes: CW keeps the first value in its own register or adds in another order": {
+            "middleware/ask/src/AskNameCache.cpp": "75",
+            "middleware/avetcp/src/NetApi.c": "452 547 842",
+            "middleware/avetcp/src/NetBufferPool.c": "91",
+            "middleware/avetcp/src/NetConfig.c": "158 452",
+            "middleware/avetcp/src/NetEthernet.c": "222 293 351 358 396 430 439 457 487 505 514 575",
+            "middleware/avetcp/src/NetHandlerTable.c": "138 156 175 194 216 238 260 316 334",
+            "middleware/avetcp/src/NetIpv4.c": "406 527 682",
+            "middleware/avetcp/src/NetIpv4Route.c": "69 171 682",
+            "middleware/avetcp/src/NetIpv6.c": "639 721",
+            "middleware/avetcp/src/NetIpv6Route.c": "224 525 686 1144 1168 1214 1270 1336 1404 1574",
+            "middleware/avetcp/src/NetTcp.c": "85 775 1710 1948 1988 2029 2123 2197 2221 2246 2332 2426",
+            "middleware/avetcp/src/NetUdp.c": "132 263",
+            "middleware/avetcp/src/PppFraming.c": "1222 1249 1303 1330",
+            "middleware/eth/src/eth.c": "513 517 561 585 691",
+            "middleware/ginja/src/BoxSphereContact.c": "106 108",
+            "middleware/ginja/src/ChunkModelDraw.c": "597 603",
+            "middleware/modem/src/mdm.c": "260 285 668 851",
+            "middleware/musyx/src/runtime/seq.c": "1050 1056",
+            "middleware/musyx/src/runtime/snd_synthapi.c": "72 77 82",
+            "middleware/musyx/src/runtime/synth.c": "182 251",
+            "middleware/musyx/src/runtime/synthmacros.c": "509 516 1088 1149 1168",
+            "src/pso/audio/SoundRequestVoice.cpp": "905",
+            "src/pso/boss/barbaray/TBoss7DeRolLeC.cpp": "1042",
+            "src/pso/boss/barbaray/TBoss7LaserLight.cpp": "77",
+            "src/pso/boss/darkfalz/TBoss4Type3.cpp": "165 169",
+            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "848 1628 1632 1647",
+            "src/pso/boss/derolle/TBoss2LaserLight.cpp": "70",
+            "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "109",
+            "src/pso/boss/galgryphon/TBoss5GryphonSnarl.cpp": "90",
+            "src/pso/boss/goldragon/TBoss8Dragon.cpp": "2764 2853 2893 3162 3981 4030 4093 4142",
+            "src/pso/boss/olgaflow/TBoss6Rock.cpp": "338",
+            "src/pso/effect/TEffIndirectCtrl.cpp": "278 344",
+            "src/pso/enemy/AreaSoundRemap.cpp": "93",
+            "src/pso/enemy/BattleParamTables.cpp": "232",
+            "src/pso/enemy/berura/TObjEneRe7Berura.cpp": "688 745 763",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "275",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "111",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1139",
+            "src/pso/enemy/epsilon/TObjEneEpsilonBody.cpp": "118",
+            "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "121",
+            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "286",
+            "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "495",
+            "src/pso/enemy/recon/TObjEneRecobox.cpp": "281",
+            "src/pso/enemy/saver/TObjEneSaver.cpp": "162",
+            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "896",
+            "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "254",
+            "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "868",
+            "src/pso/item/mag/TItemMag.cpp": "1570",
+            "src/pso/network/GuildCardRecord.cpp": "202",
+            "src/pso/network/TLobby_Session.cpp": "207",
+            "src/pso/object/TObjControl.cpp": "678",
+            "src/pso/object/TObjLiveMonitor.cpp": "387 392",
+            "src/pso/object/switch/TOChatSensor.cpp": "119",
+            "src/pso/player/PlayerActionProvider.cpp": "39",
+            "src/pso/player/TObjPlayerActions.cpp": "833",
+            "src/pso/player/TPlayerBattleCtrl.cpp": "1051",
+            "src/pso/player/TPlyOnCountOver.cpp": "748",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5508 5517",
+            "src/pso/render/psoLoadTexture.cpp": "60",
+            "src/pso/system/movie/MovieFramePack.cpp": "161 205",
+            "src/pso/ui/chat/SymbolChatPreset.cpp": "205",
+            "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "127",
+            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "173 217",
+            "src/pso/ui/font/TFontSmallHelp.cpp": "115",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "195 329 331 418 456 490",
+            "src/pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": "388",
+            "src/pso/ui/window/DeferredPackets.cpp": "41",
+            "src/pso/ui/window/TWindowBase.cpp": "772",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "382",
+            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1144",
+            "src/pso/ui/window/TWindowLockOn.cpp": "276",
+            "src/pso/ui/window/WindowLayoutEntries.cpp": "137",
+            "src/pso/weapon/TItemWeaponFist.cpp": "56",
+        },
+    },
+}
+
+
+def _kept_lines(key: str, rel: str) -> set[int]:
+    """The lines of rel that KEPT_FORMS lists for a check."""
+    return {int(n) for files in KEPT_FORMS.get(key, {}).values() for n in files.get(rel, "").split()}
+
+
 PARSED = {
     "extern_c": lambda rel, text, blanked: [] if "extern" not in text else
     [(where, f'extern "C" {name}') for where, name in extern_c_debt(text, blanked(), blanked.defs())],
@@ -2165,6 +3620,18 @@ PARSED = {
     "address_unit": lambda rel, text, blanked: [] if Path(rel).suffix.lower() in HEADER_SUFFIXES else
     address_unit(rel),
     "local_class": lambda rel, text, blanked: local_classes(rel, blanked),
+    "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
+    "fake_array": lambda rel, text, blanked: fake_arrays(blanked) if "[" in text else [],
+    "open_coded_inline": lambda rel, text, blanked: open_coded_inlines(rel, blanked) if "inline" in text else [],
+    "repeat_define": lambda rel, text, blanked: repeat_defines(blanked) if text.count("define") > 1 else [],
+    "volatile_pun": lambda rel, text, blanked: volatile_puns(rel, blanked) if "volatile" in text or "*)" in text
+    else [],
+    "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
+    "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
+    "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
+    "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
+    "int_double_cast": lambda rel, text, blanked: int_double_casts(blanked),
+    "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
@@ -2173,18 +3640,42 @@ PARSED = {
     "void_arg": lambda rel, text, blanked: void_args(blanked) if "void" in text else [],
     "cast_macro": lambda rel, text, blanked: cast_macros(blanked) if "define" in text else [],
     "static_this": lambda rel, text, blanked: static_this_calls(blanked) if "this" in text and "::" in text else [],
+    "self_qual_data": lambda rel, text, blanked: self_qualified_names(blanked) if "::" in text else [],
     "static_init": lambda rel, text, blanked: static_inits(text, blanked) if ".ctors" in text else [],
     "address_int": lambda rel, text, blanked: address_ints(rel, blanked) if "addr" in text else [],
     "byte_count": lambda rel, text, blanked: byte_counts(blanked) if "(" in text else [],
     "byte_view": lambda rel, text, blanked: byte_views(blanked) if "*)" in text or "_cast" in text else [],
+    "byte_arg": lambda rel, text, blanked: byte_args(blanked) if "&" in text else [],
+    "cast_chain": lambda rel, text, blanked: cast_chains(blanked) if "*)" in text or "_cast" in text else [],
+    "zero_u": lambda rel, text, blanked: zero_us(blanked) if "0u" in text or "0U" in text or "0L" in text
+    or "0l" in text else [],
+    "self_cast_assign": lambda rel, text, blanked: self_cast_assigns(blanked) if "= (" in text else [],
+    "paren_cast_ident": lambda rel, text, blanked: paren_casts(blanked) if ")(" in text or ") (" in text else [],
+    "zero_multiply": lambda rel, text, blanked: zero_multiplies(blanked) if "0" in text else [],
+    "byte_param_view": lambda rel, text, blanked: byte_param_views(blanked) if "*)" in text or "_cast" in text
+    else [],
+    "this_null": lambda rel, text, blanked: this_nulls(blanked) if "this" in text and not rel.endswith(".c")
+    else [],
+    "extern_c_member_def": lambda rel, text, blanked: extern_c_member_defs(text, blanked)
+    if "extern" in text and "::" in text and Path(rel).suffix.lower() in CPP_SUFFIXES else [],
     "number_name": lambda rel, text, blanked: number_names(blanked),
     "vague_name": lambda rel, text, blanked: vague_names(blanked),
+    "complement_mask": lambda rel, text, blanked: complement_masks(blanked) if "&" in text else [],
+    "yoda_float_cmp": lambda rel, text, blanked: yoda_float_cmps(blanked) if "." in text else [],
+    "ternary_bool": lambda rel, text, blanked: ternary_bools(blanked) if "?" in text else [],
+    "flag_var_bool": lambda rel, text, blanked: flag_var_bools(blanked) if "return" in text else [],
+    "empty_then": lambda rel, text, blanked: empty_thens(blanked) if "else" in text else [],
+    "bare_block_body": lambda rel, text, blanked: bare_block_bodies(blanked) if "{" in text else [],
+    "dest_cast_assign": lambda rel, text, blanked: dest_cast_assigns(blanked) if "= (" in text else [],
+    "shift_mask_test": lambda rel, text, blanked: shift_mask_tests(blanked) if ">>" in text else [],
+    "two_step_build": lambda rel, text, blanked: two_step_builds(blanked) if "=" in text else [],
 }
 # Checks judged over the whole tree (see relations()): they depend on more than one file, or on the config. A
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast", "sdk_types"}
+               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type",
+               "call_cast", "self_qual_call", "base_qual_call"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -2313,7 +3804,11 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
     facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
-                   "casts": [], "spelled": [], "members": [], "c_functions": []}
+                   "casts": [], "spelled": [], "members": [], "c_functions": [], "call_casts": [],
+                   "virtuals": virtual_members(blanked) if "virtual" in text else [],
+                   "self_quals": self_qualified_calls(blanked) if "::" in text else [],
+                   "base_quals": base_qualified_calls(blanked) if "::" in text else [],
+                   "declared": declared_members(blanked) if blanked.bodies() else []}
     conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
@@ -2418,7 +3913,17 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             facts["casts"].append((name, f"({name}){what}", blanked.line(match.start()),
                                    operand[2] if operand and not operand[2][:1].isdigit() else "",
                                    _element_of(arrays, match.start())))
+        for match in _CALL_CAST.finditer(code):
+            before = code[max(0, match.start() - 40):match.start()].rstrip()
+            word = re.search(r"[A-Za-z_]\w*$", before)
+            if before.endswith((")", "]")) or word and word[0] not in _CAST_LEAD or match[2] in _CALL_WORDS \
+                    or re.sub(r"\W+$", "", match[1]).split()[-1] in _CALL_WORDS:
+                continue
+            facts["call_casts"].append((_type_text(match[1]), re.sub(r"\s+", "", match[2]),
+                                        blanked.line(match.start())))
         for match in _SPELLED_FN_CAST.finditer(code):
+            if _ADDRESS_OPERAND.match(code, match.end()):
+                continue   # an address the code calls, `(void (*)(void))(uaddr)module->prolog`: not a function
             operand = _CAST_OPERAND.match(code, match.end())
             what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
             if what not in _NULL_OPERAND:
@@ -2428,6 +3933,12 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                 facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
                                          operand[2] if operand and not operand[2][:1].isdigit() else ""))
     return facts
+
+
+_ADDRESS_OPERAND = re.compile(r"\s*\(\s*(?:uaddr|uintptr_t|u32)\s*\)")
+# a cast of a call of a free function, `(const char *)get_guild_text(index)`: the type and the function's name
+_CALL_CAST = re.compile(r"\(\s*((?:const\s+)?(?:(?:unsigned|signed)\s+)?[A-Za-z_]\w*(?:\s+(?:int|long|char|short))?"
+                        r"(?:\s*\*\s*(?:const\b\s*)?)*)\s*\)\s*([A-Za-z_]\w*(?:\s*::\s*[A-Za-z_]\w*)*)\s*\(")
 
 
 def _block_prototypes(text: str, blanked: "_Blanked") -> list[tuple[str, str, tuple[str, ...], int, bool]]:
@@ -2634,17 +4145,17 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
 
     # A type-erased table: an array whose initializer stores in each element one function cast to one slot
     # typedef, the functions having two or more signatures. Such a cast is how the table is written when the tree
-    # casts back from that array to the function's own signature. A function of a signature nothing casts back to,
-    # a second cast in an element, or a cast of anything but a function name, still counts.
+    # casts back from that array to the function's own signature, and the cast back is the other half of it. A
+    # function of a signature nothing casts back to, a cast back to a signature nothing stored has, a second cast
+    # in an element, or a cast of anything but a function name, still counts.
     backs = collections.defaultdict(set)   # array name -> the function signatures cast to from it
     for rel, f in facts.items():
         for name, _, _, operand, element in f["casts"]:
             if name in fn_types and not element and operand:
                 backs[operand.split("::")[-1]] |= target_types(rel, name)
     erased = set()   # (file, element) of the casts that store a function in a type-erased table
+    stored_kinds = collections.defaultdict(set)   # array name -> the signatures stored in it type-erased
     for rel, f in facts.items():
-        if rel not in counted:
-            continue
         elements = collections.defaultdict(list)
         for name, _, _, operand, element in f["casts"]:
             if name in fn_types and element:
@@ -2656,17 +4167,43 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
         for (array, _), stored in tables.items():
             kinds = {kind for _, _, kind in stored}
             if len({name for _, name, _ in stored}) == 1 and len(kinds) >= 2:
-                erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
+                stored_kinds[array] |= kinds & backs[array]
+                if rel in counted:
+                    erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
 
     for rel, f in facts.items():
         if rel not in counted:
             continue
         for name, text, line, operand, element in f["casts"]:
             if name in fn_types and not same(target_types(rel, name), operand) and (rel, element) not in erased:
+                if not element and operand and target_types(rel, name) & stored_kinds[operand.split("::")[-1]]:
+                    continue   # the cast back from a type-erased table to a signature stored in it
                 out[rel].append(Finding("fn_cast", text, line))
         for text, line, kind, operand in f["spelled"]:
             if not kind or not same({signature(*kind)}, operand):
                 out[rel].append(Finding("fn_cast", text, line))
+
+    # call_cast: a cast of a function's result to the type it returns, or to that type with const added or dropped.
+    # Every declaration of the name must give it that one return type (pow may be the C library's or a unit's own).
+    def unconst(kind: str) -> str:
+        return re.sub(r"\bconst\s*", "", kind)
+
+    returns = collections.defaultdict(set)
+    for rel, f in facts.items():
+        for name, _, _, ret, *_ in f["functions"] + f["block_functions"]:
+            returns[name].add(types.value(ret))
+        for owner, name, ret, _ in f["members"]:
+            returns[f"{owner}::{name}"].add(types.value(ret))
+    for rel, f in facts.items():
+        if rel not in counted:
+            continue
+        for cast, name, line in f["call_casts"]:
+            found = returns.get(name if "::" not in name else "::".join(name.split("::")[-2:]))
+            if not found or len(found) != 1:
+                continue
+            kind, ret = types.value(cast), next(iter(found))
+            if kind == ret or kind.endswith("*") and ret.endswith("*") and unconst(kind) == unconst(ret):
+                out[rel].append(Finding("call_cast", f"({cast}){name}(...)", line))
 
     # decl_mismatch
     functions = collections.defaultdict(list)
@@ -2741,6 +4278,7 @@ class Finding:
 
 
 _CAST_TYPE = r"\(\s*(?:const\s+)?([A-Za-z_]\w*)\s*\*\s*\)\s*"
+_MEMBER_AFTER = re.compile(r"\s*\)\s*->")   # ((T *)this)->
 _THIS_CAST = re.compile(_CAST_TYPE + r"(?:\(\s*this\s*\)|this\b(?!\s*(?:->|\.|\[)))"
                         r"|\b(?:static|reinterpret)_cast\s*<\s*(?:const\s+)?([A-Za-z_]\w*)\s*\*\s*>\s*\(\s*this\s*\)")
 _BYTE_THIS = (r"\(\s*\(?\s*(?:const\s+)?(?:u8|s8|char|unsigned\s+char|signed\s+char)\s*\*\s*\)\s*\(?\s*this\s*\)?"
@@ -2776,6 +4314,11 @@ class FileScan:
     prototypes: list = dataclasses.field(default_factory=list)   # header: see free_prototypes()
     c_definitions: list = dataclasses.field(default_factory=list)   # C++ source: see extern_c_defined()
     typing: dict = dataclasses.field(default_factory=dict)          # see typing_facts()
+    this_members: list = dataclasses.field(default_factory=list)    # (owner, cast type, line): ((T *)this)->x
+    members: tuple = ((), frozenset())   # member_facts(): (declared members, defined (class, name) pairs)
+    layouts: list = dataclasses.field(default_factory=list)        # see record_layouts()
+    object_casts: list = dataclasses.field(default_factory=list)   # see object_casts()
+    type_aliases: list = dataclasses.field(default_factory=list)   # (type, typedef or using name, line)
 
 
 class _Blanked:
@@ -2869,7 +4412,9 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
         if header and pattern.sources_only:
             continue
         if pattern.key in PARSED:
-            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)]
+            kept_lines = _kept_lines(pattern.key, rel)
+            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)
+                    if where not in kept_lines]
             continue
         if pattern.key in TREE_CHECKS:
             continue
@@ -2892,9 +4437,10 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
     counts = collections.Counter(f.key for f in found)
     code = blanked.code
 
-    this_casts, subobject_calls = [], []
+    this_casts, subobject_calls, this_members = [], [], []
     classes: dict[str, set[str]] = collections.defaultdict(set)
     aliases: dict[str, str] = {}
+    type_aliases = []
     if any(word in text for word in ("class", "struct", "union", "typedef", "using")):
         code = blanked()
         for match in _CLASS_DECL.finditer(code):
@@ -2906,8 +4452,10 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     bases.add(base)
         for match in _TYPEDEF.finditer(code):
             aliases[match[2]] = match[1]
+            type_aliases.append((match[1], match[2], match.start()))
         for match in _USING.finditer(code):
             aliases[match[1]] = match[2]
+            type_aliases.append((match[2], match[1], match.start()))
         for match in _TYPEDEF_BODY.finditer(code):
             close = _matching(code, match.end() - 1)
             name = re.match(r"\s*([A-Za-z_]\w*)\s*;", code[close + 1:close + 200])
@@ -2924,6 +4472,8 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                 body = code[definition.open:definition.end]
                 for match in _THIS_CAST.finditer(body):
                     this_casts.append((owner, match[1] or match[2], line(definition.open + match.start())))
+                    if _MEMBER_AFTER.match(body, match.end()) and body[:match.start()].rstrip().endswith("("):
+                        this_members.append(this_casts[-1])
                 for kind, regex in _SUB_CALLS:
                     for match in regex.finditer(body):
                         target = match[2][:int(match[1])] if kind == "mangled" else match[1]
@@ -2940,13 +4490,17 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                  and c.declared and c.declared != c.cast] if "*)" in text or "_cast" in text else []
     suffix = Path(rel).suffix.lower()
     void_fields, typed_fields = member_types(blanked)
+    type_aliases = [(target, alias, blanked.line(at)) for target, alias, at in type_aliases if target != alias]
     return FileScan(counts, this_casts, subobject_calls, dict(classes), aliases, bodies,
                     found if keep else None, c_functions, signatures(blanked), *plain_structs(blanked),
                     var_casts=var_casts, void_uses=void_function_candidates(text, blanked),
                     void_fields=void_fields, typed_fields=typed_fields,
                     prototypes=free_prototypes(blanked) if header else [],
                     c_definitions=extern_c_defined(text, blanked) if suffix in CPP_SUFFIXES and "extern" in text
-                    else [], typing=typing_facts(rel, blanked))
+                    else [], typing=typing_facts(rel, blanked), this_members=this_members,
+                    members=member_facts(blanked), layouts=record_layouts(blanked) if blanked.bodies() else [],
+                    object_casts=object_casts(blanked) if "*)" in text or "_cast" in text else [],
+                    type_aliases=type_aliases)
 
 
 class ClassMap:
@@ -2995,6 +4549,56 @@ def ownership(scan: FileScan, classes: ClassMap) -> list[Finding]:
     return out
 
 
+def base_this_casts(scan: FileScan, classes: ClassMap) -> list[Finding]:
+    """`((Base *)this)->member` in a member function of a class that derives from Base: the member is in scope as
+    it is (or as Base::member when the class hides it), so the cast only repeats what the class declares."""
+    return [Finding("base_this_cast", f"{owner}: (({target} *)this)->", line)
+            for owner, target, line in scan.this_members
+            if classes.resolve(target) != classes.resolve(owner)
+            and classes.resolve(target) in classes.ancestors(classes.resolve(owner))]
+
+
+def _member_symbols(pairs: Iterable[tuple[str, str]]) -> set[tuple[str, str]]:
+    """(class, name) of every member symbol in the symbols.txt texts: CW's name__<length><class>... and
+    name__Q<n>_<length><outer><length><class>... (the innermost class)."""
+    out = set()
+    for symbols_text, _ in pairs:
+        for line in symbols_text.splitlines():
+            symbol = line.split("=", 1)[0].strip()
+            at = symbol.find("__", 1)
+            while at > 0 and not re.match(r"\d|Q\d_", symbol[at + 2:at + 4]):
+                at = symbol.find("__", at + 1)
+            if at <= 0:
+                continue
+            rest, count = symbol[at + 2:], 1
+            if rest.startswith("Q"):
+                count, rest = int(rest[1]), rest[3:]
+            owner = None
+            for _ in range(count):
+                length = re.match(r"\d+", rest)
+                if not length:
+                    owner = None
+                    break
+                size = int(length[0])
+                owner, rest = rest[length.end():length.end() + size], rest[length.end() + size:]
+            if owner:
+                out.add((owner, symbol[:at]))
+    return out
+
+
+def undefined_members(scans: dict[str, FileScan], config: "Config") -> dict[str, list[Finding]]:
+    """Member functions and static data members a class declares that nothing defines: no file has a body for
+    Class::name (in the class or out of it) or names it, and no symbols.txt has a symbol for it. The declaration
+    describes a function or variable the game does not have."""
+    defined = set().union(*(scan.members[1] for scan in scans.values()), _member_symbols(config.pairs))
+    out = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        for owner, name, static, line in scan.members[0]:
+            if (owner, name) not in defined:
+                out[rel].append(Finding("undefined_member", f"{'static ' if static else ''}{owner}::{name}", line))
+    return out
+
+
 def duplicates(scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
     """Classes with a body in more than one file: every copy after the first, a header's copy coming first.
     A name declared only in .c files is left out, since separate C files may each keep their own struct."""
@@ -3038,6 +4642,147 @@ def plain_structs(blanked: _Blanked) -> tuple[list[tuple[str, int, str]], dict[s
             except ValueError:
                 pass
     return out, blobs
+
+
+# --- one type per thing: two record types with the same fields ------------------------------------------------------
+# A record's layout is its bases and its fields' types in order, with an integer's spelling and signedness left out
+# (u32, unsigned long and s32 are one 32-bit field). A class with a virtual, a destructor or a member function it
+# only declares (defined out of line, not weak) has none: CW does no code folding, so two such bodies are two types.
+
+_FIELD_WIDTH = {"u8": "i8", "s8": "i8", "char": "i8", "unsigned char": "i8", "signed char": "i8", "uint8_t": "i8",
+                "int8_t": "i8", "u16": "i16", "s16": "i16", "short": "i16", "signed short": "i16",
+                "unsigned short": "i16", "uint16_t": "i16", "int16_t": "i16", "u32": "i32", "s32": "i32",
+                "int": "i32", "signed": "i32", "signed int": "i32", "long": "i32", "signed long": "i32",
+                "unsigned": "i32", "unsigned int": "i32", "unsigned long": "i32", "uint32_t": "i32", "int32_t": "i32",
+                "float": "f32", "double": "f64"}
+_FIELD_TYPE = re.compile(r"((?:(?:unsigned|signed|long|short)\s+)*[A-Za-z_][\w:]*(?:\s*<[^<>;]*>)?)\s*(.*)", re.S)
+_DECLARATOR = re.compile(r"(\**)\s*([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)(?::\s*(\w+))?")
+_FN_FIELD = re.compile(r"[^(]*\(\s*\*\s*[A-Za-z_]\w*\s*\)\s*\(")
+LOCAL_COPY_FIELDS = 5   # a source file's own record copies a header's by chance below this many fields
+
+
+def _layout(code: str, brace: int) -> tuple | None:
+    """The field types of the class body at brace, in order, or None when it is not a plain record."""
+    inner = code[brace + 1:_matching(code, brace)]
+    if re.search(r"\bvirtual\b|~", inner):
+        return None
+    statements, flat, depth = [], [], 0
+    for c in inner:
+        if c == "{":
+            if depth == 0:
+                statements.append(("".join(flat), True))
+                flat = []
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif depth == 0 and c == ";":
+            statements.append(("".join(flat), False))
+            flat = []
+        elif depth == 0:
+            flat.append(c)
+    fields = []
+    for text, opens in statements:
+        text = re.sub(r"\b(?:public|private|protected)\s*:(?!:)", "", text).strip()
+        if not text:
+            continue
+        if opens:   # an inline member's body (weak), or a nested record whose fields are not read here
+            if re.search(r"\)\s*(?:const\s*)?$", text):
+                continue
+            return None
+        if re.match(r"(?:static|typedef|friend|using|enum|template)\b", text):
+            continue
+        text = re.sub(r"\b(?:const|volatile|mutable|struct|class|union|enum)\b\s*", "", text).strip()
+        if "(" in text:
+            if _FN_FIELD.match(text):
+                fields.append(("fn*", ""))
+                continue
+            return None   # a member function defined out of line
+        match = _FIELD_TYPE.fullmatch(text)
+        if not match:
+            return None
+        kind = " ".join(match[1].split())
+        kind = _FIELD_WIDTH.get(kind, kind)
+        for part in match[2].split(","):
+            declarator = _DECLARATOR.fullmatch(part.strip())
+            if not declarator:
+                return None
+            fields.append((kind + declarator[1], re.sub(r"\s", "", declarator[3])
+                           + (":" + declarator[4] if declarator[4] else "")))
+    return tuple(fields)
+
+
+def record_layouts(blanked: _Blanked) -> list[tuple[str, int, tuple]]:
+    """(name, line, layout) of each plain record with a body here (two fields or more): its bases and _layout()."""
+    code, out = blanked(), []
+    for offset, _, name in blanked.bodies():
+        brace = code.index("{", offset)
+        fields = _layout(code, brace)
+        if fields is None or len(fields) < 2:
+            continue
+        base = re.search(r":(?!:)\s*([^{]*)$", code[offset:brace])
+        bases = tuple(sorted(re.sub(r"\b(?:public|private|protected|virtual)\b", "", b).strip()
+                             for b in base[1].split(","))) if base else ()
+        out.append((name, blanked.line(offset), (bases, fields)))
+    return out
+
+
+def object_casts(blanked: _Blanked) -> list[tuple[str, str, int]]:
+    """(declared type, cast type, line) of each cast of an object's address, or of a pointer to it, to a pointer to
+    another class: `(RadarDot *)&radar_marker_buffer` with `RadarMarker radar_marker_buffer[128];`."""
+    out = []
+    for c in typed_casts(blanked):
+        if c.depth != 1 or c.member or c.name == "this" or not c.declared:
+            continue
+        declared = re.sub(r"^(?:(?:const|volatile|struct|class|union)\s+)+", "", c.declared)
+        if declared != c.cast and (c.declared_depth == 0 if c.address else c.declared_depth == 1 or c.array):
+            out.append((declared, c.cast, blanked.line(c.offset)))
+    return out
+
+
+def _component(rel: str) -> str:
+    """The library a file belongs to: middleware/<folder>, or the game."""
+    parts = rel.split("/")
+    return "/".join(parts[:2]) if parts[0] == "middleware" else "game"
+
+
+def duplicate_types(scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
+    """duplicate_type findings by file: two records of one library with the same layout (record_layouts()) where a
+    cast hands an object of one to code reading it as the other ("cast / declared", at the first such cast in a
+    file), a game typedef names a game record again ("alias / record", at the typedef), or a source file keeps its
+    own record of LOCAL_COPY_FIELDS fields or more that a header of its library declares ("copy / header's", at the
+    copy). A game type and an SDK or middleware type with the same fields are two libraries' types; two G_* packets
+    are two commands."""
+    places, defined = collections.defaultdict(set), collections.defaultdict(set)   # name -> {(library, layout)}
+    for rel, scan in scans.items():
+        for name, _, layout in scan.layouts:
+            places[name].add((_component(rel), layout))
+        for name in scan.bodies:
+            defined[name].add(_component(rel))
+    same = lambda a, b: bool(places.get(a, set()) & places.get(b, set())) and not (a[:2] == b[:2] == "G_")
+    out = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        found = set()
+        for declared, cast, line in scan.object_casts:
+            if same(declared, cast) and (cast, declared) not in found:
+                found.add((cast, declared))
+                out[rel].append(Finding("duplicate_type", f"{cast} / {declared}", line))
+        if rel.startswith(GAME_ROOTS):
+            out[rel] += [Finding("duplicate_type", f"{alias} / {target}", line)
+                         for target, alias, line in scan.type_aliases
+                         if "game" in defined.get(target, ()) and alias not in defined
+                         and not (alias[:2] == target[:2] == "G_")]
+    headers = collections.defaultdict(list)   # (library, layout) -> names a header declares with it
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() in HEADER_SUFFIXES:
+            for name, _, layout in scan.layouts:
+                headers[(_component(rel), layout)].append(name)
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() not in HEADER_SUFFIXES:
+            for name, line, layout in scan.layouts:
+                kept = sorted(n for n in headers.get((_component(rel), layout), ()) if n != name)
+                if kept and len(layout[1]) >= LOCAL_COPY_FIELDS and not (name[:2] == kept[0][:2] == "G_"):
+                    out[rel].append(Finding("duplicate_type", f"{name} / {kept[0]}", line))
+    return {rel: found for rel, found in out.items() if found}
 
 
 _BLOB_SIZE = re.compile(r"ByteBlock_?(?:0x)?([0-9A-Fa-f]{1,4})")
@@ -3158,12 +4903,36 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         out[rel] += found
     for rel, found in misplaced_units(scans).items():
         out[rel] += found
+    for rel, found in duplicate_types(scans).items():
+        out[rel] += found
+    if config is not None:
+        for rel, found in undefined_members(scans, config).items():
+            out[rel] += found
     for rel, found in typing_relations({**{rel: facts for rel, (*_, facts) in library.items()},
                                         **{rel: s.typing for rel, s in scans.items()}}, scans).items():
         out[rel] += found
     units = {Path(rel).stem for rel in scans if Path(rel).suffix.lower() not in HEADER_SUFFIXES}
+    virtuals: dict[str, set[str]] = collections.defaultdict(set)
+    for facts in [*(facts for *_, facts in library.values()), *(scan.typing for scan in scans.values())]:
+        for owner, name in facts.get("virtuals", ()):
+            virtuals[classes.resolve(owner)].add(name)
+    declared: dict[str, set[str]] = collections.defaultdict(set)
+    for facts in [*(facts for *_, facts in library.values()), *(scan.typing for scan in scans.values())]:
+        for owner, name in facts.get("declared", ()):
+            declared[classes.resolve(owner)].add(name)
     for rel, scan in scans.items():
-        found = ownership(scan, classes)
+        found = ownership(scan, classes) + base_this_casts(scan, classes)
+        for owner, name, text, line in scan.typing.get("self_quals", ()):
+            owner = classes.resolve(owner)
+            if not any(name in virtuals.get(c, ()) for c in (owner, *classes.ancestors(owner))):
+                found.append(Finding("self_qual_call", text, line))
+        for owner, base, name, text, line in scan.typing.get("base_quals", ()):
+            owner, base = classes.resolve(owner), classes.resolve(base)
+            chain = {owner, *classes.ancestors(owner)}
+            if base == owner or base not in chain or any(name in virtuals.get(c, ()) for c in chain):
+                continue
+            if not any(name in declared.get(c, ()) for c in chain - {base, *classes.ancestors(base)}):
+                found.append(Finding("base_qual_call", text, line))   # nothing between them hides it
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
@@ -3187,7 +4956,8 @@ def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
     out = collections.defaultdict(list)
     includes = Includes(texts)
     for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans),
-                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes)):
+                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes),
+                  literal_state_uses(texts, scans)):
         for rel, items in found.items():
             out[rel] += items
     return dict(out)
@@ -3335,6 +5105,190 @@ def sdk_types_includes(scans: dict[str, FileScan], includes: Includes) -> dict[s
             if found:
                 out[rel] = found
     return out
+
+
+# --- switch labels ------------------------------------------------------------------------------------------------
+
+_SWITCH = re.compile(r"\bswitch\s*\(")
+_SWITCH_LABEL = re.compile(r"\bcase\s+((?:::|[^:;{}])+?)\s*:(?!:)|\bswitch\s*\(")
+_INT_LABEL = re.compile(r"\(?\s*-?\s*(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*\)?")
+_NAME_LABEL = re.compile(r"[A-Za-z_]\w*(?:::\w+)*")
+# Bare numbers kept beside an enum's labels, by the enumerators' prefix and the number: each is a value nothing in
+# the game sends or sets, so no enumerator names it, and the empty case still shapes the switch's compare tree.
+LITERAL_LABELS_KEPT = {
+    ("ENEMY_STATE_", 1): "no enemy or boss sends event 1; every handler's case is empty",
+    ("ENEMY_STATE_", 10): "no enemy or boss sends event 10; every handler's case is empty",
+    ("QUEST_LIST_ONLINE_", 10): "state 10 has a handler but nothing sets it",
+}
+
+
+def _switch_body(code: str, at: int) -> tuple[int, int] | None:
+    """(open, close) of the braces of the switch whose `(` is at `at`, or None."""
+    close = _parenthesis(code, at)
+    if close is None:
+        return None
+    start = close + 1
+    while start < len(code) and code[start].isspace():
+        start += 1
+    if start >= len(code) or code[start] != "{":
+        return None
+    return start, _matching(code, start)
+
+
+def switch_labels(code: str) -> list[tuple[int, list[tuple[int, str]]]]:
+    """(offset of `switch`, [(offset, label)]) of each switch in blanked code; a nested switch's labels are its own."""
+    out = []
+    for match in _SWITCH.finditer(code):
+        body = _switch_body(code, match.end() - 1)
+        if not body:
+            continue
+        labels, at = [], body[0] + 1
+        while (found := _SWITCH_LABEL.search(code, at, body[1])) is not None:
+            if found[1] is None:   # a nested switch: skip its body
+                inner = _switch_body(code, found.end() - 1)
+                at = inner[1] + 1 if inner else found.end()
+                continue
+            labels.append((found.start(1), " ".join(found[1].split())))
+            at = found.end()
+        out.append((match.start(), labels))
+    return out
+
+
+def mixed_case_labels(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each bare-number label in a game switch whose other labels name enumerators: the number is a
+    value of the same enum written without its name. Numbers listed in LITERAL_LABELS_KEPT are left."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    code, out = blanked(), []
+    for _, labels in switch_labels(code):
+        names = [label for _, label in labels if _NAME_LABEL.fullmatch(label)]
+        if not names:
+            continue
+        for offset, label in labels:
+            if not _INT_LABEL.fullmatch(label):
+                continue
+            value = int(label.strip("()uUlL ").replace(" ", ""), 0)
+            if any((prefix, value) in LITERAL_LABELS_KEPT for prefix in
+                   {prefix for name in names for prefix, _ in LITERAL_LABELS_KEPT if name.startswith(prefix)}):
+                continue
+            out.append((blanked.line(offset), f"case {label} beside case {names[0]}"))
+    return out
+
+
+PARSED.update({
+    "mixed_case_labels": lambda rel, text, blanked: mixed_case_labels(rel, blanked) if "case" in text else [],
+})
+
+# A class's states: `enum <Class>_state` (or `_mode`) in a header names the values of its mode, next_mode or state
+# field; a class without one takes its nearest base's. The enum covers a field (or the state setter) the class's
+# members already use with one of its enumerators: an enemy's `state` is often a step inside a mode, not a mode.
+_STATE_ENUM = re.compile(r"\benum\s+(\w+)_(?:state|mode)\s*\{([^{}]*)\}")
+_ENUMERATOR = re.compile(r"\s*([A-Za-z_]\w*)\s*(?:=\s*(.+?))?\s*$", re.S)
+_STATE_VALUE = r"\(?-?(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\)?|[A-Za-z_]\w*"
+_OWN = r"(?:\bthis->|(?<![\w.>]))"
+_STATE_USE = re.compile(
+    rf"{_OWN}(transition_enemy_state|set_next_mode|set_state|change_state)\s*\(\s*({_STATE_VALUE})\s*\)"
+    rf"|{_OWN}(mode|next_mode|state)\s*(?:==|!=|=(?!=))\s*({_STATE_VALUE})(?=\s*[;),?&|])"
+    rf"|(?<![\w.>])({_STATE_VALUE})\s*(?:==|!=)\s*(?:this->)?(mode|next_mode|state)\b(?!\s*[.\[(-])")
+_STATE_SWITCH = re.compile(r"\bswitch\s*\(\s*(?:\(\s*\w+\s*\)\s*)?(?:this->)?(mode|next_mode|state)\s*\)")
+_STATE_SETTERS = {"transition_enemy_state", "set_next_mode", "set_state", "change_state"}
+
+
+def _int_value(text: str) -> int | None:
+    text = text.replace(" ", "").strip("()").rstrip("uUlL")
+    try:
+        return int(text, 0)
+    except ValueError:
+        return None
+
+
+def state_enums(texts: dict[str, str]) -> dict[str, dict[str, int]]:
+    """Class -> {enumerator: value} of each `enum <Class>_state` / `<Class>_mode` in the game's headers; an
+    enumerator whose value is not a number or an earlier enumerator ends the implicit count."""
+    out: dict[str, dict[str, int]] = {}
+    for rel, text in texts.items():
+        if not rel.startswith(GAME_ROOTS) or "enum" not in text or not _STATE_ENUM.search(text):
+            continue
+        for match in _STATE_ENUM.finditer(blank(text)):
+            names, value = {}, -1
+            for item in match[2].split(","):
+                found = _ENUMERATOR.fullmatch(item)
+                if not item.strip() or not found:
+                    continue
+                if found[2] is None:
+                    value = None if value is None else value + 1
+                else:
+                    value = names.get(found[2].strip(), _int_value(found[2]))
+                if value is None:
+                    break
+                names[found[1]] = value
+            if names:
+                out.setdefault(match[1], {}).update(names)
+    return out
+
+
+def literal_state_uses(texts: dict[str, str], scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
+    """literal_state_use findings: in a member of a class with a state enum (its own, else its nearest base's), a
+    number passed to its state setter, compared with or assigned to its mode, next_mode or state field, or written
+    as a label of a switch on that field, where the enum has an enumerator of that value and the class's members use
+    that setter or field with an enumerator elsewhere. Ordering compares (a count bound, `mode >= 12`) are not
+    counted."""
+    enums = state_enums(texts)
+    if not enums:
+        return {}
+    classes = ClassMap(scans.values())
+    used, numbers = set(), []
+    for rel in scans:
+        text = texts.get(rel)
+        if not rel.startswith(GAME_ROOTS) or not text or "::" not in text:
+            continue
+        blanked = _Blanked(text)
+        code = None
+        for definition in blanked.defs():
+            owner = definition.owner
+            if not owner or definition.open >= definition.end:
+                continue
+            owner = classes.resolve(owner)
+            key = owner if owner in enums else None
+            if key is None:
+                bases = [base for base in classes.ancestors(owner) if base in enums]
+                if len(bases) != 1:
+                    continue
+                key = bases[0]
+            code = code or blanked()
+            body = code[definition.open:definition.end]
+            # a local or parameter of that name hides the field (dispatch_action's `state` is the mode it handles)
+            hidden = {name for name in ("mode", "next_mode", "state")
+                      if re.search(rf"(?<![\w>.])(?!return\b|case\b|else\b|goto\b|delete\b)[A-Za-z_]\w*(?:\s+\**|\s*\*+\s*){name}"
+                                   rf"\s*[;=,)\[]", code[definition.params[0]:definition.end])}
+            if definition.name.endswith("dispatch_action"):
+                hidden.discard("state")
+            uses = []
+            for match in _STATE_USE.finditer(body):
+                field, value = next((match[g], match[v]) for g, v in ((1, 2), (3, 4), (6, 5)) if match[g])
+                if field not in hidden or "this->" in match[0]:
+                    uses.append((match.start(2 if match[1] else 4 if match[3] else 5), field, value))
+            for match in _STATE_SWITCH.finditer(body):
+                if match[1] in hidden and "this->" not in match[0]:
+                    continue
+                for offset, label in next((labels for at, labels in switch_labels(body[match.start():])
+                                           if at == 0), []):
+                    uses.append((match.start() + offset, match[1], label))
+            for offset, field, value in uses:
+                field = "setter" if field in _STATE_SETTERS else field
+                if value in enums[key]:
+                    used.add((owner, key, field))
+                elif (number := _int_value(value)) is not None:
+                    numbers.append((rel, blanked.line(definition.open + offset), owner, key, field, value, number))
+    out: dict[str, list[Finding]] = {}
+    for rel, line, owner, key, field, literal, number in numbers:
+        named = [name for name, value in enums[key].items() if value == number]
+        if named and ((owner, key, field) in used or (key, key, field) in used):
+            out.setdefault(rel, []).append(Finding("literal_state_use", f"{literal} for {named[0]} in {owner}", line))
+    return out
+
+
+TREE_CHECKS |= {"literal_state_use"}
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------

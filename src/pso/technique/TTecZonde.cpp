@@ -2,7 +2,6 @@
 #include "pso/technique/TTecZondeEff.h"
 #include <ginja/MatrixVector.h>
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
 #include <stdlib.h>
 #include "pso/technique/TechniqueParams.h"
 #include "pso/player/TObjPlayer.h"
@@ -60,7 +59,7 @@ void TTecZonde::run_task() {
         return;
     }
     t = static_cast<TObjChara *>(find_entity_by_id(targets.records[0].id));
-    if (TObject::is_parents_unqueued(t)) {
+    if (is_parents_unqueued(t)) {
         for (i = 0; i < ARRAY_COUNT(segs); i++) {
             s = &segs[i];
             s->start.y = 100.0f + t->position.y;
@@ -74,7 +73,7 @@ void TTecZonde::run_task() {
             pb = &s->dir;
             s->dir.z = t->position.z - s->start.z;
             s->len = vector_length(pb);
-            if (0.0f != s->len) {
+            if (s->len != 0.0f) {
                 normalize_vector(pb);
             }
         }
@@ -149,7 +148,7 @@ void TTecZonde::run_task() {
             }
         }
     }
-    if (t != NULL && TObject::is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
+    if (t != NULL && is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
         apply_to_target(t);
     }
     queue_destruction();
@@ -163,7 +162,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;
-    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, COLLISION_BODY_IGNORE_ATTACK)) {
+    if (!target->test_elt_flag(0, COLLISION_BODY_IGNORE_ATTACK)) {
         target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);
     }
 }
@@ -180,8 +179,8 @@ void TTecZonde::init_parameters() {
                              tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
+        params.power *= technique_scale_table[TECHNIQUE_ZONDE].power;
     }
 }

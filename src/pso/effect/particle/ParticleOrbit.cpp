@@ -26,8 +26,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
@@ -127,8 +125,8 @@ void TParticleOrbit::render() {
         pulse = param->orbit.pulse * cos_table_lookup(pulse_angle);
         sprite.scale_x = size_x * (1.0f + pulse);
         sprite.scale_y = size_y * (1.0f - pulse);
-        sprite.scale_x = sprite.scale_x * scale_x;
-        sprite.scale_y = sprite.scale_y * scale_y;
+        sprite.scale_x *= scale_x;
+        sprite.scale_y *= scale_y;
         draw_flags = flags;
         if (draw_flags & 0x200) {
             if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {

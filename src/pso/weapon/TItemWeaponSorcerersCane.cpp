@@ -42,14 +42,14 @@ void TItemWeaponSorcerersCane::on_equipped() {
     cached_tp = -1;
 }
 
-TItem *TItemWeaponSorcerersCane::create(u8 *item) {
+TItem *TItemWeaponSorcerersCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSorcerersCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale_state = SCALE_AT_FIRST_STEP;
     scale_step = 0;
     cached_tp = -1;
@@ -109,23 +109,22 @@ void TItemWeaponSorcerersCane::update_weapon() {
 }
 
 void TItemWeaponSorcerersCane::transform_model_node() {
-    s32 player_list;
+    s32 player_list = get_model_node_counter();
     s32 scale_step;
     s32 step;
-    player_list = get_model_node_counter();
     switch (player_list) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         scale_step = this->scale_step;
         scale_current_matrix((const f32 *)((u8 *)&cane_node1_scale_steps.value + (scale_step * 12)));
         return;
     case 4:
-        TItem::begin_effect_render();
+        begin_effect_render();
         step = this->scale_step;
         scale_current_matrix((const f32 *)((u8 *)&cane_node4_scale_steps.value + (step * 12)));
         return;
     case 7:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     }
 }

@@ -93,7 +93,7 @@ void CreationCamera::advance_manual() {
     }
 
     get_creation_pad_stick(&stick_angle, &stick);
-    if (0.0f != stick) {
+    if (stick != 0.0f) {
         yaw = __fmadds(1092.0f * stick, sin_table_lookup(stick_angle), yaw);
         pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.
@@ -137,7 +137,7 @@ void CreationCamera::update_auto() {
 }
 
 void CreationCamera::frame_menu_selection() {
-    s32 wanted;
+    CreationCameraShot wanted;
     switch (get_character_creation_selected_entry_id()) {
     case CM_MAIN_MENU_ENTRY_HEAD:
     case CM_MAIN_MENU_ENTRY_FACE:

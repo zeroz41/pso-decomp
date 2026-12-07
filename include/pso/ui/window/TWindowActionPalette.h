@@ -27,7 +27,7 @@ struct TWindowActionPalette : public TWindowBase {
     virtual void render();
     virtual ~TWindowActionPalette();
 
-    ActionPaletteTag resources[3];
+    gc_tag resources[3];
     u8 state;
     u8 pad_6d[3];
     Scale scale;

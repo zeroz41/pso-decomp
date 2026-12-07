@@ -21,6 +21,8 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
+#pragma opt_lifetimes off
+
 const char *TWindowSubSymbolChatPartsSet::class_name = "TWindowSubSymbolChatPartsSet";
 static const NJS_POINT2 parts_set_window_size = { 178.0f, 188.0f };
 
@@ -81,47 +83,46 @@ void TWindowSubSymbolChatPartsSet::render() {
     WindowDrawContext *c_arg;
 
     c_arg = reinterpret_cast<WindowDrawContext *>(draw_default_entry());
-    copy_vec2((&saved_pos), &c_arg->inner_x);
-    copy_vec2((&saved_scale), c_arg->scale);
+    copy_vec2(&saved_pos, &c_arg->inner_x);
+    copy_vec2(&saved_scale, c_arg->scale);
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32)((f32)this->open_tick / 7.5f);
+        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
         c_arg->scale[1] = c_arg->scale[0];
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x = (f32)(c_arg->inner_x + this->offset_x);
-    c_arg->inner_y = (f32)(c_arg->inner_y + this->offset_y);
-    c_arg->scale[0] = (f32)(c_arg->scale[0] * this->scale);
+    c_arg->inner_x += this->offset_x;
+    c_arg->inner_y += this->offset_y;
+    c_arg->scale[0] *= this->scale;
     ctx = c_arg->scale[1];
-    c_arg->scale[1] = (f32)(ctx * this->scale);
+    c_arg->scale[1] = ctx * this->scale;
     draw_visible_window_entries(this, &this->entry_list, c_arg);
     this->draw_selected_part_cursor(c_arg);
-    copy_vec2((&c_arg->inner_x), &saved_pos);
-    copy_vec2((c_arg->scale), &saved_scale);
+    copy_vec2(&c_arg->inner_x, &saved_pos);
+    copy_vec2(c_arg->scale, &saved_scale);
     this->heading_display->render(c_arg);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
-    ControllerInputContext *camera_ctrl;
-    camera_ctrl = &controller_input_state.controllers[0];
+    ControllerInputContext *camera_ctrl = &controller_input_state.controllers[0];
     if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
         test_previous_buttons_color(&controller_input_state.keyboard,
                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_RIGHT) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
-            this->cursor_x = (s16)(this->cursor_x + 1);
+            this->cursor_x += 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_LEFT) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
-            this->cursor_x = (s16)(this->cursor_x - 1);
+            this->cursor_x -= 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
-            this->cursor_y = (s16)(this->cursor_y - 1);
+            this->cursor_y -= 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_DOWN) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
-            this->cursor_y = (s16)(this->cursor_y + 1);
+            this->cursor_y += 1;
         }
         switch (selection_mode) {
         case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
@@ -205,12 +206,12 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
         }
         break;
     case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
-        a3 = get_parts_entry(this, (u32)second_part_index);
+        a3 = get_part_sprite((u32)second_part_index);
         b3 = get_parts_entry(second_part_index);
         c = get_shortcut_icon_entry(this, second_part_index);
         setup_part_sprites(a3, b3, c, 0xFF, 0, 0, 0, 0);
     case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
-        a1 = get_parts_entry(this, first_part_index);
+        a1 = get_part_sprite(first_part_index);
         b1 = get_parts_entry(first_part_index);
         c = get_shortcut_icon_entry(this, first_part_index);
         setup_part_sprites(a1, b1, c, part_id, *selection_out, *first_flag_out, *second_flag_out, first_part_index);
@@ -220,14 +221,14 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
 
 void TWindowSubSymbolChatPartsSet::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading_display->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 
@@ -237,7 +238,7 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     switch (selection_mode) {
     case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
-        e = TWindowSubSymbolChatPartsSet::get_parts_entry(this, first_part_index);
+        e = get_part_sprite(first_part_index);
         corner.x = e->x - 3.0f;
         corner.y = e->y - 3.0f;
         draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
@@ -256,7 +257,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     SymbolChatPreset *instance;
     result_out = result;
     scale = 2.0f;
-    if (((s32)(*result)) == 1) {
+    if (((s32)*result) == 1) {
         cursor_x = 20;
         cursor_y = 32;
     } else {
@@ -265,7 +266,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     }
     sel = 0;
     do {
-        parts_entry = TWindowSubSymbolChatPartsSet::get_parts_entry(this, sel);
+        parts_entry = this->get_part_sprite(sel);
         second_entry = this->get_parts_entry(sel);
         third_entry = get_shortcut_icon_entry(this, sel);
         sel += 1;
@@ -286,10 +287,6 @@ void TWindowSubSymbolChatPartsSet::set_selection_and_refresh(s8 *selection) {
     selection_mode = SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART;
     update_part_sprites();
 }
-
-#pragma push
-#pragma opt_lifetimes off
-#pragma opt_loop_invariants off
 
 s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *result) {
     SymbolChatPayload *data_ptr;
@@ -320,9 +317,9 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         cursor_x = (s16)part->x;
         cursor_y = (s16)part->y;
         *first_flag_out = part->flags & 1;
-        *second_flag_out = ((u8)part->flags >> 1U) & 1;
+        *second_flag_out = (part->flags >> 1U) & 1;
         do {
-            part_flags = get_parts_entry(this, i);
+            part_flags = get_part_sprite(i);
             second_entry = get_parts_entry(i);
             third_entry = get_shortcut_icon_entry(this, i);
             i += 1;
@@ -344,8 +341,8 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
                 facial = data_ptr->facial_parts[i];
                 first_part_index = i;
                 second_part_index = i;
-                cursor_x = (s16)(((i & 1) ^ sign) - sign);
-                cursor_y = (s16)(i / 2);
+                cursor_x = ((i & 1) ^ sign) - sign;
+                cursor_y = i / 2;
                 part_id = (s16)(u8)facial;
                 *selection_out = (facial >> 8U) & 7;
                 *first_flag_out = (facial >> 11U) & 1;
@@ -356,5 +353,3 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     }
     return 1;
 }
-
-#pragma pop

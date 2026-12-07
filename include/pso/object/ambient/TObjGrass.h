@@ -98,7 +98,7 @@ struct TObjGrass : public TObjEnemy {
     void update_ai();
     virtual void render();
     virtual void run_task();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void destroy_all();
     static void load_resources();
     void init_from_table_entry(s32 i);

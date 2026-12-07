@@ -65,7 +65,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
-extern "C" {
 
 BmlResource *me1_gee_resource_bundle;
 NJS_OBJECT *gee_model_node7;
@@ -165,12 +164,12 @@ void TObjEneMe1Gee::load_resources() {
     {
         NpcAnimationBinding params = { NULL, me1_gee_motion_parameters, 0, 0, 4 };
         params.motions = me1_gee_resource_bundle->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x10, me1_gee_resource_bundle->models->model,
+        TObjNpcEnemy::register_animated_chunk(0x10, me1_gee_resource_bundle->models->model,
                                               me1_gee_resource_bundle->models->texlist, &params, 8.0f, 15.0f);
     }
 }
 
-void *TObjEneMe1Gee::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1Gee::create(EnemyPlacement *set_data) {
     return new TObjEneMe1Gee(tl_04, set_data, 0);
 }
 
@@ -218,9 +217,6 @@ TObjEneMe1Gee::TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u
     this->kind = 1;
     init_state();
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 void TObjEneMe1Gee::init_state() {
     s32 i;
@@ -288,8 +284,6 @@ void TObjEneMe1Gee::init_state() {
     this->leader_id = NO_ENTITY_ID;
 }
 
-#pragma pop
-
 TObjEneMe1Gee::~TObjEneMe1Gee() {
     if (particle_emitter != NULL) {
         particle_emitter->queue_destruction();
@@ -356,9 +350,6 @@ void TObjEneMe1Gee::update_body_colliders() {
     this->bodies->offset.y = this->hover_offset;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::apply_parameters() {
     if ((s32)floor_to_float(this->parameters[0]) == 0) {
         this->set_in_fighter();
@@ -380,8 +371,6 @@ void TObjEneMe1Gee::apply_parameters() {
     }
 }
 
-#pragma pop
-
 void TObjEneMe1Gee::select_model() {
     this->model = me1_gee_resource_bundle->models->model;
     this->texlist = me1_gee_resource_bundle->models->texlist;
@@ -396,7 +385,7 @@ void TObjEneMe1Gee::calc_position(Vec *out) {
     vec3_add_to(out, &this->position);
 }
 
-CsnHit *TObjEneMe1Gee::move_xz_on_ground(const Vec *dest) {
+CsnHit *TObjEneMe1Gee::move_xz_on_ground(Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
         this->status_flags &= 0xFEFFFFFF;
@@ -409,7 +398,7 @@ CsnHit *TObjEneMe1Gee::move_xz_on_ground(const Vec *dest) {
 void TObjEneMe1Gee::approach_hover_y(f32 height) {
     f32 delta;
     delta = height - this->hover_y;
-    this->status_flags &= 0xFFF7FFFF;
+    this->status_flags &= ~0x80000;
     if (delta >= 0.5f) {
         this->hover_y += 0.5f;
         return;
@@ -471,7 +460,7 @@ void TObjEneMe1Gee::update_angle() {
     this->rotation.y = approach_angle_limited(
         this->rotation.y,
         (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0x400);
-    this->rotation.y = (s32)(s16)this->rotation.y;
+    this->rotation.y = (s16)this->rotation.y;
 }
 
 void TObjEneMe1Gee::update() {
@@ -487,8 +476,8 @@ void TObjEneMe1Gee::select_next_attack_state() {
         this->transition_enemy_state(STATE_MELEE_ATTACK);
         return;
     }
-    if ((s32)this->kind == 0) {
-        if ((s32)this->attack_pattern < 2) {
+    if (this->kind == 0) {
+        if (this->attack_pattern < 2) {
             this->transition_enemy_state(STATE_RANGED_ATTACK);
             this->attack_pattern += 1;
             return;
@@ -603,7 +592,7 @@ void TObjEneMe1Gee::update_fade_sequence() {
         break;
     case FADE_OUT:
         if (this->core_color.a > 0.0f) {
-            this->core_color.a = this->core_color.a - 0.06f;
+            this->core_color.a -= 0.06f;
         } else {
             this->core_color.a = 0.0f;
             this->fade_mode = FADE_NONE;
@@ -654,9 +643,6 @@ void TObjEneMe1Gee::set_core_color(const NJS_ARGB *color) {
     this->update_packed_color();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::update_packed_color() {
     u8 g = (u32)(255.0f * this->core_color.g);
     u8 b = (u32)(0.8f * (255.0f * this->core_color.b));
@@ -664,8 +650,6 @@ void TObjEneMe1Gee::update_packed_color() {
     u8 a = (u32)(255.0f * this->core_color.a);
     this->core_color_packed = (b << 24) | (g << 16) | (r << 8) | a;
 }
-
-#pragma pop
 
 void TObjEneMe1Gee::apply_model_color() {
     if (gee_node4_diffuse != NULL) {
@@ -678,14 +662,14 @@ int TObjEneMe1Gee::has_no_members() {
 }
 
 void TObjEneMe1Gee::wake_leader() {
-    if ((s16)this->mode == STATE_HOVER) {
+    if (this->mode == STATE_HOVER) {
         this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
         this->leader->order_activation_now();
     }
 }
 
 int TObjEneMe1Gee::is_activated() {
-    return (this->status_flags >> 15) & 0x1;
+    return (this->status_flags & 0x8000) != 0;
 }
 
 void TObjEneMe1Gee::set_low_appear() {
@@ -700,12 +684,12 @@ void TObjEneMe1Gee::set_high_appear() {
 
 void TObjEneMe1Gee::set_in_fighter() {
     this->status_flags |= 0x100;
-    this->status_flags &= 0xFFFFFDFF;
+    this->status_flags &= ~0x200;
 }
 
 void TObjEneMe1Gee::set_out_fighter() {
     this->status_flags |= 0x200;
-    this->status_flags &= 0xFFFFFEFF;
+    this->status_flags &= ~0x100;
 }
 
 s32 TObjEneMe1Gee::has_status_flag(s32 mask) {
@@ -826,8 +810,8 @@ void TObjEneMe1Gee::state_spawn(s32 mode) {
         this->stage = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if ((s32)this->stage >= 4) {
-            if ((s32)this->kind == 0) {
+        if (this->stage >= 4) {
+            if (this->kind == 0) {
                 this->status_flags |= 0x100000;
             }
             if (this->status_flags & 0x02000000) {
@@ -840,7 +824,7 @@ void TObjEneMe1Gee::state_spawn(s32 mode) {
         break;
     case ENEMY_STATE_UPDATE:
         this->stage += 1;
-        if ((s32)this->stage == 2) {
+        if (this->stage == 2) {
             this->spawn_members();
         }
         this->status_flags &= 0xFEFFFFFF;
@@ -868,7 +852,7 @@ void TObjEneMe1Gee::state_appear(s32 msg) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if ((s32)this->kind == 2) {
+        if (this->kind == 2) {
             this->hover_toward(25.0f + this->position.y);
         } else {
             this->update_hover_height();
@@ -947,10 +931,10 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if ((s32)this->kind != 1) {
+        if (this->kind != 1) {
             this->update_linked_position(200.0f);
         }
-        if ((s32)this->kind == 2) {
+        if (this->kind == 2) {
             this->hover_toward(25.0f + this->position.y);
         } else {
             this->update_hover_height();
@@ -982,8 +966,8 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (this->status_flags & 2) {
-                this->status_flags &= 0xFFFFFFFD;
-                if ((s32)this->kind == 1) {
+                this->status_flags &= ~0x2;
+                if (this->kind == 1) {
                     this->transition_enemy_state(STATE_FORMATION);
                 } else {
                     this->transition_enemy_state(STATE_RISE);
@@ -1001,13 +985,13 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
             break;
         case ACTIVATE_STAGE_DELAY:
             this->attack_delay -= 1;
-            if ((s32)this->attack_delay <= 0) {
+            if (this->attack_delay <= 0) {
                 this->fade_mode = FADE_IN;
                 this->stage = ACTIVATE_STAGE_FADE_IN;
             }
             break;
         case ACTIVATE_STAGE_FADE_IN:
-            if ((s32)this->fade_mode == FADE_NONE) {
+            if (this->fade_mode == FADE_NONE) {
                 this->status_flags |= 0x8000;
                 switch (this->kind) {
                 case 0:
@@ -1070,7 +1054,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         this->stage = FORMATION_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if ((this->check_retreat_trigger() == 0) && ((s32)this->stage == FORMATION_STAGE_DONE)) {
+        if ((this->check_retreat_trigger() == 0) && (this->stage == FORMATION_STAGE_DONE)) {
             this->attack_count = 0;
             this->select_next_attack_state();
         }
@@ -1083,7 +1067,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         switch (this->stage) {
         case FORMATION_STAGE_WAIT:
             if (this->status_flags & 4) {
-                this->status_flags &= 0xFFFFFFFB;
+                this->status_flags &= ~0x4;
                 if (this->has_status_flag(0x200)) {
                     this->stage = FORMATION_STAGE_FADE;
                     start_fade_sequence(1);
@@ -1096,7 +1080,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
             this->update_upper_hover_height();
             break;
         case FORMATION_STAGE_FADE:
-            if ((s32)this->fade_mode == FADE_NONE) {
+            if (this->fade_mode == FADE_NONE) {
                 this->stage = FORMATION_STAGE_DONE;
             }
             update();
@@ -1104,7 +1088,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
             break;
         case FORMATION_STAGE_HOVER:
             update();
-            if ((s32)this->fade_mode != FADE_NONE) {
+            if (this->fade_mode != FADE_NONE) {
                 this->update_upper_hover_height();
             } else {
                 this->hover_toward(this->position.y + this->random_hover_height);
@@ -1120,7 +1104,6 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma pool_data off
 
 void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
@@ -1202,7 +1185,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
                 }
                 play_sound_effect(this->handle_message(0x3AD17), &this->body_center, 0, 0);
             } else {
-                play_persistent_sound((s32)(this->handle_message(0x3A914)), this, &this->body_center, 0, 0);
+                play_persistent_sound(this->handle_message(0x3A914), this, &this->body_center, 0, 0);
             }
             break;
         }
@@ -1536,9 +1519,9 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
         this->set_next_mode(STATE_REGROUP);
         this->status_flags &= 0xFFBFFFFF;
         this->set_intangible();
-        if ((s32)this->kind == 1) {
-            this->leader = (TObjEneMe1Gee *)find_entity_by_id((this->leader_id));
-            ((TObjEneMe1Gee *)(this->leader))->set_flag3c8_bit8();
+        if (this->kind == 1) {
+            this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
+            (this->leader)->set_flag3c8_bit8();
         }
         this->attack_count = 0;
         return;
@@ -1595,7 +1578,7 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
         this->velocity.z = v.z * len;
         switch (this->stage_timer) {
         case HURT_STAGE_DROP:
-            this->work_speed = this->work_speed - 0.13f;
+            this->work_speed -= 0.13f;
             if (this->work_speed < -4.0f) {
                 this->work_speed = -4.0f;
             }
@@ -1635,9 +1618,6 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::state_vanish(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
@@ -1646,7 +1626,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
         this->set_intangible();
         this->status_flags &= 0xFFBFFFFF;
         this->actorFlags |= ACTOR_FLAG_DEAD;
-        if ((s32)this->kind == 1) {
+        if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
             this->leader->remove_member(this);
         } else {
@@ -1665,8 +1645,6 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
     }
 }
 
-#pragma pop
-
 void TObjEneMe1Gee::state_return_home(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
@@ -1676,7 +1654,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
         this->stage = RETURN_HOME_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if ((s32)this->stage == RETURN_HOME_STAGE_DONE) {
+        if (this->stage == RETURN_HOME_STAGE_DONE) {
             this->select_next_attack_state();
         }
     case ENEMY_STATE_LEAVE:
@@ -1689,7 +1667,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
         switch (this->stage) {
         case RETURN_HOME_STAGE_WAIT:
             this->stage_timer += 1;
-            if ((s32)this->stage_timer >= 60) {
+            if (this->stage_timer >= 60) {
                 this->stage = RETURN_HOME_STAGE_RETURN;
             }
             this->hover_toward(this->position.y + this->hover_offset);
@@ -1713,7 +1691,7 @@ void TObjEneMe1Gee::state_dead(s32 msg) {
     Vec pos;
     switch (msg) {
     case ENEMY_STATE_ENTER:
-        if ((s32)this->kind == 1) {
+        if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
             this->leader->remove_member(this);
         }
@@ -1742,10 +1720,10 @@ void TObjEneMe1Gee::state_motion_test(s32 msg) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         this->stage += 1;
-        if ((s32)this->stage > 90) {
+        if (this->stage > 90) {
             this->stage = 0;
             this->requested_action = (this->requested_action + 1);
-            if ((s16)this->requested_action >= 4) {
+            if (this->requested_action >= 4) {
                 this->requested_action = 0;
             }
         }
@@ -1778,7 +1756,7 @@ void TObjEneMe1Gee::state_move_forward(s32 msg) {
 
 void TObjEneMe1Gee::advance_camera_ctrl_step(NJS_OBJECT *) {
     Vec *pos;
-    switch ((s32)me1_gee_render_node_index) {
+    switch (me1_gee_render_node_index) {
     case 4:
         pos = gee_camera_ctrl_step_ptr;
         gee_camera_ctrl_step_ptr = pos + 1;
@@ -1817,7 +1795,7 @@ void TObjEneMe1Gee::render() {
         this->update_secondary_light();
         set_texture_list(this->texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         this->apply_model_color();
         push_matrix();
@@ -1832,10 +1810,10 @@ void TObjEneMe1Gee::render() {
             }
         }
         if (draw_now != 0) {
-            if ((s16)this->mode != 11) {
+            if (this->mode != STATE_SELF_DESTRUCT) {
                 me1_gee_render_node_index = 0;
                 gee_camera_ctrl_step_ptr = this->node_points;
-                set_chunk_model_node_callback(TObjEneMe1Gee::advance_camera_ctrl_step);
+                set_chunk_model_node_callback(advance_camera_ctrl_step);
                 if (detail == 1) {
                     set_motion_packed_rotation();
                     this->draw();
@@ -1850,7 +1828,7 @@ void TObjEneMe1Gee::render() {
                 rotate_matrix_z(NULL, this->rotation.z);
                 me1_gee_render_node_index = -1;
                 gee_camera_ctrl_step_ptr = this->node_points;
-                set_chunk_model_node_callback(TObjEneMe1Gee::advance_camera_ctrl_step);
+                set_chunk_model_node_callback(advance_camera_ctrl_step);
                 this->draw_with_alt_model(this->alt_model_color);
                 set_chunk_model_node_callback(NULL);
             }
@@ -1880,24 +1858,24 @@ void TObjEneMe1Gee::run_demo_task() {
 
 void TObjEneMe1Gee::render_demo() {
     if (this->get_target_info() != 0) {
-        if ((s32)this->kind == 0) {
+        if (this->kind == 0) {
             if (this->status_flags & 0x100) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:IN FIGHTER");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:IN FIGHTER");
             } else if (this->status_flags & 0x200) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:OUT FIGHTER");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:OUT FIGHTER");
             } else {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:UNKOWN");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:UNKOWN");
             }
             if (this->status_flags & 0x02000000) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:LOW APPEAR");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:LOW APPEAR");
             } else if (this->status_flags & 0x04000000) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:HIGH APPEAR");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:HIGH APPEAR");
             } else {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:UNKOWN");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:UNKOWN");
             }
         }
-        queue_debug_text((s32)(pack_debug_text_position(0, 4)), "APPEAR SPEED(+1.f Min:0.01f)");
-        queue_debug_text((s32)(pack_debug_text_position(0, 5)), "NEEDLE SPEED(+6.f Min:1.f)");
+        queue_debug_text(pack_debug_text_position(0, 4), "APPEAR SPEED(+1.f Min:0.01f)");
+        queue_debug_text(pack_debug_text_position(0, 5), "NEEDLE SPEED(+6.f Min:1.f)");
     }
     if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         this->draw_ground_shadow(0, 0);
@@ -1906,7 +1884,7 @@ void TObjEneMe1Gee::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         draw_chunk_object(this->model);
         pop_matrix();
         end_effect_render();
@@ -2043,7 +2021,7 @@ int TObjEneMe1GeeLeader::can_member_attack_target(TObjChara *) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;
@@ -2226,5 +2204,4 @@ void TObjEneMe1GeeLeader::state_dead(s32 msg) {
         this->actorFlags &= ~ACTOR_FLAG_HIT;
         break;
     }
-}
 }

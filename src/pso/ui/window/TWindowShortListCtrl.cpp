@@ -81,11 +81,11 @@ s16 TWindowMenu::get_cursor_pos() {
 }
 
 void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
-    ::set_card_window_flags(client_id, (s32)(page << 16), (s32)0xFFFCFFFF);
+    ::set_card_window_flags(client_id, page << 16, (s32)0xFFFCFFFF);
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {
-    m_name = TWindowShortListCtrl::class_name;
+    m_name = class_name;
     this->client_id = client_id;
     TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player == NULL) {
@@ -143,11 +143,9 @@ TWindowShortListCtrl::~TWindowShortListCtrl() {
 }
 
 void TWindowShortListCtrl::run_task() {
-    s32 idx;
-    TObjPlayer *player;
+    s32 idx = is_player_input_active(client_id);
+    TObjPlayer *player = get_player_by_client_id(client_id);
     s32 sel;
-    idx = is_player_input_active(client_id);
-    player = get_player_by_client_id(client_id);
     if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_Y)) ||
         player == NULL) {
         queue_destruction();
@@ -317,7 +315,7 @@ void TWindowShortListCtrl::run_task() {
             queue_destruction();
             return;
         }
-        if (TWindowSubTechnique::is_technique_available((s16)tech_window->get_selected_value(), client_id) == 0) {
+        if (TWindowSubTechnique::is_technique_available(tech_window->get_selected_value(), client_id) == 0) {
             refresh_technique_rows(tech_window, &short_list_window_pos);
             state = STATE_OPEN_TECHNIQUE_LIST;
             return;
@@ -335,7 +333,7 @@ void TWindowShortListCtrl::render() {}
 TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, const NJS_POINT2 *list_position) {
     TWindowMenu *window_menu;
 
-    window_menu = (TWindowMenu *)create_window_menu(position, 0x13, client_id);
+    window_menu = create_window_menu(position, 0x13, client_id);
     window_menu->set_flag70_bit10();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
     window_menu->set_flag70_bit100();
@@ -455,7 +453,7 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags >> 4) & 1; // the CLASS_FLAG_ANDROID bit
+    return (appearance->classFlags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

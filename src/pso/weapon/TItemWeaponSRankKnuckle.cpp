@@ -13,14 +13,14 @@
 
 TItemWeaponSRankKnuckle::~TItemWeaponSRankKnuckle() {}
 
-TItem *TItemWeaponSRankKnuckle::create(u8 *item) {
+TItem *TItemWeaponSRankKnuckle::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankKnuckle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {}
+TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {}
 
 // S-rank knuckle marker (was s_rank_knuckle_marker): effect at the owner's knuckle joint.
 void TItemWeaponSRankKnuckle::start_attack_effect() {

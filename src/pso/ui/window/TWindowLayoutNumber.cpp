@@ -34,12 +34,11 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
     u8 r;
     u8 d;
     f32 w;
-    f32 h;
-    h = this->y;
+    f32 h = this->y;
     w = this->x;
     t = (h / 21.0f) + (w / (context->inner_w));
     t *= 7.5f;
-    t = 17.0f * (((f32)(context->open_tick)) - t);
+    t = 17.0f * (((f32)context->open_tick) - t);
     if (t <= 0.0f) {
         return;
     }
@@ -65,7 +64,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
         d = n % 10;
         switch (mode) {
         case 0:
-            r = bind_menu_font_glyph(((u8(*)(u16))map_char_to_font_code)(d + 0x30), &pos, this->color);
+            r = bind_menu_font_glyph((u8)map_char_to_font_code(d + 0x30), &pos, this->color);
             pos.y0 = y;
             x -= r;
             pos.x0 = x;
@@ -94,8 +93,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
 }
 
 void TWindowLayoutNumber::calc_size() {
-    s32 n;
-    n = this->value;
+    s32 n = this->value;
     if (this->flags & 4) {
         n /= 10;
         this->width = 10.0f;
@@ -108,13 +106,13 @@ void TWindowLayoutNumber::calc_size() {
     }
     this->height = 18.0f;
     if (n <= 0) {
-        this->width = (u8)get_font_char_advance(map_char_to_font_code(0x30));
+        this->width = get_font_char_advance(map_char_to_font_code(0x30));
         return;
     }
     this->width = 0.0f;
     while (n > 0) {
         u16 glyph = ((u16(*)(s32))map_char_to_font_code)((u16)(n % 10) + 0x30);
-        this->width += (u8)get_font_char_advance(glyph);
+        this->width += get_font_char_advance(glyph);
         n /= 10;
     }
 }

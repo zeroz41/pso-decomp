@@ -70,7 +70,7 @@ TObjBase *TObjEnvSoundGlobal::create(ObjectSetData *rader_map_core) {
     if (is_split_screen_active() == 1) {
         return NULL;
     }
-    return new TObjEnvSoundGlobal((TObject *)tl_05, rader_map_core);
+    return new TObjEnvSoundGlobal(tl_05, rader_map_core);
 }
 
 void TObjDoorKey::load_resources() {
@@ -145,7 +145,7 @@ void TObjDoorKey::update_switch_off() {
 }
 
 void TObjDoorKey::update_switch_on() {
-    pad_F4 = pad_F4 + 0x14;
+    pad_F4 += 0x14;
     spin_angle = (spin_angle + 0x200);
 }
 

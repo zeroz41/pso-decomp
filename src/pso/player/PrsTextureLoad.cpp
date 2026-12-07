@@ -69,6 +69,11 @@ s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist) {
     return 1;
 }
 
+// A PRS texture archive read from disc is unpacked into a 2 MB buffer, a streamed one into a 1 MB buffer.
+enum DiscPrsTextureBufferSize { DISC_PRS_TEXTURE_BUFFER_SIZE = 0x200000 };
+
+enum StreamedPrsTextureBufferSize { STREAMED_PRS_TEXTURE_BUFFER_SIZE = 0x100000 };
+
 s32 load_disc_prs_texture(const char *name, NJS_TEXLIST *texlist) {
     AdxfHandle *file;
     s32 sectors;
@@ -81,7 +86,7 @@ s32 load_disc_prs_texture(const char *name, NJS_TEXLIST *texlist) {
         ADXF_Close(file);
         b = xmalloc(sectors << 11);
         if (read_disc_file(texture_prs_disc_filename_buffer, b) != -1) {
-            c = xmalloc(0x200000);
+            c = xmalloc(DISC_PRS_TEXTURE_BUFFER_SIZE);
             prs_decompress_buffer(b, c);
             load_gvm_texture_archive(c, texlist);
             xfree(c);
@@ -101,7 +106,7 @@ s32 load_streamed_prs_texture(const char *name, NJS_TEXLIST *texlist) {
         safe_free(h);
         return 0;
     }
-    buf = alloc(0x100000);
+    buf = alloc(STREAMED_PRS_TEXTURE_BUFFER_SIZE);
     prs_decompress_buffer(h, buf);
     load_gvm_texture_archive(buf, texlist);
     safe_free(buf);

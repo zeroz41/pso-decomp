@@ -46,7 +46,6 @@ struct AudioStreamInputState {
     void stop();
     void set_max_samples(s32 result);
     void set_source(SjRingBuffer *sj);
-    void reset_entry();
 };
 
 extern "C" {
@@ -59,7 +58,9 @@ void audio_stream_set_notify_callback(AudioStreamInputState *st, void (*callback
 s32 audio_stream_get_output_samples(AudioStreamInputState *st);
 void audio_stream_start(AudioStreamInputState *st);
 s32 audio_stream_get_state(AudioStreamInputState *st);
+void audio_stream_destroy(AudioStreamInputState *st);
 void process_audio_stream_input(AudioStreamInputState *st);
+void decode_audio_stream_step(AudioStreamInputState *st);
 s16 *audio_stream_get_write_window(void *state_ptr, s32 *out_offset, s32 *out_available, s32 *out_remaining);
 }
 

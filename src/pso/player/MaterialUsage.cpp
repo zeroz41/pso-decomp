@@ -40,8 +40,7 @@ u8 get_material_limit_for_class(s8 class_index) {
 }
 
 u8 MaterialUsage::get_total_materials_used() {
-    u8 sum;
-    sum = get_power_used();
+    u8 sum = get_power_used();
     sum += get_mind_used();
     sum += get_evade_used();
     sum += get_def_used();

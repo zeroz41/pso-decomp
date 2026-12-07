@@ -8,11 +8,9 @@
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
 
-/* Adapter state: the receive message queue and the interrupt statistics, one counter per cause of the NIC's
- * interrupt register (0x09) as bba_exi_interrupt services them. */
-typedef struct BbaState {
-    OSMessageQueue queue;
-    OSMessage queue_msgs[10];
+/* The interrupt statistics, one counter per cause of the NIC's interrupt register (0x09) as bba_exi_interrupt
+ * services them. init_bba_exi_adapter clears them together. */
+typedef struct BbaStats {
     s32 rx_count;          /* receive interrupts (0x02) */
     s32 tx_count;          /* transmit-complete interrupts (0x04) */
     u16 frag_count;        /* 0x01 */
@@ -22,6 +20,13 @@ typedef struct BbaState {
     u16 rx_full_count;     /* 0x80: receive buffer full */
     u16 rx_status_counts[6]; /* status bits 0x01, 0x02, 0x04, 0x08, 0x10 and 0x40 */
     u16 tx_status_counts[3]; /* status bits 0x10, 0x20 and 0x40 */
+} BbaStats;
+
+/* Adapter state: the receive message queue and the interrupt statistics. */
+typedef struct BbaState {
+    OSMessageQueue queue;
+    OSMessage queue_msgs[10];
+    BbaStats stats;
     u8 pad_6C[0x14];
 } BbaState;
 
@@ -78,8 +83,7 @@ void wake_network_thread(s32 chan, OSContext *ctx) {
 }
 
 void exi_write(s32 reg, void *data, s32 len) {
-    s32 cmd;
-    cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
+    s32 cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -88,9 +92,8 @@ void exi_write(s32 reg, void *data, s32 len) {
 }
 
 static inline u8 bba_cmd_in8(u32 reg) {
-    u16 cmd;
+    u16 cmd = reg << 8;
     u8 val;
-    cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -102,10 +105,8 @@ static inline u8 bba_cmd_in8(u32 reg) {
 
 /* `req` keeps the full command word in the stack slot the original frames have for it. */
 static inline void bba_cmd_out8(u32 reg, u8 val) {
-    u32 req;
-    u16 cmd;
-    req = (reg << 8) | 0x4000;
-    cmd = req;
+    u32 req = (reg << 8) | 0x4000;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -115,8 +116,7 @@ static inline void bba_cmd_out8(u32 reg, u8 val) {
 }
 
 static inline void bba_cmd_ins(u32 reg, void *buf, s32 len) {
-    u16 cmd;
-    cmd = reg << 8;
+    u16 cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -125,10 +125,8 @@ static inline void bba_cmd_ins(u32 reg, void *buf, s32 len) {
 }
 
 static inline void bba_cmd_outs(u32 reg, void *buf, s32 len) {
-    u32 req;
-    u16 cmd;
-    req = (reg << 8) | 0x4000;
-    cmd = req;
+    u32 req = (reg << 8) | 0x4000;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -137,8 +135,7 @@ static inline void bba_cmd_outs(u32 reg, void *buf, s32 len) {
 }
 
 static inline void bba_ins(u16 reg, void *buf, s32 len) {
-    u32 cmd;
-    cmd = (reg << 8) | 0x80000000;
+    u32 cmd = (reg << 8) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -147,8 +144,7 @@ static inline void bba_ins(u16 reg, void *buf, s32 len) {
 }
 
 static inline void bba_outs(u16 reg, void *buf, s32 len) {
-    u32 cmd;
-    cmd = (reg << 8) | 0xC0000000;
+    u32 cmd = (reg << 8) | 0xC0000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -167,8 +163,7 @@ static inline void bba_out8(u32 reg, u8 val) {
 }
 
 static inline u16 bba_swap16(u16 val) {
-    u16 swapped;
-    swapped = __lhbrx(&val, 0);
+    u16 swapped = __lhbrx(&val, 0);
     return swapped;
 }
 
@@ -203,42 +198,8 @@ static inline void bba_challenge(void) {
     bba_cmd_outs(0x09, &response, 4);
 }
 
-/* The same writes as bba_outs/bba_out8 (0xC0000000 | reg << 8) and bba_cmd_out8 (0x4000 | reg << 8), with the
-   command word passed in: bba_receive_next_frame's frame has these locals, not the bba_* ones. */
-static inline void exi8_w32_16(u32 cmd, u16 val) {
-    u16 v = val;
-    u32 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &v, 2, 1);
-    EXIDeselect(0);
-}
-
-static inline void exi8_w16_8(u16 cmd, u8 val) {
-    u8 v = val;
-    u16 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 2, 1, 0);
-    EXISync(0);
-    EXIImm(0, &v, 1, 1, 0);
-    EXISync(0);
-    EXIDeselect(0);
-}
-
-static inline void exi8_w32_8(u32 cmd, u8 val) {
-    u8 v = val;
-    u32 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &v, 1, 1);
-    EXIDeselect(0);
-}
-
 static inline void bba_out16(u32 reg, u16 val) {
-    u16 le;
-    le = bba_swap16(val);
+    u16 le = bba_swap16(val);
     bba_outs(reg, &le, 2);
 }
 
@@ -306,10 +267,8 @@ void bba_receive_next_frame(void) {
 }
 
 void start_exi_dma_read(u16 reg) {
-    u32 len;
-    s32 cmd;
-    len = (exi_dma_read_length + 0x1F) & ~0x1F;
-    cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
+    u32 len = (exi_dma_read_length + 0x1F) & ~0x1F;
+    s32 cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -317,9 +276,8 @@ void start_exi_dma_read(u16 reg) {
 }
 
 void start_exi_dma_write(s32 chan, OSContext *ctx) {
-    u32 len;
+    u32 len = (exi_dma_write_length + 0x1F) & ~0x1F;
     s32 cmd;
-    len = (exi_dma_write_length + 0x1F) & ~0x1F;
     EXIDeselect(0);
     cmd = 0x80010000;
     EXISelect(0, 2, 5);
@@ -345,7 +303,7 @@ void bba_receive_dma_done(s32 chan, OSContext *ctx) {
     bba_receive_next_frame();
 }
 static inline void bba_recv(void) {
-    bba_state.rx_count++;
+    bba_state.stats.rx_count++;
     exi_receive_write_page = bba_in16(0x16);
     exi_receive_read_page = bba_in16(0x18);
     bba_receive_next_frame();
@@ -399,57 +357,57 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
     }
     switch (__cntlzw(ir)) {
     case 24:
-        bba_state.rx_full_count++;
+        bba_state.stats.rx_full_count++;
         bba_out8(0x09, 0x80);
         break;
     case 25:
         bba_out8(0x09, 0x40);
         break;
     case 26:
-        bba_state.fifo_error_count++;
+        bba_state.stats.fifo_error_count++;
         bba_out8(0x09, 0x20);
         break;
     case 27:
-        bba_state.tx_error_count++;
+        bba_state.stats.tx_error_count++;
         exi_send_started_flag = 0;
         status = bba_in8(0x04);
         if (status & 0x10) {
-            bba_state.tx_status_counts[0]++;
+            bba_state.stats.tx_status_counts[0]++;
         }
         if (status & 0x20) {
-            bba_state.tx_status_counts[1]++;
+            bba_state.stats.tx_status_counts[1]++;
         }
         if (status & 0x40) {
-            bba_state.tx_status_counts[2]++;
+            bba_state.stats.tx_status_counts[2]++;
         }
         notify = 1;
         bba_out8(0x09, 0x10);
         break;
     case 28:
-        bba_state.rx_error_count++;
+        bba_state.stats.rx_error_count++;
         err = bba_in8(0x05);
         if (err & 0x01) {
-            bba_state.rx_status_counts[0]++;
+            bba_state.stats.rx_status_counts[0]++;
         }
         if (err & 0x02) {
-            bba_state.rx_status_counts[1]++;
+            bba_state.stats.rx_status_counts[1]++;
         }
         if (err & 0x04) {
-            bba_state.rx_status_counts[2]++;
+            bba_state.stats.rx_status_counts[2]++;
         }
         if (err & 0x08) {
-            bba_state.rx_status_counts[3]++;
+            bba_state.stats.rx_status_counts[3]++;
         }
         if (err & 0x10) {
-            bba_state.rx_status_counts[4]++;
+            bba_state.stats.rx_status_counts[4]++;
         }
         if (err & 0x40) {
-            bba_state.rx_status_counts[5]++;
+            bba_state.stats.rx_status_counts[5]++;
         }
         bba_out8(0x09, 0x08);
         break;
     case 29:
-        bba_state.tx_count++;
+        bba_state.stats.tx_count++;
         notify = 1;
         exi_send_started_flag = 0;
         status = bba_in8(0x04);
@@ -459,7 +417,7 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
         bba_recv();
         return;
     case 31:
-        bba_state.frag_count++;
+        bba_state.stats.frag_count++;
         bba_out8(0x09, 0x01);
         break;
     }
@@ -473,20 +431,16 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
 }
 
 static inline void bba_udelay(u32 usec) {
-    u32 start;
-    u32 ticks;
-    start = OSGetTick();
-    ticks = OSMicrosecondsToTicks(usec);
+    u32 start = OSGetTick();
+    u32 ticks = OSMicrosecondsToTicks(usec);
     while (OSGetTick() - start < ticks) {
     }
 }
 
 static inline u32 bba_cmd_in32(u32 reg) {
-    u32 req;
+    u32 req = reg << 8;
     u32 val;
-    u16 cmd;
-    req = reg << 8;
-    cmd = req;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -497,9 +451,8 @@ static inline u32 bba_cmd_in32(u32 reg) {
 }
 
 static inline u8 bba_cmd_in8_slow(u32 reg) {
-    u16 cmd;
+    u16 cmd = reg << 8;
     u8 val;
-    cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -537,7 +490,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
         OSRestoreInterrupts(level);
     }
     exi_send_started_flag = 0;
-    memset(&bba_state.rx_count, 0, 36);
+    memset(&bba_state.stats, 0, sizeof(bba_state.stats));
     exi_accepted_types = 0;
     exi_accepted_type_count = 0;
     exi_receive_alloc_callback = NULL;
@@ -582,7 +535,6 @@ void start_exi_send(u8 *data, s32 len, ExiSendCompletionCallback callback) {
 }
 
 void exi_start_send_dma(s32 chan, OSContext *ctx) {
-    u8 pad[4];
     s32 cmd;
     if (EXILock(0, 2, exi_start_send_dma) != 0) {
         if (exi_send_size < 60) {
@@ -600,31 +552,15 @@ void exi_start_send_dma(s32 chan, OSContext *ctx) {
 }
 
 void bba_send_dma_done(s32 chan, OSContext *ctx) {
-    u8 val;
-    u8 out;
-    s32 cmd0;
-    s32 cmd1;
-    u8 pad[4];
-    s32 bits;
+    u8 ncra;
     if (exi_send_tail_length != 0) {
         EXIImmEx(0, exi_send_data + exi_send_dma_length, exi_send_tail_length, 1);
     }
     EXIDeselect(0);
-    cmd0 = 0x80000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd0, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val, 1, 0);
-    EXIDeselect(0);
-    bits = val;
-    bits |= 4;
-    out = bits;
-    cmd1 = 0xC0000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd1, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &out, 1, 1);
-    EXIDeselect(0);
+    /* NCRA bit 2 (ST1) starts sending the frame now in the transmit buffer. */
+    ncra = bba_in8(0x00);
+    ncra |= 4;
+    bba_out8(0x00, ncra);
     EXIUnlock(0);
 }
 
@@ -639,9 +575,8 @@ void copy_mac_address(void *address) {
 /* Lays out the receive ring (boundary, write and read pages at page 1, the high boundary at page 0x0F; the page
  * registers are little-endian), accepts broadcasts and starts the receiver. */
 static inline void bba_start_receive(void) {
-    u16 page;
+    u16 page = 0x100;
     s32 ncrb;
-    page = 0x100;
     bba_outs(0x0A, &page, 2);
     bba_outs(0x16, &page, 2);
     bba_outs(0x18, &page, 2);
@@ -704,13 +639,12 @@ void bba_set_receive_filter_types(u16 *types, s32 count) {
 
 u32 bba_multicast_hash(void *addr) {
     u8 *p = (u8 *)addr;
-    u32 crc;
+    u32 crc = 0xFFFFFFFF;
     u8 c;
     s32 i;
     s32 j;
     u32 carry;
     u32 hash;
-    crc = 0xFFFFFFFF;
     for (i = 0; i < 6; i++) {
         c = p[i];
         for (j = 0; j < 8; j++) {
@@ -731,83 +665,42 @@ u32 bba_multicast_hash(void *addr) {
 }
 
 void enable_network_multicast_address(void *address) {
-  u8 val0;
-  u8 val1;
-  u8 val2;
-  u8 val3;
-  u32 cmd0;
-  u32 cmd1;
-  u32 cmd2;
-  u32 cmd3;
-  u32 addr;
-  u16 bit;
-  int read_command;
-  s32 enabled;
-  s32 isDefault;
-  int filter_bits;
-  isDefault = 0;
-  if (memcmp(address, ethernet_broadcast_address, 6) == 0)
-  {
-    isDefault = 1;
-  }
-  enabled = OSDisableInterrupts();
-  while (1)
-  {
-    if (EXILock(0, 2, wake_network_thread) == 1)
-    {
-      OSRestoreInterrupts(enabled);
-      break;
+    u16 bit;
+    u16 reg;
+    u8 val;
+    s32 enabled;
+    s32 isDefault = 0;
+    if (memcmp(address, ethernet_broadcast_address, 6) == 0) {
+        isDefault = 1;
     }
-    OSSleepThread(&network_thread_queue);
-    OSRestoreInterrupts(enabled);
-  }
-  if (isDefault != 0)
-  {
-    cmd0 = 0x80000100;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd0, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val0, 1, 0);
-    EXIDeselect(0);
-    val1 = val0 | 4;
-    cmd1 = 0xC0000100;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd1, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val1, 1, 1);
-    EXIDeselect(0);
-  }
-  else
-  {
-    bit = (u16)bba_multicast_hash(address);
-    addr = ((u32) ((u16) (((u8) (bit / 8)) + 0x26))) << 8;
-    read_command = addr | 0x80000000;
-    cmd2 = read_command;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd2, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val2, 1, 0);
-    EXIDeselect(0);
-    filter_bits = val2;
-    filter_bits = filter_bits | (1 << ((u8) (bit % 8)));
-    val3 = filter_bits;
-    cmd3 = addr | 0xC0000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd3, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val3, 1, 1);
-    EXIDeselect(0);
-  }
-  EXIUnlock(0);
+    enabled = OSDisableInterrupts();
+    while (1) {
+        if (EXILock(0, 2, wake_network_thread) == 1) {
+            OSRestoreInterrupts(enabled);
+            break;
+        }
+        OSSleepThread(&network_thread_queue);
+        OSRestoreInterrupts(enabled);
+    }
+    if (isDefault != 0) {
+        val = bba_in8(0x01);
+        bba_out8(0x01, val | 4);
+    } else {
+        bit = bba_multicast_hash(address);
+        reg = (u8)(bit / 8) + 0x26;
+        val = bba_in8(reg);
+        val |= 1 << (u8)(bit % 8);
+        bba_out8(reg, val);
+    }
+    EXIUnlock(0);
 }
 
 u32 exi_read_status_byte(void) {
     u8 val;
     u16 cmd;
     s16 pad;
-    s32 enabled;
+    s32 enabled = OSDisableInterrupts();
     u8 ret;
-    enabled = OSDisableInterrupts();
     while (1) {
         if (EXILock(0, 2, wake_network_thread) == 1) {
             OSRestoreInterrupts(enabled);

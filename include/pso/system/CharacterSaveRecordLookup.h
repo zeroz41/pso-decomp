@@ -22,6 +22,10 @@ struct BattleRecord {
 
 LAYOUT_ASSERT(BattleRecord_size, sizeof(BattleRecord) == 0x1C);
 
+// A short mail (and the auto-reply, which is one) or an info board text: up to 171 characters and
+// a terminator.
+enum ShortMailTextSize { SHORT_MAIL_TEXT_SIZE = 172 };
+
 // The parts of a character's save record that are read by name.
 struct CharacterSaveRecord {
     CharacterSaveRecord();
@@ -31,13 +35,11 @@ struct CharacterSaveRecord {
     s32 find_bank_item(TItemData *item);
     // Puts item in the first free bank row; 0 when the bank is full.
     s32 register_in_free_room_slot(TItemData *item);
-    // Marks the record as holding a character and empties its bank; 0 for a NULL record.
-    s32 init_char_slot_record();
     // Fills symbol_chat_presets from symbolchat.dat: six named presets, the rest cleared.
     void load_symbol_chat_data();
 
     s32 flags;            // set_global_flags / clear_flags / check_flag
-    s32 creation_seconds; // when the character was made; tells two records of one slot apart
+    u32 creation_seconds; // when the character was made; tells two records of one slot apart
     u32 magic;            // 0xA205B064 once the slot holds a character
     // Seconds played; update_elapsed_time adds the time since the character was selected.
     s32 play_time;
@@ -56,8 +58,8 @@ struct CharacterSaveRecord {
     u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[CHAT_SHORTCUT_COUNT];
-    char short_mail_text[172]; // the auto-reply text
-    char info_board_text[172];
+    char short_mail_text[SHORT_MAIL_TEXT_SIZE]; // the auto-reply text
+    char info_board_text[SHORT_MAIL_TEXT_SIZE];
     // Battle results sent with the character data (61/98) and shown in the lobby.
     BattleRecord online_battle;
     // Challenge mode records; the 6x7C packet carries a copy.
@@ -78,6 +80,9 @@ LAYOUT_ASSERT(CharacterSaveRecord_symbol_chat_presets, offsetof(CharacterSaveRec
 LAYOUT_ASSERT(CharacterSaveRecord_chat_shortcuts, offsetof(CharacterSaveRecord, chat_shortcuts) == 0x19C0);
 LAYOUT_ASSERT(CharacterSaveRecord_split_screen_battle, offsetof(CharacterSaveRecord, split_screen_battle) == 0x2354);
 LAYOUT_ASSERT(CharacterSaveRecord_size, sizeof(CharacterSaveRecord) == 0x2370);
+
+// Marks record as holding a character and empties its bank; 0 for a NULL record.
+s32 init_char_slot_record(CharacterSaveRecord *record);
 
 // In split screen the record of player `client` (0xFFFF: the first player), otherwise the active
 // character's record.

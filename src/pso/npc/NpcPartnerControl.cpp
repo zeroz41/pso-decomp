@@ -34,8 +34,6 @@
 
 PartnerRemark npc_partner_dialogue_state[PARTNER_REMARK_COUNT] = { 0 };
 
-#pragma opt_pointer_analysis on
-
 PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 
@@ -299,9 +297,8 @@ void send_inter_level_warp_all(s32 value) {
 }
 
 void apply_to_players(s32 value, const Vec *pos, s32 heading) {
-    s32 client;
+    s32 client = 0;
     TObjPlayer *player;
-    client = 0;
     do {
         player = get_player_by_client_id(client);
         if ((player != NULL) && player->obj_isState3_324() && (player->get_npc_controller() != NO_ENTITY_ID)) {
@@ -348,9 +345,8 @@ void show_partner_chatter_for_key(s16 key) {
 
 void notify_partner_room_cleared(s32 room) {
     char *remark = npc_partner_dialogue_state[PARTNER_REMARK_ROOM_CLEARED].text;
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324() && room == player->get_room() &&
@@ -362,8 +358,7 @@ void notify_partner_room_cleared(s32 room) {
 }
 
 void quest_remove_npc_player(u16 client) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
         TObjPlayer::send_disable_pk_mode(player);
         delete player;
@@ -371,9 +366,8 @@ void quest_remove_npc_player(u16 client) {
 }
 
 void delete_npc_players() {
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324()) {
@@ -412,12 +406,11 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
 
 void quest_player_look_at_partner(u16 src) {
     G_StopAtPosition_6x3E cmd;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(src);
     TObjPlayer *partner;
     s32 i;
     s16 near_enemy;
     s32 angle;
-    player = get_player_by_client_id(src);
     if (player == NULL) {
         return;
     }
@@ -463,10 +456,9 @@ void quest_player_look_at_partner(u16 src) {
 
 void quest_player_face_actor(u16 src, u16 dst) {
     G_StopAtPosition_6x3E cmd;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(src);
     TObjPlayer *target;
     s32 angle;
-    player = get_player_by_client_id(src);
     if (player == NULL) {
         return;
     }
@@ -610,9 +602,8 @@ TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {
 }
 
 TNpcPartnerSpawner::~TNpcPartnerSpawner() {
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {
@@ -629,8 +620,7 @@ TNpcPartnerSpawner::~TNpcPartnerSpawner() {
 void TNpcPartnerSpawner::run_task() {}
 
 void apply_player_slot_status(s32 client, u32 status) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player == NULL) {
         return;
     }
@@ -654,22 +644,22 @@ void apply_player_slot_status(s32 client, u32 status) {
         player->set_actor_flags(ACTOR_STATUS_CONFUSE);
         break;
     case PLAYER_SLOT_STATUS_SHIFTA: {
-        StatStatusReceipt shifta = { ATTACK_KIND_SHIFTA, 20.0f };
+        DirectAttackPayload shifta = { ATTACK_KIND_SHIFTA, 20.0f };
         player->apply_attack_stat_status(&shifta);
         break;
     }
     case PLAYER_SLOT_STATUS_DEBAND: {
-        StatStatusReceipt deband = { ATTACK_KIND_DEBAND, 20.0f };
+        DirectAttackPayload deband = { ATTACK_KIND_DEBAND, 20.0f };
         player->apply_defense_stat_status(&deband);
         break;
     }
     case PLAYER_SLOT_STATUS_JELLEN: {
-        StatStatusReceipt jellen = { ATTACK_KIND_JELLEN, 20.0f };
+        DirectAttackPayload jellen = { ATTACK_KIND_JELLEN, 20.0f };
         player->apply_attack_stat_status(&jellen);
         break;
     }
     case PLAYER_SLOT_STATUS_ZALURE: {
-        StatStatusReceipt zalure = { ATTACK_KIND_ZALURE, 20.0f };
+        DirectAttackPayload zalure = { ATTACK_KIND_ZALURE, 20.0f };
         player->apply_defense_stat_status(&zalure);
         break;
     }

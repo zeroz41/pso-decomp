@@ -6,14 +6,14 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponFlowerBouquet::create(u8 *item) {
+TItem *TItemWeaponFlowerBouquet::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFlowerBouquet(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlowerBouquet::TItemWeaponFlowerBouquet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponFlowerBouquet::TItemWeaponFlowerBouquet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponFlowerBouquet::~TItemWeaponFlowerBouquet() {}
 

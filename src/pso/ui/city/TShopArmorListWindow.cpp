@@ -36,8 +36,6 @@
 #include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 extern "C" {
 const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
 // This unit sees the local client id as const: its load is scheduled across the item copies.
@@ -60,7 +58,7 @@ TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *seq
     this->last_cursor = 0;
     this->on_close = 0;
     this->can_equip = 0;
-    calc_item_count((TObjPlayer *)this->player, &count);
+    calc_item_count(this->player, &count);
     generate_shop_armor_stock_at_level(get_split_screen_slot(), count);
 }
 
@@ -127,20 +125,15 @@ void TShopArmorListWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopArmorListWindow::refresh_item_list() {
     TItemData tmp;
     u16 id;
-    s32 base;
+    s32 base = get_split_screen_slot();
     s32 i;
     TItemData *r;
     s32 j;
     s32 k;
-    u8 *e;
     TWindowCost *c;
-    base = get_split_screen_slot();
     item_count = get_shop_stock_count(base);
     for (i = 0; i < item_count; i++) {
         get_shop_armor_stock_item(&tmp, i, base);
@@ -160,9 +153,8 @@ void TShopArmorListWindow::refresh_item_list() {
     }
     if (item_list != NULL) {
         for (k = 0; k < item_count; k++) {
-            e = (u8 *)this + k * sizeof(TItemData);
-            if (*(s32 *)(e + offsetof(TShopArmorListWindow, stock[0].data2)) != -1) {
-                item_list->add_ground_item((TItemData *)(e + offsetof(TShopArmorListWindow, stock)), k);
+            if (stock[k].data2.price != -1) {
+                item_list->add_ground_item(&stock[k], k);
             }
         }
         item_list->calc_content_extent();
@@ -184,8 +176,6 @@ void TShopArmorListWindow::refresh_item_list() {
     }
     display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
 }
-
-#pragma pop
 
 s32 TShopArmorListWindow::check_purchase_eligibility() {
     s32 res;
@@ -314,7 +304,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 }
                 send_6x25_equip_item(player, it.id, 0);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -330,7 +320,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 it.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &it);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -347,7 +337,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
             it.id = advance_item_id_counter(local_client_id);
             try_buy_item(player, &it);
             update_selection(&stock[i]);
-            if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+            if (is_single_purchase_shop_item(&stock[i])) {
                 mark_shop_armor_sold_out(i, base);
             }
             item_list->save_cursor_selection();
@@ -378,7 +368,7 @@ void TShopArmorListWindow::handle_equip_offer() {
                 c.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &c);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();

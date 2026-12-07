@@ -23,6 +23,8 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
+#pragma opt_lifetimes off
+
 extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 
@@ -49,26 +51,18 @@ TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plo
 }
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma pool_data off
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
-    s32 v;
     BmlResource *archive;
     s32 i;
     m_name = boss6_type2_appear_name_tag.value;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();
     for (i = 0; i < 2; i++) {
-        {
-            s32 t = boss6_type1_part_model_ids[i];
-            v = t;
-            opening_parts[i].model = get_bml_model(archive, t);
-        }
-        opening_parts[i].texture = get_bml_texlist(archive, v);
+        int id = boss6_type1_part_model_ids[i]; // an int BML index, not the table's s32
+        opening_parts[i].model = get_bml_model(archive, id);
+        opening_parts[i].texture = get_bml_texlist(archive, id);
         opening_parts[i].motion = get_bml_motion(archive, boss6_type2_appear_motion_indices[i]);
     }
     model4.model = get_bml_model(archive, 4);
@@ -191,12 +185,9 @@ void TBoss6Demo20_TYPE2_APPEAR::render() {
     draw_fading_model_1_pair();
 }
 
-extern "C" {
-
 void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     f32 fade;
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 114) {
         fade = 1.0f;
     } else if (t >= 142) {
@@ -204,7 +195,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     } else {
         fade = (f32)(142 - t) / 28.0f;
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
@@ -242,7 +233,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
     } else {
         fade = (t - 114) / 28.0f;
     }
-    if ((0.0f != fade) && (capture != NULL)) {
+    if ((fade != 0.0f) && (capture != NULL)) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
@@ -269,8 +260,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
         u32 w[2];
     } cvt;
 
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 385) {
         fade = 0.0f;
     } else if (t >= 400) {
@@ -278,7 +268,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
     } else {
         fade = (t - 385) / (-15.0f);
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
@@ -307,7 +297,6 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
     draw_model_motion(model12.model, model12.motion, frame);
     clear_motion_packed_rotation();
     pop_matrix();
-}
 }
 
 // The particle origin, 50 above the appearance origin.

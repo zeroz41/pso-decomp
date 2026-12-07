@@ -29,10 +29,6 @@ struct NJS_OBJECT;
 #include "pso/audio/SoundRequests.h"
 #include "pso/enemy/EnemyStateEvent.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // The Re2 flower's draw functions open the flower's translation unit: their
 // literal pool (400.0, 25.0, 600.0) repeats values the Lappy
 // pool before it already holds, so they are not part of the Lappy file.
@@ -60,7 +56,7 @@ void TObjEneRe2Flower::render_demo() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     toggle_particle_effect();
     set_alpha_ref_override(0);
     draw_chunk_object(model);
@@ -113,7 +109,7 @@ void TObjEneRe2Flower::render() {
         rotate_matrix_y(0, base_yaw);
         saved_model_render_flags = model_render_flags;
         set_alpha_ref_override(0);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         translate_matrix(0, re2_flower_zero, draw_offset_y, re2_flower_zero);
         re2_flower_node_yaw = rotation.y - base_yaw;
         re2_flower_node_points = &node_points[0];
@@ -169,7 +165,7 @@ void TObjEneRe2Flower::render() {
 }
 
 void update_effect_sequence(NJS_OBJECT *) {
-    switch ((s32)re2_flower_node_index) {
+    switch (re2_flower_node_index) {
     case 1:
         rotate_matrix_y(0, re2_flower_node_yaw);
         break;
@@ -238,7 +234,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
                 clear_attack_receipts();
             }
         }
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             state_step += 20;
         } else {
             state_step += 1;

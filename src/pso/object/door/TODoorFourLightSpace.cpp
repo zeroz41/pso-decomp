@@ -29,10 +29,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 __declspec(section ".data") const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };
 __declspec(section ".data") const char *bm_obj_door_ruins_motion_names[2] = { "obj_o_vs2door02l.njm", NULL };
 BmlResourceDescriptor bm_obj_door_ruins_resource_descriptor = { "bm_obj_door_ruins.bml", bm_obj_door_ruins_model_names,
@@ -56,11 +52,6 @@ const FourLightNodeTable door_four_light_ruins_index_table = { 3, 4, 6, 8, 2, 5,
 const char *door_four_light_space_class_name = "TODoorFourLightSpace";
 const FourLightNodeTable door_four_light_space_index_table = { 4, 6, 8, 10, 5, 7, 9, 11 };
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
     s32 i;
     m_name = door_four_light_ruins_class_name;
@@ -81,8 +72,6 @@ TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_d
         }
     }
 }
-
-#pragma pop
 
 TODoorFourLightRuins::~TODoorFourLightRuins() {
     this->unregister_object_by_id();
@@ -238,20 +227,20 @@ void TODoorFourLightRuins::update_door_switch_state() {
 
 void TODoorFourLightRuins::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 
 s32 TODoorFourLightRuins::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
@@ -417,9 +406,8 @@ void TODoorFourLightSpace::update_door_switch_state() {
         break;
     case LOCK_SWITCH_LATCH:
         if (!(this->door_flags & DOOR_FLAG_UNLOCKED)) {
-            s32 bad;
+            s32 bad = 0;
             s32 j;
-            bad = 0;
             for (j = 0; j < this->set_params[1]; j++) {
                 if (!is_current_floor_switch_set((u16)(this->switch_id + j))) {
                     bad = 1;
@@ -446,20 +434,20 @@ void TODoorFourLightSpace::update_door_switch_state() {
 
 void TODoorFourLightSpace::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 
 s32 TODoorFourLightSpace::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {

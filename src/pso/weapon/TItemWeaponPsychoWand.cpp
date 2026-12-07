@@ -29,14 +29,14 @@ void TItemWeaponPsychoWand::on_equipped() {
     last_tp = -1;
 }
 
-TItem *TItemWeaponPsychoWand::create(u8 *item) {
+TItem *TItemWeaponPsychoWand::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPsychoWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_z = 0;
     extension = 0.0f;
@@ -48,7 +48,7 @@ TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, u8 *item) : TItemW
 
 void TItemWeaponPsychoWand::update_attack() {
     ::approach_value(&extension, -2.0f, 0.0f);
-    if (0.0f == extension) {
+    if (extension == 0.0f) {
         ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(10), 0);
     }
 }
@@ -74,7 +74,7 @@ void TItemWeaponPsychoWand::transform_model_node() {
     case 3:
     case 4:
     case 6:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     }
 }
@@ -87,7 +87,7 @@ void TItemWeaponPsychoWand::emit_marker_effects() {
         psycho_wand_roll_extra();
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponPsychoWand::update_weapon() {

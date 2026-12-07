@@ -13,14 +13,14 @@
 
 TItemWeaponSoulEater::~TItemWeaponSoulEater() {}
 
-TItem *TItemWeaponSoulEater::create(u8 *item) {
+TItem *TItemWeaponSoulEater::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSoulEater(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
     if (get_item_index() == 1) {
         set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
@@ -35,10 +35,10 @@ void TItemWeaponSoulEater::emit_marker_effects() {
         if (is_mode_two_and_ready()) {
             if (get_joint_position(2, &pos) != 0) {
                 TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
-                ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);
+                drain_owner_hp_fraction(0.07f);
             }
         } else {
-            ((TItemWeapon *)this)->update_active_game_effect();
+            update_active_game_effect();
         }
     }
 }

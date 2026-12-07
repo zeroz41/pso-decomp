@@ -27,12 +27,11 @@ word_select_form_category lookup_item_category(s32 item) {
         { category3_ids, category3_id_count, WORD_SELECT_FORM_LIST_ALL },
         { category4_ids, category4_id_count, WORD_SELECT_FORM_ANSWER },
     };
-    word_select_form_category r;
+    word_select_form_category r = WORD_SELECT_FORM_FIXED_PHRASE;
     s32 i;
     s32 j;
     ItemCategoryIds *e;
     const s32 *list;
-    r = WORD_SELECT_FORM_FIXED_PHRASE;
     for (i = 0; i < ARRAY_COUNT(categories); i++) {
         e = &categories[i];
         list = e->ids;

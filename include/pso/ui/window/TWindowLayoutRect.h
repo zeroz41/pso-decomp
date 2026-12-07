@@ -21,17 +21,12 @@ public:
     f32 height;
 
     TWindowLayoutRect(s32 client);
-    TWindowLayoutRect(u8 *rec, s32 client);
+    TWindowLayoutRect(WindowLayoutRectRecord *rec, s32 client);
     virtual ~TWindowLayoutRect();
     virtual void update();
     virtual void render(WindowDrawContext *context);
 };
 
 LAYOUT_ASSERT(TWindowLayoutRect_size, sizeof(TWindowLayoutRect) == 0x18);
-
-extern "C" {
-// The constructors and destructor, called by the parts that are still written by hand.
-void *__ct__17TWindowLayoutRectFPUcl(void *p, u8 *rec, s32 client);
-}
 
 #endif

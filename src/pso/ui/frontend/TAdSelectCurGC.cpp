@@ -20,10 +20,6 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 static const f32 cursor_end_cap_width = 16.0f;
 static const f32 cursor_end_caps_width = 32.0f;
 
@@ -64,7 +60,7 @@ void free_select_cursor_texture() {
 
 TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size) : TObject(parent) {
     s32 i;
-    m_name = TAdSelectCurGC::name;
+    m_name = name;
     copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
     copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
     selected_index = 0;

@@ -35,15 +35,15 @@ const char *shop_equipment_gear_sequence_class_name = "TShopEquipmentGearSequenc
 
 void TShopEquipmentGearSequence::clear_window_slot_table() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TShopEquipmentGearSequence::window_slot_table); i++) {
-        TShopEquipmentGearSequence::window_slot_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(window_slot_table); i++) {
+        window_slot_table[i] = 0;
     }
 }
 
 void TShopEquipmentGearSequence::clear_window_slots() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TShopEquipmentGearSequence::window_slot_table); i++) {
-        TShopEquipmentGearSequence::window_slot_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(window_slot_table); i++) {
+        window_slot_table[i] = 0;
     }
 }
 
@@ -57,12 +57,12 @@ TShopEquipmentGearSequence::TShopEquipmentGearSequence(TObject *parent, TObjPlay
     shop_gear_sequence_instance = this;
     shop_gear_pending_message = 0;
     shop_gear_pending_state = GUARDS_SHOP_RESTORE_PLAYER_STATE;
-    TShopEquipmentGearSequence::window_slot_table[get_split_screen_slot()] = 1;
+    window_slot_table[get_split_screen_slot()] = 1;
 }
 
 TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
     if (counter_camera != NULL) {
-        ((TObject *)counter_camera)->queue_destruction();
+        counter_camera->queue_destruction();
         counter_camera = NULL;
     }
     if (choice_menu != NULL) {
@@ -75,7 +75,7 @@ TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
     }
     close_message_window();
     shop_gear_sequence_instance = NULL;
-    TShopEquipmentGearSequence::window_slot_table[get_split_screen_slot()] = 0;
+    window_slot_table[get_split_screen_slot()] = 0;
 }
 
 void TShopEquipmentGearSequence::update_state() {

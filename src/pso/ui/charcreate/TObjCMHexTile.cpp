@@ -9,6 +9,8 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
+#pragma opt_lifetimes off
+
 const char *cm_hex_tile_name = "TObjCMHexTile";
 
 void *create_TObjCMHexTile(void *pos) {
@@ -48,8 +50,6 @@ void create_hex_tile_grid(void) {
 
 #pragma push
 #pragma fp_contract on
-#pragma push
-#pragma opt_lifetimes off
 
 TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
@@ -70,8 +70,6 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
 
 #pragma pop
 
-#pragma pop
-
 TObjCMHexTile::~TObjCMHexTile() {}
 
 void TObjCMHexTile::run_task() {
@@ -87,23 +85,22 @@ void TObjCMHexTile::run_task() {
         t = (f32)frame / (f32)state_end_frame[CM_HEX_TILE_FADE_IN];
         alpha = t;
         inv_t = 1.0f - t;
-        offset.x = (f32)(inv_t * drift_offset.x);
-        offset.y = (f32)(inv_t * drift_offset.y);
+        offset.x = inv_t * drift_offset.x;
+        offset.y = inv_t * drift_offset.y;
         break;
     case CM_HEX_TILE_HOLD:
         alpha = 1.0f;
         scale = 1.0f;
-        offset.y = 0.0f;
-        offset.x = 0.0f;
+        offset.x = offset.y = 0.0f;
         break;
     case CM_HEX_TILE_FADE_OUT:
-        scale = (f32)(scale + scale_rate);
+        scale += scale_rate;
         end_frame = state_end_frame[CM_HEX_TILE_FADE_OUT];
         fade_t = (f32)(end_frame - frame) / (f32)(end_frame - state_end_frame[CM_HEX_TILE_HOLD]);
-        alpha = (f32)(fade_t * fade_t);
+        alpha = fade_t * fade_t;
         neg_inv_t = -(1.0f - fade_t);
-        offset.x = (f32)(neg_inv_t * drift_offset.x);
-        offset.y = (f32)(neg_inv_t * drift_offset.y);
+        offset.x = neg_inv_t * drift_offset.x;
+        offset.y = neg_inv_t * drift_offset.y;
         break;
     }
     next_frame = frame + 1;
@@ -111,7 +108,7 @@ void TObjCMHexTile::run_task() {
     cur_state = state;
     if (next_frame >= state_end_frame[cur_state]) {
         state = (cur_state + 1);
-        if ((s32)state == CM_HEX_TILE_STATE_COUNT) {
+        if (state == CM_HEX_TILE_STATE_COUNT) {
             queue_destruction();
         }
     }

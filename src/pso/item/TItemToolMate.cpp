@@ -7,14 +7,14 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/TLevelSelect.h"
 
-TItem *TItemToolMate::create(u8 *item) {
+TItem *TItemToolMate::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolMate(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMate::TItemToolMate(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolMate::TItemToolMate(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolMate::~TItemToolMate() {}
 
@@ -29,6 +29,6 @@ void TItemToolMate::apply_use_effect() {
         heal = t + (heal * (t / 2));
         add_actor_hp((TObjChara *)this->owner, heal);
     } else {
-        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)(this->owner))->get_hpmax());
+        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)this->owner)->get_hpmax());
     }
 }

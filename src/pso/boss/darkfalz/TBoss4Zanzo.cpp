@@ -15,7 +15,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjBase.h"
 #pragma inline_depth(1)
-#pragma dont_inline off
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
@@ -138,7 +137,7 @@ static const Vec boss4_type2_follow_camera_offset_b = { 0.0f, 15.43f, 55.42f };
 const char *TBoss4Zanzo::name = "TBoss4Zanzo";
 
 TBoss4Type2 *TBoss4Type2::create(TBoss4FormSetData *set_data) {
-    return new TBoss4Type2(new TObjControl((TObject *)tl_04), set_data);
+    return new TBoss4Type2(new TObjControl(tl_04), set_data);
 }
 
 TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEnemy(parent) {
@@ -247,7 +246,7 @@ void TBoss4Type2::run_task() {
     }
     update_phase_timer();
     advance_afterimage();
-    if (0.0f == beam_ratio) {
+    if (beam_ratio == 0.0f) {
         collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         update_collisions();
         submit_cursor_candidate(this, -1);
@@ -306,13 +305,10 @@ void TBoss4Type2::init_hanger() {
     end_effect_render();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type2::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
-    anim_frame = anim_frame + anim_speed;
+    anim_frame += anim_speed;
     switch (anim_mode) {
     case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
@@ -329,8 +325,8 @@ void TBoss4Type2::update_phase_timer() {
         break;
     case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
-            anim = TBoss4Type2::attack_pattern_table[anim].next;
-            anim_mode = TBoss4Type2::attack_pattern_table[anim].kind;
+            anim = attack_pattern_table[anim].next;
+            anim_mode = attack_pattern_table[anim].kind;
             anim_frame = 0.0f;
             anim_looped = 1;
         }
@@ -342,13 +338,11 @@ void TBoss4Type2::update_phase_timer() {
     }
 }
 
-#pragma pop
-
 void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
     if (index != -1) {
         anim = index;
         anim_frame = 0.0f;
-        anim_mode = TBoss4Type2::attack_pattern_table[index].kind;
+        anim_mode = attack_pattern_table[index].kind;
     }
 }
 
@@ -363,14 +357,14 @@ void TBoss4Type2::draw_hanger() {
             set_texture_scroll(0.0f, texture_scroll);
             node_capture->install();
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
+                              get_bml_motion(archive, attack_pattern_table[anim].motions[i]), anim_frame);
             node_capture->clear();
             model_render_flags &= ~0x20000;
             break;
         default:
             apply_boss6_hit_flash_color(hit_flash, hp_ratio);
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
+                              get_bml_motion(archive, attack_pattern_table[anim].motions[i]), anim_frame);
             TBoss6PlotFalz::update_camera_target();
             break;
         }
@@ -480,9 +474,6 @@ void TBoss4Type2::set_grid_pos(Vec *pos) {
     grid_z = (s32)((235.0f + pos->z) / 29.375f);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TBoss4Type2::find_target_pos(Vec *out) {
     s32 a1;
     TObjPlayer *found;
@@ -522,14 +513,11 @@ void TBoss4Type2::find_target_pos(Vec *out) {
     s = 200.625f * random_ratio();
     a1 = (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z));
     b = (s32)(49152.0f * random_ratio());
-    ang = b + a1;
-    ang -= ANGLE_DEGREES(135);
+    ang = a1 + (b - ANGLE_DEGREES(135));
     out->x = s * sin_table_lookup(ang);
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);
 }
-
-#pragma pop
 
 void TBoss4Type2::send_random_action(s32 lo, s32 hi) {
     f32 step;
@@ -561,8 +549,7 @@ void TBoss4Type2::send_random_action(s32 lo, s32 hi) {
 void TBoss4Type2::choose_next_action() {
     Vec grid;
     s32 r;
-    u16 id;
-    id = TBoss4Type3::pick_random_target_player();
+    u16 id = TBoss4Type3::pick_random_target_player();
     if (hp <= half_hp && id != NO_ENTITY_ID) {
         r = pick_weighted_random(4, boss4_type2_next_action_weights_a, boss4_type2_next_actions_a);
     } else {
@@ -653,7 +640,7 @@ void TBoss4Type2::spawn_afterimages() {
     for (i = 0; i < ARRAY_COUNT(boss4_zanzo_bml_index_table); i++) {
         z.texlist = get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]);
         z.model = get_bml_model(archive, boss4_zanzo_bml_index_table[i]);
-        z.motion = get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]);
+        z.motion = get_bml_motion(archive, attack_pattern_table[anim].motions[i]);
         create_zanzo(this, &z);
     }
 }
@@ -1073,7 +1060,7 @@ void copy_zanzo_params(TBoss4ZanzoParams *dst, TBoss4ZanzoParams *src) {
 }
 
 TBoss4Zanzo::TBoss4Zanzo(TObject *parent, TBoss4ZanzoParams *params) : TObject(parent) {
-    m_name = TBoss4Zanzo::name;
+    m_name = name;
     copy_zanzo_params(&this->params, params);
     age = 0;
 }

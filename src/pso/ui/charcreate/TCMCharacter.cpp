@@ -44,7 +44,6 @@ NJS_OBJECT *chara_select_hair_node_b;
 NJS_OBJECT *chara_select_head_node;
 void ***char_creation_data_block;
 BmlResource *chara_select_preview_resource;
-#pragma common off
 CreationHeadModelStates creation_head_shape_destination;
 CreationHeadModelStates creation_head_shape_samples[7];
 CreationBodyModelStates creation_body_shape_destination;
@@ -55,7 +54,6 @@ CreationModelPart creation_hair_model_parts[10];
 CreationModelPart creation_cap_model_parts[10];
 CreationModelPart creation_head_model_parts[5];
 __declspec(section ".data") u32 creation_models_ready;
-#pragma common reset
 creation_resource_ready_state_id creation_resource_ready_state;
 
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
@@ -206,7 +204,7 @@ TObjMotionAction character_making_action_table[9] = {
 const char *TCMCharacter::name = "TCMCharacter";
 // empty model part copied into every slot by init_entry_tables (inferred)
 __declspec(section ".rodata") CreationModelPart empty_creation_model_part = { 0, 0 };
-__declspec(section ".data") CreationModelNodeState creation_empty_model_node = { 0, 0 };
+__declspec(section ".data") NodeFlagEntry creation_empty_model_node = { 0, 0 };
 void load_creation_shape_rel(TCMCharacter *character);
 s32 scan_creation_resources(void *context);
 
@@ -218,7 +216,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     BmlResource *res;
     CharacterAppearanceFields *cm;
 
-    m_name = TCMCharacter::name;
+    m_name = name;
     memcard_access_active = 1;
     cm = creation_player_character;
     char_select_active_flag = 0;
@@ -314,7 +312,7 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
     if (names == NULL) {
         return model_index;
     }
-    CharacterAppearanceFields *appearance = (CharacterAppearanceFields *)creation_player_character;
+    CharacterAppearanceFields *appearance = creation_player_character;
     s32 count = class_appearance_table[character_display_index(creation_player_character)].counts[part];
     if (count == 0) {
         count = 1;
@@ -347,28 +345,24 @@ void TCMCharacter::reset_model_parts() {
 }
 
 s32 is_char_select_active() {
-    return (u8)((u8)(char_select_active_flag == 1));
+    return (u8)(char_select_active_flag == 1);
 }
 
 int get_char_creation_figure_draw_flag(void) {
     return char_creation_figure_draw_flag;
 }
 
-extern "C" void copy_creation_model_node(CreationModelNodeState *dst, CreationModelNodeState *src) {
-    dst->node = src->node;
+extern "C" void copy_creation_model_node(NodeFlagEntry *dst, NodeFlagEntry *src) {
+    dst->object = src->object;
     dst->flags = src->flags;
 }
 
-void reset_creation_shape_set(CreationModelNodeState *node) {
+void reset_creation_shape_set(NodeFlagEntry *node) {
     copy_creation_model_node(node, &creation_empty_model_node);
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma scheduling on
-
 void reset_creation_head_shapes() {
-    CreationModelNodeState *p = creation_head_shape_destination.nodes;
+    NodeFlagEntry *p = creation_head_shape_destination.nodes;
     s32 i = 0;
     do {
         reset_creation_shape_set(p);
@@ -377,7 +371,7 @@ void reset_creation_head_shapes() {
     } while (i < 5);
     s32 group = 0;
     do {
-        CreationModelNodeState *q = creation_head_shape_samples[group].nodes;
+        NodeFlagEntry *q = creation_head_shape_samples[group].nodes;
         s32 j = 0;
         do {
             reset_creation_shape_set(q);
@@ -388,14 +382,8 @@ void reset_creation_head_shapes() {
     } while (group < ARRAY_COUNT(creation_head_shape_samples));
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma scheduling on
-
 void reset_creation_body_shapes() {
-    CreationModelNodeState *p = creation_body_shape_destination.nodes;
+    NodeFlagEntry *p = creation_body_shape_destination.nodes;
     s32 i = 0;
     do {
         reset_creation_shape_set(p);
@@ -404,7 +392,7 @@ void reset_creation_body_shapes() {
     } while (i < 65);
     s32 group = 0;
     do {
-        CreationModelNodeState *q = creation_body_shape_samples[group].nodes;
+        NodeFlagEntry *q = creation_body_shape_samples[group].nodes;
         s32 j = 0;
         do {
             reset_creation_shape_set(q);
@@ -415,24 +403,20 @@ void reset_creation_body_shapes() {
     } while (group < ARRAY_COUNT(creation_body_shape_samples));
 }
 
-#pragma pop
-
 void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_body_shapes();
-    make_node_flag_table(model, (NodeFlagEntry *)&creation_body_shape_destination);
+    make_node_flag_table(model, creation_body_shape_destination.nodes);
     for (s32 i = 0; i < ARRAY_COUNT(creation_body_shape_samples); ++i) {
-        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i],
-                             (NodeFlagEntry *)&creation_body_shape_samples[i]);
+        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i], creation_body_shape_samples[i].nodes);
     }
 }
 
 void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_head_shapes();
-    make_node_flag_table(model, (NodeFlagEntry *)&creation_head_shape_destination);
+    make_node_flag_table(model, creation_head_shape_destination.nodes);
     s32 head = appearance->head + 1;
     for (s32 i = 0; i < ARRAY_COUNT(creation_head_shape_samples); ++i) {
-        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i],
-                             (NodeFlagEntry *)&creation_head_shape_samples[i]);
+        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i], creation_head_shape_samples[i].nodes);
     }
 }
 
@@ -440,23 +424,23 @@ void bind_character_preview_models(const CharacterPreviewModels *models) {
     s32 i;
     reset_creation_head_shapes();
     reset_creation_body_shapes();
-    make_node_flag_table(models->head, (NodeFlagEntry *)((void *)&creation_head_shape_destination));
-    make_node_flag_table(models->body, (NodeFlagEntry *)((void *)&creation_body_shape_destination));
+    make_node_flag_table(models->head, creation_head_shape_destination.nodes);
+    make_node_flag_table(models->body, creation_body_shape_destination.nodes);
     for (i = 0; i < ARRAY_COUNT(models->sample_indices); i++) {
         s32 t = models->sample_indices[i];
-        make_node_flag_table(models->head_samples[i], (NodeFlagEntry *)&creation_head_shape_samples[t]);
-        make_node_flag_table(models->body_samples[i], (NodeFlagEntry *)&creation_body_shape_samples[t]);
+        make_node_flag_table(models->head_samples[i], creation_head_shape_samples[t].nodes);
+        make_node_flag_table(models->body_samples[i], creation_body_shape_samples[t].nodes);
     }
 }
 
 void load_creation_shape_rel(TCMCharacter *character) {
     s32 rc;
-    character->shape_rel = alloc(0x44000);
+    character->shape_rel = alloc(TCMCharacter::SHAPE_REL_BUFFER_SIZE);
     rc = request_file_read(chara_select_creation_shape_rel_files[character_display_index(creation_player_character)],
                            character->shape_rel, &character->shape_rel_ready, NULL);
     character->shape_rel_size = rc;
     if (rc >= 0) {
-        if (character->shape_rel_size > 0x44000) {
+        if (character->shape_rel_size > TCMCharacter::SHAPE_REL_BUFFER_SIZE) {
             return;
         }
     }
@@ -516,8 +500,7 @@ void TCMCharacter::apply_character_appearance() {
 }
 
 void TCMCharacter::update_chara_preview() {
-    s32 state;
-    state = TCharaMaking::query_state();
+    s32 state = TCharaMaking::query_state();
     prefetch_creation_textures(state);
     switch (state) {
     case CM_APPEARANCE_KIND_HEAD:
@@ -568,7 +551,7 @@ void TCMCharacter::draw_creation_figure() {
     {
         char_creation_figure_draw_flag = 1;
         push_matrix();
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, creation_figure_rotation_y);
         set_texture_list(&char_select_current_entry->body_textures.textures.list);
         this->draw_player_model();
@@ -601,8 +584,7 @@ void TCMCharacter::draw_creation_figure() {
 
 s32 scan_creation_resources(void *context) {
     CreationTextureCacheEntry *p;
-    CreationTextureCacheEntry *end;
-    end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
+    CreationTextureCacheEntry *end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
         if (p->in_use == 0) {
             continue;
@@ -634,10 +616,9 @@ s32 scan_creation_resources(void *context) {
 }
 
 s32 find_shape_triangle_region(const f32 *point) {
-    f32 u;
+    f32 u = point[0];
     f32 v0;
     f32 v1;
-    u = point[0];
     if (u > 0.6666667f) {
         if ((3.0f * (u - 0.6666667f)) <= point[1]) {
             return 6;
@@ -717,7 +698,7 @@ void calc_shape_region_coefficients(f32 *point) {
     y0 = hp[i0 * 2];
     v = hp[i1 * 2];
     v = v;
-    v = v - y0;
+    v -= y0;
     d = hp[i2 * 2] - y0;
     d = __fnmsubs(d, u, point[1] - y0);
     v = d / v;
@@ -765,13 +746,13 @@ s32 blend_shape_chunk_vertices(void) {
     f32 fa;
     f32 fb;
     f32 fc;
-    CreationModelNodeState *dst = creation_shape_blend.destination;
+    NodeFlagEntry *dst = creation_shape_blend.destination;
     for (k = 0; k < 3; k++) {
     }
-    d = dst->node->model->vertex_list;
-    a = creation_shape_blend.sources[0]->node->model->vertex_list;
-    b = creation_shape_blend.sources[1]->node->model->vertex_list;
-    c = creation_shape_blend.sources[2]->node->model->vertex_list;
+    d = (s32 *)dst->object->chunk_model->vertex_list;
+    a = (s32 *)creation_shape_blend.sources[0]->object->chunk_model->vertex_list;
+    b = (s32 *)creation_shape_blend.sources[1]->object->chunk_model->vertex_list;
+    c = (s32 *)creation_shape_blend.sources[2]->object->chunk_model->vertex_list;
     for (n = 1000; n > 0; n--) {
         extra = TAdSinglePlyChrSelectGC::map_button_code(*d & 0xFF);
         if (extra < 0) {
@@ -844,8 +825,8 @@ void blend_creation_proportion_shapes(f32 *point) {
     creation_shape_blend.sources[1] = creation_head_shape_samples[samples[1]].nodes;
     creation_shape_blend.sources[2] = creation_head_shape_samples[samples[2]].nodes;
     for (n = 5; n > 0; n--) {
-        if (creation_shape_blend.destination->node != NULL) {
-            CreationShapeModel *dst = creation_shape_blend.destination->node->model;
+        if (creation_shape_blend.destination->object != NULL) {
+            NJS_CNK_MODEL *dst = creation_shape_blend.destination->object->chunk_model;
             if (dst != NULL) {
                 f32 *a;
                 f32 *b;
@@ -853,9 +834,9 @@ void blend_creation_proportion_shapes(f32 *point) {
                 s32 k;
                 for (k = 0; k < 3; k++) {
                 }
-                a = creation_shape_blend.sources[0]->node->model->center;
-                b = creation_shape_blend.sources[1]->node->model->center;
-                c = creation_shape_blend.sources[2]->node->model->center;
+                a = creation_shape_blend.sources[0]->object->chunk_model->center;
+                b = creation_shape_blend.sources[1]->object->chunk_model->center;
+                c = creation_shape_blend.sources[2]->object->chunk_model->center;
                 dst->center[0] =
                     __fmadds(creation_shape_blend.weights[2], c[0],
                              __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
@@ -869,10 +850,10 @@ void blend_creation_proportion_shapes(f32 *point) {
             if ((creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags |
                  creation_shape_blend.sources[2]->flags) &
                 1) {
-                creation_shape_blend.destination->node->eval_flags &= ~1;
+                creation_shape_blend.destination->object->evalflags &= ~1;
                 clear_creation_shape_eval_masks(
-                    creation_shape_blend.destination->node->pos, creation_shape_blend.sources[0]->node->pos,
-                    creation_shape_blend.sources[1]->node->pos, creation_shape_blend.sources[2]->node->pos);
+                    creation_shape_blend.destination->object->pos, creation_shape_blend.sources[0]->object->pos,
+                    creation_shape_blend.sources[1]->object->pos, creation_shape_blend.sources[2]->object->pos);
             }
             if (creation_shape_blend.sources[0]->flags & 0x10) {
                 blend_shape_chunk_vertices();
@@ -888,11 +869,11 @@ void blend_creation_proportion_shapes(f32 *point) {
     creation_shape_blend.sources[1] = creation_body_shape_samples[samples[1]].nodes;
     creation_shape_blend.sources[2] = creation_body_shape_samples[samples[2]].nodes;
     for (m = 64; m > 0; m--) {
-        CreationShapeModel *dst = creation_shape_blend.destination->node->model;
+        NJS_CNK_MODEL *dst = creation_shape_blend.destination->object->chunk_model;
         if (dst != NULL) {
-            f32 *a = creation_shape_blend.sources[0]->node->model->center;
-            f32 *b = creation_shape_blend.sources[1]->node->model->center;
-            f32 *c = creation_shape_blend.sources[2]->node->model->center;
+            f32 *a = creation_shape_blend.sources[0]->object->chunk_model->center;
+            f32 *b = creation_shape_blend.sources[1]->object->chunk_model->center;
+            f32 *c = creation_shape_blend.sources[2]->object->chunk_model->center;
             dst->center[0] =
                 __fmadds(creation_shape_blend.weights[2], c[0],
                          __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
@@ -906,16 +887,16 @@ void blend_creation_proportion_shapes(f32 *point) {
         flags = creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags |
                 creation_shape_blend.sources[2]->flags;
         if (flags & 1) {
-            creation_shape_blend.destination->node->eval_flags &= ~1;
+            creation_shape_blend.destination->object->evalflags &= ~1;
             clear_creation_shape_eval_masks(
-                creation_shape_blend.destination->node->pos, creation_shape_blend.sources[0]->node->pos,
-                creation_shape_blend.sources[1]->node->pos, creation_shape_blend.sources[2]->node->pos);
+                creation_shape_blend.destination->object->pos, creation_shape_blend.sources[0]->object->pos,
+                creation_shape_blend.sources[1]->object->pos, creation_shape_blend.sources[2]->object->pos);
         }
         if (flags & 4) {
-            creation_shape_blend.destination->node->eval_flags &= ~4;
+            creation_shape_blend.destination->object->evalflags &= ~4;
             clear_creation_shape_eval_masks(
-                creation_shape_blend.destination->node->scl, creation_shape_blend.sources[0]->node->scl,
-                creation_shape_blend.sources[1]->node->scl, creation_shape_blend.sources[2]->node->scl);
+                creation_shape_blend.destination->object->scl, creation_shape_blend.sources[0]->object->scl,
+                creation_shape_blend.sources[1]->object->scl, creation_shape_blend.sources[2]->object->scl);
         }
         if (flags & 0x10) {
             blend_shape_chunk_vertices();
@@ -929,8 +910,7 @@ void blend_creation_proportion_shapes(f32 *point) {
 
 s32 count_remaining_slots() {
     CreationTextureCacheEntry *p;
-    s32 n;
-    n = 2;
+    s32 n = 2;
     for (p = creation_texture_cache; p < creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY; p++) {
         if (p->in_use != 0) {
             if (p->hair_textures.textures.present != 0 && p->hair_textures.complete == 0) {
@@ -949,8 +929,7 @@ s32 count_remaining_slots() {
 
 s32 has_matching_entry(CharacterAppearanceFields *character) {
     CreationTextureCacheEntry *p;
-    CreationTextureCacheEntry *end;
-    end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
+    CreationTextureCacheEntry *end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
         if (p->in_use != 0 && p->is_entry_equal(character))
             return 1;
@@ -1070,19 +1049,17 @@ void prefetch_creation_textures(s32 part) {
             if (has_matching_entry(&buf)) {
                 return;
             }
-            goto load;
+        } else if (has_matching_entry(&buf) && (select_unused_appearance_part(&buf, part) == 0)) {
+            return;
         }
-        if (!has_matching_entry(&buf) || (select_unused_appearance_part(&buf, part) != 0)) {
-        load:
-            entry = find_free_slot();
-            if (entry == 0) {
-                if (evict_char_entries(1) == 0) {
-                    return;
-                }
-                entry = find_free_slot();
+        entry = find_free_slot();
+        if (entry == 0) {
+            if (evict_char_entries(1) == 0) {
+                return;
             }
-            entry->request_textures(&buf);
+            entry = find_free_slot();
         }
+        entry->request_textures(&buf);
     }
 }
 

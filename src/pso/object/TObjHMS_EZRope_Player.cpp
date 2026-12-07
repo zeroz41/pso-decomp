@@ -18,7 +18,7 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/TObjEZBoneRotPlayer.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
@@ -27,8 +27,6 @@
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 // The colour the debug spheres of the colliders are drawn with.
 NJS_ARGB ezrope_chunk_material_color_table = { 0.5f, 1.0f, 1.0f, 0.5f };
@@ -59,12 +57,11 @@ TObjEZRopeBase::~TObjEZRopeBase() {
 
 void TObjEZRopeBase::init_ropes(TObjEZRopeSegment *segment_list, TObjEZRopeEnd *end_list,
                                 TObjEZRopeCollider *collider_list) {
-    s32 total;
+    s32 total = 0;
     TObjEZRopeSegment *s;
     TObjEZRopeEnd *p;
     Vec *out;
     s32 n;
-    total = 0;
     segments = segment_list;
     ends = end_list;
     colliders = collider_list;
@@ -91,9 +88,8 @@ void TObjEZRopeBase::update_ropes(Vec *gravity) {
     TObjEZRopeEnd *end;
     Vec *p;
     s32 n;
-    f32 zero;
+    f32 zero = 0.0f;
     f32 len;
-    zero = 0.0f;
     seg = segments;
     end = ends;
     p = points;
@@ -149,12 +145,12 @@ void TObjEZRopeBase::resolve_collisions(Vec *p, f32 len) {
                 VecCopy(&hit, &c->center);
             }
         }
-        if (iter <= 0 || 0.0f == best) {
+        if (iter <= 0 || best == 0.0f) {
             VecCopy(p, &v);
             return;
         }
         subtract_vector(&v, &hit);
-        if (0.0f == vector_length(&v)) {
+        if (vector_length(&v) == 0.0f) {
             v.x = 0.0f;
             v.y = -1.0f;
             v.z = 0.0f;
@@ -166,7 +162,7 @@ void TObjEZRopeBase::resolve_collisions(Vec *p, f32 len) {
         v.z *= push;
         vec3_add_to(&v, &hit);
         subtract_vector(&v, p - 1);
-        if (0.0f == vector_length(&v)) {
+        if (vector_length(&v) == 0.0f) {
             v.x = 0.0f;
             v.y = -1.0f;
             v.z = 0.0f;
@@ -198,10 +194,10 @@ void TObjHMS_EZRope_Player::draw_rope() {
     for (; rec->count >= 2; rec++, ang++) {
         for (n = rec->count - 1; n > 0; n--, pt++) {
             push_matrix();
-            translate_matrix_vec3((u8 *)(0), (u8 *)pt);
+            translate_matrix_vec3(0, pt);
             VecCopy(&d, &pt[1]);
             subtract_vector(&d, pt);
-            if (0.0f == vector_length(&d)) {
+            if (vector_length(&d) == 0.0f) {
                 d.x = 0.0f;
                 d.y = -1.0f;
                 d.z = 0.0f;
@@ -209,7 +205,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
                 normalize_vector(&d);
             }
             yaw = 0;
-            if (0.0f != fabs_float(d.x) + fabs_float(d.z)) {
+            if (fabs_float(d.x) + fabs_float(d.z) != 0.0f) {
                 yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(-d.x, -d.z));
                 rotate_matrix_y(0, yaw);
             }
@@ -236,7 +232,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
         for (b = colliders; b->radius >= 0.0f; b++) {
             f32 s;
             push_matrix();
-            translate_matrix_vec3((u8 *)(0), (u8 *)&b->center);
+            translate_matrix_vec3(0, &b->center);
             s = 0.2f * b->radius;
             scale_matrix(0, s, s, s);
             draw_chunk_object(&debug_chunk_b_object);
@@ -267,13 +263,11 @@ void copy_ezrope_collider(TObjEZRopeCollider *dst, TObjEZRopeCollider *src) {
 
 TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec *ropes, TObjHMSColliderSpec *colliders)
     : TObjEZRopeBase(parent) {
-    s32 rope_count;
-    s32 collider_count;
+    s32 rope_count = 0;
+    s32 collider_count = 0;
     TObjHMSColliderSpec *collider;
     TObjHMSRopeSpec *rope;
-    rope_count = 0;
-    collider_count = 0;
-    m_name = TObjHMS_EZRope_Player::class_name;
+    m_name = class_name;
     owner = parent;
     rope_specs = ropes;
     collider_specs = colliders;
@@ -292,9 +286,8 @@ TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec
     }
     {
         TObjHMSRopeSpec *spec;
-        TObjEZRopeSegment *segment;
+        TObjEZRopeSegment *segment = segment_buffer;
         TObjEZRopeEnd *end;
-        segment = segment_buffer;
         spec = rope_specs;
         end = end_buffer;
         for (; spec->bone >= 0; spec++, segment++, end++) {

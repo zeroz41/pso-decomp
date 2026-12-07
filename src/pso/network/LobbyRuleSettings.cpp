@@ -310,8 +310,7 @@ void LobbyRuleSettings::set_max_tech_level(u8 level) {
 
 u8 LobbyRuleSettings::get_max_tech_level() {
     u8 v;
-    s32 t;
-    t = max_tech_level;
+    s32 t = max_tech_level;
     v = t;
     if (!TObjPlayer::is_invalid_slot(t) && v > 29U) {
         v = 0;

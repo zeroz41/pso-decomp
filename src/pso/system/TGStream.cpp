@@ -122,7 +122,7 @@ TGStream::TGStream(const char *file, s32 direct_read_mode) {
 
     adxf_handle = 0;
     archive_entry = NULL;
-    TGStream::reset();
+    reset();
     archive_entry = find_gsl_entry(file, 1);
     if (archive_entry != NULL) {
         adxf_handle = gsl_adxf_handle;
@@ -179,16 +179,14 @@ s32 refill_gstream_buffer(AdxfHandle *handle) {
 }
 
 s32 get_gstream_buffered_bytes(void) {
-    unsigned long unread;
-    unread = gstream_buffer_read_offset;
+    unsigned long unread = gstream_buffer_read_offset;
     unread = gstream_buffer_valid_size - unread;
     return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32)((-unread) & (~unread))) >> 31);
 }
 
 s32 TGStream::read_data(void *dst, s32 size) {
-    s32 total;
+    s32 total = 0;
     s32 n;
-    total = 0;
     while (size > 0) {
         if (refill_gstream_buffer(adxf_handle) <= 0) {
             break;
@@ -213,7 +211,7 @@ void TGStream::align_read_offset(s32 alignment) {
 
 void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
     ADXF_ReadNw(handle, sector_count, destination);
-    set_read_params(&handle, (int)sector_count, destination);
+    set_read_params(&handle, sector_count, destination);
     for (;;) {
         if (ADXF_GetStat(handle) == 3) {
             break;
@@ -224,7 +222,7 @@ void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
     gstream_read_offset += sector_count << 11;
 }
 
-void open_gsl_archive(char *name) {
+void open_gsl_archive(const char *name) {
     GslArchiveEntry *e;
     s32 i;
     strncpy(gsl_archive_filename, name, sizeof(gsl_archive_filename));
@@ -307,7 +305,7 @@ void TGStream::reset() {
 
 void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
     ADXF_ReadNw(adxf_handle, sector_count, destination);
-    set_read_params(&adxf_handle, (int)sector_count, destination);
+    set_read_params(&adxf_handle, sector_count, destination);
     for (;;) {
         if (ADXF_GetStat(adxf_handle) == 3) {
             break;
@@ -318,12 +316,11 @@ void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
     gstream_read_offset += sector_count << 11;
 }
 
-s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
+s32 TGStream::gsSctLoadFile(const char *name, void *dst) {
     TGStream stream(name, 1);
-    s32 size;
+    s32 size = stream.get_file_size();
     s32 sectors;
     u8 *buf;
-    size = stream.get_file_size();
     if (size <= 0) {
         return -1;
     }
@@ -344,10 +341,9 @@ s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
 
 s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     TGStream stream(name, 1);
-    s32 size;
+    s32 size = stream.get_file_size();
     s32 n;
     s32 rem;
-    size = stream.get_file_size();
     if (size <= 0) {
         return -1;
     }
@@ -358,7 +354,7 @@ s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     rem = size % 0x800;
     if (rem > 0) {
         stream.read_sectors_sync(1, gstream_sector_buffer);
-        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
+        move_data(dst + n * 0x800, gstream_sector_buffer, rem);
     }
     return size;
 }
@@ -386,15 +382,15 @@ void load_area_gsl(void) {
     s32 current_floor_area_type = get_current_floor_area();
     if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
         if (TObjEneDD::check_v2_mode()) {
-            open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
+            open_gsl_archive(ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {
-            open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
+            open_gsl_archive(area_gsl_filename_table[current_floor_area_type]);
         }
     } else {
         if (is_split_screen()) {
-            open_gsl_archive((char *)ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
+            open_gsl_archive(ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
         } else {
-            open_gsl_archive((char *)ep2_area_gsl_filename_table[current_floor_area_type - 23]);
+            open_gsl_archive(ep2_area_gsl_filename_table[current_floor_area_type - 23]);
         }
     }
 }

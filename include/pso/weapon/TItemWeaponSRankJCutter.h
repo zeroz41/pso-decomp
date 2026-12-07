@@ -5,12 +5,12 @@
 
 class TItemWeaponSRankJCutter : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankJCutter(TObject *parent, u8 *item);
+    TItemWeaponSRankJCutter(TObject *parent, TItemData *item);
     virtual ~TItemWeaponSRankJCutter();
     virtual void emit_marker_effects();
 };
 
-TItem *create_s_rank_j_cutter_weapon(u8 *item);
+TItem *create_s_rank_j_cutter_weapon(TItemData *item);
 void enlarge_s_rank_j_cutter_blade(TObject *object);
 
 #endif

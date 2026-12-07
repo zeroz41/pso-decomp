@@ -9,7 +9,6 @@
 #include <cri/adx/AdxHeader.h>
 #include "ArrayCount.h"
 
-extern "C" {
 AdxbDecoder adx_channel_record_pool[16];
 
 void adxb_exec_handle(AdxbDecoder *adxb) {
@@ -300,9 +299,8 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     u16 first_delays[2];
     u16 second_delays[2];
     s16 header_size;
-    u8 *buffer;
     adxb->header_decode_started = 1;
-    if (adx_parse_header_info(hdr, size, &header_size, (u8 *)&adxb->encoding_type, &adxb->bits, &adxb->block_bytes, (u8 *)&adxb->channels, &adxb->rate, &adxb->samples, &adxb->block_samples) < 0) {
+    if (adx_parse_header_info(hdr, size, &header_size, &adxb->encoding_type, &adxb->bits, &adxb->block_bytes, &adxb->channels, &adxb->rate, &adxb->samples, &adxb->block_samples) < 0) {
         return 0;
     }
     if (adxb->encoding_type > 4) {
@@ -326,7 +324,6 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
         adx_parse_header_loop(hdr, size, &adxb->loop_enabled, &adxb->loop_type, &adxb->loop_count, &adxb->loop_start_sample, &adxb->loop_start_byte, &adxb->loop_end_sample, &adxb->loop_end_byte);
         adxb->format = 0;
     }
-    buffer = adxb->start_pos;
     adxb->stream_channels = adxb->channels;
     adxb->stream_block_bytes = adxb->block_bytes;
     adxb->stream_block_samples = adxb->block_samples;
@@ -335,27 +332,20 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->rOff = adxb->wrap_offset;
     adxb->cur_off = adxb->start_off;
     adxb->cur_line = adxb->start_line;
-    adxb->cur_pos = buffer;
+    adxb->cur_pos = adxb->start_pos;
     adxb->write_pos = 0;
-    memset(buffer, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return header_size;
 }
 
-void AdxbDecoder::clear_record() {
-    if (this != NULL) {
-        channel->clear_record_data();
-        memset(this, 0, sizeof(AdxbDecoder));
-        used = 0;
+void adxb_destroy(AdxbDecoder *adxb) {
+    if (adxb != NULL) {
+        adx_decoder_channel_destroy(adxb->channel);
+        memset(adxb, 0, sizeof(AdxbDecoder));
+        adxb->used = 0;
     }
 }
 
-inline void free_decoder(AdxbDecoder *r) {
-    if (r != NULL) {
-        r->channel->clear_record_data();
-        memset(r, 0, sizeof(AdxbDecoder));
-        r->used = 0;
-    }
-}
 AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 wrap_offset) {
     s32 i;
     AdxbDecoder *r;
@@ -372,7 +362,7 @@ AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 w
     r->used = 1;
     r->channel = adx_allocate_decoder_channel();
     if (r->channel == NULL) {
-        free_decoder(r);
+        adxb_destroy(r);
         return NULL;
     }
     r->buffer_channels = channels;
@@ -402,6 +392,4 @@ s16 *adxb_default_read(void *obj, s32 *pos, s32 *avail, s32 *remaining) {
 void AdxbDecoder::clear_pool() {
     AdxDecoderChannel::clear_pool();
     memset(adx_channel_record_pool, 0, sizeof(adx_channel_record_pool));
-}
-
 }

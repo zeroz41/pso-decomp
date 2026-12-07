@@ -52,10 +52,10 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     this->direction.x = sin_table_lookup(this->angles[1]);
     this->direction.y = 0.0f;
     this->direction.z = cos_table_lookup(this->angles[1]);
-    if (0.0f != vector_length(&this->direction)) {
+    if (vector_length(&this->direction) != 0.0f) {
         normalize_vector(&this->direction);
     }
-    direction_to_rotation_xz((u8 *)&this->direction, &this->angles[0], &this->angles[2]);
+    direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
@@ -124,10 +124,10 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     this->direction.x = dx;
     this->direction.y = dy;
     this->direction.z = dz;
-    if (0.0f != vector_length(&this->direction)) {
+    if (vector_length(&this->direction) != 0.0f) {
         normalize_vector(&this->direction);
     }
-    direction_to_rotation_xz((u8 *)&this->direction, &this->angles[0], &this->angles[2]);
+    direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
@@ -179,9 +179,6 @@ void TTecShot::move_ground_technique_projectile() {
     step_ground_technique_projectile();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TTecShot::step_ground_technique_projectile() {
     Vec to;
     Vec from;
@@ -227,8 +224,6 @@ void TTecShot::step_ground_technique_projectile() {
     }
 }
 
-#pragma pop
-
 void TTecShot::advance_lifetime_or_destroy() {
     f32 distance;
 
@@ -237,7 +232,7 @@ void TTecShot::advance_lifetime_or_destroy() {
         queue_destruction();
         return;
     }
-    this->traveled = (f32)(distance + this->speed);
+    this->traveled = distance + this->speed;
 }
 
 void TTecShot::render() {}

@@ -8,22 +8,23 @@ class TObject;
 
 // Groups the TObjEneDarkGunner of its room that share its parameters[0] and drives them.
 struct TObjEneDarkGunCenter : public TObjEnemy {
-    // Values of state.
+    // run_task's states. STATE_SEARCH turns the gunners to face the nearest visible player and STATE_LAND waits
+    // 210 frames at most. After STATE_LAND, STATE_ATTACK and STATE_HIDE, STATE_SELECT picks the next death gunner.
     enum state_id {
         STATE_SEARCH = 0, // looks for a visible player, else send_gunners_home
         STATE_DELAY = 1,  // 90 frames after a player was found, then move_gunners
         STATE_LAND = 2,   // until all_gunners_landed
         STATE_SELECT = 3, // move_gunners and select_death_gunner while a player is visible
-        STATE_MOVE = 4,   // set by move_gunners; start_gunners_attack ends it
-        STATE_ATTACK = 5, // set by start_gunners_attack
-        STATE_HIDE = 6,   // set by hide_gunners
+        STATE_MOVE = 4,   // set by move_gunners for 120 frames; start_gunners_attack ends it
+        STATE_ATTACK = 5, // set by start_gunners_attack, 420 frames
+        STATE_HIDE = 6,   // set by hide_gunners, 120 frames
     };
 
     TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDarkGunCenter();
     virtual void run_task();
     virtual void render();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_resources();
     static void load_resources();
     void send_gunners_home();

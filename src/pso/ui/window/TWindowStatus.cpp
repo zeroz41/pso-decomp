@@ -60,12 +60,12 @@ TWindowSimpleStatus *create_status_window(s32 client) {
     if (is_split_screen()) {
         return TWindowSimpleStatus::create(position, client);
     }
-    return new TWindowStatus(position, client, (u8 *)&status_window_settings);
+    return new TWindowStatus(position, client, &status_window_settings);
 }
 
-TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor)
+TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(position, client, descriptor) {
-    m_name = TWindowStatus::class_name;
+    m_name = class_name;
 }
 
 TWindowStatus::~TWindowStatus() {}
@@ -74,7 +74,7 @@ void TWindowStatus::run_task() {
     update_hp_tp_values();
     update_lockon_window(this);
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(29)));
+    update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -140,14 +140,13 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
 }
 
 void TWindowStatus::update_hp_tp_values() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(get_width());
     TWindowLayoutCountingNumber *charge;
     TWindowLayoutNumber *current;
     TWindowLayoutNumber *maximum;
     WindowTextEntry *label;
     WindowTextEntry *slash;
     s32 color;
-    player = get_player_by_client_id(get_width());
     if (player != NULL) {
         current = (TWindowLayoutNumber *)get_array_entry(7);
         maximum = (TWindowLayoutNumber *)get_array_entry(9);

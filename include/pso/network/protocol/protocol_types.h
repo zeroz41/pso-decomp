@@ -37,8 +37,13 @@ struct FloorItem {
 };
 
 // What every game subcommand (6x) is: pso_command_dispatch_table's handlers take one and read it as
-// their own packet.
-struct game_subcommand {};
+// their own packet. It starts with a game_command_header.
+struct game_subcommand {
+    // Sends the subcommand to one client; this console's own id runs it here instead.
+    void send_to_client(u32 client_id);
+    // Sends the subcommand to the other clients without running it here.
+    void send();
+};
 
 // The header of most game subcommands: the subcommand, its size in 4-byte words and the client it
 // is about. Used by our code.
@@ -54,8 +59,8 @@ struct G_ClientIDHeader {
 
 // Header helpers of the 6x packets: send swaps the header, operator= copies it.
 void bswap_g_client_id_header(G_ClientIDHeader *header);
-void assign_subcommand_header(void *dst, void *src);
-void *copy_subcommand_header(void *dst, const void *src);
+void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src);
+G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src);
 
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
 struct G_SwitchStateChanged_6x05 : game_subcommand {
@@ -78,8 +83,9 @@ struct G_EntityIDHeader {
     u16 entity_id;
 };
 
-// A subcommand header whose third field is a parameter. Used by our code (dispatch_6x_subcommand).
-struct G_ParameterHeader {
+// A subcommand header whose third field is a parameter. Used by our code: dispatch_6x_subcommand
+// reads the number and size of every subcommand it runs through it.
+struct G_ParameterHeader : game_subcommand {
     u8 subcommand;
     u8 size;
     u16 param;

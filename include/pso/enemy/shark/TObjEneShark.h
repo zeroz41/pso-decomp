@@ -26,7 +26,7 @@ public:
 
     TObjEneShark(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneShark();
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     static void load_resources();
     static void free_resources();
     virtual void render();

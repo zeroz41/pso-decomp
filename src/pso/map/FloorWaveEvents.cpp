@@ -299,6 +299,10 @@ MapSetArea *map_set_areas;
 MapSetArea *forest_rel_set_data_table;
 // inferred: the SetDataTable*.rel module load_relocatable_file returns
 MapSetModule *forest_rel_module;
+
+// The map set module of the drop item mode loads into this buffer when it fits.
+enum ForestRelBufferSize { FOREST_REL_BUFFER_SIZE = 0x24B8 };
+
 void *forest_rel_work_buffer;
 
 u8 *wave_event_stream_base;
@@ -324,15 +328,10 @@ WaveEventAction wave_event_action_table[16] = {
     { dispatch_opcode_two_u16, (WaveEventActionFunc)relink_objects },
 };
 
-#pragma push
-#pragma scheduling off
-
-void set_wave_event_stream(const WaveEventContext *context) {
+void set_wave_event_stream(WaveEventContext *context) {
     wave_event_stream_base = context->stream;
     wave_event_stream_cursor = context->cursor;
 }
-
-#pragma pop
 
 s32 run_wave_event_actions(void) {
     wave_event_stop_requested = 0;
@@ -372,18 +371,18 @@ void invoke_command(u8 opcode) {
 }
 
 void dispatch_stream_command(u8 opcode) {
-    void (*action)(u16) = (void (*)(u16))wave_event_action_table[opcode].action;
+    WaveEventU16Action action = (WaveEventU16Action)wave_event_action_table[opcode].action;
     action(read_stream_u16());
 }
 
 void dispatch_opcode_two_u16(u8 opcode) {
-    void (*action)(u16, u16) = (void (*)(u16, u16))wave_event_action_table[opcode].action;
+    WaveEventU16U16Action action = (WaveEventU16U16Action)wave_event_action_table[opcode].action;
     u16 a = read_stream_u16();
     action(a, read_stream_u16());
 }
 
 void dispatch_wave_event_action(u8 opcode) {
-    void (*action)(s32) = (void (*)(s32))wave_event_action_table[opcode].action;
+    WaveEventS32Action action = (WaveEventS32Action)wave_event_action_table[opcode].action;
     action(read_be_u32());
 }
 
@@ -453,11 +452,11 @@ void load_item_data() {
 
     forest_rel_set_data_table = 0;
     forest_rel_module = NULL;
-    buffer = alloc(0x24B8);
+    buffer = alloc(FOREST_REL_BUFFER_SIZE);
     forest_rel_work_buffer = buffer;
     if (buffer != NULL) {
         drop_item_mode = get_drop_item_mode();
-        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= 0x24B8) {
+        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= FOREST_REL_BUFFER_SIZE) {
             module = (MapSetModule *)load_relocatable_file(forest_rel_filename_table[drop_item_mode],
                                                            forest_rel_work_buffer);
             forest_rel_module = module;
@@ -489,7 +488,7 @@ void update_drop_item() {
     forest_rel_module = NULL;
     if (forest_rel_work_buffer != NULL) {
         drop_item_mode = get_drop_item_mode();
-        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= 0x24B8) {
+        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= FOREST_REL_BUFFER_SIZE) {
             module = (MapSetModule *)load_relocatable_file(forest_rel_filename_table[drop_item_mode],
                                                            forest_rel_work_buffer);
             forest_rel_module = module;
@@ -508,18 +507,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case MAIN_PHASE_ONLINE:
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+        if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 3;
         }
         return 2;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_split_screen() == 1) {
-            if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+            if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
                 return 3;
             }
             return 2;
         }
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+        if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 1;
         }
         return 0;
@@ -553,8 +552,8 @@ void swap_object_row_endian(FloorObjectSetRow *row) {
 
 void bswap_enemy_set_row_fields(EnemyPlacement *placement) {
     bswap_16((u16 *)&placement->child_count);
-    bswap_16((u16 *)&placement->pad_04);
-    bswap_16((u16 *)&placement->pad_0c[0]);
+    bswap_16((u16 *)&placement->floor);
+    bswap_16((u16 *)&placement->wave2);
     bswap_16((u16 *)&placement->room);
     bswap_16((u16 *)&placement->wave);
     bswap_32((u32 *)&placement->position.x);

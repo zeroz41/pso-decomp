@@ -30,7 +30,7 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
     apply_set_data(set_data);
     register_by_id();
     VecCopy(&body_center, &position);
-    actorFlags = actorFlags | (ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE) | ACTOR_FLAG_DEAD;
+    actorFlags |= (ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE) | ACTOR_FLAG_DEAD;
     state = STATE_SEARCH;
     set_param(RT_INDEX_DARK_GUNNER);
     selected_gunner = -1;
@@ -47,7 +47,7 @@ void TObjEneDarkGunCenter::load_resources() {}
 
 void TObjEneDarkGunCenter::free_resources() {}
 
-void *TObjEneDarkGunCenter::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDarkGunCenter::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDarkGunCenter(control, set_data);
 }

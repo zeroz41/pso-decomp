@@ -19,25 +19,25 @@ extern const vec2f creation_effwall_sprite_size_table[2] = {
     { 384.0f, 256.0f },
 };
 
-u32 chcr_eff_wall_gradient_table[4] = {
+NJS_COLOR chcr_eff_wall_gradient_table[4] = {
     0x00000000,
     0xFF181818,
     0xFF181818,
     0x00000000,
 };
-ColorLineVertex chcr_eff_wall_left_strip[4] = {
+NJS_POINT2 chcr_eff_wall_left_strip[4] = {
     { 140.0f, 0.0f },
     { 384.0f, 0.0f },
     { 384.0f, 600.0f },
     { 140.0f, 600.0f },
 };
-ColorLineVertex chcr_eff_wall_right_strip[4] = {
+NJS_POINT2 chcr_eff_wall_right_strip[4] = {
     { 640.0f, 0.0f },
     { 384.0f, 0.0f },
     { 384.0f, 600.0f },
     { 640.0f, 600.0f },
 };
-u32 chcr_eff_wall_right_gradient_table[4] = {
+NJS_COLOR chcr_eff_wall_right_gradient_table[4] = {
     0xEC181818,
     0xFF181818,
     0xFF181818,
@@ -55,7 +55,7 @@ TChCrEffWall::TChCrEffWall(TObject *object) : TObject(object) {
 TChCrEffWall::~TChCrEffWall() {}
 
 void TChCrEffWall::render() {
-    ColorLineList args;
+    NJS_POINT2COL args;
     s32 i;
     set_depth_buffer_settings_1();
     for (i = 0; i < ARRAY_COUNT(creation_effwall_sprite_position_table); i++) {
@@ -65,14 +65,14 @@ void TChCrEffWall::render() {
         draw_default_sprite(i + 10, &creation_effwall_sprite_size_table[i], -9935.0f);
     }
     TCameraCtrl::restore_full_screen_view();
-    args.colors = chcr_eff_wall_gradient_table;
+    args.col = chcr_eff_wall_gradient_table;
     args.tex = 0;
-    args.count = 4;
-    args.verts = chcr_eff_wall_left_strip;
-    args.draw_strip_swap_color(4, 6, -9934.0f);
-    args.colors = chcr_eff_wall_right_gradient_table;
-    args.verts = chcr_eff_wall_right_strip;
-    args.draw_strip_swap_color(4, 6, -9934.0f);
+    args.num = 4;
+    args.p = chcr_eff_wall_left_strip;
+    draw_strip_swap_color(&args, 4, 6, -9934.0f);
+    args.col = chcr_eff_wall_right_gradient_table;
+    args.p = chcr_eff_wall_right_strip;
+    draw_strip_swap_color(&args, 4, 6, -9934.0f);
     TCameraCtrl::restore_saved_view();
     restore_saved_depth_alpha_state();
 }

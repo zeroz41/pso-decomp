@@ -90,7 +90,7 @@ void TOKurage::render() {
             break;
         }
         set_constant_material(&color);
-        draw_chunk_model_with_shape_motion(model, motion, (NJS_MOTION *)motion2, (f32)animation_frame);
+        draw_chunk_model_with_shape_motion(model, motion, motion2, animation_frame);
         set_constant_material(&chunk_material_color_half_alpha_f32);
         model_render_flags = saved_model_render_flags;
         pop_matrix();
@@ -119,7 +119,7 @@ void TOKurage::run_task() {
         }
         bob_speed = FUSED_MUL_ADD(2.0f, (0.01f * lift), 0.3f);
         velocity.y = __fmadds(0.1f, 0.027f * lift, velocity.y);
-        velocity.y = velocity.y - 0.027f;
+        velocity.y -= 0.027f;
     } else {
         lift = -7.0f * (y - position.y);
         if (lift < 0.1f) {
@@ -129,8 +129,8 @@ void TOKurage::run_task() {
         }
         bob_speed = __fmadds(2.0f, 0.1f * lift, 0.32f);
         velocity.y = __fnmsubs(0.5f, 0.027f * lift, velocity.y);
-        velocity.y = velocity.y - 0.027f;
-        bob_pos = bob_pos + bob_speed;
+        velocity.y -= 0.027f;
+        bob_pos += bob_speed;
         if (bob_pos > 5.0f) {
             bob_pos = 0.0f;
             rising = 0;

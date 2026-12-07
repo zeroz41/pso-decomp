@@ -92,15 +92,12 @@ TObjCGrass::~TObjCGrass() {
     }
 }
 
-extern "C" {
-
 void TObjCGrass::load_resources() {
     if (TObjEneDD::check_v2_mode()) {
         TObjCGrass_bml_resource =
-            (BmlResource *)load_enemy_bml_resource_named(&bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
+            load_enemy_bml_resource_named(&bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
     } else {
-        BmlResource *archive =
-            new BmlResource(1, (BmlResourceDescriptor *)&bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
+        BmlResource *archive = new BmlResource(1, &bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
         TObjCGrass_bml_resource = archive;
     }
     NpcAnimationBinding binding = cgrass_anim_binding;
@@ -111,7 +108,7 @@ void TObjCGrass::load_resources() {
 
 void TObjCGrass::free_resources() {
     if (TObjCGrass_bml_resource != NULL) {
-        delete (BmlResource *)TObjCGrass_bml_resource;
+        delete TObjCGrass_bml_resource;
         TObjCGrass_bml_resource = NULL;
     }
 }
@@ -165,12 +162,11 @@ void TObjCGrass::render() {
     for (i = 0; i < fragment_count; i++) {
         if (!(fragments[i].flags & 1)) {
             push_matrix_from(0);
-            translate_matrix_vec3((u8 *)(0), (u8 *)&fragments[i].position);
+            translate_matrix_vec3(0, &fragments[i].position);
             rotate_matrix_y(0, fragments[i].yaw);
             draw_model_motion(model, current_motion, this->frame);
             set_default_alpha_blend();
             pop_matrices(1);
         }
     }
-}
 }

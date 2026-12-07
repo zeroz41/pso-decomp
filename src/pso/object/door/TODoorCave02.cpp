@@ -93,7 +93,7 @@ void TODoorCave02::destroy() {
         }
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -107,7 +107,7 @@ void TODoorCave02::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if ((s32)object_state == DOOR_CLOSED) {
+        if (object_state == DOOR_CLOSED) {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & DOOR_FLAG_UNLOCKED]));
             draw_light(model->child);
             draw_light(model->child->sibling);
@@ -153,7 +153,7 @@ void TODoorCave02::update_closed() {
             door_flags &= ~PULSE_RISING;
         }
     } else {
-        light_color.r = light_color.r - 0.1f;
+        light_color.r -= 0.1f;
         if (light_color.r <= 0.0f) {
             door_flags |= PULSE_RISING;
         }

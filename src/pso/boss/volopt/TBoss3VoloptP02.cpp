@@ -244,7 +244,7 @@ TBoss3VoloptP02::~TBoss3VoloptP02() {
     destroy_sub_objects();
 }
 
-void *TBoss3VoloptP02::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptP02::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptP02(tl_04, set_data);
 }
 
@@ -319,9 +319,8 @@ void TBoss3VoloptP02::free_resources() {
 }
 
 void TBoss3VoloptP02::run_task() {
-    f32 wave;
+    f32 wave = sin_table_lookup(pulse_angle);
     s32 previous;
-    wave = sin_table_lookup(pulse_angle);
     node_44_color[6] = (s8)fabs_float(wave * pulse_color[0]);
     node_44_color[5] = (s8)fabs_float(wave * pulse_color[1]);
     node_44_color[4] = (s8)fabs_float(wave * pulse_color[2]);
@@ -522,9 +521,6 @@ void TBoss3VoloptP02::update_idle() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss3VoloptP02::update_attack() {
     Vec pos;
     Vec out;
@@ -621,7 +617,7 @@ void TBoss3VoloptP02::update_attack() {
             run_idle_action();
             break;
         }
-        timer = TBoss3VoloptP02::get_int_param(5);
+        timer = get_int_param(5);
         collect_targets_in_arc();
         for (i = 0; i < arc_target_count; i++) {
             new TObjVoloptPillar(&arc_target_positions[i], this);
@@ -675,8 +671,6 @@ void TBoss3VoloptP02::update_attack() {
     }
 }
 
-#pragma pop
-
 void TBoss3VoloptP02::update_front_attack() {
     s32 duration;
     s32 i;
@@ -684,7 +678,7 @@ void TBoss3VoloptP02::update_front_attack() {
     if (behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) {
         next_action = MODE_IDLE;
     }
-    duration = max_s32(TBoss3VoloptP02::get_int_param(4) + 120, 10);
+    duration = max_s32(get_int_param(4) + 120, 10);
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
     case STATE_ENTER:
@@ -845,9 +839,6 @@ void TBoss3VoloptP02::check_and_notify() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TBoss3VoloptP02::update_back_attack() {
     s32 n;
     s32 i;
@@ -935,8 +926,6 @@ void TBoss3VoloptP02::update_back_attack() {
     }
 }
 
-#pragma pop
-
 void TBoss3VoloptP02::update_pillar_heal_state() {
     if (behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN) {
         next_action = MODE_IDLE;
@@ -980,8 +969,8 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 heal_emitter->queue_destruction();
                 heal_emitter = NULL;
             }
-            n = TBoss3VoloptP02::get_int_param(3) / 5;
-            create_boss_health_font(&body_center, (s32)(0xFF00FF00), 30, "HP", n);
+            n = get_int_param(3) / 5;
+            create_boss_health_font(&body_center, (s32)0xFF00FF00, 30, "HP", n);
             hp = min_s32(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
                 if (part_hp[i] > 0) {
@@ -1052,7 +1041,7 @@ void TBoss3VoloptP02::update_fade_state() {
             run_idle_action();
             break;
         }
-    case 1:
+    case STATE_RUN:
         break;
     case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
@@ -1171,11 +1160,6 @@ void TBoss3VoloptP02::reset_visual_state() {
     node_3f_color[7] = 0xff;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TBoss3VoloptP02::spawn_breakup_models() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1189,13 +1173,6 @@ void TBoss3VoloptP02::spawn_breakup_models() {
         hide_model_nodes(breakup_flags_a);
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 
 void TBoss3VoloptP02::break_off_part_b() {
     Vec pos;
@@ -1211,13 +1188,6 @@ void TBoss3VoloptP02::break_off_part_b() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TBoss3VoloptP02::break_off_part_c() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1231,8 +1201,6 @@ void TBoss3VoloptP02::break_off_part_c() {
         play_sound_effect(0x4003A80F, &position, 0, 1);
     }
 }
-
-#pragma pop
 
 void TBoss3VoloptP02::trigger_breakup() {
     Vec pos;
@@ -1437,12 +1405,10 @@ void TBoss3VoloptP02::rebuild_parts() {
 }
 
 void TBoss3VoloptP02::collect_targets_in_arc() {
-    s32 phase2;
-    s32 limit;
+    s32 phase2 = TBoss3Volopt::is_v2_mode();
+    s32 limit = ANGLE_DEGREES(70);
     s32 i;
     TObjPlayer *player;
-    phase2 = TBoss3Volopt::is_v2_mode();
-    limit = ANGLE_DEGREES(70);
     if (phase2 != 0) {
         limit = ANGLE_DEGREES(100);
     }
@@ -1519,8 +1485,8 @@ void TBoss3VoloptP02::send_random_params() {
     msg.init();
     msg.mode = VoloptPhase2Message::WAVE_DELAYS;
     for (i = 0; i < 3; i++) {
-        base = TBoss3VoloptP02::get_float_param(4);
-        range = TBoss3VoloptP02::get_float_param(5);
+        base = get_float_param(4);
+        range = get_float_param(5);
         {
             f32 r = (1.0f / 32768.0f) * (f32)rand();
             msg.delays[i] = (s16)__fmadds(r, range, base);
@@ -1653,7 +1619,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         break;
     }
     case RING_ATTACK_STEP_SPAWN_PILLARS:
-        timer = TBoss3VoloptP02::get_int_param(5);
+        timer = get_int_param(5);
         for (k = 0; k < ARRAY_COUNT(ring_positions); k++) {
             new TObjVoloptPillar(&ring_positions[k], this);
         }

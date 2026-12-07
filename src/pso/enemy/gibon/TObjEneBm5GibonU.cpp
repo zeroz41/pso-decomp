@@ -242,7 +242,7 @@ void TObjEneBm5GibonU::load_resources() {
                                           gibon_collision_body_templates[1].radius, 0.0f);
 }
 
-void *TObjEneBm5GibonU::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm5GibonU::create(EnemyPlacement *set_data) {
     return new TObjEneBm5GibonU(tl_04, set_data);
 }
 
@@ -455,8 +455,7 @@ void TObjEneBm5GibonU::select_subtype() {
 }
 
 void TObjEneBm5GibonU::turn_toward_angle(s32 angle) {
-    s32 d;
-    d = angle_diff_s16(this->rotation.y, angle);
+    s32 d = angle_diff_s16(this->rotation.y, angle);
     if (d > 0x3000) {
         d = 0x3000;
     } else if (d < -0x3000) {
@@ -560,10 +559,8 @@ void TObjEneBm5GibonU::set_anim_by_state() {
 }
 
 f32 TObjEneBm5GibonU::calc_xz_direction_to(Vec *target, Vec *dir) {
-    f32 dx;
-    f32 dz;
-    dx = this->position.x - target->x;
-    dz = this->position.z - target->z;
+    f32 dx = this->position.x - target->x;
+    f32 dz = this->position.z - target->z;
     f32 d = __fmadds(dx, dx, dz * dz);
     f32 inv = 1.0f / newton_sqrtf(d);
     dir->x = dx * inv;
@@ -729,8 +726,6 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-extern "C" {
-
 void TObjEneBm5GibonU::handle_state(s32 msg) {
     TObjEneBm5GibonU *other;
     switch (msg) {
@@ -751,7 +746,7 @@ void TObjEneBm5GibonU::handle_state(s32 msg) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        other = TObjEneBm5GibonU::find_pack_leader(group_id);
+        other = find_pack_leader(group_id);
         if (other) {
             leader_id = other->get_entity_id();
         }
@@ -772,8 +767,8 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         this->requested_action = 15;
         this->set_next_mode(STATE_ROAMING);
         this->set_intangible();
-        this->status_flags = (s32)(this->status_flags & 0xFFFFFFFC);
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        this->status_flags &= ~0x3;
+        enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
         this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
@@ -821,7 +816,7 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
         this->set_next_mode(STATE_ROAMING);
         this->set_intangible();
         this->status_flags &= ~3;
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
         this->appear_fade.start_fade_in();
@@ -853,9 +848,9 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         this->requested_action = 4;
         this->set_next_mode(STATE_SLEEPING);
         (this->clear_intangible());
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         this->turn_offset = 0;
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags &= ~0x1;
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
@@ -879,7 +874,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         return;
         return;
     case ENEMY_STATE_LEAVE:
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags &= ~0x1;
         break;
     }
 }
@@ -901,7 +896,7 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) - 1);
+        this->substate -= 1;
         this->play_sound_variant();
         this->advance_animation();
         (this->update_ground_contact());
@@ -926,7 +921,7 @@ void TObjEneBm5GibonU::standing_state(s32 msg) {
         return;
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) + 1);
+        this->substate += 1;
         this->advance_animation();
         if (this->is_passing_frame(20.0f)) {
             play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);
@@ -1239,7 +1234,6 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
     }
 }
 
-extern "C" {
 void TObjEneBm5GibonU::run_idle_state(s32 msg) {
     s32 ang;
     Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
@@ -1423,7 +1417,6 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         break;
     }
 }
-}
 
 void TObjEneBm5GibonU::update_lunge(s32 msg) {
     f32 speed;
@@ -1433,7 +1426,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
         this->requested_action = 10;
         this->set_next_mode(STATE_REPOSITIONING);
         this->clear_intangible();
-        flags = this->status_flags & 0xFFFFFFFD;
+        flags = this->status_flags & ~0x2;
         this->status_flags = flags;
         this->substate = LUNGE_SUBSTATE_LEAP;
         this->state_timer = 0;
@@ -1478,7 +1471,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
                         this->current_target->receive_physical_attack(this, 1.0f);
                         this->current_target->apply_knockback_from_attacker(this, 7.0f);
                         this->near_target = 1;
-                        if (TObjEneDD::check_v2_mode() && (this->random_ratio() <= 0.1f)) {
+                        if (check_v2_mode() && (this->random_ratio() <= 0.1f)) {
                             if ((s32)this->is_leader != 0) {
                                 TObjEneDD::inflict_paralysis(this, this->current_target);
                             } else {
@@ -1490,7 +1483,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
             }
             this->approach_target(0.1f);
             this->rotation.y = approach_angle_limited((s32)(this->rotation.y), (s32)(this->target_heading), 0x1000);
-            this->rotation.y = (s32)(s16)this->rotation.y;
+            this->rotation.y = (s16)this->rotation.y;
             this->turn_toward_angle(this->rotation.y);
             if (this->frame <= 28.0f) {
                 this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z,
@@ -1660,7 +1653,7 @@ void TObjEneBm5GibonU::action(s32 msg) {
         this->set_next_mode(STATE_ROAMING);
         this->requested_action = 9;
         this->substate = 0;
-        TObjEneBm5GibonU::find_pack_leader(this->group_id);
+        find_pack_leader(this->group_id);
         return;
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
@@ -2121,7 +2114,7 @@ void TObjEneBm5GibonU::render() {
         }
         if (vis != 0) {
             if (this->mode != STATE_DYING) {
-                direction_to_rotation_xz((u8 *)&ground_normal, &rot[0], &rot[2]);
+                direction_to_rotation_xz(&ground_normal, &rot[0], &rot[2]);
                 push_matrix();
                 post_translate_matrix(&position.x);
                 translate_matrix(0, 0.0f, 0.3f, 0.0f);
@@ -2152,8 +2145,8 @@ void TObjEneBm5GibonU::render() {
             }
             bm5_gibon_u_render_node_index = 0;
             bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
-            set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
-            TObjEneDD::enable_model_depth_write();
+            set_chunk_model_node_callback(advance_anim_frame);
+            enable_model_depth_write();
             toggle_particle_effect();
             if (fade != 0) {
                 if (defer_render() == 0) {
@@ -2255,7 +2248,7 @@ void TObjEneBm5GibonU::render_debug() {
         end_effect_render();
         pop_matrix();
     }
-    other = TObjEneBm5GibonU::find_pack_leader(group_id);
+    other = find_pack_leader(group_id);
     if (other != 0) {
         debug_draw_line(&body_center, &other->body_center, 0xFFC0C0C0, 0xFF6060FF);
         return;
@@ -2361,5 +2354,4 @@ s32 TObjEneBm5GibonU::get_clamped_level() {
         }
     }
     return v;
-}
 }

@@ -24,9 +24,9 @@ s32 TObjEnePanBARA::is_chasing_or_attacking() {
 
 int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_HIDDEN);
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIDDEN);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 

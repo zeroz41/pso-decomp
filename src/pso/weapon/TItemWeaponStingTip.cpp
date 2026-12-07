@@ -9,14 +9,14 @@
 
 TItemWeaponStingTip::~TItemWeaponStingTip() {}
 
-TItem *TItemWeaponStingTip::create(u8 *item) {
+TItem *TItemWeaponStingTip::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponStingTip(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
 }
 
@@ -27,15 +27,15 @@ void TItemWeaponStingTip::update_weapon() {
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, rotation_z);
         return;
     case 2:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, -rotation_z);
         return;
     case 3:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     }
 }

@@ -175,9 +175,11 @@ extern NodeFlagEntry *node_flag_cursor;
 extern Mtx34 *anim_model_matrix_array;
 // Where save_joint_matrix_callback stores the next node's matrix.
 extern Mtx34 *player_joint_matrix_write_ptr;
-// The 0x6000 bytes init_game_systems allocates for the vertex lists shape
-// motions interpolate (set_shape_vertex_buffer).
+// The buffer of MOTION_BLEND_BUFFER_SIZE bytes init_game_systems allocates for
+// the vertex lists shape motions interpolate (set_shape_vertex_buffer).
 extern void *motion_blend_buffer;
+
+enum MotionBlendBufferSize { MOTION_BLEND_BUFFER_SIZE = 0x6000 };
 
 LAYOUT_ASSERT(TObjBaseSize, sizeof(TObjBase) == 0x90);
 LAYOUT_ASSERT(TObjCollidableSize, sizeof(TObjCollidable) == 0xAC);

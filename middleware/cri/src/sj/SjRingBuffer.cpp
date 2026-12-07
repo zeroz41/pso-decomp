@@ -133,8 +133,6 @@ void sj_ring_buffer_get_chunk(SjRingBuffer *buffer, s32 side, s32 requested_size
     middleware_interrupt_lock_leave();
 }
 
-#pragma optimize_for_size on
-
 s32 sj_ring_buffer_get_available(SjRingBuffer *sj_ring_buffer, s32 side) {
     SjErrorCallback error_callback;
 
@@ -176,7 +174,6 @@ void sj_ring_buffer_destroy(SjRingBuffer *sj_ring_buffer) {
     middleware_interrupt_lock_leave();
 }
 
-#pragma optimize_for_size off
 extern SjRingBuffer sj_ring_buffer_pool[256];
 extern s32 sj_ring_buffer_init_count;
 
@@ -214,8 +211,7 @@ SjRingBuffer *sj_ring_buffer_create(void* buffer, s32 buffer_size, s32 extra_buf
 }
 
 void sj_ring_buffer_shutdown(void) {
-    s32 ref_count;
-    ref_count = sj_ring_buffer_init_count - 1;
+    s32 ref_count = sj_ring_buffer_init_count - 1;
     sj_ring_buffer_init_count = ref_count;
     if (ref_count == 0) {
         memset(sj_ring_buffer_pool, 0, sizeof(sj_ring_buffer_pool));

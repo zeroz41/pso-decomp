@@ -27,7 +27,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include "pso/system/vector.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
@@ -54,8 +54,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { { 555, -1 }, { 556, -1 }, { 537, -1 }, { 542, 0 } };
@@ -96,7 +94,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     VecCopy(&position, &params->origin);
     rotation.y = params->rotation_y;
     index = params->index;
-    TBoss6Mag::instance_slots[index] = this;
+    instance_slots[index] = this;
     apply_set_data(&params->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;
@@ -108,7 +106,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     texlist = 0;
     model = NULL;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, ARRAY_COUNT(TBoss6Mag::collision_body_parts));
+    init_collision_body_parts(this, collision_body_parts, ARRAY_COUNT(collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -154,7 +152,7 @@ TBoss6Mag::~TBoss6Mag() {
         capture = NULL;
     }
     free_collision_body_parts(this);
-    TBoss6Mag::instance_slots[index] = NULL;
+    instance_slots[index] = NULL;
 }
 
 void TBoss6Mag::run_task() {
@@ -191,7 +189,7 @@ void TBoss6Mag::run_task() {
         spawn_trap_by_stat();
         update_state_effects();
         update_effect_positions();
-        frame_counter = frame_counter + 1;
+        frame_counter += 1;
     }
 }
 
@@ -299,11 +297,7 @@ void TBoss6Mag::set_action(s32 action) {
 }
 
 TBoss6MagMotion *TBoss6MagMotion::copy_from(const TBoss6MagMotion *src) {
-    TBoss6MagMotionWords *d = (TBoss6MagMotionWords *)this;
-    const TBoss6MagMotionWords *s = (const TBoss6MagMotionWords *)src;
-    d->index = s->index;
-    d->mode = s->mode;
-    d->track = s->track;
+    *this = *src;
     return this;
 }
 
@@ -349,35 +343,27 @@ void TBoss6Mag::update_motion_playback() {
         }
         break;
     }
-    if (0.0f != motion_state.track.blend) {
+    if (motion_state.track.blend != 0.0f) {
         if ((motion_state.track.blend += motion_state.track.blend_step) >= 1.0f) {
             motion_state.track.blend = 0.0f;
         }
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mag::change_motion(s32 motion) {
-    s32 row;
     NJS_MOTION *bml_motion;
     if ((motion != -1) && (motion != motion_state.index)) {
         motion_state.index = motion;
-        row = motion * sizeof(TBoss6MagMotionEntry);
-        motion_state.mode = ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->mode;
-        bml_motion =
-            get_bml_motion(scene_archive, ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->motion);
+        motion_state.mode = boss6_type2_motion_table[motion].mode;
+        bml_motion = get_bml_motion(scene_archive, boss6_type2_motion_table[motion].motion);
         motion_state.track.blend = motion_state.track.blend_step;
         motion_state.track.prev_motion = motion_state.track.motion;
         motion_state.track.prev_frame = motion_state.track.frame;
-        motion_state.track.speed = ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->speed;
+        motion_state.track.speed = boss6_type2_motion_table[motion].speed;
         motion_state.track.motion = bml_motion;
         motion_state.track.frame = 0.0f;
     }
 }
-
-#pragma pop
 
 void TBoss6Mag::draw_model_motion_blend() {
     NJS_MOTION_LINK blend;
@@ -387,7 +373,7 @@ void TBoss6Mag::draw_model_motion_blend() {
     texlist = get_bml_texlist(scene_archive, 1);
     model = get_bml_model(scene_archive, 1);
     set_texture_list(texlist);
-    if (0.0f == motion_state.track.blend) {
+    if (motion_state.track.blend == 0.0f) {
         capture->install();
         draw_model_motion(model, motion_state.track.motion, motion_state.track.frame);
         capture->clear();
@@ -409,8 +395,7 @@ void TBoss6Mag::sync_hp() {
 
 void TBoss6Mag::sync_hp_apply_damage() {
     s16 current;
-    s32 synced;
-    synced = synced_hp;
+    s32 synced = synced_hp;
     current = hp;
     if (synced != current) {
         if (synced < current) {
@@ -422,9 +407,6 @@ void TBoss6Mag::sync_hp_apply_damage() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     hit_flash += -0.06666667f;
     if (hit_flash < 0.0f) {
@@ -433,13 +415,10 @@ void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
 
-#pragma pop
-
 void TBoss6Mag::init_segment_angle_range() {
     ActorParamBlock *params = param_block;
     s32 lo;
-    s32 hi;
-    hi = params->values[1];
+    s32 hi = params->values[1];
     lo = hi;
     if (lo > params->values[2]) {
         lo = params->values[2];
@@ -469,8 +448,7 @@ void TBoss6Mag::init_segment_angle_range() {
 }
 
 void TBoss6Mag::update_segment_angles() {
-    s16 value;
-    value = value_max;
+    s16 value = value_max;
     param_copy.values[5] = value;
     param_copy.values[4] = value;
     param_copy.values[3] = value;
@@ -600,10 +578,8 @@ void TBoss6Mag::turn_toward_target() {
     s32 yaw;
     s32 pitch;
     s32 turn;
-    TObjPlayer *player;
-    u16 id;
-    player = NULL;
-    id = chase_target.client_id;
+    TObjPlayer *player = NULL;
+    u16 id = chase_target.client_id;
     if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
     }
@@ -611,8 +587,7 @@ void TBoss6Mag::turn_toward_target() {
         if (owner == NULL) {
             VecCopy(&v, &home_position);
         } else {
-            s32 ang;
-            ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
+            s32 ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
             VecCopy(&v, &owner->position);
             v.x = __fmadds(50.0f, sin_table_lookup(ang), v.x);
             v.z = __fmadds(50.0f, cos_table_lookup(ang), v.z);
@@ -645,9 +620,9 @@ void TBoss6Mag::apply_random_drift() {
     if (owner->get_state() == TBoss6Type2::ACTION_DPB) {
         k *= chase_speed_scale;
     }
-    v.x = v.x * k;
-    v.y = v.y * k;
-    v.z = v.z * k;
+    v.x *= k;
+    v.y *= k;
+    v.z *= k;
     vec3_add_to(&position, &v);
 }
 
@@ -682,7 +657,7 @@ void TBoss6Mag::send_mine_targets() {
 #pragma fp_contract reset
 
 void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
-    TBoss6Mag *mag = TBoss6Mag::instance_slots[index];
+    TBoss6Mag *mag = instance_slots[index];
     if (mag != NULL) {
         mag->set_mine_targets(points, count);
     }
@@ -726,12 +701,12 @@ void TBoss6Mag::update_rotation_ramp() {
         if (ramp.aim < 0.0f) {
             ramp.aim = 0.0f;
         }
-    } else if (1.0f == ramp.aim) {
+    } else if (ramp.aim == 1.0f) {
         ramp.charge += 0.033333335f;
         if (ramp.charge > 1.0f) {
             ramp.charge = 1.0f;
         }
-        if (1.0f == ramp.charge) {
+        if (ramp.charge == 1.0f) {
             if (is_local_client_floor_leader()) {
                 if (owner != NULL) {
                     if (owner->get_rotation_timer() == 0) {
@@ -770,7 +745,7 @@ s32 TBoss6Mag::is_target_in_front_range() {
     VecCopy(&a, &player->position);
     a.y = 0.0f;
     Vec b = node_positions[0];
-    if (0.0f == ramp.aim) {
+    if (ramp.aim == 0.0f) {
         if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) >
             ANGLE_DEGREES(45)) {
             return 0;
@@ -960,8 +935,7 @@ void TBoss6Mag::clear_particle_emitters() {
 }
 
 void TBoss6Mag::update_all_parts() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         destroy_part_object(i);
         i += 1;
@@ -1000,8 +974,8 @@ void TBoss6Mag::update_state_effects() {
 
 void TBoss6Mag::update_effect_positions() {
     s32 i;
-    const TBoss6MagEmitter *table = TBoss6Mag::effect_emitter_id_table;
-    for (i = 0; i < ARRAY_COUNT(TBoss6Mag::effect_emitter_id_table); i++) {
+    const TBoss6MagEmitter *table = effect_emitter_id_table;
+    for (i = 0; i < ARRAY_COUNT(effect_emitter_id_table); i++) {
         Vec pos = position;
         const TBoss6MagEmitter *entry = &table[i];
         if (emitters[i] != NULL) {
@@ -1016,7 +990,7 @@ void TBoss6Mag::update_effect_positions() {
 void TBoss6Mag::ensure_particle_emitter(s32 index) {
     if (emitters[index] == NULL) {
         Vec pos = position;
-        emitters[index] = create_particle_emitter(&pos, TBoss6Mag::effect_emitter_id_table[index].effect_id);
+        emitters[index] = create_particle_emitter(&pos, effect_emitter_id_table[index].effect_id);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }

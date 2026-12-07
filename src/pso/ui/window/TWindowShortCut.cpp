@@ -27,6 +27,8 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/ItemListRow.h"
 
+#pragma opt_propagation off
+
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
 ShortCutWindowLayout window_short_cut_layout_entries = {
@@ -55,9 +57,9 @@ WindowDescriptor window_short_cut_layout = {
 static const u8 shortcut_kind_sprites[] = { 0x12, 0x10, 0x11 };
 
 TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut)
-    : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
+    : TWindowBase(&window_short_cut_layout, 4, position) {
     WindowHeading *heading;
-    m_name = TWindowShortCut::class_name;
+    m_name = class_name;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), this->client_index);
     this->heading = heading;
     this->preview_window = NULL;
@@ -87,15 +89,11 @@ void TWindowShortCut::run_task() {
 }
 
 void TWindowShortCut::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_window_frame(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
     this->heading->render(ctx);
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     u8 icon;
@@ -172,10 +170,9 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
-        set_text_entry_string(preview, (const char *)preset->get_symbol_chat_data(), 0);
+        set_text_entry_string(preview, preset->get_symbol_chat_data(), 0);
         f32 height;
-        f32 width;
-        width = 203.0f;
+        f32 width = 203.0f;
         height = 78.0f;
         size.x = width;
         position.x = __fnmsubs(0.5f, width, position.x);
@@ -189,5 +186,3 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     }
 }
-
-#pragma pop

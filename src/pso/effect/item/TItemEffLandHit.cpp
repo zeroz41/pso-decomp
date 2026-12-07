@@ -8,6 +8,8 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "types.h"
 
+#pragma opt_propagation off
+
 const char *TItemEffLandHit::class_name = "TItemEffLandHit";
 
 TItemEffLandHit::TItemEffLandHit(TObject *parent, TItem *item, Vec *start, Vec *end) : TObject(parent) {
@@ -41,8 +43,7 @@ void TItemEffLandHit::on_timer_expired(TObject *object) {
 }
 
 void TItemEffLandHit::trigger_impact() {
-    TItem *item;
-    item = find_item_by_id(item_id);
+    TItem *item = find_item_by_id(item_id);
     if (item != NULL) {
         ((TItemWeapon *)item)->call_impact_callback(&start, &end);
     }
@@ -56,9 +57,6 @@ void spawn_weapon_impact_effect(TObject *layer, TItemEquipBase *weapon, const Ve
 void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity) {
     spawn_hit_particle_trio(const_cast<Vec *>(pos));
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void spawn_hit_particle_trio(Vec *pos) {
     HitPositionWords *src = (HitPositionWords *)pos;
@@ -74,8 +72,6 @@ void spawn_hit_particle_trio(Vec *pos) {
     v.w.z = z;
     spawn_particle_effect(&v.f, 464);
     spawn_particle_effect(&v.f, 465);
-    v.f.y = v.f.y - 15.0f;
+    v.f.y -= 15.0f;
     spawn_particle_effect(&v.f, 466);
 }
-
-#pragma pop

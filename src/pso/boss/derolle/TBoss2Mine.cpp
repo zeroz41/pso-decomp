@@ -61,11 +61,9 @@ CollisionBody boss2_mine_collision_body = {
 };
 }
 
-#pragma inline_depth(1)
+void TBoss2Mine::apply_defense_stat_status(DirectAttackPayload *) {}
 
-void TBoss2Mine::apply_defense_stat_status(StatStatusReceipt *) {}
-
-void TBoss2Mine::apply_attack_stat_status(StatStatusReceipt *) {}
+void TBoss2Mine::apply_attack_stat_status(DirectAttackPayload *) {}
 
 void TBoss2Mine::clear_harmful_statuses() {}
 
@@ -89,7 +87,7 @@ void TBoss2Mine::free_resources() {}
 
 TBoss2Mine::TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 variant) : TObjEneDD(parent) {
     TBoss2DeRolLe *boss;
-    m_name = TBoss2Mine::name;
+    m_name = name;
     boss = TBoss2DeRolLe::get_instance();
     if (boss != 0) {
         init_common_from(boss);
@@ -378,7 +376,7 @@ void TBoss2Mine::render() {
     }
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     toggle_particle_effect();
     set_node_offsets();
     push_matrix();
@@ -392,8 +390,7 @@ void TBoss2Mine::render() {
         model_render_flags |= 0x20;
         NJS_ARGB color = boss2_mine_render_color;
         f32 f = -(f32)(flash_level >> 16) / 255.0f;
-        color.b = f;
-        color.g = f;
+        color.g = color.b = f;
         color.r = -f;
         set_constant_material(&color);
         draw_chunk_object(model);
@@ -470,14 +467,14 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     case ENEMY_STATE_UPDATE:
         body_center.x = __fmadds(throw_dir.x, throw_speed, body_center.x);
         body_center.z = __fmadds(throw_dir.z, throw_speed, body_center.z);
-        throw_distance_left = throw_distance_left - throw_speed;
+        throw_distance_left -= throw_speed;
         if (throw_distance_left < drop_distance) {
-            fall_speed = fall_speed - 0.2f;
-            body_center.y = body_center.y + fall_speed;
+            fall_speed -= 0.2f;
+            body_center.y += fall_speed;
             if (rotation.x >= ANGLE_DEGREES(180)) {
                 rotation.x = ANGLE_DEGREES(180);
             } else {
-                tilt = tilt + 768;
+                tilt += 768;
                 rotation.x = tilt + ANGLE_DEGREES(90);
             }
         } else {
@@ -519,7 +516,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
     case ENEMY_STATE_UPDATE:
         switch (step) {
         case ARMED_STEP_OPEN_SPIKES:
-            spike_angle = spike_angle + 0x280;
+            spike_angle += 0x280;
             if (spike_angle >= ANGLE_DEGREES(80)) {
                 spike_angle = ANGLE_DEGREES(80);
                 step = ARMED_STEP_COUNTDOWN;
@@ -527,7 +524,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
             }
             break;
         case ARMED_STEP_COUNTDOWN:
-            timer = timer - 1;
+            timer -= 1;
             if (timer <= 0) {
                 step = ARMED_STEP_DONE;
             }

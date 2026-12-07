@@ -8,8 +8,8 @@
 // is taken from their HP and given back as TP (update_weapon).
 class TItemWeaponDarkBridge : public TItemWeapon {
 public:
-    TItemWeaponDarkBridge(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDarkBridge(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDarkBridge();
     virtual void update_weapon();
     virtual void on_equipped();

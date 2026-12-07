@@ -201,7 +201,7 @@ public:
     void run_state();
     static void free_resources();
     static void load_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void init_params();
     void load_params_from_table(s32 index);
     static f32 get_float_param(s32 index);

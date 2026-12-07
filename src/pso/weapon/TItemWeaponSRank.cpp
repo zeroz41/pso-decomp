@@ -18,14 +18,14 @@ extern "C" {
 TObjChara *resolve_hittable_target(s32, s32);
 }
 
-TItem *TItemWeaponSRank::create(u8 *item) {
+TItem *TItemWeaponSRank::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRank(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRank::TItemWeaponSRank(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSRank::TItemWeaponSRank(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     kind = (kind_id)get_item_index();
     switch (kind) {
@@ -168,13 +168,12 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
 }
 
 void TItemWeaponSRank::send_srank_stat_extra_to_locks() {
-    CapturedTargetList *st;
+    CapturedTargetList *st = owner->get_extended_state();
     s32 i;
     CapturedTarget *e;
     u16 uid;
     TObjChara *r;
     s32 v;
-    st = owner->get_extended_state();
     if (st != 0) {
         for (i = 0; i != st->get_captured_target_count(); i++) {
             e = st->get_captured_target_entry(i);

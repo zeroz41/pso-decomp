@@ -86,7 +86,7 @@ void TObjSuisouLobby::load_resources() {
 
 void TObjSuisouLobby::free_resources() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

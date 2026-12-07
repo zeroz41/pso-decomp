@@ -9,8 +9,8 @@ class TItemWeaponSaber : public TItemWeapon {
 public:
     virtual ~TItemWeaponSaber();
     virtual void update_weapon();
-    TItemWeaponSaber(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSaber(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

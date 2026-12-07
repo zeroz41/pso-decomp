@@ -7,8 +7,8 @@
 // three cards in a fan and the held model is drawn three times.
 class TItemWeaponSRankCard : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankCard(TObject *parent, u8 *item);
-    static TItem *create(u8 *item); // weapon_factory_table entry
+    TItemWeaponSRankCard(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item); // weapon_factory_table entry
     virtual ~TItemWeaponSRankCard();
     virtual void transform_model_node();
     virtual void update_weapon();

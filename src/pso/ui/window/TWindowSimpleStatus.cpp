@@ -74,12 +74,12 @@ WindowDescriptor simple_status_window_layout = {
 };
 
 TWindowSimpleStatus *TWindowSimpleStatus::create(const NJS_POINT2 *position, s32 client) {
-    return new TWindowSimpleStatus(position, client, (u8 *)&simple_status_window_layout);
+    return new TWindowSimpleStatus(position, client, &simple_status_window_layout);
 }
 
-TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor)
-    : TWindowBase(descriptor, (s16)client, (u8 *)position) {
-    m_name = TWindowSimpleStatus::class_name;
+TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor)
+    : TWindowBase(descriptor, (s16)client, position) {
+    m_name = class_name;
     client_index = (s16)client;
     shake_ticks = 0;
     display_age = -1.0f;
@@ -102,7 +102,7 @@ void TWindowSimpleStatus::run_task() {
     update_hp_tp_level();
     update_lockon_window(this);
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(29)));
+    update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -110,8 +110,7 @@ void TWindowSimpleStatus::run_task() {
 }
 
 void TWindowSimpleStatus::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_background(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
 }
@@ -123,7 +122,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     f32 scale;
     f32 f;
 
-    TObjPlayer *player = get_player_by_client_id(TWindowSimpleStatus::get_width());
+    TObjPlayer *player = get_player_by_client_id(get_width());
     if (player != 0) {
         f = player->get_photon_blast_charge();
     } else {
@@ -156,9 +155,6 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos,
                                   f32 charge, f32 radius) {
     NJS_POINT2 p;
@@ -177,8 +173,6 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
     }
 }
 
-#pragma pop
-
 void update_status_help_item(TWindowSimpleStatus *window) {
     s32 client_id;
 
@@ -192,11 +186,10 @@ void update_status_help_item(TWindowSimpleStatus *window) {
 void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
     PhotonBlastChainCopy chain;
     s32 type;
-    u32 key;
+    u32 key = client_id;
     s32 r;
     s32 i;
     TObjPlayer *p;
-    key = client_id;
     type = -1;
     if (key != 0xFFFF) {
         r = get_photon_blast_chain(&chain, client_id);
@@ -239,8 +232,7 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
 }
 
 void update_lockon_window(TWindowSimpleStatus *window) {
-    WindowTextEntry *name;
-    name = (WindowTextEntry *)window->get_array_entry(1);
+    WindowTextEntry *name = (WindowTextEntry *)window->get_array_entry(1);
     name->show_player_name(window->get_width());
 }
 
@@ -280,9 +272,8 @@ void WindowTextEntry::show_player_name(s32 client_id) {
 }
 
 void TWindowSimpleStatus::update_hp_tp_level() {
-    WindowSpritePart *hp_label;
+    WindowSpritePart *hp_label = (WindowSpritePart *)this->get_array_entry(6);
     WindowSpritePart *tp_label;
-    hp_label = (WindowSpritePart *)this->get_array_entry(6);
     hp_label->color = this->update_hp_entry();
     tp_label = (WindowSpritePart *)this->get_array_entry(7);
     tp_label->color = this->update_hp_gauge();
@@ -346,8 +337,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     s32 j;
     s32 help_mode;
     TWindowComCardFollower *window;
-    TObjPlayer *player;
-    player = get_player_by_client_id(this->client_index);
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     if (player == NULL || !is_open_and_unblocked()) {
         for (i = 0; i < ARRAY_COUNT(this->w); i++) {
             if (this->w[i] != NULL) {
@@ -409,8 +399,7 @@ s32 TWindowSimpleStatus::update_hp_entry() {
     s32 color;
     s32 rgb;
     TWindowStatusGaugeFeedback *gauge;
-    TObjPlayer *player;
-    player = get_player_by_client_id(get_width());
+    TObjPlayer *player = get_player_by_client_id(get_width());
     if (player == NULL) {
         this->init_gauge_entry();
         return 0xFF00FF15;

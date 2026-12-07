@@ -70,7 +70,7 @@ s32 is_pso_pass_save_accepted(void);
 
 void draw_masked_password_field(WindowDrawContext *context);
 void draw_entry_field_box(void);
-void render_entry_window(void *window, void *context);
+void render_entry_window(TWindowCallBack *window, WindowDrawContext *draw_context);
 
 struct LengthLimits {
     u32 n[4];

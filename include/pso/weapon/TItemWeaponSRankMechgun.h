@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankMechgun : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankMechgun(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankMechgun(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankMechgun();
     virtual void draw_held_model();
     virtual void emit_marker_effects();

@@ -24,10 +24,9 @@ void init_pad_rumble() {
 
 void update_pad_rumble() {
     s32 client_id;
-    PadRumbleChannel *channel;
+    PadRumbleChannel *channel = pad_rumble_channel_states;
     PadRumbleEffect *effect;
     s32 i;
-    channel = pad_rumble_channel_states;
     for (i = 0; i < PAD_RUMBLE_CHANNEL_COUNT; i++, channel++) {
         client_id = get_pad_rumble_client(i);
         if (client_id == PAD_RUMBLE_NO_CLIENT) {

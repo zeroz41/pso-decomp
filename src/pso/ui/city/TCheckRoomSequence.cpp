@@ -79,7 +79,7 @@ void TWindowInputNumber::set_scale(f32 x, f32 y) {
 }
 
 int TWindowInputNumber::is_confirmed() {
-    return (this->inputFlags >> 1) & 0x1;
+    return (this->inputFlags & 0x2) != 0;
 }
 
 s32 TWindowInputNumber::get_value() {
@@ -87,13 +87,10 @@ s32 TWindowInputNumber::get_value() {
 }
 
 int TWindowInputNumber::is_cancelled() {
-    return (this->inputFlags >> 2) & 0x1;
+    return (this->inputFlags & 0x4) != 0;
 }
 
 #pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void TShopWindowBase::display_shop_message(s32 id, s32 flags) {}
 
@@ -101,23 +98,15 @@ BankItemRecord::BankItemRecord() {
     init();
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void BankItemRecord::init() {
     item.init();
     amount = 0;
     used = 0;
 }
 
-#pragma pop
-
 s32 BankItemRecord::is_empty() {
     return (u8)(used == 0);
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemData *item) {
     entry->item.data1.data_u8[0] = item->data1.data_u8[0];
@@ -126,16 +115,14 @@ void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemDat
     entry->item.data1.data_u8[3] = item->data1.data_u8[3];
     entry->item.data1.data_u8[4] = item->data1.data_u8[4];
     entry->item.data1.data_u8[5] = item->data1.data_u8[5];
-    ((WeaponAttribute *)&entry->item.data1.data_u16[3])->copy((WeaponAttribute *)&item->data1.data_u16[3]);
-    ((WeaponAttribute *)&entry->item.data1.data_u16[4])->copy((WeaponAttribute *)&item->data1.data_u16[4]);
-    ((WeaponAttribute *)&entry->item.data1.data_u16[5])->copy((WeaponAttribute *)&item->data1.data_u16[5]);
+    entry->item.data1.weapon.attributes[0].copy(&item->data1.weapon.attributes[0]);
+    entry->item.data1.weapon.attributes[1].copy(&item->data1.weapon.attributes[1]);
+    entry->item.data1.weapon.attributes[2].copy(&item->data1.weapon.attributes[2]);
     entry->item.id = item->id;
     entry->item.data2.data_u32 = item->data2.data_u32;
     entry->amount = 1;
     entry->used = 1;
 }
-
-#pragma pop
 
 void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data1.data_u8[0] = record->item.data1.data_u8[0];
@@ -144,27 +131,18 @@ void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data1.data_u8[3] = record->item.data1.data_u8[3];
     dst->data1.data_u8[4] = record->item.data1.data_u8[4];
     dst->data1.data_u8[5] = record->item.data1.data_u8[5];
-    ((WeaponAttribute *)&dst->data1.data_u16[3])->copy((WeaponAttribute *)&record->item.data1.data_u16[3]);
-    ((WeaponAttribute *)&dst->data1.data_u16[4])->copy((WeaponAttribute *)&record->item.data1.data_u16[4]);
-    ((WeaponAttribute *)&dst->data1.data_u16[5])->copy((WeaponAttribute *)&record->item.data1.data_u16[5]);
+    dst->data1.weapon.attributes[0].copy(&record->item.data1.weapon.attributes[0]);
+    dst->data1.weapon.attributes[1].copy(&record->item.data1.weapon.attributes[1]);
+    dst->data1.weapon.attributes[2].copy(&record->item.data1.weapon.attributes[2]);
     dst->id = record->item.id;
     dst->data2.data_u32 = record->item.data2.data_u32;
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::init_item_entry(BankItemRecord *record) {
     record->item.init();
     record->amount = 0;
     record->used = 0;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
 
 void TCheckRoomSequence::alloc_item_buffers() {
     s32 i;
@@ -184,13 +162,6 @@ void TCheckRoomSequence::alloc_item_buffers() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 void TCheckRoomSequence::free_bank_item_records() {
     s32 i;
     for (i = ARRAY_COUNT(bank_item_records_by_slot) - 1; i >= 0; i--) {
@@ -203,11 +174,6 @@ void TCheckRoomSequence::free_bank_item_records() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void copy_bank_from_card_window(s32 slot) {
     CharacterSaveRecord *w = get_character_save_record(slot);
     if (w != 0) {
@@ -216,11 +182,6 @@ void copy_bank_from_card_window(s32 slot) {
         move_data(bank_item_records_by_slot[slot], w->bank_items, sizeof(w->bank_items));
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void copy_bank_to_card_window(s32 slot) {
     CharacterSaveRecord *w;
@@ -233,11 +194,6 @@ void copy_bank_to_card_window(s32 slot) {
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
@@ -259,11 +215,6 @@ s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     if (idx > 199) {
@@ -272,11 +223,9 @@ s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     if (recs[idx].is_empty()) {
         return 0;
     }
-    TCheckRoomSequence::copy_data(&recs[idx], data);
+    copy_data(&recs[idx], data);
     return 1;
 }
-
-#pragma pop
 
 s32 copy_bank_item_with_stack_limit(s32 idx, TItemData *data, s32 *out, s32 slot) {
     BankItemRecord *records = bank_item_records_by_slot[slot];
@@ -297,21 +246,16 @@ s32 copy_bank_item_with_stack_limit(s32 idx, TItemData *data, s32 *out, s32 slot
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 n;
     if (idx <= 199) {
         if (recs[idx].item.data1.data_u8[0] != ITEM_TYPE_TOOL) {
-            TCheckRoomSequence::init_item_entry(&recs[idx]);
+            init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
         } else if (get_item_def(&recs[idx].item) == 0) {
-            TCheckRoomSequence::init_item_entry(&recs[idx]);
+            init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
         } else if (!recs[idx].is_empty()) {
@@ -319,7 +263,7 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
             n -= amount;
             if (n >= 0) {
                 if (n == 0) {
-                    TCheckRoomSequence::init_item_entry(&recs[idx]);
+                    init_item_entry(&recs[idx]);
                     bank_item_count_by_slot[slot]--;
                     copy_bank_to_card_window(slot);
                 } else {
@@ -331,13 +275,16 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
     }
 }
 
-s32 delete_bank_item(u8 *item, s32 slot) {
+s32 delete_bank_item(const TItemData *item, s32 slot) {
     BankItemRecord *rec = bank_item_records_by_slot[slot];
     s32 i;
     for (i = 0; i < 200; i++, rec++) {
-        if (!rec->is_empty() && rec->item.data1.data_u8[0] == item[0] && rec->item.data1.data_u8[1] == item[1] &&
-            rec->item.data1.data_u8[2] == item[2] && rec->item.data1.data_u8[3] == item[3] &&
-            rec->item.data1.data_u8[4] == item[4] && rec->item.data1.data_u8[5] == item[5]) {
+        if (!rec->is_empty() && rec->item.data1.data_u8[0] == item->data1.data_u8[0] &&
+            rec->item.data1.data_u8[1] == item->data1.data_u8[1] &&
+            rec->item.data1.data_u8[2] == item->data1.data_u8[2] &&
+            rec->item.data1.data_u8[3] == item->data1.data_u8[3] &&
+            rec->item.data1.data_u8[4] == item->data1.data_u8[4] &&
+            rec->item.data1.data_u8[5] == item->data1.data_u8[5]) {
             TCheckRoomSequence::init_item_entry(rec);
             copy_bank_to_card_window(slot);
             return 1;
@@ -346,20 +293,10 @@ s32 delete_bank_item(u8 *item, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 bank_credit_meseta(s32 v, s32 i) {
     bank_meseta_by_slot[i] += v;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 bank_debit_meseta(s32 v, s32 i) {
     if (bank_meseta_by_slot[i] < v) {
@@ -368,11 +305,6 @@ s32 bank_debit_meseta(s32 v, s32 i) {
     bank_meseta_by_slot[i] -= v;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
@@ -405,11 +337,6 @@ s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 i;
@@ -433,27 +360,21 @@ s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
     return item->get_max_stack_size();
 }
 
-#pragma pop
-
 void sort_bank_items(s32 slot) {
     TCheckRoomSequence::compact_items(0);
     bank_item_records_by_slot[slot]->sort_records(bank_item_count_by_slot[slot], BANK_SORT_KEY_ITEM_CODE);
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void TCheckRoomSequence::compact_items(int slot) {
     BankItemRecord *a;
     BankItemRecord *b;
-    BankItemRecord *base;
-    base = bank_item_records_by_slot[slot];
+    BankItemRecord *base = bank_item_records_by_slot[slot];
     for (a = base; a < base + 199; a++) {
         if (a->is_empty()) {
             for (b = a + 1; b < base + 200; b++) {
                 if (!b->is_empty()) {
                     *a = *b;
-                    TCheckRoomSequence::init_item_entry(b);
+                    init_item_entry(b);
                     break;
                 }
             }
@@ -461,55 +382,33 @@ void TCheckRoomSequence::compact_items(int slot) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 get_bank_meseta_capacity(s32 i) {
     return MESETA_MAX - bank_meseta_by_slot[i];
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 bank_has_free_row(s32 slot) {
     return bank_item_count_by_slot[slot] <= 199;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void TCheckRoomSequence::reset_slots() {
     lbl_805D6160 = 0;
-    TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
-    TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
-        TCheckRoomSequence::slot_active_flags[i] = 0;
+    error_return_text_id = 0;
+    error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
+    active_instance = NULL;
+    for (s32 i = 0; i < ARRAY_COUNT(slot_active_flags); i++) {
+        slot_active_flags[i] = 0;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::reset_slot_state() {
     lbl_805D6160 = 0;
-    TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
-    TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
-        TCheckRoomSequence::slot_active_flags[i] = 0;
+    error_return_text_id = 0;
+    error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
+    active_instance = NULL;
+    for (s32 i = 0; i < ARRAY_COUNT(slot_active_flags); i++) {
+        slot_active_flags[i] = 0;
     }
 }
-
-#pragma pop
 
 TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = check_room_sequence_name;
@@ -522,13 +421,10 @@ TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TS
     counter_camera = NULL;
     menu_step = CHECK_ROOM_MENU_STEP_BUILD;
     set_state(CHECK_ROOM_RESTORE_PLAYER_STATE);
-    TCheckRoomSequence::active_instance = this;
+    active_instance = this;
     scratch_buffer = NULL;
-    TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 1;
+    slot_active_flags[get_split_screen_slot()] = 1;
 }
-
-#pragma push
-#pragma optimization_level 1
 
 TCheckRoomSequence::~TCheckRoomSequence() {
     if (counter_camera != NULL) {
@@ -553,14 +449,12 @@ TCheckRoomSequence::~TCheckRoomSequence() {
         choice_menu = NULL;
     }
     close_extra_window();
-    TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 0;
+    slot_active_flags[get_split_screen_slot()] = 0;
     if (scratch_buffer != NULL) {
         safe_free(scratch_buffer);
         scratch_buffer = NULL;
     }
 }
-
-#pragma pop
 
 void TCheckRoomSequence::update_state() {
     static StateHandler fns[CHECK_ROOM_STATE_COUNT] = {
@@ -612,7 +506,7 @@ void TCheckRoomSequence::open_bank() {
 
 void TCheckRoomSequence::close_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed()) &&
-        (poll_memcard_result(((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) == 0)) {
+        (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == 0)) {
         copy_bank_to_card_window(get_split_screen_slot());
         close_if_single_screen();
         TShopSequence::close_window();
@@ -798,8 +692,8 @@ void TCheckRoomSequence::open_deposit_item_window() {
     TShopKeepItemWindow *window;
     if (get_room_table_entry(get_split_screen_slot()) > 200) {
         display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
-        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        error_return_state = CHECK_ROOM_ROOT_CHOICE;
         set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
@@ -812,10 +706,9 @@ void TCheckRoomSequence::open_deposit_item_window() {
 }
 
 void TCheckRoomSequence::begin_meseta_deposit() {
-    s32 slot;
+    s32 slot = get_split_screen_slot();
     s32 meseta;
     s32 amount;
-    slot = get_split_screen_slot();
     if (get_bank_meseta_capacity(slot) > 0) {
         meseta = player->get_actor_meseta();
         if (meseta > 0) {
@@ -834,14 +727,14 @@ void TCheckRoomSequence::begin_meseta_deposit() {
             return;
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_MESETA, 1);
-        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        error_return_state = CHECK_ROOM_ROOT_CHOICE;
         set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
     display_shop_message(SHOP_TEXT_CHECK_ROOM_MESETA_BOX_FULL, 1);
-    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+    error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    error_return_state = CHECK_ROOM_ROOT_CHOICE;
     set_state(CHECK_ROOM_ERROR_ACK);
 }
 
@@ -871,9 +764,8 @@ void TCheckRoomSequence::accept_meseta_deposit() {
 }
 
 void TCheckRoomSequence::begin_meseta_withdrawal() {
-    s32 bank_meseta;
+    s32 bank_meseta = get_room_data(get_split_screen_slot());
     s32 amount;
-    bank_meseta = get_room_data(get_split_screen_slot());
     if (bank_meseta > 0) {
         amount = MESETA_MAX - player->get_actor_meseta();
         amount = (amount < bank_meseta) ? amount : bank_meseta;
@@ -891,14 +783,14 @@ void TCheckRoomSequence::begin_meseta_withdrawal() {
             return;
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_WALLET_FULL, 1);
-        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        error_return_state = CHECK_ROOM_ROOT_CHOICE;
         set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
     display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_MESETA_DEPOSITED, 1);
-    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+    error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    error_return_state = CHECK_ROOM_ROOT_CHOICE;
     set_state(CHECK_ROOM_ERROR_ACK);
 }
 
@@ -945,8 +837,8 @@ void TCheckRoomSequence::open_delete_item_window() {
 
 void TCheckRoomSequence::handle_error_ack() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(TCheckRoomSequence::error_return_text_id, 1);
-        set_state(TCheckRoomSequence::error_return_state);
+        display_shop_message(error_return_text_id, 1);
+        set_state(error_return_state);
     }
 }
 
@@ -961,8 +853,8 @@ void TCheckRoomSequence::notify_quest_list_vm(TShopWindowBase *sequence) {
 
 void TCheckRoomSequence::init_check(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        error_return_state = CHECK_ROOM_ROOT_CHOICE;
         sequence->set_state(CHECK_ROOM_ERROR_ACK);
     }
 }
@@ -977,8 +869,8 @@ void TCheckRoomSequence::finish_room_check(TShopWindowBase *sequence) {
 }
 
 void TCheckRoomSequence::init_check_params(TShopWindowBase *sequence) {
-    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
-    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+    error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    error_return_state = CHECK_ROOM_ROOT_CHOICE;
     if (sequence != NULL) {
         sequence->set_state(CHECK_ROOM_ERROR_ACK);
     }
@@ -995,5 +887,5 @@ s32 TCheckRoomSequence::check_room_ready() {
     if (is_split_screen_active() == 0) {
         return 1;
     }
-    return (u32)__cntlzw(get_game_play_mode()) >> 5;
+    return get_game_play_mode() == GAME_PLAY_MODE_NORMAL ? 1 : 0;
 }

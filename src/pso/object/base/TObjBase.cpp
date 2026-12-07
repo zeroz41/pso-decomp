@@ -17,6 +17,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
+#pragma opt_common_subs off
+
 u16 next_player_id;
 u16 next_enemy_id;
 u16 next_object_id;
@@ -91,22 +93,16 @@ void reset_enemy_and_object_ids() {
 }
 
 void advance_object_id_counter(s32 count) {
-    u16 id;
-    id = next_object_id + count;
+    u16 id = next_object_id + count;
     next_object_id = id;
     first_free_object_id = id;
 }
 
 void advance_enemy_id_counter(s32 count) {
-    u16 id;
-    id = next_enemy_id + count;
+    u16 id = next_enemy_id + count;
     next_enemy_id = id;
     first_free_enemy_id = id;
 }
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     ViewProbe probe;
@@ -152,12 +148,6 @@ s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     visibility = 1;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radius) {
     ViewProbe probe;
@@ -209,8 +199,6 @@ s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radi
     visibility = 1;
     return 1;
 }
-
-#pragma pop
 
 Vec *TObjBase::get_center() {
     return &center;
@@ -286,7 +274,7 @@ s16 TObjBase::get_room() {
     if ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2)) {
         return 0;
     }
-    if ((u16)this->entity_id < FIRST_ENEMY_ID) {
+    if (this->entity_id < FIRST_ENEMY_ID) {
         area = get_current_floor_area();
         if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) ||
             (area == AREA_BARBA_RAY)) {

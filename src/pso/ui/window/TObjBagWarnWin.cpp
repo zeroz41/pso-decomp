@@ -66,7 +66,7 @@ TObjBagWarnWin::TObjBagWarnWin(TObject *parent) : TObject(parent) {
 TObjBagWarnWin::~TObjBagWarnWin() {}
 
 void TObjBagWarnWin::open_message_window() {
-    message_window = TWindowMessage::create(get_window_layout_position(56), (const f32 *)message_window_size, 1);
+    message_window = TWindowMessage::create(get_window_layout_position(56), message_window_size, 1);
     if (message_window != NULL) {
         message_window->set_depth(70200.0f);
         if (TCameraCtrl::get_camera_id() == 4) {
@@ -75,7 +75,7 @@ void TObjBagWarnWin::open_message_window() {
         strncpy(message_text, get_message_text(TEXT_GAME_MESSAGES_TOO_MANY_ITEMS_FOR_CHALLENGE),
                 sizeof(message_text) - 1);
         message_text[sizeof(message_text) - 1] = 0;
-        message_window->append_line(message_text, (int)0);
+        message_window->append_line(message_text, 0);
     }
 }
 
@@ -156,7 +156,7 @@ void TObjBagWarnWin4P::create_window() {
         strncpy(message_text, get_message_text(TEXT_GAME_MESSAGES_TOO_MANY_CHECK_ROOM_ITEMS_FOR_CHALLENGE),
                 sizeof(message_text) - 1);
         message_text[sizeof(message_text) - 1] = 0;
-        message_window->append_line(message_text, (int)0);
+        message_window->append_line(message_text, 0);
     }
 }
 

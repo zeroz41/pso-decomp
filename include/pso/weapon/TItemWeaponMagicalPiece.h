@@ -9,8 +9,8 @@ class TItemWeaponMagicalPiece : public TItemWeapon {
 public:
     virtual ~TItemWeaponMagicalPiece();
     virtual void emit_marker_effects();
-    TItemWeaponMagicalPiece(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponMagicalPiece(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

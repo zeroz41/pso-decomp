@@ -113,13 +113,12 @@ AramBlock *AramPool::find_unused_block() {
 }
 
 void AramPool::merge_free_blocks() {
-    AramBlock *cur;
+    AramBlock *cur = m_free_list->next;
     AramBlock *n;
-    cur = m_free_list->next;
     while ((n = cur->next) != 0) {
         if (n->addr == cur->addr + cur->size) {
             cur->next = n->next;
-            cur->size = cur->size + n->size;
+            cur->size += n->size;
             if (n->next != 0) {
                 n->next->prev = cur;
             }
@@ -158,8 +157,7 @@ s32 aram_transfer_sync(s32 owner, void *source, s32 aram, s32 length) {
 
 s32 aram_read_sync(s32 owner, s32 aram, void *dest, s32 length) {
     ARQRequest request;
-    s32 len;
-    len = (length + 0x1F) & ~0x1F;
+    s32 len = (length + 0x1F) & ~0x1F;
     aram_dma_pending = 1;
     DCInvalidateRange(dest, len);
     ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
@@ -174,8 +172,7 @@ s32 aram_read_sync(s32 owner, s32 aram, void *dest, s32 length) {
 
 s32 aram_dma_blocking(s32 owner, s32 aram, void *dest, s32 length) {
     ARQRequest request;
-    s32 len;
-    len = (length + 0x1F) & ~0x1F;
+    s32 len = (length + 0x1F) & ~0x1F;
     aram_dma_pending = 1;
     DCInvalidateRange(dest, len);
     ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);

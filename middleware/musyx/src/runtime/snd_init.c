@@ -5,11 +5,9 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 static inline s32 DoInit(u32 mixFrq, u32 aramSize, u32 numVoices, u32 flags) {
-    u32 ret;
-    ret = 0;
+    u32 ret = 0;
     dataInitStack();
     dataInit(0, aramSize);
     seqInit();
@@ -22,9 +20,8 @@ static inline s32 DoInit(u32 mixFrq, u32 aramSize, u32 numVoices, u32 flags) {
     return ret;
 }
 s32 sndInit(u8 voices, u8 music, u8 sfx, u8 studios, u32 flags, u32 aramSize) {
-    s32 ret;
+    s32 ret = 0;
     u32 frq;
-    ret = 0;
     sndActive = 0;
     if (voices <= 64) {
         synthInfo.voiceNum = voices;

@@ -76,8 +76,8 @@ s16 buffer_pool_free(NetBufferRef *self)
         return 0;
     }
     word = self->handle;
-    entry = (s16)(word >> 24);
-    seg = (s16)((word >> 16) & 0xff);
+    entry = word >> 24;
+    seg = (word >> 16) & 0xff;
     if (entry < 0 || seg < 0) {
         return -1;
     }

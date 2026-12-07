@@ -527,34 +527,7 @@ __declspec(section ".rodata") extern const u8 romaji_kana_char_class_table[256] 
     0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
 };
 
-// The small kana and iteration marks, which can't start a syllable. The same test as the inline
-// is_non_initial_kana below: set_non_initial_kana_run calls this copy.
-s32 is_non_initial_kana_code(u8 cmd) {
-    if ((ask_convert_mode - 1) <= 1U) {
-        return 0;
-    }
-    switch (cmd) {
-    case 0x9D:
-    case 0xA1:
-    case 0xA3:
-    case 0xA5:
-    case 0xA7:
-    case 0xA9:
-    case 0xC3:
-    case 0xE3:
-    case 0xE5:
-    case 0xE7:
-    case 0xEE:
-    case 0xF2:
-    case 0xF3:
-        return 1;
-    default:
-        return 0;
-    }
-}
-
-#pragma push
-#pragma opt_common_subs off
+// The small kana and iteration marks, which can't start a syllable.
 inline s32 is_non_initial_kana(u8 cmd) {
     if ((ask_convert_mode - 1) <= 1U) {
         return 0;
@@ -578,6 +551,14 @@ inline s32 is_non_initial_kana(u8 cmd) {
         return 0;
     }
 }
+
+// set_non_initial_kana_run calls the test out of line.
+s32 is_non_initial_kana_code(u8 cmd) {
+    return is_non_initial_kana(cmd);
+}
+
+#pragma push
+#pragma opt_common_subs off
 // Inferred: true for the characters that end a name (space, punctuation, SJIS-range markers).
 inline s32 is_name_break_char(u8 c) {
     if (c >= 0xA0) {
@@ -604,8 +585,7 @@ AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     const AskSlot *slot;
     const AskMatchToken *sub;
     const AskMatchToken *e;
-    AskSegment *head;
-    head = NULL;
+    AskSegment *head = NULL;
     if (pos >= end) {
         if (ask_convert_mode < 3) {
             return NULL;
@@ -857,11 +837,10 @@ inline void set_non_initial_kana_run(AskEntryNode *o, s32 start, s32 end) {
     o->prefix.off = i - start;
 }
 s32 build_slot_entries(s32 start, s32 end) {
-    AskSlot *e;
+    AskSlot *e = &ask_slot_chain_table[start];
     AskItemNode *tok;
     AskEntryNode *list;
     AskEntryNode *o;
-    e = &ask_slot_chain_table[start];
     if (e->items != (AskItemNode *)-1) {
         for (tok = e->items; tok != NULL; tok = tok->next) {
             list = expand_item_entries(start, end, tok);
@@ -945,8 +924,6 @@ AskItemNode *build_item_list(s32 start, AskQueryResult *query) {
 }
 
 
-#pragma push
-#pragma opt_propagation off
 inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
     while (*tail != NULL) {
         tail = &(*tail)->next;
@@ -956,7 +933,6 @@ inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
 inline void set_candidate_span(AskSlot *slot, s32 maximum) {
     slot->width = maximum;
 }
-#pragma pop
 
 #define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 
@@ -1162,10 +1138,6 @@ s32 count_leading_entries(s32 i, s32 end) {
 }
 
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 inline size_t selection_workspace_address(const AskWorkspace &workspace) {
     return reinterpret_cast<size_t>(&workspace);
 }
@@ -1179,7 +1151,6 @@ inline s32 select_ask_length(s32 start, s32 end) {
     s32 length = select_best_slot_entry(start, end, -1);
     return length;
 }
-#pragma pop
 
 #define ASK_WORKSPACE_SLOT(address, index) \
     reinterpret_cast<AskSlot *>((address) + sizeof(AskWorkspace) + (index) * sizeof(AskSlot))
@@ -1386,8 +1357,7 @@ void reset_slot(AskSlot *slot, s32 mode) {
 
 void reset_slot_range(s32 begin, s32 end, s32 mode) {
     AskSlot *slot;
-    AskSlot *limit;
-    limit = &ask_slot_chain_table[end];
+    AskSlot *limit = &ask_slot_chain_table[end];
     slot = &ask_slot_chain_table[begin];
     for (; slot < limit; slot++) {
         reset_slot(slot, mode);

@@ -262,20 +262,21 @@ void G_LegacyActivateSwitchByToken_6x04::bswap() {
 
 void broadcast_subcommand(void *cmd) {
     TObject *client;
+    game_subcommand *subcommand = static_cast<game_subcommand *>(cmd);
 
     if ((s32)TLobby::join_state_flag == 1) {
-        send_subcommand(static_cast<game_subcommand *>(cmd));
+        send_subcommand(subcommand);
         return;
     }
     if (game_protocol_instance != NULL) {
         client = game_protocol_instance->m_down;
         while (client != NULL) {
-            append_command_to_batch_buffer((TPacket *)client, (u8 *)cmd);
+            append_command_to_batch_buffer((TPacket *)client, cmd);
             client = client->m_next;
         }
     }
     dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)cmd);
+    dispatch_6x_subcommand(subcommand);
     dispatching_own_subcommand = 0;
 }
 
@@ -286,28 +287,28 @@ void send_subcommand(game_subcommand *cmd) {
         TLobby::protocol_instance->send_pso_data(*packet, size);
     }
     dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)packet);
+    dispatch_6x_subcommand(packet);
     dispatching_own_subcommand = 0;
 }
 
-void game_command::send() {
-    int size = header.size * 4;
+void game_subcommand::send() {
+    int size = static_cast<game_command_header *>(this)->size * 4;
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data(header, size);
+        TLobby::protocol_instance->send_pso_data(*static_cast<game_command_header *>(this), size);
     }
 }
 
-void game_command::send_to_client(u32 client_id) {
+void game_subcommand::send_to_client(u32 client_id) {
     s32 size;
-    size = header.size * 4;
+    size = static_cast<game_command_header *>(this)->size * 4;
     if ((u32)local_client_id == client_id) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatch_6x_subcommand(this);
         dispatching_own_subcommand = 0;
         return;
     }
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data2(client_id, header, size);
+        TLobby::protocol_instance->send_pso_data2(client_id, *static_cast<game_command_header *>(this), size);
     }
 }
 
@@ -318,7 +319,7 @@ void send_subcommand_to_leader(game_subcommand *cmd) {
     size = packet->size * 4;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)packet);
+        dispatch_6x_subcommand(packet);
         dispatching_own_subcommand = 0;
         return;
     }
@@ -334,7 +335,7 @@ void long_game_command_union::send_to_client(u32 client_id) {
     bswap_32(&size);
     if ((u32)local_client_id == client_id) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatch_6x_subcommand(&game_cmd.header);
         dispatching_own_subcommand = 0;
         return;
     }
@@ -397,19 +398,16 @@ void dispatch_pso_data_commands(TPacket *packet) {
     }
 }
 
-void TPsoDataBuf::recv_pso_data_buf(size_t size) {
+void recv_pso_data_buf(u8 *cursor, size_t size) {
     char message[128];
-    s32 remaining;
+    s32 remaining = size;
     game_command_header *command;
-    u8 *cursor;
-    cursor = (u8 *)this;
-    remaining = size;
 
     while (remaining > 0) {
         command = (game_command_header *)cursor;
         bswap_client_id_header((G_ClientIDHeader *)command);
-        if ((u8)command->size != 0) {
-            u32 command_size = (u8)command->size * 4;
+        if (command->size != 0) {
+            u32 command_size = command->size * 4;
             cursor += command_size;
             remaining -= command_size;
             bswap_client_id_header((G_ClientIDHeader *)command);
@@ -435,7 +433,8 @@ void TPsoDataBuf::recv_pso_data_buf(size_t size) {
     }
 }
 
-void dispatch_6x_subcommand(G_ParameterHeader *command) {
+void dispatch_6x_subcommand(game_subcommand *subcommand) {
+    G_ParameterHeader *command = static_cast<G_ParameterHeader *>(subcommand);
     s32 i;
     char buf[128];
     s32 key = command->subcommand;
@@ -444,7 +443,7 @@ void dispatch_6x_subcommand(G_ParameterHeader *command) {
             (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()])) {
             sprintf(buf, "RcvPsoData2 %d %d", command->subcommand, command->size);
             debug_print(buf);
-            pso_command_dispatch_table[i].handle((game_command_header *)command);
+            pso_command_dispatch_table[i].handle(subcommand);
             return;
         }
     }

@@ -48,7 +48,7 @@ TBoss5GryphonLightningHorn *TBoss5GryphonLightningHorn::spawn_ground_lightning(T
 
 TBoss5GryphonLightningHorn::TBoss5GryphonLightningHorn(TObject *parent, Vec *pos, s32 rotation_y)
     : TBoss5GryphonLightning(parent, pos, 10.0f) {
-    m_name = TBoss5GryphonLightningHorn::name;
+    m_name = name;
     this->rotation_y = rotation_y;
     velocity.x = 5.0f * sin_table_lookup(this->rotation_y);
     velocity.y = 0.0f;
@@ -119,10 +119,9 @@ void TBoss5GryphonLightningHorn::apply_lightning_effect() {
     Vec wing;
     Vec hit;
     Vec dir;
-    TBoss5Gryphon *inst;
+    TBoss5Gryphon *inst = TBoss5Gryphon::get_instance();
     s32 i;
     TObjPlayer *c;
-    inst = TBoss5Gryphon::get_instance();
     if (inst != NULL) {
         i = 0;
         do {
@@ -174,10 +173,10 @@ s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f
         VecCopy(to, from);
         return 1;
     }
-    if (1.0f != t) {
+    if (t != 1.0f) {
         VecCopy(&n, &d);
         normalize_vector(&n);
-        if (1.0f != vec3_dot(dir, &n)) {
+        if (vec3_dot(dir, &n) != 1.0f) {
             CHECK_DISTANCE_STEP()
         }
         CHECK_DISTANCE_STEP()

@@ -2,26 +2,15 @@
 #define PSO_ITEM_TITEMDATA_H
 
 #include "types.h"
+#include "pso/item/WeaponAttribute.h"
 #include "pso/item/item_pmt.h"
+#include "pso/player/PlayerStats.h"
 
 struct ObjectSetData;
 struct AttackParams;
 struct ActorParamBlock;
 struct TObjPlayer;
 struct MagStats;
-
-// What an equipped item adds to its owner's stats; TItemData::apply_equip_effects
-// fills it and add_equip_stats hands each stat to TObjPlayer::add_<stat>.
-struct EquipStatBonus {
-    s16 atp;
-    s16 mst;
-    s16 evp;
-    s16 hp;
-    s16 dfp;
-    s16 ata;
-    s16 lck;
-    u8 pad_e[0x16];
-};
 
 // What an equipped item adds to its owner's HP and TP maxima
 // (add_actor_hp_bonus / add_actor_tp_bonus).
@@ -69,6 +58,12 @@ struct TItemData {
         u16 data_u16[6];
         s16 data_s16[6];
         u32 data_u32[3];
+
+        // A weapon's three special attributes follow its first six bytes.
+        struct WeaponData {
+            u8 bytes[6];
+            WeaponAttribute attributes[3];
+        } weapon;
     } data1;
 
     u32 id;
@@ -105,9 +100,11 @@ struct TItemData {
     void set_unit_modifier(s16 modifier);
     // The item's byte-swapped data1 s16 3 (a unit's modifier).
     static s16 get_unit_modifier(TItemData *item);
-    // The byte-swapped data1 s16s 3 and 4 (an armor's or shield's DFP and EVP bonus).
-    static s16 get_dfp_bonus(TItemData *item);
-    static s16 get_evp_bonus(TItemData *item);
+    // The byte-swapped data1 s16s 3 and 4 (an armor's or shield's DFP and EVP bonus),
+    // returned as a full word: the stat contribution code adds the word as it is,
+    // and the callers that want the s16 narrow it themselves.
+    static s32 get_dfp_bonus(TItemData *item);
+    static s32 get_evp_bonus(TItemData *item);
     void set_evp_bonus(s16 evp_bonus);
     void set_dfp_bonus(s16 dfp_bonus);
     s16 get_technique_level();
@@ -118,18 +115,18 @@ struct TItemData {
     f32 get_weapon_set_multiplier(TObjPlayer *player);
     // Adds what this item gives `owner` (the local player for 0) when
     // equipped; each item kind's part takes the same arguments.
-    void apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
+    void apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
                              EquipHpTpBonus *hp_tp);
     void apply_custom_shield_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
-                                   EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
-    void apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
+                                   player_stats *stats, EquipHpTpBonus *hp_tp);
+    void apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
                        EquipHpTpBonus *hp_tp);
-    void apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
+    void apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
                                EquipHpTpBonus *hp_tp);
     void add_shield_stat_contribution(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
-                                      EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
+                                      player_stats *stats, EquipHpTpBonus *hp_tp);
     void add_armor_stat_contribution(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
-                                     EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
+                                     player_stats *stats, EquipHpTpBonus *hp_tp);
     f32 calc_clock_bonus(TObjPlayer *player);
     const char *calc_buy_price();
     void format_item_name(char *buf);
@@ -140,18 +137,18 @@ struct TItemData {
     static s32 is_item_usable(TObjPlayer *player, TItemData *item);
     void set_present_color(s8 color);
     s32 get_type_nibble();
-    void add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
-                                 EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
+    void add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
+                                 EquipHpTpBonus *hp_tp);
     void set_wrapped();
     void set_packed_value(u16 kill_count);
     void unpack_from_item(ObjectSetData *set);
-    void pack_three_colors(u8 *in);
+    void pack_three_colors(const char *in);
     s32 calc_action_flags(s32 mask, TObjPlayer *player);
     s32 calc_price();
     // calc_price, or 0 without an item.
     u16 get_packed_value();
     void decode_packed_name_chars(s8 *out);
-    void add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
+    void add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
                               EquipHpTpBonus *hp_tp);
     f32 get_set_bonus_multiplier(TObjPlayer *player);
 };

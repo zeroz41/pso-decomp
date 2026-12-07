@@ -6,8 +6,8 @@
 
 struct BmlResource;
 
-// The lobby red-and-white curtain pillars: grow in while event theme 12 (or
-// 13, clamped to 12) runs and shrink away when it ends.
+// The lobby red-and-white curtain pillars: grow in while LOBBY_EVENT_KOUHAKU (or
+// LOBBY_EVENT_SAKURA_KOUHAKU, clamped to it) runs and shrink away when it ends.
 struct TObjCurtainLobby : public TObjMapObject {
     TObjCurtainLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCurtainLobby();

@@ -89,7 +89,7 @@ void update_scene_alt() {
 }
 
 s32 initialize_boss_scene(void) {
-    s32 area;
+    floor_area area;
 
     load_floor_sound_bank(get_current_floor_area());
     if (TLobby::check_disconnect_conditions() != 0) {

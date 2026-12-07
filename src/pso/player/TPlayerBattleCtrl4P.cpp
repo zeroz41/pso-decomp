@@ -281,10 +281,10 @@ void TPlayerBattleCtrl4P::begin_ready_wait() {
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
     ready_timer = (ready_timer - 1);
-    if (check_all_players_flag() || ((s32)ready_timer >= 0)) {
+    if (check_all_players_flag() || (ready_timer >= 0)) {
         if (this->intro_window != NULL) {
             this->intro_window->close();
-            this->intro_window = 0U;
+            this->intro_window = NULL;
             new TDuelEffectCtrl(this, TDuelEffectCtrl::STATE_START_COUNTDOWN);
             frame_timer = 150;
             set_phase_state(WAIT_FOR_START_COUNTDOWN);
@@ -300,9 +300,9 @@ void TPlayerBattleCtrl4P::wait_for_start_countdown() {
 
 void TPlayerBattleCtrl4P::close_intro_and_start_battle() {
     TWindowMessage *intro_window = this->intro_window;
-    if (intro_window != 0U) {
+    if (intro_window != NULL) {
         intro_window->close();
-        this->intro_window = 0U;
+        this->intro_window = NULL;
     }
     set_split_screen_battle_phase(PHASE_BATTLE);
 }
@@ -313,10 +313,8 @@ void TPlayerBattleCtrl4P::start_battle() {
 }
 
 void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
-    s32 secs;
-    s32 r;
-    secs = OSTicksToSeconds(OSGetTime() - battle_start_ticks);
-    r = battle_duration - secs;
+    s32 secs = OSTicksToSeconds(OSGetTime() - battle_start_ticks);
+    s32 r = battle_duration - secs;
     remaining_seconds = r > 0 ? r : 0;
     TWindowCtrl::set_timer_window_time(remaining_seconds);
     if (remaining_seconds == 0) {
@@ -468,7 +466,7 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
 void TPlayerBattleCtrl4P::record_battle_results_after_delay() {
     update_all_players();
     ready_timer--;
-    if ((set_state() != 0) || ((s32)ready_timer <= 0)) {
+    if ((set_state() != 0) || (ready_timer <= 0)) {
         reset_score_counters();
         calculate_rankings();
         record_results();
@@ -530,7 +528,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
         }
         stop_audio_streams();
         reload_ready = 0;
-        init_fadeout_state(TPlayerBattleCtrl4P::init);
+        init_fadeout_state(init);
         set_phase_state(FINISH_BATTLE_RELOAD);
     }
 }
@@ -538,7 +536,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
 void TPlayerBattleCtrl4P::finish_battle_reload() {
     if (reload_ready != 0) {
         reset_players();
-        TLobby::set_fade_params(TPlayerBattleCtrl4P::reset_ctrl_to_default);
+        TLobby::set_fade_params(reset_ctrl_to_default);
         set_phase_state(IDLE_RELOAD_DONE);
     }
 }
@@ -546,7 +544,7 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, TPlayerBattleCtrl4P::reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
     queue_destruction();
 }
 
@@ -684,7 +682,7 @@ void TPlayerBattleCtrl4P::reset_players() {
     TObjPlayer *p;
     init_scene_objects();
     for (i = 0; i < 4; i++) {
-        p = reinterpret_cast<TObjPlayer *>(get_player_by_client_id(i));
+        p = get_player_by_client_id(i);
         if (p != 0) {
             p->send_selected_spawn_position(player_order[p->get_entity_id()]);
             reset_cameras_to_actor(p, 0);
@@ -958,7 +956,7 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
         i++;
     } while (i < ARRAY_COUNT(player_active));
     if (lobby_rule_settings.get_is_teams() == 1 && (seen.team[0] == 0 || seen.team[1] == 0)) {
-        return (u8)(1);
+        return 1;
     }
     return (u8)(count <= 1);
 }
@@ -1035,10 +1033,9 @@ s32 TPlayerBattleCtrl4P::set_state() {
 void TPlayerBattleCtrl4P::record_results() {
     CharacterSaveRecord *record;
     BattleRanking *rankings;
-    s32 i;
+    s32 i = 0;
     s32 off;
     BattleRanking *entry;
-    i = 0;
     rankings = split_screen_battle_rankings;
     off = 0;
     do {
@@ -1160,9 +1157,8 @@ s32 TPlayerBattleCtrl4P::calc_battle_score(TObjPlayer *player) {
 
 s32 are_split_screen_battle_players_tied(void) {
     BattleRanking *e;
-    s32 result;
+    s32 result = 1;
     s32 i;
-    result = 1;
     for (i = 0; i < ARRAY_COUNT(split_screen_battle_rankings); i++) {
         e = &split_screen_battle_rankings[i];
         if (get_player_by_client_id(e->client_id) != NULL && e->place != 0) {

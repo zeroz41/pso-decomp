@@ -14,8 +14,8 @@ public:
         RECOIL_BACK = 3,
     };
 
-    TItemWeaponDrillLauncher(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDrillLauncher(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDrillLauncher();
     virtual void transform_model_node();
     virtual void emit_marker_effects();

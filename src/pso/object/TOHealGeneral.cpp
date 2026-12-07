@@ -117,7 +117,7 @@ void TOHealGeneral::load_resources() {
 
 void TOHealGeneral::unload_resources() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }
@@ -175,9 +175,6 @@ void TOHealGeneral::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TOHealGeneral::find_heal_target() {
     TObjPlayer *player;
     s32 i;
@@ -200,8 +197,7 @@ void TOHealGeneral::find_heal_target() {
         }
         heal_target = id;
         if (player->get_actor_hp() < player->get_hpmax() || player->get_actor_tp() < player->get_tpmax() ||
-            (u32)player->get_recovery_need_flags() != 0 ||
-            (player->is_alive_and_ready() && !player->are_traps_full())) {
+            player->get_recovery_need_flags() != 0 || (player->is_alive_and_ready() && !player->are_traps_full())) {
             TParticleCtrl *effect;
             object_state = STATE_OPENING;
             if (is_local_player(heal_target)) {
@@ -225,8 +221,6 @@ void TOHealGeneral::find_heal_target() {
     }
 }
 
-#pragma pop
-
 void TOHealGeneral::apply_heal_to_target() {
     TObjPlayer *player;
     u32 id = heal_target;
@@ -242,7 +236,7 @@ void TOHealGeneral::apply_heal_to_target() {
 
 void TOHealGeneral::update_opening() {
     apply_heal_to_target();
-    rotor_angle = rotor_angle + 0x147;
+    rotor_angle += 0x147;
     ring_drop += 0.37166664f;
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (22.3f <= ring_drop) {
@@ -251,16 +245,12 @@ void TOHealGeneral::update_opening() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TOHealGeneral::update_closing() {
     s16 hp;
     TObjPlayer *player;
     apply_heal_to_target();
-    rotor_angle = rotor_angle + 0x147;
-    ring_drop = ring_drop - 0.37166664f;
+    rotor_angle += 0x147;
+    ring_drop -= 0.37166664f;
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (ring_drop <= 0.0f) {
         ring_drop = 0.0f;
@@ -277,8 +267,6 @@ void TOHealGeneral::update_closing() {
     }
 }
 
-#pragma pop
-
 void TOHealGeneral::update_demo() {}
 
 // In split screen every player counts as local; otherwise only local_client_id does.
@@ -286,5 +274,5 @@ s32 TOHealGeneral::is_local_player(u16 client) {
     if (is_split_screen_active() == 1) {
         return 1;
     }
-    return (u32)__cntlzw((u32)(local_client_id - client)) >> 5;
+    return client == local_client_id ? 1 : 0;
 }

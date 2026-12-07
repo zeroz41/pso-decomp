@@ -50,9 +50,9 @@ LAYOUT_ASSERT(TObjDFHorming_effects_offset, offsetof(TObjDFHorming, effects) == 
 LAYOUT_ASSERT(TObjDFHorming_size, sizeof(TObjDFHorming) == 0x380);
 
 struct TBoss4DarkFalz;
-// Copies one EnemyPlacement field by field; every boss spawner that clones a placement
-// template calls it.
-void copy_set_entry(void *dst, void *src);
+struct EnemyPlacement;
+// Copies one EnemyPlacement and returns dst; every boss spawner that clones a placement template calls it.
+EnemyPlacement *copy_set_entry(EnemyPlacement *dst, const EnemyPlacement *src);
 
 // One arena zone of the fight (push_players_out_of_zone): players farther than radius from the center of
 // the zone being entered who stand inside another zone land at landing, spread from it along their offset
@@ -62,30 +62,6 @@ struct DarkFalzPushZone {
     f32 radius;
     Vec landing;
     f32 spread;
-};
-
-struct SetEntryWords3 {
-    u32 w[3];
-};
-
-struct SetEntryWords5 {
-    u32 w[5];
-};
-
-struct SetEntryCopy {
-    s16 set_index;
-    s16 kind;
-    s16 pad_04;
-    u16 entity_id;
-    s16 room;
-    s16 wave;
-    s16 pad_0C;
-    s16 pad_0E;
-    struct SetEntryWords3 position;
-    struct SetEntryWords3 rotation;
-    struct SetEntryWords5 params;
-    s16 param_3C;
-    s16 param_3E;
 };
 
 #endif

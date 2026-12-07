@@ -22,7 +22,7 @@ void reset_reload_story_select(void);
 void reset_online_story_select(void);
 void free_forest_rel_work_buffer(void);
 void command_exit_stub(void);
-void set_wave_event_stream(const WaveEventContext *context);
+void set_wave_event_stream(WaveEventContext *context);
 s32 activate_first_floor_event(s32 idx, s32 id);
 void activate_triggered_floor_events(void);
 void bswap_enemy_set_row(EnemySetRecord *row);
@@ -90,6 +90,10 @@ struct Send6x05WaveClearSwitchPacket {
 // Wave event script opcodes, indexed by the opcode byte: decode reads the opcode's operands from the script
 // stream and calls action with them, so each action has the signature its decoder calls it with.
 typedef void (*WaveEventActionFunc)();
+// The shapes the decoders call an action with: one u16 operand, two u16 operands, one 32-bit operand.
+typedef void (*WaveEventU16Action)(u16);
+typedef void (*WaveEventU16U16Action)(u16, u16);
+typedef void (*WaveEventS32Action)(s32);
 
 struct WaveEventAction {
     void (*decode)(u8 opcode);

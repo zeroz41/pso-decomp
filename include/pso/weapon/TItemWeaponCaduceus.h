@@ -7,8 +7,8 @@
 class TItemWeaponCaduceus : public TItemWeapon {
 public:
     virtual ~TItemWeaponCaduceus();
-    TItemWeaponCaduceus(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponCaduceus(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual void emit_marker_effects();
 };
 

@@ -111,14 +111,14 @@ s32 TObjWarpJung::set_beam_texture(s32 color) {
     case WARP_JUNG_BEAM_RED:
         if (warp_jung_beam_entry_index >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
             }
         }
         break;
     case WARP_JUNG_BEAM_BLUE:
         if (warp_jung_beam_blue_tex_entry >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
             }
         }
         break;
@@ -175,7 +175,7 @@ void TObjWarpJung::confirm_area_transfer(TObjPlayer *player) {
 
 void TObjWarpJung::render() {
     if (update_object_view_visibility(550.0f, 40.0f) != 0) {
-        if (TObjWarpJung::update_warp_display() != 0) {
+        if (update_warp_display() != 0) {
             PPCSync();
         }
         switch (set_params[2]) {
@@ -186,13 +186,13 @@ void TObjWarpJung::render() {
             set_beam_texture(WARP_JUNG_BEAM_BLUE);
             break;
         }
-        TObjWarpJung::set_global_render_param();
+        set_global_render_param();
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjWarpJung::render_warp(0);
+        render_warp(0);
         begin_effect_render();
-        TObjWarpJung::render_warp_effect(1, (s32)beam_frame);
+        render_warp_effect(1, (s32)beam_frame);
         end_effect_render();
         pop_matrix();
     }
@@ -280,14 +280,14 @@ void TObjWarpJungMain::render() {
         case WARP_JUNG_BEAM_RED:
             if (warp_jung_beam_entry_index >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
+                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
                 }
             }
             break;
         case WARP_JUNG_BEAM_BLUE:
             if (warp_jung_beam_blue_tex_entry >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
+                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
                 }
             }
             break;

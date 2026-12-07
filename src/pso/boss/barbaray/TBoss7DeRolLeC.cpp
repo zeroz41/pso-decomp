@@ -737,15 +737,11 @@ f32 boss7_derolle_c_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
 
 extern "C" {
 
-#pragma push
-
 static inline void add_crawfish_slot_base(CrawfishSlotOffset &offset) {
     offset.value += 11;
     offset.value = (s16)offset.value;
 }
 }
-
-#pragma pop
 
 NJS_OBJECT boss7_derolle_light_pool[11];
 
@@ -825,7 +821,7 @@ void TBoss7DeRolLeC::load_resources() {
     TWindowCtrl::suppress_all_slots();
 }
 
-void *TBoss7DeRolLeC::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss7DeRolLeC::create(EnemyPlacement *set_data) {
     return new TBoss7DeRolLeC(tl_04, set_data);
 }
 
@@ -840,7 +836,7 @@ void TBoss7DeRolLeC::run_exit_callbacks() {
 TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent), part_group(NULL) {
     EnemyStateRecord state;
 
-    m_name = TBoss7DeRolLeC::class_name;
+    m_name = class_name;
     if (boss7_joint_state == NULL) {
         boss7_joint_state = this;
     }
@@ -848,8 +844,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     boss_params = (TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15);
     invoke_initialization_hook(set_data);
     state_flags = 0;
-    if (exchange_object_state(&state, 1) &&
-        ((u32)state.flags & ENEMY_STATE_BOSS_DEFEATED) == ENEMY_STATE_BOSS_DEFEATED) {
+    if (exchange_object_state(&state, 1) && (state.flags & ENEMY_STATE_BOSS_DEFEATED) == ENEMY_STATE_BOSS_DEFEATED) {
         state_flags |= FLAG_ALREADY_BEATEN;
     }
     init_position_vectors();
@@ -888,7 +883,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     tentacle_matrices = new GC_Mtx[4];
     for (s32 i = 0; i < ARRAY_COUNT(tentacles); i++) {
-        set_matrix_identity((u8 *)tentacle_matrices[i]);
+        set_matrix_identity(tentacle_matrices[i]);
         tentacles[i] = new TBoss7Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = boss7_derolle_c_joint_start_position;
@@ -927,7 +922,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     loop_sound_frames = 0;
     node_matrices = new GC_Mtx[12];
     for (s32 i = 0; i < 12; i++) {
-        set_matrix_identity((u8 *)node_matrices[i]);
+        set_matrix_identity(node_matrices[i]);
     }
     for (s32 i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         splash_ctrls[i] = NULL;
@@ -1069,7 +1064,7 @@ void TBoss7DeRolLeC::run_task() {
             break;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
@@ -1118,7 +1113,7 @@ void TBoss7DeRolLeC::run_task() {
         rotate_matrix_by_node_angles(&rotation.x, 1);
         scale_current_matrix(&boss7_derolle_c_model_scale.x);
         this->reset_node_transforms();
-        node_recorder->record_pose((NJS_MOTION *)current_motion, get_frame());
+        node_recorder->record_pose(current_motion, get_frame());
         pop_matrix();
         clear_motion_packed_rotation();
         calc_joint_positions();
@@ -1135,10 +1130,6 @@ void TBoss7DeRolLeC::update_or_dispatch() {
     dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-
 void TBoss7DeRolLeC::refresh_target() {}
 
 void TBoss7DeRolLeC::run_death_reaction() {}
@@ -1147,17 +1138,17 @@ void TBoss7DeRolLeC::run_hit_reaction() {
     s32 damage;
     damage = hpmax - hp;
     if (state_flags & FLAG_SHELL_BROKEN) {
-        body_hp = body_hp - damage;
+        body_hp -= damage;
         spawn_offset_particle(&bodies->center, 2.0f, 8.0f);
         play_sound_at(0x3B213, &sound_origins[0]);
     } else {
-        shell_hp = shell_hp - damage;
+        shell_hp -= damage;
         if (shell_hp < 0) {
             shell_hp = 0;
             set_hooked_effect_target();
         }
     }
-    hp = (s16)hpmax;
+    hp = hpmax;
     mark_hit_received();
     clear_attack_receipts();
 }
@@ -1246,7 +1237,7 @@ void TBoss7DeRolLeC::reload_stats_for_phase(s32 phase) {
 
 void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
     reload_stats_for_phase(2);
-    TObjEneDD::emit_effect(this, position, &boss7_derolle_c_hit_effect_params);
+    emit_effect(position, &boss7_derolle_c_hit_effect_params);
     reload_stats_for_phase(stat_phase);
 }
 
@@ -1311,11 +1302,7 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 u32 TBoss7DeRolLeC::update_anim_state() {
-    u8 done;
     motion_z.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1336,20 +1323,10 @@ u32 TBoss7DeRolLeC::update_anim_state() {
     if (play_speed > 0.9f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1;
 }
 
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 u32 TBoss7DeRolLeC::update_phase_settling() {
-    u8 done;
     motion_x.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1376,17 +1353,10 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
         }
         break;
     }
-    done = 0;
-    if (travel_step_xz == TRAVEL_XZ_STEP_DONE && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_xz == TRAVEL_XZ_STEP_DONE && motion_y_done == 1;
 }
 
-#pragma pop
-
 u32 TBoss7DeRolLeC::update_tail_anim_state() {
-    u8 done;
     motion_z.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1407,19 +1377,11 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
     if (motion_z.travelled > 100.0f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 u32 TBoss7DeRolLeC::update_phase_rising() {
     f32 speed;
-    u8 done;
     motion_x.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1433,7 +1395,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
             speed = -4.0f;
         }
         motion_z.speed = speed;
-        motion_z.travelled = motion_z.travelled + speed;
+        motion_z.travelled += speed;
         if (motion_x.travelled > 30.0f) {
             travel_step_xz = TRAVEL_XZ_STEP_X_AND_Z;
         }
@@ -1448,14 +1410,8 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
     if (play_speed > 0.9f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_xz == TRAVEL_XZ_STEP_DONE && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_xz == TRAVEL_XZ_STEP_DONE && motion_y_done == 1;
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::spawn_photon_pad(s32 joint, s32 shot_level) {
     s32 angle;
@@ -1539,7 +1495,7 @@ void TBoss7DeRolLeC::clear_all_intangible() {
 }
 
 void TBoss7DeRolLeC::apply_damage_and_set_effect(s32 damage, u16) {
-    body_hp = body_hp - (s32)(0.5f * (f32)damage);
+    body_hp -= (s32)(0.5f * (f32)damage);
     play_sound_at(0x3B213, &position);
 }
 
@@ -1790,7 +1746,7 @@ void TBoss7DeRolLeC::update_projectile_spawns() {
         } else {
             play_persistent_sound_at(0x3A303, &sound_origins[2]);
         }
-        loop_sound_frames = loop_sound_frames + 1;
+        loop_sound_frames += 1;
     }
     if (state_flags & FLAG_BITE_SOUND) {
         play_persistent_sound_at(0x39F08, &sound_origins[0]);
@@ -2046,7 +2002,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
         break;
     case ENEMY_STATE_UPDATE:
         if (state_ints[0] == 0) {
-            if (TObjEneDD::query_teammate_state() == 0) {
+            if (query_teammate_state() == 0) {
                 CameraPlayback cam;
                 cam.index = 0;
                 cam.bank = 1;
@@ -2094,9 +2050,6 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
         break;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
     u32 b;
@@ -2201,8 +2154,6 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
     }
 }
 
-#pragma pop
-
 // Moves the body from point position_slot of boss7_derolle_c_position_points to point next_position_slot (every
 // BARBA_RAY_MODE_TRAVEL_* mode, TBoss7DeRolLeC::MODE_SUBMERGE and TBoss7DeRolLeC::MODE_EMERGE): one TBoss2MotionProfile profile per
 // axis, state_floats[2]/state_floats[5]/state_floats[3] the x/y/z direction signs,
@@ -2285,26 +2236,26 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 slot, s32 next_
                                      fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z),
                                      z_accel, 0.05f);
         }
-        if (0.0f != state_floats[3]) {
+        if (state_floats[3] != 0.0f) {
             travel_step_zx = TRAVEL_ZX_STEP_Z;
         } else {
             travel_step_zx = TRAVEL_ZX_STEP_Z_AND_X;
         }
         motion_y_done = 0;
         if (state_floats[3] > 0.0f) {
-            if (0.0f != state_floats[2]) {
+            if (state_floats[2] != 0.0f) {
                 travel_step_xz = TRAVEL_XZ_STEP_X_BACKING_UP;
             } else {
                 travel_step_xz = TRAVEL_XZ_STEP_X_AND_Z;
             }
         } else {
-            if (0.0f != state_floats[2]) {
+            if (state_floats[2] != 0.0f) {
                 travel_step_xz = TRAVEL_XZ_STEP_X;
             } else {
                 travel_step_xz = TRAVEL_XZ_STEP_SLOW_DOWN;
             }
         }
-        if (0.0f != state_floats[5]) {
+        if (state_floats[5] != 0.0f) {
             state_ints[0] = TRAVEL_ROUTE_VERTICAL;
             if (state_floats[5] > 0.0f) {
                 extend_all_tentacles();
@@ -2550,7 +2501,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                         }
                         v.x = __fnmsubs(state_floats[0], __fmadds(20.0f, random_ratio(), 40.0f), v.x);
                         v.y = -5.0f;
-                        v.z = v.z + __fmadds(20.0f, calc_elapsed_scaled(), 70.0f);
+                        v.z += __fmadds(20.0f, calc_elapsed_scaled(), 70.0f);
                         spawn_splash_particle(&v);
                     }
                 } else if (f >= 41.0f && f <= 46.0f && state_ints[2] >= 3) {
@@ -2559,40 +2510,40 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                     VecCopy(&v, &position);
                     v.x = __fmadds(state_floats[0], __fmadds(20.0f, random_ratio(), 20.0f), v.x);
                     v.y = -5.0f;
-                    v.z = v.z + __fmadds(60.0f, calc_elapsed_scaled(), 10.0f);
+                    v.z += __fmadds(60.0f, calc_elapsed_scaled(), 10.0f);
                     spawn_splash_particle(&v);
                 }
             }
             switch (state_ints[1]) {
             case SIDE_JUMP_PHASE_FALL_BACK:
                 state_floats[3] -= 0.2f;
-                position.z = position.z + state_floats[3];
+                position.z += state_floats[3];
                 break;
             case SIDE_JUMP_PHASE_SWING_OUT:
-                position.x = position.x + state_floats[4];
-                position.z = position.z + state_floats[3];
+                position.x += state_floats[4];
+                position.z += state_floats[3];
                 break;
             case SIDE_JUMP_PHASE_CLOSE_IN:
-                position.x = position.x + state_floats[4];
-                state_floats[3] = state_floats[3] + state_floats[5];
-                position.z = position.z + state_floats[3];
+                position.x += state_floats[4];
+                state_floats[3] += state_floats[5];
+                position.z += state_floats[3];
                 state_floats[1] = calc_node_height();
                 break;
             case SIDE_JUMP_PHASE_LEAP:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 frame -= 0.19999999f;
-                body_offset.y = body_offset.y + state_floats[1];
-                state_floats[1] = state_floats[1] - state_floats[2];
-                position.z = position.z + state_floats[3];
+                body_offset.y += state_floats[1];
+                state_floats[1] -= state_floats[2];
+                position.z += state_floats[3];
                 break;
             case SIDE_JUMP_PHASE_LAND:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 update_wobble_angle();
                 motion_z.advance();
                 position.z = state_floats[3] - motion_z.travelled;
                 break;
             case SIDE_JUMP_PHASE_MOVE_TO_SIDE:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 update_wobble_angle();
                 motion_z.advance();
                 position.z = state_floats[3] - motion_z.travelled;
@@ -2620,7 +2571,6 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
 
 #pragma fp_contract reset
 #pragma push
-#pragma opt_common_subs off
 #pragma fp_contract on
 
 void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
@@ -2949,11 +2899,11 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         case BITE_STEP_WAIT:
         case BITE_STEP_WAIT_BLEND:
         case BITE_STEP_FALL_BACK:
-            state_floats[5] = state_floats[5] + state_floats[4];
+            state_floats[5] += state_floats[4];
             if (state_floats[5] < -7.0f) {
                 state_floats[5] = -7.0f;
             }
-            position.z = position.z + state_floats[5];
+            position.z += state_floats[5];
             break;
         case BITE_STEP_CLOSE_IN: {
             f32 t = frame - 6.0f;
@@ -3107,9 +3057,6 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -3196,8 +3143,6 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index) {
     s32 joint;
@@ -3368,7 +3313,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             break;
         case LASER_ATTACK_STEP_CHARGE:
             if (laser_ptcl != NULL) {
-                laser_ptcl->calc_position((u8 *)&part_points[0], (u8 *)&part_points[1]);
+                laser_ptcl->calc_position(&part_points[0], &part_points[1]);
             }
             if (12.0f < frame && laser_ptcl != NULL) {
                 laser_ptcl->destroy_particles();
@@ -3388,7 +3333,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             beam_end = &state_vectors[1];
             frame = 13.0f;
             if (laser_ptcl != NULL) {
-                laser_ptcl->calc_position((u8 *)&part_points[0], (u8 *)&part_points[1]);
+                laser_ptcl->calc_position(&part_points[0], &part_points[1]);
                 laser_ptcl->calc_world_position(beam_end);
                 calc_laser_ray_hit_point(laser_ptcl, &from);
             }
@@ -3961,8 +3906,6 @@ void TBoss7DeRolLeC::handle_tentacle_needle_barrage_state(u32 event) {
     }
 }
 
-#pragma pop
-
 void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
     Vec emitter_point;
     Vec aim_point;
@@ -4023,11 +3966,11 @@ void TBoss7DeRolLeC::reset_node_transforms() {
 void TBoss7DeRolLeC::render() {
     TBoss7Joint **joint;
     s32 i;
-    if (!((s32)main_task.get_task_flags() & 0x20) || !(position.y < -35.0f)) {
+    if (!(main_task.get_task_flags() & 0x20) || !(position.y < -35.0f)) {
         joint = joints;
         i = 0;
         do {
-            if ((*joint)->is_part_active() != 0U) {
+            if ((*joint)->is_part_active() != 0) {
                 hide_joint_polygons(i);
             }
             i += 1;
@@ -4037,7 +3980,7 @@ void TBoss7DeRolLeC::render() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         begin_effect_render();
         push_matrix();
         if (this->node_recorder != 0) {
@@ -4046,7 +3989,7 @@ void TBoss7DeRolLeC::render() {
             } else {
                 boss7_derolle_c_hideable_node->child = boss7_derolle_c_hideable_node_child;
             }
-            TBoss7DeRolLeC::set_archive_textures();
+            set_archive_textures();
             this->node_recorder->draw_recorded_pose();
         }
         pop_matrix();
@@ -4114,7 +4057,6 @@ void TBoss7DeRolLeC::save_joint_polygons() {
 }
 
 #pragma push
-#pragma inline_depth(4)
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
@@ -4135,12 +4077,12 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         }
         set.enemy_index = set_index + offset.value;
         set.child_count = 1;
-        set.pad_04 = 0;
+        set.floor = 0;
         set.id = id;
         set.room = room;
         set.wave = 0;
-        set.pad_0c[0] = 0;
-        set.pad_0c[1] = 0;
+        set.wave2 = 0;
+        set.pad_0e = 0;
         VecCopy(&set.position, position);
         copy_xyz(&set.rotation, angle);
         if (flags & 1) {
@@ -4154,7 +4096,7 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         set.parameters[4] = 0.0f;
         set.variant = 0;
         set.state = 0;
-        new TBoss7Crawfish((TObject *)crawfish_parent, &set);
+        new TBoss7Crawfish(crawfish_parent, &set);
     }
 }
 

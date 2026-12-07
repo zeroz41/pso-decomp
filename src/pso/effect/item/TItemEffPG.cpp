@@ -132,9 +132,7 @@ TItemEffPGModel::TItemEffPGModel(TItemEffPG *parent, ItemEffPGParams *params) : 
     max_scale = params->max_radius;
     VecCopy(&position, &params->position);
     f32 radius = params->radius;
-    scale.z = radius;
-    scale.y = radius;
-    scale.x = radius;
+    scale.x = scale.y = scale.z = radius;
     rotation_y = 0;
     child_rotation_y = 0;
     color.a = 0.0f;
@@ -165,8 +163,7 @@ void TItemEffPGModel::run_task() {
             }
         }
         f32 final_scale = scale.z;
-        scale.y = final_scale;
-        scale.x = final_scale;
+        scale.x = scale.y = final_scale;
     } else {
         f32 opacity = color.a;
         if (opacity <= -1.0f) {

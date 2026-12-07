@@ -17,7 +17,6 @@ class TWindowWordSelectMode;
 struct TWindowInputNumber;
 struct NJS_TEXLIST;
 
-// TWindowDD::dialog_state.
 enum word_select_dialog_state {
     WORD_SELECT_CHOOSING = 0,   // picking words
     WORD_SELECT_CONFIRMING = 1, // the confirm rows (mode_window) are active
@@ -146,6 +145,12 @@ struct TWindowDDStateEntry {
 
 extern TWindowDDStateEntry word_select_state_table[WORD_SELECT_STATE_COUNT];
 
+// work_buffer and window_dd_buffer_a each hold 128 characters.
+enum WindowDDBufferSize { WINDOW_DD_BUFFER_SIZE = 128 };
+
+// Each player's name in window_dd_buffer_b takes 0x18 bytes.
+enum PlayerNameBufferSize { PLAYER_NAME_BUFFER_SIZE = 0x18 };
+
 struct TWindowDD : public TObject {
     static const char *class_name;
     static void *ws_data_fr;
@@ -175,7 +180,7 @@ struct TWindowDD : public TObject {
     s32 last_selected_id;
     s32 enemies_active;
     s32 selection_confirmed;
-    s32 dialog_state;        // word_select_dialog_state
+    word_select_dialog_state dialog_state;
     s32 pending_transition;  // word_select_transition
     word_select_state state; // run_state's switch
     word_select_state next_state;
@@ -270,7 +275,6 @@ struct TWindowDD : public TObject {
     static TWindowDDValueList *get_entry(s32 index);
     void handle_form_state();
     void update_selection_state();
-    static void update_draw(void *p);
     void handle_object_state();
     void apply_entry_layout();
     void handle_verb_state();
@@ -371,14 +375,14 @@ extern s8 word_page_next_label_set;
 extern s16 remembered_word_select_id;
 
 struct WindowDrawContext;
-struct WindowVertex;
+struct NJS_TEXTURE_VTX;
 
 // Texture coordinates of the word-select quad sets, filled from window_dd_quad_positions.
 extern NJS_POINT2 word_select_quad_points[7][8];
 extern const NJS_POINT2 window_dd_quad_positions[7];
 extern const f32 window_dd_quad_scales[8];
-void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices, s32 row);
-void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices);
+void set_frame_row_vertices_y(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices, s32 row);
+void set_frame_column_vertices_x(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices);
 f32 word_select_inverse_depth(f32 depth, f32 offset);
 const char *get_word_select_token_text(s16 id);
 void handle_6x74_word_select(game_subcommand *subcommand);

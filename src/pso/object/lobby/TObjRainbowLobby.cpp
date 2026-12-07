@@ -45,7 +45,7 @@ void TObjRainbowLobby::load_resources() {
 
 void TObjRainbowLobby::free_resources() {
     if (shared_model_resource != NULL) {
-        delete (BmlResource *)shared_model_resource;
+        delete shared_model_resource;
         shared_model_resource = NULL;
     }
 }

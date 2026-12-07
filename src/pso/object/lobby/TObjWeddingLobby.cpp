@@ -48,7 +48,7 @@ void TObjWeddingLobby::load_resources() {
 
 void TObjWeddingLobby::free_resources() {
     if (resource_bundle != NULL) {
-        delete (BmlResource *)resource_bundle;
+        delete resource_bundle;
         resource_bundle = NULL;
     }
 }
@@ -108,7 +108,7 @@ void TObjWeddingLobby::render() {
         }
         draw_ginja_object(get_bml_model(resource_bundle, 0));
         draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0),
-                                     (f32)animation_frame);
+                                     animation_frame);
         pop_matrix();
         end_effect_render();
     }

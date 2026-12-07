@@ -47,13 +47,13 @@ const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 void TWindowSubCustomSelect::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u8)(this->state_flags | 2);
+        this->state_flags |= 2;
     }
 }
 
 void TWindowSubCustomSelect::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->state_flags = (u8)(this->state_flags | 1);
+    this->state_flags |= 1;
     this->status_display->set_state(HEADING_STATE_DECIDED);
 }
 
@@ -63,8 +63,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
     NJS_POINT2 range;
     f32 *scroll_y;
     f32 target_y;
-    float row_y;
-    row_y = FUSED_MUL_ADD(51.0f, (f32)((s8)this->row), 6.0f);
+    float row_y = FUSED_MUL_ADD(51.0f, (f32)(s8)this->row, 6.0f);
     target_y = 27.0f + row_y;
     target_y -= 81.0f;
     scroll_y = &this->scroll_offset[1];
@@ -82,8 +81,8 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 row_now;
     u8 row_wrapped;
     u8 rows;
-    ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    ControllerInputContext *window_choice_setting =
+        &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
@@ -115,12 +114,12 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
         }
         row_now = this->row;
         if ((s8)row_now < 0) {
-            this->row = (u8)(row_now + this->row_count);
+            this->row = row_now + this->row_count;
         }
         row_wrapped = this->row;
         rows = this->row_count;
         if ((s8)row_wrapped >= (s8)rows) {
-            this->row = (u8)(row_wrapped - rows);
+            this->row = row_wrapped - rows;
         }
     }
 }
@@ -136,12 +135,9 @@ void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
 
 #pragma fp_contract reset
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     u32 i;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(this->client_index);
     const PaletteAction *e;
     s16 id;
     s16 sub;
@@ -151,7 +147,6 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     f32 y;
     f32 fx;
     f32 fy;
-    p = get_player_by_client_id(this->client_index);
     if (p == NULL) {
         return;
     }
@@ -186,12 +181,9 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     }
 }
 
-#pragma pop
-
 void TWindowSubCustomSelect::render() {
     TWindowSubCustomSelect *window_sub_custom_select = this;
-    WindowDrawContext *draw_context;
-    draw_context = window_sub_custom_select->get_draw_context();
+    WindowDrawContext *draw_context = window_sub_custom_select->get_draw_context();
     window_sub_custom_select->draw_window_frame(draw_context);
     window_sub_custom_select->draw_palette_cells(draw_context);
     window_sub_custom_select->draw_cursor(draw_context);
@@ -200,9 +192,8 @@ void TWindowSubCustomSelect::render() {
 }
 
 void TWindowSubCustomSelect::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
@@ -224,8 +215,8 @@ void TWindowSubCustomSelect::run_task() {
         scroll_bar->increment_counter();
     }
     update_window();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
-    this->cursor_frame = (s32)(this->cursor_frame + 1);
+    this->update_window_entry_list(&this->entry_list);
+    this->cursor_frame += 1;
 }
 
 TWindowSubCustomSelect::~TWindowSubCustomSelect() {
@@ -263,14 +254,14 @@ const PaletteAction custom_select_android_action_table[20] = {
 // clang-format on
 
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
-    : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
-                      (u8 *)get_window_layout_position(16)) {
+    : TWindowAddition(&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
+                      get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
     CharacterAppearanceFields *q;
     const PaletteAction *e;
     WindowHeading *o;
-    m_name = TWindowSubCustomSelect::class_name;
+    m_name = class_name;
     client_index = client;
     player = get_player_by_client_id(client_index);
     if (player == NULL) {

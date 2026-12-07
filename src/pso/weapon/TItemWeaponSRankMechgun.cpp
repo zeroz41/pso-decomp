@@ -8,14 +8,14 @@
 
 TItemWeaponSRankMechgun::~TItemWeaponSRankMechgun() {}
 
-TItem *TItemWeaponSRankMechgun::create(u8 *item) {
+TItem *TItemWeaponSRankMechgun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankMechgun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankMechgun::TItemWeaponSRankMechgun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankMechgun::TItemWeaponSRankMechgun(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = spawn_weapon_impact_effect;
 }

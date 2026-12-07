@@ -7,12 +7,11 @@ UvScrollEntry *scroll_uv_entry_write_cursor;
 s16 *scroll_uv_coordinate_write_cursor;
 
 void collect_scroll_uv_entries(UvScrollBuffer *, GinjaModel *model, s32 id) {
-    s32 hit;
+    s32 hit = 0;
     GinjaVertexArray *e;
     s16 *q;
     s32 i;
     u16 n;
-    hit = 0;
     if (model->primary != 0 && has_texture_scroll_entry(model->primary, (u16)id) == 1) {
         set_ginja_texture_wrap_repeat(model->primary);
         hit = 1;

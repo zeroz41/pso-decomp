@@ -404,7 +404,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void check_death();
     void choose_next_action();
     static void free_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static TBoss1Dragon *get_instance();
     static void select_fireball_particle_table();
     void draw();
@@ -472,7 +472,6 @@ void handle_6x11_dragon_boss_actions(game_subcommand *subcommand);
 void handle_6x12_dragon_boss_actions(game_subcommand *subcommand);
 
 #include <stddef.h>
-#include "pso/system/ByteBlocks.h"
 #define DRAGON_OFFSET(member, offset) LAYOUT_ASSERT(DragonOffset_##member, offsetof(TBoss1Dragon, member) == offset)
 DRAGON_OFFSET(target_id, 0x38C);
 DRAGON_OFFSET(breath_origin, 0x40C);

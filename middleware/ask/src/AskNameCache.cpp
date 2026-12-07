@@ -34,8 +34,7 @@ inline s32 IsSjisLead(u8 c) {
 inline AskCachedNameNode *find_cached_name(char *buf, s16 len, AskCachedNameNode ***plink) {
     AskCachedNameNode *n;
     AskCachedNameNode *prev = NULL;
-    s32 h;
-    h = hash_name(buf);
+    s32 h = hash_name(buf);
     for (n = name_cache_index.heads[h]; n != NULL; n = n->next) {
         s32 r;
         u8 elen = n->encodedRecord[2];
@@ -87,7 +86,7 @@ void relocate_name_record(s32 id) {
         return;
     }
     len = p[2];
-    strncpy(buf, (const char *)p + 3, len);
+    strncpy(buf, (const char *)&p[3], len);
     buf[len] = 0;
     c = buf[0];
     if (c >= 0xA0 && c < 0xF0) {
@@ -162,10 +161,9 @@ s32 lookup_name_prefix(char *name, s16 name_len, AskNameLookupResult *out) {
     s16 len;
     u8 *found;
     s16 pre;
-    s16 blen;
+    s16 blen = 0;
     s32 r;
     s16 m;
-    blen = 0;
     pre = 0;
     out->prefix_length = 0;
     out->match_length = 0;
@@ -269,33 +267,6 @@ s32 store_name_record(char *name, AskRequest *req, s32 attr) {
     return 0;
 }
 
-void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
-    u16 cur;
-    s32 v;
-    u8 *p;
-    u8 *s;
-    cur = record[0];
-    cur += record[1] << 8;
-    v = size + cur;
-    record[0] = v % 256;
-    record[1] = v / 256;
-    p = record + cur;
-    *p++ = msg->x7;
-    *p++ = attr;
-    if (msg->x8 != 0 || msg->x7 >= 0x2D) {
-        *p++ = msg->x8;
-    }
-    s = msg->text;
-    while (*s != 0) {
-        if (IsSjisLead(*s)) {
-            *p++ = *s++;
-        } else {
-            *p++ = 0xFF;
-        }
-        *p++ = *s++;
-    }
-}
-
 inline void copy_record_text(u8 *s, u8 *p) {
     while (*s != 0) {
         if (IsSjisLead(*s)) {
@@ -306,6 +277,24 @@ inline void copy_record_text(u8 *s, u8 *p) {
         *p++ = *s++;
     }
 }
+
+void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
+    u16 cur = record[0];
+    s32 v;
+    u8 *p;
+    cur += record[1] << 8;
+    v = size + cur;
+    record[0] = v % 256;
+    record[1] = v / 256;
+    p = record + cur;
+    *p++ = msg->x7;
+    *p++ = attr;
+    if (msg->x8 != 0 || msg->x7 >= 0x2D) {
+        *p++ = msg->x8;
+    }
+    copy_record_text(msg->text, p);
+}
+
 void build_message_packet(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     u8 unused[8];
     *record++ = size % 256;
@@ -376,8 +365,6 @@ s32 AskRequest::calc_message_length() const {
 #define ASK_CACHE_INDEX(base) (&name_cache_index)
 #endif
 
-#pragma push
-#pragma opt_common_subs off
 // The caller supplies the copied, terminated name. The stopping node and its
 // predecessor link are both needed by insertion and page rotation.
 inline AskCachedNameNode *find_cached_name_link(
@@ -385,9 +372,8 @@ inline AskCachedNameNode *find_cached_name_link(
     s16 wanted;
     s32 bucket;
     AskCachedNameNode *node;
-    AskCachedNameNode *previous;
+    AskCachedNameNode *previous = NULL;
     u8 recordLength;
-    previous = NULL;
     u8 first = (u8)name[0];
     if (first >= 0xA0 && first < 0xF0) {
         bucket = first - 0xA0;
@@ -416,16 +402,14 @@ inline AskCachedNameNode *find_cached_name_link(
     }
     return node;
 }
-inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
+inline s32 read_name_image_bytes(s32 handle, void *image, s32 length) {
     return aram_read_thunk(handle, image, length);
 }
 // Keep the fixed cache-image read distinct from its byte-count adapter; their
 // native inline lifetimes also determine the rebuild name-buffer offset.
-inline s32 read_cached_name_image(s32 handle, u8 *image) {
+inline s32 read_cached_name_image(s32 handle, AskNameCacheImage *image) {
     return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
-
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -447,8 +431,7 @@ s32 load_name_cache_image(void) {
     if (seek_or_reopen(0x1400) == -1) {
         return -1;
     }
-    s32 readCount = (s32)read_cached_name_image(
-            ask_file_handle, reinterpret_cast<u8 *>(&name_cache_image));
+    s32 readCount = read_cached_name_image(ask_file_handle, &name_cache_image);
     if (readCount != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
         return -1;
     }
@@ -565,4 +548,3 @@ void init_name_cache(void) {
 }
 
 #pragma pop
-

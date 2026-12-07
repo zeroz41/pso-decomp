@@ -11,7 +11,7 @@ struct TObjNpcCloakroomBase : public TObjNpcFemale {
     virtual ~TObjNpcCloakroomBase();
     virtual void play_voice();
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void destroy_static_instance();
     static void load_shared_resource();
     static const char *name;

@@ -43,7 +43,8 @@ public:
     virtual void close() = 0;
     virtual void recv() = 0;
     virtual short send(u8 *data) = 0;
-    virtual short send(u8 *data, size_t size) = 0;
+    // A TCP send encrypts data in place.
+    virtual short send(void *data, size_t size) = 0;
 
     int resolve_domain(const char *domain);
     void set_ip_address(u32 addr);

@@ -8,6 +8,7 @@
 
 struct SceneMaterialSection;
 struct NJS_OBJECT;
+struct GvrTexture;
 struct Vec;
 
 // One record of the area's texture UV animations (texture_animation_buffer).
@@ -39,7 +40,7 @@ struct SceneMaterialInfoFile {
 struct TextureWaveEntry {
     s16 texture_index;
     u8 pad_02[2];
-    u8 *image;
+    GvrTexture *image;
     u8 *displacement_map; /* width * height x offsets, then as many y offsets */
 };
 

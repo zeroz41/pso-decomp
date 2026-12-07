@@ -230,8 +230,7 @@ void start_ipcp_after_auth(PppProtoBlocks *blocks) {
 }
 
 void reset_connection_slot(PppFsm *self) {
-    PppProtoBlocks *sub;
-    sub = self->blocks;
+    PppProtoBlocks *sub = self->blocks;
     sub->phase = 4;
     fsm_lowerdown(&sub->ipcp);
     PP_pap_down(&sub->pap);
@@ -246,9 +245,8 @@ void mark_lcp_starting(PppFsm *fsm) {
 }
 
 void reset_lcp_options(PppFsm *self) {
-    LcpOpts *s;
+    LcpOpts *s = self->lcp_opts;
     s32 t;
-    s = self->lcp_opts;
     if (s->local.want.mask & 0x20) {
         get_time_ms(&t);
         s->local.want.magic += t;
@@ -271,7 +269,7 @@ s16 recv_lcp_config_reject(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     if (msg->id != fsm->id) {
         return -1;
     }
-    while (left > 0 && (s16)read_2_bytes((opt), &src) != -1) {
+    while (left > 0 && (s16)read_2_bytes(opt, &src) != -1) {
         len = opt[1];
         left -= len;
         if (left < 0) {
@@ -305,7 +303,7 @@ s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     if (msg->id != fsm->id) {
         return -1;
     }
-    while (remaining > 0 && (s16)read_2_bytes((hdr), &src) != -1) {
+    while (remaining > 0 && (s16)read_2_bytes(hdr, &src) != -1) {
         remaining -= hdr[1];
         if (remaining < 0) {
             return -1;
@@ -334,8 +332,7 @@ s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
 #pragma pop
 void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame **src);
 static inline void add_lcp_options(PppFrame **pbuf, LcpVals *vals, s16 mask) {
-    s16 i;
-    i = 1;
+    s16 i = 1;
     while (i <= 8) {
         if (mask & (1 << i)) {
             append_lcp_option(pbuf, vals, i, lcp_option_lengths[i], 0);
@@ -360,10 +357,9 @@ static inline PppFrame *build_requested_options(PppFsm *fsm) {
     return t;
 }
 s16 verify_lcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
-    s16 err;
+    s16 err = 0;
     s16 a;
     s16 b;
-    err = 0;
     if (msg->id != fsm->id) {
         return -1;
     }
@@ -453,10 +449,9 @@ s16 recv_lcp_config_request(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
 #define READ_OPTION_U8(src) (ppp_buffer_read(src, lobby_read_byte_buffer, 1) != 1 ? -1 : (s16)lobby_read_byte_buffer[0])
 s16 parse_lcp_option(PppFrame **src, LcpOpts *opts, LcpSide *side, u8 *hdr, s16 remote) {
     s16 len;
-    s16 res;
+    s16 res = 2;
     s32 t;
     s16 lim;
-    res = 2;
     len = hdr[1] - 2;
     switch (hdr[0]) {
     case 1:
@@ -570,8 +565,7 @@ s16 parse_lcp_option(PppFrame **src, LcpOpts *opts, LcpSide *side, u8 *hdr, s16 
 
 PppFrame *build_lcp_config_request(PppFsm *c) {
     PppFrame *obj;
-    LcpOpts *s;
-    s = c->lcp_opts;
+    LcpOpts *s = c->lcp_opts;
     obj = 0;
     obj = init_net_buffer_entry(0);
     if (obj == 0) {
@@ -586,8 +580,7 @@ void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame
     u8 *out;
     u8 *cnt;
     int c;
-    s16 rem;
-    rem = len - 2;
+    s16 rem = len - 2;
     if (*pbuf == NULL) {
         *pbuf = init_net_buffer_entry(1);
         if (*pbuf == NULL) {
@@ -639,7 +632,7 @@ void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame
         break;
     }
     while ((rem--) > 0) {
-        if ((s16)ppp_buffer_read(src, lobby_read_byte_buffer, 1) != 1) {
+        if (ppp_buffer_read(src, lobby_read_byte_buffer, 1) != 1) {
             c = -1;
         } else {
             c = (s16)lobby_read_byte_buffer[0];

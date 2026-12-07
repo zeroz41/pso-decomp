@@ -92,7 +92,6 @@
 const char *me3_stelth_class_name = stelth_class_name;
 const char *me3_stelth_real_class_name = stelth_real_class_name;
 
-extern "C" {
 extern StelthBehaviorParams *me3_stelth_behavior_params_by_variant[];
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
@@ -213,8 +212,8 @@ void TObjEneMe3Stelth::load_shared_resources() {
             (StelthBehaviorParams *)dispatch_shared_handler_a(stelth_param_ids[i]);
     }
     d = me3_stelth_behavior_params_by_variant[0];
-    TObjEneMe3Stelth::set_slot_min_clamped_value(7, d->sword_motion_speed);
-    TObjEneMe3Stelth::set_slot_min_clamped_value(4, d->damage_motion_speed);
+    set_slot_min_clamped_value(7, d->sword_motion_speed);
+    set_slot_min_clamped_value(4, d->damage_motion_speed);
     me3_stelth_render_node_index = 0;
     me3_stelth_body_node_position[0] = 0.0f;
     me3_stelth_body_node_position[1] = 0.0f;
@@ -276,7 +275,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
     }
 }
 
-void *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) {
     return TObjEneMe3StelthReal::create(set_data);
 }
 
@@ -309,9 +308,6 @@ void TObjEneMe3Stelth::set_slot_min_clamped_value(s32 index, f32 speed) {
 TObjEneMe3Stelth::TObjEneMe3Stelth(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = me3_stelth_class_name;
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TObjEneMe3StelthReal::init_common() {
     BmlModelEntry *entry;
@@ -360,8 +356,6 @@ void TObjEneMe3StelthReal::init_common() {
     }
     clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
 }
-
-#pragma pop
 
 TObjEneMe3Stelth::~TObjEneMe3Stelth() {
     if (owned_objects[0] != NULL) {
@@ -521,7 +515,7 @@ void TObjEneMe3Stelth::attack_and_unequip() {
             }
         }
     }
-    play_sound_effect(0x3AA37, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
+    play_sound_effect(0x3AA37, &position, 0, 0);
 }
 
 void TObjEneMe3Stelth::update_player_state_default() {}
@@ -616,8 +610,7 @@ void TObjEneMe3Stelth::init_variant() {
 }
 
 void TObjEneMe3Stelth::create_resta_effect() {
-    s32 f =
-        TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
+    s32 f = clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 
@@ -699,7 +692,7 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= ~1;
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             behavior_flags &= ~0x10000;
         }
         state_step = 0;
@@ -1094,7 +1087,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                             this->state_step = F_ATTACK_STEP_LEAP;
                             this->state_values[0] = (this->destination_distance - 20.0f) / 12.857143f;
                             this->set_invulnerable();
-                            play_sound_effect(0x3A835, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+                            play_sound_effect(0x3A835, &this->position, 0, 0);
                         } else {
                             this->state_step = F_ATTACK_STEP_CANCEL;
                         }
@@ -1126,7 +1119,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                         this->current_target->apply_knockback_from_attacker(this, 3.0f);
                     }
                 }
-                play_sound_effect(0x3A838, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+                play_sound_effect(0x3A838, &this->position, 0, 0);
             }
             this->state_values[0] *= 0.85f;
             this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z,
@@ -1276,7 +1269,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
             if ((this->frame + this->play_speed) >= 15.0f) {
                 this->state_step = BACKSTEP_STEP_JUMP;
                 this->set_invulnerable();
-                play_sound_effect(0x3A835, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+                play_sound_effect(0x3A835, &this->position, 0, 0);
             }
             this->update_ground_contact();
             this->check_collisions();
@@ -1329,7 +1322,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case CAST_TECHNIQUE_STEP_CAST:
             if (test_motion_held()) {
                 create_resta_effect();
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     state_step = CAST_TECHNIQUE_STEP_SUPPORT;
                 } else {
                     state_step = CAST_TECHNIQUE_STEP_WAIT;
@@ -1343,13 +1336,13 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case CAST_TECHNIQUE_STEP_SUPPORT:
             state_timer++;
             if (state_timer == 5) {
-                TTecSifta::create(this, &position,
-                                  TObjEneDD::clamp_frame_index(
-                                      me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
+                TTecSifta::create(
+                    this, &position,
+                    clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
             } else if (state_timer == 10) {
-                TTecDeband::create(this, &position,
-                                   (s32)(TObjEneDD::clamp_frame_index(
-                                       me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
+                TTecDeband::create(
+                    this, &position,
+                    (s32)(clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
                 state_step = CAST_TECHNIQUE_STEP_WAIT;
                 state_timer = 0;
             }
@@ -1358,7 +1351,6 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         update_ground_contact();
         break;
     }
-}
 }
 
 void TObjEneMe3Stelth::state_wait(s32 mode) {
@@ -1435,7 +1427,7 @@ void TObjEneMe3Stelth::state_knockback(s32 reason) {
         this->requested_action = 4;
         this->advance_animation();
         this->set_active();
-        play_sound_effect(0x3A839, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+        play_sound_effect(0x3A839, &this->position, 0, 0);
         break;
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
@@ -1480,7 +1472,7 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
         case DEATH_STEP_FALL_DOWN:
             advance_animation();
             if (is_passing_frame(18.0f) || is_passing_frame(28.0f)) {
-                play_sound_effect(0x3A836, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
+                play_sound_effect(0x3A836, &position, 0, 0);
             }
             if (test_motion_held()) {
                 state_step = DEATH_STEP_DELAY;
@@ -1508,7 +1500,7 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
                 v.x = __fmadds(20.0f, sin_table_lookup(rotation.y), v.x);
                 v.z = __fmadds(20.0f, cos_table_lookup(rotation.y), v.z);
                 trigger_dell_biter_events(&v);
-                play_sound_effect(0x3AD3A, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
+                play_sound_effect(0x3AD3A, &position, 0, 0);
             }
             update_ground_contact();
             break;
@@ -1647,7 +1639,7 @@ void TObjEneMe3Stelth::render() {
         update_player_state_default();
         update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -1736,7 +1728,7 @@ void TObjEneMe3Stelth::render() {
             me3_stelth_render_node_index = 0;
             projection_scroll += 0x222;
             stelth_projection_texture_handle = projection_scroll;
-            set_model_node_callback(TObjEneMe3Stelth::add_instance);
+            set_model_node_callback(add_instance);
             if (stealthed != 0) {
                 set_ginja_draw_list_mask(3);
             }
@@ -1788,10 +1780,10 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
         } else {
             debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_roof);
         }
-        queue_debug_text(pack_debug_text_position(0, 4), (char *)stelth_debug_tecniq_attack);
-        queue_debug_text(pack_debug_text_position(0, 3), (char *)stelth_debug_stelth_on);
-        queue_debug_text(pack_debug_text_position(0, 6), (char *)stelth_debug_stelth_off);
-        queue_debug_text(pack_debug_text_position(0, 5), (char *)stelth_debug_warp);
+        queue_debug_text(pack_debug_text_position(0, 4), stelth_debug_tecniq_attack);
+        queue_debug_text(pack_debug_text_position(0, 3), stelth_debug_stelth_on);
+        queue_debug_text(pack_debug_text_position(0, 6), stelth_debug_stelth_off);
+        queue_debug_text(pack_debug_text_position(0, 5), stelth_debug_warp);
         if (is_alternate_variant()) {
             debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_spigell);
         } else {
@@ -1868,7 +1860,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         this->requested_action = 12;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF1;
+        this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->state_step = STEALTH_ON_STEP_START;
         play_sound_effect(0x3B23B, &this->position, 0, 0);
@@ -1923,7 +1915,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         this->requested_action = 11;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF1;
+        this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->behavior_flags |= 0x40000;
         this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
@@ -1983,7 +1975,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
         this->requested_action = 10;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF8;
+        this->behavior_flags &= ~0x7;
         this->behavior_flags |= 0x10000;
         this->enemy_copy_target_destination();
         this->state_step = CAST_BARTA_STEP_AIM;
@@ -2006,7 +1998,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 if (select_enemy_destination(this, this->destination, 1) != 0) {
                     copy_position_if_valid(this, this->body_center);
                     this->body_center.y += 5.0f;
-                    r = ((TObjEnemy *)this)->enemy_turn_toward_dest(this->movementParameters->turn_speed);
+                    r = enemy_turn_toward_dest(this->movementParameters->turn_speed);
                     enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
                     move_with_wall_slide(this);
                 } else {
@@ -2052,12 +2044,12 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaFoie::create(
                             this, &out, &this->destination,
-                            TObjEneDD::clamp_frame_index(
+                            clamp_frame_index(
                                 me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     } else {
                         TTecGiFoie::create(
                             this, &out,
-                            TObjEneDD::clamp_frame_index(
+                            clamp_frame_index(
                                 me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     }
                 } else {
@@ -2083,7 +2075,6 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     s32 result;
     u32 saved;
     Vec sp;
-    u8 unused[12];
     body = this->bodies;
     saved = body->flags;
     body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
@@ -2121,7 +2112,7 @@ f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayloa
     return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
 }
 
-void *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3StelthReal(tl_04, set_data);
 }
 

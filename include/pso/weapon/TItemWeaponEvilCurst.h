@@ -5,14 +5,14 @@
 
 class TItemWeaponEvilCurst : public TItemWeapon {
 public:
-    TItemWeaponEvilCurst(TObject *parent, u8 *item);
+    TItemWeaponEvilCurst(TObject *parent, TItemData *item);
     virtual ~TItemWeaponEvilCurst();
     virtual void on_equipped();
     virtual void transform_model_node();
     virtual void draw_held_model();
     virtual void update_weapon();
     virtual void emit_marker_effects();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 
     u32 pad_1f8;
     s32 swing_direction; // 1 while swing_angle climbs to 45 degrees, 0 while it falls to -45

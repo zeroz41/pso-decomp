@@ -140,7 +140,7 @@ void TObjEneMe1Canadin::load_resources() {
     canadin_node_origin.x = 0.0f;
     canadin_node_origin.y = 0.0f;
     canadin_node_origin.z = 0.0f;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         bm_ene_me1_mb_resource =
             load_enemy_bml_resource_named(&bm_ene_me1_mb_resource_descriptor, "bm_ene_me1_mb_a.bml");
     } else {
@@ -170,7 +170,7 @@ void TObjEneMe1Canadin::load_resources() {
     }
 }
 
-void *TObjEneMe1Canadin::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1Canadin::create(EnemyPlacement *set_data) {
     return new TObjEneMe1Canadin(tl_04, set_data, 0);
 }
 
@@ -337,14 +337,14 @@ void TObjEneMe1Canadin::run_hit_reaction() {
 void TObjEneMe1Canadin::run_miss_reaction() {}
 
 void TObjEneMe1Canadin::copy_pos() {
-    body_center.x = (f32)position.x;
-    body_center.y = (f32)hover_y;
-    body_center.z = (f32)position.z;
+    body_center.x = position.x;
+    body_center.y = hover_y;
+    body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
 
 void TObjEneMe1Canadin::update_body_colliders() {
-    hover_offset = (f32)(hover_y - position.y);
+    hover_offset = hover_y - position.y;
     if (hover_offset < 30.0f) {
         set_colliders_contact_low();
     } else {
@@ -371,17 +371,17 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     f32 x;
     f32 dist;
 
-    angle = TObjEneDD::get_random_scaled();
+    angle = get_random_scaled();
     f32 ratio = random_ratio();
     dist = __fmadds(30.0f, ratio, 10.0f);
     x = dist * sin_table_lookup(angle);
     out->x = x;
     out->y = 0.0f;
-    out->z = (f32)(dist * cos_table_lookup(angle));
+    out->z = dist * cos_table_lookup(angle);
     vec3_add_to(out, &position);
 }
 
-CsnHit *TObjEneMe1Canadin::move_xz_on_ground(const Vec *arg) {
+CsnHit *TObjEneMe1Canadin::move_xz_on_ground(Vec *arg) {
     CsnHit *result = TObjEneDD::move_xz_on_ground(arg);
     if (result == NULL) {
         status_flags &= ~0x1000000;
@@ -428,7 +428,7 @@ void TObjEneMe1Canadin::update_upper_hover_height() {
 void TObjEneMe1Canadin::update_angle() {
     rotation.y = approach_angle_limited(
         rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x400);
-    rotation.y = (s32)(s16)rotation.y;
+    rotation.y = (s16)rotation.y;
 }
 
 void TObjEneMe1Canadin::update_move() {
@@ -564,7 +564,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
         break;
     case FADE_OUT:
         if (this->core_color.a > 0.0f) {
-            this->core_color.a = this->core_color.a - 0.06f;
+            this->core_color.a -= 0.06f;
         } else {
             this->core_color.a = 0.0f;
             this->fade_mode = FADE_NONE;
@@ -637,7 +637,7 @@ void TObjEneMe1Canadin::wake_leader() {
 }
 
 int TObjEneMe1Canadin::is_activated() {
-    return (status_flags >> 15) & 0x1;
+    return (status_flags & 0x8000) != 0;
 }
 
 void TObjEneMe1Canadin::set_in_fighter() {
@@ -993,7 +993,7 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
         switch (stage) {
         case FORMATION_STAGE_WAIT:
             if (status_flags & 4) {
-                status_flags &= 0xFFFFFFFB;
+                status_flags &= ~0x4;
                 if (has_status_flag(0x200)) {
                     stage = FORMATION_STAGE_FADE;
                     start_fade_sequence(1);
@@ -1168,8 +1168,6 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     }
 }
 
-#pragma push
-#pragma optimization_level 3
 #pragma fp_contract on
 
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
@@ -1310,7 +1308,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 if (this->is_hover_low() && this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     this->current_target->receive_physical_attack(this, 1.0f);
                     this->current_target->apply_knockback_from_attacker(this, 3.0f);
-                    if ((s32)is_player_entity_id(this->current_target->get_entity_id()) != 0 &&
+                    if (is_player_entity_id(this->current_target->get_entity_id()) != 0 &&
                         is_target_android(this->current_target) && this->random_ratio() < 0.05f) {
                         this->current_target->apply_shock_status();
                         this->current_target->sync_enemy_state(0);
@@ -1349,7 +1347,6 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
 }
 
 #pragma fp_contract reset
-#pragma pop
 
 void TObjEneMe1Canadin::state_orbit(s32 msg) {
     Vec *dir = &this->work_point;
@@ -1718,7 +1715,7 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
         if (stage > 90) {
             stage = 0;
             requested_action = (requested_action + 1);
-            if ((s16)requested_action >= 7) {
+            if (requested_action >= 7) {
                 requested_action = 0;
             }
         }
@@ -1733,14 +1730,14 @@ void TObjEneMe1Canadin::state_move_forward(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        hover_y = (f32)(position.y + hover_height);
+        hover_y = position.y + hover_height;
         work_speed = sin_table_lookup(rotation.y);
         orbit_radius = cos_table_lookup(rotation.y);
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        hover_y = (f32)(position.y + hover_height);
-        body_center.y = (f32)hover_y;
+        hover_y = position.y + hover_height;
+        body_center.y = hover_y;
         move_with_wall_slide_commit(work_speed, orbit_radius, 0.2f);
     case ENEMY_STATE_DECIDE:
     case ENEMY_STATE_LEAVE:
@@ -1798,7 +1795,7 @@ void TObjEneMe1Canadin::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         apply_model_color();
         push_matrix();
@@ -1813,7 +1810,7 @@ void TObjEneMe1Canadin::render() {
             }
         }
         if (draw_now != 0) {
-            if ((s16)mode != STATE_SELF_DESTRUCT) {
+            if (mode != STATE_SELF_DESTRUCT) {
                 me1_canadin_render_node_index = 0;
                 me1_canadin_render_point_cursor = node_points;
                 VecCopy(&node_points[3], &canadin_node3_axis);
@@ -1863,13 +1860,13 @@ void TObjEneMe1Canadin::run_demo_task() {
 #pragma pool_data off
 
 void TObjEneMe1Canadin::render_demo() {
-    if (((s32)get_target_info() != 0) && (kind == 0)) {
+    if ((get_target_info() != 0) && (kind == 0)) {
         if (status_flags & 0x100) {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:IN FIGHTER");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:IN FIGHTER");
         } else if (status_flags & 0x200) {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:OUT FIGHTER");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:OUT FIGHTER");
         } else {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:UNKOWN");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:UNKOWN");
         }
     }
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {
@@ -1879,7 +1876,7 @@ void TObjEneMe1Canadin::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         draw_chunk_object(model);
         pop_matrix();
         end_effect_render();
@@ -1888,7 +1885,7 @@ void TObjEneMe1Canadin::render_demo() {
 
 #pragma pool_data reset
 
-void *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
     return new TObjEneMe1CanadinLeader(tl_04, set_data);
 }
 
@@ -2028,7 +2025,7 @@ int TObjEneMe1CanadinLeader::can_member_attack_target(TObjChara *) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;

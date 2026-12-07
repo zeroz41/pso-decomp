@@ -14,21 +14,19 @@
 #include "AngleUnits.h"
 
 // Yasminkov 7000V (inferred)
-TItem *TItemWeaponYasminkov7000V::create(u8 *item) {
+TItem *TItemWeaponYasminkov7000V::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponYasminkov7000V(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
     state = WEAPON_OPEN_STATE_CLOSED;
-    model_offset.z = 0.0f;
-    model_offset.y = 0.0f;
-    model_offset.x = 0.0f;
+    model_offset.x = model_offset.y = model_offset.z = 0.0f;
 }
 
 TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {}
@@ -40,16 +38,13 @@ void TItemWeaponYasminkov7000V::emit_marker_effects() {
     spawn_particle_effect(&muzzle, 9);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemWeaponYasminkov7000V::update_weapon() {
     Vec casing_velocity;
     s32 casing_angles[3];
     s32 angle;
     switch (this->state) {
     case WEAPON_OPEN_STATE_CLOSING:
-        this->model_offset.y = (f32)(this->model_offset.y - 0.90000004f);
+        this->model_offset.y -= 0.90000004f;
         if (this->model_offset.y <= 0.0f) {
             this->model_offset.y = 0.0f;
             this->state = WEAPON_OPEN_STATE_CLOSED;
@@ -77,8 +72,6 @@ void TItemWeaponYasminkov7000V::update_weapon() {
         break;
     }
 }
-
-#pragma pop
 
 void TItemWeaponYasminkov7000V::transform_model_node() {
     if (get_model_node_counter() == 1) {

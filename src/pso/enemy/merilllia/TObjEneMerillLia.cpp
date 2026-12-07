@@ -205,9 +205,6 @@ TObjEneMerillLia::~TObjEneMerillLia() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEneMerillLia::load_resources() {
     s32 i;
     BmlResource *res;
@@ -246,8 +243,6 @@ void TObjEneMerillLia::load_resources() {
     }
 }
 
-#pragma pop
-
 void TObjEneMerillLia::free_resources() {
     if (merill_lia_rock_stats_table != NULL) {
         delete[] merill_lia_rock_stats_table;
@@ -271,7 +266,7 @@ void TObjEneMerillLia::free_resources() {
     }
 }
 
-void *TObjEneMerillLia::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneMerillLia(parent, setData);
 }
@@ -341,11 +336,8 @@ void TObjEneMerillLia::select_hurt_action() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMerillLia::init_behavior_params() {
-    retreat_frames = (s16)((s32)parameters[3] + 300);
+    retreat_frames = (s32)parameters[3] + 300;
     retreat_chance = parameters[0] - 0.2f;
     if (retreat_chance < 0.0f) {
         retreat_chance = 0.0f;
@@ -359,8 +351,6 @@ void TObjEneMerillLia::init_behavior_params() {
         notice_range = 15.0f;
     }
 }
-
-#pragma pop
 
 void TObjEneMerillLia::render() {
     Vec scale;
@@ -594,9 +584,6 @@ void TObjEneMerillLia::beast_update_group_chase() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMerillLia::beast_idle_update() {
     update_target_near_flag();
     select_move_speed();
@@ -710,8 +697,6 @@ void TObjEneMerillLia::beast_idle_update() {
     clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
-#pragma pop
-
 void TObjEneMerillLia::beast_update_hurt() {
     Vec pos;
 
@@ -725,8 +710,8 @@ void TObjEneMerillLia::beast_update_hurt() {
     rotate_vector_by_matrix(0, &scratch_vec, &scratch_vec);
     pop_matrix();
     vec3_add_to(&pos, &scratch_vec);
-    pos.x = pos.x + velocity.x;
-    pos.z = pos.z + velocity.z;
+    pos.x += velocity.x;
+    pos.z += velocity.z;
     if (check_path_obstructed(this, &pos) == 0) {
         move_with_wall_slide(this);
         velocity.x *= 0.5f;

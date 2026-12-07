@@ -90,7 +90,7 @@ void TItemMagSub::clear_growth_flag() {
 }
 
 void TObject::disallow_rendering_shadows() {
-    m_flags = (u16)(m_flags | DISALLOW_RENDER_SHADOWS);
+    m_flags |= DISALLOW_RENDER_SHADOWS;
 }
 
 #pragma fp_contract on
@@ -123,21 +123,11 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
 
 void TItemMagSub::reset() {
     VecCopy((Vec *)translation_offset, &owner->body_center);
-    rotation_phase[2] = 0;
-    rotation_phase[1] = 0;
-    rotation_phase[0] = 0;
-    drift_phase[2] = 0;
-    drift_phase[1] = 0;
-    drift_phase[0] = 0;
-    translation_phase[2] = 0;
-    translation_phase[1] = 0;
-    translation_phase[0] = 0;
-    drift_offset[2] = 0.0f;
-    drift_offset[1] = 0.0f;
-    drift_offset[0] = 0.0f;
-    rotation_delta[2] = 0;
-    rotation_delta[1] = 0;
-    rotation_delta[0] = 0;
+    rotation_phase[0] = rotation_phase[1] = rotation_phase[2] = 0;
+    drift_phase[0] = drift_phase[1] = drift_phase[2] = 0;
+    translation_phase[0] = translation_phase[1] = translation_phase[2] = 0;
+    drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
+    rotation_delta[0] = rotation_delta[1] = rotation_delta[2] = 0;
     motion = NULL;
 }
 
@@ -170,9 +160,6 @@ void TItemMagSub::run_task() {
         }
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TItemMagSub::update_follow() {
     Vec target;
@@ -215,17 +202,13 @@ void TItemMagSub::update_follow() {
     }
 }
 
-#pragma pop
-
 void TItemMagSub::update_transition() {
     transition_frame += 1.0f;
     if (mag_sub_transition_frames == transition_frame) {
         clear_flags(0x18);
         memset(rotation_delta, 0, sizeof(rotation_delta));
         memset(drift_phase, 0, sizeof(drift_phase));
-        drift_offset[2] = 0.0f;
-        drift_offset[1] = 0.0f;
-        drift_offset[0] = 0.0f;
+        drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
     }
     update_follow();
 }
@@ -278,13 +261,13 @@ void TItemMagSub::render() {
         drawn_node = 0;
         selected_node = 0;
         if (animation != NULL) {
-            set_chunk_model_node_callback(TItemMagSub::update_node_oscillation);
+            set_chunk_model_node_callback(update_node_oscillation);
             set_motion_packed_rotation();
             draw_model_motion(model, animation, animation_frame);
             clear_motion_packed_rotation();
             set_chunk_model_node_callback(0);
         } else {
-            draw_node_tree_with_callback(model, TItemMagSub::update_node_oscillation);
+            draw_node_tree_with_callback(model, update_node_oscillation);
         }
         drawn_node = 0;
         pop_matrix();
@@ -312,7 +295,7 @@ void TItemMagSub::render_shadows() {
         drawn_node = 0;
         selected_node = 0;
         if (animation != NULL) {
-            set_chunk_model_node_callback(TItemMagSub::update_node_oscillation);
+            set_chunk_model_node_callback(update_node_oscillation);
             set_motion_packed_rotation();
             draw_model_motion(model, animation, animation_frame);
             clear_motion_packed_rotation();
@@ -437,9 +420,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
 void TItemMagSub::reset_oscillation(s32 from, s32 to) {
     memset(rotation_delta, 0, sizeof(rotation_delta));
     memset(drift_phase, 0, sizeof(drift_phase));
-    drift_offset[2] = 0.0f;
-    drift_offset[1] = 0.0f;
-    drift_offset[0] = 0.0f;
+    drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
 }
 
 void TItemMagSub::clear_optional_oscillation_flag(TObject *sub) {
@@ -515,7 +496,7 @@ void TItemMagGrowEff::run_task() {
     if (sub != NULL && !sub->all_parents_unqueued_for_destruction()) {
         mag = NULL;
     }
-    if (effect != NULL && (active = mag, active != NULL)) {
+    if (effect != NULL && (active = mag) != NULL) {
         if (active->get_world_position(&position) != 0) {
             if (progress_ticks == 10) {
                 TParticleCtrl::release(effect);

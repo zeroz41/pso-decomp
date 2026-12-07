@@ -33,11 +33,11 @@ const NJS_POINT2 serial_access_window_size = { 470.0f, 32.0f };
 
 TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     char flag[16];
-    u8 save[16];
+    char save[16];
     s32 res;
     bool ok;
     bool go;
-    m_name = TAdEp3Exist::name;
+    m_name = name;
     scroll_window = NULL;
     cursor = NULL;
     callback_window = NULL;
@@ -45,7 +45,7 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     state = STATE_OPEN;
     next_state = STATE_OPEN;
     flag[0] = 0;
-    res = load_and_verify_character_save(flag, (char *)save);
+    res = load_and_verify_character_save(flag, save);
     ok = false;
     if (res != 0) {
         if (flag[0] != 0) {
@@ -161,8 +161,8 @@ void TAdEp3Exist::render() {
     }
 }
 
-void TAdEp3Exist::draw_message_window(void *window, void *frame_context) {
-    ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
+void TAdEp3Exist::draw_message_window(TWindowCallBack *window, WindowDrawContext *frame_context) {
+    window->draw_window_frame(frame_context);
     f32 x =
         320.0f -
         (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, TEXT_PLUS_SAVE_NOTICE_NEXT)) >> 1U);

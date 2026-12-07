@@ -45,7 +45,7 @@ const char *TTecFoie::name = "TTecFoie";
 
 // The facing form (create): flies along the y angle `angle`.
 TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
-    m_name = TTecFoie::name;
+    m_name = name;
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
     }
@@ -71,7 +71,7 @@ void TTecFoie::run_task() {
         queue_destruction();
         return;
     }
-    for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
+    for (i = 0; i < emitter_bands[band].count; i++) {
         if (emitters[i] != 0) {
             ((TParticleCtrl *)emitters[i])->set_position(&position);
         }
@@ -84,7 +84,7 @@ void TTecFoie::run_task() {
 void TTecFoie::render() {}
 
 TTecFoie::~TTecFoie() {
-    for (u32 i = 0; i < TTecFoie::emitter_bands[band].count; ++i) {
+    for (u32 i = 0; i < emitter_bands[band].count; ++i) {
         ((TObject *)emitters[i])->queue_destruction();
     }
     delete[] emitters;
@@ -119,9 +119,9 @@ void TTecFoie::init_projectile_params() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_FOIE].power;
+            params.power *= technique_scale_table[TECHNIQUE_FOIE].power;
         }
     }
     speed = params.speed + (f32)clamp_nonnegative_int(level - 4);
@@ -137,29 +137,27 @@ void TTecFoie::create_particle_emitters() {
     fwd.y = 0;
     fwd.z = angles[2];
     spawn_directional_particle(&position, &fwd, 24);
-    emitters = new void *[TTecFoie::emitter_bands[band].count];
-    for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
+    emitters = new void *[emitter_bands[band].count];
+    for (i = 0; i < emitter_bands[band].count; i++) {
         const TechniqueEmitterSourceRow *b = &TTecFoie::emitter_bands[band].rows[i];
         f = (b->flags & TECHNIQUE_EMITTER_REFRACTION) ? (int)PARTICLE_FLAG_REFRACTION : 0;
-        if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_BACKWARD) {
+        if (emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_BACKWARD) {
             rev.x = angles[0] + ANGLE_DEGREES(180);
             rev.y = 0;
             rev.z = angles[2];
-            emitters[i] =
-                spawn_particle_effect_with_rotation(&position, &rev, TTecFoie::emitter_bands[band].rows[i].entry, f);
-        } else if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_FORWARD) {
-            emitters[i] =
-                spawn_particle_effect_with_rotation(&position, &fwd, TTecFoie::emitter_bands[band].rows[i].entry, f);
+            emitters[i] = spawn_particle_effect_with_rotation(&position, &rev, emitter_bands[band].rows[i].entry, f);
+        } else if (emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_FORWARD) {
+            emitters[i] = spawn_particle_effect_with_rotation(&position, &fwd, emitter_bands[band].rows[i].entry, f);
         } else {
             emitters[i] = spawn_continuous_particle_effect_with_flags(&position, b->entry, f);
         }
         if (emitters[i] != 0) {
-            if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
+            if (emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
                 attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]), TParticleCtrl::get_particle_model(0),
                                       technique_texture_list, 0, 1, 1.0f);
             }
             ((TParticleCtrl *)(emitters[i]))
-                ->set_scale(TTecFoie::emitter_bands[band].rows[i].scale, TTecFoie::emitter_bands[band].rows[i].scale);
+                ->set_scale(emitter_bands[band].rows[i].scale, emitter_bands[band].rows[i].scale);
         }
     }
 }

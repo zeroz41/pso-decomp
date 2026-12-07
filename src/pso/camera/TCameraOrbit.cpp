@@ -39,8 +39,7 @@ void TCameraOrbit::reset_state() {
 
 void TCameraOrbit::follow_player0() {
     Vec focus;
-    TObjPlayer *player;
-    player = get_player_by_client_id(0);
+    TObjPlayer *player = get_player_by_client_id(0);
     if (player != NULL) {
         focus.x = player->position.x;
         focus.y = 10.0f + player->position.y;
@@ -51,8 +50,7 @@ void TCameraOrbit::follow_player0() {
 
 void TCameraOrbit::reset_behind_player() {
     Vec offset;
-    TObjPlayer *player;
-    player = get_player_by_client_id(0);
+    TObjPlayer *player = get_player_by_client_id(0);
     if (player != NULL) {
         yaw = player->rotation.y;
         offset.x = 0.0f;
@@ -82,7 +80,7 @@ void TCameraOrbit::update_orbit_camera() {
             }
             distance = new_distance;
         } else if (buttons & BUTTON_R) {
-            new_distance = new_distance - 2.0f;
+            new_distance -= 2.0f;
             if (new_distance < 15.0f) {
                 new_distance = 15.0f;
             }

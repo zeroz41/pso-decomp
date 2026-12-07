@@ -21,7 +21,6 @@ s32 lbl_805D783C;
 s32 lbl_805D7840;
 s32 lbl_805D7844;
 s32 text_input_mode;
-extern u8 candidate_number_label[];
 
 // Handlers by request id (1..63); unassigned ids return -1.
 typedef s32 (*KeyBoardSoftHandler)(ImeRequestWord *args);
@@ -423,10 +422,9 @@ s32 ask_request_convert_all(ImeRequestWord *args) {
     return 0;
 }
 s32 ask_request_turn_page(ImeRequestWord *args) {
-    s32 err;
+    s32 err = 0;
     char *a;
     char *b;
-    err = 0;
     if (ask_state != 3) {
         return 0;
     }
@@ -451,11 +449,16 @@ s32 ask_request_turn_page(ImeRequestWord *args) {
     }
     return ask_page_node_count;
 }
+
+/* Index of the last candidate node on the current page. */
+inline s32 last_page_node_index(void) {
+    return ask_page_node_count - 1;
+}
+
 s32 handle_list_scroll(ImeRequestWord *args) {
     char *b;
     char *a;
     s32 n;
-    u8 unused[8];
     if (ask_state != 3) {
         return 0;
     }
@@ -473,11 +476,11 @@ s32 handle_list_scroll(ImeRequestWord *args) {
             }
             seek_ask_text_page(n - 1, 1);
         } else {
-            ask_page_node_index = ask_page_node_count - 1;
+            ask_page_node_index = last_page_node_index();
         }
         break;
     case 21:
-        if (ask_page_node_index < ask_page_node_count - 1) {
+        if (ask_page_node_index < last_page_node_index()) {
             ask_page_node_index++;
         } else if (ask_text_next_page(0, 0) == 0) {
             seek_ask_text_page(0, 1);
@@ -523,16 +526,14 @@ s32 ask_request_convert(ImeRequestWord *args) {
 s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     u16 buf[4];
     s32 cnt;
-    u8 *src;
-    u8 *dst;
+    u8 *src = args[0].bytes;
+    u8 *dst = args[1].bytes;
     u16 flag;
     u16 *p;
     s32 n;
     s32 r;
     u16 *q;
     u16 c;
-    src = args[0].bytes;
-    dst = args[1].bytes;
     if (args[-1].value == 0xF) {
         flag = 0x4100;
     } else {

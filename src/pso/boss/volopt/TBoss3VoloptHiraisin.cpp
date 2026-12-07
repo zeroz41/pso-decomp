@@ -115,14 +115,14 @@ TBoss3VoloptHiraisin::~TBoss3VoloptHiraisin() {
     free_collision_body_parts(this);
 }
 
-void *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptHiraisin(tl_04, set_data);
 }
 
 void TBoss3VoloptHiraisin::init_models() {
     TBreakUpMdlData *breakup;
     volopt_hiraisin_resources = boss3_volopt_resources;
-    volopt_hiraisin_spin_node = find_model_node(get_bml_model((BmlResource *)boss3_volopt_resources, 16), 11);
+    volopt_hiraisin_spin_node = find_model_node(get_bml_model(boss3_volopt_resources, 16), 11);
     volopt_hiraisin_spin_node->evalflags &= ~NJD_EVAL_UNIT_ANG;
     breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 16));
     volopt_hiraisin_breakup_model = breakup;
@@ -257,7 +257,7 @@ void TBoss3VoloptHiraisin::update_drop() {
         break;
     case DROP_STEP_FALL:
         advance_animation();
-        position.y = position.y + velocity.y;
+        position.y += velocity.y;
         if (position.y <= 4.6f) {
             position.y = 4.6f;
             state = DROP_STEP_LAND;
@@ -339,7 +339,7 @@ void TBoss3VoloptHiraisin::update_descend() {
 }
 
 s32 TBoss3VoloptHiraisin::is_grounded() {
-    return (bodies->flags >> 1) & 1;
+    return (bodies->flags & 0x2) != 0;
 }
 
 void TBoss3VoloptHiraisin::exclude_from_lock_on() {

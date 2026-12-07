@@ -53,7 +53,15 @@ struct TBoss6Type2Joint {
     s32 aim_angle;
 };
 
-struct MotionIndexBlock;
+// The body's motion: its TBoss6Type2__motion_table row, that row's mode and the tracks it plays.
+// init_motion_entries clears it with copy_block.
+struct MotionIndexBlock {
+    s32 motion_index;
+    s32 motion_mode;
+    TBoss6Type2MotionTrack motion_tracks[1];
+};
+
+LAYOUT_ASSERT(MotionIndexBlockSize, sizeof(MotionIndexBlock) == 0x24);
 
 // Where the body walks to: the heading and position a 6xA5 action decodes.
 struct Boss6Type2MoveTarget {
@@ -189,9 +197,7 @@ struct TBoss6Type2 : public TObjEnemy {
     u8 pad_479[0x3];
     u32 next_motion; // OlgaFlowType2ActionMsg::next_motion
     Boss6Type2MoveTarget move_target;
-    s32 motion_index; // row of TBoss6Type2__motion_table
-    s32 motion_mode;  // that row's mode
-    TBoss6Type2MotionTrack motion_tracks[1];
+    MotionIndexBlock motion_state;
     s32 rock_damage;          // base damage of a rock pushed into a player, name inferred
     s32 possessed_damage;     // what a hit on the boss does to the possessed player, name inferred
     s32 dpb_damage_threshold; // should_use_dpb: damage_total at which the DPB state is used
@@ -355,7 +361,6 @@ struct TBoss6Type2 : public TObjEnemy {
     void update_charge_timer();
     void init_attack_timers();
     void send_state_action();
-    void turn_toward_target();
     // Battle action handlers (enter / idle / update; table rows: enter / idle / update)
     void update_attack_timer();
     void update_death_sequence();

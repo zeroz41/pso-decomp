@@ -15,14 +15,14 @@ s32 s_rank_shot_marker_offsets[5] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), 
 
 TItemWeaponSRankShot::~TItemWeaponSRankShot() {}
 
-TItem *TItemWeaponSRankShot::create(u8 *item) {
+TItem *TItemWeaponSRankShot::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankShot(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     barrel_angle = ANGLE_DEGREES(45);
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_gun_shot;

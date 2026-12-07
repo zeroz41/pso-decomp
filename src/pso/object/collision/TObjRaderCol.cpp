@@ -26,7 +26,7 @@ TObjRaderCol::TObjRaderCol(TObject *parent, ObjectSetData *set_data) : TObjBase(
     m_name = rader_col_name;
     apply_object_set_data(set_data);
     radius = scale.x;
-    id = (s32)set_params[0];
+    id = set_params[0];
     state = STATE_BLOCK_REGION;
     delay = 3;
     disallow_rendering();
@@ -71,11 +71,10 @@ void TObjRaderCol::check_local_player_in_range() {
 }
 
 void TObjRaderCol::check_any_player_in_range() {
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 j;
     TObjPlayer *p;
-    found = 0;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0 && p->is_body_collision_inactive()) {
@@ -142,20 +141,20 @@ void TObjRaderIcon::initialize_from_placement() {
     first_switch = 0;
     size = 1.0f;
     color = 0;
-    color_mode = (s32)this->set_params[0];
+    color_mode = this->set_params[0];
     if (color_mode < 0) {
         color_mode = 0;
     }
     if (color_mode > 1) {
         color_mode = 1;
     }
-    size = (f32)this->scale.x;
+    size = this->scale.x;
     if (size < 0.0f) {
         size = 0.0f;
     }
-    color = (s32)this->set_params[2];
-    switch_count = (s32)(u16)((s32)this->set_params[1] >> 16);
-    first_switch = (s32)(u16)this->set_params[1];
+    color = this->set_params[2];
+    switch_count = (u16)(this->set_params[1] >> 16);
+    first_switch = (u16)this->set_params[1];
     if (switch_count < 0) {
         switch_count = 0;
     }

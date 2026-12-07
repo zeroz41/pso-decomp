@@ -11,6 +11,7 @@
 
 struct NJS_POINT2;
 struct PlayerLevelStats;
+struct SymbolChatPayload;
 struct TWindowTradeRequest;
 struct TWindowTimer;
 class TWindowArea;
@@ -110,7 +111,7 @@ struct TWindowCtrl : public TObject {
     static const NJS_POINT2 *get_message_by_type(s8 type, s32 client_id);
     static void release_slot(s8 *slot);
     static void close_windows_by_flags(u16 flags);
-    static TWindowFukidasi *open_balloon(u16 player, u8 *text, s32 flags, s32 client);
+    static TWindowFukidasi *open_balloon(u16 player, SymbolChatPayload *payload, s32 flags, s32 client);
     static TWindowFukidasi *open(u16 id, const char *text, s32 flags);
     static TWindowFukidasi *open_default(u16 id, const char *text);
     static void create_level_up_window(const PlayerLevelStats *stats, s32 client);

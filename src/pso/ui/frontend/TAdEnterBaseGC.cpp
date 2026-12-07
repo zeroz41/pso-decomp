@@ -68,7 +68,7 @@ const s32 serial_keyboard_field_width_table[4] = { 10, 12, 8, 31 };
 // The anchor of the centred prompt text.
 const f32 enter_base_text_anchor[2] = { 320.0f, 250.0f };
 
-const f32 serial_keyboard_position_table[4][2] = {
+const NJS_POINT2 serial_keyboard_position_table[4] = {
     { 234.0f, 500.0f }, { 234.0f, 500.0f }, { 256.0f, 230.0f }, { 87.0f, 500.0f }
 };
 
@@ -111,7 +111,7 @@ s32 is_pso_pass_save_accepted(void) {
 }
 
 TAdEnterBaseGC::TAdEnterBaseGC(TObject *parent) : TObject(parent) {
-    m_name = TAdEnterBaseGC::class_name;
+    m_name = class_name;
     reset(SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
 }
 
@@ -133,7 +133,7 @@ TAdEnterBaseGC::~TAdEnterBaseGC() {
 void TAdEnterBaseGC::reset(serial_entry_field field) {
     this->close_delay_ticks = 0;
     this->pending_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
-    TAdEnterBaseGC::entry_mode = field;
+    entry_mode = field;
     input_valid = 0;
     prev_input_valid = 0;
     this->m_28 = 0;
@@ -146,7 +146,7 @@ void TAdEnterBaseGC::reset(serial_entry_field field) {
 void TAdEnterBaseGC::create_parts() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    if (TAdEnterBaseGC::entry_mode == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
+    if (entry_mode == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         this->select_cursor =
             new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
                                reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
@@ -252,27 +252,26 @@ void clear_serial_buffer() {
 }
 
 s32 TAdEnterSerialAccessGC::has_serial_input(TObject *parent, serial_entry_field field) {
-    return (s8)*get_serial_text(parent, field) ? 1 : 0;
+    return *get_serial_text(parent, field) ? 1 : 0;
 }
 
-u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, serial_entry_field field) {
+const char *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, serial_entry_field field) {
     if (field == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
-        return (u8 *)"";
+        return "";
     }
     if (field == SERIAL_ENTRY_FIELD_PASSWORD && !is_pso_pass_save_accepted()) {
-        return (u8 *)"";
+        return "";
     }
     if (TAdSinglePlyChrSelectGC::get_instance()->serial_number[0] != 0) {
         switch (field) {
         case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
-            return (u8 *)TAdEnterSerialAccessGC::serial_to_hex_string(
-                TAdSinglePlyChrSelectGC::get_instance()->serial_number);
+            return serial_to_hex_string(TAdSinglePlyChrSelectGC::get_instance()->serial_number);
         case SERIAL_ENTRY_FIELD_ACCESS_KEY:
-            return (u8 *)TAdSinglePlyChrSelectGC::get_instance()->access_key;
+            return TAdSinglePlyChrSelectGC::get_instance()->access_key;
         case SERIAL_ENTRY_FIELD_PASSWORD:
-            return (u8 *)TAdSinglePlyChrSelectGC::get_instance()->password;
+            return TAdSinglePlyChrSelectGC::get_instance()->password;
         }
-    } else if (serial_access_entered_value_table[field] == TAdEnterSerialAccessGC::get_serial_seed()) {
+    } else if (serial_access_entered_value_table[field] == get_serial_seed()) {
         switch (field) {
         case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
             return get_raw_serial_input_buffer();
@@ -282,7 +281,7 @@ u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, serial_entry_field f
             return get_password_input_buffer();
         }
     }
-    return (u8 *)"";
+    return "";
 }
 
 TWindowBase *show_message_window(void *owner, s32 message_index) {
@@ -307,9 +306,9 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
     if (kb == NULL) {
         return NULL;
     }
-    kb->set_sub_position((u8 *)serial_keyboard_position_table[field]);
+    kb->set_sub_position(const_cast<NJS_POINT2 *>(&serial_keyboard_position_table[field]));
     if (has_serial_input(parent, field) != 0) {
-        kb->set_text((char *)get_serial_text(parent, field));
+        kb->set_text(get_serial_text(parent, field));
     }
     if (field != SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         kb->set_composer_flag62_bit4();
@@ -317,9 +316,8 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
     return kb;
 }
 
-void render_entry_window(void *window, void *context) {
-    WindowDrawContext *draw_context = (WindowDrawContext *)context;
-    ((TWindowBase *)window)->draw_window_frame(draw_context);
+void render_entry_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
+    window->draw_window_frame(draw_context);
     draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f,
                           get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     switch (TAdEnterBaseGC::entry_mode) {

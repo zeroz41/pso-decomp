@@ -48,7 +48,7 @@ void TWindowSubAreaMapDisp::update_manual_scroll() {
 }
 
 TWindowSubAreaMap::TWindowSubAreaMap(TObject *parent, s32 client) : TObject(parent) {
-    this->m_name = TWindowSubAreaMap::class_name;
+    this->m_name = class_name;
     parent_menu = static_cast<TWindowMainMenu *>(parent);
     this->client = client;
     map_disp = new TWindowSubAreaMapDisp();

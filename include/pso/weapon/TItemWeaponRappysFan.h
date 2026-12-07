@@ -7,8 +7,8 @@ class TItemWeaponRappysFan : public TItemWeapon {
 public:
     virtual ~TItemWeaponRappysFan();
     virtual void emit_marker_effects();
-    TItemWeaponRappysFan(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponRappysFan(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

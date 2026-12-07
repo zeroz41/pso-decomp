@@ -53,7 +53,7 @@ const char *opening_movie_path_table[10] = {
 };
 
 int TAdSelectGameModeGC::get_mode_data() {
-    return TAdSelectGameModeGC::cached_mode_value;
+    return cached_mode_value;
 }
 
 // Plays the opening movie (or, from the lobby keyboard path, the movie of
@@ -167,7 +167,7 @@ s32 verify_game_file_integrity(void) {
                     if (crc & 0x80000000) {
                         crc = (crc << 1) ^ 0x04C11DB7;
                     } else {
-                        crc = crc << 1;
+                        crc <<= 1;
                     }
                 }
             }

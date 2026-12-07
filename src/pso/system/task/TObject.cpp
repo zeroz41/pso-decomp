@@ -1,5 +1,4 @@
 // Implements both TObject and TMainTask; they were one source file.
-#define TOBJECT_CPP
 
 #include "pso/system/THeap.h"
 #include "pso/system/task/TMainTask.h"
@@ -39,6 +38,56 @@ u32 old_render_flags;
 u32 render_shadow_flags;
 u32 old_render_shadow_flags;
 
+#define _delete_children()                                                                                             \
+    {                                                                                                                  \
+        while (m_down != NULL) {                                                                                       \
+            delete m_down;                                                                                             \
+        }                                                                                                              \
+    }
+#define add_parent(parent, set_parent)                                                                                 \
+    {                                                                                                                  \
+        if (set_parent) {                                                                                              \
+            m_up = parent;                                                                                             \
+        }                                                                                                              \
+        if (parent == NULL) {                                                                                          \
+            m_prev = this;                                                                                             \
+            m_next = NULL;                                                                                             \
+        } else {                                                                                                       \
+            TObject *child = parent->m_down;                                                                           \
+            if (child != NULL) {                                                                                       \
+                m_prev = child->m_prev;                                                                                \
+                m_next = NULL;                                                                                         \
+                child->m_prev->m_next = this;                                                                          \
+                child->m_prev = this;                                                                                  \
+            } else {                                                                                                   \
+                m_prev = this;                                                                                         \
+                parent->m_down = this;                                                                                 \
+                m_next = NULL;                                                                                         \
+            }                                                                                                          \
+        }                                                                                                              \
+    }
+#define remove_parent()                                                                                                \
+    {                                                                                                                  \
+        if (m_up != NULL) {                                                                                            \
+            if (m_prev == this) {                                                                                      \
+                m_up->m_down = NULL;                                                                                   \
+            } else if (m_up->m_down == this) {                                                                         \
+                m_up->m_down = m_next;                                                                                 \
+                m_prev->m_next = NULL;                                                                                 \
+                if (m_next != NULL) {                                                                                  \
+                    m_next->m_prev = m_prev;                                                                           \
+                }                                                                                                      \
+            } else {                                                                                                   \
+                m_prev->m_next = m_next;                                                                               \
+                if (m_next != NULL) {                                                                                  \
+                    m_next->m_prev = m_prev;                                                                           \
+                } else {                                                                                               \
+                    m_up->m_down->m_prev = m_prev;                                                                     \
+                }                                                                                                      \
+            }                                                                                                          \
+        }                                                                                                              \
+    }
+
 TObject::TObject(TObject *parent) {
     m_flags = NONE;
     m_up = parent;
@@ -72,23 +121,26 @@ void TObject::run_tasks() {
         TObject *node = child;
         child = child->m_next;
         if (node->m_flags & DISALLOW_UPDATE) {
-            if (node->m_flags & QUEUE_DESTRUCTION &&
-                (node->m_flags &= ~QUEUE_DESTRUCTION, !(node->m_flags & DISALLOW_DESTRUCTION))) {
-                delete node;
-            } else {
-                if (node->m_flags & CHILD_QUEUE_DESTRUCTION) {
-                    node->delete_children();
-                    node->run_task();
-                    node->m_flags &= ~CHILD_QUEUE_DESTRUCTION;
-                }
-
-                if (node->m_flags & SUSPEND_UPDATE) {
+            if (node->m_flags & QUEUE_DESTRUCTION) {
+                node->m_flags &= ~QUEUE_DESTRUCTION;
+                if (!(node->m_flags & DISALLOW_DESTRUCTION)) {
+                    delete node;
                     continue;
                 }
+            }
 
-                if (node->m_flags & PAUSE_UPDATE) {
-                    continue;
-                }
+            if (node->m_flags & CHILD_QUEUE_DESTRUCTION) {
+                node->delete_children();
+                node->run_task();
+                node->m_flags &= ~CHILD_QUEUE_DESTRUCTION;
+            }
+
+            if (node->m_flags & SUSPEND_UPDATE) {
+                continue;
+            }
+
+            if (node->m_flags & PAUSE_UPDATE) {
+                continue;
             }
         } else {
             node->run_task();

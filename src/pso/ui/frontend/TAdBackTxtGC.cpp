@@ -33,7 +33,7 @@ void free_texture_f256_backtext() {
 }
 
 TAdBackTxtGC::TAdBackTxtGC(TObject *parent) : TObject(parent) {
-    m_name = TAdBackTxtGC::name;
+    m_name = name;
     frame = -1;
     m_depth = 0.0025641026f;
     render_direct = 1;
@@ -46,7 +46,7 @@ void TAdBackTxtGC::run_task() {
         frame = 0;
         return;
     }
-    frame = frame + 1;
+    frame += 1;
 }
 
 void TAdBackTxtGC::render() {

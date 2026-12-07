@@ -6,8 +6,6 @@
 #include "pso/system/byteswap.h"
 
 struct stats {
-    void bswap();
-
     short atp;
     short mst;
     short evp;

@@ -16,7 +16,7 @@ NJS_TEXLIST *TAdGameStartLineGC::texture_list;
 TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
     TAdGameStartLineGC *self = this;
     s32 i;
-    self->m_name = TAdGameStartLineGC::name;
+    self->m_name = name;
     self->m_left_x = 27.0f;
     self->m_left_y = 191.0f;
     self->m_right_x = 613.0f;
@@ -25,7 +25,7 @@ TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
     self->m_frame = -1;
     self->m_scale_x = 3.0f;
     self->m_scale_y = 3.0f;
-    TAdGameStartLineGC::texture_list = get_multiplay_texture_list();
+    texture_list = get_multiplay_texture_list();
     self->m_rest[0].x0 = self->m_left_x;
     self->m_rest[0].y0 = self->m_left_y;
     self->m_rest[0].x1 = 384.0f + self->m_left_x;

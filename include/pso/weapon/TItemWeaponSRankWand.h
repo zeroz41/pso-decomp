@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankWand : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankWand(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankWand(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankWand();
     virtual void start_attack_effect();
 };

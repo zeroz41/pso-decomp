@@ -5,8 +5,8 @@
 
 const char *TWindowAddition::class_name = "TWindowAddition";
 
-void TWindowAddition::init_addition(u8 *) {
-    m_name = TWindowAddition::class_name;
+void TWindowAddition::init_addition(WindowDescriptor *) {
+    m_name = class_name;
     scroll_offset[0] = 0.0f;
     scroll_offset[1] = 0.0f;
     set_position_xy(1.0f, 1.0f);

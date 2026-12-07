@@ -122,7 +122,7 @@ void TObjEneBalClawClaw::init() {
     this->hover_height_max = 40.0f;
     this->hover_height = this->hover_height_min;
     this->clear_attack_flag();
-    VecCopy(&this->move_origin, (const Vec *)VecCopy(&this->move_destination, &this->position));
+    VecCopy(&this->move_origin, VecCopy(&this->move_destination, &this->position));
     this->clear_lobby_object_state();
 }
 
@@ -130,7 +130,7 @@ TObjEneBalClawClaw::~TObjEneBalClawClaw() {
     free_collision_body_parts(this);
 }
 
-void *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBalClawClaw(control, set_data);
 }
@@ -405,7 +405,7 @@ void TObjEneBalClawClaw::update_attack() {
         behavior_flags &= ~8;
         state = requested_action = 1;
         break;
-    case 1: {
+    case STATE_RUN: {
         if (target == NULL) {
             reset_active_state();
             return;
@@ -439,7 +439,7 @@ void TObjEneBalClawClaw::update_attack() {
         break;
     }
     case 3:
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             reset_active_state();
         }
@@ -511,7 +511,7 @@ void TObjEneBalClawClaw::render() {
             select_actor_lighting(this);
             toggle_particle_effect();
             push_matrix();
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 post_translate_matrix(&position.x);
                 rotate_matrix_x(0, rotation.x);
@@ -592,7 +592,10 @@ s32 TObjEneBalClawClaw::check_active() {
     if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
-    return (u32)__cntlzw(behavior_flags & 0x10000000) >> 5;
+    if (behavior_flags & 0x10000000) {
+        return 0;
+    }
+    return 1;
 }
 
 void TObjEneBalClawClaw::join_body(u16 body_id) {

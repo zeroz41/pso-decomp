@@ -15,7 +15,7 @@ int LabelValueRow::is_flag_4_set() {
     return flags & 4;
 }
 
-LabelValueRow::LabelValueRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+LabelValueRow::LabelValueRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     height = 18.0f;
     color = -1;
     label = NULL;
@@ -57,14 +57,14 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
 
     delete[] label;
     label = NULL;
-    if (label_text != 0U) {
+    if (label_text != NULL) {
         len = measure_string_len(label_text);
         label = new char[len + 1];
         strncpy(label, label_text, (u32)len + 1);
     }
     this->id = id;
     flags |= 0x15;
-    x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width((char *)label_text));
+    x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width(label_text));
 }
 
 #pragma pop

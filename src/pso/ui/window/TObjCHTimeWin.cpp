@@ -11,7 +11,7 @@ TObjCHTimeWin *create_ch_time_win(TObject *parent) {
 }
 
 TObjCHTimeWin::TObjCHTimeWin(TObject *parent) : TObject(parent) {
-    m_name = TObjCHTimeWin::class_name;
+    m_name = class_name;
     timer_created = 0;
 }
 
@@ -19,12 +19,12 @@ TObjCHTimeWin::~TObjCHTimeWin() {}
 
 void TObjCHTimeWin::init_timer(void) {
     TWindowCtrl::create_alt_timer();
-    TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value);
+    TWindowCtrl::set_timer_window_time(timer_value);
 }
 
 void TObjCHTimeWin::run_task() {
     if (timer_created != 0) {
-        TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value);
+        TWindowCtrl::set_timer_window_time(timer_value);
         return;
     }
     if (has_window_task_root() == 1) {

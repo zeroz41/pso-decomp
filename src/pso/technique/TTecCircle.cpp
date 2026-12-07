@@ -167,7 +167,7 @@ void TTecCircle::render() {
 }
 
 void TTecReverser::apply_params(TechniqueParams *params, s32 level) {
-    params->power = params->power + (f32)level;
+    params->power += (f32)level;
     this->speed = params->speed;
     this->lifetime = params->range;
 }

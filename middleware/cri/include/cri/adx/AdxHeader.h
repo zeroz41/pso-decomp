@@ -36,7 +36,7 @@ struct AdxHeader {
 // --- C functions defined in AdxHeader.cpp ---
 extern "C" {
 // The ADX header's data offset (len), encoding type (above 4 is AHX), block layout, rate and length.
-s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, u8 *encoding, s8 *bits, s8 *block_bytes, u8 *channels, s32 *rate, s32 *samples, s32 *block_samples);
+s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, s8 *encoding, s8 *bits, s8 *block_bytes, s8 *channels, s32 *rate, s32 *samples, s32 *block_samples);
 s32 adx_parse_header_cutoff(u8 *hdr, s32 size, u16 *cutoff);
 // The loop block of an ADX header; only loop type 1 is accepted.
 s32 adx_parse_header_loop(u8 *hdr, s32 size, s32 *loop_enabled, s16 *loop_type, s16 *loop_count, s32 *loop_start_sample, s32 *loop_start_byte, s32 *loop_end_sample, s32 *loop_end_byte);

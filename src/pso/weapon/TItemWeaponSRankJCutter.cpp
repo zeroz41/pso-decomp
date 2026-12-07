@@ -21,10 +21,7 @@ void init_slicer_launch_state(SlicerLaunchState *s) {
     s->attack_kind = -1;
     s->combo_stage = -1;
     s->damage_multiplier = 1.0f;
-    s->color.b = 0.0f;
-    s->color.g = 0.0f;
-    s->color.r = 0.0f;
-    s->color.a = 0.0f;
+    s->color.a = s->color.r = s->color.g = s->color.b = 0.0f;
     s->spin_velocity = -ANGLE_DEGREES(60);
 }
 
@@ -37,14 +34,14 @@ void enlarge_s_rank_j_cutter_blade(TObject *object) {
     }
 }
 
-TItem *create_s_rank_j_cutter_weapon(u8 *owner) {
-    if (owner != NULL) {
-        return new TItemWeaponSRankJCutter(tl_05, owner);
+TItem *create_s_rank_j_cutter_weapon(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankJCutter(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankJCutter::TItemWeaponSRankJCutter(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankJCutter::TItemWeaponSRankJCutter(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

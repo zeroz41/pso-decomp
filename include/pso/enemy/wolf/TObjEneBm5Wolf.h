@@ -164,7 +164,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void remove_from_pack_member_list();
     void add_to_pack_member_list();
     static void free_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     void flanking_state(s32 event);
     void howling_state(s32 event);

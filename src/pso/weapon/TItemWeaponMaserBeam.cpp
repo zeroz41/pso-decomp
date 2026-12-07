@@ -8,14 +8,14 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/player/TargetCursorList.h"
 
-TItem *TItemWeaponMaserBeam::create(u8 *item) {
+TItem *TItemWeaponMaserBeam::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMaserBeam(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 

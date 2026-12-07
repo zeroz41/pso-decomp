@@ -7,8 +7,8 @@
 
 class TItemWeaponYasminkov7000V : public TItemWeapon {
 public:
-    TItemWeaponYasminkov7000V(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponYasminkov7000V(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponYasminkov7000V();
     virtual void update_weapon();
     virtual void emit_marker_effects();

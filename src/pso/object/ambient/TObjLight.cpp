@@ -50,9 +50,9 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     (light)->apply_object_set_data(set_data);
     light->light_room = (s32)set_data->room;
     light->actor_color.a = 0.5f;
-    light->actor_color.r = (f32)light->scale.x;
-    light->actor_color.g = (f32)light->scale.y;
-    light->actor_color.b = (f32)light->scale.z;
+    light->actor_color.r = light->scale.x;
+    light->actor_color.g = light->scale.y;
+    light->actor_color.b = light->scale.z;
     light->actor_direction.x = 0.0f;
     light->actor_direction.y = 0.0f;
     light->actor_direction.z = 0.0f;
@@ -69,8 +69,6 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
 TObjLight::~TObjLight() {
     this->mask_object_set_row_flags(-3);
 }
-
-extern "C" {
 
 // The original reaches the forward vector's initialiser with its own lis/addi, not
 // from a pooled .rodata base: pool_data is off for this function.
@@ -118,7 +116,7 @@ void TObjLight::run_task() {
         matrix_mult_vec(NULL, &fwd, &direction);
         pop_matrices(1);
     }
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
         if ((u8)(get_episode() == EPISODE_1) == 1) {
             direction.z = -1.0f * direction.z;
@@ -127,7 +125,7 @@ void TObjLight::run_task() {
             direction.z = -1.0f * direction.z;
         }
     }
-    if (0.0f != radius) {
+    if (radius != 0.0f) {
         s32 i;
         for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
             TObjPlayer *a = TObjPlayer::get_player_data(i);
@@ -181,4 +179,3 @@ void TObjLight::run_task() {
 #pragma pop
 
 void TObjLight::render() {}
-}

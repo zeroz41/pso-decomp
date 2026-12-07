@@ -52,9 +52,10 @@ struct TObjEneDD : public TObjEnemy {
     virtual void set_colliders_contact_low();
     virtual s32 is_confused();
     virtual void render_minimap_dot();
-    virtual CsnHit *move_xz_on_ground(const Vec *);
+    virtual CsnHit *move_xz_on_ground(Vec *);
     virtual CsnHit *update_ground_contact();
-    virtual CsnHit *snap_to_ground_at(u8 *dest);
+    // Not const: a const target lets CW hoist the loads of target ahead of the stat block read.
+    virtual CsnHit *snap_to_ground_at(Vec *target);
     // The table ends at slot 103 (the word after it is padding): dispatch_action's state handlers
     // start at slot 104 and each subclass declares its own (TObjEneDD_ST f32, TBoss2Mine s32, FlyNest init).
 
@@ -90,9 +91,8 @@ struct TObjEneDD : public TObjEnemy {
     static void inflict_confusion(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_CONFUSE
     static void inflict_poison(TObjChara *attacker, TObjChara *target);
     void emit_effect_at_position(const DragonAttackParams *params);
-    static void emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params);
-    static void emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
-                                  AreaAttackHistory *attack_history);
+    void emit_effect(const Vec *pos, const DragonAttackParams *params);
+    void emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history);
     // Fires the shared DD hitbox (obj_ene_dd_instance) at pos for owner with the given attack.
     static void setup(TObjBase *owner, Vec *pos, DragonAttackParams *params);
     static void setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,
@@ -103,7 +103,7 @@ struct TObjEneDD : public TObjEnemy {
     int has_move_failures(s32 limit);
     CsnHit *enemy_probe_wall_ahead(f32 dx, f32 dz, f32 dist);
     void calc_shot_position(Vec *, f32, f32, f32);
-    CsnHit *try_move_actor_xz_on_ground(const Vec *);
+    CsnHit *try_move_actor_xz_on_ground(Vec *);
     void move_to_wall_clamped_destination(f32 dx, f32 dz, f32 dist);
     CsnHit *move_with_wall_slide_commit(f32 dx, f32 dz, f32 dist);
     void move_with_wall_stop(f32 dx, f32 dz, f32 dist);

@@ -89,7 +89,7 @@ TObjNpcConnoisseur::~TObjNpcConnoisseur() {}
 
 void TObjNpcConnoisseur::load_section_motion() {
     section_id = leader_selection.get_section_id();
-    instance = new BmlResource(1, (BmlResourceDescriptor *)tekker_descriptor_selector_table[section_id], 0, 0, NULL);
+    instance = new BmlResource(1, tekker_descriptor_selector_table[section_id], 0, 0, NULL);
 }
 
 void TObjNpcConnoisseur::destroy_instance() {
@@ -99,7 +99,7 @@ void TObjNpcConnoisseur::destroy_instance() {
     }
 }
 
-void *TObjNpcConnoisseur::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcConnoisseur::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcConnoisseur(control, set_data);
 }

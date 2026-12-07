@@ -18,7 +18,8 @@ struct EnemyPlacement;
 // effects out when it is hit.
 struct TObjEneBm3FlyNest : public TObjEneDD {
     // The mode numbers, by what their handler in dispatch_action does. render_with_state_debug prints
-    // "STATE : NORMAL / FALLEN / DEAD" for the states of those names.
+    // "STATE : NORMAL / FALLEN / DEAD" for the states of those names. The nest falls (STATE_FALL) once a hit
+    // takes it to half its HP.
     enum state_id {
         STATE_APPEAR = 0,       // handle_appear
         STATE_INITIAL_EMIT = 1, // state_initial_emit
@@ -90,7 +91,7 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     void update_replenish();
     void copy_pos();
     static void free_fly();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void init_vertex_table();
 

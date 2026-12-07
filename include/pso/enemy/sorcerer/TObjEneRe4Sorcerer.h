@@ -11,8 +11,8 @@ struct NJS_OBJECT;
 #include <stddef.h>
 
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action (INIT: handle_state; WARP: update_state_machine,
-    // which picks a target and warps to it).
+    // The mode numbers, named after their handlers in dispatch_action (INIT: handle_state, two frames; WARP:
+    // update_state_machine, which picks the farthest player as target and warps next to it).
     enum mode_id {
         MODE_INIT = 0,
         MODE_HIDDEN = 1,
@@ -68,7 +68,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     virtual ~TObjEneRe4Sorcerer();
     virtual void dispatch_action(u32 state, s32 reason);
     virtual void update_body_colliders();
-    virtual CsnHit *move_xz_on_ground(const Vec *);
+    virtual CsnHit *move_xz_on_ground(Vec *);
     virtual CsnHit *update_ground_contact();
     virtual void run_demo_task();
     virtual void render_demo();
@@ -99,7 +99,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     void create_enabled(Vec *anchor, u16 id, s32 set_index);
     void create_disabled(Vec *anchor, u16 id, s32 set_index);
     static void free_bits();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     s32 update_farthest_target(TObjChara *player, f32 *farthest);
 

@@ -69,7 +69,8 @@ void get_isao_trial_params(const char **number, const char **domain, const char 
     pages[11] = "file:/isao/case11/menu.htm";
 }
 
-s32 set_shared_memory_data(u8 *src, u32 size) {
+s32 set_shared_memory_data(const void *data, u32 size) {
+    const u8 *src = (const u8 *)data;
     u8 *dst;
     u32 i;
     if ((s32) shared_memory_ready == 0) {
@@ -168,7 +169,7 @@ s32 get_network_adapter_type(s32 *out_type) {
             cached_adapter_type = 2U;
             break;
         case 67240448:
-            if (exi_read_status_byte() == 0U) {
+            if (exi_read_status_byte() == 0) {
                 *out_type = 5;
                 cached_adapter_type = 5U;
             } else {

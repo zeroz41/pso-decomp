@@ -168,9 +168,9 @@ void TTecRaBarta::calc_parameters() {
                        tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RABARTA].power;
+        params.power *= technique_scale_table[TECHNIQUE_RABARTA].power;
     }
 }
 
@@ -223,20 +223,17 @@ void TTecRaBarta::run_task() {
         queue_destruction();
         return;
     }
-    this->source = find_entity_by_id((this->sourceId));
+    this->source = find_entity_by_id(this->sourceId);
     if (this->source == NULL) {
         queue_destruction();
         return;
     }
-    this->age = this->age + 1;
+    this->age += 1;
     apply_technique_to_area_targets();
-    if ((s32)this->age > (s16)this->params.duration) {
+    if (this->age > this->params.duration) {
         queue_destruction();
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
     s32 i;
@@ -257,8 +254,6 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : T
         sourceId = this->source->get_entity_id();
     }
 }
-
-#pragma pop
 
 TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 i;

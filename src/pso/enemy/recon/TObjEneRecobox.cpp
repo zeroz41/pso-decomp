@@ -175,7 +175,6 @@ BmlResource *recobox_static_instance;
 
 const NpcAnimationBinding recobox_resource_binding_desc = { NULL, recobox_animation_entries, 0, 0, 4 };
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 Vec *TObjEneRecobox::get_position_ptr() {
@@ -209,7 +208,7 @@ void TObjEneRecobox::load_resources() {
     }
 }
 
-void *TObjEneRecobox::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneRecobox::create(EnemyPlacement *set_data) {
     return new TObjEneRecobox(tl_04, set_data);
 }
 
@@ -389,17 +388,12 @@ void TObjEneRecobox::update_body_colliders() {
 }
 
 s32 TObjEneRecobox::can_spawn_recons() {
-    u8 r;
     s32 t;
     if (has_child_in_anim_5() == 1) {
         return 0;
     }
     t = (s32)trunc_float(recon_max / 2.0f);
-    r = 0;
-    if (live_recons <= t && spawned_recons < recon_total) {
-        r = 1;
-    }
-    return r;
+    return live_recons <= t && spawned_recons < recon_total;
 }
 
 s32 TObjEneRecobox::is_out_of_range() {
@@ -456,9 +450,6 @@ void TObjEneRecobox::update_child_spawn() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneRecobox::apply_set_parameters() {
     s32 n;
     mount_type = (mount_type_id)variant;
@@ -485,8 +476,6 @@ void TObjEneRecobox::apply_set_parameters() {
     }
     recon_total = 30;
 }
-
-#pragma pop
 
 void TObjEneRecobox::handle_state(s32 reason) {
     switch (reason) {
@@ -682,9 +671,9 @@ void TObjEneRecobox::spawn_debris_chips() {
     };
     spawn_particle_effect_with_flags(&this->position, 69, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&this->position, 70, PARTICLE_FLAG_ANY_DISTANCE);
-    new TObjChip(tl_05, (TObjChipParams *)&chip0);
-    new TObjChip(tl_05, (TObjChipParams *)&chip1);
-    new TObjChip(tl_05, (TObjChipParams *)&chip2);
+    new TObjChip(tl_05, &chip0);
+    new TObjChip(tl_05, &chip1);
+    new TObjChip(tl_05, &chip2);
 }
 
 #pragma pop
@@ -698,7 +687,7 @@ s32 TObjEneRecobox::is_below_child_limit(u16 id) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;
@@ -770,25 +759,16 @@ void TObjEneRecobox::update_floor_probe() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 s32 TObjEneRecobox::alloc_child_id() {
-    s32 slot;
     s32 i;
-    s32 v;
     for (i = 0; i < recon_total; i++) {
         if (recon_id_slots[i] == NO_ENTITY_ID) {
-            v = (0, entity_id + i);
-            slot = i;
-            recon_id_slots[slot] = v + 1;
-            return (u16)recon_id_slots[slot];
+            recon_id_slots[i] = entity_id + 1 + i;
+            return recon_id_slots[i];
         }
     }
-    return (u16)0xFFFF;
+    return NO_ENTITY_ID;
 }
-
-#pragma pop
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
     s32 i;
@@ -879,7 +859,7 @@ void TObjEneRecobox::render() {
                 rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
-            TObjEneDD::enable_model_depth_write();
+            enable_model_depth_write();
             toggle_particle_effect();
             if (view_detail == 1) {
                 draw();
@@ -937,7 +917,7 @@ void TObjEneRecobox::draw_with_debug_info() {
             rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();

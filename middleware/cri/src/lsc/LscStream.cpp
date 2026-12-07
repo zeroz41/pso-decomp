@@ -148,11 +148,11 @@ void lsc_stop(LscStream *lsc_stream) {
     }
     if ((s8) lsc_stream->state != 0) {
         lsc_interrupt_lock_enter(&lock);
-        lsc_stream->state = 0U;
+        lsc_stream->state = 0;
         if (lsc_stream->file_handle != NULL) {
             if ((s32) lsc_stream->read_started == 1) {
                 stop_adx_stream(lsc_stream->file_handle);
-                lsc_stream->read_started = 0U;
+                lsc_stream->read_started = 0;
             }
             adxstm_close(lsc_stream->file_handle);
             lsc_stream->file_handle = 0;
@@ -250,9 +250,8 @@ s32 lsc_enqueue_range(LscStream *lsc_stream, const char *filename, s32 open_mode
 }
 
 s32 lsc_enqueue_file(LscStream *lsc_stream, const char *filename) {
-    AdxStreamFile *file;
+    AdxStreamFile *file = ADXSTM_OpenFnameEx(filename, lsc_stream->stream);
     s32 sectors;
-    file = ADXSTM_OpenFnameEx(filename, lsc_stream->stream);
     if (file == 0) {
         lsc_log_printf("E0004: Can not open '%s'", filename);
         return -1;
@@ -283,11 +282,11 @@ void lsc_destroy(LscStream *lsc_stream) {
             lsc_log_printf("E0003: Illigal parameter lsc=NULL");
         } else if ((s8) lsc_stream->state != 0) {
             lsc_interrupt_lock_enter(&inner_lock);
-            lsc_stream->state = 0U;
+            lsc_stream->state = 0;
             if (lsc_stream->file_handle != NULL) {
                 if ((s32) lsc_stream->read_started == 1) {
                     stop_adx_stream(lsc_stream->file_handle);
-                    lsc_stream->read_started = 0U;
+                    lsc_stream->read_started = 0;
                 }
                 adxstm_close(lsc_stream->file_handle);
                 lsc_stream->file_handle = 0;

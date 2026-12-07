@@ -14,17 +14,14 @@ struct ParticleAttachment {
     s32 node;
 };
 
-struct MotionIndexBlock {
-    s32 a;
-    s32 b;
-    s32 rest[7];
-};
+struct MotionIndexBlock;
 
 struct CollisionBodyNode {
     s32 kind;
     s32 idx;
 };
 struct TBoss6Type2MotionTrack;
+struct Boss6Type2MoveTarget;
 
 // Fallbacks load_battle_params uses when the boss parameter entries are not positive.
 struct TBoss6Type2DefaultParams {
@@ -49,7 +46,7 @@ extern const ModelNodePositionEntry boss6_type2_effect_desc_table[20];
 extern const s32 boss6_type2_variant_id_table[4];
 extern const s32 boss6_type2_body_model_indices[2];
 extern const Boss6StripDesc boss6_type2_plot_falz_entry_table[2];
-extern const s32 boss6_type2_zero_vec[4];
+extern const Boss6Type2MoveTarget boss6_type2_zero_vec;
 extern const MotionIndexBlock boss6_type2_zero_motion_block;
 extern const TBoss6Type2MotionTrack boss6_type2_motion_entry_transform;
 extern const CollisionBodyNode boss6_type2_collision_body_nodes[3];

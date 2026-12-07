@@ -15,12 +15,11 @@
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout) : TObject(parent) {
+TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *layout) : TObject(parent) {
     SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
-    // Keep the initial name store before the settings read in the retail instruction order.
-    reinterpret_cast<volatile SelectionPlateInit *>(this)->name = TAdPlyChrSelPlateGC::name;
-    state->settings = reinterpret_cast<const volatile ChrSelPlateLayout *>(layout)->settings;
+    state->name = name;
+    state->settings = layout->settings;
     state->frame = -1;
     state->count = 0;
     for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
@@ -31,7 +30,7 @@ TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayou
         state->color[i][2] = 0;
         state->color[i][3] = 0;
     }
-    copy_vec2(&plate_size, const_cast<ChrSelPlateLayout *>(layout));
+    copy_vec2(&plate_size, layout);
     copy4(&active_color, layout->color);
 }
 
@@ -47,14 +46,12 @@ void TAdPlyChrSelPlateGC::run_task() {
     u32 i;
     s32 j;
     if (animation_frame < (s32)plate_count * 2 + 1) {
-        animation_frame = animation_frame + 1;
+        animation_frame += 1;
     }
     for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         if (plate_shown[i] != 0) {
             if (plate_shown[i] == -1) {
-                plate_color[i].argb.g = 0xFF;
-                plate_color[i].argb.r = 0xFF;
-                plate_color[i].argb.a = 0xFF;
+                plate_color[i].argb.a = plate_color[i].argb.r = plate_color[i].argb.g = 0xFF;
                 plate_color[i].argb.b = 0x22;
                 plate_shown[i] = 1;
             } else {
@@ -88,7 +85,7 @@ void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *posit
     if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
         copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
         copy_vec2(&plate_pos[plate_count], target_pos);
-        plate_count = plate_count + 1;
+        plate_count += 1;
     }
 }
 

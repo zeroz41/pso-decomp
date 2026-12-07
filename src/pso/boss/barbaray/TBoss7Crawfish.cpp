@@ -107,24 +107,24 @@ void TBoss7Crawfish::apply_paralysis() {}
 void TBoss7Crawfish::apply_poison_status() {}
 
 void TBoss7Crawfish::load_static_resource() {
-    TBoss7Crawfish::shared_resource = new BmlResource(5, &bm_boss7_crawfish_resource_descriptor, 0, 0, NULL);
+    shared_resource = new BmlResource(5, &bm_boss7_crawfish_resource_descriptor, 0, 0, NULL);
 }
 
 void TBoss7Crawfish::destroy_instance() {
-    if (TBoss7Crawfish::shared_resource != NULL) {
-        delete TBoss7Crawfish::shared_resource;
-        TBoss7Crawfish::shared_resource = NULL;
+    if (shared_resource != NULL) {
+        delete shared_resource;
+        shared_resource = NULL;
     }
 }
 
 TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy(parent) {
     Vec still;
-    m_name = TBoss7Crawfish::class_name;
-    texlist = get_bml_texlist(TBoss7Crawfish::shared_resource, 0);
+    m_name = class_name;
+    texlist = get_bml_texlist(shared_resource, 0);
     copy_collision_body(&collision_body, &crawfish_collision_body_desc);
     set_collision_body(&collision_body);
     set_action_table(crawfish_action_table);
-    set_motion_list(TBoss7Crawfish::shared_resource->motions);
+    set_motion_list(shared_resource->motions);
     set_anim_timer(MOTION_RIDE);
     set_animation(requested_action);
     set_requested_action(requested_action);
@@ -134,12 +134,12 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
         set_param(RT_INDEX_PIG_RAY);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
-        model = get_bml_model(TBoss7Crawfish::shared_resource, 0);
+        model = get_bml_model(shared_resource, 0);
     } else {
         set_param(RT_INDEX_UL_RAY);
         bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
-        model = get_bml_model(TBoss7Crawfish::shared_resource, 1);
+        model = get_bml_model(shared_resource, 1);
     }
     get_or_assign_entity_id(0);
     register_object_by_id();
@@ -311,7 +311,7 @@ void TBoss7Crawfish::update() {
         spawn_effect(0x39E0D);
     }
     register_attack_hits();
-    if (0.0f == get_health()) {
+    if (get_health() == 0.0f) {
         queue_destruction();
     }
 }
@@ -324,7 +324,7 @@ void TBoss7Crawfish::check_band_and_destroy() {
     if (is_passing_frame(14.0f)) {
         spawn_ground_effects();
     }
-    if (0.0f == get_health()) {
+    if (get_health() == 0.0f) {
         queue_destruction();
     }
 }
@@ -353,7 +353,7 @@ void TBoss7Crawfish::render() {
 }
 
 s32 TBoss7Crawfish::is_small_variant() {
-    return 0.0f == parameters[0];
+    return parameters[0] == 0.0f;
 }
 
 void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
@@ -399,7 +399,7 @@ void TBoss7Crawfish::free_child() {
 }
 
 s32 TBoss7Crawfish::is_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (3600.0f < horizontal_distance_squared(&boss7_arena_center, &position)) {
             return 0;
         }
@@ -448,5 +448,8 @@ void TBoss7Crawfish::register_attack_hits() {
 }
 
 s32 TBoss7Crawfish::is_within_x_limit() {
-    return (u32)__cntlzw((u32)(75.0f < position.x)) >> 5;
+    if (75.0f < position.x) {
+        return 0;
+    }
+    return 1;
 }

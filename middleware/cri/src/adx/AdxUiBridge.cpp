@@ -4,6 +4,7 @@
 #include <cri/adx/AdxUiBridge.h>
 #include <cri/adx/AdxtInternal.h>
 #include <cri/gcrna/GcrnaBridgeLoop.h>
+#include <dolphin/vi.h>
 void flush_input() {
     svm_exec_group4();
 }

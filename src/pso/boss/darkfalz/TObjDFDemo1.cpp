@@ -51,7 +51,7 @@ TObjDFDemo1 *TObjDFDemo1::create(TObject *parent, const Vec *pos, s32 angle) {
 TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(parent) {
     BmlResource *res;
     s32 i;
-    m_name = TObjDFDemo1::name;
+    m_name = name;
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();
@@ -157,10 +157,9 @@ void TObjDFDemo1::render() {
 
 void TObjDFDemo1::draw_fading_model() {
     f32 max;
-    f32 alpha;
+    f32 alpha = 1.0f;
     f32 f;
     s32 i;
-    alpha = 1.0f;
     if (timer >= 136) {
         return;
     }
@@ -196,13 +195,12 @@ void TObjDFDemo1::draw_fading_model() {
 }
 
 void TObjDFDemo1::draw_zanzo_parts() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     s32 i;
     s16 *col;
     f32 f;
     DFDemo1NodeColor *e;
     s32 j;
-    alpha = 1.0f;
     if (timer <= 124) {
         return;
     }

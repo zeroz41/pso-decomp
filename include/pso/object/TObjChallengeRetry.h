@@ -14,14 +14,14 @@ class TObjChallengeRetry : public TObject {
 public:
     // state (update_state_0 acts only in Pioneer 2).
     enum state_id {
-        STATE_WAIT_IN_PIONEER2 = 0,
-        STATE_CONFIRM = 1,
-        STATE_RETRY_MENU = 2,
-        STATE_LOSS_SEQUENCE = 3,
-        STATE_DESTROY_COUNTDOWN = 4,
+        STATE_WAIT_IN_PIONEER2 = 0,  // until no player has actor flag 0x02000000
+        STATE_CONFIRM = 1,           // the menu was closed: A opens it again
+        STATE_RETRY_MENU = 2,        // the designated client picks the retry option
+        STATE_LOSS_SEQUENCE = 3,     // waits for the option (get_challenge_failure_choice)
+        STATE_DESTROY_COUNTDOWN = 4, // 30 frames, then confirm_challenge_retry
     };
 
-    s32 state;
+    state_id state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
     s32 selection_sent; // set once the retry choice went out
     s32 countdown;
@@ -58,9 +58,9 @@ void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet)
 
 void build_6x8A_packet(G_ShowChallengeTimeRecordsWindow_6x8A *packet);
 void build_6x95_packet(G_SetChallengeTime_6x95 *packet);
-void build_6x97_packet(u8 *packet);
-void build_6x9D_packet(u8 *packet);
 struct G_SetChallengeDeadFlag_6x9D;
+void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet);
+void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet);
 void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet);
 
 #endif

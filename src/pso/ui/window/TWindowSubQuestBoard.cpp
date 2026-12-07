@@ -143,9 +143,9 @@ void TWindowSubOption::run_task() {
     switch (state) {
     case STATE_INIT:
     case STATE_OPEN_MENU:
-        if (value_window != 0U) {
+        if (value_window != NULL) {
             value_window->close();
-            value_window = 0U;
+            value_window = NULL;
         }
         menu->clear_flag_and_release();
         state = STATE_MENU;
@@ -181,32 +181,32 @@ TWindowMenu *TWindowSubOption::create_option_menu_window() {
     titled_window_menu = create_titled_window_menu(
         get_window_layout_position(21), 6, TWindowSubStatusDisp::get_message_10(TEXT_MENU_OPTIONS_TITLE), client_id);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION)), 6,
+        titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION), 6,
                                            GAME_OPTION_MAP_DIRECTION);
     }
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG), 6,
                                        GAME_OPTION_BUTTON_CONFIG);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION), 6,
                                        GAME_OPTION_CURSOR_POSITION);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED)), 6,
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED), 6,
                                        GAME_OPTION_MESSAGE_SPEED);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE)), 6, GAME_OPTION_RUMBLE);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE), 6, GAME_OPTION_RUMBLE);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT)), 6,
+        titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT), 6,
                                            GAME_OPTION_AUTO_DISCONNECT);
     }
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(195.0f);
     titled_window_menu->align_menu_entry_positions();
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent, 0));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(parent, 0));
     return titled_window_menu;
 }
 
 TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     s16 value;
-    TWindowCheckBox *window;
+    TWindowCheckBox *window =
+        TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, client_id);
     s32 flag;
-    window = TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, (s32)client_id);
     switch (option) {
     case GAME_OPTION_MAP_DIRECTION:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION));
@@ -253,7 +253,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     }
     window->set_selected_index(value);
     window->set_flag70_bit10();
-    window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
+    window->set_depth(get_main_menu_layer_depth(parent, 1));
     return window;
 }
 

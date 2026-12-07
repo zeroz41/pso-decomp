@@ -12,8 +12,9 @@ extern "C" {
 extern u8 dspSlave[];
 extern u16 dspSlaveLength;
 
-struct SoundReverb;
-void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SoundReverb *rv);
+s32 ReverbHICreate(_SND_REVHI_WORK *rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 preDelay,
+                   f32 crosstalk);
+void ReverbHICallback(s32 *left, s32 *right, s32 *surround, _SND_REVHI_WORK *rv);
 
 typedef struct SynthITDInfo {
     u8 music;
@@ -534,7 +535,7 @@ void streamHandle(void);
 void streamCorrectLoops(void);
 void streamKill(s32 voice);
 s32 GetPrivateIndex(u32 publicID);
-void CheckOutputMode(s8 *pan, s8 *span);
+void CheckOutputMode(u8 *pan, u8 *span);
 
 s32 synthFXSetCtrl(u32 vid, u8 ctrl, u8 value);
 s32 synthFXSetCtrl14(u32 vid, u8 ctrl, u16 value);
@@ -614,7 +615,7 @@ u32 sndSeqPlayEx(u16 sgid, u16 sid, void *arrfile, SynthPlayPara *para, s32 stud
 
 void *sndBSearch(void *key, void *base, s32 num, s32 len, s32 (*cmp)(void *, void *));
 void sndConvertMs(u32 *time);
-s32 sndPitchUpOne(s32 current);
+s32 sndPitchUpOne(u16 current);
 u32 sndGetPitch(u8 note, u32 r);
 s16 sndSin(u16 angle);
 u16 sndRand(void);

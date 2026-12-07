@@ -16,11 +16,6 @@
 #include "pso/render/render_util.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 GlyphMetrics status_alphabet_metrics_table[95] = {
     { 6.0f, 0.0f },  // ' '
     { 6.0f, 0.0f },  // '!'
@@ -131,7 +126,7 @@ void build_small_font_glyph_quad(s32 glyph, TexturedQuad *q) {
     f32 a = (f32)((glyph << 4) & 0xF0);
     f32 b = (f32)(glyph & 0xF0);
     GlyphMetrics *g = &small_font_metrics_table_ptr[(u8)glyph - 0x20];
-    q->y0 = q->y0 + g->y_offset;
+    q->y0 += g->y_offset;
     q->x1 = q->x0 + g->width;
     q->y1 = 13.0f + q->y0;
     q->u0 = a / 256.0f;
@@ -144,7 +139,7 @@ void calc_plain_glyph_quad(s32 glyph, TexturedQuad *q) {
     f32 a = (f32)((glyph & 0xF) << 4);
     f32 b = 109.0f + (f32)(glyph & 0xF0);
     GlyphMetrics *g = &small_font_metrics_table_ptr[(u8)glyph - 0x20];
-    q->y0 = q->y0 + g->y_offset;
+    q->y0 += g->y_offset;
     q->x1 = q->x0 + g->width;
     q->y1 = 13.0f + q->y0;
     q->u0 = a / 256.0f;

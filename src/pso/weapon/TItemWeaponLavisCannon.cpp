@@ -11,14 +11,14 @@
 
 TItemWeaponLavisCannon::~TItemWeaponLavisCannon() {}
 
-TItem *TItemWeaponLavisCannon::create(u8 *item) {
+TItem *TItemWeaponLavisCannon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponLavisCannon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_lavis_shot;
     shot_speed = 10.0f;
@@ -34,9 +34,9 @@ void TItemWeaponLavisCannon::transform_model_node() {
 
 void TItemWeaponLavisCannon::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
-        ((TItemWeapon *)this)->drain_owner_hp_fraction(0.05f);
-        ((TItemWeapon *)this)->launch_rare_weapon_special(0, 1, 1.0f);
+        drain_owner_hp_fraction(0.05f);
+        launch_rare_weapon_special(0, 1, 1.0f);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }

@@ -33,7 +33,7 @@ HeadingEntry::HeadingEntry(f32 *position, const char *title, s8 entry_state, s32
 HeadingEntry::~HeadingEntry() {}
 
 void HeadingEntry::advance_reveal() {
-    reveal_pos = reveal_pos + reveal_step;
+    reveal_pos += reveal_step;
 }
 
 void HeadingEntry::draw(WindowDrawContext *context) {
@@ -46,8 +46,8 @@ void draw_heading_text(HeadingEntry *heading, WindowDrawContext *context) {
     if (context->open_tick >= 0) {
         pos.x = __fnmsubs(0.5f, heading->text_width, __fmadds(0.5f, 160.0f + heading->width, context->x + heading->x));
         pos.y = 4.0f + (context->y + heading->y);
-        set_text_draw_params(context, 0, 1, (f32)(-1.0f / (0.0598f + context->depth)), 100000.0f);
-        draw_window_text(&pos.x, (const char *)heading->text, heading->color, 1, heading->reveal_pos);
+        set_text_draw_params(context, 0, 1, -1.0f / (0.0598f + context->depth), 100000.0f);
+        draw_window_text(&pos.x, heading->text, heading->color, 1, heading->reveal_pos);
     }
 }
 
@@ -95,10 +95,8 @@ void draw_window_tab(WindowDrawContext *context, f32 *pos, f32 width, u8 idx) {
     TexturedQuad right_cap;
     TexturedQuad middle;
     TexturedQuad left_cap;
-    f32 scale;
-    f32 w;
-    scale = -1.0f / (0.0299f + context->depth);
-    w = width;
+    f32 scale = -1.0f / (0.0299f + context->depth);
+    f32 w = width;
     w += 80.0f;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

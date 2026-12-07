@@ -23,7 +23,6 @@ public:
 
 class TPlyInventory {
 public:
-    void bswap();
     TPlyInventoryItem *get_items();
     TPlyInventoryItem *get_item(s32 index);
     u8 get_item_count();

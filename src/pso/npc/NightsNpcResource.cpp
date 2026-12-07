@@ -33,13 +33,13 @@ void load_nights_npc_resource(void) {
     {
         NpcAnimationBinding r = nights_npc_uki_binding;
         r.motions = resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x11, resource->models->model, resource->models->texlist, &r, 10.0f,
+        TObjNpcEnemy::register_animated_chunk(0x11, resource->models->model, resource->models->texlist, &r, 10.0f,
                                               0.0f);
     }
     {
         NpcAnimationBinding r = nights_npc_fly_binding;
         r.motions = nights_npc_resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x12, nights_npc_resource->models->model,
+        TObjNpcEnemy::register_animated_chunk(0x12, nights_npc_resource->models->model,
                                               nights_npc_resource->models->texlist, &r, 10.0f, 0.0f);
     }
 }

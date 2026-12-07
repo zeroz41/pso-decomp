@@ -22,11 +22,11 @@
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 
 int TWindowMenuInfomation::is_selected() {
-    return (this->state_flags >> 5) & 0x1;
+    return (this->state_flags & 0x20) != 0;
 }
 
 int TWindowMenuInfomation::is_open() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 s16 TWindowChoiceSetting::get_index() {
@@ -35,7 +35,7 @@ s16 TWindowChoiceSetting::get_index() {
 
 TWindowChoiceSetting::TWindowChoiceSetting(const NJS_POINT2 *position, s32 rows)
     : TWindowMenuInfomation(position, rows) {
-    m_name = TWindowChoiceSetting::class_name;
+    m_name = class_name;
     choice_flags = 0;
 }
 
@@ -119,11 +119,10 @@ TWindowChoiceSetting *TWindowChoiceSetting::create_choice_setting_window(const N
 }
 
 void TWindowChoiceSetting::shrink_to_selected_entry() {
-    u16 flags;
+    u16 flags = choice_flags;
     WindowTextEntry *entry;
-    flags = choice_flags;
     if (!(flags & 1)) {
-        choice_flags = (u16)(flags | 1);
+        choice_flags = flags | 1;
         entry = (WindowTextEntry *)get_array_entry(get_index());
         target_size[1] = 20.0f + entry->height;
         if (window_flags & 0x40) {
@@ -136,7 +135,7 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
 void TWindowChoiceSetting::begin_scroll(f32 height) {
     u16 flags = choice_flags;
     if (flags & 1) {
-        choice_flags = (u16)(flags & 0xFFFE);
+        choice_flags = flags & 0xFFFE;
         target_size[1] = height;
         tween_ticks = 3;
     }

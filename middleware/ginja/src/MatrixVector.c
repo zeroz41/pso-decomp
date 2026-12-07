@@ -8,35 +8,30 @@
 #include <dolphin/gx/GXGet.h>
 #include <dolphin/gx/GXTransform.h>
 
-void scale_matrix_vec3(u8 *matrix, u8 *vec) {
-    const Vec *scale = (const Vec *)vec;
-    scale_matrix((MtxP)matrix, scale->x, scale->y, scale->z);
+void scale_matrix_vec3(MtxP matrix, const Vec *scale) {
+    scale_matrix(matrix, scale->x, scale->y, scale->z);
 }
 
 asm f32 vector_length(const Vec *v) {
 #include "orig_asm/MatrixVector/vector_length.inc"
 }
 
-#pragma push
-#pragma scheduling off
-void rotate_matrix_about_axis(u8 *matrix, const Vec *axis, s32 angle) {
+void rotate_matrix_about_axis(MtxP matrix, const Vec *axis, s32 angle) {
     GC_Mtx rotation;
     MtxP m;
     if (matrix == 0) {
         m = *current_matrix;
     } else {
-        m = (MtxP)matrix;
+        m = matrix;
     }
     if (angle != 0) {
         PSMTXRotAxisRad(rotation, axis, ANGLE_TO_RADIANS * angle);
         PSMTXConcat(m, rotation, m);
     }
 }
-#pragma pop
 
-void translate_matrix_vec3(u8 *matrix, u8 *vec) {
-    const Vec *offset = (const Vec *)vec;
-    translate_matrix((MtxP)matrix, offset->x, offset->y, offset->z);
+void translate_matrix_vec3(MtxP matrix, const Vec *offset) {
+    translate_matrix(matrix, offset->x, offset->y, offset->z);
 }
 
 // {0.0f, 1.0f}: matrix_identity reads its 1.0f (the Dolphin SDK keeps the same table as Unit01 in mtx.c).
@@ -46,16 +41,12 @@ asm void matrix_identity(MtxP m) {
 #include "orig_asm/MatrixVector/matrix_identity.inc"
 }
 
-#pragma push
-#pragma scheduling off
-void set_matrix_identity(u8 *matrix) {
-    MtxP m = (MtxP)matrix;
-    if (m == NULL) {
-        m = *current_matrix;
+void set_matrix_identity(MtxP matrix) {
+    if (matrix == NULL) {
+        matrix = *current_matrix;
     }
-    matrix_identity(m);
+    matrix_identity(matrix);
 }
-#pragma pop
 
 f32 vec_squared_length(const Vec *v) {
     f32 x = v->x;
@@ -85,8 +76,6 @@ void project_world_to_screen(u8 *mtx, const Vec *pos, f32 *out) {
     out[1] = sy;
 }
 
-#pragma push
-#pragma scheduling off
 void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst) {
     MtxP m = matrix;
     if (m == NULL) {
@@ -94,4 +83,3 @@ void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst) {
     }
     PSMTXMultVecSR(m, src, dst);
 }
-#pragma pop

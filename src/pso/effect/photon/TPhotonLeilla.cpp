@@ -127,7 +127,7 @@ void TPhotonLeilla::run_task() {
     Vec square_pos;
     f32 alpha;
     TObjCollidable *owner_object;
-    frame = frame + 1;
+    frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
@@ -138,7 +138,7 @@ void TPhotonLeilla::run_task() {
         square_pos.y += 30.0f;
         new TPhotonMagicSquare(this, 4, &square_pos, 120);
     }
-    if ((50.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 50.0f) && (requested_action == 1)) {
         begin_photon_summon_camera(2);
         frame = 0;
         set_requested_action(0);
@@ -148,9 +148,9 @@ void TPhotonLeilla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    if (130.0f == (f32)frame) {
+    if ((f32)frame == 130.0f) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             queue_photon_blast_hit(owner_object->get_entity_id(), 4, 0, power);

@@ -26,14 +26,14 @@ CapturedTargetList::CapturedTargetList() {
 
 TItemWeaponHeavenPunisher::~TItemWeaponHeavenPunisher() {}
 
-TItem *create_heaven_punisher(u8 *item) {
+TItem *create_heaven_punisher(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHeavenPunisher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
@@ -91,7 +91,7 @@ void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
         if (is_current_area_item_enabled()) {
             if (get_current_floor() == owner->get_floor()) {
                 if (effect_variant == 0) {
-                    (this->launch_shot(&captured_muzzle, (0), (0), (1)));
+                    (this->launch_shot(&captured_muzzle, 0, 0, 1));
                     return;
                 }
                 if (effect_variant == 1) {

@@ -8,7 +8,6 @@
 #include <string.h>
 
 #include "pso/network/protocol/subcmd_6x.h"
-#include <stddef.h>
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -90,15 +89,14 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     s32 i;
     SymbolChatPreset *preset;
     u8 *data;
-    SymbolChatPreset *e;
-    e = symbol_chat_presets;
+    SymbolChatPreset *e = symbol_chat_presets;
     data = load_disc_file("symbolchat.dat");
     move_data(e, data, sizeof(symbol_chat_presets));
     safe_free(data);
     for (i = 0; i < 6; i++) {
         e[i].bswap_entry();
         preset = get_symbol_chat_preset(i);
-        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + TEXT_MENU_SYMBOL_PRESET_HELLO)));
+        preset->set_entry_name(TWindowSubStatusDisp::get_message_10(i + TEXT_MENU_SYMBOL_PRESET_HELLO));
     }
     for (; i < 12; i++) {
         e[i].bswap_entry();
@@ -127,8 +125,9 @@ SymbolChatPreset *TWindowChat::open_symbol_chat(s32 *index) {
 }
 
 SymbolChatPreset *get_symbol_chat_preset(s32 i) {
-    u8 *save = reinterpret_cast<u8 *>(get_character_save_record(0xFFFF));
-    return reinterpret_cast<SymbolChatPreset *>(save + offsetof(CharacterSaveRecord, symbol_chat_presets)) + i;
+    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
+    SymbolChatPreset *presets = record->symbol_chat_presets;
+    return &presets[i];
 }
 
 s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
@@ -137,17 +136,17 @@ s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
     if (flags & 1) {
         return 1;
     }
-    return (flags & 2) ? 1 : 0;
+    return (flags & 2) != 0;
 }
 
-u8 *SymbolChatPreset::get_symbol_chat_data() {
+const char *SymbolChatPreset::get_symbol_chat_data() {
     if (!is_symbol_chat_preset_in_use(this)) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_NOT_IN_USE));
+        return TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_NOT_IN_USE);
     }
     if (name[0] == 0) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_UNTITLED));
+        return TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_UNTITLED);
     }
-    return reinterpret_cast<u8 *>(name);
+    return name;
 }
 
 void TWindowSubSymbolChat::play_symbol_sound(s32 sound_index) {
@@ -167,18 +166,18 @@ void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) {
 }
 
 s32 TWindowSubSymbolChat::update_layout() {
-    return TWindowSubSymbolChat::get_instance()->count_used_slots();
+    return get_instance()->count_used_slots();
 }
 
 s32 TWindowSubSymbolChat::count_instance_empty_slots() {
-    return TWindowSubSymbolChat::get_instance()->count_empty_slots();
+    return get_instance()->count_empty_slots();
 }
 
 void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
-    payload.appearance = payload.appearance & 0xFFFFFFE0;
-    payload.appearance = payload.appearance | (mode * 4);
-    payload.appearance = payload.appearance | low_bits;
-    flags = flags | 1;
+    payload.appearance &= ~0x1F;
+    payload.appearance |= mode * 4;
+    payload.appearance |= low_bits;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c) {
@@ -191,8 +190,7 @@ void SymbolChatPreset::set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c) {
 }
 
 void SymbolChatPreset::add(s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1) {
-    s32 temp;
-    temp = find_free_entry(0);
+    s32 temp = find_free_entry(0);
     if (temp < 12) {
         set_entry(temp, part_id, x, y, part_flags, flag_bit_1);
         flags |= 1;
@@ -205,7 +203,7 @@ void SymbolChatPreset::set_entry(s32 index, s32 part_id, s32 x, s32 y, s32 part_
     p->x = x;
     p->y = y;
     p->flags = part_flags;
-    p->flags = p->flags | (flag_bit_1 * 2);
+    p->flags |= flag_bit_1 * 2;
 }
 
 s32 is_facial_part_set(const SymbolChatPreset *preset, s32 index) {
@@ -260,30 +258,29 @@ s32 SymbolChatPreset::count_empty_slots() {
 }
 
 void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
-    payload.appearance = payload.appearance & 0xFFFFFE1F;
-    payload.appearance = payload.appearance | (symbol_index << 5);
-    flags = flags | 1;
+    payload.appearance &= ~0x1E0;
+    payload.appearance |= symbol_index << 5;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_flag_bit9(s32 enable) {
-    s32 bit;
-    bit = enable;
+    s32 bit = enable;
     if (bit != 0) {
         bit = 1;
     }
-    payload.appearance = payload.appearance & 0xFFFFFDFF;
-    payload.appearance = payload.appearance | (bit << 9);
-    flags = flags | 1;
+    payload.appearance &= ~0x200;
+    payload.appearance |= bit << 9;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_entry_name(const char *text) {
     strncpy(name, text, sizeof(name) - 1);
     name[sizeof(name) - 1] = 0;
-    flags = flags | 1;
+    flags |= 1;
 }
 
 int is_preset_flag_bit9_set(const SymbolChatPreset *preset) {
-    return (preset->payload.appearance >> 9) & 1;
+    return (preset->payload.appearance & 0x200) != 0;
 }
 
 void send_selected_symbol_chat(s32 *preset_index) {

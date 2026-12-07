@@ -34,8 +34,8 @@ void enable_item_texture_frame(TWindowLoadItemTexture *window) {
 }
 
 TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *extent, s32 client)
-    : TWindowBase((u8 *)&TWindowLoadItemTexture::window_descriptor, (s16)client, (u8 *)position) {
-    m_name = TWindowLoadItemTexture::class_name;
+    : TWindowBase(&TWindowLoadItemTexture::window_descriptor, (s16)client, position) {
+    m_name = class_name;
     switch (TCameraCtrl::get_camera_id()) {
     case 1:
         draw_scale[1] = draw_scale[0] = 1.0f;
@@ -92,9 +92,6 @@ TWindowLoadItemTexture *TWindowLoadItemTexture::create(const NJS_POINT2 *positio
     return window;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *position, const f32 *extent, s32 client) {
     TWindowLoadItemTexture *window;
     WindowSpritePart *sprite;
@@ -109,8 +106,6 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     sprite->set_sprite_uv_bounds(0.0f, 0.0f, 1.0f, 1.0f);
     return window;
 }
-
-#pragma pop
 
 void bind_item_texture(TWindowLoadItemTexture *window) {
     WindowSpritePart *sprite = static_cast<WindowSpritePart *>(window->get_array_entry(0));

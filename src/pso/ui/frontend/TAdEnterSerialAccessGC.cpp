@@ -8,6 +8,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
+#include "pso/network/TProtocol.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
@@ -70,7 +71,7 @@ s32 TKeyBoardControl::get_cursor_position() {
 TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC(parent) {
     char serial[16];
     char access_key[16];
-    m_name = TAdEnterSerialAccessGC::name;
+    m_name = name;
     state_timer = 0;
     input_state = INPUT_STATE_INIT;
     next_state = INPUT_STATE_INIT;
@@ -93,8 +94,8 @@ TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC
     if (load_and_verify_character_save(serial, access_key) != 0 && serial[0] != 0) {
         initialize_serial_input(serial);
         set_access_key(access_key);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
+        set_entered_value(get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
+        set_entered_value(get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -233,7 +234,7 @@ void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
                 keyboard_control = NULL;
             }
             cursor->reset_entries();
-            memset(access_key_input_buffer, 0, 13);
+            memset(access_key_input_buffer, 0, ACCESS_KEY_LENGTH + 1);
             next_state = INPUT_STATE_OPEN_SERIAL_NUMBER;
             input_state = INPUT_STATE_CLOSE_DELAY;
             break;
@@ -292,7 +293,7 @@ void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
                 keyboard_control = NULL;
             }
             strncpy(raw_serial_buffer, text, sizeof(raw_serial_buffer) - 1);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
+            set_entered_value(get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
             next_state = INPUT_STATE_OPEN_ACCESS_KEY;
             input_state = INPUT_STATE_CLOSE_DELAY;
             break;
@@ -301,8 +302,8 @@ void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
-            strncpy(access_key_input_buffer, text, 13);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
+            strncpy(access_key_input_buffer, text, ACCESS_KEY_LENGTH + 1);
+            set_entered_value(get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
             next_state = INPUT_STATE_TO_ENTER_PASSWORD;
             input_state = INPUT_STATE_CLOSE_DELAY;
             break;
@@ -341,19 +342,14 @@ char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) 
     return serial_decimal_buffer;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
     memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
     strncpy(raw_serial_buffer, serial, sizeof(raw_serial_buffer) - 1);
 }
 
-#pragma pop
-
 void TAdEnterSerialAccessGC::set_access_key(const char *key) {
-    memset(access_key_input_buffer, 0, 13);
-    strncpy(access_key_input_buffer, key, 13);
+    memset(access_key_input_buffer, 0, ACCESS_KEY_LENGTH + 1);
+    strncpy(access_key_input_buffer, key, ACCESS_KEY_LENGTH + 1);
 }
 
 void TAdEnterSerialAccessGC::initialize_serial_input(const char *serial) {
@@ -496,9 +492,8 @@ void TAdEnterSerialAccessGC::draw_serial_chars(WindowDrawContext *context) {
     }
 }
 
-void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
-    WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
-    static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
+void TAdEnterSerialAccessGC::draw_screen(TWindowCallBack *window, WindowDrawContext *draw_context) {
+    window->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
                           get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     draw_serial_plates();

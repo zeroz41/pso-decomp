@@ -205,14 +205,4 @@ struct TBoss6MagMotionEntry {
     f32 speed;
 };
 
-// copy_vec3 copies the motion track as one block of words, which a struct with float members does not give.
-struct TBoss6MagMotionWords {
-    s32 index;
-    s32 mode;
-
-    struct {
-        s32 words[7];
-    } track;
-};
-
 #endif

@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponFlowerCane::create(u8 *item) {
+TItem *TItemWeaponFlowerCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFlowerCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlowerCane::TItemWeaponFlowerCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponFlowerCane::TItemWeaponFlowerCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponFlowerCane::~TItemWeaponFlowerCane() {}
 

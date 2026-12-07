@@ -12,8 +12,8 @@ class TParticleCtrl;
 // combo it is thrown three times in a fan.
 class TItemWeaponCard : public TItemWeapon {
 public:
-    TItemWeaponCard(TObject *parent, u8 *item);
-    static TItem *create(u8 *item); // weapon_factory_table entry
+    TItemWeaponCard(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item); // weapon_factory_table entry
     virtual ~TItemWeaponCard();
     virtual void emit_marker_effects();
     virtual void draw_held_model();
@@ -34,21 +34,21 @@ public:
 // Weapon 0x8C00 and every card group without its own class.
 class TItemWeaponTalis : public TItemWeaponCard {
 public:
-    TItemWeaponTalis(TObject *parent, u8 *item);
+    TItemWeaponTalis(TObject *parent, TItemData *item);
     virtual ~TItemWeaponTalis();
 };
 
 // Weapon 0x8C01.
 class TItemWeaponMahu : public TItemWeaponCard {
 public:
-    TItemWeaponMahu(TObject *parent, u8 *item);
+    TItemWeaponMahu(TObject *parent, TItemData *item);
     virtual ~TItemWeaponMahu();
 };
 
 // Weapon 0x8C02.
 class TItemWeaponHitogata : public TItemWeaponCard {
 public:
-    TItemWeaponHitogata(TObject *parent, u8 *item);
+    TItemWeaponHitogata(TObject *parent, TItemData *item);
     virtual ~TItemWeaponHitogata();
     virtual void spawn_throw_effect(Vec *pos);
 };
@@ -57,7 +57,7 @@ public:
 // every 150 frames; the throw launches a shot from each.
 class TItemWeaponDancingHitogata : public TItemWeaponCard {
 public:
-    TItemWeaponDancingHitogata(TObject *parent, u8 *item);
+    TItemWeaponDancingHitogata(TObject *parent, TItemData *item);
     virtual ~TItemWeaponDancingHitogata();
     virtual void activate_effect(s32 count);
     virtual void emit_marker_effects();
@@ -79,7 +79,7 @@ public:
 // WEAPON_GROUP_SECTION_ID_CARD: Viridia Card .. Whitill Card, named for the section IDs.
 class TItemWeaponSectionIdCard : public TItemWeaponCard {
 public:
-    TItemWeaponSectionIdCard(TObject *parent, u8 *item);
+    TItemWeaponSectionIdCard(TObject *parent, TItemData *item);
     virtual ~TItemWeaponSectionIdCard();
     // The hit_effect and wall_effect: spawn_hit_particles where the shot struck.
     static void spawn_hit_particles_at(s32 item_id, ActorBodyHit *hit, Vec *dir);
@@ -90,7 +90,7 @@ public:
 // Weapon 0xA400.
 class TItemWeaponAmoreRose : public TItemWeaponCard {
 public:
-    TItemWeaponAmoreRose(TObject *parent, u8 *item);
+    TItemWeaponAmoreRose(TObject *parent, TItemData *item);
     virtual ~TItemWeaponAmoreRose();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 };
@@ -99,7 +99,7 @@ public:
 // and hits ten times.
 class TItemWeaponGalWind : public TItemWeaponCard {
 public:
-    TItemWeaponGalWind(TObject *parent, u8 *item);
+    TItemWeaponGalWind(TObject *parent, TItemData *item);
     virtual ~TItemWeaponGalWind();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
     // The hit_effect: spawn_hit_particle on the struck body's surface.

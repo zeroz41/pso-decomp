@@ -58,9 +58,8 @@ TButterfly::~TButterfly() {}
 #pragma fp_contract on
 
 void TButterfly::run_task() {
-    f32 target;
+    f32 target = __fmadds(3.2f, sin_table_lookup(this->angle), this->home_position.y);
     f32 lift;
-    target = __fmadds(3.2f, sin_table_lookup(this->angle), this->home_position.y);
     if (this->alt_mode == 0) {
         this->lift = 5.0f * (target - this->position.y);
         lift = this->lift;
@@ -71,8 +70,8 @@ void TButterfly::run_task() {
         }
         this->phase_speed = FUSED_MUL_ADD(2.0f, (0.01f * this->lift), 0.3f);
         this->velocity.y = __fmadds(0.1f, 0.027f * this->lift, this->velocity.y);
-        this->velocity.y = this->velocity.y - 0.027f;
-        this->motion_frame = this->motion_frame + this->phase_speed;
+        this->velocity.y -= 0.027f;
+        this->motion_frame += this->phase_speed;
         if (this->motion_frame > 5.0f) {
             this->motion_frame = 0.0f;
         }
@@ -86,8 +85,8 @@ void TButterfly::run_task() {
         }
         this->phase_speed = __fmadds(2.0f, 0.1f * this->lift, 0.32f);
         this->velocity.y = __fnmsubs(0.5f, 0.027f * this->lift, this->velocity.y);
-        this->velocity.y = this->velocity.y - 0.027f;
-        this->motion_frame = this->motion_frame + this->phase_speed;
+        this->velocity.y -= 0.027f;
+        this->motion_frame += this->phase_speed;
         if (this->motion_frame > 5.0f) {
             this->motion_frame = 0.0f;
             this->alt_mode = 0;
@@ -109,8 +108,8 @@ void TButterfly::run_task() {
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
             pop_matrices(1);
-            this->velocity.x = this->velocity.x + out.x;
-            this->velocity.z = this->velocity.z + out.z;
+            this->velocity.x += out.x;
+            this->velocity.z += out.z;
             this->velocity.x *= 0.72f;
             this->velocity.z *= 0.72f;
         } else {
@@ -134,8 +133,8 @@ void TButterfly::run_task() {
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
             pop_matrices(1);
-            this->velocity.x = this->velocity.x + out.x;
-            this->velocity.z = this->velocity.z + out.z;
+            this->velocity.x += out.x;
+            this->velocity.z += out.z;
             this->velocity.x *= 0.85f;
             this->velocity.z *= 0.85f;
         } else {
@@ -188,7 +187,7 @@ void TButterfly::run_task() {
             break;
         }
     }
-    this->angle = this->angle + (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
+    this->angle += (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
 }
 
 #pragma fp_contract reset
@@ -205,7 +204,7 @@ void TButterfly::init_motion() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    this->motion_frame = (f32)(0.5f * ((1.0f / 32768.0f) * (f32)rand()));
+    this->motion_frame = 0.5f * ((1.0f / 32768.0f) * (f32)rand());
     this->lift = 0.0f;
     this->state = STATE_HOVER;
     this->alt_mode = 0;

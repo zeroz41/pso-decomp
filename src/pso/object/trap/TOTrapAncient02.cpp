@@ -654,7 +654,7 @@ void TOTrapAncient02R::update_springing() {
                         TTecGiBarta::create_ex(this, &scratch_vec, ang, tech_level);
                         break;
                     case TRAP_TECHNIQUE_MEGID:
-                        TTecMegid::create(this, &scratch_vec, &((TObjChara *)target)->body_center, tech_level);
+                        TTecMegid::create(this, &scratch_vec, &target->body_center, tech_level);
                         break;
                     case TRAP_TECHNIQUE_GIFOIE:
                         TTecGiFoie::create(this, &scratch_vec, tech_level);
@@ -707,7 +707,7 @@ void TOTrapAncient02R::update_holding() {
     case PHASE_RAISE_CHILD:
         phase = PHASE_RAISED;
     case PHASE_RAISED:
-        timer = timer - 1;
+        timer -= 1;
         if (timer < 0) {
             phase = PHASE_LOWER_CHILD;
             timer = reset;

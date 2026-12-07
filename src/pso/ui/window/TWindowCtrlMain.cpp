@@ -68,7 +68,7 @@ void draw_viewport_fill(s32 viewport_index);
 WindowControlState TWindowCtrlMain::viewport_states[6];
 
 s32 TWindowCtrlPlayer::is_main_menu_locked() {
-    return (flags >> 6) & 0x1;
+    return (flags & 0x40) != 0;
 }
 
 void TWindowMainMenu::close_main_menu() {}
@@ -80,7 +80,7 @@ s32 TWindowMainMenu::is_open() {
 }
 
 s32 TWindowMainMenu::is_log_active() {
-    return (menu_flags >> 3) & 0x1;
+    return (menu_flags & 0x8) != 0;
 }
 
 void window_ctrl_close_stub(void) {}
@@ -146,9 +146,6 @@ void TWindowCtrlPlayer::run_task() {
 
 void TWindowCtrlPlayer::render() {}
 
-#pragma push
-#pragma scheduling off
-
 void TWindowCtrlPlayer::update_open_sequence() {
     switch (open_timer) {
     case 18:
@@ -169,8 +166,6 @@ void TWindowCtrlPlayer::update_open_sequence() {
     }
     open_timer++;
 }
-
-#pragma pop
 
 void TWindowCtrlPlayer::run_all_updates() {
     update_trade_window_visibility();
@@ -287,10 +282,10 @@ void TWindowCtrlPlayer::show_active_window() {
         }
         message_information->request_show();
         if (is_main_menu_open()) {
-            message_information->set_position((f32 *)get_window_layout_position(33));
+            message_information->set_position(get_window_layout_position(33));
             return;
         }
-        message_information->set_position((f32 *)get_window_layout_position(32));
+        message_information->set_position(get_window_layout_position(32));
     }
 }
 
@@ -419,7 +414,7 @@ void TWindowCtrlPlayer::start_countdown() {
 }
 
 void TWindowCtrlMain::reset_windows(void) {
-    TWindowCtrlMain::reset_all(0);
+    reset_all(0);
 }
 
 void TWindowCtrlMain::reset_all(s32) {
@@ -427,69 +422,68 @@ void TWindowCtrlMain::reset_all(s32) {
     load_hud_palette_textures();
     clear_shared_window_draw_context();
     WindowDrawContext::get_or_create_instance();
-    TWindowCtrlMain::display_flags = 0;
-    TWindowCtrlMain::window_task_root = NULL;
-    TWindowCtrlMain::screen_controller = NULL;
-    TWindowCtrlMain::sub_controller = NULL;
+    display_flags = 0;
+    window_task_root = NULL;
+    screen_controller = NULL;
+    sub_controller = NULL;
     window_clip_out_instance = NULL;
-    TWindowCtrlMain::instance = NULL;
+    instance = NULL;
     window_depth_order_cursor = -1.5999999f;
-    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
-        TWindowCtrlMain::viewport_states[i].init();
+    for (i = 0; i < ARRAY_COUNT(viewport_states); i++) {
+        viewport_states[i].init();
     }
 }
 
 void TWindowCtrlMain::free_all_windows() {
-    TObject *root;
+    TObject *root = window_task_root;
     s32 i;
-    root = TWindowCtrlMain::window_task_root;
-    TWindowCtrlMain::window_task_root = NULL;
+    window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;
         window_clip_out_instance = NULL;
     }
-    if (TWindowCtrlMain::sub_controller != NULL) {
-        delete TWindowCtrlMain::sub_controller;
-        TWindowCtrlMain::sub_controller = NULL;
+    if (sub_controller != NULL) {
+        delete sub_controller;
+        sub_controller = NULL;
     }
-    if (TWindowCtrlMain::screen_controller != NULL) {
-        delete TWindowCtrlMain::screen_controller;
-        TWindowCtrlMain::screen_controller = NULL;
+    if (screen_controller != NULL) {
+        delete screen_controller;
+        screen_controller = NULL;
     }
-    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
-        TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
+    for (i = ARRAY_COUNT(viewport_states) - 1; i >= 0; i--) {
+        release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
-    if (TWindowCtrlMain::instance != NULL) {
-        delete TWindowCtrlMain::instance;
-        TWindowCtrlMain::instance = NULL;
+    if (instance != NULL) {
+        delete instance;
+        instance = NULL;
     }
     if (root != NULL) {
         delete root;
     }
-    TWindowCtrlMain::free_shared_draw_context();
-    TWindowCtrlMain::free_window();
+    free_shared_draw_context();
+    free_window();
 }
 
 TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
     WindowControlState *e;
     s32 i;
     m_name = class_name;
-    if (TWindowCtrlMain::window_task_root == NULL) {
-        TWindowCtrlMain::window_task_root = new TObject(NULL);
+    if (window_task_root == NULL) {
+        window_task_root = new TObject(NULL);
     }
-    if (TWindowCtrlMain::instance == NULL) {
-        TWindowCtrlMain::instance = new TObject(TWindowCtrlMain::window_task_root);
+    if (instance == NULL) {
+        instance = new TObject(window_task_root);
     }
-    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
+    for (i = 0; i < ARRAY_COUNT(viewport_states); i++) {
         e = &TWindowCtrlMain::viewport_states[i];
         e->init();
-        e->window_root = new TObject(TWindowCtrlMain::window_task_root);
+        e->window_root = new TObject(window_task_root);
     }
-    if (TWindowCtrlMain::screen_controller == NULL) {
-        TWindowCtrlMain::screen_controller = new TWindowCtrlScreen(tl_window);
+    if (screen_controller == NULL) {
+        screen_controller = new TWindowCtrlScreen(tl_window);
     }
-    if (TWindowCtrlMain::sub_controller == NULL) {
-        TWindowCtrlMain::sub_controller = new TWindowCtrlSub(tl_01);
+    if (sub_controller == NULL) {
+        sub_controller = new TWindowCtrlSub(tl_01);
     }
     if (window_clip_out_instance == NULL) {
         window_clip_out_instance = new TWindowCtrlClipOut(tl_clipout);
@@ -497,28 +491,27 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
 }
 
 TWindowCtrlMain::~TWindowCtrlMain() {
-    TObject *root;
+    TObject *root = window_task_root;
     s32 i;
-    root = TWindowCtrlMain::window_task_root;
-    TWindowCtrlMain::window_task_root = NULL;
+    window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;
         window_clip_out_instance = NULL;
     }
-    if (TWindowCtrlMain::sub_controller != NULL) {
-        delete TWindowCtrlMain::sub_controller;
-        TWindowCtrlMain::sub_controller = NULL;
+    if (sub_controller != NULL) {
+        delete sub_controller;
+        sub_controller = NULL;
     }
-    if (TWindowCtrlMain::screen_controller != NULL) {
-        delete TWindowCtrlMain::screen_controller;
-        TWindowCtrlMain::screen_controller = NULL;
+    if (screen_controller != NULL) {
+        delete screen_controller;
+        screen_controller = NULL;
     }
-    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
-        TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
+    for (i = ARRAY_COUNT(viewport_states) - 1; i >= 0; i--) {
+        release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
-    if (TWindowCtrlMain::instance != NULL) {
-        delete TWindowCtrlMain::instance;
-        TWindowCtrlMain::instance = NULL;
+    if (instance != NULL) {
+        delete instance;
+        instance = NULL;
     }
     if (root != NULL) {
         delete root;
@@ -568,13 +561,13 @@ void draw_viewport_fill(s32 viewport_index) {
 }
 
 void draw_menu_backdrop_gradients(s32 viewport_index) {
-    ColorLineVertex verts[4];
+    NJS_POINT2 verts[4];
     TexturedQuad q;
-    ColorLineList poly;
-    u32 colors[4];
-    ColorLineList line;
-    ColorLineVertex lverts[2];
-    u32 lcolors[2];
+    NJS_POINT2COL poly;
+    NJS_COLOR colors[4];
+    NJS_POINT2COL line;
+    NJS_POINT2 lverts[2];
+    NJS_COLOR lcolors[2];
     WindowControlState *s;
     f32 alpha;
     s32 a;
@@ -586,14 +579,14 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     if (alpha <= 0.0f) {
         return;
     }
-    poly.verts = verts;
-    poly.colors = colors;
+    poly.p = verts;
+    poly.col = colors;
     poly.tex = NULL;
-    poly.count = 4;
-    colors[0] = 0xFF000000;
-    colors[1] = 0xFF000000;
-    colors[2] = 0xFF000000;
-    colors[3] = 0xFF000000;
+    poly.num = 4;
+    colors[0].color = 0xFF000000;
+    colors[1].color = 0xFF000000;
+    colors[2].color = 0xFF000000;
+    colors[3].color = 0xFF000000;
     verts[0].x = 0.0f;
     verts[0].y = 0.0f;
     verts[1].x = 0.5f * s->left;
@@ -602,7 +595,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.0f;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
@@ -612,10 +605,10 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.5f * s->left;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
-    colors[2] = 0;
-    colors[3] = 0;
+    colors[2].color = 0;
+    colors[3].color = 0;
     verts[0].x = 0.5f * s->left;
     verts[0].y = 0.0f;
     verts[1].x = 0.5f * s->left;
@@ -624,7 +617,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[3].x = s->left;
     verts[3].y = 0.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
@@ -634,7 +627,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = s->bottom;
     verts[3].x = 0.5f * s->left;
     verts[3].y = s->bottom;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
@@ -674,11 +667,11 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     draw_textured_quad_at_depth(&q.x0, 0.1f);
     end_screen_draw();
 
-    line.verts = lverts;
-    line.colors = lcolors;
+    line.p = lverts;
+    line.col = lcolors;
     line.tex = NULL;
-    line.count = 2;
-    lcolors[1] = lcolors[0] = a | 0xEDFF;
+    line.num = 2;
+    lcolors[1].color = lcolors[0].color = a | 0xEDFF;
     lverts[0].x = s->left;
     lverts[0].y = s->top;
     lverts[1].x = s->left;
@@ -780,11 +773,11 @@ f32 TWindowCtrlMain::get_bottom(s32 viewport_index) {
 }
 
 void TWindowCtrlMain::enable_display() {
-    TWindowCtrlMain::display_flags &= ~1;
+    display_flags &= ~1;
 }
 
 void TWindowCtrlMain::disable_display() {
-    TWindowCtrlMain::display_flags |= 1;
+    display_flags |= 1;
 }
 
 f32 TWindowCtrlMain::get_scale(s32 viewport) {

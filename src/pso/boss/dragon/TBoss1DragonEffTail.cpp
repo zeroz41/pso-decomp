@@ -23,14 +23,11 @@ CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003 },
 };
 
-extern "C" {
-
 TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
     : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
-    CollisionBody *data;
+    CollisionBody *data = collision_body_templates;
     s32 i;
-    data = TBoss1DragonEffTail::collision_body_templates;
-    m_name = TBoss1DragonEffTail::name;
+    m_name = name;
     for (i = 1; i < 17; i++) {
         copy_collision_body(&bodies[i], data);
     }
@@ -115,4 +112,3 @@ void TBoss1DragonEffTail::run_task() {
 }
 
 void TBoss1DragonEffTail::render() {}
-}

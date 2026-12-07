@@ -23,7 +23,7 @@ const char *TTecZarua::name = "TTecZarua";
 
 TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
     s32 r;
-    m_name = TTecZarua::name;
+    m_name = name;
     has_targets = 0;
     calc_range();
     VecCopy(&position, &this->target);
@@ -57,7 +57,7 @@ TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
 
 TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
     s32 r;
-    m_name = TTecZarua::name;
+    m_name = name;
     has_targets = 1;
     copy_technique_target_list(&targets, list);
     calc_range();
@@ -103,7 +103,7 @@ void TTecZarua::run_task() {
     if (has_targets != 0) {
         for (i = 0; i < targets.count; i++) {
             target = find_entity_by_id(targets.records[i].id);
-            if (TObject::is_parents_unqueued(target)) {
+            if (is_parents_unqueued(target)) {
                 apply_to_target((TObjChara *)target);
             }
         }

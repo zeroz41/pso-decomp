@@ -24,7 +24,7 @@ TEndingPicStage::TEndingPicStage(TObject *parent) : TObject(parent) {
 
     player_light_index = 0;
     Vec position = ending_player_start_position;
-    ending_player = TObjEndingPlayer::create((TPlyCharData *)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    ending_player = TObjEndingPlayer::create(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     ending_player->set_position_from(&position);
     item.init();
     item.data1.data_u8[0] = ITEM_TYPE_MAG;
@@ -65,12 +65,12 @@ void TEndingPicStage::set_camera() {
 }
 
 void TEndingPicStage::publish_light() {
-    ColorF c;
+    NJS_ARGB c;
 
-    c.r = player_light_color_rgba_table[player_light_index].r / 255.0f;
-    c.g = player_light_color_rgba_table[player_light_index].g / 255.0f;
-    c.b = player_light_color_rgba_table[player_light_index].b / 255.0f;
-    c.a = player_light_color_rgba_table[player_light_index].a / 255.0f;
+    c.a = player_light_color_argb_table[player_light_index].a / 255.0f;
+    c.r = player_light_color_argb_table[player_light_index].r / 255.0f;
+    c.g = player_light_color_argb_table[player_light_index].g / 255.0f;
+    c.b = player_light_color_argb_table[player_light_index].b / 255.0f;
 
     publish_light_direction_color(0, &player_light_direction_color_table[player_light_index], &c);
 }

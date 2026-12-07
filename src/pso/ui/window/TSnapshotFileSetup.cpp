@@ -18,8 +18,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-extern "C" {
-
 TSnapshotFileSetup::TSnapshotFileSetup(TObject *parent) : TObject(parent) {
     this->state = STATE_START;
     this->flags = 0;
@@ -41,7 +39,7 @@ void TSnapshotFileSetup::run_task() {
     if (!(this->flags & 1)) {
         switch (TObjBoss2Tunnel::save_snapshot()) {
         case SNAPSHOT_FILE_CHECK_FOUND:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->result = RESULT_FILE_READY;
             this->state = STATE_DONE;
             break;
@@ -129,41 +127,41 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case STATE_BEGIN_CARD_CHECK:
-            this->flags = (s32)(this->flags & 0xFFFFFFFD);
+            this->flags &= ~0x2;
             this->state = STATE_CARD_CHECK;
         case STATE_CARD_CHECK:
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
                 test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
                 this->state = STATE_DONE;
                 return;
             }
             break;
         case STATE_BEGIN_CREATE_FILE:
-            this->flags = (s32)(this->flags | 1);
+            this->flags |= 1;
             TObjBoss2Tunnel::save_snapshot_to_card();
             this->state = STATE_CREATING_FILE;
         case STATE_CREATING_FILE:
             if (TObjBoss2Tunnel::load_snapshot() != 0) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFE);
+                this->flags &= ~0x1;
                 this->state = STATE_BEGIN_CARD_CHECK;
                 return;
             }
             break;
         case STATE_OPEN_MANAGE_PROMPT:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = STATE_MANAGE_PROMPT;
         case STATE_MANAGE_PROMPT:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
                 this->state = STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 if (this->message_window->get_selected_value() == 0) {
                     this->result = RESULT_MANAGE_MEMORY_CARD;
                     this->state = STATE_DONE;
@@ -175,17 +173,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case STATE_OPEN_CORRUPT_FILE_PROMPT:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = STATE_CORRUPT_FILE_PROMPT;
         case STATE_CORRUPT_FILE_PROMPT:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
                 this->state = STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 if (this->message_window->get_selected_value() == 0) {
                     TObjBoss2Tunnel::poll_pso_screen_load();
                     this->result = RESULT_CANCELLED;
@@ -198,17 +196,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case STATE_OPEN_FORMAT_PROMPT:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = STATE_FORMAT_PROMPT;
         case STATE_FORMAT_PROMPT:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
                 this->state = STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= ~0x2;
                 if (this->message_window->get_selected_value() == 0) {
                     this->state = STATE_START_FORMAT;
                     return;
@@ -221,7 +219,7 @@ void TSnapshotFileSetup::run_task() {
         case STATE_START_FORMAT:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
                 set_option_and_confirm(TEXT_SNAPSHOT_FORMATTING, 0);
-                this->flags = (s32)(this->flags | 1);
+                this->flags |= 1;
                 this->state = STATE_FORMATTING;
                 return;
             }
@@ -235,7 +233,7 @@ void TSnapshotFileSetup::run_task() {
                     this->state = STATE_FORMAT_FAILED;
                     return;
                 }
-                this->flags = (s32)(this->flags & 0xFFFFFFFE);
+                this->flags &= ~0x1;
                 this->state = STATE_START;
                 return;
             }
@@ -272,7 +270,7 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
         this->message_window->close();
         this->message_window = NULL;
     }
-    this->message_window = TWindowMessageYesNo::create((TObject *)tl_01, local_client_id, 0, 0);
+    this->message_window = TWindowMessageYesNo::create(tl_01, local_client_id, 0, 0);
     if (yes_no != 0) {
         this->message_window->open_yes_no_prompt_with_text(message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
         return;
@@ -282,7 +280,6 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
 
 TSnapshotFileSetup::result_id TSnapshotFileSetup::get_result() {
     return this->result;
-}
 }
 
 void reset_info_board_on_load() {

@@ -16,7 +16,7 @@ const char *TWindowMessageYesNo::class_name = "TWindowMessageYesNo";
 
 TWindowMessageYesNo::TWindowMessageYesNo(TObject *parent, s32 client_id, const char *yes_label, const char *no_label)
     : TObject(parent) {
-    m_name = TWindowMessageYesNo::class_name;
+    m_name = class_name;
     this->client_id = client_id;
     this->message_menu = 0;
     choice_menu = NULL;
@@ -37,8 +37,7 @@ TWindowMessageYesNo::~TWindowMessageYesNo() {
 
 TWindowMessageYesNo *TWindowMessageYesNo::create(TObject *parent, s32 client_id, const char *yes_label,
                                                  const char *no_label) {
-    TWindowMessageYesNo *o;
-    o = new TWindowMessageYesNo(parent, client_id, yes_label, no_label);
+    TWindowMessageYesNo *o = new TWindowMessageYesNo(parent, client_id, yes_label, no_label);
     return o;
 }
 
@@ -60,8 +59,7 @@ void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const ch
     if (title == NULL) {
         dialog->message_menu = create_window_menu(message_position, 1, dialog->client_id);
     } else {
-        dialog->message_menu =
-            reinterpret_cast<TWindowMenu *>(create_titled_window_menu(message_position, 1, title, dialog->client_id));
+        dialog->message_menu = create_titled_window_menu(message_position, 1, title, dialog->client_id);
     }
     dialog->message_menu->add_text_entry(text, 0x21, 0);
     reinterpret_cast<TWindowMenu *>(dialog->message_menu)->disable_input();
@@ -130,17 +128,17 @@ void TWindowMessageYesNo::disable_choice_input() {
     }
 }
 
-void TWindowMessageYesNo::move_to(const NJS_POINT2 *position) {
+void TWindowMessageYesNo::move_to(NJS_POINT2 *position) {
     NJS_POINT2 choice_position;
     TWindowBase *window = message_menu;
     if (window != NULL && (window->target_position[0] != position->x || window->target_position[1] != position->y)) {
-        window->slide_to((f32 *)position);
+        window->slide_to(position);
     }
     if (choice_menu != NULL) {
         get_choice_menu_position(&choice_position);
         window = choice_menu;
         if (window->target_position[0] != choice_position.x || window->target_position[1] != choice_position.y) {
-            window->slide_to((f32 *)&choice_position);
+            window->slide_to(&choice_position);
         }
     }
 }

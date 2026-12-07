@@ -33,12 +33,12 @@ const char *TAdFloorLoadPrtGC::class_name = "TAdFloorLoadPrtGC";
 
 TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TAdFloorLoadPrtGC::class_name;
+    m_name = class_name;
     memset(emitters, 0, sizeof(emitters));
     origin_particle = NULL;
     for (i = 0; i < ARRAY_COUNT(floor_load_particle_positions); i++) {
         VecCopy(&emitters[i].position, &floor_load_particle_positions[i]);
-        copy_xyz(&emitters[i].angles, (void *)&TAdFloorLoadPrtGC::emitter_angles[i]);
+        copy_xyz(&emitters[i].angles, const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]));
         emitters[i].particle = (TObject *)create_particle_controller_with_angles(
             &floor_load_particle_positions[i], const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]), 101, 1,
             0x40);

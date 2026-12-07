@@ -389,7 +389,7 @@ s32 TOHangceilingCaveBase::has_hit_player(TObjPlayer *player) {
 }
 
 void TOHangceilingCaveBase::advance_frame() {
-    frame = frame + play_speed;
+    frame += play_speed;
     if (frame_count < frame) {
         frame = 0.0f;
     }
@@ -412,7 +412,7 @@ void TOHangceilingCave01Normal::update_state() {
     switch (mode) {
     case MODE_WAIT:
         if (0.0f < wait_timer) {
-            wait_timer = wait_timer - 1.0f;
+            wait_timer -= 1.0f;
             return;
         }
         set_mode(MODE_DROP);
@@ -421,17 +421,17 @@ void TOHangceilingCave01Normal::update_state() {
     case MODE_DROP:
         advance_frame();
         hit_touching_players();
-        if (4.0f == frame) {
+        if (frame == 4.0f) {
             bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
             return;
         }
-        if (23.0f == frame) {
+        if (frame == 23.0f) {
             set_mode(MODE_RISE);
         }
         return;
     case MODE_RISE:
         advance_frame();
-        if (50.0f == frame) {
+        if (frame == 50.0f) {
             bodies->flags |= hang_flag_8;
             return;
         }
@@ -472,16 +472,16 @@ void TOHangceilingCave01Key::update_state() {
     case MODE_DROP:
         advance_frame();
         hit_touching_players();
-        if (4.0f == frame) {
+        if (frame == 4.0f) {
             bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
-        } else if (23.0f == frame) {
+        } else if (frame == 23.0f) {
             begin_wait();
             clear_current_floor_switch((u16)switch_id);
         }
         break;
     case MODE_RISE:
         advance_frame();
-        if (50.0f == frame) {
+        if (frame == 50.0f) {
             bodies->flags |= hang_flag_8;
         } else if (frame == frame_count) {
             set_mode(MODE_DROP);
@@ -525,16 +525,16 @@ void TOHangceilingCave01KeyQuick::update_state() {
         if (4.0f < frame) {
             bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
         }
-        if (23.0f == frame) {
+        if (frame == 23.0f) {
             begin_wait();
         }
         break;
     case MODE_RISE:
         if (is_current_floor_switch_set((u16)switch_id) == 1) {
-            if (0.0f != frame) {
+            if (frame != 0.0f) {
                 advance_frame();
             }
-            if (50.0f == frame) {
+            if (frame == 50.0f) {
                 bodies->flags |= hang_flag_8;
                 return;
             }

@@ -11,18 +11,16 @@
 
 TItemWeaponMagicalPiece::~TItemWeaponMagicalPiece() {}
 
-TItem *TItemWeaponMagicalPiece::create(u8 *item) {
+TItem *TItemWeaponMagicalPiece::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMagicalPiece(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
-
-extern "C" {
 
 void TItemWeaponMagicalPiece::emit_marker_effects() {
     Vec pos;
@@ -45,7 +43,6 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
             }
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
-}
 }

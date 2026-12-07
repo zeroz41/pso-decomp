@@ -10,8 +10,8 @@ public:
     virtual void on_equipped();
     virtual void emit_marker_effects();
     virtual ~TItemWeaponProphetsOfMotav();
-    TItemWeaponProphetsOfMotav(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponProphetsOfMotav(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

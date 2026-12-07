@@ -52,6 +52,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/system/task/TObject.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 static __declspec(section ".rodata") const char ancient_container_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container.gj";
 static __declspec(section ".rodata") const char ancient_container_fragment1_model[] ATTRIBUTE_ALIGN(4) =
@@ -344,8 +345,7 @@ TOContainerAncientItemCommon::TOContainerAncientItemCommon(ObjectSetData *set_da
 TOContainerAncientItemCommon::~TOContainerAncientItemCommon() {}
 
 TObjBase *TOContainerAncientItemCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
-        (is_quest_active() == 1)) {
+    if ((enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (is_quest_active() == 1)) {
         return new TOContainerAncientItemCommon(set_data);
     }
     return new TOContainerAncientItemCommon(set_data);
@@ -374,7 +374,7 @@ void TOContainerAncientItemRare::apply_saved_state(QuestObjectEntry *state, s32 
     if (state->flags == MODE_BROKEN) {
         if (live != 0) {
             this->spawn_break_effects();
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         this->mode = MODE_BROKEN;
         set_flag8();
@@ -536,15 +536,14 @@ TOContainerAncientEnemyCommon::TOContainerAncientEnemyCommon(ObjectSetData *set_
 TOContainerAncientEnemyCommon::~TOContainerAncientEnemyCommon() {}
 
 TObjBase *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
-        (is_quest_active() == 1)) {
+    if ((enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (is_quest_active() == 1)) {
         return new TOContainerAncientEnemyCommon(set_data);
     }
     return new TOContainerAncientEnemyCommon(set_data);
 }
 
 TOContainerAncientEnemyRare::TOContainerAncientEnemyRare(ObjectSetData *set_data) : TOContainerAncientEnemy(set_data) {
-    m_name = TOContainerAncientEnemyRare::class_name;
+    m_name = class_name;
     texlist = *ancient_container_fragment_texture_lists;
 }
 

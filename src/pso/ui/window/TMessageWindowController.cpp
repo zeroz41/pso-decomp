@@ -75,7 +75,7 @@ void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
         text = get_shop_text(index);
         memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
+        window->set_message(buffer, flags | 0x80);
     }
 }
 
@@ -83,23 +83,23 @@ void TMessageWindowController::display_message(const char *text, s32 flags) {
     if (window != NULL) {
         memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
+        window->set_message(buffer, flags | 0x80);
     }
 }
 
 void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
-        text = (const char *)get_guild_text(index);
+        text = get_guild_text(index);
         memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
+        window->set_message(buffer, flags | 0x80);
     }
 }
 
 void TMessageWindowController::send_message(s32 index, s32 flags) {
     if (window != NULL) {
-        window->set_message(get_appraisal_text(index), (s32)(flags | 0x80));
+        window->set_message(get_appraisal_text(index), flags | 0x80);
     }
 }
 

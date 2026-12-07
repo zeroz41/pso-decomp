@@ -58,9 +58,6 @@ u16 dataFXGroupNum;
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s32 dataInsertKeymap(u16 cid, void *keymapdata) {
     long i;
@@ -103,9 +100,6 @@ s32 dataInsertKeymap(u16 cid, void *keymapdata) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataRemoveKeymap(u16 sid) {
     long i;
     long j;
@@ -132,9 +126,6 @@ s32 dataRemoveKeymap(u16 sid) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataInsertLayer(u16 cid, void *layerdata, u16 size) {
     long i;
     long j;
@@ -178,9 +169,6 @@ s32 dataInsertLayer(u16 cid, void *layerdata, u16 size) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataRemoveLayer(u16 sid) {
     long i;
     long j;
@@ -207,9 +195,6 @@ s32 dataRemoveLayer(u16 sid) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s32 dataInsertCurve(u16 cid, void *curvedata) {
     long i;
@@ -253,9 +238,6 @@ s32 dataInsertCurve(u16 cid, void *curvedata) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataRemoveCurve(u16 sid) {
     long i;
     long j;
@@ -282,9 +264,6 @@ s32 dataRemoveCurve(u16 sid) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 u32 dataInsertSDir(SynthSDirData *sdir, void *smp_data) {
     s32 i;
@@ -336,9 +315,6 @@ u32 dataInsertSDir(SynthSDirData *sdir, void *smp_data) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s32 dataRemoveSDir(SynthSDirData *sdir) {
     long i;
@@ -402,9 +378,6 @@ s32 dataRemoveSDir(SynthSDirData *sdir) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s32 dataAddSampleReference(u16 sid) {
     u32 i;
@@ -457,7 +430,6 @@ s32 dataRemoveSampleReference(u16 id) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 s32 dataInsertFX(u16 gid, FX_TAB *fx, u16 fxNum) {
@@ -489,9 +461,6 @@ s32 dataInsertFX(u16 gid, FX_TAB *fx, u16 fxNum) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataRemoveFX(u16 gid) {
     long i;
     long j;
@@ -516,9 +485,6 @@ s32 dataRemoveFX(u16 gid) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataInsertMacro(u16 mid, void *macroaddr) {
     long main;
     long pos;
@@ -576,9 +542,6 @@ s32 dataInsertMacro(u16 mid, void *macroaddr) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s32 dataRemoveMacro(u16 mid) {
     s32 main;
@@ -623,9 +586,6 @@ s32 maccmp(void *key, void *entry) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 SynthMacroStep *dataGetMacro(u16 mid) {
     static s32 base;
@@ -655,9 +615,6 @@ s32 smpcmp(void *key, void *entry) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataGetSample(s16 sid, SAMPLE_INFO *newsmp) {
     static SynthSDirData key;
     static SynthSDirData *result;
@@ -723,11 +680,6 @@ s32 layercmp(void *key, void *entry) {
     return ((SynthLayerTab *)key)->id - ((SynthLayerTab *)entry)->id;
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 SynthLayer *dataGetLayer(u16 cid, u16 *n) {
     static SynthLayerTab key;
     static SynthLayerTab *result;
@@ -741,17 +693,10 @@ SynthLayer *dataGetLayer(u16 cid, u16 *n) {
     return NULL;
 }
 
-#pragma pop
-
 s32 fxcmp(void *key, void *entry) {
     return ((FX_TAB *)key)->id - ((FX_TAB *)entry)->id;
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 FX_TAB *dataGetFX(s16 fid) {
     static FX_TAB key;
     FX_TAB *ret;
@@ -767,8 +712,6 @@ FX_TAB *dataGetFX(s16 fid) {
 
     return NULL;
 }
-
-#pragma pop
 
 void dataInit(u32 smpBase, u32 smpLength) {
     s32 i;

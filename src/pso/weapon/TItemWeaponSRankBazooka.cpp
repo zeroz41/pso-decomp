@@ -19,14 +19,14 @@ void TItemWeaponSRankBazooka::start_attack_effect() {
     recoil_state = BAZOOKA_RECOIL_SLIDING_BACK;
 }
 
-TItem *TItemWeaponSRankBazooka::create(u8 *item) {
+TItem *TItemWeaponSRankBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = BAZOOKA_RECOIL_AT_REST;
@@ -43,7 +43,7 @@ void TItemWeaponSRankBazooka::update_weapon() {
     s32 a[3];
     if (recoil_state == BAZOOKA_RECOIL_SLIDING_BACK) {
         ::approach_value(&barrel_offset, -0.5f, -2.0f);
-        if (-2.0f == barrel_offset) {
+        if (barrel_offset == -2.0f) {
             recoil_state = BAZOOKA_RECOIL_RETURNING;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
@@ -56,7 +56,7 @@ void TItemWeaponSRankBazooka::update_weapon() {
         }
     } else if (recoil_state == BAZOOKA_RECOIL_RETURNING) {
         ::approach_value(&barrel_offset, 0.2f, 0.0f);
-        if (0.0f == barrel_offset) {
+        if (barrel_offset == 0.0f) {
             recoil_state = BAZOOKA_RECOIL_AT_REST;
         }
     }

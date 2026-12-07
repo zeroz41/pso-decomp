@@ -70,7 +70,7 @@ void TWindowMainMenu::on_menu_opened() {}
 
 TWindowMainMenu::TWindowMainMenu(TObject *parent, s32 client) : TObject(parent) {
     s32 i;
-    m_name = TWindowMainMenu::class_name;
+    m_name = class_name;
     client_index = client;
     menu_flags = 0;
     submenu_depth = 0;
@@ -228,7 +228,7 @@ void TWindowMainMenu::show_child_window() {
 }
 
 void TWindowMainMenu::create_submenu(u32 id) {
-    menu_flags = (s32)(menu_flags | 4);
+    menu_flags |= 4;
     destroy_submenu();
     reset_depth_base();
     switch (id) {
@@ -341,10 +341,9 @@ void TWindowMainMenu::toggle_help_window() {
 }
 
 s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     CharacterAppearanceFields *p;
     s32 area;
-    player = get_player_by_client_id(this->client_index);
     if (player == NULL) {
         return 0;
     }
@@ -437,9 +436,9 @@ void TWindowMainMenu::load_submenu_entries() {
 void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
     TObjPlayer *player;
 
-    player = get_player_by_client_id((s32)this->client_index);
+    player = get_player_by_client_id(this->client_index);
     if (player != 0) {
-        menu_flags = menu_flags | 1;
+        menu_flags |= 1;
         active_entries = entries;
         submenu_depth = 0;
         update_keyboard_card_state();
@@ -451,17 +450,17 @@ void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
 void TWindowMainMenu::close_and_clear_flags() {
     TObjPlayer *player;
 
-    menu_flags = (s32)(menu_flags & ~5);
+    menu_flags &= ~5;
     close_child_window();
     destroy_submenu();
     close();
-    if ((player = get_player_by_client_id((s32)this->client_index)) != NULL) {
+    if ((player = get_player_by_client_id(this->client_index)) != NULL) {
         player->init_parts();
     }
 }
 
 s32 TWindowMainMenu::close_active_submenu() {
-    menu_flags = (s32)(menu_flags & 0xFFFFFFFB);
+    menu_flags &= ~0x4;
     destroy_submenu();
     if (active_entries == NULL) {
         this->close_main_menu();
@@ -482,7 +481,7 @@ void TWindowMainMenu::try_open_battle_menu(s16 key) {
     id = key;
     player = get_player_by_client_id(this->client_index);
     if ((player != 0) && !(menu_flags & 1) && (filter_menu_entry(&id, &enabled) != 0) && (enabled != 0)) {
-        menu_flags = (s32)(menu_flags | 1);
+        menu_flags |= 1;
         active_entries = 0;
         open_menu_with_entry(id);
         this->create_submenu(id);
@@ -500,8 +499,8 @@ void TWindowMainMenu::reset_depth_base() {
     depth_base = 50300.0f;
 }
 
-f32 get_main_menu_layer_depth(u8 *parent, u32 layer) {
-    return ((TWindowMainMenu *)parent)->depth_base - (f32)layer;
+f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer) {
+    return parent->depth_base - (f32)layer;
 }
 
 void equip_window_stub(void *, s32) {}

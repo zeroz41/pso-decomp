@@ -166,28 +166,26 @@ void TItem::operator delete(void *p) {
     obj_heap->heap_free(p);
 }
 
-TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
-    TItemData *data = (TItemData *)item;
-
-    m_name = TItem::name;
+TItem::TItem(TObject *parent, TItemData *item) : TObjCollidable(parent) {
+    m_name = name;
     set_actor_flags(ACTOR_FLAG_ITEM);
     copy_collision_body(&collision_body, &item_collider_body);
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
     owner_client_id = NO_ENTITY_ID;
-    item_id = data->id;
+    item_id = item->id;
     item_flags = 0;
     pickup_wait_frames = 0;
     model_node_callback = 0;
-    item_type = data->data1.data_u8[0];
-    item_group = data->data1.data_u8[1];
-    item_index = data->data1.data_u8[2];
+    item_type = item->data1.data_u8[0];
+    item_group = item->data1.data_u8[1];
+    item_index = item->data1.data_u8[2];
     owner = NULL;
     item_model = NULL;
     kill_count = 0;
-    apply_item_flags(data);
-    box_color = data->get_type_nibble();
-    if (data->is_rare_item()) {
+    apply_item_flags(item);
+    box_color = item->get_type_nibble();
+    if (item->is_rare_item()) {
         set_drop_model(4);
     } else {
         set_drop_model(item_type_drop_models[clamp_s32(get_item_type(), 0, ITEM_TYPE_COUNT - 1)]);
@@ -498,12 +496,10 @@ void decode_remote_player_inventory(void *) {}
 void decode_created_player_inventory(void *) {}
 
 s32 TItem::insert_sorted_by_id() {
-    s32 id;
+    s32 id = item_id;
     s32 lo;
     s32 mid;
-    s32 hi;
-    id = item_id;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     if (id == -1) {
         item_desync_detected = 1;
         return id;
@@ -533,13 +529,10 @@ s32 TItem::insert_sorted_by_id() {
 }
 
 s32 TItem::unregister_item() {
-    s32 lo;
-    s32 id;
+    s32 lo = 0;
+    s32 id = item_id;
     s32 mid;
-    s32 hi;
-    lo = 0;
-    id = item_id;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     while (lo < hi) {
         mid = (lo + hi) >> 1;
         if ((s32)item_registry_sorted_entries[mid]->item_id < id) {
@@ -559,11 +552,9 @@ s32 TItem::unregister_item() {
 }
 
 TItem *find_item_by_id(s32 id) {
-    s32 lo;
+    s32 lo = 0;
     s32 mid;
-    s32 hi;
-    lo = 0;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     while (lo < hi) {
         mid = (lo + hi) >> 1;
         if ((s32)item_registry_sorted_entries[mid]->item_id < id) {
@@ -919,7 +910,7 @@ void TItem::end_effect_render() {
 }
 
 void TItem::begin_particle_tev() {
-    TItem::begin_effect_render();
+    begin_effect_render();
     if (!item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV)) {
         setup_particle_tev(0);
         set_texlist(texlist);
@@ -1249,7 +1240,7 @@ void TItem::snap_to_owner() {}
 
 void TItem::apply_switch_attack(s32 effect) {
     if (owner != NULL && !owner->is_body_collision_inactive()) {
-        TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect_with_flags(&owner->body_center, effect, 0x10);
+        TParticleCtrl *particle = spawn_particle_effect_with_flags(&owner->body_center, effect, 0x10);
         if (particle != NULL) {
             particle->set_owner_id(get_owner_client());
         }

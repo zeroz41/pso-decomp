@@ -15,7 +15,6 @@
 #include <ginja/BoxCollision.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TAttackCollider.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
@@ -42,8 +41,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 entity_table_count;
 s32 registered_player_count;
@@ -194,16 +191,16 @@ void TObjCollidable::check_object_collisions() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_BLOCKED_BY_PLAYER);
+        body->flags &= ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_BLOCKED_BY_PLAYER);
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL && player->entity_id < FIRST_ENEMY_ID) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL) {
-                    bodies->flags = bodies->flags | COLLISION_BODY_TOUCHES_PLAYER;
+                    bodies->flags |= COLLISION_BODY_TOUCHES_PLAYER;
                     if (!check_body_flag_pair(bodies->flags, contact->flags) &&
                         respond_to_body_contact(this, player, contact) != 0) {
-                        bodies->flags = bodies->flags | COLLISION_BODY_BLOCKED_BY_PLAYER;
+                        bodies->flags |= COLLISION_BODY_BLOCKED_BY_PLAYER;
                     }
                 }
             }
@@ -244,14 +241,14 @@ void TObjCollidable::update_enemy_collision_flags() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & ~(COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT);
+        body->flags &= ~(COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT);
         for (j = registered_player_count + registered_enemy_count; j < entity_table_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
                     respond_to_body_contact(this, player, contact) != 0) {
-                    bodies->flags = bodies->flags | COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT;
+                    bodies->flags |= COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT;
                 }
             }
         }
@@ -306,7 +303,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
     s32 i;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & ~COLLISION_BODY_TOUCHES_ENEMY;
+        body->flags &= ~COLLISION_BODY_TOUCHES_ENEMY;
         for (i = 0; i < entity_table_count; i++) {
             actor = entity_table[i];
             if (actor == NULL) {
@@ -315,7 +312,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
             u16 actor_id = actor->get_entity_id();
             if (actor_id >= FIRST_ENEMY_ID && actor_id < FIRST_OBJECT_ID &&
                 check_actor_body_contact(actor, 100.0f) != NULL) {
-                bodies->flags = bodies->flags | COLLISION_BODY_TOUCHES_ENEMY;
+                bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
             }
         }
     }
@@ -674,7 +671,7 @@ s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, Collis
     }
     VecCopy(&displacement, &contact->center);
     subtract_vector(&displacement, &actor->prev_position);
-    angle = angle_diff_s16((RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z)), actor->rotation.y);
+    angle = angle_diff_s16(RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z), actor->rotation.y);
     if ((s32)angle < ANGLE_DEGREES(90)) {
         tangent_scale = 0.25f;
         turn = ANGLE_DEGREES(90);
@@ -713,11 +710,11 @@ void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src) {
     *dst = *src;
 }
 
-s32 test_collider_sphere_overlap_xz(Vec, const CollisionBody *body, CollisionSphere *out) {
+s32 test_collider_sphere_overlap_xz(Vec, CollisionBody *body, CollisionSphere *out) {
     CollisionSphere sphere;
     VecCopy(&sphere.center, &body->center);
-    static_cast<volatile CollisionSphere &>(sphere).center.y = 0.0f;
-    sphere.radius = static_cast<const volatile CollisionBody *>(body)->radius;
+    sphere.center.y = 0.0f;
+    sphere.radius = body->radius;
     if (out != NULL) {
         copy_collision_sphere(out, &sphere);
         return 1;
@@ -909,12 +906,10 @@ void TObjCollidable::register_object_by_id() {
 
 s32 TObjCollidable::unregister_object_by_id() {
     s32 mid;
-    s32 lo;
+    s32 lo = 0;
     s32 hi;
     s32 count;
-    u16 id;
-    lo = 0;
-    id = entity_id;
+    u16 id = entity_id;
     count = entity_table_count;
     hi = count - 1;
     while (lo < hi) {
@@ -937,9 +932,9 @@ s32 TObjCollidable::unregister_object_by_id() {
             registered_object_count--;
         }
         entity_table[entity_table_count] = NULL;
-        return (u16)id;
+        return id;
     }
-    return (u16)0xFFFF;
+    return 0xFFFF;
 }
 
 void clear_entity_table() {
@@ -996,7 +991,7 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
         target->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE)) {
         return NULL;
     }
-    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(collider, COLLISION_BODY_ENABLED)) {
+    if (!target->test_elt_flag(collider, COLLISION_BODY_ENABLED)) {
         return NULL;
     }
     if (obj_is_hit_receivable(target) == 0) {
@@ -1012,12 +1007,12 @@ f32 TObjCollidable::get_collision_body_radius(s32 body) {
     return 0.0f;
 }
 
-s32 TObjEneBeastBase::test_elt_flag(s32 body, s32 flags) {
+s32 TObjCollidable::test_elt_flag(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         return (u8)((flags & list[body].flags) != 0);
     }
-    return (u8)0;
+    return 0;
 }
 
 void TObjCollidable::set_indexed_flags(s32 body, s32 flags) {

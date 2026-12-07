@@ -49,7 +49,7 @@ void TLightGlare::run_task() {
         to_glare.x = position.x - camera_ctrl_instance->pos.x;
         to_glare.y = 0.0f;
         to_glare.z = position.z - camera_ctrl_instance->pos.z;
-        if (0.0f != vec_squared_length(&to_glare)) {
+        if (vec_squared_length(&to_glare) != 0.0f) {
             normalize_vector(&to_glare);
         }
         push_matrix_from(identity_matrix);

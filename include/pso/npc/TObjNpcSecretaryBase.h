@@ -11,7 +11,7 @@ struct TObjNpcSecretaryBase : public TObjNpcFemale {
     virtual ~TObjNpcSecretaryBase();
     static void free_static_data();
     static void load_static_data();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *static_model_resource;
 };

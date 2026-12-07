@@ -12,14 +12,14 @@
 
 TItemWeaponSRedsBlade::~TItemWeaponSRedsBlade() {}
 
-TItem *TItemWeaponSRedsBlade::create(u8 *item) {
+TItem *TItemWeaponSRedsBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRedsBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
     set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY |
                      WEAPON_FLAG_NO_DEFAULT_ATTACK);
@@ -47,7 +47,7 @@ void TItemWeaponSRedsBlade::update_idle() {
 
 void TItemWeaponSRedsBlade::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
-        if (((TItemWeapon *)this)->get_tp() == 0) {
+        if (get_tp() == 0) {
             TTecDeband::create(owner, &owner->position, 2);
         } else {
             TTecSifta::create(owner, &owner->position, 2);
@@ -55,5 +55,5 @@ void TItemWeaponSRedsBlade::emit_marker_effects() {
         roll_technique();
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }

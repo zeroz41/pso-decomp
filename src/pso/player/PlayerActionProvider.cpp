@@ -37,7 +37,7 @@ void read_player_motion(s32 aram_addr, void *dest, s32 size) {
 void get_player_motion_entry(s32 index, PlayerMotionAramEntry *entry) {
     RlcDirectoryEntry *dir;
     dir = (RlcDirectoryEntry *)((u8 *)player_motion_directory + player_motion_directory->get_directory_offset());
-    dir = dir + index;
+    dir += index;
     entry->set_aram_addr(player_motion_aram_addr + dir->get_offset());
     entry->set_size(dir->get_size());
 }
@@ -51,7 +51,7 @@ void alloc_player_motion_directory() {
     if (player_motion_directory == NULL) {
         count = get_player_motion_max_entries();
         entries_size = get_rlc_directory_entry_size();
-        entries_size = entries_size * count;
+        entries_size *= count;
         header_size = get_rlc_header_size();
         size = header_size + entries_size;
         directory = (RlcHeader *)::operator new[](size);
@@ -90,7 +90,6 @@ s32 PlayerMotionAramEntry::get_aram_addr() {
     return aram_addr;
 }
 
-extern "C" {
 int PlayerActionProvider::get_motion_count() {
     return 0;
 }
@@ -159,7 +158,7 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
     s32 aligned;
     QuestDownloadFile *file;
     u8 *dst;
-    aligned = (size + 0x1F) & 0xFFFFFFE0;
+    aligned = (size + 0x1F) & ~0x1F;
     file = (QuestDownloadFile *)::operator new[](aligned);
     if (file == 0) {
         return 0;
@@ -169,7 +168,6 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
     result = file->decrypt(size, dst, PLAYER_MOTION_CELL_SIZE);
     delete[] file;
     return result;
-}
 }
 
 s32 get_player_action_motion_count() {

@@ -47,9 +47,9 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     main_menu = parent;
     client_id = client;
     custom_equip = new TWindowSubCustomEquip(client_id);
-    custom_equip->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 0));
+    custom_equip->set_depth(get_main_menu_layer_depth(main_menu, 0));
     help_window = TWindowMessage::create(get_window_layout_position(17), customize_help_window_size, 1, client_id);
-    help_window->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 2));
+    help_window->set_depth(get_main_menu_layer_depth(main_menu, 2));
     call_if_split_screen(help_window, client_id);
     custom_select = NULL;
     help_kind = ACTION_PALETTE_MODE_NONE;
@@ -95,7 +95,7 @@ void TCustomizeMenuCtrl::run_task() {
         break;
     case STATE_OPEN_SELECT:
         custom_select = new TWindowSubCustomSelect(client_id);
-        custom_select->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 1));
+        custom_select->set_depth(get_main_menu_layer_depth(main_menu, 1));
         state = STATE_SELECT;
     case STATE_SELECT:
         update_customize_help_text(custom_select->get_selected_action());
@@ -103,7 +103,7 @@ void TCustomizeMenuCtrl::run_task() {
             state = STATE_CLOSE_SELECT;
         }
         if (custom_select->is_active()) {
-            PaletteAction *e = const_cast<PaletteAction *>(custom_select->get_selected_action());
+            PaletteAction *e = custom_select->get_selected_action();
             this->custom_equip->toggle_action_binding(e);
             state = STATE_CLOSE_SELECT;
         }

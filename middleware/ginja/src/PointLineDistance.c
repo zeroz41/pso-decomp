@@ -1,9 +1,6 @@
 #include "types.h"
 #include <ginja/BoxCollision.h>
 
-#pragma push
-#pragma scheduling off
-
 f32 project_point_onto_line(Vec *p, Line *l, Vec *out) {
     f32 t;
     f32 x;
@@ -36,4 +33,3 @@ f32 project_point_onto_line(Vec *p, Line *l, Vec *out) {
     }
     return r;
 }
-#pragma pop

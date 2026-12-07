@@ -27,7 +27,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     : TAttackCollider(owner, owner) {
     Vec d;
     f32 k;
-    m_name = TObjEneBm9Mericarol_Bomb::class_name;
+    m_name = class_name;
     if (TObjEneDD::check_v2_mode()) {
         attack.kind = ATTACK_KIND_DARK;
     } else {
@@ -68,7 +68,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     d.x = target->x - start->x;
     d.y = 12.0f + (target->y - start->y);
     d.z = target->z - start->z;
-    if (0.0f != vector_length(&d)) {
+    if (vector_length(&d) != 0.0f) {
         normalize_vector(&d);
     }
     velocity.x = d.x * speed;
@@ -157,7 +157,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r1.x = 0;
             r1.y = this->yaw + ANGLE_DEGREES(90);
             r1.z = 0;
-            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 519, PARTICLE_FLAG_ANY_DISTANCE);
+            effect = spawn_particle_effect_with_rotation(&pos, &r1, 519, PARTICLE_FLAG_ANY_DISTANCE);
             if (effect != NULL) {
                 effect->enable();
             }
@@ -168,8 +168,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r2.x = 0;
             r2.y = this->yaw + ANGLE_DEGREES(90);
             r2.z = 0;
-            phase_effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id,
-                                                                                PARTICLE_FLAG_ANY_DISTANCE);
+            phase_effect = spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
             if (phase_effect != NULL) {
                 phase_effect->enable();
             }
@@ -188,13 +187,11 @@ void TObjEneBm9Mericarol_Bomb::render() {
 
 s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                                          AreaAttackHistory *history, f32 range) {
-    s32 hit;
-    u32 mask;
+    s32 hit = 0;
+    u32 mask = 0;
     TObjChara *obj;
     s32 i;
     s32 ok;
-    hit = 0;
-    mask = 0;
     if (this->owner == 0) {
         return 0;
     }

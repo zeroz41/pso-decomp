@@ -1,12 +1,11 @@
 #include "types.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
 
-TWindowLayoutRect::TWindowLayoutRect(u8 *rec, s32 client) : TWindowLayoutEntry(client) {
-    const WindowLayoutRectRecord *r = (const WindowLayoutRectRecord *)rec;
-    this->x = r->x;
-    this->y = r->y;
-    this->width = r->width;
-    this->height = r->height;
+TWindowLayoutRect::TWindowLayoutRect(WindowLayoutRectRecord *rec, s32 client) : TWindowLayoutEntry(client) {
+    this->x = rec->x;
+    this->y = rec->y;
+    this->width = rec->width;
+    this->height = rec->height;
 }
 
 TWindowLayoutRect::TWindowLayoutRect(s32 client) : TWindowLayoutEntry(client) {

@@ -47,8 +47,6 @@ void TObjEneRe4Bit::run_demo_task() {}
 
 void TObjEneRe4Bit::render_demo() {}
 
-extern "C" {
-
 SlimeAnimationState::SlimeAnimationState(TObjEneSlimeOne *owner) : owner(owner), state(-1) {}
 
 SlimeAnimationState::~SlimeAnimationState() {}
@@ -126,7 +124,7 @@ void SlimeAnimationState::advance() {
         f32 v = frame + speed;
         frame = v;
         if (v >= frame_count) {
-            frame = frame - frame_count;
+            frame -= frame_count;
         }
     } else {
         if (slime_one_animation_end_initialized == 0) {
@@ -224,21 +222,21 @@ void TObjEneSlimeOne::clear_parent_slime() {
 
 int TObjEneSlimeOne::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_HIDDEN);
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIDDEN);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 
 int TObjEneSlimeOne::is_timer_active() {
-    return (this->actorFlags >> 4) & 0x1;
+    return (this->actorFlags & 0x10) != 0;
 }
 
 int TObjEneSlimeWaterBomb::find_nearest_enemy_masked(f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_HIDDEN);
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, NULL, range);
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIDDEN);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 
@@ -252,7 +250,6 @@ s32 TObjEneSlimeOne::is_in_water_bomb_states() {
 
 s32 TObjEneSlimeOne::get_attack_target() {
     return variant;
-}
 }
 
 int TObjEneSlimeTailAttack::find_nearest_enemy_with_flag(f32 range) {

@@ -282,7 +282,7 @@ void TOTrapSeabed01::render_effect_layers() {
         }
         effect_uv_scroll_last_tick = actor_frame_tick;
     }
-    set_model_node_callback(TOTrapSeabed01::trigger_by_id);
+    set_model_node_callback(trigger_by_id);
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, rotation.y);
@@ -371,7 +371,7 @@ int TOTrapSeabed01::deliver_attack_hits(f32) {
     TObjChara *chara;
     for (i = 0; i < 16; i++) {
         chara = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(chara) && chara->check_value_equals(TObjPlayer_name)) {
+        if (is_valid_and_active(chara) && chara->check_value_equals(TObjPlayer_name)) {
             chara->receive_direct_attack(this, payload, NULL, -1, -1);
             if (payload.kind < ATTACK_KIND_DARK) {
                 chara->apply_knockback_from_attacker(this, 0.0f);
@@ -396,8 +396,8 @@ void TOTrapSeabed01::play_sounds() {
         new TObjSuisoChip(this, &params);
         Vec v = params.chip.pos;
         v.y = 0.0f;
-        set_matrix_identity((u8 *)m);
-        translate_matrix_vec3((u8 *)m, (u8 *)&position);
+        set_matrix_identity(m);
+        translate_matrix_vec3(m, &position);
         rotate_matrix_y(m, rotation.y);
         matrix_mult_vec(m, &v, &v);
         TParticleCtrl *particle = spawn_particle_effect(&v, 139);

@@ -33,20 +33,20 @@ void TItemProUnit::load_data() {}
 
 void TItemProUnit::free() {}
 
-TItem *TItemProUnit::create(u8 *item) {
+TItem *TItemProUnit::create(TItemData *item) {
     if (item != NULL) {
         return new TItemProUnit(tl_05, item);
     }
     return NULL;
 }
 
-TItemProUnit::TItemProUnit(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemProUnit::TItemProUnit(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     UnitPmtEntry *pmt;
     m_name = item_pro_unit_class_name;
-    set_attach_slot(item[4] + EQUIP_SLOT_UNIT_1);
+    set_attach_slot(item->data1.data_u8[4] + EQUIP_SLOT_UNIT_1);
     technique_bonus = 0;
     evp_scale = 1.0f;
-    pmt = (UnitPmtEntry *)lookup_item_pmt_record(item);
+    pmt = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     if (pmt != NULL) {
         effect_type = pmt->stat;
         effect_amount = pmt->stat_amount;
@@ -56,7 +56,7 @@ TItemProUnit::TItemProUnit(TObject *parent, u8 *item) : TItemEquipBase(parent, i
         effect_amount = 0;
         modifier_limit = 0;
     }
-    modifier = TItemData::get_unit_modifier(reinterpret_cast<TItemData *>(item));
+    modifier = TItemData::get_unit_modifier(item);
     if ((modifier <= -10) || (modifier >= 10)) {
         modifier = 0;
     }
@@ -120,11 +120,6 @@ void TItemProUnit::on_equip() {
     }
 }
 
-// Built without common subexpression elimination: the owner is reloaded for
-// every technique.
-#pragma push
-#pragma opt_common_subs off
-
 void TItemProUnit::apply_owner_bonuses() {
     u8 level;
     s16 i;
@@ -152,8 +147,6 @@ void TItemProUnit::apply_owner_bonuses() {
         }
     }
 }
-
-#pragma pop
 
 void TItemProUnit::update_equipped() {
     if (effect_type == UNIT_EFFECT_EVP_SCALE) {

@@ -11,6 +11,6 @@ public:
     virtual void run_task();
 };
 
-void *create_obj_tag_challenge(TObject *tag_challenge);
+TObjTagChallenge *create_obj_tag_challenge(TObject *tag_challenge);
 
 #endif

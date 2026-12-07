@@ -72,7 +72,7 @@ void TODummyKeyCave01Sound::play_cave01_key_sound() {
 TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    model = (NJS_OBJECT *)model_resource->models->model;
+    model = model_resource->models->model;
     texlist = model_resource->models->texlist;
     motion = model_resource->motions->motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
@@ -93,8 +93,7 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
 TODragonflyMachine01::~TODragonflyMachine01() {}
 
 void TODragonflyMachine01::load_resources() {
-    BmlResource *resource;
-    resource = new BmlResource(1, &bm_fs_obj_mekatombo_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_mekatombo_resource_descriptor, 0, 0, NULL);
     model_resource = resource;
     node_index = 0;
     node_yaw = 0;
@@ -106,7 +105,7 @@ void TODragonflyMachine01::load_resources() {
 
 void TODragonflyMachine01::unload_static_data() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }
@@ -116,8 +115,8 @@ TObjBase *TODragonflyMachine01::create(ObjectSetData *set_data) {
 }
 
 void TODragonflyMachine01::run_task() {
-    bob_angle = (s32)(bob_angle + bob_angle_step);
-    bob_offset = (f32)(bob_height * sin_table_lookup(bob_angle));
+    bob_angle += bob_angle_step;
+    bob_offset = bob_height * sin_table_lookup(bob_angle);
     if (check_demo_mode() == 1) {
         update_demo();
         return;

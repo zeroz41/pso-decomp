@@ -95,7 +95,7 @@ s32 TObjMapObject::is_in_view_depth(f32 min_radius) {
 void TObjMapObject::update_anim_phase() {
     f32 frame;
     f32 end;
-    animation_frame = animation_frame + animation_step;
+    animation_frame += animation_step;
     end = animation_end_frame;
     frame = animation_frame;
     if (end < frame) {

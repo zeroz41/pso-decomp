@@ -43,7 +43,7 @@ struct TAdEnterSerialAccessGC : public TAdEnterBaseGC {
     // The word at +0x118 of the system save payload (of the second card's for get_serial_result); get_serial_seed seeds the character select serial RNG.
     static s32 get_serial_seed();
     static s32 get_serial_result();
-    static void draw_screen(void *window, void *context);
+    static void draw_screen(TWindowCallBack *window, WindowDrawContext *draw_context);
     static void draw_serial_chars(WindowDrawContext *context);
     static void draw_serial_separators();
     static void draw_serial_plates();
@@ -71,7 +71,7 @@ struct TAdEnterSerialAccessGC : public TAdEnterBaseGC {
     // 1 when get_serial_text has a value for `field` to prefill the keyboard with.
     static s32 has_serial_input(TObject *parent, serial_entry_field field);
     // The saved (or entered) text of `field`: serial, access key or password; "" for the rest.
-    static u8 *get_serial_text(TObject *owner, serial_entry_field field);
+    static const char *get_serial_text(TObject *owner, serial_entry_field field);
     static TKeyBoardControl *create_keyboard_control(TObject *parent, serial_entry_field field);
 
     static const NJS_POINT2 selection_positions[2];

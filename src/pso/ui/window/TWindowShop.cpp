@@ -23,12 +23,12 @@ static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = { { 385.0f, 184.
                                                                   { 300.0f, 104.0f } };
 
 TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
-    : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
+    : TWindowMenuIconLine(get_window_layout_position(38), count, client) {
     init_list_window(title);
 }
 
-TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descriptor)
-    : TWindowMenuIconLine(parent, count, local_client_id, descriptor) {
+TWindowShop::TWindowShop(const NJS_POINT2 *position, const char *title, u32 count, WindowDescriptor *descriptor)
+    : TWindowMenuIconLine(position, count, local_client_id, descriptor) {
     init_list_window(title);
 }
 
@@ -39,9 +39,8 @@ void TWindowShop::run_task() {
 }
 
 void TWindowShop::render() {
-    WindowDrawContext *context;
+    WindowDrawContext *context = get_draw_context();
     s32 n;
-    context = get_draw_context();
     draw_window_frame(context);
     draw_visible_window_entries(this, &entry_list, context);
     if (!(this->state_flags & 0x80)) {
@@ -64,8 +63,7 @@ TWindowShop *open_default(const char *title) {
 }
 
 TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
-    s32 camera_id;
-    camera_id = TCameraCtrl::get_camera_id();
+    s32 camera_id = TCameraCtrl::get_camera_id();
     switch (camera_id) {
     case 1:
         set_menu_icon_line_params(&shop_judgment_item_list_rect_table[0], count);
@@ -82,7 +80,7 @@ TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
 }
 
 void TWindowShop::init_list_window(const char *title) {
-    this->m_name = TWindowShop::class_name;
+    this->m_name = class_name;
     ensure_status_display(title);
     create_menu_scroll_bar();
     this->set_depth(39000.0f);

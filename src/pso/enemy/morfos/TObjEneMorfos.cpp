@@ -167,8 +167,8 @@ void TObjEneMorfos::load_static_data() {
     }
 }
 
-void *TObjEneMorfos::create(EnemyPlacement *set_data) {
-    return new TObjEneMorfos((TObject *)tl_04, set_data);
+TObjEnemy *TObjEneMorfos::create(EnemyPlacement *set_data) {
+    return new TObjEneMorfos(tl_04, set_data);
 }
 
 void TObjEneMorfos::unload_static_data() {
@@ -252,13 +252,13 @@ void TObjEneMorfos::run_task() {
     }
     if (this->update_status_effects() != 4) {
         this->update_action_state();
-        if (morfos_body_scroll_tick != (s32)actor_frame_tick) {
+        if (morfos_body_scroll_tick != actor_frame_tick) {
             morfos_body_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)((s16)texture_scroll), (s16)(0), (u16)(2U));
+            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)texture_scroll, 0, 2);
         }
-        if (morfos_wall_scroll_tick != (s32)actor_frame_tick) {
+        if (morfos_wall_scroll_tick != actor_frame_tick) {
             morfos_wall_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs(morfos_wall_scroll_polygons, (s16)(0), (s16)((f32)texture_scroll / 2.0f), (u16)(0U));
+            scroll_chunk_plist_uvs(morfos_wall_scroll_polygons, 0, (s16)((f32)texture_scroll / 2.0f), 0);
         }
     }
     this->set_hover_target_position();
@@ -331,16 +331,15 @@ void TObjEneMorfos::run_hit_reaction() {
 void TObjEneMorfos::run_miss_reaction() {}
 
 s32 TObjEneMorfos::check_low_hp_trigger() {
-    if (!(morfos_flags & 0x10) && ((s16)this->hp <= (s32)((s16)this->hpmax / 2)) &&
-        (this->random_ratio() <= wall_chance)) {
-        morfos_flags = (s32)(morfos_flags | 0x10);
+    if (!(morfos_flags & 0x10) && (this->hp <= (this->hpmax / 2)) && (this->random_ratio() <= wall_chance)) {
+        morfos_flags |= 0x10;
         return 1;
     }
     return 0;
 }
 
 s32 TObjEneMorfos::try_enter_low_hp_state() {
-    if (((s16)this->hp <= (s32)((s16)this->hpmax / 2)) && (this->random_ratio() <= burst_chance)) {
+    if ((this->hp <= (this->hpmax / 2)) && (this->random_ratio() <= burst_chance)) {
         this->transition_enemy_state(STATE_ROTATING_PROJECTILE_BURST);
         return 1;
     }
@@ -354,9 +353,9 @@ s32 TObjEneMorfos::approach_value(s32 goal, s32 max_step) {
     reached = 0;
     diff = angle_diff_s16(this->rotation.y, goal);
     if (diff > max_step) {
-        this->rotation.y = (s32)(this->rotation.y + max_step);
+        this->rotation.y += max_step;
     } else if (diff < (s32)-max_step) {
-        this->rotation.y = (s32)(this->rotation.y - max_step);
+        this->rotation.y -= max_step;
     } else {
         this->rotation.y = goal;
         reached = 1;
@@ -366,38 +365,32 @@ s32 TObjEneMorfos::approach_value(s32 goal, s32 max_step) {
 
 void TObjEneMorfos::set_hover_target_position() {
     this->body_center.x = position.x;
-    this->body_center.y = (f32)(20.0f + position.y);
-    this->body_center.z = (f32)position.z;
+    this->body_center.y = 20.0f + position.y;
+    this->body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
 
 void TObjEneMorfos::update_body_colliders() {
-    this->bodies->offset.y = (f32)(this->body_center.y - position.y);
+    this->bodies->offset.y = this->body_center.y - position.y;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneMorfos::init_target_offsets() {
-    if ((s32)this->variant <= 0) {
+    if (this->variant <= 0) {
         can_walk = 1;
     } else {
         can_walk = 0;
     }
-    walk_speed = (f32)(0.28f + parameters[0]);
+    walk_speed = 0.28f + parameters[0];
     if (walk_speed < 0.1f) {
         walk_speed = 0.1f;
     }
-    walk_duration = (f32)(20.0f + parameters[1]);
+    walk_duration = 20.0f + parameters[1];
     if (walk_duration < 5.0f) {
         walk_duration = 5.0f;
     }
-    wall_chance = (f32)(0.1f + parameters[2]);
-    burst_chance = (f32)(0.1f + parameters[3]);
+    wall_chance = 0.1f + parameters[2];
+    burst_chance = 0.1f + parameters[3];
 }
-
-#pragma pop
 
 void TObjEneMorfos::load_params() {
     morfos_projectile_speed = morfos_param_table->projectile_speed;
@@ -429,7 +422,7 @@ s32 TObjEneMorfos::select_target_in_view() {
         VecCopy(&v, &p->position);
         subtract_vector(&v, &body_center);
         v.y = 0.0f;
-        d = normalize_vector_xz((&v));
+        d = normalize_vector_xz(&v);
         if (d < 400.0f && d > best && __fmadds(dx, v.x, dz * v.z) > cosLim &&
             csnLookAt(&body_center, &p->body_center) == 0) {
             id = p->get_entity_id();
@@ -510,8 +503,8 @@ void TObjEneMorfos::state_fade_in(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags = (s32)(morfos_flags & ~5);
-        morfos_flags = (s32)(morfos_flags | 2);
+        morfos_flags &= ~5;
+        morfos_flags |= 2;
         this->set_next_mode(STATE_APPEAR);
         body_fade.start_fade_in();
         wall_fade.start_fade_in();
@@ -529,7 +522,7 @@ void TObjEneMorfos::state_fade_in(s32 ev) {
         this->update_body_colliders();
         return;
     case ENEMY_STATE_LEAVE:
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFFD);
+        morfos_flags &= ~0x2;
         break;
     }
 }
@@ -539,14 +532,14 @@ void TObjEneMorfos::state_appear(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         set_next_mode(STATE_WALK);
         texture_scroll = 0;
         step = APPEAR_STEP_WAIT_FOR_TARGET;
         this->accum = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:
-        if (((s32)step == APPEAR_STEP_DONE) && !check_confused()) {
+        if ((step == APPEAR_STEP_DONE) && !check_confused()) {
             transition_enemy_state(STATE_WALK);
         }
         break;
@@ -562,7 +555,7 @@ void TObjEneMorfos::state_appear(s32 ev) {
         case APPEAR_STEP_SCROLL_TEXTURE:
             this->accum += 0.5f;
             texture_scroll = (s32)floor_to_float(this->accum);
-            if ((s32)texture_scroll >= 12) {
+            if (texture_scroll >= 12) {
                 texture_scroll = 12;
                 step = APPEAR_STEP_DONE;
             }
@@ -584,8 +577,8 @@ void TObjEneMorfos::state_hidden(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF9);
-        morfos_flags = (s32)(morfos_flags | 1);
+        morfos_flags &= ~0x6;
+        morfos_flags |= 1;
         this->set_next_mode(STATE_HIDDEN);
         VecCopy(&position, &home_position);
         VecCopy(&prev_position, &position);
@@ -612,7 +605,7 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->set_next_mode(STATE_FADE_OUT);
         step = FADE_OUT_STEP_WAIT_FOR_TARGET;
         counter = 0;
@@ -639,13 +632,13 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
                 this->update_velocity();
                 step = FADE_OUT_STEP_TARGET_FOUND;
             } else {
-                counter = (s32)(counter + 1);
-                if ((s32)counter > 60) {
+                counter += 1;
+                if (counter > 60) {
                     counter = 0;
                     step = FADE_OUT_STEP_FADE_OUT;
                     body_fade.reset_color();
                     wall_fade.reset_color();
-                    morfos_flags = (s32)(morfos_flags | 2);
+                    morfos_flags |= 2;
                 }
             }
             break;
@@ -667,7 +660,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->set_next_mode(STATE_WALK);
         step = 0;
         target_angle = 0;
@@ -687,7 +680,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
                 } else {
                     this->transition_enemy_state(STATE_ATTACK);
                 }
-            } else if ((s32)counter == WALK_STEP_TARGET_IN_VIEW) {
+            } else if (counter == WALK_STEP_TARGET_IN_VIEW) {
                 this->transition_enemy_state(STATE_BEAM);
             }
         }
@@ -704,39 +697,39 @@ void TObjEneMorfos::state_walk(s32 ev) {
         switch (counter) {
         case WALK_STEP_PICK_DIRECTION:
             if (this->enemy_has_live_target() != 0) {
-                target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float((f32)(destination_direction.x),
-                                                                              (f32)(destination_direction.z)));
+                target_angle =
+                    (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             } else {
-                target_angle = (s32)this->rotation.y;
+                target_angle = this->rotation.y;
             }
             counter = WALK_STEP_TURN;
         case WALK_STEP_TURN:
             if (this->approach_value(target_angle, morfos_param_table->turn_step) != 0) {
                 counter = WALK_STEP_WALK;
-                walk_dir.x = sin_table_lookup((int)(this->rotation.y));
-                walk_dir.z = cos_table_lookup((int)(this->rotation.y));
+                walk_dir.x = sin_table_lookup(this->rotation.y);
+                walk_dir.z = cos_table_lookup(this->rotation.y);
             }
             this->update_ground_contact();
             break;
         case WALK_STEP_WALK:
-            if (TObjEneDD::check_v2_mode()) {
+            if (check_v2_mode()) {
                 if (this->select_target_in_view() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
                     counter = WALK_STEP_TARGET_IN_VIEW;
                 } else if (this->enemy_has_live_target() != 0) {
-                    target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float((f32)(destination_direction.x),
-                                                                                  (f32)(destination_direction.z)));
+                    target_angle =
+                        (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                 } else {
-                    target_angle = (s32)this->rotation.y;
+                    target_angle = this->rotation.y;
                 }
                 this->approach_value(target_angle, morfos_param_table->turn_step);
             } else {
-                accum = (f32)(accum + walk_speed);
+                accum += walk_speed;
                 if (accum >= walk_duration) {
                     accum = 0.0f;
-                    step = (s32)(step + 1);
-                    if (((s32)step >= 2) && (this->select_target_in_view() != 0)) {
+                    step += 1;
+                    if ((step >= 2) && (this->select_target_in_view() != 0)) {
                         step = 0;
                         this->enemy_copy_target_destination();
                         this->update_velocity();
@@ -745,8 +738,8 @@ void TObjEneMorfos::state_walk(s32 ev) {
                         counter = WALK_STEP_PICK_DIRECTION;
                     }
                 }
-                if ((s32)can_walk == 1) {
-                    this->move_clamped_on_ground((f32)(walk_dir.x), (f32)(walk_dir.z), (f32)(walk_speed));
+                if (can_walk == 1) {
+                    this->move_clamped_on_ground(walk_dir.x, walk_dir.z, walk_speed);
                 }
             }
             break;
@@ -760,12 +753,12 @@ void TObjEneMorfos::state_beam(s32 ev) {
     switch (ev) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->set_next_mode(STATE_BEAM);
         if (this->enemy_has_live_target() != 0) {
-            this->target_angle = (s32)(u16)((s32)(RADIANS_TO_ANGLE *
-                                                  atan2_float(this->destination_direction.x, destination_direction.z)) +
-                                            ANGLE_DEGREES(180));
+            this->target_angle =
+                (u16)((s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z)) +
+                      ANGLE_DEGREES(180));
             step = BEAM_STEP_TURN;
             this->counter = 0;
             this->requested_action = 0;
@@ -775,7 +768,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
         step = BEAM_STEP_DONE;
         return;
     case ENEMY_STATE_DECIDE:
-        if (((s32)step == BEAM_STEP_DONE) && !check_confused()) {
+        if ((step == BEAM_STEP_DONE) && !check_confused()) {
             this->transition_enemy_state(STATE_WALK);
         }
         break;
@@ -808,7 +801,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                 this->requested_action = 0;
                 this->counter = (this->counter + 1);
                 if (this->enemy_has_live_target() != 0) {
-                    if ((s32)this->counter >= 2) {
+                    if (this->counter >= 2) {
                         this->target_angle = (s32)(RADIANS_TO_ANGLE *
                                                    atan2_float(this->destination_direction.x, destination_direction.z));
                         step = BEAM_STEP_TURN_BACK;
@@ -820,7 +813,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                 } else if (this->select_target_in_view() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    if ((s32)this->counter >= 2) {
+                    if (this->counter >= 2) {
                         this->target_angle = (s32)(RADIANS_TO_ANGLE *
                                                    atan2_float(this->destination_direction.x, destination_direction.z));
                         step = BEAM_STEP_TURN_BACK;
@@ -831,20 +824,20 @@ void TObjEneMorfos::state_beam(s32 ev) {
                         step_timer = 0;
                     }
                 } else {
-                    this->target_angle = (s32)(u16)(this->target_angle + ANGLE_DEGREES(180));
+                    this->target_angle = (u16)(this->target_angle + ANGLE_DEGREES(180));
                     step = BEAM_STEP_TURN_BACK;
                 }
             }
             break;
         case BEAM_STEP_WAIT:
-            step_timer = (s32)(step_timer + 1);
-            if ((s32)step_timer >= morfos_param_table->retreat_wait) {
+            step_timer += 1;
+            if (step_timer >= morfos_param_table->retreat_wait) {
                 if (this->enemy_has_live_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    this->target_angle = (s32)(u16)((s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
-                                                                                         destination_direction.z)) +
-                                                    ANGLE_DEGREES(180));
+                    this->target_angle = (u16)((s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
+                                                                                    destination_direction.z)) +
+                                               ANGLE_DEGREES(180));
                     step = BEAM_STEP_TURN;
                     play_sound_effect(0x4003A528, &position, 0, 0);
                 } else {
@@ -863,9 +856,6 @@ void TObjEneMorfos::state_beam(s32 ev) {
         break;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
     s32 old;
@@ -898,8 +888,8 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                 burst_emitter->set_position(node_points);
             }
             burst_start_angle = rotation.y;
-            rotation.y = rotation.y + morfos_param_table->charge_spin_step;
-            step_timer = step_timer + 1;
+            rotation.y += morfos_param_table->charge_spin_step;
+            step_timer += 1;
             if (step_timer >= morfos_param_table->charge_frames) {
                 step = ROTATING_PROJECTILE_BURST_STEP_SPIN;
                 counter = 0;
@@ -954,7 +944,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case ROTATING_PROJECTILE_BURST_STEP_END_SHOT:
             if (test_motion_held()) {
                 requested_action = 0;
-                counter = counter + 1;
+                counter += 1;
                 if (game_difficulty_selection == DIFFICULTY_ULTIMATE ||
                     game_difficulty_selection == DIFFICULTY_VERY_HARD) {
                     if (counter >= 5) {
@@ -966,7 +956,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                     break;
                 }
                 burst_start_angle = rotation.y;
-                rotation.y = rotation.y + morfos_param_table->attack_turn_step;
+                rotation.y += morfos_param_table->attack_turn_step;
                 step = ROTATING_PROJECTILE_BURST_STEP_SPIN;
             }
             break;
@@ -983,14 +973,12 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
     }
 }
 
-#pragma pop
-
 void TObjEneMorfos::state_attack(s32 ev) {
     switch (ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->set_next_mode(STATE_ATTACK);
         step = ATTACK_STEP_TURN;
         this->counter = 0;
@@ -1044,7 +1032,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
             break;
         case ATTACK_STEP_RECOVER:
             this->counter = (this->counter + 1);
-            if ((s32)this->counter >= 50) {
+            if (this->counter >= 50) {
                 step = ATTACK_STEP_DONE;
                 this->requested_action = 0;
             }
@@ -1061,13 +1049,13 @@ void TObjEneMorfos::state_patrol(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         set_next_mode(STATE_PATROL);
         step = 0;
         this->target_angle = (this->rotation.y + 0x3800);
         break;
     case ENEMY_STATE_DECIDE:
-        if ((s32)this->rotation.y >= (s32)this->target_angle) {
+        if (this->rotation.y >= this->target_angle) {
             transition_enemy_state(STATE_BEAM);
         }
         break;
@@ -1091,7 +1079,7 @@ void TObjEneMorfos::state_damage(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 3;
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->advance_animation();
         this->set_active();
         return;
@@ -1099,15 +1087,15 @@ void TObjEneMorfos::state_damage(s32 ev) {
         if (this->test_motion_held()) {
             flags = morfos_flags;
             if (flags & 0x20) {
-                morfos_flags = (s32)(flags & 0xFFFFFFDF);
+                morfos_flags = (s32)(flags & ~0x20);
                 if (this->try_enter_low_hp_state() == 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 }
             } else {
                 if (this->check_low_hp_trigger() != 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 } else if (this->try_enter_low_hp_state() == 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 }
             }
         }
@@ -1130,7 +1118,7 @@ void TObjEneMorfos::state_death(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->clear_intangible();
-        morfos_flags = (s32)(morfos_flags & 0xFFFFFFF8);
+        morfos_flags &= 0xFFFFFFF8;
         this->advance_animation();
         this->refresh_and_send_entity_flags();
         this->accum = (f32)texture_scroll;
@@ -1140,7 +1128,7 @@ void TObjEneMorfos::state_death(s32 ev) {
         play_sound_effect(0x4003A626, &position, 0, 0);
         return;
     case ENEMY_STATE_DECIDE:
-        if ((s32)this->counter == DEATH_STEP_DONE) {
+        if (this->counter == DEATH_STEP_DONE) {
             queue_destruction();
         }
     case ENEMY_STATE_LEAVE:
@@ -1155,7 +1143,7 @@ void TObjEneMorfos::state_death(s32 ev) {
                 create_particle_emitter_pair(&position);
                 play_sound_effect(0x4003A830, &position, 0, 0);
                 body_fade.start_fade_out();
-                morfos_flags = (s32)(morfos_flags | 2);
+                morfos_flags |= 2;
                 this->counter = DEATH_STEP_FADE_OUT;
                 return;
             }
@@ -1163,7 +1151,7 @@ void TObjEneMorfos::state_death(s32 ev) {
         case DEATH_STEP_FADE_OUT:
             if (body_fade.decay_value_toward_floor() != 0) {
                 this->counter = DEATH_STEP_DONE;
-                morfos_flags = (s32)(morfos_flags | 1);
+                morfos_flags |= 1;
                 spawn_dead_spot_kind0_scale15(&position, 0);
                 return;
             }
@@ -1205,22 +1193,22 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     rotate_matrix_y(0, this->rotation.y);
     morfos_phase = 0;
     morfos_camera_path_cursor = node_points;
-    set_chunk_model_node_callback(TObjEneMorfos::record_camera_path_point);
+    set_chunk_model_node_callback(record_camera_path_point);
     if (morfos_flags & 2) {
         if (body_fade.has_visible_opacity()) {
             body_fade.set_flags_and_apply_damage_color();
-            if ((s32)main_task.get_task_flags() & 0x200) {
+            if (main_task.get_task_flags() & 0x200) {
                 this->draw();
             }
             body_fade.clear_flag_and_notify();
         }
     } else if (vis != 0) {
         part->set_flags_and_apply_damage_color();
-        if ((s32)main_task.get_task_flags() & 0x200) {
+        if (main_task.get_task_flags() & 0x200) {
             this->draw();
         }
         part->clear_flag_and_notify();
-    } else if (!((s32)main_task.get_task_flags() & 0x200)) {
+    } else if (!(main_task.get_task_flags() & 0x200)) {
         if (mode == 1) {
             this->draw();
         } else {
@@ -1265,7 +1253,7 @@ void TObjEneMorfos::render() {
         }
         this->update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         model_render_flags &= ~0x810;
         if (morfos_flags & 0x10) {
             this->draw_body();
@@ -1275,7 +1263,7 @@ void TObjEneMorfos::render() {
 }
 
 s32 TObjEneMorfos::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&reflection_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();
@@ -1293,15 +1281,12 @@ s32 TObjEneMorfos::render_model_if_visible() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMorfos::draw_body() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
+    if (main_task.get_task_flags() & 0x200) {
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(morfos_instance->models[2].texlist));
         push_matrix();
         post_translate_matrix(&node_points[0].x);
-        rotate_matrix_y(0, (int)(rotation.y));
+        rotate_matrix_y(0, rotation.y);
         if (morfos_flags & 2) {
             if (wall_fade.has_visible_opacity()) {
                 wall_fade.set_flags_and_apply_damage_color();
@@ -1314,8 +1299,6 @@ void TObjEneMorfos::draw_body() {
         pop_matrix();
     }
 }
-
-#pragma pop
 
 BmlResource *TObjEneMorfos::get_instance() {
     return morfos_instance;

@@ -67,4 +67,4 @@ TObjBase *TOMineIcon01::create(ObjectSetData *set_data) {
     return new TOMineIcon01(tl_05, set_data);
 }
 
-void TOMineIcon01::vfunc_84() {}
+void TOMineIcon01::run_demo_task() {}

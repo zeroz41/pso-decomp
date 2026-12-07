@@ -6,8 +6,8 @@
 class TItemWeaponSpecialGun : public TItemWeapon {
 public:
     virtual ~TItemWeaponSpecialGun();
-    TItemWeaponSpecialGun(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSpecialGun(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

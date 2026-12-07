@@ -25,11 +25,11 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/AttackKind.h"
 
+#pragma opt_lifetimes off
+
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = switch_attack_name;
@@ -48,9 +48,6 @@ void TOSwitchAttack::free_resources() {}
 TObjBase *TOSwitchAttack::create(ObjectSetData *set_data) {
     return new TOSwitchAttack(tl_05, set_data);
 }
-
-#pragma push
-#pragma opt_lifetimes off
 
 void TOSwitchAttack::run_task() {
     u8 busy;
@@ -164,8 +161,6 @@ void TOSwitchAttack::run_task() {
     trigger_state = r;
 }
 
-#pragma pop
-
 void TOSwitchAttack::render() {}
 
 void TOSwitchAttack::init_params() {
@@ -173,23 +168,23 @@ void TOSwitchAttack::init_params() {
 
     this->effect_type = (u8)this->rotation.x;
     x = this->scale.x;
-    this->range_sq = (f32)(x * x);
-    this->damage = (f32)(this->scale.y * (2.0f * (game_difficulty_selection + 1)));
-    this->size = (f32)this->scale.z;
-    if ((u8)this->effect_type >= 21U) {
-        this->effect_type = 0U;
+    this->range_sq = x * x;
+    this->damage = this->scale.y * (2.0f * (game_difficulty_selection + 1));
+    this->size = this->scale.z;
+    if (this->effect_type >= 21U) {
+        this->effect_type = 0;
     }
     this->fired = 0;
     this->trigger_switch = (u16)this->set_params[0];
-    if ((u16)this->trigger_switch >= 256U) {
+    if (this->trigger_switch >= 256U) {
         this->trigger_switch = 0xFFFFU;
     }
     this->stop_switch = (u16)this->set_params[1];
-    if ((u16)this->stop_switch >= 256U) {
+    if (this->stop_switch >= 256U) {
         this->stop_switch = 0xFFFFU;
     }
     this->repeatable = (u16)this->set_params[2];
-    if ((u16)this->repeatable > 1U) {
+    if (this->repeatable > 1U) {
         this->repeatable = 1U;
     }
 }
@@ -212,8 +207,7 @@ TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 requi
     s32 effect_ids[18] = { 132, 149, 175, 196, 207, 223, 225, 371, 430, 34, 69, 232, 332, 333, 412, 200, 244, 452 };
     s32 rotation_z[18] = { ANGLE_DEGREES(180), 0, ANGLE_DEGREES(180), ANGLE_DEGREES(180) };
     if (type < ARRAY_COUNT(rotation_z)) {
-        rotation.y = 0;
-        rotation.x = 0;
+        rotation.x = rotation.y = 0;
         rotation.z = rotation_z[type];
         particle = spawn_particle_effect_with_rotation(&position, &rotation, effect_ids[type], 0x40);
         if (particle != 0) {

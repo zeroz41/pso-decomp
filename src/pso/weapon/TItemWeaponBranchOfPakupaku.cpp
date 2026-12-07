@@ -6,14 +6,15 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponBranchOfPakupaku::create(u8 *item) {
+TItem *TItemWeaponBranchOfPakupaku::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponBranchOfPakupaku(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBranchOfPakupaku::TItemWeaponBranchOfPakupaku(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponBranchOfPakupaku::TItemWeaponBranchOfPakupaku(TObject *parent, TItemData *item)
+    : TItemWeapon(parent, item) {}
 
 TItemWeaponBranchOfPakupaku::~TItemWeaponBranchOfPakupaku() {}
 

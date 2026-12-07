@@ -18,7 +18,7 @@
 
 DhcpClientBuffers dhcp_buffers;
 extern u8 dhcp_domain_name[256];   /* defined at the end of the file */
-extern u8 dhcp_hostname[44];   /* defined at the end of the file */
+extern char dhcp_hostname[44];   /* defined at the end of the file */
 volatile s32 dhcp_error;
 s32 dhcp_release_retries_left;
 u32 dhcp_release_send_time;
@@ -220,7 +220,7 @@ s32 build_dhcp_release(DhcpMessage *packet) {
     *p++ = 4;
     NetMemcpy(p, dhcp_server_id, 4);
     p += 4;
-    len = NetStringLength((const char*)dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         m = len + 1;
@@ -285,7 +285,7 @@ s32 dhcp_build_packet(DhcpMessage *packet) {
         NetMemcpy(p, &dhcp_client_addr, 4);
         p += 4;
     }
-    len = NetStringLength((const char*)&dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         m = len + 1;
@@ -337,7 +337,7 @@ s32 build_dhcp_discover_packet(DhcpMessage *packet) {
         NetMemcpy(p, &source, 4);
         p += 4;
     }
-    len = NetStringLength((const char*)dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         n = len + 1;
@@ -353,16 +353,30 @@ s32 dhcp_set_interface_mode(s32);
 s32 ensure_dhcp_reply_socket(void);
 
 
+static inline s32 imax(s32 a, s32 b) { return a > b ? a : b; }
+
+/* Sends the outgoing DHCP message to server port 67 at address to, padded to the 300-byte BOOTP minimum. */
+static inline s32 dhcp_send_packet(s32 len, u32 to) {
+    NetworkAddress src;
+    NetworkAddress dst;
+    send_buffs buf;
+    s16 sock;
+    src.family = 4;
+    dst.family = 4;
+    src.ipv4 = 0;
+    dst.ipv4 = to;
+    sock = dhcp_socket;
+    len = imax(len, 300);
+    buf.len = len;
+    buf.buff = &dhcp_buffers.outgoing;
+    return udp_send(sock, &src, &dst, 67, NULL, 1, &buf);
+}
+
 s32 dhcp_release_step(void) {
     s32 now;
     u32 pad1[1];
     IfAddrRecord opt;
-    send_buffs buf;
-    NetworkAddress dst;
-    NetworkAddress src;
     s32 len;
-    u32 pad[3];
-    s16 sock;
     get_time_ms(&now);
     switch (dhcp_step) {
     case 0:
@@ -393,15 +407,7 @@ s32 dhcp_release_step(void) {
             break;
         }
         len = build_dhcp_release(&dhcp_buffers.outgoing);
-        src.family = 4;
-        dst.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = 0xFFFFFFFF;
-        sock = dhcp_socket;
-        len = len > 300 ? len : 300;
-        buf.len = len;
-        buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
+        if (dhcp_send_packet(len, 0xFFFFFFFF) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -434,12 +440,7 @@ s32 dhcp_release_step(void) {
 s32 dhcp_request_step(void) {
     s32 now;
     s32 x;
-    send_buffs buf;
-    NetworkAddress dst;
-    NetworkAddress src;
-    u32 pad[3];
     s32 len;
-    s16 sock;
     u32 d;
     s32 id;
     u32 t;
@@ -462,15 +463,7 @@ s32 dhcp_request_step(void) {
         } else {
             id = -1;
         }
-        sock = dhcp_socket;
-        dst.family = 4;
-        src.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = id;
-        len = len > 300 ? len : 300;
-        buf.len = len;
-        buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
+        if (dhcp_send_packet(len, id) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -549,6 +542,14 @@ s32 dhcp_request_step(void) {
     return dhcp_state;
 }
 s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record);
+
+/* Opens the client socket on port 68 for replies from any server on port 67. */
+static inline s16 dhcp_open_reply_socket(NetworkAddress *remote) {
+    remote->family = 4;
+    remote->ipv4 = 0;
+    return udp_open(NULL, 68, remote, 67, 0, dhcp_handle_reply);
+}
+
 /* One step of the DHCP discover state machine (dhcp_step). */
 s32 dhcp_discover_step(void) {
     s32 now;
@@ -556,15 +557,9 @@ s32 dhcp_discover_step(void) {
     IfAddrRecord req;
     u32 pad4[1];
     IfAddrRecord req2;
-    u32 pad2[3];
-    u32 buf[2];
-    u32 pad1[1];
-    send_buffs rd;
-    NetworkAddress dst;
-    NetworkAddress src;
+    NetworkAddress remote;
     s32 len;
     s16 sock;
-    u32 pad[4];
     get_time_ms(&now);
     switch (dhcp_step) {
     case 0:
@@ -591,9 +586,7 @@ s32 dhcp_discover_step(void) {
             }
         }
         dhcp_interface_mode = 1;
-        buf[0] = 4;
-        buf[1] = 0;
-        sock = udp_open(NULL, 68, buf, 67, 0, dhcp_handle_reply);
+        sock = dhcp_open_reply_socket(&remote);
         dhcp_socket = sock;
         if (sock < 0) {
             if_down(dhcp_iface, 4);
@@ -608,15 +601,7 @@ s32 dhcp_discover_step(void) {
     case 1:
         len = build_dhcp_discover_packet(&dhcp_buffers.outgoing);
         dhcp_reply_received = 0;
-        src.family = 4;
-        dst.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = 0xFFFFFFFF;
-        sock = dhcp_socket;
-        len = len > 300 ? len : 300;
-        rd.len = len;
-        rd.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &rd) < 0) {
+        if (dhcp_send_packet(len, 0xFFFFFFFF) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -809,8 +794,6 @@ s16 DHCP_get_dns(void *ignored, char *domain, s32 *dns1, s32 *dns2) {
     return 0;
 }
 
-#pragma push
-#pragma opt_propagation off
 s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record) {
     DhcpClientBuffers *g = &dhcp_buffers;
     BootpPacket *pk;
@@ -872,7 +855,6 @@ s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record) {
     }
     return 0;
 }
-#pragma pop
 
 void dhcp_stop(void) {
     NetUnregisterTimer(dhcp_poll);
@@ -1022,7 +1004,6 @@ s32 ensure_dhcp_reply_socket(void) {
     return 0;
 }
 
-#pragma use_lmw_stmw off
 s32 dhcp_set_interface_mode(s32 mode) {
     u8 hw_addr[6];
     IfAddrRecord buf;
@@ -1032,7 +1013,7 @@ s32 dhcp_set_interface_mode(s32 mode) {
     s32 ret;
     s32 r;
 
-    ret = (s16)if_get(dhcp_iface, &buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
+    ret = if_get(dhcp_iface, &buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
     r = ret;
     if (ret != mode) {
         switch (mode) {
@@ -1063,7 +1044,6 @@ s32 dhcp_set_interface_mode(s32 mode) {
     }
     return r;
 }
-#pragma use_lmw_stmw reset
 
 s32 dhcp_get_option(s16 id, void *out) {
     DhcpOption *tbl = dhcp_options;
@@ -1127,5 +1107,5 @@ s32 dhcp_set_option(s16 id, s16 len, void *value) {
 }
 
 
-u8 dhcp_hostname[44];
+char dhcp_hostname[44];
 u8 dhcp_domain_name[256];

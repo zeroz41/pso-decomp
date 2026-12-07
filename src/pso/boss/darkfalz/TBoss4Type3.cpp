@@ -63,7 +63,6 @@ extern const ModelNodeSpec boss4_type3_model_node_specs[2] = { { 12, 74, 1 }, { 
 extern const s32 boss4_type3_effect_ids[8] = { 326, 326, 326, 326, 328, 327, 327, 323 };
 const char *TObjBs4CutAtk_name = TObjBs4CutAtk_type_name;
 const char *TBoss4Type3_name = TBoss4Type3_type_name;
-typedef TBoss4Type3Handler Type3Handler;
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -164,11 +163,11 @@ TObjBs4CutAtk::TObjBs4CutAtk(TObject *parent, s32 heading, s32 side) : TObject(p
     m_name = TObjBs4CutAtk_name;
     if (side == 0) {
         angle = -0x1554;
-        angle = angle + (heading << 12);
+        angle += heading << 12;
         angle_step = ANGLE_DEGREES(10);
     } else {
         angle = ANGLE_DEGREES(20);
-        angle = angle + (heading << 12);
+        angle += heading << 12;
         angle_step = -ANGLE_DEGREES(10);
     }
     age = 0;
@@ -248,12 +247,10 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     set_motion_packed_rotation();
     body = get_bml_model(archive, boss4_type3_model_ids[0]);
     trail_samples[0] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
-    trail_samples[0]->sample_two_nodes(body, get_bml_motion(archive, TBoss4Type3::anim_state_table[3].motions[0]), 22,
-                                       23);
+    trail_samples[0]->sample_two_nodes(body, get_bml_motion(archive, anim_state_table[3].motions[0]), 22, 23);
     trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
     trail_samples[1] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
-    trail_samples[1]->sample_two_nodes(body, get_bml_motion(archive, TBoss4Type3::anim_state_table[4].motions[0]), 9,
-                                       10);
+    trail_samples[1]->sample_two_nodes(body, get_bml_motion(archive, anim_state_table[4].motions[0]), 9, 10);
     trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
     clear_motion_packed_rotation();
     create_particle_emitters();
@@ -325,7 +322,7 @@ void TBoss4Type3::run_death_reaction() {
 
 void TBoss4Type3::run_task() {
     Vec v[2];
-    Type3Handler fn;
+    TBoss4Type3Handler fn;
     SampledMotionPoints *p;
     f32 lim;
     Vec *e;
@@ -388,8 +385,7 @@ void TBoss4Type3::run_task() {
     p = new SampledMotionPoints(2, lim, lim, 0.6f);
     set_motion_packed_rotation();
     p->sample(get_bml_model(archive, boss4_type3_model_ids[0]),
-              get_bml_motion(archive, TBoss4Type3::anim_state_table[anim].motions[0]), boss4_type3_run_task_params,
-              NULL);
+              get_bml_motion(archive, anim_state_table[anim].motions[0]), boss4_type3_run_task_params, NULL);
     clear_motion_packed_rotation();
     e = p->lookup(lim);
     push_matrix();
@@ -439,13 +435,10 @@ void TBoss4Type3::draw() {
     end_effect_render();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type3::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
-    anim_frame = anim_frame + anim_speed;
+    anim_frame += anim_speed;
     switch (anim_mode) {
     case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
@@ -462,8 +455,8 @@ void TBoss4Type3::update_phase_timer() {
         break;
     case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
-            anim = TBoss4Type3::anim_state_table[anim].next;
-            anim_mode = TBoss4Type3::anim_state_table[anim].kind;
+            anim = anim_state_table[anim].next;
+            anim_mode = anim_state_table[anim].kind;
             anim_frame = 0.0f;
             anim_looped = 1;
         }
@@ -475,25 +468,20 @@ void TBoss4Type3::update_phase_timer() {
     }
 }
 
-#pragma pop
-
 void TBoss4Type3::set_anim_state(s32 index) {
     if (index != -1) {
         anim = index;
         anim_frame = 0.0f;
-        anim_mode = TBoss4Type3::anim_state_table[index].kind;
+        anim_mode = anim_state_table[index].kind;
     }
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     f32 c;
     s32 i;
     f32 v;
 
-    if (anim < 0 || anim >= ARRAY_COUNT(TBoss4Type3::anim_state_table)) {
+    if (anim < 0 || anim >= ARRAY_COUNT(anim_state_table)) {
         return;
     }
     v = anim_frame;
@@ -515,8 +503,8 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     for (i = 0; i < ARRAY_COUNT(render_lists); i++) {
         set_texture_list(get_bml_texlist(archive, tbl[i]));
         render_lists[i]->install();
-        draw_model_motion(get_bml_model(archive, tbl[i]),
-                          get_bml_motion(archive, TBoss4Type3::anim_state_table[anim].motions[i]), anim_frame);
+        draw_model_motion(get_bml_model(archive, tbl[i]), get_bml_motion(archive, anim_state_table[anim].motions[i]),
+                          anim_frame);
         render_lists[i]->clear();
     }
     clear_motion_packed_rotation();
@@ -529,8 +517,6 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
         TBoss6PlotFalz::update_camera_target();
     }
 }
-
-#pragma pop
 
 void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
     p = from->p;
@@ -555,7 +541,7 @@ void TBoss4Type3::draw_faded_models() {
 }
 
 void TBoss4Type3::set_action_from_table(s32 action) {
-    Type3Handler m;
+    TBoss4Type3Handler m;
     release_state_effects();
     state = action;
     set_anim_state(boss4_type3_states[state].animation);
@@ -616,14 +602,10 @@ void TBoss4Type3::release_state_effects() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type3::update_scale_sound() {
     f32 prev;
-    s32 s;
+    s32 s = state;
     s32 t;
-    s = state;
     prev = fade;
     if (s == STATE_WAITKILL || s == STATE_DEAD) {
         if ((fade += 0.1f) > 1.0f) {
@@ -648,16 +630,14 @@ void TBoss4Type3::update_scale_sound() {
             fade = 1.0f;
             fade_timer = 0;
         }
-        if ((0.0f == prev && fade > 0.0f) || (1.0f == prev && fade < 1.0f)) {
+        if ((prev == 0.0f && fade > 0.0f) || (prev == 1.0f && fade < 1.0f)) {
             play_sound_effect(0x4003B02F, &position, 0, 1);
         }
-        if (prev > 0.0f && 0.0f == fade) {
+        if (prev > 0.0f && fade == 0.0f) {
             play_sound_effect(0x4003AD30, &position, 0, 1);
         }
     }
 }
-
-#pragma pop
 
 void TBoss4Type3::send_action(s32 action) {
     if (owner != 0) {
@@ -756,8 +736,7 @@ void TBoss4Type3::interp_position_between_nodes() {
 s32 TBoss4Type3::choose_attack_heading_sector() {
     Vec v;
     f32 dx;
-    u16 id;
-    id = pick_random_target_player();
+    u16 id = pick_random_target_player();
     if (id == NO_ENTITY_ID || !is_player_in_boss_area(id)) {
         return get_random_scaled();
     }
@@ -785,8 +764,8 @@ void TBoss4Type3::turn_toward_player(s32 id) {
 }
 
 void TBoss4Type3::calc_grid_index() {
-    prev_heading = (s32)(((u32) - (rotation.y + 0x800) >> 12) & 0xF);
-    heading = (s32)(((u32) - (rotation.y + 0x800) >> 12) & 0xF);
+    prev_heading = ((u32) - (rotation.y + 0x800) >> 12) & 0xF;
+    heading = ((u32) - (rotation.y + 0x800) >> 12) & 0xF;
 }
 
 void TBoss4Type3::send_random_action(s32 lo, s32 hi) {
@@ -799,18 +778,16 @@ void TBoss4Type3::send_random_action(s32 lo, s32 hi) {
 void TBoss4Type3::update_radar_markers() {
     s32 c[3];
     Vec v;
-    u32 col;
+    u32 col = RADAR_ENEMY_COLOR;
     s32 sh;
     u8 tgt;
-    u16 id;
+    u16 id = captured_player;
     s32 i;
     s32 d;
     TObjPlayer *p;
     f32 f;
     s32 n;
     s32 j;
-    col = RADAR_ENEMY_COLOR;
-    id = captured_player;
     if (id != NO_ENTITY_ID) {
         if (id >= ARRAY_COUNT(boss4_type3_radar_marker_colors))
             return;
@@ -829,7 +806,7 @@ void TBoss4Type3::update_radar_markers() {
         }
     }
     radar_color = c[0] | ((c[2] << 16) | 0xFF000000 | (c[1] << 8));
-    if (0.0f == fade && (radar_frame & 4)) {
+    if (fade == 0.0f && (radar_frame & 4)) {
         add_radar_scaled_marker(&body_center, -1, 1, 1, 5.0f);
     } else {
         add_radar_scaled_marker(&body_center, radar_color, 1, 1, 5.0f);
@@ -925,7 +902,7 @@ void TBoss4Type3::update_target_effect_timer() {
     if (frame == sound_frame) {
         play_sound_effect(0x4003C133, 0, 0, 0);
     }
-    rumble_timer = rumble_timer + 1;
+    rumble_timer += 1;
 }
 
 #pragma push
@@ -1125,16 +1102,13 @@ void TBoss4Type3::advance_homing() {
 }
 
 void TBoss4Type3::update_homing() {
-    Vec *a;
-    Vec *b;
+    Vec *a = &node_positions[0][1];
+    Vec *b = &node_positions[0][2];
     s32 n;
     s32 step;
     s32 v;
     s32 i;
-    u16 id;
-    a = &node_positions[0][1];
-    b = &node_positions[0][2];
-    id = capture_target;
+    u16 id = capture_target;
     if (id == NO_ENTITY_ID) {
         set_action_from_table(STATE_WAITNEXT);
         return;
@@ -1206,9 +1180,8 @@ void TBoss4Type3::advance_light_magic() {
 void TBoss4Type3::update_light_magic() {
     TParticleCtrl *p;
     s32 level;
-    Vec *origin;
+    Vec *origin = &node_positions[0][4];
     s32 i;
-    origin = &node_positions[0][4];
     if (state_timer == 98) {
         set_anim_state(7);
     }
@@ -1253,7 +1226,6 @@ void TBoss4Type3::advance_dark_magic() {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
 #pragma fp_contract on
 
 void TBoss4Type3::update_dark_magic() {
@@ -1270,7 +1242,7 @@ void TBoss4Type3::update_dark_magic() {
                 Vec v = position;
                 target = &player->body_center;
                 subtract_vector(&v, target);
-                if (0.0f == vector_length(&v)) {
+                if (vector_length(&v) == 0.0f) {
                     v.y = 1.0f;
                 } else {
                     normalize_vector(&v);
@@ -1318,10 +1290,9 @@ void TBoss4Type3::advance_capture() {
 void TBoss4Type3::update_capture() {
     Vec v;
     TObjPlayer *p;
-    u16 id;
+    u16 id = capture_target;
     Vec *pos;
     TParticleCtrl *h;
-    id = capture_target;
     if (id == NO_ENTITY_ID) {
         set_action_from_table(STATE_WAITNEXT);
         return;
@@ -1412,7 +1383,7 @@ void TBoss4Type3::advance_bura() {
         captured_player = NO_ENTITY_ID;
     }
     if (state_timer == 0) {
-        move_count = move_count + 1;
+        move_count += 1;
         count = move_count;
         if (count >= 5 || (count >= 2 && random_ratio() < 0.5f)) {
             send_action(STATE_GOUP);

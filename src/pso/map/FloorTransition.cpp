@@ -118,7 +118,7 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
 
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
-    if ((s32)transition->previous_floor > FLOOR_COUNT - 1) {
+    if (transition->previous_floor > FLOOR_COUNT - 1) {
         return 4;
     }
     if (transition->state_flags & 1) {
@@ -182,10 +182,8 @@ AreaInitializer area_initializer_dispatch_table[] = {
 
 void run_area_scene_cleanup(FloorTransition *transition) {
     FloorMapSelection selection;
-    FloorMapSelection *selection_ptr;
-    FloorTransition *trans;
-    selection_ptr = &selection;
-    trans = transition;
+    FloorMapSelection *selection_ptr = &selection;
+    FloorTransition *trans = transition;
     if (lookup_floor_map_selection(transition->current_floor, selection_ptr) != 0) {
         area_initializer_dispatch_table[selection.area].cleanup();
     } else {
@@ -199,8 +197,7 @@ void run_area_scene_cleanup(FloorTransition *transition) {
 s32 load_area_scene_and_init(FloorTransition *transition) {
     FloorMapSelection selection;
     FloorMapSelection *selection_ptr;
-    FloorTransition *trans;
-    trans = transition;
+    FloorTransition *trans = transition;
     set_current_floor_area(transition->current_floor);
     TScene::set_scene(trans->current_map);
     selection_ptr = &selection;
@@ -212,18 +209,16 @@ s32 load_area_scene_and_init(FloorTransition *transition) {
 
 void promote_area_floor(FloorTransition *transition) {
     FloorMapSelection selection;
-    FloorMapSelection *selection_ptr;
-    FloorTransition *trans;
-    selection_ptr = &selection;
-    trans = transition;
+    FloorMapSelection *selection_ptr = &selection;
+    FloorTransition *trans = transition;
     if (lookup_floor_map_selection(transition->current_floor, selection_ptr) != 0) {
         area_initializer_dispatch_table[selection.area].cleanup();
     } else {
         area_initializer_dispatch_table[trans->current_floor].cleanup();
     }
-    trans->previous_floor = (s32)trans->current_floor;
-    trans->current_floor = (s32)trans->next_floor;
-    trans->current_map = (s32)trans->next_map;
+    trans->previous_floor = trans->current_floor;
+    trans->current_floor = trans->next_floor;
+    trans->current_map = trans->next_map;
     apply_pending_story_episode();
 }
 

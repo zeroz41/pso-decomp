@@ -85,27 +85,20 @@ s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
            test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
 }
 
-#pragma push
-#pragma opt_dead_assignments off
-
 s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
     return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) |
            test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
 }
-
-#pragma pop
 
 void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     f32 inner_right_u;
     f32 inner_left;
     f32 inner_left_u;
     f32 right_u;
-    f32 right;
+    f32 right = x + width;
     f32 bottom_v;
     f32 top_v;
-    f32 left_u;
-    right = x + width;
-    left_u = window_dd_texel_scale * x;
+    f32 left_u = window_dd_texel_scale * x;
     top_v = window_dd_texel_scale * y;
     points[0].x = left_u;
     bottom_v = window_dd_texel_scale * (window_dd_row_height + y);
@@ -130,12 +123,12 @@ void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     points[7].y = bottom_v;
 }
 
-void reset_window_vertices(WindowVertex *vertices, f32 depth, s32) {
+void reset_window_vertices(NJS_TEXTURE_VTX *vertices, f32 depth, s32) {
     s32 i;
     for (i = 0; i < 8; i++) {
         vertices->x = 0.0f;
         vertices->y = 0.0f;
-        vertices->depth = depth;
+        vertices->w = depth;
         vertices->u = 0.0f;
         vertices->v = 0.0f;
         vertices->color = -1;

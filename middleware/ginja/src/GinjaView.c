@@ -24,26 +24,16 @@ void look_at_position(f32 x, f32 y, f32 z) {
     set_camera_look_at(&eye, &target, &camera_look_at_up_vector);
 }
 
-#pragma push
-#pragma scheduling off
 void translate_view_negated(f32 x, f32 y, f32 z) {
     translate_matrix(0, -x, -y, -z);
 }
-#pragma pop
 
 void get_look_at_eye(Vec *eye) {
 }
 
-#pragma push
-#pragma scheduling off
 void set_camera_look_at(const Vec *eye, const Vec *target, const Vec *up) {
     C_MTXLookAt(*current_matrix, eye, up, target);
 }
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma scheduling off
 
 // Clip distances come in as negative view-space z, clamped to [-65535, -1].
 void set_clip_planes(f32 near_z, f32 far_z) {
@@ -62,7 +52,6 @@ void set_clip_planes(f32 near_z, f32 far_z) {
     camera_clip_parameters[1] = -near_z;
     camera_clip_parameters[0] = -far_z;
 }
-#pragma pop
 
 void set_screen_size(f32 width, f32 height) {
     f32 scale_x, scale_y;

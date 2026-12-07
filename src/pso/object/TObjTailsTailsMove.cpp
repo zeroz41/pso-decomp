@@ -57,10 +57,9 @@ void TObjTailsTailsMove::transform_vertex_list() {
     f32 v[3];
     s32 stride;
     u32 *p;
-    s32 i;
+    s32 i = 0;
     s32 n;
     s32 kind;
-    i = 0;
     p = m_vertices;
     do {
         switch ((u8)p[0]) {
@@ -97,10 +96,9 @@ void TObjTailsTailsMove::transform_vertex_list() {
 }
 
 s32 TObjTailsTailsMove::interpolate_along_curve(f32 *vertex) {
-    f32 z;
+    f32 z = vertex[2];
     f32 distance;
     f32 fraction;
-    z = vertex[2];
     if ((z < -8.0f) || (z > -1.0f)) {
         return 0;
     }

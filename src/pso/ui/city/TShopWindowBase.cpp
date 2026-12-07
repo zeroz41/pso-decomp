@@ -56,9 +56,9 @@ u16 TShopWindowBase::get_player_entity_id() {
 
 s32 TShopWindowBase::get_split_screen_slot() {
     if (player != NULL) {
-        return (u16)get_client_split_screen_slot(player->get_entity_id());
+        return get_client_split_screen_slot(player->get_entity_id());
     }
-    return 0U;
+    return 0;
 }
 
 f32 TShopWindowBase::get_scale() {

@@ -81,7 +81,7 @@ void TAdDialingSelectGC::run_task() {
             DialingWindowPos a = { 80.0f, 176.0f };
             DialingWindowPos b = { 479.0f, 207.0f };
             this->window = create_message_window_for_size((NJS_POINT2 *)&a, (NJS_POINT2 *)&b);
-            ((TWindowMessage *)(this->window))->append_line(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
+            (this->window)->append_line(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
             this->state = STATE_WAIT_SAVING;
         }
         break;
@@ -122,10 +122,8 @@ TAdDialingSelectGC::~TAdDialingSelectGC() {
 }
 
 TAdDialingSelectGC::TAdDialingSelectGC() : TObject(tl_00) {
-    void *o;
-    void *o2;
-    o = new TAdBackGC(this);
-    o2 = new TAdBackTxtGC(this);
+    void *o = new TAdBackGC(this);
+    void *o2 = new TAdBackTxtGC(this);
     new TAdTitleGC(this, 3);
     set_fallback_main_phase(MAIN_PHASE_TIME_SET);
     this->selection = 4;

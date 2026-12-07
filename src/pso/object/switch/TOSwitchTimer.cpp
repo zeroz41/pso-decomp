@@ -23,7 +23,7 @@ TOSwitchTimer::TOSwitchTimer(TObject *parent, ObjectSetData *set_data) : TObjBas
 }
 
 TOSwitchTimer::~TOSwitchTimer() {
-    if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
+    if (this->mode == MODE_CLEAR_TRIGGER) {
         clear_floor_switch_flag(this->trigger_switch, (s16)this->floor);
     }
 }
@@ -49,8 +49,8 @@ void TOSwitchTimer::run_task() {
             if (switch_state == 1) {
                 this->state = STATE_COUNT_DOWN;
                 this->timer = 0;
-                if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
-                    this->trigger_state = 0U;
+                if (this->mode == MODE_CLEAR_TRIGGER) {
+                    this->trigger_state = 0;
                 }
             }
         }
@@ -67,7 +67,7 @@ void TOSwitchTimer::run_task() {
         }
         elapsed = this->timer;
         this->timer = (elapsed + 1);
-        if (elapsed == (s32)this->duration) {
+        if (elapsed == this->duration) {
             send_switch_states();
             this->state = STATE_WAIT_TRIGGER;
         }
@@ -97,14 +97,14 @@ void TOSwitchTimer::init_from_set_data() {
         this->mode = MODE_SET_TARGETS;
     }
     this->tick_sound = this->rotation.y;
-    if ((s32)this->tick_sound > 1) {
+    if (this->tick_sound > 1) {
         this->tick_sound = 0;
     }
     this->duration = this->rotation.z;
-    if ((s32)this->duration < 0) {
+    if (this->duration < 0) {
         this->duration = 0;
     }
-    this->steady_after = (s32)this->duration * 3 / 4;
+    this->steady_after = this->duration * 3 / 4;
     this->trigger_switch = this->set_params[0];
     if (this->trigger_switch < 256) {
         this->trigger_state = is_current_floor_switch_set(this->trigger_switch);
@@ -123,23 +123,19 @@ void TOSwitchTimer::init_from_set_data() {
     this->floor = get_current_floor();
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TOSwitchTimer::send_switch_states() {
     G_SetSwitchFlagFromTimer_6x93 clear_packet;
     G_SetSwitchFlagFromTimer_6x93 set_packet;
     u16 *switch_id;
     s32 i;
-    if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
-        if ((u16)this->trigger_switch < 256U) {
+    if (this->mode == MODE_CLEAR_TRIGGER) {
+        if (this->trigger_switch < 256U) {
             clear_packet.init();
             clear_packet.switch_flag_floor = this->floor;
             clear_packet.switch_flag_num = this->trigger_switch;
             clear_packet.should_set = 0;
             clear_packet.send();
-            clear_floor_switch_flag((this->trigger_switch), (this->floor));
+            clear_floor_switch_flag(this->trigger_switch, this->floor);
         }
     } else {
         switch_id = target_switches;
@@ -157,8 +153,6 @@ void TOSwitchTimer::send_switch_states() {
         } while (i != ARRAY_COUNT(target_switches));
     }
 }
-
-#pragma pop
 
 void handle_6x93_set_switch_flag_from_timer(game_subcommand *subcommand) {
     G_SetSwitchFlagFromTimer_6x93 *command = static_cast<G_SetSwitchFlagFromTimer_6x93 *>(subcommand);

@@ -7,14 +7,14 @@
 
 TItemWeaponClaw::~TItemWeaponClaw() {}
 
-TItem *TItemWeaponClaw::create(u8 *item) {
+TItem *TItemWeaponClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponClaw::TItemWeaponClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponClaw::TItemWeaponClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 

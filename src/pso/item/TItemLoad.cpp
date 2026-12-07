@@ -110,8 +110,8 @@ void TItemLoad::init_resources() {
     BmlResource *resource;
     s32 *slots;
     s32 i;
-    TItemLoad::alloc_work_buffer();
-    TItemLoad::alloc_all_models();
+    alloc_work_buffer();
+    alloc_all_models();
     resource = new BmlResource(5, &item_bml_resource_descriptor, 0, 0, NULL);
     bml_resource = resource;
     completed_model_load_task_root = new TObject(NULL);
@@ -136,12 +136,12 @@ void TItemLoad::free_all() {
     model_load_task_root = NULL;
     completed_model_load_task_root = NULL;
     model_slot_in_use = NULL;
-    TItemLoad::free_all_models();
-    TItemLoad::free_work_buffer();
+    free_all_models();
+    free_work_buffer();
 }
 
 TItemLoad::TItemLoad(TObject *parent) : TObject(parent) {
-    m_name = TItemLoad::name;
+    m_name = name;
     disallow_rendering();
 }
 
@@ -152,7 +152,7 @@ void TItemLoad::run_task() {
 void TItemLoad::update() {
     TItemModelLoadTask *task;
 
-    TItemLoad::update_all();
+    update_all();
     if (model_load_task_root != NULL && completed_model_load_task_root != NULL) {
         task = (TItemModelLoadTask *)model_load_task_root->m_down;
         if (task != NULL) {
@@ -443,7 +443,7 @@ void ItemTextureArchiveLoader::on_loaded() {
     u8 *data;
 
     if (tmp_buf_is_free() == 1) {
-        data = (u8 *)tmp_buf_use_req(item_load_tmp_buffer);
+        data = tmp_buf_use_req(item_load_tmp_buffer);
         TItemLoad::decompress_buffer(data);
         load_gvm_texture_archive(data, texlist);
         tmp_buf_release(item_load_tmp_buffer);
@@ -481,7 +481,7 @@ void ItemModelChunkLoader::on_loaded() {
     void *chunk;
     u32 i;
     if (tmp_buf_is_free() == 1) {
-        data = (u8 *)tmp_buf_use_req(item_load_tmp_buffer);
+        data = tmp_buf_use_req(item_load_tmp_buffer);
         dst = buffer;
         total = TItemLoad::decompress_buffer(data);
         pos = 0;

@@ -46,7 +46,7 @@ extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
 
 typedef struct ItemListPosition ItemListPosition;
 
-ItemListRow::ItemListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+ItemListRow::ItemListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -117,7 +117,7 @@ void ItemListRow::render(WindowDrawContext *context) {
                 pos.x += 18.0f;
             }
             if (this->flags & 0x1000) {
-                set_text_draw_params(win, 1, 0, depth, (f32)win->clip_x1);
+                set_text_draw_params(win, 1, 0, depth, win->clip_x1);
             } else {
                 set_text_draw_params(win, 1, 1, depth, 100000.0f);
             }
@@ -204,7 +204,7 @@ char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s3
         delete[] buf;
     }
     if (src != NULL && copy != 0) {
-        n = (s32)measure_string_len(src);
+        n = measure_string_len(src);
         buf = new char[n + 1U];
         strncpy(buf, src, n + 1);
         this->flags |= mask;
@@ -270,7 +270,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
         update_stat_line_if_positive(v);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
     this->item = index;
     this->flags |= 0x45;
 }
@@ -303,7 +303,7 @@ void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
         update_stat_line_if_positive(count);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
     this->item = sid;
     this->flags |= 0x45;
 }
@@ -375,7 +375,7 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
         this->category_style = -1;
         this->flags |= 0x45;
     }
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
 }
 
 void ItemListRow::init_meseta(s32 meseta, s32 item) {
@@ -505,7 +505,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
     if (player != NULL) {
         equip_requirements = check_equip_requirements(player, item, &requirement);
         item_flags = item->check_item_flags();
-        if ((u8)this->status_icon == ITEM_LIST_ICON_NONE) {
+        if (this->status_icon == ITEM_LIST_ICON_NONE) {
             if ((item_flags == 0) && item->is_rare_item()) {
                 this->status_icon = 25U;
             } else if (requirement & 1) {
@@ -612,7 +612,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
                 this->style = 0xFF61E853;
                 return;
             }
-            if (item->get_usable_action_flags(0x10000, player) != 0U) {
+            if (item->get_usable_action_flags(0x10000, player) != 0) {
                 this->style = 0xFF909090;
                 return;
             }
@@ -658,17 +658,17 @@ void ItemListRow::reset() {
         delete[] this->label;
     }
     this->label = NULL;
-    this->flags = (u16)(this->flags & ~0x1BFD);
+    this->flags &= ~0x1BFD;
 }
 
 void ItemListRow::finalize_state() {
-    if ((u8)this->category_icon == 21) {
+    if (this->category_icon == 21) {
         this->category_icon = 20U;
     }
 }
 
 void ItemListRow::advance_state() {
-    if ((u8)this->category_icon == 20) {
+    if (this->category_icon == 20) {
         this->category_icon = 21U;
     }
 }

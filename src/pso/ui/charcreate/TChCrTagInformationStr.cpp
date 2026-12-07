@@ -30,12 +30,9 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
 
 TChCrTagInformationStr::~TChCrTagInformationStr() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrTagInformationStr::run_task() {
     s32 remaining;
-    frame = frame + 1;
+    frame += 1;
     if (state != TAG_INFORMATION_STR_FADE_OUT && tag_index != char_creation_tag_info_selected_index) {
         state = TAG_INFORMATION_STR_FADE_OUT;
     }
@@ -70,21 +67,18 @@ void TChCrTagInformationStr::run_task() {
     }
 }
 
-#pragma pop
-
 // Seven lines of text; while fading in, each line also gets rings of faint copies that close in on it.
 void TChCrTagInformationStr::render() {
-    if (0.0f != alpha) {
+    if (alpha != 0.0f) {
         TCameraCtrl::restore_full_screen_view();
         set_depth_buffer_settings_1();
         vec2f pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
         f32 radius_step;
         f32 spread;
         f32 sq;
-        f32 a;
+        f32 a = alpha;
         u32 color;
         u32 glow_color;
-        a = alpha;
         sq = a * a;
         color = ((u32)(255.0f * sq) << 24) | 0xFFFFFF;
         spread = 1.0f - sq;

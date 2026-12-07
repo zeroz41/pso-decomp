@@ -88,16 +88,16 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         VecCopy(&this->owner_position, &chara->position);
         if (body != NULL) {
             VecCopy(&this->position, &body->center);
-            this->max_scale = (f32)(0.15f * body->radius);
+            this->max_scale = 0.15f * body->radius;
         } else if (chara->bodies != NULL) {
             chara->refresh_collision_body_centers();
             VecCopy(&this->position, &chara->bodies->center);
-            this->max_scale = (f32)(0.15f * chara->bodies->radius);
+            this->max_scale = 0.15f * chara->bodies->radius;
         } else {
             VecCopy(&this->position, &chara->body_center);
             stats = chara->get_stats();
             if (stats != NULL) {
-                this->max_scale = (f32)(0.075f * stats->proportions);
+                this->max_scale = 0.075f * stats->proportions;
             } else {
                 this->max_scale = 1.5f;
             }
@@ -142,17 +142,15 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
-        if ((entity_id != NO_ENTITY_ID) && (entity_id < (u32)FIRST_OBJECT_ID)) {
+        if ((entity_id != NO_ENTITY_ID) && (entity_id < FIRST_OBJECT_ID)) {
             new TObjFreezeShell(chara, body, duration);
         }
     }
 }
 
 void TObjFreezeShell::render() {
-    s32 visible;
-    TObjCollidable *owner;
-    visible = 1;
-    owner = find_active_entity_by_id(this->owner_id);
+    s32 visible = 1;
+    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
     if (owner != NULL && owner->all_parents_unqueued_for_destruction()) {
         visible = owner->update_object_view_visibility(400.0f, 20.0f);
     }
@@ -172,7 +170,7 @@ void TObjFreezeShell::render() {
             model_render_flags = saved_model_render_flags | 0x8820;
             set_constant_material(&this->color);
             draw_ginja_object(this->model);
-            model_render_flags &= 0xFFFF77DF;
+            model_render_flags &= ~0x8820;
             set_chunk_material_override_pair(NJD_FST_MASK, 0);
             set_constant_material(&chunk_material_color_half_alpha_f32);
             model_render_flags = saved_model_render_flags;
@@ -185,7 +183,7 @@ void TObjFreezeShell::render() {
 void TObjFreezeShell::run_task() {
     TObject *active_entity;
     u16 id = this->owner_id;
-    if ((id != (u32)NO_ENTITY_ID) && (id < (u32)FIRST_OBJECT_ID)) {
+    if ((id != NO_ENTITY_ID) && (id < FIRST_OBJECT_ID)) {
         active_entity = find_active_entity_by_id(id);
     } else {
         active_entity = NULL;
@@ -211,7 +209,7 @@ void TObjFreezeShell::run_task() {
         update_freeze_shell_timer();
         return;
     case FREEZE_SHELL_DONE:
-        ((TObjPlayer *)this)->queue_destruction();
+        freeze_shell_done();
         return;
     }
 }
@@ -233,7 +231,7 @@ void TObjFreezeShell::freeze_shell_grow() {
         mist_pos.y = 0.0f;
         mist_pos.z = 10.0f * this->scale.x;
         push_matrix_from(&identity_matrix);
-        rotate_matrix_y(0, (int)(this->rotation.y * 2));
+        rotate_matrix_y(0, this->rotation.y * 2);
         rotate_vector_by_matrix(0, &mist_pos, &mist_pos);
         pop_matrix();
         vec3_add_to(&mist_pos, &this->position);
@@ -242,9 +240,8 @@ void TObjFreezeShell::freeze_shell_grow() {
 }
 
 void TObjFreezeShell::freeze_shell_hold() {
-    TObjCollidable *owner;
+    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
     TParticleCtrl *effect;
-    owner = find_active_entity_by_id(this->owner_id);
     if (owner == NULL) {
         return;
     }
@@ -270,21 +267,21 @@ void TObjFreezeShell::freeze_shell_hold() {
 }
 
 void TObjFreezeShell::update_freeze_shell_timer() {
-    this->color.a = (f32)(this->color.a - 0.4f);
+    this->color.a -= 0.4f;
     if (this->color.a <= -1.0f) {
         this->state = FREEZE_SHELL_DONE;
         this->color.a = -1.0f;
     }
 }
 
-void TObjPlayer::queue_destruction() {
-    TObject::queue_destruction();
+void TObjFreezeShell::freeze_shell_done() {
+    queue_destruction();
 }
 
 f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
-        if ((s32)this->hit_count >= 3) {
+        if (this->hit_count >= 3) {
             this->state = FREEZE_SHELL_FADE;
         }
     }

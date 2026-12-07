@@ -59,7 +59,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     s32 j;
     s32 k;
     s32 r;
-    this->m_name = TTecGiFoie::name;
+    this->m_name = name;
     calc_params();
     if (this->collidable != NULL) {
         this->collidable->bodies->radius = 5.0f + this->params.range;
@@ -75,8 +75,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
         Vec v = { 0.0f, 0.0f, -10.0f };
         Vec p;
         s32 angle;
-        s32 step;
-        step = (s32)(DEGREES_TO_ANGLE * (f32)(360 / orbit_counts[this->band]));
+        s32 step = (s32)(DEGREES_TO_ANGLE * (f32)(360 / orbit_counts[this->band]));
         angle = step * k + ANGLE_DEGREES(90);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);
@@ -125,11 +124,6 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TTecGiFoie::run_task() {
     f32 distance;
     if (this->collidable == NULL) {
@@ -141,7 +135,7 @@ void TTecGiFoie::run_task() {
         queue_destruction();
         return;
     }
-    if (TObject::is_parents_unqueued(this->orbits[0])) {
+    if (is_parents_unqueued(this->orbits[0])) {
         distance = newton_sqrtf(horizontal_distance_squared(&this->orbits[0]->pos, &this->position));
         if (this->collidable != NULL) {
             this->collidable->bodies->radius = 5.0f + distance;
@@ -153,12 +147,10 @@ void TTecGiFoie::run_task() {
     }
 }
 
-#pragma pop
-
 TTecGiFoie::~TTecGiFoie() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(this->orbits); i++) {
-        if (TObject::is_parents_unqueued(this->orbits[i])) {
+        if (is_parents_unqueued(this->orbits[i])) {
             this->orbits[i]->queue_destruction();
         }
     }
@@ -208,7 +200,7 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
         r.x = 0;
         r.y = 0;
         r.z = ANGLE_DEGREES(90);
-        this->particles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&this->center, &r, 413);
+        this->particles[0] = spawn_continuous_particle_with_direction(&this->center, &r, 413);
         this->radius = 5.0f;
     } else {
         s32 i;
@@ -220,7 +212,7 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             r.y = 0;
             r.z = ANGLE_DEGREES(90);
             p = &gifoie_emitter_bands[this->band].rows[i];
-            this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
+            this->particles[i] = spawn_particle_effect_with_rotation(
                 &this->center, &r, p->entry,
                 (p->flags & TECHNIQUE_EMITTER_REFRACTION) ? (u16)PARTICLE_FLAG_REFRACTION : (u16)0);
             if (this->band == 2) {
@@ -312,7 +304,7 @@ void TTecGiFoieFlame::run_task() {
         rot.x = 0;
         rot.y = 0;
         rot.z = 0;
-        direction_to_rotation_xz((u8 *)&dir, &rot.x, &rot.z);
+        direction_to_rotation_xz(&dir, &rot.x, &rot.z);
         particles[0]->set_position(&pos);
         particles[0]->set_direction(&rot);
     } else {
@@ -338,8 +330,8 @@ void TTecGiFoie::calc_params() {
                              tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_GIFOIE].power;
+        params.power *= technique_scale_table[TECHNIQUE_GIFOIE].power;
     }
 }

@@ -213,8 +213,7 @@ s16 wait_timeout_loop(ModemRequest *request) {
     s32 now;
     s16 *p;
     u32 limit;
-    s16 ret;
-    ret = 0;
+    s16 ret = 0;
     get_time_ms(&start);
     p = lobby_net_session_state.fields[0].number;
     if (p == NULL) {
@@ -360,9 +359,7 @@ s16 go_dial(ModemRequest *request) {
     if (config == NULL) {
         return -3;
     }
-    /* The byte offset preserves the retail instruction order when clearing the first byte. */
-    out = (u8 **)((u8 *)state + offsetof(ModemSessionState, cmd));
-    **out = 0;
+    **(out = &state->cmd) = 0;
     if (request->type == 0) {
         if (config->tone_dial_command != NULL) {
             NetCopyString((char *)*out, config->tone_dial_command);
@@ -413,8 +410,6 @@ s16 go_dial(ModemRequest *request) {
     return WaitStringConnect(request->timeout);
 }
 
-#pragma push
-#pragma cplusplus off
 void modem_script_store_field(s16 type, s16 index, u8 *src, s16 *nstr, s16 *nint) {
     s32 n;
     char *dst;
@@ -443,7 +438,6 @@ void modem_script_store_field(s16 type, s16 index, u8 *src, s16 *nstr, s16 *nint
         *nint = n + 1;
     }
 }
-#pragma pop
 
 s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
     s16 n;

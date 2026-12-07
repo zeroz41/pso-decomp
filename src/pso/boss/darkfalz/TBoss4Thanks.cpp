@@ -68,11 +68,11 @@ s32 any_player_has_listed_item(void) {
 }
 
 s32 TBoss4Thanks::check_ready() {
-    if (((s32)game_difficulty_selection == DIFFICULTY_NORMAL) ||
+    if ((game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }
-    TBoss4Thanks::dispatch_main_phase();
+    dispatch_main_phase();
     return 1;
 }
 
@@ -87,14 +87,13 @@ s32 TBoss4Thanks::is_door_open_and_ready() {
     return 0;
 }
 
-void *TBoss4Thanks::create() {
-    void *o = new TBoss4Thanks(tl_02);
-    return o;
+TBoss4Thanks *TBoss4Thanks::create() {
+    return new TBoss4Thanks(tl_02);
 }
 
 TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
     BmlResource *archive;
-    m_name = TBoss4Thanks::class_name;
+    m_name = class_name;
     archive = TBoss4DarkFalz::get_dat_resource();
     this->model = get_bml_model(archive, 1);
     this->texture_list = get_bml_texlist(archive, 1);
@@ -110,7 +109,7 @@ TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
 }
 
 TBoss4Thanks::~TBoss4Thanks() {
-    TBoss4Thanks::mark_thanks_shown();
+    mark_thanks_shown();
     destroy_effects();
 }
 
@@ -146,7 +145,7 @@ void TBoss4Thanks::mark_done() {
 }
 
 void TBoss4Thanks::advance_thanks_state() {
-    if ((s32)this->current_motion == 1) {
+    if (this->current_motion == 1) {
         this->next_motion = 0;
         this->state = STATE_FADE_OUT;
     }
@@ -155,12 +154,12 @@ void TBoss4Thanks::advance_thanks_state() {
 void TBoss4Thanks::update_fade_out() {
     s32 frame;
 
-    if ((s32)this->current_motion != 1) {
-        if ((s32)this->fade_frame == 0) {
+    if (this->current_motion != 1) {
+        if (this->fade_frame == 0) {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->fade_amount = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
+        this->fade_amount = 0.99f * (1.0f - ((f32)this->fade_frame / 120.0f));
         frame = this->fade_frame;
         if (frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
@@ -175,7 +174,7 @@ void TBoss4Thanks::render() {
     f32 fade;
     int hidden;
     fade = fade_amount;
-    hidden = 0.0f == fade;
+    hidden = fade == 0.0f;
     if (hidden) {
         return;
     }
@@ -191,8 +190,6 @@ void TBoss4Thanks::render() {
         end_alpha_blend();
     }
 }
-
-extern "C" {
 
 int TBoss4Thanks::is_player_nearby() {
     s32 n;
@@ -262,5 +259,4 @@ s32 TBoss4Thanks::is_door_open() {
 
 s32 TBoss4Thanks::was_thanks_shown() {
     return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN) != 0;
-}
 }

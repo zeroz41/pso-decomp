@@ -69,6 +69,7 @@ class TPlayerLobbyMarker;
 class TPlyInventoryItem;
 struct TechniqueContactList;
 struct EndingPlayerRecord;
+struct disp_data_part2;
 struct PlayerCastMotionRecord;
 struct PlayerSyncRecord;
 struct PlayerCharDataEntry;
@@ -159,10 +160,6 @@ struct TObjPlayer : public TObjChara {
     virtual ~TObjPlayer();
     s32 calc_joint_matrices(NJS_MOTION *with, f32 at_frame, Mtx34 *matrices);
     virtual const char *get_name();
-    void update_swim_flag(void *);
-    void draw_weapon_if_not_hidden(void *);
-    void draw_actor_model(void *);
-    s32 destroy_char_data(int, s16);
     CsnHit *apply_wall_response();
     void apply_battle_level_reset(s32 level);
     void set_action_provider_variant(s16);
@@ -196,7 +193,7 @@ struct TObjPlayer : public TObjChara {
     virtual s32 update_flag30_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
-    virtual void send_status_effect_add(StatStatusReceipt effect);
+    virtual void send_status_effect_add(DirectAttackPayload effect);
     virtual s32 vfunc_79();
     void set_floor(s32);
     void set_input_mode(s32);
@@ -233,15 +230,13 @@ struct TObjPlayer : public TObjChara {
     s16 get_elt();
     void set_hp_bonus(s16);
     void set_tp_bonus(s16);
-    void update_body_parts(void *visual);
+    void update_body_parts(disp_data_part2 *visual);
     void update_body_parts();
     void free_loaded_buffers();
-    void init_body_parts(void *visual);
+    void init_body_parts(disp_data_part2 *visual);
     void init_model_and_idle_pose();
     void init_model_buffer_and_actions(void *data);
     s32 is_local_or_split_screen();
-    // The Star Atomizer's effect: tells the players within range of this one.
-    void send_nearby_player_ids(f32 range);
     void gain_photon_blast_chain_charge(f32 amount);
     void spend_photon_blast_charge(f32 charge);
     void gain_photon_blast_charge(f32);
@@ -342,8 +337,6 @@ struct TObjPlayer : public TObjChara {
     ActorParamBlock resistance_stats;
     // Guild card tag (tag triplet + guild card number) the lobby entry gives the player.
     PlayerGuildCardTag guild_card_tag;
-    void enter_state_8();
-    void tick_freeze_state();
     // The photon blast gauge's charge, 0-100.
     s32 get_photon_blast_charge();
     int is_frozen();
@@ -395,7 +388,6 @@ struct TObjPlayer : public TObjChara {
     static void set_com_card_window(s32 client);
     TItem *get_equipped_weapon(); // equipped_items[EQUIP_SLOT_WEAPON]
     static TObjPlayer *get_player_data(int index);
-    void queue_destruction();
     s32 test_action_mask(s32 bits);
     s32 is_walking();
     s32 is_in_death_state();
@@ -426,7 +418,7 @@ struct TObjPlayer : public TObjChara {
     // The items equipped in the armor and shield slots, or 0.
     TItem *get_equipped_armor();
     TItem *get_equipped_shield();
-    static s32 count_nearby_players_with_shield(u16 idx, u8 *item);
+    static s32 count_nearby_players_with_shield(u16 idx, const TItemData *item);
     void set_flag_10000();
     void set_state_flags(u32 v);
     s16 is_status_subsystem_ready();
@@ -621,7 +613,7 @@ struct TObjPlayer : public TObjChara {
     static void update_photon_blast_state();
     static void apply_photon_blast(u16 client_id, s16 kind);
     void update_active_instance(int index);
-    static f32 calc_photon_blast_charge(void *player, s32 damage);
+    f32 calc_photon_blast_charge(s32 damage);
     void send_6x37_photon_blast();
     s32 check_conditions(s16 blast);
     void exit_photon_blast_action();
@@ -717,7 +709,6 @@ struct TObjPlayer : public TObjChara {
     f32 get_class_hp_factor();
     int get_floor_surface_type();
     s32 get_falz_phase();
-    s16 get_section_clamped();
     s32 get_section_id();
     static void split_capped_value(u8 level, u8 *capped, u8 *overflow);
     static s32 validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech);
@@ -734,17 +725,6 @@ struct TObjPlayer : public TObjChara {
     void set_flag_80000();
     static void enable_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
     static void clear_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
-    // The ending movie's finish callback: TMovie::run_task calls it with the movie.
-    void free_indexed_entry(s32 _w1);
-    static void create_cleanup_object(void *parent);
-    static void free_static_buffer();
-    static void alloc_and_run_object();
-    static void push_id_to_list(s32 id);
-    static void spawn_cleanup_helper(void *parent);
-    static void warn_if_gauge_low();
-    static void set_model_fade_alpha(f32 alpha);
-    static void copy_gauge_warn_vec();
-    static void alloc_and_init_object_b4();
     static void draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, f32 frame, f32 alpha);
     static void draw_player_model_by_id(s32 client_id, f32 alpha);
     static void rebuild_players_for_stage(s32 stage);
@@ -761,9 +741,6 @@ struct TObjPlayer : public TObjChara {
     static TObjPlayer *create_player_instance(s32 slot, PlayerCharDataEntry *player);
     static void alloc_shared_buffers();
     static s8 get_rules_active();
-    void draw_trail_pair();
-    void draw_blob_shadows();
-    void set_flag_8_if_check_passes();
     static void new_child_object(u16 player_id);
     int test_motion_blending();
     static void start_photon_blast(s32 kind, s32 client_id);
@@ -849,7 +826,7 @@ struct TObjPlayer : public TObjChara {
     void update_foot_stamp(int marker);
     void play_footstep_sound(f32 first_frame, f32 second_frame);
     void revive();
-    s32 get_recovery_need_flags();
+    u32 get_recovery_need_flags();
     s32 can_use_action();
     s32 is_target_valid();
     void update_subsystems();
@@ -958,8 +935,6 @@ struct TObjPlayer : public TObjChara {
     static void spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);
     static void spawn_fire_explosion(TItemWeapon *weapon, const Vec *position);
-    void push_model_fade_color();
-    static bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
     s32 can_use_camera_field();
     void init_parts();
     u16 get_action_palette_entry(s32 index);
@@ -1011,10 +986,8 @@ struct TObjPlayer : public TObjChara {
     void update_run_movement();
     void update_walk_movement();
     void check_idle_movement_request();
-    void push_to_list(s32 id);
     u8 get_mag_level();
     const Vec *get_guild_return_position();
-    static void heap_alloc(void *a0);
     s32 can_guard();
     // Sets the player's cast level of technique `tech`, capped at the level it has learned.
     static void set_technique_level_clamped(TObjPlayer *player, u8 level, s16 tech);
@@ -1039,9 +1012,9 @@ struct TObjPlayer : public TObjChara {
     void recover_full();
     void apply_speed_scale(f32 speed);
     s32 test_ordered_anim_markers(f32 first_frame, f32 second_frame);
-    void remove_status_effect(StatStatusReceipt effect);
-    void send_status_effect_remove(StatStatusReceipt effect);
-    void dispatch_status_effect_msg(StatStatusReceipt effect);
+    void remove_status_effect(DirectAttackPayload effect);
+    void send_status_effect_remove(DirectAttackPayload effect);
+    void dispatch_status_effect_msg(DirectAttackPayload effect);
     s32 query_state_if_present(void *);
 
     // Placeholder-named members defined in the player units.
@@ -1148,8 +1121,6 @@ struct TObjPlayer : public TObjChara {
     void clear_lobby_pose_hold();
     s32 get_offline_city_arrival_yaw();
     const PlayerCastMotionRecord *get_cast_motion_record();
-    static void restore_model_render_state();
-    static void save_model_render_state();
     s32 can_equip_item(s32 tech);
     void clear_links();
     void ensure_default();
@@ -1174,6 +1145,9 @@ struct TObjPlayer : public TObjChara {
 };
 
 s32 is_valid_technique_slot(u8 slot);
+
+// True when the technique level is unset (0xFF) or within the class's cap for that technique.
+bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
 
 s32 check_demo_mode();
 
@@ -1246,8 +1220,8 @@ s32 try_buy_item(TObjPlayer *player, TItemData *item);
 // Clears the player's control-lock flag (0x200); run on every player slot.
 void release_control_lock(TObjPlayer *player);
 
-// Empty; pickup_item calls it as an item joins the inventory, with the slot it takes.
-void on_inventory_item_added(TItem *item, s32 slot);
+// Empty; pickup_item calls it when an item can be picked up and again as it joins the inventory.
+void on_inventory_item_added(TItem *item);
 
 // The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
 u16 get_action_palette_mode(TObjPlayer *player, s32 index);
@@ -1274,5 +1248,7 @@ s32 count_members();
 s32 is_technique_ready();
 // The inventory id of the item with this kind/group/index code, or -1.
 s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index);
+// Nonzero when the player has no trap of this kind left.
+s32 is_trap_stock_empty(TObjPlayer *player, s32 kind);
 
 #endif

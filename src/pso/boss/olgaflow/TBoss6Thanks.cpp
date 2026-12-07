@@ -22,7 +22,6 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/weapon/TItemWeaponRubyBullet.h"
 #include "pso/item/TItem.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/object/switch/TOSwitchItem.h"
@@ -30,7 +29,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/effect/item/TItemEffLandHit.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 
@@ -67,19 +65,6 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
     { 450, 70, 120 },
 };
 
-void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->flags |= ATTACK_COL_FLAG_REFRACTION_PARTICLE | ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
-    // copy_argb reads the color get_weapon_color returns, with no named copy.
-#ifdef __MWERKS__
-    copy_argb(&desc->color, &get_weapon_color());
-#else
-    NJS_ARGB color = get_weapon_color();
-    copy_argb(&desc->color, &color);
-#endif
-    desc->model = second_model;
-    desc->wall_effect = spawn_wall_hit_particles;
-}
-
 s32 any_player_has_listed_equipment(void) {
     s32 n = TLobby::get_game_mode();
     s32 i;
@@ -104,11 +89,11 @@ s32 any_player_has_listed_equipment(void) {
 }
 
 s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
-    if (((s32)game_difficulty_selection == DIFFICULTY_NORMAL) ||
+    if ((game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
-    TBoss6Thanks::dispatch_darkfalz_phase();
+    dispatch_darkfalz_phase();
     return 1;
 }
 
@@ -129,7 +114,7 @@ void *TBoss6Thanks::create() {
 
 TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
     BmlResource *archive;
-    m_name = TBoss6Thanks::class_name;
+    m_name = class_name;
     archive = TBoss6PlotFalz::get_scene_archive();
     model0 = get_bml_model(archive, 7);
     texture0 = get_bml_texlist(archive, 7);
@@ -149,7 +134,7 @@ TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
 }
 
 TBoss6Thanks::~TBoss6Thanks() {
-    TBoss6Thanks::mark_thanks_shown();
+    mark_thanks_shown();
     destroy_effects();
 }
 
@@ -190,30 +175,30 @@ void TBoss6Thanks::mark_done() {
 }
 
 void TBoss6Thanks::advance_thanks_state() {
-    if ((s32)this->current_motion == 1) {
+    if (this->current_motion == 1) {
         this->next_motion = 0;
         this->state = STATE_FADE_OUT;
     }
 }
 
 void TBoss6Thanks::update_fade_out() {
-    if ((s32)this->current_motion != 1) {
+    if (this->current_motion != 1) {
         if (this->fade_frame == 0) {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->opacity = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
+        this->opacity = 0.99f * (1.0f - ((f32)this->fade_frame / 120.0f));
         if (this->fade_frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
             queue_destruction();
             return;
         }
-        this->fade_frame = this->fade_frame + 1;
+        this->fade_frame += 1;
     }
 }
 
 void TBoss6Thanks::render() {
-    if (0.0f == opacity) {
+    if (opacity == 0.0f) {
         return;
     }
     TBoss6PlotFalz::set_fade_material_color(opacity);

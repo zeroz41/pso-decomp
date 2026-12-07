@@ -10,7 +10,8 @@ public:
     virtual ~TObjCityVerticalModel();
     virtual void run_task();
     virtual void render();
-    virtual void vfunc_13(s32);
+    // Starts a rise from the rest height (state 1 with y_offset 0), as the constructor does.
+    virtual void start_rising(s32);
     s32 state;
     s32 last_state;
     s32 wait_timer;

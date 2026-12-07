@@ -77,7 +77,7 @@ WindowDescriptor window_duel_result_descriptor = {
 };
 
 TWindowDuelResult::TWindowDuelResult(s32 client)
-    : TWindowBase((u8 *)&window_duel_result_descriptor, (s16)client, (u8 *)get_window_layout_position(36)) {
+    : TWindowBase(&window_duel_result_descriptor, (s16)client, get_window_layout_position(36)) {
     m_name = class_name;
     page_indicator = new PageIndicator(0, 2, client_index);
     if (TCameraCtrl::get_camera_id() > 2) {

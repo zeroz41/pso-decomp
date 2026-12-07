@@ -6,7 +6,7 @@ const char *TWindowMessageInfomation::class_name = "TWindowMessageInfomation";
 
 TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client)
     : TWindowMessage(position, 16U, client) {
-    this->m_name = TWindowMessageInfomation::class_name;
+    this->m_name = class_name;
 }
 
 TWindowMessageInfomation::~TWindowMessageInfomation() {}

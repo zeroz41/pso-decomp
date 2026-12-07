@@ -33,10 +33,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
-
 static const TechniqueEmitterSourceRow giBarta_band0_emitters[3] = {
     { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
     { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.0f },
@@ -87,13 +83,12 @@ static const TechniqueEmitterSourceTable gibarta_emitter_bands[TECHNIQUE_LEVEL_T
 };
 const char *TTecGiBarta::class_name = "TTecGiBarta";
 const Vec giBarta_emitter_offset = { 0.0f, 0.0f, 3.0f };
-#pragma auto_inline off
 
 void TTecGiBarta::render() {}
 
 TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecGiBarta::class_name;
+    m_name = class_name;
     calc_params();
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
@@ -108,7 +103,7 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTe
 
 TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecGiBarta::class_name;
+    m_name = class_name;
     calc_params();
     halfWidth = 12.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -178,9 +173,9 @@ void TTecGiBarta::calc_params() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base +
                              tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_GIBARTA].power;
+            params.power *= technique_scale_table[TECHNIQUE_GIBARTA].power;
         }
     }
     range = params.range;
@@ -210,8 +205,8 @@ void TTecGiBarta::create_particles() {
             pos.y -= 5.0f;
         }
         if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_FORWARD) {
-            emitter = static_cast<TParticleCtrl *>(
-                spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry));
+            emitter =
+                spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry);
         } else {
 #ifdef __MWERKS__
             __memcpy(&off, &giBarta_emitter_offset, sizeof(off));
@@ -276,10 +271,6 @@ void TTecGiBarta::create_particles() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecGiBarta::update_technique_by_phase() {
     s32 handle;
 
@@ -314,5 +305,3 @@ void TTecGiBarta::update_technique_by_phase() {
         break;
     }
 }
-
-#pragma pop

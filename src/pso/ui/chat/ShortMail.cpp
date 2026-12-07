@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/network/TProtocol.h"
 #include "pso/player/GuildCardEntry.h"
+#include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/item/TItemData.h"
@@ -11,10 +12,6 @@
 #include <string.h>
 #include "pso/ui/window/TWindowCtrl.h"
 #include "ArrayCount.h"
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 ShortMailEntry short_mail_entries[8];
 s32 short_mail_next_id;
@@ -125,10 +122,8 @@ void store_short_mail(TChatMessage &message) {
 }
 
 s32 find_free_short_mail_slot() {
-    s32 slot;
-    ShortMailEntry *entry;
-    slot = 0;
-    entry = short_mail_entries;
+    s32 slot = 0;
+    ShortMailEntry *entry = short_mail_entries;
     do {
         if (!entry->is_active()) {
             return slot;
@@ -149,7 +144,7 @@ ShortMailEntry *get_short_mail_entry(int index) {
 }
 
 ShortMailEntry *find_short_mail_by_id(u32 id) {
-    s32 count = ((s32)TLobby::get_short_mail_ctrl());
+    s32 count = (TLobby::get_short_mail_ctrl());
     s32 i;
     for (i = 0; i < count; i++) {
         ShortMailEntry *entry = get_short_mail_entry(i);
@@ -161,10 +156,8 @@ ShortMailEntry *find_short_mail_by_id(u32 id) {
 }
 
 void clear_unread_flags(void) {
-    s32 i;
-    ShortMailEntry *entry;
-    i = 0;
-    entry = short_mail_entries;
+    s32 i = 0;
+    ShortMailEntry *entry = short_mail_entries;
     do {
         if (entry->is_active()) {
             entry->clear_unread();
@@ -179,13 +172,13 @@ void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     GuildCardEntry *own_card;
     if (protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
-        __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&mail.tag, &protocol_instance->m_guildcard_tag);
-        strncpy(mail.name, own_card->get_name(), 23);
+        mail.tag = protocol_instance->m_guildcard_tag;
+        strncpy(mail.name, own_card->get_name(), sizeof(own_card->name) - 1);
         mail.to_guildcard_number = target_card_id;
         // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
-        mail.name[23] = 0;
-        strncpy(mail.text, (char *)message, 171);
-        mail.text[171] = 0;
+        mail.name[sizeof(own_card->name) - 1] = 0;
+        strncpy(mail.text, (char *)message, SHORT_MAIL_TEXT_SIZE - 1);
+        mail.text[SHORT_MAIL_TEXT_SIZE - 1] = 0;
         protocol_instance->send_simple_mail(mail);
     }
 }

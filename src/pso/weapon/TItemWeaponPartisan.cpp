@@ -13,14 +13,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponPartisan::create(u8 *item) {
+TItem *TItemWeaponPartisan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPartisan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation = 0;
     scale.x = 1.0f;
     scale.y = 1.0f;
@@ -42,7 +42,7 @@ void TItemWeaponPartisan::update_weapon() {
 
     if (get_item_index() == 6) {
         speed = owner->get_actor_meseta() / 100000;
-        speed = speed * ANGLE_DEGREES(3);
+        speed *= ANGLE_DEGREES(3);
         if (speed > ANGLE_DEGREES(30)) {
             speed = ANGLE_DEGREES(30);
         }
@@ -103,11 +103,11 @@ void TItemWeaponPartisan::emit_marker_effects() {
             spawn_particle_effect(&owner->body_center, 102);
             spawn_particle_effect(&owner->body_center, 102);
         } else {
-            ((TItemWeapon *)this)->update_active_game_effect();
+            update_active_game_effect();
         }
         break;
     default:
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
         break;
     }
 }

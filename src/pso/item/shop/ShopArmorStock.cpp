@@ -9,14 +9,9 @@
 #include "pso/system/memory.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/system/ByteBlocks.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 shop_armor_stock_generated_flags[4];
 s32 shop_armor_stock_counts[4];

@@ -4,6 +4,7 @@
 #include "pso/object/base/TObjChara.h"
 
 struct CollisionBody;
+class TParticleCtrl;
 
 // The life of a freeze shell (TObjFreezeShell::state).
 enum freeze_shell_state {
@@ -26,6 +27,8 @@ public:
     void freeze_shell_grow();
     void freeze_shell_hold();
     void update_freeze_shell_timer();
+    // State 3: the shell has faded out and removes itself.
+    void freeze_shell_done();
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
@@ -34,14 +37,14 @@ public:
     virtual s32 select_melee_contact_body(TObjChara *, f32);
     virtual void render();
     virtual void run_task();
-    s32 state;          // freeze_shell_state
-    f32 max_scale;      // the shell grows until its scale passes this
-    s32 grow_frames;    // frames spent growing; a mist particle every third
-    NJS_ARGB color;     // the fade colour; alpha drops each fading frame
-    void *emitter;      // the cold particles around the shell
-    s32 hit_count;      // the shell breaks on the third physical hit
-    u16 owner_id;       // entity id of the frozen character
-    Vec owner_position; // where the character stood when it froze
+    s32 state;              // freeze_shell_state
+    f32 max_scale;          // the shell grows until its scale passes this
+    s32 grow_frames;        // frames spent growing; a mist particle every third
+    NJS_ARGB color;         // the fade colour; alpha drops each fading frame
+    TParticleCtrl *emitter; // the cold particles around the shell
+    s32 hit_count;          // the shell breaks on the third physical hit
+    u16 owner_id;           // entity id of the frozen character
+    Vec owner_position;     // where the character stood when it froze
 };
 
 LAYOUT_ASSERT(TObjFreezeShell_state, offsetof(TObjFreezeShell, state) == 0x334);

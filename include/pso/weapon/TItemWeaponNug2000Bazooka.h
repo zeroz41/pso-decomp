@@ -11,10 +11,10 @@ public:
     virtual ~TItemWeaponNug2000Bazooka();
     virtual void emit_marker_effects();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
-    TItemWeaponNug2000Bazooka(TObject *parent, u8 *item);
+    TItemWeaponNug2000Bazooka(TObject *parent, TItemData *item);
 };
 
-TItem *create_nug2000_bazooka(u8 *item);
+TItem *create_nug2000_bazooka(TItemData *item);
 // The shot's explosion at pos: a TExplosionCollider with the weapon's status and a TFireExplosion.
 void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos);
 // The wall_effect: the explosion where the shot hits a wall.

@@ -219,16 +219,14 @@ s32 set_floor_event_flags(s32 floor, s32 id, s32 flags) {
 }
 
 s32 export_floor_event_flags(s16 *dest) {
-    s32 ret;
+    s32 ret = count_floor_event_sync_bytes();
     FloorEventSet **t;
-    s16 *src;
+    s16 *src = dest;
     s32 i;
     s32 n;
     SetDestroyEventRecord *r;
     s32 j;
     s16 tmp;
-    ret = count_floor_event_sync_bytes();
-    src = dest;
     t = floor_event_sets;
     i = 0;
     do {
@@ -287,11 +285,10 @@ s32 count_floor_event_sync_bytes() {
 void clear_floor_event_flags(void) {
     FloorEventSet **t;
     FloorEventSet *set;
-    s32 i;
+    s32 i = 0;
     s32 n;
     SetDestroyEventRecord *r;
     s32 j;
-    i = 0;
     t = floor_event_sets;
     do {
         set = t[i];
@@ -313,7 +310,7 @@ void bswap_floor_event_set(s32 floor) {
     s32 i;
     if (set != NULL) {
         bswap_32((u32 *)&set->action_stream_offset);
-        bswap_32((u32 *)&set->pad_4);
+        bswap_32((u32 *)&set->entries_offset);
         bswap_32((u32 *)&set->count);
         n = set->count;
         r = set->records;
@@ -322,8 +319,8 @@ void bswap_floor_event_set(s32 floor) {
             bswap_32((u32 *)&r->id);
             bswap_16((u16 *)&r->flags);
             bswap_16((u16 *)&r->create_type);
-            bswap_16((u16 *)&r->spawn_arg0);
-            bswap_16((u16 *)&r->spawn_arg1);
+            bswap_16((u16 *)&r->room);
+            bswap_16((u16 *)&r->wave);
             bswap_32((u32 *)&r->delay_ticks);
             bswap_32((u32 *)&r->action_offset);
         }
@@ -334,7 +331,7 @@ void create_empty_floor_event(SetDestroyEventRecord *event) {}
 
 void spawn_destroy_event(SetDestroyEventRecord *event) {
     if (get_destroy_event_id() != -1) {
-        show_partner_chatter_for_key(event->spawn_arg0);
+        show_partner_chatter_for_key(event->room);
     }
     new TSetEvtDestroy(tl_01, event);
     set_destroy_event_id(-1);

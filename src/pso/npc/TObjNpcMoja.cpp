@@ -50,17 +50,17 @@ TObjNpcMoja::TObjNpcMoja(TObject *parent, EnemyPlacement *set_data) : TObjNpcBas
 
 TObjNpcMoja::~TObjNpcMoja() {}
 
-void *TObjNpcMoja::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcMoja::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcMoja(control, set_data);
 }
 
 void TObjNpcMoja::render() {
-    if (update_object_view_visibility(view_distance, view_radius) != 0 && (s32)visible == 1) {
+    if (update_object_view_visibility(view_distance, view_radius) != 0 && visible == 1) {
         model_render_flags |= 1;
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
         push_matrix_from(0);
-        translate_matrix_vec3((u8 *)0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         draw();
         pop_matrix();
@@ -70,7 +70,7 @@ void TObjNpcMoja::render() {
 }
 
 void TObjNpcMoja::request_action(s32) {
-    if ((s16)this->mode != MODE_WANDERING) {
+    if (this->mode != MODE_WANDERING) {
         this->requested_action = MOTION_STAND;
         return;
     }

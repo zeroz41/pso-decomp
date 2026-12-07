@@ -69,17 +69,14 @@ int test_keyboard_card_flag_128(s32 client) {
 }
 
 int TWindowKeyBoardBase::is_state_flag_8_set() {
-    return (this->state_flags >> 3) & 0x1;
+    return (this->state_flags & 0x8) != 0;
 }
 
 void load_ask_dictionary() {
     u8 *data;
-    s32 size;
-    s32 aligned;
-    s32 aram;
-    size = TGStream::get_resource_file_size("Ask_n.dic");
-    aligned = (size + 0x1F) & ~0x1F;
-    aram = ARAlloc(aligned);
+    s32 size = TGStream::get_resource_file_size("Ask_n.dic");
+    s32 aligned = (size + 0x1F) & ~0x1F;
+    s32 aram = ARAlloc(aligned);
     data = load_disc_file("Ask_n.dic");
     aram_transfer_sync(3, data, aram, aligned);
     safe_free(data);
@@ -87,10 +84,8 @@ void load_ask_dictionary() {
     start_askdic();
 }
 
-extern "C" {
-
 TWindowKeyBoardBase::TWindowKeyBoardBase()
-    : TWindowBase((u8 *)&TWindowKeyBoardBase::window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(183))) {
+    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, (s16)(4), get_window_layout_position(183)) {
     s32 language;
 
     this->m_name = class_name;
@@ -132,68 +127,63 @@ void TWindowKeyBoardBase::render() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
-    InputTextCursors stack;
+    NJS_POINT2 cursor;
+    NJS_POINT2 caret;
     s32 composing_cursor;
     s32 text_cursor;
     s32 composing_remaining;
     s32 text_remaining;
-    s32 draw_caret;
+    s32 draw_caret = 1;
     u16 flags;
     u16 flags_again;
-    draw_caret = 1;
     if (!(this->request_flags & 2) || (ctx->open_tick >= 0)) {
-        stack.cursor.x = ctx->inner_x;
-        stack.cursor.y = ctx->inner_y;
-        layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer, this->m_text.cursor, 0);
+        cursor.x = ctx->inner_x;
+        cursor.y = ctx->inner_y;
+        layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 0);
         flags = this->state_flags;
         if (flags & 2) {
             if (flags & 4) {
-                this->draw_text_glyphs(ctx, &stack.cursor);
+                this->draw_text_glyphs(ctx, &cursor);
                 draw_caret = 0;
             } else {
-                draw_composition_background(ctx, &stack.cursor, this->m_text2.buffer, this->m_text2.length);
+                draw_composition_background(ctx, &cursor, this->m_text2.buffer, this->m_text2.length);
             }
         }
         reset_gauge(0);
-        stack.cursor.x = ctx->inner_x;
-        stack.cursor.y = ctx->inner_y;
-        layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer, this->m_text.cursor, 1);
+        cursor.x = ctx->inner_x;
+        cursor.y = ctx->inner_y;
+        layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 1);
         flags_again = this->state_flags;
         if (flags_again & 2) {
             if (flags_again & 4) {
-                this->draw_wrapped_text(ctx, &stack.cursor);
+                this->draw_wrapped_text(ctx, &cursor);
             } else {
-                layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text2.buffer, this->m_text2.cursor, 1);
-                stack.caret.x = stack.cursor.x;
-                stack.caret.y = stack.cursor.y;
+                layout_wrapped_glyphs(ctx, &cursor, this->m_text2.buffer, this->m_text2.cursor, 1);
+                caret.x = cursor.x;
+                caret.y = cursor.y;
                 composing_cursor = this->m_text2.cursor;
                 composing_remaining = this->m_text2.length - composing_cursor;
                 if (composing_remaining != 0) {
-                    layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text2.buffer + composing_cursor,
-                                          composing_remaining, 1);
+                    layout_wrapped_glyphs(ctx, &cursor, this->m_text2.buffer + composing_cursor, composing_remaining,
+                                          1);
                 }
             }
         } else {
-            stack.caret.x = stack.cursor.x;
-            stack.caret.y = stack.cursor.y;
+            caret.x = cursor.x;
+            caret.y = cursor.y;
         }
         text_cursor = this->m_text.cursor;
         text_remaining = this->m_text.length - text_cursor;
         if (text_remaining != 0) {
-            layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer + text_cursor, text_remaining, 1);
+            layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer + text_cursor, text_remaining, 1);
         }
         end_render_forward();
         if ((draw_caret != 0) && !(this->window_flags & 2)) {
-            draw_text_cursor(ctx, &stack.caret);
+            draw_text_cursor(ctx, &caret);
         }
     }
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POINT2 *cursor, u16 *text, u32 count,
                                                 s32 scaled) {
@@ -329,9 +319,8 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
     u8 adv;
     u8 n;
     u16 ch;
-    char *p;
+    char *p = reinterpret_cast<char *>(candidate_buffer);
     s32 ci;
-    p = reinterpret_cast<char *>(candidate_buffer);
     if (p == NULL) {
         return;
     }
@@ -381,7 +370,6 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
         }
     }
 }
-}
 
 void draw_text_cursor(WindowDrawContext *context, NJS_POINT2 *cursor) {
     NJS_POINT2 pos[4];
@@ -413,8 +401,6 @@ void draw_text_cursor(WindowDrawContext *context, NJS_POINT2 *cursor) {
     pos[3].y = bottom;
     draw_polygon_2d(&d, 4, 6, depth);
 }
-
-extern "C" {
 
 void TWindowKeyBoardBase::convert_trailing_romaji(s32 finalize) {
     u16 *p;
@@ -529,7 +515,7 @@ void TWindowKeyBoardBase::convert_input_text() {
         strncpy(name, (const char *)candidate_buffer, sizeof(name));
         text[0] = 0;
     } else {
-        state_flags = (u16)(state_flags & 0xFFFFFFEF);
+        state_flags &= ~0x10;
         candidate_count = ime_request_convert(candidate_buffer, name, text);
         candidate_index = 1;
         add_conversion_candidate(name);
@@ -593,7 +579,7 @@ void TWindowKeyBoardBase::extend_segment() {
         if (i > n) {
             ime_request_shrink_segment(name, text);
             skip_ime_candidates(candidate_index);
-            append_text_entry((u8 *)text);
+            append_text_entry(text);
             return;
         }
     }
@@ -622,7 +608,7 @@ void TWindowKeyBoardBase::shrink_segment() {
         if (i > n) {
             ime_request_extend_segment(name, text);
             skip_ime_candidates(candidate_index);
-            append_text_entry((u8 *)text);
+            append_text_entry(text);
             return;
         }
     }
@@ -712,9 +698,6 @@ void TWindowKeyBoardBase::set_kanji_mode() {
     }
 }
 
-#pragma push
-#pragma optimization_level 2
-
 s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
     s32 name_len = bounded_strlen(name, 256);
     s32 text_len = bounded_strlen(text, 256);
@@ -725,10 +708,11 @@ s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
     room -= 3;
     room -= text_len;
     room -= 1;
-    return (room >= 0) ? 1 : 0;
+    if (room < 0) {
+        return 0;
+    }
+    return 1;
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     u8 *p = current_candidate;
@@ -752,20 +736,17 @@ void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     last_candidate = current_candidate;
 }
 
-void TWindowKeyBoardBase::append_text_entry(u8 *text) {
-    CandidateRecord *rec;
-    s32 idx;
+void TWindowKeyBoardBase::append_text_entry(const char *text) {
+    CandidateRecord *rec = reinterpret_cast<CandidateRecord *>(current_candidate);
+    s32 idx = rec->len;
     s32 n;
-    u8 *p;
-    rec = reinterpret_cast<CandidateRecord *>(current_candidate);
-    idx = rec->len;
-    p = (u8 *)(idx + (saddr)rec);
-    n = bounded_strlen((const char *)text, 256);
+    u8 *p = (u8 *)(idx + (saddr)rec);
+    n = bounded_strlen(text, 256);
     p[3] = idx;
     p[4] = n;
     p[5] = 1;
     p += 6;
-    strncpy((char *)p, (const char *)text, n);
+    strncpy((char *)p, text, n);
     p += n;
     *p++ = 0;
     candidate_bytes_remaining = 148 - (p - candidate_buffer);
@@ -775,25 +756,20 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
     last_candidate = current_candidate;
 }
 
-#pragma push
-#pragma optimization_level 2
-
 s32 TWindowKeyBoardBase::can_fit_candidate(const char *text) {
     s32 len = ((CandidateRecord *)current_candidate)->len;
     s32 need = measure_string_len(text);
 
-    return (candidate_bytes_remaining >= need - len) ? 1 : 0;
+    if (candidate_bytes_remaining < need - len) {
+        return 0;
+    }
+    return 1;
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::update_input(char *text) {
     remove_candidate(current_candidate);
     insert_string(text);
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowKeyBoardBase::insert_string(char *src) {
     s32 n;
@@ -817,18 +793,15 @@ void TWindowKeyBoardBase::insert_string(char *src) {
         *dst-- = *p--;
     } while (total-- != 0);
     q = (s8 *)current_candidate;
-    q[0] = saved;
-    q[1] = len;
-    q[2] = candidate_index;
-    q += 3;
+    *q++ = saved;
+    *q++ = len;
+    *q++ = candidate_index;
     strncpy((char *)q, src, len);
     candidate_bytes_remaining -= n;
     if (last_candidate > current_candidate) {
         last_candidate += n;
     }
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::remove_candidate(u8 *record) {
     s8 *src = (s8 *)record;
@@ -873,7 +846,7 @@ void TWindowKeyBoardBase::add_conversion_candidate(char *text) {
             ch <<= 8;
             ch |= *p++ & 0xFF;
         }
-        if ((s32)(u16)ch == 0x5C) {
+        if (ch == '\\') {
             return;
         }
         if (ch >= 0xA0 && ch <= 0xFF) {
@@ -1094,7 +1067,7 @@ s32 TWindowKeyBoardBase::has_text() {
 #pragma pop
 
 int TWindowKeyBoardBase::is_key_state_2() {
-    return (state_flags >> 2) & 1;
+    return (state_flags & 0x4) != 0;
 }
 
 s32 TWindowKeyBoardBase::measure_text_overflow() {
@@ -1146,9 +1119,6 @@ void TWindowKeyBoardBase::export_text(char *out) {
     }
     *out = 0;
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowKeyBoardBase::commit_composition_text() {
     s32 n;
@@ -1203,8 +1173,6 @@ void TWindowKeyBoardBase::commit_composition_text() {
     init();
 }
 
-#pragma pop
-
 void TWindowKeyBoardBase::init() {
     m_text2.reset_state();
     active_text = &m_text;
@@ -1235,7 +1203,7 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
     if ((f & 0x80) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
         return;
     }
-    if ((f & 0x100) && !TWindowKeyBoardBase::is_alnum(code)) {
+    if ((f & 0x100) && !is_alnum(code)) {
         return;
     }
     f = composition_flags;
@@ -1262,9 +1230,8 @@ void TWindowKeyBoardBase::set_text(const char *s) {
 
 void TWindowKeyBoardBase::insert_party_member_name(s32 slot) {
     const char *name;
-    u16 flags;
+    u16 flags = state_flags;
     u32 cursor;
-    flags = state_flags;
     if (flags & 2) {
         if (flags & 4) {
             convert_trailing_romaji(1);
@@ -1306,8 +1273,7 @@ void TWindowKeyBoardBase::key_enter() {
 
 void TWindowKeyBoardBase::key_space() {
     s32 mode_flags;
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if ((s32)composition_flags & 0x20) {
             update();
@@ -1344,10 +1310,9 @@ void TWindowKeyBoardBase::update_input_state2() {
 }
 
 void TWindowKeyBoardBase::key_escape() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = flags & ~0x4;
         return;
     }
     if (flags & 2) {
@@ -1358,18 +1323,17 @@ void TWindowKeyBoardBase::key_escape() {
         this->m_text.reset_state();
         return;
     }
-    state_flags = (u16)(flags | 0x20);
+    state_flags = flags | 0x20;
 }
 
 void TWindowKeyBoardBase::key_backspace() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if (request_flags & 1) {
             update();
             return;
         }
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = flags & ~0x4;
         return;
     }
     if (active_text->cursor != 0) {
@@ -1382,18 +1346,17 @@ void TWindowKeyBoardBase::key_backspace() {
 }
 
 void TWindowKeyBoardBase::handle_backspace() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if (request_flags & 1) {
             this->update();
             return;
         }
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = flags & ~0x4;
         return;
     }
     if (active_text->cursor == 0) {
-        state_flags = (u16)(flags | 0x20);
+        state_flags = flags | 0x20;
         return;
     }
     active_text->cursor--;
@@ -1404,10 +1367,9 @@ void TWindowKeyBoardBase::handle_backspace() {
 }
 
 void TWindowKeyBoardBase::key_delete() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = flags & ~0x4;
         return;
     }
     active_text->delete_char();
@@ -1652,8 +1614,7 @@ void TWindowKeyBoardBase::convert_composition() {
     char text[256];
     char name[256];
     s32 count;
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 2) {
         if (!(flags & 4)) {
             convert_input_text();
@@ -1713,5 +1674,4 @@ int TWindowKeyBoardBase::is_alnum(u16 code) {
         return 1;
     }
     return 0;
-}
 }

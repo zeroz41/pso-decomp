@@ -92,9 +92,9 @@ u8 *TObjPlayer::get_hospital_position() {
     return (u8 *)hospital_position_table_by_episode[get_episode()] + (this->get_entity_id() * 0xC);
 }
 
-const TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
+TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
     clamp_class_index(cls);
-    return class_starting_inventory_table[cls];
+    return const_cast<TPlyInventoryItem *>(class_starting_inventory_table[cls]);
 }
 
 const PlayerCastMotionRecord *TObjPlayer::get_cast_motion_record() {
@@ -138,27 +138,14 @@ f32 TObjPlayer::get_photon_blast_hold_frame() {
 }
 
 f32 TObjPlayer::get_attack_recovery_count() {
-    s32 falz_phase;
-    falz_phase = get_falz_phase();
+    s32 falz_phase = get_falz_phase();
     return (f32)(s8)attack_recovery_count_table[get_handle_value()][falz_phase];
 }
 
-#pragma push
-#pragma scheduling off
-
 f32 TObjPlayer::select_normal_attack_marker() {
-    s16 strike_count;
-    s16 falz_phase;
-    s16 stage_strikes;
-    s32 class_flags;
-    class_flags = get_class_flags();
-    stage_strikes = attack_state.get_hit_count();
-    strike_count = stage_strikes;
-    falz_phase = this->get_falz_phase();
-    return lookup_attack_marker((s32)get_handle_value(), falz_phase, strike_count, class_flags);
+    return lookup_attack_marker((s32)get_handle_value(), this->get_falz_phase(), attack_state.get_hit_count(),
+                                get_class_flags());
 }
-
-#pragma pop
 
 f32 lookup_attack_marker(s32 handle, s16 falz_phase, s16 strike_count, s32 class_flags) {
     switch (handle) {
@@ -236,7 +223,7 @@ s32 TObjPlayer::get_current_state_field(s8 cls, s32 lvl) {
 }
 
 s32 TObjPlayer::get_class_state_field(s32 lvl) {
-    return TObjPlayer::get_current_state_field(get_class_index(), lvl);
+    return get_current_state_field(get_class_index(), lvl);
 }
 
 PlayerLevelTableRow *get_ply_level_table_row(s8 cls, s32 level) {
@@ -260,7 +247,7 @@ ActorParamBlock *get_class_defense_template(TObjPlayer *player) {
     return &((ActorParamBlock *)class_defense_template_table)[static_cast<s8>(player->get_class_index())];
 }
 
-stats *get_class_base_stats(s8 cls) {
+const stats *get_class_base_stats(s8 cls) {
     return player_class_base_stat_tables[clamp_class_index(cls)];
 }
 
@@ -269,7 +256,7 @@ const player_stats *get_class_stat_caps(s8 cls) {
 }
 
 player_stats *TObjPlayer::get_class_stat_entry() {
-    return (player_stats *)&player_class_stat_caps[(s8)get_class_index()];
+    return (player_stats *)&player_class_stat_caps[get_class_index()];
 }
 
 f32 TObjPlayer::get_tp_class_factor() {

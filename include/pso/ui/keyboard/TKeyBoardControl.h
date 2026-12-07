@@ -26,9 +26,10 @@ struct TKeyBoardControl : public TObject {
     s32 get_cursor_position();
     void set_depth(f32 depth);
     void set_position(NJS_POINT2 *pos);
-    void set_soft_position(u8 *pos);
-    void set_hard_position(u8 *pos);
-    void set_sub_position(u8 *pos);
+    // Not const: x is stored before y is read.
+    void set_soft_position(NJS_POINT2 *point);
+    void set_hard_position(NJS_POINT2 *point);
+    void set_sub_position(NJS_POINT2 *point);
     void set_text(const char *s);
     char *realloc_buffer();
     int is_cancelled();

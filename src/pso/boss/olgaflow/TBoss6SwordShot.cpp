@@ -97,7 +97,7 @@ TBoss6SwordWave *TBoss6SwordWave::create(TBoss6Type2 *owner, const Vec *position
 
 TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 start_angle, s32 end_angle, f32 radius)
     : TObject(owner) {
-    m_name = TBoss6SwordWave::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&this->position, position);
     this->position.y = 0.0f;
@@ -108,20 +108,17 @@ TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 st
     particle_timer = 0.0f;
     f32 param = dispatch_shared_handler_a(44)->values.floats[0];
     power = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         power = 20;
     }
     f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
-    if (0.0f == scale) {
+    if (scale == 0.0f) {
         power_scale = 1.0f;
     }
 }
 
 TBoss6SwordWave::~TBoss6SwordWave() {}
-
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss6SwordWave::run_task() {
     f32 timer;
@@ -143,8 +140,6 @@ void TBoss6SwordWave::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6SwordWave::render() {}
 
@@ -246,11 +241,10 @@ void TBoss6SwordWave::check_player_hits() {
 }
 
 void TBoss6SwordWave::spawn_wave_ring_particles() {
-    f32 circumference;
+    f32 circumference = 6.28f * outer_radius;
     f32 step_turns;
     s32 step;
     s32 angle;
-    circumference = 6.28f * outer_radius;
     if (circumference <= 1e-05f) {
         step_turns = 1.0f;
     } else {
@@ -279,21 +273,18 @@ TBoss6SwordShot *TBoss6SwordShot::create(TObject *owner, const Vec *position, s3
     return new TBoss6SwordShot(owner, position, with_particles, radius);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_particles, f32 radius) : TObject(owner) {
     f32 scale;
     f32 v;
     TParticleCtrl *particle;
-    m_name = TBoss6SwordShot::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&this->position, position);
     this->radius = radius;
     age = 0;
     v = *(f32 *)dispatch_shared_handler_a(43);
     damage = (s32)v;
-    if (0.0f == v) {
+    if (v == 0.0f) {
         damage = 20;
     }
     if (with_particles != 0) {
@@ -309,8 +300,6 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
         }
     }
 }
-
-#pragma pop
 
 TBoss6SwordShot::~TBoss6SwordShot() {}
 

@@ -20,8 +20,7 @@ extern const vec2f tag_back_inner_bottom;
 extern const vec2f tag_back_origin;
 
 void TChCrTagPlBack::draw_frame() {
-    f32 a;
-    a = 1.0f;
+    f32 a = 1.0f;
     if (m_fade < 0.5f) {
         a = m_fade / 0.5f;
     }
@@ -41,7 +40,7 @@ void TChCrTagPlBack::draw_frame() {
     vec2f base = tag_back_origin;
     vec2f cur;
     for (; base.y <= 396.0f; base.y += 8.0f) {
-        copy_vec2((&cur), &base);
+        copy_vec2(&cur, &base);
         draw_ui_sprite(129, &cur, -3.375f, a);
         cur.x += 32.0f;
         draw_ui_sprite_scaled(0x82, &cur, &scale, -3.375f, a);
@@ -73,7 +72,7 @@ TChCrTagPlBack *TChCrTagPlBack::create(s32 index) {
 }
 
 TChCrTagPlBack *TChCrTagPlBack::create_default() {
-    return TChCrTagPlBack::create(0);
+    return create(0);
 }
 
 // The frame sprites' positions (and the edge scale), defined after their use so

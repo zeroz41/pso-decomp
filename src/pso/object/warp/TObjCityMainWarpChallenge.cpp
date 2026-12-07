@@ -169,7 +169,7 @@ void TObjCityMainWarpChallenge::render() {
     draw_ginja_object(city_common_model_archive->models[12].model);
     begin_effect_render();
     draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
-                                 city_common_model_archive->motions[5].motion, (f32)frame);
+                                 city_common_model_archive->motions[5].motion, frame);
     end_effect_render();
     pop_matrix();
 }
@@ -273,9 +273,8 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
     s32 inside;
     TObjPlayer *pl;
     s32 room;
-    s32 old;
+    s32 old = player_count;
     TObjPlayer *pl2;
-    old = player_count;
     player_count = 0;
     players_in_range = 0;
     player_on_dest_floor = 0;

@@ -8,10 +8,6 @@ void salApplyMatrix(const SND_FMATRIX *mat, const SND_FVECTOR *in, SND_FVECTOR *
     out->z = mat->m[2][0] * in->x + mat->m[2][1] * in->y + mat->m[2][2] * in->z + mat->t[2];
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 static inline f32 salSqrtf(f32 x) {
     static const f64 _half = .5;
     static const f64 _three = 3.0;
@@ -33,6 +29,5 @@ f32 salNormalizeVector(SND_FVECTOR *vec) {
     vec->z /= l;
     return l;
 }
-#pragma pop
 
 }

@@ -34,15 +34,15 @@ static const NJS_POINT2 equip_list_window_size = { 308.0f, 184.0f };
 static const NJS_POINT2 equip_kind_window_size = { 308.0f, 124.0f };
 
 TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(parent) {
-    m_name = TWindowSubEquip::class_name;
+    m_name = class_name;
     this->parent = parent;
     this->client_id = client;
     this->equip_list =
         create_equip_list_window(get_window_layout_position(0), &equip_list_window_size, this->client_id);
-    this->equip_list->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 0));
+    this->equip_list->set_depth(get_main_menu_layer_depth(this->parent, 0));
     this->equip_list->set_flag70_bit10();
     this->window_help_item = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
-    this->window_help_item->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 2));
+    this->window_help_item->set_depth(get_main_menu_layer_depth(this->parent, 2));
     this->equip_kind_list = 0;
     this->shown_item_id = -1;
     this->shown_kind_item_id = -1;
@@ -65,15 +65,14 @@ TWindowSubEquip::~TWindowSubEquip() {
 }
 
 void TWindowSubEquip::run_task() {
-    s32 controller_index;
-    controller_index = is_player_input_active(this->client_id);
+    s32 controller_index = is_player_input_active(this->client_id);
     switch ((s32)this->state) {
     case STATE_INIT:
     case STATE_OPEN_EQUIP_LIST:
         if (this->equip_kind_list != NULL) {
             equip_window_stub(this->parent, 1);
             this->equip_kind_list->close();
-            this->equip_kind_list = 0U;
+            this->equip_kind_list = NULL;
         }
         this->window_help_item->clear_help_item();
         this->shown_item_id = -1;
@@ -119,7 +118,7 @@ void TWindowSubEquip::run_task() {
             return;
         }
         TObjPlayer *selected_player;
-        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) &&
+        if (((selected_player = get_player_by_client_id(this->client_id)) != NULL) &&
             TWindowSubItem::is_usable(selected_player)) {
             apply_slot_selection();
             this->state = STATE_OPEN_EQUIP_LIST;
@@ -136,7 +135,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
     TWindowSubEquipKind *equip_kind_window;
     equip_kind_window =
         create_equip_kind_window(get_window_layout_position(1), &equip_kind_window_size, this->client_id);
-    equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 1));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(this->parent, 1));
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_flag70_bit10();
     switch (slot) {
@@ -164,8 +163,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
 }
 
 void TWindowSubEquip::apply_slot_selection() {
-    s32 cursor_value;
-    cursor_value = this->equip_list->get_cursor_value();
+    s32 cursor_value = this->equip_list->get_cursor_value();
     TWindowShortListCtrl::assign_shortcut(cursor_value, this->equip_kind_list->get_cursor_value(), this->client_id);
 }
 
@@ -183,7 +181,7 @@ void TWindowShortListCtrl::assign_shortcut(s32 slot, s32 item, s32 client_id) {
             player->send_6x26_unequip_item(item);
             return;
         }
-        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
+        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
             player->send_6x26_unequip_item(item);
         }
         if (slot_value != NULL) {

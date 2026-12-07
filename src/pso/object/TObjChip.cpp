@@ -20,11 +20,8 @@
 #include "pso/player/TObjPlayer.h"
 #include <ginja/DebugFont.h>
 #include "pso/object/TObjChip.h"
-#include "pso/system/ByteBlocks.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 extern "C" {
 
 const char *obj_chip_class_name_ptr = "TObjChip";
@@ -63,14 +60,9 @@ TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(pare
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TObjChip::copy_debris_params(TObjChipParams *dst, const TObjChipParams *src) {
     *dst = *src;
 }
-
-#pragma pop
 
 TObjChip::TObjChip(TObject *parent, TObjChipSpawnParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;
@@ -185,9 +177,8 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
 
 void TObjChip::tick_chips() {
     s32 active;
-    TObjChipPiece *c;
+    TObjChipPiece *c = pieces;
     s32 i;
-    c = pieces;
     active = 0;
     for (i = 0; i < params.count; i++, c++) {
         if (c->life == 0) {
@@ -203,7 +194,7 @@ void TObjChip::tick_chips() {
             active++;
         }
         c->velocity.x = __fmadds(-c->velocity.x, params.drag, c->velocity.x);
-        c->velocity.y = c->velocity.y + __fmsubs(0.1f, -c->velocity.y, params.gravity);
+        c->velocity.y += __fmsubs(0.1f, -c->velocity.y, params.gravity);
         c->velocity.z = __fmadds(-c->velocity.z, params.drag, c->velocity.z);
         c->pos.x += c->velocity.x;
         c->pos.y += c->velocity.y;
@@ -242,7 +233,7 @@ void TObjChip::draw_chips() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            model_render_flags = model_render_flags | 0x810;
+            model_render_flags |= 0x810;
             set_chunk_material_override_pair(-1, NJD_FST_UA);
             for (s32 i = 0; i < params.count; i++, c++) {
                 NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
@@ -273,7 +264,7 @@ void TObjChip::draw_chips() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags = model_render_flags | 0x810;
+        model_render_flags |= 0x810;
         set_chunk_material_override_pair(-1, NJD_FST_UA);
         for (s32 i = 0; i < params.count; i++, c++) {
             NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };

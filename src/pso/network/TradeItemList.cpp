@@ -61,9 +61,8 @@ s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
 }
 
 void TradeSide::transfer_trade_item_amount(u32 id, s32 count) {
-    TradeItemEntry *offered;
+    TradeItemEntry *offered = lists[0].find_trade_entry(id);
     TradeItemEntry *owned;
-    offered = lists[0].find_trade_entry(id);
     if (offered != NULL) {
         offered->count -= count;
         if (offered->count <= 0) {
@@ -77,9 +76,8 @@ void TradeSide::transfer_trade_item_amount(u32 id, s32 count) {
 }
 
 void TradeSide::move_trade_item_amount(u32 id, s32 count) {
-    TradeItemEntry *owned;
+    TradeItemEntry *owned = lists[1].find_trade_entry(id);
     TradeItemEntry *offered;
-    owned = lists[1].find_trade_entry(id);
     if (owned != NULL) {
         owned->count -= count;
         offered = lists[0].find_trade_entry(id);
@@ -184,7 +182,7 @@ trade_offer_check TradeItemList::add_trade_item(u32 id, s32 count) {
                 found = find_item_by_id(e->id);
                 if (found != NULL) {
                     found->copy_to_item_data(&other);
-                    if (item_identity_matches((u8 *)&other, (u8 *)&data)) {
+                    if (item_identity_matches(&other, &data)) {
                         e->count += count;
                         if (e->count > found->get_max_stack_size()) {
                             return TRADE_OFFER_CHECK_STACK_TOO_LARGE;
@@ -285,7 +283,7 @@ void G_ModifyTradeProposal_6xA6::prepare() {
 void TWindowTradeRequest::reset_trade() {
     if ((s32)trade_proposal_state == TRADE_PROPOSAL_STATE_REQUEST_RECEIVED) {
         TLobby::send_trade_proposal_result(TRADE_PROPOSAL_REQUEST, TRADE_PROPOSAL_RESULT_DECLINED);
-        TWindowTradeRequest::close_request_window();
+        close_request_window();
         reset_trade_session();
     }
 }
@@ -382,17 +380,12 @@ void update_trade_proposal_state() {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 const char *build_trade_partner_status_text(void) {
     text_builder_reset();
     refresh_player_status(trade_partner_client_id);
     text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_WAITING_FOR_CONFIRMATION));
     return get_shared_text_buffer();
 }
-
-#pragma pop
 
 const char *check_trade_items_and_show_error() {
     s32 code;
@@ -620,7 +613,7 @@ void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
     u8 what;
     packet->bswap();
     client_id = packet->header.client_id;
-    if (client_id < 4U && (what = packet->what, what < 8U)) {
+    if (client_id < 4U && (what = packet->what) < 8U) {
         if (trade_partner_client_id != 4 && (s32)client_id != trade_partner_client_id) {
             if (what == TRADE_PROPOSAL_REQUEST && packet->result == TRADE_PROPOSAL_RESULT_PROPOSED) {
                 send_trade_busy_reply(client_id);
@@ -671,7 +664,7 @@ void cancel_trade() {
 }
 
 const char *format_trade_out_of_range_message(s32 client_id) {
-    if ((s32)local_client_id == client_id) {
+    if (local_client_id == client_id) {
         return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_NOT_ALLOWED_IN_AREA);
     }
     text_builder_reset();
@@ -687,7 +680,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
     case TRADE_OFFER_CHECK_OK:
         return 0;
     case TRADE_OFFER_CHECK_TOO_MUCH_MESETA:
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_TOO_MUCH_MESETA);
         }
         text_builder_reset();
@@ -700,7 +693,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
             return 0;
         }
         text_builder_reset();
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_YOUR_ITEM_PREFIX));
         } else {
             refresh_player_status(client_id);
@@ -710,7 +703,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_ITEM_NUMBER_TOO_LARGE));
         return get_shared_text_buffer();
     case TRADE_OFFER_CHECK_INVENTORY_FULL:
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_INVENTORY_FULL);
         }
         text_builder_reset();
@@ -792,10 +785,9 @@ void TTradeList::build_from_trade_window() {
     if (list != NULL) {
         u32 i;
         s32 n;
-        TradeItemEntry *e;
+        TradeItemEntry *e = list;
         u32 id;
         TItem *found;
-        e = list;
         for (i = 0; i < 31; i++, e++) {
             n = e->count;
             id = e->id;
@@ -838,7 +830,7 @@ void send_6xA6_modify_trade_proposal(s32 client_id) {
     player_stats *stats;
     build_6xA6_modify_trade_proposal(&packet);
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (stats = player->get_stats(), stats != NULL)) {
+    if ((player != NULL) && (stats = player->get_stats()) != NULL) {
         if ((s32)(u8)trade_partner_client_id != 4) {
             TWindowTradeRequest::close_request_window();
             if (trade_partner_client_id == client_id) {
@@ -1138,7 +1130,7 @@ void G_ModifyTradeProposal_6xA6::bswap() {
 
 void G_ModifyTradeProposal_6xA6::prepare_and_send(u32 client_id) {
     prepare();
-    ((game_command *)this)->send_to_client(client_id);
+    send_to_client(client_id);
 }
 
 void build_6xA6_modify_trade_proposal(G_ModifyTradeProposal_6xA6 *cmd) {

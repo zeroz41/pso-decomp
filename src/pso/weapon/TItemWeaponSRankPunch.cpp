@@ -44,14 +44,14 @@ void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
 
 TItemShootSRankPunch::~TItemShootSRankPunch() {}
 
-TItem *TItemWeaponSRankPunch::create(u8 *item) {
+TItem *TItemWeaponSRankPunch::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankPunch(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     this->effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = notify_hit_target;
@@ -76,8 +76,6 @@ void TItemWeaponSRankPunch::draw_held_model() {
     get_joint_position(1, &shot_origins[1]);
     item_model = saved_model;
 }
-
-extern "C" {
 
 void TItemWeaponSRankPunch::transform_model_node() {
     NJS_OBJECT *p;
@@ -123,7 +121,6 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
         this->flags.clear(4);
         launch_shot(&shot_origins[1], 0, 0, 1);
     }
-}
 }
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {

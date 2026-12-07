@@ -39,8 +39,6 @@ struct BmlResource;
 struct NJS_TEXLIST;
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 extern "C" {
 __declspec(section ".data") const char *bm_o_door_seabed01_model_names[2] = { "fs_obj_doorx4_atui.gj", NULL };
@@ -109,7 +107,7 @@ void TODoorFourLightBase::render() {
         set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(model, motion, (f32)animation_frame);
+        draw_ginja_model_with_motion(model, motion, animation_frame);
         pop_matrix();
         break;
     case DOOR_OPEN:
@@ -117,7 +115,7 @@ void TODoorFourLightBase::render() {
         set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(model, motion, (f32)animation_end_frame);
+        draw_ginja_model_with_motion(model, motion, animation_end_frame);
         pop_matrix();
         break;
     case DOOR_CLOSED:
@@ -169,16 +167,15 @@ void TODoorFourLightBase::render_lights() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    draw_node_tree((u8 *)model);
+    draw_node_tree(model);
     pop_matrix();
     end_effect_render();
 }
 
-void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
+void TODoorFourLightBase::draw_node_tree(NJS_OBJECT *node) {
     u32 eval_flags;
     NJS_OBJECT *child;
-    NJS_OBJECT *cur;
-    cur = (NJS_OBJECT *)node_data;
+    NJS_OBJECT *cur = node;
     do {
         eval_flags = cur->evalflags;
         if (eval_flags & 0x100000) {
@@ -207,7 +204,7 @@ void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
         if (!(eval_flags & NJD_EVAL_BREAK)) {
             child = cur->child;
             if (child != NULL) {
-                draw_node_tree((u8 *)child);
+                draw_node_tree(child);
             }
         }
         pop_matrix();
@@ -271,20 +268,20 @@ void TODoorFourLightBase::update_door_switch_state() {
 
 void TODoorFourLightBase::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 
 s32 TODoorFourLightBase::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
@@ -297,18 +294,17 @@ s32 TODoorFourLightBase::init_door_switch_binding() {
 }
 
 void TODoorFourLightBase::clamp_light_index() {
-    if ((s32)this->set_params[1] < 0) {
+    if (this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32)this->set_params[1] > 4) {
+    if (this->set_params[1] > 4) {
         this->set_params[1] = 4;
     }
     light_count = this->set_params[1];
 }
 
 void load_seabed_four_light_door_resources(void) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_SEABED_UPPER:
         door_labo_bml_resource = new BmlResource(5, &bm_o_door_seabed01_resource_descriptor, 0, 0, NULL);
@@ -377,8 +373,7 @@ NJS_TEXLIST *TODoorFourLightSeabed::get_lit_textures() {
 }
 
 void load_seabed_u_four_light_door_resources(void) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_SEABED_UPPER:
         seabed_four_light_door_bml_resource = new BmlResource(5, &bm_o_door_seabed01_u_resource_descriptor, 0, 0, NULL);

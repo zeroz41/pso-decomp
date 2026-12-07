@@ -48,6 +48,9 @@ struct AdxfPartitionInfo {
     u16 sector_counts[1];
 };
 
+// ADXF reads whole disc sectors of 2048 bytes.
+#define ADXF_DEF_SCT_SIZE 2048
+
 // Bytes of the partition record of an archive of n files: the record with its n sector counts, rounded up to a word.
 #define ADXF_CALC_PTINFO_SIZE(n) ((offsetof(AdxfPartitionInfo, sector_counts) + ((n) + 1) * 2) & ~3)
 

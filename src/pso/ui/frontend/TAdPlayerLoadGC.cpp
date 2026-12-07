@@ -21,7 +21,7 @@ int get_player_load_state(void) {
 }
 
 TAdPlayerLoadGC::TAdPlayerLoadGC(TObject *parent, mode_id mode) : TObject(parent) {
-    m_name = TAdPlayerLoadGC::class_name;
+    m_name = class_name;
     state = CARD_CHECK_STATE_A_NO_CARD;
     this->mode = mode;
     set_state(0);
@@ -45,12 +45,12 @@ void TAdPlayerLoadGC::run_task() {
         }
         break;
     case CARD_CHECK_STATE_A_UNSUPPORTED_DEVICE:
-        if ((probe_and_check_card(0) != 0) || ((u32)get_load_result(0) != (u32)MEMCARD_RESULT_UNSUPPORTED_DEVICE)) {
+        if ((probe_and_check_card(0) != 0) || ((u32)get_load_result(0) != MEMCARD_RESULT_UNSUPPORTED_DEVICE)) {
             state = CARD_CHECK_STATE_A_INCOMPATIBLE;
         }
         break;
     case CARD_CHECK_STATE_A_INCOMPATIBLE:
-        if ((probe_and_check_card(0) != 0) || ((u32)get_load_result(0) != (u32)MEMCARD_RESULT_INCOMPATIBLE)) {
+        if ((probe_and_check_card(0) != 0) || ((u32)get_load_result(0) != MEMCARD_RESULT_INCOMPATIBLE)) {
             state = CARD_CHECK_STATE_A_DAMAGED;
         }
     case CARD_CHECK_STATE_A_DAMAGED:
@@ -64,7 +64,7 @@ void TAdPlayerLoadGC::run_task() {
         }
         break;
     case CARD_CHECK_STATE_A_CHARACTER_FILE_CORRUPT:
-        if ((u32)find_card_file(0, pso_character_card_filename.filename) != (u32)MEMCARD_RESULT_FILE_CORRUPT) {
+        if ((u32)find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_A_NO_CHARACTER_FILE;
         }
         break;
@@ -75,7 +75,7 @@ void TAdPlayerLoadGC::run_task() {
         }
         break;
     case CARD_CHECK_STATE_A_SYSTEM_FILE_CORRUPT:
-        if ((u32)find_card_file(0, pso_system_card_filename) != (u32)MEMCARD_RESULT_FILE_CORRUPT) {
+        if ((u32)find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_A_NO_SYSTEM_FILE;
         }
         break;
@@ -114,15 +114,14 @@ void TAdPlayerLoadGC::run_task() {
     case CARD_CHECK_STATE_B_UNSUPPORTED_DEVICE:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((probe_and_check_card(1) != 0) ||
-                   ((u32)get_load_result(1) != (u32)MEMCARD_RESULT_UNSUPPORTED_DEVICE)) {
+        } else if ((probe_and_check_card(1) != 0) || ((u32)get_load_result(1) != MEMCARD_RESULT_UNSUPPORTED_DEVICE)) {
             state = CARD_CHECK_STATE_B_INCOMPATIBLE;
         }
         break;
     case CARD_CHECK_STATE_B_INCOMPATIBLE:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((probe_and_check_card(1) != 0) || ((u32)get_load_result(1) != (u32)MEMCARD_RESULT_INCOMPATIBLE)) {
+        } else if ((probe_and_check_card(1) != 0) || ((u32)get_load_result(1) != MEMCARD_RESULT_INCOMPATIBLE)) {
             state = CARD_CHECK_STATE_B_DAMAGED;
         }
     case CARD_CHECK_STATE_B_DAMAGED:
@@ -142,7 +141,7 @@ void TAdPlayerLoadGC::run_task() {
     case CARD_CHECK_STATE_B_CHARACTER_FILE_CORRUPT:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((u32)find_card_file(1, pso_character_card_filename.filename) != (u32)MEMCARD_RESULT_FILE_CORRUPT) {
+        } else if ((u32)find_card_file(1, pso_character_card_filename.filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_B_NO_CHARACTER_FILE;
         }
         break;
@@ -157,7 +156,7 @@ void TAdPlayerLoadGC::run_task() {
     case CARD_CHECK_STATE_B_SYSTEM_FILE_CORRUPT:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((u32)find_card_file(1, pso_system_card_filename) != (u32)MEMCARD_RESULT_FILE_CORRUPT) {
+        } else if ((u32)find_card_file(1, pso_system_card_filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_B_NO_SYSTEM_FILE;
         }
         break;

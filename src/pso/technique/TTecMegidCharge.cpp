@@ -7,35 +7,10 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/technique/TTecDeband.h"
 #include "pso/system/SoundEffect.h"
 #include "ArrayCount.h"
 
 u32 dark_technique_charge_effect_ids[3] = { 487, 488, 495 };
-
-void TTecDeband::play_state_sound() {
-    s32 r;
-    switch (band) {
-    case 0:
-    case 1:
-        r = play_sound_effect(0x4002AA16, &position, 0, 0);
-        if (r >= 0) {
-            set_sound_pitch_request(r, 0x100, 0);
-        }
-        break;
-    case 2:
-    case 3:
-        play_sound_effect(0x4002AA16, &position, 0, 0);
-        break;
-    case 4:
-    case 5:
-        r = play_sound_effect(0x4002AA16, &position, 0, 0);
-        if (r >= 0) {
-            set_sound_pitch_request(r, -0x100, 0);
-        }
-        break;
-    }
-}
 
 TTecMegidCharge::TTecMegidCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     m_actor = actor;

@@ -26,7 +26,7 @@ void TItemTimerCallback::invoke() {
 
 TItemTimer::TItemTimer(TObject *parent, ItemTimerCallback expire, s32 frames) : TObject(parent) {
     on_expire.reset();
-    m_name = TItemTimer::class_name;
+    m_name = class_name;
     frames_left = (frames - 1);
     if (frames_left < 1) {
         frames_left = 1;

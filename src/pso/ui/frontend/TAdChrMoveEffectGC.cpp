@@ -31,7 +31,7 @@ TAdChrMoveEffectGC *TAdMultiPlyChrSelectGC::get_move_effect(TObject *ad_chr_move
 }
 
 TAdChrMoveEffectGC::TAdChrMoveEffectGC(TObject *parent) : TObject(parent) {
-    m_name = TAdChrMoveEffectGC::class_name;
+    m_name = class_name;
     active = 0;
 }
 
@@ -68,7 +68,7 @@ void TAdChrMoveEffectGC::run_task() {
                 vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
                 vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
-                    copy_vec2((&this->entries[i].current), &this->entries[i].start);
+                    copy_vec2(&this->entries[i].current, &this->entries[i].start);
                     copy4(&this->entries[i].current_color, &this->entries[i].start_color);
                 } else {
                     this->entries[i].current.x += vx;
@@ -85,7 +85,7 @@ void TAdChrMoveEffectGC::run_task() {
                 this->entries[i].alpha = this->entries[i].current_color.a / 5;
                 this->entries[i].frame++;
             } else {
-                copy_vec2((&this->entries[i].current), &this->entries[i].end);
+                copy_vec2(&this->entries[i].current, &this->entries[i].end);
                 copy4(&this->entries[i].current_color, &this->entries[i].end_color);
                 t = this->entries[i].end_color.a / 10;
                 this->entries[i].alpha = (this->entries[i].alpha > t) ? this->entries[i].alpha - t : 0;
@@ -94,30 +94,9 @@ void TAdChrMoveEffectGC::run_task() {
     }
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void TAdChrMoveEffectGC::copy_effect_data(void *dest, void *source) {
-    u32 *to = static_cast<u32 *>(dest);
-    u32 *from = static_cast<u32 *>(source);
-    u32 b, a;
-    a = from[0];
-    b = from[1];
-    to[0] = a;
-    to[1] = b;
-    a = from[2];
-    b = from[3];
-    to[2] = a;
-    to[3] = b;
-    to[4] = from[4];
-    to[5] = from[5];
-    a = from[6];
-    b = from[7];
-    to[6] = a;
-    to[7] = b;
+    *static_cast<ChrMoveEffectParams *>(dest) = *static_cast<ChrMoveEffectParams *>(source);
 }
-
-#pragma pop
 
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
@@ -130,11 +109,11 @@ void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
 
 void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) {
     ChrMoveEffectParams p;
-    copy_vec2(&p.start, (void *)&chr_move_effect_pos_table[from_index]);
-    copy_vec2(&p.end, (void *)&chr_move_effect_pos_table[to_index]);
-    copy4(&p.start_color, (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
-    copy4(&p.end_color, (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
-    copy_vec2(&p.size, (void *)chr_move_effect_size);
+    copy_vec2(&p.start, const_cast<f32 *>(chr_move_effect_pos_table[from_index]));
+    copy_vec2(&p.end, const_cast<f32 *>(chr_move_effect_pos_table[to_index]));
+    copy4(&p.start_color, from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
+    copy4(&p.end_color, to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
+    copy_vec2(&p.size, const_cast<f32 *>(chr_move_effect_size));
     start_move_effect(&p);
 }
 

@@ -52,8 +52,8 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
         ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target->x - start->x, target->z - start->z)) + ANGLE_DEGREES(90);
         ang.z = ANGLE_DEGREES(90) -
                 (s32)(RADIANS_TO_ANGLE * atan2_float(target->y - start->y, vec_xz_distance(target, start)));
-        ptcl0 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 513, 2);
-        ptcl1 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 514, 2);
+        ptcl0 = spawn_particle_effect_with_rotation(start, &ang, 513, 2);
+        ptcl1 = spawn_particle_effect_with_rotation(start, &ang, 514, 2);
     }
     speed = gigue_shot_homing;
     if (xz_distance_squared(target, start) < 22500.0f) {

@@ -28,8 +28,8 @@ public:
         KIND_KINGS = 16,
     };
 
-    TItemWeaponSRank(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRank(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRank();
     void send_srank_stat_extra(TObjChara *target, s32 body);
     void send_srank_stat_extra_to_locks();

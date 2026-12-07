@@ -8,10 +8,10 @@
 // The tool that starts a quest's event music (create_quest_bgm_object).
 class TItemToolQuestBgm : public TItemObject {
 public:
-    TItemToolQuestBgm(TObject *parent, u8 *item);
+    TItemToolQuestBgm(TObject *parent, TItemData *item);
     virtual ~TItemToolQuestBgm();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

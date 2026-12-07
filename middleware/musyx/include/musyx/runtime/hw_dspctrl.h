@@ -260,6 +260,8 @@ typedef struct DSPvoice {
   u8 studio;
   u32 flags;
 } DSPvoice;
+// Each voice's itdBuffer: its slice of dspITDBuffer.
+#define DSP_ITD_BUFFER_SIZE 0x40
 typedef struct DSPhostDPop {
   s32 l;
   s32 r;
@@ -296,6 +298,8 @@ typedef struct DSPstudioinfo {
   void* auxAUser;
   void* auxBUser;
 } DSPstudioinfo;
+// Each studio mix buffer (main, auxA, auxB) holds one 160-sample frame each of left, right and surround.
+#define DSP_STUDIO_BUFFER_SIZE (3 * 160 * sizeof(s32))
 typedef struct SNDADPCMinfo {
   u16 numCoef;
   u8 initialPS;

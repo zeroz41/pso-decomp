@@ -15,6 +15,6 @@ const NJS_POINT2 *get_one_vec2(void) {
     return &one_vec2;
 }
 
-const NJS_POINT2 *get_large_vec2(void) {
-    return &large_vec2;
+NJS_POINT2 *get_large_vec2(void) {
+    return const_cast<NJS_POINT2 *>(&large_vec2);
 }

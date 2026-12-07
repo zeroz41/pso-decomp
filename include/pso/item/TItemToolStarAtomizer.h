@@ -5,10 +5,10 @@
 
 class TItemToolStarAtomizer : public TItemObject {
 public:
-    TItemToolStarAtomizer(TObject *parent, u8 *item);
+    TItemToolStarAtomizer(TObject *parent, TItemData *item);
     virtual ~TItemToolStarAtomizer();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

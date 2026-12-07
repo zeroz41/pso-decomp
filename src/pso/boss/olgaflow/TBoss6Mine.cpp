@@ -18,8 +18,6 @@
 #include "pso/player/TObjPlayer.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include <stddef.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -40,7 +38,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
@@ -63,7 +61,7 @@ f32 asinf(f32 x) {
 }
 
 TBoss6Mine *TBoss6Mine::create(TBoss6MineSetData *set_data) {
-    return new TBoss6Mine(new TObjControl((TObject *)tl_04), set_data);
+    return new TBoss6Mine(new TObjControl(tl_04), set_data);
 }
 
 #pragma push
@@ -72,7 +70,7 @@ TBoss6Mine *TBoss6Mine::create(TBoss6MineSetData *set_data) {
 TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 f;
-    m_name = TBoss6Mine::class_name;
+    m_name = class_name;
     owner = set_data->owner;
     VecCopy(&position, &set_data->origin);
     VecCopy(&target_pos, &set_data->offset);
@@ -89,8 +87,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mine::collision_body_template,
-                              ARRAY_COUNT(TBoss6Mine::collision_body_template));
+    init_collision_body_parts(this, collision_body_template, ARRAY_COUNT(collision_body_template));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -106,7 +103,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     travel_distance = __fmadds(80.0f, next_random_float(&seed), 120.0f);
     f = dispatch_shared_handler_a(45)->values.floats[0];
     damage = f;
-    if (0.0f == f) {
+    if (f == 0.0f) {
         damage = 20;
     }
     fade_amount = 0.0f;
@@ -184,21 +181,19 @@ void TBoss6Mine::run_task() {
 void TBoss6Mine::state_0() {
     f32 step;
     f32 height;
-    s32 frames;
+    s32 frames = this->state_frames;
     s32 left;
-    frames = this->state_frames;
     step = this->travel_distance / 30.0f;
     if (frames > 15) {
         left = 30 - frames;
         if (left > 0) {
             height = this->start_pos.y;
-            this->start_pos.y = (f32)(height + ((-50.0f - height) / (f32)left));
+            this->start_pos.y = height + ((-50.0f - height) / (f32)left);
         }
     }
-    this->position.x = (f32)__fmadds(step, sin_table_lookup(this->heading), this->position.x);
-    this->position.z = (f32)__fmadds(step, cos_table_lookup(this->heading), this->position.z);
-    this->position.y =
-        (f32)__fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
+    this->position.x = __fmadds(step, sin_table_lookup(this->heading), this->position.x);
+    this->position.z = __fmadds(step, cos_table_lookup(this->heading), this->position.z);
+    this->position.y = __fmadds(-100.0f, sin_table_lookup((this->state_frames << 15) / 30), this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > 30) {
@@ -233,9 +228,8 @@ void TBoss6Mine::state_2() {
 void TBoss6Mine::state_3() {
     Vec v;
     f32 len;
-    f32 remaining;
+    f32 remaining = (f32)((s32)this->spread_frames - this->state_frames + 1);
     f32 radius;
-    remaining = (f32)((s32)this->spread_frames - this->state_frames + 1);
     VecCopy(&v, &this->position);
     v.y = 0.0f;
     len = vector_length(&v);
@@ -265,9 +259,6 @@ void TBoss6Mine::state_4() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mine::state_5() {
     Vec step;
     Vec ground;
@@ -295,13 +286,11 @@ void TBoss6Mine::state_5() {
     }
 }
 
-#pragma pop
-
 void TBoss6Mine::state_6() {
     explode_damage_players();
     spawn_particle_effect_with_flags(&this->position, 251, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
-    TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, (s16)0xC0, (s16)0xF, 100.0f);
+    TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, 0xC0, 0xF, 100.0f);
     queue_destruction();
 }
 

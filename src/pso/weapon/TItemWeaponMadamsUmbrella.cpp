@@ -7,17 +7,16 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma dont_inline off
 #pragma inline_depth(1)
 
-TItem *TItemWeaponMadamsUmbrella::create(u8 *item) {
+TItem *TItemWeaponMadamsUmbrella::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMadamsUmbrella(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMadamsUmbrella::TItemWeaponMadamsUmbrella(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMadamsUmbrella::TItemWeaponMadamsUmbrella(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 

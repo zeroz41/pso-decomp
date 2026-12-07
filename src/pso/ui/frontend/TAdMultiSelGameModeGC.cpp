@@ -104,9 +104,8 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
                 r->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
                                   i + a.v[menu]);
             } else {
-                add_gray_text_entry(
-                    r, (const char *)(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu])), 6,
-                    i + a.v[menu]);
+                add_gray_text_entry(r, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
+                                    i + a.v[menu]);
             }
             r->update_layout_height(206.0f);
             r->set_selected_index(a.v[menu]);
@@ -203,8 +202,7 @@ void TAdMultiSelGameModeGC::run_state_2() {
 void TAdMultiSelGameModeGC::run_state_1() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
-        guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection)));
+        guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection));
     }
     if (menu != NULL) {
         menu->queue_destruction();
@@ -272,7 +270,7 @@ TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
 #pragma pool_data off
 
 TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, mode_id mode) : TObject(parent) {
-    m_name = TAdMultiSelGameModeGC::name;
+    m_name = name;
     state = STATE_INIT;
     selection = MENU_START;
     this->mode = mode;

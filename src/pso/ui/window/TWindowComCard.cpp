@@ -66,10 +66,10 @@ void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
     if (help_mode == STATUS_EFFECT_ICON_NONE) {
-        flags = (u16)(flags | 2);
+        flags |= 2;
         return;
     }
-    flags = (u16)(flags & 0xFFFFFFFD);
+    flags &= ~0x2;
     if (help_mode < STATUS_EFFECT_ICON_CHAIN_FIRST) {
         kind = 1;
     } else {
@@ -96,8 +96,8 @@ char *GuildCardEntry::get_text() {
 }
 
 TWindowComCard::TWindowComCard(const NJS_POINT2 *position, GuildCardEntry *card)
-    : TWindowBase((u8 *)&com_card_window_descriptor, 4, (u8 *)position) {
-    m_name = TWindowComCard::class_name;
+    : TWindowBase(&com_card_window_descriptor, 4, position) {
+    m_name = class_name;
     update_com_card_display(&entry_list, card);
 }
 
@@ -116,7 +116,7 @@ void TWindowComCard::render() {
 }
 
 TWindowComCard *TWindowSubComCard::create_com_card_window(const NJS_POINT2 *position) {
-    GuildCardEntry *own_card = TWindowSubComCard::get_own_guild_card();
+    GuildCardEntry *own_card = get_own_guild_card();
     if (own_card == NULL) {
         return 0;
     }
@@ -163,10 +163,9 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     WindowTextEntry *tC;
     WindowTextEntry *t8;
     WindowTextEntry *t10;
-    void **s;
+    void **s = entries->items;
     s32 n;
     s32 id;
-    s = entries->items;
     t0 = (WindowTextEntry *)s[0];
     tC = (WindowTextEntry *)s[3];
     t8 = (WindowTextEntry *)s[2];

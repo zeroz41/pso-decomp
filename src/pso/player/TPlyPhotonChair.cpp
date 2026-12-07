@@ -119,23 +119,21 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
         queue_destruction();
         return;
     }
-    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[(s32)player->get_section_id()]));
+    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
     texlist = get_bml_texlist(shared_model_resource, 1);
     lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
-    lobby_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 1)));
+    lobby_seat.set_motion(get_bml_motion(shared_model_resource, 1));
     lobby_seat.set_frame_count_from_motion();
     lobby_seat.set_speed(1.0f);
     lobby_seat.play_to_end();
     meka_seat.set_model(get_bml_model(shared_model_resource, 0));
-    meka_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 0)));
+    meka_seat.set_motion(get_bml_motion(shared_model_resource, 0));
     meka_seat.set_frame_count_from_motion();
     meka_seat.set_speed(1.0f);
     meka_seat.play_to_end();
 }
 
 TPlyPhotonChair::~TPlyPhotonChair() {}
-
-extern "C" {
 
 s32 TPlyPhotonChair::load_resources() {
     BmlResource *resource = new BmlResource(5, &photon_chair_resource_descriptor, 0, 0, NULL);
@@ -217,7 +215,6 @@ void TPlyPhotonChair::render() {
             restore_model_draw_state(&marker);
         }
     }
-}
 }
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

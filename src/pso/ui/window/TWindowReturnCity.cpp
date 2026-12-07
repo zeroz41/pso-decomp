@@ -27,14 +27,14 @@ const char *TWindowReturnCity::class_name = "TWindowReturnCity";
 int TWindowReturnCity::client_scan_index;
 
 void TWindowCtrl::set_return_city_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags |= 0x20;
+    if (instance != NULL) {
+        instance->flags |= 0x20;
     }
 }
 
 void TWindowCtrl::clear_return_city_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags &= ~0x20;
+    if (instance != NULL) {
+        instance->flags &= ~0x20;
     }
 }
 
@@ -76,7 +76,7 @@ void TWindowReturnCity::run_task() {
         case STATE_INIT:
             state = STATE_PROMPT;
         case STATE_PROMPT:
-            if ((query_battle_state() == 0) || ((s32)TWindowReturnCity::client_scan_index != 4)) {
+            if ((query_battle_state() == 0) || ((s32)client_scan_index != 4)) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
                 TWindowCtrl::clear_flag_2();
@@ -95,7 +95,7 @@ void TWindowReturnCity::run_task() {
             if (yes_no_window->is_child_visible()) {
                 selected_value = yes_no_window->get_selected_value();
                 if (selected_value == 0) {
-                    TWindowReturnCity::client_scan_index = client;
+                    client_scan_index = client;
                     new TScreenFadeOut(tl_00, return_to_city_after_defeat);
                     state = STATE_DONE;
                 }
@@ -128,7 +128,7 @@ void return_to_city_after_defeat(TObject *) {
         if (player != NULL) {
             player->prepare_hospital_return();
         }
-        floor_transition_state.set_next_floor(0, (int)(get_floor_map_terrain(0)));
+        floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
         mark_area_change_pending();
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         TWindowReturnCity::client_scan_index = 4;

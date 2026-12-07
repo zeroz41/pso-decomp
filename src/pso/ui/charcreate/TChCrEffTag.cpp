@@ -18,13 +18,13 @@ TChCrEffTag *create_TChCrEffTag(TObject *parent) {
 }
 
 void TChCrEffTag::set_eff_tag(heading_id heading) {
-    TChCrEffTag::selected_heading = heading;
+    selected_heading = heading;
 }
 
 TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
     m_name = name;
     heading = HEADING_NONE;
-    TChCrEffTag::selected_heading = HEADING_NONE;
+    selected_heading = HEADING_NONE;
     label = NULL;
     targetWidth = 100.0f;
     width = 100.0f;
@@ -36,7 +36,7 @@ void TChCrEffTag::run_task() {
     f32 current_width;
     f32 target;
     s32 current_heading;
-    if (((s32)heading) != ((s32)TChCrEffTag::selected_heading)) {
+    if ((heading) != ((s32)selected_heading)) {
         refresh_label();
     }
     current_heading = heading;
@@ -68,7 +68,7 @@ void TChCrEffTag::refresh_label() {
         label->start_fade_out();
         label = NULL;
     }
-    this->heading = TChCrEffTag::selected_heading;
+    this->heading = selected_heading;
     heading = this->heading;
     if (heading >= 0) {
         pos.x = 27.0f;

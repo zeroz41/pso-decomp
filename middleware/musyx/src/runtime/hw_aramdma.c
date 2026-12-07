@@ -1,4 +1,3 @@
-#pragma dont_inline on
 #include <dolphin/ar.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -35,9 +34,8 @@ void aramQueueCallback(uaddr ptr) {
 }
 
 void aramUploadData(u8 *src, u32 dst, u32 len, s32 dir, ARAMTransferCallback callback, u32 user) {
-    ARAMTransferQueue *q;
+    ARAMTransferQueue *q = (u32)dir != 0 ? &aramQueueHi : &aramQueueLo;
     s32 lvl;
-    q = (u32)dir != 0 ? &aramQueueHi : &aramQueueLo;
     while (1) {
         lvl = OSDisableInterrupts();
         if (q->valid < 16) {
@@ -68,19 +66,9 @@ void aramSyncTransferQueue(void) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void aramQueueInit(void) {
     aramQueueLo.write = aramQueueLo.valid = 0;
     aramQueueHi.write = aramQueueHi.valid = 0;
-}
-
-static inline void aramSyncTransferQueueInline(void) {
-    while (aramQueueLo.valid != 0) {
-    }
 }
 
 void aramInit(u32 length) {
@@ -99,7 +87,7 @@ void aramInit(u32 length) {
     DCFlushRange(tmpMem, sizeof(s16) * 640);
     aramQueueInit();
     aramUploadData((u8 *)tmpMem, aramBase, sizeof(s16) * 640, 0, 0, 0);
-    aramSyncTransferQueueInline();
+    aramSyncTransferQueue();
     salFree(tmpMem);
     aramTop = aramBase + length;
     if (aramTop > ARGetSize()) {
@@ -110,7 +98,6 @@ void aramInit(u32 length) {
     aramUploadCallback = 0;
     InitStreamBuffers();
 }
-#pragma pop
 
 u32 aramGetZeroBuffer(void) {
     return ARGetBaseAddress();
@@ -120,8 +107,7 @@ s32 aramStoreData(u8 *src, u32 size) {
     u32 chunk;
     s32 start;
     u8 *buf;
-    u32 len;
-    len = (size + 0x1F) & ~0x1F;
+    u32 len = (size + 0x1F) & ~0x1F;
     start = aramWrite;
     if (aramUploadCallback == 0) {
         DCFlushRange(src, len);
@@ -143,7 +129,7 @@ s32 aramStoreData(u8 *src, u32 size) {
 }
 
 void aramRemoveData(s32 addr, s32 size) {
-    aramWrite -= (size + 0x1F) & 0xFFFFFFE0;
+    aramWrite -= (size + 0x1F) & ~0x1F;
 }
 
 void InitStreamBuffers(void) {
@@ -159,13 +145,11 @@ void InitStreamBuffers(void) {
 }
 
 u8 aramAllocateStreamBuffer(u32 len) {
-    ARAMStreamBuffer *p;
+    ARAMStreamBuffer *p = aramFreeStreamBuffers;
     ARAMStreamBuffer *found;
     ARAMStreamBuffer *prev;
     u32 best;
-    u32 size;
-    p = aramFreeStreamBuffers;
-    size = (len + 0x1F) & ~0x1F;
+    u32 size = (len + 0x1F) & ~0x1F;
     found = NULL;
     prev = NULL;
     best = -1;

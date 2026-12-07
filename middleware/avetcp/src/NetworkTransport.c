@@ -313,16 +313,20 @@ NetSendChunk *get_next_send_chunk(void) {
     return &next_send_chunk;
 }
 
+/* Room left in the send ring. */
+static inline s32 send_ring_free_bytes(void) {
+    return lobby_ring_buffer_size - lobby_send_ring_pending_bytes;
+}
+
 /* Appends len bytes to the send ring (wrapping) and wakes the send thread; returns 0 if there is no room. */
 s32 write_ring_buffer(u8 *src, s32 len) {
     s32 first;
     s32 over;
     s32 end;
     NetThreadHandle thread;
-    u8 pad[8];
     thread = queue_thread_handle;
     lock_mutex(send_ring_mutex);
-    if (lobby_ring_buffer_size - lobby_send_ring_pending_bytes < len) {
+    if (send_ring_free_bytes() < len) {
         unlock_mutex(send_ring_mutex);
         if (OSIsThreadSuspended(thread) == 1) {
             resume_thread(queue_thread_handle);
@@ -401,10 +405,9 @@ s32 map_state_to_code(const char *number, s16 kind) {
 
 s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, s32 count, char *cmd) {
     s32 value;
-    s32 valid;
+    s32 valid = 1;
     u32 cmd_len;
     s32 result;
-    valid = 1;
     switch (ms_mode) {
     case 1: value = 1; break;
     case 2: value = 2; break;
@@ -541,7 +544,7 @@ void close_network_transport(void) {
             tries = 0;
 retry_close:
             net_sleep_ms(10);
-            if ((pppoe_recv_packet(NULL, 0U, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
+            if ((pppoe_recv_packet(NULL, 0, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
                 tries += 1;
                 if (tries < 300) {
                     goto retry_close;

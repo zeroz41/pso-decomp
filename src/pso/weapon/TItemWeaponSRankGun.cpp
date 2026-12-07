@@ -7,13 +7,13 @@
 
 TItemWeaponSRankGun::~TItemWeaponSRankGun() {}
 
-TItem *TItemWeaponSRankGun::create(u8 *item) {
+TItem *TItemWeaponSRankGun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankGun::TItemWeaponSRankGun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankGun::TItemWeaponSRankGun(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
 }

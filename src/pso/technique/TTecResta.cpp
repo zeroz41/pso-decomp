@@ -60,9 +60,6 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -83,15 +80,13 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
     }
 }
 
-#pragma pop
-
 TTecResta::~TTecResta() {}
 
 void TTecResta::run_task() {
     TObjCollidable *member;
     s32 i;
     source = find_entity_by_id(sourceId);
-    if (!TObject::is_parents_unqueued(source)) {
+    if (!is_parents_unqueued(source)) {
         queue_destruction();
         return;
     }
@@ -103,7 +98,7 @@ void TTecResta::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member)) {
+                    if (is_parents_unqueued(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }
@@ -118,9 +113,6 @@ void TTecResta::run_task() {
 }
 
 void TTecResta::render() {}
-
-#pragma push
-#pragma opt_common_subs off
 
 void TTecResta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
@@ -152,8 +144,6 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     }
 }
 
-#pragma pop
-
 void TTecResta::create(TObjBase *owner, Vec *pos, s32 level) {
     new TTecResta(owner, pos, level);
 }
@@ -161,9 +151,6 @@ void TTecResta::create(TObjBase *owner, Vec *pos, s32 level) {
 void TTecResta::create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
     new TTecResta(source, origin, targets, level);
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject(parent) {
     Vec v;
@@ -191,8 +178,6 @@ TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject
     }
 }
 
-#pragma pop
-
 TTecRestaEff::~TTecRestaEff() {}
 
 void TTecRestaEff::run_task() {
@@ -202,19 +187,17 @@ void TTecRestaEff::run_task() {
 }
 
 void TTecResta::init_parameters() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
+    TechniqueParams *res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
     params.copy(res);
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
 }
 
 f32 TTecResta::calc_heal_amount(s32 level) {
-    f32 amount;
-    amount = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID)->power;
-    amount = amount + (f32)(level * 5);
+    f32 amount = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID)->power;
+    amount += (f32)(level * 5);
     if (is_technique_ready()) {
         amount *= technique_scale_table[TECHNIQUE_RESTA].power;
     }

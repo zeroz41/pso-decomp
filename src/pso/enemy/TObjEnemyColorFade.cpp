@@ -57,15 +57,14 @@ void TObjEnemyColorFade::copy_color(NJS_ARGB *src) {
 }
 
 void TObjEnemyColorFade::update_fade_alpha() {
-    f32 fade_value;
-    fade_value = this->value;
+    f32 fade_value = this->value;
     if (fade_value <= 0.0f) {
         this->color.a = -1.0f;
         return;
     }
     if (fade_value < 2.0f) {
         this->color.a = fade_value - 1.0f;
-        if (0.0f == this->color.a) {
+        if (this->color.a == 0.0f) {
             this->color.a = 0.01f;
         }
         return;
@@ -74,19 +73,19 @@ void TObjEnemyColorFade::update_fade_alpha() {
 }
 
 s32 TObjEnemyColorFade::decay_value_toward_floor() {
-    this->value = this->value - this->rate;
+    this->value -= this->rate;
     update_fade_alpha();
     return this->value <= 0.0f;
 }
 
 s32 TObjEnemyColorFade::advance_toward_max() {
-    this->value = this->value + this->rate;
+    this->value += this->rate;
     update_fade_alpha();
     return this->value >= 2.0f;
 }
 
 s32 TObjEnemyColorFade::advance_timer(f32 limit) {
-    this->value = this->value + this->rate;
+    this->value += this->rate;
     update_fade_alpha();
     return this->value >= limit;
 }

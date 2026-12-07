@@ -36,7 +36,7 @@ char ppp_password_buffer[32] = "";
 
 TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
     s32 ok;
-    m_name = TAdEnterPPPPassGC::name;
+    m_name = name;
     reset(SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD);
     password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
     text_length = 0;
@@ -106,13 +106,12 @@ void TAdEnterPPPPassGC::open_keyboard_window() {
 }
 
 void TAdEnterPPPPassGC::update_password_input() {
-    char *buf;
+    char *buf = password_entry_keyboard_control->realloc_buffer();
     s32 cur;
-    buf = password_entry_keyboard_control->realloc_buffer();
     if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
         (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
-        TAdEnterPPPPassGC::set_password("");
+        set_password("");
         pending_dispatch_state = PASSWORD_ENTRY_STATE_BACK;
         password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
         return;
@@ -155,7 +154,7 @@ void TAdEnterPPPPassGC::update_password_input() {
         }
     }
     if (select_cursor->confirmation_result() == 1 && password_entry_keyboard_control->is_confirmed()) {
-        TAdEnterPPPPassGC::set_password(buf);
+        set_password(buf);
         pending_dispatch_state = PASSWORD_ENTRY_STATE_NEXT;
         password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
     }

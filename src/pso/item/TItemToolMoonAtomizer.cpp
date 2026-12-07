@@ -7,24 +7,21 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-TItem *TItemToolMoonAtomizer::create(u8 *item) {
+TItem *TItemToolMoonAtomizer::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolMoonAtomizer(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
-
-#pragma push
-#pragma scheduling off
 
 void TItemToolMoonAtomizer::apply_use_effect() {
     LockOnActionSlot *slot;
     TLockOnCursor *cursor;
-    if (((TObjPlayer *)this->owner)->is_local_or_split_screen()) {
+    if (this->owner->is_local_or_split_screen()) {
         cursor = this->owner->lock_on_cursor;
         if (cursor != NULL) {
             slot = cursor->find_by_pos(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER);
@@ -37,5 +34,3 @@ void TItemToolMoonAtomizer::apply_use_effect() {
         }
     }
 }
-
-#pragma pop

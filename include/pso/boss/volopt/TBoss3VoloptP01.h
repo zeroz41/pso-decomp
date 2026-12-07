@@ -110,7 +110,7 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
     void dispatch_state();
     static void destroy();
     static void init_breakup_effect();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void init_params();
     s32 get_shared_value(s32 index);
     void load_model(s32 index);

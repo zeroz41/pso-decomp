@@ -128,7 +128,7 @@ s32 is_area_transfer_pending() {
 }
 
 void TLobby::clear_callback_and_reset_keyboard() {
-    TLobby::set_keyboard_mode(0);
+    set_keyboard_mode(0);
     clear_controller_reset_request();
 }
 
@@ -485,7 +485,7 @@ u32 decrypt_quest_data(void *src, s32 size, void *dst, u32 capacity) {
     bswap_32(&decompressed_size);
     bswap_32(&seed);
     if (decompressed_size > capacity) {
-        return 0U;
+        return 0;
     }
     SubtractiveRng rng;
     rng.set_seed(seed);
@@ -499,7 +499,7 @@ u32 QuestDownloadFile::decrypt(s32 size, void *dst, u32 capacity) {
     s32 v4 = seed;
 
     if (v0 > capacity) {
-        return 0U;
+        return 0;
     }
     SubtractiveRng rng;
     rng.set_seed(v4);
@@ -527,7 +527,7 @@ void *QuestDownloadFile::alloc_download_quest(s32 size, s32 *out_size) {
     return ret;
 }
 
-void *load_encrypted_text_archive(char *name, s32 *out_size) {
+void *load_encrypted_text_archive(const char *name, s32 *out_size) {
     s32 size;
     s32 h;
     QuestDownloadFile *buf;
@@ -545,7 +545,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
         tmp_buf_release(load_file_prc_buffer_tag);
     } else {
         TGStream st(name, 1);
-        buf = (QuestDownloadFile *)alloc(2048);
+        buf = (QuestDownloadFile *)alloc(ADXF_DEF_SCT_SIZE);
         st.read_sectors_sync(1, buf);
         archive_size = buf->decompressed_size;
         h = buf->seed;
@@ -583,7 +583,7 @@ void **load_text_resource_pair(const char *name) {
 
 void *load_encrypted_archive_data(const char *name) {
     s32 size;
-    u8 *data = (u8 *)load_encrypted_text_archive((char *)name, &size);
+    u8 *data = (u8 *)load_encrypted_text_archive(name, &size);
 
     return load_rel_data_file(name, data, size);
 }
@@ -686,7 +686,7 @@ u8 *load_disc_file(const char *filename) {
 
 s32 read_disc_file_sectors(const char *filename, void *destination) {
     disc_read_filename = filename;
-    return TGStream::gsSctLoadFile(filename, (u8 *)destination);
+    return TGStream::gsSctLoadFile(filename, destination);
 }
 
 s32 get_resource_file_size(const char *filename) {
@@ -744,7 +744,7 @@ void run_frame() {
 }
 
 void TAdPlayerLoadGC::set_state(int state) {
-    TAdPlayerLoadGC::load_state = state;
+    load_state = state;
 }
 
 TObject *get_load_fade_task(void) {

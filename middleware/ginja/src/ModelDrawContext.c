@@ -36,9 +36,6 @@ void draw_ginja_model_with_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 fra
         ginja_draw_end_callback();
     }
 }
-#pragma push
-#pragma peephole off
-#pragma scheduling off
 void draw_ginja_motion_node_tree(NJS_OBJECT *node) {
     void *model;
     NJS_OBJECT *child;
@@ -60,7 +57,6 @@ void draw_ginja_motion_node_tree(NJS_OBJECT *node) {
         node = node->sibling;
     } while (node != NULL);
 }
-#pragma pop
 
 void copy_rotation_to_current_matrix(const GC_Mtx *src) {
     GC_Mtx *dst = current_matrix;
@@ -181,4 +177,3 @@ __declspec(section ".rodata") const u32 cached_blend_factor_table[8] = {0, 1, 2,
 
 
 GC_Mtx node_saved_matrix;
-

@@ -32,7 +32,7 @@
 const char *TAdTrialAgreementGC::name = "TAdTrialAgreementGC";
 
 TAdTrialAgreementGC::TAdTrialAgreementGC(TObject *parent) : TAdAgreementBaseGC(parent) {
-    m_name = TAdTrialAgreementGC::name;
+    m_name = name;
     scroll_window = NULL;
     if (check_card_file() != 0) {
         on_agree();

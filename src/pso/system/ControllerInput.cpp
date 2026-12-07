@@ -17,8 +17,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const u32 input_button_mask_table[14] = {
     BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,
@@ -260,31 +258,9 @@ void init_pad_state() {
     controller_polling_enabled = 1;
 }
 
-void copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source) {
-    ControllerInputContext *new_var;
-    ControllerInputContext *new_var2;
-    ControllerHoldFrameBlock *s;
-    ControllerHoldFrameBlock *d;
-    destination->buttons = source->buttons;
-    destination->not_held = source->not_held;
-    destination->pressed_buttons = source->pressed_buttons;
-    destination->released = source->released;
-    destination->trigger_r = source->trigger_r;
-    destination->trigger_l = source->trigger_l;
-    destination->stick_x = source->stick_x;
-    new_var = (new_var2 = destination);
-    new_var2->stick_y = source->stick_y;
-    destination->cstick_x = source->cstick_x;
-    new_var2->cstick_y = source->cstick_y;
-    new_var->stick_angle = source->stick_angle;
-    new_var2->cstick_angle = source->cstick_angle;
-    destination->stick_magnitude = source->stick_magnitude;
-    destination->cstick_magnitude = source->cstick_magnitude;
-    s = reinterpret_cast<ControllerHoldFrameBlock *>(source->hold_frames);
-    d = reinterpret_cast<ControllerHoldFrameBlock *>((new_var = new_var2)->hold_frames);
-    *d = *s;
-    destination->held_with_sticks = source->held_with_sticks;
-    new_var->pressed_with_sticks = source->pressed_with_sticks;
+ControllerInputContext *copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source) {
+    *destination = *source;
+    return destination;
 }
 
 void reset_controller_input_state(void) {
@@ -434,7 +410,7 @@ void update_controller_input(void) {
                         pad->cstick_y = 0;
                     }
                     magnitude = newton_sqrtf(__fmadds(stick_x, stick_x, stick_y * stick_y));
-                    if (0.0f != magnitude) {
+                    if (magnitude != 0.0f) {
                         magnitude *= 0.0078125f;
                     }
                     if (magnitude > 1.0f) {
@@ -442,7 +418,7 @@ void update_controller_input(void) {
                     }
                     pad->stick_magnitude = magnitude;
                     magnitude = newton_sqrtf(__fmadds(cstick_x, cstick_x, cstick_y * cstick_y));
-                    if (0.0f != magnitude) {
+                    if (magnitude != 0.0f) {
                         magnitude *= 0.0078125f;
                     }
                     if (magnitude > 1.0f) {
@@ -534,7 +510,7 @@ void update_keyboard_input_frame() {
 }
 
 s32 keyboard_read_key_checked(u8 key) {
-    return keyboard_check_and_read((s32)(key));
+    return keyboard_check_and_read((s32)key);
 }
 
 // Resets on the reset button while the disc is out; reports a pending reset unless a memory card is busy.
@@ -553,7 +529,7 @@ void update_pad_recalibration(void) {
         if ((controller_input_state.controllers[i].buttons & (BUTTON_B | BUTTON_START | BUTTON_X)) ==
             (BUTTON_B | BUTTON_START | BUTTON_X)) {
             pad_recalibration_hold_frames[i]++;
-            if (15.0 == (f64)pad_recalibration_hold_frames[i]) {
+            if ((f64)pad_recalibration_hold_frames[i] == 15.0) {
                 controller_reset_requested = 1;
                 for (j = 0; j < ARRAY_COUNT(channels); j++) {
                     PADRecalibrate(channels[j]);
@@ -691,8 +667,7 @@ s32 is_keyboard_key_pressed(u8 key) {
 
 s32 keyboard_is_key_down(s32 key) {
     s32 i;
-    s32 n;
-    n = hardware_keyboard_state.get_pending_count();
+    s32 n = hardware_keyboard_state.get_pending_count();
     for (i = 0; i < n; i++) {
         if ((u8)key == hardware_keyboard_state.get_pending_key(i)) {
             return 1;

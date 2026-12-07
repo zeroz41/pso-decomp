@@ -34,7 +34,7 @@ void free_global() {
 }
 
 TAdBackGC::TAdBackGC(TObject *parent) : TObject(parent) {
-    m_name = TAdBackGC::class_name;
+    m_name = class_name;
     m_depth = -400.0f;
     render_direct = 1;
 }
@@ -45,44 +45,44 @@ void TAdBackGC::run_task() {}
 
 void TAdBackGC::render() {
     if (render_direct == 0) {
-        if (defer_render() == 0) {
-            set_depth_buffer_settings_2();
-            goto draw;
+        if (defer_render() != 0) {
+            return;
         }
-    } else if (TMainTask::get_render_pass() != 1) {
-    draw:
-        draw_backdrop();
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 10);
-        draw_title_background_layer(&chr_select_ad_pic_2_texture_descriptor, 0, -1, m_depth);
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 6);
-        if (render_direct == 0) {
-            restore_saved_depth_alpha_state();
-        }
+        set_depth_buffer_settings_2();
+    } else if (TMainTask::get_render_pass() == 1) {
+        return;
+    }
+    draw_backdrop();
+    set_color_blending_mode(0, 8);
+    set_color_blending_mode(1, 10);
+    draw_title_background_layer(&chr_select_ad_pic_2_texture_descriptor, 0, -1, m_depth);
+    set_color_blending_mode(0, 8);
+    set_color_blending_mode(1, 6);
+    if (render_direct == 0) {
+        restore_saved_depth_alpha_state();
     }
 }
 
 void TAdBackGC::draw_backdrop() {
-    ColorLineVertex pos[4];
-    ColorLineList fan;
-    u32 col[4];
+    NJS_POINT2 pos[4];
+    NJS_POINT2COL fan;
+    NJS_COLOR col[4];
 
-    fan.verts = pos;
-    fan.colors = col;
+    fan.p = pos;
+    fan.col = col;
     fan.tex = NULL;
-    fan.count = 4;
-    fan.verts[0].x = 0.0f;
-    fan.verts[0].y = 0.0f;
-    fan.colors[0] = 0xFF;
-    fan.verts[1].x = 0.0f;
-    fan.verts[1].y = 479.0f;
-    fan.colors[1] = 0xFF;
-    fan.verts[2].x = 639.0f;
-    fan.verts[2].y = 479.0f;
-    fan.colors[2] = 0xFF;
-    fan.verts[3].x = 639.0f;
-    fan.verts[3].y = 0.0f;
-    fan.colors[3] = 0xFF;
-    draw_polygon_2d((NJS_POINT2COL *)&fan, 4, 3, this->m_depth - 0.01f);
+    fan.num = 4;
+    fan.p[0].x = 0.0f;
+    fan.p[0].y = 0.0f;
+    fan.col[0].color = 0xFF;
+    fan.p[1].x = 0.0f;
+    fan.p[1].y = 479.0f;
+    fan.col[1].color = 0xFF;
+    fan.p[2].x = 639.0f;
+    fan.p[2].y = 479.0f;
+    fan.col[2].color = 0xFF;
+    fan.p[3].x = 639.0f;
+    fan.p[3].y = 0.0f;
+    fan.col[3].color = 0xFF;
+    draw_polygon_2d(&fan, 4, 3, this->m_depth - 0.01f);
 }

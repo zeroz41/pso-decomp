@@ -28,6 +28,10 @@ LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);
 LAYOUT_ASSERT(BmlModelLoadRequestArchiveOffset, offsetof(BmlModelLoadRequest, resource) == 0xC);
 LAYOUT_ASSERT(BmlModelLoadRequestSizeOffset, offsetof(BmlModelLoadRequest, size) == 0x14);
 
+// The archive header buffer (bml_load_buffer). The loaders warn ("TOO LARGE BMLHEAD SIZE") when the
+// header's sector count exceeds this byte size.
+enum BmlHeaderBufferSize { BML_HEADER_BUFFER_SIZE = 0x4000 };
+
 extern "C" {
 char tmp_buf_name[32];
 u8 bml_load_state;
@@ -183,12 +187,12 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
                 return;
             }
             sectors = (((model_count + motion_count + 1) << 6) + 0x7FF) / 0x800;
-            if (sectors > 0x4000) {
+            if (sectors > BML_HEADER_BUFFER_SIZE) {
                 debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", sectors);
             }
             hdr = (BmlArchiveHeader *)bml_load_buffer;
             first = hdr->recs;
-            st.read_data(hdr, (s32)(sectors << 11));
+            st.read_data(hdr, sectors << 11);
             switch (hdr->compressed) {
             case 0x50:
                 bml_load_state = 1;
@@ -205,8 +209,8 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             rec = first;
             for (i = 0; i < model_count; i++, rec++) {
                 size = rec->size;
-                if (size > 0x40000) {
-                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", size - 0x40000);
+                if (size > TMP_BUF_SIZE) {
+                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
                 }
                 switch (bml_load_state) {
                 case 1:
@@ -257,8 +261,8 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             }
             for (j = 0; j < motion_count; j++, rec++) {
                 s32 sz = rec->size;
-                if (sz > 0x40000) {
-                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", sz - 0x40000);
+                if (sz > TMP_BUF_SIZE) {
+                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", sz - TMP_BUF_SIZE);
                 }
                 switch (bml_load_state) {
                 case 1: {
@@ -351,8 +355,8 @@ s32 BmlResource::LoadBinModel(const char *name, s32 index) {
         file_debug_printf("LoadBinModel: %s load failed.", name);
         return 0;
     }
-    if (size > 0x40000) {
-        file_debug_printf("LoadBinModel: tmpbuf overflow(%x)", size - 0x40000);
+    if (size > TMP_BUF_SIZE) {
+        file_debug_printf("LoadBinModel: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
     }
     read_disc_file_sectors(name, lobby_download_buffer);
     LoadBinModelSub(this, size, index, lobby_download_buffer);
@@ -373,8 +377,8 @@ s32 BmlResource::LoadBinMotion(const char *name, s32 index) {
         file_debug_printf("LoadBinMotion: %s load failed.", name);
         return 0;
     }
-    if (size > 0x40000) {
-        file_debug_printf("LoadBinMotion: tmpbuf overflow(%x)", size - 0x40000);
+    if (size > TMP_BUF_SIZE) {
+        file_debug_printf("LoadBinMotion: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
     }
     offset = 0;
     data = static_cast<NJS_MOTION *>(allocate_bml_chunk(lobby_download_buffer, &offset, (u32 *)&tag));
@@ -428,15 +432,14 @@ void LoadBinModelCallBack(void *context) {
     BmlModelLoadRequest *request = static_cast<BmlModelLoadRequest *>(context);
     char name[32];
     BmlTextureLoadRequest params;
-    u32 i;
+    u32 i = 0;
     u32 tag;
     void *handle;
     void *data;
     s32 r;
     NJS_TEXLIST **slot;
-    i = 0;
     while (i < request->size) {
-        data = request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &i, &tag);
+        data = request->resource->allocate_bml_chunk(lobby_download_buffer, &i, &tag);
         switch (tag) {
         case FOURCC('N', 'J', 'T', 'L'):
             slot = request->texture;
@@ -470,8 +473,7 @@ void LoadBinMotionCallBack(void *context) {
     u32 kind;
     *request->motion = NULL;
     position = 0;
-    NJS_MOTION *data =
-        (NJS_MOTION *)request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &position, &kind);
+    NJS_MOTION *data = (NJS_MOTION *)request->resource->allocate_bml_chunk(lobby_download_buffer, &position, &kind);
     if (data == 0) {
         file_debug_printf("LoadBinMotionCallBack: Illegal format.");
     }
@@ -501,8 +503,8 @@ void check_bin_model_loaded(BmlResource *resource) {
 }
 
 void init_download_buffers() {
-    bml_load_buffer = static_cast<u8 *>(xmalloc(0x4000));
-    lobby_download_buffer = (u8 *)alloc(0x40000);
+    bml_load_buffer = static_cast<u8 *>(xmalloc(BML_HEADER_BUFFER_SIZE));
+    lobby_download_buffer = (u8 *)alloc(TMP_BUF_SIZE);
     reset_gstream_globals();
     tmp_buf_free_flag = 1;
     tmp_buf_name[0] = 0;
@@ -536,13 +538,13 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             return -1;
         }
         n = ((bml->model_count + bml->motion_count + 1) * 64 + 0x7FF) / 0x800;
-        if (n > 0x4000) {
+        if (n > BML_HEADER_BUFFER_SIZE) {
             debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", n);
         }
         bml_archive_header = reinterpret_cast<BmlArchiveHeader *>(bml_load_buffer);
         bml_header_record_ptr = bml_archive_header->recs;
         ADXF_ReadNw(lobby_bml_file_handle, n, bml_load_buffer);
-        set_read_params(&lobby_bml_file_handle, (int)n, bml_archive_header);
+        set_read_params(&lobby_bml_file_handle, n, bml_archive_header);
         bml->load_state = BmlResource::LOAD_STATE_READ_HEADER;
     case BmlResource::LOAD_STATE_READ_HEADER:
         if (bml->flags & 0x200) {
@@ -573,7 +575,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             case 0:
             case 1:
                 ADXF_ReadNw(lobby_bml_file_handle, n, lobby_bml_read_buffer);
-                set_read_params(&lobby_bml_file_handle, (int)n, lobby_bml_read_buffer);
+                set_read_params(&lobby_bml_file_handle, n, lobby_bml_read_buffer);
                 break;
             default:
                 file_debug_printf("TBinModel: Illegal File Format");
@@ -622,7 +624,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             case 0:
             case 1:
                 ADXF_ReadNw(lobby_bml_file_handle, n, lobby_bml_read_buffer);
-                set_read_params(&lobby_bml_file_handle, (int)n, lobby_bml_read_buffer);
+                set_read_params(&lobby_bml_file_handle, n, lobby_bml_read_buffer);
                 break;
             default:
                 file_debug_printf("TBinModel: Illegal File Format");
@@ -683,7 +685,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                     bml_header_record_ptr++;
                 } else {
                     ADXF_ReadNw(lobby_bml_file_handle, n, lobby_bml_read_buffer);
-                    set_read_params(&lobby_bml_file_handle, (int)n, lobby_bml_read_buffer);
+                    set_read_params(&lobby_bml_file_handle, n, lobby_bml_read_buffer);
                 }
             } else {
                 bml->models[bml_load_entry_index].flags |= 2;
@@ -742,7 +744,7 @@ void BmlResource::LoadTextureSub(const char *filename, s32 index) {
     s32 size;
     change_file_extension(buf, const_cast<char *>(filename), "gvm");
     size = TGStream::gsSctLoadFile(buf, lobby_download_buffer);
-    if (size > 0x40000) {
+    if (size > TMP_BUF_SIZE) {
         file_debug_printf("LoadTextureSub: %s too large.", buf);
     } else if (size > 0) {
         load_gvm_texture_archive(lobby_download_buffer, models[index].texlist);
@@ -804,7 +806,7 @@ s32 tmp_buf_release(const char *name) {
 }
 
 void tmp_buf_release_if_owner(const char *name) {
-    if (((s32)tmp_buf_free_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
+    if ((tmp_buf_free_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
         tmp_buf_free_flag = 1;
         tmp_buf_name[0] = 0;
     }
@@ -828,5 +830,5 @@ NJS_MOTION *get_bml_motion(BmlResource *resource, s32 index) {
 
 // Whether the archive has finished loading (set_flag_and_notify sets 0x400 in its flags).
 s32 is_bml_loaded(BmlResource *resource) {
-    return (resource->flags >> 10) & 1;
+    return (resource->flags & 0x400) != 0;
 }

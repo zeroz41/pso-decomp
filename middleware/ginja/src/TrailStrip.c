@@ -4,9 +4,6 @@
 #include <dolphin/gx.h>
 
 
-#pragma scheduling off
-
-
 void draw_trail_strip(TrailStripVertex *vertices, s32 count, s32 mode) {
     setup_world_color_draw(mode);
     draw_untextured_trail_strip(vertices, count);
@@ -19,9 +16,8 @@ void reset_player_transform(void) {
 
 void draw_untextured_trail_strip(TrailStripVertex *vertices, int count) {
     s32 n;
-    TrailStripVertex *v;
+    TrailStripVertex *v = vertices;
     u32 c;
-    v = vertices;
     n = (s32)count;
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT4, n);
     for (; n != 0; n--) {

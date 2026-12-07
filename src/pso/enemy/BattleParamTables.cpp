@@ -52,9 +52,9 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
     f32 scale;
     u32 elapsed;
     DateStamp date;
-    ColorLineList lines;
-    u32 colors[3];
-    ColorLineVertex verts[3];
+    NJS_POINT2COL lines;
+    NJS_COLOR colors[3];
+    NJS_POINT2 verts[3];
     s32 pulse;
     f32 progress;
     f32 bar_end;
@@ -94,19 +94,19 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         }
         progress = 163.0f * (frames % 2592);
         progress /= 2592.0f;
-        lines.verts = verts;
-        lines.colors = colors;
+        lines.p = verts;
+        lines.col = colors;
         lines.tex = 0;
-        lines.count = 3;
-        lines.colors[0] = color | 0xFF00;
-        lines.colors[1] = color | 0xFF00;
-        lines.colors[2] = color | 0xFF00;
+        lines.num = 3;
+        lines.col[0].color = color | 0xFF00;
+        lines.col[1].color = color | 0xFF00;
+        lines.col[2].color = color | 0xFF00;
         if (clock_bar_pulse > 0.5f) {
             pulse = 2.0f * (255.0f * (1.0f - clock_bar_pulse));
         } else {
             pulse = 255.0f * (2.0f * clock_bar_pulse);
         }
-        lines.colors[1] |= (pulse & 0xFF) | ((pulse << 16) & 0xFF0000);
+        lines.col[1].color |= (pulse & 0xFF) | ((pulse << 16) & 0xFF0000);
         bar_end = x + progress;
         bar_y = 18.0f + y;
         verts[0].x = bar_end;
@@ -121,9 +121,8 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
 
 void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
     f32 scale;
-    f32 clamped;
+    f32 clamped = alpha;
     u32 color;
-    clamped = alpha;
     if (!(clamped <= 0.0f)) {
         if (clamped > 1.0f) {
             clamped = 1.0f;
@@ -132,7 +131,7 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
         color = calc_alpha_shifted(clamped);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             TLobby::close_result_windows();
-            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, (f32)(-1.0f + y), scale);
+            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, -1.0f + y, scale);
         }
     }
 }
@@ -156,7 +155,7 @@ s32 get_clock_frames() {
     }
     secs = (mins + secs) * 60;
     secs = d.second + secs;
-    s32 t = (s32)(30.0f * ((f32)(secs)));
+    s32 t = (s32)(30.0f * ((f32)secs));
     t += base;
     return t;
 }
@@ -185,7 +184,7 @@ f32 calc_result_offset() {
     offset = 0.0f;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::close_result_windows();
-        offset -= (f32)(u32)get_name_text_width(get_shared_text_buffer());
+        offset -= (f32)get_name_text_width(get_shared_text_buffer());
     }
     return offset;
 }
@@ -210,12 +209,9 @@ s32 parse_two_digit_number(const char *text) {
 }
 
 s32 calc_time_from_hms(char *time) {
-    s32 hours;
-    s32 minutes;
-    s32 seconds;
-    hours = parse_two_digit_number(time + 12);
-    minutes = hours * 60 + parse_two_digit_number(time + 15);
-    seconds = minutes * 60 + parse_two_digit_number(time + 18);
+    s32 hours = parse_two_digit_number(time + 12);
+    s32 minutes = hours * 60 + parse_two_digit_number(time + 15);
+    s32 seconds = minutes * 60 + parse_two_digit_number(time + 18);
     return (s32)(30.0f * (f32)seconds);
 }
 
@@ -343,7 +339,7 @@ void set_battle_param_difficulty(s32 difficulty) {
     clamped = difficulty;
     if (clamped < 0) {
         clamped = 0;
-    } else if ((s32)enable_v2_features != 0) {
+    } else if (enable_v2_features != 0) {
         if (clamped >= 4) {
             clamped = 3;
         }
@@ -390,13 +386,7 @@ BattleMovementParams *dispatch_shared_handler_a(s32 index) {
 }
 
 s32 is_valid_battle_param_index(s32 index) {
-    u8 valid;
-
-    valid = 0;
-    if ((index >= 0) && (index < 96)) {
-        valid = 1;
-    }
-    return valid;
+    return (index >= 0) && (index < 96);
 }
 
 player_stats &player_stats::operator=(player_stats &src) {
@@ -521,11 +511,10 @@ void set_enemy_movement_data(BattleMovementParams *params) {
 
 void load_battle_param_entry(void) {
     s32 idx;
-    const char *name;
+    const char *name = "BattleParamEntry.dat";
     BattleParameterFile *file;
     BattleParameterBank *dst;
     BattleParameterBank *bank;
-    name = "BattleParamEntry.dat";
     if (is_online()) {
         name = "BattleParamEntry_on.dat";
     }
@@ -546,7 +535,7 @@ void load_battle_param_entry(void) {
         read_disc_file(name, file);
         idx = battle_parameter_difficulty;
         bank = (dst = battle_parameter_buffer);
-        move_data(((dst->stats)), (file->stats[idx]), sizeof(dst->stats));
+        move_data(dst->stats, file->stats[idx], sizeof(dst->stats));
         {
             player_stats *p = dst->stats;
             s32 i;
@@ -555,7 +544,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->attacks)), ((u8 *)file->attacks + idx * sizeof(dst->attacks)), sizeof(dst->attacks));
+        move_data(bank->attacks, (u8 *)file->attacks + idx * sizeof(dst->attacks), sizeof(dst->attacks));
         {
             AttackParams *p = bank->attacks;
             s32 i;
@@ -564,7 +553,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->resistances)), ((u8 *)file->resistances + idx * sizeof(dst->resistances)),
+        move_data(bank->resistances, (u8 *)file->resistances + idx * sizeof(dst->resistances),
                   sizeof(dst->resistances));
         {
             s32 i;
@@ -574,7 +563,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->movement)), ((u8 *)file->movement + idx * sizeof(dst->movement)), sizeof(dst->movement));
+        move_data(bank->movement, (u8 *)file->movement + idx * sizeof(dst->movement), sizeof(dst->movement));
         {
             s32 i;
             BattleMovementParams *p = bank->movement;

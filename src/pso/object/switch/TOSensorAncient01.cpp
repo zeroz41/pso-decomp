@@ -171,7 +171,7 @@ void TOSensorAncient01::update_switch_on() {
     spin_angle += 1310.0f;
     update_pulse_value();
     if (lamp_timer > 0) {
-        lamp_timer = lamp_timer - 1;
+        lamp_timer -= 1;
         return;
     }
     lamp_timer = 0;
@@ -179,7 +179,7 @@ void TOSensorAncient01::update_switch_on() {
 }
 
 void TOSensorAncient01::update_switch_off() {
-    spin_angle = spin_angle + 0x28F;
+    spin_angle += 0x28F;
     update_pulse_value();
 }
 
@@ -188,13 +188,13 @@ void TOSensorAncient01::update_pulse_value() {
         pulse_offset += 0.26666668f;
         if (4.0f < pulse_offset) {
             pulse_offset = 4.0f;
-            pulse_flags = pulse_flags & ~1;
+            pulse_flags &= ~1;
         }
     } else {
-        pulse_offset = pulse_offset - 0.26666668f;
+        pulse_offset -= 0.26666668f;
         if (pulse_offset < 0.0f) {
             pulse_offset = 0.0f;
-            pulse_flags = pulse_flags | 1;
+            pulse_flags |= 1;
         }
     }
 }

@@ -151,15 +151,15 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     if (base_stats != NULL) {
         stat_block = base_stats;
         bound_stats_for_hp = stat_block;
-        this->hpmax = (s16)(bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
-        this->hp = (s16)this->hpmax;
+        this->hpmax = bound_stats_for_hp->stats.hp + bound_stats_for_hp->level;
+        this->hp = this->hpmax;
         if (has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
             bound_stats_for_tp = stat_block;
-            this->tpmax = (s16)(bound_stats_for_tp->stats.mst + bound_stats_for_tp->level);
-            this->tp = (s16)this->tpmax;
+            this->tpmax = bound_stats_for_tp->stats.mst + bound_stats_for_tp->level;
+            this->tp = this->tpmax;
         }
     } else if (stat_block == NULL) {
         return 0;
@@ -187,13 +187,13 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     dfp = stat_block->stats.dfp + param_block->value_1c;
     this->dfp = dfp;
     this->base_dfp = dfp;
-    this->ata = (s16)(stat_block->stats.ata + attack_params->get_ata());
-    this->lck = (s16)stat_block->stats.lck;
-    this->element_resist[ELEMENT_FIRE] = (s16)param_block->values[1];
-    this->element_resist[ELEMENT_THUNDER] = (s16)param_block->values[3];
-    element_resist[ELEMENT_ICE] = (s16)param_block->values[2];
-    this->element_resist[ELEMENT_DARK] = (s16)param_block->values[5];
-    element_resist[ELEMENT_LIGHT] = (s16)param_block->values[4];
+    this->ata = stat_block->stats.ata + attack_params->get_ata();
+    this->lck = stat_block->stats.lck;
+    this->element_resist[ELEMENT_FIRE] = param_block->values[1];
+    this->element_resist[ELEMENT_THUNDER] = param_block->values[3];
+    element_resist[ELEMENT_ICE] = param_block->values[2];
+    this->element_resist[ELEMENT_DARK] = param_block->values[5];
+    element_resist[ELEMENT_LIGHT] = param_block->values[4];
     this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
@@ -480,7 +480,7 @@ void TObjEnemy::update_prev_position() {
     VecCopy(&this->body_center, &this->position);
     stat_block = this->stat_block;
     if (stat_block != NULL) {
-        this->body_center.y = (f32)__fmadds(0.5f, stat_block->proportions, this->body_center.y);
+        this->body_center.y = __fmadds(0.5f, stat_block->proportions, this->body_center.y);
     }
 }
 
@@ -587,7 +587,7 @@ void TObjEnemy::apply_enemy_state(EnemyStateRecord *state) {
 
 void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     s32 flags;
-    StatStatusReceipt p;
+    DirectAttackPayload p;
     this->hp = this->hpmax - record->damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         flags = record->flags & ~ACTOR_STATUS_AILMENT_MASK;
@@ -614,7 +614,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     switch (p.kind) {
     case ATTACK_KIND_SHIFTA:
     case ATTACK_KIND_JELLEN: {
-        StatStatusReceipt status = p;
+        DirectAttackPayload status = p;
         apply_attack_stat_status(&status);
         break;
     }
@@ -626,7 +626,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     switch (p.kind) {
     case ATTACK_KIND_DEBAND:
     case ATTACK_KIND_ZALURE: {
-        StatStatusReceipt status = p;
+        DirectAttackPayload status = p;
         apply_defense_stat_status(&status);
         break;
     }
@@ -635,8 +635,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
 
 s32 TObjEnemy::sync_enemy_state(s32 status) {
     EnemyStateRecord pkt;
-    s32 ret;
-    ret = 0;
+    s32 ret = 0;
     if (this->entity_id >= FIRST_ENEMY_ID && this->entity_id < FIRST_OBJECT_ID) {
         this->exchange_object_state(&pkt, 1);
         pkt.damage = this->hpmax - this->hp;
@@ -861,7 +860,7 @@ s32 TObjEnemy::remap_sound_for_area(s32 sound_id) {
 }
 
 const char *TObjEnemy::get_name() {
-    return (const char *)enemy_name_for_rt_index(this->rt_index);
+    return enemy_name_for_rt_index(this->rt_index);
 }
 
 void TObjEnemy::render_shadows() {

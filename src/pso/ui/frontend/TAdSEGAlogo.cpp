@@ -16,8 +16,6 @@
 #include "pso/ui/TLogo.h"
 #include "pso/ui/TCharSaveSequence.h"
 
-#pragma push
-#pragma const_strings off
 // The logo textures: eight ADX, eight SEGA and eight Sonic Team frames.
 NJS_TEXNAME texture_logo_e_texnames[24] = {
     { "gc_adx01", 0, 0 },      { "gc_adx02", 0, 0 },      { "gc_adx03", 0, 0 },      { "gc_adx04", 0, 0 },
@@ -29,7 +27,6 @@ NJS_TEXNAME texture_logo_e_texnames[24] = {
 };
 __declspec(section ".data") NJS_TEXLIST texture_logo_e_descriptor = { texture_logo_e_texnames, 24 };
 const char *TAdSEGAlogo::class_name = "TAdSEGAlogo";
-#pragma pop
 
 NJS_TEXLIST *logo_texture_e_handle;
 int TAdSEGAlogo::state;
@@ -37,7 +34,7 @@ int sega_logo_done_flag;
 
 void TLogo::request_exit(TObject *fade) {
     fade->queue_destruction();
-    TLogo::exit_requested_flag = 1;
+    exit_requested_flag = 1;
 }
 
 void register_texture_logo_e(void) {
@@ -53,9 +50,9 @@ void free_held_object() {
 }
 
 TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
-    m_name = TAdSEGAlogo::class_name;
+    m_name = class_name;
     m_wait_frames = 0;
-    TAdSEGAlogo::state = LOGO_STATE_FADE_IN;
+    state = LOGO_STATE_FADE_IN;
     sega_logo_done_flag = 0;
     init_logo_state(0);
     new TScreenFadeIn(tl_00, request_destroy);
@@ -64,13 +61,13 @@ TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
 TAdSEGAlogo::~TAdSEGAlogo() {}
 
 void TAdSEGAlogo::run_task() {
-    switch (TAdSEGAlogo::state) {
+    switch (state) {
     case LOGO_STATE_FADE_IN:
         break;
     case LOGO_STATE_SHOW:
         if ((f32)++m_wait_frames > 60.0f) {
-            TAdSEGAlogo::state = LOGO_STATE_FADE_OUT;
-            new TScreenFadeOut(tl_00, TAdSEGAlogo::destroy_and_mark_done);
+            state = LOGO_STATE_FADE_OUT;
+            new TScreenFadeOut(tl_00, destroy_and_mark_done);
         }
         break;
     case LOGO_STATE_FADE_OUT:
@@ -84,7 +81,7 @@ void TAdSEGAlogo::render() {
 
 void TAdSEGAlogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    TAdSEGAlogo::state = LOGO_STATE_SHOW;
+    state = LOGO_STATE_SHOW;
 }
 
 void TAdSEGAlogo::destroy_and_mark_done(TObject *fade) {

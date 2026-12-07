@@ -102,7 +102,7 @@ struct TObjEneMoja : public TObjEnemy {
     f32 jumpChance;
     TAttackTraceStrip *attack_trace;
     RenderFadeState camera_fades[4];
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     static void free_resources();
     s32 calc_technique_level();
     void select_rare_variant();

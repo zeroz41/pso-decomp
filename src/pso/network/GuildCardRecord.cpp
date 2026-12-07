@@ -71,9 +71,8 @@ void copy_recv_port(void *dst, void *src) {
 }
 
 void find_and_load_com_card(u32 serial) {
-    s32 n;
+    s32 n = TLobby::get_com_card_data();
     s32 i;
-    n = TLobby::get_com_card_data();
     for (i = 0; i < n; i++) {
         if (serial == TLobby::get_com_card_entry(i)->get_serial())
             break;
@@ -85,7 +84,6 @@ void find_and_load_com_card(u32 serial) {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 GuildCardRecord *GuildCardRecord::copy_com_card_entry(GuildCardRecord *src) {
     *this = *src;
@@ -210,8 +208,7 @@ void add_found_user_com_card(TUserAns &response) {
 
 s32 remove_com_card_by_id(u32 id) {
     s32 i;
-    s32 n;
-    n = TLobby::get_com_card_data();
+    s32 n = TLobby::get_com_card_data();
     for (i = 0; i < n; i++) {
         if (id == ((u32)TLobby::get_com_card_entry(i)->get_id())) {
             remove_com_card_entry(i);
@@ -227,11 +224,11 @@ s32 remove_com_card_by_id(u32 id) {
 
 void TLobby::reset_com_card_list() {
     com_card_entry_count = 0;
-    TLobby::clear_flag_bit2();
+    clear_flag_bit2();
 }
 
 void TLobby::reset_state() {
-    TLobby::reset_com_card_list();
+    reset_com_card_list();
 }
 
 #include "pso/network/GuildCardRecordHelpers.h"

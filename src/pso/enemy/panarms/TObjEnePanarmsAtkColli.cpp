@@ -118,7 +118,7 @@ void TObjEnePanarmsAtkColli::hit_enemy(TObjChara *enemy) {
     attack.power = attack_power;
     if (last_hit_enemy != enemy) {
         f32 damage = enemy->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-        if (0.0f != damage) {
+        if (damage != 0.0f) {
             enemy->apply_knockback_from_attacker(this, damage);
         }
         last_hit_enemy = enemy;
@@ -130,15 +130,12 @@ void TObjEnePanarmsAtkColli::hit_player(TObjChara *player) {
     attack.power = attack_power;
     if (last_hit_player != player) {
         f32 damage = player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-        if (0.0f != damage) {
+        if (damage != 0.0f) {
             player->apply_knockback_from_attacker(this, damage);
         }
         last_hit_player = player;
     }
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     Vec step;
@@ -152,7 +149,7 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     VecCopy(&step, &prev_position);
     subtract_vector(&step, &position);
     len = vector_length(&step);
-    if (0.0f == len) {
+    if (len == 0.0f) {
         step.x = 1.0f;
     }
     normalize_vector(&step);
@@ -182,8 +179,6 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEnePanarmsAtkColli::check_radius_collisions() {
     s32 i;
@@ -243,7 +238,7 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
         attack_power = 0.0f;
     }
     this->velocity.y = 0.0f;
-    if (0.0f == vector_length(&this->velocity)) {
+    if (vector_length(&this->velocity) == 0.0f) {
         this->velocity.x = 1.0f;
     }
     normalize_vector(&this->velocity);
@@ -253,13 +248,13 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
         radius = 5.0f;
         radius_growth = 1.0416666f;
         lifetime = 12;
-        speed = *(const volatile f32 *)&panarms_beam_up_speed;
+        speed = *(const f32 *)&panarms_beam_up_speed;
         break;
     case 1:
         radius = 5.0f;
         radius_growth = 0.0f;
         lifetime = 12;
-        speed = *(const volatile f32 *)&panarms_beam_down_speed;
+        speed = *(const f32 *)&panarms_beam_down_speed;
         break;
     }
     this->velocity.x *= speed;

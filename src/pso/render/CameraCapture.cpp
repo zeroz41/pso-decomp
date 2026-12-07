@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <ginja/gjSystem.h>
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <dolphin/mtx.h>
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/gx/GXManage.h>
@@ -162,7 +162,7 @@ void set_viewport_captured() {
 }
 
 s32 is_screen_bw_requested() {
-    return (camera_capture_flags >> 4) & 1;
+    return (camera_capture_flags & CAPTURE_SCREEN_BW) != 0;
 }
 
 void clear_screen_bw_request() {
@@ -348,9 +348,8 @@ void draw_screen_quad(u32 argb, s32 cropped, f32 border) {
 }
 
 s32 is_shadow_pass_active() {
-    s32 active;
+    s32 active = 1;
     s32 client_id;
-    active = 1;
     if (!is_shadow_pass_requested()) {
         return 0;
     }
@@ -412,7 +411,7 @@ void begin_shadow_map_pass() {
     dir.x = camera_ctrl_instance->tgt.x - camera_ctrl_instance->pos.x;
     dir.y = camera_ctrl_instance->tgt.y - camera_ctrl_instance->pos.y;
     dir.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
-    if (0.0f != vec_squared_length(&dir)) {
+    if (vec_squared_length(&dir) != 0.0f) {
         normalize_vector(&dir);
         shadow_light_position.x = __fmadds(0.4f, 256.0f * dir.x, camera_ctrl_instance->pos.x);
         shadow_light_position.y = camera_ctrl_instance->pos.y;
@@ -483,9 +482,8 @@ void bind_shadow_map_texture() {
 f32 calc_camera_vertical_fov() {
     f32 fov;
     f32 cos_half;
-    f32 vertical;
+    f32 vertical = 11832.0f;
     s32 half;
-    vertical = 11832.0f;
     if (camera_ctrl_instance != NULL) {
         fov = (f32)camera_ctrl_instance->fov;
         fov *= 0.85f;
@@ -495,9 +493,6 @@ f32 calc_camera_vertical_fov() {
     }
     return vertical;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     GC_Mtx mtx;
@@ -526,8 +521,6 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     }
 }
 
-#pragma pop
-
 void TScene::apply_single_screen_state() {
     if (!is_split_screen() && is_shadow_pass_active()) {
         model_render_flags &= ~0x80000;
@@ -547,7 +540,7 @@ void load_projection_tex_matrix(s32 rotation_y) {
         rotate_matrix_y(NULL, rotation_y);
         fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
-            C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
+            C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f - offset_x, 0.5f - offset_y);
         } else {
             C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
         }
@@ -568,7 +561,7 @@ void load_projected_texture_matrix(f32 aspect) {
         push_matrix();
         fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
-            C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
+            C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, 0.5f - offset_x, 0.5f - offset_y);
         } else {
             C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, 0.5f, 0.5f);
         }
@@ -685,16 +678,13 @@ TLiveCameraView::TLiveCameraView(TObject *parent, s32 id, const Vec *eye, const 
 
 TLiveCameraView::~TLiveCameraView() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TLiveCameraView::render_shadows() {
     if (!is_split_screen()) {
         TCameraCtrl::restore_full_screen_view();
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
         Vec up = { 0.0f, 1.0f, 0.0f };
-        set_perspective_projection_from_fov((camera_ctrl_instance->fov), 1.1333334f, 1.0f, 21000.0f);
+        set_perspective_projection_from_fov(camera_ctrl_instance->fov, 1.1333334f, 1.0f, 21000.0f);
         set_camera_look_at(&eye, &target, &up);
         if (camera_ctrl_instance != NULL) {
             Vec dir;
@@ -725,8 +715,6 @@ void TLiveCameraView::render_shadows() {
         camera_ctrl_instance->setup_default_view(0);
     }
 }
-
-#pragma pop
 
 void TLiveCameraView::run_task() {}
 
@@ -829,23 +817,15 @@ void TLiveCameraView::disable() {
     flags |= 4;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void draw_capture_caption_bar() {
     QuadSpriteRect rect;
-    f32 y;
-    f32 x;
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(0, -1);
     begin_screen_draw(1);
-    x = 192.0f;
-    y = 315.0f;
-    rect.x0 = x;
-    rect.y0 = y;
-    rect.x1 = x + 256.0f;
-    rect.y1 = y + 19.0f;
+    rect.x0 = 192.0f;
+    rect.y0 = 315.0f;
+    rect.x1 = rect.x0 + 256.0f;
+    rect.y1 = rect.y0 + 19.0f;
     rect.u0 = 0.0f;
     rect.v0 = 0.9254902f;
     rect.u1 = 1.0f;
@@ -853,5 +833,3 @@ void draw_capture_caption_bar() {
     draw_textured_quad_at_depth(&rect.x0, 0.5f);
     end_screen_draw();
 }
-
-#pragma pop

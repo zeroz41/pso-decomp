@@ -13,7 +13,6 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "fused.h"
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 // Screen positions and scales of the word-select quad sets (word_select_quad_points), set up by
@@ -63,9 +62,8 @@ TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() {
     return new TWindowDD_WS_ScrollBar;
 }
 
-TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar()
-    : TWindowBase((u8 *)&scroll_bar_descriptor, 4, (u8 *)&scroll_bar_position) {
-    m_name = TWindowDD_WS_ScrollBar::class_name;
+TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar() : TWindowBase(&scroll_bar_descriptor, 4, &scroll_bar_position) {
+    m_name = class_name;
     count = 6.0f;
     visible_count = 6.0f;
     first_index = 0.0f;
@@ -94,12 +92,12 @@ void TWindowDD_WS_ScrollBar::run_task() {
 
 void TWindowDD_WS_ScrollBar::render() {
     WindowDrawContext *rect = draw_default_entry();
-    WindowVertex verts[8];
+    NJS_TEXTURE_VTX verts[8];
     f32 quad[8];
     s32 tex;
     s32 i;
     NJS_POINT2 *uv;
-    WindowVertex *v;
+    NJS_TEXTURE_VTX *v;
     f32 z;
     f32 s;
     f32 half;

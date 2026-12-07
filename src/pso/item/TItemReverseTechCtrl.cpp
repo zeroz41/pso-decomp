@@ -42,9 +42,8 @@ void TItemReverseTechCtrl::run_task() {
     s32 letter;
     ReverseTechCode *code;
     s32 *progress;
-    s32 key;
+    s32 key = keyboard_get_ascii_key();
     s32 i;
-    key = keyboard_get_ascii_key();
     if (key >= 'a' && key <= 'z') {
         letter = key - 'a';
     } else if (key >= 'A' && key <= 'Z') {

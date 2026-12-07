@@ -12,14 +12,14 @@
 
 TItemShootPlantainHugeFan::~TItemShootPlantainHugeFan() {}
 
-TItem *TItemWeaponPlantainHugeFan::create(u8 *item) {
+TItem *TItemWeaponPlantainHugeFan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPlantainHugeFan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_item_shoot_model;
     shot_speed = 10.0f;
@@ -29,10 +29,10 @@ TItemWeaponPlantainHugeFan::~TItemWeaponPlantainHugeFan() {}
 
 void TItemWeaponPlantainHugeFan::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
-        ((TItemWeapon *)this)->launch_rare_weapon_special(NULL, 1, 1.0f);
+        launch_rare_weapon_special(NULL, 1, 1.0f);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 TItemShoot *create_item_shoot_model(TItemWeapon *weapon, const Vec *origin, const Vec *end, f32 frames) {
@@ -49,7 +49,7 @@ TItemShootPlantainHugeFan::TItemShootPlantainHugeFan(TItemWeapon *owner, const V
 }
 
 void TItemShootPlantainHugeFan::hook() {
-    rot.z = rot.z + ANGLE_DEGREES(72);
+    rot.z += ANGLE_DEGREES(72);
 }
 
 void TItemShootPlantainHugeFan::render() {

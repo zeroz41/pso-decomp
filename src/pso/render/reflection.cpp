@@ -64,12 +64,10 @@ Vec sora_reflection_ray_direction = { 0.0f, 1.0f, 0.0f };
 
 s32 find_reflective_floor(const Vec *pos, ReflectionPlane *plane) {
     Vec probe;
-    s32 area;
-    s32 mask;
+    s32 area = get_current_floor_area();
+    s32 mask = 0x56EF;
     CsnHit *hit;
     CsnContact *contact;
-    area = get_current_floor_area();
-    mask = 0x56EF;
     if (area == AREA_BARBA_RAY) {
         mask = 0x4000;
     }
@@ -164,7 +162,7 @@ s32 set_reflection_scissor(const Vec *point, s32) {
     restore_render_scissor(1);
     project_world_to_screen(NULL, point, &v.x);
     if (v.y >= 0.0f && v.y <= 480.0f) {
-        GXSetScissor(0, (s32)((u32)v.y), 640, (s32)((u32)(480.0f - v.y)));
+        GXSetScissor(0, (s32)(u32)v.y, 640, (s32)((u32)(480.0f - v.y)));
         return 1;
     }
     return 0;
@@ -221,16 +219,15 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     Vec a;
     Vec b;
     Vec d;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(local_client_id);
     CsnHit *r;
     CsnContact *e;
     f32 scale;
-    p = get_player_by_client_id(local_client_id);
     if (p == 0)
         return 0;
     scale = 80.0f;
     if (get_current_floor_area() == AREA_SEABED_UPPER) {
-        if ((s16)p->get_room() == 90) {
+        if (p->get_room() == 90) {
             scale = 300.0f;
         } else {
             scale = 80.0f;
@@ -243,7 +240,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     d.x = b.x - pos->x;
     d.z = b.z - pos->z;
     d.y = b.y - pos->y;
-    if (0.0f == vec_squared_length(&d)) {
+    if (vec_squared_length(&d) == 0.0f) {
         plane.point.x = pos->x;
         plane.point.y = pos->y;
         plane.point.z = pos->z;
@@ -253,7 +250,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
         reflect_matrix_in_plane(NULL, &plane);
         return 1;
     }
-    if (0.0f == sora_reflection_ray_direction.x && 0.0f == sora_reflection_ray_direction.z) {
+    if (sora_reflection_ray_direction.x == 0.0f && sora_reflection_ray_direction.z == 0.0f) {
         r = csnVecterUnder(&a, mask);
     } else {
         r = csnVector(&a, &b, mask);
@@ -289,7 +286,7 @@ void end_projection_texture(s32 flags) {
         set_ginja_post_tev_stage_count(0);
         set_ginja_post_texgen_count(0);
         set_global_effect_state(0);
-        model_render_flags &= 0xFFF7FFFF;
+        model_render_flags &= ~0x80000;
     }
 }
 
@@ -304,7 +301,7 @@ void setup_projection_texture(Vec *, Angle3 *, u32 flags) {
             push_matrix();
             fov_y = (f32)(reflection_angle_to_degrees * calc_camera_vertical_fov());
             if (TCameraCtrl::is_view_offset()) {
-                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - x), (f32)(0.5f - y));
+                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f - x, 0.5f - y);
             } else {
                 C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
             }
@@ -360,7 +357,7 @@ void TFloorReflection::render_shadows() {
         scene_sora_recon_active_flag = 0;
         if (is_boss_area()) {
             if (p != NULL) {
-                ((TMainTask *)((u8 *)&main_task))->render_object_layers(2);
+                main_task.render_object_layers(2);
                 if (get_current_floor_area() == AREA_BARBA_RAY) {
                     c3.point.x = p->position.x;
                     c3.point.y = p->position.y;
@@ -370,12 +367,12 @@ void TFloorReflection::render_shadows() {
                     c3.normal.z = c3.normal.x;
                     push_matrix();
                     reflect_matrix_in_plane(NULL, &c3);
-                    ((TMainTask *)((u8 *)&main_task))->render_object_layers(3);
+                    main_task.render_object_layers(3);
                     pop_matrix();
                 }
             }
         } else if (p != NULL) {
-            ((TMainTask *)((u8 *)&main_task))->render_object_layers(1);
+            main_task.render_object_layers(1);
             c2.point.x = reflect_plane.point.x;
             c2.point.y = reflect_plane.point.y;
             c2.point.z = reflect_plane.point.z;
@@ -384,11 +381,11 @@ void TFloorReflection::render_shadows() {
             c2.normal.z = c2.normal.x;
             push_matrix();
             reflect_matrix_in_plane(NULL, &c2);
-            ((TMainTask *)((u8 *)&main_task))->render_object_layers(4);
+            main_task.render_object_layers(4);
             pop_matrix();
         }
     }
-    ((TMainTask *)((u8 *)&main_task))->render_task_layer_02();
+    main_task.render_task_layer_02();
     if (p != NULL) {
         c1.point.x = reflect_plane.point.x;
         c1.point.y = reflect_plane.point.y;
@@ -398,7 +395,7 @@ void TFloorReflection::render_shadows() {
         c1.normal.z = c1.normal.x;
         push_matrix();
         reflect_matrix_in_plane(NULL, &c1);
-        ((TMainTask *)((u8 *)&main_task))->render_object_layers(5);
+        main_task.render_object_layers(5);
         pop_matrix();
     }
     k = 0.0f;
@@ -410,17 +407,17 @@ void TFloorReflection::render_shadows() {
         len = fabs_float(v.z);
         if (fabs_float(v.x) >= len) {
             if (i != 0) {
-                if (0.0f != v.z) {
+                if (v.z != 0.0f) {
                     v.x = 0.0f;
                 }
-            } else if (0.0f != v.x) {
+            } else if (v.x != 0.0f) {
                 v.z = 0.0f;
             }
         } else if (i != 0) {
-            if (0.0f != v.x) {
+            if (v.x != 0.0f) {
                 v.z = 0.0f;
             }
-        } else if (0.0f != v.z) {
+        } else if (v.z != 0.0f) {
             v.x = 0.0f;
         }
         if (k != vec_squared_length(&v)) {
@@ -432,7 +429,7 @@ void TFloorReflection::render_shadows() {
             VecCopy(&tmp, &p->body_center);
             r = reflect_matrix_at_floor(&tmp, 0x4000);
             if (r == 1) {
-                ((TMainTask *)((u8 *)&main_task))->render_object_layers(0);
+                main_task.render_object_layers(0);
             }
             pop_matrix();
             pop_matrix();

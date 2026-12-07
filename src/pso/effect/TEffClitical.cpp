@@ -23,6 +23,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueRingwaveList.h"
+
 f32 TEffClitical::alpha_approach_step = 0.15f;
 const char *TEffClitical::class_name = "TEffClitical";
 
@@ -71,10 +72,6 @@ TEffClitical::TEffClitical(Vec *pos) : TEffect() {
 
 TEffClitical::~TEffClitical() {}
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TEffClitical::run_task() {
     NJS_ARGB target_color = { 0.0f, 1.0f, 1.0f, 1.0f };
     Vec target_scale = { 2.0f, 2.0f, 2.0f };
@@ -113,7 +110,7 @@ void TEffClitical::run_task() {
         return;
     }
     approach_vector_in_place(&scale, &target_scale, 0.2f);
-    frame = frame + 1;
+    frame += 1;
     if (frame >= 7) {
         frame = 0;
     }
@@ -142,5 +139,3 @@ void TEffClitical::render() {
     end_effect_render();
     restore_saved_depth_alpha_state();
 }
-
-#pragma pop

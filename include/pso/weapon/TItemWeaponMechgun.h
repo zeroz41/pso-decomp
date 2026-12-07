@@ -5,9 +5,9 @@
 
 class TItemWeaponMechgun : public TItemWeapon {
 public:
-    TItemWeaponMechgun(TObject *parent, u8 *item);
+    TItemWeaponMechgun(TObject *parent, TItemData *item);
     virtual ~TItemWeaponMechgun();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     virtual void transform_model_node();
     virtual void draw_held_model();
     virtual void update_weapon();

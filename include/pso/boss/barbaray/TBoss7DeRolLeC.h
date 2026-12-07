@@ -455,7 +455,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     u16 needle_targets[4];
     static void load_resources();
     static void run_exit_callbacks();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *class_name;
     static const char class_name_string[];
 };

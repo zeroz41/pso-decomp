@@ -66,10 +66,10 @@ TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAre
     pad_D4 = 0;
     beam_motion = lobby_warp_bml_resource->motions[0].motion;
     pad_DC = 0;
-    if ((s32)set_params[1] < 0) {
+    if (set_params[1] < 0) {
         set_params[1] = 0;
     }
-    if ((s32)set_params[1] > 1) {
+    if (set_params[1] > 1) {
         set_params[1] = 1;
     }
     switch (set_params[1]) {
@@ -114,8 +114,6 @@ void TObjWarpLobby::run_task() {
     }
 }
 
-extern "C" {
-
 void TObjWarpLobby::render() {
     if ((show_beam != 0) && (this->update_object_view_visibility(400.0f, 20.0f) != 0)) {
         set_texture_list(lobby_warp_textures);
@@ -123,7 +121,7 @@ void TObjWarpLobby::render() {
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
         begin_effect_render();
-        draw_ginja_model_with_motion((NJS_OBJECT *)lobby_warp_bml_resource->models[0].model,
+        draw_ginja_model_with_motion(lobby_warp_bml_resource->models[0].model,
                                      lobby_warp_bml_resource->motions[0].motion, this->beam_frame);
         end_effect_render();
         pop_matrix();
@@ -144,15 +142,14 @@ void TObjWarpLobby::open_lobby_menu() {
     this->menu_window->set_flag70_bit10();
     request_active_window_close();
 }
-}
 
 void TObjWarpLobby::debug_print_area_num() {
     s32 base;
     TObjAreaWarp::debug_print_area_num();
-    if ((s32)this->set_params[1] < 0) {
+    if (this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32)this->set_params[1] > 1) {
+    if (this->set_params[1] > 1) {
         this->set_params[1] = 1;
     }
     switch (this->set_params[1]) {

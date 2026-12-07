@@ -21,7 +21,7 @@
 
 #include "types.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/StatStatusReceipt.h"
+#include "pso/object/base/DirectAttackPayload.h"
 #include <stddef.h>
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/data/FlagWord.h"
@@ -62,12 +62,13 @@ LAYOUT_ASSERT(G_AddBattleDamageScores_6x8FSize, sizeof(G_AddBattleDamageScores_6
 
 // Body of 6x0C/6x0D: the status effect the sender added or removed.
 // Used by our code; size not checked against a sender yet.
-struct StatusEffectChange : StatStatusReceipt {
+struct StatusEffectChange : DirectAttackPayload {
     void bswap();
 };
 
-// 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add. Size
-// checked: G_AddStatusEffect_6x0C::init sets the header size to 3 words.
+// 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add; received by
+// handle_6x0C_add_or_remove_status_effect. Size checked: G_AddStatusEffect_6x0C::init sets the
+// header size to 3 words.
 struct G_AddStatusEffect_6x0C : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
@@ -79,8 +80,9 @@ struct G_AddStatusEffect_6x0C : game_subcommand {
 
 LAYOUT_ASSERT(G_AddStatusEffect_6x0CSize, sizeof(G_AddStatusEffect_6x0C) == 0xC);
 
-// 6x0D: Removes a status effect from a player. Sent by TObjPlayer::send_status_effect_remove. Size
-// checked: G_RemoveStatusEffect_6x0D::init sets the header size to 3 words.
+// 6x0D: Removes a status effect from a player. Sent by TObjPlayer::send_status_effect_remove;
+// received by handle_6x0D_remove_status_effect. Size checked: G_RemoveStatusEffect_6x0D::init sets
+// the header size to 3 words.
 struct G_RemoveStatusEffect_6x0D : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
@@ -91,18 +93,6 @@ struct G_RemoveStatusEffect_6x0D : game_subcommand {
 };
 
 LAYOUT_ASSERT(G_RemoveStatusEffect_6x0DSize, sizeof(G_RemoveStatusEffect_6x0D) == 0xC);
-
-// 6x0C/6x0D: The layout the receive handlers read. Received by
-// handle_6x0C_add_or_remove_status_effect and handle_6x0D_remove_status_effect. Size
-// checked: G_AddStatusEffect_6x0C::init and G_RemoveStatusEffect_6x0D::init set the header size to
-// 3 words.
-struct G_AddOrRemoveStatusEffect_6x0C_6x0D : game_subcommand {
-    struct G_ClientIDHeader header;
-    u32 kind; // 6x0C: the effect kind; 6x0D: the status slot (0-3) to clear
-    f32 amount;
-};
-
-LAYOUT_ASSERT(G_AddOrRemoveStatusEffect_6x0C_6x0DSize, sizeof(G_AddOrRemoveStatusEffect_6x0C_6x0D) == 0xC);
 
 // 6x46: a player's attack ends; the lock-on targets it hit follow the header.
 // Sent by TObjPlayer::send_attack_target_packet; received by handle_6x46_attack_finished. Size
@@ -492,7 +482,8 @@ LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38)
 // handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
 struct G_ResumeGame_6x72 : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through bswap_client_id_header.
+    struct G_ClientIDHeader header;
 };
 
 LAYOUT_ASSERT(G_ResumeGame_6x72Size, sizeof(G_ResumeGame_6x72) == 0x4);
@@ -884,7 +875,7 @@ struct G_LegacyKillEnemy_6x09 : game_subcommand {
 struct G_LevelUpAllTechniques_6x9B : game_subcommand {
     struct G_ClientIDHeader header;
     u8 num_levels;
-    u8 unused[3];
+    char unused[3];
     G_LevelUpAllTechniques_6x9B &operator=(G_LevelUpAllTechniques_6x9B &src);
     void init();
     void send();
@@ -982,8 +973,10 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // handle_6xAD_olga_flow_subordinate_boss_actions. Size checked:
 // build_6xAD_olga_flow_subordinate_boss_actions sets the header size to 17 words.
 struct G_OlgaFlowSubordinateBossActions_6xAD : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through G_ClientIDHeader::bswap.
+    struct G_ClientIDHeader header;
     s8 actions[64];
+    void bswap();
     // Byte-swaps the header and sends the packet.
     void send();
 };
@@ -1456,7 +1449,8 @@ LAYOUT_ASSERT(G_SetPosition_6x3FSize, sizeof(G_SetPosition_6x3F) == 0x18);
 // send_6x6F_quest_flags; received by handle_6x6F_set_quest_flags_v2. Size
 // checked: init_6x6F_quest_flags_packet sets the header size to sizeof / 4.
 struct G_SetQuestFlags_V2_V3_6x6F : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through bswap_client_id_header.
+    struct G_ClientIDHeader header;
     u8 quest_flags[512];
 };
 
@@ -1536,7 +1530,7 @@ LAYOUT_ASSERT(G_ShowChallengeTimeRecordsWindow_6x8ASize, sizeof(G_ShowChallengeT
 
 // 6x60: The 0x14-byte form of 6x60; handle_6x60_standard_drop_item_request checks the header size
 // for it, and the full form adds effective_area. Sent by send_6x60_standard_drop_item_request and
-// TObjChara::request_box_item_drop; received by handle_6x60_standard_drop_item_request. Size
+// send_6xA2_box_drop_request; received by handle_6x60_standard_drop_item_request. Size
 // checked: G_StandardDropItemRequest_DC_6x60::init sets the header size to 5 words.
 struct G_StandardDropItemRequest_DC_6x60 {
     struct G_UnusedHeader header;
@@ -1553,7 +1547,7 @@ struct G_StandardDropItemRequest_DC_6x60 {
 LAYOUT_ASSERT(G_StandardDropItemRequest_DC_6x60Size, sizeof(G_StandardDropItemRequest_DC_6x60) == 0x14);
 
 // 6x60: Asks the game leader to drop an item from an enemy or a box. Sent by
-// send_6x60_standard_drop_item_request and TObjChara::request_box_item_drop; received by
+// send_6x60_standard_drop_item_request and send_6xA2_box_drop_request; received by
 // handle_6x60_standard_drop_item_request. Size checked:
 // G_StandardDropItemRequest_PC_V3_BB_6x60::init sets the header size to 6 words.
 struct G_StandardDropItemRequest_PC_V3_BB_6x60 : game_subcommand {
@@ -1567,7 +1561,7 @@ struct G_StandardDropItemRequest_PC_V3_BB_6x60 : game_subcommand {
 LAYOUT_ASSERT(G_StandardDropItemRequest_PC_V3_BB_6x60Size, sizeof(G_StandardDropItemRequest_PC_V3_BB_6x60) == 0x18);
 
 // 6xA2: Asks the game leader to drop an item from a box with fixed item parameters. Sent by
-// TObjChara::request_box_item_drop; received by handle_6xA2_specializable_item_drop_request. Size
+// send_6xA2_box_drop_request; received by handle_6xA2_specializable_item_drop_request. Size
 // checked: G_SpecializableItemDropRequest_6xA2::init sets the header size to 10 words.
 struct G_SpecializableItemDropRequest_6xA2 : G_StandardDropItemRequest_PC_V3_BB_6x60 {
     // The box's object set entry: scale.z and set_params (params 3-6 of the .dat entry).
@@ -1640,6 +1634,12 @@ struct CompressedSyncPacket : game_subcommand {
 
 LAYOUT_ASSERT(CompressedSyncPacketDataOffset, offsetof(CompressedSyncPacket, data) == 8);
 
+// The client builds and unpacks these packets in buffers of 0x8000 bytes; the floor and switch flags
+// (6x6E) are built in one of 0x4000.
+enum CompressedSyncBufferSize { SYNC_BUFFER_SIZE = 0x8000 };
+
+enum FlagSyncBufferSize { FLAG_SYNC_BUFFER_SIZE = 0x4000 };
+
 // 6x6D: The item state sent to a joining player, after decompression: written by
 // G_SyncItemState_6x6D_Decompressed::write (TLobby::send_6x6D_item_state compresses it) and read by
 // G_SyncItemState_6x6D_Decompressed::apply (handle_6x6D_sync_game_state). Used by our code; write
@@ -1672,15 +1672,8 @@ struct G_SyncQuestRegister_6x77 : game_subcommand {
 
 LAYOUT_ASSERT(G_SyncQuestRegister_6x77Size, sizeof(G_SyncQuestRegister_6x77) == 0xC);
 
-// 6x6E: The set flag state sent to a joining player, after decompression. Received by
-// handle_6x6E_sync_game_state, which reads it as the size block of GameStateSyncScratch
-// (pso/map/FloorPopulation.h).
-struct G_SyncSetFlagState_6x6E_Decompressed {
-    u16 total_size;
-    u16 entity_set_flags_size;
-    u16 event_set_flags_size;
-    u16 switch_flags_size;
-};
+// 6x6E after decompression: carried as GameStateSyncScratch (pso/map/FloorPopulation.h), written by
+// TLobby::send_6x6E_sync_game_state and read by handle_6x6E_sync_game_state.
 
 // 6x3D: A target id. Our dispatch table has no handler for it. Layout from newserv, not used by
 // our code yet.

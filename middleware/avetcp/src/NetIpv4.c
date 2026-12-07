@@ -173,7 +173,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip);
     pkt->fragment_count++;
     pkt->fragments[pkt->fragment_count].length = data_len;
-    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, (ip + hlen));
+    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip + hlen);
     pkt->fragment_count++;
     reassembled = 0;
   }
@@ -308,7 +308,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
   u8 *opt;
   s16 optlen;
   Ipv4Route *rt;
-  u8 hlen;
+  u8 hlen = pkt[0];
   s16 frag_off;
   s16 mtu;
   s16 ifidx;
@@ -325,7 +325,6 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
   s16 frag_word;
   s16 len_word;
   s16 first;
-  hlen = pkt[0];
   hlen = (hlen & 0xF) * 4;
   if (hlen == 20)
   {
@@ -458,7 +457,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
     rec->fragment_count = 0;
     rec->total_bytes = len;
     rec->fragments[rec->fragment_count].length = len;
-    set_value_and_enable(&rec->fragments[rec->fragment_count].buffer, (pkt + hlen));
+    set_value_and_enable(&rec->fragments[rec->fragment_count].buffer, pkt + hlen);
     rec->fragment_count += 1;
     rec->total_bytes += hlen;
     rec->fragments[rec->fragment_count].length = hlen;
@@ -645,8 +644,7 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
       ip->frag = 0x2000;
     }
     ip->frag |= frag_off;
-    rem = pp->total_bytes;
-    rem += hlen << 2;
+    rem = pp->total_bytes + (hlen << 2);
     ip->len = rem;
     ip->cksum = 0;
     ip->cksum = ip_header_checksum(ip, 10);

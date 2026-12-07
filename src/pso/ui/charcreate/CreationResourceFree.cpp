@@ -19,7 +19,7 @@
 void free_all_resources() {
     free_creation_sprites();
     stop_audio_streams();
-    delete (BmlResource *)creation_menu_main_obj;
+    delete creation_menu_main_obj;
     creation_menu_main_obj = 0;
     free_global();
     free_texture_f256_backtext();

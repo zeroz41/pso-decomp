@@ -39,7 +39,7 @@ TBoss5GryphonShockWave::TBoss5GryphonShockWave(TObject *parent, TBoss5Gryphon *o
                                                Vec *velocity, u16 target_client_id)
     : TObject(parent) {
     Vec to_target;
-    m_name = TBoss5GryphonShockWave::class_name;
+    m_name = class_name;
     VecCopy(&this->path[0].pos, origin);
     VecCopy(&this->path[1].pos, origin);
     vec3_add_to(&this->path[1].pos, velocity);

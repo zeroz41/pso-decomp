@@ -61,14 +61,12 @@ TFontPlayerStatusHelp *TFontSmallLobby::create(s32 id) {
 }
 
 char *build_status_text(s32 client_id) {
-    s32 mode;
+    s32 mode = get_card_status_bits(client_id);
     char *name;
     u8 *info;
     s32 idx;
     s32 lvl;
-    TObjPlayer *p;
-    mode = get_card_status_bits(client_id);
-    p = get_player_by_client_id(client_id);
+    TObjPlayer *p = get_player_by_client_id(client_id);
     if (p == NULL) {
         return 0;
     }

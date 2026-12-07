@@ -22,8 +22,6 @@
 #include "pso/object/base/AttackKind.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner)
     : TObjCollidable(tl_06) {
@@ -37,7 +35,7 @@ TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TO
     vel.x = morfos_projectile_speed * sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = morfos_projectile_speed * cos_table_lookup(angle);
-    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
+    effect = spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
     VecCopy(&ground_pos, &pos);
     snap_to_ground(&ground_pos);
     ground_timer = 0;
@@ -79,7 +77,7 @@ void TObjEneMorfosGroundShot::run_task() {
     if (owner != 0) {
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) && fabs_float(pos.y - p->body_center.y) < 20.0f) {
+            if (is_valid_and_active(p) && fabs_float(pos.y - p->body_center.y) < 20.0f) {
                 hit_target_in_range((TObjChara *)p, owner);
             }
         }

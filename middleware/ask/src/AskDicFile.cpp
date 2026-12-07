@@ -16,15 +16,13 @@ s32 ask_name_search_lo;
 s32 ask_name_search_hi;
 
 s32 render_input_entries_text(s32 start, s32 count, u16 *buf, s32 flag) {
-    AskInputEntry *e;
+    AskInputEntry *e = ask_entry_table + start;
     u16 *dst;
-    AskInputEntry *end;
+    AskInputEntry *end = ask_entry_table + (start + count);
     u16 *q;
     s32 hit;
     u16 c;
     s32 n;
-    e = ask_entry_table + start;
-    end = ask_entry_table + (start + count);
     dst = buf;
     hit = 0;
     while (e < end) {
@@ -188,8 +186,6 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
     *dst = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
 void init_buffer_pointers() {
     ask_buffer_ptr = ask_buffer_storage;
     input_buffer_cursor = ask_buffer_storage;
@@ -203,7 +199,6 @@ void init_buffer_pointers() {
     reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
 }
-#pragma pop
 
 s32 get_buffer_size() {
     return 72;
@@ -228,8 +223,7 @@ u8 lookup_value_by_key(u16 key) {
 
 s32 kana_takes_handakuten(u16 ch) {
     u8 decoded[2];
-    u16 code;
-    code = ch;
+    u16 code = ch;
     if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
@@ -241,8 +235,7 @@ s32 kana_takes_handakuten(u16 ch) {
 
 s32 kana_takes_dakuten(u16 ch) {
     u8 decoded[2];
-    u16 code;
-    code = ch;
+    u16 code = ch;
     if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
@@ -294,10 +287,8 @@ s32 compose_kana_jis_code(u8 ch, s32 jis) {
 }
 
 u16 map_key_to_code(u32 ch) {
-    const u8 *k;
-    const u16 *v;
-    k = key_symbol_chars;
-    v = key_symbol_jis;
+    const u8 *k = key_symbol_chars;
+    const u16 *v = key_symbol_jis;
     while (*k != 0) {
         if (*k == (u8)ch) {
             u16 t = *v;
@@ -313,8 +304,7 @@ u16 map_key_to_code(u32 ch) {
 }
 
 u16 single_byte_to_kana_jis_code(u16 ch) {
-    u16 jis;
-    jis = single_byte_to_jis_table[ch & 0xFF];
+    u16 jis = single_byte_to_jis_table[ch & 0xFF];
     if (((s32) (jis & 0xFF00) == 0x2500) && !(ch & 0x100)) {
         return (u8) jis | 0x2400;
     }
@@ -601,10 +591,8 @@ s32 get_slot_entry_info(u32 id, s32 *file_offset, s32 *cached_id, s32 *value) {
 
 u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value) {
     s32 i;
-    AskCacheEntry *r;
-    s32 free_idx;
-    r = ask_slot_table.entries;
-    free_idx = -1;
+    AskCacheEntry *r = ask_slot_table.entries;
+    s32 free_idx = -1;
     for (i = 0; i < 128; i++, r++) {
         if (r->referenceCount == 0) {
             if (free_idx == -1) {
@@ -766,9 +754,8 @@ static inline s32 match_prefix4(u8 *p, u8 *q) {
 #pragma opt_common_subs off
 s32 count_matching_name_prefix(s32 idx, u8 *name) {
     u8 *p;
-    u8 *q;
+    u8 *q = name;
     s32 i;
-    q = name;
     p = ask_name_index_table[idx];
     for (i = 0; i < 4; i++, p++, q++) {
         u8 c = *p;
@@ -793,11 +780,9 @@ s32 has_name_mismatch(s32 row, u8 *key) {
 
 s32 find_name_index(const char *key) {
     s32 mid;
-    s32 hi;
-    s32 lo;
+    s32 hi = ask_name_search_hi;
+    s32 lo = ask_name_search_lo;
     int r;
-    hi = ask_name_search_hi;
-    lo = ask_name_search_lo;
     while (lo + 1 < hi) {
         mid = (hi + lo) / 2;
         r = strncmp(key, reinterpret_cast<const char *>(ask_name_index_table[mid]), 4);
@@ -985,8 +970,7 @@ s32 close_ask_dictionary(void) {
 }
 
 s32 find_file_info_index() {
-    s32 handle;
-    handle = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
+    s32 handle = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
     if (handle == -1) {
         ask_file_handle = -1;
         return -1;
@@ -996,12 +980,9 @@ s32 find_file_info_index() {
 }
 
 
-#pragma push
-#pragma opt_common_subs off
 void set_file_info_name(const char *filename) {
     strcpy(ask_dictionary_file_info, filename);
 }
-#pragma pop
 
 s32 aram_write_stub(s32 handle, const void *src, s32 size) {
     return -1;

@@ -16,9 +16,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 
 /* The message queues (OSMessageQueue + messages) and, below, the channel table: only this file uses them. */
 typedef struct TransportMessageQueue32 {
@@ -133,7 +130,7 @@ void message_thread_loop(void) {
 
 void signal_network_message(u8 v) {
     network_message_pending_count++;
-    OSSendMessage(&transport_message_queue.queue, (OSMessage)(uaddr)v, OS_MESSAGE_NOBLOCK);
+    OSSendMessage(&transport_message_queue.queue, (OSMessage)v, OS_MESSAGE_NOBLOCK);
 }
 
 void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, s32 length) {
@@ -319,22 +316,24 @@ s16 pppoe_terminate_hook(void) {
     return 0;
 }
 
+/* Queues a packet buffer for the EXI send thread with its payload length. */
+static inline s32 queue_send_packet(u8 *packet, u32 length) {
+    NetworkPacketBufferDescriptor *msg = find_packet_buffer_locked(packet);
+    if (msg != NULL) {
+        msg->queued_length = length;
+        OSSendMessage(&exi_send_queue.queue, msg, OS_MESSAGE_NOBLOCK);
+    }
+    return 0;
+}
+
 s16 post_send_message(void *data, u16 len) {
     u32 size = len;
-    u8 *buf;
-    NetworkPacketBufferDescriptor *msg;
-    u8 pad[8];
-    buf = alloc_packet_buffer_locked(size);
+    u8 *buf = alloc_packet_buffer_locked(size);
     if (buf == NULL) {
         return -1;
     }
     NetMemcpy(buf, data, size);
-    msg = find_packet_buffer_locked(buf);
-    if (msg != NULL) {
-        msg->queued_length = size;
-        OSSendMessage(&exi_send_queue.queue, msg, OS_MESSAGE_NOBLOCK);
-    }
-    return 0;
+    return queue_send_packet(buf, size);
 }
 
 void clear_message_entry_wrapper(u8 *packet) {
@@ -460,12 +459,19 @@ s16 consume_item_count_by_id(s16 dev, void *id) {
 }
 #pragma pop
 
+/* Takes a reference on a free multicast entry, stores the address and enables it on the adapter. */
+static inline s32 claim_multicast_entry(EthernetMulticastEntry *e, void *addr) {
+    e->references++;
+    NetMemcpy(e->address, addr, 6);
+    enable_network_multicast_address(addr);
+    return 0;
+}
+
 /* Adds (or refcounts) a 6-byte multicast address in the 6-entry table and enables it. */
 s16 add_multicast_address(s16 dev, void *addr) {
     s32 i;
     EthernetMulticastEntry *found;
     EthernetMulticastEntry *e;
-    u8 pad[4];
     if (dev != 0) {
         return -0x113;
     }
@@ -488,15 +494,9 @@ s16 add_multicast_address(s16 dev, void *addr) {
     if (found == NULL) {
         return -0x113;
     }
-    found->references++;
-    NetMemcpy(found->address, addr, 6);
-    enable_network_multicast_address(addr);
-    return 0;
+    return claim_multicast_entry(found, addr);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 remove_rec_by_handle(s16 dev, u16 handle) {
     if (dev != 0) {
         return -0x113;
@@ -506,7 +506,6 @@ s32 remove_rec_by_handle(s16 dev, u16 handle) {
     }
     return 0;
 }
-#pragma pop
 
 s16 open_channel_checked(s16 dev, u16 ether_type) {
     EthernetReceiveFilter *g;

@@ -58,15 +58,15 @@ int get_quest_bgm_issued_flag(void) {
 }
 
 s32 TObjBgmColCtrl::is_active() {
-    return (u8)((u8)(music_state != MUSIC_STATE_STOPPED));
+    return (u8)(music_state != MUSIC_STATE_STOPPED);
 }
 
 TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     this->m_name = bgm_col_name;
     this->apply_object_set_data(set_data);
     this->outside = 1;
-    this->radius = (f32)this->scale.x;
-    this->category = (s32)(this->set_params[0] % BGM_ZONE_COUNT);
+    this->radius = this->scale.x;
+    this->category = this->set_params[0] % BGM_ZONE_COUNT;
     if (this->category < 0) {
         this->category = 0;
     }
@@ -82,7 +82,7 @@ void TObjBgmCol::run_task() {
                 if (this->category == BGM_ZONE_CITY) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 } else {
-                    play_area_music((char *)area_music_filename_table[this->category]);
+                    play_area_music(area_music_filename_table[this->category]);
                 }
                 bgm_zone_category = this->category;
             }
@@ -151,7 +151,7 @@ void create_bgm_col_zones(void) {
 void TObjPlayer::set_camera_mode(s32 zone) {
     if ((get_quest_bgm_issued_flag() == 0) && (is_split_screen_active() != 1) && (zone != bgm_zone_category)) {
         bgm_zone_category = zone;
-        play_area_music((char *)area_music_filename_table[zone]);
+        play_area_music(area_music_filename_table[zone]);
     }
 }
 
@@ -183,8 +183,8 @@ void TObjBgmColCtrl::run_task() {
         ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) &&
         (get_quest_bgm_issued_flag() == 0)) {
         if (is_split_screen_active() == 1) {
-            if (!TObjBgmColCtrl::is_active()) {
-                TObjBgmColCtrl::play_lobby_theme_music();
+            if (!is_active()) {
+                play_lobby_theme_music();
             }
         } else {
             bgm_zone_claimed = 0;
@@ -193,12 +193,12 @@ void TObjBgmColCtrl::run_task() {
                 root->run_tasks();
             }
             if (bgm_zone_claimed == 0) {
-                if (!TObjBgmColCtrl::is_active()) {
-                    TObjBgmColCtrl::play_lobby_theme_music();
+                if (!is_active()) {
+                    play_lobby_theme_music();
                 }
                 if ((get_current_floor_area() == AREA_LOBBY) &&
                     ((s32)TLobby::event_theme_id != (s32)bgm_col_ctrl_current_theme_id)) {
-                    TObjBgmColCtrl::play_lobby_theme_music();
+                    play_lobby_theme_music();
                 }
             }
         }
@@ -245,7 +245,7 @@ void TObjBgmColCtrl::play_lobby_theme_music() {
         play_area_music("WEDDING.adx");
         break;
     default:
-        play_area_music((char *)name);
+        play_area_music(name);
         break;
     }
 }

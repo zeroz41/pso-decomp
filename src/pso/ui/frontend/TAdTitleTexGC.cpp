@@ -62,7 +62,7 @@ void free_player_tex_texture() {
 }
 
 TAdTitleTexGC::TAdTitleTexGC(TObject *parent) : TObject(parent) {
-    m_name = TAdTitleTexGC::name;
+    m_name = name;
     alpha = 51;
     frames = -1;
     rects[0].u1 = 0.8203125f;
@@ -87,10 +87,10 @@ void TAdTitleTexGC::run_task() {
     u32 faded;
 
     if (frames < 20) {
-        frames = frames + 1;
+        frames += 1;
     }
     if (alpha < 0xFFU) {
-        alpha = alpha + 0xC;
+        alpha += 0xC;
     }
     faded = alpha;
     alpha = (faded <= 0xFFU) ? faded : 0xFFU;
@@ -115,8 +115,8 @@ void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
         draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF,
-                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CANCEL)),
-                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CONFIRM)));
+                          get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CANCEL),
+                          get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CONFIRM));
     }
 }
 
@@ -133,12 +133,7 @@ void TAdTitleTexGC::render_status_pair(s32 color) {
     end_screen_draw();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
-void TAdTitleTexGC::draw_status_texts(s32 color, u8 *text, u8 *label) {
-    draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, (const char *)text, color);
-    draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, (const char *)label, color);
+void TAdTitleTexGC::draw_status_texts(u32 color, const char *text, const char *label) {
+    draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, text, color);
+    draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, label, color);
 }
-
-#pragma pop

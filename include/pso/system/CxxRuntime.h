@@ -7,7 +7,7 @@
 
 extern "C" {
 // Copies size bytes from from to to (the copy the compiler emits for array members); returns to.
-void *__copy(void *to, void *from, size_t size);
+char *__copy(char *to, char *from, size_t size);
 }
 
 #endif

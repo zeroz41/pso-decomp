@@ -29,6 +29,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_propagation off
+
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
 // clang-format off
@@ -50,7 +52,7 @@ WindowDescriptor symbol_chat_parts_window_layout = {
 };
 
 TWindowSubSymbolChatParts::TWindowSubSymbolChatParts(const NJS_POINT2 *position, s32 *flip_u_flag, s32 *flip_v_flag)
-    : TWindowAddition((u8 *)&symbol_chat_parts_window_layout, 4, (u8 *)position) {
+    : TWindowAddition(&symbol_chat_parts_window_layout, 4, position) {
     NJS_POINT2 v;
     WindowHeading *p;
 
@@ -83,14 +85,14 @@ void TWindowSubSymbolChatParts::run_task() {
         update_cursor_input();
         pad = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(pad, BUTTON_A) ||
-            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, BUTTON_A)) {
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_add();
         }
         if (test_pressed_buttons_packed(pad, BUTTON_X)) {
             add_part();
         }
         if (test_pressed_buttons_packed(pad, BUTTON_B) ||
-            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, BUTTON_B)) {
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -152,9 +154,6 @@ void TWindowSubSymbolChatParts::update_height() {
     view_mode = SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     s32 i;
     s32 j;
@@ -172,7 +171,7 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     for (i = 0; i < item_count; row++) {
         off = 40.0f * (f32)row;
         y = ctx->inner_y;
-        y = y + off;
+        y += off;
         if (h + y < ctx->clip_y0 || y > ctx->clip_y1) {
             i += 4;
         } else {
@@ -190,11 +189,6 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
     f32 sc;
@@ -238,8 +232,6 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
         }
     }
 }
-
-#pragma pop
 
 void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     s32 n;
@@ -324,11 +316,11 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         play_sound_effect(0x54100, 0, 0, 0);
         if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
-            cursor_col = (u8)(cursor_col + 1);
+            cursor_col += 1;
         }
         if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
-            cursor_col = (u8)(cursor_col - 1);
+            cursor_col -= 1;
         }
         col = cursor_col;
         if ((s8)col < 0) {
@@ -340,20 +332,20 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         }
         if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-            cursor_row = (u8)(cursor_row - 1);
+            cursor_row -= 1;
         }
         if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-            cursor_row = (u8)(cursor_row + 1);
+            cursor_row += 1;
         }
         row = cursor_row;
         if ((s8)row < 0) {
-            cursor_row = (u8)(row + row_count);
+            cursor_row = row + row_count;
         }
         row_now = cursor_row;
         rows = row_count;
         if ((s8)row_now >= rows) {
-            cursor_row = (u8)(row_now - rows);
+            cursor_row = row_now - rows;
         }
     }
 }
@@ -369,12 +361,12 @@ void TWindowSubSymbolChatParts::scroll_to_cursor_row() {
 }
 
 void TWindowSubSymbolChatParts::handle_add() {
-    if (this->calc_symbol_index() >= (s16)this->item_count) {
+    if (this->calc_symbol_index() >= this->item_count) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
@@ -389,14 +381,14 @@ void TWindowSubSymbolChatParts::add_part() {
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     *help = 1;
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatParts::handle_cancel() {
     if (!this->is_confirmed()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

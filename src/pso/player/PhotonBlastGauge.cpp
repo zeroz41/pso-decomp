@@ -37,10 +37,10 @@ s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 value;
     f32 weighted;
     value = (f32)amount;
-    slot->accumulated = slot->accumulated + value;
+    slot->accumulated += value;
     value = damage_weight(slot, target, amount);
     weighted = value;
-    slot->total = slot->total + weighted;
+    slot->total += weighted;
     return (s32)weighted;
 }
 
@@ -54,7 +54,7 @@ PlayerSubObjectSlots::PlayerSubObjectSlots() {
 }
 
 G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const G_SetPhotonBlastReadyFlag_6x39 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -71,7 +71,7 @@ void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
 }
 
 void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_6x38 *src) {
-    copy_subcommand_header(this, src);
+    copy_subcommand_header(&header, &src->header);
     target_client_id = src->target_client_id;
     unused = src->unused;
     return this;
@@ -115,7 +115,7 @@ void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() {
 
 G_ClearTemporaryPhotonBlastStateFlags_6x3B &
 G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -149,7 +149,7 @@ void PhotonBlastGauge::set_donated() {
 }
 
 void PhotonBlastDonation::add_count(int n) {
-    count = count + n;
+    count += n;
 }
 
 void PhotonBlastDonation::set_target_index(s32 v) {
@@ -178,7 +178,7 @@ void PhotonBlastGauge::set_ready_flag() {
 
 G_ClearPhotonBlastReadyFlag_6x3A &
 G_ClearPhotonBlastReadyFlag_6x3A::operator=(const G_ClearPhotonBlastReadyFlag_6x3A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -192,12 +192,7 @@ void PhotonBlastDonation::reset_fields() {
 }
 
 int PhotonBlastGauge::is_valid_index(s16 index) {
-    u8 valid;
-    valid = 0;
-    if (((index >= 0) && (index < 6)) || (index == -1)) {
-        valid = 1;
-    }
-    return valid;
+    return ((index >= 0) && (index < 6)) || (index == -1);
 }
 
 PhotonBlastGauge::PhotonBlastGauge() {
@@ -248,7 +243,7 @@ void PhotonBlastGauge::update_if_ready() {
 
 void PhotonBlastGauge::send_photon_blast_ready() {
     TObjPlayer *tmp_player;
-    if ((tmp_player = get_player_by_client_id(get_type())) != 0U) {
+    if ((tmp_player = get_player_by_client_id(get_type())) != NULL) {
         tmp_player->play_photon_blast_feedback();
     }
 }
