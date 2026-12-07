@@ -891,7 +891,6 @@ s16 NetIPv6HandleRouterAdvertisement(NetPacket *pkt, u8 *src, u8 *dst, s16 iface
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma opt_loop_invariants off
 extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n, u8 *dst, s16 iface)
 {
   NetBufferRef ref;

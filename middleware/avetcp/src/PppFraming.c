@@ -1209,7 +1209,6 @@ void set_value_and_enable(NetBufferRef *ref, void *data) {
 }
 
 #pragma push
-#pragma opt_common_subs on
 #pragma opt_propagation off
 void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
     switch (src->kind) {
@@ -1380,4 +1379,3 @@ NetPacket *alloc_free_entry(void) {
     }
     return 0;
 }
-

@@ -508,19 +508,13 @@ s16 fsm_send_config_request(PppFsm *fsm) {
     return ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
 }
 
-#pragma push
-#pragma optimization_level 0
-#pragma opt_propagation on
 static inline PppFrame *ppp_frame_clear_length(PppFrame *frame) {
     u16 *length = &frame->len;
     *length = 0;
     return (PppFrame *)((u8 *)length - offsetof(PppFrame, len));
 }
-#pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation on
 s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *payload) {
     PppFsm *fsm = self;
     PppBuffers *buffers;

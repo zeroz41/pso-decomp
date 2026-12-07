@@ -304,8 +304,6 @@ s16 write_empty_tlv_header(u8 **p, PppoeSlot *e) {
     return ret;
 }
 
-#pragma push
-#pragma opt_common_subs off
 s16 write_pppoe_ac_name_tag(u8 **cursor, PppoeSlot *slot) {
     s16 tag_type;
     s16 tag_len;
@@ -324,7 +322,6 @@ s16 write_pppoe_ac_name_tag(u8 **cursor, PppoeSlot *slot) {
     *cursor += name_len;
     return name_len + 4;
 }
-#pragma pop
 
 static inline s16 build_padt(PppoeSlot *e) {
     u8 *payload;

@@ -204,8 +204,6 @@ s32 ppp_start(NetConnectCfg *cfg) {
     return -1;
 }
 
-#pragma push
-#pragma cplusplus off
 s16 ppp_get_link_status(NetLinkStatus *status)
 {
   u8 *base;
@@ -258,7 +256,6 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   unlock_mutex(net_thread_state.mutex);
   return 0;
 }
-#pragma pop
 
 /* Copies a connection config block (cfg) into the session state at net_session when not connected; runs the user callback if flag bit 2 is set. */
 s16 NetApplyConnectionConfig(NetConnectCfg *cfg) {

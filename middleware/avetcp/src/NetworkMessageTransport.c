@@ -16,9 +16,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 
 /* The message queues (OSMessageQueue + messages) and, below, the channel table: only this file uses them. */
 typedef struct TransportMessageQueue32 {
@@ -494,9 +491,6 @@ s16 add_multicast_address(s16 dev, void *addr) {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 remove_rec_by_handle(s16 dev, u16 handle) {
     if (dev != 0) {
         return -0x113;
@@ -506,7 +500,6 @@ s32 remove_rec_by_handle(s16 dev, u16 handle) {
     }
     return 0;
 }
-#pragma pop
 
 s16 open_channel_checked(s16 dev, u16 ether_type) {
     EthernetReceiveFilter *g;

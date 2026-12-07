@@ -411,8 +411,6 @@ s16 go_dial(ModemRequest *request) {
     return WaitStringConnect(request->timeout);
 }
 
-#pragma push
-#pragma cplusplus off
 void modem_script_store_field(s16 type, s16 index, u8 *src, s16 *nstr, s16 *nint) {
     s32 n;
     char *dst;
@@ -441,7 +439,6 @@ void modem_script_store_field(s16 type, s16 index, u8 *src, s16 *nstr, s16 *nint
         *nint = n + 1;
     }
 }
-#pragma pop
 
 s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
     s16 n;

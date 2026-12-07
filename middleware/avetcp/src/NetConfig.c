@@ -268,15 +268,12 @@ void init_buffer_descriptor_b(Ipv6NdState *cfg) {
 void term_ipv4_config(Ipv4ProtocolState *cfg) {
 }
 
-#pragma push
-#pragma opt_common_subs on
 void init_ipv4_raw_socket_config(Ipv4ProtocolState *cfg) {
     cfg->nsockets = 1;
     cfg->def_tos = 0;
     cfg->def_ttl = 120;
     cfg->sockets = ipv4_raw_sockets;
 }
-#pragma pop
 
 void term_ipv4_routing_config(Ipv4RoutingState *cfg) {
 }

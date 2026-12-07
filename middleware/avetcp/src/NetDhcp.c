@@ -816,8 +816,6 @@ s16 DHCP_get_dns(void *ignored, char *domain, s32 *dns1, s32 *dns2) {
     return 0;
 }
 
-#pragma push
-#pragma opt_propagation off
 s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record) {
     DhcpClientBuffers *g = &dhcp_buffers;
     BootpPacket *pk;
@@ -879,7 +877,6 @@ s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record) {
     }
     return 0;
 }
-#pragma pop
 
 void dhcp_stop(void) {
     NetUnregisterTimer(dhcp_poll);
@@ -1029,7 +1026,6 @@ s32 ensure_dhcp_reply_socket(void) {
     return 0;
 }
 
-#pragma use_lmw_stmw off
 s32 dhcp_set_interface_mode(s32 mode) {
     u8 hw_addr[6];
     u8 buf[28];
@@ -1071,7 +1067,6 @@ s32 dhcp_set_interface_mode(s32 mode) {
     }
     return r;
 }
-#pragma use_lmw_stmw reset
 
 s32 dhcp_get_option(s16 id, void *out) {
     DhcpOption *tbl = dhcp_options;

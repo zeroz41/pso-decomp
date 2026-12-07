@@ -124,9 +124,7 @@ void PP_pap_local(PppProtoBlocks *blocks) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 u8 pap_read_byte_buffer[8];
 static inline PapOptions *pap_options(PppFsm *connection) {
     return connection->pap;
