@@ -92,11 +92,11 @@ u32 get_texture_buffer_size(GinjaTextureHeader *header) {
 
 s32 alloc_buffer_from_heap(GinjaTextureHeader *header) {
     s32 ret = 0;
-    void *pixels = OSAllocFromHeap(locked_cache_heap_handle, header->size);
-    if (pixels == 0) {
+    u32 *pixels = OSAllocFromHeap(locked_cache_heap_handle, header->size);
+    if (pixels == NULL) {
         ret = 3;
     } else {
-        header->pixels = (u32 *)pixels;
+        header->pixels = pixels;
     }
     return ret;
 }
