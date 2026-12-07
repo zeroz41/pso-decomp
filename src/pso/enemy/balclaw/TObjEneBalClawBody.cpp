@@ -748,9 +748,6 @@ void TObjEneBalClawBody::update_wait() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneBalClawBody::set_form(s32 form) {
     Vec a;
     Vec b;
@@ -785,10 +782,8 @@ void TObjEneBalClawBody::set_form(s32 form) {
             if (this->set_entry != NULL) {
                 this->behavior_flags |= 0x40000;
                 for (i = 0; i < 4; i++) {
-                    id = this->entity_id + i;
-                    id2 = this->set_index + i;
-                    id++;
-                    id2++;
+                    id = this->entity_id + 1 + i;
+                    id2 = this->set_index + 1 + i;
                     this->calc_slot_offset_position(i, &a, &angA);
                     TObjEneBalClawClaw::create_from_body(this, id, id2, &a, angA, this->hp);
                 }
@@ -820,8 +815,6 @@ void TObjEneBalClawBody::set_form(s32 form) {
     this->variant = form;
     this->form_timer = 0;
 }
-
-#pragma pop
 
 void TObjEneBalClawBody::render() {
     s32 shadow;
