@@ -143,19 +143,17 @@ void TChCrCharSelect::handle_menu_input() {
 
 void TChCrCharSelect::tick_and_apply_selection() {
     s32 delay;
-    CharacterAppearanceFields *character_appearance_fields;
+    disp_data_part2 *record;
 
     delay = apply_delay - 1;
     apply_delay = delay;
     if (delay <= 0) {
-        character_appearance_fields =
-            (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-        copy_player_visual_record((disp_data_part2 *)character_appearance_fields,
-                                  (disp_data_part2 *)get_class_appearance_preset(
-                                      get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
-        character_appearance_fields->section = -1;
-        character_appearance_fields->name[0] = 0;
-        TCharaMaking::create(tl_03, character_appearance_fields);
+        record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+        copy_player_visual_record(record, (disp_data_part2 *)get_class_appearance_preset(
+                                              get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
+        record->section_id = -1;
+        record->name[0] = 0;
+        TCharaMaking::create(tl_03, record);
         queue_destruction();
     }
 }

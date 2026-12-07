@@ -119,12 +119,10 @@ s32 get_current_char_flag() {
 }
 
 void reset_current_char_appearance(void) {
-    CharacterAppearanceFields *character_appearance_fields;
-    character_appearance_fields =
-        (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-    copy_player_visual_record((disp_data_part2 *)character_appearance_fields,
-                              (disp_data_part2 *)get_class_appearance_preset(0));
-    character_appearance_fields->section = -1;
+    disp_data_part2 *record;
+    record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+    copy_player_visual_record(record, (disp_data_part2 *)get_class_appearance_preset(0));
+    record->section_id = -1;
 }
 
 int char_select_check_stub(void) {
