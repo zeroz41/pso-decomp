@@ -1797,7 +1797,7 @@ void qst_op_jmp_off(u16 label, u8 count, u8 *regs) {
         u8 reg = *regs;
         count--;
         regs++;
-        all_off &= (u8)(qst_registers[(u8)reg].i == 0);
+        all_off &= (u8)(qst_registers[reg].i == 0);
     }
     if (all_off != 0) {
         qst_pc = qst_function_table[label];

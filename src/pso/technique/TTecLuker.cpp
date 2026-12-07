@@ -648,7 +648,7 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
 
 void create_quest_telepipe_for_client(u16 client) {
     TObjPlayer *player;
-    player = get_player_by_client_id((s32)(u32)client);
+    player = get_player_by_client_id(client);
     if (player != NULL) {
         TTecLuker::create(player, &player->position, &player->body_center, 0);
     }
