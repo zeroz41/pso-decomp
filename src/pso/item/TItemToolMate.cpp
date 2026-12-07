@@ -29,6 +29,6 @@ void TItemToolMate::apply_use_effect() {
         heal = t + (heal * (t / 2));
         add_actor_hp((TObjChara *)this->owner, heal);
     } else {
-        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)(this->owner))->get_hpmax());
+        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)this->owner)->get_hpmax());
     }
 }

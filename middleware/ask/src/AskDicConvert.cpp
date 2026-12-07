@@ -2046,7 +2046,7 @@ void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmd, AskEntryNode *l
     }
   }
   buf = ask_text_buffer.ids;
-  if ((list == 0) || (list == ((AskEntryNode *) (-1))))
+  if ((list == 0) || (list == ((AskEntryNode *)-1)))
   {
     if (p)
     {

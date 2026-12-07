@@ -388,7 +388,7 @@ void EmitterShutdown(SND_EMITTER *em) {
     }
     em->flags = (u16)em->flags;
     if (em->vid != 0xFFFFFFFF) {
-        synthSendKeyOff((int)(em->vid));
+        synthSendKeyOff((int)em->vid);
     }
 }
 

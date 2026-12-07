@@ -423,7 +423,7 @@ void DoPanningSetup(SynthVoice *svoice, SynthMacroStep *step, u8 pi) {
     width = (u16)(step->para[0] >> 16);
     svoice->panTime[pi] = width;
     sndConvertMs(&svoice->panTime[pi]);
-    mstime = (s8)(step->para[1]);
+    mstime = (s8)step->para[1];
     svoice->panning[pi] = ((u8)(step->para[0] >> 8)) << 16;
     svoice->panTarget[pi] = svoice->panning[pi] + (mstime << 16);
     if (svoice->panTime[pi] != 0) {
@@ -886,7 +886,7 @@ static inline void mcmdIfModulation(SynthVoice *svoice, SynthMacroStep *step) {
     }
     if ((addr = dataGetMacro(step->para[0] >> 0x10))) {
         svoice->addr = addr;
-        svoice->curAddr = addr + (u16)(step->para[1]);
+        svoice->curAddr = addr + (u16)step->para[1];
     }
 }
 
@@ -1360,7 +1360,7 @@ void macHandleActive(SynthVoice *svoice) {
             svoice->cFlags &= ~1;
             hwBreak(svoice->id & 0xFF);
         }
-        svoice->panning[0] = svoice->panTarget[0] = (u32)(svoice->setup.pan) << 16;
+        svoice->panning[0] = svoice->panTarget[0] = (u32)svoice->setup.pan << 16;
         svoice->panning[1] = svoice->panTarget[1] = 0;
         svoice->volume = (u32)(svoice->setup.vol << 16);
         svoice->volTable = 0;

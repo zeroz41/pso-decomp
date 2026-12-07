@@ -348,7 +348,7 @@ zero:
         ptr = (u8 *)" Invalid username or password";
         st = 3;
     }
-    n = (s16)NetStringLength((const char *)(ptr));
+    n = (s16)NetStringLength((const char *)ptr);
     ent = ppp_buffer_from_bytes(ptr, n);
     *ent->data = n - 1;
     ppp_fsm_send_packet(fsm, st, header->id, ent);
