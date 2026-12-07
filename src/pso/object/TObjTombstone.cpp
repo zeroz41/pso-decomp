@@ -622,20 +622,23 @@ void TObjTombstone::reset_matrix() {
     tombstone_base_matrix.copy_matrix(&rates);
 }
 
+#pragma push
+#pragma scheduling off
+
 void TObjTombstoneDropRates::copy_matrix(const TObjTombstoneDropRates *src) {
-    volatile TObjTombstoneDropRates *out = this;
-    const volatile TObjTombstoneDropRates *in = src;
-    out->count[0] = in->count[0];
-    out->count[1] = in->count[1];
-    out->count[2] = in->count[2];
-    out->count[3] = in->count[3];
-    out->kind[0] = in->kind[0];
-    out->kind[1] = in->kind[1];
-    out->kind[2] = in->kind[2];
-    out->kind[3] = in->kind[3];
-    out->kind[4] = in->kind[4];
-    out->kind[5] = in->kind[5];
+    count[0] = src->count[0];
+    count[1] = src->count[1];
+    count[2] = src->count[2];
+    count[3] = src->count[3];
+    kind[0] = src->kind[0];
+    kind[1] = src->kind[1];
+    kind[2] = src->kind[2];
+    kind[3] = src->kind[3];
+    kind[4] = src->kind[4];
+    kind[5] = src->kind[5];
 }
+
+#pragma pop
 
 // Sets the drop rates (called by qst_op_set_cmode_grave_rates), unless
 // a weight is negative or a group adds up to more than 1.

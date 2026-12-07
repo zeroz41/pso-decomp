@@ -66,19 +66,21 @@ TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
     reset_request();
 }
 
+#pragma push
+#pragma scheduling off
+
 void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source) {
-    // Preserve the retail word-by-word load and store order.
-    volatile CharacterPreviewLoadArgs *destination = this;
-    const volatile CharacterPreviewLoadArgs *input = source;
-    destination->appearance = input->appearance;
-    destination->completion_flags = input->completion_flags;
-    destination->load_slot = input->load_slot;
-    destination->body_model = input->body_model;
-    destination->part_models = input->part_models;
-    destination->body_textures = input->body_textures;
-    destination->other_textures = input->other_textures;
-    destination->head_textures = input->head_textures;
+    appearance = source->appearance;
+    completion_flags = source->completion_flags;
+    load_slot = source->load_slot;
+    body_model = source->body_model;
+    part_models = source->part_models;
+    body_textures = source->body_textures;
+    other_textures = source->other_textures;
+    head_textures = source->head_textures;
 }
+
+#pragma pop
 
 TChCrLoadReq::TChCrLoadReq(TObject *parent, const CharacterPreviewLoadArgs *args) : TObject(parent) {
     m_name = TChCrLoadReq::name;

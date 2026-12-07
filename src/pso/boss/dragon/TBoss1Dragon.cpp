@@ -315,18 +315,20 @@ void fill_value_array(PointerBuffer *buffer) {
     buffer->count = 0;
 }
 
-// Keep the individual field accesses used for the retail state-table copy.
+#pragma push
+#pragma scheduling off
+
 void EnemyStateRecord::copy_header(const EnemyStateRecord *source) {
-    volatile EnemyStateRecord *target = this;
-    const volatile EnemyStateRecord *input = source;
-    target->flags = input->flags;
-    target->drop_id = input->drop_id;
-    target->damage = input->damage;
-    target->attack_status = input->attack_status;
-    target->attack_status_level = input->attack_status_level;
-    target->defense_status = input->defense_status;
-    target->defense_status_level = input->defense_status_level;
+    flags = source->flags;
+    drop_id = source->drop_id;
+    damage = source->damage;
+    attack_status = source->attack_status;
+    attack_status_level = source->attack_status_level;
+    defense_status = source->defense_status;
+    defense_status_level = source->defense_status_level;
 }
+
+#pragma pop
 
 s32 TObjEnemy::exchange_object_state(EnemyStateRecord *record, s16 mode) {
     s16 index;
