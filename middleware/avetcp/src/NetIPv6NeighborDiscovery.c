@@ -179,7 +179,7 @@ s16 NetIPv6NeighborOutput(NetPacket *a, u8 *b, NetIPv6SendParameters *c, s16 d) 
     n = a->fragment_count;
     src = q->data;
     q->len = 0;
-    seg = (NetPacketFragment *)a + n; /* &a->fragments[n - 1]: the 12-byte header is one fragment long */
+    seg = a->fragments + n - 1;
     while (n != 0) {
         s16 l = seg->length;
         q->len += l;
@@ -1214,7 +1214,7 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
             n = pkt->fragment_count;
             src = q->data;
             q->len = 0;
-            seg = (NetPacketFragment *)pkt + n; /* &arg0->fragments[n - 1]: the 12-byte header is one fragment long */
+            seg = pkt->fragments + n - 1;
             while (n != 0) {
                 s32 l = seg->length;
                 q->len += l;
