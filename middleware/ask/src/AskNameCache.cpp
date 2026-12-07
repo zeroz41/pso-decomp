@@ -406,12 +406,12 @@ inline AskCachedNameNode *find_cached_name_link(
     }
     return node;
 }
-inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
+inline s32 read_name_image_bytes(s32 handle, void *image, s32 length) {
     return aram_read_thunk(handle, image, length);
 }
 // Keep the fixed cache-image read distinct from its byte-count adapter; their
 // native inline lifetimes also determine the rebuild name-buffer offset.
-inline s32 read_cached_name_image(s32 handle, u8 *image) {
+inline s32 read_cached_name_image(s32 handle, AskNameCacheImage *image) {
     return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
 
@@ -435,8 +435,7 @@ s32 load_name_cache_image(void) {
     if (seek_or_reopen(0x1400) == -1) {
         return -1;
     }
-    s32 readCount = (s32)read_cached_name_image(
-            ask_file_handle, reinterpret_cast<u8 *>(&name_cache_image));
+    s32 readCount = read_cached_name_image(ask_file_handle, &name_cache_image);
     if (readCount != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
         return -1;
     }
