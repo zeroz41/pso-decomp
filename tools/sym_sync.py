@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep symbols.txt's data objects in step with the source's names and sizes.
+"""Keep symbols.txt's data objects and function names in step with the source.
 
     tools/sym_sync.py            # list the entries that disagree (exit 1 if any)
     tools/sym_sync.py --write    # rewrite them in symbols.txt
@@ -11,6 +11,8 @@ size the source gives it. A symbols.txt object entry disagrees when:
   name a rename did not carry into symbols.txt;
 - span: its size covers other named source objects, so tools that read
   symbols.txt see one object where the source has several.
+A function entry disagrees when the source names the function at its address
+differently, after a rename or a signature change that changes the mangled name.
 A config.yml `force_active` entry is unused when no global symbol has its
 name: the linker warns and ignores it, usually after a rename.
 
@@ -19,7 +21,7 @@ symbol lists and `extract` entries, cuts its size to the source object's
 size, adds an entry for each source object it covered, and drops unused
 force_active entries. Names that differ only in a compiler number
 (`tbl$101`/`tbl$105`) or that the compiler made up (`@101`) are left alone.
-Function entries are not touched.
+Function entries are renamed the same way; their sizes are not touched.
 Rebuild, then check `ninja` and `tools/link_units.py check` stay green.
 """
 from __future__ import annotations
@@ -50,9 +52,10 @@ def made_up(name: str) -> bool:
     return name.startswith("@") or name.startswith("...")
 
 
-def elf_symbols(path: Path) -> tuple[dict[int, list[tuple[str, int, str, bool]]], set[str]]:
+def elf_symbols(path: Path) -> tuple[dict[int, list[tuple[str, int, str, bool]]], set[str],
+                                     dict[int, list[tuple[str, int, str, bool]]]]:
     """address -> [(name, size, section, local)] for every sized object in a BE ELF32 file,
-    and the names of its defined global and weak symbols."""
+    the names of its defined global and weak symbols, and the same map for its functions."""
     b = path.read_bytes()
     be = lambda o, n=4: int.from_bytes(b[o:o + n], "big")
     shoff, shentsize, shnum, shstrndx = be(0x20), be(0x2E, 2), be(0x30, 2), be(0x32, 2)
@@ -64,6 +67,7 @@ def elf_symbols(path: Path) -> tuple[dict[int, list[tuple[str, int, str, bool]]]
     cstr = lambda o: b[o:b.index(b"\0", o)].decode()
     secs = [cstr(names_at + h[0]) for h in hdrs]
     out: dict[int, list] = defaultdict(list)
+    funcs: dict[int, list] = defaultdict(list)
     globals_: set[str] = set()
     for _, typ, off, size, link in hdrs:
         if typ != 2:  # SHT_SYMTAB
@@ -75,10 +79,11 @@ def elf_symbols(path: Path) -> tuple[dict[int, list[tuple[str, int, str, bool]]]
                 continue
             if info >> 4 in (1, 2):  # STB_GLOBAL, STB_WEAK
                 globals_.add(cstr(strtab + name_off))
-            if info & 0xF != 1 or not st_size or shndx >= 0xFF00:  # STT_OBJECT
+            if info & 0xF not in (1, 2) or not st_size or shndx >= 0xFF00:  # STT_OBJECT, STT_FUNC
                 continue
-            out[value].append((cstr(strtab + name_off), st_size, secs[shndx], info >> 4 == 0))
-    return out, globals_
+            (out if info & 0xF == 1 else funcs)[value].append(
+                (cstr(strtab + name_off), st_size, secs[shndx], info >> 4 == 0))
+    return out, globals_, funcs
 
 
 def source_name(here: list[tuple[str, int, str, bool]]) -> tuple[str, int, str, bool] | None:
@@ -87,7 +92,7 @@ def source_name(here: list[tuple[str, int, str, bool]]) -> tuple[str, int, str, 
     return named[0] if len(named) == 1 else None
 
 
-def plan(lines: list[str], objs: dict[int, list]):
+def plan(lines: list[str], objs: dict[int, list], funcs: dict[int, list]):
     entries = []
     for i, l in enumerate(lines):
         m = LINE.match(l)
@@ -100,6 +105,12 @@ def plan(lines: list[str], objs: dict[int, list]):
     adds: list[tuple[str, int, str]] = []
     notes = []
     for i, name, sec, addr, rest in entries:
+        if rest.startswith("type:function"):
+            src = source_name([f for f in funcs.get(addr, []) if f[2] == sec])
+            if src and base(src[0]) != base(name) and not made_up(name):
+                renames[i] = src[0]
+                notes.append(f"rename {name} -> {src[0]} ({sec}:0x{addr:08X})")
+            continue
         if not rest.startswith("type:object"):
             continue
         here = [o for o in objs.get(addr, []) if o[2] == sec]
@@ -157,8 +168,8 @@ def main() -> int:
         print(f"{ELF.relative_to(ROOT)} is missing: run ninja first", file=sys.stderr)
         return 2
     lines = SYMBOLS.read_text().split("\n")
-    objs, globals_ = elf_symbols(ELF)
-    entries, renames, resizes, adds, notes = plan(lines, objs)
+    objs, globals_, funcs = elf_symbols(ELF)
+    entries, renames, resizes, adds, notes = plan(lines, objs, funcs)
     old = {name: renames[i] for i, name, _, _, _ in entries if i in renames}
     config = CONFIG.read_text().split("\n")
     unused = set()
