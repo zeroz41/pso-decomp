@@ -3811,17 +3811,12 @@ pso/object/mine/TOSparkMachine01.cpp:
 	.sbss       start:0x805D5AC0 end:0x805D5AC8
 	.sdata2     start:0x805DB9E8 end:0x805DBA00
 
-pso/object/switch/TOSwitchAttackSub.cpp:
-	.text       start:0x801774BC end:0x801778A4
-	.rodata     start:0x80442BC0 end:0x80442C80
-	.data       start:0x804B4438 end:0x804B4450
-	.sdata      start:0x805D3178 end:0x805D3180
-	.sdata2     start:0x805DBA00 end:0x805DBA08
-
 pso/object/switch/TOSwitchAttack.cpp:
-	.text       start:0x801778A4 end:0x80177CF4
-	.data       start:0x804B4450 end:0x804B4484
-	.sdata2     start:0x805DBA08 end:0x805DBA0C
+	.text       start:0x801774BC end:0x80177CF4
+	.rodata     start:0x80442BC0 end:0x80442C80
+	.data       start:0x804B4438 end:0x804B4484
+	.sdata      start:0x805D3178 end:0x805D3180
+	.sdata2     start:0x805DBA00 end:0x805DBA0C
 
 pso/object/switch/TOSwitchItem.cpp:
 	.text       start:0x80177CF4 end:0x80178178

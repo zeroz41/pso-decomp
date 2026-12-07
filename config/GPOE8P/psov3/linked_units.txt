@@ -1416,7 +1416,6 @@ pso/system/TGStream.cpp
 pso/system/THeap.cpp
 pso/system/TMemberCheck.cpp
 pso/ui/font/TNECFontEORFunction.cpp
-pso/object/switch/TOSwitchAttackSub.cpp
 pso/map/TSetEvtDestroy.cpp
 pso/object/base/TObjCharaData.cpp
 pso/ui/frontend/TAdADXlogo.cpp
