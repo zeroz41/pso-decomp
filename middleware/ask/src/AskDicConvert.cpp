@@ -2241,7 +2241,6 @@ inline s32 is_digit_1_to_3(s32 d) {
     return r;
 }
 
-#define n ((s16)num)
 AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s32 mode) {
     const u8 *s = input;
     const FormatNumberTextAllModesTable *t = &ask_number_text_table;
@@ -2256,7 +2255,7 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     s32 rem;
     s32 set;
 
-    if (mode >= 2 && n > 0xD) {
+    if (mode >= 2 && (s16)num > 0xD) {
         return NULL;
     }
     o->key = mode;
@@ -2266,14 +2265,14 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     mp = reinterpret_cast<const u8 *const *>(reinterpret_cast<const u8 *>(&t->sets) + mode * sizeof(t->sets[0]));
     mark = p;
     up = &t->sets[2];
-    for (i = 0; i < n; i++, s++) {
+    for (i = 0; i < (s16)num; i++, s++) {
         d = *s - '0';
         if (mode < 2) {
             *p++ = (*mp)[d * 2];
             *p++ = (*mp)[d * 2 + 1];
             continue;
         }
-        rem = n - i - 1;
+        rem = (s16)num - i - 1;
         pos = rem % 4;
         if (d != 0 && !(mode == 2 && d == 1 && (u32)(pos - 1) <= 1)) {
             set = is_digit_1_to_3(d) ? mode - 1 : 1;
@@ -2312,7 +2311,6 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
     *p = 0;
     return reinterpret_cast<AskTextRecord *>(p + 1);
 }
-#undef n
 
 inline AskTextRecord *format_number_result(const u8 *input, s32 length, AskTextRecord *output, s32 mode) {
     return format_number_text(input, length, output, mode);
