@@ -30,6 +30,7 @@ import dataclasses
 import itertools
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -112,10 +113,12 @@ CATALOG: tuple[Pattern, ...] = (
        "s32 draw_sprite(s32 id); defined as void draw_sprite(u8 id)", _NEVER, "linkage",
        fix="include the owner's header in place of the local declaration; if the two disagree, " + _FIX_TYPE),
     _p("self_param", "self receivers in C++", "void widget_draw(TWidget *self)", _NEVER, "linkage"),
-    # a definition under extern "C" whose symbol is mangled: CodeWarrior keeps the C++ linkage of an earlier
-    # prototype, so the build matches while the source says C
+    # a definition under extern "C" whose symbol is mangled, or any extern "C" declaration after a declaration the
+    # unit gives C++ linkage: CodeWarrior keeps the first linkage, so the build matches while the source says C
     _p("extern_c_cxx", 'C++ functions defined under extern "C"', 'extern "C" { void widget_reset(TWidget *w) {',
-       _NEVER, "linkage", sources_only=True),
+       _NEVER, "linkage", sources_only=True,
+       fix='drop the extern "C" around the function (its other declarations and the header\'s prototype give it '
+           "C++ linkage); if its symbol is C, give the header's prototype extern \"C\" instead"),
     _p("static_init", "Hand-written static initializers",
        '__declspec(section ".ctors") static void *const init = (void *)__sinit_TWidget_cpp;', _NEVER, "linkage",
        sources_only=True, needle=r"ctors"),
@@ -606,6 +609,7 @@ def definitions(code: str, prototypes: list[Definition] | None = None) -> list[D
 # --- extern "C" debt (as zkit's quality judges it) --------------------------------------------------------------
 
 _EXTERN_C = re.compile(_EXTERN_PATTERN + r"\s*")
+_EXTERN_CXX = re.compile(r'extern\s+"C\+\+"')   # C++ linkage again inside an extern "C" block
 _ATTRIBUTE = re.compile(r"\b(?:__declspec|__attribute__|alignas)\s*\(")
 _NOT_DECLARED = re.compile(r"\s*(?:typedef|using|template|static_assert|namespace|extern\s*$)\b|"
                            r"\s*(?:struct|class|union|enum)\s+\w+\s*$")
@@ -2303,8 +2307,8 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
     facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
-                   "casts": [], "spelled": [], "members": []}
-    conditions = None
+                   "casts": [], "spelled": [], "members": [], "c_functions": []}
+    conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
         for match in _FN_TYPEDEF.finditer(code):
@@ -2373,6 +2377,11 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             if ("0", True) in conditions[line - 1]:
                 continue
             empty = not code[d.params[0] + 1:d.params[1]].strip()
+            if c_heads is None:
+                c_heads = [(lead, lead + len(head.strip())) for lead, head, _, _ in _extern_c_heads(text, code)
+                           if not _EXTERN_CXX.match(text, lead)] if _EXTERN_C.search(text) else []
+            if any(a <= d.params[0] < b for a, b in c_heads):
+                facts["c_functions"].append((d.name, line))
             facts["functions"].append((d.name, is_def, bool(re.search(r"\bstatic\b", head)), _return_type(code, d),
                                        _params(code, d.params), line, conditions[line - 1], empty, c_file))
     for name, ret, params, at, empty in _block_prototypes(text, blanked):
@@ -3140,8 +3149,9 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
             found += [Finding("header_extern_c", f'extern "C" {name}', line)   # a C standard header's are C's own
                       for line, name in scan.c_functions
                       if config.cxx_linkage(name) and Path(rel).name not in _STANDARD_HEADERS]
-            found += [Finding("extern_c_cxx", f'extern "C" {name}', line)
-                      for line, name in scan.c_definitions if config.mangled_only(name)]
+            read = {f.text for f in (members or {}).get(rel, ()) if f.key == "extern_c_cxx"}   # from the source
+            found += [Finding("extern_c_cxx", f'extern "C" {name}', line) for line, name in scan.c_definitions
+                      if config.mangled_only(name) and f'extern "C" {name}' not in read]
         if Path(rel).suffix.lower() in HEADER_SUFFIXES and Path(rel).stem not in units:
             found += [Finding("address_unit", name, line) for line, name in address_unit(rel)]
         if found:
@@ -3151,10 +3161,12 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
 
 def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
                    scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
-    """Cross-file findings read again from the revision's texts, for the files in scans: misowned_members() and
-    overlay_types()."""
+    """Cross-file findings read again from the revision's texts, for the files in scans: misowned_members(),
+    overlay_types() and extern_c_after_cxx()."""
     out = collections.defaultdict(list)
-    for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans)):
+    includes = Includes(texts)
+    for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans),
+                  extern_c_after_cxx(texts, scans, includes)):
         for rel, items in found.items():
             out[rel] += items
     return dict(out)
@@ -3166,6 +3178,111 @@ def misowned_members(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
     of the revision (src/, include/, middleware/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
     return {rel: [Finding(key, text, line) for line, key, text in found]
             for rel, found in misowned.misowned_members(texts, pairs, counted).items()}
+
+
+# --- includes: what a game or middleware file sees ------------------------------------------------------------------
+# configure.py's cflags_pso include folders, in its order (build/<version>/include holds generated headers only). With
+# -nosyspath the compiler searches them for "..." and <...> alike, before the including file's folder: an SDK header's
+# "types.h" is the game's include/types.h there, and the SDK's own types.h under the SDK's flags.
+
+GAME_INCLUDE_DIRS = ("include", "include/clib", "src",
+                     *(f"middleware/{folder}/include" for folder in MIDDLEWARE_FOLDERS),
+                     "libs/dolphin/include", "libs/dolphin/include/dolphin")
+_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^">\n]+)[">]', re.M)
+
+
+class Includes:
+    """The headers files include, resolved against the revision's texts as the game's compiler finds them. An
+    #include under #ifdef __cplusplus (or its #else) counts only for C++ (C) units; one under #if 0 or #ifndef
+    __MWERKS__ never does."""
+
+    def __init__(self, texts: dict[str, str]):
+        self.texts = texts
+        self._direct: dict[str, list[tuple[int, str, str | None, bool | None]]] = {}
+
+    def direct(self, rel: str, cxx: bool) -> list[tuple[int, str, str | None]]:
+        """(line, spelled name, file or None) of each #include of rel a C++ (cxx) or C unit takes."""
+        if rel not in self._direct:
+            text, out = self.texts.get(rel, ""), []
+            if "include" in text:
+                blanked = _Blanked(text)
+                kept = blanked.kept()
+                lines, conditions = kept.split("\n"), _conditions(kept)
+                for match in _INCLUDE.finditer(text):
+                    line = blanked.line(match.start(1))
+                    arms = conditions[line - 1]
+                    if not lines[line - 1].lstrip().startswith("#") or ("0", True) in arms \
+                            or ("__MWERKS__", False) in arms:
+                        continue   # in a comment, or in an arm the compiler does not take
+                    name = match[1].strip()
+                    found = next((os.path.normpath(f"{d}/{name}") for d in GAME_INCLUDE_DIRS
+                                  if os.path.normpath(f"{d}/{name}") in self.texts), None)
+                    local = os.path.normpath(Path(rel).parent / name)
+                    language = True if ("__cplusplus", True) in arms else False if ("__cplusplus", False) in arms \
+                        else None
+                    out.append((line, name, found or (local if local in self.texts else None), language))
+            self._direct[rel] = out
+        return [(line, name, found) for line, name, found, language in self._direct[rel]
+                if language is None or language == cxx]
+
+    def reached(self, rel: str, before: int, cxx: bool = True) -> dict[str, int]:
+        """Every header rel's includes on lines before `before` bring in, with the line of the first that does."""
+        out: dict[str, int] = {}
+        for line, _, found in self.direct(rel, cxx):
+            if line >= before or found is None or found in out:
+                continue
+            todo = [found]
+            out[found] = line
+            while todo:
+                for _, _, inner in self.direct(todo.pop(), cxx):
+                    if inner is not None and inner not in out:
+                        out[inner] = line
+                        todo.append(inner)
+        return out
+
+
+def extern_c_after_cxx(texts: dict[str, str], scans: dict[str, FileScan],
+                       includes: Includes) -> dict[str, list[Finding]]:
+    """extern_c_cxx read from the source: a function a C++ source file declares or defines under extern "C" after its
+    first declaration in the unit (in the file, or in a header an earlier #include brings in) gave it C++ linkage.
+    CodeWarrior keeps the first linkage; the language rejects the second. Only free functions with the same
+    parameter types count (others are overloads), and a name some declaration before it already gives C linkage is
+    left alone."""
+    facts: dict[str, dict] = {}
+
+    def functions(rel: str) -> list[tuple[tuple, int, bool]]:
+        """((name, parameter types), line, C linkage) of each free function rel declares or defines."""
+        if rel not in facts:
+            facts[rel] = scans[rel].typing if rel in scans else typing_facts(rel, _Blanked(texts[rel]))
+        c_lines = set(map(tuple, facts[rel].get("c_functions", ())))
+        return [((name, params), line, (name, line) in c_lines)
+                for name, _, static, _, params, line, *_ in facts[rel]["functions"] if not static]
+
+    out: dict[str, list[Finding]] = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() not in CPP_SUFFIXES or not _EXTERN_C.search(texts.get(rel, "")):
+            continue
+        own = functions(rel)
+        c_side = [(key, line) for key, line, c in own if c]
+        if not c_side:
+            continue
+        names = {key[0] for key, _ in c_side}
+        first: dict[tuple, tuple[int, bool]] = {}   # (name, parameter types) -> (line, C linkage) of the first
+        for header, at in includes.reached(rel, max(line for _, line in c_side)).items():
+            for key, _, c in functions(header):
+                old = first.get(key)
+                if key[0] not in names:
+                    continue
+                if old is None or at < old[0]:
+                    first[key] = (at, c)
+                elif at == old[0] and c:   # declarations behind one #include are not ordered: C wins, none judged
+                    first[key] = (at, True)
+        for key, line, c in own:
+            if key not in first or line < first[key][0]:
+                first[key] = (line, c)
+        out[rel] += [Finding("extern_c_cxx", f'extern "C" {key[0]}', line) for key, line in c_side
+                     if first[key][0] < line and not first[key][1]]
+    return dict(out)
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------
