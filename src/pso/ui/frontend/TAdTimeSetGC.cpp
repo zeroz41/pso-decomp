@@ -397,7 +397,7 @@ void TAdTimeSetGC::close_scene() {
 }
 
 void TAdTimeSetGC::run_state_8() {
-    if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
         change_state(9);
     }
 }
@@ -430,7 +430,7 @@ void TAdTimeSetGC::enter_state_10() {
 }
 
 void TAdTimeSetGC::advance_when_load_done() {
-    if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
         change_state(11);
     }
 }
@@ -788,7 +788,7 @@ s32 TAdTimeSetGC::check_capacity() {
     s32 files = count_flags();
     s32 blocks = count_selected_flags();
     s32 free_files = get_memcard_free_files(0);
-    s32 free_blocks = (s32)TAdPlayerLoadGC::query_memcard_capacity(0, 0);
+    s32 free_blocks = TAdPlayerLoadGC::query_memcard_capacity(0, 0);
 
     if (files > free_files || blocks > free_blocks) {
         return 0;

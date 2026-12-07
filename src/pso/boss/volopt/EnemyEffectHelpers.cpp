@@ -271,7 +271,7 @@ void play_area_variant_sound(Vec *position) {
         play_sound_effect(0x4003AD3F, position, 0, 0);
         return;
     default:
-        play_sound_effect((int)(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER)), position, 0, 0);
+        play_sound_effect(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER), position, 0, 0);
         return;
     }
 }

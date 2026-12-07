@@ -80,7 +80,7 @@ void TAdDialingSelectGC::run_task() {
             DialingWindowPos a = { 80.0f, 176.0f };
             DialingWindowPos b = { 479.0f, 207.0f };
             this->window = create_message_window_for_size((NJS_POINT2 *)&a, (NJS_POINT2 *)&b);
-            ((TWindowMessage *)(this->window))->append_line(get_message_text(12), 1);
+            (this->window)->append_line(get_message_text(12), 1);
             this->state = 7;
         }
         break;

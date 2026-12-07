@@ -116,7 +116,7 @@ void TObjEneBalClawClaw::init() {
     this->hover_height_max = 40.0f;
     this->hover_height = this->hover_height_min;
     this->clear_attack_flag();
-    VecCopy(&this->move_origin, (const Vec *)VecCopy(&this->move_destination, &this->position));
+    VecCopy(&this->move_origin, VecCopy(&this->move_destination, &this->position));
     this->clear_lobby_object_state();
 }
 

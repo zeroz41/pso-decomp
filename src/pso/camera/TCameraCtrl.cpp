@@ -1367,7 +1367,7 @@ void TCameraCtrl::sync_split_view_slots(s32 view, s32 all_views) {
     s32 i;
     s32 id;
     if (camera_ctrl_instance != NULL) {
-        id = (u16)TCameraCtrl::get_nth_view_player_id(view);
+        id = TCameraCtrl::get_nth_view_player_id(view);
         if (id != NO_ENTITY_ID) {
             camera_ctrl_instance->view_yaw[id] = camera_ctrl_instance->yaw;
             VecCopy(&camera_ctrl_instance->view_pos[id], &camera_ctrl_instance->pos);

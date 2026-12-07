@@ -258,7 +258,7 @@ void TBoss6Type2::update_when_timer_zero() {
 }
 
 void TBoss6Type2::update_timer() {
-    if (state_timer == (s32)(state_duration - 7)) {
+    if (state_timer == (state_duration - 7)) {
         play_sound_effect(0x4006A604, &position, 0, 0);
     }
     if (--state_timer < 0) {
@@ -332,10 +332,10 @@ void TBoss6Type2::update_state_34() {
 }
 
 void TBoss6Type2::update_attack_sequence() {
-    if (state_timer == (s32)(state_duration - 60)) {
+    if (state_timer == (state_duration - 60)) {
         play_sound_effect(0x69C0F, &position, 0, 1);
     }
-    if (state_timer == (s32)(state_duration - 120)) {
+    if (state_timer == (state_duration - 120)) {
         create_dpbs();
     }
     switch (state_timer) {
@@ -457,7 +457,7 @@ void TBoss6Type2::spawn_death_soul() {
 void TBoss6Type2::update_chg_to_bsk() {
     f32 ratio;
     TObjPlayer *player;
-    state_progress = (f32)(1.0f - ((f32)state_timer / (f32)state_duration));
+    state_progress = 1.0f - ((f32)state_timer / (f32)state_duration);
     ratio = state_progress;
     if (ratio < 0.0f) {
         state_progress = 0.0f;

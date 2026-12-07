@@ -188,13 +188,12 @@ void TBoss6Mine::state_0() {
         left = 30 - frames;
         if (left > 0) {
             height = this->start_pos.y;
-            this->start_pos.y = (f32)(height + ((-50.0f - height) / (f32)left));
+            this->start_pos.y = height + ((-50.0f - height) / (f32)left);
         }
     }
-    this->position.x = (f32)__fmadds(step, sin_table_lookup(this->heading), this->position.x);
-    this->position.z = (f32)__fmadds(step, cos_table_lookup(this->heading), this->position.z);
-    this->position.y =
-        (f32)__fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
+    this->position.x = __fmadds(step, sin_table_lookup(this->heading), this->position.x);
+    this->position.z = __fmadds(step, cos_table_lookup(this->heading), this->position.z);
+    this->position.y = __fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > 30) {

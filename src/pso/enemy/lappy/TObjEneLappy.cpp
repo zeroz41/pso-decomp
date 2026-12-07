@@ -340,7 +340,7 @@ s32 TObjEneLappy::advance_flee_step() {
                 VecCopy(&step, &velocity);
             } else {
                 push_matrix_from(&identity_matrix);
-                rotate_matrix_y(0, (int)(dir * angle));
+                rotate_matrix_y(0, dir * angle);
                 rotate_vector_by_matrix(0, &velocity, &step);
                 pop_matrices(1);
             }
@@ -956,7 +956,7 @@ void TObjEneLappy::run_task() {
     if (test_actor_flags(ACTOR_FLAG_DEAD) && !(lappy_flags & LAPPY_FLEEING)) {
         down_timer++;
         if (is_actor_cadence_frame(30) &&
-            (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
+            ((find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
             start_fleeing();
             requested_action = 9;
         }

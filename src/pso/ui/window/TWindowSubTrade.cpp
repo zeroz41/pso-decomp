@@ -160,11 +160,11 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         if (is_trade_range_bit_set(i)) {
             list->add_text_entry(player->get_name(), 7, i);
         } else {
-            add_gray_text_entry(list, (const char *)(player->get_name()), 7, i);
+            add_gray_text_entry(list, player->get_name(), 7, i);
         }
     }
     if (list->get_entry_count() <= 0) {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 7, 0);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(210), 7, 0);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(224.0f, 88.0f);
@@ -192,7 +192,7 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
         text_builder_append(player->get_name());
     }
     text_builder_append(TWindowSubStatusDisp::get_message_10(214));
-    prompt = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, client_id, NULL, NULL);
+    prompt = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
                        (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);

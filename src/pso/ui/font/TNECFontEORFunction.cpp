@@ -222,8 +222,8 @@ u8 bind_menu_font_glyph(u16 glyph, TexturedQuad *pos, s32 color) {
     MenuGlyphEntry *entry = find_cached_glyph(glyph);
     entry->epoch = menu_font_upload_epoch;
     set_draw_texture_and_color(entry->page, color);
-    pos->u0 = (f32)((f32)entry->x / 256.0f);
-    pos->v0 = (f32)((f32)entry->y / 256.0f);
+    pos->u0 = (f32)entry->x / 256.0f;
+    pos->v0 = (f32)entry->y / 256.0f;
     return entry->width;
 }
 
@@ -532,7 +532,7 @@ const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
     return p;
 }
 
-TNECFontEORFunction::TNECFontEORFunction() : TObject((TObject *)(&end_of_render_root)) {
+TNECFontEORFunction::TNECFontEORFunction() : TObject(&end_of_render_root) {
     this->m_name = nec_font_eor_class_name;
 }
 

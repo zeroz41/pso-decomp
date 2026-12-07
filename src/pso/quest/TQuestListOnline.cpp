@@ -342,7 +342,7 @@ void TQuestListOnline::handle_quest_confirm() {
             if (this->sequence != NULL) {
                 sequence->display_guild_message(16, 1);
             }
-            ((TWindowMenu *)(this->confirm_window))->clear_flag_and_release();
+            (this->confirm_window)->clear_flag_and_release();
             return;
         }
         if (v == 1) {

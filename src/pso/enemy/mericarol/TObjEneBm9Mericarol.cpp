@@ -467,7 +467,7 @@ s32 TObjEneBm9Mericarol::get_phase() {
 }
 
 void TObjEneBm9Mericarol::play_move_sound() {
-    play_persistent_sound((s32)(remap_sound_for_area(0x3A810)), this, &position, 0, 0);
+    play_persistent_sound(remap_sound_for_area(0x3A810), this, &position, 0, 0);
 }
 
 void TObjEneBm9Mericarol::state_hidden(s32 reason) {
@@ -588,7 +588,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
                     target = enemy_nearest_visible_enemy(destination_distance - 30.0f);
                 }
                 if (target == NO_ENTITY_ID) {
-                    target = enemy_find_nearest_player_in_range((f32)(destination_distance - 30.0f));
+                    target = enemy_find_nearest_player_in_range(destination_distance - 30.0f);
                 }
                 if (target != NO_ENTITY_ID) {
                     enemy_set_target_id(target);
@@ -1354,18 +1354,18 @@ void TObjEneBm9Mericarol::play_step_effect() {
         }
         if (is_passing_frame(5.0f) || is_passing_frame(15.0f) || is_passing_frame(25.0f)) {
             if (surface_mask != 0) {
-                TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
+                TParticleCtrl *spray = spawn_particle_effect(&hit->contact[2].point, 73);
                 if (spray != NULL) {
                     attach_particle_model(spray, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0,
                                           1, 1.0f);
                     spray->set_scale(5.0f, 1.0f);
                 }
-                TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);
+                TParticleCtrl *ripple = spawn_particle_effect(&hit->contact[2].point, 164);
                 if (ripple != NULL) {
                     ripple->set_scale(5.0f, 1.5f);
                 }
             } else {
-                TParticleCtrl *dust = (TParticleCtrl *)spawn_particle_effect(&position, 243);
+                TParticleCtrl *dust = spawn_particle_effect(&position, 243);
                 if (dust != NULL) {
                     dust->set_scale(5.0f, 2.0f);
                 }

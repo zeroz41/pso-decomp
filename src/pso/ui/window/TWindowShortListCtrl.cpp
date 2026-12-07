@@ -76,7 +76,7 @@ s16 TWindowMenu::get_cursor_pos() {
 }
 
 void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
-    ::set_card_window_flags(client_id, (s32)(page << 16), (s32)0xFFFCFFFF);
+    ::set_card_window_flags(client_id, page << 16, (s32)0xFFFCFFFF);
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {
@@ -330,7 +330,7 @@ void TWindowShortListCtrl::render() {}
 TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, const NJS_POINT2 *list_position) {
     TWindowMenu *window_menu;
 
-    window_menu = (TWindowMenu *)create_window_menu(position, 0x13, client_id);
+    window_menu = create_window_menu(position, 0x13, client_id);
     window_menu->set_flag70_bit10();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
     window_menu->set_flag70_bit100();

@@ -176,7 +176,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (guard_ids[i] != 0) {
-            TObjCollidable *guard = (TObjCollidable *)find_entity_by_id(guard_ids[i]);
+            TObjCollidable *guard = find_entity_by_id(guard_ids[i]);
             if (guard != NULL) {
                 guard->queue_destruction();
             }
@@ -985,7 +985,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     r->update();
     if (r->updateFromCamera(&body_center) != 0) {
         r->set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -994,13 +994,13 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     } else if (fade.has_visible_opacity()) {
         if (fade.has_partial_opacity()) {
             fade.set_flags_and_apply_damage_color();
-            if (!((s32)main_task.get_task_flags() & 0x200)) {
+            if (!(main_task.get_task_flags() & 0x200)) {
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 return;
             }
-        } else if ((s32)main_task.get_task_flags() & 0x200) {
+        } else if (main_task.get_task_flags() & 0x200) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -1055,7 +1055,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
 }
 
 void TObjEneEpsilonBody::render_body_effect() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
+    if (main_task.get_task_flags() & 0x200) {
         push_matrix();
         post_translate_matrix(&position.x);
         translate_matrix(0, 0.0f, 24.0f, 0.0f);

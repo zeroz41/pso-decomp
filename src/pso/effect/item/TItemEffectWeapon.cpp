@@ -66,7 +66,7 @@ TItemEffectWeapon::~TItemEffectWeapon() {
 }
 
 void TItemEffectWeapon::render_trail() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
+    if (main_task.get_task_flags() & 0x200) {
         if (vertex_count != 0 && vertices != NULL) {
             begin_effect_render();
             saved_model_render_flags = model_render_flags;

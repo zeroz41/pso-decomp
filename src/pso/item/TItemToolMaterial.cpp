@@ -21,15 +21,15 @@ TItemToolMaterial::~TItemToolMaterial() {}
 void TItemToolMaterial::apply_use_effect() {
     switch (get_item_index()) {
     case 0:
-        ((TObjPlayer *)(this->owner))->add_power_material(2);
+        (this->owner)->add_power_material(2);
         break;
     case 1:
         if (!check_class_equip_permission(this->owner, 0xD7)) {
-            ((TObjPlayer *)(this->owner))->add_mind_material(2);
+            (this->owner)->add_mind_material(2);
         }
         break;
     case 2:
-        ((TObjPlayer *)(this->owner))->add_evp_material(2);
+        (this->owner)->add_evp_material(2);
         break;
     case 3:
         if (calc_base_hp_bonus(owner->get_entity_id()) < 0xFA) {
@@ -42,10 +42,10 @@ void TItemToolMaterial::apply_use_effect() {
         }
         break;
     case 5:
-        ((TObjPlayer *)(this->owner))->add_dfp_material(2);
+        (this->owner)->add_dfp_material(2);
         break;
     case 6:
-        ((TObjPlayer *)(this->owner))->add_luck_material(2);
+        (this->owner)->add_luck_material(2);
         break;
     }
     owner->recalc_stats();

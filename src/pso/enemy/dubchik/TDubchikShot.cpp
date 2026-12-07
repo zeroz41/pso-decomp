@@ -32,7 +32,7 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     rotation.x = 0;
     rotation.y = angle + ANGLE_DEGREES(90);
     rotation.z = ANGLE_DEGREES(90);
-    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
+    particle = spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
     frame = 0;
     this->power = power;
 }

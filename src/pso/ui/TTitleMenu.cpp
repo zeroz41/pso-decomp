@@ -144,7 +144,7 @@ void TTitleMenu::update_title_prompt() {
         state = 1;
     }
     wave = 1.0f + sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)((frame % 120) * 3))));
-    color.a = (f32)(wave / 2.0f);
+    color.a = wave / 2.0f;
 }
 
 s32 TTitleMenu::get_cursor() {

@@ -498,8 +498,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura =
-                            (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
+                        TParticleCtrl *aura = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -509,8 +508,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura =
-                    (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
+                TParticleCtrl *aura = spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
@@ -531,8 +529,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                             payload.kind = ATTACK_KIND_REVIVE;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura =
-                            (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
+                        TParticleCtrl *aura = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -543,8 +540,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     payload.kind = ATTACK_KIND_REVIVE;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura =
-                    (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
+                TParticleCtrl *aura = spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
@@ -600,8 +596,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura =
-                            (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
+                        TParticleCtrl *aura = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -611,8 +606,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura =
-                    (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
+                TParticleCtrl *aura = spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
@@ -633,8 +627,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                             payload.kind = ATTACK_KIND_REVIVE;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura =
-                            (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
+                        TParticleCtrl *aura = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -645,8 +638,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     payload.kind = ATTACK_KIND_REVIVE;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura =
-                    (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
+                TParticleCtrl *aura = spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }

@@ -211,8 +211,8 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
 
 void SoundRequestVoice::clamp_params() {
     volume = (((fade + extra) + base) + spatial) + 0x7F;
-    pan = (s32)(64 - (panExtra + panSpatial));
-    surround = (s32)((surroundExtra + surroundSpatial) + 64);
+    pan = 64 - (panExtra + panSpatial);
+    surround = (surroundExtra + surroundSpatial) + 64;
     volume += owner->voice_volume_adjustment;
     if (volume < 0) {
         volume = 0;
@@ -384,9 +384,9 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
         break;
     }
     if (sound->flags & 0x80) {
-        sound->pitchMoving = num * ((s32)((sound->owner->advance_rng() >> 16) & 0x3FFF) - 0x2000) / den;
+        sound->pitchMoving = num * (((sound->owner->advance_rng() >> 16) & 0x3FFF) - 0x2000) / den;
         sound->pitchVelocity = min + (mask & sound->owner->advance_rng());
-        if ((s32)(sound->owner->advance_rng() & 0x3F) < 0x20) {
+        if ((sound->owner->advance_rng() & 0x3F) < 0x20) {
             sound->pitchVelocity = -sound->pitchVelocity;
         }
     }
@@ -730,7 +730,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
         break;
     }
     if (v->flags & 0x40) {
-        v->pitchMoving = num * ((s32)((v->owner->advance_rng() >> 16) & 0x3F00) - 0x2000 + extra) / den;
+        v->pitchMoving = num * (((v->owner->advance_rng() >> 16) & 0x3F00) - 0x2000 + extra) / den;
     }
 }
 
@@ -901,7 +901,7 @@ void SoundRequestVoice::update() {
             pitchRemaining -= owner->get_ms();
         }
     }
-    pitch = (s32)(pitchStatic + pitchMoving + pitchSlide);
+    pitch = pitchStatic + pitchMoving + pitchSlide;
     pitch += 0x2000;
     if (pitch < 0) {
         pitch = 0;

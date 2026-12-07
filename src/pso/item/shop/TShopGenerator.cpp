@@ -153,7 +153,7 @@ void TShopGenerator::clear_slot_active(u16 client) {
 }
 
 int TShopGenerator::is_slot_active(u16 client) {
-    return slot_active_table[(u16)get_client_split_screen_slot(client)] == 1;
+    return slot_active_table[get_client_split_screen_slot(client)] == 1;
 }
 
 TShopGenerator::TShopGenerator(ObjectSetData *set_data) : TObjBase(tl_05) {
@@ -210,7 +210,7 @@ void TShopGenerator::run_task() {
             if (p->is_controls_locked() == 1)
                 continue;
             get_slot_flag = service->get_slot_flag;
-            if (get_slot_flag((u16)get_client_split_screen_slot(p->get_entity_id())) == 1)
+            if (get_slot_flag(get_client_split_screen_slot(p->get_entity_id())) == 1)
                 continue;
             if (!test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_A))
                 continue;
@@ -233,7 +233,7 @@ void TShopGenerator::run_task() {
         if (!is_no_service_active(q))
             return;
         get_slot_flag2 = service->get_slot_flag;
-        if (get_slot_flag2((u16)get_client_split_screen_slot(q->get_entity_id())) == 1)
+        if (get_slot_flag2(get_client_split_screen_slot(q->get_entity_id())) == 1)
             return;
         if (!is_player_in_service_range(q, 20.0f))
             return;
@@ -248,7 +248,7 @@ s32 TShopGenerator::is_no_service_active(TObjBase *player) {
     int (*get_slot_flag)(int);
     for (i = 0; i < ARRAY_COUNT(service_dispatch_table); i++) {
         get_slot_flag = service_dispatch_table[i].get_slot_flag;
-        if (get_slot_flag((u16)get_client_split_screen_slot(player->get_entity_id())) == 1) {
+        if (get_slot_flag(get_client_split_screen_slot(player->get_entity_id())) == 1) {
             return 0;
         }
     }

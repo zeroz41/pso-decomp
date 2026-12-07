@@ -335,7 +335,7 @@ s32 TObjFogCollisionPoison::check_switch() {
     s32 switch_mode;
 
     switch_mode = get_switch_mode();
-    return (u8)((u8)(switch_mode == is_current_floor_switch_set((u16)this->set_params[2])));
+    return (u8)(switch_mode == is_current_floor_switch_set((u16)this->set_params[2]));
 }
 
 void TObjFogCollisionPoison::draw_debug_text() {

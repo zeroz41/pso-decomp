@@ -272,7 +272,7 @@ s32 update_challenge_result_player_locks() {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
             if (player && !(player)->check_player_flag1()) {
-                send_impose_hold(player, (int)(-1));
+                send_impose_hold(player, -1);
                 obj_set_flag_20000(player);
                 player->disable_palette_slot(0);
                 player->disable_palette_slot(1);

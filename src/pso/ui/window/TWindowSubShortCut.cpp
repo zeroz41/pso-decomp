@@ -222,7 +222,7 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     if (chat_shortcut->kind.value != 0) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(90)), 6, 9);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(90)), 6, 9);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(90), 6, 9);
     }
     list->set_flag70_bit10();
     list->update_layout_height(205.0f);

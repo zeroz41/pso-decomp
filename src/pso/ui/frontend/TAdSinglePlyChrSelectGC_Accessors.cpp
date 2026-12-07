@@ -168,7 +168,7 @@ void TAdSinglePlyChrSelectGC::set_state(int a0) {
 
 s32 TAdSinglePlyChrSelectGC::check_flag(s32 flags) {
     if (active_character_save_record != NULL) {
-        return (u8)((u8)((active_character_save_record->flags & flags) != 0));
+        return (u8)((active_character_save_record->flags & flags) != 0);
     }
     return (u8)(0);
 }

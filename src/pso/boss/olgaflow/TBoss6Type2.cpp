@@ -1184,7 +1184,7 @@ void TBoss6Type2::decay_glow_and_calc_hp_ratio() {
     if (this->hit_flash < 0.0f) {
         this->hit_flash = 0.0f;
     }
-    this->hp_ratio = (f32)((f32)this->hp / (f32)this->referenceHp);
+    this->hp_ratio = (f32)this->hp / (f32)this->referenceHp;
 }
 
 void TBoss6Type2::init_segment_range() {
@@ -2326,9 +2326,9 @@ void Boss6Type2FlowAction::decode_target(Boss6Type2MoveTarget *target) {
 }
 
 void TBoss6Type2::grid_to_world_pos(s8 grid_x, s8 grid_z, Vec *pos) {
-    pos->x = (f32)__fmadds(7.874016f, (f32)grid_x, -10500.0f);
+    pos->x = __fmadds(7.874016f, (f32)grid_x, -10500.0f);
     pos->y = 0.0f;
-    pos->z = (f32)__fmadds(7.874016f, (f32)grid_z, -500.0f);
+    pos->z = __fmadds(7.874016f, (f32)grid_z, -500.0f);
 }
 
 void TBoss6Type2::world_to_grid_pos(Vec *pos, s8 *grid_x, s8 *grid_z) {

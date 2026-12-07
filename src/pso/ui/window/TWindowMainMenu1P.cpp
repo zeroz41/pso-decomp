@@ -148,17 +148,17 @@ void TWindowMainMenu1P::update_backdrop_transition() {
             transition_y = 3U;
         }
     }
-    backdrop.screen.projection.center_x = (f32)FUSED_MUL_ADD(26.666666f, (f32)((s8)transition_x), 320.0f);
-    backdrop.screen.projection.center_y = (f32)FUSED_SUB_MUL(240.0f, 37.333332f, (f32)((s8)transition_y));
+    backdrop.screen.projection.center_x = FUSED_MUL_ADD(26.666666f, (f32)((s8)transition_x), 320.0f);
+    backdrop.screen.projection.center_y = FUSED_SUB_MUL(240.0f, 37.333332f, (f32)((s8)transition_y));
     TWindowCtrlMain::set_left(53.333332f * ((f32)((s8)transition_x)), client_index);
     TWindowCtrlMain::set_bottom(FUSED_SUB_MUL(480.0f, 74.666664f, (f32)((s8)transition_y)), client_index);
-    backdrop.view_scale[0] = (f32)((640.0f - (backdrop.screen.projection.center_x)) / 320.0f);
-    backdrop.view_scale[1] = (f32)((backdrop.screen.projection.center_y) / 240.0f);
+    backdrop.view_scale[0] = (640.0f - (backdrop.screen.projection.center_x)) / 320.0f;
+    backdrop.view_scale[1] = (backdrop.screen.projection.center_y) / 240.0f;
     tilt = backdrop.view_scale[1];
     if ((backdrop.view_scale[0]) < (backdrop.view_scale[1])) {
         backdrop.view_scale[0] = backdrop.view_scale[1];
     }
-    backdrop.view_scale[1] = (f32)(0.85f * (backdrop.view_scale[0]));
+    backdrop.view_scale[1] = 0.85f * (backdrop.view_scale[0]);
     if ((menu_flags) & 2) {
         backdrop.apply_if_overridden();
     }

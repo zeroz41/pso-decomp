@@ -152,7 +152,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
     a.z = 0.5f * (a.z + sd->z);
     VecCopy(&collider->position, &a);
     copy_xyz(&collider->rotation, &rotation_x);
-    if ((u16)src->get_entity_id() < 4) {
+    if (src->get_entity_id() < 4) {
         n = TLobby::get_lobby_flag();
         for (i = 0; i < n; i++) {
             p = TObjPlayer::get_player_data(i);

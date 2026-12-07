@@ -160,7 +160,7 @@ void TBoss4Thanks::update_fade_out() {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->fade_amount = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
+        this->fade_amount = 0.99f * (1.0f - ((f32)this->fade_frame / 120.0f));
         frame = this->fade_frame;
         if (frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);

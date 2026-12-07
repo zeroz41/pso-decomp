@@ -719,7 +719,7 @@ void TChallenge::wait_for_quest() {
     if (destroy_on_phase_change() == 0) {
         update_quest_challenge_state();
         if (is_quest_active()) {
-            ((s32)TAdSinglePlyChrSelectGC::init());
+            (TAdSinglePlyChrSelectGC::init());
             clear_challenge_record_window();
             free_chat_last_line();
             TObjWarnChime::create(this);

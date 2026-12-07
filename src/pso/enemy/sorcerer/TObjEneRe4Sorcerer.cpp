@@ -178,7 +178,7 @@ void TObjEneRe4Sorcerer::load_resources() {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor,
                                                                              "bm_ene_re4_sorcerer_a.bml");
     } else {
-        sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
+        sorcerer_bml_resource = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
     re4_sorcerer_base_params = register_boss(10);
     re4_sorcerer_attack_params = dispatch_shared_handler_b(10);

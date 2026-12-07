@@ -28,7 +28,7 @@ TBoss7PhotonPad::TBoss7PhotonPad(TObject *parent, const Vec *shot_origin, const 
     origin = shot_origin;
     level = shot_level;
     VecCopy(&pos, direction);
-    rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(-(boss7_photon_bullet_level_table[level].spread / 2)));
+    rotate_xz_pair_by_angle(&pos.x, &pos.z, -(boss7_photon_bullet_level_table[level].spread / 2));
     shots = boss7_photon_bullet_level_table[level].shots;
     timer = 0;
 }
@@ -45,7 +45,7 @@ void TBoss7PhotonPad::run_task() {
         timer = boss7_photon_bullet_level_table[level].interval;
         rotate_xz_pair_by_angle(
             &pos.x, &pos.z,
-            (s32)(boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
+            (boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();

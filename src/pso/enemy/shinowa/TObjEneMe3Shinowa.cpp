@@ -1285,7 +1285,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             }
             rot.z = -ANGLE_DEGREES(90);
             if (this->particle_emitters[0] == NULL) {
-                this->particle_emitters[0] = (TParticleCtrl *)create_particle_emitter(&this->position, 277);
+                this->particle_emitters[0] = create_particle_emitter(&this->position, 277);
                 if (this->particle_emitters[0] != NULL) {
                     this->particle_emitters[0]->enable();
                     this->particle_emitters[0]->set_flags(2);
@@ -1295,7 +1295,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
                 this->particle_emitters[0]->set_position(&this->position);
             }
             if (this->particle_emitters[1] == NULL) {
-                this->particle_emitters[1] = (TParticleCtrl *)create_particle_emitter(&this->position, 278);
+                this->particle_emitters[1] = create_particle_emitter(&this->position, 278);
                 if (this->particle_emitters[1] != NULL) {
                     this->particle_emitters[1]->enable();
                     this->particle_emitters[1]->set_flags(2);

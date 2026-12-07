@@ -88,16 +88,16 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         VecCopy(&this->owner_position, &chara->position);
         if (body != NULL) {
             VecCopy(&this->position, &body->center);
-            this->max_scale = (f32)(0.15f * body->radius);
+            this->max_scale = 0.15f * body->radius;
         } else if (chara->bodies != NULL) {
             chara->refresh_collision_body_centers();
             VecCopy(&this->position, &chara->bodies->center);
-            this->max_scale = (f32)(0.15f * chara->bodies->radius);
+            this->max_scale = 0.15f * chara->bodies->radius;
         } else {
             VecCopy(&this->position, &chara->body_center);
             stats = chara->get_stats();
             if (stats != NULL) {
-                this->max_scale = (f32)(0.075f * stats->proportions);
+                this->max_scale = 0.075f * stats->proportions;
             } else {
                 this->max_scale = 1.5f;
             }
@@ -233,7 +233,7 @@ void TObjFreezeShell::freeze_shell_grow() {
         mist_pos.y = 0.0f;
         mist_pos.z = 10.0f * this->scale.x;
         push_matrix_from(&identity_matrix);
-        rotate_matrix_y(0, (int)(this->rotation.y * 2));
+        rotate_matrix_y(0, this->rotation.y * 2);
         rotate_vector_by_matrix(0, &mist_pos, &mist_pos);
         pop_matrix();
         vec3_add_to(&mist_pos, &this->position);

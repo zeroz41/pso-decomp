@@ -138,7 +138,7 @@ TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const V
 
 TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(owner->get_shot_model(), (NJS_TEXLIST *)owner->get_texlist());
+    set_render_model(owner->get_shot_model(), owner->get_texlist());
 }
 
 void TItemShootRocketPunch::hook() {}

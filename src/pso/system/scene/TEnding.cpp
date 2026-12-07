@@ -114,7 +114,7 @@ void TEnding::run_task() {
             return;
         }
         f32 duration = 2.0f * (f32)rate;
-        if (ending_frame_counter > (u32)((rate * 139) - __cvt_fp2unsigned(duration)))
+        if (ending_frame_counter > ((rate * 139) - __cvt_fp2unsigned(duration)))
             ring_controller->start_rings_anim(duration);
         return;
     }

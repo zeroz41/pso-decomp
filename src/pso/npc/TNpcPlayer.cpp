@@ -2001,7 +2001,7 @@ s32 NpcPlayerView::update_hp_change() {
     }
     prev_hp = last_hp;
     damage = (s16)(prev_hp - actor_hp);
-    if (prev_hp >= (s32)(actor_hp - 1)) {
+    if (prev_hp >= (actor_hp - 1)) {
         if ((f32)damage > (0.3f * (f32)hpmax)) {
             condition = condition | NPC_CONDITION_BIG_DAMAGE;
         } else if ((f32)damage > (0.2f * (f32)hpmax)) {
@@ -2220,7 +2220,7 @@ s32 NpcPlayerView::probe_obstacles() {
          i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & 0x80000000)) {
-            contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
+            contact = probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
                 if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {

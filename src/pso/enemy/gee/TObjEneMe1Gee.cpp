@@ -1178,7 +1178,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
                 }
                 play_sound_effect(this->handle_message(0x3AD17), &this->body_center, 0, 0);
             } else {
-                play_persistent_sound((s32)(this->handle_message(0x3A914)), this, &this->body_center, 0, 0);
+                play_persistent_sound(this->handle_message(0x3A914), this, &this->body_center, 0, 0);
             }
             break;
         }
@@ -1513,7 +1513,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
         this->set_intangible();
         if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id((this->leader_id));
-            ((TObjEneMe1Gee *)(this->leader))->set_flag3c8_bit8();
+            (this->leader)->set_flag3c8_bit8();
         }
         this->attack_count = 0;
         return;
@@ -1852,22 +1852,22 @@ void TObjEneMe1Gee::render_demo() {
     if (this->get_target_info() != 0) {
         if (this->kind == 0) {
             if (this->status_flags & 0x100) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:IN FIGHTER");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:IN FIGHTER");
             } else if (this->status_flags & 0x200) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:OUT FIGHTER");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:OUT FIGHTER");
             } else {
-                queue_debug_text((s32)(pack_debug_text_position(0, 2)), "TYPE:UNKOWN");
+                queue_debug_text(pack_debug_text_position(0, 2), "TYPE:UNKOWN");
             }
             if (this->status_flags & 0x02000000) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:LOW APPEAR");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:LOW APPEAR");
             } else if (this->status_flags & 0x04000000) {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:HIGH APPEAR");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:HIGH APPEAR");
             } else {
-                queue_debug_text((s32)(pack_debug_text_position(0, 3)), "TYPE:UNKOWN");
+                queue_debug_text(pack_debug_text_position(0, 3), "TYPE:UNKOWN");
             }
         }
-        queue_debug_text((s32)(pack_debug_text_position(0, 4)), "APPEAR SPEED(+1.f Min:0.01f)");
-        queue_debug_text((s32)(pack_debug_text_position(0, 5)), "NEEDLE SPEED(+6.f Min:1.f)");
+        queue_debug_text(pack_debug_text_position(0, 4), "APPEAR SPEED(+1.f Min:0.01f)");
+        queue_debug_text(pack_debug_text_position(0, 5), "NEEDLE SPEED(+6.f Min:1.f)");
     }
     if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         this->draw_ground_shadow(0, 0);

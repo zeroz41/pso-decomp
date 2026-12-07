@@ -155,7 +155,7 @@ TObjEnvSound::~TObjEnvSound() {}
 void TObjEnvSound::run_task() {
     f32 range;
     range = this->radius;
-    if (is_within_camera_distance_sq((f32)(range * range)) && is_sound_enabled(this->sound.cue)) {
+    if (is_within_camera_distance_sq(range * range) && is_sound_enabled(this->sound.cue)) {
         switch (this->sound.mode) {
         case 0:
             break;

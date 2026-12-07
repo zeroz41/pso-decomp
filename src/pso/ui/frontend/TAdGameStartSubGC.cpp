@@ -53,11 +53,11 @@ void TAdGameStartSubGC::run_task() {
     m_frame = (m_frame + 1);
     frame = m_frame;
     if (frame < 4) {
-        m_scale_x = (f32)FUSED_SUB_MUL(3.0f, 0.6666667f, (f32)frame);
-        m_scale_y = (f32)__fnmsubs(0.6666667f, (f32)m_frame, 3.0f);
+        m_scale_x = FUSED_SUB_MUL(3.0f, 0.6666667f, (f32)frame);
+        m_scale_y = __fnmsubs(0.6666667f, (f32)m_frame, 3.0f);
     } else if (frame > 28) {
-        m_scale_x = (f32)FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
-        m_scale_y = (f32)__fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
+        m_scale_x = FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
+        m_scale_y = __fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
         if (m_frame > 29) {
             m_alpha = (m_alpha - 0x55);
         }
@@ -68,13 +68,13 @@ void TAdGameStartSubGC::run_task() {
         m_alpha = alpha;
     }
     center = m_center_x;
-    m_quad.x0 = (f32)__fmadds(m_scale_x, m_rest.x0 - center, center);
+    m_quad.x0 = __fmadds(m_scale_x, m_rest.x0 - center, center);
     center = m_center_y;
-    m_quad.y0 = (f32)__fmadds(m_scale_y, m_rest.y0 - center, center);
+    m_quad.y0 = __fmadds(m_scale_y, m_rest.y0 - center, center);
     center = m_center_x;
-    m_quad.x1 = (f32)__fmadds(m_scale_x, m_rest.x1 - center, center);
+    m_quad.x1 = __fmadds(m_scale_x, m_rest.x1 - center, center);
     center = m_center_y;
-    m_quad.y1 = (f32)__fmadds(m_scale_y, m_rest.y1 - center, center);
+    m_quad.y1 = __fmadds(m_scale_y, m_rest.y1 - center, center);
 }
 
 #pragma pop

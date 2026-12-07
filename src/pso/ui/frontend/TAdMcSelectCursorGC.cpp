@@ -142,7 +142,7 @@ void TAdMcSelectCursorGC::render() {
             return;
         }
     } else {
-        if ((s32)this->defer_render() != 0) {
+        if (this->defer_render() != 0) {
             return;
         }
         set_depth_buffer_settings_2();

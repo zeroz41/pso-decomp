@@ -35,7 +35,7 @@ const char *TItemEffArmor::class_name = "TItemEffArmor";
 void TObjPlayer::spawn_appearance_effect(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
-        player_stats *stats = (player_stats *)player->get_stats();
+        player_stats *stats = player->get_stats();
         if (stats != NULL) {
             f32 proportions = stats->proportions;
             Vec upper;

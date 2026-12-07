@@ -104,9 +104,8 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
                 r->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
                                   i + a.v[menu]);
             } else {
-                add_gray_text_entry(
-                    r, (const char *)(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu])), 6,
-                    i + a.v[menu]);
+                add_gray_text_entry(r, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
+                                    i + a.v[menu]);
             }
             r->update_layout_height(206.0f);
             r->set_selected_index(a.v[menu]);

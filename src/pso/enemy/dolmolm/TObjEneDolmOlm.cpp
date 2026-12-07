@@ -453,7 +453,7 @@ void TObjEneDolmOlm::render() {
 }
 
 s32 TObjEneDolmOlm::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&floor_point) != 0) {
             set_texture_list(texlist);
             push_matrix();
@@ -679,7 +679,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 }
             }
         }
-        if (is_passing_frame((f32)(frame_count - 1.0f - play_speed))) {
+        if (is_passing_frame(frame_count - 1.0f - play_speed)) {
             requested_action = phase = 2;
         }
         break;

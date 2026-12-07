@@ -364,7 +364,7 @@ void handle_symbol_chat_action(TObjPlayer *player, TObjBase *target, Vec *pos, s
         player->update_battle_control_if_unlocked();
     }
     if (phase == 1) {
-        TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect(&player->body_center, 103);
+        TParticleCtrl *particle = spawn_particle_effect(&player->body_center, 103);
         if (particle != NULL) {
             particle->set_scale(0.2f, 0.3f);
         }
@@ -394,7 +394,7 @@ void handle_action(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase) {
         player->update_battle_control_if_unlocked();
     }
     if (phase == 1) {
-        TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect(&player->body_center, 168);
+        TParticleCtrl *particle = spawn_particle_effect(&player->body_center, 168);
         if (particle != NULL) {
             particle->set_scale(0.2f, 0.3f);
         }
@@ -426,7 +426,7 @@ TMirrorPairParticle::TMirrorPairParticle(TObject *parent, Vec *pos, s32 start_an
     frames_left = 10;
     update_inward_orbit_point();
     Angle3 dir = inward_orbit_particle_dir;
-    particle = (TParticleCtrl *)spawn_continuous_particle_with_direction(&point, &dir, 10);
+    particle = spawn_continuous_particle_with_direction(&point, &dir, 10);
 }
 
 TMirrorPairParticle::~TMirrorPairParticle() {

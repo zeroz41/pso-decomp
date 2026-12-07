@@ -139,7 +139,7 @@ void TBoss7DeRolLeCLaserTrail::push_ring_point(const Vec *pos) {
 
 void TBoss7DeRolLeCLaserTrail::run_task() {
     if (m_particle == NULL) {
-        m_particle = (TParticleCtrl *)spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, 0x40);
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, 0x40);
         if (m_particle != NULL) {
             m_particle->enable();
         }

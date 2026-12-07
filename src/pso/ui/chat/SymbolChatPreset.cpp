@@ -97,7 +97,7 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     for (i = 0; i < 6; i++) {
         e[i].bswap_entry();
         preset = get_symbol_chat_preset(i);
-        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + 198)));
+        preset->set_entry_name(TWindowSubStatusDisp::get_message_10(i + 198));
     }
     for (; i < 12; i++) {
         e[i].bswap_entry();

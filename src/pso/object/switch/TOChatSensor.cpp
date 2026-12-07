@@ -170,7 +170,7 @@ void TOChatSensor::init_params() {
         this->kind = 0;
     }
     x = this->scale.x;
-    this->range_squared = (f32)(x * x);
+    this->range_squared = x * x;
     if (this->kind == 0) {
         this->script_label = this->set_params[0];
     } else {

@@ -147,7 +147,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
                 strcat(challenge_progress_text_buffer, get_message_text(81));
                 strcat(challenge_progress_text_buffer, "\n");
             } else {
-                if ((s32)decode_challenge_count(slot->rank) == 0) {
+                if (decode_challenge_count(slot->rank) == 0) {
                     strcat(challenge_progress_text_buffer, "            ");
                 } else {
                     p = challenge_set_stage_times(data, kind);
@@ -156,7 +156,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
                     for (j = 0; j < n; j++, p++) {
                         sum += decode_challenge_time(*p);
                     }
-                    sl = (s32)decode_challenge_count(slot->rank);
+                    sl = decode_challenge_count(slot->rank);
                     split_challenge_time(sum, &h1, &m1, &s1);
                     sprintf(buf2, "%02d'%02d\"%02d %s", h1, m1, s1, challenge_grade_letter_table[sl]);
                     strcat(challenge_progress_text_buffer, buf2);

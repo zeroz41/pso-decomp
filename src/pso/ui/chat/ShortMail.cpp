@@ -146,7 +146,7 @@ ShortMailEntry *get_short_mail_entry(int index) {
 }
 
 ShortMailEntry *find_short_mail_by_id(u32 id) {
-    s32 count = ((s32)TLobby::get_short_mail_ctrl());
+    s32 count = (TLobby::get_short_mail_ctrl());
     s32 i;
     for (i = 0; i < count; i++) {
         ShortMailEntry *entry = get_short_mail_entry(i);

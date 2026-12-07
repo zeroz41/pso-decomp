@@ -86,7 +86,7 @@ void TChCrEffFade::update_fade() {
         alpha = 1.0f;
         return;
     }
-    alpha = (f32)(1.0f - ((current - 3) / (f32)(length - 3)));
+    alpha = 1.0f - ((current - 3) / (f32)(length - 3));
 }
 
 void TChCrEffFade::render() {

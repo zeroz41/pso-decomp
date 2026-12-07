@@ -188,7 +188,7 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
         kind = player->get_action_palette_entry(channel);
         player->set_action_palette_state_mode(2);
         set_queued_kind(kind);
-        TWindowCtrl::dispatch_to_child((u16)player->get_entity_id(), channel);
+        TWindowCtrl::dispatch_to_child(player->get_entity_id(), channel);
     }
 }
 

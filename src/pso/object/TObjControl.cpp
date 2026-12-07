@@ -480,7 +480,7 @@ void TObjEnemy::update_prev_position() {
     VecCopy(&this->body_center, &this->position);
     stat_block = this->stat_block;
     if (stat_block != NULL) {
-        this->body_center.y = (f32)__fmadds(0.5f, stat_block->proportions, this->body_center.y);
+        this->body_center.y = __fmadds(0.5f, stat_block->proportions, this->body_center.y);
     }
 }
 
@@ -861,7 +861,7 @@ s32 TObjEnemy::remap_sound_for_area(s32 sound_id) {
 }
 
 const char *TObjEnemy::get_name() {
-    return (const char *)enemy_name_for_rt_index(this->rt_index);
+    return enemy_name_for_rt_index(this->rt_index);
 }
 
 void TObjEnemy::render_shadows() {

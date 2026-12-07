@@ -283,7 +283,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
             }
         }
         sprintf(battle_intro_message_buffer, text[6], names[0].s, names[1].s, names[2].s, names[3].s);
-        ((TWindowMessage *)(window_4c))->append_line(battle_intro_message_buffer, 0x80);
+        (window_4c)->append_line(battle_intro_message_buffer, 0x80);
         timer = 240;
         state_20 = 4;
         break;
@@ -965,7 +965,7 @@ void record_local_battle_placement(void *battle_ctrl) {
     slot = -1;
     for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         pl = get_player_by_client_id(duel_result_table[i].client_id);
-        if (pl != NULL && local_client_id == (u16)pl->get_entity_id()) {
+        if (pl != NULL && local_client_id == pl->get_entity_id()) {
             slot = duel_result_table[i].place;
             break;
         }
@@ -1156,7 +1156,7 @@ void finish_chr_select_scene_init(void) {
     init_scene_objects();
     TObjPlayer *player = get_local_player();
     if (player != NULL) {
-        player->send_selected_spawn_position(battle_mode_data_table[(u16)player->get_entity_id()]);
+        player->send_selected_spawn_position(battle_mode_data_table[player->get_entity_id()]);
         reset_cameras_to_actor(player, 0);
     }
     ((TLobby *)tl_05)->destroy_matching_children();

@@ -183,7 +183,7 @@ void TShopEquipmentSellWindow::build_sell_list() {
         this->help_window->set_displayed_item_by_id(this->entries[v].data.id);
     }
     if (this->owned_window == NULL) {
-        this->owned_window = create_window_quantity((u16)get_player_entity_id());
+        this->owned_window = create_window_quantity(get_player_entity_id());
         list = this->player->inventory_objects->set_mode_and_refresh_object(&this->entries[0].data);
         if (list != NULL) {
             this->owned_window->set_entry_count(list->get_owner_if_alive());

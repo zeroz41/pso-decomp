@@ -81,7 +81,7 @@ void TObjEneBm3Fly::load_resources() {
     model = new TBreakUpMdlData(bm3_fly_nest_resources->models[0].model);
     bm3_fly_breakup_model = model;
     bm3_fly_boss_stat_handle = register_boss(0);
-    bm3_fly_attack_params = (AttackParams *)dispatch_shared_handler_b(0);
+    bm3_fly_attack_params = dispatch_shared_handler_b(0);
     bm3_fly_resist_stats = register_object(0);
     bm3_fly_lobby_params = (Bm3FlyParameters *)dispatch_shared_handler_a(0);
     {
@@ -298,19 +298,19 @@ void TObjEneBm3Fly::run_miss_reaction() {}
 
 void TObjEneBm3Fly::update() {
     this->enemy_copy_target_destination();
-    this->destination.y = (f32)(this->position.y + this->chase_height);
+    this->destination.y = this->position.y + this->chase_height;
 }
 
 void TObjEneBm3Fly::update_height_offset() {
     this->enemy_copy_target_destination();
-    this->destination.y = (f32)(this->position.y + this->attack_height);
+    this->destination.y = this->position.y + this->attack_height;
 }
 
 void TObjEneBm3Fly::circle_destination(s32 angle) {
     this->enemy_copy_target_destination();
-    this->destination.x = (f32)__fmadds(70.0f, sin_table_lookup(angle), this->destination.x);
-    this->destination.y = (f32)((this->position.y) + this->chase_height);
-    this->destination.z = (f32)__fmadds(70.0f, cos_table_lookup(angle), this->destination.z);
+    this->destination.x = __fmadds(70.0f, sin_table_lookup(angle), this->destination.x);
+    this->destination.y = (this->position.y) + this->chase_height;
+    this->destination.z = __fmadds(70.0f, cos_table_lookup(angle), this->destination.z);
 }
 
 void TObjEneBm3Fly::update_collide_flag() {
@@ -387,7 +387,7 @@ f32 TObjEneBm3Fly::approach_value(f32 current, f32 target) {
 s32 TObjEneBm3Fly::can_attack_target() {
     f32 facing;
     if ((this->destination_distance < (5.0f + bm3_fly_attack_params->get_attack_range())) &&
-        (fabs_float((f32)(this->flightY - this->destination.y)) < 1.0f)) {
+        (fabs_float(this->flightY - this->destination.y) < 1.0f)) {
         facing = vec3_dot(&this->moveDir, &this->destination_direction);
         if (facing >= cos_table_lookup(this->attack_params->get_attack_angle())) {
             return 1;
@@ -425,7 +425,7 @@ void TObjEneBm3Fly::choose_attack() {
 }
 
 void TObjEneBm3Fly::pick_hover_point() {
-    this->hover_height = (f32)__fmadds(2.0f, calc_elapsed_scaled(), 45.0f + this->nest_position.y);
+    this->hover_height = __fmadds(2.0f, calc_elapsed_scaled(), 45.0f + this->nest_position.y);
     this->hover_angle = get_random_scaled();
 }
 
@@ -892,9 +892,9 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
         this->pick_hover_point();
-        this->destination.x = (f32)__fmadds(30.0f, sin_table_lookup(this->hover_angle), this->nest_position.x);
+        this->destination.x = __fmadds(30.0f, sin_table_lookup(this->hover_angle), this->nest_position.x);
         this->destination.y = this->hover_height;
-        this->destination.z = (f32)__fmadds(30.0f, cos_table_lookup(this->hover_angle), this->nest_position.z);
+        this->destination.z = __fmadds(30.0f, cos_table_lookup(this->hover_angle), this->nest_position.z);
         params = this->movementParameters;
         this->arrive_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(params->turn_speed, params->move_speed);
         this->update_velocity();

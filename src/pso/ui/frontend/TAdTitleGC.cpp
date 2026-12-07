@@ -101,7 +101,7 @@ void TAdTitleGC::update_title_rects() {
 }
 
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32)(620.0f - (f32)calc_text_width(text));
+    pos[0] = 620.0f - (f32)calc_text_width(text);
     pos[1] = 86.0f;
 }
 
@@ -111,7 +111,7 @@ void TAdTitleGC::render() {
             return;
         }
     } else {
-        if ((s32)this->defer_render() != 0) {
+        if (this->defer_render() != 0) {
             return;
         }
         set_depth_buffer_settings_2();

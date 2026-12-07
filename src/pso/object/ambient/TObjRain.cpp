@@ -110,7 +110,7 @@ void TObjRain::draw_streaks() {
                 dir.y *= 12.0f;
                 dir.z *= 12.0f;
                 subtract_vector(&pos, &drop->velocity);
-                VecCopy((Vec *)(rain_streak_line_list.p + 1), &pos);
+                VecCopy(rain_streak_line_list.p + 1, &pos);
                 draw_line_list(&rain_streak_line_list, 1, 5);
             }
         }

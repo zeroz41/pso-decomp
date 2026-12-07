@@ -593,7 +593,7 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
     if ((f32)frames > 4.5f) {
         switch (this->menu_choice) {
         case 0:
-            if (((s32)TAdSinglePlyChrSelectGC::get_data()) == 0) {
+            if ((TAdSinglePlyChrSelectGC::get_data()) == 0) {
                 TAdMultiChgGameModeGC::open_lic_agreement_scene();
                 return;
             }

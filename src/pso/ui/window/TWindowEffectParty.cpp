@@ -143,15 +143,15 @@ void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
     }
     window = get_simple_status_window(slot - 1);
     if (window != NULL) {
-        position[0] = (f32)(111.0f + window->target_position[0]);
-        position[1] = (f32)(19.0f + window->target_position[1]);
+        position[0] = 111.0f + window->target_position[0];
+        position[1] = 19.0f + window->target_position[1];
     }
 }
 
 void TWindowEffectParty::calc_effect_position(Vec *out) {
     out->x = this->pos_x;
     out->y = this->pos_y;
-    out->z = (f32)(-1.0f / TWindowCtrlMain::get_scale(local_client_id));
+    out->z = -1.0f / TWindowCtrlMain::get_scale(local_client_id);
 }
 
 s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
@@ -167,8 +167,8 @@ s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
         return 1;
     }
     angle = (s32)(party_marker_angle_scale * atan2_float((f64)y, (f64)scr));
-    pos_x = (f32)__fmadds(5.0f, cos_table_lookup(angle), pos_x);
-    pos_y = (f32)__fmadds(5.0f, sin_table_lookup(angle), pos_y);
+    pos_x = __fmadds(5.0f, cos_table_lookup(angle), pos_x);
+    pos_y = __fmadds(5.0f, sin_table_lookup(angle), pos_y);
     return 0;
 }
 

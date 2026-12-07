@@ -34,7 +34,7 @@ s32 TObjPlayer::is_local_or_split_screen() {
     if (is_split_screen()) {
         return (u8)(1U);
     }
-    return (u8)((u8)(this->entity_id == local_client_id));
+    return (u8)(this->entity_id == local_client_id);
 }
 
 u16 get_entity_id_kind(u16 entity_id) {

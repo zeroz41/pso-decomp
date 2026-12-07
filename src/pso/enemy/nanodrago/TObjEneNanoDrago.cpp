@@ -171,7 +171,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     s32 i;
     m_name = nano_drago_name;
     apply_set_data(setData);
-    VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
+    VecCopy(&move_origin, VecCopy(&move_destination, (const Vec *)(&position)));
     motion_list = nano_drago_entry_params_resource->motions;
     variant = 0;
     add_target_attributes(2);
@@ -280,7 +280,7 @@ void TObjEneNanoDrago::run_task() {
     }
     VecCopy((Vec *)(&body_center), (const Vec *)(&position));
     body_center.y += 15.0f + flightHeight;
-    bodies[0].offset.y = (f32)(15.0f + flightHeight);
+    bodies[0].offset.y = 15.0f + flightHeight;
     if (!(behavior_flags & 0x40000)) {
         submit_cursor_candidate(this, -1);
         minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -374,7 +374,7 @@ void TObjEneNanoDrago::render() {
         toggle_particle_effect();
         rendered = 1;
         push_matrix();
-        translate_matrix(0, position.x, (f32)(flightHeight + (position.y + sinkingOffset)), position.z);
+        translate_matrix(0, position.x, flightHeight + (position.y + sinkingOffset), position.z);
         rotate_matrix_y(0, rotation.y);
         modelScale = scale.x;
         scale_matrix(0, modelScale, modelScale, modelScale);
@@ -712,7 +712,7 @@ void TObjEneNanoDrago::update_flight_state() {
             flightHeight = 0.0f;
             find_target_in_range(movementParameters->search_range);
             if (target != 0) {
-                VecCopy(&v, (const Vec *)(&position));
+                VecCopy(&v, &position);
                 subtract_vector(&v, &target->position);
                 find_open_direction(&v);
                 calc_velocity_toward_destination(this, position, moveDestination, speed);
@@ -882,8 +882,7 @@ void TObjEneNanoDrago::update_knockback_state() {
             entity = find_entity_by_id(attacker_id);
             if (entity != 0) {
                 retaliate = 1;
-                if ((actorFlags & 0x01000000) &&
-                    (xz_distance_squared((Vec *)(&position), &entity->position) > 400.0f)) {
+                if ((actorFlags & 0x01000000) && (xz_distance_squared(&position, &entity->position) > 400.0f)) {
                     retaliate = 0;
                 }
             }
@@ -910,7 +909,7 @@ void TObjEneNanoDrago::update_dying_state() {
         timer = 30;
         play_sound_effect(0x4003A825, &position, 0, 0);
         if (actorFlags & 0x01000000) {
-            descentSpeed = (f32)(0.015384615f * -flightHeight);
+            descentSpeed = 0.015384615f * -flightHeight;
             requested_action = 11;
             state = 2;
             return;
@@ -1069,7 +1068,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
-        ((TObjEnemyColorFade *)(&appearFade))->start_fade_in();
+        (&appearFade)->start_fade_in();
         state = 1;
     case 1:
         advance_animation();
@@ -1080,7 +1079,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
         return;
     case -1:
         stateFlags = behavior_flags;
-        behavior_flags = (s32)(stateFlags & ~5);
+        behavior_flags = stateFlags & ~5;
         actorFlags &= 0xFBFFFFFF;
         this->update_if_active(0);
         break;
@@ -1122,7 +1121,7 @@ s32 TObjEneNanoDrago::collect_beam_targets() {
 void TObjEneNanoDrago::capture_beam_origins() {
     f32 modelScale;
     push_matrix_from(&identity_matrix);
-    translate_matrix(0, position.x, (f32)(flightHeight + (position.y + sinkingOffset)), position.z);
+    translate_matrix(0, position.x, flightHeight + (position.y + sinkingOffset), position.z);
     rotate_matrix_y(0, rotation.y);
     modelScale = scale.x;
     scale_matrix(0, modelScale, modelScale, modelScale);
@@ -1173,7 +1172,7 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
                 pop_matrix();
                 return;
             }
-            d = vec_xz_distance((Vec *)(&position), &h->contact->point) - bias;
+            d = vec_xz_distance(&position, &h->contact->point) - bias;
             if (bestv < d) {
                 bestv = d;
                 best = ang;

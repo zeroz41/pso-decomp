@@ -638,7 +638,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
             &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_last_selected_player()], BUTTON_B);
     } else {
         cancel_pressed = test_pressed_buttons_packed(
-            &controller_physical_port_bank.controllers[((s32)TAdMultiPlyChrSelectGC::get_clamped_cursor())], BUTTON_B);
+            &controller_physical_port_bank.controllers[(TAdMultiPlyChrSelectGC::get_clamped_cursor())], BUTTON_B);
     }
     if (cancel_pressed != 0) {
         play_sound_effect(0x52F16, 0, 0, 0);

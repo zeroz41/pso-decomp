@@ -203,7 +203,7 @@ char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s3
         delete[] buf;
     }
     if (src != NULL && copy != 0) {
-        n = (s32)measure_string_len(src);
+        n = measure_string_len(src);
         buf = new char[n + 1U];
         strncpy(buf, src, n + 1);
         this->flags |= mask;

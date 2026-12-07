@@ -205,7 +205,7 @@ void TButterfly::init_motion() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    this->motion_frame = (f32)(0.5f * ((1.0f / 32768.0f) * (f32)rand()));
+    this->motion_frame = 0.5f * ((1.0f / 32768.0f) * (f32)rand());
     this->lift = 0.0f;
     this->state = 0;
     this->alt_mode = 0;

@@ -235,7 +235,7 @@ s32 challenge_all_players_dead() {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        player = (TObjPlayer *)get_player_by_client_id(i);
+        player = get_player_by_client_id(i);
         if ((player != NULL) && !player->check_player_state_flag_2()) {
             return 0;
         }
@@ -252,7 +252,7 @@ s32 challenge_any_player_dead() {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        player = (TObjPlayer *)get_player_by_client_id(i);
+        player = get_player_by_client_id(i);
         if ((player != NULL) && player->check_player_state_flag_2()) {
             challenge_mode_state.failed = 1;
             return 1;

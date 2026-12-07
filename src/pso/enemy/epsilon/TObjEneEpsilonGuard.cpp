@@ -603,7 +603,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     fade->update();
     if (fade->updateFromCamera(&this->body_center) != 0) {
         fade->set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -611,13 +611,13 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
         }
     } else if (this->mode == 3) {
         this->fade.set_flags_and_apply_damage_color();
-        if (!((s32)main_task.get_task_flags() & 0x200)) {
+        if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x200) {
+    } else if (main_task.get_task_flags() & 0x200) {
         model_render_flags = saved_model_render_flags;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -659,7 +659,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
 void TObjEneEpsilonGuard::render_guard_effect() {
     f32 scale;
 
-    if ((flags & 0x20) && ((s32)main_task.get_task_flags() & 0x200)) {
+    if ((flags & 0x20) && (main_task.get_task_flags() & 0x200)) {
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);

@@ -688,7 +688,7 @@ s32 SoundControlState::start_sound_bank_load(int id) {
         }
     }
     for (i = 0; i < ARRAY_COUNT(bank_file_handles); i++) {
-        ADXF_ReadNw(bank_file_handles[i], (s32)(bank_file_sizes[i] / 0x800), ents[id].file_data[i]);
+        ADXF_ReadNw(bank_file_handles[i], bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
         set_entry_params(&bank_file_handles[i], i, bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
     }
     return 0;

@@ -302,7 +302,7 @@ void clear_guild_warning_on_guild_exit(void) {
 }
 
 s32 THunterGuildWarning::is_active() {
-    return (u8)((u8)(THunterGuildWarning::instance != 0));
+    return (u8)(THunterGuildWarning::instance != 0);
 }
 
 void THunterGuildWarning::create_instance(s32 mode) {

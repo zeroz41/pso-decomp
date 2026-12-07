@@ -88,7 +88,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 rec += 28 / 4;
                 break;
             case 6:
-                o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<SpritePartLayoutRecord *>(rec), client));
+                o = new WindowSpritePart(reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
                 *out = o;
                 rec += sizeof(SpritePartLayoutRecord) / 4;
                 break;

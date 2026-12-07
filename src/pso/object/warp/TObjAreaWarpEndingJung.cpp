@@ -609,7 +609,7 @@ void handle_6x94_inter_level_warp(game_subcommand *subcommand) {
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         TObjPlayer *p = get_player_by_client_id(local_client_id);
         if (p != 0) {
-            send_6x21_inter_level_warp(p, (s32)(floor_transition_state.get_next_floor()));
+            send_6x21_inter_level_warp(p, floor_transition_state.get_next_floor());
         }
     }
 }
@@ -824,7 +824,7 @@ void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
         }
     }
     send_inter_level_warp_all(floor_transition_state.get_next_floor());
-    send_6x21_inter_level_warp(player, (s32)(floor_transition_state.get_next_floor()));
+    send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
 }
 
 const char *TObjAreaWarpEnding::class_name = "TObjAreaWarpEnding";

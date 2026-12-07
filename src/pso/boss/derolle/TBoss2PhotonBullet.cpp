@@ -49,7 +49,7 @@ TBoss2PhotonPad::TBoss2PhotonPad(TObject *parent, Vec *start, Vec *dir, s32 leve
     origin = start;
     this->level = level;
     VecCopy(&pos, dir);
-    rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(-(bullet_level_param_table[this->level].spread / 2)));
+    rotate_xz_pair_by_angle(&pos.x, &pos.z, -(bullet_level_param_table[this->level].spread / 2));
     shots = bullet_level_param_table[this->level].shots;
     timer = 0;
 }
@@ -65,7 +65,7 @@ void TBoss2PhotonPad::run_task() {
         }
         timer = bullet_level_param_table[level].interval;
         rotate_xz_pair_by_angle(&pos.x, &pos.z,
-                                (s32)(bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
+                                (bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();

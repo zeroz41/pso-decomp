@@ -95,8 +95,7 @@ TItemEffArmorParticle::TItemEffArmorParticle(TObject *parent, s32 item_id, u16 c
     item_generation = get_item_system_generation();
     player = get_player_by_client_id(client);
     if (player != NULL) {
-        this->particle =
-            (TParticleCtrl *)spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
+        this->particle = spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
         if (this->particle != NULL) {
             this->particle->set_owner_id(this->client);
         }

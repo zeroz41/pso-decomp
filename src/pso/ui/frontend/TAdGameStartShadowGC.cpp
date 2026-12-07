@@ -66,7 +66,7 @@ void TAdGameStartShadowGC::run_task() {
         }
         m_alpha = faded;
     }
-    m_color = (s32)((m_alpha << 24) | 0xFF0000 | 0xFFFF);
+    m_color = (m_alpha << 24) | 0xFF0000 | 0xFFFF;
 }
 
 void TAdGameStartShadowGC::render() {

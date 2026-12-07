@@ -165,7 +165,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
-    center.y = (f32)__fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
+    center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
     this->mode = 0;
     this->init_state_vectors();
@@ -226,12 +226,12 @@ void TContainerAncient01::run_task() {
             default:
                 this->mode = 0;
                 this->requested_action = this->mode;
-                this->frame_timer = (f32)(-1.0f);
+                this->frame_timer = -1.0f;
                 this->update_wait_for_player();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
+            this->frame_timer = frame_timer + ancient01_one[0];
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
@@ -241,7 +241,7 @@ void TContainerAncient01::run_task() {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32)(y - 0.025f);
+                this->open_scale.y = y - 0.025f;
             }
         }
     }
@@ -329,16 +329,15 @@ void TContainerAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
 }
 
 void TContainerAncient01::init_state_vectors() {
-    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = 300.0f + (this->scale.x - ancient01_one[0]);
+    this->active_limit = 210.0f + (this->scale.y - ancient01_one[0]);
+    this->range = 400.0f + (this->scale.z - ancient01_one[0]);
     this->spawns_per_second = this->set_params[2] + 4;
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y =
-        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y = (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
     this->upper_effect_position.y =
-        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+        __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
     this->open_scale.x = ancient01_one[0];
     this->open_scale.y = ancient01_one[0];
@@ -378,7 +377,7 @@ void TContainerAncient01::update_spawning() {
     if (60.0f <= (this->frame_timer)) {
         this->mode = 2;
         this->requested_action = this->mode;
-        this->frame_timer = (f32)(-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 
@@ -512,12 +511,12 @@ void TContainerAncient01R::run_task() {
             default:
                 this->mode = 0;
                 this->requested_action = this->mode;
-                this->frame_timer = (f32)(-1.0f);
+                this->frame_timer = -1.0f;
                 this->check_open_trigger();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
+            this->frame_timer = frame_timer + ancient01_one[0];
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
@@ -527,7 +526,7 @@ void TContainerAncient01R::run_task() {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32)(y - 0.025f);
+                this->open_scale.y = y - 0.025f;
             }
         }
     }
@@ -616,16 +615,15 @@ void TContainerAncient01R::apply_saved_state(QuestObjectEntry *state, s32 live) 
 }
 
 void TContainerAncient01R::init_positions() {
-    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = 300.0f + (this->scale.x - ancient01_one[0]);
+    this->active_limit = 210.0f + (this->scale.y - ancient01_one[0]);
+    this->range = 400.0f + (this->scale.z - ancient01_one[0]);
     this->spawns_per_second = (this->set_params[2] + 4);
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y =
-        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y = (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
     this->upper_effect_position.y =
-        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+        __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
     this->open_scale.x = ancient01_one[0];
     this->open_scale.y = ancient01_one[0];
@@ -671,7 +669,7 @@ void TContainerAncient01R::update_spawning() {
     if (60.0f <= (this->frame_timer)) {
         this->mode = 2;
         this->requested_action = this->mode;
-        this->frame_timer = (f32)(-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 

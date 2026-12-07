@@ -1777,7 +1777,7 @@ void TObjEneMe3SinowZoa::setup_move() {
 }
 
 s32 TObjEneMe3SinowZoa::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&this->floor_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();

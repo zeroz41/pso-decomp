@@ -174,9 +174,9 @@ void TObjEneRecon::init_state() {
     velocity.z = 0.0f;
     pad_458 = 0.0f;
     pad_45C = 0;
-    offset_max = (f32)FUSED_MUL_ADD(2.0f, calc_elapsed_scaled(), 45.0f);
-    strike_height = (f32)__fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
-    rotate_rad = (f32)__fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
+    offset_max = FUSED_MUL_ADD(2.0f, calc_elapsed_scaled(), 45.0f);
+    strike_height = __fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
+    rotate_rad = __fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
     attacking = 0;
     emitter = NULL;
     emitter_side = 0;
@@ -436,7 +436,7 @@ f32 TObjEneRecon::approach_value(f32 current, f32 target) {
 s32 TObjEneRecon::is_in_strike_range() {
     f32 facing;
     if ((destination_distance < (5.0f + recon_attack_params->get_attack_range())) &&
-        (fabs_float((f32)(hover_height - destination.y)) < 1.0f)) {
+        (fabs_float(hover_height - destination.y) < 1.0f)) {
         facing = vec3_dot(&velocity, &destination_direction);
         if (facing >= cos_table_lookup(attack_params->get_attack_angle())) {
             return 1;
@@ -1178,7 +1178,7 @@ void TObjEneRecon::render() {
                     set_texture_list(texlist);
                     push_matrix();
                     translate_matrix(0, (f32)(position.x), (f32)(hover_height), (f32)(position.z));
-                    rotate_matrix_y(0, (int)(rotation.y));
+                    rotate_matrix_y(0, rotation.y);
                     TObjEneDD::enable_model_depth_write();
                     recon_intro_stage = 0;
                     recon_model_matrix_ptr = &root_node_position;
@@ -1211,12 +1211,12 @@ void TObjEneRecon::render() {
 }
 
 s32 TObjEneRecon::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&floor_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();
             translate_matrix(0, (f32)(position.x), (f32)(hover_height), (f32)(position.z));
-            rotate_matrix_y(0, (int)(this->rotation.y));
+            rotate_matrix_y(0, this->rotation.y);
             this->draw();
             pop_matrix();
             restore_render_scissor(1);

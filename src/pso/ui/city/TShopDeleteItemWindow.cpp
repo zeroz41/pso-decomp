@@ -44,7 +44,7 @@ TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *o
     number_input = 0;
     help_window = 0;
     sequence = owner;
-    ((TItemData *)(&displayed_item_colored))->init();
+    (&displayed_item_colored)->init();
 }
 
 TShopDeleteItemWindow::~TShopDeleteItemWindow() {

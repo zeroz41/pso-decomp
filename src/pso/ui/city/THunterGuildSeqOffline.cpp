@@ -258,7 +258,7 @@ const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
 void THunterGuildSeqOnline_Client::open_judgment_item_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        choice_menu = create_yes_no_window(get_window_layout_position(43), (u16)player->get_entity_id(), NULL, NULL);
+        choice_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
         choice_menu->set_selected_index(1);
         choice_menu->set_position_xy(get_scale(), get_scale());
         display_guild_message(8, 1);
@@ -478,7 +478,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
 void THunterGuildSeqOffline::open_judgment_window() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         this->choice_menu = (TWindowMenu *)create_yes_no_window(get_window_layout_position(43),
-                                                                (u16)this->player->get_entity_id(), NULL, NULL);
+                                                                this->player->get_entity_id(), NULL, NULL);
         this->choice_menu->set_selected_index(1);
         this->choice_menu->set_position_xy(get_scale(), get_scale());
         this->display_guild_message(8, 1);

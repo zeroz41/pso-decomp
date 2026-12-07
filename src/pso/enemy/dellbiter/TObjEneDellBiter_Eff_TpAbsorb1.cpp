@@ -81,7 +81,7 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, 
     attack_history = history;
     bodies->shape = 1;
     Angle3 angles = { 0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
-    effect = (TParticleCtrl *)create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
+    effect = create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
     effect->clear_active_flag();
 }
 

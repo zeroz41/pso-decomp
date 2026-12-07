@@ -39,7 +39,7 @@ TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *star
     trail_rotation.x = 0;
     trail_rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z)) + ANGLE_DEGREES(90);
     trail_rotation.z = ANGLE_DEGREES(90);
-    trail = (TParticleCtrl *)spawn_particle_effect_with_rotation(&position, &trail_rotation, trail_particle_id, 0x42);
+    trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, trail_particle_id, 0x42);
     {
         Vec end = velocity;
         vec_set_length(&end, 500.0f);

@@ -588,7 +588,7 @@ s32 TBoss4DarkFalz::is_timer_expired() {
     if ((losses_per_player < 1) || (losses_per_player > 19)) {
         losses_per_player = 2;
     }
-    if (this->minions_lost >= (s32)(losses_per_player * this->active_player_count)) {
+    if (this->minions_lost >= (losses_per_player * this->active_player_count)) {
         return 1;
     }
     return 0;
@@ -723,7 +723,7 @@ u16 TBoss4Type3::pick_random_target_player() {
     if (n == 0) {
         return (u16)(0xFFFF);
     }
-    return (u16)(buf[(s32)(((f32)n - 0.01f) * ((1.0f / 32768.0f) * (f32)rand()))]);
+    return buf[(s32)(((f32)n - 0.01f) * ((1.0f / 32768.0f) * (f32)rand()))];
 }
 
 s32 TBoss4DarkFalz::is_active() {

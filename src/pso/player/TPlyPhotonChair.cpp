@@ -119,7 +119,7 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
         queue_destruction();
         return;
     }
-    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[(s32)player->get_section_id()]));
+    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
     texlist = get_bml_texlist(shared_model_resource, 1);
     lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
     lobby_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 1)));

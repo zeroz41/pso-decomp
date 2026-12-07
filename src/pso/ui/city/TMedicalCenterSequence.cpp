@@ -198,7 +198,7 @@ void TMedicalCenterSequence::show_fee_prompt() {
     s32 id;
     display_shop_message(32, 1);
     id = player->get_entity_id();
-    yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(43)), id, NULL, NULL);
+    yes_no_menu = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
     ((TWindowAddition *)yes_no_menu)->set_position_xy(get_scale(), get_scale());
     set_state(3);
 }
@@ -289,5 +289,5 @@ void TMedicalCenterMes::run_task() {
 }
 
 s32 TMedicalCenterMes::get_slot_flag(u16 client) {
-    return TMedicalCenterMes::slot_flags[(u16)get_client_split_screen_slot(client)];
+    return TMedicalCenterMes::slot_flags[get_client_split_screen_slot(client)];
 }

@@ -164,7 +164,7 @@ void TItemShootDrillLauncher::render() {
     NJS_OBJECT *object;
 
     if (TItemShootModel::is_owner_alive()) {
-        object = (NJS_OBJECT *)(this->model);
+        object = this->model;
         if ((object != NULL) && (this->texture_list != NULL)) {
             render_node = object->child->sibling;
             render_node->evalflags &= ~NJD_EVAL_UNIT_SCL;

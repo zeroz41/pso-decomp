@@ -561,7 +561,7 @@ s32 record_challenge_stage_clear(s32 seed, u16 card) {
         result = get_challenge_award_rank(total, card, id);
         next = result + 1;
         e = challenge_set_rank(record, id);
-        if ((s32)decode_challenge_count((u32)(e->rank)) < next) {
+        if (decode_challenge_count((u32)(e->rank)) < next) {
             e->rank = encode_challenge_value(next);
         }
     }

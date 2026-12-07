@@ -40,8 +40,8 @@ TEneEffHamon::TEneEffHamon(const Vec *position, s32 duration, s32 delay, f32 siz
     if (duration <= 0) {
         duration = 1;
     }
-    scale_rate = (f32)(1.0f / (f32)duration);
-    alpha_rate = (f32)(-0.9f / (f32)duration);
+    scale_rate = 1.0f / (f32)duration;
+    alpha_rate = -0.9f / (f32)duration;
 }
 
 TEneEffHamon::~TEneEffHamon() {}

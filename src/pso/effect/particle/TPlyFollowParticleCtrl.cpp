@@ -123,7 +123,7 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
     direction.y = 0;
     direction.x = 0;
     direction.z = -ANGLE_DEGREES(180);
-    TParticleCtrl *particle = (TParticleCtrl *)create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
+    TParticleCtrl *particle = create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
     if (particle != NULL) {
         particle->set_owner_id(target_id);
     }

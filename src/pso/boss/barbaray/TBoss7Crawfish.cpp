@@ -390,7 +390,7 @@ void TBoss7Crawfish::free_child() {
 }
 
 s32 TBoss7Crawfish::is_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (3600.0f < horizontal_distance_squared(&boss7_arena_center, &position)) {
             return 0;
         }

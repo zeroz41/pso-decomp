@@ -68,7 +68,7 @@ TObjDFDemo2::~TObjDFDemo2() {}
 void TObjDFDemo2::run_task() {
     TParticleCtrl *effect;
     if (timer == 144) {
-        effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 195);
+        effect = spawn_particle_effect(&camera_position, 195);
         if (effect != NULL) {
             effect->set_flags(0x40);
         }
@@ -77,7 +77,7 @@ void TObjDFDemo2::run_task() {
     }
     while (timer >= 180) {
         if (variant != 0 || timer <= 220) {
-            effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 334);
+            effect = spawn_particle_effect(&camera_position, 334);
             if (effect != NULL) {
                 effect->set_flags(0x40);
             }

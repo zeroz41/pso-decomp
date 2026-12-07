@@ -85,8 +85,8 @@ void TObjCMHexTile::run_task() {
         t = (f32)frame / (f32)state_end_frame[0];
         alpha = t;
         inv_t = 1.0f - t;
-        offset.x = (f32)(inv_t * drift_offset.x);
-        offset.y = (f32)(inv_t * drift_offset.y);
+        offset.x = inv_t * drift_offset.x;
+        offset.y = inv_t * drift_offset.y;
         break;
     case 1:
         alpha = 1.0f;
@@ -98,10 +98,10 @@ void TObjCMHexTile::run_task() {
         scale += scale_rate;
         end_frame = state_end_frame[2];
         fade_t = (f32)(end_frame - frame) / (f32)(end_frame - state_end_frame[1]);
-        alpha = (f32)(fade_t * fade_t);
+        alpha = fade_t * fade_t;
         neg_inv_t = -(1.0f - fade_t);
-        offset.x = (f32)(neg_inv_t * drift_offset.x);
-        offset.y = (f32)(neg_inv_t * drift_offset.y);
+        offset.x = neg_inv_t * drift_offset.x;
+        offset.y = neg_inv_t * drift_offset.y;
         break;
     }
     next_frame = frame + 1;

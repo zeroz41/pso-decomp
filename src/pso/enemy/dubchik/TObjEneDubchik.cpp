@@ -252,8 +252,7 @@ void TObjEneDubchik::load_resources() {
     NJS_OBJECT *mdl;
     NJS_OBJECT *n;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_resource =
-            load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, (const char *)dubchik_bml_filename());
+        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, dubchik_bml_filename());
     } else {
         dubchik_resource = new BmlResource(5, &bm_ene_dubchik_resource_descriptor, 0, 0, NULL);
     }
@@ -475,7 +474,7 @@ void TObjEneDubchik::update_proximity_state() {
         break;
     case 1:
         if (this->is_actor_cadence_frame(30)) {
-            find_target_in_range((f32)(50.0f + this->search_range));
+            find_target_in_range(50.0f + this->search_range);
         }
         current_target = target;
         if (current_target == NULL) {
@@ -491,7 +490,7 @@ void TObjEneDubchik::update_proximity_state() {
                     this->update_if_active(9);
                     return;
                 }
-                find_target_in_range((f32)(50.0f + this->search_range));
+                find_target_in_range(50.0f + this->search_range);
                 return;
             }
         } else if (current_target != NULL) {
@@ -506,7 +505,7 @@ void TObjEneDubchik::update_proximity_state() {
                 return;
             }
         } else if (this->is_actor_cadence_frame(30)) {
-            this->find_target_in_range((f32)(50.0f + this->search_range));
+            this->find_target_in_range(50.0f + this->search_range);
         }
         break;
     }

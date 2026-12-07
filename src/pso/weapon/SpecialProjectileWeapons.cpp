@@ -114,7 +114,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
             push_matrix();
             TEquippedWeaponDrawTask::save_model_render_state();
             model_render_flags &= 0xFFFFFFEF;
-            TEquippedWeaponDrawTask::set_fade_alpha((f32)this->get_owner_alpha());
+            TEquippedWeaponDrawTask::set_fade_alpha(this->get_owner_alpha());
             post_translate_matrix(&joint_position.x);
             rotate_matrix_y(0, this->owner->rotation.y);
             effect_model->evalflags |= NJD_EVAL_UNIT_POS | NJD_EVAL_BREAK;

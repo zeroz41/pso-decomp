@@ -132,7 +132,7 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
         color = calc_alpha_shifted(clamped);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             TLobby::close_result_windows();
-            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, (f32)(-1.0f + y), scale);
+            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, -1.0f + y, scale);
         }
     }
 }

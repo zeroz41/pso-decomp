@@ -108,13 +108,13 @@ void TWindowLayoutNumber::calc_size() {
     }
     this->height = 18.0f;
     if (n <= 0) {
-        this->width = (u8)get_font_char_advance(map_char_to_font_code(0x30));
+        this->width = get_font_char_advance(map_char_to_font_code(0x30));
         return;
     }
     this->width = 0.0f;
     while (n > 0) {
         u16 glyph = ((u16(*)(s32))map_char_to_font_code)((u16)(n % 10) + 0x30);
-        this->width += (u8)get_font_char_advance(glyph);
+        this->width += get_font_char_advance(glyph);
         n /= 10;
     }
 }

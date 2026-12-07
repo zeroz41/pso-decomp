@@ -81,7 +81,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     DelayedWeaponHit atk;
     s32 i;
     CsnHit *hit;
-    ext = (CapturedTargetList *)owner->get_extended_state();
+    ext = owner->get_extended_state();
     if (ext == NULL) {
         return;
     }

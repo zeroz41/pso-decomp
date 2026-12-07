@@ -89,7 +89,7 @@ s32 TObjPlayer::vfunc_79() {
 }
 
 s32 TObjPlayer::is_in_quest() {
-    return (u8)((u8)(is_quest_active() == 1));
+    return (u8)(is_quest_active() == 1);
 }
 
 void TObjPlayer::set_regen_timer(s32 v) {

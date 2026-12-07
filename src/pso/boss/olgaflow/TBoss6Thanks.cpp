@@ -187,7 +187,7 @@ void TBoss6Thanks::update_fade_out() {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->opacity = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
+        this->opacity = 0.99f * (1.0f - ((f32)this->fade_frame / 120.0f));
         if (this->fade_frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
             queue_destruction();

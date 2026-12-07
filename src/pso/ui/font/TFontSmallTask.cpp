@@ -187,7 +187,7 @@ void TFontSmallTask::render() {
         return;
     }
     if (view != NO_ENTITY_ID) {
-        s32 cam = (u16)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
+        s32 cam = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         if (cam != view) {
             return;
         }
@@ -278,5 +278,5 @@ s32 get_player_status_color(TObjPlayer *player) {
 }
 
 void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);
+    set_card_window_flags(client_id, card_status_bits << 13, (s32)0xFFFF1FFF);
 }

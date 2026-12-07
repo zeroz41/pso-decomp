@@ -110,7 +110,7 @@ void TObjDFDemo3::run_task() {
         }
     }
     if (timer == 134) {
-        particle = (TParticleCtrl *)spawn_particle_effect(&camera_position, 155);
+        particle = spawn_particle_effect(&camera_position, 155);
         if (particle != NULL) {
             particle->set_flags(0x40);
         }
