@@ -721,8 +721,8 @@ void save_challenge_tombstone_spot(s32 client) {
 
 #pragma push
 #pragma scheduling off
-extern "C" {
-extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
+
+void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
     destination->phase = source->phase;
     destination->layout = source->layout;
     destination->floor = source->floor;
@@ -732,7 +732,6 @@ extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObj
 #else
     destination->position = source->position;
 #endif
-}
 }
 
 #pragma pop
