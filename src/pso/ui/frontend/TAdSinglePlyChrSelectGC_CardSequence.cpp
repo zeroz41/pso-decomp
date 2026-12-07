@@ -1044,15 +1044,19 @@ void init_fresh_character_slot(s32 slot) {
 }
 
 s32 check_slot_a_card_save(void) {
-    u64 serial_number;
+    union {
+        u64 value;
+        u8 bytes[8];
+    } serial_number;
+
     s32 i;
     if (card_character_save_buffer == 0)
         return 0;
     if (TAdSinglePlyChrSelectGC::init_and_register(card_character_save_buffer) == 0)
         return 1;
-    TAdPlayerLoadGC::reset_load_state(0, &serial_number);
+    TAdPlayerLoadGC::reset_load_state(0, &serial_number.value);
     for (i = 0; i < ARRAY_COUNT(system_save_payload->serial_number); i++) {
-        u8 b = ((u8 *)&serial_number)[i];
+        u8 b = serial_number.bytes[i];
         u8 a = system_save_payload->serial_number[i];
         if (a != b)
             return 1;
@@ -1063,16 +1067,20 @@ s32 check_slot_a_card_save(void) {
 }
 
 s32 check_slot_b_card_save(void) {
-    u64 serial_number;
+    union {
+        u64 value;
+        u8 bytes[8];
+    } serial_number;
+
     s32 i;
     CharacterFile *p = secondary_card_character_save_buffer;
     if (p == 0)
         return 0;
     if (TAdSinglePlyChrSelectGC::init_and_register(p) == 0)
         return 1;
-    TAdPlayerLoadGC::reset_load_state(1, &serial_number);
+    TAdPlayerLoadGC::reset_load_state(1, &serial_number.value);
     for (i = 0; i < ARRAY_COUNT(secondary_card_system_save_payload->serial_number); i++) {
-        u8 b = ((u8 *)&serial_number)[i];
+        u8 b = serial_number.bytes[i];
         u8 a = secondary_card_system_save_payload->serial_number[i];
         if (a != b)
             return 1;
