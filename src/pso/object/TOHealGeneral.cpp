@@ -192,8 +192,7 @@ void TOHealGeneral::find_heal_target() {
         }
         heal_target = id;
         if (player->get_actor_hp() < player->get_hpmax() || player->get_actor_tp() < player->get_tpmax() ||
-            (u32)player->get_recovery_need_flags() != 0 ||
-            (player->is_alive_and_ready() && !player->are_traps_full())) {
+            player->get_recovery_need_flags() != 0 || (player->is_alive_and_ready() && !player->are_traps_full())) {
             TParticleCtrl *effect;
             object_state = 1;
             if (is_local_player(heal_target)) {

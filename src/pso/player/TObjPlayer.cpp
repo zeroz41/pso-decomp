@@ -4041,8 +4041,8 @@ s32 TObjPlayer::can_use_action() {
     return this->photon_blast_gauge.is_ready() ? 1 : 0;
 }
 
-s32 TObjPlayer::get_recovery_need_flags() {
-    s32 flags;
+u32 TObjPlayer::get_recovery_need_flags() {
+    u32 flags;
     flags = 0;
     if ((s16)this->hp < (s16)this->hpmax) {
         flags |= 1;

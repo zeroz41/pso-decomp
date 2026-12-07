@@ -822,7 +822,7 @@ struct TObjPlayer : public TObjChara {
     void update_foot_stamp(int marker);
     void play_footstep_sound(f32 first_frame, f32 second_frame);
     void revive();
-    s32 get_recovery_need_flags();
+    u32 get_recovery_need_flags();
     s32 can_use_action();
     s32 is_target_valid();
     void update_subsystems();

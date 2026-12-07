@@ -133,7 +133,7 @@ void TMedicalCenterSequence::open_greeting_window() {
 
 void TMedicalCenterSequence::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        if (player->get_recovery_need_flags() != 0U || (player->is_alive_and_ready() && !player->are_traps_full())) {
+        if (player->get_recovery_need_flags() != 0 || (player->is_alive_and_ready() && !player->are_traps_full())) {
             set_state(7);
             return;
         }
