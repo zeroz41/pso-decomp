@@ -1135,7 +1135,7 @@ void G_ModifyTradeProposal_6xA6::bswap() {
 
 void G_ModifyTradeProposal_6xA6::prepare_and_send(u32 client_id) {
     prepare();
-    ((game_command *)this)->send_to_client(client_id);
+    send_to_client(client_id);
 }
 
 void build_6xA6_modify_trade_proposal(G_ModifyTradeProposal_6xA6 *cmd) {

@@ -68,11 +68,6 @@ struct game_command {
     void bswap() {
         header.bswap();
     };
-
-    // Sends the subcommand to one client; this console's own id runs it here instead.
-    void send_to_client(u32 client_id);
-    // Sends the subcommand to the other clients without running it here.
-    void send();
 };
 
 // An extended game subcommand of up to 1024 bytes.

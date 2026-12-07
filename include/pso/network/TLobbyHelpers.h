@@ -108,7 +108,7 @@ inline void TLobby::bswap_header_fields(extended_game_command_header *header) {
 
 inline void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
     bswap_client_id_header((G_ClientIDHeader *)packet);
-    ((game_command *)packet)->send_to_client(client_id);
+    static_cast<game_subcommand *>(packet)->send_to_client(client_id);
 }
 
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {

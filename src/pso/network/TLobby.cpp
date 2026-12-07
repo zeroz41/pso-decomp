@@ -507,7 +507,7 @@ void TLobby::send_6x71_to_player(s32 client_id) {
     packet.size = 1;
     packet.client_id = 0;
     bswap_client_id_header(&packet);
-    ((game_command *)&packet)->send_to_client(client_id);
+    ((game_subcommand *)&packet)->send_to_client(client_id);
 }
 
 void handle_6x70_sync_player_disp_and_inventory(game_subcommand *subcommand) {

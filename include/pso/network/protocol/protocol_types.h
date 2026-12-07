@@ -37,8 +37,13 @@ struct FloorItem {
 };
 
 // What every game subcommand (6x) is: pso_command_dispatch_table's handlers take one and read it as
-// their own packet.
-struct game_subcommand {};
+// their own packet. It starts with a game_command_header.
+struct game_subcommand {
+    // Sends the subcommand to one client; this console's own id runs it here instead.
+    void send_to_client(u32 client_id);
+    // Sends the subcommand to the other clients without running it here.
+    void send();
+};
 
 // The header of most game subcommands: the subcommand, its size in 4-byte words and the client it
 // is about. Used by our code.

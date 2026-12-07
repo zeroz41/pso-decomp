@@ -1150,7 +1150,7 @@ void send_6x7D_set_battle_mode_data(void *) {
         }
     }
     msg.send_to_leader();
-    ((game_command *)&msg)->send();
+    msg.game_subcommand::send();
 }
 
 void finish_chr_select_scene_init(void) {

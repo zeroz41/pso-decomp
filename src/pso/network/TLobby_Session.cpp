@@ -363,8 +363,7 @@ GuildCardEntry *TWindowSubComCard::get_own_guild_card() {
 
 void G_SendGuildCard_6x06::send_to(u32 client) {
     bswap();
-    // The packet starts with its header: send it as a whole game command.
-    ((game_command *)&header)->send_to_client(client);
+    send_to_client(client);
 }
 
 void GuildCardEntry::bswap() {

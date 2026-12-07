@@ -1364,7 +1364,7 @@ void G_AddBattleDamageScores_6x8F::init() {
 
 void G_AddBattleDamageScores_6x8F::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_SetPlayerBattleTeam_6x90::bswap() {
@@ -1978,12 +1978,12 @@ void G_SetPosition_6x20::init() {
 
 void G_SetAnimationState_6xAE::send_to(u32 client) {
     bswap();
-    ((game_command *)this)->send_to_client(client);
+    send_to_client(client);
 }
 
 void G_SetPosition_6x20::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_SetPlayerFloor_6x1F::bswap() {
@@ -2005,7 +2005,7 @@ void G_SetPlayerFloor_6x1F::init() {
 
 void G_SetPlayerFloor_6x1F::send() {
     bswap();
-    ((game_command *)this)->send();
+    game_subcommand::send();
 }
 
 void G_InterLevelWarp_6x21::bswap() {
