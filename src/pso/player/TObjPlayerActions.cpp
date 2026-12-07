@@ -91,7 +91,7 @@ extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);
 }
 int is_android_player(TObjPlayer *p);
-void remove_photon_blast_participant(s32 id);
+void remove_photon_blast_participant(u16 id);
 extern "C" {
 const f64 freeze_escape_timer_scale = 0.1;
 const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
@@ -2295,7 +2295,7 @@ u16 TObjPlayer::get_current_target_id() {
     return NO_ENTITY_ID;
 }
 
-void remove_photon_blast_participant(s32 id) {
+void remove_photon_blast_participant(u16 id) {
     if (TObjPlayer::shared_photon_blast_state != NULL) {
         TObjPlayer::shared_photon_blast_state->reset_client_requests(id);
     }
@@ -2444,8 +2444,7 @@ void TObjPlayer::exit_photon_blast_action() {
     }
     this->photon_blast_gauge.reset_photon_blast_gauge();
     if (TObjPlayer::is_online()) {
-        this->get_entity_id();
-        ((s32(*)(void))remove_photon_blast_participant)();
+        remove_photon_blast_participant(this->get_entity_id());
     } else {
         TObjPlayer::update_photon_blast_state();
     }

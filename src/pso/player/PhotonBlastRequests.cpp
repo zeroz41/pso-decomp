@@ -111,11 +111,11 @@ void PhotonBlastRegistry::process_all_elements() {
     }
 }
 
-void PhotonBlastRegistry::reset_client_requests(s32 client_id) {
+void PhotonBlastRegistry::reset_client_requests(u16 client_id) {
     s32 n = get_photon_blast_request_count();
     s32 i;
     for (i = 0; i < n; i++) {
-        if ((u16)client_id == get_element(i)->get_client_id()) {
+        if (client_id == get_element(i)->get_client_id()) {
             reset_request(i);
         }
     }
