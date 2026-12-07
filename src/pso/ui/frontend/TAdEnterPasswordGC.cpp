@@ -30,7 +30,7 @@ const char *TAdEnterPasswordGC::class_name = "TAdEnterPasswordGC";
 typedef void (TAdEnterPasswordGC::*StateHandler)();
 
 #pragma explicit_zero_data on
-TAdEnterPasswordGCInputBuffer TAdEnterPasswordGC::input_buffer = { 0 };
+char TAdEnterPasswordGC::input_buffer[9] = { 0 };
 #pragma explicit_zero_data off
 
 TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
@@ -51,8 +51,8 @@ TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent)
 TAdEnterPasswordGC::~TAdEnterPasswordGC() {}
 
 void TAdEnterPasswordGC::set_password(const char *password) {
-    memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
-    strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, password, 9);
+    memset(input_buffer, 0, sizeof(input_buffer));
+    strncpy(input_buffer, password, sizeof(input_buffer));
 }
 
 void TAdEnterPasswordGC::run_task() {
@@ -88,7 +88,7 @@ void TAdEnterPasswordGC::update_password_input() {
     if (((len == 0) && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
         ((len == 0) && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
-        memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
+        memset(input_buffer, 0, sizeof(input_buffer));
         pending_dispatch_state = 2;
         password_entry_dispatch_state = 4;
         return;
@@ -133,7 +133,7 @@ void TAdEnterPasswordGC::update_password_input() {
         }
     }
     if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed()) {
-        strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, buf, 9);
+        strncpy(input_buffer, buf, sizeof(input_buffer));
         TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);
         pending_dispatch_state = 3;
         password_entry_dispatch_state = 4;
