@@ -711,7 +711,7 @@ void TObjEneBeastBase::beast_update_dead() {
 }
 
 void TObjEneBeastBase::beast_retire_corpse() {
-    TObject::queue_destruction();
+    queue_destruction();
 }
 
 void TObjEneBeastBase::update_target_near_flag() {

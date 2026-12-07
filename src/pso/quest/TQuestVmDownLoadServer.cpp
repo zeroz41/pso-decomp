@@ -1072,7 +1072,7 @@ void TQuestVmDownLoadServer::show_status_message(const char *text, s32 flags) {
         NJS_POINT2 sp = window_size;
         this->message_window = create_window(get_window_layout_position(47), &sp);
     }
-    TMessageWindowController::display_message(text, flags | 0x80);
+    display_message(text, flags | 0x80);
 }
 
 void TQuestVmDownLoadServer::close_message() {
