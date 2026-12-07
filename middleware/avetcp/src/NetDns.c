@@ -594,9 +594,6 @@ extern void dns_resend_query(DnsQuery *e)
 {
     DnsResolverState *base;
     NetworkAddress *found;
-    u8 y[4];
-    send_buffs tmp;
-    u8 x[4];
     s16 ret;
     s16 *dp;
 
@@ -608,9 +605,7 @@ extern void dns_resend_query(DnsQuery *e)
     dp = &base->nservers;
     base->server = e->status % *dp;
     e->timer = base->timeouts[e->status / *dp];
-    tmp.len = e->msg->len;
-    tmp.buff = e->msg->data;
-    ret = udp_send(e->socket, NULL, found, 0, NULL, 1, &tmp);
+    ret = dns_send_query(e, found);
     if (ret < 0) {
         e->timer = 1;
         e->status = e->status + 1;
