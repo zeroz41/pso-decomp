@@ -117,6 +117,14 @@ s32 floor_bin_file_size;
 void *material_info_buffer;
 s32 scene_file_buffer_size;
 
+// In the lobby the floor's files go into buffers of a fixed size, when they fit: the collision file
+// (c.rel), the map (n.rel) and the small texture animation, floor and material files.
+enum LobbyCollisionBufferSize { LOBBY_COLLISION_BUFFER_SIZE = 0x10000 };
+
+enum LobbyMapBufferSize { LOBBY_MAP_BUFFER_SIZE = 0x80000 };
+
+enum LobbySmallFileBufferSize { LOBBY_SMALL_FILE_BUFFER_SIZE = 256 };
+
 void TScene::load_current_floor() {
     FloorSceneFiles *tbl;
     const char *ent;
@@ -182,8 +190,8 @@ void TScene::load_scene_data(const char *name) {
     replace_file_extension(filename, (char *)name, "c.rel");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 0x10000U)) {
-            lobby_buffer = alloc(0x10000);
+        if ((size > 0) && ((u32)size <= LOBBY_COLLISION_BUFFER_SIZE)) {
+            lobby_buffer = alloc(LOBBY_COLLISION_BUFFER_SIZE);
             collision_file_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 scene_collision_data = (CsnGroup **)load_relocatable_file(filename, lobby_buffer);
@@ -225,8 +233,8 @@ void TScene::load_scene_rel_file(const char *name) {
         size = get_resource_file_size(id);
     }
     if (area == AREA_LOBBY) {
-        if (size > 0 && (u32)size <= 0x80000U) {
-            map_rel_load_buffer = alloc(0x80000);
+        if (size > 0 && (u32)size <= LOBBY_MAP_BUFFER_SIZE) {
+            map_rel_load_buffer = alloc(LOBBY_MAP_BUFFER_SIZE);
             if (map_rel_load_buffer != NULL) {
                 scene_material_root = (SceneMaterialRoot *)load_relocatable_file(id, map_rel_load_buffer);
                 map_rel_load_size_limit = 0x80000;
@@ -287,8 +295,8 @@ void TScene::load_map_texture_archive(const char *name) {
         size = get_resource_file_size(filename);
     }
     if (area == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 256U)) {
-            lobby_buffer = alloc(256);
+        if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
+            lobby_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             texture_animation_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
@@ -317,8 +325,8 @@ void TScene::load_floor_bin_file(const char *name) {
     }
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if (size > 0 && (u32)size <= 256U) {
-            floor_bin_buffer = alloc(256);
+        if (size > 0 && (u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE) {
+            floor_bin_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             if (floor_bin_buffer != NULL) {
                 read_disc_file(filename, floor_bin_buffer);
                 floor_bin_file_size = 256;
@@ -344,8 +352,8 @@ void TScene::load_file_to_buffer(const char *name) {
     replace_file_extension(filename, (char *)name, "i.bin");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32)size <= 256U)) {
-            lobby_buffer = alloc(256);
+        if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
+            lobby_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             material_info_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);

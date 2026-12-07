@@ -600,7 +600,7 @@ void handle_6x6D_sync_game_state(game_subcommand *subcommand) {
         (TLobby::lobby_state == LOBBY_STATE_UI_DESTROYED || TLobby::lobby_state == LOBBY_STATE_BURST_DONE)) {
         len = pkt->total_size - 8;
         lobby_debug_printf_stub(lobby_debug_rcv_item_condition_format, pkt->total_size);
-        buf = (G_SyncItemState_6x6D_Decompressed *)::operator new[](0x8000);
+        buf = (G_SyncItemState_6x6D_Decompressed *)::operator new[](SYNC_BUFFER_SIZE);
         if (buf != NULL) {
             lz = new Lzss;
             if (lz != NULL) {
@@ -676,9 +676,9 @@ void TLobby::send_6x6E_sync_game_state(int client_id) {
     CompressedSyncPacket *buf;
     GameStateSyncScratch *hdr;
     Lzss *lz;
-    buf = (CompressedSyncPacket *)::operator new[](0x4000);
+    buf = (CompressedSyncPacket *)::operator new[](FLAG_SYNC_BUFFER_SIZE);
     if (buf != NULL) {
-        memset(buf, 0, 0x4000);
+        memset(buf, 0, FLAG_SYNC_BUFFER_SIZE);
         hdr = static_cast<GameStateSyncScratch *>(::operator new(sizeof(GameStateSyncScratch)));
         if (hdr != NULL) {
             memset(hdr, 0, sizeof(*hdr));
@@ -712,12 +712,12 @@ void TLobby::send_6x6D_item_state(s32 client) {
     CompressedSyncPacket *buf;
     G_SyncItemState_6x6D_Decompressed *src;
     Lzss *lz;
-    buf = (CompressedSyncPacket *)::operator new[](0x8000);
+    buf = (CompressedSyncPacket *)::operator new[](SYNC_BUFFER_SIZE);
     if (buf != NULL) {
-        memset(buf, 0, 0x8000);
-        src = (G_SyncItemState_6x6D_Decompressed *)::operator new[](0x8000);
+        memset(buf, 0, SYNC_BUFFER_SIZE);
+        src = (G_SyncItemState_6x6D_Decompressed *)::operator new[](SYNC_BUFFER_SIZE);
         if (src != NULL) {
-            memset(src, 0, 0x8000);
+            memset(src, 0, SYNC_BUFFER_SIZE);
             n = src->write();
             lz = new Lzss;
             if (lz != NULL) {
@@ -744,9 +744,9 @@ void TLobby::send_compressed_packet_6c(s32 client) {
     u32 n;
     QuestObjectEntry *p;
     u32 i;
-    buf = (CompressedSyncPacket *)::operator new[](0x8000);
+    buf = (CompressedSyncPacket *)::operator new[](SYNC_BUFFER_SIZE);
     if (buf != NULL) {
-        memset(buf, 0, 0x8000);
+        memset(buf, 0, SYNC_BUFFER_SIZE);
         lz = new Lzss;
         if (lz != NULL) {
             src = quest_object_entries;
@@ -779,9 +779,9 @@ void TLobby::send_cmd_6B(s32 client) {
     u32 n;
     EnemyStateRecord *p;
     u32 i;
-    buf = (CompressedSyncPacket *)::operator new[](0x8000);
+    buf = (CompressedSyncPacket *)::operator new[](SYNC_BUFFER_SIZE);
     if (buf != NULL) {
-        memset(buf, 0, 0x8000);
+        memset(buf, 0, SYNC_BUFFER_SIZE);
         lz = new Lzss;
         if (lz != NULL) {
             src = enemy_state_records;

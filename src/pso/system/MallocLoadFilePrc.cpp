@@ -545,7 +545,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
         tmp_buf_release(load_file_prc_buffer_tag);
     } else {
         TGStream st(name, 1);
-        buf = (QuestDownloadFile *)alloc(2048);
+        buf = (QuestDownloadFile *)alloc(ADXF_DEF_SCT_SIZE);
         st.read_sectors_sync(1, buf);
         archive_size = buf->decompressed_size;
         h = buf->seed;

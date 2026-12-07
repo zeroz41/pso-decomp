@@ -136,6 +136,10 @@ struct TItemDrop : public TObject {
     enum UnitStarClassCount { UNIT_STAR_CLASS_COUNT = 13 };
 
     static u8 *unit_star_bucket_counts;
+
+    // The buffers the current ItemPT and ItemRT tables load into (init_drop_table).
+    enum DropTableBufferSize { DROP_TABLE_BUFFER_SIZE = 3072 };
+
     static void *relocatable_load_buffer;
     static void *second_relocatable_load_buffer;
 };

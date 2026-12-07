@@ -1640,6 +1640,12 @@ struct CompressedSyncPacket : game_subcommand {
 
 LAYOUT_ASSERT(CompressedSyncPacketDataOffset, offsetof(CompressedSyncPacket, data) == 8);
 
+// The client builds and unpacks these packets in buffers of 0x8000 bytes; the floor and switch flags
+// (6x6E) are built in one of 0x4000.
+enum CompressedSyncBufferSize { SYNC_BUFFER_SIZE = 0x8000 };
+
+enum FlagSyncBufferSize { FLAG_SYNC_BUFFER_SIZE = 0x4000 };
+
 // 6x6D: The item state sent to a joining player, after decompression: written by
 // G_SyncItemState_6x6D_Decompressed::write (TLobby::send_6x6D_item_state compresses it) and read by
 // G_SyncItemState_6x6D_Decompressed::apply (handle_6x6D_sync_game_state). Used by our code; write
