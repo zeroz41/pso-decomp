@@ -1426,9 +1426,6 @@ void TScene::cull_sections() {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TScene::update_room_visibility_from_camera() {
     Vec dir;
     Vec fwd;
@@ -1460,8 +1457,8 @@ void TScene::update_room_visibility_from_camera() {
     if (room != NULL) {
         room->flags |= 0x10000;
     }
-    tbl = (RoomVisibilityTable *)((u8 *)tbl + tbl->count * sizeof(RoomVisibilityEntry));
-    ids = (s16 *)tbl->entries;
+    // the room id lists follow the entries
+    ids = (s16 *)((u8 *)tbl->entries + tbl->count * sizeof(RoomVisibilityEntry));
     for (j = 0; j < e->count; j++) {
         room = find_scene_room_by_id(ids[e->start + j]);
         if (room != NULL) {
@@ -1510,8 +1507,6 @@ void TScene::update_room_visibility_from_camera() {
         }
     }
 }
-
-#pragma pop
 
 void TScene::update_records_in_range() {
     f32 r;
