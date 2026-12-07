@@ -59,7 +59,7 @@ inline s32 gcrna_get_play_switch(GcrnaStream *stream) {
     if (stream == 0) {
         return -1;
     }
-    return (stream->flags >> 1) & 1;
+    return (stream->flags & 0x2) != 0;
 }
 
 void set_stream_channel_pan(GcrnaStream *stream, s32 channel, s32 pan) {

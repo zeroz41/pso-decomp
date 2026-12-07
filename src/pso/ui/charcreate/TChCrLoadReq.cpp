@@ -140,7 +140,7 @@ void TChCrLoadReq::try_advance_state() {
 void TChCrLoadReq::close_and_destroy() {
     if (all_preview_loads_complete()) {
         load_preview_models();
-        *inputs.completion_flags &= 0xFFFFFF7F;
+        *inputs.completion_flags &= ~0x80;
         release_load_slot();
         queue_destruction();
     }
