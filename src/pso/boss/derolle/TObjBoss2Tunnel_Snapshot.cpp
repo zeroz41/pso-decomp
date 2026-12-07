@@ -774,8 +774,8 @@ s32 take_snapshot(void) {
         countp = (u16 *)p;
         p += 2;
         flags = (u32 *)p;
-        levels = (u32 *)(p + 0x30);
-        name = (char *)(p + 0x60);
+        levels = (u32 *)(p + sizeof(snap->class_flags));
+        name = (char *)(p + sizeof(snap->class_flags) + sizeof(snap->levels));
         memset(name, 0, sizeof(snap->names));
         count = TLobby::get_game_mode();
         me = (TObjPlayer *)find_entity_by_id(local_client_id);
