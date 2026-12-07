@@ -149,8 +149,8 @@ void TBoss6GravBall::update_charge_effects() {
             destroy_part(3);
         }
     }
-    charge_age = (s32)(charge_age + 1);
-    age = (s32)(age + 1);
+    charge_age += 1;
+    age += 1;
     switch (owner->get_gravity_attack_state()) {
     case BOSS6_TYPE1_ACTION_DOWN_CENTOP:
     case BOSS6_TYPE1_ACTION_LAND_CENTOP:

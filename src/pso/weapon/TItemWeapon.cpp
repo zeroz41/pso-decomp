@@ -1106,7 +1106,7 @@ TItemWeapon::TItemWeapon(TObject *parent, TItemData *item) : TItemEquipBase(pare
         special_selector = special;
     }
     if (identified == 0) {
-        special_selector = (u8)(special_selector | weapon_unidentified_flag);
+        special_selector |= weapon_unidentified_flag;
     }
     memcpy(attributes, item->data1.weapon.attributes, sizeof(attributes));
     impact_callback = 0;

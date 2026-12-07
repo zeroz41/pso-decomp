@@ -582,7 +582,7 @@ s32 TBoss6Type2::count_matching_values(s32 action, s32 depth) {
 }
 
 void TBoss6Type2::run_hit_reaction() {
-    actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
     {
         int diff = prev_hp - hp;

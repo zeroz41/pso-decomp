@@ -85,7 +85,7 @@ TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TSc
 TScreenFadeIn::~TScreenFadeIn() {}
 
 void TScreenFadeIn::run_task() {
-    this->alpha = (f32)(this->alpha - 8.0f);
+    this->alpha -= 8.0f;
     if (this->alpha <= 0.0f) {
         this->alpha = 0.0f;
         if (callback != NULL) {
@@ -201,7 +201,7 @@ void TLobby::set_fade_params(void (*callback)()) {
 }
 
 void TScreenFadeController::step_fade_opacity_decrease() {
-    alpha = (f32)(alpha - 8.0f);
+    alpha -= 8.0f;
     if (alpha <= 0.0f) {
         alpha = 0.0f;
         if (callback != NULL) {

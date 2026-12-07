@@ -600,7 +600,7 @@ void TItemDrop::set_flag(TItemData *item) {
 
     if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == ITEM_TYPE_WEAPON)) {
         if (item->is_rare_item()) {
-            item->data1.data_u8[4] = (u8)(item->data1.data_u8[4] | item_unidentified_flag);
+            item->data1.data_u8[4] |= item_unidentified_flag;
             return;
         }
         special = item->data1.data_u8[4];

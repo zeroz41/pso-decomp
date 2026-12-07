@@ -657,7 +657,7 @@ void ItemListRow::reset() {
         delete[] this->label;
     }
     this->label = NULL;
-    this->flags = (u16)(this->flags & ~0x1BFD);
+    this->flags &= ~0x1BFD;
 }
 
 void ItemListRow::finalize_state() {

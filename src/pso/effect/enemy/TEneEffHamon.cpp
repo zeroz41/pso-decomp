@@ -60,8 +60,8 @@ void TEneEffHamon::run_task() {
         delay = (frames - 1);
         return;
     }
-    scale = (f32)(scale + scale_rate);
-    color.a = (f32)(color.a + alpha_rate);
+    scale += scale_rate;
+    color.a += alpha_rate;
     if (color.a <= 0.0f) {
         queue_destruction();
     }

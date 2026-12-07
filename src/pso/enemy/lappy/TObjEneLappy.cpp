@@ -432,7 +432,7 @@ void TObjEneLappy::start_fleeing() {
     this->move_phase = 3;
     clear_harmful_statuses();
     this->hp = 1;
-    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
+    this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
 void TObjEneLappy::update_dying() {
@@ -451,7 +451,7 @@ void TObjEneLappy::update_dying() {
 
 void TObjEneLappy::run_death_reaction() {
     s16 flags;
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_AILMENT_MASK;
     flags = this->lappy_flags;
     if (flags & LAPPY_FLEEING) {
         if (!(flags & LAPPY_FLEE_KILLED)) {
@@ -498,7 +498,7 @@ void TObjEneLappy::update_hurt() {
 
 void TObjEneLappy::run_hit_reaction() {
     TObjPlayer *attacker;
-    this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
+    this->actorFlags &= 0xFFDFFFFF;
     if (this->lappy_flags & LAPPY_FLEEING) {
         this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_STATUS_AILMENT_MASK);
         return;
@@ -508,7 +508,7 @@ void TObjEneLappy::run_hit_reaction() {
         this->requested_action = 6;
         attacker = get_player_by_client_id(this->attacker_id);
         if ((attacker != NULL) && !(xyz_distance_squared(&position, &attacker->position) < 10000.0f)) {
-            this->lappy_flags = (s16)(this->lappy_flags | LAPPY_FLEEING);
+            this->lappy_flags |= LAPPY_FLEEING;
             set_flag_and_notify();
         }
         play_sound_effect(remap_area_sound_id(0x3B10F, RT_INDEX_RAG_RAPPY), &position, 0, 0);
@@ -522,7 +522,7 @@ void TObjEneLappy::update_invuln_timer() {
     }
     update_collisions();
     if (this->timer-- < 0) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags &= 0xFFFFFEFF;
         this->timer = (s16)this->resetTimer;
         this->referenceHp = (s16)this->hp;
     }
@@ -532,7 +532,7 @@ void TObjEneLappy::run_miss_reaction() {
     if ((s16)this->mode != 3) {
         this->mode = 3;
         this->requested_action = 1;
-        this->actorFlags = (s32)(this->actorFlags & 0xFF9FFFFF);
+        this->actorFlags &= 0xFF9FFFFF;
     }
 }
 
@@ -602,7 +602,7 @@ void TObjEneLappy::run_attack_action() {
             this->last_attack_target = (s16)id;
             this->attack_streak = 0;
         } else {
-            this->attack_streak = (s16)(this->attack_streak + 1);
+            this->attack_streak += 1;
         }
         this->pad_388 = 0;
     }
@@ -737,7 +737,7 @@ void TObjEneLappy::run_move_action() {
                     this->down_timer = 0;
                     this->idle_mode = 0U;
                     this->mode = 1;
-                    this->actorFlags = (s32)(this->actorFlags & 0xFFDBFFFF);
+                    this->actorFlags &= 0xFFDBFFFF;
                 }
             }
         }
@@ -944,7 +944,7 @@ void TObjEneLappy::run_task() {
     if (lappy_flags & LAPPY_FALLING) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
         if (actorFlags & 0x800000) {
-            lappy_flags = (s16)(lappy_flags & ~LAPPY_FALLING);
+            lappy_flags &= ~LAPPY_FALLING;
             if (get_episode() == EPISODE_2) {
                 play_sound_effect(0x3AB44, &position, 0, 0);
             } else {
@@ -1091,11 +1091,11 @@ TObjEneLappy::~TObjEneLappy() {
 #pragma defer_codegen on
 
 void TObjEneLappy::set_flag_1() {
-    this->lappy_flags = (s16)(this->lappy_flags | LAPPY_NODE_VISIBLE);
+    this->lappy_flags |= LAPPY_NODE_VISIBLE;
 }
 
 void TObjEneLappy::clear_flag_1() {
-    this->lappy_flags = (s16)(this->lappy_flags & ~LAPPY_NODE_VISIBLE);
+    this->lappy_flags &= ~LAPPY_NODE_VISIBLE;
 }
 
 void TObjEneLappy::set_speed_params(s32 variant) {

@@ -1080,7 +1080,7 @@ void TNpcPlayer::decide_action() {
                 attack_delay = (s16)(10.0f * (roll - threshold));
             }
         }
-        attack_delay = (s16)(attack_delay - 1);
+        attack_delay -= 1;
         if (attack_delay < 0) {
             attack_delay = 0;
         }
@@ -1667,11 +1667,11 @@ void TNpcPlayer::partner_observe_surroundings() {
                 still_frames = 0;
                 return;
             }
-            still_frames = (s8)(still_frames + 1);
+            still_frames += 1;
             if (still_frames > 30) {
                 still_frames = 30;
             }
-            stuck_frames = (s8)(stuck_frames + 1);
+            stuck_frames += 1;
         }
     } else {
         view = self_view;

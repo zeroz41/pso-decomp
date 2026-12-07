@@ -161,7 +161,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     this->requested_action = 0;
     this->set_animation((this->requested_action));
     this->set_requested_action((int)(this->requested_action));
-    this->actorFlags = (s32)(this->actorFlags | (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT));
+    this->actorFlags |= ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -236,7 +236,7 @@ void TContainerAncient01::run_task() {
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32)(position.y - 0.025f);
+                position.y -= 0.025f;
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
@@ -522,7 +522,7 @@ void TContainerAncient01R::run_task() {
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32)(position.y - 0.025f);
+                position.y -= 0.025f;
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }

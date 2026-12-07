@@ -244,7 +244,7 @@ TODummyKeyCave01Sound::TODummyKeyCave01Sound(TObject *parent, s32 kind, s32 dela
 TODummyKeyCave01Sound::~TODummyKeyCave01Sound() {}
 
 void TODummyKeyCave01Sound::run_task() {
-    this->delay_frames = (s32)(this->delay_frames - 1);
+    this->delay_frames -= 1;
     if ((s32)this->delay_frames == 0) {
         play_cave01_key_sound();
         queue_destruction();

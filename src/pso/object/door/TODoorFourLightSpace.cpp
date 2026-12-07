@@ -221,7 +221,7 @@ void TODoorFourLightRuins::update_door_switch_state() {
 
 void TODoorFourLightRuins::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 
@@ -429,7 +429,7 @@ void TODoorFourLightSpace::update_door_switch_state() {
 
 void TODoorFourLightSpace::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 

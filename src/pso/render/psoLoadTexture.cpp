@@ -58,7 +58,7 @@ void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
     this->height = (s32)this->image_data->height;
     header = this->image_data;
     this->texture_id = (s32)header->global_index[0];
-    this->texture_id = (s32)(this->texture_id | (header->global_index[1] << 16));
+    this->texture_id |= header->global_index[1] << 16;
     this->output = (GvrTexture *)alloc((this->height * (this->width * 2)) + 32);
     this->texture_list->textures = &this->texture_name;
     this->texture_list->nbTexture = 1;

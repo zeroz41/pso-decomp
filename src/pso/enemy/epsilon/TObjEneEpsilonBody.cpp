@@ -299,10 +299,10 @@ void TObjEneEpsilonBody::init_params() {
 
 void TObjEneEpsilonBody::update_guard_flag() {
     if (update_linked_position(400.0f) == 1) {
-        this->flags = (s32)(this->flags & 0xFFFFFF7F);
+        this->flags &= 0xFFFFFF7F;
         return;
     }
-    this->flags = (s32)(this->flags | 0x80);
+    this->flags |= 0x80;
 }
 
 void TObjEneEpsilonBody::run_demo_task() {}

@@ -116,7 +116,7 @@ TObjBase *TODragonflyMachine01::create(ObjectSetData *set_data) {
 }
 
 void TODragonflyMachine01::run_task() {
-    bob_angle = (s32)(bob_angle + bob_angle_step);
+    bob_angle += bob_angle_step;
     bob_offset = (f32)(bob_height * sin_table_lookup(bob_angle));
     if (check_demo_mode() == 1) {
         update_demo();

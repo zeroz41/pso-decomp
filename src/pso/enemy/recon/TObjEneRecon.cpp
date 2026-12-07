@@ -238,7 +238,7 @@ void TObjEneRecon::run_task() {
     }
     m = mode;
     if (m != 8 && m != 7 && owner->is_anim_6() == 1) {
-        hit_flags = (s32)(hit_flags | 4);
+        hit_flags |= 4;
         set_hp_clamped(0);
         set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
         sync_enemy_state(0);

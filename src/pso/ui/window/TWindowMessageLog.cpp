@@ -86,7 +86,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     extent.y = 0.0f;
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
-    this->window_flags = (s32)(this->window_flags | 0x80);
+    this->window_flags |= 0x80;
     this->pending_scroll = 0.0f;
     this->load_chat_history();
 }
@@ -275,8 +275,8 @@ void TWindowMessageLog::update_scroll_animation() {
 
     pending = this->pending_scroll;
     if (0.0f != pending) {
-        this->target_scroll_y = (f32)(this->target_scroll_y + pending);
-        this->scroll_offset[1] = (f32)(this->scroll_offset[1] + this->pending_scroll);
+        this->target_scroll_y += pending;
+        this->scroll_offset[1] += this->pending_scroll;
         this->pending_scroll *= 0.0f;
         clamp_scroll_offset();
     }
@@ -290,8 +290,8 @@ void TWindowMessageLog::update_fade_offset() {
     update_fade();
     height_change = this->frame_size[1] - old_height;
     if (0.0f != height_change) {
-        this->target_scroll_y = (f32)(this->target_scroll_y - height_change);
-        this->scroll_offset[1] = (f32)(this->scroll_offset[1] - height_change);
+        this->target_scroll_y -= height_change;
+        this->scroll_offset[1] -= height_change;
         clamp_scroll_offset();
     }
 }

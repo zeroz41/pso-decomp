@@ -309,7 +309,7 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
 TObjOnlineEndingHexLine::~TObjOnlineEndingHexLine() {}
 
 void TObjOnlineEndingHexLine::run_task() {
-    progress = (f32)(progress + hex_line_params.speed);
+    progress += hex_line_params.speed;
     if (progress >= 1.0f) {
         step_line();
     }

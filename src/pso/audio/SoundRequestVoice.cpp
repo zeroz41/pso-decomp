@@ -213,7 +213,7 @@ void SoundRequestVoice::clamp_params() {
     volume = (((fade + extra) + base) + spatial) + 0x7F;
     pan = (s32)(64 - (panExtra + panSpatial));
     surround = (s32)((surroundExtra + surroundSpatial) + 64);
-    volume = (s32)(volume + owner->voice_volume_adjustment);
+    volume += owner->voice_volume_adjustment;
     if (volume < 0) {
         volume = 0;
     }
@@ -898,11 +898,11 @@ void SoundRequestVoice::update() {
             pitchSlide = (s32)pitchTarget;
         } else {
             pitchSlide = pitchTarget * (duration - remaining) / duration;
-            pitchRemaining = (s32)(pitchRemaining - owner->get_ms());
+            pitchRemaining -= owner->get_ms();
         }
     }
     pitch = (s32)(pitchStatic + pitchMoving + pitchSlide);
-    pitch = (s32)(pitch + 0x2000);
+    pitch += 0x2000;
     if ((s32)pitch < 0) {
         pitch = 0;
     }

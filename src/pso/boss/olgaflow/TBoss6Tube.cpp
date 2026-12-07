@@ -113,7 +113,7 @@ void TBoss6Tube::spawn_trap() {
 #pragma fp_contract on
 
 void TBoss6Tube::update_wobble() {
-    scroll_speed = (s32)(scroll_speed + (s32)FUSED_MUL_ADD(-464.0f, (1.0f / 32768.0f) * (f32)rand(), -116.0f));
+    scroll_speed += (s32)FUSED_MUL_ADD(-464.0f, (1.0f / 32768.0f) * (f32)rand(), -116.0f);
     if ((f32)scroll_speed <= 0.0f) {
         scroll_speed = 0;
         scroll_phase = (s32)((f32)scroll_phase + __fmsubs(13107.0f, (1.0f / 32768.0f) * (f32)rand(), 6553.0f));

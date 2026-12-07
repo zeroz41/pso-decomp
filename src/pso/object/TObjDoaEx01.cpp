@@ -243,7 +243,7 @@ void TObjDoaEx01::update_open() {
 }
 
 void TObjDoaEx01::update_closing() {
-    this->animation_frame = (f32)(this->animation_frame - this->animation_step);
+    this->animation_frame -= this->animation_step;
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
         this->object_state = DOOR_CLOSED;

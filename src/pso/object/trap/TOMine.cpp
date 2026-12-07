@@ -337,11 +337,11 @@ void TOMine::update_float_height() {
         y = 25.0f + this->home_position.y;
         if (y <= float_position.y) {
             float_position.y = y;
-            this->float_flags = (s32)(this->float_flags | 2);
+            this->float_flags |= 2;
         }
     } else {
         this->rotation.x = (this->rotation.x + 0x800);
-        float_position.y = (f32)(float_position.y + sin_table_lookup(this->rotation.x));
+        float_position.y += sin_table_lookup(this->rotation.x);
     }
 }
 
@@ -399,7 +399,7 @@ void TOMine::follow_target() {
 void TOMine::set_armed() {
     this->mode = 2;
     set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->actorFlags &= 0xFFFBFFFF;
     calc_attach_pos();
     refresh_collision_body_centers();
     play_effect_sound();
@@ -478,7 +478,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (mode == 3) {
         this->mode = mode;
         set_indexed_flags(0, 1);
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+        this->actorFlags &= 0xFFFBFFFF;
         this->calc_attach_pos();
         refresh_collision_body_centers();
         this->play_effect_sound();
@@ -863,13 +863,13 @@ void TOMineTrap::run_task() {
 void TOMineTrap::set_armed() {
     this->mode = 2;
     this->set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->actorFlags &= 0xFFFBFFFF;
 }
 
 void TOMineTrap::set_triggered() {
     this->mode = 3;
     this->set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->actorFlags &= 0xFFFBFFFF;
 }
 
 s32 TOMineTrap::find_target_in_range() {

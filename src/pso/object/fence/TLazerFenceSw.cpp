@@ -178,12 +178,12 @@ void TLazerFenceSw::trigger_deactivate_sound() {
 void TLazerFenceSw::update_switch_on() {
     u32 beam_end;
     u32 last_frame;
-    this->animation_frame = (f32)(this->animation_frame + this->animation_step);
+    this->animation_frame += this->animation_step;
     beam_end = lazer_fence_beam_motions[0]->nbFrame - 1;
     if (this->animation_frame > (f32)beam_end) {
         this->animation_frame = (f32)beam_end;
     }
-    switch_frame = (f32)(switch_frame + this->animation_step);
+    switch_frame += this->animation_step;
     last_frame = lazer_fence_beam_motions[1]->nbFrame - 1;
     if (switch_frame > (f32)last_frame) {
         switch_frame = (f32)last_frame;
@@ -191,7 +191,7 @@ void TLazerFenceSw::update_switch_on() {
 }
 
 void TLazerFenceSw::update_switch_off() {
-    this->animation_frame = (f32)(this->animation_frame + this->animation_step);
+    this->animation_frame += this->animation_step;
     if (this->animation_frame > (f32)(lazer_fence_beam_motions[0]->nbFrame - 1)) {
         this->animation_frame = 0.0f;
     }

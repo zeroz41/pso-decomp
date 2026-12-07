@@ -835,7 +835,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
                 this->frame = 29.0f;
             }
             this->rotation.y = approach_angle_limited(this->rotation.y, this->target_angle, 0x800);
-            this->move_speed = (f32)(this->move_speed - 0.3f);
+            this->move_speed -= 0.3f;
             if (this->move_speed < -5.0f) {
                 this->move_speed = -5.0f;
             }

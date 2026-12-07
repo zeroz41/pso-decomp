@@ -39,7 +39,7 @@ void flush_packet_send_buffer(TPacket *packet) {
     if (length > 0) {
         if (length & 3) {
             packet->m_send_size = (length + 3);
-            packet->m_send_size = (s32)(packet->m_send_size & 0xFFFFFFFC);
+            packet->m_send_size &= 0xFFFFFFFC;
         }
         packet->send(packet->m_send_buffer, packet->m_send_size);
     }
@@ -103,8 +103,8 @@ void set_card_window_flags(s32 client_id, s32 bits, s32 keep_mask) {
 
     character_save_record = get_character_save_record((u32)client_id);
     if (character_save_record != NULL) {
-        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags & keep_mask);
-        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags | bits);
+        character_save_record->card_window_flags &= keep_mask;
+        character_save_record->card_window_flags |= bits;
     }
 }
 

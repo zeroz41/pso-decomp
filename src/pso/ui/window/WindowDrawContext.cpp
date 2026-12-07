@@ -226,8 +226,8 @@ void WindowDrawContext::animate_scale() {
 }
 
 void WindowDrawContext::shrink_clip_right() {
-    this->inner_w = (f32)(this->inner_w - 5.0f);
-    this->clip_x1 = (f32)(this->clip_x1 - 5.0f);
+    this->inner_w -= 5.0f;
+    this->clip_x1 -= 5.0f;
 }
 
 void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) {

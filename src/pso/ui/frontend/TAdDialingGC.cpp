@@ -307,7 +307,7 @@ void TAdDialingGC::show_guide_button() {
         spec.from.y = 421.0f;
         spec.to.y = 421.0f;
         create_guide_button(this, &spec);
-        this->dial_flags = (s32)(this->dial_flags | 2);
+        this->dial_flags |= 2;
     }
 }
 
@@ -388,7 +388,7 @@ void TAdDialingGC::spawn_title_screen() {
             new TAdTitleGC(this, 5);
         }
         create_draw_line_ctrl(this, 17, 0.0f);
-        this->dial_flags = (s32)(this->dial_flags | 1);
+        this->dial_flags |= 1;
     }
 }
 

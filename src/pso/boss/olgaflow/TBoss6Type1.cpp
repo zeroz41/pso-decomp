@@ -536,7 +536,7 @@ void handle_6xA4_olga_flow_boss_actions(game_subcommand *subcommand) {
 }
 
 void TBoss6Type1::run_hit_reaction() {
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
+    this->actorFlags &= ~ACTOR_FLAG_HIT;
     this->hit_flash = 1.0f;
     play_sound_effect(0x39E01, &node_points[1], 0, 1);
 }
@@ -875,10 +875,10 @@ void TBoss6Type1::update_sway() {
 void TBoss6Type1::update_position() {
     VecCopy(&body_center, &this->position);
     if ((s32)this->is_upside_down != 0) {
-        body_center.y = (f32)(body_center.y - 75.0f);
+        body_center.y -= 75.0f;
         return;
     }
-    body_center.y = (f32)(body_center.y - 50.0f);
+    body_center.y -= 50.0f;
 }
 
 void TBoss6Type1::update_part_positions() {

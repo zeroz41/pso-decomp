@@ -222,9 +222,9 @@ void TObjEneSlimeOne::clear_parent_slime() {
 
 int TObjEneSlimeOne::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
+    this->actorFlags |= 0x02000000;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags &= 0xFDFFFFFF;
     return static_cast<u16>(target_id);
 }
 
@@ -234,9 +234,9 @@ int TObjEneSlimeOne::is_timer_active() {
 
 int TObjEneSlimeWaterBomb::find_nearest_enemy_masked(f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
+    this->actorFlags |= 0x02000000;
     target_id = find_nearest_hittable_enemy(this, NULL, range);
-    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags &= 0xFDFFFFFF;
     return static_cast<u16>(target_id);
 }
 

@@ -70,7 +70,7 @@ TChCrEffFade::~TChCrEffFade() {}
 void TChCrEffFade::run_task() {
     s32 current;
 
-    frame = (s32)(frame + step);
+    frame += step;
     update_fade();
     current = frame;
     if ((current <= 0) || (current >= (s32)length)) {

@@ -68,7 +68,7 @@ TObjDoorJung::~TObjDoorJung() {
 
 void TObjDoorJung::run_task() {
     if ((s32)switch_doors_force_closed != 0) {
-        this->door_flags = (s32)(this->door_flags & ~DOOR_FLAG_UNLOCKED);
+        this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         this->clear_player_status_flag(0, 8);
     } else {
         this->update_door_switch_state();

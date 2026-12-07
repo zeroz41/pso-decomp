@@ -88,9 +88,9 @@ void TWindowSubSymbolChatPartsSet::render() {
         c_arg->scale[1] = c_arg->scale[0];
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x = (f32)(c_arg->inner_x + this->offset_x);
-    c_arg->inner_y = (f32)(c_arg->inner_y + this->offset_y);
-    c_arg->scale[0] = (f32)(c_arg->scale[0] * this->scale);
+    c_arg->inner_x += this->offset_x;
+    c_arg->inner_y += this->offset_y;
+    c_arg->scale[0] *= this->scale;
     ctx = c_arg->scale[1];
     c_arg->scale[1] = (f32)(ctx * this->scale);
     draw_visible_window_entries(this, &this->entry_list, c_arg);
@@ -109,19 +109,19 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_RIGHT) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
-            this->cursor_x = (s16)(this->cursor_x + 1);
+            this->cursor_x += 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_LEFT) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
-            this->cursor_x = (s16)(this->cursor_x - 1);
+            this->cursor_x -= 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
-            this->cursor_y = (s16)(this->cursor_y - 1);
+            this->cursor_y -= 1;
         }
         if (test_previous_buttons_packed(camera_ctrl, BUTTON_DOWN) ||
             test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
-            this->cursor_y = (s16)(this->cursor_y + 1);
+            this->cursor_y += 1;
         }
         switch (selection_mode) {
         case 0:
@@ -220,14 +220,14 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
 
 void TWindowSubSymbolChatPartsSet::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading_display->set_state(2);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

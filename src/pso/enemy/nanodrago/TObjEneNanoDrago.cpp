@@ -279,7 +279,7 @@ void TObjEneNanoDrago::run_task() {
         state = 0;
     }
     VecCopy((Vec *)(&body_center), (const Vec *)(&position));
-    body_center.y = (f32)(body_center.y + (15.0f + flightHeight));
+    body_center.y += 15.0f + flightHeight;
     bodies[0].offset.y = (f32)(15.0f + flightHeight);
     if (!(behavior_flags & 0x40000)) {
         submit_cursor_candidate(this, -1);
@@ -466,7 +466,7 @@ void TObjEneNanoDrago::run_death_reaction() {
     this->set_state(5);
     previous_action = (s32)resume_action;
     resume_action = 5;
-    behavior_flags = (s32)(behavior_flags | 1);
+    behavior_flags |= 1;
 }
 
 void TObjEneNanoDrago::update_circling_state() {
@@ -560,7 +560,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
         }
         state = 1;
         advance_animation();
-        behavior_flags = (s32)(behavior_flags & 0xFFFBFFFF);
+        behavior_flags &= 0xFFFBFFFF;
         break;
     case 3:
     case 2:
@@ -844,7 +844,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     switch (state) {
     case 0:
         animation = 3;
-        actorFlags = (s32)(actorFlags & 0xFFDFFFFF);
+        actorFlags &= 0xFFDFFFFF;
         if (actorFlags & 0x01000000) {
             animation = 10;
         }
@@ -874,8 +874,8 @@ void TObjEneNanoDrago::update_knockback_state() {
         break;
     case -1:
         retaliate = 0;
-        actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
-        behavior_flags = (s32)(behavior_flags & 0xFFFFFFFE);
+        actorFlags &= ~ACTOR_FLAG_HIT;
+        behavior_flags &= 0xFFFFFFFE;
         resume_action = 1;
         previousHp = referenceHp;
         if (((s32)(previousHp - hp) > (s32)(previousHp / 4)) && !(actorFlags & 2)) {
@@ -951,7 +951,7 @@ void TObjEneNanoDrago::update_dying_state() {
         }
         break;
     case 4:
-        sinkingOffset = (f32)(sinkingOffset - 0.3f);
+        sinkingOffset -= 0.3f;
         if (sinkingOffset < (-15.0f)) {
             queue_destruction();
         }
@@ -1064,7 +1064,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
 
     switch (state) {
     case 0:
-        behavior_flags = (s32)(behavior_flags | 4);
+        behavior_flags |= 4;
         flags = actorFlags | 0x04000000;
         actorFlags = flags;
         requested_action = 0;
@@ -1081,7 +1081,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
     case -1:
         stateFlags = behavior_flags;
         behavior_flags = (s32)(stateFlags & ~5);
-        actorFlags = (s32)(actorFlags & 0xFBFFFFFF);
+        actorFlags &= 0xFBFFFFFF;
         this->update_if_active(0);
         break;
     }

@@ -39,7 +39,7 @@ void TSnapshotFileSetup::run_task() {
     if (!(this->flags & 1)) {
         switch (TObjBoss2Tunnel::save_snapshot()) {
         case 1:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->result = 1;
             this->state = 16;
             break;
@@ -125,41 +125,41 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 3:
-            this->flags = (s32)(this->flags & 0xFFFFFFFD);
+            this->flags &= 0xFFFFFFFD;
             this->state = 4;
         case 4:
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
                 test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             break;
         case 5:
-            this->flags = (s32)(this->flags | 1);
+            this->flags |= 1;
             TObjBoss2Tunnel::save_snapshot_to_card();
             this->state = 6;
         case 6:
             if (TObjBoss2Tunnel::load_snapshot() != 0) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFE);
+                this->flags &= 0xFFFFFFFE;
                 this->state = 3;
                 return;
             }
             break;
         case 7:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = 8;
         case 8:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 if (this->message_window->get_selected_value() == 0) {
                     this->result = 3;
                     this->state = 16;
@@ -171,17 +171,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 9:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = 10;
         case 10:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 if (this->message_window->get_selected_value() == 0) {
                     TObjBoss2Tunnel::poll_pso_screen_load();
                     this->result = 2;
@@ -194,17 +194,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 11:
-            this->flags = (s32)(this->flags | 2);
+            this->flags |= 2;
             this->state = 12;
         case 12:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32)(this->flags & 0xFFFFFFFD);
+                this->flags &= 0xFFFFFFFD;
                 if (this->message_window->get_selected_value() == 0) {
                     this->state = 13;
                     return;
@@ -217,7 +217,7 @@ void TSnapshotFileSetup::run_task() {
         case 13:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
                 set_option_and_confirm(8, 0);
-                this->flags = (s32)(this->flags | 1);
+                this->flags |= 1;
                 this->state = 14;
                 return;
             }
@@ -231,7 +231,7 @@ void TSnapshotFileSetup::run_task() {
                     this->state = 15;
                     return;
                 }
-                this->flags = (s32)(this->flags & 0xFFFFFFFE);
+                this->flags &= 0xFFFFFFFE;
                 this->state = 0;
                 return;
             }

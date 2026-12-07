@@ -46,7 +46,7 @@ void TItemWeaponYasminkov7000V::update_weapon() {
     s32 angle;
     switch (this->state) {
     case 1:
-        this->model_offset.y = (f32)(this->model_offset.y - 0.90000004f);
+        this->model_offset.y -= 0.90000004f;
         if (this->model_offset.y <= 0.0f) {
             this->model_offset.y = 0.0f;
             this->state = 0;

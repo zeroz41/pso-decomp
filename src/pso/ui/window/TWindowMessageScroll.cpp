@@ -22,7 +22,7 @@ TWindowMessageScroll::TWindowMessageScroll(const NJS_POINT2 *position, s32 *comp
 TWindowMessageScroll::~TWindowMessageScroll() {}
 
 void TWindowMessageScroll::run_task() {
-    this->scroll_offset[1] = (f32)(this->scroll_offset[1] + scroll_speed);
+    this->scroll_offset[1] += scroll_speed;
     TWindowMessage::retire_scrolled_lines();
     update_window();
     this->update_fade();

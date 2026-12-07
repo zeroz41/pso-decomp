@@ -76,7 +76,7 @@ void TAdFadeGC::run_task() {
             wipe_width = (wipe_width > 640.0f) ? 640.0f : wipe_width;
             return;
         case 1: {
-            opacity = (f32)(opacity + opacity_step);
+            opacity += opacity_step;
             if (opacity > 1.0f) {
                 opacity = 1.0f;
                 queue_destruction();
@@ -86,7 +86,7 @@ void TAdFadeGC::run_task() {
             return;
         }
         case 2: {
-            opacity = (f32)(opacity + opacity_step);
+            opacity += opacity_step;
             new_opacity = opacity;
             if (new_opacity < 0.0f) {
                 opacity = 0.0f;
