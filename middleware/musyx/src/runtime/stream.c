@@ -3,15 +3,6 @@
 
 extern "C" {
 
-typedef struct ADPCM_INFO {
-    u16 numCoef;
-    u8 initialPS;
-    u8 loopPS;
-    s16 loopY0;
-    s16 loopY1;
-    s16 coefTab[8][2];
-} ADPCM_INFO;
-
 typedef struct STREAM_INFO {
     u32 stid;
     u32 flags;
@@ -22,7 +13,7 @@ typedef struct STREAM_INFO {
     u32 size;
     u32 bytes;
     u32 last;
-    ADPCM_INFO adpcmInfo;
+    SNDADPCMinfo adpcmInfo;
     u32 voice;
     u32 user;
     u32 frq;
