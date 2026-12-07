@@ -531,22 +531,19 @@ CsnHit *TObjEneDD::try_move_actor_xz_on_ground(Vec *shot) {
     return hit;
 }
 
-CsnHit *TObjEneDD::move_xz_on_ground(const Vec *dest) {
-    volatile Vec &current = position;
-    volatile Vec &previous = prev_position;
-    const volatile Vec &target = *dest;
+CsnHit *TObjEneDD::move_xz_on_ground(Vec *dest) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(const_cast<Vec *>(dest)));
+    hit = snap_to_ground_at(reinterpret_cast<u8 *>(dest));
     if (hit != NULL) {
         VecCopy(&ground_normal, &hit->contact->normal);
     }
-    previous.x = current.x;
-    previous.y = y;
-    previous.z = current.z;
-    current.x = target.x;
-    current.z = target.z;
+    prev_position.x = position.x;
+    prev_position.y = y;
+    prev_position.z = position.z;
+    position.x = dest->x;
+    position.z = dest->z;
     ground_probe_failures = 0;
     return hit;
 }

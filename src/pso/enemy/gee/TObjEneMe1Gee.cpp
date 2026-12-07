@@ -380,7 +380,7 @@ void TObjEneMe1Gee::calc_position(Vec *out) {
     vec3_add_to(out, &this->position);
 }
 
-CsnHit *TObjEneMe1Gee::move_xz_on_ground(const Vec *dest) {
+CsnHit *TObjEneMe1Gee::move_xz_on_ground(Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
         this->status_flags &= 0xFEFFFFFF;

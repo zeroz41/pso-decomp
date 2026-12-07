@@ -377,7 +377,7 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     vec3_add_to(out, &position);
 }
 
-CsnHit *TObjEneMe1Canadin::move_xz_on_ground(const Vec *arg) {
+CsnHit *TObjEneMe1Canadin::move_xz_on_ground(Vec *arg) {
     CsnHit *result = TObjEneDD::move_xz_on_ground(arg);
     if (result == NULL) {
         status_flags &= ~0x1000000;

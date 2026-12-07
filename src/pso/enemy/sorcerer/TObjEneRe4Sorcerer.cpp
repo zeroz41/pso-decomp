@@ -353,7 +353,7 @@ void TObjEneRe4Sorcerer::update_body_colliders() {
 
 void TObjEneRe4Sorcerer::apply_parameters() {}
 
-CsnHit *TObjEneRe4Sorcerer::move_xz_on_ground(const Vec *dest) {
+CsnHit *TObjEneRe4Sorcerer::move_xz_on_ground(Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
         this->behavior_flags &= ~0x10;

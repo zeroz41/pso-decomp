@@ -42,7 +42,7 @@ struct TObjEneDD : public TObjEnemy {
     virtual void set_colliders_contact_low();
     virtual s32 is_confused();
     virtual void render_minimap_dot();
-    virtual CsnHit *move_xz_on_ground(const Vec *);
+    virtual CsnHit *move_xz_on_ground(Vec *);
     virtual CsnHit *update_ground_contact();
     virtual CsnHit *snap_to_ground_at(u8 *dest);
     // The table ends at slot 103 (the word after it is padding): dispatch_action's state handlers
