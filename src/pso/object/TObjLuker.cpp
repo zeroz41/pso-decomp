@@ -186,7 +186,7 @@ void TObjLuker::transfer_to_town() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            flag = 0x830 * 0;
+            flag = 0;
             if (is_split_screen()) {
                 flag = 1;
             } else if (p->obj_isState3_324()) {
