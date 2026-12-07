@@ -659,13 +659,7 @@ s32 TBoss4DarkFalz::force_action_stub() {
 }
 
 int TBoss4DarkFalz::is_online_or_split_screen() {
-    u8 result;
-
-    result = 0;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
-        result = 1;
-    }
-    return result;
+    return (get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen();
 }
 
 s32 TBoss4DarkFalz::count_active_players() {

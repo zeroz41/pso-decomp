@@ -1042,13 +1042,7 @@ void TBoss6Type2::start_attribute_switch() {
 }
 
 s32 TBoss6Type2::is_active() {
-    u8 active;
-
-    active = 0;
-    if ((switch_pending != 0 && switch_timer >= 0) || action_state == BOSS6_TYPE2_ACTION_INFO_STAT) {
-        active = 1;
-    }
-    return active;
+    return (switch_pending != 0 && switch_timer >= 0) || action_state == BOSS6_TYPE2_ACTION_INFO_STAT;
 }
 
 void TBoss6Type2::update_countdown() {

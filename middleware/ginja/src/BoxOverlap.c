@@ -134,7 +134,6 @@ s32 quads_touch(Vec *a, Vec *b) {
     s32 inYZ;
     s32 i;
     s32 j;
-    s32 result;
     f32 lengthSqAYZ;
     f32 prevAvXZ;
     f32 prevAuYZ;
@@ -463,11 +462,7 @@ s32 quads_touch(Vec *a, Vec *b) {
         pb[i].v = b[i].z;
     }
     inYZ = quad_corner_inside(pa, pb);
-    result = 0;
-    if ((hitXY != 0 || inXY != 0) && (hitXZ != 0 || inXZ != 0) && (hitYZ != 0 || inYZ != 0)) {
-        result = 1;
-    }
-    return result;
+    return (hitXY != 0 || inXY != 0) && (hitXZ != 0 || inXZ != 0) && (hitYZ != 0 || inYZ != 0);
 }
 #pragma pop
 

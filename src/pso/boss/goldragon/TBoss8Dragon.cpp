@@ -1722,13 +1722,7 @@ s32 TBoss8Dragon::check_attack_ready() {
 }
 
 s32 TBoss8Dragon::check_can_attack() {
-    u8 ready;
-
-    ready = 0;
-    if ((this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) && is_secondary_sequence()) {
-        ready = 1;
-    }
-    return ready;
+    return (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) && is_secondary_sequence();
 }
 
 void TBoss8Dragon::calc_velocity_from_angle() {

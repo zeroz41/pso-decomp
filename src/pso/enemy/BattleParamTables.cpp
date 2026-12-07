@@ -386,13 +386,7 @@ BattleMovementParams *dispatch_shared_handler_a(s32 index) {
 }
 
 s32 is_valid_battle_param_index(s32 index) {
-    u8 valid;
-
-    valid = 0;
-    if ((index >= 0) && (index < 96)) {
-        valid = 1;
-    }
-    return valid;
+    return (index >= 0) && (index < 96);
 }
 
 player_stats &player_stats::operator=(player_stats &src) {

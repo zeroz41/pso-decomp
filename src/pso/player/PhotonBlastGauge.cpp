@@ -192,12 +192,7 @@ void PhotonBlastDonation::reset_fields() {
 }
 
 int PhotonBlastGauge::is_valid_index(s16 index) {
-    u8 valid;
-    valid = 0;
-    if (((index >= 0) && (index < 6)) || (index == -1)) {
-        valid = 1;
-    }
-    return valid;
+    return ((index >= 0) && (index < 6)) || (index == -1);
 }
 
 PhotonBlastGauge::PhotonBlastGauge() {

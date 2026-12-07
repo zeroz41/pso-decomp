@@ -594,12 +594,7 @@ void TObjEneDD::move_to_wall_clamped_destination(f32 dx, f32 dz, f32 dist) {
 }
 
 int TObjEneDD::has_move_failures(s32 limit) {
-    u8 failed;
-    failed = 0;
-    if ((wall_probe_failures >= limit) || (ground_probe_failures >= limit)) {
-        failed = 1;
-    }
-    return failed;
+    return (wall_probe_failures >= limit) || (ground_probe_failures >= limit);
 }
 
 void TObjEneDD_ST::set_active() {
@@ -702,12 +697,7 @@ s32 is_player_entity_id(u16 id) {
 }
 
 int is_enemy_entity_id(u16 id) {
-    u8 is_enemy;
-    is_enemy = 0;
-    if ((id >= 0x1000U) && (id < 0x4000U)) {
-        is_enemy = 1;
-    }
-    return is_enemy;
+    return (id >= 0x1000U) && (id < 0x4000U);
 }
 
 s32 TObjBase::is_valid_target() {

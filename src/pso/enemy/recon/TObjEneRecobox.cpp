@@ -382,17 +382,12 @@ void TObjEneRecobox::update_body_colliders() {
 }
 
 s32 TObjEneRecobox::can_spawn_recons() {
-    u8 r;
     s32 t;
     if (has_child_in_anim_5() == 1) {
         return 0;
     }
     t = (s32)trunc_float(recon_max / 2.0f);
-    r = 0;
-    if (live_recons <= t && spawned_recons < recon_total) {
-        r = 1;
-    }
-    return r;
+    return live_recons <= t && spawned_recons < recon_total;
 }
 
 s32 TObjEneRecobox::is_out_of_range() {

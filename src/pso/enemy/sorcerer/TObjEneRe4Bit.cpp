@@ -217,7 +217,6 @@ void TObjEneRe4Bit::update_homing_velocity() {
 
 s32 TObjEneRe4Bit::can_cast() {
     s16 m;
-    u8 result;
     m = mode;
     result = 0;
     if ((m != BEE_STATE_DAMAGE) && (m != BEE_STATE_DEATH)) {

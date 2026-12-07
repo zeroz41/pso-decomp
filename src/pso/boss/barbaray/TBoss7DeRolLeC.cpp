@@ -1299,7 +1299,6 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
 }
 
 u32 TBoss7DeRolLeC::update_anim_state() {
-    u8 done;
     motion_z.advance();
     if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
@@ -1320,15 +1319,10 @@ u32 TBoss7DeRolLeC::update_anim_state() {
     if (play_speed > 0.9f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_zx == 2 && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_zx == 2 && motion_y_done == 1;
 }
 
 u32 TBoss7DeRolLeC::update_phase_settling() {
-    u8 done;
     motion_x.advance();
     if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
@@ -1355,15 +1349,10 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
         }
         break;
     }
-    done = 0;
-    if (travel_step_xz == 4 && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_xz == 4 && motion_y_done == 1;
 }
 
 u32 TBoss7DeRolLeC::update_tail_anim_state() {
-    u8 done;
     motion_z.advance();
     if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
@@ -1384,16 +1373,11 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
     if (motion_z.travelled > 100.0f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_zx == 2 && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_zx == 2 && motion_y_done == 1;
 }
 
 u32 TBoss7DeRolLeC::update_phase_rising() {
     f32 speed;
-    u8 done;
     motion_x.advance();
     if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
@@ -1422,11 +1406,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
     if (play_speed > 0.9f) {
         play_speed = 0.9f;
     }
-    done = 0;
-    if (travel_step_xz == 4 && motion_y_done == 1) {
-        done = 1;
-    }
-    return done;
+    return travel_step_xz == 4 && motion_y_done == 1;
 }
 
 void TBoss7DeRolLeC::spawn_photon_pad(s32 joint, s32 shot_level) {

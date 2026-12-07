@@ -1777,13 +1777,7 @@ s32 TItemMag::is_owner_frozen() {
 }
 
 u32 TItemMag::is_owner_acting() {
-    u8 acting;
-
-    acting = 0;
-    if (owner->test_action_mask(PLAYER_ACTION_MASK_WALK) || owner->test_action_mask(PLAYER_ACTION_MASK_RUN)) {
-        acting = 1;
-    }
-    return acting;
+    return owner->test_action_mask(PLAYER_ACTION_MASK_WALK) || owner->test_action_mask(PLAYER_ACTION_MASK_RUN);
 }
 
 void TItemMag::tick_fullness_timer() {
