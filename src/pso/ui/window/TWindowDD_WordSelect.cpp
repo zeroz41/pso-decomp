@@ -2298,12 +2298,11 @@ s32 TWindowDD::get_word_select_context() {
     return (enemies_active != 0 ? 1 : 0) + 2;
 }
 
-// C functions: handle_confirm_input calls these and push_recent_id.
-extern "C" s32 get_word_next_state(TWindowDD *window, s32 id) {
+s32 get_word_next_state(TWindowDD *window, s32 id) {
     return get_word_select_type_state(1, id);
 }
 
-extern "C" s32 get_word_message_type(TWindowDD *window, s16 id) {
+s32 get_word_message_type(TWindowDD *window, s16 id) {
     return get_word_select_type_state(0, id);
 }
 

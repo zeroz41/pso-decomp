@@ -21,10 +21,6 @@ static const f32 fomar_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.3f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 
-extern "C" {
-s8 clamp_class_index(s8 cls);
-}
-
 // Technique boost row per character class.
 const f32 *class_technique_boost_table[CHAR_CLASS_COUNT] = {
     no_technique_boosts,        no_technique_boosts, no_technique_boosts,     no_technique_boosts,

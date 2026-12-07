@@ -15,9 +15,8 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/system/MallocLoadFilePrc.h"
-extern "C" {
 
-void run_main_frame(void) {
+void run_char_create_frame(void) {
     s32 *task;
     begin_gx_frame();
     update_controller_input();
@@ -46,7 +45,6 @@ void run_main_frame(void) {
         request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
-}
 }
 
 void exit_char_create_scene(void) {

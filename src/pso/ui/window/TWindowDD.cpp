@@ -37,12 +37,6 @@ TWindowDDStateEntry word_select_state_table[21] = {
 
 const s32 word_select_numeric_limits[6] = { 999999, 99, 30, 15, 200, 999 };
 
-extern "C" {
-s32 get_word_next_state(TWindowDD *window, s32 id);
-s32 get_word_message_type(TWindowDD *window, s16 id);
-void push_recent_id(s16 id);
-}
-
 s32 TWindowDD::window_mode;
 
 char *TWindowDD::work_buffer;

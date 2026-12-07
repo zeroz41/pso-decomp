@@ -88,7 +88,7 @@ void clear_window_dd_nodes(void) {
     ws_recent_state.data_table_values = 0;
 }
 
-extern "C" void push_recent_id(s16 id) {
+void push_recent_id(s16 id) {
     s32 i;
     if (id != ws_recent_state.ids[0]) {
         for (i = ARRAY_COUNT(ws_recent_state.ids) - 1; i > 0; i--) {

@@ -99,7 +99,7 @@ MainPhaseEntry main_phase_table[] = {
     { TAdMultiChgGameModeGC::init_title_phase, run_game_mode_select_frame, release_scene_resources },
     { init_movie_phase, update_movie_phase, exit_movie_phase },
     { TAdMultiChgGameModeGC::init_dialing_select_phase, run_game_mode_select_frame, release_scene_resources },
-    { init_char_create_scene, run_main_frame, exit_char_create_scene },
+    { init_char_create_scene, run_char_create_frame, exit_char_create_scene },
     { TAdMultiChgGameModeGC::init_story_select_phase, run_game_mode_select_frame, release_scene_resources },
     { TAdMultiChgGameModeGC::init_multi_save_phase, run_game_mode_select_frame, release_scene_resources },
     { start_ending_sequence, update_ending_sequence, exit_ending_sequence },

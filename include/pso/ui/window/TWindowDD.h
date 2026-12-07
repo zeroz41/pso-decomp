@@ -295,6 +295,11 @@ extern const s32 category3_id_count;
 extern const s32 category4_id_count;
 
 s32 get_word_select_type_state(s32 state, s32 item);
+// The confirm handler's lookups for the chosen word id: its next state and its message type.
+s32 get_word_next_state(TWindowDD *window, s32 id);
+s32 get_word_message_type(TWindowDD *window, s16 id);
+// Moves id to the front of the recent word-select ids.
+void push_recent_id(s16 id);
 // Upper bounds of the numeric word-select entries, indexed by TWindowDD::classify_id.
 extern const s32 word_select_numeric_limits[6];
 extern const f32 window_dd_row_height;

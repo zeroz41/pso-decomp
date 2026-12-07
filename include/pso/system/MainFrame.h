@@ -4,8 +4,7 @@
 #include "types.h"
 
 void exit_char_create_scene(void);
-extern "C" {
-void run_main_frame(void);
-}
+// The character-creation phase's per-frame function (main_phase_table's row for it).
+void run_char_create_frame(void);
 
 #endif

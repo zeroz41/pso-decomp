@@ -851,7 +851,6 @@ void TObjPlayer::place_on_area_entry() {
 
 extern "C" {
 bool is_trap_stock_empty(TObjPlayer *player, s32 kind);
-s8 clamp_class_index(s8 cls);
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed);
 void send_6x28_feed_mag(TObjChara *chara, s32 mag_id, s32 fed_item_id);
 }
@@ -6012,8 +6011,6 @@ void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::record_meseta_pickup(s32 amount) {
     if (!this->is_locally_controlled() || lobby_rule_settings.get_meseta_mode() != MESETA_MODE_CLEAR_AND_ALLOW ||
         !is_technique_ready()) {
@@ -6259,7 +6256,6 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
         return;
     }
     out->meseta = meseta;
-}
 }
 
 void queue_player_kill(TObjPlayer *player) {
