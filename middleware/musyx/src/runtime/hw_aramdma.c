@@ -72,11 +72,6 @@ static inline void aramQueueInit(void) {
     aramQueueHi.write = aramQueueHi.valid = 0;
 }
 
-static inline void aramSyncTransferQueueInline(void) {
-    while (aramQueueLo.valid != 0) {
-    }
-}
-
 void aramInit(u32 length) {
     s16 *tmpMem;
     u32 i;
@@ -93,7 +88,7 @@ void aramInit(u32 length) {
     DCFlushRange(tmpMem, sizeof(s16) * 640);
     aramQueueInit();
     aramUploadData((u8 *)tmpMem, aramBase, sizeof(s16) * 640, 0, 0, 0);
-    aramSyncTransferQueueInline();
+    aramSyncTransferQueue();
     salFree(tmpMem);
     aramTop = aramBase + length;
     if (aramTop > ARGetSize()) {
