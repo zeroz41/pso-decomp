@@ -7,12 +7,17 @@
 
 struct CardWriteDate;
 
+// The banner (96x32) and icon (32x32) are RGB5A3 textures, two bytes a texel.
+enum CardSaveBannerSize { CARD_SAVE_BANNER_SIZE = 96 * 32 * 2 };
+
+enum CardSaveIconSize { CARD_SAVE_ICON_SIZE = 32 * 32 * 2 };
+
 // The banner and icon block build_save_file_image writes in front of a save file's data.
 struct CardSaveHeader {
     char title[32];
     char comment[32];
-    u8 banner[0x1800];
-    u8 icon[2048];
+    u8 banner[CARD_SAVE_BANNER_SIZE];
+    u8 icon[CARD_SAVE_ICON_SIZE];
     s32 size;
     u32 crc;
 };

@@ -299,6 +299,10 @@ MapSetArea *map_set_areas;
 MapSetArea *forest_rel_set_data_table;
 // inferred: the SetDataTable*.rel module load_relocatable_file returns
 MapSetModule *forest_rel_module;
+
+// The map set module of the drop item mode loads into this buffer when it fits.
+enum ForestRelBufferSize { FOREST_REL_BUFFER_SIZE = 0x24B8 };
+
 void *forest_rel_work_buffer;
 
 u8 *wave_event_stream_base;
@@ -453,11 +457,11 @@ void load_item_data() {
 
     forest_rel_set_data_table = 0;
     forest_rel_module = NULL;
-    buffer = alloc(0x24B8);
+    buffer = alloc(FOREST_REL_BUFFER_SIZE);
     forest_rel_work_buffer = buffer;
     if (buffer != NULL) {
         drop_item_mode = get_drop_item_mode();
-        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= 0x24B8) {
+        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= FOREST_REL_BUFFER_SIZE) {
             module = (MapSetModule *)load_relocatable_file(forest_rel_filename_table[drop_item_mode],
                                                            forest_rel_work_buffer);
             forest_rel_module = module;
@@ -489,7 +493,7 @@ void update_drop_item() {
     forest_rel_module = NULL;
     if (forest_rel_work_buffer != NULL) {
         drop_item_mode = get_drop_item_mode();
-        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= 0x24B8) {
+        if (get_resource_file_size(forest_rel_filename_table[drop_item_mode]) <= FOREST_REL_BUFFER_SIZE) {
             module = (MapSetModule *)load_relocatable_file(forest_rel_filename_table[drop_item_mode],
                                                            forest_rel_work_buffer);
             forest_rel_module = module;

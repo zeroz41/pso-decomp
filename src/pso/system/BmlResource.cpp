@@ -205,8 +205,8 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             rec = first;
             for (i = 0; i < model_count; i++, rec++) {
                 size = rec->size;
-                if (size > 0x40000) {
-                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", size - 0x40000);
+                if (size > TMP_BUF_SIZE) {
+                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
                 }
                 switch (bml_load_state) {
                 case 1:
@@ -257,8 +257,8 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             }
             for (j = 0; j < motion_count; j++, rec++) {
                 s32 sz = rec->size;
-                if (sz > 0x40000) {
-                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", sz - 0x40000);
+                if (sz > TMP_BUF_SIZE) {
+                    file_debug_printf("TBinModel: tmpbuf overflow(%x)", sz - TMP_BUF_SIZE);
                 }
                 switch (bml_load_state) {
                 case 1: {
@@ -351,8 +351,8 @@ s32 BmlResource::LoadBinModel(const char *name, s32 index) {
         file_debug_printf("LoadBinModel: %s load failed.", name);
         return 0;
     }
-    if (size > 0x40000) {
-        file_debug_printf("LoadBinModel: tmpbuf overflow(%x)", size - 0x40000);
+    if (size > TMP_BUF_SIZE) {
+        file_debug_printf("LoadBinModel: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
     }
     read_disc_file_sectors(name, lobby_download_buffer);
     LoadBinModelSub(this, size, index, lobby_download_buffer);
@@ -373,8 +373,8 @@ s32 BmlResource::LoadBinMotion(const char *name, s32 index) {
         file_debug_printf("LoadBinMotion: %s load failed.", name);
         return 0;
     }
-    if (size > 0x40000) {
-        file_debug_printf("LoadBinMotion: tmpbuf overflow(%x)", size - 0x40000);
+    if (size > TMP_BUF_SIZE) {
+        file_debug_printf("LoadBinMotion: tmpbuf overflow(%x)", size - TMP_BUF_SIZE);
     }
     offset = 0;
     data = static_cast<NJS_MOTION *>(allocate_bml_chunk(lobby_download_buffer, &offset, (u32 *)&tag));
@@ -502,7 +502,7 @@ void check_bin_model_loaded(BmlResource *resource) {
 
 void init_download_buffers() {
     bml_load_buffer = static_cast<u8 *>(xmalloc(0x4000));
-    lobby_download_buffer = (u8 *)alloc(0x40000);
+    lobby_download_buffer = (u8 *)alloc(TMP_BUF_SIZE);
     reset_gstream_globals();
     tmp_buf_free_flag = 1;
     tmp_buf_name[0] = 0;
@@ -742,7 +742,7 @@ void BmlResource::LoadTextureSub(const char *filename, s32 index) {
     s32 size;
     change_file_extension(buf, const_cast<char *>(filename), "gvm");
     size = TGStream::gsSctLoadFile(buf, lobby_download_buffer);
-    if (size > 0x40000) {
+    if (size > TMP_BUF_SIZE) {
         file_debug_printf("LoadTextureSub: %s too large.", buf);
     } else if (size > 0) {
         load_gvm_texture_archive(lobby_download_buffer, models[index].texlist);

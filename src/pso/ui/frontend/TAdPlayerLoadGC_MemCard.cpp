@@ -298,12 +298,12 @@ void TAdPlayerLoadGC::load_banner_files() {
         banner_buffers[i] = NULL;
     }
     banner_file_buf = NULL;
-    banner_file_buf = xmalloc(0x1800);
+    banner_file_buf = xmalloc(CARD_SAVE_BANNER_SIZE);
     if (banner_file_buf == NULL) {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
-        banner_buffers[i] = xmalloc(2048);
+        banner_buffers[i] = xmalloc(CARD_SAVE_ICON_SIZE);
         if (banner_buffers[i] == NULL) {
             return;
         }
@@ -867,7 +867,7 @@ s32 init_memcard(s32, s32 chan, u8 *workArea, s32) {
         return -0x100;
     }
     for (i = 0; i < CARD_NUM_CHANS; i++) {
-        memcard_work_areas[i] = workArea + i * 0xA000;
+        memcard_work_areas[i] = workArea + i * CARD_WORKAREA_SIZE;
         mount_memcard(i);
     }
     card_result_code = 0;

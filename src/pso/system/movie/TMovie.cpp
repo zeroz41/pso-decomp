@@ -219,7 +219,7 @@ TMovie::~TMovie() {
 void MovieState::init(const char *filename) {
     reset_movie_state();
     memset(&handle, 0, 200);
-    buffer = xmalloc(0x420000);
+    buffer = xmalloc(MOVIE_WORK_BUFFER_SIZE);
     handle = NULL;
     pad_C8 = 1;
     pad_C4 = 0;
@@ -300,7 +300,7 @@ void MovieState::init_sfd_player(s32 is_ending, s32 is_normal_ending) {
     params->max_height = 480;
     params->frame_pool_count = 3;
     params->work_size = mwPlyCalcWorkCprmSfd_hook(params);
-    if (params->work_size > 0x420000) {
+    if (params->work_size > MOVIE_WORK_BUFFER_SIZE) {
         return;
     }
     params->work = work;
