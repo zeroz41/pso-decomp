@@ -142,8 +142,8 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
             source.z = v->position->z;
             if (is_split_screen()) {
                 dist = 10000.0f;
-                TCameraCtrl::get_camera_id();
-                for (s32 i = 0; i < TCameraCtrl::get_camera_id(); i++) {
+                TCameraCtrl::get_camera_view_count();
+                for (s32 i = 0; i < TCameraCtrl::get_camera_view_count(); i++) {
                     s32 id = TCameraCtrl::get_nth_view_player_id(i);
                     if (id < CLIENT_SLOT_COUNT) {
                         TObjPlayer *player = get_player_by_client_id(id);

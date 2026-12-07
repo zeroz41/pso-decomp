@@ -47,10 +47,10 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-player_stats *bm3_fly_boss_stat_handle;
+player_stats *bm3_fly_stats_params;
 AttackParams *bm3_fly_attack_params;
-ActorParamBlock *bm3_fly_resist_stats;
-Bm3FlyParameters *bm3_fly_lobby_params;
+ActorParamBlock *bm3_fly_resistance_params;
+Bm3FlyParameters *bm3_fly_movement_params;
 BmlResource *bm3_fly_nest_resources;
 TBreakUpMdlData *bm3_fly_breakup_model;
 
@@ -82,10 +82,10 @@ void TObjEneBm3Fly::load_resources() {
     bm3_fly_nest_resources = TObjEneBm3FlyNest::get_bml_resource();
     model = new TBreakUpMdlData(bm3_fly_nest_resources->models[0].model);
     bm3_fly_breakup_model = model;
-    bm3_fly_boss_stat_handle = register_boss(0);
-    bm3_fly_attack_params = dispatch_shared_handler_b(0);
-    bm3_fly_resist_stats = register_object(0);
-    bm3_fly_lobby_params = (Bm3FlyParameters *)dispatch_shared_handler_a(0);
+    bm3_fly_stats_params = get_battle_stats_params(0);
+    bm3_fly_attack_params = get_battle_attack_params(0);
+    bm3_fly_resistance_params = get_battle_resistance_params(0);
+    bm3_fly_movement_params = (Bm3FlyParameters *)get_battle_movement_params(0);
     {
         NpcAnimationBinding binding = bm3_fly_resource_binding_desc;
         binding.motions = bm3_fly_nest_resources->motions;
@@ -132,7 +132,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    this->reset_hp(bm3_fly_boss_stat_handle, bm3_fly_attack_params, bm3_fly_resist_stats);
+    this->reset_hp(bm3_fly_stats_params, bm3_fly_attack_params, bm3_fly_resistance_params);
     add_native_attribute();
     this->movementParameters = &bm3_fly_decision_row;
     this->initialize_enemy_state(RT_INDEX_MOTHMANT);
@@ -208,10 +208,10 @@ void TObjEneBm3Fly::run_task() {
             this->particle_effect = create_particle_emitter(&this->body_center, 199);
             effect = this->particle_effect;
             if (effect != NULL) {
-                effect->enable();
+                effect->skip_next_run();
             }
         } else if (this->mode == STATE_DESTROY || this->mode == STATE_DEATH_FALL || this->mode == STATE_BREAKUP) {
-            effect->enable();
+            effect->skip_next_run();
         } else {
             if (this->alternate_phase == 0) {
                 side = 3.0f;
@@ -232,7 +232,7 @@ void TObjEneBm3Fly::run_task() {
     } else {
         effect = this->particle_effect;
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
         }
     }
     this->store_position();
@@ -332,7 +332,7 @@ void TObjEneBm3Fly::update_dd_flag(f32 x, f32 z, f32 speed) {
 }
 
 void TObjEneBm3Fly::update_state_flag() {
-    if (enemy_turn_and_move_xz_slide(this->movementParameters->turn_speed, bm3_fly_lobby_params->distance) != 0) {
+    if (enemy_turn_and_move_xz_slide(this->movementParameters->turn_speed, bm3_fly_movement_params->distance) != 0) {
         this->status_flags |= BM3_FLY_SHADOW;
         return;
     }
@@ -551,7 +551,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->pad_3c8 = -1;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(STATE_CHASE);
         }
         break;
@@ -757,7 +757,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             break;
         case ATTACK_STEP_WIND_UP:
             this->counter++;
-            if (this->counter >= bm3_fly_lobby_params->attack_wind_up_frames) {
+            if (this->counter >= bm3_fly_movement_params->attack_wind_up_frames) {
                 this->counter = 0;
                 this->step = ATTACK_STEP_STRIKE;
                 this->requested_action = 2;
@@ -902,7 +902,7 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->update_velocity();
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(STATE_CHASE);
         } else if (this->destination_distance < this->arrive_distance) {
             this->transition_enemy_state(STATE_ORBIT);

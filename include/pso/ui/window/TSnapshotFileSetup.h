@@ -15,7 +15,7 @@ public:
         STATE_OPEN_CREATE_PROMPT = 1,
         STATE_CREATE_PROMPT = 2, // "Would you like to create this file?"
         STATE_BEGIN_CARD_CHECK = 3,
-        // Acts on what TObjBoss2Tunnel::save_snapshot finds on the card; A or B cancels.
+        // Acts on what TObjBoss2Tunnel::check_snapshot_file finds on the card; A or B cancels.
         STATE_CARD_CHECK = 4,
         STATE_BEGIN_CREATE_FILE = 5, // "Creating new Snapshot file."
         STATE_CREATING_FILE = 6,

@@ -270,7 +270,7 @@ NJS_OBJECT *rappy_visibility_node;
 NJS_TEXLIST *rappy_alternate_texture_list;
 }
 
-void TObjEneLappy::clear_flags_60() {
+void TObjEneLappy::cancel_appearance() {
     s16 flags;
 
     flags = lappy_flags;
@@ -283,7 +283,7 @@ void TObjEneLappy::clear_flags_60() {
 
 s32 TObjEneLappy::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_flags_60();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -291,7 +291,7 @@ s32 TObjEneLappy::update_movement_status() {
 
 s32 TObjEneLappy::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_flags_60();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -516,7 +516,7 @@ void TObjEneLappy::run_hit_reaction() {
     }
 }
 
-void TObjEneLappy::update_invuln_timer() {
+void TObjEneLappy::update_miss() {
     advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
@@ -927,7 +927,7 @@ void TObjEneLappy::run_task() {
         update_attacking();
         break;
     case MODE_MISS:
-        update_invuln_timer();
+        update_miss();
         break;
     case MODE_HURT:
         update_hurt();
@@ -980,9 +980,9 @@ TObjEnemy *TObjEneLappy::create(EnemyPlacement *set) {
 #include "ArrayCount.h"
 
 extern "C" {
-__declspec(section ".data") player_stats *lappy_boss_stats_handles[2];
-__declspec(section ".data") AttackParams *lappy_boss_stats_ptrs_b[2];
-__declspec(section ".data") ActorParamBlock *lappy_object_handles[2];
+__declspec(section ".data") player_stats *lappy_stats_params[2];
+__declspec(section ".data") AttackParams *lappy_attack_params[2];
+__declspec(section ".data") ActorParamBlock *lappy_resistance_params[2];
 __declspec(section ".data") f32 *lappy_variant_speed_ptr_table[2];
 }
 
@@ -1061,10 +1061,10 @@ void TObjEneLappy::load_resources() {
     }
     rappy_visibility_node = find_model_node(rappy_bml_resource->models[0].model, 18);
     for (i = 0; i < 2; i++) {
-        lappy_boss_stats_handles[i] = register_boss(i + 24);
-        lappy_boss_stats_ptrs_b[i] = dispatch_shared_handler_b(i + 24);
-        lappy_object_handles[i] = register_object(i + 24);
-        lappy_variant_speed_ptr_table[i] = (f32 *)dispatch_shared_handler_a(i + 24);
+        lappy_stats_params[i] = get_battle_stats_params(i + 24);
+        lappy_attack_params[i] = get_battle_attack_params(i + 24);
+        lappy_resistance_params[i] = get_battle_resistance_params(i + 24);
+        lappy_variant_speed_ptr_table[i] = (f32 *)get_battle_movement_params(i + 24);
     }
     {
         BmlResource *res = rappy_bml_resource;
@@ -1121,7 +1121,7 @@ void TObjEneLappy::set_speed_params(s32 variant) {
     texlist = textures;
 }
 
-int TObjEneLappy::test_flag_256() {
+int TObjEneLappy::should_run_miss_reaction() {
     return 0;
 }
 
@@ -1188,8 +1188,8 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
         actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         bodies->flags &= ~COLLISION_BODY_ENABLED;
     }
-    bind_enemy_combat_stats(lappy_boss_stats_handles[variant], lappy_boss_stats_ptrs_b[variant],
-                            lappy_object_handles[variant]);
+    bind_enemy_combat_stats(lappy_stats_params[variant], lappy_attack_params[variant],
+                            lappy_resistance_params[variant]);
     apply_variant_speeds();
     hp = hpmax;
     tp = tpmax;

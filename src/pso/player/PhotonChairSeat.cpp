@@ -24,7 +24,7 @@ int PhotonChairSeat::create_chair() {
 
     for (TPlyPhotonChair *node = (TPlyPhotonChair *)tl_05->m_down; node != NULL;
          node = (TPlyPhotonChair *)node->m_next) {
-        if (node->check_value_equals(TPlyPhotonChair::class_name) && owner_id == node->get_owner_id() &&
+        if (node->has_name(TPlyPhotonChair::class_name) && owner_id == node->get_owner_id() &&
             node->is_owner_seated()) {
             return 0;
         }

@@ -84,11 +84,11 @@ const Vec boss7_arena_center = { 0.0f, 0.0f, 0.0f };
 
 BmlResource *TBoss7Crawfish::shared_resource;
 
-void TBoss7Crawfish::set_anim_timer(s16 v) {
+void TBoss7Crawfish::request_motion(s16 v) {
     this->requested_action = v;
 }
 
-f32 TBoss7Crawfish::get_health() {
+f32 TBoss7Crawfish::get_play_speed() {
     return this->play_speed;
 }
 
@@ -125,20 +125,22 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     set_collision_body(&collision_body);
     set_action_table(crawfish_action_table);
     set_motion_list(shared_resource->motions);
-    set_anim_timer(MOTION_RIDE);
+    request_motion(MOTION_RIDE);
     set_animation(requested_action);
     set_requested_action(requested_action);
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(set);
     if (is_small_variant()) {
         set_param(RT_INDEX_PIG_RAY);
-        bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
-        params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
+        bind_enemy_combat_stats(get_battle_stats_params(8), get_battle_attack_params(8),
+                                get_battle_resistance_params(8));
+        params = (Boss7CrawfishParams *)get_battle_movement_params(8);
         model = get_bml_model(shared_resource, 0);
     } else {
         set_param(RT_INDEX_UL_RAY);
-        bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
-        params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
+        bind_enemy_combat_stats(get_battle_stats_params(9), get_battle_attack_params(9),
+                                get_battle_resistance_params(9));
+        params = (Boss7CrawfishParams *)get_battle_movement_params(9);
         model = get_bml_model(shared_resource, 1);
     }
     get_or_assign_entity_id(0);
@@ -179,16 +181,16 @@ void TBoss7Crawfish::run_task() {
         aim_at_nearest_player();
         break;
     case MODE_WALK:
-        update_motion_and_release();
+        update_walk();
         break;
     case MODE_DIVE:
-        update();
+        update_dive();
         break;
     case MODE_DAMAGE:
-        advance_to_band_check();
+        update_damage();
         break;
     case MODE_DESTROY:
-        check_band_and_destroy();
+        update_destroy();
         break;
     }
     refresh_collision_body_centers();
@@ -210,7 +212,7 @@ void TBoss7Crawfish::change_state(mode_id state) {
     case MODE_AIM:
         break;
     case MODE_WALK:
-        set_anim_timer(MOTION_BEGIN);
+        request_motion(MOTION_BEGIN);
         for (i = 0; i < ARRAY_COUNT(hits); i++) {
             hits[i].target = NULL;
             hits[i].body = 0;
@@ -220,11 +222,11 @@ void TBoss7Crawfish::change_state(mode_id state) {
         effect = create_particle_emitter(&position, 523);
         break;
     case MODE_DIVE:
-        set_anim_timer(MOTION_DIVE);
+        request_motion(MOTION_DIVE);
         break;
     case MODE_DAMAGE:
-        spawn_effect(0x3990E);
-        set_anim_timer(MOTION_DAMAGE);
+        play_sound_at_position(0x3990E);
+        request_motion(MOTION_DAMAGE);
         break;
     case MODE_DESTROY:
         break;
@@ -264,9 +266,9 @@ void TBoss7Crawfish::update_attack_state() {
             body->flags &= ~COLLISION_BODY_INVULNERABLE;
         }
         if (is_small_variant()) {
-            spawn_effect(0x3A80A);
+            play_sound_at_position(0x3A80A);
         } else {
-            spawn_effect(0x3A80B);
+            play_sound_at_position(0x3A80B);
         }
     }
     if (bodies->flags & COLLISION_BODY_INVULNERABLE) {
@@ -291,7 +293,7 @@ void TBoss7Crawfish::aim_at_nearest_player() {
     change_state(MODE_WALK);
 }
 
-void TBoss7Crawfish::update_motion_and_release() {
+void TBoss7Crawfish::update_walk() {
     play_speed = 0.1f * (1.0f + params->speed);
     register_attack_hits();
     if (effect != NULL) {
@@ -305,26 +307,26 @@ void TBoss7Crawfish::update_motion_and_release() {
     play_persistent_sound_at_position(0x3A80C);
 }
 
-void TBoss7Crawfish::update() {
+void TBoss7Crawfish::update_dive() {
     if (is_passing_frame(8.0f)) {
         spawn_ground_effects();
-        spawn_effect(0x39E0D);
+        play_sound_at_position(0x39E0D);
     }
     register_attack_hits();
-    if (get_health() == 0.0f) {
+    if (get_play_speed() == 0.0f) {
         queue_destruction();
     }
 }
 
-void TBoss7Crawfish::advance_to_band_check() {
+void TBoss7Crawfish::update_damage() {
     change_state(MODE_DESTROY);
 }
 
-void TBoss7Crawfish::check_band_and_destroy() {
+void TBoss7Crawfish::update_destroy() {
     if (is_passing_frame(14.0f)) {
         spawn_ground_effects();
     }
-    if (get_health() == 0.0f) {
+    if (get_play_speed() == 0.0f) {
         queue_destruction();
     }
 }
@@ -366,7 +368,7 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
             if (target->select_melee_contact_body(this, 1.0f) != 0) {
                 target->receive_physical_attack(this, 1.0f);
             }
-        } else if (!target->obj_isState2_324()) {
+        } else if (!target->is_remotely_controlled()) {
             if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
                     attack.kind = ATTACK_KIND_PARALYSIS;
@@ -409,7 +411,7 @@ s32 TBoss7Crawfish::is_visible() {
     return 1;
 }
 
-void TBoss7Crawfish::spawn_effect(s32 sound_id) {
+void TBoss7Crawfish::play_sound_at_position(s32 sound_id) {
     play_sound_effect(sound_id, &position, 0, 0);
 }
 

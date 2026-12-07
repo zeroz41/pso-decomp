@@ -29,11 +29,11 @@ extern f32 slime_one_target_depth;
 extern u8 slime_one_target_depth_initialized;
 
 SlimeShapeMotion slime_one_motion_state_table[2] = { { 11, 12, 0.7f }, { 6, 7, 0.8f } };
-SlimePairedMotion slime_one_paired_motions_target0[2] = { { 4, 5, 0, 1, 0.6f }, { 4, 0, 0, 4, 0.6f } };
-SlimePairedMotion slime_one_paired_motions_target1[2] = { { 5, 5, 2, 1, 0.6f }, { 5, 0, 2, 4, 0.6f } };
-__declspec(section ".data") SlimePairedMotion *slime_one_paired_motion_table[2] = { slime_one_paired_motions_target0,
-                                                                                    slime_one_paired_motions_target1 };
-__declspec(section ".data") s32 slime_one_attack_target_id_table[2] = { 4, 5 };
+SlimePairedMotion slime_one_paired_motions_variant0[2] = { { 4, 5, 0, 1, 0.6f }, { 4, 0, 0, 4, 0.6f } };
+SlimePairedMotion slime_one_paired_motions_variant1[2] = { { 5, 5, 2, 1, 0.6f }, { 5, 0, 2, 4, 0.6f } };
+__declspec(section ".data") SlimePairedMotion *slime_one_paired_motion_table[2] = { slime_one_paired_motions_variant0,
+                                                                                    slime_one_paired_motions_variant1 };
+__declspec(section ".data") s32 slime_one_shape_model_by_variant[2] = { 4, 5 };
 }
 __declspec(section ".data") s32 slime_one_part_texture_index_table[2] = { 0, 2 };
 extern "C" {
@@ -68,7 +68,7 @@ void SlimeAnimationState::set_state(s32 next_state) {
     if (state < 9) {
         BmlResource *resource = TObjEneSlimeOne::get_instance();
         SlimeShapeMotion *entry = slime_one_motion_state_table + state - 7;
-        u32 id = slime_one_attack_target_id_table[owner->get_attack_target()];
+        u32 id = slime_one_shape_model_by_variant[owner->get_variant()];
         model = get_bml_model(resource, id);
         texture_list = get_bml_texlist(resource, id);
         motion = get_bml_motion(resource, entry->motion);
@@ -80,7 +80,7 @@ void SlimeAnimationState::set_state(s32 next_state) {
     }
     s32 index = state - 9;
     BmlResource *resource = TObjEneSlimeOne::get_instance();
-    SlimePairedMotion *entry = &slime_one_paired_motion_table[owner->get_attack_target()][index];
+    SlimePairedMotion *entry = &slime_one_paired_motion_table[owner->get_variant()][index];
     model = get_bml_model(resource, entry->model);
     texture_list = get_bml_texlist(resource, entry->model);
     motion = get_bml_motion(resource, entry->motion);
@@ -147,8 +147,8 @@ void SlimeAnimationState::draw(s32 deferred) {
         return;
     }
     if (state < 7) {
-        set_texture_list(get_bml_texlist(TObjEneSlimeOne::get_instance(),
-                                         slime_one_part_texture_index_table[owner->get_attack_target()]));
+        set_texture_list(
+            get_bml_texlist(TObjEneSlimeOne::get_instance(), slime_one_part_texture_index_table[owner->get_variant()]));
         if (deferred != 0) {
             model_render_flags |= 0x400000;
             set_chunk_render_flags(1);
@@ -244,11 +244,11 @@ BmlResource *TObjEneSlimeOne::get_instance() {
     return slime_bml_resource;
 }
 
-s32 TObjEneSlimeOne::is_in_water_bomb_states() {
+s32 TObjEneSlimeOne::is_in_reaction_state() {
     return state == STATE_MISS || state == STATE_DAMAGE || state == STATE_DEATH;
 }
 
-s32 TObjEneSlimeOne::get_attack_target() {
+s32 TObjEneSlimeOne::get_variant() {
     return variant;
 }
 

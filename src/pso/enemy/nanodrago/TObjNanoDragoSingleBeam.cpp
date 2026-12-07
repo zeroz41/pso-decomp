@@ -167,9 +167,9 @@ void TObjEneNanoDrago::load_entry_params_nanodrago(s32 i) {
 void TObjEneNanoDrago::update_attack() {}
 
 f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
-    return nano_drago_behavior_params->float_params[index];
+    return nano_drago_movement_params->float_params[index];
 }
 
 s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
-    return nano_drago_behavior_params->int_params[index];
+    return nano_drago_movement_params->int_params[index];
 }

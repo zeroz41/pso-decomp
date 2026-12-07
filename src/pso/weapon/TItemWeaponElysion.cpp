@@ -22,7 +22,7 @@ void TItemWeaponElysion::emit_marker_effects() {
     Vec pos;
     TObjPlayer *player;
 
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (get_joint_position(1, &pos) != 0) {
             player = owner;
             TTecFoie::create(player, &pos, player->rotation.y, 5);

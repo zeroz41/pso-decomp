@@ -110,10 +110,10 @@ extern const char re2_flower_bml_name_bm_ene_re2_flower_bml[];
 extern const char re2_flower_class_name_string[];
 // Stat block ids by variant (0 normal, 1 rare, 2 the tower's): reset_hp's base, attack and
 // resistance blocks, and the param block.
-extern const u32 re2_flower_base_stat_ids[3];
-extern const u32 re2_flower_attack_stat_ids[3];
-extern const u32 re2_flower_resist_stat_ids[3];
-extern const u32 re2_flower_param_ids[3];
+extern const u32 re2_flower_stats_param_ids[3];
+extern const u32 re2_flower_attack_param_ids[3];
+extern const u32 re2_flower_resistance_param_ids[3];
+extern const u32 re2_flower_movement_param_ids[3];
 // The curse's hit on a target that is not a player.
 extern const DirectAttackPayload flower_curse_attack[1];
 

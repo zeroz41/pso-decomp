@@ -15,7 +15,7 @@ struct WindowDrawContext;
 
 struct TWindowSubSymbolChatFaceType : public TWindowBase {
     static const char *class_name;
-    TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *selected);
+    TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *chat_color);
     virtual ~TWindowSubSymbolChatFaceType();
     void update_parts_entries();
     void handle_input();
@@ -28,7 +28,7 @@ struct TWindowSubSymbolChatFaceType : public TWindowBase {
     u8 cursor_col;
     u8 cursor_row;
     u8 _pad63[0x1];
-    s8 *selection; // Borrowed selection byte.
+    s8 *color; // Borrowed symbol chat colour byte.
     WindowHeading *status_disp;
     void close_when_chat_closed();
     void confirm_selection();
@@ -36,7 +36,7 @@ struct TWindowSubSymbolChatFaceType : public TWindowBase {
 
 LAYOUT_ASSERT(TWindowSubSymbolChatFaceType_size, sizeof(TWindowSubSymbolChatFaceType) == 0x6C);
 
-LAYOUT_ASSERT(FaceType_selection, offsetof(TWindowSubSymbolChatFaceType, selection) == 0x64);
+LAYOUT_ASSERT(FaceType_color, offsetof(TWindowSubSymbolChatFaceType, color) == 0x64);
 LAYOUT_ASSERT(FaceType_heading, offsetof(TWindowSubSymbolChatFaceType, status_disp) == 0x68);
 
 void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp);

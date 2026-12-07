@@ -71,9 +71,9 @@ void WindowSpritePart::set_help_mode(s32 help_mode) {
     }
     flags &= ~0x2;
     if (help_mode < STATUS_EFFECT_ICON_CHAIN_FIRST) {
-        kind = 1;
+        texture = 1;
     } else {
-        kind = 2;
+        texture = 2;
     }
     rect = &com_card_help_panel_rect_table[help_mode];
     this->set_sprite_uv_from_pixels(rect->x, rect->y);

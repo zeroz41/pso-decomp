@@ -45,7 +45,7 @@ struct TObjEneBalClawBody : public TObjEneBalClaw {
     virtual ~TObjEneBalClawBody();
     void return_home_or_idle();
     int is_form_1();
-    s32 get_int_parameter(s32 i); // balclaw_body_behavior_params[variant]->int_params[i]
+    s32 get_int_parameter(s32 i); // balclaw_body_movement_params[variant]->int_params[i]
     virtual void run_task();
     virtual void render();
     virtual void run_attack_action();

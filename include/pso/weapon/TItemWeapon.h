@@ -138,9 +138,9 @@ struct TItemWeapon : public TItemEquipBase {
     u32 test_weapon_flags(u32 mask);
     void set_weapon_flags(u32 mask);
     void clear_weapon_flags(u32 mask);
-    void set_flag_8();
+    void set_equip_done();
     // Timer callback of on_equip: sets WEAPON_FLAG_EQUIP_DONE on the weapon unless it is on the ground.
-    static void set_flag_8_unless_on_ground(TObject *object);
+    static void set_equip_done_unless_on_ground(TObject *object);
     // Calls impact_callback (if set) with the task layer, this, and both arguments.
     void call_impact_callback(const Vec *start, Vec *end);
     void set_model_node_callback(void (*callback)(NJS_OBJECT *));
@@ -150,7 +150,7 @@ struct TItemWeapon : public TItemEquipBase {
     s32 is_active_in_game();
     void roll_technique();
     // The owner makes a special attack and the weapon is identified.
-    s32 is_mode_two_and_ready();
+    s32 is_special_attack();
     u8 get_special_selector();
     void restore_action_type();
     s32 get_attack_stage();

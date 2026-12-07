@@ -52,8 +52,8 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     help_window->set_depth(get_main_menu_layer_depth(main_menu, 2));
     call_if_split_screen(help_window, client_id);
     custom_select = NULL;
-    help_kind = ACTION_PALETTE_MODE_NONE;
-    help_id = 0;
+    help_mode = ACTION_PALETTE_MODE_NONE;
+    help_slot = 0;
     state = STATE_INIT;
 }
 
@@ -84,7 +84,7 @@ void TCustomizeMenuCtrl::run_task() {
         this->custom_equip->clear_flag_and_set_entry_state();
         state = STATE_EQUIP_LIST;
     case STATE_EQUIP_LIST:
-        this->custom_equip->get_cursor_pos(&ev);
+        this->custom_equip->get_cursor_slot_action(&ev);
         update_customize_help_text(&ev);
         if (is_custom_equip_cancelled(this->custom_equip)) {
             main_menu->on_submenu_closed();
@@ -126,11 +126,11 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
     if (pl == NULL) {
         return;
     }
-    if (help_id == ev->slot && help_kind == ev->mode) {
+    if (help_slot == ev->slot && help_mode == ev->mode) {
         return;
     }
-    help_kind = ev->mode;
-    help_id = ev->slot;
+    help_mode = ev->mode;
+    help_slot = ev->slot;
     text_builder_reset();
     switch (ev->mode) {
     case ACTION_PALETTE_MODE_NONE:

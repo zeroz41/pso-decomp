@@ -134,7 +134,7 @@ void TBoss6Demo15_TYPE2_WAIT::check_any_player_near() {
     s32 i;
     TObjPlayer *p;
     player_near = 0;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(p)) {

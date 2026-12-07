@@ -55,7 +55,7 @@ void TChCrTagInformation::update_selected_char() {
         select_char_creation_tag_info(this, -1);
         return;
     }
-    switch (TChCrCharSelect::get_selected_index()) {
+    switch (TChCrCharSelect::get_input_mode()) {
     case CHAR_SELECT_INPUT_CURSOR:
         c = TChCrCharSelect::get_selected_char();
         if (c >= 0) {
@@ -108,6 +108,6 @@ void TChCrTagInformation::draw_char_info_sprites() {
     draw_ui_sprite_scaled(0x40, &k, &js, -1.8125f, alpha);
 }
 
-char_select_input_mode_id TChCrCharSelect::get_selected_index() {
+char_select_input_mode_id TChCrCharSelect::get_input_mode() {
     return input_mode;
 }

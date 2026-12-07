@@ -106,11 +106,11 @@
 #include "ArrayCount.h"
 
 extern "C" {
-player_stats *dark_gunner_base_params_by_variant[1];
+player_stats *dark_gunner_stats_params[1];
 
-AttackParams *dark_gunner_attack_params_by_variant[1];
+AttackParams *dark_gunner_attack_params[1];
 
-ActorParamBlock *dark_gunner_resistance_params_by_variant[1];
+ActorParamBlock *dark_gunner_resistance_params[1];
 
 const char *bm_ene_darkgunner_model_names[5] = {
     "re5_b_cly_cy_line.nj", "re5_b_gunner_body.nj", "re5_b_rcly_cy_line.nj", "shockwave.nj", NULL,
@@ -174,7 +174,7 @@ Vec dark_gunner_child_local_offsets[4] = {
     { -2.0f, 10.0f, 0.0f },
 };
 
-TObjEneDarkGunnerBehaviorParams *dark_gunner_behavior_params;
+TObjEneDarkGunnerBehaviorParams *dark_gunner_battle_movement_params;
 }
 
 extern "C" {
@@ -236,11 +236,11 @@ int TObjEneDarkGunner::is_death_gunner() {
 }
 
 s32 TObjEneDarkGunner::get_int_parameter(s32 index) {
-    return dark_gunner_behavior_params->int_params[index];
+    return dark_gunner_battle_movement_params->int_params[index];
 }
 
 f32 TObjEneDarkGunner::get_float_parameter(s32 index) {
-    return dark_gunner_behavior_params->float_params[index];
+    return dark_gunner_battle_movement_params->float_params[index];
 }
 
 void TObjEneDarkGunner::run_move_action() {}
@@ -274,8 +274,8 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     set_requested_action(requested_action);
     init_collision_body_parts(this, dark_gunner_collision_bodies, 1);
     movementParameters = dark_gunner_movement_params;
-    bind_enemy_combat_stats(dark_gunner_base_params_by_variant[variant], dark_gunner_attack_params_by_variant[variant],
-                            dark_gunner_resistance_params_by_variant[variant]);
+    bind_enemy_combat_stats(dark_gunner_stats_params[variant], dark_gunner_attack_params[variant],
+                            dark_gunner_resistance_params[variant]);
     load_params();
     hp = hpmax;
     tp = tpmax;
@@ -333,11 +333,11 @@ void load_darkgunner_effect_resources() {
     TEneEffHamon::init_fish_effects();
     dark_gunner_effect_resource = LoadPvmFileTls("re5_b_gunner_body_pika.gvm");
     for (i = 0; i < 1; i++) {
-        dark_gunner_base_params_by_variant[i] = register_boss(30 + i);
-        dark_gunner_attack_params_by_variant[i] = dispatch_shared_handler_b(30 + i);
-        dark_gunner_resistance_params_by_variant[i] = register_object(30 + i);
+        dark_gunner_stats_params[i] = get_battle_stats_params(30 + i);
+        dark_gunner_attack_params[i] = get_battle_attack_params(30 + i);
+        dark_gunner_resistance_params[i] = get_battle_resistance_params(30 + i);
     }
-    dark_gunner_behavior_params = (TObjEneDarkGunnerBehaviorParams *)dispatch_shared_handler_a(30);
+    dark_gunner_battle_movement_params = (TObjEneDarkGunnerBehaviorParams *)get_battle_movement_params(30);
 }
 
 void TObjEneDarkGunner::cleanup_effects() {
@@ -909,7 +909,7 @@ void TObjEneDarkGunner::run_miss_reaction() {
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }
 
-void TObjEneDarkGunner::update_state_machine() {
+void TObjEneDarkGunner::update_miss() {
     s16 left;
     switch ((s32)state) {
     case STATE_ENTER:
@@ -976,7 +976,7 @@ void TObjEneDarkGunner::update_state() {
         update_damage();
         return;
     case MODE_MISS:
-        update_state_machine();
+        update_miss();
         return;
     case MODE_DYING:
         update_dying();
@@ -1107,7 +1107,7 @@ void TObjEneDarkGunner::step_along_ground() {
 
 s32 TObjEneDarkGunner::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -1115,13 +1115,13 @@ s32 TObjEneDarkGunner::update_action_hold_status() {
 
 s32 TObjEneDarkGunner::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneDarkGunner::clear_state7_flag() {}
+void TObjEneDarkGunner::cancel_appearance() {}
 
 void TObjEneDarkGunner::become_death_gunner() {
     behavior_flags |= 0x04000000;

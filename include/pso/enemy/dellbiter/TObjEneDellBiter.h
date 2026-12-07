@@ -157,7 +157,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     f32 rush_traveled;
     s32 try_howl();
     s32 try_laser();
-    void state_death(s32 reason);
+    void update_death_state(s32 reason);
     void update_attack_state(s32 reason);
     void update_emerge_walk_state(s32 reason);
     void update_hidden_state(s32 reason);
@@ -178,7 +178,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     void walk_state_stub();
     void confuse_nearby_players();
     static void step_demo_script(NJS_OBJECT *);
-    void update_state(s32 reason);
+    void update_init_state(s32 reason);
     s32 check_low_hp_transition();
     s32 spawn_ground_splash(const Vec *origin);
     void spawn_front_particle();

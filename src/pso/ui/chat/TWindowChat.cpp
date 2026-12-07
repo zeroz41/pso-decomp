@@ -100,8 +100,8 @@ int TWindowKeyBoardBase::get_flag() {
     return (state_flags & 0x40) != 0;
 }
 
-u8 TWindowKeyBoardBase::get_input_mode() {
-    return active_input_mode;
+u8 TWindowKeyBoardBase::get_active_chat_shortcut() {
+    return active_chat_shortcut;
 }
 
 void TWindowKeyBoardBase::set_flag62_bit4() {
@@ -406,7 +406,7 @@ s32 TWindowChat::submit_keyboard_input() {
     }
     this->set_active_flag();
     if (composer->get_flag() != 0) {
-        *this->result = *get_chat_shortcut((s8)composer->get_input_mode());
+        *this->result = *get_chat_shortcut((s8)composer->get_active_chat_shortcut());
         if ((this->result->kind.value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
             open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
         }

@@ -129,7 +129,7 @@ void return_to_city_after_defeat(TObject *) {
             player->prepare_hospital_return();
         }
         floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
-        mark_area_change_pending();
+        request_area_change();
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         TWindowReturnCity::client_scan_index = 4;
     }

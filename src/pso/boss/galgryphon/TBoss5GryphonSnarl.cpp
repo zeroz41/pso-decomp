@@ -128,10 +128,10 @@ void TBoss5GryphonSnarl::run_task() {
     case STATE_ENDING:
         for (j = 0; j < ARRAY_COUNT(children_20); j++) {
             if (children_20[j] != NULL) {
-                ((TParticleCtrl *)children_20[j])->enable();
+                ((TParticleCtrl *)children_20[j])->skip_next_run();
             }
             if (children_a0[j] != NULL) {
-                ((TParticleCtrl *)children_a0[j])->enable();
+                ((TParticleCtrl *)children_a0[j])->skip_next_run();
             }
         }
         frame++;

@@ -73,7 +73,7 @@ TObjDoorJung::~TObjDoorJung() {
 void TObjDoorJung::run_task() {
     if (switch_doors_force_closed != 0) {
         this->door_flags &= ~DOOR_FLAG_UNLOCKED;
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
     } else {
         this->update_door_switch_state();
     }
@@ -94,11 +94,11 @@ void TObjDoorJung::update_door_switch_state() {
     }
     if (ok != 0) {
         door_flags |= DOOR_FLAG_UNLOCKED;
-        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         return;
     }
     door_flags &= ~DOOR_FLAG_UNLOCKED;
-    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+    clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TObjDoorJung::render() {

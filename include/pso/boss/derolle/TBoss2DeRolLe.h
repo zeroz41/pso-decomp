@@ -42,7 +42,7 @@ struct DeRolLeActionTargetPacket : game_subcommand {
     s32 target_id;
 };
 
-// Boss parameter block 15 from dispatch_shared_handler_a (TBoss7DeRolLeCParams is its twin).
+// Boss parameter block 15 from get_battle_movement_params (TBoss7DeRolLeCParams is its twin).
 struct TBoss2DeRolLeParams {
     f32 laser_power;      // the laser hit's attack power
     f32 bullet_power;     // TBoss2PhotonBullet's attack power
@@ -229,10 +229,10 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     // The path handle_position_travel_state takes (its state_ints[0]), from the positions it travels between. A side
     // is position 0 or 2.
     enum travel_route_id {
-        TRAVEL_ROUTE_3_TO_SIDE = 0, // init_wave_params / update_phase_rising
-        TRAVEL_ROUTE_SIDE_TO_1 = 1, // init_head_params / update_phase_is_done
-        TRAVEL_ROUTE_1_TO_SIDE = 2, // init_movement / update_phase_settling
-        TRAVEL_ROUTE_SIDE_TO_3 = 3, // init_move_params / update_state
+        TRAVEL_ROUTE_3_TO_SIDE = 0, // init_route_3_to_side / update_route_3_to_side
+        TRAVEL_ROUTE_SIDE_TO_1 = 1, // init_route_side_to_1 / update_route_side_to_1
+        TRAVEL_ROUTE_1_TO_SIDE = 2, // init_route_1_to_side / update_route_1_to_side
+        TRAVEL_ROUTE_SIDE_TO_3 = 3, // init_route_side_to_3 / update_route_side_to_3
     };
 
     // Values of travel_step_zx.
@@ -274,16 +274,16 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
         MOTION_COUNT = 17,
     };
 
-    // The attack stats reload_stats_for_phase loads (the rows of attack_params_table).
+    // The attack stats reload_stats_for_phase loads (the rows of battle_attack_params).
     enum stat_phase_id {
         STAT_PHASE_DEFAULT = 0,   // the boss's own attacks
-        STAT_PHASE_CEIL_JUNK = 1, // a ceiling junk piece landing on a player (switch_phase_stats)
-        STAT_PHASE_TENTACLE = 2,  // a tentacle's strike (emit_effect_and_step)
+        STAT_PHASE_CEIL_JUNK = 1, // a ceiling junk piece landing on a player (hit_with_ceil_junk_stats)
+        STAT_PHASE_TENTACLE = 2,  // a tentacle's strike (emit_tentacle_hit_effect)
     };
 
     // Values of state_flags.
     enum state_flag_id {
-        FLAG_HOLD_DEATH = 0x4,              // is_ready stays false while set
+        FLAG_HOLD_DEATH = 0x4,              // should_start_death stays false while set
         FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
         FLAG_LASER_LIGHT_ON = 0x10,         // activate_laser_light / free_laser
         FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BodyBreakUp: render hides its nodes
@@ -319,25 +319,25 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void advance_phase_wrap();
     void backup_pos();
     // Plays sound id at pos as a persistent sound owned by owner.
-    static s32 spawn_trap(s32 id, void *owner, Vec *pos);
-    void clear_play_flags();
-    s32 update_phase_is_done();
-    void init_movement();
-    s32 update_phase_settling();
-    void init_move_params();
-    s32 update_state();
-    void init_wave_params();
-    s32 update_phase_rising();
+    static s32 play_persistent_sound_at(s32 id, void *owner, Vec *pos);
+    void disable_shell_bodies();
+    s32 update_route_side_to_1();
+    void init_route_1_to_side();
+    s32 update_route_1_to_side();
+    void init_route_side_to_3();
+    s32 update_route_side_to_3();
+    void init_route_3_to_side();
+    s32 update_route_3_to_side();
     void spawn_photon_pad(s32 joint, s32 level);
     void calc_offset_position();
     void activate_laser_light();
     void free_laser();
     void apply_hp_damage_with_sound(s32 damage, u16);
-    void set_flags_play_sound();
+    void break_shell();
     static void spawn_offset_particle(Vec *position, f32 height, f32 distance);
     void set_state_and_send(s32 state);
-    s32 is_ready();
-    void start_death_sequence(); // once is_ready: the death or deep-sink state, unless one runs (inferred name)
+    s32 should_start_death();
+    void start_death_sequence(); // if should_start_death: the death or deep-sink state, unless one runs (inferred name)
     void advance_action_sequence();
     void update_or_dispatch();
     void set_position_index(s32 index);
@@ -351,14 +351,14 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void reload_stats_for_phase(stat_phase_id kind);
     void set_move_target_point(s32 index);
     void update_angle();
-    void init_head_params();
+    void init_route_side_to_1();
     void state_photon_pads(u32 reason, s32 position);
     void state_launch_mines(u32 reason, s32 state);
     void state_ceiling_attack(u32 reason);
     void spawn_ceil_junk(Vec *pos);
     void update_particle_ctrls();
     void release_splash_particles(TParticleCtrl *ctrl);
-    void update_projectile_spawns();
+    void update_sound_origins_and_loop();
     void position_travel_stub();
     void update_pulsing_colors();
     void handle_roll_dive_state(u32 reason, s32 side);
@@ -375,13 +375,13 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void handle_death_state(u32 reason);
     void handle_intro_camera_state(u32 reason);
     void handle_laser_attack_state(u32 reason);
-    static void forward_switch_phase_stats(TObjChara *victim);
+    static void forward_ceil_junk_hit(TObjChara *victim);
     // The parameter block's attack powers and shell hp, for the parts the boss spawns.
     static f32 get_bullet_power();
     static f32 get_mine_power();
     static s32 get_shell_max_hp();
-    void switch_phase_stats(TObjChara *victim);
-    void emit_effect_and_step(Vec *pos);
+    void hit_with_ceil_junk_stats(TObjChara *victim);
+    void emit_tentacle_hit_effect(Vec *pos);
     // 6x13/6x14 senders and receivers (the TBoss7DeRolLeC twin's are G_BarbaRayBossActions_6xA9/6xAA members)
     static void init_6x14(DeRolLeActionTargetPacket *packet);
     static void update_and_send(DeRolLeActionTargetPacket *packet);
@@ -403,7 +403,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     Vec node_positions[20];  // the derolle_position_node_ids nodes, recorded while the body draws
     Vec part_points[4];      // derolle_part_transform_template placed on node 0x33; [1] made relative to [0]
     Vec sound_origins[3];    // project_sound_origin_from_camera of position and node 18, and their midpoint
-    s32 loop_sound_frames;   // frames the body's looping sound has played (update_projectile_spawns)
+    s32 loop_sound_frames;   // frames the body's looping sound has played (update_sound_origins_and_loop)
     Vec joint_positions[10]; // one per TBoss2Joint in joints
     s32 pad_5B8[10];
     TBoss2Joint *joints[10];
@@ -421,8 +421,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TBoss2MotionProfile motion_x;     // drives position.x (TBoss7DeRolLeC's motion_x)
     TBoss2MotionProfile motion_z;     // drives position.z
     f32 height_offset;                // body height the render matrix is translated by (render)
-    s32 body_max_hp;                  // derolle_params[0]->body_hp
-    s32 body_hp;                      // drained by hits once the shell is broken; at 0 is_ready turns true
+    s32 body_max_hp;                  // de_rol_le_movement_params[0]->body_hp
+    s32 body_hp;                      // drained by hits after the shell breaks; at 0 should_start_death is true
     // Drained by hits while the shell is whole; at 0 the shell breaks (FLAG_SHELL_BROKEN |
     // FLAG_BODY_BREAKUP_REQUESTED).
     s32 shell_hp;
@@ -443,12 +443,12 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TParticleCtrl *splash_ctrls[6]; // splash emitters kept on the joints (update_particle_ctrls)
     s32 splash_joint;               // when set, the joint the first splash pair moves to for one update
     static TBoss2DeRolLe *instance;
-    static ActorParamBlock *resistance_params[1];
-    static player_stats *base_params[1];
-    static AttackParams *attack_params_table[3];
+    static ActorParamBlock *battle_resistance_params[1];
+    static player_stats *battle_stats_params[1];
+    static AttackParams *battle_attack_params[3];
     static const Vec position_point_table[4];
     static Vec mine_ground_targets[5];
-    static s32 shared_handler_id_table[3];
+    static s32 attack_param_ids[3];
 };
 
 LAYOUT_ASSERT(TBoss2DeRolLe_size, sizeof(TBoss2DeRolLe) == 0x75C);

@@ -46,7 +46,7 @@ TBoss1DragonEffTail::~TBoss1DragonEffTail() {
 }
 
 void TBoss1DragonEffTail::clear_attack_history() {
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
 }
 
 void TBoss1DragonEffTail::disable() {

@@ -81,10 +81,10 @@ void TBoss6Tube::run_task() {
     if ((run_task_check_stub() == 0) && (TObjEneDD::query_teammate_state() == 0)) {
         switch (state) {
         case STATE_COUNTDOWN:
-            update_timer();
+            update_countdown();
             return;
         case STATE_WARP:
-            spawn_trap();
+            accelerate_scroll_with_sound();
             update_scroll_delta();
             return;
         case STATE_WOBBLE:
@@ -94,7 +94,7 @@ void TBoss6Tube::run_task() {
     }
 }
 
-void TBoss6Tube::update_timer() {
+void TBoss6Tube::update_countdown() {
     timer += 1;
     if ((s32)timer >= 270) {
         timer = 0;
@@ -104,7 +104,7 @@ void TBoss6Tube::update_timer() {
     }
 }
 
-void TBoss6Tube::spawn_trap() {
+void TBoss6Tube::accelerate_scroll_with_sound() {
     accelerate_scroll();
     play_persistent_sound(0x40033520, this, NULL, 0, 0);
 }

@@ -155,15 +155,15 @@ s32 TWindowBase::is_window_reveal_complete() {
 
 NJS_TEXLIST *hud_texlist;
 
-// window_ui_theme_index: what the scanline that sweeps over the windows is doing
+// window_scanline_state: what the scanline that sweeps over the windows is doing
 // (update_window_scanline).
-enum window_scanline_state {
+enum window_scanline_state_id {
     WINDOW_SCANLINE_STATE_START_WAIT = 0, // picks a random window_scanline_timer
     WINDOW_SCANLINE_STATE_WAIT = 1,       // counts the timer down; nothing is drawn
     WINDOW_SCANLINE_STATE_SWEEP = 2,      // the timer counts up and places the scanline
 };
 
-u16 window_ui_theme_index;
+u16 window_scanline_state;
 s16 window_scanline_timer;
 
 void TWindowBase::request_refresh() {
@@ -184,7 +184,7 @@ void TWindowBase::request_show() {
         window_flags = state_flags | 4;
         return;
     }
-    if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
+    if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
         open_tick = 0;
     }
     window_flags |= 3;
@@ -291,7 +291,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
     if ((window_flags & 1) && (window_flags & 2) && !(window_flags & 0x20)) {
         play_sound_effect(0x53703, 0, 0, 0);
     }
-    if (TWindowSubStatusDisp::get_card_window_scale((int)client_index) <= 0.0f) {
+    if (TWindowSubStatusDisp::get_text_reveal_step((int)client_index) <= 0.0f) {
         open_tick = 0x01000000;
     }
 }
@@ -360,7 +360,7 @@ void draw_selection_bar(WindowDrawContext *context, TWindowLayoutRect *entry, s3
 }
 
 void end_window_sweep_draw(s32 texture) {
-    switch (window_ui_theme_index) {
+    switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
@@ -380,7 +380,7 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
     f32 mu;
     s32 alpha;
     u32 color;
-    switch (window_ui_theme_index) {
+    switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
@@ -437,7 +437,7 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
 #pragma fp_contract reset
 
 void begin_window_sweep_draw(s32 texture) {
-    switch (window_ui_theme_index) {
+    switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
@@ -608,7 +608,7 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     s32 n2;
     f32 step;
     f32 y;
-    switch (window_ui_theme_index) {
+    switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
@@ -745,33 +745,33 @@ void TWindowBase::update_fade() {
 }
 
 void update_window_scanline(void) {
-    switch (window_ui_theme_index) {
+    switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
         window_scanline_timer = __fmadds(60.0f, (1.0f / 32768.0f) * rand(), 60.0f);
-        window_ui_theme_index = WINDOW_SCANLINE_STATE_WAIT;
+        window_scanline_state = WINDOW_SCANLINE_STATE_WAIT;
     case WINDOW_SCANLINE_STATE_WAIT:
         if (window_scanline_timer-- < 0) {
             window_scanline_timer = 0;
-            window_ui_theme_index = WINDOW_SCANLINE_STATE_SWEEP;
+            window_scanline_state = WINDOW_SCANLINE_STATE_SWEEP;
         }
         break;
     case WINDOW_SCANLINE_STATE_SWEEP:
         window_scanline_timer++;
         if (5.0f * __fnmsubs(0.2f, trunc_float(120.0f), (f32)window_scanline_timer) >= 840.0f) {
-            window_ui_theme_index = WINDOW_SCANLINE_STATE_START_WAIT;
+            window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
         }
         break;
     }
 }
 
 void TWindowBase::update_open_close() {
-    s32 card_window_flags;
+    s32 value;
     s32 state_flags;
 
     if (open_tick < 0x01000000) {
-        card_window_flags = TWindowSubStatusDisp::get_card_window_flags(client_index);
-        card_window_flags += open_tick;
-        open_tick = card_window_flags + 1;
+        value = TWindowSubStatusDisp::get_message_speed_option(client_index);
+        value += open_tick;
+        open_tick = value + 1;
     }
     state_flags = window_flags;
     if (!(state_flags & 2)) {
@@ -797,9 +797,9 @@ void TWindowBase::update_open_close() {
                 this->queue_destruction();
             }
             closing_tick = 0;
-            card_window_flags = window_flags;
-            if (card_window_flags & 4) {
-                if (!(card_window_flags & 0x20)) {
+            value = window_flags;
+            if (value & 4) {
+                if (!(value & 0x20)) {
                     play_sound_effect(0x53703, 0, 0, 0);
                 }
                 window_flags &= ~0x4;
@@ -807,7 +807,7 @@ void TWindowBase::update_open_close() {
                 open_tick = 0;
                 return;
             }
-            window_flags = card_window_flags & ~0x2;
+            window_flags = value & ~0x2;
             this->disallow_rendering();
         }
     }
@@ -884,7 +884,7 @@ void load_hud_palette_textures(void) {
     set_context_texture_palette_bank(8, 1);
     set_context_texture_palette_bank(9, 1);
     set_context_texture_palette_bank(10, 1);
-    window_ui_theme_index = WINDOW_SCANLINE_STATE_START_WAIT;
+    window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
 }
 
 // The HUD texture archives, defined after their use so load_hud_palette_textures

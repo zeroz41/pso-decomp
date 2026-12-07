@@ -1134,7 +1134,7 @@ void TQuestVmDownLoadServer::check_cancel_input() {
     ControllerInputContext *context;
     context = &controller_input_state.controllers[0];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
-        TLobby::return_to_main_menu();
+        TLobby::request_ship_list();
         this->state = STATE_DESTROY;
     }
 }
@@ -1198,24 +1198,24 @@ TMCFormatSequence::~TMCFormatSequence() {
 void TMCFormatSequence::run_task() {
     switch (this->state) {
     case STATE_OPEN_PROMPT:
-        open_windows();
+        update_open_prompt();
         return;
     case STATE_CONFIRM:
-        process_format_result();
+        update_format_confirm();
         return;
     case STATE_FORMATTING:
-        check_memcard_load_result();
+        update_formatting();
         return;
     case STATE_ERROR_ACK:
-        wait_confirm_and_finish();
+        update_error_ack();
         return;
     case STATE_DONE_ACK:
-        update_wait_confirm();
+        update_done_ack();
         return;
     }
 }
 
-void TMCFormatSequence::open_windows() {
+void TMCFormatSequence::update_open_prompt() {
     if (this->message_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 t = window_size;
@@ -1229,7 +1229,7 @@ void TMCFormatSequence::open_windows() {
     this->state = STATE_CONFIRM;
 }
 
-void TMCFormatSequence::process_format_result() {
+void TMCFormatSequence::update_format_confirm() {
     s32 selected_menu_value;
 
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
@@ -1273,7 +1273,7 @@ void TMCFormatSequence::process_format_result() {
     }
 }
 
-void TMCFormatSequence::check_memcard_load_result() {
+void TMCFormatSequence::update_formatting() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = STATE_ERROR_ACK;
@@ -1285,7 +1285,7 @@ void TMCFormatSequence::check_memcard_load_result() {
     }
 }
 
-void TMCFormatSequence::update_wait_confirm() {
+void TMCFormatSequence::update_done_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
                            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {
@@ -1296,7 +1296,7 @@ void TMCFormatSequence::update_wait_confirm() {
     }
 }
 
-void TMCFormatSequence::wait_confirm_and_finish() {
+void TMCFormatSequence::update_error_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
                            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {

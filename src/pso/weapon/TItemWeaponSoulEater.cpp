@@ -32,7 +32,7 @@ void TItemWeaponSoulEater::emit_marker_effects() {
 
     if (get_item_index() == 1) {
         TItemEffCane::create(tl_05, this, 2, 257);
-        if (is_mode_two_and_ready()) {
+        if (is_special_attack()) {
             if (get_joint_position(2, &pos) != 0) {
                 TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
                 drain_owner_hp_fraction(0.07f);

@@ -33,10 +33,10 @@ public:
 
     TWindowSubOption(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubOption();
-    void update_photon_selection();
+    void update_rumble_preview();
     TWindowMenu *create_option_menu_window();
     TWindowCheckBox *create_option_value_window(s32);
-    void update_quest_board_card_flags();
+    void apply_option_value();
     virtual void render();
     virtual void run_task();
     s8 state;

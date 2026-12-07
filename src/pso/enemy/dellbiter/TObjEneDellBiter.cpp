@@ -85,9 +85,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
-player_stats *dellbiter_boss_stat_handle;
-AttackParams *dell_biter_shared_handler_param;
-ActorParamBlock *dellbiter_object_stat_handle;
+player_stats *dell_biter_stats_params;
+AttackParams *dell_biter_attack_params;
+ActorParamBlock *dell_biter_resistance_params;
 DelbiterMovementParameters *dell_biter_movement_params;
 BmlResource *dell_biter_shared_model_resource;
 s32 dell_biter_demo_script_step;
@@ -168,10 +168,10 @@ void TObjEneDellBiter::load_resources() {
     } else {
         dell_biter_shared_model_resource = load_enemy_bml_resource(&dell_biter_bml_resource);
     }
-    dellbiter_boss_stat_handle = register_boss(13);
-    dell_biter_shared_handler_param = dispatch_shared_handler_b(13);
-    dellbiter_object_stat_handle = register_object(13);
-    dell_biter_movement_params = (DelbiterMovementParameters *)dispatch_shared_handler_a(13);
+    dell_biter_stats_params = get_battle_stats_params(13);
+    dell_biter_attack_params = get_battle_attack_params(13);
+    dell_biter_resistance_params = get_battle_resistance_params(13);
+    dell_biter_movement_params = (DelbiterMovementParameters *)get_battle_movement_params(13);
     dell_biter_demo_script_step = 0;
     dell_biter_demo_rotate_x_angle = 0;
     dell_biter_demo_script_cursor = 0;
@@ -225,7 +225,7 @@ void TObjEneDellBiter::init_params() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    reset_hp(dellbiter_boss_stat_handle, dell_biter_shared_handler_param, dellbiter_object_stat_handle);
+    reset_hp(dell_biter_stats_params, dell_biter_attack_params, dell_biter_resistance_params);
     add_dark_attribute();
     movementParameters = &TObjEneDellBiter::param_table;
     initialize_enemy_state(RT_INDEX_DELBITER);
@@ -424,7 +424,7 @@ void TObjEneDellBiter::update_contact_attacks() {
         attack_bodies[1]->rotation.y = rotation.y;
         VecCopy(&attack_bodies[1]->position, &part_positions[1]);
         attack_bodies[1]->refresh_collision_body_centers();
-        AreaAttackContact attack = { dell_biter_shared_handler_param->get_atp_min(), 1 };
+        AreaAttackContact attack = { dell_biter_attack_params->get_atp_min(), 1 };
         if (is_confused()) {
             attack.contact_flags |= 2;
         }
@@ -440,12 +440,12 @@ s32 TObjEneDellBiter::check_rush_collisions() {
     DirectAttackPayload attack;
     hit = 0;
     VecCopy(&rush_body->position, &position);
-    clear_battle_param_slots();
-    rush_body->check_object_collisions();
+    clear_hit_actors();
+    rush_body->check_player_collisions();
     if (rush_body->bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }
@@ -556,7 +556,7 @@ void TObjEneDellBiter::update_front_particle() {
 
 s32 TObjEneDellBiter::validate_or_update_target() {
     if (!(flags & 8)) {
-        return update_linked_position(300.0f);
+        return update_target_acquisition(300.0f);
     }
     s32 valid = enemy_validate_retained_target();
     if (valid == 0) {
@@ -574,7 +574,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
@@ -597,7 +597,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
     s32 count;
     TObjChara *player;
     s32 i;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
@@ -660,7 +660,7 @@ s32 TObjEneDellBiter::try_howl() {
 void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        update_state(reason);
+        update_init_state(reason);
         return;
     case STATE_HIDDEN:
         update_hidden_state(reason);
@@ -696,13 +696,13 @@ void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
         update_damage_state(reason);
         return;
     case STATE_DEATH:
-        state_death(reason);
+        update_death_state(reason);
     default:
         return;
     }
 }
 
-void TObjEneDellBiter::update_state(s32 reason) {
+void TObjEneDellBiter::update_init_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         set_next_mode(STATE_INIT);
@@ -727,7 +727,7 @@ void TObjEneDellBiter::update_hidden_state(s32 reason) {
         VecCopy(&position, &home_position);
         return;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(300.0f) != 0) {
+        if (update_target_acquisition(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
@@ -770,7 +770,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        update_linked_position(300.0f);
+        update_target_acquisition(300.0f);
         state_timer = (state_timer + 1);
         switch (step) {
         case EMERGE_WALK_STEP_WALK:
@@ -899,7 +899,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
         advance_animation();
         switch (state_timer) {
         case WAIT_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(300.0f) != 0) {
+            if (update_target_acquisition(300.0f) != 0) {
                 state_timer = WAIT_STEP_TARGET_FOUND;
             } else {
                 step += 1;
@@ -991,7 +991,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
         step = 0;
         current_speed = dell_biter_movement_params->rush_speed;
         rush_traveled = 0.0f;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         this->set_active();
         break;
     case ENEMY_STATE_DECIDE:
@@ -1045,7 +1045,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             if (this->has_move_failures(1)) {
                 hit = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }
@@ -1103,7 +1103,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
         this->set_next_mode(STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         saver->clear_segments();
         state_timer = 0;
         step = ATTACK_STEP_BITE;
@@ -1375,7 +1375,7 @@ void TObjEneDellBiter::update_damage_state(s32 reason) {
     }
 }
 
-void TObjEneDellBiter::state_death(s32 reason) {
+void TObjEneDellBiter::update_death_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;

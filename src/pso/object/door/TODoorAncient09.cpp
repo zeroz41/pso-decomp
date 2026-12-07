@@ -103,7 +103,7 @@ void TODoorAncient09::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
         object_state = DOOR_OPENING;
         texlist = texture_lists[1];
-        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         is_open = 1;
         switch (get_current_floor_area()) {
         case AREA_CAVE1:
@@ -134,7 +134,7 @@ void TODoorAncient09::update_open() {
             return;
         }
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         is_open = 0;
         switch (get_current_floor_area()) {
         case AREA_CAVE1:
@@ -158,7 +158,7 @@ void TODoorAncient09::update_open() {
     } else {
         object_state = DOOR_CLOSING;
         texlist = texture_lists[0];
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         is_open = 0;
     }
 }

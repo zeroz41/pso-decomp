@@ -194,17 +194,27 @@ void TAdChrSelASlotGC::run_task() {
         this->state = STATE_NO_CARD;
     }
     static void (TAdChrSelASlotGC::*handlers[STATE_COUNT])() = {
-        &TAdChrSelASlotGC::close_windows,        &TAdChrSelASlotGC::show_no_card_message,
-        &TAdChrSelASlotGC::update_slot1,         &TAdChrSelASlotGC::update_slot2,
-        &TAdChrSelASlotGC::update_slot3,         &TAdChrSelASlotGC::update_slot4,
-        &TAdChrSelASlotGC::update_slot5,         &TAdChrSelASlotGC::update_window_6c,
-        &TAdChrSelASlotGC::update_window_70,     &TAdChrSelASlotGC::update_window_74,
-        &TAdChrSelASlotGC::update_window_7c,     &TAdChrSelASlotGC::update_window_78,
-        &TAdChrSelASlotGC::push_plate_positions, &TAdChrSelASlotGC::populate_slot_entries,
-        &TAdChrSelASlotGC::run_state_14,         &TAdChrSelASlotGC::init_selection,
-        &TAdChrSelASlotGC::check_load_state,     &TAdChrSelASlotGC::set_state,
-        &TAdChrSelASlotGC::update_load_state,    &TAdChrSelASlotGC::run_state_19,
-        &TAdChrSelASlotGC::run_state_20,
+        &TAdChrSelASlotGC::close_windows,
+        &TAdChrSelASlotGC::show_no_card_message,
+        &TAdChrSelASlotGC::update_unsupported_device,
+        &TAdChrSelASlotGC::update_incompatible,
+        &TAdChrSelASlotGC::update_damaged,
+        &TAdChrSelASlotGC::update_corrupt,
+        &TAdChrSelASlotGC::update_character_file_corrupt,
+        &TAdChrSelASlotGC::update_no_character_file,
+        &TAdChrSelASlotGC::update_system_file_corrupt,
+        &TAdChrSelASlotGC::update_no_system_file,
+        &TAdChrSelASlotGC::update_character_data_corrupt,
+        &TAdChrSelASlotGC::update_pso12_character_file,
+        &TAdChrSelASlotGC::push_plate_positions,
+        &TAdChrSelASlotGC::populate_slot_entries,
+        &TAdChrSelASlotGC::update_ready,
+        &TAdChrSelASlotGC::start_save,
+        &TAdChrSelASlotGC::update_wait_save,
+        &TAdChrSelASlotGC::start_checked_save,
+        &TAdChrSelASlotGC::update_wait_checked_save,
+        &TAdChrSelASlotGC::update_save_failed,
+        &TAdChrSelASlotGC::update_save_done,
     };
     (this->*handlers[this->state])();
     if (this->state != this->prev_state) {
@@ -389,7 +399,7 @@ void TAdChrSelASlotGC::show_no_card_message() {
     }
 }
 
-void TAdChrSelASlotGC::update_slot1() {
+void TAdChrSelASlotGC::update_unsupported_device() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_UNSUPPORTED_DEVICE) {
         if (this->wait_message[1] != NULL) {
             this->wait_message[1]->close();
@@ -403,7 +413,7 @@ void TAdChrSelASlotGC::update_slot1() {
     }
 }
 
-void TAdChrSelASlotGC::update_slot2() {
+void TAdChrSelASlotGC::update_incompatible() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_INCOMPATIBLE) {
         if (this->wait_message[2] != NULL) {
             this->wait_message[2]->close();
@@ -417,7 +427,7 @@ void TAdChrSelASlotGC::update_slot2() {
     }
 }
 
-void TAdChrSelASlotGC::update_slot3() {
+void TAdChrSelASlotGC::update_damaged() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_DAMAGED) {
         if (this->wait_message[3] != NULL) {
             this->wait_message[3]->close();
@@ -431,7 +441,7 @@ void TAdChrSelASlotGC::update_slot3() {
     }
 }
 
-void TAdChrSelASlotGC::update_slot4() {
+void TAdChrSelASlotGC::update_corrupt() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CORRUPT) {
         if (this->wait_message[4] != NULL) {
             this->wait_message[4]->close();
@@ -445,7 +455,7 @@ void TAdChrSelASlotGC::update_slot4() {
     }
 }
 
-void TAdChrSelASlotGC::update_slot5() {
+void TAdChrSelASlotGC::update_character_file_corrupt() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CHARACTER_FILE_CORRUPT) {
         if (this->wait_message[5] != NULL) {
             this->wait_message[5]->close();
@@ -459,7 +469,7 @@ void TAdChrSelASlotGC::update_slot5() {
     }
 }
 
-void TAdChrSelASlotGC::update_window_6c() {
+void TAdChrSelASlotGC::update_no_character_file() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_NO_CHARACTER_FILE) {
         if (this->wait_message[6] != NULL) {
             this->wait_message[6]->close();
@@ -473,7 +483,7 @@ void TAdChrSelASlotGC::update_window_6c() {
     }
 }
 
-void TAdChrSelASlotGC::update_window_70() {
+void TAdChrSelASlotGC::update_system_file_corrupt() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_SYSTEM_FILE_CORRUPT) {
         if (this->wait_message[7] != NULL) {
             this->wait_message[7]->close();
@@ -487,7 +497,7 @@ void TAdChrSelASlotGC::update_window_70() {
     }
 }
 
-void TAdChrSelASlotGC::update_window_74() {
+void TAdChrSelASlotGC::update_no_system_file() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_NO_SYSTEM_FILE) {
         if (this->wait_message[8] != NULL) {
             this->wait_message[8]->close();
@@ -501,7 +511,7 @@ void TAdChrSelASlotGC::update_window_74() {
     }
 }
 
-void TAdChrSelASlotGC::update_window_7c() {
+void TAdChrSelASlotGC::update_character_data_corrupt() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CHARACTER_DATA_CORRUPT) {
         if (this->wait_message[10] != NULL) {
             this->wait_message[10]->close();
@@ -516,7 +526,7 @@ void TAdChrSelASlotGC::update_window_7c() {
     }
 }
 
-void TAdChrSelASlotGC::update_window_78() {
+void TAdChrSelASlotGC::update_pso12_character_file() {
     if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_PSO12_CHARACTER_FILE) {
         if (this->wait_message[9] != NULL) {
             this->wait_message[9]->close();
@@ -568,7 +578,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
     u32 i;
     u32 j;
 
-    if (this->get_plate_value_for_slot(this->mode) != 0) {
+    if (this->is_mode_plate_faded_in(this->mode) != 0) {
         switch (this->mode) {
         case CHR_SEL_A_SLOT_MODE_PLATE_A:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_label_pos);
@@ -609,27 +619,27 @@ void TAdChrSelASlotGC::populate_slot_entries() {
 
 #pragma pop
 
-void TAdChrSelASlotGC::run_state_14() {}
+void TAdChrSelASlotGC::update_ready() {}
 
-void TAdChrSelASlotGC::init_selection() {
+void TAdChrSelASlotGC::start_save() {
     TAdSinglePlyChrSelectGC::write_encrypted_save();
     begin_character_card_save();
     this->state = STATE_WAIT_SAVE;
 }
 
-void TAdChrSelASlotGC::check_load_state() {
+void TAdChrSelASlotGC::update_wait_save() {
     if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         this->state = STATE_NO_CARD;
     }
 }
 
-void TAdChrSelASlotGC::set_state() {
+void TAdChrSelASlotGC::start_checked_save() {
     TAdSinglePlyChrSelectGC::write_encrypted_save();
     begin_character_card_save();
     this->state = STATE_WAIT_CHECKED_SAVE;
 }
 
-void TAdChrSelASlotGC::update_load_state() {
+void TAdChrSelASlotGC::update_wait_checked_save() {
     if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         if ((u32)(TAdPlayerLoadGC::get_load_result(0) + 0x10000) == (MEMCARD_RESULT_DAMAGED + 0x10000)) {
             this->state = STATE_SAVE_FAILED;
@@ -639,9 +649,9 @@ void TAdChrSelASlotGC::update_load_state() {
     }
 }
 
-void TAdChrSelASlotGC::run_state_19() {}
+void TAdChrSelASlotGC::update_save_failed() {}
 
-void TAdChrSelASlotGC::run_state_20() {}
+void TAdChrSelASlotGC::update_save_done() {}
 
 #pragma push
 #pragma pool_data off
@@ -833,13 +843,13 @@ PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const C
     return &chr_select_a_slot_entry;
 }
 
-s32 TAdChrSelASlotGC::get_plate_value_for_slot(TAdChrSelASlotGC_mode mode) {
+s32 TAdChrSelASlotGC::is_mode_plate_faded_in(TAdChrSelASlotGC_mode mode) {
     switch (mode) {
     case CHR_SEL_A_SLOT_MODE_PLATE_A:
     case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
-        return this->plate_a->is_slot_value_ready(2);
+        return this->plate_a->is_plate_faded_in(2);
     case CHR_SEL_A_SLOT_MODE_PLATE_B:
-        return this->plate_b->is_slot_value_ready(2);
+        return this->plate_b->is_plate_faded_in(2);
     }
     return 0;
 }

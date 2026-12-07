@@ -31,13 +31,13 @@ void TOFenceAncient01::update_demo() {}
 void TOFenceAncient01::close() {
     object_state = STATE_CLOSED;
     is_open = 0;
-    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+    clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TOFenceAncient01::open() {
     object_state = STATE_OPEN;
     is_open = 1;
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 TObjBase *TOFenceAncient01::create(ObjectSetData *set_data) {

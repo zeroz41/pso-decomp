@@ -57,7 +57,7 @@ void update_floor_state_deferred() {
 // inferred: the JUNGLE01-07 init of area_initializer_dispatch_table
 s32 init_jungle_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
@@ -92,7 +92,7 @@ s32 initialize_boss_scene(void) {
     floor_area area;
 
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
@@ -126,7 +126,7 @@ const char *obj_challenge4p_retry_class_name = "TObjChallenge4PRetry";
 }
 
 s32 is_multi_ready() {
-    if ((get_challenge_mode_flag() != 0) || (get_camera_view_count() <= 1)) {
+    if ((get_challenge_mode_flag() != 0) || (get_split_screen_view_count() <= 1)) {
         return 0;
     }
     return 1;
@@ -245,9 +245,9 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         close_message_window();
         queue_destruction();
         if (is_quest_active() == 1) {
-            TLobby::clear_counter();
+            TLobby::clear_quest_active_flag();
             quest_source = QUEST_SOURCE_NONE;
-            set_keyboard_input_flag();
+            request_area_reload();
         }
         return;
     case 1:

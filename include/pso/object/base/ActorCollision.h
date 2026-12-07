@@ -16,8 +16,8 @@ struct G_UpdateObjectState_6x0B;
 // The actor bodies the last collect_body_contacts pass touched, each pair once.
 extern ActorBodyHit player_unique_pair_entries[16];
 extern int player_unique_pair_entry_count;
-// The actors find_or_alloc_battle_param_slot gave a slot, 0 for a free one.
-extern TObjCollidable *player_battle_param_table[16];
+// The actors the last body contact checks hit (add_hit_actor), 0 for a free slot.
+extern TObjCollidable *hit_actor_table[16];
 
 // Places the set's bodies at its position and adds every registered actor body
 // they touch to player_unique_pair_entries: the players', the enemies' or the
@@ -33,11 +33,11 @@ s32 check_body_flag_pair(s32 flags, s32 other_flags);
 s32 check_body_flags(s32 flags, s32 other_flags);
 // Empties the entity table.
 void clear_entity_table();
-// Frees every battle param slot.
-void clear_battle_param_slots();
+// Frees every hit actor slot.
+void clear_hit_actors();
 // The slot the actor has, else a free one given to it; -1 when all are taken.
-s32 find_or_alloc_battle_param_slot(TObjCollidable *actor);
-int set_battle_param_slot(int slot, TObjCollidable *actor);
+s32 add_hit_actor(TObjCollidable *actor);
+int set_hit_actor_slot(int slot, TObjCollidable *actor);
 CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src);
 void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src);
 // The sphere of a body on the ground plane (y 0); 1 when written to *out.
@@ -47,7 +47,7 @@ s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSp
 s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
 s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
 s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
-// Empties the entity table and the battle param slots; init_entity_tables also
+// Empties the entity table and the hit actor slots; init_entity_tables also
 // zeroes the registered actor counts.
 void init_entity_tables();
 void clear_entity_tables(void);

@@ -33,7 +33,7 @@ WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLay
     flags = rec->flags;
     reveal_pos = TEXT_ENTRY_ZERO;
     color = rec->color;
-    reveal_step = TWindowSubStatusDisp::get_card_window_scale(this->client);
+    reveal_step = TWindowSubStatusDisp::get_text_reveal_step(this->client);
     if (flags & 4) {
         reveal_step *= TEXT_ENTRY_HALF;
     }

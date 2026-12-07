@@ -6,7 +6,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-// One variant's row of the parameter table TLobby hands load_shared_resources.
+// One variant's row get_battle_movement_params returns to load_shared_resources.
 struct StelthBehaviorParams {
     f32 walk_speed; // state_chase_target's move speed (walk motion)
     u8 pad_04[0x4];

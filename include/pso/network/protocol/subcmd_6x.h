@@ -949,7 +949,7 @@ struct G_MoveToPosition_6x41_6x42 : game_subcommand {
 LAYOUT_ASSERT(G_MoveToPosition_6x41_6x42Size, sizeof(G_MoveToPosition_6x41_6x42) == 0xC);
 
 // 6x69: quest NPC partner control (create, release or take over an NPC player).
-// Sent by send_npc_create, send_npc_control_notify_players, create_default_companion,
+// Sent by send_npc_create, send_npc_create_pk, create_default_companion,
 // create_companion and 3 more; received by handle_6x69_npc_control. Size checked:
 // G_NPCControl_6x69::init sets the header size to 3 words.
 struct G_NPCControl_6x69 : game_subcommand {
@@ -1175,7 +1175,7 @@ LAYOUT_ASSERT(G_SetAnimationState_6xAESize, sizeof(G_SetAnimationState_6xAE) == 
 
 // 6x7D: The client reads what, state and is_alive as signed bytes and the
 // params as signed words.
-// Sent by send_battle_mode_params, send_6x7D_set_battle_mode_data,
+// Sent by send_battle_mode_params, send_6x7D_battle_rematch,
 // TPlayerBattleCtrl::send_player_ready, TPlayerBattleCtrl::send_battle_mode_state and 1 more;
 // received by handle_6x7D_set_battle_mode_data. Used by our code. Size checked:
 // build_6x7D_set_battle_mode_data sets the header size to 6 words. The header is byte-swapped as a

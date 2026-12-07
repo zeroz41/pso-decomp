@@ -66,7 +66,7 @@ void TObjEneDf2Bringer_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (target->obj_isState2_324()) {
+    if (target->is_remotely_controlled()) {
         queue_destruction();
         return;
     }
@@ -264,7 +264,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::setup_dir_shot(const Vec *origin, s32 angl
     direction.y = 0.0f;
     direction.z = cos_table_lookup(rotation.y);
     active = 1;
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     distance = 0.0f;
     sample_distance = 0.0f;
     power = attack_power;
@@ -312,7 +312,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     VecCopy(&position, &destination);
     bodies->half_width = 2.5f;
     bodies->radius = 0.5f * step;
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
         deactivate();
         return;

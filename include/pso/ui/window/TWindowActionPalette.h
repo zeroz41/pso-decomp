@@ -28,7 +28,7 @@ struct TWindowActionPalette : public TWindowBase {
     virtual ~TWindowActionPalette();
 
     gc_tag resources[3];
-    u8 state;
+    u8 help_highlight_frames; // set to 3 while get_control_button_mask is held; the help icon is lit while non-zero
     u8 pad_6d[3];
     Scale scale;
 
@@ -40,15 +40,14 @@ struct TWindowActionPalette : public TWindowBase {
 
 class TWindowLayoutNumber;
 
-// An action a palette slot can hold: its mode (action_palette_mode, also draw_action_palette_icon's
-// group) and its slot within that mode.
+// An action a palette slot can hold: its mode (action_palette_mode) and its slot within that mode.
 struct PaletteAction {
     u16 mode;
     u16 slot;
 };
 
-void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index);
-void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index,
+void draw_action_palette_icon(WindowSpritePart *icon, u16 mode, u16 slot);
+void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 mode, u16 slot,
                                      s32 client_id);
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot);
 s32 get_palette_consumable_count(u16 slot, s32 client_id);

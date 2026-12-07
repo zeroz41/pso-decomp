@@ -9,7 +9,7 @@ struct TObjPlayer;
 #include "pso/render/RenderFadeState.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-// gibbles_ai_parameters, dispatch_shared_handler_a(61) (names inferred)
+// gibbles_battle_movement_params, get_battle_movement_params(61) (names inferred)
 struct GibblesAiParams {
     f32 pad_00;
     f32 attack_recovery; // frames it rests after the three-hit attack
@@ -22,7 +22,7 @@ struct GibblesAiParams {
 struct EnemyPlacement;
 
 struct TObjEneGibbles : public TObjEnemy {
-    // The mode numbers run_task dispatches on (HIT_REACTION: set by run_hit_reaction, run by update_action_state).
+    // The mode numbers run_task dispatches on (HIT_REACTION: set by run_hit_reaction, run by state_hit_reaction).
     // WAIT_HIDDEN waits out of sight for a target within 200 units, DROP_IN falls onto it, LEAP_AWAY jumps off and
     // fades out back to home_position.
     enum mode_id {
@@ -40,7 +40,7 @@ struct TObjEneGibbles : public TObjEnemy {
         MODE_WANDER = 11,
     };
 
-    // attack_kind: the row of gibbles_combat_stat_entries, named after the mode
+    // attack_kind: the row of gibbles_attack_params, named after the mode
     // run_attack_action starts for it.
     enum attack_choice_id {
         COMBAT_ATTACK = 0,
@@ -105,7 +105,7 @@ struct TObjEneGibbles : public TObjEnemy {
         GUARD_PHASE_DONE = 3,
     };
 
-    enum hit_reaction_phase_id { // update_action_state
+    enum hit_reaction_phase_id {
         HIT_REACTION_PHASE_START = 0,
         HIT_REACTION_PHASE_MOTION = 1,
         HIT_REACTION_PHASE_RECOVER = 3,
@@ -121,15 +121,13 @@ struct TObjEneGibbles : public TObjEnemy {
     TObjEneGibbles(TObject *parent, EnemyPlacement *setData);
     virtual void run_death_reaction();
     virtual ~TObjEneGibbles();
-    // the run_task mode handlers are named after the motions they request
-    // through gibbles_action_table (names inferred)
     void state_guard();
     virtual void render();
     virtual void run_hit_reaction();
     virtual void run_task();
     void select_model_record(s32 i);
-    void update_wander();
-    void state_appear();
+    void state_wander();
+    void state_leap_away();
     void state_chase_target();
     void state_jump_attack();
     void state_dead();
@@ -139,7 +137,7 @@ struct TObjEneGibbles : public TObjEnemy {
     virtual void run_move_action();
     virtual s32 is_target_in_attack_range();
     virtual void run_attack_action();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual void run_miss_reaction();
     virtual void refresh_target();
     Vec *get_center();
@@ -150,7 +148,7 @@ struct TObjEneGibbles : public TObjEnemy {
     // 0x80 jump queued after a hit, 0x100 attacking (hits do not stagger it)
     s32 status_flags;
     u32 target_class_mask;    // the player classes it prefers (1 << preferred_class), tested in refresh_target
-    s16 attack_kind;          // attack_choice_id: row of gibbles_combat_stat_entries
+    s16 attack_kind;          // attack_choice_id: row of gibbles_attack_params
     s16 combo_count;          // (name inferred) finished MODE_PUNCH attacks; two clear the 0x108 flags
     s32 armor_state;          // 0x101 full, 0x102 above half, 0x103 cracked, 0 broken; 0x107/0x10E on a guard/hit
     s32 reported_armor_state; // armor_state as last copied by sync_state while on the ground
@@ -165,7 +163,7 @@ struct TObjEneGibbles : public TObjEnemy {
     s32 wait_timer;         // frames waited before the jump
     s32 wait_frames;        // ai parameters' wait_frames
     u8 pad_3ac[0x4];
-    TObjPlayer *guarded_player; // the attacker test_flag_256 turned to guard against
+    TObjPlayer *guarded_player; // the attacker the guard check found
     // One-body collidables built from gibbles_collision_bodies[1] and [2]; the
     // attack states move [0] to a joint and hit with it.
     TObjCollidable *attack_colliders[2];
@@ -182,10 +180,10 @@ struct TObjEneGibbles : public TObjEnemy {
     void update_position();
     void sync_state();
     void update_move_state();
-    void update_action_state();
-    void update_death_sequence();
-    void update_spawn_state();
-    void init_state();
+    void state_hit_reaction();
+    void state_drop_in();
+    void state_wait_hidden();
+    void state_init();
     void clamp_angle(s32 angle);
     void init_params();
     static TObjEnemy *create(EnemyPlacement *setData);

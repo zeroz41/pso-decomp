@@ -92,10 +92,10 @@ Vec bm3_fly_nest_attachment_sample_origin;
 f32 fly_nest_vertex_table[6];
 __declspec(section ".data") s32 fly_nest_vertex_indices[2];
 Bm3FlyNestVertexList fly_nest_vertex_list;
-player_stats *bm3_fly_nest_base_stats;
-AttackParams *bm3_fly_nest_attack_stats;
-ActorParamBlock *bm3_fly_nest_resist_stats;
-void *bm3_fly_nest_lobby_params;
+player_stats *bm3_fly_nest_stats_params;
+AttackParams *bm3_fly_nest_attack_params;
+ActorParamBlock *bm3_fly_nest_resistance_params;
+void *bm3_fly_nest_battle_movement_params;
 BmlResource *bm3_fly_nest_bml;
 s32 bm3_fly_nest_node_index;
 Vec *TObjEneBm3FlyNest_attachment_point_ptr;
@@ -243,10 +243,10 @@ void TObjEneBm3FlyNest::load_resources() {
     } else {
         bm3_fly_nest_bml = load_enemy_bml_resource(&bm3_fly_nest_resource_desc);
     }
-    bm3_fly_nest_base_stats = register_boss(1);
-    bm3_fly_nest_attack_stats = dispatch_shared_handler_b(1);
-    bm3_fly_nest_resist_stats = register_object(1);
-    bm3_fly_nest_lobby_params = dispatch_shared_handler_a(1);
+    bm3_fly_nest_stats_params = get_battle_stats_params(1);
+    bm3_fly_nest_attack_params = get_battle_attack_params(1);
+    bm3_fly_nest_resistance_params = get_battle_resistance_params(1);
+    bm3_fly_nest_battle_movement_params = get_battle_movement_params(1);
     TObjEneBm3Fly::load_resources();
     init_vertex_table();
     {
@@ -290,7 +290,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(bm3_fly_nest_base_stats, bm3_fly_nest_attack_stats, bm3_fly_nest_resist_stats);
+    reset_hp(bm3_fly_nest_stats_params, bm3_fly_nest_attack_params, bm3_fly_nest_resistance_params);
     add_native_attribute();
     movementParameters = &bm3_fly_nest_params;
     initialize_enemy_state(RT_INDEX_MONEST);

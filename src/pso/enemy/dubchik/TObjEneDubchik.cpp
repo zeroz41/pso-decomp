@@ -75,12 +75,12 @@ TBreakUpMdlData *breakup_model_ptr;
 
 extern "C" {
 
-// What register_boss / dispatch_shared_handler_b / register_object / dispatch_shared_handler_a
+// What get_battle_stats_params / get_battle_attack_params / get_battle_resistance_params / get_battle_movement_params
 // (0x1B + variant) return; the behavior table spans 0x50 bytes in the original, only [0] and [1] are read.
-__declspec(section ".data") player_stats *dubchik_base_params_by_variant[2];
-__declspec(section ".data") AttackParams *dubchik_attack_params_by_variant[2];
-__declspec(section ".data") ActorParamBlock *dubchik_resistance_params_by_variant[2];
-TObjEneDubchikBehaviorParams *dubchik_behavior_params_by_variant[20];
+__declspec(section ".data") player_stats *dubchik_stats_params[2];
+__declspec(section ".data") AttackParams *dubchik_attack_params[2];
+__declspec(section ".data") ActorParamBlock *dubchik_resistance_params[2];
+TObjEneDubchikBehaviorParams *dubchik_movement_params[20];
 NJS_OBJECT *dubchik_part0_nodes[4];
 NJS_OBJECT *dubchik_part1_nodes[12];
 NJS_OBJECT *dubchik_part2_nodes[42];
@@ -169,11 +169,11 @@ void TObjEneDubchik::init_level_stats(s32 variant) {
 }
 
 s32 TObjEneDubchik::get_int_parameter(s32 i) {
-    return dubchik_behavior_params_by_variant[variant]->int_params[i];
+    return dubchik_movement_params[variant]->int_params[i];
 }
 
 f32 TObjEneDubchik::get_float_parameter(s32 i) {
-    return dubchik_behavior_params_by_variant[variant]->float_params[i];
+    return dubchik_movement_params[variant]->float_params[i];
 }
 
 void TObjEneDubchik::run_move_action() {}
@@ -193,8 +193,8 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     set_action_table(action_table);
     init_collision_body_parts(this, dubchik_collision_body, 1);
     movementParameters = &dubchik_movement;
-    bind_enemy_combat_stats(dubchik_base_params_by_variant[variant], dubchik_attack_params_by_variant[variant],
-                            dubchik_resistance_params_by_variant[variant]);
+    bind_enemy_combat_stats(dubchik_stats_params[variant], dubchik_attack_params[variant],
+                            dubchik_resistance_params[variant]);
     load_params();
     requested_action = 5;
     set_animation(requested_action);
@@ -286,10 +286,10 @@ void TObjEneDubchik::load_resources() {
     t[1] = p;
     t[1]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 7), 46, 50);
     for (i = 0; i < 2; i++) {
-        dubchik_base_params_by_variant[i] = register_boss(i + 27);
-        dubchik_attack_params_by_variant[i] = dispatch_shared_handler_b(i + 27);
-        dubchik_resistance_params_by_variant[i] = register_object(i + 27);
-        dubchik_behavior_params_by_variant[i] = (TObjEneDubchikBehaviorParams *)dispatch_shared_handler_a(i + 27);
+        dubchik_stats_params[i] = get_battle_stats_params(i + 27);
+        dubchik_attack_params[i] = get_battle_attack_params(i + 27);
+        dubchik_resistance_params[i] = get_battle_resistance_params(i + 27);
+        dubchik_movement_params[i] = (TObjEneDubchikBehaviorParams *)get_battle_movement_params(i + 27);
     }
     mdl = dubchik_resource->models[0].model;
     for (i = 0; i < ARRAY_COUNT(dubchik_part_root_node_ids); i++) {
@@ -521,7 +521,7 @@ void TObjEneDubchik::update_chase() {
         break;
     case STATE_ENTER:
         behavior_flags |= 0x01800000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         if ((s32)previous_action != MODE_WAIT) {
             if (!TObjEneDD::check_v2_mode()) {
                 if (collapsed != 0) {
@@ -577,7 +577,7 @@ void TObjEneDubchik::update_chase() {
             update_if_active(MODE_WAIT);
         }
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         break;
     }
@@ -646,7 +646,7 @@ void TObjEneDubchik::update_knockback() {
         return;
     }
     apply_actor_gravity(this, NULL, 0.0f);
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
 }
 
@@ -770,7 +770,7 @@ void TObjEneDubchik::update_fall_apart() {
         break;
     }
     apply_actor_gravity(this, NULL, 0.0f);
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
 }
 
@@ -819,7 +819,7 @@ void TObjEneDubchik::update_scratch() {
                 }
             }
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         h0 = dubchik_scratch_trail0_points[collapsed]->lookup(frame);
         h1 = dubchik_scratch_trail1_points[collapsed]->lookup(frame);
@@ -886,7 +886,7 @@ void TObjEneDubchik::update_shoot() {
         }
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         fire = 0;
         if (collapsed != 0) {
@@ -910,7 +910,7 @@ void TObjEneDubchik::update_shoot() {
             enemy_turn_toward_dest(movementParameters->turn_speed);
         }
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         render_anim_model_at_pos();
         get_anim_node_position(34, &muzzle_position);
@@ -931,7 +931,7 @@ void TObjEneDubchik::update_shoot() {
     case SHOOT_STEP_RECOIL:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         if (shot_count > 0) {
             if (collapsed != 0) {
@@ -950,7 +950,7 @@ void TObjEneDubchik::update_shoot() {
         break;
     case SHOOT_STEP_PAUSE:
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         timer -= 1;
         if (timer <= 0) {
@@ -959,7 +959,7 @@ void TObjEneDubchik::update_shoot() {
         break;
     case SHOOT_STEP_REST:
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         timer -= 1;
         if (timer <= 0) {
@@ -1052,7 +1052,7 @@ void TObjEneDubchik::update_return_home() {
     case STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         if (collapsed != 0) {
             speed = get_float_parameter(2);
@@ -1112,7 +1112,7 @@ void TObjEneDubchik::apply_broken_part_visibility() {
 
 s32 TObjEneDubchik::update_shock_clock() {
     if (TObjChara::update_shock_clock() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -1120,13 +1120,13 @@ s32 TObjEneDubchik::update_shock_clock() {
 
 s32 TObjEneDubchik::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneDubchik::clear_state7_flag() {
+void TObjEneDubchik::cancel_appearance() {
     if (next_action == MODE_APPEAR) {
         behavior_flags &= ~0x1;
         update_if_active(MODE_WAIT);

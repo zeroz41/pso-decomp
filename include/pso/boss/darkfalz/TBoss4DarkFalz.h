@@ -84,7 +84,7 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void spawn_type1();
     void update_intro_demo();
     void start_effect();
-    void spawn_trap();
+    void play_zako_sound();
     void check_timeout();
     void init_timer();
     void start_demo();

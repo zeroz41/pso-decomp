@@ -82,7 +82,7 @@ WindowDescriptor lock_on_window_descriptor = {
 TWindowLockOn::TWindowLockOn(s32 player, u16 id)
     : TWindowBase(&lock_on_window_descriptor, player, get_window_layout_position(30)) {
     this->m_name = class_name;
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         this->scale = 0.7f;
         this->height_scale = 0.7f;
     } else {
@@ -334,7 +334,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         return 0;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        if (((TObjChara *)actor)->obj_isState3_324() || ((TObjPlayer *)actor)->is_script_controlled()) {
+        if (((TObjChara *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;

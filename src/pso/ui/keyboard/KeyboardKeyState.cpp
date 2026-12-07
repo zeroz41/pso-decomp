@@ -41,7 +41,7 @@ void KeyboardKeyState::reset_input() {
 void KeyboardKeyState::reset_state() {
     s32 i;
     port = 4;
-    mode = KEYBOARD_LAYOUT_US;
+    layout = KEYBOARD_LAYOUT_US;
     clear_key_state();
     reset_keys();
     for (i = 0; i < 4; i++) {
@@ -164,7 +164,7 @@ void KeyboardKeyState::reset_inactive_keys() {
 
 void KeyboardKeyState::push_key_to_buffer(u8 key) {
     u8 count;
-    if ((hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP && key == 0x5B) || (u8)(key - 0x54) <= 2 ||
+    if ((hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP && key == 0x5B) || (u8)(key - 0x54) <= 2 ||
         key == 0x57) {
         return;
     }
@@ -175,8 +175,8 @@ void KeyboardKeyState::push_key_to_buffer(u8 key) {
     }
 }
 
-u8 KeyboardKeyState::get_key_state() {
-    return mode;
+u8 KeyboardKeyState::get_layout() {
+    return layout;
 }
 
 s32 KeyboardKeyState::is_key_pressed(u8 key) {
@@ -219,8 +219,8 @@ s32 KeyboardKeyState::is_alt_held() {
 }
 
 s32 KeyboardKeyState::is_menu_key_held() {
-    if ((hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_JP) ||
-        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_US)) {
+    if ((hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_JP) ||
+        (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_US)) {
         return 0;
     }
     return is_key_pressed(0x5B) != 0;
@@ -230,12 +230,12 @@ s32 KeyboardKeyState::is_control_held() {
     if (is_key_pressed(0x56)) {
         return 1;
     }
-    if (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_JP) {
+    if (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_JP) {
         return 0;
     }
-    if ((hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_FR) ||
-        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_ES) ||
-        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_DE)) {
+    if ((hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_FR) ||
+        (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_ES) ||
+        (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         return 0;
     }
     return is_key_pressed(0x5B) != 0;
@@ -302,7 +302,7 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
             raw_count++;
         }
     }
-    mode = get_keyboard_port_layout(port_index);
+    layout = get_keyboard_port_layout(port_index);
     port = port_index;
     return 1;
 }

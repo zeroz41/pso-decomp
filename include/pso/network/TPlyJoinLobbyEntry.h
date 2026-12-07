@@ -17,7 +17,7 @@ struct TWindowMakeTeam;
 struct TWindowMenu;
 
 extern TWindowMenu *TLobby_warp_menu_window;
-extern TWindowMenu *lobby_com_card_window;
+extern TWindowMenu *lobby_submenu_window;
 extern TWindowMenu *lobby_make_team_menu_window;
 extern TWindowMakeTeam *lobby_make_team_window;
 extern TWindowMenu *lobby_keyboard_prompt_window;

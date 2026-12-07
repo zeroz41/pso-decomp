@@ -9,9 +9,9 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 
 extern "C" {
-extern const DragonBulletParticles dragon_bullet_particles_mode1 = { 0x224, 0x226, 0x229 };
-extern const DragonBulletParticles dragon_bullet_particles_mode2 = { 0x21A, 0x218, 0x229 };
-extern const DragonBulletParticles dragon_bullet_particles_mode3 = { 0x20A, 0x206, 0x209 };
+extern const DragonBulletParticles dragon_bullet_particles_fire = { 0x224, 0x226, 0x229 };
+extern const DragonBulletParticles dragon_bullet_particles_ice = { 0x21A, 0x218, 0x229 };
+extern const DragonBulletParticles dragon_bullet_particles_thunder = { 0x20A, 0x206, 0x209 };
 }
 const char TBoss8DragonEffBullet::class_name_string[] = "TBoss8DragonEffBullet";
 const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_string;
@@ -19,7 +19,7 @@ const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_stri
 #pragma push
 #pragma pool_data off
 
-TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 bullet_mode,
+TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 kind,
                                              u16 entity_id)
     : TObject(parent) {
     m_name = name;
@@ -30,20 +30,20 @@ TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
     traveled_distance = 0.0f;
     lifetime = 0;
     state = GOL_DRAGON_BULLET_STATE_FLIGHT;
-    mode = bullet_mode;
+    attack_kind = kind;
     owner_id = entity_id;
     trail = NULL;
     secondary_emitter = NULL;
     play_sound_effect(0x4003B20B, &position, 0, 0);
-    switch (mode) {
+    switch (attack_kind) {
     case ATTACK_KIND_FIRE:
-        particles = &dragon_bullet_particles_mode1;
+        particles = &dragon_bullet_particles_fire;
         break;
     case ATTACK_KIND_ICE:
-        particles = &dragon_bullet_particles_mode2;
+        particles = &dragon_bullet_particles_ice;
         break;
     case ATTACK_KIND_THUNDER:
-        particles = &dragon_bullet_particles_mode3;
+        particles = &dragon_bullet_particles_thunder;
         break;
     }
 }
@@ -80,7 +80,7 @@ void TBoss8DragonEffBullet::run_task() {
             trail =
                 spawn_continuous_particle_effect_with_flags(&position, particles->trail, PARTICLE_FLAG_ANY_DISTANCE);
         }
-        if (mode == ATTACK_KIND_THUNDER && secondary_emitter == NULL) {
+        if (attack_kind == ATTACK_KIND_THUNDER && secondary_emitter == NULL) {
             secondary_emitter = spawn_continuous_particle_effect_with_flags(&position, 516, PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (trail != NULL) {
@@ -104,7 +104,7 @@ void TBoss8DragonEffBullet::run_task() {
                 trail = NULL;
             }
             play_sound_effect(0x4003AD0C, &position, 0, 0);
-            ((TBoss8Dragon *)get_enemy_entity(owner_id))->apply_fireball_impact_damage(&position, mode);
+            ((TBoss8Dragon *)get_enemy_entity(owner_id))->apply_fireball_impact_damage(&position, attack_kind);
         }
         if (lifetime <= 2) {
             spawn_particle_effect_with_flags(&position, particles->burst, PARTICLE_FLAG_ANY_DISTANCE);

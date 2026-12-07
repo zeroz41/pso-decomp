@@ -9,7 +9,7 @@
 // player (CAPTURE), can be hit (HIT) and breaks apart (BREAKUP).
 class TObjVoloptCage : public TObjEnemyCustom {
 public:
-    // The modes, named after their handlers in update_state; run_hit_reaction requests MODE_HIT.
+    // The modes, named after their handlers in dispatch_state; run_hit_reaction requests MODE_HIT.
     enum mode_id {
         MODE_CAPTURE = 1,
         MODE_HIT = 4,
@@ -26,12 +26,12 @@ public:
     virtual void render();
 
     void update_breakup();
-    void update_collision_state();
+    void update_hit();
     void update_capture();
     void update_rise();
     void damage_caged_player();
 
-    void update_state();
+    void dispatch_state();
     static void destroy();
     static void init_break_model();
     static s32 get_int_param(s32 index);
@@ -42,7 +42,7 @@ LAYOUT_ASSERT(TObjVoloptCage_size, sizeof(TObjVoloptCage) == 0x394);
 
 struct BreakUpParamRow;
 extern BreakUpParamRow volopt_cage_breakup_params;
-extern player_stats *volopt_cage_combat_stats;
+extern player_stats *volopt_cage_stats_params;
 
 // Same layout as the P02 table (VoloptP02Params): floats first, ints at 0x18.
 struct VoloptCageParams {
@@ -50,10 +50,10 @@ struct VoloptCageParams {
     s32 int_params[6];
 };
 
-extern VoloptCageParams *volopt_cage_params;
+extern VoloptCageParams *volopt_cage_movement_params;
 
-void obj_set_flag_20000(TObjBase *actor);
-void obj_clear_flag30_20000(TObjBase *actor);
+void disable_actions(TObjBase *actor);
+void enable_actions(TObjBase *actor);
 
 void set_volopt_cage_flag();
 

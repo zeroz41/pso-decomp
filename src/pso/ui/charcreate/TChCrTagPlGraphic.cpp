@@ -61,7 +61,7 @@ TChCrTagPlGraphic::TChCrTagPlGraphic(TObject *parent, s32 index) : TChCrTag(pare
 TChCrTagPlGraphic::~TChCrTagPlGraphic() {}
 
 s32 TChCrTagPlGraphic::is_selected() {
-    switch (TChCrCharSelect::get_selected_index()) {
+    switch (TChCrCharSelect::get_input_mode()) {
     case CHAR_SELECT_INPUT_CURSOR:
         if (m_index / 4 == TChCrCharSelect::get_selected_char()) {
             return 1;
@@ -89,7 +89,7 @@ void TChCrTagPlGraphic::update_layout() {
 
     e = &tag_player_graphic_layout_table[this->m_index];
     this->m_alpha = this->m_fade * this->m_highlight;
-    switch (TChCrCharSelect::get_selected_index()) {
+    switch (TChCrCharSelect::get_input_mode()) {
     case CHAR_SELECT_INPUT_CURSOR:
         FUSED_ADD_TO(this->m_depth, 0.25f, e->m_depth - this->m_depth);
         this->m_scale = __fmadds(0.25f, e->m_scale - this->m_scale, this->m_scale);

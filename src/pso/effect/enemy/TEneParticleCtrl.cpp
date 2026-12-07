@@ -40,9 +40,9 @@ TEneParticleCtrl::~TEneParticleCtrl() {
     free_collision_body_parts(this);
 }
 
-void TEneParticleCtrl::free_particle_ctrl() {
+void TEneParticleCtrl::skip_next_run() {
     if (particle)
-        particle->enable();
+        particle->skip_next_run();
 }
 
 void TEneParticleCtrl::set_param(s32 index) {

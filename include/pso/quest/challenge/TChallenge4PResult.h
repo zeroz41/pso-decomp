@@ -9,7 +9,7 @@ struct TWindowMessagePage;
 
 class TChallenge4PResult : public TObject {
 public:
-    // state_1c, named after run_task's handlers. ITEM_SELECT has no handler: the state waits
+    // state, named after run_task's handlers. ITEM_SELECT has no handler: the state waits
     // while a TChallenge4PItemSelect is open, whose callback (resume_challenge_result_processing) sets
     // HANDLE_RESULT_CODE again.
     enum state_id {
@@ -18,20 +18,20 @@ public:
         STATE_UPDATE_WAIT_INPUT = 2,
         STATE_QUEUE_DESTRUCTION = 3,
         STATE_ITEM_SELECT = 4,
-        STATE_WAIT_FOR_REWARD_MESSAGE = 5,
+        STATE_WAIT_FOR_MESSAGE = 5,
     };
 
     TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode);
     virtual ~TChallenge4PResult();
-    void wait_for_reward_message();
-    void handle_second_reward();
-    void handle_first_reward();
+    void wait_for_message();
+    void handle_rank_a_reward();
+    void handle_rank_b_reward();
     void finish_result();
     virtual void run_task();
     void show_message(const char *text);
-    void handle_third_reward();
+    void handle_rank_s_reward();
     s32 get_slot_index();
-    state_id state_1c;
+    state_id state;
     s32 wait_frames;
     u16 slot_index;
     u8 pad_26[2];
@@ -46,9 +46,9 @@ public:
     static void clear_slot_entries();
     void set_entry_item(TItemData *item, s32 slot);
     void close_window();
-    void init_timer();
-    void init_result_state();
-    void init();
+    void show_prize_error();
+    void show_inventory_full();
+    void show_prize_already_received();
     void queue_destruction();
     void update_wait_input();
     void handle_result_code();
@@ -60,7 +60,7 @@ public:
 
 #include <stddef.h>
 LAYOUT_ASSERT(TChallenge4PResult_size, sizeof(TChallenge4PResult) == 0x7c);
-LAYOUT_ASSERT(TChallenge4PResult_state_1c_offset, offsetof(TChallenge4PResult, state_1c) == 0x1c);
+LAYOUT_ASSERT(TChallenge4PResult_state_offset, offsetof(TChallenge4PResult, state) == 0x1c);
 LAYOUT_ASSERT(TChallenge4PResult_slot_index_offset, offsetof(TChallenge4PResult, slot_index) == 0x24);
 LAYOUT_ASSERT(TChallenge4PResult_message_window_offset, offsetof(TChallenge4PResult, message_window) == 0x2c);
 

@@ -227,12 +227,12 @@ void TPhotonPilla::spawn_laser() {
 void TPhotonPilla::apply_photon_blast_effects() {
     s32 index;
 
-    clear_battle_param_slots();
+    clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         index = 0;
         do {
-            TObjChara *player = TObjPlayer::get_battle_param(index);
+            TObjChara *player = TObjPlayer::get_hit_actor(index);
             if (player != NULL) {
                 queue_photon_blast_hit(player->get_entity_id(), 2, 0, power);
             }

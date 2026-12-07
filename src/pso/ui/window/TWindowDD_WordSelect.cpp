@@ -38,9 +38,9 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
+s32 TWindowDD::get_entry_value_french(u32 select_state, s32 entry_id, s32 value_index) {
     s32 v;
-    switch (mode) {
+    switch (select_state) {
     case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
         if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
@@ -125,9 +125,9 @@ s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
     return v;
 }
 
-s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
+s32 TWindowDD::get_entry_value_german(u32 select_state, s32 entry_id, s32 value_index) {
     s32 v;
-    switch (mode) {
+    switch (select_state) {
     case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
         if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
@@ -212,9 +212,9 @@ s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
     return v;
 }
 
-s32 TWindowDD::get_entry_value_spanish(u32 mode, s32 entry_id, s32 value_index) {
+s32 TWindowDD::get_entry_value_spanish(u32 select_state, s32 entry_id, s32 value_index) {
     s32 v;
-    switch (mode) {
+    switch (select_state) {
     case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
         if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
@@ -1178,9 +1178,9 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
     return pos;
 }
 
-s32 TWindowDD::get_entry_value_english(u32 mode, s32 entry_id, s32 value_index) {
+s32 TWindowDD::get_entry_value_english(u32 select_state, s32 entry_id, s32 value_index) {
     s32 v;
-    switch (mode) {
+    switch (select_state) {
     case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
         if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
@@ -1265,11 +1265,11 @@ s32 TWindowDD::get_entry_value_english(u32 mode, s32 entry_id, s32 value_index) 
     return v;
 }
 
-s32 TWindowDD::get_entry_value_japanese(u32 mode, s32 entry_id, s32 value_index) {
+s32 TWindowDD::get_entry_value_japanese(u32 select_state, s32 entry_id, s32 value_index) {
     s32 value;
     s16 resolved_id;
 
-    switch (mode) {
+    switch (select_state) {
     case WORD_SELECT_STATE_FORM:
         value = read_indexed_value(get_initial_word_select_list(), value_index);
         if (value == WORD_SELECT_LIST_CONTEXT_PHRASES) {
@@ -1346,7 +1346,7 @@ void TWindowDD::build_item_list() {
     s16 *b;
     s32 i;
     s32 j;
-    switch (window_mode) {
+    switch (data_language) {
     case LANGUAGE_JAPANESE:
         kind = 0x11;
         id = 0xE;
@@ -1427,7 +1427,7 @@ TWindowDDValueList *TWindowDD::get_element_ptr(s32 index) {
         return NULL;
     }
     if (index == WORD_SELECT_LIST_END_MARKS) {
-        switch ((s32)window_mode) {
+        switch ((s32)data_language) {
         case LANGUAGE_JAPANESE:
             return &TWindowDD::ws_data_base[280];
         default:
@@ -1486,7 +1486,7 @@ void ws_data_load(void) {
     WordSelectDataDEFR *de_data;
     WordSelectDataDEFR *fr_data;
 
-    switch ((s32)TWindowDD::window_mode) {
+    switch ((s32)TWindowDD::data_language) {
     case LANGUAGE_JAPANESE:
         jp_data = (WordSelectDataUS *)load_encrypted_archive_data("ws_data_jp.bin");
         ws_data_jp = jp_data;
@@ -1815,7 +1815,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
             switch (kind) {
             case WORD_SELECT_NUMBER_MESETA:
             case WORD_SELECT_NUMBER_YEARS_OLD:
-                if (kind == WORD_SELECT_NUMBER_YEARS_OLD && TWindowDD::window_mode == LANGUAGE_GERMAN) {
+                if (kind == WORD_SELECT_NUMBER_YEARS_OLD && TWindowDD::data_language == LANGUAGE_GERMAN) {
                     len = strlen(word);
                     s32 need = len + strlen(num) + 1;
                     if (!can_append_chars(need, pos)) {
@@ -1844,7 +1844,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
                     }
                 } else {
                     append_string(num, buf, pos);
-                    if (window_mode != LANGUAGE_JAPANESE) {
+                    if (data_language != LANGUAGE_JAPANESE) {
                         append_char(' ', buf, pos);
                     }
                     append_string(word, buf, pos);
@@ -2032,7 +2032,7 @@ void TWindowDD::update_selection_state() {
 void TWindowDD::refresh_word_select_child_list() {
     s32 next;
 
-    next = dispatch_by_window_mode(this, state, list_ids[0], word_windows[depth]->get_selected_token_index());
+    next = get_entry_value_by_language(this, state, list_ids[0], word_windows[depth]->get_selected_token_index());
     if (next != list_ids[1]) {
         list_ids[1] = next;
         word_windows[depth + 1]->init_child(list_ids[1]);
@@ -2229,18 +2229,18 @@ int TWindowDD::test_input_flag_4() {
     return TWindowDD_check_input_mask(&menu_index, 4);
 }
 
-s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s32 value_index) {
-    switch ((s32)TWindowDD::window_mode) {
+s32 get_entry_value_by_language(TWindowDD *window, u32 state, s32 entry_id, s32 value_index) {
+    switch ((s32)TWindowDD::data_language) {
     case LANGUAGE_JAPANESE:
-        return window->get_entry_value_japanese(window_mode, entry_id, value_index);
+        return window->get_entry_value_japanese(state, entry_id, value_index);
     default:
-        return window->get_entry_value_english(window_mode, entry_id, value_index);
+        return window->get_entry_value_english(state, entry_id, value_index);
     case LANGUAGE_SPANISH:
-        return window->get_entry_value_spanish(window_mode, entry_id, value_index);
+        return window->get_entry_value_spanish(state, entry_id, value_index);
     case LANGUAGE_GERMAN:
-        return window->get_entry_value_german(window_mode, entry_id, value_index);
+        return window->get_entry_value_german(state, entry_id, value_index);
     case LANGUAGE_FRENCH:
-        return window->get_entry_value_french(window_mode, entry_id, value_index);
+        return window->get_entry_value_french(state, entry_id, value_index);
     }
 }
 
@@ -2324,7 +2324,7 @@ s32 TWindowDD::can_append_chars(s32 len, s32 *pos) {
 }
 
 void TWindowDD::format_message(WordSelectMessage *message, char *text, u16 player) {
-    switch ((s32)window_mode) {
+    switch ((s32)data_language) {
     case LANGUAGE_JAPANESE:
         format_entry_text(message, text);
         return;

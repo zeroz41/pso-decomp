@@ -348,7 +348,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
     return 1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row) {
+s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row) {
     LockOnPaletteOverride *forced;
     s32 slot;
     gc_tag *tag;
@@ -357,10 +357,10 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabl
         forced = &player->lock_on_cursor->palette_override;
         if (forced->is_active()) {
             if (get_action_palette_tag_mode(forced) == ACTION_PALETTE_MODE_INTERACT) {
-                if (type == get_action_palette_tag_mode(forced)) {
+                if (mode == get_action_palette_tag_mode(forced)) {
                     return ACTION_PALETTE_SLOT_TARGET;
                 }
-            } else if (matches_type_and_enabled(forced, type, enabled)) {
+            } else if (matches_action_palette_tag(forced, mode, tag_slot)) {
                 return ACTION_PALETTE_SLOT_TARGET;
             }
         }
@@ -369,10 +369,10 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabl
     slot = 0;
     do {
         if (get_action_palette_tag_mode(tag) == ACTION_PALETTE_MODE_INTERACT) {
-            if (type == get_action_palette_tag_mode(tag)) {
+            if (mode == get_action_palette_tag_mode(tag)) {
                 return slot;
             }
-        } else if (matches_type_and_enabled(tag, type, enabled)) {
+        } else if (matches_action_palette_tag(tag, mode, tag_slot)) {
             return slot;
         }
         slot++;
@@ -381,6 +381,6 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabl
     return -1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled) {
-    return find_action_slot(player, type, enabled, get_bank());
+s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
+    return find_action_slot(player, mode, tag_slot, get_bank());
 }

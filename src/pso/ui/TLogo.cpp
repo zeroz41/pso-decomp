@@ -83,15 +83,15 @@ void TLogo::init_logo_scene() {
     TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     set_fallback_main_phase(MAIN_PHASE_LOGO);
-    apply_phase_keyboard_mode();
+    install_phase_reset_callback();
     run_load_callback_table(logo_load_callback_table, sizeof(logo_load_callback_table));
-    if (is_area_transfer_pending()) {
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
-        reset_keyboard_state();
+    if (is_load_reset_pending()) {
+        run_reset_callback();
+        TLobby::clear_reset_callback();
+        clear_load_reset_request();
         return;
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
     create_quad_sprites();
     new TLogo(tl_01);
     new TWindowCtrlMain();

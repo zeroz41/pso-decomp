@@ -26,7 +26,7 @@ struct TObjEneIllGill : public TObjEnemy {
         MODE_WEAPON_ATTACK = 3,
         MODE_CHARGE_ATTACK = 4,
         MODE_SHADOW_ATTACK = 5,
-        // update_state_6: waits out actionTimer and clears ACTOR_FLAG_ATTACK_MISSED (as TObjEnemyCustom's
+        // update_miss: waits out actionTimer and clears ACTOR_FLAG_ATTACK_MISSED (as TObjEnemyCustom's
         // TObjEnemyCustom::MODE_MISS); never set
         MODE_MISS_UNUSED = 6,
         MODE_DAMAGE_RECOVERY = 7,
@@ -114,7 +114,7 @@ struct TObjEneIllGill : public TObjEnemy {
     void clear_charge_hits();
     void update_shadow_attack();
     void update_damage_recovery();
-    void update_state_6();
+    void update_miss();
     void update_weapon_attack();
     void update_forward_movement();
     void update_charge_attack();

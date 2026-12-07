@@ -29,7 +29,7 @@ NJS_TEXLIST *ending_c_wall_texture_list;
 
 s32 TObjEneBalClaw::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_flag_in_state7();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -37,13 +37,13 @@ s32 TObjEneBalClaw::update_action_hold_status() {
 
 s32 TObjEneBalClaw::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_flag_in_state7();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneBalClaw::clear_flag_in_state7() {
+void TObjEneBalClaw::cancel_appearance() {
     if (next_action == MODE_APPEAR) {
         behavior_flags &= ~1;
         update_if_active(MODE_WAIT);

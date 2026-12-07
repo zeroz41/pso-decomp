@@ -7,7 +7,7 @@ void apply_story_quest_unlock_rules(void *unusedDifficulty);
 s32 are_all_story_quests_complete(void);
 void clear_episode1_quest_availability(void *unusedDifficulty);
 void refresh_story_quest_availability(void *p);
-s32 should_record_episode1_quest_completion(void);
+s32 should_show_episode1_secret_ending(void);
 
 // A story quest's two story flags: apply_story_quest_unlock_rules sets available_flag when the
 // quest opens and tests cleared_flag (available_flag + 1) for the quests it requires.

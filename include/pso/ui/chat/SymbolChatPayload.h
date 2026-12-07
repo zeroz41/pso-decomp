@@ -14,7 +14,7 @@ struct SymbolChatPart {
 // Shared by saved presets, stage collision presets and the 6x07 game message.
 struct SymbolChatPayload {
     u32 appearance;
-    u16 facial_parts[4];
+    u16 object_parts[4];
     SymbolChatPart parts[12];
 
     void byteswap_entry();
@@ -23,7 +23,7 @@ struct SymbolChatPayload {
 
 LAYOUT_ASSERT(SymbolChatPartSize, sizeof(SymbolChatPart) == 4);
 LAYOUT_ASSERT(SymbolChatPayloadSize, sizeof(SymbolChatPayload) == 0x3C);
-LAYOUT_ASSERT(SymbolChatPayloadFacialPartsOffset, offsetof(SymbolChatPayload, facial_parts) == 4);
+LAYOUT_ASSERT(SymbolChatPayloadObjectPartsOffset, offsetof(SymbolChatPayload, object_parts) == 4);
 LAYOUT_ASSERT(SymbolChatPayloadPartsOffset, offsetof(SymbolChatPayload, parts) == 0xC);
 
 #endif

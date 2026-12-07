@@ -50,7 +50,7 @@ TWindowDeposit::TWindowDeposit(s16 client)
     amount->x = 96.0f + (12.0f + (8.0f + text_width));
     target_size[0] = get_base_y(width);
     save_position();
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         scale[0] = 0.75f;
         scale[1] = 0.75f;
     } else {

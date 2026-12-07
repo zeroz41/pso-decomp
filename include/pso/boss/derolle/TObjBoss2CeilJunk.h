@@ -8,7 +8,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 // A piece of the ceiling that drops during the De Rol Le fight: it falls onto the ground
-// spawn_effect finds under it (hitting players on the way) and bounces and fades, or into
+// adjust_to_ground_with_normal finds under it (hitting players on the way) and bounces and fades, or into
 // the water when there is none.
 struct TObjBoss2CeilJunk : public TObjBase {
     // Values of state.
@@ -28,7 +28,7 @@ struct TObjBoss2CeilJunk : public TObjBase {
 
     // prev_position holds the ground point under it and home_position.y its resting height.
     Vec velocity;
-    Vec ground_normal; // spawn_effect's surface normal, the shadow's orientation
+    Vec ground_normal; // adjust_to_ground_with_normal's surface normal, the shadow's orientation
     state_id state;
     s32 kind;       // index into the model, height and radius tables
     s32 fade_timer; // frames since the bounce; it fades out after 10

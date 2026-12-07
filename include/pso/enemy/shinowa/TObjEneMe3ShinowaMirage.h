@@ -51,11 +51,11 @@ struct TObjEneMe3ShinowaMirage : public TObjEneMe3Shinowa {
     static SampledMotionPoints *sword_trail_b;
     static SampledMotionPoints *attack_trail;
     static Vec node_origin;
-    // Per-variant parameter tables fetched from TLobby.
-    static player_stats *base_params_by_variant[2];
-    static AttackParams *attack_params_by_variant[2];
-    static ActorParamBlock *resistance_params_by_variant[2];
-    static TObjEneMe3ShinowaParams *mirage_info_table[2];
+    // Per-variant battle-param rows.
+    static player_stats *battle_stats_params[2];
+    static AttackParams *battle_attack_params[2];
+    static ActorParamBlock *battle_resistance_params[2];
+    static TObjEneMe3ShinowaParams *battle_movement_params[2];
     // Copy of the model's texture list (the mirage swaps the first three texture addresses).
     static NJS_TEXLIST alternate_texture_list;
     static Vec body_node_position;

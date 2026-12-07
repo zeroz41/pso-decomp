@@ -342,7 +342,7 @@ TWindowCtrl::~TWindowCtrl() {
 void TWindowCtrl::run_task() {
     update_open_sequence();
     update();
-    update_game_modes();
+    update_trade_session();
 }
 
 void TWindowCtrl::render() {}
@@ -394,7 +394,7 @@ void TWindowCtrl::update_party_status_rows() {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || has_player_active_menu(local_client_id) || is_slot_suppressed(local_client_id) ||
                 is_flag_bit2_set() || pl->is_script_controlled() ||
-                (pl->obj_isState3_324() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
+                (pl->is_local_npc() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
                 w->request_close();
             } else {
                 w->request_show();
@@ -487,7 +487,7 @@ void TWindowCtrl::handle_controller() {
     if ((get_current_floor_area() == AREA_LOBBY) && !is_slot_suppressed(local_client_id) &&
         !is_client_main_menu_disabled(local_client_id) && !has_player_active_menu(local_client_id) &&
         test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id))) {
-        advance_card_status(local_client_id);
+        advance_player_status_text_mode(local_client_id);
     }
 }
 
@@ -1051,7 +1051,7 @@ void TWindowCtrl::get_speaker_balloon_anchor(u16 id, f32 *height, char **name) {
     } else {
         *height = 0.92f * q->proportions;
     }
-    if (obj->obj_isState2_324() || obj->is_locally_controlled()) {
+    if (obj->is_remotely_controlled() || obj->is_locally_controlled()) {
         char *p = obj->appearance.name;
         if (p == NULL) {
             *name = 0;
@@ -1189,7 +1189,7 @@ void send_card_window_state() {
     CharacterSaveRecord *card;
 
     card = get_character_save_record(0xFFFF);
-    parameters.disabled = TLobby::open_hard_keyboard(local_client_id) ? 1 : 0;
+    parameters.disabled = TLobby::is_choice_search_disabled(local_client_id) ? 1 : 0;
     copy_choice_search_selections(card->choice_search.entries, &parameters);
     TLobby::protocol_instance->send_choice_search_parameters(parameters);
 }

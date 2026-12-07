@@ -123,14 +123,14 @@ void TItemEffShieldAura::run_task() {
         }
         item = player->get_equipped_weapon();
         if (particle != NULL) {
-            s32 hidden = 0;
+            s32 show_aura = 0;
             if (item != NULL && item->get_item_group() == WEAPON_GROUP_DELSABERS_BUSTER) {
-                hidden = 1;
+                show_aura = 1;
             }
-            if (hidden != 0) {
-                particle->clear_active_flag();
+            if (show_aura != 0) {
+                particle->cancel_skip_next_run();
             } else {
-                particle->enable();
+                particle->skip_next_run();
             }
             particle->set_position(&position);
         }

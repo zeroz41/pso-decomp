@@ -275,7 +275,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara(tl_05) {
     model = get_bml_model(vs2_wall01_bml_resource, 6);
     texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
     init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     register_object_by_id();
     mode = MODE_INTACT;
     view_range = 800.0f;
@@ -376,7 +376,7 @@ f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
 void TOVS2Wall01::break_wall() {
     s32 index;
 
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     index = 7;
     do {
         spawn_debris(index);
@@ -459,7 +459,7 @@ void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
     }
     o = (TOVS2Wall01 *)find_entity_by_id(id);
     if (o != NULL) {
-        if (!o->check_value_equals(vs2_wall01_class_name)) {
+        if (!o->has_name(vs2_wall01_class_name)) {
             return;
         }
         switch (wall_hit_packet->update_reason) {

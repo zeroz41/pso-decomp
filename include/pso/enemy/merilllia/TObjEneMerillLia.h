@@ -5,8 +5,8 @@
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-// The row of merill_lia_behavior_params a Merill Lia's subtype picks (what
-// dispatch_shared_handler_a(74 + subtype) returns).
+// The row of merill_lia_battle_movement_params a Merill Lia's subtype picks (what
+// get_battle_movement_params(74 + subtype) returns).
 struct MerillLiaBehaviorParams {
     f32 far_move_speed;
     f32 far_anim_speed;

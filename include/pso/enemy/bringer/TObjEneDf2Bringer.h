@@ -13,7 +13,7 @@ class TObjEneDf2Bringer_Eff_TpAbsorb1;
 class TAttackTraceStrip;
 class TParticleCtrl;
 
-// The Bringer's tuning row (dispatch_shared_handler_a(13)).
+// The Bringer's tuning row (get_battle_movement_params(13)).
 struct BringerParameters {
     f32 rush_speed;    // the charge's speed, decaying from here once it stops
     f32 walk_speed;    // the approach
@@ -104,7 +104,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void render();
     void run_task();
     void update_emerge_state(s32 reason);
-    void handle_state(s32 reason);
+    void update_init_state(s32 reason);
     s32 check_stage_advance();
     void update_death_state(s32 reason);
     void update_damage_state(s32 reason);

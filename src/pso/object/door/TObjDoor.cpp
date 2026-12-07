@@ -128,7 +128,7 @@ void TObjDoor::run_task() {
     state_id saved = this->state;
     if (door_masterkey_on != 0) {
         this->state = STATE_LOCKED;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     } else {
         update_state();
     }
@@ -155,7 +155,7 @@ void TObjDoor::update_state() {
             else
                 this->state = STATE_UNLOCK_CAMERA;
         }
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         return;
     case STATE_UNLOCK_CAMERA:
         if (this->cameraMode == CAMERA_PENDING && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
@@ -180,11 +180,11 @@ void TObjDoor::update_state() {
         }
         return;
     case STATE_CLOSED:
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         if (check_player_door_proximity(this, 0, 70.0f)) {
             this->frame = 0.0f;
             this->state = STATE_OPENING;
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
         break;
     case STATE_OPENING:
@@ -204,10 +204,10 @@ void TObjDoor::update_state() {
         }
         break;
     case STATE_OPEN:
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         if (check_player_door_proximity(this, 1, 100.0f)) {
             this->state = STATE_CLOSING;
-            set_indexed_flags(0, COLLISION_BODY_ENABLED);
+            set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
         break;
     }

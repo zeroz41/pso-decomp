@@ -13,7 +13,7 @@ class TParticleCtrl;
 
 struct TObjEneSlimeOne : public TObjEnemy {
     // States named after their {enter, update} pairs in slime_one_state_table (EMERGE: the state before the scan,
-    // DIVE: update_dive_timer, MISS: run_miss_reaction).
+    // MISS: run_miss_reaction).
     enum state_id {
         STATE_WAIT_SEARCH = 0,
         STATE_GROW = 1,
@@ -33,14 +33,14 @@ struct TObjEneSlimeOne : public TObjEnemy {
         STATE_COUNT = 15,
     };
 
-    // What set_display_mode sets up: the collision body flags and targetable.
-    enum display_mode_id {
+    // What set_collision_mode sets up: the collision body flags and targetable.
+    enum collision_mode_id {
         // Ignores players and enemies and does not respond to them; invulnerable, no lock-on.
-        DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE = 0,
+        COLLISION_MODE_UNTARGETABLE_NO_RESPONSE = 0,
         // Ignores players and enemies; invulnerable, no lock-on.
-        DISPLAY_MODE_UNTARGETABLE = 1,
+        COLLISION_MODE_UNTARGETABLE = 1,
         // Full collision; a lock-on candidate.
-        DISPLAY_MODE_TARGETABLE = 2,
+        COLLISION_MODE_TARGETABLE = 2,
     };
 
     TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data);
@@ -74,13 +74,13 @@ struct TObjEneSlimeOne : public TObjEnemy {
     Vec attack_position;
     Vec launch_velocity;     // the ctor's start vector; falls by 0.075 per frame, added to position
     TParticleCtrl *particle; // TParticleCtrl, released in the dtor
-    // 1 only in DISPLAY_MODE_TARGETABLE (fully out): run_task submits it as a lock-on candidate; while 0,
-    // clear_child_flag clears COLLISION_BODY_ENABLED.
+    // 1 only in COLLISION_MODE_TARGETABLE (fully out): run_task submits it as a lock-on candidate; while 0,
+    // clear_body_flag_if_untargetable clears COLLISION_BODY_ENABLED.
     u32 targetable;
     TObjEneSlime *parent_slime; // the ctor's spawner; try_spawn_child is called on it when this one is hit
     s32 variant;
-    s32 get_attack_target();
-    s32 is_in_water_bomb_states();
+    s32 get_variant();
+    s32 is_in_reaction_state();
     static BmlResource *get_instance();
     int is_timer_active();
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
@@ -88,10 +88,10 @@ struct TObjEneSlimeOne : public TObjEnemy {
     void clear_parent_slime();
     void set_random_timer_15();
     void set_random_timer(s32 minimum, s32 range);
-    void set_display_mode(display_mode_id mode);
+    void set_collision_mode(collision_mode_id mode);
     s32 project_to_ground();
-    void clear_child_flag();
-    void set_target_flag_bit0();
+    void clear_body_flag_if_untargetable();
+    void set_body_flag();
     static TObjEneSlimeOne *create(TObjEneSlime *owner, EnemyPlacement *set_data, const Vec *velocity);
     static TObjEneSlimeOne *create(TObjEneSlime *owner, EnemyPlacement *set_data);
     void set_state(s32 new_state);
@@ -105,34 +105,34 @@ struct TObjEneSlimeOne : public TObjEnemy {
     // landing, then GROW). render ends with render_trail.
     void update_launched();
     void enter_launched();
-    void update_effect_fade_lifetime();
+    void update_death();
     void enter_death();
     void update_damage();
-    void init_split_effect();
-    void update_tick();
-    void reset_display_state();
-    void tick_timer();
-    void start_tail_attack();
-    void update_water_bomb_timer();
-    void begin_appear();
+    void enter_damage();
+    void update_miss();
+    void enter_miss();
+    void update_tail_attack();
+    void enter_tail_attack();
+    void update_water_bomb();
+    void enter_water_bomb();
     void update_approach();
     void enter_approach();
     void update_aim_at_enemy();
-    void init_slime_state();
+    void enter_aim_at_enemy();
     void update_scan();
     void enter_scan();
-    void update_dive_timer();
-    void enter_appear_state();
-    void update_slime_timer();
-    void enter_slime_state();
+    void update_dive();
+    void enter_dive();
+    void update_emerge();
+    void enter_emerge();
     void update_slide();
     void enter_slide();
     void update_shrink();
-    void init_slime_display();
+    void enter_shrink();
     void update_grow();
-    void reset_display();
+    void enter_grow();
     void update_wait_search();
-    void init_state();
+    void enter_wait_search();
 };
 
 LAYOUT_ASSERT(SlimeOneAnimationOffset, offsetof(TObjEneSlimeOne, animation) == 0x388);

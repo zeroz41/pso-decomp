@@ -198,7 +198,7 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     if ((u32)hp < v) {
         v = hp;
     }
-    if (p->obj_isState2_324()) {
+    if (p->is_remotely_controlled()) {
         return v;
     }
     hp -= v;
@@ -350,7 +350,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
     TObjPlayer *p;
     s32 i;
     f32 k;
-    if (is_boss6_ship_door_open()) {
+    if (is_boss6_thanks_ready()) {
         play_sound_effect(0x40033231, 0, 0, 0);
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
@@ -616,7 +616,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     s32 i;
     TObjPlayer *p;
     f32 d;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (is_in_olga_flow_area(p) && p->is_locally_controlled()) {
@@ -851,7 +851,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     }
     player->set_position_from(pos);
     player->save_previous_position();
-    player->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
+    player->set_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 
@@ -952,9 +952,9 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    base_params = register_boss(44);
-    attack_params = dispatch_shared_handler_b(44);
-    resistance_params = register_object(44);
+    base_params = get_battle_stats_params(44);
+    attack_params = get_battle_attack_params(44);
+    resistance_params = get_battle_resistance_params(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
     actorFlags |= ACTOR_FLAG_HIDDEN;

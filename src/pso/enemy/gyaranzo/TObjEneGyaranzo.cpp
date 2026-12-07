@@ -127,11 +127,11 @@ BreakUpParamRow gyaranzo_death_breakup_params = {
     20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f,
 };
 
-player_stats *gyaranzo_boss_stats_handle;
+player_stats *gyaranzo_stats_params;
 
-AttackParams *gyaranzo_boss_stats_ptr_b;
+AttackParams *gyaranzo_attack_params;
 
-ActorParamBlock *gyaranzo_object_handle;
+ActorParamBlock *gyaranzo_resistance_params;
 
 GyaranzoParameters *gyaranzo_missile_param_table;
 
@@ -165,7 +165,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     init_collision_body_parts(this, gyaranzo_collision_bodies, 1);
     variant = 0;
     movementParameters = &gyaranzo_move_params;
-    bind_enemy_combat_stats(gyaranzo_boss_stats_handle, gyaranzo_boss_stats_ptr_b, gyaranzo_object_handle);
+    bind_enemy_combat_stats(gyaranzo_stats_params, gyaranzo_attack_params, gyaranzo_resistance_params);
     init_params_from_table();
     requested_action = 0;
     set_animation(requested_action);
@@ -223,10 +223,10 @@ void TObjEneGyaranzo::load_resources() {
     gyaranzo_broken_node13 = find_model_node(gyaranzo_bml_resource->models[3].model, 13);
     gyaranzo_breakup_model_obj =
         new TBreakUpMdlData(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
-    gyaranzo_boss_stats_handle = register_boss(29);
-    gyaranzo_boss_stats_ptr_b = dispatch_shared_handler_b(29);
-    gyaranzo_object_handle = register_object(29);
-    gyaranzo_missile_param_table = (GyaranzoParameters *)dispatch_shared_handler_a(29);
+    gyaranzo_stats_params = get_battle_stats_params(29);
+    gyaranzo_attack_params = get_battle_attack_params(29);
+    gyaranzo_resistance_params = get_battle_resistance_params(29);
+    gyaranzo_missile_param_table = (GyaranzoParameters *)get_battle_movement_params(29);
     {
         NpcAnimationBinding pos = { NULL, gyaranzo_action_table, 0, 1, 8 };
         pos.motions = gyaranzo_bml_resource->motions;
@@ -283,7 +283,7 @@ void TObjEneGyaranzo::run_task() {
 void TObjEneGyaranzo::dispatch_state_update() {
     switch (mode) {
     case MODE_IDLE:
-        update_state();
+        update_idle();
         return;
     case MODE_CHASE:
         update_chase_target();
@@ -304,7 +304,7 @@ void TObjEneGyaranzo::dispatch_state_update() {
         update_chase_target();
         return;
     case MODE_RETURN_HOME:
-        update_walk_to_target();
+        update_return_home();
         break;
     }
 }
@@ -436,7 +436,7 @@ void TObjEneGyaranzo::update_chase_target() {
         bodies->flags &=
             ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT);
         actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         chase_distance = 0.0f;
         mine_drop_distance = 0.0f;
         requested_action = 1;
@@ -953,7 +953,7 @@ void TObjEneGyaranzo::init_params_from_table() {
 }
 
 // TObjEneGyaranzo::MODE_RETURN_HOME: walk back to home_position, then resume through update_if_active.
-void TObjEneGyaranzo::update_walk_to_target() {
+void TObjEneGyaranzo::update_return_home() {
     switch ((s32)state) {
     case STATE_LEAVE:
         break;
@@ -981,7 +981,7 @@ void TObjEneGyaranzo::update_walk_to_target() {
 
 s32 TObjEneGyaranzo::update_shock_clock() {
     if (TObjChara::update_shock_clock() != 0) {
-        clear_flag_and_update();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -989,13 +989,13 @@ s32 TObjEneGyaranzo::update_shock_clock() {
 
 s32 TObjEneGyaranzo::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_flag_and_update();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneGyaranzo::clear_flag_and_update() {
+void TObjEneGyaranzo::cancel_appearance() {
     if (next_action == MODE_FADE_IN) {
         behavior_flags &= ~1;
         update_if_active(MODE_IDLE);

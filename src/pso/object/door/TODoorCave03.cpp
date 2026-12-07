@@ -120,7 +120,7 @@ void TODoorCave03::update_closed() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             object_state = DOOR_OPENING;
-            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+            set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         }
     } else if (door_flags & PULSE_RISING) {
         light_color.r += 0.1f;
@@ -149,11 +149,11 @@ void TODoorCave03::update_open() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
             object_state = DOOR_CLOSING;
-            clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+            clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         }
     } else {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 

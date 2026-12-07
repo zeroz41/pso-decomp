@@ -65,10 +65,10 @@
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-player_stats *ene_me1_gigue_boss_id;
+player_stats *gigue_stats_params;
 AttackParams *gigue_attack_params;
 ActorParamBlock *gigue_resistance_params;
-GiGueParameters *me1_gi_gue_param_table;
+GiGueParameters *gigue_battle_movement_params;
 BmlResource *gigue_resource;
 TBreakUpMdlData *gigue_breakup_model;
 f32 gigue_missile_speed;
@@ -148,11 +148,11 @@ void TObjEneMe1GiGue::load_params_from_table(s32 i) {
 void TObjEneMe1GiGue::update_attack() {}
 
 f32 TObjEneMe1GiGue::get_gigue_float_parameter(s32 i) {
-    return me1_gi_gue_param_table->floats[i];
+    return gigue_battle_movement_params->floats[i];
 }
 
 s32 TObjEneMe1GiGue::get_gigue_int_parameter(s32 i) {
-    return me1_gi_gue_param_table->ints[i];
+    return gigue_battle_movement_params->ints[i];
 }
 
 void TObjEneMe1GiGue::run_miss_reaction() {}
@@ -177,7 +177,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     init_collision_body_parts(this, gigue_collision_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &gigue_move_params;
-    bind_enemy_combat_stats(ene_me1_gigue_boss_id, gigue_attack_params, gigue_resistance_params);
+    bind_enemy_combat_stats(gigue_stats_params, gigue_attack_params, gigue_resistance_params);
     update_direction();
     load_params();
     requested_action = 0;
@@ -204,7 +204,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
         if (parameters[1] < 1.0f) {
             parameters[1] = 50.0f;
         }
-        set_flags_30();
+        set_untargetable_invulnerable();
     }
     cameraShakeCooldown = 0;
     approachCount = 0;
@@ -234,10 +234,10 @@ void TObjEneMe1GiGue::load_resources() {
     } else {
         gigue_resource = new BmlResource(1, &gigue_bml_descriptor, 0, 0, NULL);
     }
-    ene_me1_gigue_boss_id = register_boss(26);
-    gigue_attack_params = dispatch_shared_handler_b(26);
-    gigue_resistance_params = register_object(26);
-    me1_gi_gue_param_table = (GiGueParameters *)dispatch_shared_handler_a(26);
+    gigue_stats_params = get_battle_stats_params(26);
+    gigue_attack_params = get_battle_attack_params(26);
+    gigue_resistance_params = get_battle_resistance_params(26);
+    gigue_battle_movement_params = (GiGueParameters *)get_battle_movement_params(26);
     gigue_breakup_model = new TBreakUpMdlData(gigue_resource->models->model);
     TObjEneMe1GiGueMissile::init_global();
     TObjEneMe1GiGueBarrier::init_global();
@@ -325,7 +325,7 @@ void TObjEneMe1GiGue::dispatch_state() {
         update_attack();
         return;
     case MODE_MISS:
-        update_state_machine();
+        update_miss();
         return;
     case MODE_HIT:
         update_hit_reaction();
@@ -343,13 +343,13 @@ void TObjEneMe1GiGue::dispatch_state() {
         update_technique_state();
         return;
     case MODE_BARRIER:
-        action();
+        update_create_barrier();
         return;
     case MODE_RUSH_ATTACK:
         update_rush_attack();
         return;
     case MODE_APPEAR:
-        init();
+        update_appear();
         return;
     case MODE_LANDING:
         update_landing_state();
@@ -449,7 +449,7 @@ void TObjEneMe1GiGue::update_idle_state() {
         requested_action = 1;
         state = IDLE_STEP_WANDER;
         state_timer = 150;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
     case IDLE_STEP_WANDER:
         advance_animation();
         move_around_center(&home_position, parameters[1]);
@@ -459,16 +459,16 @@ void TObjEneMe1GiGue::update_idle_state() {
             state = IDLE_STEP_REST;
             state_timer = 90;
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         state_timer -= 1;
         if (state_timer <= 0) {
             state = STATE_ENTER;
@@ -504,7 +504,7 @@ void TObjEneMe1GiGue::update_circling_state() {
     switch (state) {
     case STATE_ENTER:
         behavior_flags &= ~0x00040000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         requested_action = 1;
         circlingAngle = 0;
         if (target != NULL) {
@@ -557,9 +557,9 @@ void TObjEneMe1GiGue::update_circling_state() {
                 update_if_active(MODE_IDLE);
             }
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         break;
     }
 }
@@ -569,7 +569,7 @@ void TObjEneMe1GiGue::update_missile_state() {
 
     switch (state) {
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         state_timer = attackDuration;
         if (state_timer <= 40) {
             state_timer = 40;
@@ -648,7 +648,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
             count = collect_shot_targets();
@@ -728,7 +728,7 @@ void TObjEneMe1GiGue::update_technique_state() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
             count = collect_shot_targets();
@@ -774,10 +774,10 @@ void TObjEneMe1GiGue::update_technique_state() {
     }
 }
 
-void TObjEneMe1GiGue::action() {
+void TObjEneMe1GiGue::update_create_barrier() {
     switch (state) {
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         behavior_flags &= ~0x40000;
         requested_action = 1;
         state = CREATE_BARRIER_STEP_CREATE;
@@ -812,7 +812,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->requested_action = this->state = 1;
         this->flightHeight = 0.0f;
         this->rushDelay = 60;
-        this->clear_flags_30();
+        this->clear_untargetable_invulnerable();
         break;
     case RUSH_ATTACK_STEP_WAIT:
         this->actorFlags &= ~0x1000000;
@@ -837,9 +837,9 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
             }
         }
-        this->check_object_collisions();
+        this->check_player_collisions();
         check_enemy_body_collisions(this);
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     case RUSH_ATTACK_STEP_TAKE_OFF: {
         s32 rising;
@@ -918,9 +918,9 @@ void TObjEneMe1GiGue::update_rush_attack() {
             }
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
-        this->check_object_collisions();
+        this->check_player_collisions();
         check_enemy_body_collisions(this);
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case STATE_LEAVE:
@@ -1098,7 +1098,7 @@ void TObjEneMe1GiGue::update_landing_state() {
         VecCopy(&moveDestination, &home_position);
         calc_velocity_toward_destination(this, position, moveDestination, moveSpeed);
         behavior_flags &= ~0x40000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         flightHeight = entryHeight;
         requested_action = 7;
         state = STATE_RUN;
@@ -1136,7 +1136,7 @@ void TObjEneMe1GiGue::update_landing_state() {
     apply_actor_gravity(this, 0, 0.0f);
 }
 
-void TObjEneMe1GiGue::init() {
+void TObjEneMe1GiGue::update_appear() {
     u32 flags;
 
     switch (state) {
@@ -1263,13 +1263,13 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneMe1GiGue::clear_state7_flag() {
+void TObjEneMe1GiGue::cancel_appearance() {
     s32 flags = behavior_flags;
     if (flags & 0x40000) {
         behavior_flags = flags & ~0x40000;

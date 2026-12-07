@@ -9,7 +9,7 @@ class TParticleCtrl;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-// The Recon parameter block dispatch_shared_handler_a(66) hands out (recon_behavior_params).
+// The Recon parameter block get_battle_movement_params(66) hands out (recon_movement_params).
 struct ReconParams {
     f32 collide_distance; // distance update_collide_flag probes ahead with
     f32 bomb_radius;      // TObjEneReconBomb blast radius
@@ -101,7 +101,7 @@ struct TObjEneRecon : public TObjEneDD_ST {
     void render_shadows();
     static void advance_intro_stage(NJS_OBJECT *);
     void update_ground_probe();
-    s32 is_anim_5();
+    s32 is_fading_out();
     u16 get_attack_target_id();
     void spawn_trap_a();
     void spawn_trap_b();

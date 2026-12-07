@@ -127,7 +127,8 @@ void TObjLight::run_task() {
     }
     if (radius != 0.0f) {
         s32 i;
-        for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
+        for (i = TLobby::get_registered_player_count();
+             i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
             TObjPlayer *a = TObjPlayer::get_player_data(i);
             if (a != NULL && room == a->room) {
                 f32 d = horizontal_distance_squared(&a->position, &position);

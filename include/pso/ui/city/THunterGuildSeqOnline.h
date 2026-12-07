@@ -54,8 +54,8 @@ struct THunterGuildSeqOnline_Client : public TShopSequence {
     void update_state();
     void restore_player_state();
     void close_window();
-    void handle_confirm_window();
-    void open_judgment_item_window();
+    void handle_cancel_choice();
+    void open_cancel_choice();
     void handle_quest_failure_ack();
     void handle_quest_success_ack();
     void handle_close();
@@ -107,8 +107,8 @@ extern s32 quest_download_active;
 extern s32 hunter_guild_online_server_instance_table[4];
 extern s32 hunter_guild_online_client_instance_table[4];
 
-void set_random_enemies_mode(TObject *fade);
-void reset_random_enemies_mode(TObject *fade);
+void start_online_quest(TObject *fade);
+void end_online_quest(TObject *fade);
 void clear_slots();
 void clear_slot_flags();
 void zero_four_slots();

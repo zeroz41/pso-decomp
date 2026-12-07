@@ -44,12 +44,12 @@ void TItemFollowEffect::run_task() {
             if (((TItemWeapon *)item)->get_joint_position(joint, &pos) != 0) {
                 particle->set_position(&pos);
                 if (!item->is_hidden() || !item->test_actor_flags(0x08000000)) {
-                    particle->clear_active_flag();
+                    particle->cancel_skip_next_run();
                 } else {
-                    particle->enable();
+                    particle->skip_next_run();
                 }
             } else {
-                particle->enable();
+                particle->skip_next_run();
             }
         }
     }

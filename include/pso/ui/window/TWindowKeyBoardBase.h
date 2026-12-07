@@ -21,12 +21,12 @@ struct TWindowKeyBoardBase : public TWindowBase {
     s32 has_text();
     void clear_flag60_bit1();
     void set_flag62_bit4();
-    u8 get_input_mode();
+    u8 get_active_chat_shortcut();
     void set_input_mode(s32 mode);
     u16 state_flags;
     u16 request_flags; // set_flag62_bit2 / bit8 mark confirmed / cancelled
     u8 m_input_mode;
-    s8 active_input_mode; // get_input_mode returns it; the chat shortcut handlers set it (chat_shortcut_index)
+    s8 active_chat_shortcut; // the chat shortcut key pressed, or -1
     u8 _pad66[0x2];
     KeyboardTextBuffer *active_text;
     KeyboardTextBuffer m_text;
@@ -41,11 +41,12 @@ struct TWindowKeyBoardBase : public TWindowBase {
     virtual void render();
     virtual void run_task();
     void insert_character(u16 code);
-    // The four input modes TKeyBoardControl's constructor selects (numbered by its mode argument).
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    // The character filters TKeyBoardControl's constructor selects by its mode argument (0..3): ASCII only,
+    // A-Z only, letters and digits only, 0-9 only.
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     int is_confirmed();
     void set_flag62_bit2();
     int is_cancelled();

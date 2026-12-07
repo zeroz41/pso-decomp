@@ -1130,7 +1130,7 @@ void disable_quest_warp(void) {
 }
 
 void override_warp_dest_floor(void) {
-    lobby_quest_progress_flag = 1;
+    warp_dest_floor_overridden = 1;
 }
 
 void TLobby::set_area_total(int a0) {
@@ -1980,7 +1980,7 @@ void qst_op_message(void) {
         TWindowCtrl::set_window_id((u16)speaker);
         qst_suspend_reason = QST_WAIT_MESSAGE;
     } else {
-        first = TLobby::get_game_mode();
+        first = TLobby::get_registered_player_count();
         end = first + TLobby::get_lobby_flag();
         for (i = first; i < end; i++) {
             actor = TObjPlayer::get_player_data(i);
@@ -2120,7 +2120,7 @@ void qst_op_mesend(void) {
         TWindowCtrl::close_windows_by_flags(id);
         return;
     }
-    start = TLobby::get_game_mode();
+    start = TLobby::get_registered_player_count();
     end = start + TLobby::get_lobby_flag();
     for (i = start; i < end; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -2212,7 +2212,7 @@ void qst_op_npc_crtpk(void) {
     s32 a = qst_args[0].i;
     s32 b = qst_args[1].i;
     TLobby::free_luker_object();
-    send_npc_control_notify_players(a & 0xFFFF, 1, b);
+    send_npc_create_pk(a & 0xFFFF, 1, b);
     TLobby::clear_quest_vm_flag();
 }
 
@@ -2233,7 +2233,7 @@ void qst_op_npc_crppk(u8 regs) {
     b = qst_registers[i++].i;
     c = qst_registers[i].i;
     TLobby::free_luker_object();
-    send_npc_control_create(a, c, b, &v, angle);
+    send_npc_create_pk_at(a, c, b, &v, angle);
     TLobby::clear_quest_vm_flag();
 }
 
@@ -2602,7 +2602,7 @@ void qst_op_p_dead(void) {
     dest_reg = qst_args[0].i;
     player = get_player_by_client_id(qst_args[1].i);
     if ((player != NULL) && !player->is_script_controlled()) {
-        if (player->obj_isState3_324()) {
+        if (player->is_local_npc()) {
             if (player->actorFlags & ACTOR_FLAG_DEAD) {
                 qst_registers[dest_reg].i = 1;
                 return;
@@ -3384,7 +3384,7 @@ void qst_op_delete_bank_item(u8 regs, u8 dst) {
 }
 
 void qst_op_pad_dragon(void) {
-    TBoss1Dragon::requestActionRefresh();
+    TBoss1Dragon::enable_pad_control();
 }
 
 void qst_op_start_setevt() {
@@ -3705,7 +3705,7 @@ void qst_op_go_floor(u8 a, u8 b) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[a].i);
     if (player != NULL && local_client_id == qst_registers[a].i) {
         floor_transition_state.set_next_floor(qst_registers[b].i, get_floor_map_terrain(qst_registers[b].i));
-        mark_area_change_pending();
+        request_area_change();
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
     }
@@ -3766,7 +3766,7 @@ void qst_op_read_switch_flag_on_floor(u8 reg) {
 void qst_op_shrink(u8 slot_reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
-    if ((player != NULL) && !player->obj_isState2_324()) {
+    if ((player != NULL) && !player->is_remotely_controlled()) {
         player->scale_state.request_shrink();
     }
 }
@@ -3774,7 +3774,7 @@ void qst_op_shrink(u8 slot_reg) {
 void qst_op_unshrink(u8 slot_reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
-    if ((player != NULL) && !player->obj_isState2_324()) {
+    if ((player != NULL) && !player->is_remotely_controlled()) {
         player->scale_state.request_size_restore();
     }
 }
@@ -3967,7 +3967,7 @@ void qst_op_override_warp_dest_floor() {
 }
 
 void qst_op_restore_warp_dest_floor(void) {
-    TLobby::reset_quest_counter();
+    TLobby::restore_warp_dest_floor();
 }
 
 void qst_op_set_ult_map() {
@@ -4898,7 +4898,7 @@ void qst_op_set_symbol_chat_collision(u8 i) {
 
 void qst_op_set_shrink_size(u8 player_variable, u8 size_variable) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[player_variable].i);
-    if (player && !player->obj_isState2_324()) {
+    if (player && !player->is_remotely_controlled()) {
         s32 whole = qst_registers[size_variable++].i;
         s32 numerator = qst_registers[size_variable++].i;
         s32 denominator = qst_registers[size_variable].i;
@@ -4957,7 +4957,7 @@ void qst_op_get_cmode_prize_rank(u8 reg) {
 }
 
 void qst_op_get_number_of_players2(u8 a0) {
-    qst_registers[a0].i = TLobby::get_game_mode();
+    qst_registers[a0].i = TLobby::get_registered_player_count();
 }
 
 void qst_op_party_has_name(u8 reg) {
@@ -5135,18 +5135,18 @@ void qst_op_results_window_visible_multi_cm(u8 reg) {
     qst_registers[reg].i = 0;
 }
 
-static void reset_random_enemies_mode(TObject *fade);
+static void end_quest(TObject *fade);
 
 void qst_op_qexit() {
     if (is_quest_active() == 1) {
-        new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+        new TScreenFadeOut(tl_00, end_quest);
     }
 }
 
-static void reset_random_enemies_mode(TObject *) {
-    TLobby::clear_counter();
+static void end_quest(TObject *) {
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void qst_op_use_animation(u8 slot_reg, u8 anim_reg) {
@@ -6022,7 +6022,7 @@ void qst_op_chat_bubble(void) {
         TWindowCtrl::set_window_id(id);
         return;
     }
-    start = TLobby::get_game_mode();
+    start = TLobby::get_registered_player_count();
     end = start + TLobby::get_lobby_flag();
     for (i = start; i < end; i++) {
         player = TObjPlayer::get_player_data(i);

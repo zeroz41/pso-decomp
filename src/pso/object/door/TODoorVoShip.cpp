@@ -63,7 +63,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     }
     if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
         light_flags &= ~SEAL_LIGHTS;
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     }
 }
 
@@ -161,7 +161,7 @@ void TODoorVoShip::run_task() {
         }
         if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
             light_flags &= ~SEAL_LIGHTS;
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
     }
 }

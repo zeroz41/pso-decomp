@@ -63,7 +63,7 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     init_collision_body_parts(this, &heal_general_collision_body_part, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     rotor_angle = 0;
     ring_drop = 0.0f;
     for (i = 0; i < 2; i++) {

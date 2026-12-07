@@ -29,7 +29,7 @@ enum actor_flag_id {
     ACTOR_FLAG_ACTIONS_DISABLED = 0x20000,
     // In the lock-on cursor's actor exclude masks for enemy and object targets
     // (TMainCursor); resolve_hittable_target and TObjBase::is_active refuse it.
-    // Enemies set it together with INVULNERABLE (TObjEnemyCustom::set_flags_30),
+    // Enemies set it together with INVULNERABLE (TObjEnemyCustom::set_untargetable_invulnerable),
     // traps keep it until they start holding a player.
     ACTOR_FLAG_UNTARGETABLE = 0x40000,
     // The actor's target is near. TObjPlayer::update_target_lock sets it while
@@ -42,7 +42,7 @@ enum actor_flag_id {
     ACTOR_FLAG_ON_GROUND = 0x800000,
     // The actor is not drawn (TObjPlayer::render, TObjGrass::render), shows no
     // damage numbers or status effects and is skipped by the nearest-target
-    // searches. TObjPlayer::deactivate_body_collision sets it.
+    // searches. TObjPlayer::set_hidden sets it.
     ACTOR_FLAG_HIDDEN = 0x02000000,
     // Attacks pass it by: TAttackCollider::is_target_eligible and the accuracy
     // rolls refuse it. Players have it while their protection frames last.

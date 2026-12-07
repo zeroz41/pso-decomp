@@ -17,7 +17,7 @@ enum system_file_status {
 
 class TAdSystemFileCheckGC : public TObject {
 public:
-    // state: the entry of multi_chg_game_mode_entry_table that is running. The scene offers to
+    // state: the entry of system_file_check_state_table that is running. The scene offers to
     // overwrite PSO 1&2 save files with PSO 1&2 Plus ones.
     enum state_id {
         STATE_NONE = -1, // before the constructor picks the first state
@@ -49,39 +49,39 @@ public:
     TAdSystemFileCheckGC(TObject *object);
     virtual ~TAdSystemFileCheckGC();
     virtual void run_task();
-    void close_windows_on_selection();
+    void update_switch_language();
     s32 check_system_file_status();
     const char *get_system_file_check_text(s32 index, s32 text_set);
-    void enter_state_10();
-    void update_confirm_selection();
-    void close_windows_and_cleanup();
-    void update_card_confirm_selection();
-    void close_windows_and_reopen();
-    void close_window_30();
-    void handle_menu_input();
+    void enter_switch_language();
+    void update_confirm();
+    void enter_confirm();
+    void update_notice_page_2();
+    void enter_notice_page_2();
+    void close_windows();
+    void update_notice_page_1();
     void create_back_objects();
-    void enter_state_3();
-    void update_mode_selection();
-    void load_system_on_mode_default();
-    s32 handle_mode_selection();
-    void run_state_7();
-    void enter_state_7();
-    void update_mode_selection_and_save();
-    void enter_state_6();
-    void check_player_load_result();
-    void enter_state_2();
-    void request_scene_change_vt();
-    void enter_state_9();
-    void run_state_8();
-    void enter_state_8();
+    void enter_notice_page_1();
+    void update_load_system_file();
+    void enter_load_system_file();
+    s32 leave_if_card_unusable();
+    void update_wait_save();
+    void enter_wait_save();
+    void update_start_save();
+    void enter_start_save();
+    void update_check_character_file();
+    void enter_check_character_file();
+    void update_open_time_set();
+    void enter_open_time_set();
+    void update_open_title();
+    void enter_open_title();
     void set_state(state_id new_state);
-    void confirm_mode_selection();
-    void enter_state_0();
+    void update_no_card();
+    void enter_no_card();
     void setup_mode_menu(s32 mode);
     void open_message_window(s32 index);
     void close_menu_window();
 
-    state_id state; // the entry of multi_chg_game_mode_entry_table that is running
+    state_id state; // the entry of system_file_check_state_table that is running
     s32 status;     // what check_system_file_status reported
     s32 language;
     void *back;

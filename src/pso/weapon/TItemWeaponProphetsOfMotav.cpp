@@ -25,7 +25,7 @@ void TItemWeaponProphetsOfMotav::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn_pair(tl_05, this, 2, 1);
     }
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (get_tp() == 0) {
             TTecJelin::create(owner, &owner->position, &owner->position, 4);
         } else {

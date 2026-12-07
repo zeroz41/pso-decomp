@@ -118,8 +118,8 @@ GuildCardRecord *get_selected_guild_card_record(void) {
     return &selected_guild_card_record;
 }
 
-void TWindowSubComCard::set_com_param(s32 client_id, s32 com_param) {
-    set_card_window_flags(client_id, com_param << 18, (s32)0xFFFBFFFF);
+void TWindowSubComCard::set_choice_search_disabled(s32 client_id, s32 disabled) {
+    set_card_window_flags(client_id, disabled << 18, (s32)0xFFFBFFFF);
 }
 
 TWindowSubComCard::TWindowSubComCard(TObject *parent, s32 client) : TObject(parent) {
@@ -481,7 +481,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_DELETE_PROMPT:
         this->com_card_menu->open();
-        this->confirm_window = this->confirm_and_free();
+        this->confirm_window = this->create_delete_card_prompt();
         this->state = STATE_DELETE_PROMPT;
     case STATE_DELETE_PROMPT:
         if (this->confirm_window->is_cancelled()) {
@@ -633,7 +633,7 @@ void TWindowSubComCard::run_task() {
     case STATE_OPEN_SEND_MAIL_PROMPT:
         this->keyboard->set_position(get_window_layout_position(188));
         this->keyboard->hide();
-        this->confirm_window = TWindowSubShortMail::open_confirm_prompt(this, client_id);
+        this->confirm_window = TWindowSubShortMail::open_send_confirm_prompt(this, client_id);
         this->state = STATE_SEND_MAIL_PROMPT;
     case STATE_SEND_MAIL_PROMPT:
         if (this->confirm_window->is_cancelled()) {
@@ -985,7 +985,7 @@ void TWindowSubComCard::run_task() {
             this->com_card_window = NULL;
         }
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_BY_GUILD_CARD_PROMPT;
     case STATE_ADD_BY_GUILD_CARD_PROMPT:
@@ -1035,7 +1035,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_ADD_ONLINE_PLAYER_PROMPT:
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_ONLINE_PLAYER_PROMPT;
     case STATE_ADD_ONLINE_PLAYER_PROMPT:
@@ -1085,7 +1085,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_ADD_FROM_MAIL_PROMPT:
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_FROM_MAIL_PROMPT;
     case STATE_ADD_FROM_MAIL_PROMPT:
@@ -1178,7 +1178,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
     i = 0;
     do {
         if (i != local_client_id && (player = get_player_by_client_id(i)) != NULL && !player->is_script_controlled() &&
-            !player->obj_isState3_324() && (name = player->appearance.name) != NULL) {
+            !player->is_local_npc() && (name = player->appearance.name) != NULL) {
             w->add_text_entry(name, 7, i);
         }
         i++;
@@ -1220,7 +1220,7 @@ TWindowMenu *TWindowSubComCard::open_menu() {
     return list;
 }
 
-TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
+TWindowMessageYesNo *TWindowSubComCard::create_delete_card_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
@@ -1241,7 +1241,7 @@ TWindowMessageYesNo *TWindowSubComCard::create_delete_entry_prompt() {
     return window;
 }
 
-TWindowMessageYesNo *TWindowSubComCard::open_yesno_dialog() {
+TWindowMessageYesNo *TWindowSubComCard::create_add_card_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
@@ -1324,14 +1324,15 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     u16 id;
     s32 n;
     s32 idx;
-    s32 hard = TLobby::open_hard_keyboard(client_id);
+    s32 disabled = TLobby::is_choice_search_disabled(client_id);
     TWindowChoiceSetting *w;
     ChoiceSearchOption *e;
     TRecvChoiceSearchOptions *l;
     w = TWindowChoiceSetting::create_choice_setting_window(get_window_layout_position(140),
                                                            (const NJS_POINT2 *)com_card_entry_list_size, 6);
     w->create_sub_window(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING));
-    w->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), this->get_message_10(hard), 0);
+    w->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), this->get_message_10(disabled),
+                         0);
     l = this->search_options;
     idx = -1;
     n = l->header.flags;
@@ -1342,7 +1343,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
             if (e->choice.choice_id >= 500) {
                 w->update_next_entry(e->text, this->find_option_text(card->choice_search.entries, idx),
                                      e->choice.choice_id);
-                if (hard != 0) {
+                if (disabled != 0) {
                     w->disable_entry_by_id(e->choice.choice_id);
                 }
             }
@@ -1366,7 +1367,7 @@ TWindowMenu *TWindowSubComCard::create_option_list_window(ChoiceSearchSelection 
     if (key == 0) {
         win->add_text_entry(this->get_message_10(0), 6, 0);
         win->add_text_entry(this->get_message_10(1), 6, 1);
-        win->set_selected_index(TLobby::open_hard_keyboard(client_id));
+        win->set_selected_index(TLobby::is_choice_search_disabled(client_id));
     } else {
         sel = find_choice_search_value(selections, key);
         cs = get_choice_search_options();
@@ -1474,7 +1475,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
     i = 0;
     do {
         if (i != local_client_id && (p = get_player_by_client_id(i)) != NULL && !p->is_script_controlled() &&
-            !p->obj_isState3_324()) {
+            !p->is_local_npc()) {
             w->add_text_entry(p->get_name(), 7, i);
         }
         i++;
@@ -1662,9 +1663,9 @@ char *TWindowSubComCard::find_option_text(ChoiceSearchSelection *selections, s32
 void TWindowSubComCard::set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val) {
     s32 i;
     if (key == 0) {
-        if (val != TLobby::open_hard_keyboard(client_id)) {
+        if (val != TLobby::is_choice_search_disabled(client_id)) {
             this->dirty_flags |= 1;
-            set_com_param(client_id, val);
+            set_choice_search_disabled(client_id, val);
             this->entry_list_window->set_entry_string_by_id(this->get_message_10(val), 0);
             if (val != 0) {
                 for (i = 0; i < 5; i++) {

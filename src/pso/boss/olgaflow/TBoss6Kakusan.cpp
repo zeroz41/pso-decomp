@@ -49,12 +49,12 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     VecCopy(&position, pos);
     VecCopy(&prev_position, &position);
-    f32 param = dispatch_shared_handler_a(43)->values.floats[1];
+    f32 param = get_battle_movement_params(43)->values.floats[1];
     damage = (s32)param;
     if (param == 0.0f) {
         damage = 20;
     }
-    homing_weight = dispatch_shared_handler_a(47)->values.floats[4];
+    homing_weight = get_battle_movement_params(47)->values.floats[4];
     if (homing_weight < 0.0f) {
         homing_weight = 0.0f;
     }
@@ -152,7 +152,7 @@ s32 TBoss6Kakusan::run_task_check_stub() {
 }
 
 void TBoss6Kakusan::check_beam_player_hits() {
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (player == NULL) {

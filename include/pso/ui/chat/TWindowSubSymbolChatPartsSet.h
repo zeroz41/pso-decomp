@@ -15,38 +15,38 @@ class TWindowBase;
 
 // TWindowSubSymbolChatPartsSet::selection_mode: what the cursor places. A face part goes anywhere on
 // the 64x64 face (with an optional mirrored twin); an object part goes in one of the four corners
-// (SymbolChatPayload::facial_parts).
+// (SymbolChatPayload::object_parts).
 enum symbol_chat_parts_set_mode_id {
-    SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART = 0,    // init_symbol_layout
-    SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART = 1,  // set_selection_and_refresh
-    SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART = 2,   // select_symbol_chat_record
-    SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART = 3, // select_symbol_chat_record
+    SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART = 0,    // start_face_part_placement
+    SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART = 1,  // start_object_part_placement
+    SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART = 2,   // start_part_move
+    SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART = 3, // start_part_move
 };
 
 struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     static const char *class_name;
-    TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *first, s32 *second);
+    TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *flip_u, s32 *flip_v);
     virtual ~TWindowSubSymbolChatPartsSet();
     void update_part_sprites();
     s32 is_active();
     s32 get_cursor_pos();
     s32 get_cursor_x();
     s32 is_cancelled();
-    void set_selection_and_refresh(s8 *selection);
-    s32 select_symbol_chat_record(s8 *selection, s32 *result);
-    void init_symbol_layout(s32 *result);
+    void start_object_part_placement(s8 *color);
+    s32 start_part_move(s8 *color, s32 *mirror_mode);
+    void start_face_part_placement(s32 *mirror_mode);
     virtual void render();
     u8 result_flags;
     s8 selection_mode;
     s16 cursor_x;
     s16 cursor_y;
     s16 part_id;
-    s8 *selection_out;
+    s8 *color_out;
     s32 first_part_index;
     s32 second_part_index;
-    s32 *first_flag_out;
-    s32 *second_flag_out;
-    s32 *result_out;
+    s32 *flip_u_out;
+    s32 *flip_v_out;
+    s32 *mirror_mode_out;
     WindowHeading *heading_display;
     void draw_selected_part_cursor(WindowDrawContext *ctx);
     void handle_cancel();
@@ -63,10 +63,11 @@ struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     static void set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v);
     WindowSpritePart *get_entry_offset_d(s32 sel);
     WindowSpritePart *get_parts_entry(s32 index);
-    // The slot's part sprite: setup_part_sprites gives it the part's kind, colour and texture cell.
+    // The slot's part sprite: setup_part_sprites gives it the part's texture, colour and UV cell.
     WindowSpritePart *get_part_sprite(int index);
-    static void setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon,
-                                   u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index);
+    static void setup_part_sprites(WindowSpritePart *part_sprite, WindowSpritePart *alternate,
+                                   WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v,
+                                   s32 uv_index);
 };
 
 class TWindowBase;

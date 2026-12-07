@@ -171,15 +171,15 @@ void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
     init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
 }
 
-extern "C" void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
+extern "C" void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
 
 void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payload) {
     s32 i;
     s32 j;
 
     apply_face_appearance_sprite(entries, (u8)payload->appearance);
-    for (i = 0; i < ARRAY_COUNT(payload->facial_parts); i += 1) {
-        apply_facial_part_sprites(entries, payload->facial_parts[i], i);
+    for (i = 0; i < ARRAY_COUNT(payload->object_parts); i += 1) {
+        apply_object_part_sprites(entries, payload->object_parts[i], i);
     }
     j = 0;
     do {
@@ -205,7 +205,7 @@ int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
 
 extern "C" {
 
-void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
+void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
     WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
     TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)(u8)packed, (packed >> 8) & 7,
                                                      (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
@@ -224,7 +224,7 @@ WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
     return (WindowSpritePart *)window->get_array_entry(sel + 1);
 }
 
-void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate,
+void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *part_sprite, WindowSpritePart *alternate,
                                                       WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u,
                                                       s32 flip_v, s32 uv_index) {
     f32 u;
@@ -232,37 +232,37 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, Wi
     const NJS_POINT2 *uv;
     if (code == 0xFF) {
         shortcut_icon->hide();
-        help->hide();
+        part_sprite->hide();
         alternate->hide();
         return;
     }
     shortcut_icon->show();
-    help->show();
+    part_sprite->show();
     alternate->show();
     u = 32.0f * (f32)(code & 7);
     v = 32.0f * (f32)((code >> 3) & 7);
-    help->kind = ((code >> 6) & 3) + 7;
-    help->color = get_parts_color(color);
+    part_sprite->texture = ((code >> 6) & 3) + 7;
+    part_sprite->color = get_parts_color(color);
     if (code <= 0x12) {
         uv = &symbol_chat_parts_set_part_uv_table[uv_index];
-        help->set_sprite_dimensions(31.0f, 31.0f);
-        shortcut_icon->x = help->x - 5.0f;
-        shortcut_icon->y = help->y;
+        part_sprite->set_sprite_dimensions(31.0f, 31.0f);
+        shortcut_icon->x = part_sprite->x - 5.0f;
+        shortcut_icon->y = part_sprite->y;
         shortcut_icon->set_sprite_dimensions(50.0f, 40.0f);
         shortcut_icon->set_sprite_uv_from_pixels(uv->x, uv->y);
         alternate->hide();
     } else {
-        help->set_sprite_dimensions(30.0f, 30.0f);
-        alternate->x = help->x;
-        alternate->y = help->y;
+        part_sprite->set_sprite_dimensions(30.0f, 30.0f);
+        alternate->x = part_sprite->x;
+        alternate->y = part_sprite->y;
         shortcut_icon->hide();
     }
-    help->set_sprite_uv_from_pixels(u, v);
+    part_sprite->set_sprite_uv_from_pixels(u, v);
     if (flip_u != 0) {
-        help->swap_sprite_u_edges();
+        part_sprite->swap_sprite_u_edges();
     }
     if (flip_v != 0) {
-        help->swap_sprite_v_edges();
+        part_sprite->swap_sprite_v_edges();
     }
 }
 

@@ -51,7 +51,7 @@ void TObjRaderCol::run_task() {
 void TObjRaderCol::check_local_player_in_range() {
     TObjPlayer *p = get_player_by_client_id(local_client_id);
     if (p != 0) {
-        if (p->is_body_collision_inactive()) {
+        if (p->is_hidden()) {
             return;
         }
     } else {
@@ -71,17 +71,17 @@ void TObjRaderCol::check_local_player_in_range() {
 }
 
 void TObjRaderCol::check_any_player_in_range() {
-    s32 found = 0;
+    s32 any_hidden = 0;
     s32 i;
     s32 j;
     TObjPlayer *p;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != 0 && p->is_body_collision_inactive()) {
-            found = 1;
+        if (p != 0 && p->is_hidden()) {
+            any_hidden = 1;
         }
     }
-    if (found == 0) {
+    if (any_hidden == 0) {
         if (delay > 0) {
             delay--;
         } else {

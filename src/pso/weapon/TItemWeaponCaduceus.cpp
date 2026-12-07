@@ -26,7 +26,7 @@ void TItemWeaponCaduceus::emit_marker_effects() {
 
     get_joint_position(2, &origin);
     spawn_particle_effect(&origin, 447);
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         owner = this->owner;
         TTecFoie::create(owner, &origin, owner->rotation.y, 3);
         return;

@@ -7,7 +7,7 @@
 
 struct TWindowSubSymbolChatHelp : public TWindowBase {
     static const char *class_name;
-    TWindowSubSymbolChatHelp(s8 *selection, s32 *mode);
+    TWindowSubSymbolChatHelp(s8 *color, s32 *mirror_mode_flag);
     virtual ~TWindowSubSymbolChatHelp();
     void draw_help_entry(struct WindowDrawContext *context, s32 row, s32 color);
     void draw_color_palette(struct WindowDrawContext *context);
@@ -15,20 +15,20 @@ struct TWindowSubSymbolChatHelp : public TWindowBase {
     static int get_chat_help_color(int index);
     s8 feature_flags;
     u8 _pad61[0x3];
-    // Borrowed selection, mode and optional toggle targets.
+    // Borrowed colour, mirror mode and optional flip targets.
     s8 *color_selection;
     s32 *mirror_mode;
     s32 *flip_u;
     s32 *flip_v;
     void clear_flag60_bit2();
     void clear_flag60_bit4();
-    void set_pos_and_flag(s32 *first, s32 *second);
+    void set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag);
     void set_flag60_bit1();
     void clear_help_feature_flag1();
     void set_flag60_bit2();
     void draw_help_entries(struct WindowDrawContext *context);
     void handle_toggle_input();
-    void handle_page_input();
+    void handle_color_input();
     virtual void render();
     virtual void run_task();
 };

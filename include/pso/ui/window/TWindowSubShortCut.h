@@ -45,8 +45,8 @@ struct TWindowSubShortCut : public TObject {
     TWindowChat *chat_window;
     TWindowShortCut *shortcut_window;
     ChatShortcut chat_submission; // written by the chat window, saved by store_chat_shortcut
-    TWindowMessageYesNo *open_confirm_message();
-    TWindowMessageYesNo *open_confirm_prompt();
+    TWindowMessageYesNo *open_delete_confirm_prompt();
+    TWindowMessageYesNo *open_register_confirm_prompt();
     TWindowMenu *open_menu();
     virtual void render();
     virtual void run_task();

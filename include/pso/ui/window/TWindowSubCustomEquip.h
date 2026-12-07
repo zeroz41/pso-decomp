@@ -19,7 +19,7 @@ void set_relative_pos(NJS_POINT2 *position, WindowSpritePart *entry);
 struct TWindowSubCustomEquip : public TWindowBase {
     static u8 bank_ring_init_done;
     static f32 ring_scale;
-    TWindowSubCustomEquip(s32 slot);
+    TWindowSubCustomEquip(s32 client);
     virtual ~TWindowSubCustomEquip();
     static const char *class_name;
     void handle_cursor_input();
@@ -27,7 +27,7 @@ struct TWindowSubCustomEquip : public TWindowBase {
     void get_cursor_origin(NJS_POINT2 *position);
     virtual void render();
     s8 state_flags;
-    u8 slot;
+    u8 cursor_pos;
     u8 bank;
     u8 bank_swap_timer;
     s8 front_bank;
@@ -47,9 +47,9 @@ struct TWindowSubCustomEquip : public TWindowBase {
     void clear_flag_and_set_entry_state();
     void draw_cursor(WindowDrawContext *context);
     static void draw_cursor_sprite(f32 depth_scale, WindowDrawContext *context, NJS_POINT2 *position, s32 frame);
-    s32 is_type_valid(u8 type);
-    s32 get_saved_slot_for_index(u8 slot);
-    void get_cursor_pos(PaletteAction *tag);
+    s32 get_bank_row(u8 unused_bank);
+    s32 get_action_slot_for_cursor(u8 cursor);
+    void get_cursor_slot_action(PaletteAction *tag);
     void remove_duplicate_bindings(const PaletteAction *tag);
     void toggle_action_binding(PaletteAction *tag);
     void place_bank_slot_on_ring(s32 angle, s32 index);

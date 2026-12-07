@@ -98,11 +98,12 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
+    bind_enemy_combat_stats(get_battle_stats_params(45), get_battle_attack_params(45),
+                            get_battle_resistance_params(45));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_UNKNOWN);
-    params = (f32 *)dispatch_shared_handler_a(45);
+    params = (f32 *)get_battle_movement_params(45);
     attack_power = (s32)params[1];
     if ((f32)attack_power <= 0.0f) {
         attack_power = 20;
@@ -244,7 +245,7 @@ void TBoss6MagMine::state_4() {
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     for (i = 0; i < n; i++) {
@@ -262,7 +263,7 @@ s32 TBoss6MagMine::is_player_in_range() {
 }
 
 void TBoss6MagMine::explode() {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);

@@ -164,17 +164,17 @@ public:
     // Plays the result jingle and shows the duel result window for duration frames.
     void notify_lobby(const char *file, s32 duration);
     void reset_score_counters();
-    s32 set_state();
+    s32 check_score_reports();
     void update_players();
-    void start_match();
+    void show_score_results();
     s32 is_battle_decided();
-    s32 check_all_players_flag();
+    s32 are_all_players_shown();
     void apply_rule_configuration(s32 use_rules);
     void update_all_players();
     void shuffle_order();
     void update();
 
-    static void reset_random_enemies_mode(TObject *fade);
+    static void end_quest_and_reset_rules(TObject *fade);
     static void init_instance_with_text(BattleRules *rules, const char *text);
 
     static const char *class_name;

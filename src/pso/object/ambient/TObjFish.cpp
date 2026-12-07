@@ -36,7 +36,7 @@
 #include "AngleUnits.h"
 
 BmlResource *fish_area_bml_resource;
-fish_area_stage fish_area_event_stage;
+fish_area_id fish_area;
 
 extern const char fish_model_name_lobby_suisou_sakana01_yellow_gj[] = "lobby_suisou_sakana01_yellow.gj";
 extern const char fish_model_name_lobby_suisou_sakana02_red_gj[] = "lobby_suisou_sakana02_red.gj";
@@ -74,7 +74,7 @@ extern const char fish_motion_name_sakana05_obj1_njm[] = "sakana05_obj1.njm";
 extern const char fish_motion_name_sakana06_obj1_njm[] = "sakana06_obj1.njm";
 extern const char bm_sakana_obj_seabed2_bml_filename[] = "bm_sakana_obj_seabed2.bml";
 
-// Per area stage and fish kind: animation frame step, then the motion's frame count.
+// Per fish area and fish kind: animation frame step, then the motion's frame count.
 extern const f32 fish_frame_step_table[FISH_AREA_COUNT][3] = {
     { 1.0f, 1.0f, 1.0f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.0f, 0.0f, 0.0f }
 };
@@ -113,29 +113,29 @@ void TObjFish::load_area_resource() {
     BmlResource *p;
     switch (get_current_floor_area()) {
     case AREA_JUNGLE_NORTH:
-        fish_area_event_stage = FISH_AREA_JUNGLE2;
+        fish_area = FISH_AREA_JUNGLE2;
         p = new BmlResource(1, &base[FISH_AREA_JUNGLE2].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEASIDE:
     case AREA_SEASIDE_NIGHT:
-        fish_area_event_stage = FISH_AREA_JUNGLE5;
+        fish_area = FISH_AREA_JUNGLE5;
         p = new BmlResource(1, &base[FISH_AREA_JUNGLE5].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEABED_UPPER:
-        fish_area_event_stage = FISH_AREA_SEABED1;
+        fish_area = FISH_AREA_SEABED1;
         p = new BmlResource(1, &base[FISH_AREA_SEABED1].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEABED_LOWER:
-        fish_area_event_stage = FISH_AREA_SEABED2;
+        fish_area = FISH_AREA_SEABED2;
         p = new BmlResource(1, &base[FISH_AREA_SEABED2].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_LOBBY:
     default:
-        fish_area_event_stage = FISH_AREA_LOBBY;
+        fish_area = FISH_AREA_LOBBY;
         p = new BmlResource(1, &base[FISH_AREA_LOBBY].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
@@ -196,7 +196,7 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     TObjFishEntry *p;
     s32 i;
 
-    if (fish_area_event_stage == FISH_AREA_LOBBY && is_lobby_event_active()) {
+    if (fish_area == FISH_AREA_LOBBY && is_lobby_event_active()) {
         school_state = SCHOOL_HIDDEN;
     } else {
         school_state = SCHOOL_SHOWN;
@@ -293,7 +293,7 @@ void TObjFish::run_task() {
         }
         if ((k & 7) == 0 && f->timer == 0) {
             TObjCollidable *pl;
-            TLobby::get_game_mode();
+            TLobby::get_registered_player_count();
             pl = find_entity_by_id(local_client_id);
             best = 900.0f;
             if (pl != NULL) {
@@ -355,14 +355,14 @@ void TObjFish::run_task() {
         }
         m = f->anim;
         if (m < 0 || m > 2) {
-            f->frame += fish_frame_step_table[fish_area_event_stage][0];
-            if (f->frame >= fish_frame_count_table[fish_area_event_stage][0]) {
-                f->frame -= fish_frame_count_table[fish_area_event_stage][0];
+            f->frame += fish_frame_step_table[fish_area][0];
+            if (f->frame >= fish_frame_count_table[fish_area][0]) {
+                f->frame -= fish_frame_count_table[fish_area][0];
             }
         } else {
-            f->frame += fish_frame_step_table[fish_area_event_stage][m];
-            if (f->frame >= fish_frame_count_table[fish_area_event_stage][f->anim]) {
-                f->frame -= fish_frame_count_table[fish_area_event_stage][f->anim];
+            f->frame += fish_frame_step_table[fish_area][m];
+            if (f->frame >= fish_frame_count_table[fish_area][f->anim]) {
+                f->frame -= fish_frame_count_table[fish_area][f->anim];
             }
         }
         f->seen = 0;
@@ -470,7 +470,7 @@ void TObjFish::render() {
 }
 
 s32 TObjFish::update_state() {
-    if (fish_area_event_stage == FISH_AREA_LOBBY) {
+    if (fish_area == FISH_AREA_LOBBY) {
         switch (school_state) {
         case SCHOOL_HIDDEN:
             if (!is_lobby_event_active()) {

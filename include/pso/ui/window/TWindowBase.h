@@ -90,8 +90,8 @@ BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size);
 void hide_window(TWindowBase *window);
 int get_area_total(void);
 void draw_selection_bar(WindowDrawContext *context, TWindowLayoutRect *entry, s32 active);
-// The highlight sweep drawn over a status window: begin sets the texture and blend
-// (skipped for UI themes 0 and 1), draw_window_sweep_strip draws it over quad, end restores.
+// The highlight sweep drawn over a status window: begin sets the texture and blend, draw_window_sweep_strip draws it
+// over quad, end restores; begin and end do nothing while window_scanline_state is START_WAIT or WAIT.
 void begin_window_sweep_draw(s32 texture);
 void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context);
 void end_window_sweep_draw(s32 texture);

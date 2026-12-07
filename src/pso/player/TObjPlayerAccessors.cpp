@@ -309,7 +309,7 @@ void TObjPlayer::set_input_mode(s32 v) {
     this->input_mode = v;
 }
 
-s32 has_body_flags(TObjCollidable *obj, s32 body, u32 mask) {
+s32 has_collision_body_flags(TObjCollidable *obj, s32 body, u32 mask) {
     return (u8)((obj->bodies[body].flags & mask) != 0);
 }
 
@@ -371,7 +371,7 @@ int TObjPlayer::is_status_locked() {
     return this->actorFlags & 0x10000;
 }
 
-int TObjPlayer::is_status_flag_200() {
+int TObjPlayer::has_hit_flag() {
     return this->actorFlags & ACTOR_FLAG_HIT;
 }
 
@@ -475,7 +475,7 @@ PhotonBlastAim::PhotonBlastAim() {
 
 PlayerNpcControl::PlayerNpcControl() {
     controller_client_id = NO_ENTITY_ID;
-    state = 0;
+    npc_type = 0;
 }
 
 s32 TObjPlayer::get_entrance_id() {
@@ -1049,7 +1049,7 @@ PlayerIntraMapWarp::PlayerIntraMapWarp() {
 }
 
 ProtectionTimer::ProtectionTimer() {
-    reset_type();
+    clear();
 }
 
 BattleMusicState::BattleMusicState() {

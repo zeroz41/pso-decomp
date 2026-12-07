@@ -73,8 +73,8 @@ public:
     s32 get_actor_meseta();
     // Takes `amount` meseta from its stat block; 0 when it holds less.
     s32 try_spend_actor_meseta(s32 amount);
-    s32 obj_isState3_324();
-    s32 obj_isState2_324();
+    s32 is_local_npc();
+    s32 is_remotely_controlled();
     // CONTROL_STATE_LOCAL: this machine drives it.
     s32 is_locally_controlled();
     // CONTROL_STATE_FIXED_POSE: the owner holds a fixed pose its mag aligns to.
@@ -173,7 +173,7 @@ public:
     virtual void refresh_target();
     virtual int has_no_target();
     virtual s32 is_target_in_attack_range();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual int was_hit();
     virtual int is_actor_dead(); // ACTOR_FLAG_DEAD, set just before run_death_reaction
     virtual int test_flag_1000();

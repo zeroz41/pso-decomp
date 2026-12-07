@@ -7,7 +7,7 @@
 #include "pso/render/RenderFadeState.h"
 #include "pso/system/BmlResource.h"
 
-// The tuning block dispatch_shared_handler_a hands out for the Gi Gue
+// The tuning block get_battle_movement_params hands out for the Gi Gue
 // (read by get_gigue_float_parameter and get_gigue_int_parameter).
 struct GiGueParameters {
     f32 floats[6];
@@ -23,14 +23,14 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
         MODE_IDLE = 0,         // update_idle_state
         MODE_CIRCLE = 1,       // update_circling_state
         MODE_ATTACK = 2,       // update_attack
-        MODE_MISS = 3,         // TObjEnemyCustom::update_state_machine (never requested)
+        MODE_MISS = 3,         // TObjEnemyCustom::update_miss (never requested)
         MODE_HIT = 4,          // update_hit_reaction
         MODE_BREAK_APART = 5,  // break_apart
-        MODE_APPEAR = 7,       // init
+        MODE_APPEAR = 7,       // update_appear
         MODE_MULTI_SHOT = 9,   // update_multi_shot_state
         MODE_MISSILE = 10,     // update_missile_state
         MODE_TECHNIQUE = 11,   // update_technique_state
-        MODE_BARRIER = 12,     // action: creates the TObjEneMe1GiGueBarrier (picked on barrierChance)
+        MODE_BARRIER = 12,     // update_create_barrier (picked on barrierChance)
         MODE_RUSH_ATTACK = 13, // update_rush_attack
         MODE_LANDING = 14,     // update_landing_state
     };
@@ -81,7 +81,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMe1GiGue();
     void move_around_center(const Vec *center, f32 radius);
-    void clear_state7_flag(); // update_action_hold_status's hook, as TObjEneNanoDrago's
+    void cancel_appearance(); // update_action_hold_status's hook, as TObjEneNanoDrago's
     virtual void run_task();
     virtual void render();
     void update_idle_state();
@@ -147,10 +147,10 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     void find_open_direction(Vec *dir);
     void capture_shot_origins();
     s32 collect_shot_targets();
-    void init();
+    void update_appear();
     void update_landing_state();
     void spawn_targeted_shot(s32 index);
-    void action();
+    void update_create_barrier();
     void update_technique_state();
     void update_multi_shot_state();
     void update_missile_state();

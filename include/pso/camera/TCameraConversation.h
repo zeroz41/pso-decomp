@@ -37,9 +37,8 @@ s32 get_camera_override_flags();
 // The local player's conversation camera, or NULL in split screen.
 TCameraConversation *create_conversation_camera(s32 destination);
 
-// The local player's body collision, switched off while an NPC talks to them and
-// back on after.
-void deactivate_local_player_collision();
-void activate_local_player_collision();
+// Hide the local player while an NPC talks to them, and show them again after.
+void hide_local_player();
+void show_local_player();
 
 #endif

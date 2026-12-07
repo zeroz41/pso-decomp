@@ -57,7 +57,7 @@ enum player_action_mask {
 
 // The phase run_action_state_phase runs on an action state, named after the
 // handlers each state has for it. LOCAL and REMOTE are named for who runs them
-// (handle_state2_transitions): their handlers have no common meaning.
+// (run_control_state_phases): their handlers have no common meaning.
 enum player_action_phase {
     PLAYER_ACTION_PHASE_ENTER = 0,
     PLAYER_ACTION_PHASE_UPDATE = 1, // every frame, from run_task

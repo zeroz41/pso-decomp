@@ -12,7 +12,7 @@ struct NJS_OBJECT;
 struct BmlResource;
 class TParticleCtrl;
 
-// The kind's parameter block (kind_params, from dispatch_shared_handler_a); the field layout is
+// The kind's parameter block (kind_params, from get_battle_movement_params); the field layout is
 // shared with TObjEneMe1CanadinParams.
 struct TObjEneMe1GeeParams {
     f32 melee_speed;  // chase step of the melee attack
@@ -249,11 +249,11 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     static BmlResource *get_resource_bundle(); // returns me1_gee_resource_bundle
 };
 
-// Stat ids of the three kinds (GeeData); load_resources registers them with TLobby.
-extern const u32 gee_base_stat_ids[3];
-extern const u32 gee_attack_stat_ids[3];
-extern const u32 gee_resist_stat_ids[3];
-extern const u32 gee_param_ids[3];
+// Battle-param row ids of the three kinds (GeeData), read by load_resources through get_battle_*_params.
+extern const u32 gee_stats_param_ids[3];
+extern const u32 gee_attack_param_ids[3];
+extern const u32 gee_resistance_param_ids[3];
+extern const u32 gee_movement_param_ids[3];
 
 LAYOUT_ASSERT(TObjEneMe1Gee_size, sizeof(TObjEneMe1Gee) == 0x490);
 #endif

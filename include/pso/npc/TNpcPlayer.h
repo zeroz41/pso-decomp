@@ -61,7 +61,7 @@ enum NpcAiFlag {
 };
 
 // What a partner recovers: the kind NpcPlayerView::can_recover checks for and TNpcPlayer::recovery_action
-// (dispatch_action, handle_action): HP (a mate or resta), TP (a fluid) or an ailment (anti or a status cure
+// (perform_recovery, use_recovery_item): HP (a mate or resta), TP (a fluid) or an ailment (anti or a status cure
 // item).
 enum npc_recovery_kind {
     NPC_RECOVERY_HP = 0,
@@ -150,7 +150,7 @@ extern int partner_chatter_flags; // partner_chatter_flag bits
 struct TNpcPlayer : public TObject {
     // ai_state, set by change_ai_state and run by deliver_partner_action: stay at the goal, walk or
     // run to it (send_walk_request/send_run_request), fight (update_combat_action), or carry out recovery_action
-    // (dispatch_action). States 4 (an empty case) and 16 have cases but nothing enters them.
+    // (perform_recovery). States 4 (an empty case) and 16 have cases but nothing enters them.
     enum ai_state_id {
         AI_STATE_IDLE = 0,
         AI_STATE_MOVE = 1,
@@ -221,9 +221,9 @@ struct TNpcPlayer : public TObject {
     s32 zeroed_words[3]; // written 0 by both constructors, read nowhere
     Vec steer_point;
     Vec goal;
-    void dispatch_action(s32 action);
+    void perform_recovery(s32 kind);
     void change_ai_state(ai_state_id state);
-    void handle_action(s32 action);
+    void use_recovery_item(s32 kind);
     void request_chatter(u32 id);
     static const char *name;
     static bool is_small_obstacle(f32 size);

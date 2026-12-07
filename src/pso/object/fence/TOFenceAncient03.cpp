@@ -38,7 +38,7 @@ void TOFenceAncient03::close() {
     object_state = STATE_CLOSED;
     is_open = 0;
     for (i = 0; i < 4; i++) {
-        clear_player_status_flag(i, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(i, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 
@@ -47,7 +47,7 @@ void TOFenceAncient03::open() {
     object_state = STATE_OPEN;
     is_open = 1;
     for (i = 0; i < 4; i++) {
-        set_indexed_flags(i, COLLISION_BODY_IGNORE_PLAYER);
+        set_collision_body_flags(i, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 

@@ -5,8 +5,8 @@
 
 class TObjCollidable;
 
-// The player in battle slot `id` (TObjPlayer::get_battle_param), or 0 when that
-// slot is not a valid, active player.
+// The actor in hit actor slot `id` (TObjPlayer::get_hit_actor), or 0 when that
+// slot holds no valid, active actor.
 TObjCollidable *get_valid_target_player(int id);
 
 // The entity with id `id` (find_entity_by_id), or NULL when there is none or it

@@ -66,9 +66,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
-// inferred: the per-phase colour the constructor gives its two TAttackTraceStrip effects.
-static const u32 mericarol_phase_effect_colors[TObjEneBm9Mericarol::PHASE_COUNT] = { 0xFFFD42E3, 0xFF39374B,
-                                                                                     0xFFDEFB46 };
+// inferred: the per-species colour the constructor gives its two TAttackTraceStrip effects.
+static const u32 mericarol_species_effect_colors[TObjEneBm9Mericarol::SPECIES_COUNT] = { 0xFFFD42E3, 0xFF39374B,
+                                                                                         0xFFDEFB46 };
 
 static const char mericarol_body_model_name[] = "bm9_s_meri_body.nj";
 static const char mericarol_attack_motion_name[] = "atack_bm9_s_meri_body.njm";
@@ -139,10 +139,10 @@ static const Vec mericarol_shadow_scale = { 2.0f, 1.0f, 2.0f };
 static const Vec mericarol_variant_shadow_scale = { 2.0f, 1.0f, 2.0f };
 static const Vec mericarol_zero_vec = { 0.0f, 0.0f, 0.0f };
 
-player_stats *bm9_mericarol_phase_hp_table[TObjEneBm9Mericarol::PHASE_COUNT];
-AttackParams *bm9_mericarol_phase_attack_table[TObjEneBm9Mericarol::PHASE_COUNT];
-ActorParamBlock *bm9_mericarol_phase_resist_table[TObjEneBm9Mericarol::PHASE_COUNT];
-TObjEneBm9MericarolParams *mericarol_phase_param_table[TObjEneBm9Mericarol::PHASE_COUNT];
+player_stats *mericarol_species_stats_params[TObjEneBm9Mericarol::SPECIES_COUNT];
+AttackParams *mericarol_species_attack_params[TObjEneBm9Mericarol::SPECIES_COUNT];
+ActorParamBlock *mericarol_species_resistance_params[TObjEneBm9Mericarol::SPECIES_COUNT];
+TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 f32 mericarol_zero_vector[4]; // zeroed by the resource loader, never read
 const char *bm9_mericarol_class_name = bm9_mericarol_class_name_string;
 SampledMotionPoints *mericarol_trail0_points;
@@ -170,12 +170,13 @@ void TObjEneBm9Mericarol::load_resources() {
     lbl_805D6878 = 0;
     create_mericarol_render_texture();
     init_alt_model();
-    for (i = 0; i < ARRAY_COUNT(bm9_mericarol_phase_hp_table); i++) {
-        bm9_mericarol_phase_hp_table[i] = register_boss(mericarol_phase_hp_ids[i]);
-        bm9_mericarol_phase_attack_table[i] = dispatch_shared_handler_b(mericarol_phase_attack_ids[i]);
-        bm9_mericarol_phase_resist_table[i] = register_object(mericarol_phase_resist_ids[i]);
-        mericarol_phase_param_table[i] =
-            (TObjEneBm9MericarolParams *)dispatch_shared_handler_a(mericarol_phase_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(mericarol_species_stats_params); i++) {
+        mericarol_species_stats_params[i] = get_battle_stats_params(mericarol_species_stats_param_ids[i]);
+        mericarol_species_attack_params[i] = get_battle_attack_params(mericarol_species_attack_param_ids[i]);
+        mericarol_species_resistance_params[i] =
+            get_battle_resistance_params(mericarol_species_resistance_param_ids[i]);
+        mericarol_species_movement_params[i] =
+            (TObjEneBm9MericarolParams *)get_battle_movement_params(mericarol_species_movement_param_ids[i]);
     }
     mericarol_trail0_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     mericarol_trail1_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
@@ -216,12 +217,12 @@ void TObjEneBm9Mericarol::free_shared_instances() {
 }
 
 TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
-    s32 ph;
+    s32 species_index;
     s32 i;
 
     m_name = bm9_mericarol_class_name;
     invoke_initialization_hook(set_data);
-    init_size_tier_and_offsets();
+    init_species_and_params();
     flags = 0;
     if (random_ratio() <= 0.002f) {
         flags |= 0x400;
@@ -235,21 +236,21 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     requested_action = 2;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    ph = get_phase();
-    reset_hp(bm9_mericarol_phase_hp_table[ph], bm9_mericarol_phase_attack_table[ph],
-             bm9_mericarol_phase_resist_table[ph]);
-    trails[0] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
-    trails[1] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
+    species_index = get_species();
+    reset_hp(mericarol_species_stats_params[species_index], mericarol_species_attack_params[species_index],
+             mericarol_species_resistance_params[species_index]);
+    trails[0] = TAttackTraceStrip::create(0xA0303030, mericarol_species_effect_colors[species_index]);
+    trails[1] = TAttackTraceStrip::create(0xA0303030, mericarol_species_effect_colors[species_index]);
     add_target_attributes(0x12);
     movementParameters = &mericarol_movement_params;
-    switch (get_phase()) {
-    case PHASE_MERICAROL:
+    switch (get_species()) {
+    case SPECIES_MERICAROL:
         initialize_enemy_state(RT_INDEX_MERICAROL);
         break;
-    case PHASE_MERIKLE:
+    case SPECIES_MERIKLE:
         initialize_enemy_state(RT_INDEX_MERIKLE);
         break;
-    case PHASE_MERICUS:
+    case SPECIES_MERICUS:
         initialize_enemy_state(RT_INDEX_MERICUS);
         break;
     }
@@ -426,12 +427,12 @@ s32 TObjEneBm9Mericarol::check_hit_flag() {
 
 TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     TObjPlayer *best = NULL;
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     TObjPlayer *pl;
     s32 i;
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (pl->is_valid_target() && !pl->obj_isState2_324()) {
+        if (pl->is_valid_target() && !pl->is_remotely_controlled()) {
             best = pl;
             break;
         }
@@ -442,19 +443,19 @@ TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     return NULL;
 }
 
-void TObjEneBm9Mericarol::init_size_tier_and_offsets() {
+void TObjEneBm9Mericarol::init_species_and_params() {
     f32 roll;
-    s32 tier;
-    phase = (phase_id)variant;
-    tier = phase;
-    if (tier < 0 || tier > PHASE_MERICUS) {
+    s32 species_index;
+    species = (species_id)variant;
+    species_index = species;
+    if (species_index < 0 || species_index > SPECIES_MERICUS) {
         roll = random_ratio();
         if (roll > 0.9f) {
-            phase = PHASE_MERICUS;
+            species = SPECIES_MERICUS;
         } else if (roll > 0.8f) {
-            phase = PHASE_MERIKLE;
+            species = SPECIES_MERIKLE;
         } else {
-            phase = PHASE_MERICAROL;
+            species = SPECIES_MERICAROL;
         }
     }
     rush_chance = 0.5f + parameters[0];
@@ -465,8 +466,8 @@ void TObjEneBm9Mericarol::init_size_tier_and_offsets() {
     technique_chance = 0.1f + parameters[2];
 }
 
-TObjEneBm9Mericarol::phase_id TObjEneBm9Mericarol::get_phase() {
-    return phase;
+TObjEneBm9Mericarol::species_id TObjEneBm9Mericarol::get_species() {
+    return species;
 }
 
 void TObjEneBm9Mericarol::play_move_sound() {
@@ -527,7 +528,7 @@ void TObjEneBm9Mericarol::state_wait(s32 reason) {
         this->enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
+        if (check_hit_flag() == 0 && update_target_acquisition(250.0f) != 0) {
             transition_enemy_state(STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
@@ -576,7 +577,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
                 }
                 transition_enemy_state(STATE_ATTACK);
             }
-        } else if (state_timer > mericarol_phase_param_table[get_phase()]->shot_delay) {
+        } else if (state_timer > mericarol_species_movement_params[get_species()]->shot_delay) {
             transition_enemy_state(STATE_SHOOT);
         }
         break;
@@ -636,9 +637,10 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         if (is_passing_frame(10.0f)) {
             get_node_position(&shot_origin, 67);
             new TObjEneBm9Mericarol_Bomb(
-                this, &shot_origin, &current_target->position, mericarol_phase_param_table[get_phase()]->bomb_power,
-                mericarol_phase_param_table[get_phase()]->bomb_speed,
-                random_ratio() <= (f32)mericarol_phase_param_table[get_phase()]->final_blast_percent / 100.0f);
+                this, &shot_origin, &current_target->position,
+                mericarol_species_movement_params[get_species()]->bomb_power,
+                mericarol_species_movement_params[get_species()]->bomb_speed,
+                random_ratio() <= (f32)mericarol_species_movement_params[get_species()]->final_blast_percent / 100.0f);
             play_sound_effect(remap_sound_for_area(0x3A307), &shot_origin, 0, 0);
         }
         enemy_copy_target_destination();
@@ -700,11 +702,11 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
             } else {
                 if (is_passing_frame(8.0f)) {
                     VecCopy(&attack_body->position, &position);
-                    clear_battle_param_slots();
-                    attack_body->check_object_collisions();
+                    clear_hit_actors();
+                    attack_body->check_player_collisions();
                     if (attack_body->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                         for (i = 0; i < 16; i++) {
-                            p = TObjPlayer::get_battle_param(i);
+                            p = TObjPlayer::get_hit_actor(i);
                             if (p == NULL) {
                                 break;
                             }
@@ -736,7 +738,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
             break;
         case ATTACK_STEP_RECOVER:
             state_timer++;
-            if (state_timer >= mericarol_phase_param_table[get_phase()]->attack_recovery) {
+            if (state_timer >= mericarol_species_movement_params[get_species()]->attack_recovery) {
                 state_step = ATTACK_STEP_DONE;
             }
             break;
@@ -774,7 +776,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         rush_delay = 10;
         slide_speed = rush_speed;
         rush_distance = 0.0f;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         set_active();
         return;
     case ENEMY_STATE_DECIDE:
@@ -822,7 +824,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             if (has_move_failures(1)) {
                 hit_wall = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit_wall = 1;
             }
@@ -865,19 +867,19 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
     s32 i;
     TObjChara *p;
     ret = 0;
-    clear_battle_param_slots();
-    check_object_collisions();
+    clear_hit_actors();
+    check_player_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         ret = 1;
         for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
+            p = TObjPlayer::get_hit_actor(i);
             if (p == NULL) {
                 break;
             }
             if (obj_is_hit_receivable(p) && attack_target_history_add(attack_history, p) != 0) {
                 DirectAttackPayload t;
                 t.kind = ATTACK_KIND_PHYSICAL;
-                t.power = mericarol_phase_param_table[get_phase()]->attack_power;
+                t.power = mericarol_species_movement_params[get_species()]->attack_power;
                 DirectAttackPayload payload = t;
                 if (p->receive_direct_attack(this, payload, 0, -1, -1) > 0.0f) {
                     p->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
@@ -1072,7 +1074,7 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
         flags &= ~8;
         flags |= 0x20;
         state_step = CAST_TECHNIQUE_STEP_WAIT;
-        state_timer = mericarol_phase_param_table[get_phase()]->technique_delay;
+        state_timer = mericarol_species_movement_params[get_species()]->technique_delay;
         break;
     case ENEMY_STATE_DECIDE:
         switch (state_step) {
@@ -1090,7 +1092,7 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
         case CAST_TECHNIQUE_STEP_WAIT:
             state_timer--;
             if (state_timer <= 0) {
-                f32 lim = mericarol_phase_param_table[get_phase()]->laugh_chance;
+                f32 lim = mericarol_species_movement_params[get_species()]->laugh_chance;
                 if (random_ratio() <= lim) {
                     state_step = CAST_TECHNIQUE_STEP_LAUGH;
                 } else {
@@ -1112,8 +1114,9 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
                 VecCopy(&pos, &position);
                 pos.y += 20.0f;
                 TTecKafun::create(this, &pos, ATTACK_KIND_DARK, 523, 524,
-                                  mericarol_phase_param_table[get_phase()]->technique_value, get_clamped_level(),
-                                  mericarol_phase_param_table[get_phase()]->technique_radius);
+                                  mericarol_species_movement_params[get_species()]->technique_value,
+                                  get_clamped_level(),
+                                  mericarol_species_movement_params[get_species()]->technique_radius);
                 play_sound_effect(remap_sound_for_area(0x3A80A), &position, 0, 0);
             }
             if (test_motion_held()) {
@@ -1211,8 +1214,8 @@ void TObjEneBm9Mericarol::render() {
         draw_ground_shadow(&v, 0);
     }
     update_secondary_light();
-    switch (get_phase()) {
-    case PHASE_MERIKLE:
+    switch (get_species()) {
+    case SPECIES_MERIKLE:
         s0 = texlist->textures[0].texture;
         s1 = texlist->textures[1].texture;
         s2 = texlist->textures[2].texture;
@@ -1220,7 +1223,7 @@ void TObjEneBm9Mericarol::render() {
         texlist->textures[1].texture = texlist->textures[4].texture;
         texlist->textures[2].texture = texlist->textures[5].texture;
         break;
-    case PHASE_MERICUS:
+    case SPECIES_MERICUS:
         s0 = texlist->textures[0].texture;
         s1 = texlist->textures[1].texture;
         s2 = texlist->textures[2].texture;
@@ -1277,7 +1280,7 @@ void TObjEneBm9Mericarol::render() {
     pop_matrix();
     model_render_flags = saved_model_render_flags;
     update_primary_light();
-    if (get_phase() != PHASE_MERICAROL) {
+    if (get_species() != SPECIES_MERICAROL) {
         texlist->textures[0].texture = s0;
         texlist->textures[1].texture = s1;
         texlist->textures[2].texture = s2;
@@ -1292,7 +1295,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
         Vec v = mericarol_variant_shadow_scale;
         draw_ground_shadow(&v, 0);
         switch (variant) {
-        case PHASE_MERIKLE:
+        case SPECIES_MERIKLE:
             s0 = texlist->textures[0].texture;
             s1 = texlist->textures[1].texture;
             s2 = texlist->textures[2].texture;
@@ -1300,7 +1303,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
             texlist->textures[1].texture = texlist->textures[4].texture;
             texlist->textures[2].texture = texlist->textures[5].texture;
             break;
-        case PHASE_MERICUS:
+        case SPECIES_MERICUS:
             s0 = texlist->textures[0].texture;
             s1 = texlist->textures[1].texture;
             s2 = texlist->textures[2].texture;
@@ -1320,7 +1323,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
         restore_alpha_ref();
         end_effect_render();
         pop_matrix();
-        if (variant == PHASE_MERIKLE || variant == PHASE_MERICUS) {
+        if (variant == SPECIES_MERIKLE || variant == SPECIES_MERICUS) {
             texlist->textures[0].texture = s0;
             texlist->textures[1].texture = s1;
             texlist->textures[2].texture = s2;

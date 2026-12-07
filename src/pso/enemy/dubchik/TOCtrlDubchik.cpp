@@ -90,7 +90,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     init_collision_body_parts(this, &ctrl_dubchik_collision_body, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     mode = MODE_WAITING;
     hp = 300;
     hpmax = 300;
@@ -199,7 +199,7 @@ void TOCtrlDubchik::run_task() {
         update_waiting();
         break;
     case MODE_PARTS_SPREAD:
-        update_bobbing();
+        update_parts_spread();
         break;
     case MODE_EFFECT_GROW:
         update_effect_grow();
@@ -208,10 +208,10 @@ void TOCtrlDubchik::run_task() {
         update_spin();
         break;
     case MODE_EFFECT_SHRINK_UNUSED:
-        decay_timer_and_finish();
+        update_effect_shrink();
         break;
     case MODE_PARTS_CLOSE:
-        decay_timer_and_clear_flag();
+        update_parts_close();
         break;
     case MODE_DESTROY:
         complete_and_destroy();
@@ -230,14 +230,14 @@ void TOCtrlDubchik::update_waiting() {
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->test_actor_flags(ACTOR_FLAG_DEAD) &&
-            p->check_value_equals(dubchik_class_name) && p->variant == 0 && room == p->room) {
+        if (p != NULL && p != this && p->test_actor_flags(ACTOR_FLAG_DEAD) && p->has_name(dubchik_class_name) &&
+            p->variant == 0 && room == p->room) {
             mode = MODE_PARTS_SPREAD;
         }
     }
 }
 
-void TOCtrlDubchik::update_bobbing() {
+void TOCtrlDubchik::update_parts_spread() {
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
@@ -256,8 +256,8 @@ void TOCtrlDubchik::update_effect_grow() {
     if (1.0f < effect_scale) {
         effect_scale = 1.0f;
         mode = MODE_SPIN;
-        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_LOCK_ON);
-        set_indexed_flags(0, COLLISION_BODY_LOW);
+        clear_collision_body_flags(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_LOW);
     }
 }
 
@@ -268,7 +268,7 @@ void TOCtrlDubchik::update_spin() {
     spin_angle += 0x147;
 }
 
-void TOCtrlDubchik::decay_timer_and_finish() {
+void TOCtrlDubchik::update_effect_shrink() {
     effect_scale -= 0.1f;
     if (effect_scale < 0.0f) {
         effect_scale = 0.0f;
@@ -276,12 +276,12 @@ void TOCtrlDubchik::decay_timer_and_finish() {
     }
 }
 
-void TOCtrlDubchik::decay_timer_and_clear_flag() {
+void TOCtrlDubchik::update_parts_close() {
     part_spread -= 0.1f;
     if (part_spread < 0.0f) {
         part_spread = 0.0f;
         mode = MODE_WAITING;
-        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     }
 }
 
@@ -310,7 +310,7 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     }
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->check_value_equals(dubchik_class_name) && p->variant == 0 && room == p->room) {
+        if (p != NULL && p != this && p->has_name(dubchik_class_name) && p->variant == 0 && room == p->room) {
             ((TObjEneDubchik *)p)->start_dying();
         }
     }

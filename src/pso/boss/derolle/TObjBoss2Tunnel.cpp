@@ -137,7 +137,7 @@ void TObjBoss2Tunnel::stop_sway() {
     global_flags &= ~(FLAG_SWAY_NEGATIVE_X | FLAG_SWAY_POSITIVE_X);
 }
 
-s32 TObjBoss2Tunnel::is_active() {
+s32 TObjBoss2Tunnel::is_fog_on() {
     return global_flags & FLAG_FOG_ON;
 }
 
@@ -274,7 +274,7 @@ void TObjBoss2Tunnel::update_particles() {
         if (particle == 0) {
             TParticleCtrl *created = create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
             if (created != 0) {
-                created->enable();
+                created->skip_next_run();
                 particles[i] = created;
             }
         } else {
@@ -513,7 +513,7 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     }
-    if (!is_active()) {
+    if (!is_fog_on()) {
         f32 d = segment_pos;
         Boss2TunnelColor *a = &boss2_tunnel_color_table[segment_queue[2]];
         Boss2TunnelColor *b = &boss2_tunnel_color_table[segment_queue[3]];

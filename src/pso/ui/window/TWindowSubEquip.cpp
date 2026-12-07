@@ -140,22 +140,22 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
     equip_kind_window->set_flag70_bit10();
     switch (slot) {
     case EQUIP_SLOT_WEAPON:
-        equip_kind_window->refresh_mag_item_list(0);
+        equip_kind_window->refresh_equip_list_by_type(0);
         break;
     case EQUIP_SLOT_ARMOR:
-        equip_kind_window->refresh_armor_equip_list(1, 1);
+        equip_kind_window->refresh_equip_list_by_group(1, 1);
         break;
     case EQUIP_SLOT_UNIT_1:
     case EQUIP_SLOT_UNIT_2:
     case EQUIP_SLOT_UNIT_3:
     case EQUIP_SLOT_UNIT_4:
-        equip_kind_window->refresh_armor_equip_list(1, 3);
+        equip_kind_window->refresh_equip_list_by_group(1, 3);
         break;
     case EQUIP_SLOT_SHIELD:
-        equip_kind_window->refresh_armor_equip_list(1, 2);
+        equip_kind_window->refresh_equip_list_by_group(1, 2);
         break;
     case EQUIP_SLOT_MAG:
-        equip_kind_window->refresh_mag_item_list(2);
+        equip_kind_window->refresh_equip_list_by_type(2);
         break;
     }
     mark_unequippable_items(equip_kind_window);

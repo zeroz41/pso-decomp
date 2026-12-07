@@ -100,8 +100,9 @@
 
 BmlResource *forest_warp_bml_resource;
 NJS_TEXLIST *forest_warp_texture_list;
-// Set by TLobby while a quest is in progress; TObjAreaWarp's ctor reads it.
-s32 lobby_quest_progress_flag;
+// Set by the override_warp_dest_floor quest opcode, cleared by TLobby::restore_warp_dest_floor; while it is set,
+// TObjAreaWarp's ctor sends the warp to the next floor.
+s32 warp_dest_floor_overridden;
 
 static __declspec(section ".rodata") const char forest_warp_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp.gj";
 static __declspec(section ".rodata") const char forest_warp_beam_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_beam.gj";
@@ -272,7 +273,7 @@ s32 TObjWarpBase::is_warp_enabled() {
     if (player != NULL) {
         return player->is_action_input_disabled() == 0;
     }
-    if ((player != NULL) && player->is_body_collision_inactive()) {
+    if ((player != NULL) && player->is_hidden()) {
         return 0;
     }
     return 1;
@@ -488,7 +489,7 @@ const char *TObjAreaWarp::class_name = "TObjAreaWarp";
 TObjAreaWarp::TObjAreaWarp(TObject *parent, ObjectSetData *set_data) : TObjWarpBase(parent, set_data) {
     m_name = class_name;
     dest_floor = set_params[0];
-    if (lobby_quest_progress_flag != 0) {
+    if (warp_dest_floor_overridden != 0) {
         dest_floor = get_current_floor() + 1;
     }
     party_check = NULL;
@@ -594,7 +595,7 @@ void TObjAreaWarp::handle_area_selection() {
 
 void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
     floor_transition_state.set_next_floor(this->dest_floor, get_floor_map_terrain(this->dest_floor));
-    mark_area_change_pending();
+    request_area_change();
     send_inter_level_warp_all(floor_transition_state.get_next_floor());
     send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
     play_sound_effect(0x40003205, NULL, 0, 0);
@@ -605,7 +606,7 @@ void handle_6x94_inter_level_warp(game_subcommand *subcommand) {
     bswap_6x94_inter_level_warp(packet);
     if (packet->floor != get_current_floor()) {
         floor_transition_state.set_next_floor(packet->floor, get_floor_map_terrain(packet->floor));
-        mark_area_change_pending();
+        request_area_change();
         TWindowCtrl::suppress_slot(local_client_id);
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         TObjPlayer *p = get_player_by_client_id(local_client_id);
@@ -812,14 +813,14 @@ void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
     s32 i;
     TObjPlayer *p;
     floor_transition_state.set_next_floor(dest_floor, get_floor_map_terrain(dest_floor));
-    mark_area_change_pending();
+    request_area_change();
     if (player != 0 && player_set_id > 1) {
         player->set_entrance_id(player_set_id);
     }
     if (player_set_id > 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p != 0 && p->obj_isState3_324() && p->get_npc_controller() != NO_ENTITY_ID) {
+            if (p != 0 && p->is_local_npc() && p->get_npc_controller() != NO_ENTITY_ID) {
                 p->set_entrance_id(player_set_id);
             }
         }
@@ -937,7 +938,7 @@ void TObjAreaWarpEnding::confirm_area_transfer(TObjPlayer *) {
 void dispatch_select_phase(TObject *) {
     switch (TAdStorySelectGC::get_story_select()) {
     case EPISODE_1:
-        if (should_record_episode1_quest_completion()) {
+        if (should_show_episode1_secret_ending()) {
             set_story_flag_or_send_quest_flag(STORY_FLAG_EPISODE1_SECRET_ENDING_SEEN);
             request_main_phase(MAIN_PHASE_EPISODE1_SECRET_ENDING);
         } else {
@@ -1100,7 +1101,7 @@ void TObjWarpString::render() {
 s64 TObjWarpString::get_screen_position(u16 client_id) {
     const WarpStringScreenPosition *p = warp_string_screen_position_table;
     if (is_split_screen_active() == 1) {
-        switch (TCameraCtrl::get_camera_id()) {
+        switch (TCameraCtrl::get_camera_view_count()) {
         case 2:
             p = warp_string_screen_position_table + 1;
             break;

@@ -70,7 +70,7 @@ s8 TCameraCtrl::active_view;
 s16 TCameraCtrl::viewport_x;
 s16 TCameraCtrl::viewport_y;
 s32 TCameraCtrl::pose_snap_flags;
-int TCameraCtrl::camera_id;
+int TCameraCtrl::camera_view_count;
 s16 TCameraCtrl::camera_mode;
 s16 TCameraCtrl::view_offset_active;
 typedef TCameraController *(*CameraControllerFactory)(void);
@@ -128,8 +128,8 @@ void TCameraCtrl::set_target(int width, int height) {
     viewport_height = height;
 }
 
-int TCameraCtrl::get_camera_id() {
-    return camera_id;
+int TCameraCtrl::get_camera_view_count() {
+    return camera_view_count;
 }
 
 int TCameraCtrl::get_view_count() {
@@ -1220,7 +1220,7 @@ void CameraViewParams::set_fullscreen_defaults() {
 
 f32 TCameraCtrl::get_view_scale() {
     if (is_split_screen()) {
-        if (get_camera_id() == 2) {
+        if (get_camera_view_count() == 2) {
             return 1.0f;
         }
         return 0.5f;
@@ -1230,7 +1230,7 @@ f32 TCameraCtrl::get_view_scale() {
 
 f32 TCameraCtrl::get_fov() {
     if (is_split_screen()) {
-        if (get_camera_id() == 2) {
+        if (get_camera_view_count() == 2) {
             return 1.0f;
         }
         return 0.5f;
@@ -1287,7 +1287,7 @@ void TCameraCtrl::set_fullscreen_viewport() {
 }
 
 f32 TCameraCtrl::get_split_offset(s32 view) {
-    if (is_split_screen() && (get_camera_id() == 2)) {
+    if (is_split_screen() && (get_camera_view_count() == 2)) {
         if (view == 0) {
             return 106.0f;
         }

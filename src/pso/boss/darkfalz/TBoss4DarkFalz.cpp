@@ -289,9 +289,11 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
     if (game_difficulty_selection == DIFFICULTY_NORMAL) {
-        bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
+        bind_enemy_combat_stats(get_battle_stats_params(55), get_battle_attack_params(55),
+                                get_battle_resistance_params(55));
     } else {
-        bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
+        bind_enemy_combat_stats(get_battle_stats_params(56), get_battle_attack_params(56),
+                                get_battle_resistance_params(56));
     }
     register_entity_by_id(this);
     actorFlags |= ACTOR_FLAG_HIDDEN;
@@ -308,11 +310,11 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     init_music_sequencer(MUSIC_PROGRAM_DARK);
     dark_falz_form_index = 0;
     roar_timer = 0;
-    boss4_type2_rafoie_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rafoie_level;
+    boss4_type2_rafoie_level = ((TBoss4Type2Params *)get_battle_movement_params(54))->rafoie_level;
     if (boss4_type2_rafoie_level < 0 || boss4_type2_rafoie_level > 14) {
         boss4_type2_rafoie_level = 0;
     }
-    boss4_type2_rabarta_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level;
+    boss4_type2_rabarta_level = ((TBoss4Type2Params *)get_battle_movement_params(54))->rabarta_level;
     if (boss4_type2_rabarta_level < 0 || boss4_type2_rabarta_level > 14) {
         boss4_type2_rabarta_level = 0;
     }
@@ -522,7 +524,7 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
     TObjPlayer *p;
     s32 i;
     f32 k;
-    if (is_boss4_door_open()) {
+    if (is_boss4_thanks_ready()) {
         play_sound_effect(0x40033231, 0, 0, 0);
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
@@ -580,7 +582,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
 s32 TBoss4DarkFalz::is_timer_expired() {
     s32 losses_per_player;
 
-    losses_per_player = dispatch_shared_handler_a(53)->values.integers[0];
+    losses_per_player = get_battle_movement_params(53)->values.integers[0];
     if ((losses_per_player < 1) || (losses_per_player > 19)) {
         losses_per_player = 2;
     }

@@ -13,9 +13,9 @@
 
 const char *TObjBoss5PillarDemo::name = "TObjBoss5PillarDemo";
 
-void pillar_demo_stub_b(void) {}
+void load_pillar_demo_stub(void) {}
 
-void pillar_demo_stub_a(void) {}
+void free_pillar_demo_stub(void) {}
 
 TObjBoss5PillarDemo *TObjBoss5PillarDemo::create() {
     NJS_OBJECT *model = boss5_common_bml_resource->models[3].model;

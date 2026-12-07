@@ -164,7 +164,7 @@ void TTecMegid::apply_to_target(TObjChara *target) {
         DirectAttackPayload hit;
         hit.kind = ATTACK_KIND_DARK;
         hit.power = params.power;
-        if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
+        if (target->get_entity_id() < 4 && target->is_local_npc()) {
             return;
         }
         target->receive_direct_attack(source, hit, contact, TECHNIQUE_MEGID, -1);

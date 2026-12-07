@@ -63,7 +63,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
     if (hp < drained) {
         drained = hp;
     }
-    if (p->obj_isState2_324()) {
+    if (p->is_remotely_controlled()) {
         return drained;
     }
     hp -= drained;

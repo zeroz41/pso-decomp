@@ -10,9 +10,9 @@ struct TradeItemEntry {
     void copy_from(TradeItemEntry *src);
 };
 
-// What TradeItemList::add_trade_item and check_trade_offer_inventory find when one side's offer is added to the
-// other side's inventory snapshot. show_event_message has the text of each: "has too much Meseta", "...'s number is
-// too large", "has a full inventory" and "Item exchange has not been selected".
+// What TradeItemList::add_trade_item and check_trade_offer_inventory find when one side's offer is added to the other
+// side's inventory snapshot. get_offer_check_message has the text of each: "has too much Meseta", "...'s number is too
+// large", "has a full inventory" and "Item exchange has not been selected".
 enum trade_offer_check {
     TRADE_OFFER_CHECK_OK = 0,
     TRADE_OFFER_CHECK_TOO_MUCH_MESETA = 1,

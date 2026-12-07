@@ -305,7 +305,7 @@ void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
     donation.set_target_index(8);
     donation.add_count(1);
     TWindowCtrl::create_party_effect(donor->get_entity_id(), target_id);
-    if ((donor == NULL) || !donor->obj_isState2_324()) {
+    if ((donor == NULL) || !donor->is_remotely_controlled()) {
         pkt.init_subcommand_6x38();
         pkt.header.client_id = donor->get_entity_id();
         pkt.target_client_id = target_id;
@@ -375,7 +375,7 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand) {
 void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
     TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
-    if (chara == NULL || !chara->obj_isState2_324()) {
+    if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
         pkt.header.client_id = client_id;
         pkt.send();

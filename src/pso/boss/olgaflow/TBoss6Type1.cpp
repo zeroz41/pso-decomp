@@ -260,7 +260,8 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(43), dispatch_shared_handler_b(43), register_object(43));
+    bind_enemy_combat_stats(get_battle_stats_params(43), get_battle_attack_params(43),
+                            get_battle_resistance_params(43));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_OLGA_FLOW);
@@ -749,7 +750,7 @@ void TBoss6Type1::draw_part_motions() {
 }
 
 void TBoss6Type1::load_params_from_table() {
-    const BattleMovementParams *rec = dispatch_shared_handler_a(43);
+    const BattleMovementParams *rec = get_battle_movement_params(43);
     this->beam_damage = (s32)rec->values.floats[0];
     if ((f32)this->beam_damage <= 0.0f) {
         this->beam_damage = (s32)param_table[0];
@@ -794,7 +795,7 @@ void TBoss6Type1::load_params_from_table() {
     if (this->laser_fire_time <= 0) {
         this->laser_fire_time = (s32)param_table[9];
     }
-    this->low_hp_float_time = (s32)dispatch_shared_handler_a(47)->values.floats[5];
+    this->low_hp_float_time = (s32)get_battle_movement_params(47)->values.floats[5];
     if ((f32)this->low_hp_float_time <= 0.0f) {
         this->low_hp_float_time = (s32)param_table[11];
     }
@@ -985,7 +986,7 @@ void TBoss6Type1::update_beam_attack() {
         }
     }
     init_parts();
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(p)) {
@@ -1122,7 +1123,7 @@ void TBoss6Type1::check_sweep_hits() {
             play_sound_effect(0x40038A0E, &arm_node_positions[5], 0, 0);
         }
         update_effect_points();
-        n = TLobby::get_game_mode();
+        n = TLobby::get_registered_player_count();
         for (i = 0; i < n; i++) {
             inside = 1;
             TObjPlayer *p = TObjPlayer::get_player_data(i);
@@ -1190,7 +1191,7 @@ void TBoss6Type1::check_laser_hits() {
     if (laser_scale == 0.0f) {
         return;
     }
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     b = &node_points[6];
     a = &node_points[4];
     if (xyz_distance(a, b) < 10.0f) {
@@ -1299,7 +1300,7 @@ void TBoss6Type1::check_laser_hits() {
 }
 
 void TBoss6Type1::damage_players_in_range() {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *p;
     for (i = 0; i < n; i++) {
@@ -1723,7 +1724,7 @@ void TBoss6Type1::fire_at_all_players(f32 dy) {
     f32 b;
     f32 c;
 
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     VecCopy(&me, &position);
     if (is_upside_down != 0) {
         me.y -= dy;

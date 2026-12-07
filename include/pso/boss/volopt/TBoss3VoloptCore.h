@@ -71,7 +71,7 @@ public:
     s32 calc_spin_value();
     s32 check_target_collision();
     static s32 get_orbit_speed(s32 index);
-    BOOL is_mode_0();
+    BOOL is_frozen();
 
     void run_freeze_state();
     void update_orbit_state();

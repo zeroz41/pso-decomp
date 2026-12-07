@@ -15,12 +15,12 @@ struct TWindowKeyBoardHard : public TWindowBase {
     void process_all_key_states();
     void process_key_input(u8);
     s32 handle_control_key(u8);
-    s32 lookup_key_repeat_state(u8, u8);
+    s32 handle_dead_key(u8, u8);
     u8 apply_accent(u8);
-    s32 poll_input();
+    s32 get_accent_layout();
     u16 lookup_key_char(u8);
-    int is_caps_lock_on();
-    int is_input_mode_3();
+    int is_uppercase_only();
+    int is_ascii_only();
     u32 input_flags;
     u32 m_64;
     s32 mode_label_timer; // frames the input-mode label stays drawn after a key press (60 in Japanese)
@@ -28,8 +28,9 @@ struct TWindowKeyBoardHard : public TWindowBase {
     TWindowKeyBoardBase *m_control;
     void release_keyboard();
     virtual void render();
-    static s32 test_card_flag_2(s32 client_id);
-    static s32 test_card_flag_8(s32 client_id);
+    // Game options from the character save record (get_rumble_option: 1 = rumble off).
+    static s32 get_button_config_option(s32 client_id);
+    static s32 get_rumble_option(s32 client_id);
     virtual void run_task();
     static void set_bits_shift7(s32 client_id, s32 value);
     static void update_card_window_page_flags(s32 client_id, s32 value);
@@ -43,11 +44,11 @@ struct TWindowKeyBoardHard : public TWindowBase {
     s32 is_printable_key(u8 key);
     s32 has_non_modifier_key();
     s32 translate_key_char(u8 key, u16 *out_char);
-    s32 get_input_mode();
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    s32 get_accent_language();
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     void set_flag60_bit200();
     void clear_flag60_bit200();
     int is_key_held();
@@ -58,8 +59,9 @@ int test_keyboard_card_flag_128(s32 client);
 int test_keyboard_card_flag_64(s32 client);
 int test_keyboard_card_flag_32(s32 client);
 int test_keyboard_card_flag_16(s32 client);
-// Bit 1 of the same flags (TRaderMapCore::update_target, TWindowSubQuestBoard).
-s32 is_card_flag_set(s32 client_id);
+// The map direction option (GAME_OPTION_MAP_DIRECTION): mask 1 of the same flags (TRaderMapCore::update_target,
+// TWindowSubOption).
+s32 get_map_direction_option(s32 client_id);
 
 LAYOUT_ASSERT(TWindowKeyBoardHard_size, sizeof(TWindowKeyBoardHard) == 0x74);
 #endif

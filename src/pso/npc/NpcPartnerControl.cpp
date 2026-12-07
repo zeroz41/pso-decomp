@@ -59,12 +59,12 @@ void TObjPlayer::set_npc_controller(u16 client) {
     npc_control.controller_client_id = client;
 }
 
-void TObjPlayer::set_npc_control_state(s32 state) {
-    npc_control.state = state;
+void TObjPlayer::set_npc_type(s32 npc_type) {
+    npc_control.npc_type = npc_type;
 }
 
-s32 TObjPlayer::get_npc_control_state() {
-    return npc_control.state;
+s32 TObjPlayer::get_npc_type() {
+    return npc_control.npc_type;
 }
 
 void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
@@ -91,7 +91,7 @@ void update_player_field(u16 client, s32 frames) {
 void reset_player_lobby_model(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
-        player->protection.reset_lobby_model();
+        player->protection.reset();
     }
 }
 
@@ -124,7 +124,7 @@ void send_npc_create(s32 controller_id, s32 npc_type) {
     cmd.send();
 }
 
-void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 npc_type) {
+void send_npc_create_pk(s32 controller_id, s32 npc_client_id, s32 npc_type) {
     TObjPlayer *player;
     G_NPCControl_6x69 cmd;
     s32 i;
@@ -170,7 +170,7 @@ void create_companion(u16 leader, u16 slot, s32 appearance, Vec *pos, s32 headin
     send_6x24_teleport_player(cmd.npc_client_id, pos, heading);
 }
 
-void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type, Vec *pos, s32 heading) {
+void send_npc_create_pk_at(u16 controller_id, u16 npc_client_id, s32 npc_type, Vec *pos, s32 heading) {
     TObjPlayer *player;
     G_NPCControl_6x69 cmd;
     s32 i;
@@ -233,7 +233,7 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             }
             p->reset_motion_fields();
             p->set_npc_controller((u16)local_client_id);
-            p->set_npc_control_state(cmd->npc_type);
+            p->set_npc_type(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, tl_00);
         } else {
             p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
@@ -245,14 +245,14 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
         break;
     case NPC_CONTROL_STOP:
         p = get_player_by_client_id(controller_id);
-        if (p != NULL && p->obj_isState3_324()) {
+        if (p != NULL && p->is_local_npc()) {
             p->set_npc_controller(NO_ENTITY_ID);
         }
         break;
     case NPC_CONTROL_PLAY:
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p != NULL && p->obj_isState3_324()) {
+            if (p != NULL && p->is_local_npc()) {
                 p->set_npc_controller(cmd->controller_id);
             }
         }
@@ -270,7 +270,7 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             TObjPlayer::send_enable_pk_mode(p);
             p->reset_motion_fields();
             p->set_npc_controller((u16)local_client_id);
-            p->set_npc_control_state(cmd->npc_type);
+            p->set_npc_type(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, 1, tl_00);
         } else {
             p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
@@ -290,7 +290,7 @@ void send_inter_level_warp_all(s32 value) {
 
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
+        if (player != NULL && player->is_local_npc() && player->get_npc_controller() != NO_ENTITY_ID) {
             send_6x21_inter_level_warp(player, value);
         }
     }
@@ -301,7 +301,7 @@ void apply_to_players(s32 value, const Vec *pos, s32 heading) {
     TObjPlayer *player;
     do {
         player = get_player_by_client_id(client);
-        if ((player != NULL) && player->obj_isState3_324() && (player->get_npc_controller() != NO_ENTITY_ID)) {
+        if ((player != NULL) && player->is_local_npc() && (player->get_npc_controller() != NO_ENTITY_ID)) {
             set_arrival_override_coords(player->get_entity_id(), heading, pos->x, pos->y, pos->z);
             send_6x21_inter_level_warp(player, value);
         }
@@ -316,7 +316,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
     s16 near_enemy;
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
+        if (player != NULL && player->is_local_npc() && player->get_npc_controller() != NO_ENTITY_ID) {
             near_enemy = 0;
             if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 near_enemy = 1;
@@ -336,7 +336,7 @@ void show_partner_chatter_for_key(s16 key) {
     TObjPlayer *player;
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player && player->obj_isState3_324() && key == player->get_room() &&
+        if (player && player->is_local_npc() && key == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && npc_partner_dialogue_state[21].text[0]) {
             TWindowCtrl::open(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
         }
@@ -349,7 +349,7 @@ void notify_partner_room_cleared(s32 room) {
     TObjPlayer *player;
     do {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && room == player->get_room() &&
+        if (player != NULL && player->is_local_npc() && room == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && *remark != 0) {
             TWindowCtrl::open(player->get_entity_id(), remark, 0x1B);
         }
@@ -370,7 +370,7 @@ void delete_npc_players() {
     TObjPlayer *player;
     do {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324()) {
+        if (player != NULL && player->is_local_npc()) {
             delete player;
         }
         i += 1;
@@ -414,11 +414,11 @@ void quest_player_look_at_partner(u16 src) {
     if (player == NULL) {
         return;
     }
-    if (player->obj_isState3_324()) {
+    if (player->is_local_npc()) {
         for (i = 0; i < 4; i++) {
             if (i != src) {
                 partner = get_player_by_client_id(i);
-                if (partner != NULL && !partner->obj_isState3_324()) {
+                if (partner != NULL && !partner->is_local_npc()) {
                     break;
                 }
             }
@@ -427,7 +427,7 @@ void quest_player_look_at_partner(u16 src) {
         for (i = 0; i < 4; i++) {
             if (i != src) {
                 partner = get_player_by_client_id(i);
-                if (partner != NULL && partner->obj_isState3_324()) {
+                if (partner != NULL && partner->is_local_npc()) {
                     break;
                 }
             }
@@ -479,7 +479,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
 void play_effect(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
 
-    if (player != NULL && !player->obj_isState2_324()) {
+    if (player != NULL && !player->is_remotely_controlled()) {
         send_impose_hold(player, -1);
     }
 }
@@ -487,7 +487,7 @@ void play_effect(int client) {
 void send_code_45_to_player(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
 
-    if (player != NULL && !player->obj_isState2_324()) {
+    if (player != NULL && !player->is_remotely_controlled()) {
         send_release_hold(player);
     }
 }
@@ -593,10 +593,10 @@ TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {
     partner_count = 0;
     for (slot = 0; slot < 4; slot++) {
         player = get_player_by_client_id(slot);
-        if (player == NULL || !player->obj_isState3_324() || player->get_npc_controller() == NO_ENTITY_ID) {
+        if (player == NULL || !player->is_local_npc() || player->get_npc_controller() == NO_ENTITY_ID) {
             continue;
         }
-        new TNpcPlayer(player->get_npc_controller(), (u16)slot, player->get_npc_control_state(), tl_00);
+        new TNpcPlayer(player->get_npc_controller(), (u16)slot, player->get_npc_type(), tl_00);
         partner_count++;
     }
 }
@@ -609,7 +609,7 @@ TNpcPartnerSpawner::~TNpcPartnerSpawner() {
         if (player != NULL) {
             if (player->is_script_controlled()) {
                 delete player;
-            } else if (player->obj_isState3_324() && player->get_npc_controller() == NO_ENTITY_ID) {
+            } else if (player->is_local_npc() && player->get_npc_controller() == NO_ENTITY_ID) {
                 delete player;
             }
         }

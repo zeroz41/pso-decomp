@@ -60,7 +60,7 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
 
-int test_keyboard_card_flag4(s32 client_id) {
+int get_cursor_position_option(s32 client_id) {
     return test_card_flag(client_id, 4);
 }
 
@@ -119,7 +119,7 @@ void TWindowMainMenu::handle_menu_selection() {
             if (submenu != NULL) {
                 active_entries = submenu;
                 submenu_depth++;
-                update_keyboard_card_state();
+                restore_cursor_position();
                 refresh_submenu(active_entries);
                 return;
             }
@@ -404,8 +404,8 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
     return 1;
 }
 
-void TWindowMainMenu::update_keyboard_card_state() {
-    if (test_keyboard_card_flag4(client_index)) {
+void TWindowMainMenu::restore_cursor_position() {
+    if (get_cursor_position_option(client_index)) {
         selected_slot = 0;
         return;
     }
@@ -441,7 +441,7 @@ void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
         menu_flags |= 1;
         active_entries = entries;
         submenu_depth = 0;
-        update_keyboard_card_state();
+        restore_cursor_position();
         populate_menu(active_entries);
         player->reset_equip_slots();
     }

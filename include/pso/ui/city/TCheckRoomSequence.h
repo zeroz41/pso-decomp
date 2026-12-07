@@ -29,8 +29,8 @@ enum check_room_state_id {
     CHECK_ROOM_ACCEPT_MESETA_WITHDRAWAL = 12,
     CHECK_ROOM_CLOSE = 13,
     CHECK_ROOM_ERROR_ACK = 16,
-    CHECK_ROOM_ITEM_WINDOW_OPEN = 17, // a no-op: the item window's callbacks set the next state
-    CHECK_ROOM_DELETE_CHOSEN = 18,    // set_quest_list_mode_19 goes on to the delete window
+    CHECK_ROOM_ITEM_WINDOW_OPEN = 17, // wait_for_item_window, a no-op: the item window's callbacks set the next state
+    CHECK_ROOM_DELETE_CHOSEN = 18,    // handle_delete_chosen goes on to the delete window
     CHECK_ROOM_OPEN_DELETE_ITEM_WINDOW = 19,
     CHECK_ROOM_STATE_COUNT = 20,
 };
@@ -71,8 +71,8 @@ struct TCheckRoomSequence : public TShopSequence {
     void noop_state_14();
     void noop_state_15();
     void handle_error_ack();
-    void noop_state_17();
-    void set_quest_list_mode_19();
+    void wait_for_item_window();
+    void handle_delete_chosen();
     void open_delete_item_window();
     void close_extra_window();
     // Whether the bank menu offers deposits: always outside split screen.

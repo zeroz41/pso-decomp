@@ -93,7 +93,8 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
+    bind_enemy_combat_stats(get_battle_stats_params(45), get_battle_attack_params(45),
+                            get_battle_resistance_params(45));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_UNKNOWN);
@@ -101,7 +102,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     spread_frames = 150 - rise_delay;
     arm_delay = (s32)FUSED_MUL_ADD(57.0f, next_random_float(&seed), 3.0f);
     travel_distance = __fmadds(80.0f, next_random_float(&seed), 120.0f);
-    f = dispatch_shared_handler_a(45)->values.floats[0];
+    f = get_battle_movement_params(45)->values.floats[0];
     damage = f;
     if (f == 0.0f) {
         damage = 20;
@@ -300,7 +301,7 @@ void TBoss6Mine::state_7() {
 }
 
 void TBoss6Mine::explode_damage_players() {
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {

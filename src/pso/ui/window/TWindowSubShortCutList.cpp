@@ -82,21 +82,21 @@ void TWindowSubShortCutList::refresh_entries() {
         chat_shortcut = (s32 *)get_chat_shortcut(index);
         switch (*chat_shortcut) {
         case CHAT_SHORTCUT_KIND_NONE:
-            draw_entry(index, ITEM_LIST_ICON_NONE, 0, index);
+            add_shortcut_entry(index, ITEM_LIST_ICON_NONE, 0, index);
             break;
         case CHAT_SHORTCUT_KIND_TEXT:
             text = get_chat_shortcut_text(chat_shortcut + 1);
-            draw_entry(index, 18, text, index);
+            add_shortcut_entry(index, 18, text, index);
             break;
         case CHAT_SHORTCUT_KIND_WORD_SELECT:
             TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
                                       get_shared_text_buffer(), (u16)local_client_id);
-            draw_entry(index, 16, get_shared_text_buffer(), index);
+            add_shortcut_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
             SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
             const char *d = preset->get_symbol_chat_data();
-            draw_entry(index, 17, d, index);
+            add_shortcut_entry(index, 17, d, index);
             break;
         }
         }

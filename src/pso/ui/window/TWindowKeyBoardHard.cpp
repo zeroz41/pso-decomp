@@ -12,13 +12,13 @@
 #include "pso/ui/window/DeferredPackets.h"
 
 const char *TWindowKeyBoardHard::class_name = "TWindowKeyBoardHard";
-u8 keyboard_key_repeat_mask_table[4] = { 0x1D, 0x1F, 0x07, 0x00 };
+u8 keyboard_dead_key_layout_masks[4] = { 0x1D, 0x1F, 0x07, 0x00 };
 // The vowels and N/Y that take an accent, upper and lower case in pairs.
 const u8 *keyboard_accent_base_chars = (const u8 *)"AaEeIiOoUuNnYy";
 
 WindowDescriptor keyboard_hard_window_descriptor = { { 0.0f, 0.0f }, 50030.0f, NULL, 0x823 };
-__declspec(section ".data") u8 keyboard_repeat_key_codes[7] = { 0x60, 0xB4, 0x5E, 0x7E, 0xA8, 0xB0, 0xB8 };
-u8 keyboard_layout_mode_table[7][7] = {
+__declspec(section ".data") u8 keyboard_dead_key_codes[7] = { 0x60, 0xB4, 0x5E, 0x7E, 0xA8, 0xB0, 0xB8 };
+u8 keyboard_accent_language_masks[7][7] = {
     { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
     { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 },
     { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 }, { 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00 },
@@ -45,11 +45,11 @@ int TWindowKeyBoardHard::is_key_active() {
     return this->input_flags & 0x200;
 }
 
-int TWindowKeyBoardHard::is_caps_lock_on() {
+int TWindowKeyBoardHard::is_uppercase_only() {
     return (this->input_flags & 0x400) != 0;
 }
 
-int TWindowKeyBoardHard::is_input_mode_3() {
+int TWindowKeyBoardHard::is_ascii_only() {
     return (this->input_flags & 0x40) != 0;
 }
 
@@ -156,10 +156,10 @@ void TWindowKeyBoardHard::release_keyboard() {
     }
 }
 
-void TWindowKeyBoardHard::set_mode0() {
+void TWindowKeyBoardHard::set_ascii_only() {
     if (m_control != NULL) {
         input_flags |= 0x40;
-        m_control->set_mode0();
+        m_control->set_ascii_only();
         switch (current_language) {
         case LANGUAGE_JAPANESE:
         case LANGUAGE_ENGLISH:
@@ -173,32 +173,32 @@ void TWindowKeyBoardHard::set_mode0() {
     }
 }
 
-void TWindowKeyBoardHard::set_mode1() {
+void TWindowKeyBoardHard::set_uppercase_only() {
     if (m_control != NULL) {
         input_flags |= 0x400;
-        m_control->set_mode1();
-        set_mode0();
+        m_control->set_uppercase_only();
+        set_ascii_only();
     }
 }
 
-void TWindowKeyBoardHard::set_mode2() {
+void TWindowKeyBoardHard::set_alnum_only() {
     if (m_control != NULL) {
         input_flags |= 0x800;
-        m_control->set_mode2();
-        set_mode0();
+        m_control->set_alnum_only();
+        set_ascii_only();
     }
 }
 
-void TWindowKeyBoardHard::set_mode3() {
+void TWindowKeyBoardHard::set_digits_only() {
     if (m_control != NULL) {
         input_flags |= 0x1000;
-        m_control->set_mode3();
-        set_mode0();
+        m_control->set_digits_only();
+        set_ascii_only();
     }
 }
 
 void TWindowKeyBoardHard::update_modifier_flags() {
-    if (hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
+    if (hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
         if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
             input_flags |= 2;
         } else {
@@ -220,8 +220,8 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     } else {
         input_flags &= ~0x8;
     }
-    if ((hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_FR) ||
-        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_DE)) {
+    if ((hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_FR) ||
+        (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         input_flags |= 1;
     } else {
         input_flags &= ~0x1;
@@ -270,13 +270,13 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         accent_index = 7;
         return;
     }
-    if (poll_input() < 3U) {
-        if (lookup_key_repeat_state(key, (u8)ch) != 0) {
+    if (get_accent_layout() < 3U) {
+        if (handle_dead_key(key, (u8)ch) != 0) {
             return;
         }
         ch = (u16)apply_accent((u8)ch);
     }
-    if (is_caps_lock_on() && ((s32)ch >= 'a') && ((s32)ch <= 'z')) {
+    if (is_uppercase_only() && ((s32)ch >= 'a') && ((s32)ch <= 'z')) {
         ch -= 'a' - 'A';
     }
     m_control->set_input_mode(mode);
@@ -317,7 +317,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
     TWindowKeyBoardBase *w;
 
     busy = current_language;
-    switch (hardware_keyboard_state.get_key_state()) {
+    switch (hardware_keyboard_state.get_layout()) {
     case KEYBOARD_LAYOUT_JP:
         key = keyboard_jp_unshifted_map[key];
         break;
@@ -354,7 +354,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
         }
         break;
     case 26:
-        if (busy == 0 && !is_input_mode_3()) {
+        if (busy == 0 && !is_ascii_only()) {
             w = m_control;
             t = w->composition_flags;
             if (t & 1) {
@@ -368,7 +368,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
         }
         break;
     case 27:
-        if (!is_input_mode_3()) {
+        if (!is_ascii_only()) {
             t = input_flags;
             if ((t & 0x84) != 0x84) {
                 u32 u;
@@ -400,17 +400,17 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
     return 1;
 }
 
-s32 TWindowKeyBoardHard::lookup_key_repeat_state(u8 key, u8 ch) {
-    u32 st;
+s32 TWindowKeyBoardHard::handle_dead_key(u8 key, u8 ch) {
+    u32 layout;
     u32 i;
 
-    st = poll_input();
-    if (st == 0 && key == 0x32) {
+    layout = get_accent_layout();
+    if (layout == 0 && key == 0x32) {
         return 0;
     }
     for (i = 0; i < 7; i++) {
-        if (ch == keyboard_repeat_key_codes[i]) {
-            if (!(keyboard_key_repeat_mask_table[st] & (1 << i))) {
+        if (ch == keyboard_dead_key_codes[i]) {
+            if (!(keyboard_dead_key_layout_masks[layout] & (1 << i))) {
                 return 0;
             }
             if (accent_index == i) {
@@ -426,10 +426,10 @@ s32 TWindowKeyBoardHard::lookup_key_repeat_state(u8 key, u8 ch) {
 
 u8 TWindowKeyBoardHard::apply_accent(u8 key) {
     u32 idx;
-    s32 bit;
+    s32 language;
     const u8 *p;
     u32 i;
-    u8 modes;
+    u8 language_mask;
     u8 c;
 
     idx = accent_index;
@@ -437,11 +437,11 @@ u8 TWindowKeyBoardHard::apply_accent(u8 key) {
         return key;
     }
     accent_index = 7;
-    bit = get_input_mode();
+    language = get_accent_language();
     for (i = 0, p = keyboard_accent_base_chars; (s32)*p != 0; i++, p++) {
         if (key == *p) {
-            modes = keyboard_layout_mode_table[i >> 1][idx];
-            if (!(modes & (1 << bit))) {
+            language_mask = keyboard_accent_language_masks[i >> 1][idx];
+            if (!(language_mask & (1 << language))) {
                 return key;
             }
             c = keyboard_accent_composed_chars[i >> 1][idx];
@@ -457,11 +457,11 @@ u8 TWindowKeyBoardHard::apply_accent(u8 key) {
     return key;
 }
 
-s32 TWindowKeyBoardHard::poll_input() {
+s32 TWindowKeyBoardHard::get_accent_layout() {
     if (input_flags & 0x40) {
         return 3;
     }
-    switch ((s32)hardware_keyboard_state.get_key_state()) {
+    switch ((s32)hardware_keyboard_state.get_layout()) {
     case KEYBOARD_LAYOUT_ES:
         return 1;
     case KEYBOARD_LAYOUT_FR:
@@ -473,7 +473,7 @@ s32 TWindowKeyBoardHard::poll_input() {
     }
 }
 
-s32 TWindowKeyBoardHard::get_input_mode() {
+s32 TWindowKeyBoardHard::get_accent_language() {
     if (input_flags & 0x40) {
         return 3;
     }
@@ -504,8 +504,8 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
     } else {
         shift = input_flags & 0x80;
     }
-    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
-        switch (hardware_keyboard_state.get_key_state()) {
+    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
+        switch (hardware_keyboard_state.get_layout()) {
         case KEYBOARD_LAYOUT_JP:
             if ((input_flags & 4) && current_language == LANGUAGE_JAPANESE) {
                 *out_char = keyboard_jp_symbol_map[key];

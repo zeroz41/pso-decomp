@@ -39,8 +39,8 @@ TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuest
     model = get_bml_model(model_resource, 0);
     texlist = get_bml_texlist(model_resource, 0);
     init_collision_body_parts(this, &capsule_labo_collision_body, 1);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_NPC |
-                             COLLISION_BODY_NO_RESPONSE_ATTACK);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK |
+                                    COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ATTACK);
     refresh_collision_body_centers();
     register_object_by_id();
     read_set_params();

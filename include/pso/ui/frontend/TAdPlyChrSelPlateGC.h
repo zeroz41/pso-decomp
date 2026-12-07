@@ -17,7 +17,7 @@ public:
     virtual void render();
 
 public:
-    s32 is_slot_value_ready(s32 i);
+    s32 is_plate_faded_in(s32 i);
     void reset_selection_slots();
     void push_plate_position(const CharacterSlotPosition *position);
 

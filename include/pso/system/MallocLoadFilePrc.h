@@ -21,7 +21,7 @@ struct DiskErrorMsg {
 extern char player_name_copy_buffer[16];
 // What __sinit stores into disc_read_filename: an empty file name.
 extern const char *empty_string;
-void flag_pending_area_transfer(void);
+void request_load_reset(void);
 void reset_to_fallback_main_phase(void);
 void request_pending_file_read_flush(void);
 void set_lobby_state_byte_flag(void);
@@ -40,9 +40,9 @@ void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs);
 void *apply_rel_relocations(TRelDataFile *file);
 TObject *get_load_fade_task(void);
 
-// Sets the keyboard callback that belongs to the current main phase.
-void apply_phase_keyboard_mode();
-s32 is_area_transfer_pending();
+// Installs the reset callback of the current main phase (run when a reset request aborts a load).
+void install_phase_reset_callback();
+s32 is_load_reset_pending();
 
 // The name copy_name last stored: a string of up to 16 characters.
 const char *get_player_name_copy_buffer(void);
@@ -53,7 +53,7 @@ void clear_player_name_copy_buffer(void);
 
 void clear_resource_load_tasks(void);
 void *create_named_object(const char *name);
-void invoke_callback();
+void run_reset_callback();
 void reset_read_state();
 void clear_player_slot_tables(s32 n);
 void set_read_params(AdxfHandle **handle_ref, int sector_count, void *destination);
@@ -67,7 +67,7 @@ void run_frame();
 s32 run_disk_error_check();
 void flush_pending();
 void flush_checked_reads();
-void reset_keyboard_state();
+void clear_load_reset_request();
 s32 is_ready();
 
 // Applies the REL relocations of a file already in memory; returns its root, or NULL when size is not positive.

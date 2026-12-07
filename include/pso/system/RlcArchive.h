@@ -50,7 +50,7 @@ public:
     s32 file_size;                // 0x0C
     u8 pad_10[0x4];
     s32 loaded;     // 0x14 set once start_capture has read the file
-    error_id error; // 0x18 set by set_mode
+    error_id error; // 0x18 set by set_error
     char name[32];  // 0x1C the file name, cut to 31 characters
 
     RlcArchive();
@@ -66,7 +66,7 @@ public:
     void reset();
     void update_both();
     s32 start_capture(const char *file);
-    void set_mode(error_id v);
+    void set_error(error_id v);
     s32 get_buffer_size();
     s32 has_resource_size();
     RlcHeader *get_header();

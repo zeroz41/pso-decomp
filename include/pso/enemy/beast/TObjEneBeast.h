@@ -47,6 +47,6 @@ struct TObjEneBeast : public TObjEneBeastBase {
 LAYOUT_ASSERT(BeastSize, sizeof(TObjEneBeast) == 0x420);
 LAYOUT_ASSERT(BeastEmbeddedObjects, offsetof(TObjEneBeast, camera_fades) == 0x3B0);
 
-void free_boss4_rock_pool(void);
+void free_beast_resources(void);
 
 #endif

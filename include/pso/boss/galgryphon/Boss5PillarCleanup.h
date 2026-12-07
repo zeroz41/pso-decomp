@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void cleanup_pillar_demo();
-void cleanup_boss5_pillars();
+void free_gryphon_area_objects();
+void load_gryphon_area_objects();
 
 #endif

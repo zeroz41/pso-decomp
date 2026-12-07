@@ -41,8 +41,8 @@ BreakUpParamRow volopt_cage_breakup_params = {
     20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f,
 };
 
-player_stats *volopt_cage_combat_stats;
-VoloptCageParams *volopt_cage_params;
+player_stats *volopt_cage_stats_params;
+VoloptCageParams *volopt_cage_movement_params;
 static TBreakUpMdlData *volopt_cage_breakup_model;
 static NJS_OBJECT *volopt_cage_model;
 static NJS_TEXLIST *volopt_cage_textures;
@@ -55,11 +55,11 @@ s32 TObjPlayer::check_player_flag1() {
     return check_flag(1);
 }
 
-void obj_clear_flag30_20000(TObjBase *actor) {
+void enable_actions(TObjBase *actor) {
     actor->clear_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
-void obj_set_flag_20000(TObjBase *actor) {
+void disable_actions(TObjBase *actor) {
     actor->set_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
@@ -87,7 +87,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     register_by_id();
     set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
-    recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
+    recalc_combat_stats(volopt_cage_stats_params, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | 0x8000;
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     next_action = MODE_RISE;
@@ -102,7 +102,7 @@ TObjVoloptCage::~TObjVoloptCage() {
         if (player->check_player_flag1()) {
             send_release_hold(player);
         }
-        obj_clear_flag30_20000(player);
+        enable_actions(player);
     }
     clear_volopt_cage_flag();
     free_collision_body_parts(this);
@@ -123,18 +123,18 @@ void TObjVoloptCage::run_task() {
     if (mode != next_action) {
         if ((s32)state != STATE_LEAVE) {
             state = STATE_LEAVE;
-            update_state();
+            dispatch_state();
         }
         mode = next_action;
         state = STATE_ENTER;
     }
-    update_state();
+    dispatch_state();
     update_prev_position();
     copy_position();
     submit_cursor_candidate(this, -1);
 }
 
-void TObjVoloptCage::update_state() {
+void TObjVoloptCage::dispatch_state() {
     switch (mode) {
     case MODE_RISE:
         update_rise();
@@ -143,7 +143,7 @@ void TObjVoloptCage::update_state() {
         update_capture();
         return;
     case MODE_HIT:
-        update_collision_state();
+        update_hit();
         return;
     case MODE_BREAKUP:
         update_breakup();
@@ -166,8 +166,8 @@ void TObjVoloptCage::render() {
 void TObjVoloptCage::init_break_model() {
     volopt_cage_model = boss3_volopt_resources->models[18].model;
     volopt_cage_breakup_model = new TBreakUpMdlData(volopt_cage_model);
-    volopt_cage_combat_stats = register_boss(38);
-    volopt_cage_params = (VoloptCageParams *)dispatch_shared_handler_a(38);
+    volopt_cage_stats_params = get_battle_stats_params(38);
+    volopt_cage_movement_params = (VoloptCageParams *)get_battle_movement_params(38);
 }
 
 void TObjVoloptCage::destroy() {
@@ -207,7 +207,7 @@ void TObjVoloptCage::update_capture() {
         if (player != NULL) {
             if (player->is_locally_controlled()) {
                 send_6x2C_impose_hold(10.0f, player, &position, -1, 0);
-                obj_set_flag_20000(player);
+                disable_actions(player);
             }
             set_volopt_cage_flag();
         }
@@ -221,7 +221,7 @@ void TObjVoloptCage::update_capture() {
     }
 }
 
-void TObjVoloptCage::update_collision_state() {
+void TObjVoloptCage::update_hit() {
     switch (state) {
     case STATE_LEAVE:
         break;
@@ -231,7 +231,7 @@ void TObjVoloptCage::update_collision_state() {
         state = STATE_RUN;
     case STATE_RUN:
         countdown--;
-        this->check_object_collisions();
+        this->check_player_collisions();
         if ((timer -= 1) <= 0) {
             actorFlags &= ~ACTOR_FLAG_HIT;
             referenceHp = hp;

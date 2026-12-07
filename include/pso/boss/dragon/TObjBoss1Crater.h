@@ -22,6 +22,7 @@ struct TObjBoss1Crater : public TAttackCollider {
     s32 hit_timers[4];                 // frames until each attack_history entry is dropped (60 on a hit)
     s32 attack_kind;                   // ATTACK_KIND_FIRE, or ATTACK_KIND_ICE_NO_FREEZE in V2 mode
     static const char *name;
+    // free_dragon_area_objects calls it with the other arena objects' teardown hooks; empty.
     static void free_resources();
     static s32 instance_count;
     static TObjBoss1Crater *instance_list[20];
@@ -31,8 +32,7 @@ LAYOUT_ASSERT(TObjBoss1Crater_size, sizeof(TObjBoss1Crater) == 0xCC);
 
 // Horizontal distance from position to the nearest crater, 0 when there is none.
 f32 calc_nearest_crater_distance(Vec *position);
-// update_boss1_objects calls it with the other arena objects' teardown hooks; empty.
-// init_bosses calls it: empties TObjBoss1Crater__instance_list.
+// load_dragon_area_objects calls it: empties TObjBoss1Crater__instance_list.
 void clear_boss1_crater_instances(void);
 
 // An attack-target list's entry count.

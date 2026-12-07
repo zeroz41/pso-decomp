@@ -514,7 +514,7 @@ void TQuestListVM::open_confirm_window() {
             TWindowMessage::create(get_window_layout_position(46), size.dimensions, 1, player->get_entity_id());
         detail_window->append_line(((QuestBinHeader *)decrypted_quest_buffer)->long_description, 1);
         detail_window->set_depth(-13000.0f);
-        if (TCameraCtrl::get_camera_id() >= 2) {
+        if (TCameraCtrl::get_camera_view_count() >= 2) {
             detail_window->set_position_xy(0.75f, 0.75f);
         }
     }
@@ -704,10 +704,10 @@ void TQuestListVM::load_vm() {
     quest_source = QUEST_SOURCE_NONE;
 }
 
-void TQuestListVM::set_enemy_mode_3(TObject *) {
-    set_enemy_mode_flag();
+void TQuestListVM::start_memcard_download_quest(TObject *) {
+    set_quest_active_flag();
     quest_source = QUEST_SOURCE_MEMCARD_DOWNLOAD;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void TQuestListVM::close_windows() {

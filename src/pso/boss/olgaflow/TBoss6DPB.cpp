@@ -36,12 +36,12 @@ TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject
     VecCopy(&this->position, position);
     this->position.y = 0.0f;
     this->radius = radius;
-    f32 param = dispatch_shared_handler_a(44)->values.floats[2];
+    f32 param = get_battle_movement_params(44)->values.floats[2];
     power = (s32)param;
     if (param == 0.0f) {
         power = 20;
     }
-    f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
+    f32 scale = get_battle_movement_params(47)->values.floats[2];
     power_scale = scale;
     if (scale == 0.0f) {
         power_scale = 1.0f;
@@ -69,7 +69,7 @@ void TBoss6DPB::render() {}
 void TBoss6DPB::apply_shower_damage_to_players() {
     Vec v;
     DirectAttackPayload attack;
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     s32 damage;

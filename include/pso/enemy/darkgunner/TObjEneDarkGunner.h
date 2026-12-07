@@ -10,7 +10,7 @@ class TObject;
 class TParticleCtrl;
 class TeneFakeTecThunderEff;
 
-// The record dispatch_shared_handler_a(30) returns (dark_gunner_behavior_params).
+// The record get_battle_movement_params(30) returns (dark_gunner_battle_movement_params).
 struct TObjEneDarkGunnerBehaviorParams {
     f32 float_params[6]; // get_float_parameter: 0 move speed, 1 move distance, 2 damage limit, 3 dark_gunner_shot_speed
     // get_int_parameter: 0 attack timer, 1 hide timer, 2 bodies->defense while behavior_flags bit 22, 3 TObjEneDarkGunnerShot t.b
@@ -23,7 +23,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
         MODE_WAIT = 0,
         MODE_MOVE = 1,
         MODE_ATTACK = 2,
-        MODE_MISS = 3, // update_state_machine (never requested)
+        MODE_MISS = 3, // update_miss (never requested)
         MODE_DAMAGE = 4,
         MODE_DYING = 5,
         MODE_HIDE = 6,
@@ -58,11 +58,11 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     static TObjEnemy *create(EnemyPlacement *set_data);
     // MODE_WAIT: wait motion (upside down on the ceiling with behavior_flags bit 16)
     void update_wait();
-    void update_move();          // MODE_MOVE: drop, spin and glide (drop/move motions)
-    void update_attack();        // MODE_ATTACK: attack/await/pullback, fires the thunder shots
-    void update_state_machine(); // MODE_MISS: wait motion until timer runs out, then start_move
-    void update_damage();        // MODE_DAMAGE: damage/duckdame motions
-    void update_dying();         // MODE_DYING: die motion, then the death fade
+    void update_move();   // MODE_MOVE: drop, spin and glide (drop/move motions)
+    void update_attack(); // MODE_ATTACK: attack/await/pullback, fires the thunder shots
+    void update_miss();   // MODE_MISS: wait motion until timer runs out, then start_move
+    void update_damage(); // MODE_DAMAGE: damage/duckdame motions
+    void update_dying();  // MODE_DYING: die motion, then the death fade
     virtual void run_task();
     virtual void render();
     void load_model_and_texlist(s32 index);
@@ -91,7 +91,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     static s32 get_int_parameter(s32 index);   // its s32 entries, from +0x18
     void load_params();                        // dark_gunner_shot_speed from float param 3
     void run_demo_task();
-    void clear_state7_flag();   // empty here; the hook TObjEneDubchik::clear_state7_flag fills
+    void cancel_appearance();   // empty here; the hook TObjEneDubchik::cancel_appearance fills
     void become_death_gunner(); // the gun center's selected gunner: behavior_flags bit 26, param 0x23
     void become_dark_gunner();  // every other gunner: clears bit 26, param 0x22
     f32 render_y_offset;

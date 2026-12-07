@@ -62,7 +62,7 @@ void TChCrTagOccupation::draw_occupation() {
     } else {
         return;
     }
-    switch (TChCrCharSelect::get_selected_index()) {
+    switch (TChCrCharSelect::get_input_mode()) {
     case CHAR_SELECT_INPUT_CURSOR:
         s = FUSED_MUL_ADD(0.4f, m_highlight, 0.6f);
         break;

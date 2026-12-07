@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "pso/player/TPlyGuildCardTag.h"
 
-// What an action palette entry does (tag0 of an ActionPaletteTag, PaletteAction::mode); the entry's
+// What an action palette entry does (tag0 of its gc_tag, PaletteAction::mode); the entry's
 // slot (tag1) selects the action within the mode.
 enum action_palette_mode {
     ACTION_PALETTE_MODE_NONE = 0,
@@ -60,7 +60,8 @@ u8 get_action_palette_tag_slot(const gc_tag *tag);
 u8 get_action_palette_tag_mode(const gc_tag *tag);
 void set_action_palette_tag_slot(gc_tag *tag, u8 slot);
 void set_action_palette_tag_mode(gc_tag *tag, u8 mode);
-int matches_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled);
-int check_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled);
+int matches_action_palette_tag(const gc_tag *tag, u8 mode, u8 tag_slot);
+// The same check: only calls matches_action_palette_tag.
+int action_palette_tag_matches(const gc_tag *tag, u8 mode, u8 tag_slot);
 
 #endif

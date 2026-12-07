@@ -40,7 +40,7 @@ inline void GameStateSyncScratch::bswap() {
     bswap_16(&switch_table_size);
 }
 
-s32 TLobby::open_hard_keyboard(s32 client_id) {
+s32 TLobby::is_choice_search_disabled(s32 client_id) {
     return test_card_flag(client_id, 0x40000);
 }
 
@@ -287,7 +287,7 @@ int TWindowMenuIconLine::is_cancelled() {
     return (this->state_flags >> 2) & 0x1;
 }
 
-inline int TWindowMakeTeam::test_flag_1d_bit1() {
+inline int TWindowMakeTeam::is_closed() {
     return (flags >> 1) & 1;
 }
 
@@ -303,7 +303,7 @@ inline u8 TWindowMakeTeam::read_mode() {
     return mode;
 }
 
-inline int TWindowMakeTeam::test_flag_1d_bit0() {
+inline int TWindowMakeTeam::is_registered() {
     return flags & 1;
 }
 

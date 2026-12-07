@@ -100,7 +100,7 @@ void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollida
         !(target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
         if (!(xz_distance_squared(&v, &target->body_center) >
               (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
-            DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_param_table_speed_copy };
+            DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_projectile_speed_b };
             target->receive_direct_attack(owner, hit, 0, -1, -1);
         }
     }

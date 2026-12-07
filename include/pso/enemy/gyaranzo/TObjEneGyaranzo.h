@@ -16,13 +16,13 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     // dispatch_state_update handler each runs. MINE_CHASE runs the chase too, dropping a mine every mine_drop_distance
     // and counting mine_chase_count.
     enum mode_id {
-        MODE_IDLE = 0,          // TObjEnemyCustom::update_state (the base's idle handler)
+        MODE_IDLE = 0,          // TObjEnemyCustom::update_idle
         MODE_CHASE = 1,         // update_chase_target
         MODE_AIM_AND_FIRE = 2,  // update_aim_and_fire
         MODE_DAMAGED = 4,       // update_damaged
         MODE_DEATH_BREAKUP = 5, // update_death_breakup
         MODE_FADE_IN = 7,       // update_fade_in
-        MODE_RETURN_HOME = 8,   // update_walk_to_target
+        MODE_RETURN_HOME = 8,   // update_return_home
         MODE_MINE_CHASE = 9,    // update_chase_target
     };
 
@@ -52,10 +52,10 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     virtual void run_miss_reaction();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
-    void clear_flag_and_update();
+    void cancel_appearance();
     void spawn_missile();
     void spawn_missile_volley();
-    void update_walk_to_target();
+    void update_return_home();
     void dispatch_state_update();
     void update_death_breakup();
     void update_aim_and_fire();
@@ -94,7 +94,7 @@ extern BmlResource *gyaranzo_bml_resource;
 // The frame count after which spawn_missile_volley's missiles go off.
 extern s32 gyaranzo_missile_volley_end_time;
 
-// The Gyaranzo parameter table (dispatch_shared_handler_a(29)).
+// The Gyaranzo parameter table (get_battle_movement_params(29)).
 struct GyaranzoParameters {
     f32 floats[6];
     s32 ints[4];

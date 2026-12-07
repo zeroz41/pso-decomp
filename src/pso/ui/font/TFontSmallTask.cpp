@@ -40,7 +40,7 @@ LeaderSelection leader_selection;
 s32 run_load_callback_table(FloorResourceCallbacks *table, u32 size) {
     s32 n = size / sizeof(FloorResourceCallbacks);
     while (n > 0) {
-        if (is_area_transfer_pending()) {
+        if (is_load_reset_pending()) {
             return 0;
         }
         if (table->load != NULL) {
@@ -65,7 +65,7 @@ void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size) {
 }
 
 void LeaderSelection::find_leader_section_id(s32 client_id) {
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     for (i = 0; i < count; i++) {
@@ -275,6 +275,6 @@ s32 get_player_status_color(TObjPlayer *player) {
     return player->appearance.nameColor;
 }
 
-void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, card_status_bits << 13, (s32)0xFFFF1FFF);
+void set_player_status_text_mode(s32 client_id, s32 mode) {
+    set_card_window_flags(client_id, mode << 13, (s32)0xFFFF1FFF);
 }

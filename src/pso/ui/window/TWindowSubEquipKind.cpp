@@ -101,7 +101,7 @@ void TWindowMenuIconLine::populate_judgment_item_list() {
     }
 }
 
-void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
+void TWindowMenuIconLine::add_equip_candidates_by_type(u16 item_type) {
     s32 ids[30];
     TItem *item;
     u32 n;
@@ -111,7 +111,7 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
             item = find_item_by_id(ids[i]);
-            if ((item != NULL) && (kind == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0)) {
+            if ((item != NULL) && (item_type == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0)) {
                 add_list_entry(item, ids[i]);
             }
         }
@@ -122,7 +122,7 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
     }
 }
 
-void TWindowMenuIconLine::add_armor_equip_candidates(u16 kind, u16 sub) {
+void TWindowMenuIconLine::add_equip_candidates_by_group(u16 item_type, u16 group) {
     s32 ids[30];
     TItem *item;
     u32 n;
@@ -132,7 +132,7 @@ void TWindowMenuIconLine::add_armor_equip_candidates(u16 kind, u16 sub) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
             item = find_item_by_id(ids[i]);
-            if (item != NULL && kind == item->get_item_type() && sub == item->get_item_group() &&
+            if (item != NULL && item_type == item->get_item_type() && group == item->get_item_group() &&
                 item->get_usable_action_flags(8, 0) != 0) {
                 add_list_entry(item, ids[i]);
             }
@@ -275,17 +275,17 @@ void TWindowMenuIconLine::refresh_judgment_item_list() {
     clamp_selection_to_valid_entry();
 }
 
-void TWindowMenuIconLine::refresh_mag_item_list(u16 kind) {
+void TWindowMenuIconLine::refresh_equip_list_by_type(u16 item_type) {
     save_cursor_selection();
     reset_list();
-    build_mag_item_candidates(kind);
+    add_equip_candidates_by_type(item_type);
     clamp_selection_to_valid_entry();
 }
 
-void TWindowMenuIconLine::refresh_armor_equip_list(u16 kind, u16 sub) {
+void TWindowMenuIconLine::refresh_equip_list_by_group(u16 item_type, u16 group) {
     save_cursor_selection();
     reset_list();
-    add_armor_equip_candidates(kind, sub);
+    add_equip_candidates_by_group(item_type, group);
     clamp_selection_to_valid_entry();
 }
 

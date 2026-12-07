@@ -398,7 +398,7 @@ TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, TItemData *item) : TItem
 
 void TItemWeaponGalWind::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     TItemWeaponCard::init_weapon_effect_descriptor(desc);
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         drain_owner_hp_fraction(0.07f);
         desc->hits = 10;
         desc->model = second_model;

@@ -130,7 +130,7 @@ void TSaveChCr::set_message_by_index(message_id message) {
     open_message_window(get_localized_text_entry(text->group, text->entry));
 }
 
-void TSaveChCr::close_and_advance(message_id message) {
+void TSaveChCr::show_message(message_id message) {
     close_window();
     set_message_by_index(message);
 }
@@ -168,13 +168,13 @@ s32 TSaveChCr::poll_memcard_status() {
     if (TAdSinglePlyChrSelectGC::poll_memcard_status() == 0) {
         status |= CARD_STATUS_CHECK_FAILED;
     }
-    if (has_no_save_files() == 0) {
+    if (has_save_files() == 0) {
         status |= CARD_STATUS_CHECK_FAILED;
     }
     return status;
 }
 
-s32 TSaveChCr::has_no_save_files() {
+s32 TSaveChCr::has_save_files() {
     if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_OK) ||
         (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_OK) ||
         (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK)) {
@@ -183,21 +183,21 @@ s32 TSaveChCr::has_no_save_files() {
     return 1;
 }
 
-void TSaveChCr::enter_check_state() {
+void TSaveChCr::enter_check_card() {
     close_window();
     if (card_status & CARD_STATUS_NO_CARD) {
-        close_and_advance(MESSAGE_NO_CARD);
+        show_message(MESSAGE_NO_CARD);
     }
 }
 
-void TSaveChCr::update_save_state() {
+void TSaveChCr::update_check_card() {
     s32 card_status;
 
     card_status = this->card_status;
     if (!(card_status & CARD_STATUS_BUSY)) {
         if (card_status & CARD_STATUS_NO_CARD) {
             if (owned_window == NULL) {
-                close_and_advance(MESSAGE_NO_CARD);
+                show_message(MESSAGE_NO_CARD);
             }
         } else {
             if (card_status & CARD_STATUS_CHECK_FAILED) {
@@ -211,17 +211,17 @@ void TSaveChCr::update_save_state() {
     }
 }
 
-void TSaveChCr::save_1() {
-    close_and_advance(MESSAGE_SAVE_FILE_MISSING);
+void TSaveChCr::enter_save_file_missing() {
+    show_message(MESSAGE_SAVE_FILE_MISSING);
 }
 
-void TSaveChCr::update_saving() {}
+void TSaveChCr::update_save_file_missing() {}
 
-void TSaveChCr::close_and_advance_step2() {
-    close_and_advance(MESSAGE_SAVING);
+void TSaveChCr::enter_saving() {
+    show_message(MESSAGE_SAVING);
 }
 
-void TSaveChCr::update_save_status() {
+void TSaveChCr::update_saving() {
     s32 result;
 
     if (this->timer <= 0) {
@@ -245,21 +245,21 @@ void TSaveChCr::update_save_status() {
     }
 }
 
-void TSaveChCr::close_and_advance_to_3() {
-    close_and_advance(MESSAGE_SAVE_FAILED);
+void TSaveChCr::enter_save_failed() {
+    show_message(MESSAGE_SAVE_FAILED);
 }
 
-void TSaveChCr::save_if_dirty() {
+void TSaveChCr::update_save_failed() {
     if (is_confirm_pressed()) {
         set_state(STATE_CLOSE);
     }
 }
 
-void TSaveChCr::enter_close_state() {
+void TSaveChCr::enter_close() {
     close_window();
 }
 
-void TSaveChCr::destroy_if_keyboard_idle() {
+void TSaveChCr::update_close() {
     if (this->timer == 0) {
         queue_destruction();
         request_queued_main_phase();
@@ -269,9 +269,9 @@ void TSaveChCr::destroy_if_keyboard_idle() {
 // Per-state actions of TSaveChCr: the first runs when set_state enters the
 // state, the task runs every frame from run_task.
 TSaveChCrStateActions save_chcr_state_actions[TSaveChCr::STATE_COUNT] = {
-    { &TSaveChCr::enter_check_state, &TSaveChCr::update_save_state },
-    { &TSaveChCr::save_1, &TSaveChCr::update_saving },
-    { &TSaveChCr::close_and_advance_step2, &TSaveChCr::update_save_status },
-    { &TSaveChCr::close_and_advance_to_3, &TSaveChCr::save_if_dirty },
-    { &TSaveChCr::enter_close_state, &TSaveChCr::destroy_if_keyboard_idle },
+    { &TSaveChCr::enter_check_card, &TSaveChCr::update_check_card },
+    { &TSaveChCr::enter_save_file_missing, &TSaveChCr::update_save_file_missing },
+    { &TSaveChCr::enter_saving, &TSaveChCr::update_saving },
+    { &TSaveChCr::enter_save_failed, &TSaveChCr::update_save_failed },
+    { &TSaveChCr::enter_close, &TSaveChCr::update_close },
 };

@@ -475,8 +475,8 @@ void TCheckRoomSequence::update_state() {
         (StateHandler)&TCheckRoomSequence::noop_state_14,
         (StateHandler)&TCheckRoomSequence::noop_state_15,
         (StateHandler)&TCheckRoomSequence::handle_error_ack,
-        (StateHandler)&TCheckRoomSequence::noop_state_17,
-        (StateHandler)&TCheckRoomSequence::set_quest_list_mode_19,
+        (StateHandler)&TCheckRoomSequence::wait_for_item_window,
+        (StateHandler)&TCheckRoomSequence::handle_delete_chosen,
         (StateHandler)&TCheckRoomSequence::open_delete_item_window,
     };
     if (fns[state]) {
@@ -684,7 +684,7 @@ void TCheckRoomSequence::handle_withdraw_choice() {
     }
 }
 
-void TCheckRoomSequence::set_quest_list_mode_19() {
+void TCheckRoomSequence::handle_delete_chosen() {
     set_state(CHECK_ROOM_OPEN_DELETE_ITEM_WINDOW);
 }
 
@@ -842,7 +842,7 @@ void TCheckRoomSequence::handle_error_ack() {
     }
 }
 
-void TCheckRoomSequence::noop_state_17() {}
+void TCheckRoomSequence::wait_for_item_window() {}
 
 void TCheckRoomSequence::notify_quest_list_vm(TShopWindowBase *sequence) {
     if (sequence != NULL) {

@@ -287,7 +287,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_PURPOSE_MENU;
             }
             if (this->confirm_menu->is_decided()) {
-                close_windows((item_sort_mode)this->confirm_menu->get_selected_value());
+                apply_sort_mode((item_sort_mode)this->confirm_menu->get_selected_value());
                 return;
             }
             break;
@@ -325,7 +325,7 @@ void TWindowSubItem::run_task() {
                 return;
             }
             if (item_list->is_decided()) {
-                use_selected_item();
+                swap_selected_items();
                 item_list->clear_decided();
                 this->state = STATE_OPEN_MANUAL_SORT_LIST;
                 return;
@@ -629,7 +629,7 @@ void TWindowSubItem::exec_item_command(s32 item_id, s32 command) {
     }
 }
 
-void TWindowSubItem::close_windows(item_sort_mode mode) {
+void TWindowSubItem::apply_sort_mode(item_sort_mode mode) {
     TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player != NULL) {
         switch (mode) {
@@ -652,7 +652,7 @@ void TWindowSubItem::close_windows(item_sort_mode mode) {
     }
 }
 
-void TWindowSubItem::use_selected_item() {
+void TWindowSubItem::swap_selected_items() {
     TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player != NULL) {
         player->swap_inventory_items(this->item_list->get_cursor_value(), this->item_list->get_selected_entry());

@@ -523,7 +523,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     entry->color = 0xFF000000;
     length = bounded_strlen(str, 256);
     hide_ticks = (s16)__fmadds(3.3f, (f32)length, 55.5f);
-    if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
+    if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
         open_tick = 0;
     }
     play_sound_effect(0x53705, 0, 0, 0);
@@ -554,7 +554,7 @@ void TWindowFukidasi::open(SymbolChatPayload *payload, s32 flags) {
     if (restart != 0) {
         state = STATE_RESTART;
         clear_flag();
-        if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
+        if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
             open_tick = 0;
         }
     }
@@ -597,7 +597,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
-    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
+    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->is_local_npc()) {
         this->balloon_color = (s32)balloon_color_table[(u16)color];
     }
 }
@@ -642,7 +642,7 @@ void TWindowFukidasi::update_reveal_timer() {
     u32 flags;
 
     if (is_active() && open_tick < 0x1000000) {
-        open_tick += TWindowSubStatusDisp::get_card_window_flags(client_index) + 1;
+        open_tick += TWindowSubStatusDisp::get_message_speed_option(client_index) + 1;
     }
     flags = window_flags;
     if ((flags & 2) && (!(flags & 1) || (flags & 4))) {

@@ -92,10 +92,10 @@ static NJS_TEXNAME volopt_monitor_texture_entries[25] = {
 
 static NJS_TEXLIST volopt_monitor_texture_table = { volopt_monitor_texture_entries, 25 };
 
-static player_stats *volopt_monitor_stats;
-static AttackParams *volopt_monitor_stats_b;
-static ActorParamBlock *volopt_monitor_object_params;
-static MonitorStatTable *volopt_monitor_stat_table;
+static player_stats *volopt_monitor_stats_params;
+static AttackParams *volopt_monitor_attack_params;
+static ActorParamBlock *volopt_monitor_resistance_params;
+static MonitorStatTable *volopt_monitor_movement_params;
 static BmlResource *volopt_monitor_resources;
 static NJS_TEXLIST *volopt_monitor_textures;
 static s32 volopt_monitor_last_tick;
@@ -107,18 +107,18 @@ Vec volopt_slot_positions[VOLOPT_MONITOR_SLOTS];
 s32 get_monitor_hp(s32 index);
 
 s32 get_monitor_hp(s32 index) {
-    return volopt_monitor_stat_table->hp[index];
+    return volopt_monitor_movement_params->hp[index];
 }
 
 void TBoss3VoloptMonitor::set_model(s32 index) {
     model = volopt_monitor_resources->models[index].model;
 }
 
-void TObjEnemyCustom::clear_flags_30() {
+void TObjEnemyCustom::clear_untargetable_invulnerable() {
     actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
 }
 
-void TObjEnemyCustom::set_flags_30() {
+void TObjEnemyCustom::set_untargetable_invulnerable() {
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
 }
 
@@ -163,8 +163,9 @@ TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
 
 void TBoss3VoloptMonitor::init_params() {
     movementParameters = &volopt_monitor_movement;
-    volopt_monitor_stats->stats.hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
-    recalc_combat_stats(volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params, 1.0f, 1.0f);
+    volopt_monitor_stats_params->stats.hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
+    recalc_combat_stats(volopt_monitor_stats_params, volopt_monitor_attack_params, volopt_monitor_resistance_params,
+                        1.0f, 1.0f);
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
@@ -193,10 +194,10 @@ void TBoss3VoloptMonitor::load_resources() {
         volopt_monitor_screen_meshes[i] =
             get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
-    volopt_monitor_stats = register_boss(35);
-    volopt_monitor_stats_b = dispatch_shared_handler_b(35);
-    volopt_monitor_object_params = register_object(35);
-    volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(35);
+    volopt_monitor_stats_params = get_battle_stats_params(35);
+    volopt_monitor_attack_params = get_battle_attack_params(35);
+    volopt_monitor_resistance_params = get_battle_resistance_params(35);
+    volopt_monitor_movement_params = (MonitorStatTable *)get_battle_movement_params(35);
 }
 
 void TBoss3VoloptMonitor::release() {
@@ -262,9 +263,9 @@ void TBoss3VoloptMonitor::run_task() {
         }
     }
     if (in_zone != 0) {
-        clear_flags_30();
+        clear_untargetable_invulnerable();
     } else {
-        set_flags_30();
+        set_untargetable_invulnerable();
     }
     clear_all_status_effects();
 }

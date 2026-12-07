@@ -53,10 +53,10 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-extern player_stats **shark_resource_node;
-extern AttackParams **shark_resource_buf;
-extern ActorParamBlock **shark_resource_data;
-extern BattleMovementParams **shark_resource_buffer;
+extern player_stats **shark_stats_params;
+extern AttackParams **shark_attack_params;
+extern ActorParamBlock **shark_resistance_params;
+extern BattleMovementParams **shark_battle_movement_params;
 extern BmlResource *shark_bml_resource;
 extern SampledMotionPoints *shark_attack_motion_3_trail;
 extern SampledMotionPoints *shark_attack4_trail_buffer;
@@ -399,21 +399,21 @@ TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
 }
 
 void TObjEneShark::free_resources() {
-    if (shark_resource_node != NULL) {
-        delete[] shark_resource_node;
-        shark_resource_node = NULL;
+    if (shark_stats_params != NULL) {
+        delete[] shark_stats_params;
+        shark_stats_params = NULL;
     }
-    if (shark_resource_buf != NULL) {
-        delete[] shark_resource_buf;
-        shark_resource_buf = NULL;
+    if (shark_attack_params != NULL) {
+        delete[] shark_attack_params;
+        shark_attack_params = NULL;
     }
-    if (shark_resource_data != NULL) {
-        delete[] shark_resource_data;
-        shark_resource_data = NULL;
+    if (shark_resistance_params != NULL) {
+        delete[] shark_resistance_params;
+        shark_resistance_params = NULL;
     }
-    if (shark_resource_buffer != NULL) {
-        delete[] shark_resource_buffer;
-        shark_resource_buffer = NULL;
+    if (shark_battle_movement_params != NULL) {
+        delete[] shark_battle_movement_params;
+        shark_battle_movement_params = NULL;
     }
     if (shark_attack4_trail_buffer != NULL) {
         delete shark_attack4_trail_buffer;
@@ -445,22 +445,22 @@ void TObjEneShark::load_resources() {
     shark_attack4_trail_buffer->sample_two_nodes(
         shark_bml_resource->models->model,
         (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[4].motion].motion, 10, 13);
-    shark_resource_node = new player_stats *[3];
-    shark_resource_buf = new AttackParams *[3];
-    shark_resource_data = new ActorParamBlock *[3];
-    shark_resource_buffer = new BattleMovementParams *[3];
-    shark_resource_node[0] = register_boss(79);
-    shark_resource_node[1] = register_boss(80);
-    shark_resource_node[2] = register_boss(81);
-    shark_resource_buf[0] = dispatch_shared_handler_b(84);
-    shark_resource_buf[1] = dispatch_shared_handler_b(85);
-    shark_resource_buf[2] = dispatch_shared_handler_b(86);
-    shark_resource_data[0] = register_object(78);
-    shark_resource_data[1] = register_object(79);
-    shark_resource_data[2] = register_object(80);
-    shark_resource_buffer[0] = dispatch_shared_handler_a(78);
-    shark_resource_buffer[1] = dispatch_shared_handler_a(79);
-    shark_resource_buffer[2] = dispatch_shared_handler_a(80);
+    shark_stats_params = new player_stats *[3];
+    shark_attack_params = new AttackParams *[3];
+    shark_resistance_params = new ActorParamBlock *[3];
+    shark_battle_movement_params = new BattleMovementParams *[3];
+    shark_stats_params[0] = get_battle_stats_params(79);
+    shark_stats_params[1] = get_battle_stats_params(80);
+    shark_stats_params[2] = get_battle_stats_params(81);
+    shark_attack_params[0] = get_battle_attack_params(84);
+    shark_attack_params[1] = get_battle_attack_params(85);
+    shark_attack_params[2] = get_battle_attack_params(86);
+    shark_resistance_params[0] = get_battle_resistance_params(78);
+    shark_resistance_params[1] = get_battle_resistance_params(79);
+    shark_resistance_params[2] = get_battle_resistance_params(80);
+    shark_battle_movement_params[0] = get_battle_movement_params(78);
+    shark_battle_movement_params[1] = get_battle_movement_params(79);
+    shark_battle_movement_params[2] = get_battle_movement_params(80);
     shark_render_node_index = 0;
     {
         s16 ids[3] = { 0x2F, 0x30, 0x31 };
@@ -537,7 +537,8 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &shark_collision_body_table[subtype], 1);
-    bind_enemy_combat_stats(shark_resource_node[subtype], shark_resource_buf[subtype], shark_resource_data[subtype]);
+    bind_enemy_combat_stats(shark_stats_params[subtype], shark_attack_params[subtype],
+                            shark_resistance_params[subtype]);
     movementParameters = &shark_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();
@@ -584,10 +585,10 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     appearing = 1;
     attack_trails[0] = TAttackTraceStrip::create((u32)0xA0303030, (u32)color);
     attack_trails[1] = TAttackTraceStrip::create((u32)0xA0303030, (u32)color);
-    far_move_speed = shark_resource_buffer[subtype]->values.floats[0];
-    far_anim_speed = shark_resource_buffer[subtype]->values.floats[1];
-    near_move_speed = shark_resource_buffer[subtype]->values.floats[2];
-    near_anim_speed = shark_resource_buffer[subtype]->values.floats[3];
+    far_move_speed = shark_battle_movement_params[subtype]->values.floats[0];
+    far_anim_speed = shark_battle_movement_params[subtype]->values.floats[1];
+    near_move_speed = shark_battle_movement_params[subtype]->values.floats[2];
+    near_anim_speed = shark_battle_movement_params[subtype]->values.floats[3];
     for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
@@ -596,10 +597,10 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
 
 const char *TObjEneShark_name_ref = shark_class_name_string;
 
-player_stats **shark_resource_node;
-AttackParams **shark_resource_buf;
-ActorParamBlock **shark_resource_data;
-BattleMovementParams **shark_resource_buffer;
+player_stats **shark_stats_params;
+AttackParams **shark_attack_params;
+ActorParamBlock **shark_resistance_params;
+BattleMovementParams **shark_battle_movement_params;
 BmlResource *shark_bml_resource;
 SampledMotionPoints *shark_attack_motion_3_trail;
 SampledMotionPoints *shark_attack4_trail_buffer;

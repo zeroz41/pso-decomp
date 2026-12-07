@@ -103,7 +103,7 @@ void TAdPlyChrSelPlateGC::reset_selection_slots() {
     }
 }
 
-s32 TAdPlyChrSelPlateGC::is_slot_value_ready(s32 i) {
+s32 TAdPlyChrSelPlateGC::is_plate_faded_in(s32 i) {
     return plate_progress[i] >= 127.5f ? 1 : 0;
 }
 

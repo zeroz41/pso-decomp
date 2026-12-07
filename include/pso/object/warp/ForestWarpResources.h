@@ -29,7 +29,7 @@ extern NJS_TEXLIST *forest_warp_texture_list;
 extern const Vec map_warp_destination_offsets[4];
 extern const WarpStringScreenPosition warp_string_screen_position_table[10];
 extern s32 quest_warp_enabled;
-extern s32 lobby_quest_progress_flag;
+extern s32 warp_dest_floor_overridden;
 }
 
 // The beam colours (set_params[2]) of the forest-style area warps ("<- COLOR : BLUE" / "RED" in their

@@ -730,7 +730,7 @@ s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
         }
         return 0;
     }
-    if (chara->obj_isState3_324() || (player = static_cast<TObjPlayer *>(chara))->is_script_controlled()) {
+    if (chara->is_local_npc() || (player = static_cast<TObjPlayer *>(chara))->is_script_controlled()) {
         if (out != 0) {
             *out = 0;
         }
@@ -1179,7 +1179,7 @@ void handle_player_event(s32 client, s32 slot) {
     TItem *item;
     player = get_player_by_client_id((u16)client);
     if ((player != NULL) && ((player->is_locally_controlled() == 1) ||
-                             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+                             ((player->is_local_npc() == 1) && (local_client_id == designated_client_id)) ||
                              ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
         item = NULL;
         switch (slot) {
@@ -1217,7 +1217,7 @@ void forward_to_player(int id, TItemData *item) {
         player = get_player_by_client_id((u16)id);
         if ((player != NULL) &&
             ((player->is_locally_controlled() == 1) ||
-             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+             ((player->is_local_npc() == 1) && (local_client_id == designated_client_id)) ||
              ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
             player->request_inventory_item(item);
             send_6x25_equip_item(player, item->id, 0);

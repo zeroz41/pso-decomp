@@ -12,8 +12,8 @@ class TAttackTraceStrip;
 struct TObjEneSaver : public TObjEnemy {
     // The modes, named after their handlers in run_task.
     enum mode_id {
-        MODE_HIDDEN = 0,          // init_render_flags: hidden at its home position
-        MODE_WAIT_FOR_TARGET = 1, // advance_motion_state: hidden until the target is within 200 units
+        MODE_HIDDEN = 0,          // hidden at its home position
+        MODE_WAIT_FOR_TARGET = 1, // hidden until the target is within 200 units
         MODE_APPEAR = 2,
         MODE_MOVE_TOWARD_TARGET = 3,
         MODE_ATTACK = 4,
@@ -39,12 +39,6 @@ struct TObjEneSaver : public TObjEnemy {
         DISAPPEAR_PHASE_WAIT = 0,
         DISAPPEAR_PHASE_FADE_OUT = 1,
         DISAPPEAR_PHASE_DONE = 2,
-    };
-
-    enum advance_motion_state_phase_id {
-        ADVANCE_MOTION_STATE_PHASE_START = 0,
-        ADVANCE_MOTION_STATE_PHASE_WAIT_FOR_TARGET = 1,
-        ADVANCE_MOTION_STATE_PHASE_DONE = 2,
     };
 
     enum appear_phase_id {
@@ -106,6 +100,12 @@ struct TObjEneSaver : public TObjEnemy {
         COLLAPSE_PHASE_DESTROY = 2,
     };
 
+    enum wait_for_target_phase_id {
+        WAIT_FOR_TARGET_PHASE_START = 0,
+        WAIT_FOR_TARGET_PHASE_WAIT = 1,
+        WAIT_FOR_TARGET_PHASE_DONE = 2,
+    };
+
     virtual ~TObjEneSaver();
     static void free_resources();
     void turn_toward_target();
@@ -121,9 +121,9 @@ struct TObjEneSaver : public TObjEnemy {
     virtual void run_task();
     virtual void render();
     void select_model_record(s32 i);
-    void init_render_flags();
+    void state_hidden();
     void state_disappear();
-    void advance_motion_state();
+    void state_wait_for_target();
     void update_move_toward_target();
     void update_knockback_state();
     void update_entry_motion();
@@ -133,7 +133,7 @@ struct TObjEneSaver : public TObjEnemy {
     virtual s32 update_action_hold_status();
     virtual s32 update_movement_status();
     virtual s32 is_target_in_attack_range();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual void run_miss_reaction();
     virtual void run_death_reaction();
     virtual Vec *get_center();

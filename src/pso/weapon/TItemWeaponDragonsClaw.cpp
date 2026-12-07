@@ -37,7 +37,7 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
     Vec origin;
     TObjPlayer *owner;
 
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (get_joint_position(0, &origin) != 0) {
             owner = this->owner;
             TTecFoie::create(owner, &origin, owner->rotation.y, get_tp() + 2);

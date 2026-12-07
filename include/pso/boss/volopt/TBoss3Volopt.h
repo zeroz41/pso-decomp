@@ -154,7 +154,7 @@ struct TBoss3Volopt : public TObjEnemyCustom {
     static u16 find_strongest_player();
     static u16 find_random_player();
     static s32 collect_candidate_players();
-    static void update_phase();
+    static void handle_defeat();
     static void stop_rumble();
     static void start_rumble();
     static BOOL is_death_active();
@@ -234,7 +234,7 @@ extern s32 boss3_volopt_cage_flag;
 extern s32 volopt_p01_tech;
 extern Vec boss3_volopt_spawn_pos;
 
-// Camera offsets for the follow camera, from TLobby's shared parameter tables.
+// Camera offsets for the follow camera, from get_battle_movement_params rows.
 struct VoloptCameraParams {
     f32 target_z;
     f32 target_y;

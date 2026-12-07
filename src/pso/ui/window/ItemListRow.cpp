@@ -233,7 +233,7 @@ void ItemListRow::set_ground_item(TItemData *item, s32 index) {
     select_item_icon(item_data, item->data1.data_u8[0], item->data1.data_u8[1], item->is_wrapped());
     forward_message(get_shared_text_buffer(), item);
     this->label = replace_owned_string(get_shared_text_buffer(), this->label, 8, 1);
-    if (TCameraCtrl::get_camera_id() <= 2) {
+    if (TCameraCtrl::get_camera_view_count() <= 2) {
         text_builder_reset();
         text_builder_append_int(item->data2.data_u32);
         this->suffix = replace_owned_string(get_shared_text_buffer(), this->suffix, 0x10, 1);
@@ -282,7 +282,7 @@ void ItemListRow::update_from_player(TItem *item, s32 price, s32 index) {
     item_data = item->get_icon_index();
     select_item_icon(item_data, item->get_item_type(), item->get_item_group(), item->is_wrapped());
     this->label = replace_owned_string(item->get_name(), this->label, 8, 1);
-    if (TCameraCtrl::get_camera_id() <= 2) {
+    if (TCameraCtrl::get_camera_view_count() <= 2) {
         text_builder_reset();
         text_builder_append_int(price);
         this->suffix = replace_owned_string(get_shared_text_buffer(), this->suffix, 0x10, 1);
@@ -391,11 +391,11 @@ void ItemListRow::init_meseta(s32 meseta, s32 item) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 status_style, const char *src, s32 item) {
+void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, const char *src, s32 item) {
     this->x = 0.0f;
     this->status_icon = status_icon;
     this->category_icon = category_icon;
-    this->status_style = (s32)status_style;
+    this->status_style = (s32)kind_icon;
     this->category_style = -1;
     this->label = replace_owned_string(src, this->label, 8, 1);
     this->style = -1;

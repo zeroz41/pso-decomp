@@ -92,7 +92,7 @@
 const char *me3_stelth_class_name = stelth_class_name;
 const char *me3_stelth_real_class_name = stelth_real_class_name;
 
-extern StelthBehaviorParams *me3_stelth_behavior_params_by_variant[];
+extern StelthBehaviorParams *stelth_movement_params[];
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
 s32 me3_stelth_render_node_index;
@@ -100,10 +100,10 @@ TBreakUpMdlData *me3_stelth_breakup_model;
 SampledMotionPoints *me3_stelth_trail_buffer;
 s32 stelth_projection_texture_handle;
 f32 me3_stelth_zero_vector[3]; // zeroed by the resource loader, never read
-__declspec(section ".data") player_stats *me3_stelth_base_params_by_variant[2];
-__declspec(section ".data") AttackParams *me3_stelth_attack_params_by_variant[2];
-__declspec(section ".data") ActorParamBlock *me3_stelth_resistance_params_by_variant[2];
-__declspec(section ".data") StelthBehaviorParams *me3_stelth_behavior_params_by_variant[2];
+__declspec(section ".data") player_stats *stelth_stats_params[2];
+__declspec(section ".data") AttackParams *stelth_attack_params[2];
+__declspec(section ".data") ActorParamBlock *stelth_resistance_params[2];
+__declspec(section ".data") StelthBehaviorParams *stelth_movement_params[2];
 __declspec(section ".data") NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
 u32 *me3_stelth_material_color_pointers[4];
@@ -199,19 +199,18 @@ void TObjEneMe3Stelth::load_shared_resources() {
             me3_stelth_alternate_texture_list.textures[i + 3].texture;
     }
     for (i = 0; i < 2; i++) {
-        me3_stelth_base_params_by_variant[i] = register_boss(stelth_base_stat_ids[i]);
+        stelth_stats_params[i] = get_battle_stats_params(stelth_stats_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_stelth_attack_params_by_variant[i] = dispatch_shared_handler_b(stelth_attack_stat_ids[i]);
+        stelth_attack_params[i] = get_battle_attack_params(stelth_attack_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_stelth_resistance_params_by_variant[i] = register_object(stelth_resist_stat_ids[i]);
+        stelth_resistance_params[i] = get_battle_resistance_params(stelth_resistance_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_stelth_behavior_params_by_variant[i] =
-            (StelthBehaviorParams *)dispatch_shared_handler_a(stelth_param_ids[i]);
+        stelth_movement_params[i] = (StelthBehaviorParams *)get_battle_movement_params(stelth_movement_param_ids[i]);
     }
-    d = me3_stelth_behavior_params_by_variant[0];
+    d = stelth_movement_params[0];
     set_slot_min_clamped_value(7, d->sword_motion_speed);
     set_slot_min_clamped_value(4, d->damage_motion_speed);
     me3_stelth_render_node_index = 0;
@@ -324,8 +323,7 @@ void TObjEneMe3StelthReal::init_common() {
     set_motion_list(me3_stelth_bml_resource->motions);
     set_animation(requested_action);
     v = variant_index;
-    reset_hp(me3_stelth_base_params_by_variant[v], me3_stelth_attack_params_by_variant[v],
-             me3_stelth_resistance_params_by_variant[v]);
+    reset_hp(stelth_stats_params[v], stelth_attack_params[v], stelth_resistance_params[v]);
     add_machine_attribute();
     movementParameters = &me3_stelth_shared_params;
     wall_reach = 10.0f;
@@ -351,10 +349,10 @@ void TObjEneMe3StelthReal::init_common() {
     owned_objects[1] = NULL;
     projection_scroll = 0;
     if (stealthed == 1) {
-        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         return;
     }
-    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 TObjEneMe3Stelth::~TObjEneMe3Stelth() {
@@ -576,9 +574,9 @@ void TObjEneMe3Stelth::update_distance_state() {
 
 void TObjEneMe3Stelth::check_collisions() {
     update_body_colliders();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
 }
 
 s32 TObjEneMe3Stelth::starts_stealthed() {
@@ -610,7 +608,7 @@ void TObjEneMe3Stelth::init_variant() {
 }
 
 void TObjEneMe3Stelth::create_resta_effect() {
-    s32 f = clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
+    s32 f = clamp_frame_index(stelth_movement_params[this->variant_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 
@@ -776,7 +774,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         state_values[0] = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             if (destination_distance <= 40.0f) {
                 transition_enemy_state(MODE_WAIT);
                 break;
@@ -802,7 +800,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
     case ENEMY_STATE_UPDATE:
         state_step++;
         advance_animation();
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
             state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
@@ -862,7 +860,7 @@ void TObjEneMe3Stelth::state_reveal(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (state_step == 0) {
-            if (update_linked_position(200.0f) != 0) {
+            if (update_target_acquisition(200.0f) != 0) {
                 state_step = 1;
                 static const u32 color_mask = 0xFFFF00FF;
                 material_color = 0x1C00FFFF;
@@ -976,7 +974,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
         clear_intangible();
         behavior_flags &= ~7;
         destination_distance = 300.0f;
-        move_speed = me3_stelth_behavior_params_by_variant[variant_index]->walk_speed;
+        move_speed = stelth_movement_params[variant_index]->walk_speed;
         state_values[0] = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:
@@ -996,7 +994,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
             spawn_footstep_effects();
@@ -1190,7 +1188,7 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
             cur_frame = this->frame;
             if ((cur_frame >= 0.0f) && (cur_frame <= 5.0f)) {
                 move_to_shot_position(this->destination_direction.x, this->destination_direction.z,
-                                      me3_stelth_behavior_params_by_variant[this->variant_index]->sword_lunge_speed);
+                                      stelth_movement_params[this->variant_index]->sword_lunge_speed);
             } else {
                 this->update_ground_contact();
             }
@@ -1201,7 +1199,7 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
             break;
         case SWORD_STEP_HOLD:
             this->state_timer++;
-            if (this->state_timer <= me3_stelth_behavior_params_by_variant[this->variant_index]->sword_hold_frames) {
+            if (this->state_timer <= stelth_movement_params[this->variant_index]->sword_hold_frames) {
                 this->frame = 25.0f;
             }
             this->update_ground_contact();
@@ -1243,8 +1241,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
             }
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() >
-                        me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
+                    if (this->random_ratio() > stelth_movement_params[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(MODE_CAST_BARTA);
                         return;
                     }
@@ -1311,7 +1308,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (state_timer > me3_stelth_behavior_params_by_variant[variant_index]->cast_duration) {
+        if (state_timer > stelth_movement_params[variant_index]->cast_duration) {
             transition_enemy_state(MODE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
@@ -1336,13 +1333,11 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case CAST_TECHNIQUE_STEP_SUPPORT:
             state_timer++;
             if (state_timer == 5) {
-                TTecSifta::create(
-                    this, &position,
-                    clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
+                TTecSifta::create(this, &position,
+                                  clamp_frame_index(stelth_movement_params[variant_index]->support_tech_level));
             } else if (state_timer == 10) {
-                TTecDeband::create(
-                    this, &position,
-                    (s32)(clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
+                TTecDeband::create(this, &position,
+                                   (s32)(clamp_frame_index(stelth_movement_params[variant_index]->support_tech_level)));
                 state_step = CAST_TECHNIQUE_STEP_WAIT;
                 state_timer = 0;
             }
@@ -1364,7 +1359,7 @@ void TObjEneMe3Stelth::state_wait(s32 mode) {
         this->state_step = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
             this->transition_enemy_state(MODE_VANISH);
@@ -1535,11 +1530,10 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         if (this->state_step == WARP_STEP_DONE) {
             this->stealthed = 1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+            this->set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() >
-                        me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
+                    if (this->random_ratio() > stelth_movement_params[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(MODE_CAST_BARTA);
                     } else {
                         this->transition_enemy_state(MODE_CAST_TECHNIQUE);
@@ -1570,7 +1564,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         case WARP_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
                 this->behavior_flags |= 2;
-                if (this->update_linked_position(200.0f) != 0) {
+                if (this->update_target_acquisition(200.0f) != 0) {
                     if (this->current_target == NULL) {
                         break;
                     }
@@ -1870,7 +1864,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
             this->behavior_flags &= ~1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+            this->set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1918,7 +1912,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->behavior_flags |= 0x40000;
-        this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+        this->clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         this->state_step = STEALTH_OFF_STEP_START;
         play_sound_effect(0x3B23B, &this->position, 0, 0);
         break;
@@ -2044,13 +2038,11 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaFoie::create(
                             this, &out, &this->destination,
-                            clamp_frame_index(
-                                me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
+                            clamp_frame_index(stelth_movement_params[this->variant_index]->attack_tech_level));
                     } else {
                         TTecGiFoie::create(
                             this, &out,
-                            clamp_frame_index(
-                                me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
+                            clamp_frame_index(stelth_movement_params[this->variant_index]->attack_tech_level));
                     }
                 } else {
                     this->state_step = CAST_BARTA_STEP_DONE;
@@ -2081,22 +2073,22 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     VecCopy(&sp, &this->position);
     VecCopy(&this->position, pos);
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_collisions();
     if ((body->flags & COLLISION_BODY_TOUCHES_PLAYER) &&
         get_valid_target_player(this->current_target->get_entity_id()) == 0) {
         VecCopy(&this->position, &sp);
-        clear_battle_param_slots();
+        clear_hit_actors();
         return 1;
     }
     if ((body->flags & COLLISION_BODY_TOUCHES_ENEMY) && get_valid_target_player(this->entity_id) == 0) {
         VecCopy(&this->position, &sp);
-        clear_battle_param_slots();
+        clear_hit_actors();
         return 1;
     }
     result = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &sp);
-    clear_battle_param_slots();
+    clear_hit_actors();
     copy_collision_body(body, &me3_stelth_collision_body_template);
     body->flags = saved;
     return result;

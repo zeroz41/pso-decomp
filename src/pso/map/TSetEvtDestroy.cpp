@@ -126,7 +126,7 @@ void queue_destroy_event_descendants(TObject *root) {
     while (root->m_down != 0 && p != 0) {
         cur = p;
         p = p->m_next;
-        if (cur->check_value_equals(TSetEvtDestroy_name)) {
+        if (cur->has_name(TSetEvtDestroy_name)) {
             cur->queue_destruction();
         } else {
             queue_destroy_event_descendants(cur);

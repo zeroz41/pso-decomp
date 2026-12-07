@@ -164,7 +164,7 @@ void TWindowSubMag::run_task() {
                 create_load_item_texture_window(get_window_layout_position(12), mag_texture_window_extent, client_id);
         }
         help->unlock_page_flip();
-        list->refresh_mag_item_list(2);
+        list->refresh_equip_list_by_type(2);
         list->clear_decided();
         list->start_scroll(188.0f);
         state = STATE_MAG_LIST;
@@ -247,7 +247,7 @@ void TWindowSubMag::run_task() {
         help->request_refresh();
         help->disable_help_toggle();
         help->refresh_copied_items();
-        list->refresh_mag_item_list(2);
+        list->refresh_equip_list_by_type(2);
         slotwin->set_mag_slot_state(help->get_mag_state());
         if (help->update_mag_status_gauges() != 0) {
             state = STATE_WAIT_STATUS_ENTRIES;
@@ -335,7 +335,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 0));
     equip_kind_window->set_flag70_bit10();
-    equip_kind_window->refresh_mag_item_list(2);
+    equip_kind_window->refresh_equip_list_by_type(2);
     return equip_kind_window;
 }
 
@@ -426,7 +426,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
     n = calc_text_width(get_shared_text_buffer());
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         scale = 0.85f;
     } else {
         scale = 1.0f;

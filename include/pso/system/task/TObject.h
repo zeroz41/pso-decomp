@@ -41,7 +41,7 @@ enum object_flags {
 class TObject {
 public:
     const char *m_name;
-    BOOL check_value_equals(const char *name) const;
+    BOOL has_name(const char *name) const;
     u16 m_flags;
     u16 m_id;
     TObject *m_prev;

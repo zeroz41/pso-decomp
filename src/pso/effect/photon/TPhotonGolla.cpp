@@ -213,11 +213,11 @@ void TPhotonGolla::render() {
 void TPhotonGolla::collect_hit_targets() {
     s32 i;
     TObjChara *candidate;
-    clear_battle_param_slots();
+    clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
-            candidate = TObjPlayer::get_battle_param(i);
+            candidate = TObjPlayer::get_hit_actor(i);
             if (candidate != NULL) {
                 if (target != NULL) {
                     Vec selected_delta = target->body_center;

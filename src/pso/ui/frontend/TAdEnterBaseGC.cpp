@@ -102,7 +102,7 @@ TKeyBoardControl *password_entry_keyboard_control;
 
 password_entry_state password_entry_dispatch_state;
 
-serial_entry_field TAdEnterBaseGC::entry_mode;
+serial_entry_field TAdEnterBaseGC::entry_field;
 
 char serial_access_hex_string_buf[64];
 
@@ -133,7 +133,7 @@ TAdEnterBaseGC::~TAdEnterBaseGC() {
 void TAdEnterBaseGC::reset(serial_entry_field field) {
     this->close_delay_ticks = 0;
     this->pending_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
-    entry_mode = field;
+    entry_field = field;
     input_valid = 0;
     prev_input_valid = 0;
     this->m_28 = 0;
@@ -146,7 +146,7 @@ void TAdEnterBaseGC::reset(serial_entry_field field) {
 void TAdEnterBaseGC::create_parts() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    if (entry_mode == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
+    if (entry_field == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         this->select_cursor =
             new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
                                reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
@@ -320,7 +320,7 @@ void render_entry_window(TWindowCallBack *window, WindowDrawContext *draw_contex
     window->draw_window_frame(draw_context);
     draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f,
                           get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
-    switch (TAdEnterBaseGC::entry_mode) {
+    switch (TAdEnterBaseGC::entry_field) {
     case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
     case SERIAL_ENTRY_FIELD_ACCESS_KEY:
         entry_window_render_stub();

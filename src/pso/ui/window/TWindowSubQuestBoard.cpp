@@ -95,27 +95,27 @@ void TWindowSubQuestBoard::run_task() {
 
 void TWindowSubQuestBoard::render() {}
 
-void set_card_flags_direct(s32 client_id, s32 value) {
+void set_map_direction_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value, -2);
 }
 
-void set_card_flags_scaled(s32 client_id, s32 value) {
+void set_button_config_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value * 2, -3);
 }
 
-void set_card_flag_4(s32 client_id, s32 value) {
+void set_cursor_position_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value * 4, -5);
 }
 
-void clear_card_window_flags(s32 client_id, s32 value) {
+void set_rumble_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value * 8, -9);
 }
 
-void set_card_window_flags(s32 client_id, s32 value) {
+void set_message_speed_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value << 8, -0x301);
 }
 
-void set_board_flags(s32 client_id, s32 value) {
+void set_auto_disconnect_option(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value << 10, -0x1C01);
 }
 
@@ -164,8 +164,8 @@ void TWindowSubOption::run_task() {
         value_window = create_option_value_window(t);
         state = STATE_VALUE_WINDOW;
     case STATE_VALUE_WINDOW:
-        this->update_photon_selection();
-        update_quest_board_card_flags();
+        this->update_rumble_preview();
+        apply_option_value();
         if (value_window->is_cancelled()) {
             state = STATE_OPEN_MENU;
         }
@@ -212,25 +212,25 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_FIXED), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_NON_FIXED), 1);
-        value = is_card_flag_set(client_id);
+        value = get_map_direction_option(client_id);
         break;
     case GAME_OPTION_BUTTON_CONFIG:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG));
         window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_L_CAMERA), 0);
         window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_R_CAMERA), 1);
-        value = TWindowKeyBoardHard::test_card_flag_2(client_id);
+        value = TWindowKeyBoardHard::get_button_config_option(client_id);
         break;
     case GAME_OPTION_CURSOR_POSITION:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_SAVED), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_NON_SAVED), 1);
-        value = test_keyboard_card_flag4(client_id);
+        value = get_cursor_position_option(client_id);
         break;
     case GAME_OPTION_RUMBLE:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ON), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFF), 1);
-        flag = TWindowKeyBoardHard::test_card_flag_8(client_id);
+        flag = TWindowKeyBoardHard::get_rumble_option(client_id);
         vibration = flag;
         value = (s16)flag;
         break;
@@ -240,7 +240,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_NORMAL), 1);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_FAST), 2);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_VERY_FAST), 3);
-        value = TWindowSubStatusDisp::get_card_window_flags(client_id);
+        value = TWindowSubStatusDisp::get_message_speed_option(client_id);
         break;
     case GAME_OPTION_AUTO_DISCONNECT:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT));
@@ -248,7 +248,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_30_MINUTES), 1);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_45_MINUTES), 2);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_60_MINUTES), 3);
-        value = get_idle_timeout_setting(client_id);
+        value = get_auto_disconnect_option(client_id);
         break;
     }
     window->set_selected_index(value);
@@ -257,7 +257,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     return window;
 }
 
-void TWindowSubOption::update_quest_board_card_flags() {
+void TWindowSubOption::apply_option_value() {
     s32 selected_menu_value;
     s32 value;
 
@@ -265,27 +265,27 @@ void TWindowSubOption::update_quest_board_card_flags() {
     value = value_window->update_selected_item();
     switch (selected_menu_value) {
     case GAME_OPTION_MAP_DIRECTION:
-        set_card_flags_direct(client_id, value);
+        set_map_direction_option(client_id, value);
         return;
     case GAME_OPTION_BUTTON_CONFIG:
-        set_card_flags_scaled(client_id, value);
+        set_button_config_option(client_id, value);
         return;
     case GAME_OPTION_CURSOR_POSITION:
-        set_card_flag_4(client_id, value);
+        set_cursor_position_option(client_id, value);
         return;
     case GAME_OPTION_RUMBLE:
-        clear_card_window_flags(client_id, value);
+        set_rumble_option(client_id, value);
         return;
     case GAME_OPTION_MESSAGE_SPEED:
-        set_card_window_flags(client_id, value);
+        set_message_speed_option(client_id, value);
         return;
     case GAME_OPTION_AUTO_DISCONNECT:
-        set_board_flags(client_id, value);
+        set_auto_disconnect_option(client_id, value);
         return;
     }
 }
 
-void TWindowSubOption::update_photon_selection() {
+void TWindowSubOption::update_rumble_preview() {
     s32 selected_menu_value;
     s32 value;
 

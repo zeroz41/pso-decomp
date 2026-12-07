@@ -49,7 +49,7 @@ struct TObjEneBalClaw : public TObjEnemyCustom {
     static void free_resources();
     static void load_resources();
     static void scroll_part_uvs(); // once a frame: scrolls the UVs of the 7 balclaw_parts
-    void clear_flag_in_state7();
+    void cancel_appearance();
     f32 wobble_offset; // 5 * sin(wobble_angle), added to hover_height
 };
 
@@ -58,7 +58,7 @@ LAYOUT_ASSERT(TObjEneBalClaw_size, sizeof(TObjEneBalClaw) == 0x3C0);
 struct BmlResource;
 struct NJS_OBJECT;
 
-// The record dispatch_shared_handler_a(31 body, 32 claw) returns (DarkGunner's layout).
+// The record get_battle_movement_params(31 body, 32 claw) returns (DarkGunner's layout).
 struct BalClawBehaviorParams {
     f32 float_params[6];
     s32 int_params[4]; // body: 0 hp percent at which it turns on its target
@@ -68,16 +68,16 @@ struct BalClawBehaviorParams {
 extern BmlResource *balclaw_bml_resource;
 // Per claw slot, the visible model nodes of that claw (NULL-terminated).
 extern NJS_OBJECT *balclaw_arm_part_models[4][11];
-// The body's combat-stat tables from TLobby, filled by TObjEneBalClaw::load_resources.
-extern player_stats *balclaw_body_base_params[];
+// The body's battle-param rows, filled by TObjEneBalClaw::load_resources.
+extern player_stats *balclaw_body_stats_params[];
 extern AttackParams *balclaw_body_attack_params[];
 extern ActorParamBlock *balclaw_body_resistance_params[];
-extern BalClawBehaviorParams *balclaw_body_behavior_params[];
+extern BalClawBehaviorParams *balclaw_body_movement_params[];
 // The same for the claws (TObjEneBalClawClaw::init binds them).
-extern player_stats *balclaw_claw_base_params[];
+extern player_stats *balclaw_claw_stats_params[];
 extern AttackParams *balclaw_claw_attack_params[];
 extern ActorParamBlock *balclaw_claw_resistance_params[];
-extern BalClawBehaviorParams *balclaw_claw_behavior_params[];
+extern BalClawBehaviorParams *balclaw_claw_movement_params[];
 
 struct BalClawPartEntry {
     s16 *plist;

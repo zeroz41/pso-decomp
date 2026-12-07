@@ -133,7 +133,7 @@ struct PanarmsState {
     PanarmsStateFn update;
 };
 
-// What dispatch_shared_handler_a(49) returns for Pan Arms.
+// What get_battle_movement_params(49) returns for Pan Arms.
 struct PanarmsParams {
     f32 pad_0;
     u8 pad_4[0x14];

@@ -63,8 +63,8 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-extern SampledMotionPoints *beast_claw_trail_instance;
-extern SampledMotionPoints *boss4_type3_instance;
+extern SampledMotionPoints *beast_attack_left_trail;
+extern SampledMotionPoints *beast_attack_right_trail;
 
 void TObjEneBeast::run_demo_task() {}
 
@@ -114,11 +114,11 @@ void TObjEneBeast::update_attack_trail() {
     if (this->frame < 12.0f) {
         switch (this->requested_action) {
         case 3:
-            entry = beast_claw_trail_instance->lookup(this->frame);
+            entry = beast_attack_left_trail->lookup(this->frame);
             idx = 0;
             break;
         case 4:
-            entry = boss4_type3_instance->lookup(this->frame);
+            entry = beast_attack_right_trail->lookup(this->frame);
             idx = 1;
             break;
         default:
@@ -172,7 +172,7 @@ void TObjEneBeast::beast_update_appear() {
         } else {
             phase = APPEAR_PHASE_MOTION;
             requested_action = 11;
-            set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_sound_effect(0x4003AB32, &position, 0, 0);
         }
@@ -182,7 +182,7 @@ void TObjEneBeast::beast_update_appear() {
             phase = APPEAR_PHASE_DONE;
             appearing = 0;
             requested_action = 0;
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         }
         break;
@@ -310,38 +310,38 @@ TObjEnemy *TObjEneBeast::create(EnemyPlacement *set_data) {
     return new TObjEneBeast(control, set_data);
 }
 
-player_stats **ene_beast_boss_id_buffer;
-AttackParams **beast_boss4_rock_handler_ids;
-ActorParamBlock **boss4_rock_pool;
-f32 **boss4_rock_shared_handler_ids;
+player_stats **beast_stats_params;
+AttackParams **beast_attack_params;
+ActorParamBlock **beast_resistance_params;
+f32 **beast_battle_movement_params;
 BmlResource *ene_beast_bml_resource;
-SampledMotionPoints *beast_claw_trail_instance;
-SampledMotionPoints *boss4_type3_instance;
+SampledMotionPoints *beast_attack_left_trail;
+SampledMotionPoints *beast_attack_right_trail;
 
-void free_boss4_rock_pool(void) {
-    if (ene_beast_boss_id_buffer != NULL) {
-        delete[] ene_beast_boss_id_buffer;
-        ene_beast_boss_id_buffer = NULL;
+void free_beast_resources(void) {
+    if (beast_stats_params != NULL) {
+        delete[] beast_stats_params;
+        beast_stats_params = NULL;
     }
-    if (beast_boss4_rock_handler_ids != NULL) {
-        delete[] beast_boss4_rock_handler_ids;
-        beast_boss4_rock_handler_ids = NULL;
+    if (beast_attack_params != NULL) {
+        delete[] beast_attack_params;
+        beast_attack_params = NULL;
     }
-    if (boss4_rock_pool != NULL) {
-        delete[] boss4_rock_pool;
-        boss4_rock_pool = NULL;
+    if (beast_resistance_params != NULL) {
+        delete[] beast_resistance_params;
+        beast_resistance_params = NULL;
     }
-    if (boss4_rock_shared_handler_ids != NULL) {
-        delete[] boss4_rock_shared_handler_ids;
-        boss4_rock_shared_handler_ids = NULL;
+    if (beast_battle_movement_params != NULL) {
+        delete[] beast_battle_movement_params;
+        beast_battle_movement_params = NULL;
     }
-    if (boss4_type3_instance != NULL) {
-        delete boss4_type3_instance;
-        boss4_type3_instance = NULL;
+    if (beast_attack_right_trail != NULL) {
+        delete beast_attack_right_trail;
+        beast_attack_right_trail = NULL;
     }
-    if (beast_claw_trail_instance != NULL) {
-        delete beast_claw_trail_instance;
-        beast_claw_trail_instance = NULL;
+    if (beast_attack_left_trail != NULL) {
+        delete beast_attack_left_trail;
+        beast_attack_left_trail = NULL;
     }
     if (ene_beast_bml_resource != NULL) {
         delete ene_beast_bml_resource;
@@ -365,30 +365,30 @@ void TObjEneBeast::load_resources() {
         beast_collision_body_table[1].radius = 7.0f;
         beast_collision_body_table[2].radius = 8.0f;
     }
-    beast_claw_trail_instance = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    boss4_type3_instance = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    beast_claw_trail_instance->sample_two_nodes(
+    beast_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    beast_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    beast_attack_left_trail->sample_two_nodes(
         ene_beast_bml_resource->models->model,
         (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[3].motion].motion, 5, 8);
-    boss4_type3_instance->sample_two_nodes(
+    beast_attack_right_trail->sample_two_nodes(
         ene_beast_bml_resource->models->model,
         (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[4].motion].motion, 10, 13);
-    ene_beast_boss_id_buffer = new player_stats *[3];
-    beast_boss4_rock_handler_ids = new AttackParams *[3];
-    boss4_rock_pool = new ActorParamBlock *[3];
-    boss4_rock_shared_handler_ids = new f32 *[3];
-    ene_beast_boss_id_buffer[0] = register_boss(75);
-    ene_beast_boss_id_buffer[1] = register_boss(76);
-    ene_beast_boss_id_buffer[2] = register_boss(77);
-    beast_boss4_rock_handler_ids[0] = dispatch_shared_handler_b(78);
-    beast_boss4_rock_handler_ids[1] = dispatch_shared_handler_b(79);
-    beast_boss4_rock_handler_ids[2] = dispatch_shared_handler_b(80);
-    boss4_rock_pool[0] = register_object(74);
-    boss4_rock_pool[1] = register_object(75);
-    boss4_rock_pool[2] = register_object(76);
-    boss4_rock_shared_handler_ids[0] = (f32 *)dispatch_shared_handler_a(74);
-    boss4_rock_shared_handler_ids[1] = (f32 *)dispatch_shared_handler_a(75);
-    boss4_rock_shared_handler_ids[2] = (f32 *)dispatch_shared_handler_a(76);
+    beast_stats_params = new player_stats *[3];
+    beast_attack_params = new AttackParams *[3];
+    beast_resistance_params = new ActorParamBlock *[3];
+    beast_battle_movement_params = new f32 *[3];
+    beast_stats_params[0] = get_battle_stats_params(75);
+    beast_stats_params[1] = get_battle_stats_params(76);
+    beast_stats_params[2] = get_battle_stats_params(77);
+    beast_attack_params[0] = get_battle_attack_params(78);
+    beast_attack_params[1] = get_battle_attack_params(79);
+    beast_attack_params[2] = get_battle_attack_params(80);
+    beast_resistance_params[0] = get_battle_resistance_params(74);
+    beast_resistance_params[1] = get_battle_resistance_params(75);
+    beast_resistance_params[2] = get_battle_resistance_params(76);
+    beast_battle_movement_params[0] = (f32 *)get_battle_movement_params(74);
+    beast_battle_movement_params[1] = (f32 *)get_battle_movement_params(75);
+    beast_battle_movement_params[2] = (f32 *)get_battle_movement_params(76);
     {
         s16 ids[3] = { 2, 3, 4 };
         NpcAnimationBinding q = { NULL, beast_action_table, 0, 2, 12 };
@@ -422,7 +422,7 @@ void TObjEneBeastBase::request_stand_action() {
     this->requested_action = 0;
 }
 
-int TObjEneBeastBase::test_flag_256() {
+int TObjEneBeastBase::should_run_miss_reaction() {
     return 0;
 }
 
@@ -444,8 +444,8 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneB
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &beast_collision_body_table[subtype], 1);
-    bind_enemy_combat_stats(ene_beast_boss_id_buffer[subtype], beast_boss4_rock_handler_ids[subtype],
-                            boss4_rock_pool[subtype]);
+    bind_enemy_combat_stats(beast_stats_params[subtype], beast_attack_params[subtype],
+                            beast_resistance_params[subtype]);
     movementParameters = &beast_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();
@@ -465,10 +465,10 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneB
     corpse_offset_y = 0.0f;
     attack_trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
     attack_trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
-    far_move_speed = boss4_rock_shared_handler_ids[subtype][0];
-    far_anim_speed = boss4_rock_shared_handler_ids[subtype][1];
-    near_move_speed = boss4_rock_shared_handler_ids[subtype][2];
-    near_anim_speed = boss4_rock_shared_handler_ids[subtype][3];
+    far_move_speed = beast_battle_movement_params[subtype][0];
+    far_anim_speed = beast_battle_movement_params[subtype][1];
+    near_move_speed = beast_battle_movement_params[subtype][2];
+    near_anim_speed = beast_battle_movement_params[subtype][3];
     appearing = 1;
     for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();

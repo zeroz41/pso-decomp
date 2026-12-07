@@ -236,11 +236,11 @@ void TObjDoorKey::draw_active_beam() {
 void TObjDoorKey::render() {
     if (this->update_object_view_visibility(400.0f, 20.0f) == 0) {
         if (particle != NULL) {
-            particle->enable();
+            particle->skip_next_run();
         }
     } else {
         if (particle != NULL) {
-            particle->clear_active_flag();
+            particle->cancel_skip_next_run();
         }
         switch (this->is_on) {
         case 0:
@@ -268,7 +268,7 @@ TObjDoorKey *find_door_key_by_id(u16 id) {
     while (tl_05->m_down != NULL && next != NULL) {
         cur = next;
         next = cur->m_next;
-        if (cur->check_value_equals(door_key_class_name) && cur->m_id == id) {
+        if (cur->has_name(door_key_class_name) && cur->m_id == id) {
             return static_cast<TObjDoorKey *>(cur);
         }
     }

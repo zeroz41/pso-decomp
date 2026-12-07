@@ -222,27 +222,27 @@ void TObjNpcBase::update_conversation() {
             switch (object_number) {
             case 0x3E9:
                 conversation_camera = create_conversation_camera(7);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x3EA:
                 conversation_camera = create_conversation_camera(9);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x3EB:
                 conversation_camera = create_conversation_camera(8);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41A:
                 conversation_camera = create_conversation_camera(17);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41B:
                 conversation_camera = create_conversation_camera(18);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41F:
                 conversation_camera = create_conversation_camera(19);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             default:
                 begin_conversation_camera();
@@ -268,7 +268,7 @@ void TObjNpcBase::update_conversation() {
             case 0x41A:
             case 0x41B:
             case 0x41F:
-                activate_local_player_collision();
+                show_local_player();
                 if (conversation_camera != 0) {
                     conversation_camera->queue_destruction();
                     conversation_camera = 0;
@@ -448,7 +448,7 @@ void TObjNpcBase::run_task() {
     TQuestManager *root;
     if (disp_on_flag <= 0 && disp_off_flag <= 0) {
         visible = 1;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     } else {
         if (uses_area_flags == 0) {
             root = quest_mission_manager;
@@ -459,16 +459,16 @@ void TObjNpcBase::run_task() {
         if (on_flag > 0) {
             if (TQuestThread::get_register(root, on_flag) != 0) {
                 visible = 1;
-                set_indexed_flags(0, COLLISION_BODY_ENABLED);
+                set_collision_body_flags(0, COLLISION_BODY_ENABLED);
             } else {
                 visible = 0;
-                clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+                clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
             }
         }
         off_flag = disp_off_flag;
         if ((off_flag > 0) && (TQuestThread::get_register(root, off_flag) != 0)) {
             visible = 0;
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
     }
     switch (mode) {

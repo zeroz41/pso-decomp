@@ -13,10 +13,10 @@ struct NJS_OBJECT;
 class TObject;
 class TParticleCtrl;
 
-// The Morfos row dispatch_shared_handler_a returns (morfos_param_table).
+// The Morfos row get_battle_movement_params returns (morfos_battle_movement_params).
 struct MorfosParams {
     f32 projectile_speed;   // copied to morfos_projectile_speed
-    f32 projectile_speed_b; // copied to morfos_param_table_speed_copy
+    f32 projectile_speed_b; // copied to morfos_projectile_speed_b
     u8 pad_8[0x10];
     s32 turn_step;        // approach_value step while walking (TObjEneMorfos::STATE_WALK)
     s32 attack_turn_step; // approach_value step of the attack states, the burst's turn per shot
@@ -176,16 +176,16 @@ struct TObjEneMorfos : public TObjEneDD_ST {
 LAYOUT_ASSERT(TObjEneMorfos_size, sizeof(TObjEneMorfos) == 0x4D8);
 LAYOUT_ASSERT(TObjEneMorfos_fades, offsetof(TObjEneMorfos, body_fade) == 0x3EC);
 
-extern MorfosParams *morfos_param_table;
-extern f32 morfos_projectile_speed;       // morfos_param_table->projectile_speed
-extern f32 morfos_param_table_speed_copy; // morfos_param_table->projectile_speed_b
+extern MorfosParams *morfos_battle_movement_params;
+extern f32 morfos_projectile_speed;   // morfos_battle_movement_params->projectile_speed
+extern f32 morfos_projectile_speed_b; // morfos_battle_movement_params->projectile_speed_b
 
-// What TObjEneMorfos::load_static_data fetches from TLobby; reset_hp reads one entry of each.
-extern player_stats *morfos_base_params[1];          // register_boss(64)
-extern AttackParams *morfos_attack_params[3];        // dispatch_shared_handler_b(morfos_attack_param_ids[i])
-extern ActorParamBlock *morfos_resistance_params[1]; // register_object(64)
+// The battle-param rows TObjEneMorfos::load_static_data fetches; reset_hp reads one entry of each.
+extern player_stats *morfos_stats_params[1];         // get_battle_stats_params(64)
+extern AttackParams *morfos_attack_params[3];        // get_battle_attack_params(morfos_attack_param_ids[i])
+extern ActorParamBlock *morfos_resistance_params[1]; // get_battle_resistance_params(64)
 extern const s32 morfos_attack_param_ids[2];
-extern const s32 morfos_base_params_index[2]; // the entries reset_hp passes
+extern const s32 morfos_stats_params_index[2]; // the entries reset_hp passes
 extern const s32 morfos_attack_params_index[2];
 extern const s32 morfos_resistance_params_index[2];
 // The body and wall polygon lists run_task scrolls by texture_scroll, once per actor_frame_tick.

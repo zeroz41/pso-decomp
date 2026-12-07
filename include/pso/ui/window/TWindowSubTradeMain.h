@@ -62,7 +62,7 @@ struct TWindowSubTradeMain : public TObject {
     TWindowSubTradeMain(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubTradeMain();
     static const char *class_name;
-    TWindowMessageYesNo *open_confirm_prompt();
+    TWindowMessageYesNo *open_cancel_trade_prompt();
     TWindowSubEquipKind *create_trade_window();
     TWindowSubEquipKind *open_trade_equip_window();
     TWindowSubEquipKind *create_list();

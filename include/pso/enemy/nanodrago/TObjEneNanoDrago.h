@@ -7,7 +7,7 @@
 
 struct BmlResource;
 
-// The record dispatch_shared_handler_a(26) returns (nano_drago_behavior_params).
+// The record get_battle_movement_params(26) returns (nano_drago_movement_params).
 struct NanoDragoBehaviorParams {
     f32 float_params[6]; // get_float_parameter: 0 flight speed, 1 nano_drago_single_beam_speed, 2-4 the homing beam's
     s32 int_params[2];   // get_int_parameter: 0 nano_drago_single_beam_power, 1 nano_drago_beam_power
@@ -19,7 +19,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
         MODE_IDLE = 0,
         MODE_CIRCLING = 1,
         MODE_ATTACK_UNUSED = 2,
-        MODE_MISS = 3, // TObjEnemyCustom::update_state_machine (never requested)
+        MODE_MISS = 3, // TObjEnemyCustom::update_miss (never requested)
         MODE_KNOCKBACK = 4,
         MODE_DYING = 5,
         MODE_FADE_IN = 7,
@@ -102,7 +102,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     s32 get_int_parameter(s32 index);
     f32 get_float_parameter(s32 index);
     void update_attack(); // empty
-    void clear_state7_flag();
+    void cancel_appearance();
     void update_growth_state();
     void update_circling_state();
     static void load_resources();
@@ -128,7 +128,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
 
 LAYOUT_ASSERT(TObjEneNanoDrago_size, sizeof(TObjEneNanoDrago) == 0x47C);
 extern BmlResource *nano_drago_entry_params_resource;
-extern NanoDragoBehaviorParams *nano_drago_behavior_params;
+extern NanoDragoBehaviorParams *nano_drago_movement_params;
 // The straight beam's (TObjNanoDragoSingleBeam) parameters update_attack_parameters reads.
 extern f32 nano_drago_single_beam_speed; // the beam's speed, also its hit radius
 extern s32 nano_drago_single_beam_power; // the direct attack's power

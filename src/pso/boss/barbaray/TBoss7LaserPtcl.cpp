@@ -141,7 +141,7 @@ void TBoss7LaserPtcl::init_laser() {
     state = STATE_EXTENDING;
 }
 
-s32 TBoss7LaserPtcl::is_state_2() {
+s32 TBoss7LaserPtcl::is_finished() {
     return (u8)(this->state == STATE_FINISHED);
 }
 

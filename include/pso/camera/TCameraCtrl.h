@@ -179,7 +179,7 @@ public:
     static s16 viewport_x;
     static s16 viewport_y;
     static s32 pose_snap_flags;
-    static int camera_id;
+    static int camera_view_count;
     static s16 camera_mode;
     // Set when the restored view's center is off the screen center.
     static s16 view_offset_active;
@@ -243,7 +243,7 @@ public:
     static s32 get_camera_no();
     static void set_mode(int mode);
     static void reset_mode();
-    static void set_camera_id(int id);
+    static void set_camera_view_count(int count);
     // The one view split-screen frames run and draw, or -1 for every view.
     static s8 get_view_state();
     static void reset_view_state();
@@ -253,7 +253,7 @@ public:
     void calc_axes_from_angles(s32 pitch, s32 yaw);
     // Views on screen: 1, or 2 to 4 in a split-screen game.
     static int get_view_count();
-    static int get_camera_id();
+    static int get_camera_view_count();
     static void set_target_coords(int x, int y);
     static void reset_battle_camera();
     static void set_target(int width, int height);

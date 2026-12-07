@@ -9,7 +9,7 @@
 class TParticleCtrl;
 struct BmlResource;
 
-// The tuning record dispatch_shared_handler_a hands the crawfish.
+// The tuning record get_battle_movement_params hands the crawfish.
 struct Boss7CrawfishParams {
     f32 speed;
     u8 pad_4[0x14];
@@ -35,10 +35,10 @@ struct TBoss7Crawfish : public TObjEnemy {
     enum mode_id {
         MODE_ATTACK = 0,  // update_attack_state
         MODE_AIM = 1,     // aim_at_nearest_player
-        MODE_WALK = 2,    // update_motion_and_release: begin, then walk
-        MODE_DIVE = 3,    // update
-        MODE_DAMAGE = 4,  // advance_to_band_check: entered when the crawfish is dead
-        MODE_DESTROY = 5, // check_band_and_destroy
+        MODE_WALK = 2,    // update_walk: begin, then walk
+        MODE_DIVE = 3,    // update_dive
+        MODE_DAMAGE = 4,  // update_damage: entered when the crawfish is dead
+        MODE_DESTROY = 5, // update_destroy
     };
 
     TBoss7Crawfish(TObject *parent, EnemyPlacement *set);
@@ -60,16 +60,16 @@ struct TBoss7Crawfish : public TObjEnemy {
     s32 attack_timer;
     TParticleCtrl *effect;
     void play_persistent_sound_at_position(s32 sound_id);
-    void spawn_effect(s32 sound_id);
+    void play_sound_at_position(s32 sound_id);
     void free_child();
     void spawn_ground_effects();
     void apply_hit_to_target(ActorBodyHit *hit);
     virtual void render();
     void clear_object_state_exchange();
-    void check_band_and_destroy();
-    void advance_to_band_check();
-    void update();
-    void update_motion_and_release();
+    void update_destroy();
+    void update_damage();
+    void update_dive();
+    void update_walk();
     void aim_at_nearest_player();
     void update_attack_state();
     s32 try_move_by_delta(const Vec *delta);
@@ -77,8 +77,8 @@ struct TBoss7Crawfish : public TObjEnemy {
     virtual void run_task();
     static void destroy_instance();
     static void load_static_resource();
-    f32 get_health();
-    void set_anim_timer(s16 v);
+    f32 get_play_speed();
+    void request_motion(s16 v);
     void register_attack_hits();
     static BmlResource *shared_resource;
     static const char *class_name;

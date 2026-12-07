@@ -13,8 +13,7 @@ class TFontSmallTask;
 class TParticleCtrl;
 class TObjEneEpsilonBody;
 
-// The guard's tuning values (epsilon_guard_movement_params, from the
-// shared handler table, entry 0x24).
+// The guard's tuning values (epsilon_guard_movement_params, get_battle_movement_params(36)).
 struct TObjEneEpsilonGuardParams {
     f32 orbit_radius;   // around the body (set_orbit_destination)
     f32 move_out_speed; // state_move_out walks away from the body at this speed until orbit_radius + it
@@ -115,10 +114,10 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
 
 LAYOUT_ASSERT(TObjEneEpsilonGuard_size, sizeof(TObjEneEpsilonGuard) == 0x4D8);
 
-// Stat handles the guards' resource loader registers with TLobby.
-extern player_stats *epsilon_guard_boss_stat_handle;
-extern AttackParams *epsilon_guard_shared_handler_b;
-extern ActorParamBlock *epsilon_guard_registered_object_handle;
+// The battle-param rows TObjEneEpsilon::load_assets fetches for the guards.
+extern player_stats *epsilon_guard_stats_params;
+extern AttackParams *epsilon_guard_attack_params;
+extern ActorParamBlock *epsilon_guard_resistance_params;
 extern TObjEneEpsilonGuardParams *epsilon_guard_movement_params;
 
 #endif

@@ -37,7 +37,7 @@ void TSnapshotFileSetup::run_task() {
     state_id state;
     state_id current_state;
     if (!(this->flags & 1)) {
-        switch (TObjBoss2Tunnel::save_snapshot()) {
+        switch (TObjBoss2Tunnel::check_snapshot_file()) {
         case SNAPSHOT_FILE_CHECK_FOUND:
             this->flags |= 2;
             this->result = RESULT_FILE_READY;
@@ -141,10 +141,10 @@ void TSnapshotFileSetup::run_task() {
             break;
         case STATE_BEGIN_CREATE_FILE:
             this->flags |= 1;
-            TObjBoss2Tunnel::save_snapshot_to_card();
+            TObjBoss2Tunnel::start_snapshot_write();
             this->state = STATE_CREATING_FILE;
         case STATE_CREATING_FILE:
-            if (TObjBoss2Tunnel::load_snapshot() != 0) {
+            if (TObjBoss2Tunnel::poll_snapshot_card_access() != 0) {
                 this->flags &= ~0x1;
                 this->state = STATE_BEGIN_CARD_CHECK;
                 return;

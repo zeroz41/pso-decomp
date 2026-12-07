@@ -136,7 +136,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(TAdChrSelPlayerGC_layout_mode) {
 #pragma fp_contract reset
 #pragma pop
 
-void TAdChrSelPlayerGC::set_index_and_close_status(TAdChrSelPlayerGC_layout_mode mode) {
+void TAdChrSelPlayerGC::set_layout_mode(TAdChrSelPlayerGC_layout_mode mode) {
     layout_mode = mode;
     place_model_for_mode(layout_mode);
     TAdPlyStatusGC *status = TAdPlyStatusGC::get_index();

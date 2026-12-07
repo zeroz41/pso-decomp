@@ -89,7 +89,7 @@ void handle_6x8A_show_challenge_time_records_window(game_subcommand *subcommand)
     if (command->which < 0 || command->which >= 17) {
         return;
     }
-    challenge_task->set_challenge_record_page(command->which);
+    challenge_task->set_record_window_mode(command->which);
 }
 
 void send_challenge_time(s32 clear_time) {

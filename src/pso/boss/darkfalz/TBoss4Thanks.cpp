@@ -45,7 +45,7 @@ extern const Boss4ThanksEmitter boss4_thanks_emitter_table[4] = {
 }
 
 s32 any_player_has_listed_item(void) {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -67,21 +67,21 @@ s32 any_player_has_listed_item(void) {
     return 0;
 }
 
-s32 TBoss4Thanks::check_ready() {
+s32 TBoss4Thanks::try_set_thanks_ready() {
     if ((game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }
-    dispatch_main_phase();
+    set_thanks_ready();
     return 1;
 }
 
-s32 is_boss4_door_open(void) {
-    return TBoss4Thanks::is_door_open();
+s32 is_boss4_thanks_ready(void) {
+    return TBoss4Thanks::is_thanks_ready();
 }
 
-s32 TBoss4Thanks::is_door_open_and_ready() {
-    if (is_door_open() && !was_thanks_shown()) {
+s32 TBoss4Thanks::is_thanks_pending() {
+    if (is_thanks_ready() && !was_thanks_shown()) {
         return 1;
     }
     return 0;
@@ -118,10 +118,10 @@ void TBoss4Thanks::run_task() {
     s32 *next_motion_ref;
     switch (state) {
     case STATE_WAIT_PLAYER:
-        mark_done();
+        wait_for_player();
         break;
     case STATE_WAIT_MOTION:
-        advance_thanks_state();
+        wait_for_second_motion();
         break;
     case STATE_FADE_OUT:
         update_fade_out();
@@ -137,14 +137,14 @@ void TBoss4Thanks::run_task() {
     }
 }
 
-void TBoss4Thanks::mark_done() {
+void TBoss4Thanks::wait_for_player() {
     if (is_player_nearby() != 0) {
         this->next_motion = 1;
         this->state = STATE_WAIT_MOTION;
     }
 }
 
-void TBoss4Thanks::advance_thanks_state() {
+void TBoss4Thanks::wait_for_second_motion() {
     if (this->current_motion == 1) {
         this->next_motion = 0;
         this->state = STATE_FADE_OUT;
@@ -196,7 +196,7 @@ int TBoss4Thanks::is_player_nearby() {
     s32 i;
     f32 lim;
     TObjPlayer *p;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     lim = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -245,7 +245,7 @@ void TBoss4Thanks::update_particle_emitters() {
     }
 }
 
-void TBoss4Thanks::dispatch_main_phase() {
+void TBoss4Thanks::set_thanks_ready() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_READY);
 }
 
@@ -253,7 +253,7 @@ void TBoss4Thanks::mark_thanks_shown() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN);
 }
 
-s32 TBoss4Thanks::is_door_open() {
+s32 TBoss4Thanks::is_thanks_ready() {
     return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_READY) != 0;
 }
 

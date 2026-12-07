@@ -565,7 +565,7 @@ f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TOTrapAncient02R::find_target_player() {
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
         player = find_nearest_visible_player(this, NULL, range);
@@ -590,7 +590,7 @@ void TOTrapAncient02R::find_target_player() {
 void TOTrapAncient02R::update_springing() {
     f32 d;
     s32 ang;
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
     case PHASE_RAISE_ROOT:
@@ -700,7 +700,7 @@ void TOTrapAncient02R::update_springing() {
 #pragma fp_contract reset
 
 void TOTrapAncient02R::update_holding() {
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
     case PHASE_RAISE_ROOT:

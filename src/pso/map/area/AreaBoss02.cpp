@@ -20,7 +20,7 @@ void debug_area_hook(s32 _w0) {}
 
 s32 init_boss2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     run_load_callback_table(boss2_tunnel_callbacks, sizeof(boss2_tunnel_callbacks));

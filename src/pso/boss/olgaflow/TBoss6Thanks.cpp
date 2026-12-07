@@ -66,7 +66,7 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 };
 
 s32 any_player_has_listed_equipment(void) {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -88,21 +88,21 @@ s32 any_player_has_listed_equipment(void) {
     return 0;
 }
 
-s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
+s32 TBoss6Thanks::try_set_thanks_ready() {
     if ((game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
-    dispatch_darkfalz_phase();
+    set_thanks_ready();
     return 1;
 }
 
-s32 is_boss6_ship_door_open(void) {
-    return TBoss6Thanks::check_ship_door();
+s32 is_boss6_thanks_ready(void) {
+    return TBoss6Thanks::is_thanks_ready();
 }
 
-s32 TBoss6Thanks::is_ship_door_ready() {
-    if (check_ship_door() && !was_thanks_shown()) {
+s32 TBoss6Thanks::is_thanks_pending() {
+    if (is_thanks_ready() && !was_thanks_shown()) {
         return 1;
     }
     return 0;
@@ -143,10 +143,10 @@ void TBoss6Thanks::run_task() {
     s32 *next_motion_ref;
     switch (state) {
     case STATE_WAIT_PLAYER:
-        mark_done();
+        wait_for_player();
         break;
     case STATE_WAIT_MOTION:
-        advance_thanks_state();
+        wait_for_second_motion();
         break;
     case STATE_FADE_OUT:
         update_fade_out();
@@ -167,14 +167,14 @@ void TBoss6Thanks::run_task() {
     }
 }
 
-void TBoss6Thanks::mark_done() {
+void TBoss6Thanks::wait_for_player() {
     if (is_player_near()) {
         this->next_motion = 1;
         this->state = STATE_WAIT_MOTION;
     }
 }
 
-void TBoss6Thanks::advance_thanks_state() {
+void TBoss6Thanks::wait_for_second_motion() {
     if (this->current_motion == 1) {
         this->next_motion = 0;
         this->state = STATE_FADE_OUT;
@@ -224,7 +224,7 @@ int TBoss6Thanks::is_player_near() {
     s32 n;
     TObjPlayer *p;
     f32 r;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     r = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -272,7 +272,7 @@ void TBoss6Thanks::update_particle_emitters() {
     }
 }
 
-void TBoss6Thanks::dispatch_darkfalz_phase() {
+void TBoss6Thanks::set_thanks_ready() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_THANKS_READY);
 }
 
@@ -280,7 +280,7 @@ void TBoss6Thanks::mark_thanks_shown() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_THANKS_SHOWN);
 }
 
-s32 TBoss6Thanks::check_ship_door() {
+s32 TBoss6Thanks::is_thanks_ready() {
     return get_story_flag(STORY_FLAG_OLGA_FLOW_THANKS_READY) != 0;
 }
 

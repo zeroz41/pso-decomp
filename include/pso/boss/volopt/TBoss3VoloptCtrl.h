@@ -16,7 +16,7 @@ public:
     };
 
     // What dispatch_state unhides of the room's set objects, named after the situation its callers pass it in:
-    // TBoss3Volopt::update_phase when Vol Opt is defeated, run_task when the arena is entered without the fight
+    // TBoss3Volopt::handle_defeat when Vol Opt is defeated, run_task when the arena is entered without the fight
     // (offline, one screen). The seal is STORY_FLAG_RUINS_SEAL_OPEN.
     enum state_id {
         STATE_DEFEATED_ONLINE = 0,

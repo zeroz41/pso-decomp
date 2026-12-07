@@ -316,7 +316,7 @@ f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
 void TContainerAncient01::open_container() {
     if (opened == 0) {
         opened = 1;
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
         if (!is_global_state_in_table()) {
@@ -601,7 +601,7 @@ f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
 void TContainerAncient01R::open_container() {
     if (opened == 0) {
         opened = 1;
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[0]);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[1]);
         if (!TContainerAncient01::is_global_state_in_table()) {

@@ -70,7 +70,7 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-s32 is_card_flag_set(s32 client_id) {
+s32 get_map_direction_option(s32 client_id) {
     return test_card_flag(client_id, 1);
 }
 

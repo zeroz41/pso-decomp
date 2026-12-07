@@ -156,7 +156,7 @@ sound_mode_option init_sound_mode() {
     return (sound_mode_option)sound_mode_value;
 }
 
-void set_sound_output_mode(sound_mode_option mode) {
+void set_sound_mode_option(sound_mode_option mode) {
     s32 mode_id;
     SystemSaveData *global_state = TAdSinglePlyChrSelectGC::get_global_state();
     if (global_state != NULL) {

@@ -413,14 +413,14 @@ void TPlyItem::reduce_items_of_kind(TObjPlayer *player, int item_type, int item_
     item_list->reduce_owner_matched_items();
 }
 
-s32 TPlyItem::use_item(TObjPlayer *player, s32 key, s32 amount) {
+s32 TPlyItem::remove_item_amount(TObjPlayer *player, s32 item_id, s32 amount) {
     TItemList *node;
 
-    if (key == -1) {
+    if (item_id == -1) {
         player->try_spend_actor_meseta(amount);
         return 1;
     }
-    node = start_inventory_update(key);
+    node = start_inventory_update(item_id);
     if (node == NULL) {
         return 0;
     }
@@ -804,7 +804,7 @@ void TPlacementSearch::reset_placement_search_ring() {
 void *TPlacementSearch::find_obstruction(CollisionBodySet *probe) {
     s32 end = TLobby::get_lobby_flag();
     s32 i;
-    for (i = TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i < end; i++) {
+    for (i = TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
         TObjPlayer *a = TObjPlayer::get_player_data(i);
         if (a != 0 && a->bodies != 0 && !(a->actorFlags & ACTOR_FLAG_DEAD)) {
             if (10000.0f > horizontal_distance_squared(&probe->position, &a->position)) {
@@ -1113,7 +1113,7 @@ void TPositionSearch::store_position() {
 }
 
 s32 TItemList::is_item_valid(TItemList *list) {
-    return list->check_value_equals(class_name) && list->all_parents_unqueued_for_destruction();
+    return list->has_name(class_name) && list->all_parents_unqueued_for_destruction();
 }
 
 ItemDropQueue::~ItemDropQueue() {}

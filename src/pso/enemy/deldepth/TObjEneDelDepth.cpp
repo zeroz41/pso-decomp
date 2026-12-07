@@ -129,20 +129,20 @@ static const Vec flat_scale = { 2.5f, 0.0f, 2.5f };
 static const Vec full_scale = { 1.0f, 1.0f, 1.0f };
 
 TObjEneDelDepth::ActionPair deldepth_actions[] = {
-    { &TObjEneDelDepth::init_params, &TObjEneDelDepth::try_relocate_on_timer },
-    { &TObjEneDelDepth::init_draw_params, &TObjEneDelDepth::update_surface },
-    { &TObjEneDelDepth::init_draw_mode_and_motion, &TObjEneDelDepth::update_scale_pulse },
-    { &TObjEneDelDepth::start_move_toward_player, &TObjEneDelDepth::update_movement },
-    { &TObjEneDelDepth::enter_state8, &TObjEneDelDepth::update_state },
-    { &TObjEneDelDepth::enter_appear_state, &TObjEneDelDepth::try_enter_appear },
+    { &TObjEneDelDepth::enter_relocate, &TObjEneDelDepth::update_relocate },
+    { &TObjEneDelDepth::enter_surface, &TObjEneDelDepth::update_surface },
+    { &TObjEneDelDepth::enter_shrink, &TObjEneDelDepth::update_shrink },
+    { &TObjEneDelDepth::enter_slide, &TObjEneDelDepth::update_slide },
+    { &TObjEneDelDepth::enter_emerge, &TObjEneDelDepth::update_emerge },
+    { &TObjEneDelDepth::enter_dive, &TObjEneDelDepth::update_dive },
     { &TObjEneDelDepth::enter_look_around, &TObjEneDelDepth::update_look_around },
-    { &TObjEneDelDepth::init_depth, &TObjEneDelDepth::update_spin_search },
-    { &TObjEneDelDepth::setup_depth_draw, &TObjEneDelDepth::move_toward_target },
+    { &TObjEneDelDepth::enter_spin_search, &TObjEneDelDepth::update_spin_search },
+    { &TObjEneDelDepth::enter_approach, &TObjEneDelDepth::update_approach },
     { &TObjEneDelDepth::enter_attack_cast, &TObjEneDelDepth::update_attack_cast },
-    { &TObjEneDelDepth::init_draw_state, &TObjEneDelDepth::update_bomb_drop },
-    { &TObjEneDelDepth::init_state, &TObjEneDelDepth::update_state_flag },
-    { &TObjEneDelDepth::start_attack_motion, &TObjEneDelDepth::update_ai_state },
-    { &TObjEneDelDepth::init_move, &TObjEneDelDepth::update_death_fade },
+    { &TObjEneDelDepth::enter_bomb_drop, &TObjEneDelDepth::update_bomb_drop },
+    { &TObjEneDelDepth::enter_miss, &TObjEneDelDepth::update_miss },
+    { &TObjEneDelDepth::enter_damage, &TObjEneDelDepth::update_damage },
+    { &TObjEneDelDepth::enter_death_fade, &TObjEneDelDepth::update_death_fade },
     { &TObjEneDelDepth::enter_fall_to_ground, &TObjEneDelDepth::update_fall_to_ground },
 };
 
@@ -202,7 +202,7 @@ void TObjEneDelDepth::load_assets() {
                                               shared_resource->models[1].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
-    tune_params = (DelDepthParameters *)dispatch_shared_handler_a(48);
+    tune_params = (DelDepthParameters *)get_battle_movement_params(48);
 }
 
 void TObjEneDelDepth::free_shared_data() {
@@ -236,7 +236,8 @@ void TObjEneDelDepth::init() {
     this->velocity.y = 0.0f;
     velocity.x = 0.0f;
     this->target = 0;
-    this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
+    this->bind_enemy_combat_stats(get_battle_stats_params(48), get_battle_attack_params(48),
+                                  get_battle_resistance_params(48));
     this->referenceHp = this->hp;
     register_by_id();
     this->movementParameters = 0;
@@ -349,7 +350,7 @@ void TObjEneDelDepth::set_action_state(action_id i) {
     (this->*fn)();
 }
 
-void TObjEneDelDepth::set_depth_offset(s32 minimum, s32 range) {
+void TObjEneDelDepth::set_random_timer(s32 minimum, s32 range) {
     timer = minimum + (s32)((f32)range * random_ratio());
 }
 
@@ -369,27 +370,27 @@ s32 TObjEneDelDepth::adjust_height_to_ground() {
 
 #pragma fp_contract reset
 
-void TObjEneDelDepth::set_draw_mode(draw_mode_id mode) {
+void TObjEneDelDepth::set_collision_mode(collision_mode_id mode) {
     collisionBody->flags &=
         ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
           COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
     switch (mode) {
-    case DRAW_MODE_UNTARGETABLE_NO_RESPONSE:
+    case COLLISION_MODE_UNTARGETABLE_NO_RESPONSE:
         collisionBody->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
                                 COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                                 COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case DRAW_MODE_UNTARGETABLE:
+    case COLLISION_MODE_UNTARGETABLE:
         collisionBody->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
                                 COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case DRAW_MODE_TARGETABLE:
+    case COLLISION_MODE_TARGETABLE:
         targetable = 1;
         return;
-    case DRAW_MODE_TARGETABLE_NO_RESPONSE:
+    case COLLISION_MODE_TARGETABLE_NO_RESPONSE:
         static const s32 flags = COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY;
         collisionBody->flags |= flags;
         targetable = 1;
@@ -427,11 +428,11 @@ void TObjEneDelDepth::run_miss_reaction() {
     }
 }
 
-void TObjEneDelDepth::set_default_depth_offset() {
-    set_depth_offset(15, 15);
+void TObjEneDelDepth::set_random_timer_15() {
+    set_random_timer(15, 15);
 }
 
-void TObjEneDelDepth::init_params() {
+void TObjEneDelDepth::enter_relocate() {
     this->adjust_height_to_ground();
     this->drawOffsetY = -2.5f;
     this->drawScale.z = 0.0f;
@@ -440,12 +441,12 @@ void TObjEneDelDepth::init_params() {
     this->opacity = 0.0f;
     this->relocationAttempts = 0;
     this->motionController->set_motion(6);
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->actorFlags = (this->actorFlags | (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
-    set_default_depth_offset();
+    set_random_timer_15();
 }
 
-void TObjEneDelDepth::try_relocate_on_timer() {
+void TObjEneDelDepth::update_relocate() {
     if (--this->timer <= 0) {
         if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
@@ -453,7 +454,7 @@ void TObjEneDelDepth::try_relocate_on_timer() {
                 this->position.z = this->home_position.z;
                 this->relocationAttempts = 5;
             }
-            set_default_depth_offset();
+            set_random_timer_15();
             return;
         }
         play_area_se_with_particle(&this->position);
@@ -461,8 +462,8 @@ void TObjEneDelDepth::try_relocate_on_timer() {
     }
 }
 
-void TObjEneDelDepth::init_draw_params() {
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+void TObjEneDelDepth::enter_surface() {
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->progress = 0.0f;
     this->drawOffsetY = -2.5f;
@@ -496,14 +497,14 @@ void TObjEneDelDepth::update_surface() {
     }
 }
 
-void TObjEneDelDepth::init_draw_mode_and_motion() {
+void TObjEneDelDepth::enter_shrink() {
     this->progress = 1.0f;
     this->drawOffsetY = 0.0f;
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->motionController->set_motion(6);
 }
 
-void TObjEneDelDepth::update_scale_pulse() {
+void TObjEneDelDepth::update_shrink() {
     this->drawOffsetY = -2.5f * (1.0f - this->progress);
     this->drawScale.x = __fmadds(this->progress, full_scale.x - flat_scale.x, flat_scale.x);
     this->drawScale.y = __fmadds(this->progress, full_scale.y - flat_scale.y, flat_scale.y);
@@ -528,7 +529,7 @@ void TObjEneDelDepth::update_scale_pulse() {
 
 #pragma fp_contract on
 
-void TObjEneDelDepth::start_move_toward_player() {
+void TObjEneDelDepth::enter_slide() {
     s32 angle;
     this->movementSpeed = 0.0f;
     if (find_nearest_visible_player(this, &direction, 200.0f) == NO_ENTITY_ID) {
@@ -546,14 +547,14 @@ void TObjEneDelDepth::start_move_toward_player() {
     this->progress = FUSED_MUL_ADD(30.0f, random_ratio(), 70.0f);
     this->opacity = 1.0f;
     this->motionController->set_motion(7);
-    this->set_draw_mode(DRAW_MODE_TARGETABLE_NO_RESPONSE);
+    this->set_collision_mode(COLLISION_MODE_TARGETABLE_NO_RESPONSE);
 }
 
 #pragma fp_contract reset
 
 #pragma fp_contract on
 
-void TObjEneDelDepth::update_movement() {
+void TObjEneDelDepth::update_slide() {
     Vec p;
     Vec n;
     s32 i;
@@ -562,10 +563,10 @@ void TObjEneDelDepth::update_movement() {
     s32 ang;
     s32 rot;
     if ((actor_frame_tick % 5) == 0) {
-        clear_battle_param_slots();
-        this->check_object_collisions();
+        clear_hit_actors();
+        this->check_player_collisions();
         for (i = 0; i < 16; i++) {
-            pl = TObjPlayer::get_battle_param(i);
+            pl = TObjPlayer::get_hit_actor(i);
             if (pl == 0) {
                 break;
             }
@@ -665,15 +666,15 @@ void TObjEneDelDepth::update_movement() {
 
 #pragma fp_contract reset
 
-void TObjEneDelDepth::enter_state8() {
+void TObjEneDelDepth::enter_emerge() {
     this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     this->attackTimer = 8;
     this->motionController->set_motion(10);
     play_sound_effect(0x4003A820, &this->position, 0, 0);
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
-void TObjEneDelDepth::update_state() {
+void TObjEneDelDepth::update_emerge() {
     if (this->motionController->is_state_complete() == 1) {
         this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         if (get_flag_bit4() != 0) {
@@ -684,15 +685,15 @@ void TObjEneDelDepth::update_state() {
     }
 }
 
-void TObjEneDelDepth::enter_appear_state() {
+void TObjEneDelDepth::enter_dive() {
     this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     this->attackTimer = 20;
     play_sound_effect(0x4003A820, &this->position, 0, 0);
     this->motionController->set_motion(11);
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
-void TObjEneDelDepth::try_enter_appear() {
+void TObjEneDelDepth::update_dive() {
     if (this->motionController->is_state_complete() == 1) {
         this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->set_action_state(ACTION_SLIDE);
@@ -709,7 +710,7 @@ void TObjEneDelDepth::enter_look_around() {
         turnSpeed *= -1;
     }
     motionController->set_motion(0);
-    set_draw_mode(DRAW_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneDelDepth::update_look_around() {
@@ -756,15 +757,15 @@ void TObjEneDelDepth::update_look_around() {
     }
 }
 
-void TObjEneDelDepth::init_depth() {
-    this->set_depth_offset(30, 30);
+void TObjEneDelDepth::enter_spin_search() {
+    this->set_random_timer(30, 30);
     this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         // Reverses the turn direction (multiplies by -1).
         this->turnSpeed *= 0xFFFFFFFF;
     }
     this->motionController->set_motion(0);
-    this->set_draw_mode(DRAW_MODE_TARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneDelDepth::update_spin_search() {
@@ -785,13 +786,13 @@ void TObjEneDelDepth::update_spin_search() {
     }
 }
 
-void TObjEneDelDepth::setup_depth_draw() {
-    this->set_depth_offset(30, 30);
+void TObjEneDelDepth::enter_approach() {
+    this->set_random_timer(30, 30);
     this->motionController->set_motion(0);
-    this->set_draw_mode(DRAW_MODE_TARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneDelDepth::move_toward_target() {
+void TObjEneDelDepth::update_approach() {
     Vec v;
     s32 ang;
     s32 id;
@@ -829,11 +830,11 @@ void TObjEneDelDepth::move_toward_target() {
     }
 }
 
-void TObjEneDelDepth::init_draw_state() {
+void TObjEneDelDepth::enter_bomb_drop() {
     this->timer = 30;
     this->attackTimer = 8;
     this->motionController->set_motion(2);
-    this->set_draw_mode(DRAW_MODE_TARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneDelDepth::update_bomb_drop() {
@@ -869,7 +870,7 @@ void TObjEneDelDepth::enter_attack_cast() {
     timer = 30;
     attackTimer = 12;
     motionController->set_motion(1);
-    set_draw_mode(DRAW_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneDelDepth::update_attack_cast() {
@@ -890,17 +891,17 @@ void TObjEneDelDepth::update_attack_cast() {
     }
 }
 
-void TObjEneDelDepth::init_state() {
+void TObjEneDelDepth::enter_miss() {
     this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
     this->attackTimer = 0;
     this->motionController->set_motion(3);
-    this->set_draw_mode(DRAW_MODE_TARGETABLE);
+    this->set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneDelDepth::update_state_flag() {
+void TObjEneDelDepth::update_miss() {
     if (this->motion_flags & MOTION_HELD) {
         if (get_flag_bit4() != 0) {
             set_action_state(ACTION_SPIN_SEARCH);
@@ -910,7 +911,7 @@ void TObjEneDelDepth::update_state_flag() {
     }
 }
 
-void TObjEneDelDepth::start_attack_motion() {
+void TObjEneDelDepth::enter_damage() {
     this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
@@ -922,10 +923,10 @@ void TObjEneDelDepth::start_attack_motion() {
         this->timer = 16;
         this->motionController->set_motion(8);
     }
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
-void TObjEneDelDepth::update_ai_state() {
+void TObjEneDelDepth::update_damage() {
     Vec direction;
     s32 timer;
 
@@ -948,7 +949,7 @@ void TObjEneDelDepth::update_ai_state() {
     }
 }
 
-void TObjEneDelDepth::init_move() {
+void TObjEneDelDepth::enter_death_fade() {
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
@@ -961,7 +962,7 @@ void TObjEneDelDepth::init_move() {
         this->timer = 32;
         this->motionController->set_motion(9);
     }
-    this->set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneDelDepth::update_death_fade() {
@@ -1002,7 +1003,7 @@ void TObjEneDelDepth::enter_fall_to_ground() {
     drawScale.x = 0.0f;
     opacity = 0.0f;
     motionController->set_motion(6);
-    set_draw_mode(DRAW_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneDelDepth::update_fall_to_ground() {

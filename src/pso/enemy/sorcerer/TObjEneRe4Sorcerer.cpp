@@ -148,13 +148,13 @@ const char *re4_sorcerer_name = "TObjEneRe4Sorcerer";
 const NpcAnimationBinding re4_sorcerer_spawn_descriptor = { NULL, re4_sorcerer_action_params, 0, 0, 8 };
 }
 
-player_stats *re4_sorcerer_base_params;
+player_stats *re4_sorcerer_stats_params;
 
 AttackParams *re4_sorcerer_attack_params;
 
 ActorParamBlock *re4_sorcerer_resistance_params;
 
-s32 *sorcerer_behavior_params;
+s32 *re4_sorcerer_movement_params;
 
 BmlResource *sorcerer_bml_resource;
 
@@ -182,10 +182,10 @@ void TObjEneRe4Sorcerer::load_resources() {
     } else {
         sorcerer_bml_resource = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
-    re4_sorcerer_base_params = register_boss(10);
-    re4_sorcerer_attack_params = dispatch_shared_handler_b(10);
-    re4_sorcerer_resistance_params = register_object(10);
-    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(10);
+    re4_sorcerer_stats_params = get_battle_stats_params(10);
+    re4_sorcerer_attack_params = get_battle_attack_params(10);
+    re4_sorcerer_resistance_params = get_battle_resistance_params(10);
+    re4_sorcerer_movement_params = (s32 *)get_battle_movement_params(10);
     re4_sorcerer_render_node_index = 0;
     re4_sorcerer_saved_render_flags = 0;
     re4_sorcerer_effect_render_scale = 0.0f;
@@ -239,7 +239,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
+    reset_hp(re4_sorcerer_stats_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
     add_dark_attribute();
     movementParameters = &re4_sorcerer_init_params;
     initialize_enemy_state(RT_INDEX_CHAOS_SORCERER);
@@ -386,7 +386,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         id = NO_ENTITY_ID;
         o1 = find_entity_by_id(this->bit_ids[0]);
         o2 = find_entity_by_id(this->bit_ids[1]);
-        first = TLobby::get_game_mode();
+        first = TLobby::get_registered_player_count();
         n = first + get_enemy_count();
         for (i = first; i < n; i++) {
             p = (TObjChara *)TObjPlayer::get_player_data(i);
@@ -411,7 +411,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         f32 e;
         tA = NO_ENTITY_ID;
         tB = tA;
-        m = TLobby::get_game_mode();
+        m = TLobby::get_registered_player_count();
         for (j = 0; j < m; j++) {
             q = (TObjChara *)TObjPlayer::get_player_data(j);
             if (((TObjBase *)q)->is_alive()) {
@@ -616,18 +616,18 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
             targets.records[0].id = current_target->get_entity_id();
             targets.records[0].flag = 0;
             if (check_v2_mode()) {
-                TTecGrants::create(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecGrants::create(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             } else if (get_episode() == EPISODE_2) {
-                TTecGiZonde::create(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecGiZonde::create(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             } else {
-                TTecRaFoie::create_ex(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecRaFoie::create_ex(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             }
         } else if (check_v2_mode()) {
-            TTecMegid::create(this, src, &current_target->position, clamp_frame_index(sorcerer_behavior_params[7]));
+            TTecMegid::create(this, src, &current_target->position, clamp_frame_index(re4_sorcerer_movement_params[7]));
         } else {
             VecCopy(&v, &current_target->position);
             subtract_vector(&v, src);
-            frame = clamp_frame_index(sorcerer_behavior_params[7]);
+            frame = clamp_frame_index(re4_sorcerer_movement_params[7]);
             TTecGiBarta::create_ex(this, src, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)), frame);
         }
         return 1;
@@ -645,7 +645,7 @@ s32 TObjEneRe4Sorcerer::cast_resta() {
         } else {
             spell_data = &position;
         }
-        TTecResta::create(this, spell_data, clamp_frame_index(sorcerer_behavior_params[8]));
+        TTecResta::create(this, spell_data, clamp_frame_index(re4_sorcerer_movement_params[8]));
         return 1;
     }
     return 0;
@@ -666,7 +666,7 @@ void TObjEneRe4Sorcerer::play_idle_sound() {
 void TObjEneRe4Sorcerer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case MODE_INIT:
-        handle_state(reason);
+        update_init_state(reason);
         return;
     case MODE_HIDDEN:
         update_hidden_state(reason);
@@ -678,13 +678,13 @@ void TObjEneRe4Sorcerer::dispatch_action(u32 state, s32 reason) {
         update_fade_out_state(reason);
         return;
     case MODE_WAIT:
-        state_wait(reason);
+        update_wait_state(reason);
         return;
     case MODE_ATTACK:
         update_attack_state(reason);
         return;
     case MODE_WARP:
-        update_state_machine(reason);
+        update_warp_state(reason);
         return;
     case MODE_CURE:
         update_cure_state(reason);
@@ -693,14 +693,14 @@ void TObjEneRe4Sorcerer::dispatch_action(u32 state, s32 reason) {
         update_damage_state(reason);
         return;
     case MODE_DEATH:
-        handle_death_state(reason);
+        update_death_state(reason);
     default:
         return;
     }
 }
 
-void TObjEneRe4Sorcerer::handle_state(s32 mode) {
-    switch (mode) {
+void TObjEneRe4Sorcerer::update_init_state(s32 reason) {
+    switch (reason) {
     case ENEMY_STATE_ENTER:
         state_timer = 0;
         break;
@@ -861,8 +861,8 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     }
 }
 
-void TObjEneRe4Sorcerer::state_wait(s32 mode) {
-    switch (mode) {
+void TObjEneRe4Sorcerer::update_wait_state(s32 reason) {
+    switch (reason) {
     case ENEMY_STATE_ENTER:
         state_timer = 0;
         set_next_mode(MODE_WAIT);
@@ -997,7 +997,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
     }
 }
 
-void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
+void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
     f32 *t = &farthest_distance;
     s32 mask;
     s32 n;
@@ -1012,15 +1012,15 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
         enemy_clear_target();
         init_float_params();
         if (is_confused()) {
-            state_timer = STATE_MACHINE_STEP_SEARCH_PLAYERS;
+            state_timer = WARP_STEP_SEARCH_PLAYERS;
         } else {
-            state_timer = STATE_MACHINE_STEP_CHECK_SELF;
+            state_timer = WARP_STEP_CHECK_SELF;
         }
         state_step = 0;
         *t = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (state_timer == STATE_MACHINE_STEP_DONE) {
+        if (state_timer == WARP_STEP_DONE) {
             transition_enemy_state(MODE_ENTER);
         }
         break;
@@ -1028,30 +1028,30 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
         break;
     case ENEMY_STATE_UPDATE:
         switch (state_timer) {
-        case STATE_MACHINE_STEP_SEARCH_PLAYERS:
+        case WARP_STEP_SEARCH_PLAYERS:
             mask = 0;
-            n = TLobby::get_game_mode();
+            n = TLobby::get_registered_player_count();
             *t = 0.0f;
             for (i = 0; i < n; i++) {
                 p = (TObjChara *)TObjPlayer::get_player_data(i);
                 mask |= update_farthest_target(p, t);
             }
             if (mask != 0) {
-                state_timer = STATE_MACHINE_STEP_WARP;
+                state_timer = WARP_STEP_WARP;
             } else {
-                state_timer = STATE_MACHINE_STEP_CHECK_SELF;
+                state_timer = WARP_STEP_CHECK_SELF;
             }
             break;
-        case STATE_MACHINE_STEP_CHECK_SELF:
+        case WARP_STEP_CHECK_SELF:
             if (check_shield(this)) {
                 current_target = this;
-                state_timer = STATE_MACHINE_STEP_WARP;
+                state_timer = WARP_STEP_WARP;
             } else {
-                state_timer = STATE_MACHINE_STEP_SEARCH_ENEMIES;
+                state_timer = WARP_STEP_SEARCH_ENEMIES;
             }
             break;
-        case STATE_MACHINE_STEP_SEARCH_ENEMIES:
-            j = TLobby::get_game_mode();
+        case WARP_STEP_SEARCH_ENEMIES:
+            j = TLobby::get_registered_player_count();
             n = j + get_enemy_count();
             *t = 0.0f;
             for (; j < n; j++) {
@@ -1067,16 +1067,16 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
                 }
                 update_farthest_target(p, t);
             }
-            state_timer = STATE_MACHINE_STEP_WARP;
+            state_timer = WARP_STEP_WARP;
             break;
-        case STATE_MACHINE_STEP_WARP:
+        case WARP_STEP_WARP:
             if (current_target != 0) {
                 warp_around_target(20.0f);
             } else {
                 VecCopy(&destination, &position);
                 warp_around_target(160.0f);
             }
-            state_timer = STATE_MACHINE_STEP_DONE;
+            state_timer = WARP_STEP_DONE;
             break;
         }
         break;
@@ -1222,8 +1222,8 @@ void TObjEneRe4Sorcerer::update_damage_state(s32 reason) {
     }
 }
 
-void TObjEneRe4Sorcerer::handle_death_state(s32 mode) {
-    switch (mode) {
+void TObjEneRe4Sorcerer::update_death_state(s32 reason) {
+    switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 6;
         behavior_flags |= 6;

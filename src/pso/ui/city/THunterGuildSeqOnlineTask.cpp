@@ -135,7 +135,7 @@ void receive_quest_info(OnlineQuestInfo &info) {
                 TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
             online_quest_info_window->set_depth(37000.0f);
             online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
-            if (TCameraCtrl::get_camera_id() >= 2) {
+            if (TCameraCtrl::get_camera_view_count() >= 2) {
                 online_quest_info_window->set_position_xy(0.75f, 0.75f);
             }
         }
@@ -260,19 +260,19 @@ void handle_quest_ready() {
         TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
         q = &quest_list_online_dat_download_state;
         decompress_online_quest_dat(q->buffer, q->size);
-        set_enemy_mode_flag();
+        set_quest_active_flag();
         r = is_challenge_mode();
         m = QUEST_SOURCE_ONLINE;
         if (r != 0) {
             m = QUEST_SOURCE_ONLINE_CHALLENGE;
         }
         quest_source = m;
-        set_keyboard_input_flag();
+        request_area_reload();
         TWindowCtrl::unsuppress_slot(local_client_id);
     } else {
-        TLobby::clear_counter();
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
             delete[] q->buffer;
@@ -305,7 +305,7 @@ void handle_quest_ready() {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             p->clear_lobby_flag();
-            p->activate_body_collision();
+            p->clear_hidden();
         }
     }
     TWindowCtrl::unsuppress_slot(local_client_id);
@@ -313,10 +313,10 @@ void handle_quest_ready() {
 
 void close_windows_and_reset() {
     OnlineQuestDownloadState *q;
-    if (get_input() == 0) {
-        TLobby::clear_counter();
+    if (is_area_reload_pending() == 0) {
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
             delete[] q->buffer;
@@ -349,7 +349,7 @@ void close_windows_and_reset() {
 }
 
 void handle_6x73_exit_quest(game_subcommand *) {
-    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, end_online_quest);
 }
 
 THunterGuildSeqOnlineTask::THunterGuildSeqOnlineTask(TObject *parent) : TObject(parent) {

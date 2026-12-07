@@ -130,16 +130,16 @@ void TObjEneBalClaw::load_resources() {
                        ->chunk_model->polygon_list;
     }
     for (n = 0; n < 2; n++) {
-        balclaw_body_base_params[n] = register_boss(31);
-        balclaw_body_attack_params[n] = dispatch_shared_handler_b(31);
-        balclaw_body_resistance_params[n] = register_object(31);
-        balclaw_body_behavior_params[n] = (BalClawBehaviorParams *)dispatch_shared_handler_a(31);
+        balclaw_body_stats_params[n] = get_battle_stats_params(31);
+        balclaw_body_attack_params[n] = get_battle_attack_params(31);
+        balclaw_body_resistance_params[n] = get_battle_resistance_params(31);
+        balclaw_body_movement_params[n] = (BalClawBehaviorParams *)get_battle_movement_params(31);
     }
     for (n = 0; n < 1; n++) {
-        balclaw_claw_base_params[n] = register_boss(32);
-        balclaw_claw_attack_params[n] = dispatch_shared_handler_b(32);
-        balclaw_claw_resistance_params[n] = register_object(32);
-        balclaw_claw_behavior_params[n] = (BalClawBehaviorParams *)dispatch_shared_handler_a(32);
+        balclaw_claw_stats_params[n] = get_battle_stats_params(32);
+        balclaw_claw_attack_params[n] = get_battle_attack_params(32);
+        balclaw_claw_resistance_params[n] = get_battle_resistance_params(32);
+        balclaw_claw_movement_params[n] = (BalClawBehaviorParams *)get_battle_movement_params(32);
     }
 }
 

@@ -281,7 +281,7 @@ void TPlayerBattleCtrl4P::begin_ready_wait() {
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
     ready_timer = (ready_timer - 1);
-    if (check_all_players_flag() || (ready_timer >= 0)) {
+    if (are_all_players_shown() || (ready_timer >= 0)) {
         if (this->intro_window != NULL) {
             this->intro_window->close();
             this->intro_window = NULL;
@@ -466,7 +466,7 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
 void TPlayerBattleCtrl4P::record_battle_results_after_delay() {
     update_all_players();
     ready_timer--;
-    if ((set_state() != 0) || (ready_timer <= 0)) {
+    if ((check_score_reports() != 0) || (ready_timer <= 0)) {
         reset_score_counters();
         calculate_rankings();
         record_results();
@@ -494,7 +494,7 @@ void TPlayerBattleCtrl4P::close_battle_results() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            obj_clear_flag30_20000(p);
+            enable_actions(p);
         }
     }
     TWindowCtrl::close_timer_window();
@@ -544,14 +544,14 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, end_quest_and_reset_rules);
     queue_destruction();
 }
 
-void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) {
-    TLobby::clear_counter();
+void TPlayerBattleCtrl4P::end_quest_and_reset_rules(TObject *) {
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
     lobby_rule_settings.reset_settings_to_default();
 }
 
@@ -572,7 +572,7 @@ void TPlayerBattleCtrl4P::init_battle() {
         hold_player(i, 1);
         p = get_player_by_client_id(i);
         if (p != 0) {
-            obj_set_flag_20000(p);
+            disable_actions(p);
             p->battle_score.damage_given.reset();
             p->battle_score.damage_taken.reset();
             p->battle_score.kills.reset();
@@ -601,7 +601,7 @@ void TPlayerBattleCtrl4P::start_duel() {
         release_player(i, 1);
         p = get_player_by_client_id(i);
         if (p != 0) {
-            obj_clear_flag30_20000(p);
+            enable_actions(p);
         }
     }
     this->reset_score_counters();
@@ -626,7 +626,7 @@ void TPlayerBattleCtrl4P::update() {
     do {
         TObjPlayer *p = get_player_by_client_id(i);
         if (p != NULL) {
-            obj_set_flag_20000(p);
+            disable_actions(p);
         }
         i += 1;
     } while (i < 4);
@@ -698,7 +698,7 @@ void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {
     while (parent->m_down != NULL && child != NULL) {
         cur = child;
         child = cur->m_next;
-        if (cur->check_value_equals(dead_spot_class_name)) {
+        if (cur->has_name(dead_spot_class_name)) {
             cur->queue_destruction();
         } else {
             destroy_dead_spots(cur);
@@ -769,7 +769,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         lobby_rule_settings.set_time_limit(rule_data->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
         flag = 0;
-        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4)) {
+        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_registered_player_count() == 4)) {
             t = 1;
             for (j = 0; j < ARRAY_COUNT(player_teams); j++) {
                 p = get_player_by_client_id(j);
@@ -897,7 +897,7 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
     return 1;
 }
 
-s32 TPlayerBattleCtrl4P::check_all_players_flag() {
+s32 TPlayerBattleCtrl4P::are_all_players_shown() {
     s32 client_id;
     TObjPlayer *player;
 
@@ -975,10 +975,10 @@ void TPlayerBattleCtrl4P::update_timed_events(s32 frames) {
         }
         break;
     case BATTLE_TIMED_EVENT_COLLECT_SCORES:
-        set_state();
+        check_score_reports();
         break;
     case BATTLE_TIMED_EVENT_SHOW_SCORES:
-        start_match();
+        show_score_results();
         break;
     }
 }
@@ -987,10 +987,10 @@ void TPlayerBattleCtrl4P::request_timed_event() {
     timed_event_state = BATTLE_TIMED_EVENT_COLLECT_SCORES;
 }
 
-// start_match loads each of its strings with its own lis/addi (no pooled .rodata base).
+// show_score_results' strings are not pooled: each is addressed on its own.
 #pragma pool_data off
 
-void TPlayerBattleCtrl4P::start_match() {
+void TPlayerBattleCtrl4P::show_score_results() {
     char buf[64];
     BattleRanking *e;
     s32 i;
@@ -1025,7 +1025,7 @@ void TPlayerBattleCtrl4P::update_players() {
     } while (i < 4);
 }
 
-s32 TPlayerBattleCtrl4P::set_state() {
+s32 TPlayerBattleCtrl4P::check_score_reports() {
     this->timed_event_state = BATTLE_TIMED_EVENT_SHOW_SCORES;
     return 1;
 }

@@ -39,7 +39,7 @@ class TObjBoss2RaftSplash;
 class TParticleCtrl;
 struct Vec;
 
-// What memcard_check_snapshot and TObjBoss2Tunnel::save_snapshot find for the PSO_SCREEN file in slot B. The
+// What memcard_check_snapshot and TObjBoss2Tunnel::check_snapshot_file find for the PSO_SCREEN file in slot B. The
 // quoted texts are the TEXT_GROUP_SNAPSHOT messages TSnapshotFileSetup shows for each.
 enum snapshot_file_check {
     SNAPSHOT_FILE_CHECK_FOUND = 1,
@@ -48,7 +48,7 @@ enum snapshot_file_check {
     SNAPSHOT_FILE_CHECK_DAMAGED = -2,            // "... is damaged and cannot be used."
     SNAPSHOT_FILE_CHECK_CORRUPT = -3,            // "... is corrupt or formatted for another market ..."
     SNAPSHOT_FILE_CHECK_NO_CARD = -4,            // "No Memory Card detected in Slot B."
-    SNAPSHOT_FILE_CHECK_CARD_REMOVED = -5,       // the card went away while save_snapshot read the file
+    SNAPSHOT_FILE_CHECK_CARD_REMOVED = -5,       // the card went away while check_snapshot_file read the file
     SNAPSHOT_FILE_CHECK_UNSUPPORTED_DEVICE = -6, // "The device in Slot B is not supported."
     SNAPSHOT_FILE_CHECK_NO_FREE_FILE = -7,       // no free file entry: "There is insufficient space ..."
     SNAPSHOT_FILE_CHECK_INCOMPATIBLE = -8,       // MEMCARD_RESULT_INCOMPATIBLE
@@ -87,7 +87,7 @@ struct TObjBoss2Tunnel : public TObject {
 
     // Values of global_flags.
     enum flag_id {
-        FLAG_FOG_ON = 0x1,         // the tunnel fog is on (is_active)
+        FLAG_FOG_ON = 0x1,         // the tunnel fog is on (is_fog_on)
         FLAG_FOG_TURNED_ON = 0x2,  // enable_fog ran: run_task sets FOG_ON
         FLAG_FOG_TURNED_OFF = 0x4, // restore_fog ran: run_task clears FOG_ON
         FLAG_REQUEST_SCROLL_START = 0x100,
@@ -101,8 +101,8 @@ struct TObjBoss2Tunnel : public TObject {
     // snapshot_state, the memory card access the snapshot code started.
     enum snapshot_state_id {
         SNAPSHOT_STATE_IDLE = 0,
-        SNAPSHOT_STATE_WRITING = 1, // save_snapshot_to_card's write_card_file
-        SNAPSHOT_STATE_READING = 2, // save_screen_snapshot's read_card_file
+        SNAPSHOT_STATE_WRITING = 1, // start_snapshot_write's write_card_file
+        SNAPSHOT_STATE_READING = 2, // start_snapshot_read's read_card_file
     };
 
     static void free_resources();
@@ -161,21 +161,21 @@ struct TObjBoss2Tunnel : public TObject {
     static void request_fog_restore();
     static void request_fog_on();
     static TObjBoss2Tunnel *create();
-    static s32 is_active();
+    static s32 is_fog_on();
     static void clear_target_flags();
     static s32 run_confirm_message_loop();
     static void poll_pso_screen_load();
     static void show_message_and_wait(s32 message);
     static BOOL verify_snapshot_checksum();
-    static s32 load_snapshot();
-    static s32 save_snapshot_to_card();
-    static s32 save_snapshot();
+    static s32 poll_snapshot_card_access();
+    static s32 start_snapshot_write();
+    static s32 check_snapshot_file();
     static void free_buffers();
     static void reset_state();
     static s32 decrement_packed_timer(u32 *packed, s32 step);
     // Drops from 20 units above from to the ground: out gets the ground point and normal its
     // normal, or out = from and 0 when there is no ground.
-    static s32 spawn_effect(const Vec *from, Vec *out, Vec *normal);
+    static s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal);
     static s32 adjust_to_ground(const Vec *from, Vec *out);
     static s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit);
     static f32 calc_scaled_value(s32 angle, f32 length);
@@ -203,7 +203,7 @@ struct TObjBoss2Tunnel : public TObject {
 
     static void *snapshot_buffer;
     static u16 snapshot_state;
-    static s32 snapshot_saved_flag;
+    static s32 snapshot_file_corrupt;
 };
 
 LAYOUT_ASSERT(TObjBoss2Tunnel_size, sizeof(TObjBoss2Tunnel) == 0xDC);

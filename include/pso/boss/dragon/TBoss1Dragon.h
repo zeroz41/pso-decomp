@@ -118,8 +118,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
         SECONDARY_SEQUENCE_START = 50,
     };
 
-    // Where the dragon is (phase; clearState, setActive, setPhase2). The ground modes set GROUND, the flying ones AIR, the
-    // burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
+    // Where the dragon is (phase; set_phase_ground, set_phase_air, set_phase_underground). The ground modes set GROUND,
+    // the flying ones AIR, the burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
     enum phase_id {
         PHASE_GROUND = 0,
         PHASE_AIR = 1,
@@ -270,9 +270,9 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void copySavedX(int *x);
     void restoreTargetPosition();
     void beginHeightTransition();
-    void setPhase2();
-    void setActive();
-    void clearState();
+    void set_phase_underground();
+    void set_phase_air();
+    void set_phase_ground();
     void update_damage_threshold();
     void update_spinning_projectile_attack(u32 reason);
     s32 is_secondary_sequence();
@@ -281,7 +281,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void restart_primary_sequence();
     static void clearControlOverride();
     static void setControlOverride(u16 controlId);
-    static void requestActionRefresh();
+    static void enable_pad_control();
     u32 flags; // flag_id
     TObject sub_tasks;
     boss_run_mode run_mode; // from is_local_floor_leader
@@ -384,7 +384,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void apply_head_fall_attack();
     void spawn_impact_crater(Vec *pos);
     s32 check_phase_advance();
-    s32 update_max_hp_phase();
+    s32 check_final_phase();
     void set_params(G_DragonBossActions_6x10_6x11 *packet);
     void copy_params(G_DragonBossActions_6x10_6x11 *packet);
     void reload_impact_stats();
@@ -395,11 +395,11 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     s32 advance_air_turn();
     void init_air_turn(s32 targetAngle);
     void set_air_turn_direction(s32 angle, s32 target_angle);
-    void play_nearby_se();
+    void play_flap_sound();
     s32 select_air_fire_target(Vec *out);
     f32 sample_root_height();
     void calc_forward_point(f32 *x, f32 *z);
-    s32 update_linked_epsilon_position();
+    s32 update_long_range_target_acquisition();
     void update_position_history();
     void check_death();
     void choose_next_action();
@@ -434,8 +434,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void sweep_body_attack_spheres(f32 a, f32 b, f32 c);
     void apply_landing_attack();
     void send_state_sync();
-    void spawn_trap(s32 id);
-    void play_se_at_pos(s32 id);
+    void play_persistent_sound_at_origin(s32 id);
+    void play_se_at_origin(s32 id);
     s32 select_forward_target();
     s32 choose_burrow_ring_destination(Vec *out);
     s32 is_destination_ahead();
@@ -522,7 +522,7 @@ struct DragonCaptureVectors {
     Vec vectors[3];
 };
 
-// The Dragon's block from dispatch_shared_handler_a (boss1_dragon_behavior_param_ids): the powers and the
+// The Dragon's block from get_battle_movement_params (boss1_dragon_movement_param_ids): the powers and the
 // landing radius its attacks put in their DragonAttackParams copies, the V2 speeds, and the body parts' defenses.
 struct Boss1DragonParams {
     f32 breath_attack_power;   // deliver_breath_attack

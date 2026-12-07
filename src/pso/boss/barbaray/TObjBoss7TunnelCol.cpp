@@ -143,7 +143,7 @@ TObjBoss7Tunnel::~TObjBoss7Tunnel() {
 void TObjBoss7Tunnel::run_task() {
     update_phase_motion();
     static void (TObjBoss7Tunnel::*phase_handlers[])() = {
-        &TObjBoss7Tunnel::init_effect,
+        &TObjBoss7Tunnel::update_loop,
         &TObjBoss7Tunnel::update_arrival,
         &TObjBoss7Tunnel::update_stopped,
     };
@@ -254,7 +254,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
 
 #pragma fp_contract reset
 
-void TObjBoss7Tunnel::init_effect() {
+void TObjBoss7Tunnel::update_loop() {
     advance_effect_timer();
     update_spawn_timer(boss2_tunnel_spawn_timer_table, 31, 0);
     if (boss2_tunnel_state_flags & FLAG_REQUEST_ARRIVAL) {
@@ -348,7 +348,7 @@ void TObjBoss7Tunnel::stop_sway() {
     boss2_tunnel_state_flags &= ~(FLAG_SWAY_NEGATIVE_X | FLAG_SWAY_POSITIVE_X);
 }
 
-void TObjBoss7Tunnel::request_phase_1() {
+void TObjBoss7Tunnel::request_arrival() {
     boss2_tunnel_state_flags |= FLAG_REQUEST_ARRIVAL;
     stop_sway();
 }

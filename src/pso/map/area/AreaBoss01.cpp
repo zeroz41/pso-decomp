@@ -14,13 +14,13 @@
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 FloorResourceCallbacks dragon_area_scene_callbacks[1] = {
-    { init_bosses, update_boss1_objects },
+    { load_dragon_area_objects, free_dragon_area_objects },
 };
 
 s32 init_dragon_area_scene(void) {
     LightEntry l;
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     run_load_callback_table(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));

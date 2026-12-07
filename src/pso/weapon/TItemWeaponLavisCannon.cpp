@@ -33,7 +33,7 @@ void TItemWeaponLavisCannon::transform_model_node() {
 }
 
 void TItemWeaponLavisCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         drain_owner_hp_fraction(0.05f);
         launch_rare_weapon_special(0, 1, 1.0f);
         return;

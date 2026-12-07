@@ -56,7 +56,7 @@ TWindowDDStateEntry word_select_state_table[WORD_SELECT_STATE_COUNT] = {
 
 const s32 word_select_numeric_limits[WORD_SELECT_NUMBER_KIND_COUNT] = { 999999, 99, 30, 15, 200, 999 };
 
-s32 TWindowDD::window_mode;
+s32 TWindowDD::data_language;
 
 char *TWindowDD::work_buffer;
 
@@ -106,9 +106,9 @@ void load_word_select_data(void) {
     ws_data_es = 0;
     ws_data_de = 0;
     TWindowDD::ws_data_fr = 0;
-    TWindowDD::window_mode = current_language;
-    if (TWindowDD::window_mode < 0 || TWindowDD::window_mode >= LANGUAGE_COUNT) {
-        TWindowDD::window_mode = LANGUAGE_JAPANESE;
+    TWindowDD::data_language = current_language;
+    if (TWindowDD::data_language < 0 || TWindowDD::data_language >= LANGUAGE_COUNT) {
+        TWindowDD::data_language = LANGUAGE_JAPANESE;
     }
     ws_data_load();
     TWindowDD::work_buffer = new char[WINDOW_DD_BUFFER_SIZE];
@@ -553,13 +553,13 @@ void TWindowDD::begin_word_select_state() {
     entry_flags = next_entry->flags;
     if (!(entry_flags & 8)) {
         if (entry_flags & 1) {
-            list_ids[2] = dispatch_by_window_mode(this, next_state, list_ids[1], 0);
+            list_ids[2] = get_entry_value_by_language(this, next_state, list_ids[1], 0);
             if ((word_window = get_or_create_word_select_child(2, list_ids[2])) != NULL) {
                 word_window->set_pos_and_data(wide_next_word_page_x);
             }
             move_next_label_after_wide_page();
         } else {
-            list_ids[2] = dispatch_by_window_mode(this, next_state, list_ids[1], 0);
+            list_ids[2] = get_entry_value_by_language(this, next_state, list_ids[1], 0);
             if ((word_window = get_or_create_word_select_child(2, list_ids[2])) != NULL) {
                 word_window->set_pos_and_data(next_word_page_x);
             }
@@ -793,7 +793,7 @@ void TWindowDD::handle_answer_state() {
         if (list_ids[1] == WORD_SELECT_LIST_TARGETS) {
             next_state = WORD_SELECT_STATE_TARGET;
         } else {
-            switch (window_mode) {
+            switch (data_language) {
             case LANGUAGE_JAPANESE:
                 store_selected_word_plain();
                 message.init();

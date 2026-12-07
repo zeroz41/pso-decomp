@@ -73,15 +73,15 @@ CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f },
                                          { 0.0f, 0.0f, 0.0f },
                                          0.0f };
 
-player_stats *balclaw_body_base_params[2];
+player_stats *balclaw_body_stats_params[2];
 AttackParams *balclaw_body_attack_params[2];
 ActorParamBlock *balclaw_body_resistance_params[2];
-BalClawBehaviorParams *balclaw_body_behavior_params[2];
+BalClawBehaviorParams *balclaw_body_movement_params[2];
 const char *balclaw_body_class_name = balclaw_body_class_name_text;
 
 // int_params[0] is the hp percent at which the body turns on its target (update_damage).
 s32 TObjEneBalClawBody::get_int_parameter(s32 i) {
-    return balclaw_body_behavior_params[variant]->int_params[i];
+    return balclaw_body_movement_params[variant]->int_params[i];
 }
 
 int TObjEneBalClawBody::is_form_1() {
@@ -129,7 +129,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
         child_ids[i] = NO_ENTITY_ID;
     }
     this->set_form(1);
-    bind_enemy_combat_stats(balclaw_body_base_params[0], balclaw_body_attack_params[0],
+    bind_enemy_combat_stats(balclaw_body_stats_params[0], balclaw_body_attack_params[0],
                             balclaw_body_resistance_params[0]);
     effects[0] = NULL;
     effects[1] = NULL;
@@ -351,7 +351,7 @@ void TObjEneBalClawBody::update_chase() {
     switch (this->state) {
     case STATE_ENTER:
         this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
-        this->clear_flags_30();
+        this->clear_untargetable_invulnerable();
         v = 6;
         if (this->behavior_flags & 0x01000000) {
             v = 1;
@@ -535,10 +535,10 @@ void TObjEneBalClawBody::update_attack() {
                 this->state = ATTACK_STEP_STRIKE;
                 this->effects[2] =
                     spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 299, 2);
-                this->effects[2]->enable();
+                this->effects[2]->skip_next_run();
                 this->effects[3] =
                     spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 300, 2);
-                this->effects[3]->enable();
+                this->effects[3]->skip_next_run();
             }
         }
         break;
@@ -556,13 +556,13 @@ void TObjEneBalClawBody::update_attack() {
             this->effects[2]->set_position(&this->attack_effect_position);
             this->effects[2]->set_direction(&this->attack_effect_angle);
         } else {
-            this->effects[2]->enable();
+            this->effects[2]->skip_next_run();
         }
         if (this->frame >= 12.0f && this->frame < 17.0f) {
             this->effects[3]->set_position(&this->attack_effect_position);
             this->effects[3]->set_direction(&this->attack_effect_angle);
         } else {
-            this->effects[3]->enable();
+            this->effects[3]->skip_next_run();
         }
         this->velocity.y = 0.0f;
         calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
@@ -603,7 +603,7 @@ void TObjEneBalClawBody::update_attack() {
     }
     this->advance_animation();
     apply_actor_gravity(this, NULL, 0.0f);
-    this->check_object_collisions();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
 }
 
@@ -937,7 +937,7 @@ void TObjEneBalClawBody::update_combine() {
                 }
             }
             this->effects[1] = create_particle_emitter(&this->body_center, 298);
-            this->effects[1]->enable();
+            this->effects[1]->skip_next_run();
             this->requested_action = 11;
             this->behavior_flags |= 0x04000000;
             this->state = COMBINE_STEP_MERGE;
@@ -948,9 +948,9 @@ void TObjEneBalClawBody::update_combine() {
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         if (this->frame < 9.0f) {
-            this->effects[1]->enable();
+            this->effects[1]->skip_next_run();
         } else {
-            this->effects[1]->clear_active_flag();
+            this->effects[1]->cancel_skip_next_run();
             this->effects[1]->set_position(&this->body_center);
         }
         if (this->requested_action != 11) {

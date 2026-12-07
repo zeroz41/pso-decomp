@@ -42,7 +42,7 @@ struct TItemEquipBase;
 void TItemWeaponEvilCurst::emit_marker_effects() {
     Vec joint_position;
     TObjPlayer *owner;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (get_joint_position(5, &joint_position) != 0) {
             owner = this->owner;
             TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, get_tp());

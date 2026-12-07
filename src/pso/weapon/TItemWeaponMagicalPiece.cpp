@@ -24,17 +24,17 @@ TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, TItemData *ite
 
 void TItemWeaponMagicalPiece::emit_marker_effects() {
     Vec pos;
-    CapturedTargetList *st;
+    CapturedTargetList *lockon_targets;
     get_joint_position(2, &pos);
     spawn_particle_effect(&pos, 446);
     get_joint_position(3, &pos);
     spawn_particle_effect(&pos, 446);
     get_joint_position(0, &pos);
-    if (owner->is_status_subsystem_ready() == PLAYER_ATTACK_KIND_SPECIAL) {
+    if (owner->get_attack_kind() == PLAYER_ATTACK_KIND_SPECIAL) {
         if (is_identified() == 1) {
-            st = owner->get_extended_state();
-            if (st->get_captured_target_count() != 0) {
-                CapturedTarget *e = st->get_captured_target_entry(0);
+            lockon_targets = owner->get_lockon_targets();
+            if (lockon_targets->get_captured_target_count() != 0) {
+                CapturedTarget *e = lockon_targets->get_captured_target_entry(0);
                 TargetCursorList targets;
                 targets.count = 1;
                 targets.records[0].id = e->get_uid();

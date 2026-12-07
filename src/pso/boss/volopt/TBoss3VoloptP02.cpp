@@ -120,11 +120,11 @@ static NJS_OBJECT *breakup_flags_d[16];
 static NJS_OBJECT *chain_nodes_a[5];
 static NJS_OBJECT *chain_nodes_b[5];
 
-static player_stats *boss_stat_handle;
-static AttackParams *shared_handler_b;
-static ActorParamBlock *object_handle;
-VoloptP02Params *volopt_p02_params;
-static s32 *part_params;
+static player_stats *p02_stats_params;
+static AttackParams *p02_attack_params;
+static ActorParamBlock *p02_resistance_params;
+VoloptP02Params *volopt_p02_movement_params;
+static s32 *p02_part_movement_params;
 BmlResource *volopt_p02_resources;
 static TBreakUpMdlData *breakup_model;
 static NJS_OBJECT *model_node_44;
@@ -165,7 +165,7 @@ void VoloptPhase2Message::send() {
 }
 
 s32 TObjVoloptCage::get_int_param(s32 index) {
-    return volopt_cage_params->int_params[index];
+    return volopt_cage_movement_params->int_params[index];
 }
 
 void TBoss3VoloptP02::load_params_from_table(s32 index) {
@@ -174,11 +174,11 @@ void TBoss3VoloptP02::load_params_from_table(s32 index) {
 }
 
 f32 TBoss3VoloptP02::get_float_param(s32 index) {
-    return volopt_p02_params->float_params[index];
+    return volopt_p02_movement_params->float_params[index];
 }
 
 s32 TBoss3VoloptP02::get_int_param(s32 index) {
-    return volopt_p02_params->int_params[index];
+    return volopt_p02_movement_params->int_params[index];
 }
 
 TBoss3VoloptP02::TBoss3VoloptP02(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
@@ -195,7 +195,7 @@ void TBoss3VoloptP02::init_params() {
     init_collision_body_parts(this, collision_bodies, 5);
     variant = 0;
     movementParameters = &movement_params;
-    recalc_combat_stats(boss_stat_handle, shared_handler_b, object_handle, 1.0f, 1.0f);
+    recalc_combat_stats(p02_stats_params, p02_attack_params, p02_resistance_params, 1.0f, 1.0f);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -218,9 +218,9 @@ void TBoss3VoloptP02::init_params() {
     heal_emitter = NULL;
     emitter = NULL;
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
-    if (part_params[6] > 0) {
+    if (p02_part_movement_params[6] > 0) {
         for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
-            part_hp[i] = part_params[6 + i];
+            part_hp[i] = p02_part_movement_params[6 + i];
             part_hp_max[i] = part_hp[i];
         }
         behavior_flags |= BEHAVIOR_FLAG_HAS_PART_HP;
@@ -301,11 +301,11 @@ void TBoss3VoloptP02::load_resources() {
     node_44_color = reinterpret_cast<u8 *>(model_node_44->chunk_model->polygon_list);
     node_27_color = reinterpret_cast<u8 *>(model_node_27->chunk_model->polygon_list);
     node_3f_color = reinterpret_cast<u8 *>(model_node_3f->chunk_model->polygon_list);
-    boss_stat_handle = register_boss(37);
-    shared_handler_b = dispatch_shared_handler_b(37);
-    object_handle = register_object(37);
-    volopt_p02_params = (VoloptP02Params *)dispatch_shared_handler_a(37);
-    part_params = (s32 *)dispatch_shared_handler_a(42);
+    p02_stats_params = get_battle_stats_params(37);
+    p02_attack_params = get_battle_attack_params(37);
+    p02_resistance_params = get_battle_resistance_params(37);
+    volopt_p02_movement_params = (VoloptP02Params *)get_battle_movement_params(37);
+    p02_part_movement_params = (s32 *)get_battle_movement_params(42);
 }
 
 void TBoss3VoloptP02::free_resources() {
@@ -348,13 +348,13 @@ void TBoss3VoloptP02::run_task() {
                 if (previous != STATE_LEAVE) {
                     saved_state = previous;
                     state = STATE_LEAVE;
-                    run_state();
+                    dispatch_state();
                 }
                 previous_action = mode;
                 mode = next_action;
                 state = STATE_ENTER;
             }
-            run_state();
+            dispatch_state();
             update_prev_position();
             copy_position();
             submit_cursor_candidate(this, -1);
@@ -365,19 +365,19 @@ void TBoss3VoloptP02::run_task() {
     }
 }
 
-void TBoss3VoloptP02::run_state() {
+void TBoss3VoloptP02::dispatch_state() {
     switch (mode) {
     case MODE_IDLE:
         update_idle();
         return;
     case MODE_MOVE:
-        dispatch_state();
+        update_move();
         return;
     case MODE_ATTACK:
         update_attack();
         return;
     case MODE_HIT:
-        update_state();
+        update_hit();
         return;
     case MODE_DEATH:
         update_death_sequence();
@@ -430,7 +430,7 @@ void TBoss3VoloptP02::render() {
     }
 }
 
-void TBoss3VoloptP02::set_action(u16 target_id) {
+void TBoss3VoloptP02::start_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) &&
         (mode != MODE_ATTACK)) {
         check_and_notify();
@@ -440,7 +440,7 @@ void TBoss3VoloptP02::set_action(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::check_and_trigger() {
+void TBoss3VoloptP02::start_pillar_heal() {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN)) {
         check_and_notify();
         behavior_flags &= ~1;
@@ -448,7 +448,7 @@ void TBoss3VoloptP02::check_and_trigger() {
     }
 }
 
-void TBoss3VoloptP02::set_motion(u16 target_id) {
+void TBoss3VoloptP02::start_front_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) &&
         (mode != MODE_FRONT_ATTACK)) {
         targetId = target_id;
@@ -457,7 +457,7 @@ void TBoss3VoloptP02::set_motion(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::set_action_wait(u16 target_id) {
+void TBoss3VoloptP02::start_back_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN) &&
         (mode != MODE_BACK_ATTACK)) {
         check_and_notify();
@@ -469,7 +469,7 @@ void TBoss3VoloptP02::set_action_wait(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::dispatch_state() {
+void TBoss3VoloptP02::update_move() {
     switch (state) {
     case STATE_ENTER:
         run_idle_action();
@@ -479,7 +479,7 @@ void TBoss3VoloptP02::dispatch_state() {
     }
 }
 
-void TBoss3VoloptP02::update_state() {
+void TBoss3VoloptP02::update_hit() {
     s32 remaining;
     s32 next;
     switch (state) {
@@ -1100,7 +1100,7 @@ void TBoss3VoloptP02::update_death_sequence() {
             if (TBoss3Volopt::is_death_active()) {
                 send_entity_set_flags();
             }
-            TBoss3Volopt::update_phase();
+            TBoss3Volopt::handle_defeat();
             TBoss3Volopt::stop_rumble();
             state = DEATH_STEP_DESTROY;
             timer = 16;
@@ -1725,9 +1725,9 @@ void TBoss3VoloptP02::distribute_part_damage() {
 }
 
 void TBoss3VoloptP02::exclude_from_lock_on() {
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TBoss3VoloptP02::include_in_lock_on() {
-    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }

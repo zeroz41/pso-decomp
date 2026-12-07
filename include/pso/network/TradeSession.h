@@ -58,16 +58,16 @@ enum trade_protocol_flag {
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRM_REQUESTED = 0x80,
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED = 0x100,
     TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED = 0x200,
-    // The trade list went to the server (send_trade_list); TLobby::clear_flag400 cancels it and clears the bit.
+    // The trade list went to the server (send_trade_list); TLobby::cancel_trade_list_send cancels it, clears the bit.
     TRADE_PROTOCOL_FLAG_LIST_SENT = 0x400,
     TRADE_PROTOCOL_FLAG_SESSION_MASK = 0x7F0,
 };
 
 // trade_proposal_state, the row of trade_proposal_state_handlers. Named after the code that enters each state:
-// send_6xA6_modify_trade_proposal (request sent), handle_state_init (request received), the accepted request
-// (handle_trade_request_reply, send_trade_proposal_modify), update_trade_proposal_state (the local offer and final
-// confirmations), update_trade_list_send (both sides confirmed: send the list), apply_trade_items (own items taken
-// out, send_trade_ready) and handle_trade_received_items.
+// send_6xA6_modify_trade_proposal (request sent), handle_incoming_trade_request (request received), the accepted
+// request (handle_trade_request_reply, send_trade_proposal_modify), update_trade_proposal_state (the local offer and
+// final confirmations), update_trade_list_send (both sides confirmed: send the list), apply_trade_items (own items
+// taken out, send_trade_ready) and handle_trade_received_items.
 enum trade_proposal_state_id {
     TRADE_PROPOSAL_STATE_NONE = 0,
     TRADE_PROPOSAL_STATE_REQUEST_SENT = 1,
@@ -82,7 +82,7 @@ enum trade_proposal_state_id {
     TRADE_PROPOSAL_STATE_COUNT = 10,
 };
 
-// The flags of the D4 trade result command (handle_reset_choice): texts "Fail to exchange item(s)." and
+// The flags of the D4 trade result command (handle_trade_result): texts "Fail to exchange item(s)." and
 // "Item(s) exchanged.".
 enum trade_result_id {
     TRADE_RESULT_FAILED = 0,
@@ -109,12 +109,12 @@ void cancel_trade_for_member_out_of_range(s32 client_id);
 const char *format_trade_out_of_range_message(s32 client_id);
 void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand);
 void handle_6xA7(game_subcommand *subcommand);
-void handle_state_init(G_ModifyTradeProposal_6xA6 *proposal);
+void handle_incoming_trade_request(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_final_confirmation(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_item_amount(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_item_move(G_ModifyTradeProposal_6xA6 *proposal);
-void handle_trade_request_state_a(G_ModifyTradeProposal_6xA6 *proposal);
-void handle_trade_request_state_b(G_ModifyTradeProposal_6xA6 *proposal);
+void handle_received_request_out_of_range(G_ModifyTradeProposal_6xA6 *proposal);
+void handle_received_request_cancel(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_offer_confirmation(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_partner_cancel(G_ModifyTradeProposal_6xA6 *proposal);
 void handle_trade_request_reply(G_ModifyTradeProposal_6xA6 *proposal);
@@ -124,7 +124,7 @@ void reset_trade_session(void);
 // Resets the trade state and shows message in the trade message window.
 void reset_trade_session(const char *message);
 void send_trade_busy_reply(s32 client_id);
-void update_status_message(G_ModifyTradeProposal_6xA6 *proposal);
+void handle_trade_partner_busy(G_ModifyTradeProposal_6xA6 *proposal);
 
 const char *build_trade_partner_status_text(void);
 void send_6xA6_modify_trade_proposal(s32 client_id);
@@ -144,10 +144,10 @@ s32 is_trade_range_bit_set(s32 client_id);
 void clear_trade_range_bit(s32 client_id);
 void set_trade_range_bit(s32 client_id);
 
-// Per-frame steps of the trade session update_game_modes runs.
+// Per-frame steps of the trade session update_trade_session runs.
 void update_trade_list_send();
-void update_trade_partner();
-void update_battle_mode();
+void check_partner_trade_range();
+void check_local_trade_range();
 void update_trade_proposal_state();
 
 // Trade window steps the lobby and the trade windows run.
@@ -156,9 +156,9 @@ void cancel_trade();
 void close_trade_request();
 void reset_trade_state();
 void check_flags_and_proceed();
-void handle_reset_choice(s32 choice);
-const char *check_trade_items_and_show_error();
+void handle_trade_result(s32 result);
+const char *get_trade_offer_error();
 void send_trade_proposal_modify();
-const char *show_event_message(s32 client_id, s32 result, s32 item_id);
+const char *get_offer_check_message(s32 client_id, s32 result, s32 item_id);
 
 #endif

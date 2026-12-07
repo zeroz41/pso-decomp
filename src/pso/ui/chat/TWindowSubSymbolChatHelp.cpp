@@ -30,12 +30,12 @@ WindowDescriptor symbol_chat_help_window_layout = {
     3,
 };
 
-TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
+TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *color, s32 *mirror_mode_flag)
     : TWindowBase(&symbol_chat_help_window_layout, 4, get_window_layout_position(126)) {
     m_name = class_name;
     feature_flags = 0;
-    color_selection = selection;
-    mirror_mode = mode;
+    color_selection = color;
+    mirror_mode = mirror_mode_flag;
     flip_u = NULL;
     flip_v = NULL;
 }
@@ -43,7 +43,7 @@ TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
 TWindowSubSymbolChatHelp::~TWindowSubSymbolChatHelp() {}
 
 void TWindowSubSymbolChatHelp::run_task() {
-    handle_page_input();
+    handle_color_input();
     handle_toggle_input();
     update_window();
 }
@@ -54,38 +54,38 @@ void TWindowSubSymbolChatHelp::render() {
     draw_help_entries(entry);
 }
 
-void TWindowSubSymbolChatHelp::handle_page_input() {
+void TWindowSubSymbolChatHelp::handle_color_input() {
     if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y)) {
         ++*color_selection;
-        s8 *selection = color_selection;
-        if (*selection >= 8) {
-            *selection -= 8;
+        s8 *color = color_selection;
+        if (*color >= 8) {
+            *color -= 8;
         }
     }
 }
 
 void TWindowSubSymbolChatHelp::handle_toggle_input() {
-    s32 *first_flag;
-    s32 *second_flag;
+    s32 *flip_u_flag;
+    s32 *flip_v_flag;
     ControllerInputContext *context;
 
     if (this->feature_flags & 4) {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_R)) {
-            first_flag = flip_u;
-            if ((s32)*first_flag != 0) {
-                *first_flag = 0;
+            flip_u_flag = flip_u;
+            if ((s32)*flip_u_flag != 0) {
+                *flip_u_flag = 0;
             } else {
-                *first_flag = 1;
+                *flip_u_flag = 1;
             }
         }
         if (test_pressed_buttons_packed(context, BUTTON_L)) {
-            second_flag = flip_v;
-            if ((s32)*second_flag != 0) {
-                *second_flag = 0;
+            flip_v_flag = flip_v;
+            if ((s32)*flip_v_flag != 0) {
+                *flip_v_flag = 0;
                 return;
             }
-            *second_flag = 1;
+            *flip_v_flag = 1;
         }
     }
 }

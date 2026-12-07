@@ -223,8 +223,8 @@ void TPlayerBattleCtrl::update_state() {
     case STATE_LOBBY_TRANSPORT_NOTICE:
         show_lobby_transport_notice();
         return;
-    case STATE_EXIT_SEQUENCE:
-        update_battle_exit_sequence(this);
+    case STATE_REMATCH_SEQUENCE:
+        update_battle_rematch_sequence(this);
     default:
         return;
     }
@@ -298,7 +298,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
         state_20 = INTRO_WAIT_FOR_PLAYERS_SHOWN;
     case INTRO_WAIT_FOR_PLAYERS_SHOWN:
         timeout--;
-        if (check_all_battle_flags() || timeout <= 0) {
+        if (are_all_players_shown() || timeout <= 0) {
             window_4c->close();
             window_4c = NULL;
             send_player_ready();
@@ -414,7 +414,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         if (p != NULL) {
             p->release_attached_resource();
         }
-        if (check_timeout((timeout)--) != 0 || timeout <= 0) {
+        if (check_score_reports((timeout)--) != 0 || timeout <= 0) {
             reset_score_counters();
             calc_player_rankings();
             record_local_battle_placement(this);
@@ -478,7 +478,7 @@ void TPlayerBattleCtrl::update_duel_result() {
                     if (window_50->is_decided()) {
                         switch (window_50->get_selected_value()) {
                         case BATTLE_REMATCH_YES:
-                            send_6x7D_set_battle_mode_data(this);
+                            send_6x7D_battle_rematch(this);
                             state_20 = RESULT_DONE;
                             break;
                         case BATTLE_REMATCH_NO:
@@ -541,7 +541,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         }
         p = get_local_player();
         if (p != NULL) {
-            obj_clear_flag30_20000(p);
+            enable_actions(p);
         }
         TWindowCtrl::close_timer_window();
         TWindowCtrl::suppress_slot(local_client_id);
@@ -573,9 +573,9 @@ void TPlayerBattleCtrl::end_battle_mode_cleanup() {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = NULL;
         }
-        TLobby::clear_counter();
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        set_keyboard_input_flag();
+        request_area_reload();
         lobby_floor_reload_pending = 1;
         queue_destruction();
         break;
@@ -640,7 +640,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         lobby_rule_settings.set_time_limit(battle_config_ptr->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)battle_config_ptr->death_tech_level_up);
         flag = 0;
-        if ((s32)battle_config_ptr->is_teams == 1 && TLobby::get_game_mode() == 4) {
+        if ((s32)battle_config_ptr->is_teams == 1 && TLobby::get_registered_player_count() == 4) {
             s32 toggle = 1;
             for (s32 i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
                 TObjPlayer *p = get_player_by_client_id(i);
@@ -695,7 +695,7 @@ s32 TPlayerBattleCtrl::check_team_balance(s32 check_rule) {
     s32 i;
     s32 t;
     TObjPlayer *pl;
-    if (TLobby::get_game_mode() <= 1) {
+    if (TLobby::get_registered_player_count() <= 1) {
         return 1;
     }
     if (check_rule != 0 && lobby_rule_settings.get_is_teams() == 1) {
@@ -780,17 +780,17 @@ void init_battle_ctrl(BattleRules *config, const char *src) {
     }
 }
 
-void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl) {
+void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl) {
     TObjPlayer *player;
     switch (ctrl->state_20) {
-    case TPlayerBattleCtrl::EXIT_HOLD_PLAYER:
+    case TPlayerBattleCtrl::REMATCH_STEP_HOLD_PLAYER:
         player = get_local_player();
         if (player != NULL) {
             send_impose_hold(player, -1);
         }
         ctrl->timer = 15;
-        ctrl->state_20 = TPlayerBattleCtrl::EXIT_WAIT_BEFORE_FADE;
-    case TPlayerBattleCtrl::EXIT_WAIT_BEFORE_FADE:
+        ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_WAIT_BEFORE_FADE;
+    case TPlayerBattleCtrl::REMATCH_STEP_WAIT_BEFORE_FADE:
         if (--ctrl->timer <= 0) {
             destroy_current_floor_objects();
             reset_map();
@@ -800,17 +800,17 @@ void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl) {
             stop_audio_streams();
             battle_fadeout_done = 0;
             init_fadeout_state(init_and_set_flag);
-            ctrl->state_20 = TPlayerBattleCtrl::EXIT_WAIT_FOR_FADE;
+            ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_WAIT_FOR_FADE;
         }
         break;
-    case TPlayerBattleCtrl::EXIT_WAIT_FOR_FADE:
+    case TPlayerBattleCtrl::REMATCH_STEP_WAIT_FOR_FADE:
         if (battle_fadeout_done != 0) {
             finish_chr_select_scene_init();
             TLobby::set_fade_params(restart_battle_after_fade);
-            ctrl->state_20 = TPlayerBattleCtrl::EXIT_DONE;
+            ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_DONE;
         }
         break;
-    case TPlayerBattleCtrl::EXIT_DONE:
+    case TPlayerBattleCtrl::REMATCH_STEP_DONE:
     default:
         break;
     }
@@ -864,7 +864,7 @@ void handle_6x7D_set_battle_mode_data(game_subcommand *subcommand) {
         break;
     case BATTLE_MODE_DATA_REMATCH:
         if (battle_mode_data_ptr != NULL) {
-            battle_mode_data_ptr->state_24 = TPlayerBattleCtrl::STATE_EXIT_SEQUENCE;
+            battle_mode_data_ptr->state_24 = TPlayerBattleCtrl::STATE_REMATCH_SEQUENCE;
             for (i = 0; i < ARRAY_COUNT(battle_mode_data_table); i++) {
                 battle_mode_data_table[i] = pkt->params[i];
             }
@@ -1060,7 +1060,7 @@ void TPlayerBattleCtrl::init_battle_round() {
     TLobby::close_and_play_effect((u16)local_client_id, 1);
     player = get_local_player();
     if (player != NULL) {
-        obj_set_flag_20000(player);
+        disable_actions(player);
         player->battle_score.damage_given.reset();
         player->battle_score.damage_taken.reset();
         player->battle_score.kills.reset();
@@ -1085,7 +1085,7 @@ void TPlayerBattleCtrl::start_duel_battle() {
     start_time = OSGetTime();
     TLobby::handle_battle_result((u16)local_client_id, 1);
     if ((p = get_local_player()) != NULL) {
-        obj_clear_flag30_20000(p);
+        enable_actions(p);
     }
     reset_score_counters();
     area = get_current_floor_area();
@@ -1108,7 +1108,7 @@ void TPlayerBattleCtrl::init() {
     TLobby::close_and_play_effect((u16)local_client_id, 1);
     player = get_local_player();
     if (player != NULL) {
-        obj_set_flag_20000(player);
+        disable_actions(player);
         player->protection.set_frames(3600);
     }
     TOMineTrap::destroy_matching_traps();
@@ -1128,7 +1128,7 @@ void TPlayerBattleCtrl::init() {
     } while (i < 4);
 }
 
-void send_6x7D_set_battle_mode_data(void *) {
+void send_6x7D_battle_rematch(void *) {
     G_SetBattleModeData_6x7D msg;
     s32 i;
     s32 a;
@@ -1166,7 +1166,7 @@ void finish_chr_select_scene_init(void) {
 void TLobby::destroy_matching_children() {
     TObject *down = this->m_down;
     while (down != NULL) {
-        if (down->check_value_equals(dead_spot_class_name)) {
+        if (down->has_name(dead_spot_class_name)) {
             down->queue_destruction();
         }
         ((TLobby *)down)->destroy_matching_children();
@@ -1255,8 +1255,8 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
     }
 }
 
-s32 TPlayerBattleCtrl::check_timeout(s32 timer) {
-    if (battle_team_report_count >= TLobby::get_game_mode()) {
+s32 TPlayerBattleCtrl::check_score_reports(s32 timer) {
+    if (battle_team_report_count >= TLobby::get_registered_player_count()) {
         timed_event_state = BATTLE_TIMED_EVENT_SHOW_SCORES;
     }
     return timed_event_state == BATTLE_TIMED_EVENT_SHOW_SCORES;
@@ -1267,7 +1267,7 @@ void TPlayerBattleCtrl::reset_score_counters() {
     battle_team_report_count = 0;
 }
 
-void TLobby::send_battle_mode_data(void *_w0) {
+void TLobby::send_battle_timed_event(void *_w0) {
     G_SetBattleModeData_6x7D cmd;
 
     build_6x7D_set_battle_mode_data(&cmd);
@@ -1283,13 +1283,13 @@ void TPlayerBattleCtrl::update_battle_sync(s32 t) {
             for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
                 if (timed_event_flags[i] != 0 && t / 60 == battle_event_second_table[i]) {
                     timed_event_flags[i] = 0;
-                    TLobby::send_battle_mode_data(this);
+                    TLobby::send_battle_timed_event(this);
                 }
             }
         }
         break;
     case BATTLE_TIMED_EVENT_COLLECT_SCORES:
-        check_timeout(t);
+        check_score_reports(t);
         break;
     case BATTLE_TIMED_EVENT_SHOW_SCORES:
         show_score_results();
@@ -1368,7 +1368,7 @@ s32 is_battle_mode_running(void) {
     return 0;
 }
 
-s32 TPlayerBattleCtrl::check_all_battle_flags() {
+s32 TPlayerBattleCtrl::are_all_players_shown() {
     TObjPlayer *player;
     s32 client;
 

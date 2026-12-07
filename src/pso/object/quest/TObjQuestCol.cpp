@@ -236,8 +236,8 @@ const char *obj_quest_col_alock_class_name = "TObjQuestColALock";
 TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = obj_quest_col_alock_class_name;
     init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
-                             COLLISION_BODY_IGNORE_ATTACK);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
+                                    COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
     actorFlags |= ACTOR_FLAG_OBJECT;
@@ -316,7 +316,7 @@ int TObjQuestColApc::is_triggered() {
     TObjPlayer *p;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && ((TObjChara *)p)->obj_isState3_324() == 1) {
+        if (p != NULL && ((TObjChara *)p)->is_local_npc() == 1) {
             if (xyz_distance_squared(&p->position, &position) < radius * radius) {
                 return 1;
             }
@@ -481,10 +481,9 @@ void TQuestColCtrl::delete_by_param(s32 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = next;
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name) || cur->check_value_equals(quest_col_a_class_name) ||
-             cur->check_value_equals(obj_quest_col_alock_class_name) ||
-             cur->check_value_equals(obj_quest_col_apc_class_name) || cur->check_value_equals(quest_col_apc_in_name) ||
-             cur->check_value_equals(quest_col_apc_inw_name)) &&
+        if ((cur->has_name(quest_col_class_name) || cur->has_name(quest_col_a_class_name) ||
+             cur->has_name(obj_quest_col_alock_class_name) || cur->has_name(obj_quest_col_apc_class_name) ||
+             cur->has_name(quest_col_apc_in_name) || cur->has_name(quest_col_apc_inw_name)) &&
             cur->m_id == id) {
             cur->queue_destruction();
             return;
@@ -498,10 +497,9 @@ TObjQuestColBase *TQuestColCtrl::find_by_id(u16 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = static_cast<TObjQuestColBase *>(next);
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name) || cur->check_value_equals(quest_col_a_class_name) ||
-             cur->check_value_equals(obj_quest_col_alock_class_name) ||
-             cur->check_value_equals(obj_quest_col_apc_class_name) || cur->check_value_equals(quest_col_apc_in_name) ||
-             cur->check_value_equals(quest_col_apc_inw_name)) &&
+        if ((cur->has_name(quest_col_class_name) || cur->has_name(quest_col_a_class_name) ||
+             cur->has_name(obj_quest_col_alock_class_name) || cur->has_name(obj_quest_col_apc_class_name) ||
+             cur->has_name(quest_col_apc_in_name) || cur->has_name(quest_col_apc_inw_name)) &&
             id == cur->get_entity_id()) {
             return cur;
         }
@@ -516,8 +514,8 @@ const char *quest_col_a_lock2_name = "TObjQuestColALock2";
 TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col_a_lock2_name;
     init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
-                             COLLISION_BODY_IGNORE_ATTACK);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
+                                    COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
     actorFlags |= ACTOR_FLAG_OBJECT;

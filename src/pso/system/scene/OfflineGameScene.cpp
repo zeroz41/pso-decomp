@@ -181,12 +181,12 @@ void set_view_count(int count) {
     split_screen_view_count = count;
 }
 
-void TLobby::clear_counter() {
+void TLobby::clear_quest_active_flag() {
     quest_active_flag = 0;
 }
 
 void init_offline_game_scene(void) {
-    s32 game_mode;
+    s32 player_count;
     s32 i;
     TObjPlayer *player_data;
     lbl_805D5CE0 = 0;
@@ -194,7 +194,7 @@ void init_offline_game_scene(void) {
     set_copy_clear_color_argb(0, 0, 0);
     TKeyBoardControl::update();
     reset_controller_input_state();
-    clear_keyboard_key_state();
+    clear_area_change_pending();
     clear_resource_load_tasks();
     create_map_csn_ctrl();
     create_quad_sprites();
@@ -203,18 +203,18 @@ void init_offline_game_scene(void) {
     set_current_floor_area(0);
     TScene::set_scene(0);
     floor_transition_state.init_range(0);
-    reset_keyboard_state();
-    apply_phase_keyboard_mode();
+    clear_load_reset_request();
+    install_phase_reset_callback();
     run_load_callback_table(offline_game_scene_callbacks, sizeof(offline_game_scene_callbacks));
-    if (is_area_transfer_pending()) {
-        reset_keyboard_state();
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
+    if (is_load_reset_pending()) {
+        clear_load_reset_request();
+        run_reset_callback();
+        TLobby::clear_reset_callback();
         TLoadCtrl::cleanup_scene();
         TObjPlayer::send_local_player_visible();
         return;
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
     quest_flag_sync_stub();
     offline_scene_init_stub_c();
     apply_char_to_players();
@@ -229,8 +229,8 @@ void init_offline_game_scene(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    game_mode = TLobby::get_game_mode();
-    for (i = 0; i < game_mode; i++) {
+    player_count = TLobby::get_registered_player_count();
+    for (i = 0; i < player_count; i++) {
         player_data = TObjPlayer::get_player_data(i);
         if (player_data != NULL) {
             player_data->reset_motion_fields();
@@ -242,9 +242,9 @@ void init_offline_game_scene(void) {
     }
     if (TAdSinglePlyChrSelectGC::save_character_to_card() == 0) {
         if (is_quest_active()) {
-            shutdown_keyboard_control();
+            reset_offline_quest_game();
         } else {
-            reset_keyboard_input();
+            reset_offline_game();
         }
     }
     set_fallback_main_phase(MAIN_PHASE_TITLE);
@@ -276,7 +276,7 @@ void run_split_screen_frame(void) {
             VecCopy(&camera_ctrl_instance->view_pos[id], &camera_ctrl_instance->pos);
         }
     } else {
-        for (i = 0; i < TCameraCtrl::get_camera_id(); i++) {
+        for (i = 0; i < TCameraCtrl::get_camera_view_count(); i++) {
             TCameraCtrl::set_mode(i);
             if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED &&
                 TCameraCtrl::get_active_controller() != CAMERA_MODE_FIXED) {
@@ -286,7 +286,7 @@ void run_split_screen_frame(void) {
                 } else if (camera_ctrl_instance != NULL) {
                     camera_ctrl_instance->run_task();
                 }
-                TCameraCtrl::set_split_viewport(TCameraCtrl::get_camera_id(), i);
+                TCameraCtrl::set_split_viewport(TCameraCtrl::get_camera_view_count(), i);
                 forward_clear_split_screen_fog();
                 main_task.render();
                 TCameraCtrl::sync_split_view_slots(i, 0);
@@ -337,18 +337,18 @@ void run_offline_transfer_frame(void) {
     take_snapshot();
     run_challenge_frame();
     if (static_cast<s8>(poll_reset_request()) != 0) {
-        reset_keyboard_input();
+        reset_offline_game();
     }
     if (is_ready() != 0) {
         request_main_phase(MAIN_PHASE_RESET);
     }
-    if (get_input() != 0) {
+    if (is_area_reload_pending() != 0) {
         rebuild_area_keep_players();
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
     }
-    if (get_key_state() != 0) {
+    if (is_area_change_pending() != 0) {
         run_offline_area_transfer();
-        clear_keyboard_key_state();
+        clear_area_change_pending();
     }
     render_tick();
 }
@@ -369,18 +369,18 @@ void run_offline_game_frame(void) {
     TAdSinglePlyChrSelectGC::run_save_load_sequence();
     take_snapshot();
     if (static_cast<s8>(poll_reset_request()) != 0) {
-        shutdown_keyboard_control();
+        reset_offline_quest_game();
     }
     if (is_ready() != 0) {
         request_main_phase(MAIN_PHASE_RESET);
     }
-    if (get_key_state() != 0) {
+    if (is_area_change_pending() != 0) {
         run_offline_area_transfer();
-        clear_keyboard_key_state();
+        clear_area_change_pending();
     }
-    if (get_input() != 0) {
+    if (is_area_reload_pending() != 0) {
         reload_offline_area();
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
     }
     render_tick();
 }
@@ -413,7 +413,7 @@ void run_offline_area_transfer(void) {
     reset_controller_input_state();
     render_tick();
     render_tick();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -432,7 +432,7 @@ void run_offline_area_transfer(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -456,7 +456,7 @@ void rebuild_area_keep_players() {
     render_tick();
     TObjPlayer::refresh_player_lobby_headers();
     TObjPlayer::create_active_players();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -491,7 +491,7 @@ void rebuild_area_keep_players() {
         TQuestThread *thread = new TQuestThread(quest_mission_manager, 0);
         thread->run_task();
     }
-    set_enemy_mode_flag();
+    set_quest_active_flag();
     reset_enemy_and_object_ids();
     setup_quest_list();
     TQuestListVM::load_vm();
@@ -505,7 +505,7 @@ void rebuild_area_keep_players() {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -527,7 +527,7 @@ void reload_offline_area() {
     render_tick();
     render_tick();
     recreate_split_screen_players();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -554,7 +554,7 @@ void reload_offline_area() {
     randomize_offline_maps();
     create_map_csn_ctrl();
     create_quad_sprites();
-    apply_phase_keyboard_mode();
+    install_phase_reset_callback();
     TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     reset_enemy_and_object_ids();
     load_set_gsl_files();
@@ -563,15 +563,15 @@ void reload_offline_area() {
     initialize_floor_transition(&floor_transition_state, 0, 0);
     load_area_scene_and_init(&floor_transition_state);
     TLoadCtrl::cleanup_scene();
-    if (is_area_transfer_pending()) {
-        reset_keyboard_state();
-        TLobby::clear_callback_and_reset_keyboard();
+    if (is_load_reset_pending()) {
+        clear_load_reset_request();
+        TLobby::clear_reset_callback();
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -593,12 +593,12 @@ s32 TCameraCtrl::get_camera_no() {
 
 void set_split_screen_views(int count) {
     set_view_count(count);
-    TCameraCtrl::set_camera_id(count);
+    TCameraCtrl::set_camera_view_count(count);
 }
 
 void TAdSelectGameModeGC::enable_camera() {
     set_view_count(1);
-    TCameraCtrl::set_camera_id(1);
+    TCameraCtrl::set_camera_view_count(1);
     TCameraCtrl::reset_mode();
 }
 
@@ -616,11 +616,11 @@ void reset_quest_state() {
     }
     clear_enabled_main_warps();
     THunterGuildSeqOffline::reset_quest_result_callbacks();
-    TLobby::clear_counter();
+    TLobby::clear_quest_active_flag();
     TLobby::reset_door_state();
     TObjDoor::reset_instance();
     TLobby::set_cleanup_flag();
-    TLobby::reset_quest_counter();
+    TLobby::restore_warp_dest_floor();
     clear_ult_map();
 }
 
@@ -672,21 +672,21 @@ void offline_scene_init_stub_b(void) {}
 
 void offline_scene_init_stub_a(void) {}
 
-void shutdown_keyboard_control() {
+void reset_offline_quest_game() {
     clear_controller_reset_request();
     reset_quest_state();
     switch_to_fallback_main_phase();
-    clear_keyboard_key_state();
-    clear_keyboard_input_flag();
-    TLobby::clear_counter();
+    clear_area_change_pending();
+    clear_area_reload_pending();
+    TLobby::clear_quest_active_flag();
 }
 
-void reset_keyboard_input() {
+void reset_offline_game() {
     clear_controller_reset_request();
     switch_to_fallback_main_phase();
-    clear_keyboard_key_state();
-    clear_keyboard_input_flag();
-    TLobby::clear_counter();
+    clear_area_change_pending();
+    clear_area_reload_pending();
+    TLobby::clear_quest_active_flag();
 }
 
 TPlyCharData global_character_data;

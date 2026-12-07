@@ -222,7 +222,7 @@ void TParticle::draw_particle_refraction_quad() {
     end_effect_render();
 }
 
-void TParticle::mark_active() {
+void TParticle::enable_refraction() {
     flags |= PARTICLE_FLAG_REFRACTION;
     request_indirect_effect(0x1F);
 }

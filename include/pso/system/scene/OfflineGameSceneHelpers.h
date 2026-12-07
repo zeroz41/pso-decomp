@@ -26,16 +26,16 @@ void TLobby::set_cleanup_flag() {
     quest_warp_enabled = 1;
 }
 
-void TLobby::reset_quest_counter() {
-    lobby_quest_progress_flag = 0;
+void TLobby::restore_warp_dest_floor() {
+    warp_dest_floor_overridden = 0;
 }
 
 inline void TCameraCtrl::reset_mode() {
     camera_mode = 0;
 }
 
-inline void TCameraCtrl::set_camera_id(int id) {
-    camera_id = id;
+inline void TCameraCtrl::set_camera_view_count(int count) {
+    camera_view_count = count;
 }
 
 inline void TCameraCtrl::set_mode(int mode) {

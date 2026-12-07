@@ -23,13 +23,13 @@ const char *TFontSmallLobby_class_name = "TFontSmallLobby";
 char *status_text_label_table[5] = { "J", "E", "G", "F", "S" };
 
 TFontPlayerStatusHelp::TFontPlayerStatusHelp(u32 id) : TFontSmallHelp(id, -1, -1, 0) {
-    card_status_bits = PLAYER_STATUS_TEXT_COUNT; // none yet: the first update rebuilds the text
+    status_text_mode = PLAYER_STATUS_TEXT_COUNT; // none yet: the first update rebuilds the text
 }
 
 TFontPlayerStatusHelp::~TFontPlayerStatusHelp() {}
 
 void TFontPlayerStatusHelp::run_task() {
-    s32 status_bits;
+    s32 mode;
     s32 client;
     const char *text_source;
     TObjPlayer *player;
@@ -39,13 +39,13 @@ void TFontPlayerStatusHelp::run_task() {
         queue_destruction();
         return;
     }
-    status_bits = get_card_status_bits((s32)this->player_id);
-    if (this->card_status_bits != status_bits) {
-        this->card_status_bits = status_bits;
+    mode = get_player_status_text_mode((s32)this->player_id);
+    if (this->status_text_mode != mode) {
+        this->status_text_mode = mode;
         text_source = build_status_text((s32)this->player_id);
         set_help_text(text_source);
         if (text_source != NULL) {
-            if (this->card_status_bits == PLAYER_STATUS_TEXT_CHALLENGE_TITLE) {
+            if (this->status_text_mode == PLAYER_STATUS_TEXT_CHALLENGE_TITLE) {
                 client = (s32)this->player_id;
                 set_color(challenge_title_color(&lobby_player_status_records[client].challenge));
             } else {
@@ -61,7 +61,7 @@ TFontPlayerStatusHelp *TFontSmallLobby::create(s32 id) {
 }
 
 char *build_status_text(s32 client_id) {
-    s32 mode = get_card_status_bits(client_id);
+    s32 mode = get_player_status_text_mode(client_id);
     char *name;
     u8 *info;
     s32 idx;
@@ -109,14 +109,14 @@ char *build_status_text(s32 client_id) {
     return get_shared_text_buffer();
 }
 
-void advance_card_status(s32 local_client_id) {
-    s32 card_status_bits;
+void advance_player_status_text_mode(s32 local_client_id) {
+    s32 status_text_mode;
 
-    card_status_bits = get_card_status_bits(local_client_id) + 1;
-    if (card_status_bits >= PLAYER_STATUS_TEXT_COUNT) {
-        card_status_bits = PLAYER_STATUS_TEXT_NAME;
+    status_text_mode = get_player_status_text_mode(local_client_id) + 1;
+    if (status_text_mode >= PLAYER_STATUS_TEXT_COUNT) {
+        status_text_mode = PLAYER_STATUS_TEXT_NAME;
     }
-    update_card_window_flags(local_client_id, card_status_bits);
+    set_player_status_text_mode(local_client_id, status_text_mode);
 }
 
 TObject *TWindowCtrlMain::get_instance() {

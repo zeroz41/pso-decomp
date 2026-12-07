@@ -29,7 +29,7 @@ void TBoss4CheckEmpty::run_task() {
     }
     this->m_wait_frames += 1;
     if (this->m_wait_frames > 90) {
-        if (TBoss4Thanks::is_door_open_and_ready()) {
+        if (TBoss4Thanks::is_thanks_pending()) {
             TBoss4Thanks::create();
             play_area_music("T1.adx");
         } else {

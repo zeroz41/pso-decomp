@@ -132,7 +132,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
         } while (burst_added != 2);
     }
     get_gun_point(&gun_point);
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         launch_rare_weapon_special(&gun_point, 1, 1.0f);
         return;
     }

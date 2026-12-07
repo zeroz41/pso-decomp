@@ -42,7 +42,7 @@ void TShopSequence::restore_player_state() {
             do {
                 TObjPlayer *other = get_player_by_client_id(client);
                 if (other != NULL) {
-                    other->deactivate_body_collision();
+                    other->set_hidden();
                 }
                 client += 1;
             } while (client < 4);
@@ -61,7 +61,7 @@ void TShopSequence::close_window() {
             do {
                 TObjPlayer *other = get_player_by_client_id(client);
                 if (other != NULL) {
-                    other->activate_body_collision();
+                    other->clear_hidden();
                 }
                 client += 1;
             } while (client < 4);

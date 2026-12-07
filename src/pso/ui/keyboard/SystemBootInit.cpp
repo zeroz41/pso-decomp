@@ -87,9 +87,9 @@ void *player_matrix_stack_buffer;
 DebugTextRecord *keyboard_input_buffer;
 u8 *resource_decompress_buffer;
 s32 memcard_access_active;
-s32 keyboard_key_state;
-s32 keyboard_active_flag;
-s32 keyboard_input_flag;
+s32 area_change_pending;
+s32 floor_reload_pending;
+s32 area_reload_pending;
 
 // clang-format off
 MainPhaseEntry main_phase_table[] = {
@@ -108,7 +108,7 @@ MainPhaseEntry main_phase_table[] = {
     { TEnding::start_secret_ending_scene, run_game_frame, release_ending_scene },
     { TAdMultiChgGameModeGC::init_level_select_phase, run_game_mode_select_frame, release_scene_resources },
     { init_offline_game_scene, dispatch_offline_main_frame, teardown_scene },
-    { run_online_lobby_scene, update_camera_state, cleanup_online_lobby_scene },
+    { run_online_lobby_scene, run_online_lobby_frame, cleanup_online_lobby_scene },
     { TEnding::start_ending_scene, run_game_frame, release_ending_scene },
     { NULL, NULL, NULL },
     { init_single_player_char_select_scene, run_single_player_char_select_frame, release_single_ply_chr_select_scene },
@@ -276,40 +276,40 @@ main_phase_id request_queued_main_phase(void) {
     return main_phase_state.next = main_phase_state.queued_main_phase;
 }
 
-void clear_keyboard_key_state(void) {
-    keyboard_key_state = 0;
+void clear_area_change_pending(void) {
+    area_change_pending = 0;
 }
 
-void mark_area_change_pending(void) {
-    keyboard_key_state = 1;
+void request_area_change(void) {
+    area_change_pending = 1;
 }
 
-s32 get_key_state() {
-    return keyboard_key_state;
+s32 is_area_change_pending() {
+    return area_change_pending;
 }
 
-void deactivate_keyboard(void) {
-    keyboard_active_flag = 0;
+void clear_floor_reload_pending(void) {
+    floor_reload_pending = 0;
 }
 
-void activate_keyboard(void) {
-    keyboard_active_flag = 1;
+void request_floor_reload(void) {
+    floor_reload_pending = 1;
 }
 
-BOOL is_keyboard_active(void) {
-    return keyboard_active_flag ? TRUE : FALSE;
+BOOL is_floor_reload_pending(void) {
+    return floor_reload_pending ? TRUE : FALSE;
 }
 
-void clear_keyboard_input_flag(void) {
-    keyboard_input_flag = 0;
+void clear_area_reload_pending(void) {
+    area_reload_pending = 0;
 }
 
-void set_keyboard_input_flag(void) {
-    keyboard_input_flag = 1;
+void request_area_reload(void) {
+    area_reload_pending = 1;
 }
 
-s32 get_input() {
-    return keyboard_input_flag;
+s32 is_area_reload_pending() {
+    return area_reload_pending;
 }
 
 main_phase_id switch_to_fallback_main_phase(void) {

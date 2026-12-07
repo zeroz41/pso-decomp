@@ -75,12 +75,12 @@ TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TObjMap
     emitter0 = create_particle_emitter(&position, 546);
     if (emitter0 != NULL) {
         emitter0->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
-        emitter0->enable();
+        emitter0->skip_next_run();
     }
     emitter1 = create_particle_emitter(&position, 546);
     if (emitter1 != NULL) {
         emitter1->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
-        emitter1->enable();
+        emitter1->skip_next_run();
     }
     set_mode_index_from_state();
     resolve_theme_index();
@@ -224,27 +224,27 @@ void TObjLobbyMain::update_particles() {
         switch (model_index) {
         case 3:
             if (emitter0 != NULL) {
-                emitter0->clear_active_flag();
+                emitter0->cancel_skip_next_run();
             }
             if (emitter1 != NULL) {
-                emitter1->clear_active_flag();
+                emitter1->cancel_skip_next_run();
             }
             break;
         default:
             if (emitter0 != NULL) {
-                emitter0->enable();
+                emitter0->skip_next_run();
             }
             if (emitter1 != NULL) {
-                emitter1->enable();
+                emitter1->skip_next_run();
             }
             break;
         }
     } else {
         if (emitter0 != NULL) {
-            emitter0->enable();
+            emitter0->skip_next_run();
         }
         if (emitter1 != NULL) {
-            emitter1->enable();
+            emitter1->skip_next_run();
         }
     }
 }

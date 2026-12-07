@@ -68,10 +68,10 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-// The boss, object and handler ids the Morfos registers, one each.
-static const s32 morfos_boss_ids[1] = { 64 };
-static const s32 morfos_object_ids[1] = { 64 };
-static const s32 morfos_handler_a_ids[1] = { 64 };
+// The battle-param row ids load_static_data reads, one each.
+static const s32 morfos_stats_param_ids[1] = { 64 };
+static const s32 morfos_resistance_param_ids[1] = { 64 };
+static const s32 morfos_movement_param_ids[1] = { 64 };
 
 extern BmlResource *morfos_instance;
 extern s32 morfos_phase;
@@ -148,16 +148,16 @@ void TObjEneMorfos::load_static_data() {
     morfos_body_scroll_tick = 0;
     morfos_wall_scroll_tick = 0;
     for (i = 0; i < 1; i++) {
-        morfos_base_params[i] = register_boss(morfos_boss_ids[i]);
+        morfos_stats_params[i] = get_battle_stats_params(morfos_stats_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        morfos_attack_params[i] = dispatch_shared_handler_b(morfos_attack_param_ids[i]);
+        morfos_attack_params[i] = get_battle_attack_params(morfos_attack_param_ids[i]);
     }
     for (i = 0; i < 1; i++) {
-        morfos_resistance_params[i] = register_object(morfos_object_ids[i]);
+        morfos_resistance_params[i] = get_battle_resistance_params(morfos_resistance_param_ids[i]);
     }
     for (i = 0; i < 1; i++) {
-        (&morfos_param_table)[i] = (MorfosParams *)dispatch_shared_handler_a(morfos_handler_a_ids[i]);
+        (&morfos_battle_movement_params)[i] = (MorfosParams *)get_battle_movement_params(morfos_movement_param_ids[i]);
     }
     TObjEneMorfosArm::init_global();
     {
@@ -199,7 +199,7 @@ void TObjEneMorfos::init_instance() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    reset_hp(morfos_base_params[morfos_base_params_index[0]], morfos_attack_params[morfos_attack_params_index[0]],
+    reset_hp(morfos_stats_params[morfos_stats_params_index[0]], morfos_attack_params[morfos_attack_params_index[0]],
              morfos_resistance_params[morfos_resistance_params_index[0]]);
     load_params();
     add_dark_attribute();
@@ -393,8 +393,8 @@ void TObjEneMorfos::init_target_offsets() {
 }
 
 void TObjEneMorfos::load_params() {
-    morfos_projectile_speed = morfos_param_table->projectile_speed;
-    morfos_param_table_speed_copy = morfos_param_table->projectile_speed_b;
+    morfos_projectile_speed = morfos_battle_movement_params->projectile_speed;
+    morfos_projectile_speed_b = morfos_battle_movement_params->projectile_speed_b;
 }
 
 s32 TObjEneMorfos::select_target_in_view() {
@@ -413,7 +413,7 @@ s32 TObjEneMorfos::select_target_in_view() {
     cosLim = cos_table_lookup(ANGLE_DEGREES(15));
     dx = sin_table_lookup(rotation.y);
     dz = cos_table_lookup(rotation.y);
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (!p->is_alive()) {
@@ -546,7 +546,7 @@ void TObjEneMorfos::state_appear(s32 ev) {
     case ENEMY_STATE_UPDATE:
         switch (step) {
         case APPEAR_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(400.0f) != 0) {
+            if (update_target_acquisition(400.0f) != 0) {
                 step = APPEAR_STEP_SCROLL_TEXTURE;
                 enemy_copy_target_destination();
                 update_velocity();
@@ -587,7 +587,7 @@ void TObjEneMorfos::state_hidden(s32 ev) {
         wall_fade.reset_color();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(400.0f) != 0) {
+        if (this->update_target_acquisition(400.0f) != 0) {
             this->transition_enemy_state(STATE_FADE_IN);
         }
     case ENEMY_STATE_LEAVE:
@@ -627,7 +627,7 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
         switch_step = step;
         switch (switch_step) {
         case FADE_OUT_STEP_WAIT_FOR_TARGET:
-            if (this->update_linked_position(400.0f) != 0) {
+            if (this->update_target_acquisition(400.0f) != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
                 step = FADE_OUT_STEP_TARGET_FOUND;
@@ -690,7 +690,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->play_sound_in_band();
-        if (this->update_linked_position(400.0f) != 0) {
+        if (this->update_target_acquisition(400.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
         }
@@ -704,7 +704,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
             }
             counter = WALK_STEP_TURN;
         case WALK_STEP_TURN:
-            if (this->approach_value(target_angle, morfos_param_table->turn_step) != 0) {
+            if (this->approach_value(target_angle, morfos_battle_movement_params->turn_step) != 0) {
                 counter = WALK_STEP_WALK;
                 walk_dir.x = sin_table_lookup(this->rotation.y);
                 walk_dir.z = cos_table_lookup(this->rotation.y);
@@ -723,7 +723,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
                 } else {
                     target_angle = this->rotation.y;
                 }
-                this->approach_value(target_angle, morfos_param_table->turn_step);
+                this->approach_value(target_angle, morfos_battle_movement_params->turn_step);
             } else {
                 accum += walk_speed;
                 if (accum >= walk_duration) {
@@ -778,7 +778,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
         this->advance_animation();
         switch (step) {
         case BEAM_STEP_TURN:
-            if (this->approach_value(this->target_angle, morfos_param_table->attack_turn_step) != 0) {
+            if (this->approach_value(this->target_angle, morfos_battle_movement_params->attack_turn_step) != 0) {
                 step = BEAM_STEP_START_SHOT;
                 this->requested_action = 2;
                 spawn_particle_effect(node_points, 530);
@@ -831,7 +831,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
             break;
         case BEAM_STEP_WAIT:
             step_timer += 1;
-            if (step_timer >= morfos_param_table->retreat_wait) {
+            if (step_timer >= morfos_battle_movement_params->retreat_wait) {
                 if (this->enemy_has_live_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
@@ -846,7 +846,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
             }
             break;
         case BEAM_STEP_TURN_BACK:
-            if (this->approach_value(this->target_angle, morfos_param_table->attack_turn_step) != 0) {
+            if (this->approach_value(this->target_angle, morfos_battle_movement_params->attack_turn_step) != 0) {
                 step = BEAM_STEP_DONE;
             }
             break;
@@ -888,9 +888,9 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                 burst_emitter->set_position(node_points);
             }
             burst_start_angle = rotation.y;
-            rotation.y += morfos_param_table->charge_spin_step;
+            rotation.y += morfos_battle_movement_params->charge_spin_step;
             step_timer += 1;
-            if (step_timer >= morfos_param_table->charge_frames) {
+            if (step_timer >= morfos_battle_movement_params->charge_frames) {
                 step = ROTATING_PROJECTILE_BURST_STEP_SPIN;
                 counter = 0;
                 if (burst_emitter != NULL) {
@@ -901,8 +901,8 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
             break;
         case ROTATING_PROJECTILE_BURST_STEP_SPIN: {
             old = rotation.y;
-            rotation.y += morfos_param_table->attack_turn_step;
-            n = TLobby::get_game_mode();
+            rotation.y += morfos_battle_movement_params->attack_turn_step;
+            n = TLobby::get_registered_player_count();
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (pl->is_alive()) {
@@ -956,7 +956,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                     break;
                 }
                 burst_start_angle = rotation.y;
-                rotation.y += morfos_param_table->attack_turn_step;
+                rotation.y += morfos_battle_movement_params->attack_turn_step;
                 step = ROTATING_PROJECTILE_BURST_STEP_SPIN;
             }
             break;
@@ -1006,7 +1006,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
                 this->update_velocity();
                 if (this->approach_value(
                         (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z)),
-                        morfos_param_table->attack_turn_step) != 0) {
+                        morfos_battle_movement_params->attack_turn_step) != 0) {
                     step = ATTACK_STEP_SWING;
                     this->requested_action = 1;
                     play_sound_effect(0x4003A725, &position, 0, 0);
@@ -1406,9 +1406,9 @@ void TObjEneMorfos::render_demo() {
     }
 }
 
-player_stats *morfos_base_params[1];
+player_stats *morfos_stats_params[1];
 ActorParamBlock *morfos_resistance_params[1];
-MorfosParams *morfos_param_table;
+MorfosParams *morfos_battle_movement_params;
 BmlResource *morfos_instance;
 s32 morfos_phase;
 Vec *morfos_camera_path_cursor;
@@ -1417,4 +1417,4 @@ s16 *morfos_wall_scroll_polygons;
 s32 morfos_body_scroll_tick;
 s32 morfos_wall_scroll_tick;
 float morfos_projectile_speed;
-float morfos_param_table_speed_copy;
+float morfos_projectile_speed_b;

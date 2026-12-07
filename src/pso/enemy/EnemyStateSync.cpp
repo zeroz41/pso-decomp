@@ -138,7 +138,7 @@ s32 load_floor_resources(s32 area) {
         return 1;
     }
     while ((fn = p->load) != 0) {
-        if (is_area_transfer_pending()) {
+        if (is_load_reset_pending()) {
             return 0;
         }
         fn();
@@ -260,7 +260,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_00[43] = {
 FloorResourceCallbacks floor_resource_callbacks_selector_01[8] = {
     { TDeadSpot::load_resource, TDeadSpot::free_resource },
     { TObjEneDD::create_instance, TObjEneDD::release_resource },
-    { TObjEneBeast::load_resources, free_boss4_rock_pool },
+    { TObjEneBeast::load_resources, free_beast_resources },
     { TObjEneLappy::load_resources, TObjEneLappy::free_resources },
     { TObjEneBm3FlyNest::load_resources, TObjEneBm3FlyNest::free_fly },
     { TObjEneBm5Wolf::load_resources, TObjEneBm5Wolf::free_resources },
@@ -275,7 +275,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_02[10] = {
     { TObjEneLappy::load_resources, TObjEneLappy::free_resources },
     { TObjEneBm3FlyNest::load_resources, TObjEneBm3FlyNest::free_fly },
     { TObjEneBm5Wolf::load_resources, TObjEneBm5Wolf::free_resources },
-    { TObjEneBeast::load_resources, free_boss4_rock_pool },
+    { TObjEneBeast::load_resources, free_beast_resources },
     { load_and_spawn_chao_npc, TPlyPhotonChair::free_instance },
     { reset_camera_override, restore_cameras_if_overridden },
     { 0, 0 },
@@ -340,7 +340,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_08[11] = {
     { initialize_saver_resources, TObjEneSaver::free_resources },
     { TObjEneRe4Sorcerer::load_resources, TObjEneRe4Sorcerer::free_bits },
     { TObjEneRe7Berura::load_static_resources, TObjEneRe7Berura::destroy_children },
-    { TObjEneDimedian::load_resources, TObjEneDimedian::free_boss_objects },
+    { TObjEneDimedian::load_resources, TObjEneDimedian::free_resources },
     { TObjEneBalClaw::load_resources, TObjEneBalClaw::free_resources },
     { TObjEneBalClawBody::load_resources, TObjEneBalClawBody::free_resources },
     { TObjEneBalClawClaw::load_resources, TObjEneBalClawClaw::free_resources },
@@ -355,7 +355,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_09[10] = {
     { load_darkgunner_effect_resources, TObjEneDarkGunner::cleanup_effects },
     { TObjEneDarkGunCenter::load_resources, TObjEneDarkGunCenter::free_resources },
     { TObjEneDf2Bringer::load_resources, TObjEneDf2Bringer::free_resources },
-    { TObjEneDimedian::load_resources, TObjEneDimedian::free_boss_objects },
+    { TObjEneDimedian::load_resources, TObjEneDimedian::free_resources },
     { TObjEneBalClaw::load_resources, TObjEneBalClaw::free_resources },
     { reset_camera_override, restore_cameras_if_overridden },
     { 0, 0 },
@@ -369,7 +369,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_10[11] = {
     { TObjEneDarkGunCenter::load_resources, TObjEneDarkGunCenter::free_resources },
     { TObjEneDf2Bringer::load_resources, TObjEneDf2Bringer::free_resources },
     { TObjEneRe7Berura::load_static_resources, TObjEneRe7Berura::destroy_children },
-    { TObjEneDimedian::load_resources, TObjEneDimedian::free_boss_objects },
+    { TObjEneDimedian::load_resources, TObjEneDimedian::free_resources },
     { TObjEneBalClaw::load_resources, TObjEneBalClaw::free_resources },
     { reset_camera_override, restore_cameras_if_overridden },
     { 0, 0 },
@@ -522,7 +522,7 @@ FloorResourceCallbacks floor_resource_callbacks_selectors_19_20[11] = {
     { TObjCGrass::load_resources, TObjCGrass::free_resources },
     { load_re2_flower_resources, TObjEneRe2Flower::destroy_instance },
     { TObjEneBm3FlyNest::load_resources, TObjEneBm3FlyNest::free_fly },
-    { TObjEneDimedian::load_resources, TObjEneDimedian::free_boss_objects },
+    { TObjEneDimedian::load_resources, TObjEneDimedian::free_resources },
     { TObjEneRe7Berura::load_static_resources, TObjEneRe7Berura::destroy_children },
     { 0, 0 },
 };

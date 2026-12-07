@@ -73,7 +73,7 @@ struct TWindowSubSymbolChat : public TObject {
     virtual ~TWindowSubSymbolChat();
     static const char *class_name;
     void add_part_at_cursor();
-    void set_face_part_from_cursor();
+    void set_object_part_from_cursor();
     u8 selected_value;
     u8 _pad1D[0x1];
     s16 symbol_index;
@@ -93,11 +93,11 @@ struct TWindowSubSymbolChat : public TObject {
     TWindowSubSymbolChatHelp *help_window;
     TKeyBoardControl *keyboard;
     TWindowCallBack *close_callback;
-    static s32 compute_total_height();
-    static s32 calc_remaining_slots();
+    static s32 count_placed_parts();
+    static s32 count_face_parts();
     static unsigned char get_pending_symbol_chat_count();
     static s32 count_instance_empty_slots();
-    static s32 update_layout();
+    static s32 count_instance_object_parts();
     static void update_symbol_chat_result(s32 index);
     static void play_symbol_sound(s32 sound_index);
     static SymbolChatPreset *get_instance();
@@ -105,7 +105,7 @@ struct TWindowSubSymbolChat : public TObject {
     s32 is_card_confirmed();
     void update_sub_window();
     void update_state();
-    void draw_selected_entry();
+    void move_part_to_cursor();
     TKeyBoardControl *create_keyboard_control();
     TWindowCheckBox *create_confirm_window();
     TWindowMessageYesNo *open_confirm_prompt();

@@ -124,8 +124,8 @@ public:
         EFFECT_MODE_COUNT,
     };
 
-    // Where the dragon is (phase; reset_timer, set_state, set_action_state). The ground modes set GROUND, the flying ones
-    // AIR, the burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
+    // Where the dragon is (phase; set_phase_ground, set_phase_air, set_phase_underground). The ground modes set GROUND,
+    // the flying ones AIR, the burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
     enum phase_id {
         PHASE_GROUND = 0,
         PHASE_AIR = 1,
@@ -397,17 +397,17 @@ public:
     void apply_foot_attack_pair_1();
     void apply_foot_attack_pair_0();
     void start_rumble(); // as TBoss1Dragon::start_rumble: pad rumble at the dragon
-    void play_effect_sound(s32 sound_id);
-    void spawn_trap(s32 id);
-    void spawn_effect_if_in_band();
+    void play_se_at_origin(s32 sound_id);
+    void play_persistent_sound_at_origin(s32 id);
+    void play_flap_sound();
     s32 mask_flags(s32 input_flags, s32 mask);
     s32 check_can_attack();
     s32 select_target_in_front();
-    s32 update_linked_position();
+    s32 update_long_range_target_acquisition();
     void update_movement();
     void apply_6xA8_action(G_GolDragonBossActions_6xA8 *cmd);
     f32 calc_step_value();
-    s32 check_damage_reaction();
+    s32 check_final_phase();
     void pick_next_action();
     void setDestinationX(s32 x);
     void save_position();
@@ -426,11 +426,11 @@ public:
     void reset_action();
     void activate_attack();
     void set_active_flag();
-    void set_action_state();
-    void set_state();
-    void reset_timer();
+    void set_phase_underground();
+    void set_phase_air();
+    void set_phase_ground();
     void play_sound_if_in_band();
-    void try_spawn_trap();
+    void play_persistent_sound_if_closest();
     void select_sequence(s32 secondary);
     void restart_primary_sequence();
     s32 is_near_target();
@@ -524,7 +524,7 @@ public:
     // No motion of its own; the next choice picks the next action (MODE_CONTROLLED_STAND when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
-    static s32 part_stat_param_ids[5];
+    static s32 part_attack_param_ids[5];
     static const DragonAttackParams breath_params;
 };
 
@@ -544,7 +544,7 @@ extern Vec dragon_forward_reference_vec;
 extern Vec boss8_dragon_node_origin;
 extern Vec boss8_dragon_breath_local_points[3];
 
-// A tuning record of dispatch_shared_handler_a (ids 0x11-0x13 for the Gol Dragon): six floats,
+// A tuning record of get_battle_movement_params (ids 0x11-0x13 for the Gol Dragon): six floats,
 // then six words, each read per id.
 struct Boss8DragonParams {
     f32 values[6];

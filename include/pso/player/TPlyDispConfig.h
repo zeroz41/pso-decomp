@@ -35,12 +35,12 @@ public:
     u16 get_current_tag_slot(s32 index);
     u16 get_tag_mode(s32 row, s32 index);
     u16 get_current_tag_mode(s32 index);
-    // The action_palette_slot of the given row whose tag shows the action `type` (ACTION_PALETTE_MODE_INTERACT
-    // tags match their mode, the others their type and enabled flag), or -1; the player's lock-on palette
-    // override, when active, is checked first and counts as ACTION_PALETTE_SLOT_TARGET.
-    s32 find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row);
+    // The action_palette_slot of the given row whose tag shows `mode` (ACTION_PALETTE_MODE_INTERACT tags match
+    // their mode, the others mode and tag_slot), or -1; the player's lock-on palette override, when active, is
+    // checked first and counts as ACTION_PALETTE_SLOT_TARGET.
+    s32 find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row);
     // find_action_slot on the row of the bank shown.
-    s32 find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled);
+    s32 find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot);
     // Whether every tag of the given row (bank) is ACTION_PALETTE_MODE_NONE.
     int is_bank_empty(s32 bank);
 

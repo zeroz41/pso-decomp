@@ -117,7 +117,7 @@ void TOBarrierEnergy01::update_closed() {
     play_ambient_loop_sound();
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         texlist = barrier_energy_texlists[1];
     }
 }
@@ -133,7 +133,7 @@ void TOBarrierEnergy01::update_open() {
     play_ambient_loop_sound();
     if (!(door_flags & DOOR_FLAG_UNLOCKED)) {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         texlist = barrier_energy_texlists[0];
     }
 }

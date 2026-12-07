@@ -125,31 +125,31 @@ void TWindowSubSymbolChatParts::render() {
     heading->render(ctx);
 }
 
-void TWindowSubSymbolChatParts::init_help(s32 *help_value) {
+void TWindowSubSymbolChatParts::show_face_parts(s32 *mirror_mode) {
     WindowSpritePart *e2;
     WindowSpritePart *e0;
-    help = help_value;
-    *help = 0;
+    this->mirror_mode = mirror_mode;
+    *this->mirror_mode = 0;
     e2 = (WindowSpritePart *)get_array_entry(2);
     e0 = (WindowSpritePart *)get_array_entry(0);
     *(u16 *)e2 |= 2;
     e0->set_sprite_dimensions(32.0f, 32.0f);
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
-    e0->kind = 0;
+    e0->texture = 0;
     item_count = 68;
     update_row_count();
     view_mode = SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS;
 }
 
-void TWindowSubSymbolChatParts::open(s8 *selected_value) {
-    selection = selected_value;
+void TWindowSubSymbolChatParts::show_object_parts(s8 *color) {
+    this->color = color;
     item_count = 192;
     update_row_count();
     view_mode = SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS;
 }
 
-void TWindowSubSymbolChatParts::update_height() {
-    item_count = TWindowSubSymbolChat::compute_total_height();
+void TWindowSubSymbolChatParts::show_preset_parts() {
+    item_count = TWindowSubSymbolChat::count_placed_parts();
     update_row_count();
     view_mode = SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS;
 }
@@ -226,7 +226,7 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
                 }
                 a->x = __fmadds(40.0f, (f32)k, 10.0f);
                 a->y = x;
-                TWindowSubSymbolChatPartsSet::setup_part_sprites(a, b, c, (u16)i, *selection, *flip_u, *flip_v, 0);
+                TWindowSubSymbolChatPartsSet::setup_part_sprites(a, b, c, (u16)i, *color, *flip_u, *flip_v, 0);
                 draw_visible_window_entries(this, &entry_list, ctx);
             }
         }
@@ -252,17 +252,17 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     e1 = (WindowSpritePart *)get_array_entry(1);
     e2 = (WindowSpritePart *)get_array_entry(2);
     e0 = (WindowSpritePart *)get_array_entry(0);
-    e1->kind = 10;
+    e1->texture = 10;
     e1->color = -1;
     e0->color = -1;
     e0->w = 32.0f;
     e0->h = 32.0f;
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
-    e0->kind = 0;
+    e0->texture = 0;
     e0->depth = 0.5f;
     e0->show();
     slot = chat->parts;
-    n = TWindowSubSymbolChat::calc_remaining_slots();
+    n = TWindowSubSymbolChat::count_face_parts();
     e2->hide();
     for (i = 0; i < n; i++, slot++) {
         e0->x = __fmadds(40.0f, (f32)col, 10.0f);
@@ -278,9 +278,9 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
         }
     }
     i -= n;
-    e0->kind = 10;
-    for (; i < ARRAY_COUNT(chat->facial_parts); i++) {
-        v = chat->facial_parts[i];
+    e0->texture = 10;
+    for (; i < ARRAY_COUNT(chat->object_parts); i++) {
+        v = chat->object_parts[i];
         if ((u8)v != 0xFF) {
             e1->x = __fmadds(40.0f, (f32)col, 10.0f);
             e1->y = __fmadds(40.0f, (f32)row, 9.0f);
@@ -380,7 +380,7 @@ void TWindowSubSymbolChatParts::add_part() {
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    *help = 1;
+    *mirror_mode = 1;
     this->result_flags |= 1;
     this->heading->set_state(HEADING_STATE_DECIDED);
 }
@@ -414,20 +414,20 @@ s32 TWindowSubSymbolChatParts::calc_symbol_index() {
 void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
     s32 j;
     s32 i;
-    s32 remaining;
+    s32 face_part_count;
     SymbolChatPreset *preset;
     i = parts->calc_symbol_index();
     preset = TWindowSubSymbolChat::get_instance();
-    remaining = TWindowSubSymbolChat::calc_remaining_slots();
-    if (remaining > i) {
+    face_part_count = TWindowSubSymbolChat::count_face_parts();
+    if (face_part_count > i) {
         preset->remove_slot_shift_down(i);
         return;
     }
-    i -= remaining;
+    i -= face_part_count;
     for (j = 0; j < 4; j += 1) {
-        if (is_facial_part_set(preset, j)) {
+        if (is_object_part_set(preset, j)) {
             if (i-- <= 0) {
-                clear_facial_part(preset, j);
+                clear_object_part(preset, j);
                 return;
             }
         }

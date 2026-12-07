@@ -42,9 +42,9 @@ struct NJS_OBJECT;
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-player_stats *epsilon_guard_boss_stat_handle;
-AttackParams *epsilon_guard_shared_handler_b;
-ActorParamBlock *epsilon_guard_registered_object_handle;
+player_stats *epsilon_guard_stats_params;
+AttackParams *epsilon_guard_attack_params;
+ActorParamBlock *epsilon_guard_resistance_params;
 TObjEneEpsilonGuardParams *epsilon_guard_movement_params;
 Vec epsilon_guard_node_origin;
 s32 epsilon_guard_camera_step;
@@ -112,8 +112,8 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(epsilon_guard_boss_stat_handle, epsilon_guard_shared_handler_b, epsilon_guard_registered_object_handle);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_TOUCHES_PLAYER);
+    reset_hp(epsilon_guard_stats_params, epsilon_guard_attack_params, epsilon_guard_resistance_params);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_TOUCHES_PLAYER);
     add_machine_attribute();
     movementParameters = &epsilon_guard_params;
     initialize_enemy_state(RT_INDEX_EPSIGARD);
@@ -337,11 +337,11 @@ void TObjEneEpsilonGuard::update_effect_attack() {
         }
         epsilon_guard_model_desc[1].radius = 36.0f * effect_scale;
         VecCopy(&collider->position, &position);
-        clear_battle_param_slots();
-        collider->check_object_collisions();
+        clear_hit_actors();
+        collider->check_player_collisions();
         if (collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
             for (i = 0; i < 16; i++) {
-                p = TObjPlayer::get_battle_param(i);
+                p = TObjPlayer::get_hit_actor(i);
                 if (p == NULL) {
                     break;
                 }

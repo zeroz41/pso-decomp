@@ -3,8 +3,8 @@
 #include "types.h"
 #include "pso/ui/font/TFontSmallHelp.h"
 
-// What build_status_text writes for a player (get_card_status_bits: bits 13-15 of the character save record's
-// card window flags; advance_card_status steps through them).
+// What build_status_text writes for a player (get_player_status_text_mode: bits 13-15 of the character save record's
+// card window flags; advance_player_status_text_mode steps through them).
 enum player_status_text_mode {
     PLAYER_STATUS_TEXT_NAME = 0,
     PLAYER_STATUS_TEXT_NAME_AND_LEVEL = 1,
@@ -19,7 +19,7 @@ public:
     TFontPlayerStatusHelp(u32 id);
     virtual ~TFontPlayerStatusHelp();
     virtual void run_task();
-    s32 card_status_bits;
+    s32 status_text_mode;
 };
 
 LAYOUT_ASSERT(TFontPlayerStatusHelp_size, sizeof(TFontPlayerStatusHelp) == 0x64);

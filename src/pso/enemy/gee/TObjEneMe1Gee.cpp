@@ -126,10 +126,10 @@ const char *me1_gee_fade_command_streams[5] = {
 
 const char *me1_gee_class_name = "TObjEneMe1Gee";
 
-static player_stats *gee_boss_stat_handle_table[3];
-static AttackParams *gee_shared_handler_b_table[3];
-static ActorParamBlock *gee_object_handle_table[3];
-static TObjEneMe1GeeParams *gee_shared_handler_a_table[3];
+static player_stats *gee_stats_params[3];
+static AttackParams *gee_attack_params[3];
+static ActorParamBlock *gee_resistance_params[3];
+static TObjEneMe1GeeParams *gee_movement_params[3];
 static Vec gee_camera_ctrl_vec;
 
 void TObjEneMe1Gee::load_resources() {
@@ -147,11 +147,11 @@ void TObjEneMe1Gee::load_resources() {
     }
     TObjEneMe1Gee_NEEDLE::init_global();
     gee_model_node7 = find_model_node(me1_gee_resource_bundle->models->model, 7);
-    for (i = 0; i < ARRAY_COUNT(gee_boss_stat_handle_table); i++) {
-        gee_boss_stat_handle_table[i] = register_boss(gee_base_stat_ids[i]);
-        gee_shared_handler_b_table[i] = dispatch_shared_handler_b(gee_attack_stat_ids[i]);
-        gee_object_handle_table[i] = register_object(gee_resist_stat_ids[i]);
-        gee_shared_handler_a_table[i] = (TObjEneMe1GeeParams *)dispatch_shared_handler_a(gee_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(gee_stats_params); i++) {
+        gee_stats_params[i] = get_battle_stats_params(gee_stats_param_ids[i]);
+        gee_attack_params[i] = get_battle_attack_params(gee_attack_param_ids[i]);
+        gee_resistance_params[i] = get_battle_resistance_params(gee_resistance_param_ids[i]);
+        gee_movement_params[i] = (TObjEneMe1GeeParams *)get_battle_movement_params(gee_movement_param_ids[i]);
     }
     me1_gee_render_node_index = 0;
     p = new TBreakUpMdlData(me1_gee_resource_bundle->models->model);
@@ -228,8 +228,7 @@ void TObjEneMe1Gee::init_state() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
-    this->reset_hp(gee_boss_stat_handle_table[this->kind], gee_shared_handler_b_table[this->kind],
-                   gee_object_handle_table[this->kind]);
+    this->reset_hp(gee_stats_params[this->kind], gee_attack_params[this->kind], gee_resistance_params[this->kind]);
     this->add_native_attribute();
     this->movementParameters = &me1_gee_init_params;
     this->initialize_enemy_state(RT_INDEX_GEE);
@@ -238,7 +237,7 @@ void TObjEneMe1Gee::init_state() {
     this->enemy_init_validate_period(45);
     this->set_active();
     this->actorFlags |= 0x01000000;
-    this->kind_params = gee_shared_handler_a_table[this->kind];
+    this->kind_params = gee_movement_params[this->kind];
     this->fade.reset_color();
     this->upper_hover_height = 45.0f;
     this->hover_height = 15.0f;
@@ -932,7 +931,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (this->kind != 1) {
-            this->update_linked_position(200.0f);
+            this->update_target_acquisition(200.0f);
         }
         if (this->kind == 2) {
             this->hover_toward(25.0f + this->position.y);
@@ -979,7 +978,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case ACTIVATE_STAGE_UNUSED:
             break;
@@ -1035,7 +1034,7 @@ void TObjEneMe1Gee::state_rise(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        update_linked_position(200.0f);
+        update_target_acquisition(200.0f);
         update();
         update_upper_hover_height();
         this->check_collisions();
@@ -1063,7 +1062,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case FORMATION_STAGE_WAIT:
             if (this->status_flags & 4) {
@@ -1134,7 +1133,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == RANGED_ATTACK_STAGE_APPROACH) {
-            if (this->update_linked_position(200.0f) == 0) {
+            if (this->update_target_acquisition(200.0f) == 0) {
                 break;
             }
         } else if (validate_target() == 0) {
@@ -1272,7 +1271,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == MELEE_ATTACK_STAGE_WAIT) {
-            if (this->update_linked_position(200.0f) == 0) {
+            if (this->update_target_acquisition(200.0f) == 0) {
                 break;
             }
         } else if (validate_target() == 0) {
@@ -1448,7 +1447,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             switch (this->stage) {
             case ORBIT_STAGE_CIRCLE: {
                 if (this->stage_timer == 0) {
@@ -1661,7 +1660,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->stage = RETURN_HOME_STAGE_DONE;
         }
         switch (this->stage) {
@@ -2125,7 +2124,7 @@ void TObjEneMe1GeeLeader::state_activate(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case ACTIVATE_STAGE_DELAY:
             (this->attack_delay)--;
@@ -2175,7 +2174,7 @@ void TObjEneMe1GeeLeader::state_rise(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         this->update();
         this->update_upper_hover_height();
         this->check_collisions();

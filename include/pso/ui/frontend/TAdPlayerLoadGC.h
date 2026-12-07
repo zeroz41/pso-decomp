@@ -22,7 +22,7 @@ public:
     };
 
     static const char *class_name;
-    static int load_state;
+    static int restart_requested; // set after a disc error or a failed save; update restarts the card check
     TAdPlayerLoadGC(TObject *parent, mode_id mode);
     // render is declared first: it is the class's key function, so the vtable is emitted
     // with it (ahead of run_task's switch table), as in the original data.
@@ -31,7 +31,7 @@ public:
     virtual void run_task();
 
 public:
-    static void set_state(int state);
+    static void set_restart_requested(int requested);
     static void reset_load_state(s32 channel, u64 *serial_number);
     static void poll_card_load(s32 chan);
     static s32 check_card_result_code(s32 channel);
@@ -57,7 +57,7 @@ public:
 
 LAYOUT_ASSERT(TAdPlayerLoadGCExtent, sizeof(TAdPlayerLoadGC) == 0x24);
 
-int get_player_load_state(void);
+int is_restart_requested(void);
 void publish_card_check_state(card_check_state state);
 
 #endif

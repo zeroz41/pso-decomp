@@ -336,7 +336,7 @@ void TTecLuker::run_task() {
                         } else {
                             send_6x21_inter_level_warp(p, 0);
                         }
-                    } else if (p->obj_isState3_324()) {
+                    } else if (p->is_local_npc()) {
                         p->telepipe.travel_owner.set_bits(owner_id);
                         if (get_episode() == EPISODE_2) {
                             send_6x21_inter_level_warp(p, 0);
@@ -352,7 +352,7 @@ void TTecLuker::run_task() {
             TWindowCtrl::unsuppress_all_slots();
         }
         floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
-        mark_area_change_pending();
+        request_area_change();
         return;
     case PHASE_DONE:
         queue_destruction();
@@ -470,7 +470,7 @@ void TTelepipeEffect::run_task() {
         if (nearest_sq >= 102400.0f) {
             for (i = 0; i < ARRAY_COUNT(particles); i++) {
                 if (is_parents_unqueued(particles[i])) {
-                    particles[i]->enable();
+                    particles[i]->skip_next_run();
                     if (marker != 0) {
                         marker->hide();
                     }
@@ -480,7 +480,7 @@ void TTelepipeEffect::run_task() {
         }
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
             if (is_parents_unqueued(particles[i])) {
-                particles[i]->clear_active_flag();
+                particles[i]->cancel_skip_next_run();
                 if (marker != 0) {
                     marker->show();
                 }
@@ -491,7 +491,7 @@ void TTelepipeEffect::run_task() {
     if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f) {
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
             if (is_parents_unqueued(particles[i])) {
-                particles[i]->enable();
+                particles[i]->skip_next_run();
                 if (marker != 0) {
                     marker->hide();
                 }
@@ -501,7 +501,7 @@ void TTelepipeEffect::run_task() {
     }
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (is_parents_unqueued(particles[i])) {
-            particles[i]->clear_active_flag();
+            particles[i]->cancel_skip_next_run();
             if (marker != 0) {
                 marker->show();
             }

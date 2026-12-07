@@ -48,14 +48,6 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
         STATE_DESTROY = 12,
     };
 
-    // The three colour variants, named after the enemy each one is (the rt index the constructor registers).
-    enum phase_id {
-        PHASE_MERICAROL = 0,
-        PHASE_MERIKLE = 1,
-        PHASE_MERICUS = 2,
-        PHASE_COUNT,
-    };
-
     // The steps (state_step) of the handlers that run in several steps.
     enum attack_step_id {
         ATTACK_STEP_SWING = 0,
@@ -83,6 +75,14 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
         CAST_TECHNIQUE_STEP_DONE = 3,
     };
 
+    // The three colour variants, named after the enemy each one is (the rt index the constructor registers).
+    enum species_id {
+        SPECIES_MERICAROL = 0,
+        SPECIES_MERIKLE = 1,
+        SPECIES_MERICUS = 2,
+        SPECIES_COUNT,
+    };
+
     TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm9Mericarol();
     virtual void run_task();
@@ -95,8 +95,8 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     virtual void run_hit_reaction();
     virtual void run_miss_reaction();
     virtual void refresh_target();
-    phase_id get_phase();
-    void init_size_tier_and_offsets();
+    species_id get_species();
+    void init_species_and_params();
     TObjPlayer *find_nearby_target();
     // flags 0x2 (its bomb hit): laugh (STATE_LAUGH) instead; the Re2 Flower twin's check_hit_flag.
     s32 check_hit_flag();
@@ -146,7 +146,7 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     s32 retarget_counter; // tick_period_counter of the chase's target search
     s32 hit_cooldown;     // only zeroed here; the Re2 Flower twin's hit cooldown
     s32 blink_level;      // only zeroed here; the Re2 Flower twin's blink level
-    phase_id phase;       // param table and texture set
+    species_id species;   // param table and texture set
     Vec shot_origin;      // node 0x43, where the bomb starts
     TObjEnemyColorFade appear_fade;
     AreaAttackHistory *attack_history;
@@ -161,13 +161,13 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     TParticleCtrl *charge_effect; // destroyed when the shot ends, as the Re2 Flower twin's
 };
 
-extern TObjEneBm9MericarolParams *mericarol_phase_param_table[TObjEneBm9Mericarol::PHASE_COUNT];
+extern TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 
-// MericarolData.cpp: the battle-parameter ids of the three phases, one table per TLobby lookup.
-extern const u32 mericarol_phase_hp_ids[TObjEneBm9Mericarol::PHASE_COUNT];
-extern const u32 mericarol_phase_attack_ids[TObjEneBm9Mericarol::PHASE_COUNT];
-extern const u32 mericarol_phase_resist_ids[TObjEneBm9Mericarol::PHASE_COUNT];
-extern const u32 mericarol_phase_param_ids[TObjEneBm9Mericarol::PHASE_COUNT];
+// MericarolData.cpp: the battle-parameter ids of the three species, one table per getter.
+extern const u32 mericarol_species_stats_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_attack_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_resistance_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_movement_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
 
 LAYOUT_ASSERT(TObjEneBm9MericarolParams_size, sizeof(TObjEneBm9MericarolParams) == 0x30);
 LAYOUT_ASSERT(TObjEneBm9MericarolFadeOffset, offsetof(TObjEneBm9Mericarol, appear_fade) == 0x46C);

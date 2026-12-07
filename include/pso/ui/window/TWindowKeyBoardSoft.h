@@ -20,9 +20,9 @@ struct TWindowKeyBoardSoft : public TWindowBase {
     void update_keyboard_child_input_from_controller(s32);
     void handle_backspace_button(s32);
     s32 get_cursor_key();
-    int get_flag_bit5();
-    int get_flag_bit6();
-    int is_cursor_locked();
+    int is_uppercase_only();
+    int is_alnum_only();
+    int is_digits_only();
     virtual void render();
     void set_flag60_bit1();
     u32 state_flags;
@@ -33,10 +33,10 @@ struct TWindowKeyBoardSoft : public TWindowBase {
     TWindowKeyBoardBase *m_control;
     f32 calc_key_coord(s32 count);
     void update_focus_flags();
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     void reset_layout_page();
     void update_close_mode();
     s32 hit_test_relative(WindowDrawContext *ctx, TexturedQuad *quad);

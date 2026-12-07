@@ -16,15 +16,15 @@ void publish_card_check_state(card_check_state state) {
     TAdChrSelBSlotGC::published_card_check_state = state;
 }
 
-int get_player_load_state(void) {
-    return TAdPlayerLoadGC::load_state;
+int is_restart_requested(void) {
+    return TAdPlayerLoadGC::restart_requested;
 }
 
 TAdPlayerLoadGC::TAdPlayerLoadGC(TObject *parent, mode_id mode) : TObject(parent) {
     m_name = class_name;
     state = CARD_CHECK_STATE_A_NO_CARD;
     this->mode = mode;
-    set_state(0);
+    set_restart_requested(0);
 }
 
 TAdPlayerLoadGC::~TAdPlayerLoadGC() {}
@@ -195,8 +195,8 @@ void TAdPlayerLoadGC::run_task() {
         }
         break;
     }
-    if (get_player_load_state() != 0) {
-        set_state(0);
+    if (is_restart_requested() != 0) {
+        set_restart_requested(0);
         state = CARD_CHECK_STATE_A_NO_CARD;
     }
 }

@@ -39,9 +39,8 @@ struct TObjEneBm5GibonUList {
 };
 
 struct TObjEneBm5GibonU : public TObjEneDD_ST {
-    // The state numbers, named after their handlers in dispatch_action (INIT: handle_state
-    // picks one of the two appearances; DESTROY: handle_message queues the destruction; CIRCLING runs run_idle_state;
-    // PACK_REACTION runs action, entered when reaction_delay runs out, as the Wolf's).
+    // The state numbers, named after their handlers in dispatch_action (INIT picks one of the two appearances; DESTROY
+    // queues the destruction; PACK_REACTION is entered when reaction_delay runs out, as the Wolf's).
     enum state_id {
         STATE_INIT = 0,
         STATE_APPEARING = 1,
@@ -107,7 +106,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
         CAST_TECHNIQUE_SUBSTATE_DONE = 2,
     };
 
-    // random_phase in run_idle_state, which circles the target (the roaming handler keeps a random number in it).
+    // random_phase in circling_state, which circles the target (the roaming handler keeps a random number in it).
     enum circling_random_phase_id {
         CIRCLING_RANDOM_PHASE_START = 0, // picks the circle around the target
         CIRCLING_RANDOM_PHASE_CIRCLE = 1,
@@ -180,13 +179,13 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     void get_attack_state(Vec *pos);
     void spawn_landing_effect(Vec *pos);
     static void advance_anim_frame(NJS_OBJECT *);
-    void handle_message(s32 msg);
+    void destroy_state(s32 msg);
     void state_cast_technique(s32 msg);
-    void run_idle_state(s32 msg);
-    void handle_state(s32 msg);
+    void circling_state(s32 msg);
+    void init_state(s32 msg);
     void damage_linked_entity();
     void damage_linked_entity_type10();
-    s32 play_sound_variant();
+    s32 update_target_acquisition_by_rank();
     void set_flag();
     void set_anim_by_state();
     void select_attack_by_range();
@@ -221,7 +220,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     void spot_appearing_state(s32 msg);
     void appearing_state(s32 msg);
     void empty_state(s32);
-    void action(s32 msg);
+    void pack_reaction_state(s32 msg);
     void schedule_pack_reaction(s32 timer, u16 id);
     s32 calc_lunge_aim(int);
     void spawn_recoil_dust(Vec *dir);
@@ -237,11 +236,11 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     }
 };
 
-// Stat ids of the normal and the leader variant (GibonData); load_resources registers them with TLobby.
-extern const u32 gibon_base_stat_ids[2];
-extern const u32 gibon_attack_stat_ids[2];
-extern const u32 gibon_resist_stat_ids[2];
-extern const u32 gibon_param_ids[2];
+// Battle-param row ids of the normal and the leader variant (GibonData), read by load_resources.
+extern const u32 gibon_stats_param_ids[2];
+extern const u32 gibon_attack_param_ids[2];
+extern const u32 gibon_resistance_param_ids[2];
+extern const u32 gibon_movement_param_ids[2];
 
 LAYOUT_ASSERT(TObjEneBm5GibonU_size, sizeof(TObjEneBm5GibonU) == 0x568);
 LAYOUT_ASSERT(TObjEneBm5GibonU_pack_node, offsetof(TObjEneBm5GibonU, pack_node) == 0x3C0);

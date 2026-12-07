@@ -87,13 +87,13 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
         return 0;
     }
     owner->bodies->flags &= ~COLLISION_BODY_ENABLED;
-    clear_battle_param_slots();
-    check_object_collisions();
+    clear_hit_actors();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     owner->bodies->flags |= COLLISION_BODY_ENABLED;
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }

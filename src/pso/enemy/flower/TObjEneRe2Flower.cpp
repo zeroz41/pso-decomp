@@ -56,7 +56,7 @@
 #include "pso/object/base/AttackKind.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
-// The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
+// The variant's movement block (get_battle_movement_params of re2_flower_movement_param_ids), set by the constructor.
 BattleMovementParams *re2_flower_movement_params;
 BmlResource *re2_flower_bml_resource;
 // State of the chunk node callback TObjPlayer::update_effect_sequence: the node counter, the head yaw
@@ -168,10 +168,10 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     } else {
         variant = 0;
     }
-    reset_hp(register_boss(re2_flower_base_stat_ids[variant]),
-             dispatch_shared_handler_b(re2_flower_attack_stat_ids[variant]),
-             register_object(re2_flower_resist_stat_ids[variant]));
-    re2_flower_movement_params = dispatch_shared_handler_a(re2_flower_param_ids[variant]);
+    reset_hp(get_battle_stats_params(re2_flower_stats_param_ids[variant]),
+             get_battle_attack_params(re2_flower_attack_param_ids[variant]),
+             get_battle_resistance_params(re2_flower_resistance_param_ids[variant]));
+    re2_flower_movement_params = get_battle_movement_params(re2_flower_movement_param_ids[variant]);
     if (is_tower_variant()) {
         add_dark_attribute();
     } else {
@@ -357,10 +357,10 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     TObjPlayer *result = NULL;
     TObjPlayer *p;
     s32 i;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_valid_target() && !p->obj_isState2_324()) {
+        if (p->is_valid_target() && !p->is_remotely_controlled()) {
             result = p;
             break;
         }
@@ -470,7 +470,7 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
         enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
+        if (check_hit_flag() == 0 && update_target_acquisition(250.0f) != 0) {
             transition_enemy_state(STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
@@ -577,14 +577,14 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         if (charge_effect == NULL) {
             charge_effect = create_particle_emitter(&node_points[1], 209);
             if (charge_effect != NULL) {
-                charge_effect->enable();
+                charge_effect->skip_next_run();
             }
         }
         if (charge_effect != NULL) {
             if (frame < 15.0f) {
                 charge_effect->set_position(&node_points[1]);
             } else {
-                charge_effect->enable();
+                charge_effect->skip_next_run();
             }
         }
         if (is_passing_frame(12.0f)) {

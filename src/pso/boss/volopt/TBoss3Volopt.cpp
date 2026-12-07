@@ -199,27 +199,27 @@ TBoss3VoloptCore *TBoss3VoloptCore::create(TBoss3Volopt *parent, u16 id, s32 gro
     return new TBoss3VoloptCore(parent, id, group);
 }
 
-BOOL TBoss3VoloptCore::is_mode_0() {
+BOOL TBoss3VoloptCore::is_frozen() {
     return mode == MODE_FREEZE;
 }
 
-BOOL TBoss3VoloptP02::can_action_wait() {
+BOOL TBoss3VoloptP02::can_back_attack() {
     return !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN);
 }
 
-BOOL TBoss3VoloptP02::can_action() {
+BOOL TBoss3VoloptP02::can_attack() {
     return !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN);
 }
 
-BOOL TBoss3VoloptP02::can_trigger() {
+BOOL TBoss3VoloptP02::can_pillar_heal() {
     return !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN);
 }
 
-BOOL TBoss3VoloptP02::can_set_motion() {
+BOOL TBoss3VoloptP02::can_front_attack() {
     return !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN);
 }
 
-BOOL TBoss3VoloptP02::is_mode_0() {
+BOOL TBoss3VoloptP02::is_idle() {
     return mode == MODE_IDLE;
 }
 
@@ -231,7 +231,7 @@ void TObject::pause_update() {
     m_flags |= PAUSE_UPDATE;
 }
 
-BOOL TObject::check_value_equals(const char *name) const {
+BOOL TObject::has_name(const char *name) const {
     return m_name == name;
 }
 
@@ -393,9 +393,9 @@ void TBoss3Volopt::load_resources() {
     TObjVoloptCage::init_break_model();
     volopt_p02_id = NO_ENTITY_ID;
     volopt_resources_loaded = 0;
-    volopt_phase1_camera = (VoloptCameraParams *)dispatch_shared_handler_a(39);
-    volopt_phase2_camera = (VoloptCameraParams *)dispatch_shared_handler_a(40);
-    volopt_cage_camera = (VoloptCameraParams *)dispatch_shared_handler_a(41);
+    volopt_phase1_camera = (VoloptCameraParams *)get_battle_movement_params(39);
+    volopt_phase2_camera = (VoloptCameraParams *)get_battle_movement_params(40);
+    volopt_cage_camera = (VoloptCameraParams *)get_battle_movement_params(41);
 }
 
 void TBoss3Volopt::free_parts() {
@@ -553,7 +553,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     }
                 }
                 if (found != 0) {
-                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
+                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_frozen()) {
                         moves = (s32)(2.0f * random_ratio()) + 2;
                         move_core.init();
                         move_core.header.entity_id = entity_id;
@@ -617,7 +617,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     }
                 }
                 if (found != 0) {
-                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
+                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_frozen()) {
                         moves = (s32)(2.0f * random_ratio()) + 2;
                         move_core_v1.init();
                         move_core_v1.header.entity_id = entity_id;
@@ -696,12 +696,12 @@ void TBoss3Volopt::select_phase2_attack() {
         f32 total = 0.0f;
         u16 target;
         s32 n = 0;
-        if (p02->can_action_wait()) {
+        if (p02->can_back_attack()) {
             total += 0.27f;
             thresholds[0] = 0.27f;
             kinds[n++] = PHASE2_ATTACK_STEP_BACK_ATTACK;
         }
-        if (p02->can_action()) {
+        if (p02->can_attack()) {
             thresholds[n] = 0.15f + total;
             total += 0.15f;
             kinds[n++] = PHASE2_ATTACK_STEP_ATTACK;
@@ -709,12 +709,12 @@ void TBoss3Volopt::select_phase2_attack() {
             total += 0.2f;
             kinds[n++] = PHASE2_ATTACK_STEP_RING_ATTACK;
         }
-        if (p02->can_trigger()) {
+        if (p02->can_pillar_heal()) {
             thresholds[n] = 0.18f + total;
             total += 0.18f;
             kinds[n++] = PHASE2_ATTACK_STEP_PILLAR_HEAL;
         }
-        if (p02->can_set_motion()) {
+        if (p02->can_front_attack()) {
             thresholds[n] = 0.2f + total;
             total += 0.2f;
             kinds[n++] = PHASE2_ATTACK_STEP_FRONT_ATTACK;
@@ -743,7 +743,7 @@ void TBoss3Volopt::select_phase2_attack() {
         targetId = target;
         switch (attack_step) {
         case PHASE2_ATTACK_STEP_BACK_ATTACK:
-            if (p02->can_action_wait()) {
+            if (p02->can_back_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -755,7 +755,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_ATTACK:
-            if (p02->can_action() && targetId != NO_ENTITY_ID) {
+            if (p02->can_attack() && targetId != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -770,7 +770,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_PILLAR_HEAL:
-            if (p02->can_trigger()) {
+            if (p02->can_pillar_heal()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -781,7 +781,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_FRONT_ATTACK:
-            if (p02->can_set_motion() && target != NO_ENTITY_ID) {
+            if (p02->can_front_attack() && target != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -793,7 +793,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step = PHASE2_ATTACK_STEP_BACK_ATTACK;
             return;
         case PHASE2_ATTACK_STEP_RING_ATTACK:
-            if (p02->can_action()) {
+            if (p02->can_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -807,7 +807,7 @@ void TBoss3Volopt::select_phase2_attack() {
     } else {
         switch (attack_step) {
         case PHASE2_ATTACK_STEP_BACK_ATTACK:
-            if (p02->can_action_wait()) {
+            if (p02->can_back_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -819,7 +819,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_ATTACK:
-            if (p02->can_action()) {
+            if (p02->can_attack()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
@@ -837,7 +837,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_PILLAR_HEAL:
-            if (p02->can_trigger()) {
+            if (p02->can_pillar_heal()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -848,7 +848,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case PHASE2_ATTACK_STEP_FRONT_ATTACK:
-            if (p02->can_set_motion()) {
+            if (p02->can_front_attack()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
@@ -863,7 +863,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step = PHASE2_ATTACK_STEP_BACK_ATTACK;
             return;
         case PHASE2_ATTACK_STEP_RING_ATTACK:
-            if (p02->can_action()) {
+            if (p02->can_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -1115,7 +1115,7 @@ void TBoss3Volopt::update_phase2() {
             select_phase2_attack();
         }
         if (is_dead()) {
-            update_phase();
+            handle_defeat();
             set_actor_flags(ACTOR_FLAG_DEAD);
             sync_enemy_state(0);
             next_action = MODE_DEAD;
@@ -1172,7 +1172,7 @@ BOOL TBoss3Volopt::are_p01s_idle() {
     TBoss3VoloptP01 *p01;
     for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
         p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
-        if (p01 != NULL && !p01->is_broken() && !p01->is_mode_0()) {
+        if (p01 != NULL && !p01->is_broken() && !p01->is_idle()) {
             return 0;
         }
     }
@@ -1181,7 +1181,7 @@ BOOL TBoss3Volopt::are_p01s_idle() {
 
 BOOL TBoss3Volopt::is_p02_idle() {
     TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
-    if (p02 != NULL && p02->is_mode_0()) {
+    if (p02 != NULL && p02->is_idle()) {
         return 1;
     }
     return 0;
@@ -1277,9 +1277,9 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
             continue;
         if (actor->bodies == NULL)
             continue;
-        if (actor->check_value_equals(TOCapsuleAncient01::class_name))
+        if (actor->has_name(TOCapsuleAncient01::class_name))
             continue;
-        if (actor->check_value_equals(door_vo_ship_class_name))
+        if (actor->has_name(door_vo_ship_class_name))
             continue;
         if (!(actor->bodies->flags & COLLISION_BODY_INTERACT))
             continue;
@@ -1326,7 +1326,7 @@ void handle_6x15_vol_opt_boss_actions(game_subcommand *subcommand) {
         for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
             TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
             if (p01 != NULL) {
-                p01->enter_state_machine();
+                p01->start_glow();
             }
         }
         break;
@@ -1334,28 +1334,28 @@ void handle_6x15_vol_opt_boss_actions(game_subcommand *subcommand) {
     case VOLOPT_ACTION_P02_BACK_ATTACK: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->set_action_wait(packet->target_id);
+            p02->start_back_attack(packet->target_id);
         }
         break;
     }
     case VOLOPT_ACTION_P02_ATTACK: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->set_action(packet->target_id);
+            p02->start_attack(packet->target_id);
         }
         break;
     }
     case VOLOPT_ACTION_P02_PILLAR_HEAL: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->check_and_trigger();
+            p02->start_pillar_heal();
         }
         break;
     }
     case VOLOPT_ACTION_P02_FRONT_ATTACK: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->set_motion(packet->target_id);
+            p02->start_front_attack(packet->target_id);
         }
         break;
     }
@@ -1419,7 +1419,7 @@ void TBoss3Volopt::stop_rumble() {
     cancel_pad_rumble(0);
 }
 
-void TBoss3Volopt::update_phase() {
+void TBoss3Volopt::handle_defeat() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_VOL_OPT_DEFEATED);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl::STATE_DEFEATED_ONLINE);

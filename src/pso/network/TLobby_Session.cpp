@@ -217,35 +217,35 @@ void reset_quest_collision_ids_on_floor_load(void) {
     quest_collision_next_id = 0;
 }
 
-void TLobby::reset_and_invoke() {
-    reset_keyboard_state();
-    invoke_callback();
-    clear_callback_and_reset_keyboard();
+void TLobby::abort_area_load() {
+    clear_load_reset_request();
+    run_reset_callback();
+    clear_reset_callback();
 }
 
-s32 TLobby::check_disconnect_conditions() {
-    apply_phase_keyboard_mode();
+s32 TLobby::load_area_resources() {
+    install_phase_reset_callback();
     if (run_lobby_load_tables() == 0) {
-        reset_and_invoke();
+        abort_area_load();
         return 1;
     }
     load_area_gsl();
-    if (update_key_machine() == 0) {
+    if (run_current_floor_initialize_callbacks() == 0) {
         close_gsl_archive();
-        reset_and_invoke();
+        abort_area_load();
         return 1;
     }
     if (load_current_floor_resources() == 0) {
         close_gsl_archive();
-        reset_and_invoke();
+        abort_area_load();
         return 1;
     }
     close_gsl_archive();
-    if (is_area_transfer_pending()) {
-        reset_and_invoke();
+    if (is_load_reset_pending()) {
+        abort_area_load();
         return 1;
     }
-    clear_callback_and_reset_keyboard();
+    clear_reset_callback();
     return 0;
 }
 

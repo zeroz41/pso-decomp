@@ -153,7 +153,7 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         if (player->is_script_controlled()) {
             continue;
         }
-        if (player->obj_isState3_324()) {
+        if (player->is_local_npc()) {
             continue;
         }
         if (is_trade_range_bit_set(i)) {

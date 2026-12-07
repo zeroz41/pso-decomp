@@ -576,7 +576,7 @@ void bswap_enemy_set_row(EnemySetRecord *row) {
     bswap_enemy_set_row_fields(&row->placement);
 }
 
-s32 TLobby::update_key_machine() {
+s32 TLobby::run_current_floor_initialize_callbacks() {
     return run_floor_initialize_callbacks(get_current_floor_area());
 }
 
@@ -587,7 +587,7 @@ s32 run_floor_initialize_callbacks(s32 area) {
         return 1;
     }
     while ((f = p->initialize) != 0) {
-        if (is_area_transfer_pending()) {
+        if (is_load_reset_pending()) {
             return 0;
         }
         f();

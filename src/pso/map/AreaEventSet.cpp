@@ -81,7 +81,7 @@ s32 load_all_floor_event_sets() {
     s32 floor;
     for (floor = 0; floor < FLOOR_COUNT; floor++) {
         if (get_floor_map_selection(floor, &selection) == 1 && selection.area >= 0) {
-            if (is_area_transfer_pending()) {
+            if (is_load_reset_pending()) {
                 return 0;
             }
             load_area_event_set(floor, selection.area, selection.terrain, selection.entities);

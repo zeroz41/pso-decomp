@@ -72,12 +72,13 @@ const f32 multi_ply_chr_select_tag_size[2] = { 180.0f, 38.0f };
 
 const char *TAdChrSelPlyPlateGC::name = "TAdChrSelPlyPlateGC";
 
-#define SELECTED_SLOT_CONTROLLER (&controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::selected_slot])
+#define CAPTURED_ACTIVE_PLAYER_CONTROLLER                                                                              \
+    (&controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::captured_active_player])
 #define ACTIVE_PLAYER_CONTROLLER (&controller_physical_port_bank.controllers[multi_ply_chr_select_active_player])
 
 int multi_ply_chr_select_active_player;
 s32 TAdMultiPlyChrSelectGC::select_mode;
-s32 TAdMultiPlyChrSelectGC::selected_slot;
+s32 TAdMultiPlyChrSelectGC::captured_active_player;
 TAdChrSelPlyPlateGC *ad_chr_sel_ply_plate_instance;
 
 NJS_TEXLIST *get_player_tex_texture_list(void) {
@@ -88,11 +89,11 @@ NJS_TEXLIST *TAdChrSelPlyPlateGC::get_cursor_texture_list() {
     return menu_selection_cursor_texture_list;
 }
 
-TAdPlyPltAnimCtrlGC *TAdMultiPlyChrSelectGC::get_selected_slot() {
+TAdPlyPltAnimCtrlGC *TAdMultiPlyChrSelectGC::get_plate_anim_ctrl() {
     return plyplt_anim_ctrl_instance;
 }
 
-TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_state() {
+TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_instance() {
     return instance;
 }
 
@@ -118,7 +119,7 @@ TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, vec2f *pos) : TObject(
     copy_vec2(&this->pos, pos);
     frame_counter = -1;
     captured_card_index = 0;
-    TAdMultiPlyChrSelectGC::selected_slot = 0;
+    TAdMultiPlyChrSelectGC::captured_active_player = 0;
     multi_ply_chr_select_active_player = 0;
     cursor_col = 0;
     unk_4f0 = 0;
@@ -405,7 +406,7 @@ s32 is_selection_confirmed() {
     return 0;
 }
 
-s32 get_status() {
+s32 get_status_window_port() {
     s32 active_player = multi_ply_chr_select_active_player;
     if (active_player == 0) {
         return 0;
@@ -414,7 +415,7 @@ s32 get_status() {
     case 0:
         return active_player;
     case 1:
-        return (s32)TAdMultiPlyChrSelectGC::selected_slot;
+        return (s32)TAdMultiPlyChrSelectGC::captured_active_player;
     default:
         return 0;
     }
@@ -455,11 +456,11 @@ void TAdChrSelPlyPlateGC::update_option_cursor() {
     frame_counter++;
     update_cell_uvs();
     if (slot_count[cursor_col] != 0 && selection == 0) {
-        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(CAPTURED_ACTIVE_PLAYER_CONTROLLER, BUTTON_UP, 6, 1)) {
             play_sound_effect(0x54100, 0, 0, 0);
             sel[multi_ply_chr_select_active_player][cursor_col]--;
         }
-        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(CAPTURED_ACTIVE_PLAYER_CONTROLLER, BUTTON_DOWN, 6, 1)) {
             play_sound_effect(0x54100, 0, 0, 0);
             sel[multi_ply_chr_select_active_player][cursor_col]++;
         }
@@ -470,7 +471,7 @@ void TAdChrSelPlyPlateGC::update_option_cursor() {
             sel[multi_ply_chr_select_active_player][cursor_col] = slot_count[cursor_col] - 1;
         }
     }
-    if (test_pressed_buttons_packed(SELECTED_SLOT_CONTROLLER, BUTTON_A) && selection == 0) {
+    if (test_pressed_buttons_packed(CAPTURED_ACTIVE_PLAYER_CONTROLLER, BUTTON_A) && selection == 0) {
         selection = 1;
     }
 }
@@ -725,7 +726,7 @@ void TAdChrSelPlyPlateGC::start_selected_slot_anim() {
     TAdPlyPltAnimCtrlGC *anim;
     pos.x = quad[sel[multi_ply_chr_select_active_player][cursor_col]][cursor_col].x;
     pos.y = quad[sel[multi_ply_chr_select_active_player][cursor_col]][cursor_col].y;
-    anim = TAdMultiPlyChrSelectGC::get_selected_slot();
+    anim = TAdMultiPlyChrSelectGC::get_plate_anim_ctrl();
     if (anim != NULL) {
         anim->init(&pos);
     }
@@ -787,8 +788,8 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
         }
     }
     if (TAdMultiPlyChrSelectGC::select_mode == 1) {
-        TAdMultiPlyChrSelectGC::get_state();
-        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() <
+        TAdMultiPlyChrSelectGC::get_instance();
+        if (TAdMultiPlyChrSelectGC::get_instance()->get_current_state() <
             TAdMultiPlyChrSelectGC::STATE_ADD_SLOT_B_POSITIONS) {
             return;
         }

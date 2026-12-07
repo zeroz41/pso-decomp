@@ -182,14 +182,14 @@ void TObjLuker::transfer_to_town() {
     }
     floor_transition_state.set_next_floor(self->telepipe.state.floor,
                                           get_floor_map_terrain(self->telepipe.state.floor));
-    mark_area_change_pending();
+    request_area_change();
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
             flag = 0;
             if (is_split_screen()) {
                 flag = 1;
-            } else if (p->obj_isState3_324()) {
+            } else if (p->is_local_npc()) {
                 flag = 1;
             }
             if (flag != 0) {

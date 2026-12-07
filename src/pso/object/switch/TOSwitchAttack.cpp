@@ -82,7 +82,7 @@ void TOSwitchAttack::run_task() {
     }
     r = is_current_floor_switch_set(trigger_switch);
     if (r == 1 && trigger_state == 0) {
-        n = TLobby::get_game_mode();
+        n = TLobby::get_registered_player_count();
         for (i = 0; i != n; i++) {
             p = resolve_hittable_target(i, 0);
             if (p != NULL) {
@@ -239,9 +239,9 @@ void TOSwitchAttackSub::run_task() {
     if (particle != 0 && (player = get_player_by_client_id(local_client_id)) != 0 && camera_ctrl_instance != NULL) {
         playerDistance = horizontal_distance_squared(&player->position, &camera_ctrl_instance->pos);
         if (2.0f * horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < playerDistance) {
-            particle->enable();
+            particle->skip_next_run();
             return;
         }
-        particle->clear_active_flag();
+        particle->cancel_skip_next_run();
     }
 }

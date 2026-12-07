@@ -76,12 +76,12 @@ extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT];
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT];
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT];
 extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT];
-extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_offline_local_npc[DIFFICULTY_COUNT];
 extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT];
-extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_online_local_npc[DIFFICULTY_COUNT];
 extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT];
-extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_offline_local_npc[DIFFICULTY_COUNT];
 extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT];
-extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_online_local_npc[DIFFICULTY_COUNT];
 
 #endif

@@ -121,10 +121,10 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
 
-player_stats *bringer_boss_stats_handle;
-AttackParams *bringer_boss_stats_ptr_b;
-ActorParamBlock *bringer_object_handle;
-BringerParameters *df2_bringer_params;
+player_stats *bringer_stats_params;
+AttackParams *bringer_attack_params;
+ActorParamBlock *bringer_resistance_params;
+BringerParameters *bringer_movement_params;
 BmlResource *TObjEneDf2Bringer::resource_bundle;
 s32 df2_bringer_render_node_index;
 s32 df2_bringer_render_rotation_x;
@@ -164,15 +164,15 @@ void TObjEneDf2Bringer::load_resources() {
     } else {
         resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
     }
-    bringer_boss_stats_handle = register_boss(13);
-    bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
-    bringer_object_handle = register_object(13);
-    df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
+    bringer_stats_params = get_battle_stats_params(13);
+    bringer_attack_params = get_battle_attack_params(13);
+    bringer_resistance_params = get_battle_resistance_params(13);
+    bringer_movement_params = (BringerParameters *)get_battle_movement_params(13);
     df2_bringer_render_node_index = 0;
     df2_bringer_render_rotation_x = 0;
     df2_bringer_render_point_cursor = 0;
-    set_entry_value_clamped(4, df2_bringer_params->action4_speed);
-    set_entry_value_clamped(5, df2_bringer_params->action5_speed);
+    set_entry_value_clamped(4, bringer_movement_params->action4_speed);
+    set_entry_value_clamped(5, bringer_movement_params->action5_speed);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 7.0f, 14.0f, bringer_motion_actions[4].speed);
     df2_bringer_trail_buffer = sampled;
     {
@@ -265,7 +265,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
+    reset_hp(bringer_stats_params, bringer_attack_params, bringer_resistance_params);
     add_dark_attribute();
     this->movementParameters = &bringer_init_params;
     initialize_enemy_state(RT_INDEX_CHAOS_BRINGER);
@@ -407,20 +407,20 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     TObjPlayer *player;
     s32 i;
     hit = 0;
-    clear_battle_param_slots();
-    check_object_collisions();
+    clear_hit_actors();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
-            player = (TObjPlayer *)TObjPlayer::get_battle_param(i);
+            player = (TObjPlayer *)TObjPlayer::get_hit_actor(i);
             if (player == NULL) {
                 break;
             }
             if (obj_is_hit_receivable(player) && attack_target_history_add(attack_history, player) != 0) {
                 DirectAttackPayload h;
                 h.kind = ATTACK_KIND_PHYSICAL;
-                h.power = df2_bringer_params->rush_power;
+                h.power = bringer_movement_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
                 if (is_player_entity_id(player->get_entity_id())) {
                     if (check_v2_mode()) {
@@ -468,12 +468,12 @@ void TObjEneDf2Bringer::update_if_in_band() {
     }
 }
 
-// Without a held target (flag 8) it follows the linked position; a held target that is no
-// longer valid clears the flag.
+// Without a held target (flag 8) it re-acquires a target in range (update_target_acquisition, 300);
+// a held target that is no longer valid clears the flag.
 s32 TObjEneDf2Bringer::update_held_target() {
     s32 valid;
     if (!(status_flags & 8)) {
-        return update_linked_position(300.0f);
+        return update_target_acquisition(300.0f);
     }
     valid = enemy_validate_retained_target();
     if (valid == 0) {
@@ -492,7 +492,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
@@ -518,7 +518,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     s32 total;
     s32 i;
     s32 dmg;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -571,7 +571,7 @@ s32 TObjEneDf2Bringer::check_stage_advance() {
 void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        handle_state(reason);
+        update_init_state(reason);
         return;
     case STATE_HIDDEN:
         this->update_hidden_state(reason);
@@ -607,7 +607,7 @@ void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneDf2Bringer::handle_state(s32 reason) {
+void TObjEneDf2Bringer::update_init_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->set_next_mode(STATE_INIT);
@@ -631,7 +631,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         this->set_intangible();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(300.0f) != 0) {
+        if (this->update_target_acquisition(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)this->destination_direction.x,
@@ -669,7 +669,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(300.0f);
+        this->update_target_acquisition(300.0f);
         this->step++;
         switch (this->counter) {
         case EMERGE_STEP_WALK:
@@ -726,7 +726,7 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
         this->advance_animation();
         switch (this->step) {
         case FADE_OUT_STEP_WAIT_FOR_TARGET:
-            if (this->update_linked_position(300.0f) != 0) {
+            if (this->update_target_acquisition(300.0f) != 0) {
                 this->step = FADE_OUT_STEP_TARGET_FOUND;
             } else {
                 this->counter++;
@@ -766,7 +766,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             transition_enemy_state(STATE_FADE_OUT);
-        } else if (destination_distance >= (f32)df2_bringer_params->rush_distance && rush_count < 2) {
+        } else if (destination_distance >= (f32)bringer_movement_params->rush_distance && rush_count < 2) {
             transition_enemy_state(STATE_RUSH);
         } else if (step == WALK_STEP_IN_REACH) {
             transition_enemy_state(STATE_SLASH);
@@ -784,7 +784,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
         twist_angle =
             TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
-        prm = df2_bringer_params;
+        prm = bringer_movement_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
             t = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), t);
@@ -813,8 +813,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         status_flags &= ~7;
         step = RUSH_STEP_WIND_UP;
         counter = 0;
-        speed = df2_bringer_params->rush_speed;
-        fill_value_array(attack_history);
+        speed = bringer_movement_params->rush_speed;
+        clear_pointer_buffer(attack_history);
         set_active();
         break;
     case ENEMY_STATE_DECIDE:
@@ -856,14 +856,15 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             spawn_particle_if_in_band();
             hit = 0;
             if (enemy_probe_wall_ahead(destination_direction.x, destination_direction.z,
-                                       30.0f * df2_bringer_params->rush_speed) != 0) {
+                                       30.0f * bringer_movement_params->rush_speed) != 0) {
                 hit = 1;
             }
-            move_clamped_on_ground(destination_direction.x, destination_direction.z, df2_bringer_params->rush_speed);
+            move_clamped_on_ground(destination_direction.x, destination_direction.z,
+                                   bringer_movement_params->rush_speed);
             if (has_move_failures(1)) {
                 hit = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }
@@ -882,7 +883,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (hit != 0) {
                 step = RUSH_STEP_BRAKE;
                 counter = 0;
-                stagger_timer = df2_bringer_params->stagger_frames;
+                stagger_timer = bringer_movement_params->stagger_frames;
                 status_flags &= ~4;
                 set_next_mode(STATE_STAGGER);
                 play_sound_effect(remap_sound_for_area(0x4003B40E), &position, 0, 0);
@@ -930,7 +931,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         set_next_mode(STATE_WALK);
         status_flags &= ~3;
         status_flags |= 4;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         attack_trail->clear_segments();
         step = 0;
         counter = SLASH_STEP_SLASH;
@@ -981,7 +982,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
             break;
         case SLASH_STEP_RECOVER:
             step++;
-            if ((f32)step >= df2_bringer_params->slash_recover_frames) {
+            if ((f32)step >= bringer_movement_params->slash_recover_frames) {
                 counter = SLASH_STEP_DONE;
             }
             break;
@@ -1014,7 +1015,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
         if (emitter == NULL) {
             emitter = create_particle_emitter(&node_points[0], 256);
             if (emitter != NULL) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
         } else if (stagger_timer & 1) {
             emitter->set_position(&node_points[0]);
@@ -1084,10 +1085,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 if ((e = emitter) == NULL) {
                     emitter = create_particle_emitter(&node_points[3], 235);
                     if (emitter != NULL) {
-                        emitter->enable();
+                        emitter->skip_next_run();
                     }
                 } else if (frame < 11.0f || frame > 28.0f) {
-                    e->enable();
+                    e->skip_next_run();
                 } else {
                     e->set_position(&node_points[3]);
                 }
@@ -1136,7 +1137,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 }
             }
             if (is_passing_frame(14.0f)) {
-                f32 spd = (f32)df2_bringer_params->shot_speed;
+                f32 spd = (f32)bringer_movement_params->shot_speed;
                 if (drained_tp > 150) {
                     spd *= 2.0f;
                 } else if (drained_tp > 70) {
@@ -1153,10 +1154,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     ang.z = -ANGLE_DEGREES(90);
                     emitter->set_flags(2);
                     emitter->set_direction(&ang);
-                    emitter->enable();
+                    emitter->skip_next_run();
                 }
             } else if (frame < 7.0f || frame > 14.0f) {
-                e->enable();
+                e->skip_next_run();
             } else {
                 e->set_position(&node_points[2]);
             }

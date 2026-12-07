@@ -75,8 +75,8 @@ struct TWindowSubItem : public TObject {
 
     static const char *class_name;
     void set_displayed_item(s32 id);
-    void use_selected_item();
-    void close_windows(item_sort_mode mode);
+    void swap_selected_items();
+    void apply_sort_mode(item_sort_mode mode);
     void exec_item_command(s32 item_id, s32 command);
     void set_cursor_row_for_mode(s32 mode);
     void draw_slot(TWindowMenu *titled_window_menu, s32 item_id);

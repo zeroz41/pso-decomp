@@ -6,7 +6,7 @@
 
 struct QuestBinHeader;
 
-// Which of the two quest managers a script runs under. TObjMesBase::messageBank and the quest collision triggers'
+// Which of the two quest managers a script runs under. TObjMesBase::manager_kind and the quest collision triggers'
 // manager_kind (set_params entries clamped to this range) pick one the same way. TObjMesBase::debug_draw_label
 // prints them as "QUEST" and "RICO".
 enum quest_manager_kind {

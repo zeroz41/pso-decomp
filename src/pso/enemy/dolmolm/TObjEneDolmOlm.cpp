@@ -173,8 +173,8 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &dolmolm_collision_bodies[variant], 1);
-    bind_enemy_combat_stats(dolm_olm_combat_stat_id_pair[variant], dolm_olm_shared_handler_ids[variant],
-                            dolm_olm_registered_object_ids[variant]);
+    bind_enemy_combat_stats(dolm_olm_stats_params[variant], dolm_olm_attack_params[variant],
+                            dolm_olm_resistance_params[variant]);
     movementParameters = &dolmolm_movement_params[variant];
     referenceHp = hp;
     advance_position();
@@ -205,10 +205,10 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     appearing = 1;
     attack_traces[0] = TAttackTraceStrip::create(0xA0303030, col);
     attack_traces[1] = TAttackTraceStrip::create(0xA0303030, col);
-    far_move_speed = dolm_olm_behavior_params_by_variant[variant]->params[0];
-    far_anim_speed = dolm_olm_behavior_params_by_variant[variant]->params[1];
-    near_move_speed = dolm_olm_behavior_params_by_variant[variant]->params[2];
-    near_anim_speed = dolm_olm_behavior_params_by_variant[variant]->params[3];
+    far_move_speed = dolm_olm_battle_movement_params[variant]->params[0];
+    far_anim_speed = dolm_olm_battle_movement_params[variant]->params[1];
+    near_move_speed = dolm_olm_battle_movement_params[variant]->params[2];
+    near_anim_speed = dolm_olm_battle_movement_params[variant]->params[3];
     requested_action = 1;
     retreat_distance = 0.0f;
     enable_motion_blend();
@@ -247,18 +247,18 @@ void TObjEneDolmOlm::load_shared_resources() {
         dolm_olm_resource_bundle->models->model,
         (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
     clear_motion_packed_rotation();
-    dolm_olm_combat_stat_id_pair = new player_stats *[2];
-    dolm_olm_shared_handler_ids = new AttackParams *[2];
-    dolm_olm_registered_object_ids = new ActorParamBlock *[2];
-    dolm_olm_behavior_params_by_variant = new DolmOlmBehaviorParams *[2];
-    dolm_olm_combat_stat_id_pair[0] = register_boss(79);
-    dolm_olm_combat_stat_id_pair[1] = register_boss(80);
-    dolm_olm_shared_handler_ids[0] = dispatch_shared_handler_b(84);
-    dolm_olm_shared_handler_ids[1] = dispatch_shared_handler_b(85);
-    dolm_olm_registered_object_ids[0] = register_object(78);
-    dolm_olm_registered_object_ids[1] = register_object(79);
-    dolm_olm_behavior_params_by_variant[0] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(78);
-    dolm_olm_behavior_params_by_variant[1] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(79);
+    dolm_olm_stats_params = new player_stats *[2];
+    dolm_olm_attack_params = new AttackParams *[2];
+    dolm_olm_resistance_params = new ActorParamBlock *[2];
+    dolm_olm_battle_movement_params = new DolmOlmBehaviorParams *[2];
+    dolm_olm_stats_params[0] = get_battle_stats_params(79);
+    dolm_olm_stats_params[1] = get_battle_stats_params(80);
+    dolm_olm_attack_params[0] = get_battle_attack_params(84);
+    dolm_olm_attack_params[1] = get_battle_attack_params(85);
+    dolm_olm_resistance_params[0] = get_battle_resistance_params(78);
+    dolm_olm_resistance_params[1] = get_battle_resistance_params(79);
+    dolm_olm_battle_movement_params[0] = (DolmOlmBehaviorParams *)get_battle_movement_params(78);
+    dolm_olm_battle_movement_params[1] = (DolmOlmBehaviorParams *)get_battle_movement_params(79);
     dolm_olm_effect_render_state = 0;
     {
         s16 ids[2] = { 69, 79 };
@@ -272,21 +272,21 @@ void TObjEneDolmOlm::load_shared_resources() {
 }
 
 void TObjEneDolmOlm::free_shared_resources() {
-    if (dolm_olm_combat_stat_id_pair != NULL) {
-        delete[] dolm_olm_combat_stat_id_pair;
-        dolm_olm_combat_stat_id_pair = NULL;
+    if (dolm_olm_stats_params != NULL) {
+        delete[] dolm_olm_stats_params;
+        dolm_olm_stats_params = NULL;
     }
-    if (dolm_olm_shared_handler_ids != NULL) {
-        delete[] dolm_olm_shared_handler_ids;
-        dolm_olm_shared_handler_ids = NULL;
+    if (dolm_olm_attack_params != NULL) {
+        delete[] dolm_olm_attack_params;
+        dolm_olm_attack_params = NULL;
     }
-    if (dolm_olm_registered_object_ids != NULL) {
-        delete[] dolm_olm_registered_object_ids;
-        dolm_olm_registered_object_ids = NULL;
+    if (dolm_olm_resistance_params != NULL) {
+        delete[] dolm_olm_resistance_params;
+        dolm_olm_resistance_params = NULL;
     }
-    if (dolm_olm_behavior_params_by_variant != NULL) {
-        delete[] dolm_olm_behavior_params_by_variant;
-        dolm_olm_behavior_params_by_variant = NULL;
+    if (dolm_olm_battle_movement_params != NULL) {
+        delete[] dolm_olm_battle_movement_params;
+        dolm_olm_battle_movement_params = NULL;
     }
     if (dolm_olm_right_attack_samples != NULL) {
         delete dolm_olm_right_attack_samples;
@@ -535,7 +535,7 @@ void TObjEneDolmOlm::update_retreat() {
     default:
     case RETREAT_PHASE_RETREAT:
         if (target != NULL) {
-            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+            if (test_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if ((f32)home_chase_frames++ < 60.0f) {
                     VecCopy(&v, &home_position);
                 } else {
@@ -580,7 +580,7 @@ void TObjEneDolmOlm::update_retreat() {
         mode = MODE_APPROACH;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         update_target_near_flag();
         select_move_speed();
         break;
@@ -597,8 +597,8 @@ void TObjEneDolmOlm::update_special_attack() {
         TObjPlayer *tgt = get_player_by_client_id(targetId);
         f32 d = horizontal_distance_squared(&tgt->position, &position);
         if (tgt != 0 && tgt->get_floor() == get_current_floor() &&
-            d < dolm_olm_behavior_params_by_variant[variant]->special_range *
-                    dolm_olm_behavior_params_by_variant[variant]->special_range) {
+            d < dolm_olm_battle_movement_params[variant]->special_range *
+                    dolm_olm_battle_movement_params[variant]->special_range) {
             target = tgt;
         } else {
             target = 0;
@@ -632,7 +632,7 @@ void TObjEneDolmOlm::update_special_attack() {
                     requested_action = 2;
                     actorFlags &= ~0x200000;
                     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-                    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+                    clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
                 }
             } else {
                 phase = 1;
@@ -646,7 +646,7 @@ void TObjEneDolmOlm::update_special_attack() {
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
             if (turn_toward_direction(movementParameters->turn_speed, &v) <
-                dolm_olm_behavior_params_by_variant[variant]->special_angle) {
+                dolm_olm_battle_movement_params[variant]->special_angle) {
                 phase = 3;
                 requested_action = 12;
                 play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
@@ -668,7 +668,7 @@ void TObjEneDolmOlm::update_special_attack() {
             subtract_vector(&v, &body_center);
             a = angle_difference_abs(rotation.y, (s32)(dolmolm_radians_to_angle[0] * atan2_float(v.x, v.z)));
             d = horizontal_distance_squared(&target->position, &position);
-            t = dolm_olm_behavior_params_by_variant[variant];
+            t = dolm_olm_battle_movement_params[variant];
             if (a < t->special_angle && d < t->special_range * t->special_range) {
                 u16 id = target->get_entity_id();
                 if (!((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
@@ -676,7 +676,7 @@ void TObjEneDolmOlm::update_special_attack() {
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
                         !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {
                         TObjPlayer::play_effect(
-                            pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
+                            pl, (s32)(30.0f * (f32)dolm_olm_battle_movement_params[variant]->special_power), 2);
                     }
                 }
             }
@@ -692,7 +692,7 @@ void TObjEneDolmOlm::update_special_attack() {
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
     update_collisions();
@@ -727,7 +727,7 @@ void TObjEneDolmOlm::run_idle_action() {
         this->phase = 0;
         request_stand_action();
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -747,7 +747,7 @@ void TObjEneDolmOlm::run_move_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
+        clear_collision_body_flags(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case MODE_GROUP_CHASE:
         requested_action = 5;
@@ -757,7 +757,7 @@ void TObjEneDolmOlm::run_move_action() {
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
+        clear_collision_body_flags(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case MODE_TURN_TOWARD_TARGET:
     case MODE_APPROACH:
@@ -789,7 +789,7 @@ void TObjEneDolmOlm::run_attack_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     default:
         id = targetId;
@@ -801,8 +801,8 @@ void TObjEneDolmOlm::run_attack_action() {
                 dist_sq = horizontal_distance_squared(&player->position, &position);
                 height_diff = fabs_float(player->position.y - position.y);
                 if (player->get_floor() == get_current_floor()) {
-                    if (dist_sq < dolm_olm_behavior_params_by_variant[variant]->special_range *
-                                      dolm_olm_behavior_params_by_variant[variant]->special_range &&
+                    if (dist_sq < dolm_olm_battle_movement_params[variant]->special_range *
+                                      dolm_olm_battle_movement_params[variant]->special_range &&
                         random_ratio() < special_attack_chance) {
                         start_special = 1;
                     }
@@ -819,7 +819,7 @@ void TObjEneDolmOlm::run_attack_action() {
             phase = 0;
             set_actor_flags(0x200000);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             return;
         }
         if (height_diff < 20.0f) {
@@ -832,7 +832,7 @@ void TObjEneDolmOlm::run_attack_action() {
             }
             set_actor_flags(0x200000);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         }
         break;
     }
@@ -1004,10 +1004,10 @@ void TObjEneDolmOlm::reset_count() {
 __declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 
-player_stats **dolm_olm_combat_stat_id_pair;
-AttackParams **dolm_olm_shared_handler_ids;
-ActorParamBlock **dolm_olm_registered_object_ids;
-DolmOlmBehaviorParams **dolm_olm_behavior_params_by_variant;
+player_stats **dolm_olm_stats_params;
+AttackParams **dolm_olm_attack_params;
+ActorParamBlock **dolm_olm_resistance_params;
+DolmOlmBehaviorParams **dolm_olm_battle_movement_params;
 BmlResource *dolm_olm_resource_bundle;
 SampledMotionPoints *dolm_olm_left_attack_samples;
 SampledMotionPoints *dolm_olm_right_attack_samples;

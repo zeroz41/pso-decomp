@@ -231,11 +231,11 @@ void TOTrapAncient01::update_springing() {
         mode = MODE_HOLDING;
         scale.y = 0.0f;
         calc_attach_pos();
-        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
-                                        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
-                                        COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
-                                        COLLISION_BODY_NO_LOCK_ON);
-        set_indexed_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
+        clear_collision_body_flags(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                          COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                          COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                          COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         spawn_particle_effect(&position, 143);
         spawn_particle_effect(&position, 143);
@@ -249,7 +249,7 @@ void TOTrapAncient01::update_springing() {
                 if (dist < this->dist * this->dist) {
                     if (target->is_locally_controlled()) {
                         send_6x2C_impose_hold(this->dist, player, &position, -1, 0);
-                        obj_set_flag_20000(player);
+                        disable_actions(player);
                     }
                 } else {
                     this->player = NO_ENTITY_ID;
@@ -269,18 +269,18 @@ void TOTrapAncient01::update_holding() {
     damage_timer -= 1.0f;
     if (damage_timer < 0.0f) {
         bodies->radius = 15.0f;
-        set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
-        clear_battle_param_slots();
-        check_object_collisions();
+        set_collision_body_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
+        clear_hit_actors();
+        check_player_collisions();
         for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
+            p = TObjPlayer::get_hit_actor(i);
             if (p == NULL) {
                 break;
             }
             if (!obj_is_hit_receivable(p)) {
                 break;
             }
-            if (!p->check_value_equals(TObjPlayer_name)) {
+            if (!p->has_name(TObjPlayer_name)) {
                 break;
             }
             p->receive_direct_attack(this, payload, NULL, -1, -1);
@@ -434,7 +434,7 @@ void TOTrapAncient01::release_trapped_player() {
                 if (player->check_player_flag1()) {
                     send_release_hold(player);
                 }
-                obj_clear_flag30_20000(player);
+                enable_actions(player);
             }
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
@@ -443,7 +443,7 @@ void TOTrapAncient01::release_trapped_player() {
             if (player->check_player_flag1()) {
                 send_release_hold(player);
             }
-            obj_clear_flag30_20000(player);
+            enable_actions(player);
         }
     }
 }

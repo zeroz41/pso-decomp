@@ -13,7 +13,7 @@ TObjCollidable *find_active_entity_by_id(u16 id) {
 }
 
 TObjCollidable *get_valid_target_player(int id) {
-    TObjCollidable *player = TObjPlayer::get_battle_param(id);
+    TObjCollidable *player = TObjPlayer::get_hit_actor(id);
     if (TObjCollidable::is_valid_and_active(player)) {
         return player;
     }

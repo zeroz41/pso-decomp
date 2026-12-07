@@ -42,10 +42,10 @@ CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
                                           COLLISION_SHAPE_SPHERE,
                                           COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 
-__declspec(section ".data") player_stats *TObjEneRe4Bit_boss_handles[2];
-__declspec(section ".data") AttackParams *TObjEneRe4Bit_attack_handles[2];
-__declspec(section ".data") ActorParamBlock *TObjEneRe4Bit_resistance_handles[2];
-__declspec(section ".data") void *TObjEneRe4Bit_behavior_params[2];
+__declspec(section ".data") player_stats *re4_bit_stats_params[2];
+__declspec(section ".data") AttackParams *re4_bit_attack_params[2];
+__declspec(section ".data") ActorParamBlock *re4_bit_resistance_params[2];
+__declspec(section ".data") void *re4_bit_movement_params[2];
 
 void TObjEneRe4Bit::apply_defense_stat_status(DirectAttackPayload *) {}
 
@@ -70,10 +70,10 @@ void TObjEneRe4Bit::load_resources() {
     re4_bit_model = sorcerer_bml_resource->models[1].model;
     re4_bit_texture_list = sorcerer_bml_resource->models[0].texlist;
     for (i = 0; i < 2; i++) {
-        TObjEneRe4Bit_boss_handles[i] = register_boss(re4_bit_base_param_ids[i]);
-        TObjEneRe4Bit_attack_handles[i] = dispatch_shared_handler_b(re4_bit_attack_param_ids[i]);
-        TObjEneRe4Bit_resistance_handles[i] = register_object(re4_bit_resistance_param_ids[i]);
-        TObjEneRe4Bit_behavior_params[i] = dispatch_shared_handler_a(re4_bit_behavior_param_ids[i]);
+        re4_bit_stats_params[i] = get_battle_stats_params(re4_bit_stats_param_ids[i]);
+        re4_bit_attack_params[i] = get_battle_attack_params(re4_bit_attack_param_ids[i]);
+        re4_bit_resistance_params[i] = get_battle_resistance_params(re4_bit_resistance_param_ids[i]);
+        re4_bit_movement_params[i] = get_battle_movement_params(re4_bit_movement_param_ids[i]);
     }
 }
 
@@ -113,7 +113,7 @@ void TObjEneRe4Bit::init() {
     texlist = re4_bit_texture_list;
     init_model(&re4_bit_model_node_desc, 1);
     i = enabled == 1 ? 0 : 1;
-    reset_hp(TObjEneRe4Bit_boss_handles[i], TObjEneRe4Bit_attack_handles[i], TObjEneRe4Bit_resistance_handles[i]);
+    reset_hp(re4_bit_stats_params[i], re4_bit_attack_params[i], re4_bit_resistance_params[i]);
     add_dark_attribute();
     movementParameters = &re4_bit_init_params;
     if (enabled == 1) {

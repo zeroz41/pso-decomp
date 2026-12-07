@@ -71,7 +71,7 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
     if (owner == NULL) {
         return 0;
     }
-    clear_battle_param_slots();
+    clear_hit_actors();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
         mask |= COLLISION_BODY_TOUCHES_PLAYER;
@@ -82,7 +82,7 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
     }
     if (bodies->flags & mask) {
         for (i = 0; i < 16; i++) {
-            t = TObjPlayer::get_battle_param(i);
+            t = TObjPlayer::get_hit_actor(i);
             if (t == NULL) {
                 break;
             }
@@ -121,7 +121,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
     if (owner == NULL) {
         return 0;
     }
-    clear_battle_param_slots();
+    clear_hit_actors();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
         mask |= COLLISION_BODY_TOUCHES_PLAYER;
@@ -132,7 +132,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
     }
     if (bodies->flags & mask) {
         for (i = 0; i < 16; i++) {
-            t = TObjPlayer::get_battle_param(i);
+            t = TObjPlayer::get_hit_actor(i);
             if (t == NULL) {
                 break;
             }
@@ -176,7 +176,7 @@ void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *r
         rec = &target->bodies[i];
         if (rec->flags & 0x04000000) {
             target->receive_direct_attack(owner, *attack, rec, -1, -1);
-            if (!target->obj_isState2_324()) {
+            if (!target->is_remotely_controlled()) {
                 area_attack_apply_recoil(target, *recoil);
             }
             return;
@@ -186,7 +186,7 @@ void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *r
 
 void TAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *recoil) {
     target->receive_physical_attack((TObjChara *)owner, 1.0f);
-    if (!target->obj_isState2_324()) {
+    if (!target->is_remotely_controlled()) {
         this->area_attack_apply_recoil(target, *recoil);
     }
 }

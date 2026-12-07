@@ -69,7 +69,7 @@ void TFontSmallHelp::render() {
     u32 rgba;
 
     player = get_player_by_client_id(player_id);
-    if (player != NULL && player->is_body_collision_inactive()) {
+    if (player != NULL && player->is_hidden()) {
         return;
     }
     Vec forward = help_text_forward;

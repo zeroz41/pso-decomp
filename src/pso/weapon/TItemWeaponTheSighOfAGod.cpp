@@ -33,20 +33,20 @@ void TItemWeaponTheSighOfAGod::on_equipped() {
 }
 
 void TItemWeaponTheSighOfAGod::emit_marker_effects() {
-    CapturedTargetList *state;
+    CapturedTargetList *lockon_targets;
     TargetCursorRecord *record;
     s32 i;
     CapturedTarget *entry;
 
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         get_joint_position(0, &cast_point);
-        state = owner->get_extended_state();
-        if (state != 0) {
-            targets.count = state->get_captured_target_count();
+        lockon_targets = owner->get_lockon_targets();
+        if (lockon_targets != 0) {
+            targets.count = lockon_targets->get_captured_target_count();
             record = targets.records;
             i = 0;
             do {
-                entry = state->get_captured_target_entry(i);
+                entry = lockon_targets->get_captured_target_entry(i);
                 if (entry != NULL) {
                     record->id = entry->uid;
                     record->flag = entry->collider_index;

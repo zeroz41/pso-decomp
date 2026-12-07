@@ -348,7 +348,7 @@ void TBoss2Tentacle::run_task() {
                 attack_phase = ATTACK_HOLD;
                 boss = TBoss2DeRolLe::get_instance();
                 if (boss != NULL) {
-                    boss->emit_effect_and_step(&pos);
+                    boss->emit_tentacle_hit_effect(&pos);
                 }
                 play_sound_effect(0x4003A507, &pos, 0, 0);
             }

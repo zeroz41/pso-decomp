@@ -30,7 +30,7 @@ public:
     void set_cursor_index_2();
     // Requests state value - 1 (a state_id plus one) for run_task to switch to; 0 cancels the request.
     void request_state(s32 value);
-    void set_index_and_close_status(TAdChrSelPlayerGC_layout_mode mode);
+    void set_layout_mode(TAdChrSelPlayerGC_layout_mode mode);
     void set_status_value(s32 value);
     virtual void run_task();
     virtual void render();

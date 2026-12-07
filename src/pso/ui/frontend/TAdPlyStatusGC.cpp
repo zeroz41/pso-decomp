@@ -55,7 +55,7 @@ NJS_POINT2 ply_status_window_points_first[3] = { { 4.0f, 42.0f }, { 4.0f, 62.0f 
 // The value column format_status_strings fills.
 NJS_POINT2 ply_status_window_points_second[3] = { { 60.0f, 42.0f }, { 60.0f, 62.0f }, { 60.0f, 82.0f } };
 
-TAdGuideButtonGC *TAdPlyStatusGC::get_player_index() {
+TAdGuideButtonGC *TAdPlyStatusGC::get_guide_button() {
     return guide_button_instance;
 }
 
@@ -94,7 +94,7 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[1].duration = 30;
     create_guide_button(this, buttons);
     {
-        TAdGuideButtonGC *guide_button = get_player_index();
+        TAdGuideButtonGC *guide_button = get_guide_button();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -127,7 +127,7 @@ void TAdPlyStatusGC::close_window() {
         window = NULL;
     }
     {
-        TAdGuideButtonGC *guide_button = get_player_index();
+        TAdGuideButtonGC *guide_button = get_guide_button();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -142,12 +142,12 @@ void TAdPlyStatusGC::update_shown() {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }
-        guide_button = get_player_index();
+        guide_button = get_guide_button();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[0]);
         }
-        port = get_status();
+        port = get_status_window_port();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_HIDDEN;
         }
@@ -163,12 +163,12 @@ void TAdPlyStatusGC::update_hidden() {
         window = NULL;
     }
     if ((s32)window_offset_index < 3) {
-        guide_button = get_player_index();
+        guide_button = get_guide_button();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[1]);
         }
-        port = get_status();
+        port = get_status_window_port();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_SHOWN;
         }
@@ -225,7 +225,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         if (summary != 0) {
             time = summary->play_time;
         }
-        plate = TAdMultiPlyChrSelectGC::get_card_instance();
+        plate = TAdMultiPlyChrSelectGC::get_ply_plate_instance();
         if (plate != NULL) {
             if (is_secondary_slot_active(plate->get_active_card_slot())) {
                 c = TAdSinglePlyChrSelectGC::get_entry(plate->get_active_card_slot());

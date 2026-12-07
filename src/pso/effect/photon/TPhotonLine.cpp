@@ -63,11 +63,11 @@ void TPhotonLine::run_task() {
         queue_destruction();
         return;
     }
-    clear_battle_param_slots();
+    clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
-            player = TObjPlayer::get_battle_param(i);
+            player = TObjPlayer::get_hit_actor(i);
             if (player == NULL) {
                 break;
             }

@@ -8,9 +8,11 @@ void cleanup_online_lobby_scene(void);
 void send_and_handle();
 void blocking_vsync();
 void start_udp_test_game();
-void update_camera_state();
+void run_online_lobby_frame();
 
-// Set when the player leaves the lobby floor; the lobby scene reloads the floor while it is 1.
+// Set by the city area warp confirm, the battle end cleanup and a lobby player leaving: while it is 1 the lobby
+// packet handlers wait and run_online_non_quest_frame runs reload_lobby_floor_scene (floor_reload_pending:
+// reload_floor_scene).
 extern s16 lobby_floor_reload_pending;
 void init_chr_select();
 void reset_to_chr_select();

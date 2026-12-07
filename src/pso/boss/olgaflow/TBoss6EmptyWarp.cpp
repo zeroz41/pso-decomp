@@ -44,7 +44,7 @@ void TBoss6EmptyWarp::run_task() {
     warp_delay += 1;
     if (warp_delay > 3) {
         init_warp();
-        if (TBoss6Thanks::is_ship_door_ready()) {
+        if (TBoss6Thanks::is_thanks_pending()) {
             TBoss6Thanks::create();
             play_area_music("T2.adx");
         } else {

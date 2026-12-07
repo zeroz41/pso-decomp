@@ -211,7 +211,7 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
     shake_active = 0;
     state_timer = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_DEFEATED);
-    TBoss6Thanks::try_dispatch_darkfalz_phase();
+    TBoss6Thanks::try_set_thanks_ready();
     TBoss6Demo21_TYPE2_DEAD::create(this, &target);
 }
 

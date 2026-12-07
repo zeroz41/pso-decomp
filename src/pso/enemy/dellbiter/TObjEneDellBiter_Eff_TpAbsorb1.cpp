@@ -51,7 +51,7 @@ void TObjEneDellBiter_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (target->obj_isState2_324()) {
+    if (target->is_remotely_controlled()) {
         queue_destruction();
         return;
     }
@@ -82,7 +82,7 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, 
     bodies->shape = COLLISION_SHAPE_BOX;
     Angle3 angles = { 0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
     effect = create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
-    effect->clear_active_flag();
+    effect->cancel_skip_next_run();
 }
 
 TObjEneDellBiter_Eff_TpAbsorb1::~TObjEneDellBiter_Eff_TpAbsorb1() {
@@ -120,7 +120,7 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
         VecCopy(&position, &destination);
         bodies->half_width = 2.5f;
         bodies->radius = 2.5f;
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
             queue_destruction();
             return;

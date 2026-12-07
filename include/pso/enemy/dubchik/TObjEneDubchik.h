@@ -17,7 +17,7 @@ extern BmlResource *dubchik_resource;
 extern NJS_TEXLIST *dubchik_texlist;
 }
 
-// The record dispatch_shared_handler_a(27 + variant) returns (DarkGunner's layout).
+// The record get_battle_movement_params(27 + variant) returns (DarkGunner's layout).
 struct TObjEneDubchikBehaviorParams {
     f32 float_params[6]; // 0/4 scratch01/02 motion speed, 1/5 attack range (whole/collapsed), 2 collapsed chase
                          // speed, 3 walk02 motion speed
@@ -92,7 +92,7 @@ public:
     void start_dying();
     void update_dying();
     void set_flag_start_effect();
-    void clear_state7_flag();
+    void cancel_appearance();
     void set_invuln_flags();
     void clear_invuln_flags();
     s32 undo_large_move(); // back to prev_position after an xz step over 50

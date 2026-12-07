@@ -94,7 +94,7 @@ void TBoss5GryphonTornado::run_task() {
     Vec v;
     CsnHit *r;
     f32 h;
-    if (this->gryphon->get_flag_bit6() != 0) {
+    if (this->gryphon->has_dead_flag() != 0) {
         queue_destruction();
         return;
     }
@@ -158,13 +158,13 @@ void TBoss5GryphonTornado::run_task() {
         break;
     case STATE_ENDING:
         if (this->particles[0] != NULL) {
-            this->particles[0]->enable();
+            this->particles[0]->skip_next_run();
         }
         if (this->particles[1] != NULL) {
-            this->particles[1]->enable();
+            this->particles[1]->skip_next_run();
         }
         if (this->particles[2] != NULL) {
-            this->particles[2]->enable();
+            this->particles[2]->skip_next_run();
         }
         if (this->timer > 60) {
             queue_destruction();

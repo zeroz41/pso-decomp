@@ -161,7 +161,7 @@ void TWindowSubShortCut::run_task() {
                                                         (s32 *)&this->chat_submission);
         }
         if (this->confirm_window == NULL) {
-            this->confirm_window = open_confirm_prompt();
+            this->confirm_window = open_register_confirm_prompt();
         }
         this->state = STATE_REGISTER_CONFIRM;
     case STATE_REGISTER_CONFIRM:
@@ -182,7 +182,7 @@ void TWindowSubShortCut::run_task() {
     case STATE_DELETE:
         this->menu->open();
         if (this->confirm_window == NULL) {
-            this->confirm_window = open_confirm_message();
+            this->confirm_window = open_delete_confirm_prompt();
         }
         this->state = STATE_DELETE_CONFIRM;
     case STATE_DELETE_CONFIRM:
@@ -229,7 +229,7 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     return list;
 }
 
-TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
+TWindowMessageYesNo *TWindowSubShortCut::open_register_confirm_prompt() {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SHORTCUT_REGISTER_PROMPT)),
@@ -238,7 +238,7 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
     return dialog;
 }
 
-TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
+TWindowMessageYesNo *TWindowSubShortCut::open_delete_confirm_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);

@@ -57,7 +57,7 @@ void TItemWeaponSRankJCutter::emit_marker_effects() {
     tec.model = second_model;
     tec.attack_kind = owner->attack_state.get_validated_attack_kind();
     tec.combo_stage = owner->attack_state.get_validated_attack_stage();
-    tec.damage_multiplier = owner->query_extended_state();
+    tec.damage_multiplier = owner->get_attack_damage_scale();
     tec.color.a = 1.0f;
     tec.color.r = 0.6f;
     tec.color.g = 0.5f;

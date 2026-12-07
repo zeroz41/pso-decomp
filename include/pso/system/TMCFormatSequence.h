@@ -25,7 +25,7 @@ public:
     state_id state;
     s32 card_slot;     // the card channel probed and formatted
     s32 message_group; // get_localized_text_entry(message_group, message_id):
-    s32 message_id;    // the question open_windows shows
+    s32 message_id;    // the question update_open_prompt shows
     TWindowMessagePage *message_window;
     TWindowMenu *confirm_menu; // init_shop_judgment_window's yes/no menu
 
@@ -35,11 +35,11 @@ public:
 
     void close_window();
     void show_message(const char *text, s32 flags);
-    void check_memcard_load_result();
-    void process_format_result();
-    void open_windows();
-    void wait_confirm_and_finish();
-    void update_wait_confirm();
+    void update_formatting();
+    void update_format_confirm();
+    void update_open_prompt();
+    void update_error_ack();
+    void update_done_ack();
 };
 
 #endif

@@ -58,10 +58,10 @@ CollisionBody bal_claw_claw_collision_body_template = { { 0.0f, 18.0f, 0.0f },
                                                         { 0.0f, 0.0f, 0.0f },
                                                         0.0f };
 
-player_stats *balclaw_claw_base_params[1];
+player_stats *balclaw_claw_stats_params[1];
 AttackParams *balclaw_claw_attack_params[1];
 ActorParamBlock *balclaw_claw_resistance_params[1];
-BalClawBehaviorParams *balclaw_claw_behavior_params[1];
+BalClawBehaviorParams *balclaw_claw_movement_params[1];
 
 const char *balclaw_claw_class_name = "TObjEneBalClawClaw";
 
@@ -102,7 +102,7 @@ void TObjEneBalClawClaw::init() {
     init_collision_body_parts(this, &bal_claw_claw_collision_body_template, 1);
     this->variant = 0;
     this->movementParameters = &balclaw_claw_movement;
-    this->bind_enemy_combat_stats(balclaw_claw_base_params[0], balclaw_claw_attack_params[0],
+    this->bind_enemy_combat_stats(balclaw_claw_stats_params[0], balclaw_claw_attack_params[0],
                                   balclaw_claw_resistance_params[0]);
     this->load_params();
     this->requested_action = 0;
@@ -308,7 +308,7 @@ void TObjEneBalClawClaw::update_chase() {
         find_target_in_range(250.0f);
         if (targetId != NO_ENTITY_ID) {
             actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
-            clear_flags_30();
+            clear_untargetable_invulnerable();
             state = requested_action = 1;
         } else {
             reset_active_state();
@@ -573,7 +573,7 @@ void TObjEneBalClawClaw::update_follow_parent() {
         enemy_turn_half_toward_dest(this);
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         break;
     }
     }

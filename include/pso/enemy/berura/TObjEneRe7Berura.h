@@ -48,16 +48,16 @@ enum {
 struct TObjEneRe7Berura : public TObjEneDD_ST {
     // The mode numbers, by what their handler in dispatch_action does.
     enum state_id {
-        STATE_INIT = 0,      // handle_message_transition: straight on to the fade-in
-        STATE_FADE_IN = 1,   // state_attack: body_fade.start_fade_in
+        STATE_INIT = 0,      // update_init_state: straight on to the fade-in
+        STATE_FADE_IN = 1,   // update_fade_in_state: body_fade.start_fade_in
         STATE_HIDDEN = 2,    // update_hidden_state
         STATE_EMERGE = 3,    // update_emerge_state
         STATE_WALK = 4,      // update_walk_state
         STATE_PUNCH = 5,     // update_punch_state
         STATE_MELEE = 6,     // update_melee_state
-        STATE_DIZZY = 7,     // run_flash_warning_state: lasts get_dizzy_duration, entered when is_over_limit
-        STATE_NO_TARGET = 8, // handle_state: entered when current_target is NULL
-        STATE_CONFUSED = 9,  // state_patrol: entered when is_confused
+        STATE_DIZZY = 7,     // update_dizzy_state: lasts get_dizzy_duration, entered when is_over_limit
+        STATE_NO_TARGET = 8, // update_no_target_state: entered when current_target is NULL
+        STATE_CONFUSED = 9,  // update_confused_state: entered when is_confused
         STATE_DAMAGE = 10,   // update_damage_state
         STATE_DEATH = 11,    // update_death_state
     };
@@ -114,19 +114,19 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
     void render();
     void run_task();
     virtual void dispatch_action(u32 state, s32 reason);
-    void handle_message_transition(s32 msg);
-    void state_attack(s32 reason);
+    void update_init_state(s32 reason);
+    void update_fade_in_state(s32 reason);
     void update_hidden_state(s32 reason);
     void update_emerge_state(s32 reason);
     void update_walk_state(s32 reason);
     void update_punch_state(s32 reason);
     void update_melee_state(s32 reason);
-    void run_flash_warning_state(s32 reason);
-    void handle_state(s32 reason);
-    void state_patrol(s32 reason);
+    void update_dizzy_state(s32 reason);
+    void update_no_target_state(s32 reason);
+    void update_confused_state(s32 reason);
     void update_damage_state(s32 reason);
     void update_death_state(s32 reason);
-    s32 check_death_trigger();
+    s32 check_confused();
     void play_band_sound();
     void reload_stats_from_tables();
     void reload_base_stats();

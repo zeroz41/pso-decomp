@@ -618,7 +618,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     }
     hit.kind = ATTACK_KIND_SLOW;
     hit.power = 0.0f;
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
             !(p->appearance.classFlags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
@@ -659,8 +659,8 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     velocity.z = 1.2f * cos_table_lookup(ang) / scale;
     velocity.y = -6.0f / scale;
     speed = 6.0f;
-    damage = dispatch_shared_handler_a(56)->values.integers[4];
-    homing_rate = dispatch_shared_handler_a(56)->values.floats[0];
+    damage = get_battle_movement_params(56)->values.integers[4];
+    homing_rate = get_battle_movement_params(56)->values.floats[0];
     if (homing_rate < 0.0f || homing_rate > 1.0f) {
         homing_rate = 0.5f;
     }

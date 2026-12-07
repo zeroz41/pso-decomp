@@ -305,13 +305,13 @@ void TOMine::submit_cursor_target(s32 client) {
 void TOMine::detonate() {
     s32 i;
     TObjChara *obj;
-    set_indexed_flags(0, COLLISION_BODY_LOW);
+    set_collision_body_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
-    clear_battle_param_slots();
-    this->check_object_collisions();
+    clear_hit_actors();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
     for (i = 0; i < 16; i++) {
-        obj = TObjPlayer::get_battle_param(i);
+        obj = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
             f32 r = obj->receive_direct_attack(this, pair, NULL, -1, -1);
@@ -321,7 +321,7 @@ void TOMine::detonate() {
         }
     }
     this->mode = MODE_DETONATED;
-    this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->receive_physical_attack(0, 1.0f);
 }
 
@@ -360,8 +360,8 @@ void TOMine::trigger_group() {
         for (i = registered_enemy_count; i < entity_table_count; i++) {
             mine = static_cast<TOMine *>(static_cast<TObject *>(TObjPlayer::get_player_data(i)));
             if (mine != NULL && mine != this &&
-                (mine->check_value_equals(mine_icon01_name) || mine->check_value_equals(mine_icon02_name) ||
-                 mine->check_value_equals(mine_icon03_name) || mine->check_value_equals(mine_icon04_name)) &&
+                (mine->has_name(mine_icon01_name) || mine->has_name(mine_icon02_name) ||
+                 mine->has_name(mine_icon03_name) || mine->has_name(mine_icon04_name)) &&
                 mine->behavior == BEHAVIOR_GROUP && mine->group_id == group_id) {
                 mine->update_trigger();
             }
@@ -390,7 +390,7 @@ void TOMine::follow_target() {
         stack.z *= 2.0f;
     }
     vec3_add_to(&this->position, &stack);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     prev_y = prev_position.y;
     position.y = __fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
     calc_attach_pos();
@@ -400,7 +400,7 @@ void TOMine::follow_target() {
 
 void TOMine::set_armed() {
     this->mode = MODE_ARMED;
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     calc_attach_pos();
     refresh_collision_body_centers();
@@ -480,7 +480,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
     if (mode == MODE_TRIGGERED) {
         this->mode = mode;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         this->calc_attach_pos();
         refresh_collision_body_centers();
@@ -762,7 +762,7 @@ void TOMineTrap::destroy_matching_traps() {
     s32 i;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         obj = TObjPlayer::get_player_data(i);
-        if (obj != 0 && obj->check_value_equals(class_name)) {
+        if (obj != 0 && obj->has_name(class_name)) {
             obj->queue_destruction();
         }
     }
@@ -816,7 +816,7 @@ void TOMineTrap::run_task() {
                 TObjChara *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
-                    if (!chara->obj_isState2_324()) {
+                    if (!chara->is_remotely_controlled()) {
                         target = chara;
                         switch (attack.kind) {
                         case ATTACK_KIND_ICE:
@@ -846,7 +846,7 @@ void TOMineTrap::run_task() {
                     }
                     target->record_attack_source(get_owner_entity_id());
                 }
-            } else if (p->check_value_equals(class_name)) {
+            } else if (p->has_name(class_name)) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     target->receive_physical_attack(this, 1.0f);
@@ -854,7 +854,7 @@ void TOMineTrap::run_task() {
             }
         }
         mode = MODE_DESTROYED;
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         play_trigger_effects();
         queue_destruction();
         break;
@@ -863,13 +863,13 @@ void TOMineTrap::run_task() {
 
 void TOMineTrap::set_armed() {
     this->mode = MODE_ARMED;
-    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 void TOMineTrap::set_triggered() {
     this->mode = MODE_TRIGGERED;
-    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
@@ -949,7 +949,7 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     case MODE_WAIT:
     case MODE_UNUSED:
     case MODE_ARMED:
-        if ((attacker != NULL) && attacker->check_value_equals(class_name)) {
+        if ((attacker != NULL) && attacker->has_name(class_name)) {
             set_triggered();
             if (set_params[1] > 15) {
                 set_params[1] = 15;
@@ -988,7 +988,7 @@ void handle_6x80_trigger_trap(game_subcommand *subcommand) {
         if (p == NULL) {
             continue;
         }
-        if (!p->check_value_equals(TOMineTrap::class_name)) {
+        if (!p->has_name(TOMineTrap::class_name)) {
             continue;
         }
         if (packet->trap_number != p->get_trap_number()) {

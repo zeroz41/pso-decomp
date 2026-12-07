@@ -73,10 +73,10 @@ extern const NpcAnimationBinding recon_anim_binding = { NULL, recon_animation_en
 // Scale of the ground shadow render draws under the Recon.
 extern const Vec recon_shadow_scale = { 0.8f, 1.0f, 0.8f };
 
-player_stats *recon_base_params;
+player_stats *recon_stats_params;
 AttackParams *recon_attack_params;
 ActorParamBlock *recon_resistance_params;
-ReconParams *recon_behavior_params;
+ReconParams *recon_movement_params;
 BmlResource *recon_recobox_static_instance;
 TBreakUpMdlData *boss3_volopt_instance;
 s32 recon_intro_stage;
@@ -109,10 +109,10 @@ void TObjEneRecon::load_resources() {
     boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
     recon_intro_stage = 0;
     recon_model_matrix_ptr = 0;
-    recon_base_params = register_boss(66);
-    recon_attack_params = dispatch_shared_handler_b(66);
-    recon_resistance_params = register_object(66);
-    recon_behavior_params = (ReconParams *)dispatch_shared_handler_a(66);
+    recon_stats_params = get_battle_stats_params(66);
+    recon_attack_params = get_battle_attack_params(66);
+    recon_resistance_params = get_battle_resistance_params(66);
+    recon_movement_params = (ReconParams *)get_battle_movement_params(66);
     TObjEneReconBomb::load_resources();
     NpcAnimationBinding binding = recon_anim_binding;
     binding.motions = recon_recobox_static_instance->motions;
@@ -162,7 +162,7 @@ void TObjEneRecon::init_state() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action((int)this->requested_action);
-    reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
+    reset_hp(recon_stats_params, recon_attack_params, recon_resistance_params);
     add_machine_attribute();
     movementParameters = &recon_ai_parameters;
     initialize_enemy_state(RT_INDEX_RECON);
@@ -241,7 +241,7 @@ void TObjEneRecon::run_task() {
         return;
     }
     m = mode;
-    if (m != MODE_DESTROY && m != MODE_DEATH && owner->is_anim_6() == 1) {
+    if (m != MODE_DESTROY && m != MODE_DEATH && owner->is_dying() == 1) {
         hit_flags |= 4;
         set_hp_clamped(0);
         set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
@@ -253,12 +253,12 @@ void TObjEneRecon::run_task() {
         if (e == NULL) {
             emitter = create_particle_emitter(&body_center, 535);
             if (emitter != NULL) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
         } else {
             m = mode;
             if (m == MODE_DESTROY || m == MODE_DEATH) {
-                e->enable();
+                e->skip_next_run();
             } else {
                 if (emitter_side == 0) {
                     side = 3.0f;
@@ -280,7 +280,7 @@ void TObjEneRecon::run_task() {
     } else {
         e = emitter;
         if (e != NULL) {
-            e->enable();
+            e->skip_next_run();
         }
     }
     update_position_from_offsets();
@@ -372,7 +372,7 @@ void TObjEneRecon::set_flag2(f32 x, f32 z, f32 r) {
 }
 
 void TObjEneRecon::update_collide_flag() {
-    if (enemy_turn_and_move_xz_slide(movementParameters->turn_speed, recon_behavior_params->collide_distance) != 0) {
+    if (enemy_turn_and_move_xz_slide(movementParameters->turn_speed, recon_movement_params->collide_distance) != 0) {
         recon_flags |= 2;
         return;
     }
@@ -709,7 +709,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             break;
         case ATTACK_STEP_HOVER:
             state_timer++;
-            if (state_timer >= recon_behavior_params->strike_delay) {
+            if (state_timer >= recon_movement_params->strike_delay) {
                 state_timer = 0;
                 state_step = ATTACK_STEP_STRIKE;
                 requested_action = 2;
@@ -931,7 +931,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
             queue_destruction();
             return;
         }
-        if (box->is_anim_6() == 1) {
+        if (box->is_dying() == 1) {
             transition_enemy_state(MODE_DEATH);
             return;
         }
@@ -1087,26 +1087,26 @@ void TObjEneRecon::handle_message(s32 message) {
 }
 
 f32 TObjEneRecon::get_bomb_radius() {
-    return recon_behavior_params->bomb_radius;
+    return recon_movement_params->bomb_radius;
 }
 
 f32 TObjEneRecon::get_bomb_power() {
-    return recon_behavior_params->bomb_power;
+    return recon_movement_params->bomb_power;
 }
 
 f32 TObjEneRecon::get_bomb_speed() {
-    return recon_behavior_params->bomb_speed;
+    return recon_movement_params->bomb_speed;
 }
 
 s32 TObjEneRecon::calc_scaled_value() {
-    return (s32)(30.0f * (f32)recon_behavior_params->bomb_seconds);
+    return (s32)(30.0f * (f32)recon_movement_params->bomb_seconds);
 }
 
 s32 TObjEneRecon::is_dead() {
     return mode == MODE_DESTROY || mode == MODE_DEATH;
 }
 
-s32 TObjEneRecon::is_anim_5() {
+s32 TObjEneRecon::is_fading_out() {
     return (u8)(mode == MODE_FADE_OUT);
 }
 

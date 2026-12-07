@@ -34,7 +34,7 @@ void TItemWeaponGuldMilla::draw_held_model() {
 }
 
 void TItemWeaponGuldMilla::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         shot_callback = create_shoot_model_rot_z;
         impact_callback = NULL;
     } else {

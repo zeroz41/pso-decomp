@@ -44,11 +44,11 @@ void enable_dressing_room_mode(void) {
     creation_dressing_room_mode_flag = 1;
 }
 
-s32 TObjCMMainMenu::is_state_3() {
+s32 TObjCMMainMenu::is_confirmed() {
     return state == CM_MAIN_MENU_CONFIRMED;
 }
 
-s32 TObjCMMainMenu::is_state_4() {
+s32 TObjCMMainMenu::is_cancelled() {
     return state == CM_MAIN_MENU_CANCELLED;
 }
 

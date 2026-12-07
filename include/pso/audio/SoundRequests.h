@@ -5,7 +5,7 @@
 #include "dolphin/mtx.h"
 
 // The choices of the Sound option, in its menu order (Stereo, Monaural, Dolby Surround; sound_output_mode has
-// MusyX's): what init_sound_mode returns and set_sound_output_mode takes.
+// MusyX's): what init_sound_mode returns and set_sound_mode_option takes.
 enum sound_mode_option {
     SOUND_MODE_OPTION_STEREO = 0,
     SOUND_MODE_OPTION_MONO = 1,
@@ -36,7 +36,7 @@ struct SetSoundPitchRequestSndEnt {
 
 void close_option_window();
 int get_music_user_gain();
-void set_sound_output_mode(sound_mode_option mode);
+void set_sound_mode_option(sound_mode_option mode);
 void update_lobby_subsystems();
 void set_and_notify(int a0);
 void init_layout_positions();

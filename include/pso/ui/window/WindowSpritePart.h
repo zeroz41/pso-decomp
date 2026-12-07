@@ -24,7 +24,7 @@ public:
     f32 v1;
     s32 color;
     NJS_TEXLIST **texture_list_slot;
-    s32 kind;
+    s32 texture; // texture number in *texture_list_slot
 
     WindowSpritePart(SpritePartLayoutRecord *source, s32 client);
     WindowSpritePart(DirectSpritePartLayoutRecord *source, s32 client);
@@ -43,6 +43,6 @@ public:
 
 LAYOUT_ASSERT(WindowSpritePartSize, sizeof(WindowSpritePart) == 0x38);
 LAYOUT_ASSERT(WindowSpritePartUvOffset, offsetof(WindowSpritePart, u0) == 0x1C);
-LAYOUT_ASSERT(WindowSpritePartKindOffset, offsetof(WindowSpritePart, kind) == 0x34);
+LAYOUT_ASSERT(WindowSpritePartTextureOffset, offsetof(WindowSpritePart, texture) == 0x34);
 
 #endif

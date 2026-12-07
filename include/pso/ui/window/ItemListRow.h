@@ -40,7 +40,7 @@ public:
     void setup_entry_msg_d1(s32 item);
     void setup_entry_msg_d0(s32 item);
     void init_no_item_entry(s32 item);
-    void init_entry(u8 status_icon, u8 category_icon, u8 status_style, const char *src, s32 item);
+    void init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, const char *src, s32 item);
     void setup_stat_line(const char *src, s32 stat, s32 item);
     void init_meseta(s32 meseta, s32 item);
     void init_status_entry_by_flag(s32 flag, const char *src, s32 item);
