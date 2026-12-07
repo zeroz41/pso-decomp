@@ -93,6 +93,7 @@ s32 is_chat_shortcut_set(s32 index) {
 }
 
 ChatShortcut *get_chat_shortcut(s32 index) {
-    u8 *p = (u8 *)((ChatShortcut *)get_character_save_record(0xFFFF) + index);
-    return (ChatShortcut *)(p + offsetof(CharacterSaveRecord, chat_shortcuts));
+    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
+    ChatShortcut *shortcuts = record->chat_shortcuts;
+    return &shortcuts[index];
 }

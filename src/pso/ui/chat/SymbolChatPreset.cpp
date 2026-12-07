@@ -8,7 +8,6 @@
 #include <string.h>
 
 #include "pso/network/protocol/subcmd_6x.h"
-#include <stddef.h>
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -127,8 +126,9 @@ SymbolChatPreset *TWindowChat::open_symbol_chat(s32 *index) {
 }
 
 SymbolChatPreset *get_symbol_chat_preset(s32 i) {
-    u8 *save = reinterpret_cast<u8 *>(get_character_save_record(0xFFFF));
-    return reinterpret_cast<SymbolChatPreset *>(save + offsetof(CharacterSaveRecord, symbol_chat_presets)) + i;
+    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
+    SymbolChatPreset *presets = record->symbol_chat_presets;
+    return &presets[i];
 }
 
 s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
