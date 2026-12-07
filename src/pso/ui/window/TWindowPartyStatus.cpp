@@ -35,17 +35,10 @@ WindowDescriptor party_status_window_params = {
     0xB28,
 };
 
-#pragma push
-#pragma opt_propagation off
-
 TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
-    s32 n = slot_offset + 1;
-    s32 g = local_client_id;
-    u32 slot = (u32)(g + n) & 3;
+    s32 slot = (local_client_id + slot_offset + 1) & 3;
     return new TWindowPartyStatus(slot, &party_status_window_params);
 }
-
-#pragma pop
 
 TWindowPartyStatus::TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {

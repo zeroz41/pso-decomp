@@ -21,8 +21,6 @@
 #include <ginja/MatrixStack.h>
 #include "ArrayCount.h"
 
-#pragma opt_propagation off
-
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 
 s32 TObjDFDemoF::bml_model_id_table[3] = { 0x0, 0x10, 0x11 };
@@ -37,28 +35,22 @@ TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
 }
 
 TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
-    s32 texture_index;
-    s32 *motion_indices;
     BmlResource *archive;
-    TObjDFDemoF *self;
     s32 i;
 
-    self = this;
-    self->m_name = TObjDFDemoF::name;
+    this->m_name = TObjDFDemoF::name;
     archive = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < ARRAY_COUNT(TObjDFDemoF::bml_model_id_table); i++) {
-        s32 model_index = TObjDFDemoF::bml_model_id_table[i];
-        motion_indices = df_demof_motion_ids;
-        texture_index = model_index;
-        this->models[i] = get_bml_model(archive, model_index);
-        this->textures[i] = get_bml_texlist(archive, texture_index);
-        if (motion_indices[i] < 0) {
+        int id = TObjDFDemoF::bml_model_id_table[i];
+        this->models[i] = get_bml_model(archive, id);
+        this->textures[i] = get_bml_texlist(archive, id);
+        if (df_demof_motion_ids[i] < 0) {
             this->motions[i] = NULL;
         } else {
-            this->motions[i] = get_bml_motion(archive, motion_indices[i]);
+            this->motions[i] = get_bml_motion(archive, df_demof_motion_ids[i]);
         }
     }
-    self->frame = -1.0f;
+    this->frame = -1.0f;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demof_camera_position, &df_demof_camera_position, &df_demof_camera_angles);
     df_demof_camera_playback.play(0x392D);

@@ -37,8 +37,6 @@
 #include "pso/ui/window/BoundedStrlen.h"
 #include "pso/ui/window/DeferredPackets.h"
 
-#pragma opt_propagation off
-
 const char *TWindowKeyBoardBase::class_name = "TWindowKeyBoardBase";
 
 WindowDescriptor TWindowKeyBoardBase::window_descriptor = {
@@ -803,10 +801,9 @@ void TWindowKeyBoardBase::insert_string(char *src) {
         *dst-- = *p--;
     } while (total-- != 0);
     q = (s8 *)current_candidate;
-    q[0] = saved;
-    q[1] = len;
-    q[2] = candidate_index;
-    q += 3;
+    *q++ = saved;
+    *q++ = len;
+    *q++ = candidate_index;
     strncpy((char *)q, src, len);
     candidate_bytes_remaining -= n;
     if (last_candidate > current_candidate) {

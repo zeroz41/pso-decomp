@@ -4,8 +4,6 @@
 #include "pso/item/TItemData.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma opt_propagation off
-
 const char *TItemMoney::name = "TItemMoney";
 
 TItem *TItemMoney::create(TItemData *item) {
@@ -16,7 +14,7 @@ TItem *TItemMoney::create(TItemData *item) {
 }
 
 TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, data) {
-    s32 max = MESETA_MAX;
+    int max = MESETA_MAX; // an int cap, not the s32 amount
     m_name = TItemMoney::name;
     amount = data->data2.data_u32;
     if (max < amount) {
