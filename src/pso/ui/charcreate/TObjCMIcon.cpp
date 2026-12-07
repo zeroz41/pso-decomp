@@ -180,5 +180,5 @@ void TObjCMIcon::reset_icon_flags() {
 }
 
 void TObjCMIcon::set_screen_position(const vec2f *pos) {
-    copy_vec2(&cm_icon_screen_position, (void *)pos);
+    copy_vec2(&cm_icon_screen_position, const_cast<vec2f *>(pos));
 }

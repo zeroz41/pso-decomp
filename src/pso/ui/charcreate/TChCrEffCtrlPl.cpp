@@ -21,7 +21,7 @@ TChCrEffCtrlPl::TChCrEffCtrlPl(TObject *parent) : TObject(parent) {
     m_name = name;
     sprite_id = get_clamped_player_index() + 0x8B;
     overlay_sprite_id = get_clamped_player_index() + 0xBC;
-    copy_vec2(&pos, (void *)&start_pos);
+    copy_vec2(&pos, const_cast<vec2f *>(&start_pos));
     fade = 0.0f;
     blink_angle = 0;
 }

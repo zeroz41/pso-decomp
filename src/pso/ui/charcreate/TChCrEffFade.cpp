@@ -125,7 +125,7 @@ void draw_hexagon_grid(void *context, f32 scale) {
     NJS_POINT2 p;
     f32 s = 12.0f * scale;
     s32 odd = 1;
-    copy_vec2(&p, (void *)&grid_start);
+    copy_vec2(&p, const_cast<NJS_POINT2 *>(&grid_start));
     for (; p.y < grid_end.y; p.y += 10.38f) {
         p.x = grid_start.x;
         if (odd == 0) {

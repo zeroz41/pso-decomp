@@ -55,7 +55,7 @@ TChCrTagPlGraphic::TChCrTagPlGraphic(TObject *parent, s32 index) : TChCrTag(pare
     e = &tag_player_graphic_layout_table[m_index];
     m_depth = e->m_depth;
     m_scale = e->m_scale;
-    copy_vec2(&pos, (void *)&e->pos);
+    copy_vec2(&pos, const_cast<vec2f *>(&e->pos));
 }
 
 TChCrTagPlGraphic::~TChCrTagPlGraphic() {}
