@@ -141,9 +141,4 @@ struct CandidateRecord {
     char str[1];
 };
 
-struct InputTextCursors {
-    NJS_POINT2 caret;
-    NJS_POINT2 cursor;
-};
-
 #endif

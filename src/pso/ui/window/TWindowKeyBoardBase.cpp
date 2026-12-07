@@ -134,11 +134,9 @@ void TWindowKeyBoardBase::render() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
-    InputTextCursors stack;
+    NJS_POINT2 cursor;
+    NJS_POINT2 caret;
     s32 composing_cursor;
     s32 text_cursor;
     s32 composing_remaining;
@@ -148,54 +146,52 @@ void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
     u16 flags_again;
     draw_caret = 1;
     if (!(this->request_flags & 2) || (ctx->open_tick >= 0)) {
-        stack.cursor.x = ctx->inner_x;
-        stack.cursor.y = ctx->inner_y;
-        layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer, this->m_text.cursor, 0);
+        cursor.x = ctx->inner_x;
+        cursor.y = ctx->inner_y;
+        layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 0);
         flags = this->state_flags;
         if (flags & 2) {
             if (flags & 4) {
-                this->draw_text_glyphs(ctx, &stack.cursor);
+                this->draw_text_glyphs(ctx, &cursor);
                 draw_caret = 0;
             } else {
-                draw_composition_background(ctx, &stack.cursor, this->m_text2.buffer, this->m_text2.length);
+                draw_composition_background(ctx, &cursor, this->m_text2.buffer, this->m_text2.length);
             }
         }
         reset_gauge(0);
-        stack.cursor.x = ctx->inner_x;
-        stack.cursor.y = ctx->inner_y;
-        layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer, this->m_text.cursor, 1);
+        cursor.x = ctx->inner_x;
+        cursor.y = ctx->inner_y;
+        layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 1);
         flags_again = this->state_flags;
         if (flags_again & 2) {
             if (flags_again & 4) {
-                this->draw_wrapped_text(ctx, &stack.cursor);
+                this->draw_wrapped_text(ctx, &cursor);
             } else {
-                layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text2.buffer, this->m_text2.cursor, 1);
-                stack.caret.x = stack.cursor.x;
-                stack.caret.y = stack.cursor.y;
+                layout_wrapped_glyphs(ctx, &cursor, this->m_text2.buffer, this->m_text2.cursor, 1);
+                caret.x = cursor.x;
+                caret.y = cursor.y;
                 composing_cursor = this->m_text2.cursor;
                 composing_remaining = this->m_text2.length - composing_cursor;
                 if (composing_remaining != 0) {
-                    layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text2.buffer + composing_cursor,
-                                          composing_remaining, 1);
+                    layout_wrapped_glyphs(ctx, &cursor, this->m_text2.buffer + composing_cursor, composing_remaining,
+                                          1);
                 }
             }
         } else {
-            stack.caret.x = stack.cursor.x;
-            stack.caret.y = stack.cursor.y;
+            caret.x = cursor.x;
+            caret.y = cursor.y;
         }
         text_cursor = this->m_text.cursor;
         text_remaining = this->m_text.length - text_cursor;
         if (text_remaining != 0) {
-            layout_wrapped_glyphs(ctx, &stack.cursor, this->m_text.buffer + text_cursor, text_remaining, 1);
+            layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer + text_cursor, text_remaining, 1);
         }
         end_render_forward();
         if ((draw_caret != 0) && !(this->window_flags & 2)) {
-            draw_text_cursor(ctx, &stack.caret);
+            draw_text_cursor(ctx, &caret);
         }
     }
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POINT2 *cursor, u16 *text, u32 count,
                                                 s32 scaled) {
