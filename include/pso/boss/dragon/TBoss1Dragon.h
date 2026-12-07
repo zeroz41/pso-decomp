@@ -126,7 +126,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     static void requestActionRefresh();
     u32 flags;
     TObject sub_tasks;
-    s32 lobby_state; // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
+    s32 lobby_state; // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 decides by ENEMY_STATE_PAD_DECIDE
     s32 phase;
     // dragon_capture_node_points writes them in render; breath_origin/direction come from them
     Vec breath_node_points[3];

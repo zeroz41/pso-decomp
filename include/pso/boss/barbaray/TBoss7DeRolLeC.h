@@ -244,7 +244,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 debug_pad_active; // run_task steps run_mode from debug_pad when set
     s32 pad_6B0;
     s32 action_index; // step in boss7_derolle_c_difficulty_actions[difficulty][], advanced by advance_action_sequence
-    s32 run_mode;     // 0 runs the action sequence, 1 holds it (lobby not ready), 2 checks is_ready only
+    // 0 runs the action sequence, 1 holds it (lobby not ready), 2 (debug pad R) decides by ENEMY_STATE_PAD_DECIDE
+    s32 run_mode;
     s32 loop_sound_frames;     // frames the body's looping sound has played (update_projectile_spawns)
     s32 position_slot;         // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
     s32 next_position_slot;    // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)

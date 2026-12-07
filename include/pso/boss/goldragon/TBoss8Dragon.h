@@ -135,7 +135,7 @@ public:
 
     u32 flags;         // as TBoss1Dragon::flags: 0x40 makes run_task remove the dragon, 0x100 tested the same way
     TObject sub_tasks; // the dragon's collider task hangs under it; run_task runs its tasks
-    s32 lobby_state;   // as TBoss1Dragon::lobby_state: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
+    s32 lobby_state; // as TBoss1Dragon::lobby_state: 0 runs the action sequence, 1 only animates, 2 decides by ENEMY_STATE_PAD_DECIDE
     s32 phase;
     s32 effect_mode; // set_mode_params: 0-2 picks attack_kind and particle_ids (TBoss1Dragon picks them by isV2Mode)
     Vec breath_node_points[3]; // as TBoss1Dragon::breath_node_points

@@ -1073,7 +1073,7 @@ void TBoss7DeRolLeC::run_task() {
                 if (is_ready()) {
                     this->start_death_sequence();
                 } else {
-                    dispatch_action(this->mode, 2);
+                    dispatch_action(this->mode, ENEMY_STATE_PAD_DECIDE);
                 }
             } else {
                 this->update_or_dispatch();
@@ -1968,7 +1968,7 @@ void TBoss7DeRolLeC::handle_opening_state(u32 event) {
     case ENEMY_STATE_ENTER:
         set_requested_action(1);
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         set_state_and_send(BARBA_RAY_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
@@ -2004,7 +2004,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
         TWindowCtrl::suppress_all_slots();
         get_target_state_b();
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 1) {
             position_slot = 0;
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
@@ -2080,7 +2080,7 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         state_ints[1] = 0;
         state_step = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         switch (position_slot) {
         case 0:
             b = debug_pad->pressed_buttons;
@@ -2308,7 +2308,7 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
                 break;
             }
         }
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 1) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
@@ -2408,7 +2408,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
         state_floats[3] = 0.0f;
         state_ints[2] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 2) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
@@ -2605,7 +2605,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
         state_floats[3] = 0.0f;
         state_ints[2] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 3) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
@@ -2776,7 +2776,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         state_emitter = NULL;
         state_ints[2] = 0;
         break;
-    case 2: {
+    case ENEMY_STATE_PAD_DECIDE: {
         u32 f = debug_pad->pressed_buttons;
         if (f & BUTTON_X) {
             if (position_slot == 0) {
@@ -2998,7 +2998,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         state_ints[2] = 180;
         state_ints[3] = 120;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 3) {
             if (position_slot == 0) {
                 set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_0);
@@ -3098,7 +3098,7 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         TObjBoss7Tunnel::stop_sway();
         state_flags &= 0xFFFFFDFF;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 2) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
@@ -3176,7 +3176,7 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
             photon_pad_level = 0;
         }
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
             return;
@@ -3228,7 +3228,7 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
         state_step = 0;
         laser_shot_count = 0;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (requested_action == 15) {
             set_state_and_send(BARBA_RAY_MODE_LASER_ATTACK);
         }
@@ -3282,7 +3282,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
         aim->z = 0.0f;
         state_emitter = NULL;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
                 set_state_and_send(BARBA_RAY_MODE_SURFACE);
@@ -3424,7 +3424,7 @@ void TBoss7DeRolLeC::handle_surface_state(u32 event, s32) {
         position_slot = 3;
         set_position_index(position_slot);
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (requested_action == 1) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
             break;
@@ -3470,7 +3470,7 @@ void TBoss7DeRolLeC::handle_deep_sink_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3518,7 +3518,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             cam.play(ANGLE_DEGREES(40));
         }
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
@@ -3588,7 +3588,7 @@ void TBoss7DeRolLeC::handle_despawn_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3631,7 +3631,7 @@ void TBoss7DeRolLeC::handle_crawfish_spawn_state(u32 event, s32 variant) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3665,7 +3665,7 @@ void TBoss7DeRolLeC::handle_crawfish_drain_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3693,7 +3693,7 @@ void TBoss7DeRolLeC::handle_wait_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3736,7 +3736,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         state_ints[2] = 180;
         state_ints[3] = 120;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 3) {
             if (position_slot == 0) {
                 set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_0);
@@ -3827,7 +3827,7 @@ void TBoss7DeRolLeC::handle_retract_tentacles_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3855,7 +3855,7 @@ void TBoss7DeRolLeC::handle_extend_tentacles_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;

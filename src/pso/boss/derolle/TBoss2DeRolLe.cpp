@@ -881,7 +881,7 @@ void TBoss2DeRolLe::run_task() {
                 if (is_ready()) {
                     start_death_sequence();
                 } else {
-                    dispatch_action(mode, 2);
+                    dispatch_action(mode, ENEMY_STATE_PAD_DECIDE);
                 }
             } else {
                 update_or_dispatch();
@@ -1758,7 +1758,7 @@ void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         set_state_and_send(DE_ROL_LE_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
@@ -1825,7 +1825,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
         TWindowCtrl::suppress_all_slots();
         get_target_state_b();
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 5) {
             position_index = 0;
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
@@ -1947,7 +1947,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
         state_ints[1] = 0;
         state_step = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         switch (position_index) {
         case 0:
             b = debug_pad->pressed_buttons;
@@ -2134,7 +2134,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
             break;
         }
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 1) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -2205,7 +2205,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
         state_floats[3] = 0.0f;
         state_ints[2] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 2) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -2386,7 +2386,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
         state_floats[3] = 0.0f;
         state_ints[2] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 3) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -2551,7 +2551,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         state_emitter = 0;
         state_ints[2] = 0;
         break;
-    case 2: {
+    case ENEMY_STATE_PAD_DECIDE: {
         u32 buttons = debug_pad->pressed_buttons;
         if (buttons & BUTTON_X) {
             if (position_index == 0) {
@@ -2765,7 +2765,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
             state_ints[3] = 120;
         }
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 3) {
             if (position_index == 0) {
                 set_state_and_send(DE_ROL_LE_MODE_ROLL_DIVE_AT_0);
@@ -2862,7 +2862,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
         state_ints[4] = 1280;
         TObjBoss2Tunnel::stop_sway();
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 2) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -2938,7 +2938,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
         state_floats[0] = 0.0f;
         state_floats[1] = 3.0f;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 6) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -3054,7 +3054,7 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
             photon_pad_level = 0;
         }
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
             return;
@@ -3105,7 +3105,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         position_index = 1;
         set_position_index(position_index);
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -3154,7 +3154,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
         state_step = 0;
         laser_shot_count = 0;
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (requested_action == 15) {
             set_state_and_send(DE_ROL_LE_MODE_LASER_ATTACK);
         }
@@ -3210,7 +3210,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
         vel->z = 0.0f;
         state_emitter = NULL;
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
                 set_state_and_send(DE_ROL_LE_MODE_SURFACE);
@@ -3418,7 +3418,7 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
             TObjBoss2Tunnel::request_fog_restore();
         }
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (requested_action == 1) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -3459,7 +3459,7 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3506,7 +3506,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         cam.play(ANGLE_DEGREES(60));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
@@ -3624,7 +3624,7 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_PAD_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;

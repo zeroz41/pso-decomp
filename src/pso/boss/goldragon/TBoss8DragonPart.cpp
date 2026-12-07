@@ -76,7 +76,7 @@ void TBoss8DragonPart::run_task() {
             state = this->lobby_state;
             if (state != 1) {
                 if (state == 2) {
-                    this->dispatch_action(this->mode, 2);
+                    this->dispatch_action(this->mode, ENEMY_STATE_PAD_DECIDE);
                 } else {
                     this->select_next_action();
                 }

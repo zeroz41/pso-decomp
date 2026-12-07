@@ -4,6 +4,10 @@
 // The second argument of dispatch_action(state, event): what the state's handler is asked to do.
 enum EnemyStateEvent {
     ENEMY_STATE_UPDATE = 0,
+    // In place of ENEMY_STATE_AI_DECIDE while a pad drives the boss: De Rol Le and Barba Ray after the debug pad's R
+    // button (their handlers then move to the DEBUG_PAD_INPUT state), the Dragon after the pad_dragon quest opcode
+    // (its handlers share the ENEMY_STATE_PLAYER_DECIDE path).
+    ENEMY_STATE_PAD_DECIDE = 2,
     // Sent before the update on every frame the state did not just change: the handler tests its conditions and
     // moves to the next state.
     ENEMY_STATE_DECIDE = 3,
