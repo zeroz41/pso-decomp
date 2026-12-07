@@ -58,7 +58,6 @@
 #include "pso/map/FloorMapSelection.h"
 #include <ginja/AngleLookup.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/weapon/WeaponSpecialSelection.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
@@ -3450,8 +3449,7 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
         if (target == NULL) {
             continue;
         }
-        if (pk_state.is_enabled() && obj_isState2_324() &&
-            !((TObjEneBeastBase *)target)->test_elt_flag(collider, 0x2000)) {
+        if (pk_state.is_enabled() && obj_isState2_324() && !target->test_elt_flag(collider, 0x2000)) {
             continue;
         }
         if ((bodies->flags ^ target->bodies[collider].flags) & 6) {

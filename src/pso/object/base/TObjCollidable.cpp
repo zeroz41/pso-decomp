@@ -15,7 +15,6 @@
 #include <ginja/BoxCollision.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TAttackCollider.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
@@ -982,7 +981,7 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
     if (!target->all_parents_unqueued_for_destruction() || target->test_actor_flags(0x04040800)) {
         return NULL;
     }
-    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(collider, 1)) {
+    if (!target->test_elt_flag(collider, 1)) {
         return NULL;
     }
     if (obj_is_hit_receivable(target) == 0) {
@@ -998,7 +997,7 @@ f32 TObjCollidable::get_collision_body_radius(s32 body) {
     return 0.0f;
 }
 
-s32 TObjEneBeastBase::test_elt_flag(s32 body, s32 flags) {
+s32 TObjCollidable::test_elt_flag(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         return (u8)((flags & list[body].flags) != 0);
