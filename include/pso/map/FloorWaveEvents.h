@@ -90,6 +90,10 @@ struct Send6x05WaveClearSwitchPacket {
 // Wave event script opcodes, indexed by the opcode byte: decode reads the opcode's operands from the script
 // stream and calls action with them, so each action has the signature its decoder calls it with.
 typedef void (*WaveEventActionFunc)();
+// The shapes the decoders call an action with: one u16 operand, two u16 operands, one 32-bit operand.
+typedef void (*WaveEventU16Action)(u16);
+typedef void (*WaveEventU16U16Action)(u16, u16);
+typedef void (*WaveEventS32Action)(s32);
 
 struct WaveEventAction {
     void (*decode)(u8 opcode);

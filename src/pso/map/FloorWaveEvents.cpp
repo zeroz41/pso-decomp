@@ -376,18 +376,18 @@ void invoke_command(u8 opcode) {
 }
 
 void dispatch_stream_command(u8 opcode) {
-    void (*action)(u16) = (void (*)(u16))wave_event_action_table[opcode].action;
+    WaveEventU16Action action = (WaveEventU16Action)wave_event_action_table[opcode].action;
     action(read_stream_u16());
 }
 
 void dispatch_opcode_two_u16(u8 opcode) {
-    void (*action)(u16, u16) = (void (*)(u16, u16))wave_event_action_table[opcode].action;
+    WaveEventU16U16Action action = (WaveEventU16U16Action)wave_event_action_table[opcode].action;
     u16 a = read_stream_u16();
     action(a, read_stream_u16());
 }
 
 void dispatch_wave_event_action(u8 opcode) {
-    void (*action)(s32) = (void (*)(s32))wave_event_action_table[opcode].action;
+    WaveEventS32Action action = (WaveEventS32Action)wave_event_action_table[opcode].action;
     action(read_be_u32());
 }
 
