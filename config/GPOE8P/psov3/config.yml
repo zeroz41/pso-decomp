@@ -13035,7 +13035,7 @@ force_active:
   - qst_call_stack_pop__Fv
   - qst_call_stack_push__Fl
   - qst_cstring_buffer
-  - qst_label_address__Fi
+  - qst_label_address__FUs
   - query_battle_state__17TWindowReturnCityFv
   - query_default__13TBoss5GryphonFv
   - get_game_mode_name__12TGameListRowFSc

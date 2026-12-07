@@ -310,9 +310,9 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void_reset, qst_op_p_look_at },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crp_id },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_cam_quake },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_cam_adj },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_cam_zmin },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_cam_zmout },
+    { qst_getargs_void, qst_op_cam_adj },
+    { qst_getargs_void, qst_op_cam_zmin },
+    { qst_getargs_void, qst_op_cam_zmout },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_cam_pan },
     { qst_getargs_void, qst_op_nop_85 },
     { qst_getargs_void, qst_op_nop_86 },
@@ -376,12 +376,12 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_particle },
     { qst_getargs_void_reset, qst_op_npc_text },
     { qst_getargs_void, qst_op_npc_chkwarp },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_pl_pkoff },
+    { qst_getargs_void, qst_op_pl_pkoff },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_map_designate },
     { qst_getargs_void, qst_op_masterkey_on },
     { qst_getargs_void, qst_op_masterkey_off },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_show_timer },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_winend_time },
+    { qst_getargs_void, qst_op_show_timer },
+    { qst_getargs_void, qst_op_winend_time },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_winset_time },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_getmtime },
     { qst_getargs_void_reset, qst_op_set_quest_board_handler },
@@ -389,7 +389,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_particle_id },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crptalk_id },
     { qst_getargs_void, qst_op_npc_text_clear_all },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_pl_pkon },
+    { qst_getargs_void, qst_op_pl_pkon },
     { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_find_inventory_item_ex },
     { qst_getargs_void, qst_op_enable_mainmenu },
     { qst_getargs_void, qst_op_disable_mainmenu },
@@ -405,7 +405,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_load_midi },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_delete_bank_item },
     { qst_getargs_void_reset, qst_op_npc_param },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_pad_dragon },
+    { qst_getargs_void, qst_op_pad_dragon },
     { qst_getargs_void_reset, qst_op_clear_mainwarp },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_pcam_param },
     { qst_getargs_void_reset, qst_op_start_setevt },
@@ -451,8 +451,8 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_enable_map },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_disable_map },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_map_designate_ex },
-    { qst_getargs_void_reset, (QuestOpcodeHandler)qst_op_disable_weapon_drop },
-    { qst_getargs_void_reset, (QuestOpcodeHandler)qst_op_enable_weapon_drop },
+    { qst_getargs_void_reset, qst_op_disable_weapon_drop },
+    { qst_getargs_void_reset, qst_op_enable_weapon_drop },
     { qst_getargs_void_reset, qst_op_ba_initial_floor },
     { qst_getargs_void, qst_op_clear_ba_rules },
     { qst_getargs_void_reset, qst_op_ba_set_tech_disk_mode },
@@ -486,7 +486,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_read_switch_flag_on_floor },
     { 0, 0 },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_control_dragon },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_release_dragon },
+    { qst_getargs_void, qst_op_release_dragon },
     { 0, 0 },
     { 0, 0 },
     { 0, 0 },
@@ -501,7 +501,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void_reset, qst_op_set_area_total },
     { qst_getargs_void_reset, qst_op_set_current_area_number },
     { 0, 0 },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_enable_npc_visual },
+    { qst_getargs_void, qst_op_enable_npc_visual },
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_prepare_npc_visual },
     { 0, 0 },
     { 0, 0 },
@@ -529,7 +529,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_ba_hide_self_traps },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_equip_item },
     { qst_getargs_void_reset, qst_op_unequip_item },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_p_talk_guild_local },
+    { qst_getargs_void, qst_op_p_talk_guild_local },
     { qst_getargs_void_reset, qst_op_set_allow_item_flags },
     { qst_getargs_void_reset, qst_op_ba_enable_sonar },
     { qst_getargs_void_reset, qst_op_ba_sonar_count },
@@ -653,7 +653,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_set_slot_zalure },
     { qst_getargs_void_reset, qst_op_fleti_fixed_camera },
     { qst_getargs_void_reset, qst_op_fleti_locked_camera },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_default_camera_pos2 },
+    { qst_getargs_void, qst_op_default_camera_pos2 },
     { qst_getargs_void, qst_op_set_motion_blur },
     { qst_getargs_void, qst_op_set_screen_bw },
     { qst_getargs_void_reset, qst_op_get_vector_from_path },
@@ -953,7 +953,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
 
 void qst_call_stack_push(s32 value);
 s32 qst_call_stack_pop(void);
-u8 *qst_label_address(int label);
+u8 *qst_label_address(u16 label);
 
 u8 *qst_code;
 s32 *qst_function_table;
@@ -1497,8 +1497,8 @@ void append_string_to_buffer(char *dest) {
     qst_pc += string_length + 1;
 }
 
-u8 *qst_label_address(int label) {
-    return qst_code + qst_function_table[(u16)label];
+u8 *qst_label_address(u16 label) {
+    return qst_code + qst_function_table[label];
 }
 
 void qst_call_stack_push(s32 value) {
@@ -2349,11 +2349,11 @@ void qst_op_cam_quake(void) {
     TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
 }
 
-void qst_op_cam_zmin(void *p) {
+void qst_op_cam_zmin(void) {
     begin_conversation_camera();
 }
 
-void qst_op_cam_zmout(void *p) {
+void qst_op_cam_zmout(void) {
     end_conversation_camera();
 }
 
@@ -2374,7 +2374,7 @@ void qst_op_cam_pan(u8 reg) {
     }
 }
 
-void qst_op_cam_adj(void *p) {
+void qst_op_cam_adj(void) {
     request_follow_camera_recenter();
 }
 
@@ -2812,11 +2812,11 @@ void qst_op_npc_chkwarp() {
     send_quest_collision_warp();
 }
 
-void qst_op_pl_pkoff(void *p) {
+void qst_op_pl_pkoff(void) {
     disable_pk_mode_for_all_players();
 }
 
-void qst_op_pl_pkon(void *p) {
+void qst_op_pl_pkon(void) {
     enable_pk_mode_for_all_players();
 }
 
@@ -3218,11 +3218,11 @@ void qst_op_masterkey_off() {
     TObjDoor::reset_instance();
 }
 
-void qst_op_show_timer(void *p) {
+void qst_op_show_timer(void) {
     TWindowCtrl::create_alt_timer();
 }
 
-void qst_op_winend_time(void *p) {
+void qst_op_winend_time(void) {
     TWindowCtrl::close_timer_window();
 }
 
@@ -3390,7 +3390,7 @@ void qst_op_delete_bank_item(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_pad_dragon(void *p) {
+void qst_op_pad_dragon(void) {
     TBoss1Dragon::requestActionRefresh();
 }
 
@@ -3483,14 +3483,14 @@ void qst_op_map_designate_ex(u32 first) {
     set_quest_floor_designation_ex(c, a, b, d, e);
 }
 
-void qst_op_disable_weapon_drop(int _w0, int _w1) {
+void qst_op_disable_weapon_drop(void) {
     TObjPlayer *pl = get_player_by_client_id((int)(qst_args[0].i));
     if (pl != NULL) {
         pl->send_disable_drop_weapon_on_death();
     }
 }
 
-void qst_op_enable_weapon_drop(int _w0, int _w1) {
+void qst_op_enable_weapon_drop(void) {
     TObjPlayer *pl = get_player_by_client_id((int)(qst_args[0].i));
     if (pl != NULL) {
         pl->send_enable_drop_weapon_on_death();
@@ -3705,7 +3705,7 @@ void qst_op_control_dragon(u8 reg) {
     TBoss1Dragon::setControlOverride(qst_registers[reg].i);
 }
 
-void qst_op_release_dragon(void *p) {
+void qst_op_release_dragon(void) {
     TBoss1Dragon::clearControlOverride();
 }
 
@@ -3819,11 +3819,11 @@ void qst_op_set_shrink_cam2(u8 regs) {
     }
 }
 
-void qst_op_enable_npc_visual(void *p) {
+void qst_op_enable_npc_visual(void) {
     enable_quest_npc_visual();
 }
 
-void qst_op_prepare_npc_visual(s32 label) {
+void qst_op_prepare_npc_visual(u16 label) {
     u8 *record;
     record = qst_label_address(label);
     if (record != NULL) {
@@ -4019,7 +4019,7 @@ void qst_op_unequip_item() {
     handle_player_event((int)((u16)qst_args[0].i), (int)(qst_args[1].i));
 }
 
-void qst_op_p_talk_guild_local(int _w0, int _w1) {
+void qst_op_p_talk_guild_local(void) {
     TObjPlayer *player = get_player_by_client_id((int)(local_client_id));
     if (player != NULL) {
         handle_main_phase(player);
@@ -4458,7 +4458,7 @@ void qst_op_call_image_data() {
     s32 size;
     void *source_data;
     size = qst_args[0].i;
-    source_data = qst_label_address((u16)qst_args[1].i);
+    source_data = qst_label_address(qst_args[1].i);
     if (source_data != NULL) {
         prs_decompress_buffer(source_data, resource_decompress_buffer);
         load_sin_board_image(resource_decompress_buffer, size);
@@ -4673,7 +4673,7 @@ void qst_op_set_override_enemy_bp_index() {
     set_override_enemy_bp_index(qst_args[0].i);
 }
 
-void qst_op_set_enemy_physical_data(int label) {
+void qst_op_set_enemy_physical_data(u16 label) {
     const player_stats *data;
     data = (const player_stats *)qst_label_address(label);
     if (data != NULL) {
@@ -4683,7 +4683,7 @@ void qst_op_set_enemy_physical_data(int label) {
     }
 }
 
-void qst_op_set_enemy_attack_data(s32 label) {
+void qst_op_set_enemy_attack_data(u16 label) {
     const AttackParams *data;
     data = (const AttackParams *)qst_label_address(label);
     if (data != NULL) {
@@ -4693,7 +4693,7 @@ void qst_op_set_enemy_attack_data(s32 label) {
     }
 }
 
-void qst_op_set_enemy_resist_data(s32 label) {
+void qst_op_set_enemy_resist_data(u16 label) {
     const ActorParamBlock *data;
     data = (const ActorParamBlock *)qst_label_address(label);
     if (data != NULL) {
@@ -4703,7 +4703,7 @@ void qst_op_set_enemy_resist_data(s32 label) {
     }
 }
 
-void qst_op_set_enemy_movement_data(s32 label) {
+void qst_op_set_enemy_movement_data(u16 label) {
     BattleMovementParams params;
     const BattleMovementParams *data;
     data = (const BattleMovementParams *)qst_label_address(label);
@@ -4896,9 +4896,9 @@ void qst_op_set_symbol_chat_collision(u8 i) {
     s.set_params[0] = qst_registers[i++].i;
     s.set_params[1] = qst_registers[i++].i;
     s.set_params[2] = qst_registers[i++].i;
-    symbolchat_colli_param_table[0] = qst_label_address((u16)qst_registers[i++].i);
-    symbolchat_colli_param_table[1] = qst_label_address((u16)qst_registers[i++].i);
-    symbolchat_colli_param_table[2] = qst_label_address((u16)qst_registers[i].i);
+    symbolchat_colli_param_table[0] = qst_label_address(qst_registers[i++].i);
+    symbolchat_colli_param_table[1] = qst_label_address(qst_registers[i++].i);
+    symbolchat_colli_param_table[2] = qst_label_address(qst_registers[i].i);
     TOSymbolchatColli::create(&s);
     symbolchat_colli_param_table[1] = 0;
     symbolchat_colli_param_table[0] = 0;
@@ -5164,7 +5164,7 @@ void qst_op_stop_animation(u8 reg) {
     end_camera_pan_for_client(qst_registers[reg].i);
 }
 
-void qst_op_run_to_coord(u8 regs) {
+void qst_op_run_to_coord(u8 regs, u8) {
     RunToCoordMove m;
     f32 x;
     f32 z;
@@ -5286,7 +5286,7 @@ void qst_op_fleti_locked_camera(void) {
     set_locked_camera_override(&v, qst_args[0].i);
 }
 
-void qst_op_default_camera_pos2(void *p) {
+void qst_op_default_camera_pos2(void) {
     reset_camera_to_local_player();
 }
 
@@ -5310,7 +5310,7 @@ void qst_op_get_vector_from_path() {
     s32 ret;
     s32 j;
     QuestValue *dst;
-    pts = (CurvePathPoint *)qst_label_address((u16)qst_args[5].i);
+    pts = (CurvePathPoint *)qst_label_address(qst_args[5].i);
     if (pts == NULL) {
         return;
     }
@@ -5342,7 +5342,7 @@ void qst_op_compute_bezier_curve_point() {
     s32 ret;
     s32 j;
     QuestValue *dst;
-    pts = (CurvePathPoint *)qst_label_address((u16)qst_args[5].i);
+    pts = (CurvePathPoint *)qst_label_address(qst_args[5].i);
     if (pts == NULL) {
         return;
     }
@@ -5362,13 +5362,15 @@ void qst_op_compute_bezier_curve_point() {
     return;
 }
 
-void qst_op_npc_text_id(u8 a0, u8 a1, void *a2) {
-    s32 x = qst_registers[a0].i;
-    s32 v = qst_registers[a1].i;
-    u16 y = x;
-    uaddr r = ((u32(*)(void *, int))qst_label_address)(a2, x);
-    if (r != 0U) {
-        set_partner_dialogue_override((const char *)r, v, y);
+void qst_op_npc_text_id(u8 a0, u8 a1, u16 label) {
+    s32 kind;
+    u16 player;
+    const char *text;
+    player = qst_registers[a0].i;
+    kind = qst_registers[a1].i;
+    text = (const char *)qst_label_address(label);
+    if (text != NULL) {
+        set_partner_dialogue_override(text, kind, player);
     }
 }
 
