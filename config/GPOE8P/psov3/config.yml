@@ -6017,7 +6017,7 @@ force_active:
   - run_action_script_step__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - update_mode_idle__13TBoss5GryphonFl
   - update_howl_state__13TBoss5GryphonFl
-  - update_offscreen_dive__13TBoss5GryphonFUl
+  - update_offscreen_dive__13TBoss5GryphonFl
   - update_offscreen_climb__13TBoss5GryphonFl
   - update_horn_out__13TBoss5GryphonFl
   - update_horn_in__13TBoss5GryphonFl
@@ -6032,11 +6032,11 @@ force_active:
   - update_low_flight_straight__13TBoss5GryphonFl
   - update_glide_in__13TBoss5GryphonFl
   - update_turning_flight__13TBoss5GryphonFl
-  - update_demo_state__13TBoss5GryphonFUl
-  - update_death_state__13TBoss5GryphonFUl
-  - update_shockwave_attack__13TBoss5GryphonFUl
-  - update_ground_takeoff__13TBoss5GryphonFUl
-  - state_action_noop__13TBoss5GryphonFv
+  - update_demo_state__13TBoss5GryphonFl
+  - update_death_state__13TBoss5GryphonFl
+  - update_shockwave_attack__13TBoss5GryphonFl
+  - update_ground_takeoff__13TBoss5GryphonFl
+  - state_action_noop__13TBoss5GryphonFl
   - set_tombstone_position
   - __as__22ChoiceSearchResultListFRC22ChoiceSearchResultList
   - copy_graph_sample__FP14TDLGraphSampleP14TDLGraphSample
@@ -14660,7 +14660,7 @@ force_active:
   - set_quest_label__15TOQuestTalkBaseFl
   - set_quest_list_mode_19__18TCheckRoomSequenceFv
   - set_random_enemies_mode__FP7TObject
-  - set_random_param__13TBoss5GryphonFP23Boss5GryphonMotionEntry
+  - set_random_param__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - set_random_timer_15__15TObjEneSlimeOneFv
   - set_random_timer__15TObjEneSlimeOneFll
   - set_rate_from_divisor__17MaterialShadeFadeFl
@@ -16009,7 +16009,7 @@ force_active:
   - update_idle_action__8TItemMagFv
   - update_idle_state__11TObjEneMojaFv
   - update_idle_state__12TObjEneLappyFv
-  - update_idle_state__13TBoss5GryphonFUl
+  - update_idle_state__13TBoss5GryphonFl
   - update_idle_state__16TObjEneNanoDragoFv
   - update_idle_timeout__6TLobbyFP15TLobbyIdleTimer
   - update_if_idle__11TBoss6Type1Fv
@@ -16033,7 +16033,7 @@ force_active:
   - update_knockback_state__12TObjEneSaverFv
   - update_knockback_state__15TObjEnemyCustomFv
   - update_knockback_state__16TObjEneNanoDragoFv
-  - update_landing_attack__13TBoss5GryphonFUl
+  - update_landing_attack__13TBoss5GryphonFl
   - update_letterbox_hide__9TCineCtrlFv
   - update_letterbox_show__9TCineCtrlFv
   - update_level_requirement__15TWindowHelpItemFv

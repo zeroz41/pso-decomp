@@ -74,18 +74,18 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     static void spawn_attack_effect(const Vec *pos);
     virtual void render();
     virtual void dispatch_action(u32 state, s32 event);
-    void state_action_noop();
-    void update_idle_state(u32);
+    void state_action_noop(s32);
+    void update_idle_state(s32);
     void update_ground_pursuit(s32);
     void wait_for_players(s32);
-    void update_demo_state(u32);
-    void update_death_state(u32);
-    void update_ground_takeoff(u32);
-    void update_shockwave_attack(u32);
+    void update_demo_state(s32);
+    void update_death_state(s32);
+    void update_ground_takeoff(s32);
+    void update_shockwave_attack(s32);
     void update_turning_flight(s32); // fly (action 4): flies on, turning by motion->args.flight.turn
     void circle_arena(s32);
     void move_to_motion_destination(s32);
-    void update_landing_attack(u32);
+    void update_landing_attack(s32);
     void update_glide_in(s32); // kakuin motion (action 6): glides down into low flight
     void update_low_flight_straight(s32);
     void update_low_flight_circle(s32);
@@ -104,7 +104,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void update_ground_lightning_attack(s32);
     void update_horn_out(s32); // tunout motion (action 18)
     void update_offscreen_climb(s32);
-    void update_offscreen_dive(u32); // kiri / kiriland motions (actions 20, 22): drops from offscreen onto a player
+    void update_offscreen_dive(s32); // kiri / kiriland motions (actions 20, 22): drops from offscreen onto a player
     void update_roar_state(s32);
     void update_howl_state(s32); // houko motion (action 23)
     void update_mode_idle(s32);  // stand, fly or kaku loop for the current flight_mode
@@ -196,7 +196,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void shift_position_history();
     static void cleanup();
     static void *create(EnemyPlacement *data);
-    void set_random_param(Boss5GryphonMotionEntry *motion); // the seed of the next lightning or dive
+    // the seed of the next lightning or dive
+    void set_random_param(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);
     void calc_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step); // fills the circle view
     // fills the flight turn and speed
     void calc_product_and_ratio(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);

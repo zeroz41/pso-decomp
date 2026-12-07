@@ -227,7 +227,7 @@ extern Vec gryphon_left_horn_lightning_offset;
 extern Vec gryphon_right_horn_lightning_offset;
 extern Vec gryphon_particle_enable_pos;
 extern Vec gryphon_particle_position_vec;
-typedef void (TBoss5Gryphon::*StateAction)(int);
+typedef void (TBoss5Gryphon::*StateAction)(s32 event); // dispatch_action passes on its event
 }
 const f32 gryphon_max_floor_height = 6.0f;
 #pragma push
@@ -235,41 +235,41 @@ const f32 gryphon_max_floor_height = 6.0f;
 extern "C" {
 static inline StateAction *dispatch_state_actions() {
     static StateAction actions[GAL_GRYPHON_MODE_COUNT] = {
-        (StateAction)&TBoss5Gryphon::state_action_noop,
-        (StateAction)&TBoss5Gryphon::update_idle_state,
-        (StateAction)&TBoss5Gryphon::update_ground_pursuit,
-        (StateAction)&TBoss5Gryphon::wait_for_players,
-        (StateAction)&TBoss5Gryphon::update_demo_state,
-        (StateAction)&TBoss5Gryphon::update_death_state,
-        (StateAction)&TBoss5Gryphon::update_ground_takeoff,
-        (StateAction)&TBoss5Gryphon::update_shockwave_attack,
-        (StateAction)&TBoss5Gryphon::update_turning_flight,
-        (StateAction)&TBoss5Gryphon::circle_arena,
-        (StateAction)&TBoss5Gryphon::move_to_motion_destination,
-        (StateAction)&TBoss5Gryphon::update_landing_attack,
-        (StateAction)&TBoss5Gryphon::update_glide_in,
-        (StateAction)&TBoss5Gryphon::update_low_flight_straight,
-        (StateAction)&TBoss5Gryphon::update_low_flight_circle,
-        (StateAction)&TBoss5Gryphon::update_bezier_descent,
-        (StateAction)&TBoss5Gryphon::update_dive_motion,
-        (StateAction)&TBoss5Gryphon::update_spiral_in,
-        (StateAction)&TBoss5Gryphon::handle_descend_state,
-        (StateAction)&TBoss5Gryphon::handle_takeoff_state,
-        (StateAction)&TBoss5Gryphon::update_run_in,
-        (StateAction)&TBoss5Gryphon::state_move,
-        (StateAction)&TBoss5Gryphon::update_run_out,
-        (StateAction)&TBoss5Gryphon::update_crouch_in,
-        (StateAction)&TBoss5Gryphon::update_crouch,
-        (StateAction)&TBoss5Gryphon::update_crouch_out,
-        (StateAction)&TBoss5Gryphon::update_horn_in,
-        (StateAction)&TBoss5Gryphon::update_ground_lightning_attack,
-        (StateAction)&TBoss5Gryphon::update_horn_out,
-        (StateAction)&TBoss5Gryphon::update_offscreen_climb,
-        (StateAction)&TBoss5Gryphon::update_offscreen_dive,
-        (StateAction)&TBoss5Gryphon::update_roar_state,
-        (StateAction)&TBoss5Gryphon::update_howl_state,
-        (StateAction)&TBoss5Gryphon::update_mode_idle,
-        (StateAction)&TBoss5Gryphon::handle_message,
+        &TBoss5Gryphon::state_action_noop,
+        &TBoss5Gryphon::update_idle_state,
+        &TBoss5Gryphon::update_ground_pursuit,
+        &TBoss5Gryphon::wait_for_players,
+        &TBoss5Gryphon::update_demo_state,
+        &TBoss5Gryphon::update_death_state,
+        &TBoss5Gryphon::update_ground_takeoff,
+        &TBoss5Gryphon::update_shockwave_attack,
+        &TBoss5Gryphon::update_turning_flight,
+        &TBoss5Gryphon::circle_arena,
+        &TBoss5Gryphon::move_to_motion_destination,
+        &TBoss5Gryphon::update_landing_attack,
+        &TBoss5Gryphon::update_glide_in,
+        &TBoss5Gryphon::update_low_flight_straight,
+        &TBoss5Gryphon::update_low_flight_circle,
+        &TBoss5Gryphon::update_bezier_descent,
+        &TBoss5Gryphon::update_dive_motion,
+        &TBoss5Gryphon::update_spiral_in,
+        &TBoss5Gryphon::handle_descend_state,
+        &TBoss5Gryphon::handle_takeoff_state,
+        &TBoss5Gryphon::update_run_in,
+        &TBoss5Gryphon::state_move,
+        &TBoss5Gryphon::update_run_out,
+        &TBoss5Gryphon::update_crouch_in,
+        &TBoss5Gryphon::update_crouch,
+        &TBoss5Gryphon::update_crouch_out,
+        &TBoss5Gryphon::update_horn_in,
+        &TBoss5Gryphon::update_ground_lightning_attack,
+        &TBoss5Gryphon::update_horn_out,
+        &TBoss5Gryphon::update_offscreen_climb,
+        &TBoss5Gryphon::update_offscreen_dive,
+        &TBoss5Gryphon::update_roar_state,
+        &TBoss5Gryphon::update_howl_state,
+        &TBoss5Gryphon::update_mode_idle,
+        &TBoss5Gryphon::handle_message,
     };
     return actions;
 }
@@ -305,17 +305,13 @@ static inline ScriptAction *script_step_actions() {
         0,
         0,
         0,
-        (ScriptAction)&TBoss5Gryphon::calc_product_and_ratio,
-        (ScriptAction)&TBoss5Gryphon::calc_params,
-        (ScriptAction)&TBoss5Gryphon::calc_move_params,
+        &TBoss5Gryphon::calc_product_and_ratio,
+        &TBoss5Gryphon::calc_params,
+        &TBoss5Gryphon::calc_move_params,
         0,
         0,
         0,
-        (ScriptAction)&TBoss5Gryphon::calc_attack_params,
-        0,
-        0,
-        0,
-        0,
+        &TBoss5Gryphon::calc_attack_params,
         0,
         0,
         0,
@@ -324,10 +320,14 @@ static inline ScriptAction *script_step_actions() {
         0,
         0,
         0,
-        (ScriptAction)&TBoss5Gryphon::set_random_param,
         0,
         0,
-        (ScriptAction)&TBoss5Gryphon::set_random_param,
+        0,
+        0,
+        &TBoss5Gryphon::set_random_param,
+        0,
+        0,
+        &TBoss5Gryphon::set_random_param,
         0,
         0,
         0,
@@ -1230,9 +1230,9 @@ void TBoss5Gryphon::dispatch_action(u32 state, s32 event) {
     }
 }
 
-void TBoss5Gryphon::state_action_noop() {}
+void TBoss5Gryphon::state_action_noop(s32 event) {}
 
-void TBoss5Gryphon::update_idle_state(u32 event) {
+void TBoss5Gryphon::update_idle_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
@@ -1318,7 +1318,7 @@ void TBoss5Gryphon::update_ground_pursuit(s32 event) {
     }
 }
 
-void TBoss5Gryphon::update_ground_takeoff(u32 event) {
+void TBoss5Gryphon::update_ground_takeoff(s32 event) {
     f32 d;
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -1397,7 +1397,7 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
     }
 }
 
-void TBoss5Gryphon::update_shockwave_attack(u32 event) {
+void TBoss5Gryphon::update_shockwave_attack(s32 event) {
     Vec pos;
     Vec vel;
     f32 speed;
@@ -1480,7 +1480,7 @@ void TBoss5Gryphon::update_shockwave_attack(u32 event) {
     }
 }
 
-void TBoss5Gryphon::update_landing_attack(u32 event) {
+void TBoss5Gryphon::update_landing_attack(s32 event) {
     Vec at;
     f32 d;
     switch (event) {
@@ -1558,7 +1558,7 @@ void TBoss5Gryphon::update_landing_attack(u32 event) {
 #pragma push
 #pragma pool_data off
 
-void TBoss5Gryphon::update_death_state(u32 event) {
+void TBoss5Gryphon::update_death_state(s32 event) {
     CameraPlayback cam;
     Vec v;
     Vec tmp;
@@ -1662,7 +1662,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
 #pragma push
 #pragma pool_data off
 
-void TBoss5Gryphon::update_demo_state(u32 event) {
+void TBoss5Gryphon::update_demo_state(s32 event) {
     s32 *demo_flag = &this->work.demo_flag;
     Vec pos;
     switch (event) {
@@ -2795,7 +2795,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
     }
 }
 
-void TBoss5Gryphon::update_offscreen_dive(u32 event) {
+void TBoss5Gryphon::update_offscreen_dive(s32 event) {
     Vec w;
     Vec v;
     Vec p;
@@ -3418,7 +3418,7 @@ void TBoss5Gryphon::calc_attack_params(Boss5GryphonMotionEntry *motion, Boss5Gry
     motion->args.flight.turn = calc_product(step, 0, 1);
 }
 
-void TBoss5Gryphon::set_random_param(Boss5GryphonMotionEntry *motion) {
+void TBoss5Gryphon::set_random_param(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step) {
     motion->args.seed = (s32)(gryphon_u32_range * (gryphon_random_unit_scale * (f32)rand()));
 }
 
