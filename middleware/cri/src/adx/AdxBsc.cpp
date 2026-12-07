@@ -338,17 +338,17 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     return header_size;
 }
 
-void AdxbDecoder::clear_record() {
-    if (this != NULL) {
-        channel->clear_record_data();
-        memset(this, 0, sizeof(AdxbDecoder));
-        used = 0;
+void adxb_destroy(AdxbDecoder *adxb) {
+    if (adxb != NULL) {
+        adx_decoder_channel_destroy(adxb->channel);
+        memset(adxb, 0, sizeof(AdxbDecoder));
+        adxb->used = 0;
     }
 }
 
 inline void free_decoder(AdxbDecoder *r) {
     if (r != NULL) {
-        r->channel->clear_record_data();
+        adx_decoder_channel_destroy(r->channel);
         memset(r, 0, sizeof(AdxbDecoder));
         r->used = 0;
     }

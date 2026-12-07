@@ -8,10 +8,10 @@ void AdxAmp::set_packet_flags(s32 sfreq) {
     this->sfreq = sfreq;
 }
 
-void AdxAmp::clear_entry() {
-    if (this != NULL) {
+void adx_amp_destroy(AdxAmp *amp) {
+    if (amp != NULL) {
         adx_lock();
-        memset(this, 0, sizeof(AdxAmp));
+        memset(amp, 0, sizeof(AdxAmp));
         adx_unlock();
     }
 }

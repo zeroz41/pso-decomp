@@ -525,7 +525,7 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
         gcrna_bridge_destroy(player->rna_handle);
     }
     if (player->input_state != NULL) {
-        player->input_state->reset_entry();
+        audio_stream_destroy(player->input_state);
     }
     if (player->stream_file != NULL) {
         adxstm_close(player->stream_file);
@@ -549,7 +549,7 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
         }
     }
     if (player->amp != NULL) {
-        player->amp->clear_entry();
+        adx_amp_destroy(player->amp);
     }
     memset(player, 0, sizeof(AdxtPlayer));
     player->used = 0;

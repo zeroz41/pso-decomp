@@ -82,10 +82,10 @@ s32 AdxDecoderChannel::get_state() {
     return state;
 }
 
-void AdxDecoderChannel::clear_record_data() {
-    if (this != NULL) {
-        used = 0;
-        memset(this, 0, sizeof(AdxDecoderChannel));
+void adx_decoder_channel_destroy(AdxDecoderChannel *channel) {
+    if (channel != NULL) {
+        channel->used = 0;
+        memset(channel, 0, sizeof(AdxDecoderChannel));
     }
 }
 

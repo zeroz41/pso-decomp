@@ -279,13 +279,13 @@ s32 audio_stream_get_state(AudioStreamInputState *st) {
     return st->state;
 }
 
-void AudioStreamInputState::reset_entry() {
-    if (this != NULL) {
-        if (decoder != NULL) {
-            decoder->clear_record();
+void audio_stream_destroy(AudioStreamInputState *st) {
+    if (st != NULL) {
+        if (st->decoder != NULL) {
+            adxb_destroy(st->decoder);
         }
         adx_lock();
-        memset(this, 0, sizeof(AudioStreamInputState));
+        memset(st, 0, sizeof(AudioStreamInputState));
         adx_unlock();
     }
 }
