@@ -460,12 +460,19 @@ s16 consume_item_count_by_id(s16 dev, void *id) {
 }
 #pragma pop
 
+/* Takes a reference on a free multicast entry, stores the address and enables it on the adapter. */
+static inline s32 claim_multicast_entry(EthernetMulticastEntry *e, void *addr) {
+    e->references++;
+    NetMemcpy(e->address, addr, 6);
+    enable_network_multicast_address(addr);
+    return 0;
+}
+
 /* Adds (or refcounts) a 6-byte multicast address in the 6-entry table and enables it. */
 s16 add_multicast_address(s16 dev, void *addr) {
     s32 i;
     EthernetMulticastEntry *found;
     EthernetMulticastEntry *e;
-    u8 pad[4];
     if (dev != 0) {
         return -0x113;
     }
@@ -488,10 +495,7 @@ s16 add_multicast_address(s16 dev, void *addr) {
     if (found == NULL) {
         return -0x113;
     }
-    found->references++;
-    NetMemcpy(found->address, addr, 6);
-    enable_network_multicast_address(addr);
-    return 0;
+    return claim_multicast_entry(found, addr);
 }
 
 s32 remove_rec_by_handle(s16 dev, u16 handle) {
