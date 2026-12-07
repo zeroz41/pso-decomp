@@ -40,9 +40,8 @@ s32 adxt_insert_silence(AdxtPlayer *player, s32 channels, s32 samples) {
     s32 n2;
     SjChunk a;
     SjChunk b;
-    void *p = player->input_sj;
-    sj = (SjRingBuffer *)p;
-    if (p == NULL) {
+    sj = player->input_sj;
+    if (player->input_sj == NULL) {
         return 0;
     }
     blk = channels * 18;
