@@ -176,7 +176,7 @@ void cache_last_chat_line(const char *text) {
     }
     if (text != NULL) {
         lacks_language_tag = chat_text_lacks_language_tag(text);
-        size = (s32)measure_string_len(text) + 1;
+        size = measure_string_len(text) + 1;
         if (lacks_language_tag != 0) {
             size += 2;
         }

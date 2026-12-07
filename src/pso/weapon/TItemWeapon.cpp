@@ -210,7 +210,7 @@ void TItemWeapon::update_trail_slot(s32 slot) {
     Vec a;
     Vec b;
     if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK) &&
-        !owner->test_motion_blending() && !((s32)main_task.get_task_flags() & 0x78)) {
+        !owner->test_motion_blending() && !(main_task.get_task_flags() & 0x78)) {
         if (trails[slot] != NULL) {
             get_joint_position(trail_start_joints[slot], &a);
             get_joint_position(trail_end_joints[slot], &b);
@@ -290,7 +290,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
             atk.flags |= 0x800;
         } else if ((state = owner->get_extended_state()) != 0 && state->get_captured_target_count() > 0) {
             if ((item = state->get_captured_target_entry(0)) != 0) {
-                if ((ph = (TObjCollidable *)find_entity_by_id(item->get_uid())) != NULL && ph->bodies != NULL) {
+                if ((ph = find_entity_by_id(item->get_uid())) != NULL && ph->bodies != NULL) {
                     VecCopy(&v, &ph->bodies[item->get_captured_target_collider_index()].center);
                     subtract_vector(&v, origin);
                     push_matrix_from(identity_matrix);
@@ -552,7 +552,7 @@ s32 TItemWeapon::is_active_in_game() {
 }
 
 s32 add_weapon_grind(TItemWeapon *weapon, u8 amount) {
-    if ((s32)(weapon->parameters->max_grind - amount) < weapon->grind) {
+    if (weapon->parameters->max_grind - amount < weapon->grind) {
         weapon->grind = weapon->parameters->max_grind;
     } else {
         weapon->grind += amount;
@@ -898,11 +898,11 @@ void TItemWeapon::remove_owner_bonuses() {
     s32 i;
     WeaponAttribute *attribute_entry;
 
-    ((TObjPlayer *)(this->owner))->set_model_id(0);
-    ((TObjPlayer *)(this->owner))->set_model_param(0);
+    this->owner->set_model_id(0);
+    this->owner->set_model_param(0);
     i = 0;
     do {
-        attribute_entry = ((TObjPlayer *)(this->owner))->get_attribute_entry(i);
+        attribute_entry = this->owner->get_attribute_entry(i);
         attribute_entry->area = 0;
         i += 1;
         attribute_entry->percent = 0;
@@ -1000,7 +1000,7 @@ void TItemWeapon::draw_weapon_model() {
             visible = this->update_object_view_visibility(400.0f, 20.0f);
         }
         set_texlist(this->texlist);
-        push_matrix_from(this->owner->get_joint_matrix((s8)get_attach_joint()));
+        push_matrix_from(this->owner->get_joint_matrix(get_attach_joint()));
         if ((visible != 0) && !this->is_hidden()) {
             weapon_render_callback_object = this;
             weapon_node_material_index = color_node;
@@ -1015,7 +1015,7 @@ void TItemWeapon::draw_weapon_model() {
             }
             TEquippedWeaponDrawTask::save_model_render_state();
             model_render_flags &= 0xFFFFFFEF;
-            TEquippedWeaponDrawTask::set_fade_alpha((f32)this->get_owner_alpha());
+            TEquippedWeaponDrawTask::set_fade_alpha(this->get_owner_alpha());
             if (this->has_no_defer_render()) {
                 model_render_flags |= 0x8011;
                 set_color_blend_mode(1, 4, 5, 0);

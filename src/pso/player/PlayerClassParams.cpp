@@ -257,7 +257,7 @@ const player_stats *get_class_stat_caps(s8 cls) {
 }
 
 player_stats *TObjPlayer::get_class_stat_entry() {
-    return (player_stats *)&player_class_stat_caps[(s8)get_class_index()];
+    return (player_stats *)&player_class_stat_caps[get_class_index()];
 }
 
 f32 TObjPlayer::get_tp_class_factor() {

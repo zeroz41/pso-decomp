@@ -80,7 +80,7 @@ void TTextureWave::advance_wrapped_cursor() {
     cursor = this->phase;
     width = this->width;
     if (cursor >= width) {
-        this->phase = (s32)(cursor - width);
+        this->phase = cursor - width;
     }
 }
 

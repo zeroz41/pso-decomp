@@ -631,7 +631,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         this->set_intangible();
         return;
     case ENEMY_STATE_DECIDE:
-        if (((s32)this->update_linked_position(300.0f)) != 0) {
+        if (this->update_linked_position(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)this->destination_direction.x,

@@ -101,7 +101,7 @@ void TCharSaveSequence::clear_buffer() {
 void TCharSaveSequence::alloc_download_buffer() {
     if (download_buffer == NULL) {
         download_buffer_size = 0x16000;
-        download_buffer = (void *)alloc(download_buffer_size);
+        download_buffer = alloc(download_buffer_size);
     }
 }
 
@@ -181,7 +181,7 @@ void TCharSaveSequence::check_memcard_space() {
     case -1:
         break;
     default:
-        if (flag_count <= (s32)TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
+        if (flag_count <= TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
             state = 7;
         } else {
             state = 10;

@@ -210,9 +210,9 @@ void TObjGrass::load_resources() {
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[3].motion].motion, 0x3C, 0x3E);
     grass_attack_params = new AttackParams *[3];
     grass_base_stats = register_boss(78);
-    grass_attack_params[0] = (AttackParams *)dispatch_shared_handler_b(81);
-    grass_attack_params[2] = (AttackParams *)dispatch_shared_handler_b(82);
-    grass_attack_params[1] = (AttackParams *)dispatch_shared_handler_b(83);
+    grass_attack_params[0] = dispatch_shared_handler_b(81);
+    grass_attack_params[2] = dispatch_shared_handler_b(82);
+    grass_attack_params[1] = dispatch_shared_handler_b(83);
     grass_resistance_stats = register_object(77);
     grass_battle_movement_params = dispatch_shared_handler_a(77);
     {
@@ -1012,7 +1012,7 @@ void TObjGrass::update_charge_attack() {
                 if (p == NULL) {
                     break;
                 }
-                if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
+                if (p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (obj_is_hit_receivable(p) && this->find_actor_body_contact(p, 10000.0f) != 0 &&
@@ -1020,7 +1020,7 @@ void TObjGrass::update_charge_attack() {
                     f32 dmg = p->receive_physical_attack(this, 1.0f);
                     p->set_actor_flags(0x400);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
-                    if (!is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
+                    if (!is_split_screen() && local_client_id == p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                     }
                     this->hit_targets[i] = p;

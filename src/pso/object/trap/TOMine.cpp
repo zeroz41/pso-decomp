@@ -333,7 +333,7 @@ void TOMine::update_float_height() {
     f32 float_y;
     if (!(this->float_flags & 2)) {
         float_y = float_position.y;
-        float_position.y = (f32)(float_y + __fmadds(0.5f, (25.0f + this->home_position.y) - float_y, 1.0f));
+        float_position.y = float_y + __fmadds(0.5f, (25.0f + this->home_position.y) - float_y, 1.0f);
         y = 25.0f + this->home_position.y;
         if (y <= float_position.y) {
             float_position.y = y;
@@ -390,7 +390,7 @@ void TOMine::follow_target() {
     vec3_add_to(&this->position, &stack);
     update_enemy_collision_flags();
     prev_y = prev_position.y;
-    position.y = (f32)__fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
+    position.y = __fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
     calc_attach_pos();
     this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)stack.x, (f64)stack.z));
     refresh_collision_body_centers();
@@ -1167,13 +1167,13 @@ void TOMineTrapDisp::run_task() {
             for (i = 0; i < 4; i++) {
                 pl = get_player_by_client_id(i);
                 if (pl != 0 && pl->is_locally_controlled()) {
-                    if (can_see_traps(pl) || (is_technique_ready() && owner_id == (u16)pl->get_entity_id())) {
+                    if (can_see_traps(pl) || (is_technique_ready() && owner_id == pl->get_entity_id())) {
                         if (!(horizontal_distance_squared(&position, &pl->position) <= 40000.0f)) {
                             if ((s16)pl->get_room() != (s16)this->get_room()) {
                                 continue;
                             }
                         }
-                        if (client_id == (u16)pl->get_entity_id()) {
+                        if (client_id == pl->get_entity_id()) {
                             hit = 1;
                         }
                     }

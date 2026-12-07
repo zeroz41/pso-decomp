@@ -192,7 +192,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             }
             hdr = (BmlArchiveHeader *)bml_load_buffer;
             first = hdr->recs;
-            st.read_data(hdr, (s32)(sectors << 11));
+            st.read_data(hdr, sectors << 11);
             switch (hdr->compressed) {
             case 0x50:
                 bml_load_state = 1;

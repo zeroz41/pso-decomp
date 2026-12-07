@@ -348,7 +348,7 @@ void TRaderMapCore::run_task() {
         }
         gather_player_markers();
         if ((is_split_screen_active() == 1) && (target_player != NULL)) {
-            follow_marker = (u16)target_player->get_entity_id();
+            follow_marker = target_player->get_entity_id();
         }
         update_follow_projection(TRaderMapCore::view_mode);
         if (is_split_screen_active() == 1) {

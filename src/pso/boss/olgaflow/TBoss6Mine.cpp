@@ -193,7 +193,7 @@ void TBoss6Mine::state_0() {
     }
     this->position.x = __fmadds(step, sin_table_lookup(this->heading), this->position.x);
     this->position.z = __fmadds(step, cos_table_lookup(this->heading), this->position.z);
-    this->position.y = __fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
+    this->position.y = __fmadds(-100.0f, sin_table_lookup((this->state_frames << 15) / 30), this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > 30) {
