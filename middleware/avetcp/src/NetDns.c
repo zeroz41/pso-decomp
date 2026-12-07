@@ -710,7 +710,6 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   DnsQuery *e;
   s16 reply_len;
   DnsBuffer *s;
-  s32 pad[2];
   if (((UdpDatagram *)req)->port != 53)
   {
     return 1;
@@ -746,11 +745,11 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   e->reply->len = reply_len;
   if (dns_parse_reply(e) < 0)
   {
-    e->reply->used = 0;
+    dns_free_buffer(e->reply);
     e->reply = NULL;
     return 1;
   }
-  e->reply->used = 0;
+  dns_free_buffer(e->reply);
   e->reply = NULL;
   if (e->outstanding == 0)
   {
