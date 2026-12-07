@@ -155,7 +155,7 @@ TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, 
     number_input = 0;
     help_window = 0;
     sequence = owner;
-    (&displayed_item_colored)->init();
+    displayed_item_colored.init();
 }
 
 TShopGetItemWindow::~TShopGetItemWindow() {

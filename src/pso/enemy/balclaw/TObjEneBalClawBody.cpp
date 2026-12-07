@@ -473,7 +473,7 @@ void TObjEneBalClawBody::run_death_sequence() {
         this->state = 4;
     case 4:
         this->advance_animation();
-        if ((&this->fade)->decay_value_toward_floor() == 1) {
+        if (this->fade.decay_value_toward_floor() == 1) {
             spawn_dead_spot_kind0_scale7_5(&this->position, 0);
             this->send_entity_set_flags();
             this->queue_destruction();
@@ -713,7 +713,7 @@ void TObjEneBalClawBody::update_appear() {
     case 1:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        if ((&this->fade)->advance_toward_max() == 1) {
+        if (this->fade.advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
             this->behavior_flags = cleared;
@@ -840,8 +840,8 @@ void TObjEneBalClawBody::render() {
                 rotate_matrix_x(0, rotation.x);
                 rotate_matrix_y(0, rotation.y);
                 if (behavior_flags & 4) {
-                    if ((&fade)->has_visible_opacity()) {
-                        (&fade)->set_flags_and_apply_damage_color();
+                    if (fade.has_visible_opacity()) {
+                        fade.set_flags_and_apply_damage_color();
                         visible = 1;
                         if (defer_render() != 0) {
                             visible = 0;
@@ -853,7 +853,7 @@ void TObjEneBalClawBody::render() {
                                 draw_motion_model();
                             }
                         }
-                        (&fade)->clear_flag_and_notify();
+                        fade.clear_flag_and_notify();
                     } else {
                         shadow = 0;
                     }

@@ -1067,7 +1067,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
-        (&appearFade)->start_fade_in();
+        appearFade.start_fade_in();
         state = 1;
     case 1:
         advance_animation();

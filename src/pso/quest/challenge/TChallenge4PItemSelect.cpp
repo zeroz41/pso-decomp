@@ -57,7 +57,7 @@ TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode
     wait_frames = 90;
     pad_30 = 0;
     for (s32 i = 0; i < ARRAY_COUNT(reward_items); ++i) {
-        (&reward_items[i])->init();
+        reward_items[i].init();
         reward_available[i] = 0;
     }
     challenge4p_result_slot_entries[slot_index] = this;

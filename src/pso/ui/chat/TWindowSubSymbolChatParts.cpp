@@ -82,14 +82,14 @@ void TWindowSubSymbolChatParts::run_task() {
         update_cursor_input();
         pad = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(pad, BUTTON_A) ||
-            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, BUTTON_A)) {
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_add();
         }
         if (test_pressed_buttons_packed(pad, BUTTON_X)) {
             add_part();
         }
         if (test_pressed_buttons_packed(pad, BUTTON_B) ||
-            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, BUTTON_B)) {
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }

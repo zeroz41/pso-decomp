@@ -224,9 +224,9 @@ void TObjEneBm3Fly::run_task() {
             }
             dx = side * cos_table_lookup(this->rotation.y);
             dz = side * -sin_table_lookup(this->rotation.y);
-            this->particle_effect->position.x = (&this->body_center)->x + dx;
-            this->particle_effect->position.y = -1.5f + (&this->body_center)->y;
-            this->particle_effect->position.z = (&this->body_center)->z + dz;
+            this->particle_effect->position.x = this->body_center.x + dx;
+            this->particle_effect->position.y = -1.5f + this->body_center.y;
+            this->particle_effect->position.z = this->body_center.z + dz;
         }
     } else {
         effect = this->particle_effect;
