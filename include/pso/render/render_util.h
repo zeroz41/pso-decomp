@@ -2,6 +2,7 @@
 #define PSO_RENDER_RENDER_UTIL_H
 
 #include "types.h"
+#include <dolphin/gx/GXEnum.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/date.h"
@@ -42,6 +43,16 @@ u32 calc_gx_tile_index(u32 x, u32 y, s16 width);
 void init_tev_swap();
 void set_tev_swap_mode(u8 table);
 void set_tev_swap_channels(u8 r, u8 g, u8 b, u8 a);
+
+// The channels set_tev_swap_channels picks from by index, copied whole onto its stack.
+struct TevChannelTable {
+    GXTevColorChan chan[4];
+};
+
+// The swap tables set_tev_swap_mode picks from by index, copied whole onto its stack.
+struct TevSwapSelTable {
+    GXTevSwapSel sel[4];
+};
 
 void set_cull_none();
 void set_cull_front();

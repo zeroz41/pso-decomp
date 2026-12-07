@@ -16,14 +16,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "AngleUnits.h"
 
-struct TevChannelTable {
-    GXTevColorChan chan[4];
-};
-
-struct TevSwapSelTable {
-    GXTevSwapSel sel[4];
-};
-
 static const TevChannelTable tev_channel_table = { GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA };
 static const TevSwapSelTable tev_swap_sel_table = { GX_TEV_SWAP1, GX_TEV_SWAP2, GX_TEV_SWAP3, GX_TEV_SWAP0 };
 
