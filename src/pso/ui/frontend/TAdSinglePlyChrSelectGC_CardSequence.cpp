@@ -308,7 +308,8 @@ s32 TAdSinglePlyChrSelectGC::load_system_file(s32 chan, s32 *out_value) {
     memcard_access_active = 1;
     TAdSinglePlyChrSelectGC::set_card_disk_id(chan);
     ok = 0;
-    buf = (u8 *)alloc(0x6000);
+    // Room for the three card blocks of the PSO3_SYSTEM file: read_card_file reads a file whole.
+    buf = (u8 *)alloc(3 * CARD_BLOCK_SIZE);
     if (read_card_file(chan, memory_card_system_dir_name, buf) == 0 &&
         TAdSinglePlyChrSelectGC::wait_for_card_load(chan) == 1) {
         h = (SystemSaveData *)(buf + sizeof(CardSaveHeader));
