@@ -3193,7 +3193,7 @@ void TBoss1Dragon::update_head_down_attack_state(u32 reason) {
         this->clearState();
         this->beginHeightTransition();
         this->flags |= 0x680;
-        this->flags = (this->flags & ~0x800);
+        this->flags &= ~0x800;
         this->stateStep = 0;
         this->impactAge = 0;
         this->play_se_at_pos(0x4003AD06);

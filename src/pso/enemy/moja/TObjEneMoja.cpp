@@ -330,7 +330,7 @@ void TObjEneMoja::run_task() {
     if ((t != NULL) && (t->actorFlags & 0x02000800)) {
         this->attackSequence = -1;
         (this->timer) = 0;
-        (this->actorFlags) = (s32)((this->actorFlags) & ~0x200000);
+        (this->actorFlags) &= ~0x200000;
         this->target = NULL;
     }
     this->frame_timer++;
@@ -1216,7 +1216,7 @@ void TObjEneMoja::run_miss_reaction() {
         (this->timer) = 15;
     case 7:
         this->requested_action = 0;
-        (this->actorFlags) = (s32)((this->actorFlags) & ~0x640000);
+        (this->actorFlags) &= ~0x640000;
         break;
     }
     appearance = 0;
@@ -1252,7 +1252,7 @@ void TObjEneMoja::run_hit_reaction() {
         mode = 8;
     case 8:
         this->requested_action = 6;
-        (this->actorFlags) = (s32)((this->actorFlags) & ~0x240000);
+        (this->actorFlags) &= ~0x240000;
         break;
     }
     appearance = 0;

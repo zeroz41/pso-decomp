@@ -710,7 +710,7 @@ void TObjEneDarkGunner::update_damage() {
     f32 speed;
     switch ((s32)state) {
     case 0:
-        actorFlags = actorFlags & ~0x200000;
+        actorFlags &= ~0x200000;
         if (behavior_flags & 0x800000) {
             requested_action = 9;
         } else {
@@ -746,13 +746,13 @@ void TObjEneDarkGunner::update_damage() {
         update_collisions();
         if (action_flags != 8U) {
             clear_actor_flags(0x40300);
-            behavior_flags = behavior_flags & ~0x800001;
+            behavior_flags &= ~0x800001;
             referenceHp = hp;
             start_move();
         }
         break;
     case -1:
-        behavior_flags = behavior_flags & ~0x1;
+        behavior_flags &= ~0x1;
         break;
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -915,7 +915,7 @@ void TObjEneDarkGunner::update_state_machine() {
         clear_actor_flags(0x100);
         timer = resetTimer;
         requested_action = 0;
-        actorFlags = actorFlags & ~0x600000;
+        actorFlags &= ~0x600000;
         state = 1;
     case 1:
         advance_animation();
@@ -927,7 +927,7 @@ void TObjEneDarkGunner::update_state_machine() {
         timer = left - 1;
         if (left < 0) {
             referenceHp = hp;
-            behavior_flags = behavior_flags & ~0x1;
+            behavior_flags &= ~0x1;
             start_move();
         }
         break;

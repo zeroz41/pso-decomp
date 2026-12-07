@@ -515,7 +515,7 @@ void TWindowKeyBoardBase::convert_input_text() {
         strncpy(name, (const char *)candidate_buffer, sizeof(name));
         text[0] = 0;
     } else {
-        state_flags = (u16)(state_flags & ~0x10);
+        state_flags &= ~0x10;
         candidate_count = ime_request_convert(candidate_buffer, name, text);
         candidate_index = 1;
         add_conversion_candidate(name);

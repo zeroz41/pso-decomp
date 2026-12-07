@@ -713,7 +713,7 @@ void TObjEneSlimeOne::update_wait_search() {
 
 void TObjEneSlimeOne::reset_display() {
     set_display_mode(0);
-    this->actorFlags = (this->actorFlags & ~0x40000);
+    this->actorFlags &= ~0x40000;
     this->state_value = 0.0f;
     this->draw_offset_y = -2.5f;
 }
