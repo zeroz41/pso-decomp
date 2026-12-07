@@ -520,11 +520,11 @@ void TPlayerReadyCallback::run_task() {
     }
 }
 
-void *TPlyOnCreated::create(s32 client, int (*callback)(void *)) {
+TPlyOnCreated *TPlyOnCreated::create(s32 client, int (*callback)(TObjPlayer *)) {
     return new TPlyOnCreated(client, callback);
 }
 
-TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(void *)) : TObject(tl_06) {
+TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(TObjPlayer *)) : TObject(tl_06) {
     m_name = class_name;
     player_id = client;
     this->callback = callback;
@@ -533,7 +533,7 @@ TPlyOnCreated::TPlyOnCreated(s32 client, int (*callback)(void *)) : TObject(tl_0
 void TPlyOnCreated::run_task() {
     TObjPlayer *player = get_player_by_client_id(player_id);
     if (player != NULL) {
-        int (*fn)(void *) = callback;
+        int (*fn)(TObjPlayer *) = callback;
         if (fn != NULL) {
             fn(player);
         }
@@ -541,7 +541,7 @@ void TPlyOnCreated::run_task() {
     }
 }
 
-void *TPlyOnCountOver::create(u16 player_id, s16 count, void (*callback)(TObjPlayer *)) {
+TPlyOnCountOver *TPlyOnCountOver::create(u16 player_id, s16 count, void (*callback)(TObjPlayer *)) {
     return new TPlyOnCountOver(player_id, count, callback);
 }
 
