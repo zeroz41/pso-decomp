@@ -14,6 +14,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/network/protocol/packet_classes.h"
+#include "pso/network/TGameProtocol.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/item/TItemData.h"
 #include "pso/network/TPlyMeetUserExtension.h"
@@ -1314,13 +1315,13 @@ void TProtocol::recv_generate_id(packet &pkt) {
 void TProtocol::recv_pso_data_long(packet &pkt) {
     TRecvPsoDataLong &tmp = as(TRecvPsoDataLong &, pkt);
     tmp.bswap();
-    tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
+    recv_pso_data_buf(tmp.data.bytes, tmp.header.size - sizeof(packet_header));
 };
 
 void TProtocol::recv_pso_data(packet &pkt) {
     TRecvPsoData tmp = as(TRecvPsoData &, pkt);
     tmp.bswap();
-    tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
+    recv_pso_data_buf(tmp.data.pkt.bytes, tmp.header.size - sizeof(packet_header));
 };
 
 void TProtocol::recv_system_file(packet &pkt) {};

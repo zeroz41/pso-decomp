@@ -26,6 +26,10 @@ struct G_ParameterHeader;
 // Runs a 6x subcommand through pso_command_dispatch_table here.
 void dispatch_6x_subcommand(G_ParameterHeader *command);
 
+// Runs the `size` bytes of subcommands of a received 60, 62, 6C or 6D command through
+// pso_command_dispatch_table, the handlers allowed on the current floor area only.
+void recv_pso_data_buf(u8 *cursor, size_t size);
+
 // Sends a 6x subcommand to every client and runs it here too.
 void send_subcommand(game_subcommand *cmd);
 // Sends a 6x subcommand to the leader (or runs it here offline).
