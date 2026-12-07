@@ -136,10 +136,9 @@ BOOL disable_all_channels(BOOL final) {
 
 void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
     KeyboardChannelState *state = &keyboard_pad_state_table[chan];
-    u8 unused[8];
-    OSContext tmp;
     void (*type_cb)(s32);
     void (*cb)(s32, s32);
+    OSContext tmp;
     if (keyboard_polling_disabled != 0) {
         return;
     }
@@ -151,7 +150,8 @@ void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
     } else {
         state->err = 0;
     }
-    if ((type_cb = state->type_callback) != NULL) {
+    if (state->type_callback != NULL) {
+        type_cb = state->type_callback;
         state->type_callback = NULL;
         type_cb(chan);
     }
@@ -168,11 +168,10 @@ void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx) {
 
 void on_keyboard_type_event(s32 chan, u32 type) {
     KeyboardChannelState *state = &keyboard_pad_state_table[chan];
-    u8 unused[8];
-    OSContext tmp;
-    OSContext *old;
     void (*type_cb)(s32);
     void (*cb)(s32, s32);
+    OSContext tmp;
+    OSContext *old;
 
     if (keyboard_polling_disabled != 0) {
         return;
@@ -187,7 +186,8 @@ void on_keyboard_type_event(s32 chan, u32 type) {
     } else {
         state->err = -1;
     }
-    if ((type_cb = state->type_callback) != NULL) {
+    if (state->type_callback != NULL) {
+        type_cb = state->type_callback;
         state->type_callback = NULL;
         type_cb(chan);
     }
