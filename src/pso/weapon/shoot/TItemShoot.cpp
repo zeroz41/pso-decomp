@@ -255,9 +255,9 @@ TItemShoot *TItemShootGun::create(TItemWeapon *owner, const Vec *pos, const Vec 
     return result;
 }
 
-TItemShootGun::TItemShootGun(void *owner, const Vec *pos, const Vec *endpoint, f32 life)
-    : TItemShootModel((TItemWeapon *)owner, pos, endpoint, life) {
-    TItemWeapon *weapon = (TItemWeapon *)owner;
+TItemShootGun::TItemShootGun(TItem *owner, const Vec *pos, const Vec *endpoint, f32 life)
+    : TItemShootModel(static_cast<TItemWeapon *>(owner), pos, endpoint, life) {
+    TItemWeapon *weapon = static_cast<TItemWeapon *>(owner);
     m_name = item_shoot_gun_class_name;
     NJS_ARGB color = weapon->get_weapon_color();
     StarLightParameters params = gun_shot_star_light_parameters;

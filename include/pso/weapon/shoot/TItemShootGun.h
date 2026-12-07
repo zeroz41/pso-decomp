@@ -4,13 +4,15 @@
 #include "pso/weapon/shoot/TItemShootModel.h"
 #include "types.h"
 
+struct TItem;
+
 class TItemShootGun : public TItemShootModel {
 public:
     s32 spin;
     s32 texture_id;
 
 public:
-    TItemShootGun(void *owner, const Vec *pos, const Vec *endpoint, f32 life);
+    TItemShootGun(TItem *owner, const Vec *pos, const Vec *endpoint, f32 life);
     // render is the key function (the vtable follows its definition order).
     virtual void render();
     virtual void hook();
