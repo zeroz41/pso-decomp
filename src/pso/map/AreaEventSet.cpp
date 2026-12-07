@@ -313,7 +313,7 @@ void bswap_floor_event_set(s32 floor) {
     s32 i;
     if (set != NULL) {
         bswap_32((u32 *)&set->action_stream_offset);
-        bswap_32((u32 *)&set->pad_4);
+        bswap_32((u32 *)&set->entries_offset);
         bswap_32((u32 *)&set->count);
         n = set->count;
         r = set->records;

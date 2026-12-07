@@ -20,9 +20,9 @@ struct SetDestroyEventRecord {
 // the action stream that starts action_stream_offset bytes into the file (name inferred).
 struct FloorEventSet {
     s32 action_stream_offset;
-    s32 pad_4;
+    s32 entries_offset; // where the records start; they always follow this header, and the game reads them there
     s32 count;
-    s32 pad_C;
+    s32 format; // 0 for this record layout
     SetDestroyEventRecord records[1];
 };
 
