@@ -8,8 +8,6 @@
 #include "pso/ui/window/TWindowMessagePage.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
-#include "pso/ui/window/TWindowFukidasi.h"
-#include "pso/ui/window/WindowTextEntry.h"
 
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/network/TLobby.h"
@@ -25,7 +23,6 @@
 #include "pso/network/client_id.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/system/ControllerInputState.h"
 
@@ -141,43 +138,3 @@ void TWindowGetComCard::run_task() {
 }
 
 void TWindowGetComCard::render() {}
-
-int WindowTextEntry::is_fully_shown() {
-    return flags & 0x10;
-}
-
-int TWindowFukidasi::is_balloon_visible() {
-    return (this->balloon_flags >> 5) & 0x1;
-}
-
-void TWindowFukidasi::clear_flag() {
-    this->balloon_flags &= 0xfffffffb;
-}
-
-int TWindowFukidasi::is_active() {
-    return (this->balloon_flags >> 2) & 0x1;
-}
-
-void TWindowFukidasi::clear_flag_20() {
-    this->balloon_flags &= 0xffffffdf;
-}
-
-int TWindowFukidasi::is_flag_set() {
-    return this->balloon_flags & 0x1;
-}
-
-void TWindowFukidasi::set_balloon_visible() {
-    this->balloon_flags |= 0x20;
-}
-
-void TWindowFukidasi::set_flag() {
-    this->balloon_flags |= 0x1;
-}
-
-void TWindowFukidasi::clear_visible_flag() {
-    this->balloon_flags &= 0xfe;
-}
-
-void TWindowFukidasi::set_active() {
-    balloon_flags |= 0x4;
-}

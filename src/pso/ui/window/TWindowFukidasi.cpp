@@ -66,6 +66,46 @@ WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
 WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
+int WindowTextEntry::is_fully_shown() {
+    return flags & 0x10;
+}
+
+int TWindowFukidasi::is_balloon_visible() {
+    return (this->balloon_flags >> 5) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag() {
+    this->balloon_flags &= 0xfffffffb;
+}
+
+int TWindowFukidasi::is_active() {
+    return (this->balloon_flags >> 2) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag_20() {
+    this->balloon_flags &= 0xffffffdf;
+}
+
+int TWindowFukidasi::is_flag_set() {
+    return this->balloon_flags & 0x1;
+}
+
+void TWindowFukidasi::set_balloon_visible() {
+    this->balloon_flags |= 0x20;
+}
+
+void TWindowFukidasi::set_flag() {
+    this->balloon_flags |= 0x1;
+}
+
+void TWindowFukidasi::clear_visible_flag() {
+    this->balloon_flags &= 0xfe;
+}
+
+void TWindowFukidasi::set_active() {
+    balloon_flags |= 0x4;
+}
+
 void TWindowFukidasi::clear_flag2c_bit100() {
     this->window_flags &= 0xfffffeff;
 }
