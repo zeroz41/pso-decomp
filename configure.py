@@ -470,7 +470,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # Inline the generated row-position assignment to preserve its two word-pair copies.
     "pso/ui/window/TWindowMenuMainMenu.cpp": {"cflags": _switch(cflags_pso, "-inline noauto,level=1,deferred")},
     # ws_data_load reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
     # get_viewport_offset reaches each of its three .rodata viewport tables with its own lis/addi
     # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
     "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -535,6 +535,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: copy_effect_data inlines the compiler-made ChrMoveEffectParams operator=.
     "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    # -inline on: these units inline their own small helpers and the compiler-made copies; TObject's flag
+    # helpers stay calls, since they are defined out of line (TOBJECT_OUT_OF_LINE_HELPERS).
+    "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Each string is reached by its own lis/addi: -pool off.
     "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},

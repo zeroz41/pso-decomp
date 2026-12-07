@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 
 #include "pso/ui/window/TWindowWordSelectMode.h"
@@ -332,26 +333,10 @@ TWindowDD::~TWindowDD() {
 }
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src) {
-    u32 a, b;
-    body->count = src->count;
-    body->type = src->type;
-    b = ((u32 *)src->ids)[0];
-    a = ((u32 *)src->ids)[1];
-    ((u32 *)body->ids)[0] = b;
-    ((u32 *)body->ids)[1] = a;
-    b = ((u32 *)src->ids)[2];
-    a = ((u32 *)src->ids)[3];
-    ((u32 *)body->ids)[2] = b;
-    ((u32 *)body->ids)[3] = a;
-    body->numeric_parameter = src->numeric_parameter;
-    body->reserved = src->reserved;
+    *body = *src;
 }
 
-#pragma pop
 extern "C" {
 void TWindowDD::run_task() {
     TWindowDD_WS_Word *cur;

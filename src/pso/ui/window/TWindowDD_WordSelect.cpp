@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma defer_codegen off
 #include "pso/ui/window/WordSelectMessage.h"
 #include "pso/system/MallocLoadFilePrc.h"
@@ -720,8 +721,6 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
 }
 
 /* Spanish word-select formatter (window mode 4): the ?/! ids 0x685/0x686 open with "\xBF"/"\xA1". */
-#pragma push
-#pragma inline_depth(4)
 
 // Appends the term after the count word, chosen by the mode the first term set
 static inline void append_second_term(s32 id, s32 mode, char *buf, s32 *pos) {
@@ -1111,8 +1110,6 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
     buf[pos++] = 0;
     return pos;
 }
-
-#pragma pop
 
 s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
     s32 pos;

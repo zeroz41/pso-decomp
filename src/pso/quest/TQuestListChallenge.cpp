@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma defer_codegen off
 #include "pso/npc/TObjNpcKenkyu.h"
 #include "pso/map/Episode.h"
@@ -124,9 +125,6 @@ static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *posit
     return TWindowMessage::create(position, size, rows, client);
 }
 
-#pragma push
-#pragma inline_depth(1)
-
 void TQuestListChallenge::update_selection() {
     s32 sel;
     s32 id;
@@ -175,8 +173,6 @@ void TQuestListChallenge::update_selection() {
         }
     }
 }
-
-#pragma pop
 
 void TQuestListChallenge::create_quest_list_window() {
     s32 id;

@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma defer_codegen off
 #include "pso/player/PlayerClassStats.h"
 #include "pso/object/base/ActorFlags.h"
@@ -2736,9 +2737,6 @@ inline void start_technique_cast_from_packet(TObjPlayer *p, s32 t, s8 lvl) {
 }
 }
 
-#pragma push
-#pragma inline_depth(4)
-
 void handle_6x48_cast_technique_complete(game_subcommand *subcommand) {
     G_CastTechniqueComplete_6x48 *command = static_cast<G_CastTechniqueComplete_6x48 *>(subcommand);
     G_CastTechniqueComplete_6x48 pkt;
@@ -2773,8 +2771,6 @@ void handle_6x48_cast_technique_complete(game_subcommand *subcommand) {
     TObjPlayer::set_technique_level_clamped(p, ul, tech);
     start_technique_cast_from_packet(p, tech, lvl);
 }
-
-#pragma pop
 
 extern "C" {
 
@@ -5046,9 +5042,6 @@ void G_HitByEnemy_6x4B::bswap() {
     velocity.bswap();
 }
 
-#pragma push
-#pragma inline_depth(1)
-
 G_HitByEnemy_6x4B &G_HitByEnemy_6x4B::operator=(G_HitByEnemy_6x4B &src) {
     copy_subcommand_header(this, &src);
     angle = src.angle;
@@ -5058,7 +5051,6 @@ G_HitByEnemy_6x4B &G_HitByEnemy_6x4B::operator=(G_HitByEnemy_6x4B &src) {
 }
 
 extern int fold_flush_10;
-#pragma pop
 
 void G_HitByEnemy_6x4B::init() {
     current_hp = 0;
@@ -5628,9 +5620,6 @@ void PacketVelocityXZ::bswap() {
     bswap_32((u32 *)&xz[1]);
 }
 
-#pragma push
-#pragma inline_depth(1)
-
 G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
     copy_subcommand_header(this, &src);
     angle = src.angle;
@@ -5638,8 +5627,6 @@ G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
     velocity = src.velocity;
     return *this;
 }
-
-#pragma pop
 
 G_MoveToPosition_6x41_6x42 &G_MoveToPosition_6x41_6x42::operator=(const G_MoveToPosition_6x41_6x42 &src) {
     copy_subcommand_header(this, &src);

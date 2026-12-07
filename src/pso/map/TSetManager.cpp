@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma defer_codegen off
 #include "pso/map/MapSetArchive.h"
 #include <stddef.h>
@@ -152,7 +153,6 @@ static inline FloorObjectSetRow *object_set_rows() {
     return (FloorObjectSetRow *)map_set_file_buffer;
 }
 
-#pragma inline_depth(1)
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage);
 void lookup_item_data_record(EnemySetRecord *out, s32 key);
 
