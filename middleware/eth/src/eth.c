@@ -8,11 +8,9 @@
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
 
-/* Adapter state: the receive message queue and the interrupt statistics, one counter per cause of the NIC's
- * interrupt register (0x09) as bba_exi_interrupt services them. */
-typedef struct BbaState {
-    OSMessageQueue queue;
-    OSMessage queue_msgs[10];
+/* The interrupt statistics, one counter per cause of the NIC's interrupt register (0x09) as bba_exi_interrupt
+ * services them. init_bba_exi_adapter clears them together. */
+typedef struct BbaStats {
     s32 rx_count;          /* receive interrupts (0x02) */
     s32 tx_count;          /* transmit-complete interrupts (0x04) */
     u16 frag_count;        /* 0x01 */
@@ -22,6 +20,13 @@ typedef struct BbaState {
     u16 rx_full_count;     /* 0x80: receive buffer full */
     u16 rx_status_counts[6]; /* status bits 0x01, 0x02, 0x04, 0x08, 0x10 and 0x40 */
     u16 tx_status_counts[3]; /* status bits 0x10, 0x20 and 0x40 */
+} BbaStats;
+
+/* Adapter state: the receive message queue and the interrupt statistics. */
+typedef struct BbaState {
+    OSMessageQueue queue;
+    OSMessage queue_msgs[10];
+    BbaStats stats;
     u8 pad_6C[0x14];
 } BbaState;
 
@@ -345,7 +350,7 @@ void bba_receive_dma_done(s32 chan, OSContext *ctx) {
     bba_receive_next_frame();
 }
 static inline void bba_recv(void) {
-    bba_state.rx_count++;
+    bba_state.stats.rx_count++;
     exi_receive_write_page = bba_in16(0x16);
     exi_receive_read_page = bba_in16(0x18);
     bba_receive_next_frame();
@@ -399,57 +404,57 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
     }
     switch (__cntlzw(ir)) {
     case 24:
-        bba_state.rx_full_count++;
+        bba_state.stats.rx_full_count++;
         bba_out8(0x09, 0x80);
         break;
     case 25:
         bba_out8(0x09, 0x40);
         break;
     case 26:
-        bba_state.fifo_error_count++;
+        bba_state.stats.fifo_error_count++;
         bba_out8(0x09, 0x20);
         break;
     case 27:
-        bba_state.tx_error_count++;
+        bba_state.stats.tx_error_count++;
         exi_send_started_flag = 0;
         status = bba_in8(0x04);
         if (status & 0x10) {
-            bba_state.tx_status_counts[0]++;
+            bba_state.stats.tx_status_counts[0]++;
         }
         if (status & 0x20) {
-            bba_state.tx_status_counts[1]++;
+            bba_state.stats.tx_status_counts[1]++;
         }
         if (status & 0x40) {
-            bba_state.tx_status_counts[2]++;
+            bba_state.stats.tx_status_counts[2]++;
         }
         notify = 1;
         bba_out8(0x09, 0x10);
         break;
     case 28:
-        bba_state.rx_error_count++;
+        bba_state.stats.rx_error_count++;
         err = bba_in8(0x05);
         if (err & 0x01) {
-            bba_state.rx_status_counts[0]++;
+            bba_state.stats.rx_status_counts[0]++;
         }
         if (err & 0x02) {
-            bba_state.rx_status_counts[1]++;
+            bba_state.stats.rx_status_counts[1]++;
         }
         if (err & 0x04) {
-            bba_state.rx_status_counts[2]++;
+            bba_state.stats.rx_status_counts[2]++;
         }
         if (err & 0x08) {
-            bba_state.rx_status_counts[3]++;
+            bba_state.stats.rx_status_counts[3]++;
         }
         if (err & 0x10) {
-            bba_state.rx_status_counts[4]++;
+            bba_state.stats.rx_status_counts[4]++;
         }
         if (err & 0x40) {
-            bba_state.rx_status_counts[5]++;
+            bba_state.stats.rx_status_counts[5]++;
         }
         bba_out8(0x09, 0x08);
         break;
     case 29:
-        bba_state.tx_count++;
+        bba_state.stats.tx_count++;
         notify = 1;
         exi_send_started_flag = 0;
         status = bba_in8(0x04);
@@ -459,7 +464,7 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
         bba_recv();
         return;
     case 31:
-        bba_state.frag_count++;
+        bba_state.stats.frag_count++;
         bba_out8(0x09, 0x01);
         break;
     }
@@ -537,7 +542,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
         OSRestoreInterrupts(level);
     }
     exi_send_started_flag = 0;
-    memset(&bba_state.rx_count, 0, 36);
+    memset(&bba_state.stats, 0, sizeof(bba_state.stats));
     exi_accepted_types = 0;
     exi_accepted_type_count = 0;
     exi_receive_alloc_callback = NULL;
