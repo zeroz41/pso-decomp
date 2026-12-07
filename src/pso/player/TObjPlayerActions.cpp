@@ -5601,8 +5601,6 @@ f32 PlayerMoveSpeed::get_unscaled_speed() {
     return unscaled_speed;
 }
 
-#pragma push
-
 void PlayerMoveSpeed::increment_run_counter() {
     run_counter++;
 }

@@ -1163,7 +1163,6 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
@@ -1342,7 +1341,6 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
 }
 
 #pragma fp_contract reset
-#pragma pop
 
 void TObjEneMe1Canadin::state_orbit(s32 msg) {
     Vec *dir = &this->work_point;

@@ -198,7 +198,6 @@ void copy_move_target(s32 *dest, s32 *boss6_type2_zero_vec) {
     *(ByteBlock_C *)((saddr)dest + 4) = *(const ByteBlock_C *)((saddr)boss6_type2_zero_vec + 4);
 }
 
-#pragma push
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
 #pragma push
 #pragma pool_data off
@@ -294,7 +293,6 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     set_action_state(BOSS6_TYPE2_ACTION_WAIT);
 }
 
-#pragma pop
 #pragma pop
 
 TBoss6Type2::~TBoss6Type2() {

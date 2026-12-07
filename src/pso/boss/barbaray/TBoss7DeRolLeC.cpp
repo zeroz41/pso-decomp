@@ -1125,8 +1125,6 @@ void TBoss7DeRolLeC::update_or_dispatch() {
     dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
 }
 
-#pragma push
-
 void TBoss7DeRolLeC::refresh_target() {}
 
 void TBoss7DeRolLeC::run_death_reaction() {}
@@ -3921,8 +3919,6 @@ void TBoss7DeRolLeC::handle_tentacle_needle_barrage_state(u32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
     Vec emitter_point;

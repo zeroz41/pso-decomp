@@ -1129,7 +1129,6 @@ void TBoss3Volopt::update_phase2() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 
 void TBoss3Volopt::spawn_parts() {
@@ -1160,7 +1159,6 @@ void TBoss3Volopt::spawn_parts() {
 }
 
 #pragma fp_contract reset
-#pragma pop
 
 // Not called anywhere in the game, so the linker drops it; its 400.0f still
 // takes its place in this file's constant pool.

@@ -353,7 +353,6 @@ void TObjEnePanarms::draw() {
     pop_matrix();
 }
 
-#pragma push
 #pragma fp_contract on
 
 void TObjEnePanarms::draw_shadow() {
@@ -390,8 +389,6 @@ void TObjEnePanarms::draw_shadow() {
 }
 
 #pragma fp_contract reset
-
-#pragma pop
 
 void TObjEnePanarms::set_state(s32 next) {
     this->state = next;
