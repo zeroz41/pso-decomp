@@ -1316,12 +1316,9 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
 
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
-
 s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-        u32 sz = size;
+        s32 sz = size; // held signed, like the ARAM transfer lengths
         s32 n = sz / sizeof(FloorObjectSetRow);
         LobbyFloorRows *t = &floor_enemy_group_table[idx];
         FloorObjectSetRow *s;
@@ -1368,8 +1365,6 @@ s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 
     }
     return 0;
 }
-
-#pragma pop
 
 void destroy_floor_decoration_objects(void) {
     FloorObjectSetRow *p = floor_decoration_rows;
