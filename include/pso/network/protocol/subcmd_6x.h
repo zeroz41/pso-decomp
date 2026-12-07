@@ -1530,7 +1530,7 @@ LAYOUT_ASSERT(G_ShowChallengeTimeRecordsWindow_6x8ASize, sizeof(G_ShowChallengeT
 
 // 6x60: The 0x14-byte form of 6x60; handle_6x60_standard_drop_item_request checks the header size
 // for it, and the full form adds effective_area. Sent by send_6x60_standard_drop_item_request and
-// TObjChara::request_box_item_drop; received by handle_6x60_standard_drop_item_request. Size
+// send_6xA2_box_drop_request; received by handle_6x60_standard_drop_item_request. Size
 // checked: G_StandardDropItemRequest_DC_6x60::init sets the header size to 5 words.
 struct G_StandardDropItemRequest_DC_6x60 {
     struct G_UnusedHeader header;
@@ -1547,7 +1547,7 @@ struct G_StandardDropItemRequest_DC_6x60 {
 LAYOUT_ASSERT(G_StandardDropItemRequest_DC_6x60Size, sizeof(G_StandardDropItemRequest_DC_6x60) == 0x14);
 
 // 6x60: Asks the game leader to drop an item from an enemy or a box. Sent by
-// send_6x60_standard_drop_item_request and TObjChara::request_box_item_drop; received by
+// send_6x60_standard_drop_item_request and send_6xA2_box_drop_request; received by
 // handle_6x60_standard_drop_item_request. Size checked:
 // G_StandardDropItemRequest_PC_V3_BB_6x60::init sets the header size to 6 words.
 struct G_StandardDropItemRequest_PC_V3_BB_6x60 : game_subcommand {
@@ -1561,7 +1561,7 @@ struct G_StandardDropItemRequest_PC_V3_BB_6x60 : game_subcommand {
 LAYOUT_ASSERT(G_StandardDropItemRequest_PC_V3_BB_6x60Size, sizeof(G_StandardDropItemRequest_PC_V3_BB_6x60) == 0x18);
 
 // 6xA2: Asks the game leader to drop an item from a box with fixed item parameters. Sent by
-// TObjChara::request_box_item_drop; received by handle_6xA2_specializable_item_drop_request. Size
+// send_6xA2_box_drop_request; received by handle_6xA2_specializable_item_drop_request. Size
 // checked: G_SpecializableItemDropRequest_6xA2::init sets the header size to 10 words.
 struct G_SpecializableItemDropRequest_6xA2 : G_StandardDropItemRequest_PC_V3_BB_6x60 {
     // The box's object set entry: scale.z and set_params (params 3-6 of the .dat entry).

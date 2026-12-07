@@ -52,6 +52,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/system/task/TObject.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 static __declspec(section ".rodata") const char ancient_container_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container.gj";
 static __declspec(section ".rodata") const char ancient_container_fragment1_model[] ATTRIBUTE_ALIGN(4) =
@@ -366,7 +367,7 @@ void TOContainerAncientItemRare::apply_saved_state(QuestObjectEntry *state, s32 
     if (state->flags == 1) {
         if (live != 0) {
             this->spawn_break_effects();
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         this->mode = 1;
         set_flag8();

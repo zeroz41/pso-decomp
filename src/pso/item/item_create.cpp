@@ -575,16 +575,16 @@ TItem *spawn_dropped_item_from_msg(FloorItem *drop, s32 quiet) {
     return item;
 }
 
-void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
+void send_6xA2_box_drop_request(TObjChara *box, const Vec *, s32 random_item) {
     TObjPlayer *p1;
     TObjPlayer *p2;
-    if (this != NULL) {
+    if (box != NULL) {
         p1 = get_player_by_client_id(designated_client_id);
         p2 = get_player_by_client_id(local_client_id);
         if (p1 != 0 && p2 != 0 && is_valid_area_id(get_current_floor_area()) != AREA_PIONEER2_EP1 &&
             (p1->get_floor() != p2->get_floor() || designated_client_id == local_client_id)) {
-            if (this->set_index != -1) {
-                QuestObjectEntry e = quest_object_entries[this->set_index];
+            if (box->set_index != -1) {
+                QuestObjectEntry e = quest_object_entries[box->set_index];
                 if (e.drop_id_base != 0xFFFF) {
                     G_SpecializableItemDropRequest_6xA2 packet;
                     G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = packet;
@@ -592,16 +592,16 @@ void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
                     packet.init();
                     drop.floor = get_current_floor();
                     drop.rt_index = RT_INDEX_BOX;
-                    drop.pos.x = position.x;
-                    drop.pos.z = position.z;
-                    drop.room = room;
+                    drop.pos.x = box->position.x;
+                    drop.pos.z = box->position.z;
+                    drop.room = box->room;
                     drop.ignore_def = random_item;
-                    drop.entity_index = set_index;
+                    drop.entity_index = box->set_index;
                     extended.effective_area = get_current_floor_area();
-                    packet.scale_z = scale.z;
-                    packet.set_params[0] = set_params[0];
-                    packet.set_params[1] = set_params[1];
-                    packet.set_params[2] = set_params[2];
+                    packet.scale_z = box->scale.z;
+                    packet.set_params[0] = box->set_params[0];
+                    packet.set_params[1] = box->set_params[1];
+                    packet.set_params[2] = box->set_params[2];
                     packet.send();
                 }
             }

@@ -198,7 +198,6 @@ public:
     virtual void spend_photon_blast_charge(f32 charge);
     virtual void gain_photon_blast_chain_charge(f32 amount);
     virtual void send_status_effect_add(DirectAttackPayload effect);
-    void request_box_item_drop(const Vec *position, s32 random_item);
     virtual Vec *get_center();
     virtual void reset_motion_fields();
     u16 get_attack_credit_slot(s32 index);

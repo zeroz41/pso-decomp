@@ -108,6 +108,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 #include "pso/player/PlayerSlots.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 BmlResource *container_ancient01_bml_resource;
 BmlResource *container_ancient01_r_bml_resource;
@@ -311,7 +312,7 @@ void TContainerAncient01::open_container() {
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
         if (!is_global_state_in_table()) {
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         set_flag8();
     }
@@ -595,7 +596,7 @@ void TContainerAncient01R::open_container() {
         trigger_spawn(&this->position, container_ancient01_open_effect_table[0]);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[1]);
         if (!TContainerAncient01::is_global_state_in_table()) {
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
         }
         set_flag8();
     }

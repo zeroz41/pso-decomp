@@ -6,6 +6,7 @@
 
 struct TItemData;
 struct FlagWord;
+struct Vec;
 
 // Bit 0 is set on entering Pioneer 2; apply_sync_item_state then respawns floor 0's missing items.
 extern FlagWord floor_item_respawn_requested;
@@ -37,6 +38,8 @@ void normalize_drop_area(s32 *p);
 
 // Sends the 6x60 standard drop request for a killed enemy.
 void send_6x60_standard_drop_item_request(TObjEnemy *enemy);
+// Sends the 6xA2 drop request for an opened box.
+void send_6xA2_box_drop_request(TObjChara *box, const Vec *position, s32 random_item);
 
 ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData *item);
 

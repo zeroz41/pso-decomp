@@ -42,6 +42,7 @@
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/item/item_create.h"
 
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
@@ -193,7 +194,7 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
         if (state->flags == 1) {
             this->spawn_break_effects();
-            request_box_item_drop(&position, 1);
+            send_6xA2_box_drop_request(this, &position, 1);
             this->clear_player_status_flag(0, 1);
             this->set_flag8();
             this->queue_destruction();
