@@ -459,7 +459,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     init_flags(flags);
     clear_flag();
     if (content_kind != 0) {
-        content_kind = 0U;
+        content_kind = 0;
         entry_list.destroy_all_items();
         init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
     }

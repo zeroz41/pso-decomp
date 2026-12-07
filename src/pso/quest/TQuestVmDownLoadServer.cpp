@@ -585,7 +585,7 @@ void TQuestVmDownLoadServer::close_window() {
     window = this->status_window;
     if (window != NULL) {
         window->close();
-        this->status_window = 0U;
+        this->status_window = NULL;
     }
     close_message();
     this->pad_22c = 0;
@@ -718,7 +718,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
             if (selected_menu_value == 0) {
                 if (this->status_window != NULL) {
                     ((TWindowBase *)this->status_window)->close();
-                    this->status_window = 0U;
+                    this->status_window = NULL;
                 }
                 this->state = 7;
                 return;
@@ -726,7 +726,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
             if (selected_menu_value == 1) {
                 if (this->status_window != NULL) {
                     ((TWindowBase *)this->status_window)->close();
-                    this->status_window = 0U;
+                    this->status_window = NULL;
                 }
                 if (this->icon_menu != NULL) {
                     ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
@@ -740,7 +740,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
         if (((TWindowMenu *)(this->status_window))->is_cancelled()) {
             if (this->status_window != NULL) {
                 ((TWindowBase *)this->status_window)->close();
-                this->status_window = 0U;
+                this->status_window = NULL;
             }
             if (this->icon_menu != NULL) {
                 ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
@@ -839,7 +839,7 @@ void TQuestVmDownLoadServer::abort_download() {
         TAdSinglePlyChrSelectGC::reset_quest_id();
         if (this->save_image != NULL) {
             safe_free(this->save_image);
-            this->save_image = 0U;
+            this->save_image = NULL;
         }
         this->state = 11;
         memcard_access_active = 0;
@@ -911,7 +911,7 @@ void TQuestVmDownLoadServer::finish_download() {
         TAdSinglePlyChrSelectGC::reset_quest_id();
         if (this->save_image != NULL) {
             safe_free(this->save_image);
-            this->save_image = 0U;
+            this->save_image = NULL;
         }
         if (this->icon_menu != NULL) {
             ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
@@ -995,7 +995,7 @@ void TQuestVmDownLoadServer::close_download() {
         TAdSinglePlyChrSelectGC::reset_quest_id();
         if (this->save_image != NULL) {
             safe_free(this->save_image);
-            this->save_image = 0U;
+            this->save_image = NULL;
         }
         if (this->icon_menu != NULL) {
             ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
@@ -1018,7 +1018,7 @@ void TQuestVmDownLoadServer::destroy() {
 void TQuestVmDownLoadServer::close() {
     if (this->save_image != NULL) {
         safe_free(this->save_image);
-        this->save_image = 0U;
+        this->save_image = NULL;
     }
     if (this->icon_menu != NULL) {
         ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
