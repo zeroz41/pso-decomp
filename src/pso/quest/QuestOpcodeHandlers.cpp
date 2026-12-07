@@ -3199,12 +3199,11 @@ void qst_op_find_inventory_item_ex(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_map_designate(u32 first) {
-    u32 i = first;
-    s32 floor = qst_registers[(u8)i++].i;
-    s16 mode = qst_registers[(u8)i++].i;
-    s32 terrain = qst_registers[(u8)i++].i;
-    s32 extra = qst_registers[(u8)i].i;
+void qst_op_map_designate(u8 first) {
+    s32 floor = qst_registers[first++].i;
+    s16 mode = qst_registers[first++].i;
+    s32 terrain = qst_registers[first++].i;
+    s32 extra = qst_registers[first].i;
     set_quest_floor_designation(mode, floor, terrain, extra);
 }
 
@@ -3473,13 +3472,12 @@ void qst_op_disable_map(void) {
     TRaderMapCore::set_mode(0);
 }
 
-void qst_op_map_designate_ex(u32 first) {
-    u32 i = first;
-    s32 a = qst_registers[(u8)i++].i;
-    s32 b = qst_registers[(u8)i++].i;
-    s16 c = qst_registers[(u8)i++].i;
-    s32 d = qst_registers[(u8)i++].i;
-    s32 e = qst_registers[(u8)i].i;
+void qst_op_map_designate_ex(u8 first) {
+    s32 a = qst_registers[first++].i;
+    s32 b = qst_registers[first++].i;
+    s16 c = qst_registers[first++].i;
+    s32 d = qst_registers[first++].i;
+    s32 e = qst_registers[first].i;
     set_quest_floor_designation_ex(c, a, b, d, e);
 }
 
@@ -3997,12 +3995,12 @@ void qst_op_set_area_title() {
     set_area_title(title);
 }
 
-int qst_op_ba_show_self_traps(void) {
-    return TOMineTrap::set_instance(1);
+void qst_op_ba_show_self_traps(void) {
+    TOMineTrap::set_instance(1);
 }
 
-int qst_op_ba_hide_self_traps(void) {
-    return TOMineTrap::set_instance(0);
+void qst_op_ba_hide_self_traps(void) {
+    TOMineTrap::set_instance(0);
 }
 
 void qst_op_equip_item(u8 i) {
@@ -4242,12 +4240,12 @@ void qst_op_award_item_ok(u8 a0) {
     qst_suspend_reason = QST_WAIT_ITEM_OK;
 }
 
-int qst_op_ba_set_trapself() {
-    return TOMineTrap::set_trap_count(1);
+void qst_op_ba_set_trapself(void) {
+    TOMineTrap::set_trap_count(1);
 }
 
-int qst_op_ba_clear_trapself(void) {
-    return TOMineTrap::set_trap_count(0);
+void qst_op_ba_clear_trapself(void) {
+    TOMineTrap::set_trap_count(0);
 }
 
 void qst_op_dark_falz_is_dead(u8 reg) {
@@ -6139,7 +6137,7 @@ void qst_op_arg_pushr(u8 a0) {
     qst_args[qst_arg_count++].i = qst_registers[a0].i;
 }
 
-void qst_op_arg_pushl(int a0) {
+void qst_op_arg_pushl(s32 a0) {
     qst_args[qst_arg_count++].i = a0;
 }
 
