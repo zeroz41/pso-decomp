@@ -347,28 +347,20 @@ void TBoss6Mag::update_motion_playback() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mag::change_motion(s32 motion) {
-    s32 row;
     NJS_MOTION *bml_motion;
     if ((motion != -1) && (motion != motion_state.index)) {
         motion_state.index = motion;
-        row = motion * sizeof(TBoss6MagMotionEntry);
-        motion_state.mode = ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->mode;
-        bml_motion =
-            get_bml_motion(scene_archive, ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->motion);
+        motion_state.mode = boss6_type2_motion_table[motion].mode;
+        bml_motion = get_bml_motion(scene_archive, boss6_type2_motion_table[motion].motion);
         motion_state.track.blend = motion_state.track.blend_step;
         motion_state.track.prev_motion = motion_state.track.motion;
         motion_state.track.prev_frame = motion_state.track.frame;
-        motion_state.track.speed = ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->speed;
+        motion_state.track.speed = boss6_type2_motion_table[motion].speed;
         motion_state.track.motion = bml_motion;
         motion_state.track.frame = 0.0f;
     }
 }
-
-#pragma pop
 
 void TBoss6Mag::draw_model_motion_blend() {
     NJS_MOTION_LINK blend;
