@@ -278,14 +278,11 @@ void TObjEneMoja::run_task() {
     id = this->targetId;
     if (id < 0x1000U) {
         player = get_player_by_client_id(id);
-        if (player != NULL) {
-            if (player->get_floor() == get_current_floor()) {
-                this->target = player;
-                goto done;
-            }
+        if (player != NULL && player->get_floor() == get_current_floor()) {
+            this->target = player;
+        } else {
+            this->target = NULL;
         }
-        this->target = NULL;
-    done:;
     } else if (id < 0x4000U) {
         this->target = get_enemy_entity(id);
     } else {

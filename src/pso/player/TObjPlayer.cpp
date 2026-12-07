@@ -1705,19 +1705,17 @@ void TObjPlayer::handle_state2_transitions() {
     control_state = this->control_state;
     switch (control_state) {
     case 1:
-        if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) && (TLobby::connection_lost != 0)) {
-            goto call3;
+        if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || (TLobby::connection_lost == 0)) {
+            this->select_contextual_pickup_action();
+            run_action_state_phase(this->mode, 7);
+            if (this->check_flag_48()) {
+                break;
+            }
+            run_action_state_phase(this->mode, 2);
+            if (this->check_flag_48()) {
+                break;
+            }
         }
-        this->select_contextual_pickup_action();
-        run_action_state_phase(this->mode, 7);
-        if (this->check_flag_48()) {
-            break;
-        }
-        run_action_state_phase(this->mode, 2);
-        if (this->check_flag_48()) {
-            break;
-        }
-    call3:
         run_action_state_phase(this->mode, 3);
         break;
     case 2:

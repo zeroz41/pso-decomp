@@ -198,20 +198,19 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
         }
     }
 
-    tries = 0;
-    while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array))) {
+    for (tries = 0; (tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)); tries++) {
         w.x = 460.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
         w.z = 460.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
         w.y = 0.0f;
         if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f) {
-            goto next;
+            continue;
         }
         if (center != 0) {
             VecCopy(&v, center);
             subtract_vector(&v, &w);
             v.y = 0.0f;
             if (vector_length(&v) <= min_dist) {
-                goto next;
+                continue;
             }
         }
         Vec *p;
@@ -233,8 +232,6 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
             out++;
             total++;
         }
-    next:
-        tries++;
     }
 }
 

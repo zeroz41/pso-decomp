@@ -1167,27 +1167,20 @@ void TObjEneSaver::state_jump_attack() {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         if (is_passing_frame(11.0f)) {
-            TObjChara *t = target;
-            if (t == NULL) {
-                goto fail;
+            if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
+                phase = 1;
+                copy_position_if_valid(this, body_center);
+                VecCopy(&d, &move_destination);
+                subtract_vector(&d, &body_center);
+                {
+                    f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
+                    dist -= 15.0f;
+                    calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
+                }
+                play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
+            } else {
+                phase = 2;
             }
-            if (select_enemy_destination(this, t->body_center, 1) == 0) {
-                goto fail;
-            }
-            phase = 1;
-            copy_position_if_valid(this, body_center);
-            VecCopy(&d, &move_destination);
-            subtract_vector(&d, &body_center);
-            {
-                f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
-                dist -= 15.0f;
-                calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
-            }
-            play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
-            goto done;
-        fail:
-            phase = 2;
-        done:
             spawn_particle_effect(&position, 243);
         }
         break;

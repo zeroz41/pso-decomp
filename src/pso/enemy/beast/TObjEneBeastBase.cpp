@@ -299,46 +299,46 @@ void TObjEneBeastBase::beast_idle_update() {
             requested_action = 2;
             VecCopy(&position, &scratch_vec2);
             rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
-            goto end;
-        }
-        r = fabs_float(scratch_vec.z);
-        if (fabs_float(scratch_vec.x) < r) {
-            angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
         } else {
-            angle = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
-        }
-        scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
-        scratch_vec2.z = move_speed;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, angle);
-        rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
-        pop_matrices(1);
-        vec3_add_to(&scratch_vec2, &position);
-        if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
-            requested_action = 2;
-            VecCopy(&position, &scratch_vec2);
-            rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
-            goto end;
-        }
-        r = fabs_float(scratch_vec.z);
-        if (fabs_float(scratch_vec.x) < r) {
-            angle2 = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
-        } else {
-            angle2 = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
-        }
-        scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
-        scratch_vec2.z = move_speed;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, angle2);
-        rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
-        pop_matrices(1);
-        vec3_add_to(&scratch_vec2, &position);
-        if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
-            requested_action = 2;
-            VecCopy(&position, &scratch_vec2);
-            rotation.y = approach_angle_limited(rotation.y, angle2, movementParameters->turn_speed);
-        } else {
-            requested_action = 2;
+            r = fabs_float(scratch_vec.z);
+            if (fabs_float(scratch_vec.x) < r) {
+                angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+            } else {
+                angle = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+            }
+            scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
+            scratch_vec2.z = move_speed;
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, angle);
+            rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
+            pop_matrices(1);
+            vec3_add_to(&scratch_vec2, &position);
+            if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                requested_action = 2;
+                VecCopy(&position, &scratch_vec2);
+                rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
+            } else {
+                r = fabs_float(scratch_vec.z);
+                if (fabs_float(scratch_vec.x) < r) {
+                    angle2 = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+                } else {
+                    angle2 = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+                }
+                scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
+                scratch_vec2.z = move_speed;
+                push_matrix_from(identity_matrix);
+                rotate_matrix_y(0, angle2);
+                rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
+                pop_matrices(1);
+                vec3_add_to(&scratch_vec2, &position);
+                if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                    requested_action = 2;
+                    VecCopy(&position, &scratch_vec2);
+                    rotation.y = approach_angle_limited(rotation.y, angle2, movementParameters->turn_speed);
+                } else {
+                    requested_action = 2;
+                }
+            }
         }
     } else if (child_count == 0 && BEAST_MIN_WANDER_RANGE < parameters[1]) {
         requested_action = 2;
@@ -346,7 +346,6 @@ void TObjEneBeastBase::beast_idle_update() {
     } else {
         request_stand_action();
     }
-end:
     if (!test_actor_flags(0x800000)) {
         apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }

@@ -769,39 +769,32 @@ void TBoss8Dragon::select_next_action() {
             this->send_action_packet(GOL_DRAGON_MODE_FADE);
             return;
         }
-        goto continue_sequence;
-    }
-    if (is_primary_sequence()) {
+    } else if (is_primary_sequence()) {
         if (!(this->flags & 0x10)) {
-            if (check_damage_reaction() == 0) {
-                if (this->check_phase_advance() != 0) {
-                    return;
-                }
-                goto continue_sequence;
-            }
-        } else {
-            goto continue_sequence;
-        }
-    } else {
-        if (!(this->flags & 0x20) && (this->hp <= 0)) {
-            if (this->phase == 1) {
-                this->send_action_packet(GOL_DRAGON_MODE_FALL_TO_DEATH);
+            if (check_damage_reaction() != 0) {
                 return;
             }
-            this->send_action_packet(GOL_DRAGON_MODE_DEATH);
+            if (this->check_phase_advance() != 0) {
+                return;
+            }
+        }
+    } else if (!(this->flags & 0x20) && (this->hp <= 0)) {
+        if (this->phase == 1) {
+            this->send_action_packet(GOL_DRAGON_MODE_FALL_TO_DEATH);
             return;
         }
-    continue_sequence:
-        if (boss8_dragon_hold_mode != 0) {
-            this->dispatch_action(this->mode, 2);
-            return;
-        }
-        if (this->player_controlled != 0) {
-            this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
-            return;
-        }
-        this->dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
+        this->send_action_packet(GOL_DRAGON_MODE_DEATH);
+        return;
     }
+    if (boss8_dragon_hold_mode != 0) {
+        this->dispatch_action(this->mode, 2);
+        return;
+    }
+    if (this->player_controlled != 0) {
+        this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
+        return;
+    }
+    this->dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
 }
 
 void TBoss8Dragon::check_death() {
@@ -809,9 +802,7 @@ void TBoss8Dragon::check_death() {
         if (check_damage_reaction() != 0) {
             return;
         }
-        goto dispatch_final_action;
-    }
-    if (!(this->flags & 0x20) && (this->hp <= 0)) {
+    } else if (!(this->flags & 0x20) && (this->hp <= 0)) {
         if (this->phase == 1) {
             send_action_packet(GOL_DRAGON_MODE_FALL_TO_DEATH);
             return;
@@ -819,7 +810,6 @@ void TBoss8Dragon::check_death() {
         send_action_packet(GOL_DRAGON_MODE_DEATH);
         return;
     }
-dispatch_final_action:
     this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
 }
 

@@ -1383,32 +1383,29 @@ void TObjEneGibbles::state_jump_attack() {
     case 4:
         wait_timer++;
         if (wait_timer >= wait_frames) {
-            if (target != NULL) {
+            if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
                 Vec v;
-                if (select_enemy_destination(this, target->body_center, 1) != 0) {
-                    f32 dist;
-                    phase = 1;
-                    copy_position_if_valid(this, body_center);
-                    VecCopy(&v, &move_destination);
-                    subtract_vector(&v, &body_center);
-                    dist = newton_sqrtf(v.x * v.x + v.z * v.z);
-                    dist -= 15.0f;
-                    calc_velocity_toward_destination(this, move_origin, move_destination, 0.026923077f * dist);
-                    play_sound_effect(resolve_sound_id(0x3A82F), &position, 0, 0);
-                    jump_speed = 12.5f;
-                    requested_action = 5;
-                    actorFlags |= 0x06000000;
-                    bodies->flags &= ~1;
-                    goto done;
-                }
+                f32 dist;
+                phase = 1;
+                copy_position_if_valid(this, body_center);
+                VecCopy(&v, &move_destination);
+                subtract_vector(&v, &body_center);
+                dist = newton_sqrtf(v.x * v.x + v.z * v.z);
+                dist -= 15.0f;
+                calc_velocity_toward_destination(this, move_origin, move_destination, 0.026923077f * dist);
+                play_sound_effect(resolve_sound_id(0x3A82F), &position, 0, 0);
+                jump_speed = 12.5f;
+                requested_action = 5;
+                actorFlags |= 0x06000000;
+                bodies->flags &= ~1;
+            } else {
+                enemy_set_heading_velocity(0.0f, this, rotation.y);
+                status_flags &= ~0x100;
+                mode = 3;
+                phase = 0;
+                requested_action = 1;
+                actorFlags &= 0xF9FBFFFF;
             }
-            enemy_set_heading_velocity(0.0f, this, rotation.y);
-            status_flags &= ~0x100;
-            mode = 3;
-            phase = 0;
-            requested_action = 1;
-            actorFlags &= 0xF9FBFFFF;
-        done:
             spawn_ground_contact_effect();
         }
         submit_cursor_candidate(this, -1);

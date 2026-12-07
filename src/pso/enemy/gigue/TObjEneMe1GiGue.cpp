@@ -574,12 +574,11 @@ void TObjEneMe1GiGue::update_missile_state() {
         }
         if (!(actorFlags & 0x01000000)) {
             requested_action = 2;
-            goto start;
+        } else {
+            update_if_active(13);
+            behavior_flags &= ~0x40000;
+            break;
         }
-        update_if_active(13);
-        behavior_flags &= ~0x40000;
-        break;
-    start:
         state = 1;
         advance_animation();
         behavior_flags &= ~0x40000;

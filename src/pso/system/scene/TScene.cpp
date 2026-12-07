@@ -1171,65 +1171,67 @@ void TScene::cull_sections_within_map_radius() {
 
     sec = scene_material_root->sections;
     for (i = 0; i < scene_material_root->count; i++) {
+        f32 dist;
+        f32 dot;
         if (sec->flags & 0x80000) {
             update_room_object_visibility(sec);
             sec++;
-        } else {
-            f32 dist;
-            f32 dot;
-            p.x = sec->position.x;
-            p.y = 0.0f;
-            p.z = sec->position.z;
-            d.x = p.x - camera_ctrl_instance->pos.x;
-            d.y = 0.0f;
-            d.z = p.z - camera_ctrl_instance->pos.z;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z;
-            if (dist < sec->radius * sec->radius) {
+            continue;
+        }
+        p.x = sec->position.x;
+        p.y = 0.0f;
+        p.z = sec->position.z;
+        d.x = p.x - camera_ctrl_instance->pos.x;
+        d.y = 0.0f;
+        d.z = p.z - camera_ctrl_instance->pos.z;
+        dist = d.x * d.x + d.y * d.y + d.z * d.z;
+        if (dist < sec->radius * sec->radius) {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
+        }
+        if (dist > far2) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        normalize_vector(&d);
+        dot = vec3_dot(&dir, &d);
+        if (dot < 0.0f) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        if (dot >= 0.0f && dot < 0.5f) {
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                 sec->flags |= 0x10000;
                 sec++;
                 visible_section_count++;
-            } else if (dist > far2) {
-                sec->flags &= ~0x10000;
-                sec++;
-            } else {
-                normalize_vector(&d);
-                dot = vec3_dot(&dir, &d);
-                if (dot < 0.0f) {
-                    sec->flags &= ~0x10000;
-                    sec++;
-                } else if (dot >= 0.0f && dot < 0.5f) {
-                    push_matrix_from(identity_matrix);
-                    rotate_matrix_y(0, camera_ctrl_instance->fov);
-                    rotate_vector_by_matrix(0, &dir, &up);
-                    normalize_vector(&up);
-                    pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                        sec->flags |= 0x10000;
-                        sec++;
-                        visible_section_count++;
-                    } else {
-                        push_matrix_from(identity_matrix);
-                        rotate_matrix_y(0, -camera_ctrl_instance->fov);
-                        rotate_vector_by_matrix(0, &dir, &up);
-                        normalize_vector(&up);
-                        pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                            sec->flags |= 0x10000;
-                            sec++;
-                            visible_section_count++;
-                        } else {
-                            goto clear;
-                        }
-                    }
-                } else {
-                    sec->flags |= 0x10000;
-                    sec++;
-                    visible_section_count++;
-                }
+                continue;
             }
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, -camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
+                sec->flags |= 0x10000;
+                sec++;
+                visible_section_count++;
+                continue;
+            }
+        } else {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
         }
-        continue;
-    clear:
         sec->flags &= ~0x10000;
         sec++;
     }
@@ -1330,65 +1332,67 @@ void TScene::cull_sections() {
 
     sec = scene_material_root->sections;
     for (i = 0; i < scene_material_root->count; i++) {
+        f32 dist;
+        f32 dot;
         if (sec->flags & 0x80000) {
             update_room_object_visibility(sec);
             sec++;
-        } else {
-            f32 dist;
-            f32 dot;
-            p.x = sec->position.x;
-            p.y = 0.0f;
-            p.z = sec->position.z;
-            d.x = p.x - camera_ctrl_instance->pos.x;
-            d.y = 0.0f;
-            d.z = p.z - camera_ctrl_instance->pos.z;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z;
-            if (dist < sec->radius * sec->radius) {
+            continue;
+        }
+        p.x = sec->position.x;
+        p.y = 0.0f;
+        p.z = sec->position.z;
+        d.x = p.x - camera_ctrl_instance->pos.x;
+        d.y = 0.0f;
+        d.z = p.z - camera_ctrl_instance->pos.z;
+        dist = d.x * d.x + d.y * d.y + d.z * d.z;
+        if (dist < sec->radius * sec->radius) {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
+        }
+        if (dist > s_far * s_far) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        normalize_vector(&d);
+        dot = vec3_dot(&dir, &d);
+        if (dot < 0.0f) {
+            sec->flags &= ~0x10000;
+            sec++;
+            continue;
+        }
+        if (dot >= 0.0f && dot < 0.5f) {
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                 sec->flags |= 0x10000;
                 sec++;
                 visible_section_count++;
-            } else if (dist > s_far * s_far) {
-                sec->flags &= ~0x10000;
-                sec++;
-            } else {
-                normalize_vector(&d);
-                dot = vec3_dot(&dir, &d);
-                if (dot < 0.0f) {
-                    sec->flags &= ~0x10000;
-                    sec++;
-                } else if (dot >= 0.0f && dot < 0.5f) {
-                    push_matrix_from(identity_matrix);
-                    rotate_matrix_y(0, camera_ctrl_instance->fov);
-                    rotate_vector_by_matrix(0, &dir, &up);
-                    normalize_vector(&up);
-                    pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                        sec->flags |= 0x10000;
-                        sec++;
-                        visible_section_count++;
-                    } else {
-                        push_matrix_from(identity_matrix);
-                        rotate_matrix_y(0, -camera_ctrl_instance->fov);
-                        rotate_vector_by_matrix(0, &dir, &up);
-                        normalize_vector(&up);
-                        pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
-                            sec->flags |= 0x10000;
-                            sec++;
-                            visible_section_count++;
-                        } else {
-                            goto clear;
-                        }
-                    }
-                } else {
-                    sec->flags |= 0x10000;
-                    sec++;
-                    visible_section_count++;
-                }
+                continue;
             }
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, -camera_ctrl_instance->fov);
+            rotate_vector_by_matrix(0, &dir, &up);
+            normalize_vector(&up);
+            pop_matrices(1);
+            if (is_within_view_edge(&p, &d, &up, sec->radius)) {
+                sec->flags |= 0x10000;
+                sec++;
+                visible_section_count++;
+                continue;
+            }
+        } else {
+            sec->flags |= 0x10000;
+            sec++;
+            visible_section_count++;
+            continue;
         }
-        continue;
-    clear:
         sec->flags &= ~0x10000;
         sec++;
     }

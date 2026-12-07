@@ -87,17 +87,13 @@ CsnHit *csnVectorUnder(Vec *origin, CsnGroup **cached_groups, u32 mask) {
         } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
             hit = NULL;
         }
-    } else {
-        if (evaluate_ground_triangles(origin, mask, cached_groups) != 0) {
-            goto done;
-        }
+    } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
         if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
             hit = NULL;
         } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
             hit = NULL;
         }
     }
-done:
     csn_debug_hook_query_name("csnVectorUnder(Use Buffer)");
     return hit;
 }

@@ -454,17 +454,17 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                 if (TObjEneEpsilonBody::is_orbit_paused() == 1) {
                     flags &= ~4;
                     state_step = 2;
-                } else if (body->test_flag_20() != 1) {
-                    goto orbit;
+                    break;
                 }
-            } else {
-            orbit:
-                orbit_angle += orbit_angle_step;
-                set_orbit_destination(orbit_angle);
-                update_velocity();
-                this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z,
-                                                  epsilon_guard_movement_params->orbit_speed);
+                if (body->test_flag_20() == 1) {
+                    break;
+                }
             }
+            orbit_angle += orbit_angle_step;
+            set_orbit_destination(orbit_angle);
+            update_velocity();
+            this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z,
+                                              epsilon_guard_movement_params->orbit_speed);
             break;
         case 2:
             if ((find_entity_by_id(body_id) != 0U) && !TObjEneEpsilonBody::is_orbit_paused()) {

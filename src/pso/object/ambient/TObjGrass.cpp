@@ -259,14 +259,11 @@ void TObjGrass::run_task() {
     client = this->targetId;
     if (client < 0x1000U) {
         player = get_player_by_client_id(client);
-        if (player != NULL) {
-            if (player->get_floor() == get_current_floor()) {
-                this->target = player;
-                goto done;
-            }
+        if (player != NULL && player->get_floor() == get_current_floor()) {
+            this->target = player;
+        } else {
+            this->target = NULL;
         }
-        this->target = NULL;
-    done:;
     } else if (client < 0x4000U) {
         this->target = get_enemy_entity(client);
     } else {

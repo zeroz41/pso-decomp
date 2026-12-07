@@ -483,20 +483,19 @@ s32 TObjFish::update_state() {
                 school_state = 2;
                 this->state_timer = 40;
             }
-            goto Lend;
+            break;
         case 2:
             this->state_timer = (this->state_timer - 1);
             if (this->state_timer <= 0) {
                 school_state = 3;
             }
-            goto Lend;
+            break;
         case 3:
         default:
             if (is_lobby_event_active()) {
                 school_state = 0;
             }
         }
-    Lend:
         return (u8)(school_state == 3);
     }
     return 1U;

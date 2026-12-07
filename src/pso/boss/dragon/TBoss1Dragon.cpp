@@ -1017,39 +1017,34 @@ void TBoss1Dragon::run_task() {
 void TBoss1Dragon::choose_next_action() {
     if (this->is_primary_sequence()) {
         if (!(this->flags & 0x400)) {
-            if (update_max_hp_phase() == 0) {
-                if (check_phase_advance() != 0) {
-                    return;
-                }
-                goto continue_sequence;
-            }
-        } else {
-            goto continue_sequence;
-        }
-    } else {
-        if (!(this->flags & 0x800) && (this->hp <= 0)) {
-            if ((s32)this->phase == 1) {
-                if ((s32)enable_v2_features != 0) {
-                    this->request_state_change(DRAGON_MODE_FALL_TO_DEATH);
-                    return;
-                }
-                transition_enemy_state(DRAGON_MODE_FALL_TO_DEATH);
+            if (update_max_hp_phase() != 0) {
                 return;
             }
-            this->request_state_change(DRAGON_MODE_DEATH);
+            if (check_phase_advance() != 0) {
+                return;
+            }
+        }
+    } else if (!(this->flags & 0x800) && (this->hp <= 0)) {
+        if ((s32)this->phase == 1) {
+            if ((s32)enable_v2_features != 0) {
+                this->request_state_change(DRAGON_MODE_FALL_TO_DEATH);
+                return;
+            }
+            transition_enemy_state(DRAGON_MODE_FALL_TO_DEATH);
             return;
         }
-    continue_sequence:
-        if (boss1_dragon_hold_mode != 0) {
-            this->dispatch_action(this->mode, 2);
-            return;
-        }
-        if ((s32)this->player_controlled != 0) {
-            this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
-            return;
-        }
-        this->dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
+        this->request_state_change(DRAGON_MODE_DEATH);
+        return;
     }
+    if (boss1_dragon_hold_mode != 0) {
+        this->dispatch_action(this->mode, 2);
+        return;
+    }
+    if ((s32)this->player_controlled != 0) {
+        this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
+        return;
+    }
+    this->dispatch_action(this->mode, ENEMY_STATE_AI_DECIDE);
 }
 
 void TBoss1Dragon::check_death() {
@@ -1057,9 +1052,7 @@ void TBoss1Dragon::check_death() {
         if (update_max_hp_phase() != 0) {
             return;
         }
-        goto dispatch_final_action;
-    }
-    if (!(this->flags & 0x800) && ((s32)this->hp <= 0)) {
+    } else if (!(this->flags & 0x800) && ((s32)this->hp <= 0)) {
         if ((s32)this->phase == 1) {
             this->request_state_change(DRAGON_MODE_FALL_TO_DEATH);
             return;
@@ -1067,7 +1060,6 @@ void TBoss1Dragon::check_death() {
         this->request_state_change(DRAGON_MODE_DEATH);
         return;
     }
-dispatch_final_action:
     this->dispatch_action(this->mode, ENEMY_STATE_PLAYER_DECIDE);
 }
 

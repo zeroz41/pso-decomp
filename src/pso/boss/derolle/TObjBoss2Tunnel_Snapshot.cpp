@@ -998,21 +998,17 @@ s32 TObjBoss2Tunnel::save_snapshot() {
             return -9;
         }
         save_screen_snapshot();
-    retry_load:
-        if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
-            TObjBoss2Tunnel::snapshot_saved_flag = 0;
-            return -5;
-        }
-        if (TObjBoss2Tunnel::load_snapshot() != 0) {
-            if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
-                TObjBoss2Tunnel::snapshot_saved_flag = 1;
-                return -9;
+        do {
+            if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
+                TObjBoss2Tunnel::snapshot_saved_flag = 0;
+                return -5;
             }
-            goto clear_saved_flag;
+        } while (TObjBoss2Tunnel::load_snapshot() == 0);
+        if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
+            TObjBoss2Tunnel::snapshot_saved_flag = 1;
+            return -9;
         }
-        goto retry_load;
     }
-clear_saved_flag:
     TObjBoss2Tunnel::snapshot_saved_flag = 0;
     return status;
 }

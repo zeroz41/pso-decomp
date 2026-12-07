@@ -103,9 +103,6 @@ void TMovie::run_task() {
 }
 
 s32 TMovie::check_skip_input() {
-    ControllerInputContext *context;
-    s32 reset_pressed;
-
     if (is_ending_sequence_active()) {
         if ((run_disk_error_check() == 0) || this->player->is_playback_finished() ||
             (static_cast<s8>(poll_reset_request()) != 0)) {
@@ -114,75 +111,46 @@ s32 TMovie::check_skip_input() {
             }
             return 1;
         }
-        goto block_return0;
-    }
-    switch (get_opening_movie_purpose()) {
-    case 0:
-        context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_A))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_B))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_X))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_Y))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_START))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_UP))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_DOWN))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_LEFT))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_RIGHT))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_L))
-            goto end_movie;
-        if (test_pressed_buttons_packed(context, BUTTON_R))
-            goto end_movie;
-        context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, BUTTON_A))
-            goto end_movie;
-        if (test_controller_flag_4c_color(context, BUTTON_B))
-            goto end_movie;
-        if (run_disk_error_check() == 0)
-            goto end_movie;
-        if (check_reset_button() != 0)
-            goto end_movie;
-        if (!this->player->is_playback_finished())
-            goto block_return0;
-    end_movie:
-        set_queued_main_phase(MAIN_PHASE_TIME_SET);
-        return 1;
-    case 1:
-        reset_pressed = 0;
-        if (check_reset_button() != 0) {
-            reset_pressed = 1;
+    } else {
+        switch (get_opening_movie_purpose()) {
+        case 0:
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_X) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_Y) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_UP) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_DOWN) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_LEFT) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_L) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_R) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ||
+                (run_disk_error_check() == 0) || (check_reset_button() != 0) || this->player->is_playback_finished()) {
+                set_queued_main_phase(MAIN_PHASE_TIME_SET);
+                return 1;
+            }
+            break;
+        case 1: {
+            s32 reset_pressed = 0;
+            if (check_reset_button() != 0) {
+                reset_pressed = 1;
+            }
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ||
+                (run_disk_error_check() == 0) || (reset_pressed != 0) || this->player->is_playback_finished()) {
+                if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
+                    set_movie_reset_requested();
+                }
+                return 1;
+            }
+            break;
         }
-        context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_B))
-            goto block_call_func;
-        if (test_pressed_buttons_packed(context, BUTTON_START))
-            goto block_call_func;
-        context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, BUTTON_A))
-            goto block_call_func;
-        if (test_controller_flag_4c_color(context, BUTTON_B))
-            goto block_call_func;
-        if (run_disk_error_check() == 0)
-            goto block_call_func;
-        if (reset_pressed != 0)
-            goto block_call_func;
-        if (!this->player->is_playback_finished())
-            goto block_return0;
-    block_call_func:
-        if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
-            set_movie_reset_requested();
         }
-        return 1;
     }
-block_return0:
     return 0;
 }
 
