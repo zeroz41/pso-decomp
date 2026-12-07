@@ -685,7 +685,7 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
     item->init();
     item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
     w[0] = 0;
-    memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
+    memcpy(&w[1], common_probability_table->weapon_kind_weights, sizeof(w) - sizeof(w[0]));
     for (i = 1; i < ARRAY_COUNT(w); i++) {
         if ((area + common_probability_table->weapon_tier_bases[i - 1]) < 0) {
             w[i] = 0;

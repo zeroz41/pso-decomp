@@ -2151,7 +2151,7 @@ void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameLis
     }
     if (strncmp(entry.name, lobby_list_header_block, 5) != 0) {
         // The copy is bounded by the entry's name field, not by lobby_ship_name (40 bytes).
-        memset(lobby_ship_name, 0, 17);
+        memset(lobby_ship_name, 0, sizeof(entry.name) + 1);
         strncpy(lobby_ship_name, entry.name, sizeof(entry.name));
     }
 }
@@ -2204,8 +2204,8 @@ void handle_game_list(int count, GameListEntry *entries, GameListEntry &selected
     }
     w->calc_content_extent();
     TLobby::list_window = w;
-    memset(selected_game_name, 0, 17);
-    strncpy(selected_game_name, selected.name, 17);
+    memset(selected_game_name, 0, sizeof(selected.name) + 1);
+    strncpy(selected_game_name, selected.name, sizeof(selected.name) + 1);
 }
 
 void TLobby::handle_game_join(TPlyJoinGame &join_data) {

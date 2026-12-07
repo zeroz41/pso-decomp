@@ -62,11 +62,11 @@ void *card_work_area __attribute__((aligned(32)));
 static inline void get_game_name_and_company(s32 card_channel, u8 *game_name, u8 *company) {
     if (get_or_set_channel_flag(card_channel, 2) != 1) {
         const DVDDiskID *disk_id = CARDGetDiskID(card_channel);
-        memcpy(game_name, disk_id->gameName, 4);
-        memcpy(company, disk_id->company, 2);
+        memcpy(game_name, disk_id->gameName, sizeof(disk_id->gameName));
+        memcpy(company, disk_id->company, sizeof(disk_id->company));
     } else {
-        memcpy(game_name, card_game_name, 4);
-        memcpy(company, card_company, 2);
+        memcpy(game_name, card_game_name, sizeof(card_disk_id.gameName));
+        memcpy(company, card_company, sizeof(card_disk_id.company));
     }
 }
 

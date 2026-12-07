@@ -1069,8 +1069,8 @@ s32 TObjBoss2Tunnel::load_snapshot() {
             ((s32)TObjBoss2Tunnel::snapshot_state < 3)) {
             buf = get_capture_texture_pixels();
             if (verify_card_save_header(&file, TObjBoss2Tunnel::snapshot_buffer) == 0) {
-                memcpy(buf, file.data + 8, 0x1818C);
-                DCFlushRange(buf, 0x1818C);
+                memcpy(buf, file.data + 8, sizeof(ScreenSnapshot));
+                DCFlushRange(buf, sizeof(ScreenSnapshot));
             }
             memcard_access_active = 0;
         }
