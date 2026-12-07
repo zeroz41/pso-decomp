@@ -2272,11 +2272,15 @@ def byte_param_views(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, function: cast) of each byte pointer parameter, `u8 *item`, its function's body casts whole to a pointer
     to a record type: `(TItemData *)item`, `reinterpret_cast<TItemData *>(item)`. The parameter is that record. A
     parameter the body also walks or indexes as bytes (`item[4]`, `item + 8`, `item++`) is a buffer and is not
-    counted; the first cast in a function is the one shown."""
+    counted, nor is a function the file takes as a value, `register_protocol_handler(0x806, arp_handle_packet)`: the
+    callback type it is stored as fixes its parameters. The first cast in a function is the one shown."""
     code, out = blanked(), []
     for d in blanked.defs():
         if d.end <= d.open or d.params[1] <= d.params[0] + 1:
             continue
+        owner, _, bare = d.name.rpartition("::")
+        if bare != owner.rpartition("::")[2] and re.search(r"[(,=&]\s*" + re.escape(bare) + r"\s*[,);]", code):
+            continue   # stored as a callback: its type fixes the parameters
         params = _declarations(code, d.params[0], d.params[1] + 1, (d.params,))
         bytes_ = {name for name, (kind, depth, _, array) in params.items()
                   if depth == 1 and not array and re.sub(r"\bconst\s*", "", kind).strip() in _BYTE_TYPES - {"void"}}
