@@ -705,24 +705,17 @@ void TBoss6Type1::set_motion_set(s32 set) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TBoss6Type1::draw_part_motions() {
     NJS_MOTION_LINK b;
-    NJS_OBJECT *model;
     s32 i;
-    s32 id;
+    NJS_OBJECT *model;
     NJS_TEXLIST *textures;
     Boss6PartMotion *a;
     ModelNodePositionCapture *cb;
     set_motion_packed_rotation();
     for (i = 0; i < 2; i++) {
-        {
-            s32 t = boss6_type1_part_model_ids[i];
-            id = t;
-            textures = get_bml_texlist(bml_resource, t);
-        }
+        int id = boss6_type1_part_model_ids[i]; // an int BML index, not the table's s32
+        textures = get_bml_texlist(bml_resource, id);
         model = get_bml_model(bml_resource, id);
         cb = draw_callback_lists[i];
         a = &motion_state.part_motions[i];
@@ -745,8 +738,6 @@ void TBoss6Type1::draw_part_motions() {
     }
     clear_motion_packed_rotation();
 }
-
-#pragma pop
 
 void TBoss6Type1::load_params_from_table() {
     const BattleMovementParams *rec = dispatch_shared_handler_a(43);
