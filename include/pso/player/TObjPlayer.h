@@ -1268,5 +1268,7 @@ s32 count_members();
 s32 is_technique_ready();
 // The inventory id of the item with this kind/group/index code, or -1.
 s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index);
+// Nonzero when the player has no trap of this kind left.
+s32 is_trap_stock_empty(TObjPlayer *player, s32 kind);
 
 #endif

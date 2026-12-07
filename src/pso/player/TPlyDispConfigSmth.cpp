@@ -25,11 +25,6 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 
-extern "C" {
-
-s32 is_trap_stock_empty(void *, s32);
-}
-
 s32 LockOnPaletteOverride::is_active() {
     return active;
 }

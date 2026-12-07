@@ -850,7 +850,6 @@ void TObjPlayer::place_on_area_entry() {
 }
 
 extern "C" {
-bool is_trap_stock_empty(TObjPlayer *player, s32 kind);
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed);
 void send_6x28_feed_mag(TObjChara *chara, s32 mag_id, s32 fed_item_id);
 }
@@ -6268,8 +6267,6 @@ void mark_player_killed(TObjPlayer *player) {
     }
 }
 
-extern "C" {
-
 s32 TObjPlayer::get_battle_place() {
     u16 id;
     BattleRanking *e;
@@ -6321,7 +6318,7 @@ s32 TObjPlayer::is_action_available() {
     return is_android() ? 1 : 0;
 }
 
-bool is_trap_stock_empty(TObjPlayer *player, s32 kind) {
+s32 is_trap_stock_empty(TObjPlayer *player, s32 kind) {
     return player->trap_counts.is_empty(kind);
 }
 
@@ -6355,7 +6352,6 @@ void TObjPlayer::send_level_up_all_techniques(u8 num_levels) {
         pkt.num_levels = num_levels;
         pkt.send();
     }
-}
 }
 
 void handle_6x9B_level_up_all_techniques(game_subcommand *subcommand) {

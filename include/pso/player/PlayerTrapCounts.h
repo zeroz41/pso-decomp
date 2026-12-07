@@ -21,7 +21,8 @@ class PlayerTrapCounts {
 public:
     s8 counts[4];
 
-    bool is_empty(s32 kind);
+    // Nonzero when no trap of this kind is left.
+    s32 is_empty(s32 kind);
     void clear();
     s32 is_full(s32 level, s8 char_class);
     void refill(s32 level, s8 char_class);
