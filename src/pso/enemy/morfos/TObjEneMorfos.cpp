@@ -329,7 +329,7 @@ void TObjEneMorfos::run_hit_reaction() {
 void TObjEneMorfos::run_miss_reaction() {}
 
 s32 TObjEneMorfos::check_low_hp_trigger() {
-    if (!(morfos_flags & 0x10) && (this->hp <= (s32)(this->hpmax / 2)) && (this->random_ratio() <= wall_chance)) {
+    if (!(morfos_flags & 0x10) && (this->hp <= (this->hpmax / 2)) && (this->random_ratio() <= wall_chance)) {
         morfos_flags |= 0x10;
         return 1;
     }
@@ -337,7 +337,7 @@ s32 TObjEneMorfos::check_low_hp_trigger() {
 }
 
 s32 TObjEneMorfos::try_enter_low_hp_state() {
-    if ((this->hp <= (s32)(this->hpmax / 2)) && (this->random_ratio() <= burst_chance)) {
+    if ((this->hp <= (this->hpmax / 2)) && (this->random_ratio() <= burst_chance)) {
         this->transition_enemy_state(9);
         return 1;
     }
@@ -363,13 +363,13 @@ s32 TObjEneMorfos::approach_value(s32 goal, s32 max_step) {
 
 void TObjEneMorfos::set_hover_target_position() {
     this->body_center.x = position.x;
-    this->body_center.y = (f32)(20.0f + position.y);
+    this->body_center.y = 20.0f + position.y;
     this->body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
 
 void TObjEneMorfos::update_body_colliders() {
-    this->bodies->offset.y = (f32)(this->body_center.y - position.y);
+    this->bodies->offset.y = this->body_center.y - position.y;
 }
 
 void TObjEneMorfos::init_target_offsets() {
@@ -378,16 +378,16 @@ void TObjEneMorfos::init_target_offsets() {
     } else {
         can_walk = 0;
     }
-    walk_speed = (f32)(0.28f + parameters[0]);
+    walk_speed = 0.28f + parameters[0];
     if (walk_speed < 0.1f) {
         walk_speed = 0.1f;
     }
-    walk_duration = (f32)(20.0f + parameters[1]);
+    walk_duration = 20.0f + parameters[1];
     if (walk_duration < 5.0f) {
         walk_duration = 5.0f;
     }
-    wall_chance = (f32)(0.1f + parameters[2]);
-    burst_chance = (f32)(0.1f + parameters[3]);
+    wall_chance = 0.1f + parameters[2];
+    burst_chance = 0.1f + parameters[3];
 }
 
 void TObjEneMorfos::load_params() {
@@ -1194,18 +1194,18 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     if (morfos_flags & 2) {
         if (body_fade.has_visible_opacity()) {
             body_fade.set_flags_and_apply_damage_color();
-            if ((s32)main_task.get_task_flags() & 0x200) {
+            if (main_task.get_task_flags() & 0x200) {
                 this->draw();
             }
             body_fade.clear_flag_and_notify();
         }
     } else if (vis != 0) {
         part->set_flags_and_apply_damage_color();
-        if ((s32)main_task.get_task_flags() & 0x200) {
+        if (main_task.get_task_flags() & 0x200) {
             this->draw();
         }
         part->clear_flag_and_notify();
-    } else if (!((s32)main_task.get_task_flags() & 0x200)) {
+    } else if (!(main_task.get_task_flags() & 0x200)) {
         if (mode == 1) {
             this->draw();
         } else {
@@ -1260,7 +1260,7 @@ void TObjEneMorfos::render() {
 }
 
 s32 TObjEneMorfos::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&reflection_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();
@@ -1279,7 +1279,7 @@ s32 TObjEneMorfos::render_model_if_visible() {
 }
 
 void TObjEneMorfos::draw_body() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
+    if (main_task.get_task_flags() & 0x200) {
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(morfos_instance->models[2].texlist));
         push_matrix();
         post_translate_matrix(&node_points[0].x);

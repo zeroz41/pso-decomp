@@ -363,20 +363,20 @@ void TObjEneDellBiter::update_particle_emitters() {
             if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 TParticleCtrl *emitter = status_effects[0];
                 if (emitter == NULL) {
-                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 534);
+                    status_effects[0] = create_particle_emitter(&emission_position, 534);
                 } else {
                     emitter->set_position(&emission_position);
                 }
             } else {
                 TParticleCtrl *emitter = status_effects[0];
                 if (emitter == NULL) {
-                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 533);
+                    status_effects[0] = create_particle_emitter(&emission_position, 533);
                 } else {
                     emitter->set_position(&emission_position);
                 }
                 emitter = status_effects[1];
                 if (emitter == NULL) {
-                    status_effects[1] = (TParticleCtrl *)create_particle_emitter(&emission_position, 537);
+                    status_effects[1] = create_particle_emitter(&emission_position, 537);
                 } else {
                     emitter->set_position(&emission_position);
                 }
@@ -1185,7 +1185,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
                     }
                 }
             } else if (is_passing_frame(1.0f)) {
-                effect = (TParticleCtrl *)create_particle_emitter(&position, 529);
+                effect = create_particle_emitter(&position, 529);
             }
             if (is_passing_frame(11.0f)) {
                 this->confuse_nearby_players();
@@ -1541,7 +1541,7 @@ void TObjEneDellBiter::render() {
         update_primary_light();
     } else if (!is_split_screen()) {
         for (i = 0; i < ARRAY_COUNT(part_positions); i++) {
-            VecCopy(&part_positions[i], (const Vec *)(&body_center));
+            VecCopy(&part_positions[i], &body_center);
         }
     }
 }
@@ -1587,7 +1587,7 @@ void TObjEneDellBiter::render_demo() {
 #pragma pool_data reset
 
 s32 TObjEneDellBiter::render_model_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&reflection_position) != 0) {
             set_texture_list(texlist);
             push_matrix();

@@ -617,7 +617,7 @@ void TObjEneMoja::update_appearance_jump() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
+            if (p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -629,7 +629,7 @@ void TObjEneMoja::update_appearance_jump() {
                     f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                     p->apply_knockback_from_attacker(this, damage);
                 }
-                if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
+                if (dist <= 10000.0f && !is_split_screen() && local_client_id == p->get_entity_id()) {
                     TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
@@ -697,7 +697,7 @@ void TObjEneMoja::update_appearance_drop() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
+            if (p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -709,7 +709,7 @@ void TObjEneMoja::update_appearance_drop() {
                     f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                     p->apply_knockback_from_attacker(this, damage);
                 }
-                if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
+                if (dist <= 10000.0f && !is_split_screen() && local_client_id == p->get_entity_id()) {
                     TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
@@ -1077,7 +1077,7 @@ void TObjEneMoja::update_technique_state() {
                         rotate_vector_by_matrix(0, &dir, &dir);
                         pop_matrix();
                     }
-                    new TTecZondeEff(tl_07, &pos, &dir, 0x14000000, 20, (f32)attack_params->get_attack_range(), 1.8f);
+                    new TTecZondeEff(tl_07, &pos, &dir, 0x14000000, 20, attack_params->get_attack_range(), 1.8f);
                     play_sound_effect(0x4002A408, &pos, 0, 0);
                     break;
                 }
@@ -1170,7 +1170,7 @@ void TObjEneMoja::update_attack_jump() {
             phase = 2;
             for (i = 0; i < entity_table_count; i++) {
                 p = TObjPlayer::get_player_data(i);
-                if (p == NULL || (u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
+                if (p == NULL || p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (obj_is_hit_receivable(p)) {
@@ -1182,7 +1182,7 @@ void TObjEneMoja::update_attack_jump() {
                         f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                         p->apply_knockback_from_attacker(this, damage);
                     }
-                    if (d <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
+                    if (d <= 10000.0f && !is_split_screen() && local_client_id == p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                     }
                 }

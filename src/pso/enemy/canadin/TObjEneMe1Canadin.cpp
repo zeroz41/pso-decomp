@@ -340,7 +340,7 @@ void TObjEneMe1Canadin::copy_pos() {
 }
 
 void TObjEneMe1Canadin::update_body_colliders() {
-    hover_offset = (f32)(hover_y - position.y);
+    hover_offset = hover_y - position.y;
     if (hover_offset < 30.0f) {
         set_colliders_contact_low();
     } else {
@@ -373,7 +373,7 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     x = dist * sin_table_lookup(angle);
     out->x = x;
     out->y = 0.0f;
-    out->z = (f32)(dist * cos_table_lookup(angle));
+    out->z = dist * cos_table_lookup(angle);
     vec3_add_to(out, &position);
 }
 
@@ -1302,7 +1302,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 if (this->is_hover_low() && this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     this->current_target->receive_physical_attack(this, 1.0f);
                     this->current_target->apply_knockback_from_attacker(this, 3.0f);
-                    if ((s32)is_player_entity_id(this->current_target->get_entity_id()) != 0 &&
+                    if (is_player_entity_id(this->current_target->get_entity_id()) != 0 &&
                         is_target_android(this->current_target) && this->random_ratio() < 0.05f) {
                         this->current_target->apply_shock_status();
                         this->current_target->sync_enemy_state(0);
@@ -1724,13 +1724,13 @@ void TObjEneMe1Canadin::state_move_forward(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        hover_y = (f32)(position.y + hover_height);
+        hover_y = position.y + hover_height;
         work_speed = sin_table_lookup(rotation.y);
         orbit_radius = cos_table_lookup(rotation.y);
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        hover_y = (f32)(position.y + hover_height);
+        hover_y = position.y + hover_height;
         body_center.y = hover_y;
         move_with_wall_slide_commit(work_speed, orbit_radius, 0.2f);
     case ENEMY_STATE_DECIDE:
@@ -1854,13 +1854,13 @@ void TObjEneMe1Canadin::run_demo_task() {
 #pragma pool_data off
 
 void TObjEneMe1Canadin::render_demo() {
-    if (((s32)get_target_info() != 0) && (kind == 0)) {
+    if ((get_target_info() != 0) && (kind == 0)) {
         if (status_flags & 0x100) {
-            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:IN FIGHTER");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:IN FIGHTER");
         } else if (status_flags & 0x200) {
-            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:OUT FIGHTER");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:OUT FIGHTER");
         } else {
-            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:UNKOWN");
+            queue_debug_text(pack_debug_text_position(0, 0), "TYPE:UNKOWN");
         }
     }
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {

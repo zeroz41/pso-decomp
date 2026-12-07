@@ -84,7 +84,7 @@ void TWindowSubSymbolChatPartsSet::render() {
     copy_vec2(&saved_pos, &c_arg->inner_x);
     copy_vec2(&saved_scale, c_arg->scale);
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32)((f32)this->open_tick / 7.5f);
+        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
         c_arg->scale[1] = c_arg->scale[0];
     }
     draw_quest_message_frame(c_arg);
@@ -92,7 +92,7 @@ void TWindowSubSymbolChatPartsSet::render() {
     c_arg->inner_y += this->offset_y;
     c_arg->scale[0] *= this->scale;
     ctx = c_arg->scale[1];
-    c_arg->scale[1] = (f32)(ctx * this->scale);
+    c_arg->scale[1] = ctx * this->scale;
     draw_visible_window_entries(this, &this->entry_list, c_arg);
     this->draw_selected_part_cursor(c_arg);
     copy_vec2(&c_arg->inner_x, &saved_pos);
