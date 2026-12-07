@@ -478,8 +478,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
     "pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": {"mw_version": "GC/2.0"},
     "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # load_area_enemy_set/load_area_object_set reach each .rodata object with their own lis/addi: -pool off.
-    "pso/map/MapSetData.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TLobby__sub_8034DAA0 addresses its four .rodata parameter records with a lis/addi each (no shared
     # .rodata base): built -pool off.

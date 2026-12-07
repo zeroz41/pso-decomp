@@ -4840,19 +4840,14 @@ pso/map/TSetEvtDestroy.cpp:
 	.data       start:0x804C9430 end:0x804C9448
 	.sdata      start:0x805D3630 end:0x805D3638
 
-pso/map/MapSetData.cpp:
-	.text       start:0x80209524 end:0x8020B5CC
-	.rodata     start:0x8044BAF8 end:0x8044BC18
-	.sbss       start:0x805D60A0 end:0x805D60F8
-	.sdata2     start:0x805DC618 end:0x805DC628
-
 pso/map/TSetManager.cpp:
-	.text       start:0x8020B5CC end:0x8020E400
-	.rodata     start:0x8044BC18 end:0x8044BC38
+	.text       start:0x80209524 end:0x8020E400
+	.rodata     start:0x8044BAF8 end:0x8044BC38
 	.data       start:0x804C9448 end:0x804C9490
 	.bss        start:0x80513A40 end:0x80513D58
 	.sdata      start:0x805D3638 end:0x805D3640
-	.sbss       start:0x805D60F8 end:0x805D6158
+	.sbss       start:0x805D60A0 end:0x805D6158
+	.sdata2     start:0x805DC618 end:0x805DC628
 
 pso/network/EntitySetFlagsCmd.cpp:
 	.text       start:0x8020E400 end:0x8020E4C0

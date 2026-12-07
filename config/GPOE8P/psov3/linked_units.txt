@@ -722,7 +722,7 @@ pso/render/psoLoadTexture.cpp
 pso/quest/QuestFloorDesignation.cpp
 pso/map/FloorMapSelection.cpp
 pso/map/FloorWaveEvents.cpp
-pso/map/MapSetData.cpp
+pso/map/TSetManager.cpp
 pso/object/city/CitySeasonResources.cpp
 pso/network/EntitySetFlagsCmd.cpp
 pso/item/shop/ShopStockCount.cpp
@@ -959,7 +959,6 @@ pso/system/scene/TSceneSora.cpp
 pso/system/scene/SceneReadyFlag.cpp
 pso/system/scene/SceneResourceIndex.cpp
 pso/system/scene/UvScrollBuffer.cpp
-pso/map/TSetManager.cpp
 pso/ui/city/TShopArmorListWindow.cpp
 pso/ui/city/TShopDeleteItemWindow.cpp
 pso/ui/city/TShopEquipmentGearSequence.cpp
