@@ -105,7 +105,8 @@ void (*render_callback)(void);
 s32 lbl_805D5FF8;
 void *map_rel_load_buffer;
 void *collision_file_buffer;
-void *texture_animation_buffer;
+// The area's .tam file: records of s16 words (flags, byte size, ...), ended by -1.
+s16 *texture_animation_buffer;
 void *supplementary_rel_buffer;
 s32 lbl_805D600C;
 s32 map_rel_load_size_limit;
@@ -114,7 +115,7 @@ s32 texture_animation_size_limit;
 s32 loaded_floor_rel_file_index;
 void *floor_bin_buffer;
 s32 floor_bin_file_size;
-void *material_info_buffer;
+SceneMaterialInfoFile *material_info_buffer;
 s32 scene_file_buffer_size;
 
 // In the lobby the floor's files go into buffers of a fixed size, when they fit: the collision file
@@ -279,8 +280,8 @@ void TScene::load_map_texture_archive(const char *name) {
     char filename[32];
     s32 area;
     s32 size;
-    void *lobby_buffer;
-    void *buffer;
+    s16 *lobby_buffer;
+    s16 *buffer;
 
     area = get_current_floor_area();
     texture_animation_buffer = NULL;
@@ -296,7 +297,7 @@ void TScene::load_map_texture_archive(const char *name) {
     }
     if (area == AREA_LOBBY) {
         if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
-            lobby_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
+            lobby_buffer = static_cast<s16 *>(alloc(LOBBY_SMALL_FILE_BUFFER_SIZE));
             texture_animation_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
@@ -304,7 +305,7 @@ void TScene::load_map_texture_archive(const char *name) {
             }
         }
     } else if (size > 0) {
-        buffer = alloc(size);
+        buffer = static_cast<s16 *>(alloc(size));
         texture_animation_buffer = buffer;
         if (buffer != NULL) {
             read_disc_file(filename, buffer);
@@ -344,8 +345,8 @@ void TScene::load_floor_bin_file(const char *name) {
 void TScene::load_file_to_buffer(const char *name) {
     char filename[32];
     s32 size;
-    void *lobby_buffer;
-    void *buffer;
+    SceneMaterialInfoFile *lobby_buffer;
+    SceneMaterialInfoFile *buffer;
 
     material_info_buffer = NULL;
     scene_file_buffer_size = 0;
@@ -353,7 +354,7 @@ void TScene::load_file_to_buffer(const char *name) {
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
         if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
-            lobby_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
+            lobby_buffer = static_cast<SceneMaterialInfoFile *>(alloc(LOBBY_SMALL_FILE_BUFFER_SIZE));
             material_info_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
@@ -361,7 +362,7 @@ void TScene::load_file_to_buffer(const char *name) {
             }
         }
     } else if (size > 0) {
-        buffer = alloc(size);
+        buffer = static_cast<SceneMaterialInfoFile *>(alloc(size));
         material_info_buffer = buffer;
         if (buffer != NULL) {
             read_disc_file(filename, buffer);
@@ -706,7 +707,7 @@ s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
     s16 *p;
     s16 n = 0;
     TextureUvAnimation *rec = NULL;
-    p = static_cast<s16 *>(texture_animation_buffer);
+    p = texture_animation_buffer;
     while (p[0] != -1) {
         if (p[0] & 1) {
             n = p[2];
@@ -731,7 +732,7 @@ s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
 }
 
 s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
-    s16 *p = static_cast<s16 *>(texture_animation_buffer);
+    s16 *p = texture_animation_buffer;
     while (p[0] != -1) {
         if (p[0] & 1) {
             p += p[1] / 2 + 2;
@@ -821,7 +822,7 @@ void TScene::init_material_nodes() {
 void TScene::release_material_nodes() {}
 
 SceneMaterialInfo *TScene::find_material_entry_by_id(u16 id) {
-    SceneMaterialInfoFile *t = static_cast<SceneMaterialInfoFile *>(material_info_buffer);
+    SceneMaterialInfoFile *t = material_info_buffer;
     if (t != 0) {
         SceneMaterialInfo *p = t->entries;
         s32 i;
