@@ -710,8 +710,9 @@ void TBoss6Type1::set_motion_set(s32 set) {
 
 void TBoss6Type1::draw_part_motions() {
     NJS_MOTION_LINK b;
+    NJS_OBJECT *model;
     s32 i;
-    saddr id;
+    s32 id;
     NJS_TEXLIST *textures;
     Boss6PartMotion *a;
     ModelNodePositionCapture *cb;
@@ -722,14 +723,14 @@ void TBoss6Type1::draw_part_motions() {
             id = t;
             textures = get_bml_texlist(bml_resource, t);
         }
-        id = (saddr)get_bml_model(bml_resource, id);
+        model = get_bml_model(bml_resource, id);
         cb = draw_callback_lists[i];
         a = &motion_state.part_motions[i];
         if (cb != 0) {
             set_texture_list(textures);
             if (0.0f == a->blend) {
                 cb->install();
-                draw_model_motion((NJS_OBJECT *)id, a->motion, a->frame);
+                draw_model_motion(model, a->motion, a->frame);
                 cb->clear();
             } else {
                 b.motion[0] = a->prev_motion;
@@ -737,7 +738,7 @@ void TBoss6Type1::draw_part_motions() {
                 b.motion[1] = a->motion;
                 b.frame[1] = a->frame;
                 cb->install();
-                draw_model_blend_motion((NJS_OBJECT *)id, &b, a->blend);
+                draw_model_blend_motion(model, &b, a->blend);
                 cb->clear();
             }
         }
