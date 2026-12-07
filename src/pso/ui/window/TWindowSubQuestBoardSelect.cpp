@@ -156,9 +156,9 @@ void TWindowSubQuestBoardSelect::handle_cancel() {
 }
 
 void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *ctx) {
-    ColorLineVertex v[3];
-    ColorLineList d;
-    u32 colors[3];
+    NJS_POINT2 v[3];
+    NJS_POINT2COL d;
+    NJS_COLOR colors[3];
     WindowTextEntry *e;
     f32 x;
     f32 y;
@@ -184,13 +184,13 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     }
     e = static_cast<WindowTextEntry *>(get_array_entry(1));
     depth = 0.1794f + ctx->depth;
-    d.verts = v;
-    d.colors = colors;
+    d.p = v;
+    d.col = colors;
     d.tex = NULL;
-    d.colors[0] = alpha | 0xFF0000 | 0x7E00;
-    d.colors[1] = d.colors[0];
-    d.colors[2] = d.colors[0];
-    d.count = 3;
+    d.col[0].color = alpha | 0xFF0000 | 0x7E00;
+    d.col[1].color = d.col[0].color;
+    d.col[2].color = d.col[0].color;
+    d.num = 3;
     v[0].x = 28.0f + x;
     v[0].y = 7.0f + y;
     x2 = ctx->inner_x + e->x;

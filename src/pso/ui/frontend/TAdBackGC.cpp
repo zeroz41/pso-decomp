@@ -64,25 +64,25 @@ void TAdBackGC::render() {
 }
 
 void TAdBackGC::draw_backdrop() {
-    ColorLineVertex pos[4];
-    ColorLineList fan;
-    u32 col[4];
+    NJS_POINT2 pos[4];
+    NJS_POINT2COL fan;
+    NJS_COLOR col[4];
 
-    fan.verts = pos;
-    fan.colors = col;
+    fan.p = pos;
+    fan.col = col;
     fan.tex = NULL;
-    fan.count = 4;
-    fan.verts[0].x = 0.0f;
-    fan.verts[0].y = 0.0f;
-    fan.colors[0] = 0xFF;
-    fan.verts[1].x = 0.0f;
-    fan.verts[1].y = 479.0f;
-    fan.colors[1] = 0xFF;
-    fan.verts[2].x = 639.0f;
-    fan.verts[2].y = 479.0f;
-    fan.colors[2] = 0xFF;
-    fan.verts[3].x = 639.0f;
-    fan.verts[3].y = 0.0f;
-    fan.colors[3] = 0xFF;
-    draw_polygon_2d((NJS_POINT2COL *)&fan, 4, 3, this->m_depth - 0.01f);
+    fan.num = 4;
+    fan.p[0].x = 0.0f;
+    fan.p[0].y = 0.0f;
+    fan.col[0].color = 0xFF;
+    fan.p[1].x = 0.0f;
+    fan.p[1].y = 479.0f;
+    fan.col[1].color = 0xFF;
+    fan.p[2].x = 639.0f;
+    fan.p[2].y = 479.0f;
+    fan.col[2].color = 0xFF;
+    fan.p[3].x = 639.0f;
+    fan.p[3].y = 0.0f;
+    fan.col[3].color = 0xFF;
+    draw_polygon_2d(&fan, 4, 3, this->m_depth - 0.01f);
 }

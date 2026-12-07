@@ -19,8 +19,7 @@ const char *TEffStarLight2D::class_name = TEffStarLight2D_class_name;
 
 __declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = { 0.5f, 1.0f, 1.0f, 1.0f };
 
-TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width,
-                                       f32 speed)
+TEffStarLightChild::TEffStarLightChild(NJS_POINT2 *from, NJS_POINT2 *to, TObject *parent, f32 width, f32 speed)
     : TObject(parent) {
     Vec direction;
     m_name = class_name;
@@ -96,7 +95,7 @@ void TEffStarLightChild::render() {}
 #pragma opt_common_subs off
 
 TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObject *parent) : TObject(parent) {
-    ColorLineVertex screen;
+    NJS_POINT2 screen;
     m_name = class_name;
     parameters.copy_from(source);
     VecCopy(&position, start);
@@ -127,7 +126,7 @@ void TEffStarLight2D::set_parameters(StarLightParameters *source) {
 }
 
 void TEffStarLight2D::run_task() {
-    ColorLineVertex screen;
+    NJS_POINT2 screen;
     Vec view;
     f32 dx;
     f32 dy;
@@ -176,11 +175,10 @@ void TEffStarLight2D::render() {
 #pragma push
 #pragma opt_common_subs off
 
-void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b, ColorLineVertex *c, ColorLineVertex *d,
-                                   s32 index) {
-    ColorLineVertex vertices[4];
-    ColorLineList polygon;
-    u32 colors[4];
+void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, NJS_POINT2 *d, s32 index) {
+    NJS_POINT2 vertices[4];
+    NJS_POINT2COL polygon;
+    NJS_COLOR colors[4];
     StarLightColor start_color;
     StarLightColor end_color;
     u8 alpha = parameters.color.channels.a;
@@ -196,30 +194,30 @@ void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b, Color
     u8 g = parameters.color.channels.g;
     u8 b_color = parameters.color.channels.b;
     start_color.channels.a = clamped_start;
-    polygon.verts = vertices;
-    polygon.colors = colors;
+    polygon.p = vertices;
+    polygon.col = colors;
     polygon.tex = 0;
-    polygon.count = 4;
+    polygon.num = 4;
     end_color.channels.a = clamped_end;
-    polygon.verts[0].x = a->x;
-    polygon.verts[0].y = a->y;
+    polygon.p[0].x = a->x;
+    polygon.p[0].y = a->y;
     start_color.channels.r = r;
     start_color.channels.g = g;
     start_color.channels.b = b_color;
-    polygon.colors[0] = start_color.packed;
-    polygon.verts[1].x = b->x;
-    polygon.verts[1].y = b->y;
-    polygon.colors[1] = start_color.packed;
+    polygon.col[0].color = start_color.packed;
+    polygon.p[1].x = b->x;
+    polygon.p[1].y = b->y;
+    polygon.col[1].color = start_color.packed;
     end_color.channels.r = r;
     end_color.channels.g = g;
     end_color.channels.b = b_color;
-    polygon.verts[2].x = c->x;
-    polygon.verts[2].y = c->y;
-    polygon.colors[2] = end_color.packed;
-    polygon.verts[3].x = d->x;
-    polygon.verts[3].y = d->y;
-    polygon.colors[3] = end_color.packed;
-    polygon.draw_strip_swap_color(4, 7, -15.0f);
+    polygon.p[2].x = c->x;
+    polygon.p[2].y = c->y;
+    polygon.col[2].color = end_color.packed;
+    polygon.p[3].x = d->x;
+    polygon.p[3].y = d->y;
+    polygon.col[3].color = end_color.packed;
+    draw_strip_swap_color(&polygon, 4, 7, -15.0f);
 }
 
 #pragma pop

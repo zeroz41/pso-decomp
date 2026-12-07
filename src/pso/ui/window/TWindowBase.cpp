@@ -553,9 +553,9 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
 }
 
 void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f32 len) {
-    ColorLineList lines;
-    u32 colors[3];
-    ColorLineVertex pts[3];
+    NJS_POINT2COL lines;
+    NJS_COLOR colors[3];
+    NJS_POINT2 pts[3];
     f32 depth;
     f32 t;
     u8 alpha;
@@ -567,21 +567,21 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     if (len >= window->frame_size[0] - 24.0f) {
         return;
     }
-    lines.verts = pts;
-    lines.colors = colors;
+    lines.p = pts;
+    lines.col = colors;
     lines.tex = NULL;
-    lines.count = 3;
+    lines.num = 3;
     t = len / (r->w - 24.0f);
     depth = r->depth;
-    lines.colors[0] = 0x282828;
-    lines.colors[1] = 0x282828;
-    lines.colors[2] = 0x282828;
+    lines.col[0].color = 0x282828;
+    lines.col[1].color = 0x282828;
+    lines.col[2].color = 0x282828;
     if (t > 0.5f) {
         alpha = 2.0f * (255.0f * (1.0f - t));
     } else {
         alpha = 255.0f * (2.0f * t);
     }
-    lines.colors[1] |= alpha << 24;
+    lines.col[1].color |= alpha << 24;
     pts[0].x = 12.0f + r->x;
     pts[2].x = (r->x + r->w) - 12.0f;
     pts[1].x = pts[0].x + len;

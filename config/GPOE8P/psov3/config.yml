@@ -1948,7 +1948,7 @@ force_active:
   - __ct__18G_BuyShopItem_6x5EFv
   - __ct__18TChCrTagOccupationFP7TObjectl
   - __ct__18TChallenge4PResultFP7TObjectUsl
-  - __ct__18TEffStarLightChildFP15ColorLineVertexP15ColorLineVertexP7TObjectff
+  - __ct__18TEffStarLightChildFP10NJS_POINT2P10NJS_POINT2P7TObjectff
   - __ct__18TItemEffNeedleBaseFP7TObjectP5TItem
   - __ct__18TItemReverseTechBGFP7TObjectP23TItemReverseTechPicture
   - __ct__18TOCapsuleAncient01FP7TObjectP13ObjectSetData
@@ -5611,7 +5611,7 @@ force_active:
   - draw_queued_models
   - draw_ray_quads__8TAdRayGCFlll
   - draw_screen__22TAdEnterSerialAccessGCFPvPv
-  - draw_segment__15TEffStarLight2DFP15ColorLineVertexP15ColorLineVertexP15ColorLineVertexP15ColorLineVertexl
+  - draw_segment__15TEffStarLight2DFP10NJS_POINT2P10NJS_POINT2P10NJS_POINT2P10NJS_POINT2l
   - draw_selected_bar__11TWindowMenuFP17WindowDrawContext
   - draw_selected_entry__20TWindowSubSymbolChatFv
   - draw_selected_part_cursor__28TWindowSubSymbolChatPartsSetFP17WindowDrawContext

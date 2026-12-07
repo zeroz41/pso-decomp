@@ -35,10 +35,10 @@ public:
     void set_parameters(StarLightParameters *source);
     void copy_position(const Vec *position);
     void queue_child_destruction();
-    void draw_segment(ColorLineVertex *a, ColorLineVertex *b, ColorLineVertex *c, ColorLineVertex *d, s32 index);
+    void draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, NJS_POINT2 *d, s32 index);
 
-    ColorLineVertex screen_position;
-    ColorLineVertex previous_screen_position;
+    NJS_POINT2 screen_position;
+    NJS_POINT2 previous_screen_position;
     Vec position;
     StarLightParameters parameters;
 };

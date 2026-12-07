@@ -568,13 +568,13 @@ void draw_viewport_fill(s32 viewport_index) {
 }
 
 void draw_menu_backdrop_gradients(s32 viewport_index) {
-    ColorLineVertex verts[4];
+    NJS_POINT2 verts[4];
     TexturedQuad q;
-    ColorLineList poly;
-    u32 colors[4];
-    ColorLineList line;
-    ColorLineVertex lverts[2];
-    u32 lcolors[2];
+    NJS_POINT2COL poly;
+    NJS_COLOR colors[4];
+    NJS_POINT2COL line;
+    NJS_POINT2 lverts[2];
+    NJS_COLOR lcolors[2];
     WindowControlState *s;
     f32 alpha;
     s32 a;
@@ -586,14 +586,14 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     if (alpha <= 0.0f) {
         return;
     }
-    poly.verts = verts;
-    poly.colors = colors;
+    poly.p = verts;
+    poly.col = colors;
     poly.tex = NULL;
-    poly.count = 4;
-    colors[0] = 0xFF000000;
-    colors[1] = 0xFF000000;
-    colors[2] = 0xFF000000;
-    colors[3] = 0xFF000000;
+    poly.num = 4;
+    colors[0].color = 0xFF000000;
+    colors[1].color = 0xFF000000;
+    colors[2].color = 0xFF000000;
+    colors[3].color = 0xFF000000;
     verts[0].x = 0.0f;
     verts[0].y = 0.0f;
     verts[1].x = 0.5f * s->left;
@@ -602,7 +602,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.0f;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
@@ -612,10 +612,10 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.5f * s->left;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
-    colors[2] = 0;
-    colors[3] = 0;
+    colors[2].color = 0;
+    colors[3].color = 0;
     verts[0].x = 0.5f * s->left;
     verts[0].y = 0.0f;
     verts[1].x = 0.5f * s->left;
@@ -624,7 +624,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[3].x = s->left;
     verts[3].y = 0.0f;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
@@ -634,7 +634,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = s->bottom;
     verts[3].x = 0.5f * s->left;
     verts[3].y = s->bottom;
-    poly.draw_strip_swap_color(4, 0x16, -10.0f);
+    draw_strip_swap_color(&poly, 4, 0x16, -10.0f);
 
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
@@ -674,11 +674,11 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     draw_textured_quad_at_depth(&q.x0, 0.1f);
     end_screen_draw();
 
-    line.verts = lverts;
-    line.colors = lcolors;
+    line.p = lverts;
+    line.col = lcolors;
     line.tex = NULL;
-    line.count = 2;
-    lcolors[1] = lcolors[0] = a | 0xEDFF;
+    line.num = 2;
+    lcolors[1].color = lcolors[0].color = a | 0xEDFF;
     lverts[0].x = s->left;
     lverts[0].y = s->top;
     lverts[1].x = s->left;

@@ -499,23 +499,23 @@ u32 footer_divider_colors[2][4] = {
     { 0x00C7C7C7, 0x80C7C7C7, 0x80C7C7C7, 0x00C7C7C7 },
     { 0x80C7C7C7, 0x80C7C7C7, 0x80C7C7C7, 0x80C7C7C7 },
 };
-ColorLineVertex footer_divider_vertices[2][4] = {
+NJS_POINT2 footer_divider_vertices[2][4] = {
     { { 275.0f, 0.0f }, { 400.0f, 0.0f }, { 400.0f, 0.0f }, { 275.0f, 0.0f } },
     { { 400.0f, 0.0f }, { 640.0f, 0.0f }, { 640.0f, 0.0f }, { 400.0f, 0.0f } },
 };
 
 void TObjCMMainMenu::draw_footer_divider() {
-    ColorLineList prim;
-    u32 cols[4];
+    NJS_POINT2COL prim;
+    NJS_COLOR cols[4];
     f32 s = TObjCMMainMenu::get_scale();
     f32 top = 416.0f * s;
     f32 bot = top + 3.0f * s;
     u32 *src;
-    ColorLineVertex *q;
+    NJS_POINT2 *q;
     s32 i;
     s32 j;
     prim.tex = NULL;
-    prim.count = 4;
+    prim.num = 4;
     for (i = 0; i < 2; i++) {
         q = footer_divider_vertices[i];
         src = footer_divider_colors[i];
@@ -525,11 +525,11 @@ void TObjCMMainMenu::draw_footer_divider() {
         q[2].y = bot;
         for (j = 0; j < 4; j++) {
             u32 c = src[j];
-            cols[j] = (c & 0x00FFFFFF) | ((u32)((f32)(c >> 24) * reveal) << 24);
+            cols[j].color = (c & 0x00FFFFFF) | ((u32)((f32)(c >> 24) * reveal) << 24);
         }
-        prim.colors = cols;
-        prim.verts = q;
-        prim.draw_strip_swap_color(4, 6, -1.8125f);
+        prim.col = cols;
+        prim.p = q;
+        draw_strip_swap_color(&prim, 4, 6, -1.8125f);
     }
 }
 
@@ -1730,7 +1730,7 @@ void TObjCMProportion::render() {
     proportion_frame_colors[2].color = color;
     proportion_frame_colors[1].color = color;
     proportion_frame_colors[0].color = color;
-    reinterpret_cast<ColorLineList *>(&proportion_frame_strip)->draw_strip_swap_color(4, 5, -2.0f);
+    draw_strip_swap_color(&proportion_frame_strip, 4, 5, -2.0f);
     color = ((s32)(64.0f * alpha) << 24) | 0xFF0000 | 0xFFFF;
     proportion_marker_colors[3].color = color;
     proportion_marker_colors[2].color = color;
@@ -1746,7 +1746,7 @@ void TObjCMProportion::render() {
     proportion_marker_points[1].x = 2.0f + x;
     proportion_marker_points[2].x = 2.0f + x;
     proportion_marker_points[3].x = x - 2.0f;
-    reinterpret_cast<ColorLineList *>(&proportion_marker_strip)->draw_strip_swap_color(4, 6, -2.0f);
+    draw_strip_swap_color(&proportion_marker_strip, 4, 6, -2.0f);
     proportion_marker_points[0].y = y - 2.0f;
     proportion_marker_points[1].x = 230.0f;
     proportion_marker_points[1].y = 2.0f + y;
@@ -1755,7 +1755,7 @@ void TObjCMProportion::render() {
     proportion_marker_points[3].y = y - 2.0f;
     proportion_marker_points[3].x = 410.0f;
     proportion_marker_points[2].x = 410.0f;
-    reinterpret_cast<ColorLineList *>(&proportion_marker_strip)->draw_strip_swap_color(4, 6, -2.0f);
+    draw_strip_swap_color(&proportion_marker_strip, 4, 6, -2.0f);
     draw_creation_ruler_lines(fade);
 }
 

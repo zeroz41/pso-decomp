@@ -256,23 +256,23 @@ void TWindowKeyBoardSoft::draw_key_frame(WindowDrawContext *context, f32 x0, f32
 }
 
 void TWindowKeyBoardSoft::draw_key_area_borders(WindowDrawContext *ctx) {
-    ColorLineVertex v[5];
-    u32 col[5];
-    ColorLineList d;
+    NJS_POINT2 v[5];
+    NJS_COLOR col[5];
+    NJS_POINT2COL d;
     f32 depth;
     u8 *res;
 
     depth = 0.0598f + ctx->depth;
     res = soft_keyboard_layouts;
-    d.verts = v;
-    d.colors = col;
+    d.p = v;
+    d.col = col;
     d.tex = NULL;
-    d.colors[0] = (ctx->color & 0xFF000000) | 0xA6B3;
-    d.colors[1] = d.colors[0];
-    d.colors[2] = d.colors[0];
-    d.colors[3] = d.colors[0];
-    d.colors[4] = d.colors[0];
-    d.count = 5;
+    d.col[0].color = (ctx->color & 0xFF000000) | 0xA6B3;
+    d.col[1].color = d.col[0].color;
+    d.col[2].color = d.col[0].color;
+    d.col[3].color = d.col[0].color;
+    d.col[4].color = d.col[0].color;
+    d.num = 5;
     v[0].x = (1.0f + ctx->x) - 1.0f;
     v[0].y = (26.0f + ctx->y) - 1.0f;
     v[1].x = 3.0f + (304.0f + v[0].x);

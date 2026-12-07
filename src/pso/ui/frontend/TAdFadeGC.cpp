@@ -116,37 +116,37 @@ void TAdFadeGC::render() {
 }
 
 void TAdFadeGC::draw_fade() {
-    ColorLineVertex pos[4];
-    ColorLineList d;
-    u32 col[4];
+    NJS_POINT2 pos[4];
+    NJS_POINT2COL d;
+    NJS_COLOR col[4];
     u32 i;
     f32 y;
     f32 y2;
     u32 c;
 
-    d.verts = pos;
-    d.colors = col;
+    d.p = pos;
+    d.col = col;
     d.tex = NULL;
-    d.count = 4;
+    d.num = 4;
     switch (fade_mode) {
     case 0:
         set_color_blending_mode(0, 11);
         set_color_blending_mode(1, 4);
         for (i = 0; i < 120; i++) {
-            d.verts[0].x = 0.0f;
+            d.p[0].x = 0.0f;
             y = 8.0f * (f32)i;
-            d.verts[0].y = y;
-            d.colors[0] = 0x0FFFFFFF;
-            d.verts[1].x = wipe_width;
-            d.verts[1].y = y;
-            d.colors[1] = 0xFFFFFFFF;
-            d.verts[2].x = 640.0f;
+            d.p[0].y = y;
+            d.col[0].color = 0x0FFFFFFF;
+            d.p[1].x = wipe_width;
+            d.p[1].y = y;
+            d.col[1].color = 0xFFFFFFFF;
+            d.p[2].x = 640.0f;
             y2 = 4.0f + y;
-            d.verts[2].y = y2;
-            d.colors[2] = 0xFFFFFFFF;
-            d.verts[3].x = 640.0f - wipe_width;
-            d.verts[3].y = y2;
-            d.colors[3] = 0xFFFFFFFF;
+            d.p[2].y = y2;
+            d.col[2].color = 0xFFFFFFFF;
+            d.p[3].x = 640.0f - wipe_width;
+            d.p[3].y = y2;
+            d.col[3].color = 0xFFFFFFFF;
             if (fade_line_depth_ready == 0) {
                 fade_line_depth_ready = 1;
                 fade_line_depth = -1.0f;
@@ -158,23 +158,23 @@ void TAdFadeGC::draw_fade() {
         break;
     case 1:
     case 2:
-        d.verts[0].x = 0.0f;
-        d.verts[0].y = 0.0f;
+        d.p[0].x = 0.0f;
+        d.p[0].y = 0.0f;
         c = fade_color;
-        d.colors[0] = (c << 8) | (c >> 24);
-        d.verts[1].x = 0.0f;
-        d.verts[1].y = 480.0f;
+        d.col[0].color = (c << 8) | (c >> 24);
+        d.p[1].x = 0.0f;
+        d.p[1].y = 480.0f;
         c = fade_color;
-        d.colors[1] = (c << 8) | (c >> 24);
-        d.verts[2].x = 640.0f;
-        d.verts[2].y = 480.0f;
+        d.col[1].color = (c << 8) | (c >> 24);
+        d.p[2].x = 640.0f;
+        d.p[2].y = 480.0f;
         c = fade_color;
-        d.colors[2] = (c << 8) | (c >> 24);
-        d.verts[3].x = 640.0f;
-        d.verts[3].y = 0.0f;
+        d.col[2].color = (c << 8) | (c >> 24);
+        d.p[3].x = 640.0f;
+        d.p[3].y = 0.0f;
         c = fade_color;
-        d.colors[3] = (c << 8) | (c >> 24);
-        draw_polygon_2d(reinterpret_cast<NJS_POINT2COL *>(&d), 4, 7, -1.0f);
+        d.col[3].color = (c << 8) | (c >> 24);
+        draw_polygon_2d(&d, 4, 7, -1.0f);
         break;
     }
 }

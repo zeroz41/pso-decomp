@@ -52,9 +52,9 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
     f32 scale;
     u32 elapsed;
     DateStamp date;
-    ColorLineList lines;
-    u32 colors[3];
-    ColorLineVertex verts[3];
+    NJS_POINT2COL lines;
+    NJS_COLOR colors[3];
+    NJS_POINT2 verts[3];
     s32 pulse;
     f32 progress;
     f32 bar_end;
@@ -94,19 +94,19 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         }
         progress = 163.0f * (frames % 2592);
         progress /= 2592.0f;
-        lines.verts = verts;
-        lines.colors = colors;
+        lines.p = verts;
+        lines.col = colors;
         lines.tex = 0;
-        lines.count = 3;
-        lines.colors[0] = color | 0xFF00;
-        lines.colors[1] = color | 0xFF00;
-        lines.colors[2] = color | 0xFF00;
+        lines.num = 3;
+        lines.col[0].color = color | 0xFF00;
+        lines.col[1].color = color | 0xFF00;
+        lines.col[2].color = color | 0xFF00;
         if (clock_bar_pulse > 0.5f) {
             pulse = 2.0f * (255.0f * (1.0f - clock_bar_pulse));
         } else {
             pulse = 255.0f * (2.0f * clock_bar_pulse);
         }
-        lines.colors[1] |= (pulse & 0xFF) | ((pulse << 16) & 0xFF0000);
+        lines.col[1].color |= (pulse & 0xFF) | ((pulse << 16) & 0xFF0000);
         bar_end = x + progress;
         bar_y = 18.0f + y;
         verts[0].x = bar_end;

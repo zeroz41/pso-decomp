@@ -328,8 +328,8 @@ void TObjOnlineEndingHexLine::render() {
     NJS_POINT2 q0;
     NJS_POINT2 p1;
     NJS_POINT2 p0;
-    ColorLineList d;
-    u32 cols[32];
+    NJS_POINT2COL d;
+    NJS_COLOR cols[32];
     NJS_POINT2 pts[32];
     NJS_POINT2 *pq1 = &q1;
     NJS_POINT2 *pp1 = &p1;
@@ -352,12 +352,12 @@ void TObjOnlineEndingHexLine::render() {
         } else {
             calc_rotated_hex_point(&pts[i], &points[i]);
         }
-        cols[i] = 0x20FFFFFF;
+        cols[i].color = 0x20FFFFFF;
     }
-    d.verts = reinterpret_cast<ColorLineVertex *>(pts);
-    d.colors = cols;
+    d.p = pts;
+    d.col = cols;
     d.tex = NULL;
-    d.count = n;
+    d.num = n;
     draw_color_lines(&d, n, 0x15, -117.0f);
 }
 

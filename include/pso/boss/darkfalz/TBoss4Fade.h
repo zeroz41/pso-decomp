@@ -23,7 +23,7 @@ public:
 
     s32 write_index;
     FadeFrame frames[2];
-    static f32 fullscreen_vertices[4][2];
+    static NJS_POINT2 fullscreen_vertices[4];
     static const char *name;
 };
 

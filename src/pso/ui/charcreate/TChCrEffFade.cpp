@@ -16,7 +16,7 @@
 const char *TChCrEffFade::class_name = "TChCrEffFade";
 
 // inferred: the unit hexagon the cells are scaled from
-static const ColorLineVertex hexagon[7] = {
+static const NJS_POINT2 hexagon[7] = {
     { 0.5f, -0.865f }, { 1.0f, 0.0f },     { 0.5f, 0.865f }, { -0.5f, 0.865f },
     { -1.0f, 0.0f },   { -0.5f, -0.865f }, { 0.0f, 0.0f },
 };
@@ -25,7 +25,7 @@ static const NJS_POINT2 grid_start = { -12.0f, -12.0f };
 static const NJS_POINT2 grid_end = { 652.0f, 492.0f };
 
 // The 640x480 screen corners the fade strip is drawn over.
-ColorLineVertex chcr_eff_fade_strip_rect[4] = {
+NJS_POINT2 chcr_eff_fade_strip_rect[4] = {
     { 0.0f, 0.0f },
     { 640.0f, 0.0f },
     { 640.0f, 480.0f },
@@ -110,15 +110,15 @@ void TChCrEffFade::draw_fade_strip(f32 alpha) {
     FadeStrip strip;
     u32 color;
     color = (u32)(255.0f * alpha) << 24;
-    strip.col[3] = color;
-    strip.col[2] = color;
-    strip.col[1] = color;
-    strip.col[0] = color;
-    strip.colors = strip.col;
+    strip.colors[3].color = color;
+    strip.colors[2].color = color;
+    strip.colors[1].color = color;
+    strip.colors[0].color = color;
+    strip.col = strip.colors;
     strip.tex = NULL;
-    strip.count = 4;
-    strip.verts = chcr_eff_fade_strip_rect;
-    strip.draw_strip_swap_color(4, 6, -1.5f);
+    strip.num = 4;
+    strip.p = chcr_eff_fade_strip_rect;
+    draw_strip_swap_color(&strip, 4, 6, -1.5f);
 }
 
 void draw_hexagon_grid(void *context, f32 scale) {
@@ -139,9 +139,9 @@ void draw_hexagon_grid(void *context, f32 scale) {
 }
 
 void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 alpha) {
-    ColorLineList prim;
-    u32 colors[6];
-    ColorLineVertex pts[6];
+    NJS_POINT2COL prim;
+    NJS_COLOR colors[6];
+    NJS_POINT2 pts[6];
     s32 i;
     u32 c;
     for (i = 0; i < ARRAY_COUNT(pts); i++) {
@@ -150,11 +150,11 @@ void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 a
     }
     c = (color & 0x00FFFFFF) | ((u32)(255.0f * alpha) << 24);
     for (i = 0; i < ARRAY_COUNT(colors); i++) {
-        colors[i] = c;
+        colors[i].color = c;
     }
-    prim.colors = colors;
+    prim.col = colors;
     prim.tex = NULL;
-    prim.count = 6;
-    prim.verts = pts;
-    prim.draw_strip_swap_color(6, 6, -1.5f);
+    prim.num = 6;
+    prim.p = pts;
+    draw_strip_swap_color(&prim, 6, 6, -1.5f);
 }
