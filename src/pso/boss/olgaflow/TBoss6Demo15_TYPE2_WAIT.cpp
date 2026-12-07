@@ -50,7 +50,7 @@ TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
 TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject(plot) {
     BmlResource *bml;
     s32 i;
-    m_name = TBoss6Demo15_TYPE2_WAIT::class_name;
+    m_name = class_name;
     this->plot = plot;
     bml = TBoss6PlotFalz::get_scene_archive();
     for (i = 0; i < 2; i++) {

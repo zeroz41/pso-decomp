@@ -77,7 +77,7 @@ TAdChrSelASlotGC *TAdMultiPlyChrSelectGC::get_or_create_slot_window(TObject *par
 }
 
 TAdChrSelASlotGC::TAdChrSelASlotGC(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TAdChrSelASlotGC::name;
+    m_name = name;
     init(mode);
     create_children(mode);
 }

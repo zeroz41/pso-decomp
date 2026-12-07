@@ -15,7 +15,7 @@ const char *TWindowMessageQuest::class_name = "TWindowMessageQuest";
 static const DefaultQuestMessageExtent default_quest_message_extent = { { 384.0f, 80.0f }, 0.0f };
 
 TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMessage(position, 1, local_client_id) {
-    this->m_name = TWindowMessageQuest::class_name;
+    this->m_name = class_name;
     frame_mode = 0;
 }
 

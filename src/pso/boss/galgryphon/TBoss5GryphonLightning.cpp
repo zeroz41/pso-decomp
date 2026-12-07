@@ -13,7 +13,7 @@ const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
 
 TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 scale) : TObject(parent) {
     s32 i;
-    m_name = TBoss5GryphonLightning::class_name;
+    m_name = class_name;
     VecCopy(&this->start, pos);
     VecCopy(&this->end, &this->start);
     this->scale = scale;

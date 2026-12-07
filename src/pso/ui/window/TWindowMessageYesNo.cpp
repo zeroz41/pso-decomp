@@ -16,7 +16,7 @@ const char *TWindowMessageYesNo::class_name = "TWindowMessageYesNo";
 
 TWindowMessageYesNo::TWindowMessageYesNo(TObject *parent, s32 client_id, const char *yes_label, const char *no_label)
     : TObject(parent) {
-    m_name = TWindowMessageYesNo::class_name;
+    m_name = class_name;
     this->client_id = client_id;
     this->message_menu = 0;
     choice_menu = NULL;

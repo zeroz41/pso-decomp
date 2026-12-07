@@ -42,7 +42,7 @@ TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
 
 TWindowPartyStatus::TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
-    m_name = TWindowPartyStatus::class_name;
+    m_name = class_name;
     client_index = (s16)slot;
 }
 

@@ -12,7 +12,7 @@ const char *TAdGuideTxtGC::class_name = "TAdGuideTxtGC";
 
 TAdGuideTxtGC::TAdGuideTxtGC(TObject *parent) : TObject(parent) {
     u32 i;
-    m_name = TAdGuideTxtGC::class_name;
+    m_name = class_name;
     for (i = 0; i < 2; i++) {
         text[i] = "";
         previous_text[i] = "";

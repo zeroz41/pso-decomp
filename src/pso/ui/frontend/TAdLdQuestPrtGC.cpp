@@ -21,7 +21,7 @@ int TAdLdQuestPrtGC::get_abs(int value) {
 
 TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
     u32 i;
-    m_name = TAdLdQuestPrtGC::class_name;
+    m_name = class_name;
     tint_index = 0;
     tint_timer = 0;
     frame_count = 0;

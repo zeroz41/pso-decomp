@@ -686,7 +686,7 @@ s32 TObjEneRecobox::is_below_child_limit(u16 id) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;
@@ -858,7 +858,7 @@ void TObjEneRecobox::render() {
                 rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
-            TObjEneDD::enable_model_depth_write();
+            enable_model_depth_write();
             toggle_particle_effect();
             if (view_detail == 1) {
                 draw();
@@ -916,7 +916,7 @@ void TObjEneRecobox::draw_with_debug_info() {
             rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();

@@ -63,7 +63,7 @@ TAdChrSelBSlotGC *TAdChrSelBSlotGC::create(TObject *parent) {
 }
 
 TAdChrSelBSlotGC::TAdChrSelBSlotGC(TObject *parent) : TObject(parent) {
-    m_name = TAdChrSelBSlotGC::name;
+    m_name = name;
     clear_all_fields();
     create_children();
 }

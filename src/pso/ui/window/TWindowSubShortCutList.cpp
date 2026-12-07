@@ -26,7 +26,7 @@ TWindowSubShortCutList::TWindowSubShortCutList(const NJS_POINT2 *position, s32 i
     : TWindowMenuIconLine(position, 4, local_client_id) {
     s32 row;
     s32 col;
-    m_name = TWindowSubShortCutList::class_name;
+    m_name = class_name;
     row = index / 4;
     col = index % 4;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(45));

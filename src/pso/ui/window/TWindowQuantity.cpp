@@ -43,7 +43,7 @@ TWindowQuantity::TWindowQuantity(s32 client)
     WindowTextEntry *e0;
     const char *id;
     f32 n;
-    m_name = TWindowQuantity::class_name;
+    m_name = class_name;
     id = get_message_text(1);
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));

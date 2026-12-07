@@ -271,7 +271,7 @@ TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec
     TObjHMSRopeSpec *rope;
     rope_count = 0;
     collider_count = 0;
-    m_name = TObjHMS_EZRope_Player::class_name;
+    m_name = class_name;
     owner = parent;
     rope_specs = ropes;
     collider_specs = colliders;
