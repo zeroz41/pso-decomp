@@ -19,7 +19,7 @@ struct TOKeyJungleMain : public TOKey {
     void render();
     f32 switch_frame;  // the fe_obj_start_switch motion's frame
     f32 sw_naka_frame; // the fe_obj_start_sw_naka motion's frame
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_resource();
     static void load_static_resource();
     // The story flag of each key (switch_id 0-2).

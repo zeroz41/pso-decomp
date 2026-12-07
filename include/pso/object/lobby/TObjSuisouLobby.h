@@ -24,7 +24,7 @@ struct TObjSuisouLobby : public TObjMapObject {
     void demo_step();
     void update_particle();
     void init_stub();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
 

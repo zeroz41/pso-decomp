@@ -9,7 +9,7 @@ struct TOHangerMachine01 : public TObjMapObject {
     virtual ~TOHangerMachine01();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_static_model();
     static void load_shared_resource();
     s32 fan_angle;

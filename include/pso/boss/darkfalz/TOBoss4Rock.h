@@ -13,7 +13,7 @@ struct TOBoss4Rock : public TOBoss4 {
     virtual ~TOBoss4Rock();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
     f32 spread; // horizontal range the rocks respawn in
     s32 count;  // 1-8, from set param 4

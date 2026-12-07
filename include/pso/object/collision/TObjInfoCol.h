@@ -13,7 +13,7 @@ public:
 
     s32 is_target_in_range(f32 radius_squared);
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 #include <stddef.h>

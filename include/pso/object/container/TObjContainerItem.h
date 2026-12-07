@@ -13,7 +13,7 @@ struct TObjContainerItem : public TObjContainerBase {
     virtual void update_state();
     virtual void spawn_break_effects() const;
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjContainerItem_size, sizeof(TObjContainerItem) == 0x368);

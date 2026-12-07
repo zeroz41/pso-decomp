@@ -138,7 +138,7 @@ void TShopGenerator::run_fn_table_reverse() {
     }
 }
 
-void *TShopGenerator::create(ObjectSetData *set_data) {
+TObjBase *TShopGenerator::create(ObjectSetData *set_data) {
     return new TShopGenerator(set_data);
 }
 

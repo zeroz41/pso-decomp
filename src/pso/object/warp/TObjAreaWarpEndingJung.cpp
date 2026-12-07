@@ -1189,6 +1189,6 @@ void TObjAreaWarpEndingJung::debug_print_area_num() {
     set_debug_text_color(0xF0F0F0FF);
 }
 
-void *TObjAreaWarpEndingJung::create(ObjectSetData *set_data) {
+TObjBase *TObjAreaWarpEndingJung::create(ObjectSetData *set_data) {
     return new TObjAreaWarpEndingJung(tl_05, set_data);
 }

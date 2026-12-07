@@ -13,7 +13,7 @@ struct TObjContainerIdo : public TObjContainerIdoBase {
     virtual void run_task();
     static void free_resources();
     static void load_resources();
-    static void *create(ObjectSetData *set);
+    static TObjBase *create(ObjectSetData *set);
     Vec spawn_position; // a copy of the set position; nothing here reads it
     // The set position: the rail is drawn there and the lift's travel is measured from it (name inferred).
     Vec home_position;

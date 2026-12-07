@@ -51,7 +51,7 @@ void set_player_room_control_flag(TObjPlayer *player) {
     player->set_state_flags(0x02000000);
 }
 
-void *TObjRoomId::create(ObjectSetData *set_data) {
+TObjBase *TObjRoomId::create(ObjectSetData *set_data) {
     return new TObjRoomId(tl_05, set_data);
 }
 

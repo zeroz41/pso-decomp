@@ -75,7 +75,7 @@ void TOGrassJungle::release_static_instance() {
     }
 }
 
-void *TOGrassJungle::create(ObjectSetData *set_data) {
+TObjBase *TOGrassJungle::create(ObjectSetData *set_data) {
     return new TOGrassJungle(tl_05, set_data);
 }
 }

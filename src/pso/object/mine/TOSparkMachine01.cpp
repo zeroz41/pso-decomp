@@ -66,7 +66,7 @@ void TOSparkMachine01::destroy_static_instance() {
     }
 }
 
-void *TOSparkMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOSparkMachine01::create(ObjectSetData *set_data) {
     return new TOSparkMachine01(set_data);
 }
 

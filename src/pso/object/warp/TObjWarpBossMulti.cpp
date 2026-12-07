@@ -182,7 +182,7 @@ void release_boss_warp_resources(void) {
     }
 }
 
-void *TObjWarpBoss::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpBoss::create(ObjectSetData *set_data) {
     if (!is_split_screen_active() && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
         return TObjWarpBossMulti::create(set_data);
     }
@@ -926,6 +926,6 @@ void TObjWarpBossMulti::init_warp_params() {
     frame_step = 4.0f;
 }
 
-void *TObjWarpBossMulti::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpBossMulti::create(ObjectSetData *set_data) {
     return new TObjWarpBossMulti(tl_05, set_data);
 }

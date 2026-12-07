@@ -65,7 +65,7 @@ void TOCapsuleMachine01::reset_static_state() {
     }
 }
 
-void *TOCapsuleMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOCapsuleMachine01::create(ObjectSetData *set_data) {
     return new TOCapsuleMachine01(set_data);
 }
 

@@ -140,7 +140,7 @@ void TOTrapAncient01::release_static_resource() {
     }
 }
 
-void *TOTrapAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
     return new TOTrapAncient01(tl_05, set_data);
 }
 

@@ -22,7 +22,7 @@ struct TOSwitchTimer : public TObjBase {
     u8 trigger_state;       // the trigger switch's state last frame
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     u8 pad_B1[0x3];
     s32 floor;
 };

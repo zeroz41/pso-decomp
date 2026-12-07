@@ -16,7 +16,7 @@ struct TOFenceAncient02 : public TOFenceBase {
     virtual void close();
     virtual void update_demo();
 
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_resources();
     static void load_resources();
 

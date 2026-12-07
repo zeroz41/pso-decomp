@@ -14,7 +14,7 @@ struct TObjCityDoor_Warp : public TObjCityDoorBase {
     virtual void city_door_play_open_sound();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCityDoor_Warp_size, sizeof(TObjCityDoor_Warp) == 0xBC);

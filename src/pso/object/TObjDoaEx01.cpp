@@ -59,7 +59,7 @@ void TObjDoaEx01::free_resource() {
     }
 }
 
-void *TObjDoaEx01::create(ObjectSetData *set_data) {
+TObjBase *TObjDoaEx01::create(ObjectSetData *set_data) {
     return new TObjDoaEx01(tl_05, set_data);
 }
 

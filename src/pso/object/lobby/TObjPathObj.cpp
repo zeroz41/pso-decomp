@@ -345,7 +345,7 @@ void TObjSeabedDolphin::destroy_instance() {
     }
 }
 
-void *TObjSeabedDolphin::create(ObjectSetData *set_data) {
+TObjBase *TObjSeabedDolphin::create(ObjectSetData *set_data) {
     return new TObjSeabedDolphin(tl_05, set_data);
 }
 
@@ -516,7 +516,7 @@ void TObjJungleEbi::destroy_instance() {
     }
 }
 
-void *TObjJungleEbi::create(ObjectSetData *set_data) {
+TObjBase *TObjJungleEbi::create(ObjectSetData *set_data) {
     return new TObjJungleEbi(tl_05, set_data);
 }
 
@@ -666,7 +666,7 @@ void TObjJungleBird::destroy_instance() {
     }
 }
 
-void *TObjJungleBird::create(ObjectSetData *set_data) {
+TObjBase *TObjJungleBird::create(ObjectSetData *set_data) {
     return new TObjJungleBird(tl_05, set_data);
 }
 
@@ -827,7 +827,7 @@ void TObjJungleKamome::destroy_instance() {
     }
 }
 
-void *TObjJungleKamome::create(ObjectSetData *set_data) {
+TObjBase *TObjJungleKamome::create(ObjectSetData *set_data) {
     return new TObjJungleKamome(tl_05, set_data);
 }
 
@@ -1065,6 +1065,6 @@ void TObjLobbyPigeon::destroy_instance() {
     }
 }
 
-void *TObjLobbyPigeon::create(ObjectSetData *set_data) {
+TObjBase *TObjLobbyPigeon::create(ObjectSetData *set_data) {
     return new TObjLobbyPigeon(tl_05, set_data);
 }

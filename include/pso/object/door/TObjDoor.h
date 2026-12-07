@@ -54,7 +54,7 @@ struct TObjDoor : public TObjCollidable {
     static void free_resources();
     static void load_resources();
     static void set_main_warp_id(int main_warp_id);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 
     static CollisionBody collision_desc;
     static NJS_ARGB label_color_table[10];

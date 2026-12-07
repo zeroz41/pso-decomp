@@ -218,7 +218,7 @@ void TOTrapAncient02::destroy_instance() {
     }
 }
 
-void *TOTrapAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient02::create(ObjectSetData *set_data) {
     return new TOTrapAncient02(tl_05, set_data);
 }
 
@@ -532,7 +532,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
 
 TOTrapAncient02R::~TOTrapAncient02R() {}
 
-void *TOTrapAncient02R::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient02R::create(ObjectSetData *set_data) {
     return new TOTrapAncient02R(tl_05, set_data);
 }
 

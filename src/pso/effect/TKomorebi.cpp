@@ -77,7 +77,7 @@ void TKomorebi::free_static() {
     komorebi_last_uv_update_frame = 0;
 }
 
-void *TKomorebi::create(ObjectSetData *set_data) {
+TObjBase *TKomorebi::create(ObjectSetData *set_data) {
     return new TKomorebi(tl_05, set_data);
 }
 

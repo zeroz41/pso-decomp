@@ -223,6 +223,6 @@ void TODragonflyCave01::release_static_instance() {
     }
 }
 
-void *TODragonflyCave01::create(ObjectSetData *set_data) {
+TObjBase *TODragonflyCave01::create(ObjectSetData *set_data) {
     return new TODragonflyCave01(set_data);
 }

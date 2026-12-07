@@ -75,7 +75,7 @@ void TOComputerMachine01::unload_resources() {
     }
 }
 
-void *TOComputerMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOComputerMachine01::create(ObjectSetData *set_data) {
     return new TOComputerMachine01(set_data);
 }
 

@@ -12,7 +12,7 @@ struct TObjQuestCol2 : public TObjQuestColBase {
     virtual ~TObjQuestCol2();
     TQuestManager *thread_root; // quest_mission_manager or quest_area_manager, per manager_kind
     s32 manager_kind;
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjQuestCol2_size, sizeof(TObjQuestCol2) == 0xC4);

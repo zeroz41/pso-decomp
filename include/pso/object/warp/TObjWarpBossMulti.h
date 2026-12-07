@@ -26,7 +26,7 @@ struct TObjWarpBossMulti : public TObjAreaWarp {
     virtual void debug_print_area_num();
     void render();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     void init_warp_params();
     void update();
     static s32 is_lobby_active();

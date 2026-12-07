@@ -137,7 +137,7 @@ TOExplosiveMachine01::TOExplosiveMachine01(ObjectSetData *set_data) {
 
 TOExplosiveMachine01::~TOExplosiveMachine01() {}
 
-void *TOExplosiveMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOExplosiveMachine01::create(ObjectSetData *set_data) {
     return new TOExplosiveMachine01(set_data);
 }
 
@@ -155,7 +155,7 @@ TOExplosiveMachine02::TOExplosiveMachine02(ObjectSetData *set_data) {
 
 TOExplosiveMachine02::~TOExplosiveMachine02() {}
 
-void *TOExplosiveMachine02::create(ObjectSetData *set_data) {
+TObjBase *TOExplosiveMachine02::create(ObjectSetData *set_data) {
     return new TOExplosiveMachine02(set_data);
 }
 
@@ -173,6 +173,6 @@ TOExplosiveMachine03::TOExplosiveMachine03(ObjectSetData *set_data) {
 
 TOExplosiveMachine03::~TOExplosiveMachine03() {}
 
-void *TOExplosiveMachine03::create(ObjectSetData *set_data) {
+TObjBase *TOExplosiveMachine03::create(ObjectSetData *set_data) {
     return new TOExplosiveMachine03(set_data);
 }

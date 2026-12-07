@@ -16,7 +16,7 @@ struct TObjEnvSoundEx : public TObjBase {
     f32 range;         // scale.z, 200 when not positive
     s32 init_sound_params();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjEnvSoundEx_size, sizeof(TObjEnvSoundEx) == 0xA8);

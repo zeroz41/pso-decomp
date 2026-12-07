@@ -132,7 +132,7 @@ void TOMonumentAncient02::free_shared_data() {
     }
 }
 
-void *TOMonumentAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOMonumentAncient02::create(ObjectSetData *set_data) {
     return new TOMonumentAncient02(tl_05, set_data);
 }
 

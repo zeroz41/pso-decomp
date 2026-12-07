@@ -67,7 +67,7 @@ void TOMekaFish00::release_static_instance() {
     }
 }
 
-void *TOMekaFish00::create(ObjectSetData *set_data) {
+TObjBase *TOMekaFish00::create(ObjectSetData *set_data) {
     return new TOMekaFish00(set_data);
 }
 
@@ -103,7 +103,7 @@ void TOMekaFish01::free_static_data() {
     }
 }
 
-void *TOMekaFish01::create(ObjectSetData *set_data) {
+TObjBase *TOMekaFish01::create(ObjectSetData *set_data) {
     return new TOMekaFish01(set_data);
 }
 
@@ -139,6 +139,6 @@ void TOBiwaMushi::free_shared_data() {
     }
 }
 
-void *TOBiwaMushi::create(ObjectSetData *set_data) {
+TObjBase *TOBiwaMushi::create(ObjectSetData *set_data) {
     return new TOBiwaMushi(set_data);
 }

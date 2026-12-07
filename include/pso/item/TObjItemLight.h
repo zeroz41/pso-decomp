@@ -10,7 +10,7 @@ struct TObjItemLight : public TObjBase {
     void run_task();
     f32 m_radius;
     struct TParticleCtrl *m_particle;
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
 };
 

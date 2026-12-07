@@ -16,7 +16,7 @@ struct TObjWeddingLobby : public TObjMapObject {
     void demo_step();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
     f32 fade_scale; // 0..1, the xz scale it fades in and out with

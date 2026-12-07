@@ -19,7 +19,7 @@ public:
     void update_state();
     void scroll_kind2_uvs();
     void update_switch_lock();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 
     static const char *class_name;
     static s32 last_uv_scroll_tick;

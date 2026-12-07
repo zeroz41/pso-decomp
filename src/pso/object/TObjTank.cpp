@@ -52,7 +52,7 @@ void TObjTank::free_globals() {
     }
 }
 
-void *TObjTank::create(ObjectSetData *set_data) {
+TObjBase *TObjTank::create(ObjectSetData *set_data) {
     return new TObjTank(tl_05, set_data);
 }
 

@@ -17,7 +17,7 @@ struct TOJungleDesign : public TObjCollidable {
     static void free_shared_resource();
     static void load_shared_resource();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOJungleDesign_size, sizeof(TOJungleDesign) == 0xB4);

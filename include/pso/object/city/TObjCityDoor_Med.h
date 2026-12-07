@@ -10,7 +10,7 @@ struct TObjCityDoor_Med : public TObjCityDoorBase {
     virtual ~TObjCityDoor_Med();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCityDoor_Med_size, sizeof(TObjCityDoor_Med) == 0xBC);

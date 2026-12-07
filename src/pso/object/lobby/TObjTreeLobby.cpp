@@ -70,7 +70,7 @@ void TObjTreeLobby::free_resources() {
     }
 }
 
-void *TObjTreeLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjTreeLobby::create(ObjectSetData *set_data) {
     return new TObjTreeLobby(tl_05, set_data);
 }
 

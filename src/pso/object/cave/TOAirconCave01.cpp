@@ -40,7 +40,7 @@ void TOAirconCave01::release_static_resource() {
     }
 }
 
-void *TOAirconCave01::create(ObjectSetData *set_data) {
+TObjBase *TOAirconCave01::create(ObjectSetData *set_data) {
     return new TOAirconCave01(tl_05, set_data);
 }
 

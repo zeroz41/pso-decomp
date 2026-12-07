@@ -91,7 +91,7 @@ void TOBarrierEnergy01::free_resources() {
     }
 }
 
-void *TOBarrierEnergy01::create(ObjectSetData *set_data) {
+TObjBase *TOBarrierEnergy01::create(ObjectSetData *set_data) {
     return new TOBarrierEnergy01(tl_05, set_data);
 }
 

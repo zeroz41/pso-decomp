@@ -49,7 +49,7 @@ void TObjRainbowLobby::free_resources() {
     }
 }
 
-void *TObjRainbowLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjRainbowLobby::create(ObjectSetData *set_data) {
     return new TObjRainbowLobby(tl_05, set_data);
 }
 

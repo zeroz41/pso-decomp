@@ -10,7 +10,7 @@ struct TOContainerAncientItemNone : public TOContainerAncientItemRare {
     TOContainerAncientItemNone(ObjectSetData *set_data);
     virtual ~TOContainerAncientItemNone();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOContainerAncientItemNone_size, sizeof(TOContainerAncientItemNone) == 0x368);

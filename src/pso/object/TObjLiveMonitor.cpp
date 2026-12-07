@@ -289,7 +289,7 @@ void TObjLiveMonitor::load_resources() {}
 
 void TObjLiveMonitor::free_resources() {}
 
-void *TObjLiveCamera::create(ObjectSetData *set_data) {
+TObjBase *TObjLiveCamera::create(ObjectSetData *set_data) {
     return new TObjLiveCamera(tl_05, set_data);
 }
 

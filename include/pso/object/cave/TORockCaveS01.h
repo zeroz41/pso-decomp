@@ -7,7 +7,7 @@
 struct TORockCaveS01 : public TORockCave {
     TORockCaveS01(ObjectSetData *set_data);
     virtual ~TORockCaveS01();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TORockCaveS01_size, sizeof(TORockCaveS01) == 0xB4);

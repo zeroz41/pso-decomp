@@ -18,7 +18,7 @@ struct TORockJungleM01 : public TORockCaveBrakable {
     s32 fade_active;     // fade.isFading() of the last pre_draw, 0 in split screen
     TObjMapCsn *map_csn; // the rock's map collision
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TORockJungleM01_size, sizeof(TORockJungleM01) == 0xE0);

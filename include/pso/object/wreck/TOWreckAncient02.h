@@ -7,7 +7,7 @@
 struct TOWreckAncient02 : public TOWreckAncient {
     TOWreckAncient02(ObjectSetData *set_data);
     virtual ~TOWreckAncient02();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOWreckAncient02_size, sizeof(TOWreckAncient02) == 0xB4);

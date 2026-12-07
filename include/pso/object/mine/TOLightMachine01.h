@@ -18,7 +18,7 @@ struct TOLightMachine01 : public TObjBase {
     u32 spin_angle;
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy_instance();
     static void load_assets();
 };

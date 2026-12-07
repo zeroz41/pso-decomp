@@ -68,7 +68,7 @@ void TOCapsuleAncient01::unload_resources() {
     }
 }
 
-void *TOCapsuleAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOCapsuleAncient01::create(ObjectSetData *set_data) {
     return new TOCapsuleAncient01(tl_05, set_data);
 }
 

@@ -117,7 +117,7 @@ void TOHealGeneral::unload_resources() {
     }
 }
 
-void *TOHealGeneral::create(ObjectSetData *set_data) {
+TObjBase *TOHealGeneral::create(ObjectSetData *set_data) {
     return new TOHealGeneral(set_data);
 }
 

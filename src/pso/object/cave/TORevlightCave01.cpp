@@ -50,7 +50,7 @@ void TORevlightCave01::release_static_instance() {
     }
 }
 
-void *TORevlightCave01::create(ObjectSetData *set_data) {
+TObjBase *TORevlightCave01::create(ObjectSetData *set_data) {
     return new TORevlightCave01(tl_05, set_data);
 }
 

@@ -204,7 +204,7 @@ void TContainerAncient01::release_static_resource() {
     }
 }
 
-void *TContainerAncient01::create(ObjectSetData *set_data) {
+TObjBase *TContainerAncient01::create(ObjectSetData *set_data) {
     return new TContainerAncient01(tl_05, set_data);
 }
 
@@ -490,7 +490,7 @@ void TContainerAncient01R::free_resources() {
     container_ancient01_r_bml_resource = NULL;
 }
 
-void *TContainerAncient01R::create(ObjectSetData *parent) {
+TObjBase *TContainerAncient01R::create(ObjectSetData *parent) {
     return new TContainerAncient01R(tl_05, parent);
 }
 

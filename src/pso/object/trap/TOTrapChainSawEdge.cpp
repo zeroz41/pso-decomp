@@ -458,7 +458,7 @@ TOTrapChainSawDamage::~TOTrapChainSawDamage() {
     free_collision_body_parts(this);
 }
 
-void *TOTrapChainSawDamage::create(ObjectSetData *set_data) {
+TObjBase *TOTrapChainSawDamage::create(ObjectSetData *set_data) {
     return new TOTrapChainSawDamage(tl_05, set_data);
 }
 
@@ -561,7 +561,7 @@ TOTrapChainSawKey::~TOTrapChainSawKey() {
     free_collision_body_parts(this);
 }
 
-void *TOTrapChainSawKey::create(ObjectSetData *set_data) {
+TObjBase *TOTrapChainSawKey::create(ObjectSetData *set_data) {
     return new TOTrapChainSawKey(tl_05, set_data);
 }
 

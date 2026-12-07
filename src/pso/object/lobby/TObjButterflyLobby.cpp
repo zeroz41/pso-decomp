@@ -46,7 +46,7 @@ void TObjButterflyLobby::destroy_instance() {
     }
 }
 
-void *TObjButterflyLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjButterflyLobby::create(ObjectSetData *set_data) {
     return new TObjButterflyLobby(tl_05, set_data);
 }
 

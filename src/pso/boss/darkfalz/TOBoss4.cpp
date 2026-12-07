@@ -122,7 +122,7 @@ TOBoss4Bird::~TOBoss4Bird() {
     }
 }
 
-void *TOBoss4Bird::create(ObjectSetData *set_data) {
+TObjBase *TOBoss4Bird::create(ObjectSetData *set_data) {
     return new TOBoss4Bird(set_data);
 }
 
@@ -206,7 +206,7 @@ void TOBoss4Tower::render() {
     }
 }
 
-void *TOBoss4Tower::create(ObjectSetData *set_data) {
+TObjBase *TOBoss4Tower::create(ObjectSetData *set_data) {
     return new TOBoss4Tower(set_data);
 }
 
@@ -275,7 +275,7 @@ TOBoss4Rock::~TOBoss4Rock() {
     }
 }
 
-void *TOBoss4Rock::create(ObjectSetData *set_data) {
+TObjBase *TOBoss4Rock::create(ObjectSetData *set_data) {
     return new TOBoss4Rock(set_data);
 }
 

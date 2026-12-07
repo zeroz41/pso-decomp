@@ -40,8 +40,8 @@ void TButterfly::destroy_instance() {
     }
 }
 
-void *TButterfly::create(ObjectSetData *set_data) {
-    void *o = new TButterfly(tl_05, set_data);
+TObjBase *TButterfly::create(ObjectSetData *set_data) {
+    TObjBase *o = new TButterfly(tl_05, set_data);
     return o;
 }
 

@@ -2076,7 +2076,7 @@ void copy_object_factory_entry(ObjectFactoryEntry *out, ObjectFactoryEntry *entr
 TObjBase *call_area_set_factory(TSetManager *, FloorObjectSetRow *row) {
     ObjectFactoryFunction factory = floor_object_factory_tables[get_current_floor_area()][row->type].create;
     if (factory != NULL) {
-        return static_cast<TObjBase *>(factory(&row->placement));
+        return factory(&row->placement);
     }
     return NULL;
 }
@@ -2084,7 +2084,7 @@ TObjBase *call_area_set_factory(TSetManager *, FloorObjectSetRow *row) {
 TObjBase *create_set_object_from_row(FloorObjectSetRow *row) {
     ObjectFactoryEntry entry;
     if (row->type != -1 && find_set_factory_index(row, &entry) >= 0) {
-        return static_cast<TObjBase *>(entry.create(&row->placement));
+        return entry.create(&row->placement);
     }
     return NULL;
 }

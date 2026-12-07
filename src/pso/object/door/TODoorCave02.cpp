@@ -96,7 +96,7 @@ void TODoorCave02::destroy() {
     }
 }
 
-void *TODoorCave02::create(ObjectSetData *set_data) {
+TObjBase *TODoorCave02::create(ObjectSetData *set_data) {
     return new TODoorCave02(tl_05, set_data);
 }
 

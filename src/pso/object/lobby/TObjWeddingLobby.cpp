@@ -52,7 +52,7 @@ void TObjWeddingLobby::free_resources() {
     }
 }
 
-void *TObjWeddingLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjWeddingLobby::create(ObjectSetData *set_data) {
     return new TObjWeddingLobby(tl_05, set_data);
 }
 

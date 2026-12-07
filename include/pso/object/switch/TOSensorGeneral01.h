@@ -17,7 +17,7 @@ public:
     virtual void render();
     virtual void update_switch_on();
     virtual void update_switch_off();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_assets();
     static void load_assets();
 

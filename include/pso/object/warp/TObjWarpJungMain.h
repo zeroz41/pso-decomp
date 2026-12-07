@@ -17,7 +17,7 @@ struct TObjWarpJungMain : public TObjAreaWarp {
     void render();
     void run_task();
     f32 beam_frame; // frame of the beam motion, advanced 4 a task
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjWarpJungMain_size, sizeof(TObjWarpJungMain) == 0xC8);

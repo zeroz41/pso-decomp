@@ -14,7 +14,7 @@ struct TObjCityMapWarp : public TObjMapWarp {
     virtual void run_task();
     int is_field88_zero();
     void clamp_destination_index();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     f32 animation_frame;
 };
 

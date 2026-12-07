@@ -248,7 +248,7 @@ void TEF_LensFlare::render() {
 
 TEF_LensFlare::~TEF_LensFlare() {}
 
-void *TEF_LensFlare::create(ObjectSetData *set_data) {
+TObjBase *TEF_LensFlare::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }

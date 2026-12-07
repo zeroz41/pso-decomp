@@ -18,7 +18,7 @@ struct TObjCurtainLobby : public TObjMapObject {
     void demo_step();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
     f32 scale; // the scale it grows and shrinks by

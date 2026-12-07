@@ -127,7 +127,7 @@ TObjCity_Season_EasterEgg::~TObjCity_Season_EasterEgg() {
     }
 }
 
-void *TObjCity_Season_EasterEgg::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_EasterEgg::create(ObjectSetData *set) {
     return new TObjCity_Season_EasterEgg(tl_05, set);
 }
 
@@ -173,7 +173,7 @@ TObjCity_Season_ValentineHeart::~TObjCity_Season_ValentineHeart() {
     }
 }
 
-void *TObjCity_Season_ValentineHeart::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_ValentineHeart::create(ObjectSetData *set) {
     return new TObjCity_Season_ValentineHeart(tl_05, set);
 }
 
@@ -213,7 +213,7 @@ TObjCity_Season_XmasTree::~TObjCity_Season_XmasTree() {
     }
 }
 
-void *TObjCity_Season_XmasTree::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_XmasTree::create(ObjectSetData *set) {
     return new TObjCity_Season_XmasTree(tl_05, set);
 }
 
@@ -243,7 +243,7 @@ TObjCity_Season_XmasWreath::TObjCity_Season_XmasWreath(TObject *parent, ObjectSe
 
 TObjCity_Season_XmasWreath::~TObjCity_Season_XmasWreath() {}
 
-void *TObjCity_Season_XmasWreath::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_XmasWreath::create(ObjectSetData *set) {
     return new TObjCity_Season_XmasWreath(tl_05, set);
 }
 
@@ -268,7 +268,7 @@ TObjCity_Season_HalloweenPumpkin::TObjCity_Season_HalloweenPumpkin(TObject *pare
 
 TObjCity_Season_HalloweenPumpkin::~TObjCity_Season_HalloweenPumpkin() {}
 
-void *TObjCity_Season_HalloweenPumpkin::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_HalloweenPumpkin::create(ObjectSetData *set) {
     return new TObjCity_Season_HalloweenPumpkin(tl_05, set);
 }
 
@@ -312,7 +312,7 @@ TObjCity_Season_21_21::~TObjCity_Season_21_21() {
     }
 }
 
-void *TObjCity_Season_21_21::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_21_21::create(ObjectSetData *set) {
     return new TObjCity_Season_21_21(tl_05, set);
 }
 
@@ -348,7 +348,7 @@ TObjCity_Season_SonicAdv2::TObjCity_Season_SonicAdv2(TObject *parent, ObjectSetD
 
 TObjCity_Season_SonicAdv2::~TObjCity_Season_SonicAdv2() {}
 
-void *TObjCity_Season_SonicAdv2::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_SonicAdv2::create(ObjectSetData *set) {
     return new TObjCity_Season_SonicAdv2(tl_05, set);
 }
 
@@ -408,7 +408,7 @@ TObjCity_Season_Board::TObjCity_Season_Board(TObject *parent, ObjectSetData *set
 
 TObjCity_Season_Board::~TObjCity_Season_Board() {}
 
-void *TObjCity_Season_Board::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_Board::create(ObjectSetData *set) {
     return new TObjCity_Season_Board(tl_05, set);
 }
 
@@ -441,7 +441,7 @@ TObjCity_Season_FireWorkCtrl::TObjCity_Season_FireWorkCtrl(TObject *parent, Obje
 
 TObjCity_Season_FireWorkCtrl::~TObjCity_Season_FireWorkCtrl() {}
 
-void *TObjCity_Season_FireWorkCtrl::create(ObjectSetData *set) {
+TObjBase *TObjCity_Season_FireWorkCtrl::create(ObjectSetData *set) {
     return new TObjCity_Season_FireWorkCtrl(tl_05, set);
 }
 

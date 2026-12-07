@@ -17,7 +17,7 @@ struct TOHealGeneral : public TObjMapObject {
     virtual void render();
     virtual Vec *get_center();
 
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_resources();
     static void load_resources();
 

@@ -29,7 +29,7 @@ struct TObjMapCsn : public TObjCollidable {
     virtual void render();
     void update_state();
     s32 build_box_triangles();
-    static TObjMapCsn *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static TMapCsnCtrl *get_collision_controller();
     // Defined by TMapCsnCtrl.cpp, whose .sdata and .rodata it opens.
     static const char *class_name;

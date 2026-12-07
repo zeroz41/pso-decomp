@@ -69,7 +69,7 @@ void TOSymbolchatColli::free_rock() {
     symbol_chat_colli_entries = NULL;
 }
 
-void *TOSymbolchatColli::create(ObjectSetData *set_data) {
+TObjBase *TOSymbolchatColli::create(ObjectSetData *set_data) {
     return new TOSymbolchatColli(tl_05, set_data);
 }
 

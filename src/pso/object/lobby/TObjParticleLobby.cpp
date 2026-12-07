@@ -28,7 +28,7 @@ void TObjParticleLobby::load_resources() {}
 
 void TObjParticleLobby::free_resources() {}
 
-void *TObjParticleLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjParticleLobby::create(ObjectSetData *set_data) {
     return new TObjParticleLobby(tl_05, set_data);
 }
 

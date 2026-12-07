@@ -90,7 +90,7 @@ void TObjSuisouLobby::free_resources() {
     }
 }
 
-void *TObjSuisouLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjSuisouLobby::create(ObjectSetData *set_data) {
     return new TObjSuisouLobby(tl_05, set_data);
 }
 

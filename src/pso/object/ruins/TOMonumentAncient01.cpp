@@ -52,7 +52,7 @@ void TOMonumentAncient01::unload_resources() {
     }
 }
 
-void *TOMonumentAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOMonumentAncient01::create(ObjectSetData *set_data) {
     return new TOMonumentAncient01(tl_05, set_data);
 }
 

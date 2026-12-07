@@ -51,7 +51,7 @@ struct TObjCityMainWarpChallenge : public TObjAreaWarp {
     s32 warp_effect_timer; // 300 when trigger_warp_effect starts the player's warp effect
     u8 pad_178[0x4];
     s32 state_timer; // 150 when update_area_transfer starts; at 0 it moves on without a player
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCityMainWarpChallenge_size, sizeof(TObjCityMainWarpChallenge) == 0x180);

@@ -12,7 +12,7 @@ struct TObjFogCollisionPoison : public TObjFogCollisionSwitch {
     virtual void run_task();
     s32 poison_damage; // damage per hit: the floor of scale.y times the difficulty factor
     static void create();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void clear_state_array();
     s32 check_switch();
     void apply_poison_damage(s32 client);

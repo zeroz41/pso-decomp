@@ -9,7 +9,7 @@ struct TOMonitorMachine01 : public TObjMapObject {
     virtual ~TOMonitorMachine01();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void reset_static_state();
     static void load_resources();
     u8 pad_C8[0x4];

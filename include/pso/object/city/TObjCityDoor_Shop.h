@@ -10,7 +10,7 @@ struct TObjCityDoor_Shop : public TObjCityDoorBase {
     virtual ~TObjCityDoor_Shop();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCityDoor_Shop_size, sizeof(TObjCityDoor_Shop) == 0xBC);

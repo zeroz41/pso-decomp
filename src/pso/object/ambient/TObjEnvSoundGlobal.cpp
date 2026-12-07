@@ -171,7 +171,7 @@ void TObjEnvSound::run_task() {
 
 void TObjEnvSound::render() {}
 
-void *TObjEnvSound::create(ObjectSetData *set_data) {
+TObjBase *TObjEnvSound::create(ObjectSetData *set_data) {
     if (is_split_screen_active() == 1) {
         return NULL;
     }
@@ -268,7 +268,7 @@ s32 TObjEnvSoundEx::init_sound_params() {
     return ok;
 }
 
-void *TObjEnvSoundEx::create(ObjectSetData *set_data) {
+TObjBase *TObjEnvSoundEx::create(ObjectSetData *set_data) {
     if (is_split_screen_active() == 1) {
         return NULL;
     }

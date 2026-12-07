@@ -146,7 +146,7 @@ void TOTrapSeabed01::free_static_resources() {
     }
 }
 
-void *TOTrapSeabed01::create(ObjectSetData *set_data) {
+TObjBase *TOTrapSeabed01::create(ObjectSetData *set_data) {
     return new TOTrapSeabed01(tl_05, set_data);
 }
 

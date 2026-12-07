@@ -71,7 +71,7 @@ void TOSensorGeneral01::free_assets() {
     }
 }
 
-void *TOSensorGeneral01::create(ObjectSetData *set_data) {
+TObjBase *TOSensorGeneral01::create(ObjectSetData *set_data) {
     return new TOSensorGeneral01(tl_05, set_data);
 }
 

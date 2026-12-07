@@ -26,7 +26,7 @@ struct TObjDoorKey : public TOKey {
     s32 spin_angle; // the badge's y rotation, advanced while the switch is on
     s32 pad_F4;
     TParticleCtrl *particle; // the continuous glow effect
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjDoorKey_size, sizeof(TObjDoorKey) == 0xFC);

@@ -242,7 +242,7 @@ void TObjHashi::unload_static_data() {
     }
 }
 
-void *TObjHashi::create(ObjectSetData *set_data) {
+TObjBase *TObjHashi::create(ObjectSetData *set_data) {
     return new TObjHashi(tl_05, set_data);
 }
 
@@ -276,7 +276,7 @@ void TObjHashiVersus1::unload_static_data() {
     }
 }
 
-void *TObjHashiVersus1::create(ObjectSetData *set_data) {
+TObjBase *TObjHashiVersus1::create(ObjectSetData *set_data) {
     return new TObjHashiVersus1(tl_05, set_data);
 }
 
@@ -311,7 +311,7 @@ void TObjHashiVersus2::unload_static_data() {
     }
 }
 
-void *TObjHashiVersus2::create(ObjectSetData *set_data) {
+TObjBase *TObjHashiVersus2::create(ObjectSetData *set_data) {
     return new TObjHashiVersus2(tl_05, set_data);
 }
 

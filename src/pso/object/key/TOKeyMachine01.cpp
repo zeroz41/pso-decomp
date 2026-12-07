@@ -92,7 +92,7 @@ void TOKeyMachine01::free_statics() {
     }
 }
 
-void *TOKeyMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOKeyMachine01::create(ObjectSetData *set_data) {
     return new TOKeyMachine01(tl_05, set_data);
 }
 

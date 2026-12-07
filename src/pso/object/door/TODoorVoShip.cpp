@@ -85,7 +85,7 @@ void TODoorVoShip::free_static_data() {
     }
 }
 
-void *TODoorVoShip::create(ObjectSetData *set_data) {
+TObjBase *TODoorVoShip::create(ObjectSetData *set_data) {
     return new TODoorVoShip(tl_05, set_data);
 }
 

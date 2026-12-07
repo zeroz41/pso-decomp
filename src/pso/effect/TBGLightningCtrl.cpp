@@ -168,7 +168,7 @@ void TBGLightningCtrl::destroy_instance() {
     }
 }
 
-void *TBGLightningCtrl::create(ObjectSetData *set_data) {
+TObjBase *TBGLightningCtrl::create(ObjectSetData *set_data) {
     return new TBGLightningCtrl(tl_05, set_data);
 }
 

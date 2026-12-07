@@ -34,7 +34,7 @@ struct TBGLightningCtrl : public TObjBase {
     virtual void run_task();
     virtual void render();
     s32 strike_timer; // frames until the next strike
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy_instance();
     static const char *class_name;
 };

@@ -111,8 +111,8 @@ TOAttackableCol::~TOAttackableCol() {
 
 extern "C" {
 
-void *TOAttackableCol::create(ObjectSetData *set_data) {
-    void *o;
+TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {
+    TObjBase *o;
     o = new TOAttackableCol(set_data);
     return o;
 }

@@ -14,7 +14,7 @@ struct TObjCityAreaWarp : public TObjAreaWarp {
     void render();
     void do_warp();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     f32 frame;
 };
 

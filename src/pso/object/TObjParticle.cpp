@@ -13,7 +13,7 @@ extern const char particle_class_name_string[] = "TObjParticle";
 const char *obj_particle_class_name = particle_class_name_string;
 }
 
-void *TObjParticle::create(ObjectSetData *set_data) {
+TObjBase *TObjParticle::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }

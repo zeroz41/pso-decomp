@@ -2177,7 +2177,7 @@ void TBoss6Type1::spawn_map_csn() {
     VecCopy(&data.scale, &boss6_map_csn_scale);
     data.set_params[0] = 2;
     data.set_params[1] = 0;
-    map_csn = TObjMapCsn::create(&data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&data));
 }
 
 void TBoss6Type1::release_map_csn() {

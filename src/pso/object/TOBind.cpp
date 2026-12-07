@@ -77,7 +77,7 @@ void TOBind::free_static_model() {
     }
 }
 
-void *TOBind::create(ObjectSetData *set_data) {
+TObjBase *TOBind::create(ObjectSetData *set_data) {
     return new TOBind(set_data);
 }
 

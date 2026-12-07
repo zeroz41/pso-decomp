@@ -22,7 +22,7 @@ struct TObjContainerJungEnemy : public TObjContainerBase {
     NJS_OBJECT *small_fragment_model;
     NJS_OBJECT *light_model;
     void load_models();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjContainerJungEnemy_size, sizeof(TObjContainerJungEnemy) == 0x378);

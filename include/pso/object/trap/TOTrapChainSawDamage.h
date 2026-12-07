@@ -22,7 +22,7 @@ struct TOTrapChainSawDamage : public TOTrapChainSaw {
     f32 damage;  // scale.y: the attack power before scale_by_level
     s32 tick;    // frames since the run started; the edges start at 5 and 10
     TOTrapChainSawEdge *edges[2];
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOTrapChainSawDamage_size, sizeof(TOTrapChainSawDamage) == 0x10C);

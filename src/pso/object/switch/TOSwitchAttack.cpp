@@ -45,7 +45,7 @@ void TOSwitchAttack::load_resources() {}
 
 void TOSwitchAttack::free_resources() {}
 
-void *TOSwitchAttack::create(ObjectSetData *set_data) {
+TObjBase *TOSwitchAttack::create(ObjectSetData *set_data) {
     return new TOSwitchAttack(tl_05, set_data);
 }
 

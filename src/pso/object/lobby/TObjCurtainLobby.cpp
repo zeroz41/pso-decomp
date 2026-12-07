@@ -49,7 +49,7 @@ void TObjCurtainLobby::free_resources() {
     }
 }
 
-void *TObjCurtainLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjCurtainLobby::create(ObjectSetData *set_data) {
     return new TObjCurtainLobby(tl_05, set_data);
 }
 

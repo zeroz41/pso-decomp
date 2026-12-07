@@ -32,8 +32,8 @@ void TOSwitchTimer::load_resources() {}
 
 void TOSwitchTimer::free_resources() {}
 
-void *TOSwitchTimer::create(ObjectSetData *set_data) {
-    void *o = new TOSwitchTimer(tl_05, set_data);
+TObjBase *TOSwitchTimer::create(ObjectSetData *set_data) {
+    TObjBase *o = new TOSwitchTimer(tl_05, set_data);
     return o;
 }
 

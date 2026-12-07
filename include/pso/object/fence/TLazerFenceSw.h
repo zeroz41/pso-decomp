@@ -22,7 +22,7 @@ struct TLazerFenceSw : public TOKey {
     void draw_laser_beam();
     void render();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void load_resources();
 
     static const char *class_name;

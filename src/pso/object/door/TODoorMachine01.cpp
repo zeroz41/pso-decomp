@@ -104,7 +104,7 @@ void TODoorMachine01::destroy() {
     }
 }
 
-void *TODoorMachine01::create(ObjectSetData *set_data) {
+TObjBase *TODoorMachine01::create(ObjectSetData *set_data) {
     return new TODoorMachine01(tl_05, set_data);
 }
 

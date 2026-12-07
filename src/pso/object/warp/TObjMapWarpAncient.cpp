@@ -133,7 +133,7 @@ void TObjMapWarpAncient::render() {
     }
 }
 
-void *TObjMapWarpAncient::create(ObjectSetData *set_data) {
+TObjBase *TObjMapWarpAncient::create(ObjectSetData *set_data) {
     return new TObjMapWarpAncient(tl_05, set_data);
 }
 
@@ -207,6 +207,6 @@ void TObjGoalWarpAncient::render() {
     }
 }
 
-void *TObjGoalWarpAncient::create(ObjectSetData *set_data) {
+TObjBase *TObjGoalWarpAncient::create(ObjectSetData *set_data) {
     return new TObjGoalWarpAncient(tl_05, set_data);
 }

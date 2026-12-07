@@ -10,7 +10,7 @@ class TObjHashiVersus2 : public TObjHashiBase {
 public:
     TObjHashiVersus2(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjHashiVersus2();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void load_shared_resource();
     static void unload_static_data();
     static const char *class_name;

@@ -208,7 +208,7 @@ void TLazerFenceSw::run_task() {
     uv_scroll += 0.2f;
 }
 
-void *TLazerFenceSw::create(ObjectSetData *set_data) {
+TObjBase *TLazerFenceSw::create(ObjectSetData *set_data) {
     return new TLazerFenceSw(tl_05, set_data);
 }
 }

@@ -62,7 +62,7 @@ TOMineIcon03::~TOMineIcon03() {
     free_collision_body_parts(this);
 }
 
-void *TOMineIcon03::create(ObjectSetData *set_data) {
+TObjBase *TOMineIcon03::create(ObjectSetData *set_data) {
     return new TOMineIcon03(tl_05, set_data);
 }
 

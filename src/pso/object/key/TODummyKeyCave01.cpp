@@ -50,7 +50,7 @@ void TODummyKeyCave01::load_resources() {}
 
 void TODummyKeyCave01::free_resources() {}
 
-void *TODummyKeyCave01::create(ObjectSetData *set_data) {
+TObjBase *TODummyKeyCave01::create(ObjectSetData *set_data) {
     return new TODummyKeyCave01(tl_05, set_data);
 }
 

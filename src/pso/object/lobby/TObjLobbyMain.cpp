@@ -118,7 +118,7 @@ void TObjLobbyMain::free_resources() {
     }
 }
 
-void *TObjLobbyMain::create(ObjectSetData *set_data) {
+TObjBase *TObjLobbyMain::create(ObjectSetData *set_data) {
     return new TObjLobbyMain(tl_05, set_data);
 }
 

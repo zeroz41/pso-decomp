@@ -160,7 +160,7 @@ TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data,
         wall_set.scale.x = 40.0f;
         wall_set.scale.y = 20.0f;
         wall_set.scale.z = 10.0f;
-        map_csn = TObjMapCsn::create(&wall_set);
+        map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&wall_set));
     }
 }
 
@@ -241,27 +241,27 @@ s32 TObjLaboDesignBase::update_object_view_visibility(f32 near_dist, f32 far_dis
     return TObjBase::update_object_view_visibility(near_dist, far_dist);
 }
 
-void *TObjLaboDesignBase::create(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 0);
 }
 
-void *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 1);
 }
 
-void *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 2);
 }
 
-void *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 3);
 }
 
-void *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 4);
 }
 
-void *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, 5);
 }
 

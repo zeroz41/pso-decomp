@@ -273,7 +273,7 @@ TORockCaveS01::~TORockCaveS01() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveS01::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveS01::create(ObjectSetData *set_data) {
     return new TORockCaveS01(set_data);
 }
 
@@ -293,7 +293,7 @@ TORockCaveM01::~TORockCaveM01() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveM01::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveM01::create(ObjectSetData *set_data) {
     return new TORockCaveM01(set_data);
 }
 
@@ -313,7 +313,7 @@ TORockCaveL01::~TORockCaveL01() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveL01::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveL01::create(ObjectSetData *set_data) {
     return new TORockCaveL01(set_data);
 }
 
@@ -333,7 +333,7 @@ TORockCaveS02::~TORockCaveS02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveS02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveS02::create(ObjectSetData *set_data) {
     return new TORockCaveS02(set_data);
 }
 
@@ -353,7 +353,7 @@ TORockCaveM02::~TORockCaveM02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveM02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveM02::create(ObjectSetData *set_data) {
     return new TORockCaveM02(set_data);
 }
 
@@ -373,7 +373,7 @@ TORockCaveL02::~TORockCaveL02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveL02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveL02::create(ObjectSetData *set_data) {
     return new TORockCaveL02(set_data);
 }
 
@@ -393,7 +393,7 @@ TORockCaveSS02::~TORockCaveSS02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveSS02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveSS02::create(ObjectSetData *set_data) {
     return new TORockCaveSS02(set_data);
 }
 
@@ -413,7 +413,7 @@ TORockCaveSM02::~TORockCaveSM02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveSM02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveSM02::create(ObjectSetData *set_data) {
     return new TORockCaveSM02(set_data);
 }
 
@@ -433,7 +433,7 @@ TORockCaveSL02::~TORockCaveSL02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveSL02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveSL02::create(ObjectSetData *set_data) {
     return new TORockCaveSL02(set_data);
 }
 
@@ -453,7 +453,7 @@ TORockCaveS03::~TORockCaveS03() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveS03::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveS03::create(ObjectSetData *set_data) {
     return new TORockCaveS03(set_data);
 }
 
@@ -473,7 +473,7 @@ TORockCaveM03::~TORockCaveM03() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveM03::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveM03::create(ObjectSetData *set_data) {
     return new TORockCaveM03(set_data);
 }
 
@@ -493,7 +493,7 @@ TORockCaveL03::~TORockCaveL03() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveL03::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveL03::create(ObjectSetData *set_data) {
     return new TORockCaveL03(set_data);
 }
 
@@ -517,7 +517,7 @@ TORockCaveBL01::~TORockCaveBL01() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveBL01::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveBL01::create(ObjectSetData *set_data) {
     return new TORockCaveBL01(set_data);
 }
 
@@ -541,7 +541,7 @@ TORockCaveBL02::~TORockCaveBL02() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveBL02::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveBL02::create(ObjectSetData *set_data) {
     return new TORockCaveBL02(set_data);
 }
 
@@ -565,6 +565,6 @@ TORockCaveBL03::~TORockCaveBL03() {
     free_collision_body_parts(this);
 }
 
-void *TORockCaveBL03::create(ObjectSetData *set_data) {
+TObjBase *TORockCaveBL03::create(ObjectSetData *set_data) {
     return new TORockCaveBL03(set_data);
 }

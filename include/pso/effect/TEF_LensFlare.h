@@ -18,7 +18,7 @@ struct LensFlareElement {
 struct TEF_LensFlare : public TObjBase {
     static const char *class_name;
     TEF_LensFlare(TObject *parent, ObjectSetData *set_data);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     virtual ~TEF_LensFlare();
     virtual void render();
     virtual void run_task();

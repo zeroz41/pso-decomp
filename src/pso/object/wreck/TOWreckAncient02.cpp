@@ -14,6 +14,6 @@ TOWreckAncient02::TOWreckAncient02(ObjectSetData *set_data) : TOWreckAncient(0) 
 
 TOWreckAncient02::~TOWreckAncient02() {}
 
-void *TOWreckAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient02::create(ObjectSetData *set_data) {
     return new TOWreckAncient02(set_data);
 }

@@ -10,7 +10,7 @@ struct TOCakeshopCave01 : public TObjMapObject {
     void update_blink_state(s32 index);
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_resource();
     static void load_shared_resource();
     u8 pad_c8[4];

@@ -116,7 +116,7 @@ void TOKeyCave01::free_objects() {
     }
 }
 
-void *TOKeyCave01::create(ObjectSetData *set_data) {
+TObjBase *TOKeyCave01::create(ObjectSetData *set_data) {
     return new TOKeyCave01(tl_05, set_data);
 }
 

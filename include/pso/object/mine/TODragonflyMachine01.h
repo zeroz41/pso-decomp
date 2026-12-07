@@ -20,7 +20,7 @@ struct TODragonflyMachine01 : public TODragonfly {
     void update_yaw_animation();
     // The model-node callback render installs: turns node 6 (the head).
     static void rotate_animated_node(NJS_OBJECT *);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_static_data();
     static void load_resources();
 

@@ -57,7 +57,7 @@ TObjMapCsn::~TObjMapCsn() {
     }
 }
 
-TObjMapCsn *TObjMapCsn::create(ObjectSetData *set_data) {
+TObjBase *TObjMapCsn::create(ObjectSetData *set_data) {
     return new TObjMapCsn(get_collision_controller(), set_data);
 }
 

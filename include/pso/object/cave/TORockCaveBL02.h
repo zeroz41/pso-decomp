@@ -7,7 +7,7 @@
 struct TORockCaveBL02 : public TORockCaveBrakable {
     TORockCaveBL02(ObjectSetData *set_data);
     virtual ~TORockCaveBL02();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TORockCaveBL02_size, sizeof(TORockCaveBL02) == 0xBC);

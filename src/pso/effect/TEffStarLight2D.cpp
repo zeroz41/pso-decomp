@@ -269,6 +269,6 @@ void TEffStarLight2D_Base::render() {
     debug_draw_sphere(&position, &color, 2.0f);
 }
 
-void *TEffStarLight2D_Base::create(ObjectSetData *set_data) {
+TObjBase *TEffStarLight2D_Base::create(ObjectSetData *set_data) {
     return new TEffStarLight2D_Base(tl_particle, set_data);
 }

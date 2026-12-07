@@ -20,7 +20,7 @@ public:
     virtual void debug_draw_key_extra();
     // Swings pulse_offset between 0 and 4.
     void update_pulse_value();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy();
     static void load_resources();
 

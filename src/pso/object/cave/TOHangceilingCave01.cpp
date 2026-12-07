@@ -148,7 +148,7 @@ void TOHangceilingCave01::destroy_instance() {
     }
 }
 
-void *TOHangceilingCave01::create(ObjectSetData *set_data) {
+TObjBase *TOHangceilingCave01::create(ObjectSetData *set_data) {
     if (set_data != NULL) {
         switch (set_data->set_params[2]) {
         case 0:

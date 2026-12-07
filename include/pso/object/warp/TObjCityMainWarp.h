@@ -21,7 +21,7 @@ struct TObjCityMainWarp : public TObjAreaWarp {
     static void reset();
     static s32 get_phase_flag();
     void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void clear_active_bit(s32 floor);
     static void update_warp_flags_from_story();
     static void init_visible_mask();

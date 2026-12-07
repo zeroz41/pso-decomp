@@ -157,7 +157,7 @@ TOWreckAncient01::TOWreckAncient01(ObjectSetData *set_data) : TOWreckAncient(1) 
 
 TOWreckAncient01::~TOWreckAncient01() {}
 
-void *TOWreckAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient01::create(ObjectSetData *set_data) {
     return new TOWreckAncient01(set_data);
 }
 
@@ -172,7 +172,7 @@ TOWreckAncient04::TOWreckAncient04(ObjectSetData *set_data) : TOWreckAncient(4) 
 
 TOWreckAncient04::~TOWreckAncient04() {}
 
-void *TOWreckAncient04::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient04::create(ObjectSetData *set_data) {
     return new TOWreckAncient04(set_data);
 }
 
@@ -187,7 +187,7 @@ TOWreckAncient05::TOWreckAncient05(ObjectSetData *set_data) : TOWreckAncient(3) 
 
 TOWreckAncient05::~TOWreckAncient05() {}
 
-void *TOWreckAncient05::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient05::create(ObjectSetData *set_data) {
     return new TOWreckAncient05(set_data);
 }
 
@@ -202,7 +202,7 @@ TOWreckAncient06::TOWreckAncient06(ObjectSetData *set_data) : TOWreckAncient(6) 
 
 TOWreckAncient06::~TOWreckAncient06() {}
 
-void *TOWreckAncient06::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient06::create(ObjectSetData *set_data) {
     return new TOWreckAncient06(set_data);
 }
 
@@ -217,7 +217,7 @@ TOWreckAncient07::TOWreckAncient07(ObjectSetData *set_data) : TOWreckAncient(5) 
 
 TOWreckAncient07::~TOWreckAncient07() {}
 
-void *TOWreckAncient07::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncient07::create(ObjectSetData *set_data) {
     return new TOWreckAncient07(set_data);
 }
 
@@ -298,6 +298,6 @@ TOWreckAncientBrakable05::TOWreckAncientBrakable05(ObjectSetData *set_data) : TO
 
 TOWreckAncientBrakable05::~TOWreckAncientBrakable05() {}
 
-void *TOWreckAncientBrakable05::create(ObjectSetData *set_data) {
+TObjBase *TOWreckAncientBrakable05::create(ObjectSetData *set_data) {
     return new TOWreckAncientBrakable05(set_data);
 }

@@ -29,7 +29,7 @@ struct TShopGenerator : public TObjBase {
     static void clear_slot_active(u16 client);
     static void run_fn_table_reverse();
     static void run_fn_table_forward();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 
     static ShopService service_dispatch_table[7];
     static const char *class_name;

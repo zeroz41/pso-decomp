@@ -70,7 +70,7 @@ void TOMonitorMachine01::reset_static_state() {
     }
 }
 
-void *TOMonitorMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOMonitorMachine01::create(ObjectSetData *set_data) {
     return new TOMonitorMachine01(set_data);
 }
 

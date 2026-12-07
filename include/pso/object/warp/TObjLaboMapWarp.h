@@ -16,7 +16,7 @@ struct TObjLaboMapWarp : public TObjMapWarp {
     void clamp_index();
     static void release_static_resource();
     static void load_static_resource();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     f32 animation_frame;
 };
 
