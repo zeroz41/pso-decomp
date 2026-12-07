@@ -542,7 +542,7 @@ void load_projection_tex_matrix(s32 rotation_y) {
         rotate_matrix_y(NULL, rotation_y);
         fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
-            C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
+            C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f - offset_x, 0.5f - offset_y);
         } else {
             C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
         }
@@ -563,7 +563,7 @@ void load_projected_texture_matrix(f32 aspect) {
         push_matrix();
         fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
-            C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
+            C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, 0.5f - offset_x, 0.5f - offset_y);
         } else {
             C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, 0.5f, 0.5f);
         }
