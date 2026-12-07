@@ -55,8 +55,6 @@ const char *player_battle_ctrl_text_english[7] = {
 };
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 static TIndirectEffectDrawTask *indirect_draw_task;
 

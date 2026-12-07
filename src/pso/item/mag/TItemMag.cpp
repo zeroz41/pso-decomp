@@ -179,10 +179,6 @@ s32 MagStats::has_photon_blast(u8 blast) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void MagStats::add_def(s16 amount) {
     s16 progress;
     s16 level;
@@ -204,11 +200,6 @@ void MagStats::add_def(s16 amount) {
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
 
 void MagStats::add_pow(s16 amount) {
     s16 progress;
@@ -232,12 +223,6 @@ void MagStats::add_pow(s16 amount) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void MagStats::add_dex(s16 amount) {
     s16 progress;
     s16 level;
@@ -260,11 +245,6 @@ void MagStats::add_dex(s16 amount) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
-
 void MagStats::add_mind(s16 amount) {
     s16 progress;
     s16 level;
@@ -286,8 +266,6 @@ void MagStats::add_mind(s16 amount) {
         }
     }
 }
-
-#pragma pop
 
 void MagStats::add_iq(s32 amount) {
     iq += amount;

@@ -817,7 +817,6 @@ s32 SoundControlState::is_ready() {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_dead_assignments off
 
 s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
     u8 *t = (u8 *)&sound_bank_file_sizes;
@@ -871,10 +870,6 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
 }
 
 #pragma pop
-#pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_assignments on
 
 s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
     s32 i;
@@ -935,13 +930,6 @@ found:
     return i;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
     if (slot < 0 || slot >= 32) {
         return;
@@ -961,8 +949,6 @@ s32 get_sound_voice_state(s32 voice) {
     }
     return -9;
 }
-
-#pragma pop
 
 void SoundControlState::set_reverb_level(f32 level) {
     f32 clamped;

@@ -142,9 +142,6 @@ void TItemReverseTech::run_frame() {
     render_tick();
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TItemReverseTech::load_textures() {
     const char *name = "ItemRTT.prs";
     NJS_TEXNAME *e;
@@ -174,8 +171,6 @@ void TItemReverseTech::load_textures() {
     }
     safe_free(file);
 }
-
-#pragma pop
 
 void TItemReverseTech::free() {
     free_texture_if_valid(texture_list);

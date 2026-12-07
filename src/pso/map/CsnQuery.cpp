@@ -17,7 +17,6 @@
 #include "fused.h"
 
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 LAYOUT_ASSERT(WallPolygonSize, sizeof(WallPolygon) == 0x28);
 

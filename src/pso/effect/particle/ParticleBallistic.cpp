@@ -26,8 +26,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"

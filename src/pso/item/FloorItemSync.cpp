@@ -57,8 +57,6 @@ void set_floor_items_synced_flag(void);
 }
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);

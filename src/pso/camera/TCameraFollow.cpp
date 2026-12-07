@@ -31,10 +31,6 @@
 __declspec(section ".rodata") Vec follow_camera_init_eye_offset = { 0.0f, 0.0f, 45.42f };
 __declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f, 45.42f };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 #include <stddef.h>
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/MatrixStack.h>

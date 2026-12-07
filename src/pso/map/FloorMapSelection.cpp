@@ -281,9 +281,6 @@ void init_episode1_floor_map_registry(void) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void init_episode2_floor_map_registry(void) {
     struct FloorAreaIds ids = episode2_floor_area_ids;
     s32 i;
@@ -295,8 +292,6 @@ void init_episode2_floor_map_registry(void) {
         floor_map_registry[i].area = ids.by_floor[i];
     }
 }
-
-#pragma pop
 
 void randomize_adventure_maps(void) {
     FloorMapSelection *map;

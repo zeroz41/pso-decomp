@@ -72,7 +72,6 @@ TEffClitical::TEffClitical(Vec *pos) : TEffect() {
 TEffClitical::~TEffClitical() {}
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
 
 void TEffClitical::run_task() {

@@ -255,11 +255,6 @@ s32 TShopGenerator::is_no_service_active(TObjBase *player) {
     return 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
     Vec to_self;
     if (xyz_distance_squared(&player->position, &position) > (range * range)) {
@@ -276,5 +271,3 @@ BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
     normalize_vector(&to_self);
     return (vec3_dot(&facing, &to_self) > -0.5f) == 0 ? TRUE : FALSE;
 }
-
-#pragma pop

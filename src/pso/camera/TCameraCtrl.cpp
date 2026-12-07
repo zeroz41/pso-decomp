@@ -87,8 +87,6 @@ CameraControllerFactory camera_controller_factories[CAMERA_MODE_COUNT] = {
 };
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void set_fixed_camera(const Vec *position, const Vec *target) {
     set_fixed_camera_override(position, target);
@@ -141,9 +139,6 @@ int TCameraCtrl::get_view_count() {
 const CharacterSelectionRequest *get_character_select_request_buffer(void) {
     return &chr_select_request_buffer;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     s32 i;
@@ -236,8 +231,6 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     ninja_camera.vz = -1.0f;
 }
 
-#pragma pop
-
 void TCameraCtrl::setup_default_view(Vec *offset) {
     Vec eye_pos;
     Vec at_pos;
@@ -325,9 +318,6 @@ void TCameraCtrl::run_task() {
     calc_rotated_axes();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TCameraCtrl::calc_rotated_axes() {
     Vec right = { 1.0f, 0.0f, 0.0f };
     Vec up = { 0.0f, 1.0f, 0.0f };
@@ -341,11 +331,6 @@ void TCameraCtrl::calc_rotated_axes() {
     pop_matrix();
 }
 
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TCameraCtrl::calc_axes_from_angles(s32 pitch, s32 yaw) {
     Vec right = { 1.0f, 0.0f, 0.0f };
     Vec up = { 0.0f, 1.0f, 0.0f };
@@ -358,8 +343,6 @@ void TCameraCtrl::calc_axes_from_angles(s32 pitch, s32 yaw) {
     rotate_vector_by_current_matrix(&up, &camera_pitch_rotated_up_vector);
     pop_matrix();
 }
-
-#pragma pop
 
 void TCameraCtrl::render() {
     if (!is_split_screen() && (TMainTask::get_render_pass() != 1)) {
@@ -807,7 +790,6 @@ s32 restore_player_cameras(void) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 TCameraCtrl::release_photon_blast_camera() {
     s32 flags;
@@ -1068,7 +1050,6 @@ void TCameraCtrl::reset_viewport_scissor() {
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 void end_view_override() {
     CameraViewParams view;

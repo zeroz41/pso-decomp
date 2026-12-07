@@ -18,9 +18,6 @@ TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, u8 *item) : TItemO
 
 TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
 
-#pragma push
-#pragma scheduling off
-
 void TItemToolMoonAtomizer::apply_use_effect() {
     LockOnActionSlot *slot;
     TLockOnCursor *cursor;
@@ -37,5 +34,3 @@ void TItemToolMoonAtomizer::apply_use_effect() {
         }
     }
 }
-
-#pragma pop

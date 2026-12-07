@@ -133,9 +133,6 @@ TPhotonMylla::~TPhotonMylla() {
     free_photon();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TPhotonMylla::run_task() {
     Vec square_pos;
     Vec first_flash_pos;
@@ -233,8 +230,6 @@ void TPhotonMylla::render() {
         end_effect_render();
     }
 }
-
-#pragma pop
 
 void TPhotonMylla::reset_material_color(u8 count) {
     material_color.a = 0.0f;

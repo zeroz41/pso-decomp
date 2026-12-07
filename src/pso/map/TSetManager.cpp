@@ -153,8 +153,6 @@ static inline FloorObjectSetRow *object_set_rows() {
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage);
 void lookup_item_data_record(EnemySetRecord *out, s32 key);
 
@@ -2271,10 +2269,6 @@ void TSetManager::update_decoration_spawning() {
     spawn_decorations_in_range(this);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TSetManager::apply_floor_set_rows() {
     s32 current_floor;
     LobbyFloorRows *floor;
@@ -2301,8 +2295,6 @@ void TSetManager::apply_floor_set_rows() {
     }
     this->step = 1;
 }
-
-#pragma pop
 
 void TSetManager::post_step() {}
 

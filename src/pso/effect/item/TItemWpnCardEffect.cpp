@@ -228,9 +228,6 @@ void TItemWpnCardModelEffect::start_card_effect_trail() {
     card_flags &= ~1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemWpnCardModelEffect::update_fade() {
     if (card_flags & 1) {
         color.a += 0.25f;
@@ -244,8 +241,6 @@ void TItemWpnCardModelEffect::update_fade() {
         }
     }
 }
-
-#pragma pop
 
 void TItemWpnCardModelEffect::render() {
     TItem *equipped_item;

@@ -36,9 +36,6 @@ LoadUnloadSet::~LoadUnloadSet() {
     delete[] order;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void LoadUnloadSet::load() {
     s32 i;
     void (*f)();
@@ -75,8 +72,6 @@ void LoadUnloadSet::unload() {
         flags.clear(1);
     }
 }
-
-#pragma pop
 
 void LoadUnloadSet::init_order() {
     s32 i;

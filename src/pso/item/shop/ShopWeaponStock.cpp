@@ -19,8 +19,6 @@
 #include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;
@@ -117,7 +115,6 @@ void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
 
 #pragma push
 #pragma optimization_level 1
-#pragma dont_inline on
 
 void generate_shop_weapon_stock(s32 tbl) {
     long long row_offset;

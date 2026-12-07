@@ -48,9 +48,6 @@ void TCineCtrl::begin_letterbox_show(Callback on_done) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TCineCtrl::update_letterbox_show() {
     Callback done;
     alpha += 8.0f;
@@ -68,8 +65,6 @@ void TCineCtrl::update_letterbox_show() {
     }
 }
 
-#pragma pop
-
 void TCineCtrl::begin_letterbox_hide(Callback on_done) {
     if (instance != NULL) {
         instance->on_done = on_done;
@@ -81,9 +76,6 @@ void TCineCtrl::begin_letterbox_hide(Callback on_done) {
         instance->state = STATE_HIDE;
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TCineCtrl::update_letterbox_hide() {
     Callback done;
@@ -101,8 +93,6 @@ void TCineCtrl::update_letterbox_hide() {
         state = STATE_IDLE;
     }
 }
-
-#pragma pop
 
 // Draws the top and bottom bars, bar_height lines each, over the full screen.
 void TCineCtrl::render() {

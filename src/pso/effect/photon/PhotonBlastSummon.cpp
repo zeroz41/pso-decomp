@@ -141,8 +141,6 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TPhotonBlastSummon::update_camera_pose(f32 speed) {
     CameraParams parameters;
