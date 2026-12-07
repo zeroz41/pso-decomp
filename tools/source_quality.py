@@ -120,10 +120,11 @@ CATALOG: tuple[Pattern, ...] = (
        fix='drop the extern "C" around the function (its other declarations and the header\'s prototype give it '
            "C++ linkage); if its symbol is C, give the header's prototype extern \"C\" instead"),
     # a library header the game's code includes that brings in the SDK's types.h and with it the SDK's libc headers
-    _p("sdk_types", "Game includes that reach the SDK's types.h", "#include <dolphin/gx/GXLighting.h>",
+    _p("sdk_types", "Game includes that reach the SDK's types.h", "#include <dolphin.h>",
        _NEVER, "linkage",
-       fix='in the library header named, write #include "types.h" for <dolphin/types.h> (as dolphin/pad.h does: the '
-           "game's flags find include/types.h, the SDK's its own); check the includers' objects with check_pr"),
+       fix="in the library header named, write #include <types.h> for <dolphin/types.h> (as dolphin/card.h does: the "
+           "game's flags find include/types.h, the SDK's its own; \"types.h\" would make g++ read the SDK's copy next "
+           "to the header); check the includers' objects with check_pr"),
     _p("static_init", "Hand-written static initializers",
        '__declspec(section ".ctors") static void *const init = (void *)__sinit_TWidget_cpp;', _NEVER, "linkage",
        sources_only=True, needle=r"ctors"),
