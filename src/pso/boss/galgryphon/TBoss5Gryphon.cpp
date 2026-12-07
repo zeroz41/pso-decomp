@@ -1737,14 +1737,14 @@ void TBoss5Gryphon::update_demo_state(s32 event) {
             break;
         case 1:
             VecCopy(&this->position, &boss5_gryphon_demo_position);
-            copy_xyz(&this->rotation, const_cast<s32 *>(boss5_gryphon_demo_rotation));
+            copy_xyz(&this->rotation, (void *)boss5_gryphon_demo_rotation);
             advance_animation();
             return;
         }
         break;
     case ENEMY_STATE_LEAVE:
         VecCopy(&this->position, &boss5_gryphon_demo_position);
-        copy_xyz(&this->rotation, const_cast<s32 *>(boss5_gryphon_demo_rotation));
+        copy_xyz(&this->rotation, (void *)boss5_gryphon_demo_rotation);
         this->position_correction.x = 0.0f;
         this->position_correction.y = 0.0f;
         this->position_correction.z = 0.0f;
