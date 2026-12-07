@@ -196,7 +196,8 @@ CATALOG: tuple[Pattern, ...] = (
     _p("repeat_cast", "Values cast to one type again and again", "((TWidget *)p)->x = ((TWidget *)p)->y;", _NEVER,
        "types"),
     # casts judged by the declared type of what they cast (typed_casts()): a local, parameter or file-scope variable
-    _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types"),
+    _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types",
+       fix="drop the cast: the value has that type already (u16 id; return id;)"),
     _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types"),
     _p("pointer_as_int", "Pointers and addresses cast to integers", "f((saddr)&pos), (u32)widget", _NEVER,
        "types"),
@@ -1176,6 +1177,7 @@ class TypedCast:
     array: bool = False   # the variable is an array of declared_depth pointers
     arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >> (or their compound assignment)
     indexed: bool = False      # ((T *)x)[i]
+    returned: bool = False     # return (T)x;
 
 
 _FOR_OPEN = re.compile(r"\bfor\s*\($")
@@ -1229,11 +1231,12 @@ def _global_decls(code: str) -> dict[str, tuple[str, int, int, bool]]:
     return {name: found for name, found in out.items() if found}
 
 
-def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
+def typed_casts(blanked: "_Blanked", returned: bool = False) -> list[TypedCast]:
     """Each cast in a function body whose operand is a variable (or its address, or a member's address), with the
-    variable's declared type: its parameter or local declaration, else the file's. Found once per file."""
+    variable's declared type: its parameter or local declaration, else the file's. Found once per file. A cast that
+    is a whole return value, `return (T)x;`, only with `returned`."""
     if blanked._typed is not None:
-        return blanked._typed
+        return blanked._typed[returned]
     code, out = blanked(), []
     defs = [d for d in blanked.defs() if d.end > d.open]
     if defs and "(" in code:
@@ -1243,8 +1246,9 @@ def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
             local = _declarations(code, start, stop, lists)
             for match in _VAR_CAST.finditer(code, start, stop):
                 before = code[max(start, match.start() - 8):match.start()]
-                if re.search(r"\b(?:if|while|for|switch|return|sizeof)\s*$", before):
+                if re.search(r"\b(?:if|while|for|switch|sizeof)\s*$", before):
                     continue
+                returned = bool(re.search(r"\breturn\s*$", before))
                 cast = re.sub(r"^(?:struct|class|union)\s+", "", " ".join(match[1].split()))
                 if cast in _NOT_TYPE:
                     continue
@@ -1254,23 +1258,25 @@ def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
                 indexed = bool(_INDEXED.match(code, match.end())) and code[:match.start()].rstrip().endswith("(")
                 out.append(TypedCast(match.start(), cast, match[2].count("*"), bool(match[4]), name,
                                      bool(match[6].strip()), kind, depth, at, _normal(match[0]), array, arithmetic,
-                                     indexed))
-    blanked._typed = out
-    return out
+                                     indexed, returned))
+    blanked._typed = {False: [c for c in out if not c.returned], True: out}
+    return blanked._typed[returned]
 
 
 def redundant_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of a variable, or of its address, to the type it already has: `(T *)&t` for `T t`,
-    `(T)t` for `T t`. A cast that changes nothing is left from a decompiler or from a retyping."""
+    `(T)t` for `T t`, also as a return value. A cast that changes nothing is left from a decompiler or from a
+    retyping."""
     return [(blanked.line(c.offset), c.text) for c in _redundant(blanked)]
 
 
 def _redundant(blanked: "_Blanked") -> list[TypedCast]:
     """The casts redundant_casts() counts."""
     code = blanked()
-    return [c for c in typed_casts(blanked)
+    return [c for c in typed_casts(blanked, returned=True)
             if c.declared and not c.member and c.name != "this" and c.cast == c.declared
-            and (c.depth == c.declared_depth + c.address or (c.array and c.depth == c.declared_depth + 1))
+            and (c.depth == c.declared_depth + c.address if not c.array else
+                 not c.address and c.depth == c.declared_depth + 1)
             and not (c.depth and _pointee_qualifiers(code[_declaration_start(code, c.declared_at):c.declared_at])
                      - _pointee_qualifiers(c.text[:c.text.index(")")]))]
 
@@ -2734,7 +2740,7 @@ class _Blanked:
         self.text, self.code, self._defs, self._bodies, self._line = text, None, None, None, None
         self._prototypes: list[Definition] = []
         self._kept, self._matches = None, None
-        self._typed: list | None = None
+        self._typed: dict | None = None
 
     def __call__(self) -> str:
         if self.code is None:
