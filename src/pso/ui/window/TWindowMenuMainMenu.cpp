@@ -76,7 +76,7 @@ void TWindowMenuMainMenu::run_task() {
     TMainMenuEntry *entry;
     flags = state_flags;
     if (flags & 8) {
-        state_flags = (u8)(flags | 4);
+        state_flags = flags | 4;
     }
     entry = entries;
     i = 0;

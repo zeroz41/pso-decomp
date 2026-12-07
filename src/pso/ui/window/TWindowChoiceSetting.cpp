@@ -123,7 +123,7 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
     WindowTextEntry *entry;
     flags = choice_flags;
     if (!(flags & 1)) {
-        choice_flags = (u16)(flags | 1);
+        choice_flags = flags | 1;
         entry = (WindowTextEntry *)get_array_entry(get_index());
         target_size[1] = 20.0f + entry->height;
         if (window_flags & 0x40) {
@@ -136,7 +136,7 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
 void TWindowChoiceSetting::begin_scroll(f32 height) {
     u16 flags = choice_flags;
     if (flags & 1) {
-        choice_flags = (u16)(flags & 0xFFFE);
+        choice_flags = flags & 0xFFFE;
         target_size[1] = height;
         tween_ticks = 3;
     }

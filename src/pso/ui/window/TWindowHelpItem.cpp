@@ -154,7 +154,7 @@ void TWindowHelpItem::unlock_page_flip() {
     u8 flags;
     flags = this->help_flags;
     if (flags & 2) {
-        this->help_flags = (u8)(flags & 0xFFFFFFFB);
+        this->help_flags = flags & 0xFFFFFFFB;
     }
 }
 

@@ -336,7 +336,7 @@ void TObjEneMe3SinowZoa::run_task() {
     this->update_body_colliders();
     flags = this->behavior_flags;
     if (flags & 0x40000) {
-        this->behavior_flags = (s32)(flags & 0xFFFBFFFF);
+        this->behavior_flags = flags & 0xFFFBFFFF;
     } else {
         submit_default_cursor_candidate();
     }

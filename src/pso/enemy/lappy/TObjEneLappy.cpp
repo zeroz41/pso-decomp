@@ -300,7 +300,7 @@ void TObjEneLappy::set_flag_and_notify() {
 
     flags = lappy_flags;
     if (!(flags & LAPPY_NOTIFIED)) {
-        lappy_flags = (s16)(flags | LAPPY_NOTIFIED);
+        lappy_flags = flags | LAPPY_NOTIFIED;
         send_entity_set_flags();
     }
 }
@@ -455,7 +455,7 @@ void TObjEneLappy::run_death_reaction() {
     flags = this->lappy_flags;
     if (flags & LAPPY_FLEEING) {
         if (!(flags & LAPPY_FLEE_KILLED)) {
-            this->lappy_flags = (s16)(flags | LAPPY_FLEE_KILLED);
+            this->lappy_flags = flags | LAPPY_FLEE_KILLED;
             play_sound_effect(remap_area_sound_id(0x3AD13, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             query_lobby_state();
             this->requested_action = 8;
