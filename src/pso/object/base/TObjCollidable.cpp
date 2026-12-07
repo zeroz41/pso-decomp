@@ -697,11 +697,11 @@ void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src) {
     *dst = *src;
 }
 
-s32 test_collider_sphere_overlap_xz(Vec, const CollisionBody *body, CollisionSphere *out) {
+s32 test_collider_sphere_overlap_xz(Vec, CollisionBody *body, CollisionSphere *out) {
     CollisionSphere sphere;
     VecCopy(&sphere.center, &body->center);
-    static_cast<volatile CollisionSphere &>(sphere).center.y = 0.0f;
-    sphere.radius = static_cast<const volatile CollisionBody *>(body)->radius;
+    sphere.center.y = 0.0f;
+    sphere.radius = body->radius;
     if (out != NULL) {
         copy_collision_sphere(out, &sphere);
         return 1;
