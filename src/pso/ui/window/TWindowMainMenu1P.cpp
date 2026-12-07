@@ -186,7 +186,7 @@ void TWindowMainMenu1P::open_main_menu() {
 
 void TWindowMainMenu1P::close_main_menu() {
     if (menu_flags & 1) {
-        TWindowMainMenu::close_and_clear_flags();
+        close_and_clear_flags();
     }
 }
 
