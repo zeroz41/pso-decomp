@@ -540,38 +540,10 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
     }
 }
 
-/* The 0x40-byte set entry as copy_set_entry copies it: position, rotation and the parameter
- * block as blocks, the rest field by field. */
-
-#pragma push
-#pragma cplusplus off
-
-void copy_set_entry(void *arg0p, void *arg1p) {
-#define o ((struct SetEntryCopy *)arg0p)
-#define s ((struct SetEntryCopy *)arg1p)
-    struct SetEntryCopy *dest_first;
-    struct SetEntryCopy *dest_second;
-    struct SetEntryWords5 *dc = &o->params;
-    struct SetEntryWords5 *sc = &s->params;
-    o->set_index = s->set_index;
-    dest_second = (dest_first = o);
-    dest_second->kind = s->kind;
-    o->pad_04 = s->pad_04;
-    dest_first->entity_id = s->entity_id;
-    o->room = s->room;
-    o->wave = s->wave;
-    dest_first->pad_0C = s->pad_0C;
-    o->pad_0E = s->pad_0E;
-    dest_first->position = s->position;
-    o->rotation = s->rotation;
-    *dc = *sc;
-    dest_first->param_3C = s->param_3C;
-    o->param_3E = s->param_3E;
+EnemyPlacement *copy_set_entry(EnemyPlacement *dst, const EnemyPlacement *src) {
+    *dst = *src;
+    return dst;
 }
-
-#undef o
-#undef s
-#pragma pop
 
 void TBoss4DarkFalz::spawn_zako_rings() {
     TBoss4ZakoSetData p;

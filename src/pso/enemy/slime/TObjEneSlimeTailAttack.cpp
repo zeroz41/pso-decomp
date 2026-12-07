@@ -272,7 +272,7 @@ TObjEneSlime::TObjEneSlime(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     apply_set_data(set_data);
     clear_lobby_object_state();
     register_by_id();
-    copy_set_entry(&spawn_template, set_data);
+    copy_set_entry(&spawn_template.entry, set_data);
     child_limit = set_data->child_count;
     if (child_limit < 1) {
         if (check_demo_mode()) {

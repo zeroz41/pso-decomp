@@ -535,6 +535,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: copy_effect_data inlines the compiler-made ChrMoveEffectParams operator=.
     "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    # -inline on: copy_set_entry inlines the compiler-made EnemyPlacement operator=.
+    "pso/boss/darkfalz/TBoss4DarkFalz.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: these units inline their own small helpers and the compiler-made copies; TObject's flag
     # helpers stay calls, since they are defined out of line (TOBJECT_OUT_OF_LINE_HELPERS).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
