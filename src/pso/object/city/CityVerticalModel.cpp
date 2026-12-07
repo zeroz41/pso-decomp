@@ -74,7 +74,7 @@ void TObjCityVerticalModel::render() {
     }
 }
 
-void TObjCityVerticalModel::vfunc_13(s32) {
+void TObjCityVerticalModel::start_rising(s32) {
     y_offset = 0.0f;
     state = 1;
 }

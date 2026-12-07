@@ -16444,7 +16444,7 @@ force_active:
   - update_state__12TQuestListVMFv
   - update_state__17TQuestListOfflineFv
   - draw_ginja_chips__8TObjChipFv
-  - vfunc_13__21TObjCityVerticalModelFl
+  - start_rising__21TObjCityVerticalModelFl
   - init_params__22TObjFogCollisionPoisonFv
   - init_params__22TObjFogCollisionSwitchFv
   - update_idle__12TObjComputerFv
