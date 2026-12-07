@@ -360,9 +360,7 @@ s16 go_dial(ModemRequest *request) {
     if (config == NULL) {
         return -3;
     }
-    /* The byte offset preserves the retail instruction order when clearing the first byte. */
-    out = (u8 **)((u8 *)state + offsetof(ModemSessionState, cmd));
-    **out = 0;
+    **(out = &state->cmd) = 0;
     if (request->type == 0) {
         if (config->tone_dial_command != NULL) {
             NetCopyString((char *)*out, config->tone_dial_command);
