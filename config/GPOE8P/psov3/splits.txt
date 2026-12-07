@@ -4675,14 +4675,10 @@ pso/render/psoLoadTexture.cpp:
 	.sbss       start:0x805D5E58 end:0x805D5E5C
 	.sdata2     start:0x805DC448 end:0x805DC44C
 
-pso/effect/sprite/TQuadSprite.cpp:
-	.text       start:0x801E4E7C end:0x801E4FEC
-	.data       start:0x804C57F0 end:0x804C5808
-
 pso/effect/sprite/TQuadSpriteCol.cpp:
-	.text       start:0x801E4FEC end:0x801E5330
+	.text       start:0x801E4E7C end:0x801E5330
 	.rodata     start:0x80449850 end:0x80449860
-	.data       start:0x804C5808 end:0x804C5820
+	.data       start:0x804C57F0 end:0x804C5820
 	.sdata      start:0x805D3598 end:0x805D35A0
 	.sdata2     start:0x805DC450 end:0x805DC458
 

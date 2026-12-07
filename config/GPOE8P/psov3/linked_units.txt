@@ -1557,7 +1557,6 @@ pso/render/GvplPaletteFile.cpp
 pso/player/ZeroedGlobalObject.cpp
 pso/player/CastTechniqueLevel.cpp
 pso/player/TechniqueLevelLearn.cpp
-pso/effect/sprite/TQuadSprite.cpp
 pso/quest/QuestFlagSync.cpp
 pso/quest/OfflineQuestFilename.cpp
 pso/quest/QuestStoryFlags.cpp
