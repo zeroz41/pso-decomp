@@ -7,9 +7,19 @@
 struct TWindowMessage;
 struct TWindowSubComCardList;
 
+// The steps run_task goes through after a 4-player challenge is lost (TObjChallenge4PRetry::state). Nothing
+// sets MENU_CLOSED here: the menu has no B to close it.
+enum TObjChallenge4PRetry_state {
+    CHALLENGE4P_RETRY_STATE_START = 0,       // waits on Pioneer 2 until no player has actor flag 0x02000000
+    CHALLENGE4P_RETRY_STATE_MENU_CLOSED = 1, // A opens the menu again
+    CHALLENGE4P_RETRY_STATE_MENU = 2,        // the designated client picks the retry option
+    CHALLENGE4P_RETRY_STATE_WAIT_CHOICE = 3, // waits for the retry option (get_challenge4p_retry_choice)
+    CHALLENGE4P_RETRY_STATE_COUNTDOWN = 4,   // 30 frames, then start_challenge_countdown
+};
+
 class TObjChallenge4PRetry : public TObject {
 public:
-    s32 state;
+    TObjChallenge4PRetry_state state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
     s32 selection_sent; // set once the retry choice went out
     s32 countdown;

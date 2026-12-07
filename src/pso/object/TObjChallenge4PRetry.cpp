@@ -256,7 +256,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         close_message_window();
         close_window();
         countdown = 30;
-        state = 4;
+        state = CHALLENGE4P_RETRY_STATE_COUNTDOWN;
         return;
     default:
         if ((is_designated != 0) && (selection_sent == 0)) {
@@ -264,7 +264,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
             close_giveup_window();
             close_message_window();
             open_giveup_window();
-            state = 2;
+            state = CHALLENGE4P_RETRY_STATE_MENU;
         }
         break;
     }
@@ -284,7 +284,7 @@ void TObjChallenge4PRetry::handle_retry_menu_select() {
             send_giveup_to_all_players();
             play_effect_all_players();
             this->selection_sent = 1;
-            this->state = 3;
+            this->state = CHALLENGE4P_RETRY_STATE_WAIT_CHOICE;
         }
     }
 }
@@ -297,7 +297,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
         test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_giveup_to_all_players();
         close_giveup_window();
-        this->state = 2;
+        this->state = CHALLENGE4P_RETRY_STATE_MENU;
     }
 }
 
@@ -327,12 +327,12 @@ void TObjChallenge4PRetry::update_giveup() {
         if (this->is_designated != 0) {
             send_giveup_to_all_players();
             close_giveup_window();
-            this->state = 2;
+            this->state = CHALLENGE4P_RETRY_STATE_MENU;
         } else {
             send_giveup_to_all_players();
             play_effect_all_players();
             open_message_window();
-            this->state = 3;
+            this->state = CHALLENGE4P_RETRY_STATE_WAIT_CHOICE;
         }
     }
 }
@@ -340,19 +340,19 @@ void TObjChallenge4PRetry::update_giveup() {
 void TObjChallenge4PRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
-    case 0:
+    case CHALLENGE4P_RETRY_STATE_START:
         this->update_giveup();
         break;
-    case 1:
+    case CHALLENGE4P_RETRY_STATE_MENU_CLOSED:
         this->update_challenge_4p_retry();
         break;
-    case 2:
+    case CHALLENGE4P_RETRY_STATE_MENU:
         this->handle_retry_menu_select();
         break;
-    case 3:
+    case CHALLENGE4P_RETRY_STATE_WAIT_CHOICE:
         giveup_window_handle_select();
         break;
-    case 4:
+    case CHALLENGE4P_RETRY_STATE_COUNTDOWN:
         this->countdown_and_destroy();
         break;
     }
@@ -376,7 +376,7 @@ TObjChallenge4PRetry::TObjChallenge4PRetry(TObject *parent) : TObject(parent) {
     this->selection_sent = 0;
     this->menu = NULL;
     this->message = NULL;
-    this->state = 0;
+    this->state = CHALLENGE4P_RETRY_STATE_START;
 }
 
 void *TObjChallenge4PRetry::create(TObject *parent) {

@@ -48,7 +48,7 @@ TObjChallengeRetry::TObjChallengeRetry(TObject *parent) : TObject(parent) {
     selection_sent = 0;
     menu = NULL;
     message = NULL;
-    state = 0;
+    state = CHALLENGE_RETRY_STATE_START;
 }
 
 TObjChallengeRetry::~TObjChallengeRetry() {
@@ -60,19 +60,19 @@ TObjChallengeRetry::~TObjChallengeRetry() {
 void TObjChallengeRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
-    case 0:
+    case CHALLENGE_RETRY_STATE_START:
         this->update_state_0();
         break;
-    case 1:
+    case CHALLENGE_RETRY_STATE_MENU_CLOSED:
         this->handle_challenge_retry_confirm();
         break;
-    case 2:
+    case CHALLENGE_RETRY_STATE_MENU:
         this->update_challenge_retry();
         break;
-    case 3:
+    case CHALLENGE_RETRY_STATE_WAIT_CHOICE:
         this->handle_loss_sequence();
         break;
-    case 4:
+    case CHALLENGE_RETRY_STATE_COUNTDOWN:
         this->update_destroy_countdown();
         break;
     }
@@ -106,13 +106,13 @@ void TObjChallengeRetry::update_state_0() {
                 if (this->is_designated != 0) {
                     send_45_and_close_windows();
                     show_ctrl_and_play_effect();
-                    this->state = 2;
+                    this->state = CHALLENGE_RETRY_STATE_MENU;
                     return;
                 }
                 send_45_and_close_windows();
                 play_player_default_effect();
                 open_message();
-                this->state = 3;
+                this->state = CHALLENGE_RETRY_STATE_WAIT_CHOICE;
             }
         }
         break;
@@ -127,7 +127,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
         test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
-        this->state = 2;
+        this->state = CHALLENGE_RETRY_STATE_MENU;
     }
 }
 
@@ -148,7 +148,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             send_45_and_close_windows();
             play_player_default_effect();
             this->selection_sent = 1;
-            this->state = 3;
+            this->state = CHALLENGE_RETRY_STATE_WAIT_CHOICE;
             return;
         }
     }
@@ -156,7 +156,7 @@ void TObjChallengeRetry::update_challenge_retry() {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();
-        this->state = 1;
+        this->state = CHALLENGE_RETRY_STATE_MENU_CLOSED;
     }
 }
 
@@ -177,7 +177,7 @@ void TObjChallengeRetry::handle_loss_sequence() {
         close_message();
         close_window_2c();
         this->countdown = 30;
-        this->state = 4;
+        this->state = CHALLENGE_RETRY_STATE_COUNTDOWN;
         return;
     default:
         if ((this->is_designated != 0) && (this->selection_sent == 0)) {
@@ -185,7 +185,7 @@ void TObjChallengeRetry::handle_loss_sequence() {
             show_ctrl_and_play_effect();
             close_message();
             open_loss_menu();
-            this->state = 2;
+            this->state = CHALLENGE_RETRY_STATE_MENU;
         }
         return;
     }
