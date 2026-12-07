@@ -741,8 +741,6 @@ s32 ModemRecv(u8 *buf) {
     return len;
 }
 
-#pragma push
-#pragma opt_common_subs off
 s32 ModemSend(u8 *data, s32 length, void (*callback)(s32 sent)) {
     if (modem_send_state.busy != 0) {
         return -4;
@@ -758,7 +756,6 @@ s32 ModemSend(u8 *data, s32 length, void (*callback)(s32 sent)) {
     ModemSendLockCallback(0, NULL);
     return 1;
 }
-#pragma pop
 
 void ModemSendLockCallback(s32, OSContext *) {
     if (EXILock(0, 2U, ModemSendLockCallback) != 0) {
