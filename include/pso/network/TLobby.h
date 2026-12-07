@@ -168,7 +168,6 @@ struct TLobby : public TObject {
     static void send_challenge_records(TChallenge *challenge);
     static void set_fade_params(void (*callback)());
 
-    void update_alloc_size();
     static void create_tasks();
     static void clear_session_buffers();
     static s32 run_lobby_load_tables();

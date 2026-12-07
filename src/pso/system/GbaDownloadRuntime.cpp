@@ -186,7 +186,7 @@ void gba_init(void) {
     GBAInit();
 }
 
-void TLobby::update_alloc_size() {
+void gba_download_load_from_aram(s32 unused) {
     u32 data_size;
 
     data_size = get_aligned_aram_alloc_size();

@@ -5109,7 +5109,7 @@ void qst_op_get_dl_status(u8 reg) {
 }
 
 void qst_op_prepare_gba_rom_from_download() {
-    ((TLobby *)0)->update_alloc_size();
+    gba_download_load_from_aram(0);
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
 }
 
