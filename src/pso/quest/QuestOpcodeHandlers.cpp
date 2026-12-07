@@ -245,8 +245,8 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8_s32_u16, (QuestOpcodeHandler)qst_op_ujmpi_le },
     { qst_getargs_u8_u8_u16, (QuestOpcodeHandler)qst_op_jmp_le },
     { qst_getargs_u8_s32_u16, (QuestOpcodeHandler)qst_op_jmpi_le },
-    { qst_getargs_s32_u8_s16ptr, (QuestOpcodeHandler)qst_op_switch_jmp },
-    { qst_getargs_s32_u8_s16ptr, (QuestOpcodeHandler)qst_op_switch_call },
+    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_switch_jmp },
+    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_switch_call },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_stack_push },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_stack_pop },
     { qst_getargs_u8_s32, (QuestOpcodeHandler)qst_op_stack_pushm },
@@ -1571,21 +1571,21 @@ void qst_getargs_u8_s32_u16(s32 op) {
 void qst_getargs_u16_u8_u8ptr(s32 op) {
     u8 buf[16];
     JumpOnHandler fn = (JumpOnHandler)qst_opcode_table[op].handler;
-    u16 label = ((s32(*)(void))read_be_u16)();
-    u8 count = ((s32(*)(void))read_u8)();
+    s32 label = read_be_u16();
+    s32 count = read_u8();
     s32 i;
 
     for (i = 0; i < count; i++) {
-        buf[i] = ((s32(*)(void))read_u8)();
+        buf[i] = read_u8();
     }
     fn(label, count, buf);
 }
 
-void qst_getargs_s32_u8_s16ptr(s32 op) {
+void qst_getargs_u8_u8_u16ptr(s32 op) {
     u16 buf[16];
     SwitchJumpHandler fn = (SwitchJumpHandler)qst_opcode_table[op].handler;
-    s32 first = ((s32(*)(void))read_u8)();
-    u8 count = ((s32(*)(void))read_u8)();
+    u8 first = read_u8();
+    s32 count = read_u8();
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -1781,17 +1781,17 @@ void qst_op_call(u16 label) {
     qst_pc = qst_function_table[label];
 }
 
-void qst_op_jmp_on(s32 label, u8 count, u8 *regs) {
+void qst_op_jmp_on(u16 label, u8 count, u8 *regs) {
     s32 i;
     for (i = 0; i < count; i++) {
         if ((s32)qst_registers[(u8)*regs++].i == 0) {
             return;
         }
     }
-    qst_pc = qst_function_table[(u16)label];
+    qst_pc = qst_function_table[label];
 }
 
-void qst_op_jmp_off(s32 label, u8 count, u8 *regs) {
+void qst_op_jmp_off(u16 label, u8 count, u8 *regs) {
     s32 all_off = 1;
     while (count != 0) {
         u8 reg = *regs;
@@ -1800,7 +1800,7 @@ void qst_op_jmp_off(s32 label, u8 count, u8 *regs) {
         all_off &= (u8)((s32)qst_registers[(u8)reg].i == 0);
     }
     if (all_off != 0) {
-        qst_pc = qst_function_table[(u16)label];
+        qst_pc = qst_function_table[label];
     }
 }
 
@@ -1924,18 +1924,18 @@ void qst_op_jmpi_le(s32 reg, s32 value, s32 label) {
     }
 }
 
-void qst_op_switch_jmp(s32 reg, u8 count, u16 *labels) {
+void qst_op_switch_jmp(u8 reg, u8 count, u16 *labels) {
     s32 case_index;
-    case_index = qst_registers[(u8)reg].i;
-    if ((case_index < (s32)count) && (case_index >= 0)) {
+    case_index = qst_registers[reg].i;
+    if ((case_index < count) && (case_index >= 0)) {
         qst_op_jmp(labels[case_index]);
     }
 }
 
-void qst_op_switch_call(s32 reg, u8 count, u16 *labels) {
+void qst_op_switch_call(u8 reg, u8 count, u16 *labels) {
     s32 case_index;
-    case_index = qst_registers[(u8)reg].i;
-    if ((case_index < (s32)count) && (case_index >= 0)) {
+    case_index = qst_registers[reg].i;
+    if ((case_index < count) && (case_index >= 0)) {
         qst_op_call(labels[case_index]);
     }
 }
