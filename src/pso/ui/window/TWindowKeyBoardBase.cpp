@@ -714,9 +714,6 @@ void TWindowKeyBoardBase::set_kanji_mode() {
     }
 }
 
-#pragma push
-#pragma optimization_level 2
-
 s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
     s32 name_len = bounded_strlen(name, 256);
     s32 text_len = bounded_strlen(text, 256);
@@ -727,10 +724,11 @@ s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
     room -= 3;
     room -= text_len;
     room -= 1;
-    return (room >= 0) ? 1 : 0;
+    if (room < 0) {
+        return 0;
+    }
+    return 1;
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     u8 *p = current_candidate;
@@ -777,17 +775,15 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
     last_candidate = current_candidate;
 }
 
-#pragma push
-#pragma optimization_level 2
-
 s32 TWindowKeyBoardBase::can_fit_candidate(const char *text) {
     s32 len = ((CandidateRecord *)current_candidate)->len;
     s32 need = measure_string_len(text);
 
-    return (candidate_bytes_remaining >= need - len) ? 1 : 0;
+    if (candidate_bytes_remaining < need - len) {
+        return 0;
+    }
+    return 1;
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::update_input(char *text) {
     remove_candidate(current_candidate);
