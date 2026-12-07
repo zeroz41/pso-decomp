@@ -700,7 +700,7 @@ void TOTrapAncient02R::update_holding() {
     case 1:
         phase = 2;
     case 2:
-        timer = timer - 1;
+        timer -= 1;
         if (timer < 0) {
             phase = 3;
             timer = reset;

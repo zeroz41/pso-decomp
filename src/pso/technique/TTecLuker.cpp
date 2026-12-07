@@ -286,7 +286,7 @@ void TTecLuker::run_task() {
         }
         break;
     case 2:
-        warp_frames = warp_frames + 1;
+        warp_frames += 1;
         if (warp_frames > 10) {
             phase = 3;
             return;

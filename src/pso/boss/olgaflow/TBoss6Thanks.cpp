@@ -193,7 +193,7 @@ void TBoss6Thanks::update_fade_out() {
             queue_destruction();
             return;
         }
-        this->fade_frame = this->fade_frame + 1;
+        this->fade_frame += 1;
     }
 }
 

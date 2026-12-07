@@ -521,7 +521,7 @@ CsnHit *TObjEneDD::try_move_actor_xz_on_ground(Vec *shot) {
         VecCopy(&ground_normal, &hit->contact->normal);
         ground_probe_failures = 0;
     } else {
-        ground_probe_failures = ground_probe_failures + 1;
+        ground_probe_failures += 1;
     }
     return hit;
 }

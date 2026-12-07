@@ -37,10 +37,10 @@ s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 value;
     f32 weighted;
     value = (f32)amount;
-    slot->accumulated = slot->accumulated + value;
+    slot->accumulated += value;
     value = damage_weight(slot, target, amount);
     weighted = value;
-    slot->total = slot->total + weighted;
+    slot->total += weighted;
     return (s32)weighted;
 }
 
@@ -149,7 +149,7 @@ void PhotonBlastGauge::set_donated() {
 }
 
 void PhotonBlastDonation::add_count(int n) {
-    count = count + n;
+    count += n;
 }
 
 void PhotonBlastDonation::set_target_index(s32 v) {

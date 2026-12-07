@@ -142,7 +142,7 @@ void TBoss7Joint::enable_body_collision() {
 }
 
 void TBoss7Joint::init_boss_stats() {
-    part_flags = part_flags | 1;
+    part_flags |= 1;
     reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
     hp = 20000;
     hpmax = 20000;

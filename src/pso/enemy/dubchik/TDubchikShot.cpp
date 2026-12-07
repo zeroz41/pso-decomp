@@ -46,7 +46,7 @@ TDubchikShot::~TDubchikShot() {
 void TDubchikShot::run_task() {
     s32 i;
     vec3_add_to(&pos, &velocity);
-    frame = frame + 1;
+    frame += 1;
     if (!(frame & 3)) {
         if (csnVector(&prev_pos, &pos, -1) != NULL) {
             queue_destruction();

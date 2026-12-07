@@ -159,9 +159,9 @@ void TPhotonMylla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    frame = frame + 1;
+    frame += 1;
     if (118.0f == (f32)frame) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {

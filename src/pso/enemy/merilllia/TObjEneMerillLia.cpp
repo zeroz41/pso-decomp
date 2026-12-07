@@ -707,8 +707,8 @@ void TObjEneMerillLia::beast_update_hurt() {
     rotate_vector_by_matrix(0, &scratch_vec, &scratch_vec);
     pop_matrix();
     vec3_add_to(&pos, &scratch_vec);
-    pos.x = pos.x + velocity.x;
-    pos.z = pos.z + velocity.z;
+    pos.x += velocity.x;
+    pos.z += velocity.z;
     if (check_path_obstructed(this, &pos) == 0) {
         move_with_wall_slide(this);
         velocity.x *= 0.5f;

@@ -61,7 +61,7 @@ TAdDialingMessageTimer::~TAdDialingMessageTimer() {}
 void TAdDialingMessageTimer::run_task() {
     if (window != NULL) {
         if (countdown != 0) {
-            countdown = countdown - 1;
+            countdown -= 1;
             if (countdown == 0 && window != NULL) {
                 window->set_flag_and_notify();
             }

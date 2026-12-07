@@ -83,12 +83,12 @@ void TODummyKeyCave01::run_task() {
             }
         }
         if (key_angle < ANGLE_DEGREES(45)) {
-            key_angle = key_angle + 0x333;
+            key_angle += 0x333;
         }
     } else {
         this->texlist = this->off_textures;
         if (key_offset.y < 0.0f) {
-            key_offset.y = key_offset.y - (-0.023333333f);
+            key_offset.y -= -0.023333333f;
             if (0.0f < key_offset.y) {
                 key_offset.y = 0.0f;
             }
@@ -107,7 +107,7 @@ void TODummyKeyCave01::run_task() {
             }
         }
         if (key_angle > 0) {
-            key_angle = key_angle - 0x333;
+            key_angle -= 0x333;
         }
     }
 }

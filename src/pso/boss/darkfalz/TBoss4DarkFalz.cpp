@@ -701,7 +701,7 @@ s32 TBoss4DarkFalz::alloc_child_ids(s16 *set_index_out, u16 *entity_id_out) {
     }
     *set_index_out = set_index + n;
     *entity_id_out = entity_id + next_child_index;
-    next_child_index = next_child_index + 1;
+    next_child_index += 1;
     return 1;
 }
 
@@ -810,8 +810,8 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
             }
         }
         if (j != ARRAY_COUNT(dark_falz_push_zone_table)) {
-            v.x = v.x * spread;
-            v.z = v.z * spread;
+            v.x *= spread;
+            v.z *= spread;
             v.y = 7.5f;
             vec3_add_to(&v, landing);
             VecCopy(&player->position, &v);

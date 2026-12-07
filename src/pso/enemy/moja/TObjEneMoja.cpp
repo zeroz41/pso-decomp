@@ -599,7 +599,7 @@ void TObjEneMoja::update_appearance_jump() {
         rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(delta.x, delta.z));
         jumpSpeed = newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
         ticks = 12.0f / play_speed;
-        jumpSpeed = jumpSpeed / ticks;
+        jumpSpeed /= ticks;
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         velocity.y = delta.y / ticks;
         phase = 1;
@@ -679,7 +679,7 @@ void TObjEneMoja::update_appearance_drop() {
         VecCopy(&move_origin, &position);
         jumpSpeed = newton_sqrtf(scratch_vec.x * scratch_vec.x + scratch_vec.z * scratch_vec.z);
         ticks = 12.0f / play_speed;
-        jumpSpeed = jumpSpeed / ticks;
+        jumpSpeed /= ticks;
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         velocity.y = scratch_vec.y / ticks;
         phase = 1;
@@ -1151,7 +1151,7 @@ void TObjEneMoja::update_attack_jump() {
                     VecCopy(&delta, &move_destination);
                     subtract_vector(&delta, &body_center);
                     jumpSpeed = -20.0f + newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
-                    jumpSpeed = jumpSpeed / (12.0f / play_speed);
+                    jumpSpeed /= 12.0f / play_speed;
                     phase = 1;
                 } else {
                     phase = 2;

@@ -1751,10 +1751,10 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     pos.z = __fmadds(s1, d, pos.z);
     spawn_particle_effect_with_flags(&pos, this->effectResource->particle_ids[3], 0x40);
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
-    c = c - a;
+    c -= a;
     d = b - a;
     factor = 2.0f;
-    a = a * factor;
+    a *= factor;
     b = 0.5f * (0.5f * a);
     while (d > c) {
         VecCopy(&pos, &base);
@@ -1995,9 +1995,9 @@ void TBoss1Dragon::hold_captured_player() {
         if (player_floor == current_floor) {
             player->start_freeze();
             player->protection.set_frames(20);
-            player->actorFlags = player->actorFlags & 0xFFEFFFDF;
+            player->actorFlags &= 0xFFEFFFDF;
             VecCopy(&player->position, &this->position);
-            player->position.y = player->position.y - 200.0f;
+            player->position.y -= 200.0f;
             player->rotation.y = this->rotation.y;
             return;
         }
@@ -2012,7 +2012,7 @@ void TBoss1Dragon::release_held_player() {
     player = get_player_by_client_id((s32)this->target_client_id);
     if (player != NULL) {
         player->end_camera_pan();
-        player->actorFlags = player->actorFlags & 0xFDFFFFFF;
+        player->actorFlags &= 0xFDFFFFFF;
         player->protection.reset_lobby_model();
         player->position.y = 0.0f;
         client_id = this->target_client_id;
@@ -2296,7 +2296,7 @@ void TBoss1Dragon::update_stand_state(u32 reason) {
         }
         break;
     case ENEMY_STATE_UPDATE:
-        this->stateStep = this->stateStep + 1;
+        this->stateStep += 1;
         this->advance_animation();
         break;
     }
@@ -2606,7 +2606,7 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
         this->clear_intangible();
         this->clearState();
         this->beginHeightTransition();
-        this->flags = this->flags & ~0xE80;
+        this->flags &= ~0xE80;
         this->stateStep = 0;
         this->fallVelocity = 0.0f;
         this->impactAge = 0;
@@ -2632,7 +2632,7 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
         this->saveCurrentDestination();
         return;
     case ENEMY_STATE_UPDATE:
-        this->stateStep = this->stateStep + 1;
+        this->stateStep += 1;
         switch (this->impactAge) {
         case 0:
             if ((this->frame + this->play_speed) >= 40.0f) {
@@ -2641,7 +2641,7 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
                 t = -2.0f * boss1_dragon_lift_accel;
                 this->fallVelocity = newton_sqrtf(t * (180.0f - this->rootHeight));
                 this->impactAge = 1;
-                this->flags = this->flags | 0xC00;
+                this->flags |= 0xC00;
                 this->setActive();
             }
             break;
@@ -2661,8 +2661,8 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
         case 1:
             this->heightOffset = this->defaultHeightOffset + (this->rootHeight - this->sample_root_height());
             this->height = this->position.y + this->rootHeight;
-            this->rootHeight = this->rootHeight + this->fallVelocity;
-            this->fallVelocity = this->fallVelocity + boss1_dragon_lift_accel;
+            this->rootHeight += this->fallVelocity;
+            this->fallVelocity += boss1_dragon_lift_accel;
             break;
         case 0:
             break;
@@ -3348,7 +3348,7 @@ void TBoss1Dragon::update_roar_state(u32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->stateStep = this->stateStep + 1;
+        this->stateStep += 1;
         play_nearby_se();
         this->update_flap_effect();
         return;
@@ -3387,7 +3387,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
         this->action_angle = boss1_dragon_angle_units_per_radian *
                              atan2_float(this->destination_direction.x, this->destination_direction.z);
         factor = 5.0f;
-        this->destination_distance = this->destination_distance + factor;
+        this->destination_distance += factor;
         this->init_air_turn(this->action_angle);
         k = -(13.0f / boss1_dragon_dive_accel);
         t = newton_sqrtf((2.0f + (this->heightOffset - 169.0f / (2.0f * boss1_dragon_dive_accel))) /
@@ -3458,16 +3458,16 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
             break;
         case 2:
             if (this->vertical_speed > 0.0f) {
-                this->vertical_speed = this->vertical_speed + boss1_dragon_dive_accel;
-                this->rootHeight = this->rootHeight + this->root_height_speed;
+                this->vertical_speed += boss1_dragon_dive_accel;
+                this->rootHeight += this->root_height_speed;
                 this->move_with_wall_stop(this->destination_direction.x, this->destination_direction.z,
                                           this->rootHeight);
             } else {
-                this->vertical_speed = this->vertical_speed + boss1_dragon_gravity;
+                this->vertical_speed += boss1_dragon_gravity;
                 this->move_with_wall_stop(this->destination_direction.x, this->destination_direction.z,
                                           this->action_speed);
             }
-            this->heightOffset = this->heightOffset + this->vertical_speed;
+            this->heightOffset += this->vertical_speed;
             this->height = this->position.y + this->heightOffset;
             if (this->vertical_speed < 0.0f) {
                 a = -(s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->vertical_speed, this->rootHeight));
@@ -3513,7 +3513,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
             vel.y = rand_range(10.0f, 4.0f);
             vel.z = cs * s;
             mem = (u8 *)new TObjBoss1Rock(tl_05, &pos, &vel);
-            this->heightOffset = this->heightOffset + this->vertical_speed;
+            this->heightOffset += this->vertical_speed;
             this->move_with_wall_stop(this->destination_direction.x, this->destination_direction.z, this->action_speed);
             this->height = this->position.y + this->heightOffset;
             if (this->action_spin < 0x2800) {
@@ -4137,7 +4137,7 @@ void TBoss1Dragon::update_controlled_stand_state(u32 reason) {
         this->clear_intangible();
         this->clearState();
         this->beginHeightTransition();
-        this->flags = this->flags & ~0xE80;
+        this->flags &= ~0xE80;
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
         in = this->controller_input;
@@ -4315,7 +4315,7 @@ void TBoss1Dragon::update_controlled_hover_state(u32 reason) {
         this->clear_intangible();
         this->setActive();
         this->set_flight_height();
-        this->flags = this->flags & ~0xE80;
+        this->flags &= ~0xE80;
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->controlTimer > 450 ||
@@ -4522,8 +4522,8 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
         this->clear_intangible();
         this->setPhase2();
         this->set_burrow_height();
-        this->flags = this->flags | 0xC00;
-        this->flags = this->flags & 0xFFFFFC7F;
+        this->flags |= 0xC00;
+        this->flags &= 0xFFFFFC7F;
         this->set_invulnerable();
         this->disable_body_collision();
         VecCopy(home, &this->position);
@@ -4545,7 +4545,7 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
         }
         return;
     case ENEMY_STATE_OWNER_UPDATE:
-        this->stateStep = this->stateStep + 1;
+        this->stateStep += 1;
         if (this->stateStep >= 30) {
             this->stateStep = 0;
             in = this->controller_input;
@@ -4573,7 +4573,7 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
         this->position.z = __fmadds(dz, factor, this->position.z);
         dx = newton_sqrtf(horizontal_distance_squared(&this->position, home));
         VecCopy(home, &this->position);
-        this->fallVelocity = this->fallVelocity + dx;
+        this->fallVelocity += dx;
         return;
     case ENEMY_STATE_LEAVE:
         this->moko_hill->stop();
@@ -4642,8 +4642,8 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
         this->clear_intangible();
         this->setPhase2();
         this->set_burrow_height();
-        this->flags = this->flags | 0xC00;
-        this->flags = this->flags & 0xFFFFFC7F;
+        this->flags |= 0xC00;
+        this->flags &= 0xFFFFFC7F;
         this->set_invulnerable();
         this->disable_body_collision();
         this->fallVelocity = 0.0f;
@@ -4672,7 +4672,7 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
         if (this->fallVelocity > 12.0f) {
             this->fallVelocity = 12.0f;
         }
-        this->rootHeight = this->rootHeight + this->fallVelocity;
+        this->rootHeight += this->fallVelocity;
         this->position.x = __fmadds(this->destination_direction.x, this->fallVelocity, this->position.x);
         this->position.z = __fmadds(this->destination_direction.z, this->fallVelocity, this->position.z);
         this->apply_trail_attack();

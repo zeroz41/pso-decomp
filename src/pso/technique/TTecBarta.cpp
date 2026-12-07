@@ -206,9 +206,9 @@ void TTecBarta::init_parameters() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base +
                              tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
+            params.power *= technique_scale_table[TECHNIQUE_BARTA].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);

@@ -755,7 +755,7 @@ u32 get_multiplayer_controller_active_index(int index) {
     for (i = 0; i < index + 1; i = i + 1) {
         connected = TAdMultiPlyChrSelectGC::is_controller_connected(i);
         if (connected == 0) {
-            missing = missing + 1;
+            missing += 1;
         }
     }
     return index - missing & ~(index - missing >> 31);

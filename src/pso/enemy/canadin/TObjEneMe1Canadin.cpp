@@ -560,7 +560,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
         break;
     case 1:
         if (this->core_color.a > 0.0f) {
-            this->core_color.a = this->core_color.a - 0.06f;
+            this->core_color.a -= 0.06f;
         } else {
             this->core_color.a = 0.0f;
             this->fade_mode = 0;

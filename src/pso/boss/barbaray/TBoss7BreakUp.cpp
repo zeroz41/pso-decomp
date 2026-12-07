@@ -45,7 +45,7 @@ s32 BarbaRayBreakupPiece::update() {
     spin = angles[1];
     switch (cur_state) {
     case BARBA_RAY_BREAKUP_PIECE_FLYING:
-        velocity.y = velocity.y - boss7_breakup_gravity;
+        velocity.y -= boss7_breakup_gravity;
         vec3_add_to(&position, &velocity);
         vy = velocity.y;
         if (vy < boss7_breakup_zero) {
@@ -62,23 +62,23 @@ s32 BarbaRayBreakupPiece::update() {
                 }
             }
         }
-        angles[0] = angles[0] + spin;
-        angles[2] = angles[2] + spin * 2;
+        angles[0] += spin;
+        angles[2] += spin * 2;
         break;
     case BARBA_RAY_BREAKUP_PIECE_FADING:
-        velocity.y = velocity.y - boss7_breakup_gravity;
+        velocity.y -= boss7_breakup_gravity;
         vec3_add_to(&position, &velocity);
-        opacity = opacity - boss7_breakup_fade_step;
+        opacity -= boss7_breakup_fade_step;
         if (opacity < boss7_breakup_zero) {
             opacity = boss7_breakup_zero;
             state = BARBA_RAY_BREAKUP_PIECE_FADED;
         }
-        angles[0] = angles[0] + spin;
-        angles[2] = angles[2] + spin * 2;
+        angles[0] += spin;
+        angles[2] += spin * 2;
         break;
     case BARBA_RAY_BREAKUP_PIECE_SINKING:
         position.y = __fmadds(boss7_breakup_gravity, velocity.y, position.y);
-        position.z = position.z + velocity.z;
+        position.z += velocity.z;
         break;
     }
     return sank;

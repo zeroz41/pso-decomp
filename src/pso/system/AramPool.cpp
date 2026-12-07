@@ -119,7 +119,7 @@ void AramPool::merge_free_blocks() {
     while ((n = cur->next) != 0) {
         if (n->addr == cur->addr + cur->size) {
             cur->next = n->next;
-            cur->size = cur->size + n->size;
+            cur->size += n->size;
             if (n->next != 0) {
                 n->next->prev = cur;
             }

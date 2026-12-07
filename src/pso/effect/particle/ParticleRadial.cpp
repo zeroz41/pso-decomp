@@ -138,8 +138,8 @@ void TParticleRadial::render() {
         }
         project_world_to_screen(NULL, &start, &start_screen.x);
         project_world_to_screen(NULL, &end, &end_screen.x);
-        end_screen.x = end_screen.x - start_screen.x;
-        end_screen.y = end_screen.y - start_screen.y;
+        end_screen.x -= start_screen.x;
+        end_screen.y -= start_screen.y;
         sprite.angle = (s16)(RADIANS_TO_ANGLE * atan2_float(end_screen.y, end_screen.x));
         sprite.scale_x = param->streak_width * len;
         sprite.scale_y = param->streak_height * len;
@@ -147,8 +147,8 @@ void TParticleRadial::render() {
         sprite.scale_x = size_x;
         sprite.scale_y = size_y;
     }
-    sprite.scale_x = sprite.scale_x * scale_x;
-    sprite.scale_y = sprite.scale_y * scale_y;
+    sprite.scale_x *= scale_x;
+    sprite.scale_y *= scale_y;
     draw_flags = flags;
     if (draw_flags & 0x200) {
         if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {

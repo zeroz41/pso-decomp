@@ -27,7 +27,7 @@ void TWindowLayoutCountingNumber::update() {
         if (fabs_float(distance) < fabs_float(this->step)) {
             this->current = this->target;
         } else {
-            this->current = this->current + this->step;
+            this->current += this->step;
         }
         this->value = (s32)this->current;
     }
@@ -60,7 +60,7 @@ void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
         this->target = (f32)value;
         target = this->target;
         delta = target - this->current;
-        delta = delta / frames;
+        delta /= frames;
         if (fabs_float(delta) < 1.0f) {
             if (delta > 0.0f) {
                 delta = 1.0f;

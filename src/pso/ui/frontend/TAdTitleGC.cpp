@@ -77,9 +77,9 @@ TAdTitleGC::~TAdTitleGC() {}
 
 void TAdTitleGC::run_task() {
     if (frames < 10) {
-        frames = frames + 1;
+        frames += 1;
     }
-    alpha = alpha + 0xC;
+    alpha += 0xC;
     if (alpha > 0xFF) {
         alpha = 0xFF;
     }

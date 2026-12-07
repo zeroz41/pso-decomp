@@ -732,7 +732,7 @@ s32 TQuestListVM::update_load_status() {
     card_mask = 0;
     do {
         if (TAdPlayerLoadGC::probe_card_slot(slot) != 0) {
-            card_mask = card_mask | (1 << slot);
+            card_mask |= 1 << slot;
         }
         slot += 1;
     } while (slot < 2);

@@ -82,7 +82,7 @@ void TCameraOrbit::update_orbit_camera() {
             }
             distance = new_distance;
         } else if (buttons & BUTTON_R) {
-            new_distance = new_distance - 2.0f;
+            new_distance -= 2.0f;
             if (new_distance < 15.0f) {
                 new_distance = 15.0f;
             }

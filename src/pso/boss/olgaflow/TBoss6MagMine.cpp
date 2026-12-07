@@ -223,7 +223,7 @@ void TBoss6MagMine::state_2() {
     if (frame >= 10.0f) {
         motion_frame = frame - 10.0f;
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
     if (state_timer >= 150) {
         state = 3;
     }
@@ -347,7 +347,7 @@ void TBoss6MagMine::copy_pos() {
 }
 
 void TBoss6MagMine::run_hit_reaction() {
-    actorFlags = actorFlags & ~ACTOR_FLAG_HIT;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
 }
 

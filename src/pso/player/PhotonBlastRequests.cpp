@@ -12,7 +12,7 @@ int PhotonBlastRequest::get_slot_count() {
 }
 
 void PhotonBlastRequestSlot::add_amount(s32 n) {
-    amount = amount + n;
+    amount += n;
 }
 
 void PhotonBlastRequestSlot::set_client_id(u16 id) {

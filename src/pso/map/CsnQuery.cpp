@@ -308,7 +308,7 @@ CsnGroup *select_ground_query_groups(Vec *position, u32 mask) {
             zDelta = group->center.z - position->z;
             dz = zDelta;
             r = group->radius;
-            r = r * r;
+            r *= r;
             dx = group->center.x - position->x;
             zSquared = dz * dz;
             if (__fmadds(dx, dx, zSquared) <= r) {

@@ -271,12 +271,12 @@ void TObjEneBeastBase::beast_idle_update() {
         diff = other->child_count - child_count;
         if (diff > 1) {
             link_chain_nodes(other, this);
-            child_count = child_count + 1;
-            other->child_count = other->child_count - 1;
+            child_count += 1;
+            other->child_count -= 1;
         } else if (diff < -1) {
             link_chain_nodes(this, other);
-            child_count = child_count - 1;
-            other->child_count = other->child_count + 1;
+            child_count -= 1;
+            other->child_count += 1;
         }
     }
     dist = horizontal_distance_squared(&position, &home_position);

@@ -755,7 +755,7 @@ void TObjEneDelDepth::init_depth() {
     this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         // Reverses the turn direction (multiplies by -1).
-        this->turnSpeed = this->turnSpeed * 0xFFFFFFFF;
+        this->turnSpeed *= 0xFFFFFFFF;
     }
     this->motionController->set_motion(0);
     this->set_draw_mode(2);
@@ -765,7 +765,7 @@ void TObjEneDelDepth::update_spin_search() {
     Vec sp;
     s32 r = 0;
     s32 t;
-    this->rotation.y = this->rotation.y + this->turnSpeed;
+    this->rotation.y += this->turnSpeed;
     if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
         t = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
@@ -773,7 +773,7 @@ void TObjEneDelDepth::update_spin_search() {
             r = 1;
         }
     }
-    this->timer = this->timer - 1;
+    this->timer -= 1;
     if (r != 0 || this->timer < 0) {
         this->set_action_state(9);
     }

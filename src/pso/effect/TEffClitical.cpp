@@ -110,7 +110,7 @@ void TEffClitical::run_task() {
         return;
     }
     approach_vector_in_place(&scale, &target_scale, 0.2f);
-    frame = frame + 1;
+    frame += 1;
     if (frame >= 7) {
         frame = 0;
     }

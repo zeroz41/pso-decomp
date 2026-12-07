@@ -204,7 +204,7 @@ void TObjCityDoorBase::city_door_tick_opening() {
         city_door_play_close_sound();
         return;
     }
-    frame = frame + params->speed;
+    frame += params->speed;
     if (frame >= end_frame) {
         frame = end_frame;
         phase = 2;

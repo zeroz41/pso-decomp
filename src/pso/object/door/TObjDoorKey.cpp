@@ -143,7 +143,7 @@ void TObjDoorKey::update_switch_off() {
 }
 
 void TObjDoorKey::update_switch_on() {
-    pad_F4 = pad_F4 + 0x14;
+    pad_F4 += 0x14;
     spin_angle = (spin_angle + 0x200);
 }
 

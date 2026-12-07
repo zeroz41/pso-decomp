@@ -956,7 +956,7 @@ void TObjEneSlimeOne::init_slime_state() {
     this->turn_speed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         // Reverses the turn direction (multiplies by -1).
-        this->turn_speed = this->turn_speed * 0xFFFFFFFF;
+        this->turn_speed *= 0xFFFFFFFF;
     }
     animation->set_state(1);
     set_display_mode(2);
@@ -966,7 +966,7 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
     Vec sp;
     s32 r = 0;
     s32 t;
-    this->rotation.y = this->rotation.y + this->turn_speed;
+    this->rotation.y += this->turn_speed;
     if (find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
         t = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
@@ -974,7 +974,7 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
             r = 1;
         }
     }
-    this->state_timer = this->state_timer - 1;
+    this->state_timer -= 1;
     if (r != 0 || this->state_timer < 0) {
         set_state(9);
     }

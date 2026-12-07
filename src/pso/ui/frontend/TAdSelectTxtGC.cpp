@@ -72,7 +72,7 @@ void TAdSelectTxtGC::init_slot_entries(TAdSelectTxtLayout *layout, s32 value) {
 TAdSelectTxtGC::~TAdSelectTxtGC() {}
 
 void TAdSelectTxtGC::run_task() {
-    spawn_count = spawn_count + 1;
+    spawn_count += 1;
     if (spawn_count % 3 == 0 && spawn_count / 3 < 8) {
         lines[spawn_count / 3] = new TAdSelectTxtSubGC(this, &entries[spawn_count / 3]);
     }

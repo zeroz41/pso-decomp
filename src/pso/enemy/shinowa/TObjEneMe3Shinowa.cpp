@@ -824,7 +824,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
             node_world_y = this->get_node_world_y();
             this->advance_animation();
             this->state_value = this->get_node_world_y();
-            this->body_y = this->body_y + (node_world_y - this->state_value);
+            this->body_y += node_world_y - this->state_value;
             this->rotation.y += ANGLE_DEGREES(180);
             this->state_step = 1;
             this->body_offset_y = this->body_y - this->position.y;
@@ -839,9 +839,9 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
             if (this->move_speed < -5.0f) {
                 this->move_speed = -5.0f;
             }
-            this->body_y = this->body_y + this->move_speed;
+            this->body_y += this->move_speed;
             new_node_y = this->get_node_world_y();
-            this->body_y = this->body_y - (new_node_y - this->state_value);
+            this->body_y -= new_node_y - this->state_value;
             this->state_value = new_node_y;
             if (this->body_y < this->position.y) {
                 this->body_y = this->position.y;

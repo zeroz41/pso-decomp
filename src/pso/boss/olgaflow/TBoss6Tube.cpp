@@ -95,7 +95,7 @@ void TBoss6Tube::run_task() {
 }
 
 void TBoss6Tube::update_timer() {
-    timer = timer + 1;
+    timer += 1;
     if ((s32)timer >= 270) {
         timer = 0;
         state = BOSS6_TUBE_STATE_WARP;
@@ -118,7 +118,7 @@ void TBoss6Tube::update_wobble() {
         scroll_speed = 0;
         scroll_phase = (s32)((f32)scroll_phase + __fmsubs(13107.0f, (1.0f / 32768.0f) * (f32)rand(), 6553.0f));
     }
-    scroll_phase = scroll_phase + scroll_speed;
+    scroll_phase += scroll_speed;
     TBoss6Tube::scroll_delta = 0.0f;
     TBoss6Tube::previous_scroll_phase = scroll_phase;
 }
@@ -127,13 +127,13 @@ void TBoss6Tube::update_wobble() {
 
 // Speeds the scroll up by 58 per frame (capped at 13107) with a +-7.5% jitter.
 void TBoss6Tube::accelerate_scroll() {
-    scroll_speed = scroll_speed + 58;
+    scroll_speed += 58;
     if (scroll_speed > 13107) {
         scroll_speed = 13107;
     }
     scroll_speed = scroll_speed + (s32)((0.075f * (2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f))) *
                                         fabs_float((f32)scroll_speed));
-    scroll_phase = scroll_phase + scroll_speed;
+    scroll_phase += scroll_speed;
 }
 
 void TBoss6Tube::reset_state() {

@@ -214,19 +214,19 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     f32 y = (f32)(ending_hex_point->y * 25);
     NJS_POINT2 ctr = ending_hex_screen_center[0];
     ang = hex_line_params.angle;
-    p.x = p.x - ctr.x;
+    p.x -= ctr.x;
     p.y = y;
-    p.y = p.y - ctr.y;
+    p.y -= ctr.y;
     s = sin_table_lookup(ang);
     c = cos_table_lookup(hex_line_params.angle);
     sc = hex_line_params.scale;
     NJS_POINT2 q = p;
     p.x = __fmsubs(c, q.x, s * q.y);
     p.y = __fmadds(s, q.x, c * q.y);
-    p.x = p.x * sc;
-    p.y = p.y * sc;
-    p.x = p.x + ctr.x;
-    p.y = p.y + ctr.y;
+    p.x *= sc;
+    p.y *= sc;
+    p.x += ctr.x;
+    p.y += ctr.y;
     copy_vec2(out, &p);
     return 1;
 }
@@ -241,7 +241,7 @@ void handle_6x92(game_subcommand *subcommand) {
     TAdGameStartGC::bswap_6x92(cmd);
     idx = static_cast<s32>(cmd->client_id);
     v = cmd->value;
-    idx = idx % 4;
+    idx %= 4;
     if (get_player_by_client_id(idx) != NULL) {
         switch (idx) {
         case 0:

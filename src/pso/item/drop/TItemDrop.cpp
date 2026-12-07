@@ -165,7 +165,7 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
             default:
                 m = get_max_tech_level(p);
                 if (m != 0) {
-                    it->data1.data_u8[2] = it->data1.data_u8[2] % m;
+                    it->data1.data_u8[2] %= m;
                 } else {
                     it->data1.data_u8[2] = 0;
                 }

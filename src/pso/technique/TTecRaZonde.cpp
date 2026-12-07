@@ -103,9 +103,9 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
     for (j = 0; j < 7; j++) {
         VecCopy(&a, &bolt_points[j]);
         VecCopy(&b, &bolt_points[j + 1]);
-        b.x = b.x - a.x;
-        b.y = b.y - a.y;
-        b.z = b.z - a.z;
+        b.x -= a.x;
+        b.y -= a.y;
+        b.z -= a.z;
         len = vector_length(&b);
         if (0.0f != len) {
             normalize_vector(&b);
@@ -212,9 +212,9 @@ void TTecRaZonde::calc_damage() {
                              tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
+        params.power *= technique_scale_table[TECHNIQUE_RAZONDE].power;
     }
 }
 

@@ -462,14 +462,14 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     case ENEMY_STATE_UPDATE:
         body_center.x = __fmadds(throw_dir.x, throw_speed, body_center.x);
         body_center.z = __fmadds(throw_dir.z, throw_speed, body_center.z);
-        throw_distance_left = throw_distance_left - throw_speed;
+        throw_distance_left -= throw_speed;
         if (throw_distance_left < drop_distance) {
-            fall_speed = fall_speed - 0.2f;
-            body_center.y = body_center.y + fall_speed;
+            fall_speed -= 0.2f;
+            body_center.y += fall_speed;
             if (rotation.x >= ANGLE_DEGREES(180)) {
                 rotation.x = ANGLE_DEGREES(180);
             } else {
-                tilt = tilt + 768;
+                tilt += 768;
                 rotation.x = tilt + ANGLE_DEGREES(90);
             }
         } else {
@@ -511,7 +511,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
     case ENEMY_STATE_UPDATE:
         switch (step) {
         case 0:
-            spike_angle = spike_angle + 0x280;
+            spike_angle += 0x280;
             if (spike_angle >= ANGLE_DEGREES(80)) {
                 spike_angle = ANGLE_DEGREES(80);
                 step = 1;
@@ -519,7 +519,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
             }
             break;
         case 1:
-            timer = timer - 1;
+            timer -= 1;
             if (timer <= 0) {
                 step = 2;
             }

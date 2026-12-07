@@ -251,9 +251,9 @@ void TAdChrSelPlayerGC::run_task() {
             pending_state = 0;
         } else {
             if (spin_model == 1) {
-                rotation.y = rotation.y - 0x100;
+                rotation.y -= 0x100;
             }
-            animation_ticks = animation_ticks + 1;
+            animation_ticks += 1;
             t = animation_ticks;
             if (t == 900 || t == 1800) {
                 set_cursor_index_1();

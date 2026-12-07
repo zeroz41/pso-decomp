@@ -886,8 +886,8 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                 burst_emitter->set_position(node_points);
             }
             burst_start_angle = rotation.y;
-            rotation.y = rotation.y + morfos_param_table->charge_spin_step;
-            step_timer = step_timer + 1;
+            rotation.y += morfos_param_table->charge_spin_step;
+            step_timer += 1;
             if (step_timer >= morfos_param_table->charge_frames) {
                 step = 1;
                 counter = 0;
@@ -941,7 +941,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case 4:
             if (test_motion_held()) {
                 requested_action = 0;
-                counter = counter + 1;
+                counter += 1;
                 if (game_difficulty_selection == DIFFICULTY_ULTIMATE ||
                     game_difficulty_selection == DIFFICULTY_VERY_HARD) {
                     if (counter >= 5) {
@@ -953,7 +953,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                     break;
                 }
                 burst_start_angle = rotation.y;
-                rotation.y = rotation.y + morfos_param_table->attack_turn_step;
+                rotation.y += morfos_param_table->attack_turn_step;
                 step = 1;
             }
             break;

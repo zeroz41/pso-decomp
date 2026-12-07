@@ -1133,11 +1133,11 @@ void TBoss7DeRolLeC::run_hit_reaction() {
     s32 damage;
     damage = hpmax - hp;
     if (state_flags & 8) {
-        body_hp = body_hp - damage;
+        body_hp -= damage;
         spawn_offset_particle(&bodies->center, 2.0f, 8.0f);
         play_sound_at(0x3B213, &sound_origins[0]);
     } else {
-        shell_hp = shell_hp - damage;
+        shell_hp -= damage;
         if (shell_hp < 0) {
             shell_hp = 0;
             set_hooked_effect_target();
@@ -1407,7 +1407,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
             speed = -4.0f;
         }
         motion_z.speed = speed;
-        motion_z.travelled = motion_z.travelled + speed;
+        motion_z.travelled += speed;
         if (motion_x.travelled > 30.0f) {
             travel_step_xz = 3;
         }
@@ -1511,7 +1511,7 @@ void TBoss7DeRolLeC::clear_all_intangible() {
 }
 
 void TBoss7DeRolLeC::apply_damage_and_set_effect(s32 damage, u16) {
-    body_hp = body_hp - (s32)(0.5f * (f32)damage);
+    body_hp -= (s32)(0.5f * (f32)damage);
     play_sound_at(0x3B213, &position);
 }
 
@@ -1762,7 +1762,7 @@ void TBoss7DeRolLeC::update_projectile_spawns() {
         } else {
             play_persistent_sound_at(0x3A303, &sound_origins[2]);
         }
-        loop_sound_frames = loop_sound_frames + 1;
+        loop_sound_frames += 1;
     }
     if (state_flags & 0x200) {
         play_persistent_sound_at(0x39F08, &sound_origins[0]);
@@ -2515,7 +2515,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                         }
                         v.x = __fnmsubs(state_floats[0], __fmadds(20.0f, random_ratio(), 40.0f), v.x);
                         v.y = -5.0f;
-                        v.z = v.z + __fmadds(20.0f, calc_elapsed_scaled(), 70.0f);
+                        v.z += __fmadds(20.0f, calc_elapsed_scaled(), 70.0f);
                         spawn_splash_particle(&v);
                     }
                 } else if (f >= 41.0f && f <= 46.0f && state_ints[2] >= 3) {
@@ -2524,40 +2524,40 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                     VecCopy(&v, &position);
                     v.x = __fmadds(state_floats[0], __fmadds(20.0f, random_ratio(), 20.0f), v.x);
                     v.y = -5.0f;
-                    v.z = v.z + __fmadds(60.0f, calc_elapsed_scaled(), 10.0f);
+                    v.z += __fmadds(60.0f, calc_elapsed_scaled(), 10.0f);
                     spawn_splash_particle(&v);
                 }
             }
             switch (state_ints[1]) {
             case 0:
                 state_floats[3] -= 0.2f;
-                position.z = position.z + state_floats[3];
+                position.z += state_floats[3];
                 break;
             case 1:
-                position.x = position.x + state_floats[4];
-                position.z = position.z + state_floats[3];
+                position.x += state_floats[4];
+                position.z += state_floats[3];
                 break;
             case 2:
-                position.x = position.x + state_floats[4];
-                state_floats[3] = state_floats[3] + state_floats[5];
-                position.z = position.z + state_floats[3];
+                position.x += state_floats[4];
+                state_floats[3] += state_floats[5];
+                position.z += state_floats[3];
                 state_floats[1] = calc_node_height();
                 break;
             case 3:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 frame -= 0.19999999f;
-                body_offset.y = body_offset.y + state_floats[1];
-                state_floats[1] = state_floats[1] - state_floats[2];
-                position.z = position.z + state_floats[3];
+                body_offset.y += state_floats[1];
+                state_floats[1] -= state_floats[2];
+                position.z += state_floats[3];
                 break;
             case 4:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 update_wobble_angle();
                 motion_z.advance();
                 position.z = state_floats[3] - motion_z.travelled;
                 break;
             case 5:
-                position.x = position.x + state_floats[4];
+                position.x += state_floats[4];
                 update_wobble_angle();
                 motion_z.advance();
                 position.z = state_floats[3] - motion_z.travelled;
@@ -2913,11 +2913,11 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         case 0:
         case 1:
         case 2:
-            state_floats[5] = state_floats[5] + state_floats[4];
+            state_floats[5] += state_floats[4];
             if (state_floats[5] < -7.0f) {
                 state_floats[5] = -7.0f;
             }
-            position.z = position.z + state_floats[5];
+            position.z += state_floats[5];
             break;
         case 3: {
             f32 t = frame - 6.0f;

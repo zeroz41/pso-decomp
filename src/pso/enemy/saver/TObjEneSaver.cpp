@@ -1094,7 +1094,7 @@ void TObjEneSaver::state_nail() {
             if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
                 f32 damage = target->receive_physical_attack(this, 1.0f);
                 target->apply_knockback_from_attacker(this, damage);
-                guard_hp = guard_hp + damage;
+                guard_hp += damage;
                 particle_type = 0x10E;
                 if (guard_hp_max < guard_hp) {
                     guard_hp = guard_hp_max;

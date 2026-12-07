@@ -320,7 +320,7 @@ TSlicerHistory::TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARG
 }
 
 void TSlicerHistory::run_task() {
-    color.a = color.a - 0.2f;
+    color.a -= 0.2f;
     if (color.a < 0.0f) {
         color.a = 0.0f;
         queue_destruction();

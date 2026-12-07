@@ -163,7 +163,7 @@ void TObjMotion::set_animation(s16 action) {
     play_mode = entry->mode;
     frame_count = current_motion->nbFrame;
     frame = 0.0f;
-    motion_flags = motion_flags & ~MOTION_BLENDING;
+    motion_flags &= ~MOTION_BLENDING;
     action_flags = entry->flags;
     blend.motion[0] = current_motion;
     blend.frame[0] = 0.0f;
@@ -216,7 +216,7 @@ void TObjMotion::change_action(s16 action) {
         }
     } else {
         if (frame >= frame_count - 1.0f) {
-            frame = frame - 1.0f;
+            frame -= 1.0f;
         }
         play_mode = MOTION_MODE_BLEND;
         motion_flags |= MOTION_BLENDING | MOTION_STARTED_BLEND;

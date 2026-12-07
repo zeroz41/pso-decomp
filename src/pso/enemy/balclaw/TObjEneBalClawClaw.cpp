@@ -433,7 +433,7 @@ void TObjEneBalClawClaw::update_attack() {
         break;
     }
     case 3:
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             reset_active_state();
         }

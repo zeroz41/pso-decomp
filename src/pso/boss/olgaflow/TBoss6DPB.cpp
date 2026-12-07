@@ -54,7 +54,7 @@ TBoss6DPB::~TBoss6DPB() {}
 
 void TBoss6DPB::run_task() {
     if (TObjEneDD::query_teammate_state() == 0) {
-        frame = frame + 1;
+        frame += 1;
         if ((f32)frame > 5.0f) {
             apply_shower_damage_to_players();
             play_sound_effect(0x40069411, &position, 0, 0);

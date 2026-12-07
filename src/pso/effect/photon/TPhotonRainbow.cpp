@@ -39,7 +39,7 @@ TPhotonRainbow::TPhotonRainbow(TObject *parent, const Vec *pos, s32 boss_area) :
 TPhotonRainbow::~TPhotonRainbow() {}
 
 void TPhotonRainbow::run_task() {
-    rotation.y = rotation.y + ANGLE_DEGREES(1);
+    rotation.y += ANGLE_DEGREES(1);
 }
 
 void TPhotonRainbow::render() {

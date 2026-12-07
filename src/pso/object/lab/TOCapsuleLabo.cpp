@@ -55,7 +55,7 @@ TOCapsuleLabo::~TOCapsuleLabo() {
 }
 
 void TOCapsuleLabo::animate() {
-    spin_angle = spin_angle + ANGLE_DEGREES(3);
+    spin_angle += ANGLE_DEGREES(3);
 }
 
 // The body, its first child the lid (turned by spin_angle) and the lid's

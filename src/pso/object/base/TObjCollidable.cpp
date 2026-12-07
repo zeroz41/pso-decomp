@@ -191,16 +191,16 @@ void TObjCollidable::check_object_collisions() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & 0xFFB7FFFF;
+        body->flags &= 0xFFB7FFFF;
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL && player->entity_id < 0x1000U) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL) {
-                    bodies->flags = bodies->flags | 0x80000;
+                    bodies->flags |= 0x80000;
                     if (!check_body_flag_pair(bodies->flags, contact->flags) &&
                         respond_to_body_contact(this, player, contact) != 0) {
-                        bodies->flags = bodies->flags | 0x400000;
+                        bodies->flags |= 0x400000;
                     }
                 }
             }
@@ -241,14 +241,14 @@ void TObjCollidable::update_enemy_collision_flags() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & 0xFEDFFFFF;
+        body->flags &= 0xFEDFFFFF;
         for (j = registered_player_count + registered_enemy_count; j < entity_table_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
                     respond_to_body_contact(this, player, contact) != 0) {
-                    bodies->flags = bodies->flags | 0x01200000;
+                    bodies->flags |= 0x01200000;
                 }
             }
         }
@@ -302,7 +302,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
     s32 i;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags = body->flags & 0xFFEFFFFF;
+        body->flags &= 0xFFEFFFFF;
         for (i = 0; i < entity_table_count; i++) {
             actor = entity_table[i];
             if (actor == NULL) {
@@ -310,7 +310,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
             }
             u16 actor_id = actor->get_entity_id();
             if (actor_id >= 0x1000U && actor_id < 0x4000U && check_actor_body_contact(actor, 100.0f) != NULL) {
-                bodies->flags = bodies->flags | 0x100000;
+                bodies->flags |= 0x100000;
             }
         }
     }

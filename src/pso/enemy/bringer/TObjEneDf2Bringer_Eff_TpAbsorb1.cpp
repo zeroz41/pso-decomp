@@ -184,7 +184,7 @@ void TObjEneDf2BringerRing::run_task() {
         update_vertex_positions();
         break;
     case 1:
-        alpha = alpha - 0.05f;
+        alpha -= 0.05f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
             queue_destruction();

@@ -290,7 +290,7 @@ void TOChatSensorCapture::run_task() {
     s32 i = 0;
     do {
         if (lifetime[i] != 0) {
-            lifetime[i] = lifetime[i] - 1;
+            lifetime[i] -= 1;
             if (lifetime[i] == 0)
                 memset(messages[i], 0, sizeof(messages[i]));
         }

@@ -204,7 +204,7 @@ void TObjEneRe4Bit::update_homing_velocity() {
     Vec dir;
     f32 s;
     VecCopy(&dir, anchor);
-    dir.y = dir.y + lift_height;
+    dir.y += lift_height;
     subtract_vector(&dir, &body_center);
     s = 0.01f * normalize_vector_safe(&dir);
     homing_velocity.x = 0.9f * __fmadds(dir.x, s, homing_velocity.x);
@@ -415,7 +415,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
                 this->state_step = 1;
                 this->cast_state = 2;
             }
-            this->rotation.y = this->rotation.y + 0x1800;
+            this->rotation.y += 0x1800;
             break;
         }
         this->update_homing_velocity();
@@ -446,7 +446,7 @@ void TObjEneRe4Bit::update_lower_state(s32 reason) {
         if (this->lift_height < 0.0f) {
             this->lift_height = 0.0f;
         }
-        this->rotation.y = this->rotation.y - 0x1800;
+        this->rotation.y -= 0x1800;
         this->update_homing_velocity();
         this->update_position_flag();
         break;
@@ -464,11 +464,11 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         }
         return;
     case ENEMY_STATE_UPDATE:
-        this->state_step = this->state_step + 1;
+        this->state_step += 1;
         VecCopy(&this->body_center, this->anchor);
-        this->body_center.y = this->body_center.y + this->lift_height;
-        this->body_center.x = this->body_center.x + calc_elapsed_scaled();
-        this->body_center.z = this->body_center.z + calc_elapsed_scaled();
+        this->body_center.y += this->lift_height;
+        this->body_center.x += calc_elapsed_scaled();
+        this->body_center.z += calc_elapsed_scaled();
         this->update_ground_contact();
         return;
     case ENEMY_STATE_LEAVE:
@@ -493,7 +493,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
         }
         break;
     case ENEMY_STATE_UPDATE:
-        this->state_step = this->state_step + 1;
+        this->state_step += 1;
         if (this->state_step >= 900) {
             flags = this->behavior_flags;
             if (!(flags & 0x10)) {

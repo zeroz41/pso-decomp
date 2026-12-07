@@ -84,7 +84,7 @@ void update_gba_joyboot_transfer(void) {
                 gba_joyboot_states[0].phase = 3;
             }
             GbaJoybootState *q = gba_joyboot_states;
-            q->timeout_counter = q->timeout_counter + 1;
+            q->timeout_counter += 1;
             if ((f32)q->timeout_counter >= 120.0f) {
                 gba_joyboot_states[0].timeout_counter = 120;
                 gba_download_state = 2;
@@ -100,7 +100,7 @@ void update_gba_joyboot_transfer(void) {
 }
 
 void probe_gba_device(void) {
-    gba_joyboot_states[0].probe_counter = gba_joyboot_states[0].probe_counter + 1;
+    gba_joyboot_states[0].probe_counter += 1;
     if (SIProbe(3) == SI_GBA) {
         gba_joyboot_states[0].probe_counter = 0;
         gba_joyboot_states[0].device_present = 1;
@@ -233,7 +233,7 @@ void gba_joyboot_transfer_callback(s32 channel, s32 status) {
         break;
     }
     GbaJoybootState *q = gba_joyboot_states;
-    q->timeout_counter = q->timeout_counter + 1;
+    q->timeout_counter += 1;
     if ((f32)q->timeout_counter >= 120.0f) {
         gba_joyboot_states[0].timeout_counter = 120;
         gba_download_state = 2;

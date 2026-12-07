@@ -186,7 +186,7 @@ void TBoss6Mag::run_task() {
         spawn_trap_by_stat();
         update_state_effects();
         update_effect_positions();
-        frame_counter = frame_counter + 1;
+        frame_counter += 1;
     }
 }
 
@@ -623,9 +623,9 @@ void TBoss6Mag::apply_random_drift() {
     if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
         k *= chase_speed_scale;
     }
-    v.x = v.x * k;
-    v.y = v.y * k;
-    v.z = v.z * k;
+    v.x *= k;
+    v.y *= k;
+    v.z *= k;
     vec3_add_to(&position, &v);
 }
 

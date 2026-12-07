@@ -310,8 +310,8 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
         quad.depth = z;
         quad.x = x - __fmadds(sx, c, sy * s);
         quad.y = y - __fmadds(-sx, s, sy * c);
-        sy = sy + sy;
-        sx = sx + sx;
+        sy += sy;
+        sx += sx;
         quad.edge_a_x = sx * c;
         quad.edge_a_y = -sx * s;
         quad.edge_b_x = sy * s;

@@ -383,7 +383,7 @@ s32 TOHangceilingCaveBase::has_hit_player(TObjPlayer *player) {
 }
 
 void TOHangceilingCaveBase::advance_frame() {
-    frame = frame + play_speed;
+    frame += play_speed;
     if (frame_count < frame) {
         frame = 0.0f;
     }
@@ -406,7 +406,7 @@ void TOHangceilingCave01Normal::update_state() {
     switch (mode) {
     case 0:
         if (0.0f < wait_timer) {
-            wait_timer = wait_timer - 1.0f;
+            wait_timer -= 1.0f;
             return;
         }
         set_mode(1);

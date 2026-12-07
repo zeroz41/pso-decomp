@@ -32,7 +32,7 @@ TChCrTagInformationStr::~TChCrTagInformationStr() {}
 
 void TChCrTagInformationStr::run_task() {
     s32 remaining;
-    frame = frame + 1;
+    frame += 1;
     if (state != 2 && tag_index != char_creation_tag_info_selected_index) {
         state = 2;
     }

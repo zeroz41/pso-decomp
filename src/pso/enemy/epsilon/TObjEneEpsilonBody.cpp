@@ -736,7 +736,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
             play_persistent_sound(0x4003A349, this, &position, 0, 0);
             break;
         case 2:
-            effect_scale = effect_scale - 0.033333335f;
+            effect_scale -= 0.033333335f;
             if (effect_scale <= 0.0f) {
                 effect_scale = 0.0f;
                 action_step = 3;

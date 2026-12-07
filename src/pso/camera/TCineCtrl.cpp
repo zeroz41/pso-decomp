@@ -79,8 +79,8 @@ void TCineCtrl::begin_letterbox_hide(Callback on_done) {
 
 void TCineCtrl::update_letterbox_hide() {
     Callback done;
-    alpha = alpha - 8.0f;
-    bar_height = bar_height - 2.0f;
+    alpha -= 8.0f;
+    bar_height -= 2.0f;
     if (alpha <= 0.0f) {
         alpha = 0.0f;
     }

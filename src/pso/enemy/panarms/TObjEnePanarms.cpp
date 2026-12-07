@@ -480,7 +480,7 @@ void TObjEnePanarms::turn_toward_target(s32 max_step) {
         if (entity_id & 1) {
             max_step *= -1;
         }
-        rotation.y = rotation.y + max_step;
+        rotation.y += max_step;
         return;
     }
     rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
@@ -1103,7 +1103,7 @@ void TObjEnePanarms::enter_spin() {
     this->collision_body_parts->flags |= 1;
     clear_actor_flags(0x04040000U);
     this->state_timer = 30;
-    this->spin_count = this->spin_count + 1;
+    this->spin_count += 1;
     set_requested_action(11);
 }
 

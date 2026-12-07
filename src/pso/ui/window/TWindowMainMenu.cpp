@@ -439,7 +439,7 @@ void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
 
     player = get_player_by_client_id(this->client_index);
     if (player != 0) {
-        menu_flags = menu_flags | 1;
+        menu_flags |= 1;
         active_entries = entries;
         submenu_depth = 0;
         update_keyboard_card_state();

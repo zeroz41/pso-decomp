@@ -162,7 +162,7 @@ void TPhotonPilla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     frame = timer;
     if (80.0f == frame || 82.0f == frame || 84.0f == frame || 86.0f == frame || 88.0f == frame || 90.0f == frame) {

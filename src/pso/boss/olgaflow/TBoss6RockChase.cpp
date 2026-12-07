@@ -74,12 +74,12 @@ void TBoss6RockChase::run_task() {
             this->delay = delay - 1;
             return;
         }
-        rotation.y = rotation.y + spin_speed;
+        rotation.y += spin_speed;
         fall_speed += -0.9375f;
         if (fall_speed < -11.25f) {
             fall_speed = -11.25f;
         }
-        position.y = position.y + fall_speed;
+        position.y += fall_speed;
         if (position.y <= 0.0f) {
             position.y = 0.0f;
             fall_speed = 0.0f;

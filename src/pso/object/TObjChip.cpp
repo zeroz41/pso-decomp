@@ -195,7 +195,7 @@ void TObjChip::tick_chips() {
             active++;
         }
         c->velocity.x = __fmadds(-c->velocity.x, params.drag, c->velocity.x);
-        c->velocity.y = c->velocity.y + __fmsubs(0.1f, -c->velocity.y, params.gravity);
+        c->velocity.y += __fmsubs(0.1f, -c->velocity.y, params.gravity);
         c->velocity.z = __fmadds(-c->velocity.z, params.drag, c->velocity.z);
         c->pos.x += c->velocity.x;
         c->pos.y += c->velocity.y;
@@ -234,7 +234,7 @@ void TObjChip::draw_chips() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            model_render_flags = model_render_flags | 0x810;
+            model_render_flags |= 0x810;
             set_chunk_material_override_pair(-1, NJD_FST_UA);
             for (s32 i = 0; i < params.count; i++, c++) {
                 NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
@@ -265,7 +265,7 @@ void TObjChip::draw_chips() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags = model_render_flags | 0x810;
+        model_render_flags |= 0x810;
         set_chunk_material_override_pair(-1, NJD_FST_UA);
         for (s32 i = 0; i < params.count; i++, c++) {
             NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };

@@ -39,7 +39,7 @@ void TCameraVolOptFollow::run_task() {
     } else {
         update_target_follow();
     }
-    flags = flags | FLAG_SMOOTH_TARGET_HEIGHT;
+    flags |= FLAG_SMOOTH_TARGET_HEIGHT;
 }
 
 TCameraController *TCameraVolOptFollow::create() {
@@ -55,9 +55,9 @@ void TCameraVolOptFollow::update_follow_settings() {
     to_target.z = camera_ctrl_instance->tgt.z - target.z;
     at_rate = (0.7f * vector_length(&to_target)) / 100.0f;
     if (predict_obstruction() != 0) {
-        follow_flags = follow_flags | 1;
+        follow_flags |= 1;
     } else {
-        follow_flags = follow_flags & ~1;
+        follow_flags &= ~1;
     }
     target_offset.x = 0.0f;
     target_offset.y = 19.8f;

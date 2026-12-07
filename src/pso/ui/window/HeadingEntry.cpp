@@ -33,7 +33,7 @@ HeadingEntry::HeadingEntry(f32 *position, const char *title, s8 entry_state, s32
 HeadingEntry::~HeadingEntry() {}
 
 void HeadingEntry::advance_reveal() {
-    reveal_pos = reveal_pos + reveal_step;
+    reveal_pos += reveal_step;
 }
 
 void HeadingEntry::draw(WindowDrawContext *context) {

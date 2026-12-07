@@ -224,7 +224,7 @@ void TWindowInputNumber::refresh_digit_entries() {
         entry = (TWindowLayoutNumber *)get_array_entry(i);
         entry->value = rest % 10;
         entry->calc_size();
-        rest = rest / 10;
+        rest /= 10;
         i++;
     } while ((u32)i < 6U);
 }

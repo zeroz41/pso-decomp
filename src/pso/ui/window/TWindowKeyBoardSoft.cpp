@@ -475,7 +475,7 @@ f32 TWindowKeyBoardSoft::get_key_reveal_ratio(WindowDrawContext *context, f32 x,
     if (v <= 0.0f) {
         return 0.0f;
     }
-    v = v / (width + height);
+    v /= width + height;
     if (v >= 1.0f) {
         v = 1.0f;
     }
@@ -543,11 +543,11 @@ void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
         calc_cursor_step(&first_page, &last_page);
         if (test_pressed_buttons_packed(controller, BUTTON_R)) {
             this->page_slide = 10.0f;
-            layout_page = layout_page + 1;
+            layout_page += 1;
         }
         if (test_pressed_buttons_packed(controller, BUTTON_L)) {
             this->page_slide = -10.0f;
-            layout_page = layout_page - 1;
+            layout_page -= 1;
         }
         if (layout_page < first_page) {
             layout_page = last_page;

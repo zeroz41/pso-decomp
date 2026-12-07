@@ -276,7 +276,7 @@ void KeyboardKeyState::append_next_char_global() {
 
 void KeyboardKeyState::append_next_char() {
     s32 i = 0;
-    reports = reports + 1;
+    reports += 1;
     do {
         if (append_char(i) != 0) {
             return;

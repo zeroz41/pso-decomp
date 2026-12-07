@@ -111,7 +111,7 @@ void queue_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 sca
         photon_blast_hit_queue[photon_blast_hit_count].value = entry->power;
         photon_blast_hit_queue[photon_blast_hit_count].identity = identity;
         last_photon_blast_hit_identity = identity;
-        photon_blast_hit_count = photon_blast_hit_count + 1;
+        photon_blast_hit_count += 1;
     }
 }
 

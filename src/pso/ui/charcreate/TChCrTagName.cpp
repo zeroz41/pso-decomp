@@ -83,7 +83,7 @@ void TChCrTagName::draw_tag_frame() {
         depth = __fmadds(0.3125f, s, -2.4375f);
     }
     bright = __fmadds(0.75f, s * s, 0.25f);
-    t = t * t;
+    t *= t;
     {
         vec2f scale = name_tag_edge_scale;
         vec2f pos;
@@ -190,7 +190,7 @@ void TChCrTagName::update_slide_in() {
         progress = (fade - start) / (progress - start);
         slide = 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * progress)));
     }
-    this->pos.x = this->pos.x + FUSED_MUL_ADD(300.0f, slide, -300.0f);
+    this->pos.x += FUSED_MUL_ADD(300.0f, slide, -300.0f);
 }
 
 #pragma fp_contract reset
@@ -198,7 +198,7 @@ void TChCrTagName::update_slide_in() {
 void TChCrTagName::run_task() {
     TChCrTag::run_task();
     update_slide_in();
-    m_frame = m_frame + 1;
+    m_frame += 1;
 }
 
 s32 TChCrTagName::is_selected() {

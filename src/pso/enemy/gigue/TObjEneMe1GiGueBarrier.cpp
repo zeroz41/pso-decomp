@@ -68,7 +68,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
     VecCopy(&position, gigue->update_and_get_pos());
     rotation.y = owner->get_rotation_y();
     advance_animation();
-    timer = timer - 1;
+    timer -= 1;
     switch (phase) {
     case 0:
         if (motion_flags & MOTION_HELD) {

@@ -232,7 +232,7 @@ void TOHealGeneral::apply_heal_to_target() {
 
 void TOHealGeneral::update_opening() {
     apply_heal_to_target();
-    rotor_angle = rotor_angle + 0x147;
+    rotor_angle += 0x147;
     ring_drop += 0.37166664f;
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (22.3f <= ring_drop) {
@@ -245,8 +245,8 @@ void TOHealGeneral::update_closing() {
     s16 hp;
     TObjPlayer *player;
     apply_heal_to_target();
-    rotor_angle = rotor_angle + 0x147;
-    ring_drop = ring_drop - 0.37166664f;
+    rotor_angle += 0x147;
+    ring_drop -= 0.37166664f;
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (ring_drop <= 0.0f) {
         ring_drop = 0.0f;

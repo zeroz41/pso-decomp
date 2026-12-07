@@ -66,14 +66,14 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     e = (WindowTextEntry *)get_array_entry(3);
     text_builder_reset();
     hours = clear_seconds / 3600;
-    clear_seconds = clear_seconds % 3600;
+    clear_seconds %= 3600;
     if (hours > 99) {
         text_builder_append(challenge_time_limit_text);
     } else {
         append_padded_number(hours, 2);
         text_builder_append(":");
         s32 minutes = clear_seconds / 60;
-        clear_seconds = clear_seconds % 60;
+        clear_seconds %= 60;
         append_padded_number(minutes, 2);
         text_builder_append(":");
         append_padded_number(clear_seconds, 2);

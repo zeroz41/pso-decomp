@@ -142,7 +142,7 @@ void TPhotonGolla::run_task() {
     Vec pos;
     s32 now;
     TObjCollidable *owner_object;
-    frame = frame + 1;
+    frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
@@ -163,7 +163,7 @@ void TPhotonGolla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     if (frame == 80) {
         VecCopy(&beam_origin, &attachments[2].pos);

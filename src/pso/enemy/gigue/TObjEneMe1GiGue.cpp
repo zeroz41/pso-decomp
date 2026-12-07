@@ -793,7 +793,7 @@ void TObjEneMe1GiGue::action() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
-        state_timer = state_timer - 1;
+        state_timer -= 1;
         if (state_timer <= 0) {
             update_if_active(0);
         }

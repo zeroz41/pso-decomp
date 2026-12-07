@@ -149,7 +149,7 @@ void TWindowSubStatusDisp::append_play_time(u32 time) {
     append_padded_number(h, 2);
     text_builder_append("'");
     u32 m = rem / 60U;
-    rem = rem % 60U;
+    rem %= 60U;
     append_padded_number(m, 2);
     text_builder_append("\"");
     append_padded_number(rem, 2);

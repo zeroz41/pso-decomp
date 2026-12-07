@@ -175,10 +175,10 @@ s32 TWindowSubSymbolChat::count_instance_empty_slots() {
 }
 
 void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
-    payload.appearance = payload.appearance & 0xFFFFFFE0;
-    payload.appearance = payload.appearance | (mode * 4);
-    payload.appearance = payload.appearance | low_bits;
-    flags = flags | 1;
+    payload.appearance &= 0xFFFFFFE0;
+    payload.appearance |= mode * 4;
+    payload.appearance |= low_bits;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c) {
@@ -205,7 +205,7 @@ void SymbolChatPreset::set_entry(s32 index, s32 part_id, s32 x, s32 y, s32 part_
     p->x = x;
     p->y = y;
     p->flags = part_flags;
-    p->flags = p->flags | (flag_bit_1 * 2);
+    p->flags |= flag_bit_1 * 2;
 }
 
 s32 is_facial_part_set(const SymbolChatPreset *preset, s32 index) {
@@ -260,9 +260,9 @@ s32 SymbolChatPreset::count_empty_slots() {
 }
 
 void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
-    payload.appearance = payload.appearance & 0xFFFFFE1F;
-    payload.appearance = payload.appearance | (symbol_index << 5);
-    flags = flags | 1;
+    payload.appearance &= 0xFFFFFE1F;
+    payload.appearance |= symbol_index << 5;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_flag_bit9(s32 enable) {
@@ -271,15 +271,15 @@ void SymbolChatPreset::set_flag_bit9(s32 enable) {
     if (bit != 0) {
         bit = 1;
     }
-    payload.appearance = payload.appearance & 0xFFFFFDFF;
-    payload.appearance = payload.appearance | (bit << 9);
-    flags = flags | 1;
+    payload.appearance &= 0xFFFFFDFF;
+    payload.appearance |= bit << 9;
+    flags |= 1;
 }
 
 void SymbolChatPreset::set_entry_name(const char *text) {
     strncpy(name, text, sizeof(name) - 1);
     name[sizeof(name) - 1] = 0;
-    flags = flags | 1;
+    flags |= 1;
 }
 
 int is_preset_flag_bit9_set(const SymbolChatPreset *preset) {

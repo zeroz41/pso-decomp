@@ -117,9 +117,9 @@ void TTecFoie::init_projectile_params() {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
     } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
+        params.power += (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_FOIE].power;
+            params.power *= technique_scale_table[TECHNIQUE_FOIE].power;
         }
     }
     speed = params.speed + (f32)clamp_nonnegative_int(level - 4);

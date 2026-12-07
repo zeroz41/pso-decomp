@@ -73,6 +73,6 @@ void spawn_hit_particle_trio(Vec *pos) {
     v.w.z = z;
     spawn_particle_effect(&v.f, 464);
     spawn_particle_effect(&v.f, 465);
-    v.f.y = v.f.y - 15.0f;
+    v.f.y -= 15.0f;
     spawn_particle_effect(&v.f, 466);
 }

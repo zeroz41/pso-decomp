@@ -1148,7 +1148,7 @@ void TObjEneIllGill::update_shadow_attack() {
         break;
     case 4:
         apply_actor_gravity(this, (s32 *)0, 0.0f);
-        this->actionTimer = this->actionTimer - 1;
+        this->actionTimer -= 1;
         if (this->actionTimer < 0) {
             this->actorFlags &= ~0x00200000;
             this->actionTimer = 0;

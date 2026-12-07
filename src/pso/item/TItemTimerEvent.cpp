@@ -40,7 +40,7 @@ void TObjPlayer::set_flag_10000() {
 TItemLockCountCtrl *item_timer_event_instance;
 
 void TObjPlayer::clear_state_flags(s32 mask) {
-    state_flags = state_flags & ~mask;
+    state_flags &= ~mask;
 }
 
 void clear_timer_flag_unless_android(TObjPlayer *player) {

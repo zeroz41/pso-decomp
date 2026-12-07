@@ -120,11 +120,11 @@ void TPhotonMagicSquare::run_task() {
         break;
     case 1:
         if (color.a > 0.0f) {
-            color.a = color.a - fade_rate;
+            color.a -= fade_rate;
         }
         if (scale.x > 0.0f) {
-            scale.x = scale.x - fade_rate;
-            scale.z = scale.z - fade_rate;
+            scale.x -= fade_rate;
+            scale.z -= fade_rate;
         }
         if ((f32)age > (f32)duration + 1.0f / fade_rate) {
             queue_destruction();
@@ -134,7 +134,7 @@ void TPhotonMagicSquare::run_task() {
     }
     age++;
     if (frame < last_frame) {
-        frame = frame + frame_step;
+        frame += frame_step;
     } else {
         frame = 0.0f;
     }

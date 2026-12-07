@@ -90,7 +90,7 @@ void TObjEZBoneRotBase::save_bone_angles_recursive(NJS_OBJECT *bone) {
             return;
         }
         if (k == bone_index) {
-            bone->evalflags = bone->evalflags & ~NJD_EVAL_UNIT_ANG;
+            bone->evalflags &= ~NJD_EVAL_UNIT_ANG;
             (*saved_cursor)[0] = bone->ang[0];
             (*saved_cursor)[1] = bone->ang[1];
             (*saved_cursor)[2] = bone->ang[2];
@@ -100,7 +100,7 @@ void TObjEZBoneRotBase::save_bone_angles_recursive(NJS_OBJECT *bone) {
                 return;
             }
         }
-        bone_index = bone_index + 1;
+        bone_index += 1;
         if (bone->child != NULL) {
             save_bone_angles_recursive(bone->child);
         }
@@ -134,7 +134,7 @@ void TObjEZBoneRotPlayer::calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angl
                 return;
             }
         }
-        bone_index = bone_index + 1;
+        bone_index += 1;
         if (bone->child != NULL) {
             calc_bone_offsets_recursive(bone->child, angle + desc->child_phase_offset,
                                         (s32)(desc->child_amplitude_scale * (f32)amplitude));
@@ -146,7 +146,7 @@ void TObjEZBoneRotPlayer::calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angl
 void TObjEZBoneRotPlayer::advance_bone_rotation() {
     start_bone_rotation_sequence(phase);
     if (scale > 0.0f) {
-        phase = phase + desc->phase_step;
+        phase += desc->phase_step;
     }
 }
 

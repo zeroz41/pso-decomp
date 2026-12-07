@@ -184,7 +184,7 @@ void TObjEneBalClaw::update_claw_angle() {
 
 void TObjEneBalClaw::update_wobble() {
     if (behavior_flags & 0x20000) {
-        wobble_angle = wobble_angle + 0x200;
+        wobble_angle += 0x200;
         wobble_offset = 5.0f * sin_table_lookup(wobble_angle);
         return;
     }

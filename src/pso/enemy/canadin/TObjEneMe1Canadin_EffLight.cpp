@@ -73,7 +73,7 @@ TObjEneMe1Canadin_EffLine::~TObjEneMe1Canadin_EffLine() {}
 void TObjEneMe1Canadin_EffLine::run_task() {
     VecCopy(&start, tracked_from);
     VecCopy(&end, tracked_to);
-    timer = timer + 1;
+    timer += 1;
     if (timer > 5) {
         timer = 0;
         new TObjEneMe1Canadin_EffLineFade(m_up, &start, &end);
@@ -134,8 +134,8 @@ void TObjEneMe1Canadin_EffDischarge::run_task() {
             f32 t = travelled - flat_length;
             seg_end.y = __fmadds(t, arc_curve * t, start_height);
         }
-        seg_end.x = seg_end.x + step.x;
-        seg_end.z = seg_end.z + step.z;
+        seg_end.x += step.x;
+        seg_end.z += step.z;
     }
     VecCopy(&v, &seg_end);
     subtract_vector(&v, &seg_start);
@@ -181,7 +181,7 @@ s32 TObjEneMe1Canadin_EffLightPoint::fade_alpha_step(f32 scale, s32 step) {
     if (0.0f == width) {
         return 1;
     }
-    width = width * scale;
+    width *= scale;
     if (width < 0.01f) {
         width = 0.0f;
         return 1;

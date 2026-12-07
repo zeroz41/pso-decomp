@@ -12,8 +12,8 @@ void set_material_texture_slot(GinjaDrawRecord *draw, u32 slot) {
         p = draw->parameters;
         for (i = 0; i < draw->parameter_count; i++, p++) {
             if (p->kind == 8) {
-                p->value = p->value & 0xFFFFE000;
-                p->value = p->value | (slot & 0x1FFF);
+                p->value &= 0xFFFFE000;
+                p->value |= slot & 0x1FFF;
             }
         }
     }

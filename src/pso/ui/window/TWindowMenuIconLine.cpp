@@ -514,7 +514,7 @@ void TWindowMenuIconLine::add_list_entry(TItem *item, s32 index) {
         row = entry_count;
         if (row < entry_capacity) {
             ((ItemListRow *)get_array_entry(row))->init_item_row(item, index);
-            entry_count = entry_count + 1;
+            entry_count += 1;
         }
     }
 }
@@ -738,7 +738,7 @@ void TWindowMenuIconLine::clamp_selection_to_valid_entry() {
         }
         e = (TWindowLayoutEntry *)get_array_entry(saved_cursor);
         while (!e->is_flag_4_set()) {
-            saved_cursor = saved_cursor - 1;
+            saved_cursor -= 1;
             e = (TWindowLayoutEntry *)get_array_entry(saved_cursor);
         }
         cursor = saved_cursor;

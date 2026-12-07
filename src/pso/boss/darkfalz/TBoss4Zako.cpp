@@ -51,12 +51,12 @@ static const f32 one_third = 0.33333334f;
 
 // Counts a spawned minion (get_live_minion_count returns minions_spawned - minions_lost).
 void TBoss4DarkFalz::count_minion_spawned() {
-    minions_spawned = minions_spawned + 1;
+    minions_spawned += 1;
 }
 
 // Counts a minion that died or sank.
 void TBoss4DarkFalz::count_minion_lost() {
-    minions_lost = minions_lost + 1;
+    minions_lost += 1;
 }
 
 s32 TBoss4Zako::is_hunting() {
@@ -363,8 +363,8 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     }
     normalize_vector(&velocity);
     speed = FUSED_MUL_ADD(0.41666666f, random_ratio(), 1.6666666f);
-    velocity.x = velocity.x * speed;
-    velocity.z = velocity.z * speed;
+    velocity.x *= speed;
+    velocity.z *= speed;
     target_id = NO_ENTITY_ID;
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;

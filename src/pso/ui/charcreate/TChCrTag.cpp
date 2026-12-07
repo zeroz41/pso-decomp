@@ -55,7 +55,7 @@ void TChCrTag::run_task() {
         }
         break;
     case 1:
-        m_fade = m_fade + m_fade_out_step;
+        m_fade += m_fade_out_step;
         if (m_fade <= 0.0f) {
             m_fade = 0.0f;
             queue_destruction();

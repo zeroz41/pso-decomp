@@ -217,9 +217,9 @@ s32 TBoss7Tentacle::is_attack_finished() {
 
 void TBoss7Tentacle::advance_path_position() {
     f32 lim = (f32)(motion->nbFrame - 1);
-    frame = frame + frame_speed;
+    frame += frame_speed;
     if (frame >= lim) {
-        frame = frame - lim;
+        frame -= lim;
     }
 }
 
@@ -286,7 +286,7 @@ void TBoss7Tentacle::run_task() {
     switch (state) {
     case BARBA_RAY_TENTACLE_STATE_SWAY:
         advance_path_position();
-        sway_phase = sway_phase + sway_speed;
+        sway_phase += sway_speed;
         yaw = (s32)(1365.0f * (1.0f + sin_table_lookup(sway_phase)));
         if (!(index & 1)) {
             yaw = -yaw;
@@ -356,7 +356,7 @@ void TBoss7Tentacle::run_task() {
             shape_strike_arc(len);
             break;
         case BARBA_RAY_TENTACLE_ATTACK_HOLD:
-            timer = timer + 1;
+            timer += 1;
             if (timer > hold_time) {
                 timer = 0;
                 segment_scale = 1.0f;
@@ -427,7 +427,7 @@ void TBoss7Tentacle::switch_state() {
 
 void TBoss7Tentacle::update_extend_amount() {
     if (flags & HIDDEN) {
-        scale.z = scale.z - 0.1f;
+        scale.z -= 0.1f;
         if (scale.z < 0.0f) {
             scale.z = 0.0f;
         }
@@ -571,7 +571,7 @@ void TBoss7TentacleNeedle::advance_needle_timer() {
         frame = 14.0f;
         return;
     }
-    timer = timer + 1;
+    timer += 1;
 }
 
 void TBoss7TentacleNeedle::update_retract_state() {
@@ -627,7 +627,7 @@ void TBoss7TentacleNeedle::update_sink() {
 
 s32 TBoss7TentacleNeedle::advance_toward_limit(f32 step) {
     if (frame < (f32)motion->nbFrame - 1.0f) {
-        frame = frame + step;
+        frame += step;
         return 0;
     }
     frame = 0.0f;

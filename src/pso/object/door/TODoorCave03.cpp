@@ -126,7 +126,7 @@ void TODoorCave03::update_closed() {
             door_flags &= ~PULSE_RISING;
         }
     } else {
-        light_color.r = light_color.r - 0.1f;
+        light_color.r -= 0.1f;
         if (light_color.r <= 0.0f) {
             door_flags |= PULSE_RISING;
         }

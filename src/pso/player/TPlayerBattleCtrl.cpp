@@ -1049,7 +1049,7 @@ void TPlayerBattleCtrl::init_battle_round() {
     TWindowCtrl::set_timer_window_time(time_limit);
     TOMineTrap::destroy_matching_traps();
     char_select_slot = get_active_disconnect_count();
-    char_select_slot = char_select_slot + 1;
+    char_select_slot += 1;
     clamped_slot = 0xFFFF;
     if (char_select_slot < clamped_slot) {
         clamped_slot = char_select_slot;

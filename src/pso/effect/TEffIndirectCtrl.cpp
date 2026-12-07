@@ -308,7 +308,7 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
                                 (f32)row);
             v = *pixels;
             if ((s16)v != 0xFF) {
-                v = v + off;
+                v += off;
                 if ((s16)v >= 0xFF) {
                     v = 254;
                 }
@@ -413,7 +413,7 @@ void TEffIndirectCtrl::update_scroll_mode() {
     s32 rate;
     copy_and_flush_texture(get_indirect_source_pixels(source_index));
     rate = (s32)horizontal_amplitude;
-    scroll_phase = scroll_phase + recipe->variation;
+    scroll_phase += recipe->variation;
     deform_indirect_texture_scroll(pixels, horizontal_phase, vertical_phase, rate, scroll_phase);
     DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }

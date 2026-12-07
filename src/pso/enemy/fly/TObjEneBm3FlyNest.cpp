@@ -444,7 +444,7 @@ void TObjEneBm3FlyNest::update_replenish() {
         return;
     case 1:
         if (replenish_count > 0) {
-            replenish_timer = replenish_timer + 1;
+            replenish_timer += 1;
             if (replenish_timer > replenish_interval) {
                 replenish_timer = 0;
                 n = replenish_count;
@@ -542,7 +542,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
                                                    i + 1);
                 }
             }
-            height_offset = height_offset - FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
+            height_offset -= FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
             descent_wave += 1792;
             if (height_offset < 18.0f && requested_action != 9) {
                 requested_action = 9;
@@ -689,7 +689,7 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
         advance_animation();
         if (is_passing_frame(15.0f)) {
             spawn_child();
-            pending_spawns = pending_spawns - 1;
+            pending_spawns -= 1;
         }
         update_ground_contact();
         break;
@@ -787,7 +787,7 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
     case ENEMY_STATE_UPDATE:
         if (is_passing_frame(15.0f)) {
             spawn_child();
-            pending_spawns = pending_spawns - 1;
+            pending_spawns -= 1;
         }
         advance_animation();
         update_ground_contact();

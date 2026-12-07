@@ -179,8 +179,8 @@ void TTecZonde::init_parameters() {
                              tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
+        params.power *= technique_scale_table[TECHNIQUE_ZONDE].power;
     }
 }

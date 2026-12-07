@@ -159,7 +159,7 @@ void TObjTombstone::run_task() {
     if (is_player_nearby() != 0) {
         drop_recovery_items();
     }
-    this->age = this->age + 1;
+    this->age += 1;
     tombstone_first_run_flag = 0;
 }
 

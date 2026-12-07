@@ -42,13 +42,13 @@ void TAdGameStartBackGC::run_task() {
     f32 center;
     s32 frame;
     s32 alpha;
-    m_frame = m_frame + 1;
+    m_frame += 1;
     frame = m_frame;
     if (frame < 10) {
         m_scale_x = FUSED_SUB_MUL(5.0f, 0.4f, (f32)frame);
         m_scale_y = __fnmsubs(0.4f, (f32)m_frame, 5.0f);
     } else if (frame > 28) {
-        m_alpha = m_alpha - 0x19;
+        m_alpha -= 0x19;
         alpha = m_alpha;
         if (alpha < 0) {
             alpha = 0;

@@ -48,7 +48,7 @@ s32 TChCrTagOccHeader::is_selected() {
 
 void TChCrTagOccHeader::run_task() {
     TChCrTag::run_task();
-    m_frame = m_frame + 1;
+    m_frame += 1;
 }
 
 void TChCrTagOccHeader::render() {
@@ -74,7 +74,7 @@ void TChCrTagOccHeader::draw_header() {
         depth = -3.0625f;
     }
     alpha = intensity / 0.4f;
-    alpha = alpha * alpha;
+    alpha *= alpha;
     if (alpha > 1.0f) {
         alpha = 1.0f;
     }

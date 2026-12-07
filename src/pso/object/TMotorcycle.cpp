@@ -50,7 +50,7 @@ const char *motorcycle_class_name = "TMotorcycle";
 TMotorcycle::TMotorcycle(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
     m_name = motorcycle_class_name;
     model_index = (s32)fabs_float(scale.x);
-    model_index = model_index % 2;
+    model_index %= 2;
     model_index = motorcycle_model_ids[model_index];
     init_collision_body_parts(this, motorcycle_collision_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
@@ -106,7 +106,7 @@ void TMotorcycle::render() {
 void TMotorcycle::debug_draw_label() {
     TObjMesBase::debug_draw_label();
     model_index = (s32)fabs_float(scale.x);
-    model_index = model_index % 2;
+    model_index %= 2;
     model_index = motorcycle_model_ids[model_index];
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x13001C, "<- MODEL SELECT");

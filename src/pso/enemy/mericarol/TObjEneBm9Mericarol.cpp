@@ -790,7 +790,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 play_sound_effect(remap_sound_for_area(0x3AD0E), &position, 0, 0);
                 return;
             }
-            rush_delay = rush_delay - 1;
+            rush_delay -= 1;
             if (rush_delay <= 0) {
                 requested_action = 1;
                 state_step = 1;
@@ -823,7 +823,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 hit_wall = 1;
             }
             check_attack_hits();
-            rush_distance = rush_distance + rush_speed;
+            rush_distance += rush_speed;
             if (rush_distance >= 200.0f) {
                 hit_wall = 1;
             }
@@ -836,7 +836,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             }
             break;
         case 2:
-            state_timer = state_timer + 1;
+            state_timer += 1;
             slide_speed *= 0.9f;
             if (state_timer >= 10) {
                 requested_action = 3;
@@ -1048,7 +1048,7 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        state_step = state_step + 1;
+        state_step += 1;
         play_move_sound();
         return;
     case ENEMY_STATE_LEAVE:

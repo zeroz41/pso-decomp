@@ -227,8 +227,8 @@ TFireExplosion::~TFireExplosion() {}
 void TFireExplosion::run_task() {
     Vec target;
     f32 s;
-    age = age + 1;
-    anim_frame = anim_frame + 1;
+    age += 1;
+    anim_frame += 1;
     if (anim_frame >= 16) {
         anim_frame = 0;
     }
@@ -308,9 +308,9 @@ void TTecRaFoie::calc_area_parameters() {
                              tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
+        params.power *= technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
 

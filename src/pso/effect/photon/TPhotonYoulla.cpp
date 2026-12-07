@@ -93,9 +93,9 @@ void TPhotonYoulla::run_task() {
     last_action = requested_action;
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
+    uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    frame = frame + 1;
+    frame += 1;
     if ((f32)frame > 116.0f) {
         alpha = material_color.a;
         if (alpha > -1.0f) {

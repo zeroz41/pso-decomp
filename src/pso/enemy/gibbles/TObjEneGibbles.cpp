@@ -712,8 +712,8 @@ void TObjEneGibbles::state_appear() {
         if (this->fade.decay_value_toward_floor() == 1) {
             this->phase = 3;
         } else {
-            this->jump_height = this->jump_height + this->jump_speed;
-            this->jump_speed = this->jump_speed - 1.0989012f;
+            this->jump_height += this->jump_speed;
+            this->jump_speed -= 1.0989012f;
         }
         break;
     case 3:
@@ -814,7 +814,7 @@ void TObjEneGibbles::update_death_sequence() {
         break;
     case 1:
         if (fade.advance_toward_max() != 0) {
-            this->jump_height = this->jump_height - this->jump_speed;
+            this->jump_height -= this->jump_speed;
             this->jump_speed += 1.0989012f;
         } else {
             this->frame = 22.0f;

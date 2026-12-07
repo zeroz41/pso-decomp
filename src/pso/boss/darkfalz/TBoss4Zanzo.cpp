@@ -303,7 +303,7 @@ void TBoss4Type2::init_hanger() {
 void TBoss4Type2::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
-    anim_frame = anim_frame + anim_speed;
+    anim_frame += anim_speed;
     switch (anim_mode) {
     case 0:
         frame = anim_frame;

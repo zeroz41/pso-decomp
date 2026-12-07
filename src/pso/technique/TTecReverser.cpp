@@ -156,7 +156,7 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
 }
 
 void TTecReverserEff::run_task() {
-    m_timer = m_timer + 1;
+    m_timer += 1;
     if (m_timer == 10) {
         spawn_particle_effect(&m_pos, 56);
     }

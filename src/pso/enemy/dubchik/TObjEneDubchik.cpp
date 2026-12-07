@@ -950,7 +950,7 @@ void TObjEneDubchik::update_shoot() {
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             state = 1;
         }
@@ -959,7 +959,7 @@ void TObjEneDubchik::update_shoot() {
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
-        timer = timer - 1;
+        timer -= 1;
         if (timer <= 0) {
             if (shot_count > 0) {
                 state = 1;

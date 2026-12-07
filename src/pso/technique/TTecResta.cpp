@@ -190,7 +190,7 @@ void TTecResta::init_parameters() {
     TechniqueParams *res;
     res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
     params.copy(res);
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
@@ -199,7 +199,7 @@ void TTecResta::init_parameters() {
 f32 TTecResta::calc_heal_amount(s32 level) {
     f32 amount;
     amount = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID)->power;
-    amount = amount + (f32)(level * 5);
+    amount += (f32)(level * 5);
     if (is_technique_ready()) {
         amount *= technique_scale_table[TECHNIQUE_RESTA].power;
     }

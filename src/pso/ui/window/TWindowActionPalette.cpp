@@ -411,10 +411,10 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
     }
     icon->u1 = 50.0f + icon->u0;
     icon->v1 = 43.0f + icon->v0;
-    icon->u0 = icon->u0 / 256.0f;
-    icon->v0 = icon->v0 / 256.0f;
-    icon->u1 = icon->u1 / 256.0f;
-    icon->v1 = icon->v1 / 256.0f;
+    icon->u0 /= 256.0f;
+    icon->v0 /= 256.0f;
+    icon->u1 /= 256.0f;
+    icon->v1 /= 256.0f;
 }
 
 #pragma push

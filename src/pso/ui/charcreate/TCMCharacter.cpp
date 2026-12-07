@@ -701,7 +701,7 @@ void calc_shape_region_coefficients(f32 *point) {
     y0 = hp[i0 * 2];
     v = hp[i1 * 2];
     v = v;
-    v = v - y0;
+    v -= y0;
     d = hp[i2 * 2] - y0;
     d = __fnmsubs(d, u, point[1] - y0);
     v = d / v;

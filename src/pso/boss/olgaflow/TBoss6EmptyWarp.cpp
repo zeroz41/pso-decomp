@@ -41,7 +41,7 @@ void TBoss6EmptyWarp::run_task() {
         queue_destruction();
         return;
     }
-    warp_delay = warp_delay + 1;
+    warp_delay += 1;
     if (warp_delay > 3) {
         TBoss6EmptyWarp::init_warp();
         if (TBoss6Thanks::is_ship_door_ready()) {

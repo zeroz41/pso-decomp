@@ -221,7 +221,7 @@ void TObjSeabedDolphin::update() {
     if (update_path_steering() == 0) {
         this->path_frame = 0.0f;
     }
-    this->motion_frame = this->motion_frame + seabed_dolphin_path_profiles[this->profile].motion_speed;
+    this->motion_frame += seabed_dolphin_path_profiles[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
         this->motion_frame = 0.0f;
     }
@@ -380,7 +380,7 @@ void TObjJungleEbi::update() {
     if (update_path_follow_rotation(e, ox) == 0) {
         this->path_frame = 0.0f;
     }
-    this->motion_frame = this->motion_frame + jungle_ebi_path_profiles[this->profile].motion_speed;
+    this->motion_frame += jungle_ebi_path_profiles[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
         this->motion_frame = 0.0f;
     }
@@ -548,7 +548,7 @@ void TObjJungleBird::update() {
     if (update_path_steering() == 0) {
         this->path_frame = 0.0f;
     }
-    this->motion_frame = this->motion_frame + lobby_pigeon_path_parameters[this->profile].motion_speed;
+    this->motion_frame += lobby_pigeon_path_parameters[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
         this->motion_frame = 0.0f;
     }

@@ -115,7 +115,7 @@ TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TObjMap
     } else {
         object_state = 0;
         raisedHeight = position.y;
-        position.y = position.y - hashi_start_drop;
+        position.y -= hashi_start_drop;
         riseSpeed = hashi_rise_speed;
     }
 }
@@ -133,7 +133,7 @@ void TObjHashiBase::run_task() {
         }
         break;
     case 1:
-        position.y = position.y + riseSpeed;
+        position.y += riseSpeed;
         if (position.y > (height = raisedHeight)) {
             position.y = height;
             object_state = 2;
@@ -243,7 +243,7 @@ TObjBase *TObjHashi::create(ObjectSetData *set_data) {
 TObjHashiVersus1::TObjHashiVersus1(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
     if (!is_current_floor_switch_set((u16)switchId)) {
-        position.y = position.y - scale.x;
+        position.y -= scale.x;
     }
     riseSpeed = scale.y;
     model = get_bml_model(bml_resource, 0);
@@ -277,7 +277,7 @@ TObjBase *TObjHashiVersus1::create(ObjectSetData *set_data) {
 TObjHashiVersus2::TObjHashiVersus2(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
     if (!is_current_floor_switch_set((u16)switchId)) {
-        position.y = position.y - scale.x;
+        position.y -= scale.x;
     }
     riseSpeed = scale.y;
     model_radius = hashi_versus2_model_radius;

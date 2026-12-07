@@ -695,7 +695,7 @@ void TObjEneLappy::update_moving() {
                     } else {
                         turn = ANGLE_DEGREES(90);
                     }
-                    rotation.y = rotation.y + turn;
+                    rotation.y += turn;
                     flee_turn_timer = 0;
                 }
                 if (advance_flee_step() == 0) {

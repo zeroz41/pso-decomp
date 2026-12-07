@@ -50,7 +50,7 @@ void TAttackTraceStrip::shift_line_buffer_down() {
     for (i = 0; i < lim; i++) {
         copy_line_vertex(p++, q++);
     }
-    this->segment_count = this->segment_count - 1;
+    this->segment_count -= 1;
 }
 
 // Appends one segment (the two edge points) to the strip; a full strip drops its oldest segment first.

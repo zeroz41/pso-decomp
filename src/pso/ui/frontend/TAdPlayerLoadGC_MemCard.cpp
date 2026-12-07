@@ -981,10 +981,10 @@ u8 calc_day_in_cycle(DateStamp *date) {
     DateToSeconds(date, (int *)&seconds);
     if (seconds >= 0x5CB417D1U) {
         cycle_seconds = seconds - 0x5CB417D1U;
-        cycle_seconds = cycle_seconds % 0x26EE7FU;
+        cycle_seconds %= 0x26EE7FU;
     } else {
         cycle_seconds = 0x5CB417D1U - seconds;
-        cycle_seconds = cycle_seconds % 0x26EE7FU;
+        cycle_seconds %= 0x26EE7FU;
         cycle_seconds = 0x26EE7FU - cycle_seconds;
     }
     return (u8)(cycle_seconds / 86400U);

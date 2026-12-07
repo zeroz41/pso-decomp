@@ -528,7 +528,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
                     p->ofs = -8.0f;
                     p->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
                 } else {
-                    p->ofs = p->ofs - 0.2f;
+                    p->ofs -= 0.2f;
                 }
                 break;
             case 1:

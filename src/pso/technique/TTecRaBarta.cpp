@@ -156,9 +156,9 @@ void TTecRaBarta::calc_parameters() {
                        tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
+    params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RABARTA].power;
+        params.power *= technique_scale_table[TECHNIQUE_RABARTA].power;
     }
 }
 
@@ -216,7 +216,7 @@ void TTecRaBarta::run_task() {
         queue_destruction();
         return;
     }
-    this->age = this->age + 1;
+    this->age += 1;
     apply_technique_to_area_targets();
     if (this->age > this->params.duration) {
         queue_destruction();

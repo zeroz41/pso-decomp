@@ -19,7 +19,7 @@ void TObjBoss2Tunnel::create_parent_object() {
 void TObjBoss2Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
     TParticle *child;
     while ((child = (TParticle *)particle->m_down) != NULL) {
-        child->step.z = child->step.z + speed;
+        child->step.z += speed;
         child->set_parent(particle_parent);
     }
 }

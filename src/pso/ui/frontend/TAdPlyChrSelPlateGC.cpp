@@ -46,7 +46,7 @@ void TAdPlyChrSelPlateGC::run_task() {
     u32 i;
     s32 j;
     if (animation_frame < (s32)plate_count * 2 + 1) {
-        animation_frame = animation_frame + 1;
+        animation_frame += 1;
     }
     for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         if (plate_shown[i] != 0) {
@@ -87,7 +87,7 @@ void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *posit
     if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
         copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
         copy_vec2(&plate_pos[plate_count], target_pos);
-        plate_count = plate_count + 1;
+        plate_count += 1;
     }
 }
 

@@ -46,7 +46,7 @@ void TAdBackTxtGC::run_task() {
         frame = 0;
         return;
     }
-    frame = frame + 1;
+    frame += 1;
 }
 
 void TAdBackTxtGC::render() {

@@ -1508,7 +1508,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         } else {
             this->target_heading = -0x5000;
         }
-        this->target_heading = this->target_heading + this->base_heading;
+        this->target_heading += this->base_heading;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL || this->substate > 150) {
@@ -1775,7 +1775,7 @@ void TObjEneBm5Wolf::update_dying_state(s32 event) {
             this->rotation.y = approach_angle_limited(this->rotation.y, *tgt, 0x300);
             this->rotation.y = (s16)this->rotation.y;
             if (this->wall_reach < 28.0f) {
-                this->wall_reach = this->wall_reach + this->stopping_distance;
+                this->wall_reach += this->stopping_distance;
             }
             VecCopy(&vel, (const Vec *)&this->velocity.x);
             c = normalize_vector_xz(&vel);

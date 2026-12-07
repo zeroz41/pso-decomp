@@ -898,7 +898,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
             if (update_linked_position(300.0f) != 0) {
                 state_timer = 2;
             } else {
-                step = step + 1;
+                step += 1;
                 if (step >= 60) {
                     state_timer = 1;
                     fade.reset_color();

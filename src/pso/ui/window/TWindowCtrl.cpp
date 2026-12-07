@@ -521,7 +521,7 @@ void TWindowCtrl::update_pulse_color() {
     if (t > 50.0f) {
         t = 100.0f - t;
     }
-    t = t / 100.0f;
+    t /= 100.0f;
     a = 0.85f * (1.0f + cos_table_lookup((s32)(65536.0f * t)));
     if (a > 1.0f) {
         a = 1.0f;

@@ -115,7 +115,7 @@ void TTitleMenu::handle_cursor_input() {
     color.a = 1.0f;
     if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-        cursor = cursor - 1;
+        cursor -= 1;
         if (cursor < 0) {
             cursor = 3;
         }
@@ -123,7 +123,7 @@ void TTitleMenu::handle_cursor_input() {
     }
     if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-        cursor = cursor + 1;
+        cursor += 1;
         if (cursor >= 4) {
             cursor = 0;
         }

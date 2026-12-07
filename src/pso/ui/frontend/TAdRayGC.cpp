@@ -62,7 +62,7 @@ TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
 TAdRayGC::~TAdRayGC() {}
 
 void TAdRayGC::run_task() {
-    frames = frames + 1;
+    frames += 1;
     switch (state) {
     case 0:
         if (frames > 12) {

@@ -116,8 +116,8 @@ void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
         return;
     }
     p = get_viewport_offset(view);
-    pos->x = pos->x + (p->x + TCameraCtrl::get_split_offset_x(view));
-    pos->y = pos->y + (p->y + TCameraCtrl::get_split_offset(view));
+    pos->x += p->x + TCameraCtrl::get_split_offset_x(view);
+    pos->y += p->y + TCameraCtrl::get_split_offset(view);
     pos->x = pos->x / TCameraCtrl::get_view_scale();
     pos->y = pos->y / TCameraCtrl::get_fov();
 }
@@ -255,8 +255,8 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
     f32 step;
     if (ticks != 0) {
         step = 0.22222222f;
-        scale[0] = scale[0] * __fmadds(2.3f, step * (f32)ticks, 1.0f);
-        scale[1] = scale[1] * (1.0f - (step * (f32)ticks));
+        scale[0] *= __fmadds(2.3f, step * (f32)ticks, 1.0f);
+        scale[1] *= 1.0f - (step * (f32)ticks);
     }
 }
 

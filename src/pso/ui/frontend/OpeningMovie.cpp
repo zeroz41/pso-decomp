@@ -167,7 +167,7 @@ s32 verify_game_file_integrity(void) {
                     if (crc & 0x80000000) {
                         crc = (crc << 1) ^ 0x04C11DB7;
                     } else {
-                        crc = crc << 1;
+                        crc <<= 1;
                     }
                 }
             }

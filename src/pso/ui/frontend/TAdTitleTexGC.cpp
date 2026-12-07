@@ -87,10 +87,10 @@ void TAdTitleTexGC::run_task() {
     u32 faded;
 
     if (frames < 20) {
-        frames = frames + 1;
+        frames += 1;
     }
     if (alpha < 0xFFU) {
-        alpha = alpha + 0xC;
+        alpha += 0xC;
     }
     faded = alpha;
     alpha = (faded <= 0xFFU) ? faded : 0xFFU;

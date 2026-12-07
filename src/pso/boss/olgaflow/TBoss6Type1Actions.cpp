@@ -187,7 +187,7 @@ void TBoss6Type1::update_action_timer() {
 void TBoss6Type1::set_phase_timer_3E() {
     action_duration = 62;
     if ((s32)action_state == BOSS6_TYPE1_ACTION_SWORD) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     action_duration = 62;
@@ -214,7 +214,7 @@ void TBoss6Type1::update_timer_state() {
 void TBoss6Type1::init_attack_timer() {
     action_duration = 62;
     if ((s32)action_state == BOSS6_TYPE1_ACTION_SWORD_MV) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     pick_sword_move_target(&target_position.v);
@@ -244,7 +244,7 @@ void TBoss6Type1::init_action_timer() {
     action_duration = 62;
     state = action_state;
     if ((state == BOSS6_TYPE1_ACTION_SWORD_U) || (state == BOSS6_TYPE1_ACTION_SWORD_D)) {
-        action_duration = action_duration + 30;
+        action_duration += 30;
     }
     action_timer = action_duration;
     calc_grid_cell_position(&target_position.v);

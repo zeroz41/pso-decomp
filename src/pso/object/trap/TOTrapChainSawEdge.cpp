@@ -268,7 +268,7 @@ void TOTrapChainSaw::update_state() {
     static void (TOTrapChainSaw::*tbl[2])() = { &TOTrapChainSaw::update_extension, &TOTrapChainSaw::update_sweep };
     (this->*tbl[behavior])();
     if (motion != NULL) {
-        animation_end_frame = animation_end_frame + animation_step;
+        animation_end_frame += animation_step;
         if (animation_end_frame > (f32)(motion->nbFrame - 1)) {
             animation_end_frame = 0.0f;
         }
@@ -281,10 +281,10 @@ void TOTrapChainSaw::update_sweep() {
             start_run();
         }
         update_run();
-        yaw_offset = yaw_offset + step;
+        yaw_offset += step;
         return;
     }
-    yaw_offset = yaw_offset - step;
+    yaw_offset -= step;
     if (yaw_offset < 0) {
         yaw_offset = 0;
     }
@@ -293,14 +293,14 @@ void TOTrapChainSaw::update_sweep() {
 void TOTrapChainSaw::update_extension() {
     if (switch_on == 0) {
         if (pause_timer > 0) {
-            pause_timer = pause_timer - 1;
+            pause_timer -= 1;
             return;
         }
         if (yaw_offset == 0) {
             start_run();
         }
         update_run();
-        yaw_offset = yaw_offset + step;
+        yaw_offset += step;
         if (yaw_offset < 0) {
             yaw_offset = 0;
             step *= -1.0f;
@@ -314,7 +314,7 @@ void TOTrapChainSaw::update_extension() {
         }
     } else {
         step = (s32)fabs_float((f32)step);
-        yaw_offset = yaw_offset - step;
+        yaw_offset -= step;
         if (yaw_offset < 0) {
             yaw_offset = 0;
         }
@@ -362,7 +362,7 @@ s32 TOTrapChainSaw::consume_counter(TObjPlayer *player) {
     s32 i = player->get_entity_id();
     if (i >= 0 && i < ARRAY_COUNT(hit_cooldown)) {
         if (hit_cooldown[i] > 0) {
-            hit_cooldown[i] = hit_cooldown[i] - 1;
+            hit_cooldown[i] -= 1;
             return 1;
         }
     }
@@ -514,7 +514,7 @@ void TOTrapChainSawDamage::start_run() {
 
 void TOTrapChainSawDamage::update_run() {
     TOTrapChainSawEdge *edge;
-    tick = tick + 1;
+    tick += 1;
     if (tick == 5 && (edge = edges[0]) != NULL) {
         edge->queue_runs(1);
     }
@@ -588,7 +588,7 @@ void TOTrapChainSawKey::hit_player(TObjPlayer *) {
 
 void TOTrapChainSawKey::update_state() {
     TOTrapChainSaw::update_state();
-    light_frame = light_frame + light_frame_step;
+    light_frame += light_frame_step;
     if (light_frame > (f32)(light_motion->nbFrame - 1)) {
         light_frame = 0.0f;
     }
@@ -676,7 +676,7 @@ void TOTrapChainSawEdge::update_extension() {
         }
         break;
     case 1:
-        yaw_offset = yaw_offset + step;
+        yaw_offset += step;
         if (yaw_offset < 0) {
             yaw_offset = 0;
             step *= -1.0f;
@@ -703,7 +703,7 @@ void TOTrapChainSawEdge::update_sweep() {
         }
         return;
     case 1:
-        yaw_offset = yaw_offset + step;
+        yaw_offset += step;
         return;
     }
 }

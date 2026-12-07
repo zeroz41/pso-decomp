@@ -443,7 +443,7 @@ void TBoss4Type1::render_effects() {
 void TBoss4Type1::update_boss4_phase_timer() {
     f32 frame;
     anim_looped = 0;
-    anim_frame = anim_frame + anim_speed;
+    anim_frame += anim_speed;
     switch (anim_mode) {
     case 0:
         frame = anim_frame;
@@ -592,9 +592,9 @@ void TBoss4Type1::push_players_out_of_colliders() {
                 f32 r = player_collider_radius_table[j];
                 f32 dist;
                 VecCopy(&d, &pos);
-                d.x = d.x - pts[j].x;
+                d.x -= pts[j].x;
                 d.y = 0.0f;
-                d.z = d.z - pts[j].z;
+                d.z -= pts[j].z;
                 dist = vector_length(&d);
                 if (!(dist > r)) {
                     if (0.0f == dist) {

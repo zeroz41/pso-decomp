@@ -704,7 +704,7 @@ void TObjAreaWarpForest::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
+    set_params[2] %= 2;
     if (set_params[2] == 0) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : BLUE");
@@ -794,7 +794,7 @@ void TObjAreaWarpQuest::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
+    set_params[2] %= 2;
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x13001C, "<- PLAYER SET ID : %d", player_set_id);
     if (set_params[2] == 0) {
@@ -899,7 +899,7 @@ void TObjAreaWarpEnding::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
+    set_params[2] %= 2;
     if (set_params[2] == 0) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : BLUE");
@@ -1168,7 +1168,7 @@ void TObjAreaWarpEndingJung::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
+    set_params[2] %= 2;
     if (set_params[2] == 0) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : RED");

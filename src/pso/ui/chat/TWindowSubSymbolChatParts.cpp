@@ -168,7 +168,7 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     for (i = 0; i < item_count; row++) {
         off = 40.0f * (f32)row;
         y = ctx->inner_y;
-        y = y + off;
+        y += off;
         if (h + y < ctx->clip_y0 || y > ctx->clip_y1) {
             i += 4;
         } else {

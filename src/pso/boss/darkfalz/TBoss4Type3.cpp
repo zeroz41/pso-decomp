@@ -157,11 +157,11 @@ TObjBs4CutAtk::TObjBs4CutAtk(TObject *parent, s32 heading, s32 side) : TObject(p
     m_name = TObjBs4CutAtk_name;
     if (side == 0) {
         angle = -0x1554;
-        angle = angle + (heading << 12);
+        angle += heading << 12;
         angle_step = ANGLE_DEGREES(10);
     } else {
         angle = ANGLE_DEGREES(20);
-        angle = angle + (heading << 12);
+        angle += heading << 12;
         angle_step = -ANGLE_DEGREES(10);
     }
     age = 0;
@@ -435,7 +435,7 @@ void TBoss4Type3::draw() {
 void TBoss4Type3::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
-    anim_frame = anim_frame + anim_speed;
+    anim_frame += anim_speed;
     switch (anim_mode) {
     case 0:
         frame = anim_frame;
@@ -903,7 +903,7 @@ void TBoss4Type3::update_target_effect_timer() {
     if (frame == sound_frame) {
         play_sound_effect(0x4003C133, 0, 0, 0);
     }
-    rumble_timer = rumble_timer + 1;
+    rumble_timer += 1;
 }
 
 #pragma push
@@ -1389,7 +1389,7 @@ void TBoss4Type3::advance_bura() {
         captured_player = NO_ENTITY_ID;
     }
     if (state_timer == 0) {
-        move_count = move_count + 1;
+        move_count += 1;
         count = move_count;
         if (count >= 5 || (count >= 2 && random_ratio() < 0.5f)) {
             send_action(BOSS4_TYPE3_STATE_GOUP);

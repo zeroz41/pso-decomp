@@ -105,7 +105,7 @@ void TBoss2PhotonBullet::run_task() {
         if (fall >= 3.0f) {
             fall = 3.0f;
         }
-        travel.y = travel.y - fall;
+        travel.y -= fall;
         travel.x = __fmadds(2.0f, aim.x, travel.x);
         travel.z = __fmadds(2.0f, aim.z, travel.z);
     } else {

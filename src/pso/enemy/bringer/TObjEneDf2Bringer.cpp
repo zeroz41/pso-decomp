@@ -327,7 +327,7 @@ void TObjEneDf2Bringer::run_task() {
     }
     if (update_status_effects() != 4) {
         update_action_state();
-        texture_scroll = texture_scroll + 12;
+        texture_scroll += 12;
         texture_scroll = (u8)texture_scroll;
         hits = hit_count;
         if (hits <= 2) {

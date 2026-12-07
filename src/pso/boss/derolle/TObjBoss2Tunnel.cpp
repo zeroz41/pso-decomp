@@ -82,7 +82,7 @@ TObjBoss2TunnelSlide::~TObjBoss2TunnelSlide() {}
 
 void TObjBoss2TunnelSlide::run_task() {
     f32 offset;
-    frame = frame + 1;
+    frame += 1;
     if (frame > 30) {
         slide += 1.0f;
         offset = slide;

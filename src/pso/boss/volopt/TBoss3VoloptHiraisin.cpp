@@ -255,7 +255,7 @@ void TBoss3VoloptHiraisin::update_drop() {
         break;
     case 1:
         advance_animation();
-        position.y = position.y + velocity.y;
+        position.y += velocity.y;
         if (position.y <= 4.6f) {
             position.y = 4.6f;
             state = 2;

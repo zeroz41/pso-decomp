@@ -434,7 +434,7 @@ void TObjEneNanoDrago::update_idle_state() {
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
-        state_timer = state_timer - 1;
+        state_timer -= 1;
         if (state_timer <= 0) {
             requested_action = 0;
             (state) = 2;
@@ -446,7 +446,7 @@ void TObjEneNanoDrago::update_idle_state() {
     case 2:
         advance_animation();
         check_object_collisions();
-        state_timer = state_timer - 1;
+        state_timer -= 1;
         if (state_timer <= 0) {
             (state) = 0;
         }

@@ -38,7 +38,7 @@ void TBoss6PlotFalz::advance_intro_timer() {
     if (state_timer == 105) {
         play_sound_effect(0x40030F00, 0, 0, 0);
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
     if (state_timer > 300) {
         set_state(BOSS6_PLOT_STATE_DEMO_START);
     }
@@ -144,7 +144,7 @@ void TBoss6PlotFalz::update_cutscene_fade() {
     if (state_timer == 45) {
         TBoss6PlotFalz::end_cutscene_camera();
     }
-    state_timer = state_timer + 1;
+    state_timer += 1;
 }
 
 // --- DEMO_APP_T2 ---
