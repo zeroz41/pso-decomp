@@ -368,7 +368,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                     a = 4;
                     NetMemcpy(p + 4, &a, 2);
                     self->frame_len = build_ethernet_frame_header(&self->frame.ethernet, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
-                    post_send_message(self->frame.bytes, self->frame_len);
+                    send_frame(self, self->frame_len);
                     w = p;
                     r = write_empty_tlv_header(&w, self);
                     if (r < 0) {
@@ -376,7 +376,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                     }
                     if (r >= 0) {
                         self->frame_len = build_ethernet_frame_header(&self->frame.ethernet, self->ac_mac, self->local_mac, 0x8863, 0xa7, self->id, r);
-                        post_send_message(self->frame.bytes, self->frame_len);
+                        send_frame(self, self->frame_len);
                     }
                 }
                 self->id = 0;
