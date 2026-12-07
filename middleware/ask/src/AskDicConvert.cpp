@@ -1808,10 +1808,7 @@ const u8 *find_keyword_entry(u16 *start, u16 *end) {
         if (len == n) {
             s = start;
             for (rem = len; rem > 0;) {
-                c = *s++;
-                if (c >= 0x61U && c <= 0x7AU) {
-                    c -= 0x20;
-                }
+                c = ascii_to_upper(*s++);
                 if (*p != c) {
                     break;
                 }
