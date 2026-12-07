@@ -836,9 +836,9 @@ void show_dialog_value_line(const char *text) {
 }
 
 void TLobby::close_com_card_window() {
-    if (current_dialog_window != 0U) {
+    if (current_dialog_window != NULL) {
         current_dialog_window->close();
-        current_dialog_window = 0U;
+        current_dialog_window = NULL;
     }
 }
 
@@ -933,11 +933,11 @@ void TLobby::run_task() {
 
 void TLobby::handle_team_select() {
     s32 idx;
-    if (list_window != 0U) {
+    if (list_window != NULL) {
         if (list_window->is_decided()) {
             idx = list_window->get_cursor_value();
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_taisen_team, "");
             TLobby::close_and_set_state_12();
             return;
@@ -952,18 +952,18 @@ void TLobby::handle_team_select() {
 void TLobby::handle_game_list_select() {
     s32 cursor_value;
 
-    if (list_window != 0U) {
+    if (list_window != NULL) {
         if (list_window->is_decided()) {
             cursor_value = list_window->get_cursor_value();
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             protocol_instance->send_action(protocol_instance->m_game_entries[cursor_value], "", "");
             TLobby::close_and_set_state_12();
             return;
         }
         if (list_window->is_cancelled()) {
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             TLobby::close_all_windows();
         }
     }
@@ -1023,11 +1023,11 @@ void TLobby::update_menu_window() {
 }
 
 void TLobby::update_game_list_menu() {
-    if (list_window != 0U) {
+    if (list_window != NULL) {
         if (list_window->is_decided()) {
             lobby_selected_game_list_index = list_window->get_cursor_value();
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             if (protocol_instance->m_game_entries[lobby_selected_game_list_index].flags & 2) {
                 TLobby::open_keyboard_window();
                 return;
@@ -1038,7 +1038,7 @@ void TLobby::update_game_list_menu() {
         }
         if (list_window->is_cancelled()) {
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             TLobby::close_all_windows();
             return;
         }
@@ -1076,11 +1076,11 @@ void TLobby::handle_com_card() {
 
 void TLobby::update_ship_select_window() {
     s32 idx;
-    if (list_window != 0U) {
+    if (list_window != NULL) {
         if (list_window->is_decided()) {
             idx = list_window->get_cursor_value();
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_ship_jump, "");
             TLobby::close_and_set_state_12();
             return;
@@ -1094,11 +1094,11 @@ void TLobby::update_ship_select_window() {
 
 void TLobby::update_block_jump_list() {
     s32 idx;
-    if (list_window != 0U) {
+    if (list_window != NULL) {
         if (list_window->is_decided()) {
             idx = list_window->get_cursor_value();
             list_window->close();
-            list_window = 0U;
+            list_window = NULL;
             protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_block_jump, "");
             TLobby::close_and_set_state_12();
             return;
@@ -1120,13 +1120,13 @@ void queue_join_entry_exit_on_input(TObject *task) {
 }
 
 void TLobby::update() {
-    if (join_entry_window_obj != 0U) {
+    if (join_entry_window_obj != NULL) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
             if (!((TWindowMessagePage *)join_entry_window_obj)->is_message_window_ready()) {
                 join_entry_window_obj->complete_reveal();
             } else {
                 join_entry_window_obj->close();
-                join_entry_window_obj = 0U;
+                join_entry_window_obj = NULL;
                 TLobby::close_all_windows();
                 protocol_instance->send_server_time_accepted();
             }
@@ -1293,12 +1293,12 @@ void TLobby::update_short_list() {
                 download_list_window->complete_reveal();
             } else {
                 download_list_window->close();
-                download_list_window = 0U;
+                download_list_window = NULL;
                 TLobby::close_all_windows();
             }
         } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
             download_list_window->close();
-            download_list_window = 0U;
+            download_list_window = NULL;
             TLobby::close_all_windows();
         }
     } else {
@@ -1310,19 +1310,19 @@ void TLobby::update_short_list() {
 void TLobby::handle_short_list_input() {
     ControllerInputContext *context;
 
-    if (join_entry_window_obj != 0U) {
+    if (join_entry_window_obj != NULL) {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_A)) {
             if (!((TWindowMessagePage *)join_entry_window_obj)->is_message_window_ready()) {
                 join_entry_window_obj->complete_reveal();
             } else {
                 join_entry_window_obj->close();
-                join_entry_window_obj = 0U;
+                join_entry_window_obj = NULL;
                 TLobby::close_all_windows();
             }
         } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
             join_entry_window_obj->close();
-            join_entry_window_obj = 0U;
+            join_entry_window_obj = NULL;
             TLobby::close_all_windows();
         }
     } else {
@@ -1348,23 +1348,23 @@ void TLobby::update_scroll_close() {
 void TLobby::close_all_windows() {
     if (card_list_window != NULL) {
         card_list_window->close();
-        card_list_window = 0U;
+        card_list_window = NULL;
     }
     if (download_list_window != NULL) {
         download_list_window->close();
-        download_list_window = 0U;
+        download_list_window = NULL;
     }
     if (list_window != NULL) {
         list_window->close();
-        list_window = 0U;
+        list_window = NULL;
     }
-    if (current_dialog_window != 0U) {
+    if (current_dialog_window != NULL) {
         current_dialog_window->close();
-        current_dialog_window = 0U;
+        current_dialog_window = NULL;
     }
-    if (join_entry_window_obj != 0U) {
+    if (join_entry_window_obj != NULL) {
         join_entry_window_obj->close();
-        join_entry_window_obj = 0U;
+        join_entry_window_obj = NULL;
     }
     if (TLobby_warp_menu_window != NULL) {
         TLobby_warp_menu_window->close();
@@ -1621,17 +1621,17 @@ void TLobby::return_to_main_menu() {
     t = download_list_window;
     if (t != NULL) {
         t->close();
-        download_list_window = 0U;
+        download_list_window = NULL;
     }
     t = card_list_window;
     if (t != NULL) {
         t->close();
-        card_list_window = 0U;
+        card_list_window = NULL;
     }
     t = list_window;
     if (t != NULL) {
         t->close();
-        list_window = 0U;
+        list_window = NULL;
     }
     protocol_instance->m_recv_handlers.handle_07_A0_A1_recv_dir_list = TLobby::open_ship_block_select_menu;
     protocol_instance->send_ship_list_request();
@@ -1658,9 +1658,9 @@ void TLobby::close_and_send_text_list() {
 void TLobby::open_keyboard_window() {
     const NJS_POINT2 *window_layout_position;
 
-    if (current_dialog_window != 0U) {
+    if (current_dialog_window != NULL) {
         current_dialog_window->close();
-        current_dialog_window = 0U;
+        current_dialog_window = NULL;
     }
     if (lobby_keyboard_prompt_window == NULL) {
         static const char *blank_entry = " ";
@@ -1781,27 +1781,27 @@ TLobby::~TLobby() {
 void TLobby::destroy_all_objects() {
     if (card_list_window != NULL) {
         card_list_window->queue_destruction();
-        card_list_window = 0U;
+        card_list_window = NULL;
     }
     if (download_list_window != NULL) {
         download_list_window->queue_destruction();
-        download_list_window = 0U;
+        download_list_window = NULL;
     }
     if (list_window != NULL) {
         list_window->queue_destruction();
-        list_window = 0U;
+        list_window = NULL;
     }
     if (lobby_player_construction_window != NULL) {
         lobby_player_construction_window->queue_destruction();
-        lobby_player_construction_window = 0U;
+        lobby_player_construction_window = NULL;
     }
-    if (current_dialog_window != 0U) {
+    if (current_dialog_window != NULL) {
         current_dialog_window->queue_destruction();
-        current_dialog_window = 0U;
+        current_dialog_window = NULL;
     }
-    if (join_entry_window_obj != 0U) {
+    if (join_entry_window_obj != NULL) {
         join_entry_window_obj->queue_destruction();
-        join_entry_window_obj = 0U;
+        join_entry_window_obj = NULL;
     }
     if (TLobby_warp_menu_window != NULL) {
         TLobby_warp_menu_window->queue_destruction();

@@ -786,10 +786,10 @@ void TObjEneIllGill::update_weapon_attack() {
                 switch (this->weaponSpecial) {
                 case 1:
                     this->requested_action = 2;
-                    if (this->primaryEffect == 0U) {
+                    if (this->primaryEffect == NULL) {
                         this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 30);
                     }
-                    if (this->secondaryEffect == 0U) {
+                    if (this->secondaryEffect == NULL) {
                         this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 31);
                     }
                     this->hitFrame = 30;
@@ -798,10 +798,10 @@ void TObjEneIllGill::update_weapon_attack() {
                     break;
                 case 2:
                     this->requested_action = 2;
-                    if (this->primaryEffect == 0U) {
+                    if (this->primaryEffect == NULL) {
                         this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 161);
                     }
-                    if (this->secondaryEffect == 0U) {
+                    if (this->secondaryEffect == NULL) {
                         this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 392);
                     }
                     this->hitFrame = 30;
@@ -811,13 +811,13 @@ void TObjEneIllGill::update_weapon_attack() {
                 case 3:
                 default:
                     this->requested_action = 3;
-                    if (this->primaryEffect == 0U) {
+                    if (this->primaryEffect == NULL) {
                         this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 452);
                     }
-                    if (this->secondaryEffect == 0U) {
+                    if (this->secondaryEffect == NULL) {
                         this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 453);
                     }
-                    if (this->tertiaryEffect == 0U) {
+                    if (this->tertiaryEffect == NULL) {
                         this->tertiaryEffect = create_particle_emitter((&weaponEffectPosition), 456);
                     }
                     this->hitFrame = 35;
@@ -866,15 +866,15 @@ void TObjEneIllGill::update_weapon_attack() {
             }
         }
         primary = this->primaryEffect;
-        if ((primary != 0U) && ((TObject *)primary)->all_parents_unqueued_for_destruction()) {
+        if ((primary != NULL) && ((TObject *)primary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->primaryEffect)->set_position(&weaponEffectPosition);
         }
         secondary = this->secondaryEffect;
-        if ((secondary != 0U) && ((TObject *)secondary)->all_parents_unqueued_for_destruction()) {
+        if ((secondary != NULL) && ((TObject *)secondary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->secondaryEffect)->set_position(&weaponEffectPosition);
         }
         tertiary = this->tertiaryEffect;
-        if ((tertiary != 0U) && ((TObject *)tertiary)->all_parents_unqueued_for_destruction()) {
+        if ((tertiary != NULL) && ((TObject *)tertiary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->tertiaryEffect)->set_position(&weaponEffectPosition);
         }
         if ((u32)this->action_flags != 4U) {
@@ -898,15 +898,15 @@ void TObjEneIllGill::update_weapon_attack() {
 }
 
 void TObjEneIllGill::free_resources() {
-    if (this->primaryEffect != 0U) {
+    if (this->primaryEffect != NULL) {
         TParticleCtrl::release(this->primaryEffect);
         this->primaryEffect = NULL;
     }
-    if (this->secondaryEffect != 0U) {
+    if (this->secondaryEffect != NULL) {
         TParticleCtrl::release(this->secondaryEffect);
         this->secondaryEffect = NULL;
     }
-    if (this->tertiaryEffect != 0U) {
+    if (this->tertiaryEffect != NULL) {
         TParticleCtrl::release(this->tertiaryEffect);
         this->tertiaryEffect = NULL;
     }
@@ -1111,7 +1111,7 @@ void TObjEneIllGill::update_shadow_attack() {
                 ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(d.z, newton_sqrtf(d.x * d.x + d.y * d.y)));
                 ang.y = 0;
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.y));
-                if (this->primaryEffect == 0U) {
+                if (this->primaryEffect == NULL) {
                     this->primaryEffect =
                         (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 548);
                 }

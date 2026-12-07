@@ -145,25 +145,25 @@ TWindowSubComCard::~TWindowSubComCard() {
         entry_list_window->close();
         entry_list_window = NULL;
     }
-    if (confirm_window != 0U) {
+    if (confirm_window != NULL) {
         confirm_window->close();
         confirm_window = NULL;
     }
-    if (card_list != 0U) {
+    if (card_list != NULL) {
         card_list->close();
-        card_list = 0U;
+        card_list = NULL;
     }
-    if (keyboard != 0U) {
+    if (keyboard != NULL) {
         keyboard->queue_destruction();
-        keyboard = 0U;
+        keyboard = NULL;
     }
-    if (sub_menu != 0U) {
+    if (sub_menu != NULL) {
         sub_menu->close();
-        sub_menu = 0U;
+        sub_menu = NULL;
     }
-    if (com_card_menu != 0U) {
+    if (com_card_menu != NULL) {
         com_card_menu->close();
-        com_card_menu = 0U;
+        com_card_menu = NULL;
     }
     if (user_sort_window != NULL) {
         user_sort_window->close();
@@ -173,13 +173,13 @@ TWindowSubComCard::~TWindowSubComCard() {
         com_card_window->close();
         com_card_window = NULL;
     }
-    if (message_window != 0U) {
+    if (message_window != NULL) {
         message_window->close();
-        message_window = 0U;
+        message_window = NULL;
     }
-    if (menu_window != 0U) {
+    if (menu_window != NULL) {
         menu_window->close();
-        menu_window = 0U;
+        menu_window = NULL;
     }
 }
 
@@ -198,7 +198,7 @@ void TWindowSubComCard::run_task() {
         this->send_state_if_dirty();
         if (this->keyboard != NULL) {
             this->keyboard->queue_destruction();
-            this->keyboard = 0U;
+            this->keyboard = NULL;
         }
         if (this->entry_list_window != NULL) {
             this->entry_list_window->close();
@@ -210,15 +210,15 @@ void TWindowSubComCard::run_task() {
         }
         if (this->card_list != NULL) {
             this->card_list->close();
-            this->card_list = 0U;
+            this->card_list = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->user_sort_window != NULL) {
             this->user_sort_window->close();
@@ -228,14 +228,14 @@ void TWindowSubComCard::run_task() {
             this->com_card_window->close();
             this->com_card_window = NULL;
         }
-        if (this->message_window != 0U) {
+        if (this->message_window != NULL) {
             this->message_window->close();
-            this->message_window = 0U;
+            this->message_window = NULL;
         }
-        if (this->menu_window == 0U) {
+        if (this->menu_window == NULL) {
             this->menu_window = this->create_menu();
         }
-        if (this->message_window == 0U) {
+        if (this->message_window == NULL) {
             this->message_window = this->open_layout_window();
             this->shown_message = -1;
         }
@@ -249,23 +249,23 @@ void TWindowSubComCard::run_task() {
             return;
         }
         if (this->menu_window->is_decided()) {
-            if (this->message_window != 0U) {
+            if (this->message_window != NULL) {
                 this->message_window->close();
-                this->message_window = 0U;
+                this->message_window = NULL;
             }
             this->state = this->menu_window->get_selected_value();
             return;
         }
         break;
     case 3:
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
         if (this->com_card_window == NULL) {
             this->com_card_window = TWindowSubComCard::create_com_card_window(get_window_layout_position(129));
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->create_send_action_menu();
         }
         this->com_card_menu->clear_flag_and_release();
@@ -282,7 +282,7 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 5:
-        if (this->sub_menu == 0U) {
+        if (this->sub_menu == NULL) {
             this->sub_menu = TWindowSubComCard::create_player_list_menu();
         }
         this->com_card_menu->open();
@@ -299,11 +299,11 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 7:
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->sub_menu == 0U) {
+        if (this->sub_menu == NULL) {
             this->sub_menu = this->create_single_entry_window();
         }
         this->state = 8U;
@@ -315,17 +315,17 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 9:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->com_card_window != NULL) {
             this->com_card_window->close();
             this->com_card_window = NULL;
         }
-        if (this->menu_window != 0U) {
+        if (this->menu_window != NULL) {
             this->menu_window->close();
-            this->menu_window = 0U;
+            this->menu_window = NULL;
         }
         this->keyboard = create_keyboard();
         this->state = 10U;
@@ -345,11 +345,11 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 11:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
-        if (this->message_window == 0U) {
+        if (this->message_window == NULL) {
             this->message_window = this->create();
             hide_window(this->message_window);
             this->shown_message = -1;
@@ -385,23 +385,23 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 13:
-        if (this->message_window != 0U) {
+        if (this->message_window != NULL) {
             this->message_window->close();
-            this->message_window = 0U;
+            this->message_window = NULL;
         }
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
         if (this->com_card_window != NULL) {
             this->com_card_window->close();
             this->com_card_window = NULL;
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->open_menu();
         }
         this->com_card_menu->clear_transition_flag();
@@ -424,11 +424,11 @@ void TWindowSubComCard::run_task() {
         this->state = 11U;
         return;
     case 17:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
-        if (this->message_window == 0U) {
+        if (this->message_window == NULL) {
             this->message_window = this->create();
             this->shown_message = -1;
         }
@@ -442,18 +442,18 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 19:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->card_list != NULL) {
             this->selected_card = this->card_list->get_selected_value();
             this->card_list->close();
-            this->card_list = 0U;
+            this->card_list = NULL;
         }
-        if (this->menu_window != 0U) {
+        if (this->menu_window != NULL) {
             this->menu_window->close();
-            this->menu_window = 0U;
+            this->menu_window = NULL;
         }
         this->keyboard = create_keyboard(this->selected_card);
         this->state = 20U;
@@ -505,9 +505,9 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 27:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->card_list == NULL) {
             this->card_list = TWindowSubComCard::open_all_cards_list();
@@ -536,9 +536,9 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 29:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->user_sort_window != NULL) {
             this->user_sort_window->close();
@@ -563,15 +563,15 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 31:
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
         if (this->user_sort_window == NULL) {
             record = get_selected_guild_card_record();
             this->user_sort_window = new TWindowUserSort(get_window_layout_position(138), record);
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->create_contact_menu();
         }
         this->state = 32U;
@@ -590,21 +590,21 @@ void TWindowSubComCard::run_task() {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->user_sort_window != NULL) {
             this->user_sort_window->close();
             this->user_sort_window = NULL;
         }
-        if (this->menu_window != 0U) {
+        if (this->menu_window != NULL) {
             this->menu_window->close();
-            this->menu_window = 0U;
+            this->menu_window = NULL;
         }
         if (this->keyboard == NULL) {
             this->keyboard = TWindowSubShortMail::create_keyboard();
@@ -691,9 +691,9 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 41:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->entry_list_window == NULL) {
             this->entry_list_window = this->create_choice_search_window();
@@ -749,18 +749,18 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 47:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->entry_list_window != NULL) {
             this->entry_list_window->close();
             this->entry_list_window = NULL;
         }
-        if (this->sub_menu == 0U) {
+        if (this->sub_menu == NULL) {
             this->sub_menu = this->create_choice_search_result_menu();
         }
-        if (this->message_window == 0U) {
+        if (this->message_window == NULL) {
             this->message_window = this->open_mode4_window();
             this->shown_message = -1;
         }
@@ -778,11 +778,11 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 49:
-        if (this->message_window != 0U) {
+        if (this->message_window != NULL) {
             this->message_window->close();
-            this->message_window = 0U;
+            this->message_window = NULL;
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             selected_value = this->sub_menu->get_selected_value();
             ChoiceSearchResultList *results = TWindowSubComCard::get_choice_search_results();
             load_selected_guild_card_record(&results->entries[selected_value]);
@@ -800,9 +800,9 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 53:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->entry_list_window == NULL) {
             this->entry_list_window = this->create_entry_list_window();
@@ -841,9 +841,9 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 57:
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
         if (this->com_card_window != NULL) {
             this->com_card_window->close();
@@ -851,9 +851,9 @@ void TWindowSubComCard::run_task() {
         }
         if (this->card_list != NULL) {
             this->card_list->close();
-            this->card_list = 0U;
+            this->card_list = NULL;
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->create_block_sender_menu();
         }
         this->com_card_menu->clear_flag_and_release();
@@ -873,13 +873,13 @@ void TWindowSubComCard::run_task() {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
-        if (this->message_window != 0U) {
+        if (this->message_window != NULL) {
             this->message_window->close();
-            this->message_window = 0U;
+            this->message_window = NULL;
         }
         if (this->card_list == NULL) {
             this->card_list = TWindowSubComCard::init_layout();
@@ -944,13 +944,13 @@ void TWindowSubComCard::run_task() {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
         if (this->card_list == NULL) {
             this->card_list = TWindowSubComCard::open_all_cards_list();
@@ -998,20 +998,20 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 69:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
     case 70:
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->create_player_select_window();
         }
         this->com_card_menu->clear_flag_and_release();
@@ -1048,20 +1048,20 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 74:
-        if (this->com_card_menu != 0U) {
+        if (this->com_card_menu != NULL) {
             this->com_card_menu->close();
-            this->com_card_menu = 0U;
+            this->com_card_menu = NULL;
         }
     case 75:
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
             this->confirm_window = NULL;
         }
-        if (this->sub_menu != 0U) {
+        if (this->sub_menu != NULL) {
             this->sub_menu->close();
-            this->sub_menu = 0U;
+            this->sub_menu = NULL;
         }
-        if (this->com_card_menu == 0U) {
+        if (this->com_card_menu == NULL) {
             this->com_card_menu = this->create_short_mail_list_menu();
         }
         this->com_card_menu->clear_flag_and_release();

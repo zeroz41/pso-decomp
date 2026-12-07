@@ -1232,7 +1232,7 @@ s32 TMainCursor::is_unpickable_item_target() {
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());
-    if ((entity != NULL) && ((u32)(entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) &&
+    if ((entity != NULL) && ((u32)(entity->test_actor_flags(0x80000000) + 0x80000000) == 0) &&
         ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }

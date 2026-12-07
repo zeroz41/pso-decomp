@@ -49,11 +49,11 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
         this->keyboard->queue_destruction();
         this->keyboard = 0;
     }
-    if (this->dialog_window != 0U) {
+    if (this->dialog_window != NULL) {
         this->dialog_window->close();
         this->dialog_window = 0;
     }
-    if (this->message_window != 0U) {
+    if (this->message_window != NULL) {
         this->message_window->close();
         this->message_window = 0;
     }
@@ -61,7 +61,7 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
         this->page_menu->close();
         this->page_menu = 0;
     }
-    if (this->menu_window != 0U) {
+    if (this->menu_window != NULL) {
         this->menu_window->close();
         this->menu_window = 0;
     }
@@ -89,7 +89,7 @@ void TWindowSubInformationBoard::run_task() {
         } else if (this->menu_window->is_decided()) {
             if (this->message_window != NULL) {
                 this->message_window->close();
-                this->message_window = 0U;
+                this->message_window = NULL;
             }
             this->state = this->menu_window->get_selected_value();
         }
@@ -137,7 +137,7 @@ void TWindowSubInformationBoard::run_task() {
     case 9:
         if (this->menu_window != NULL) {
             this->menu_window->close();
-            this->menu_window = 0U;
+            this->menu_window = NULL;
         }
         if (this->keyboard == NULL) {
             this->keyboard = open_keyboard();

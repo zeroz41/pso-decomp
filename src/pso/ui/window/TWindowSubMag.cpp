@@ -115,29 +115,29 @@ TWindowSubMag::~TWindowSubMag() {
         message->queue_destruction();
         message = NULL;
     }
-    if (photon != 0U) {
+    if (photon != NULL) {
         photon->close();
-        photon = 0U;
+        photon = NULL;
     }
-    if (list2 != 0U) {
+    if (list2 != NULL) {
         list2->close();
-        list2 = 0U;
+        list2 = NULL;
     }
-    if (card != 0U) {
+    if (card != NULL) {
         card->close();
-        card = 0U;
+        card = NULL;
     }
-    if (slotwin != 0U) {
+    if (slotwin != NULL) {
         slotwin->close();
-        slotwin = 0U;
+        slotwin = NULL;
     }
-    if (help != 0U) {
+    if (help != NULL) {
         help->close();
-        help = 0U;
+        help = NULL;
     }
-    if (list != 0U) {
+    if (list != NULL) {
         list->close();
-        list = 0U;
+        list = NULL;
     }
 }
 

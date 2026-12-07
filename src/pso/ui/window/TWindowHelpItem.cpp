@@ -625,7 +625,7 @@ void TWindowHelpItem::update_level_requirement() {
     TObjPlayer *player;
     player = get_player_by_client_id(client_index);
     if (player != NULL) {
-        if (player->get_stats() != 0U) {
+        if (player->get_stats() != NULL) {
             update_stat_comparison();
             level_value = (TWindowLayoutNumber *)get_array_entry(10);
             item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
@@ -1269,7 +1269,7 @@ s32 TWindowHelpItem::is_item_already_equipped() {
     if (item == 0) {
         return 0;
     }
-    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0U) {
+    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0) {
         return 0;
     }
     return this->client_index == item->get_owner_client() ? 1 : 0;

@@ -694,7 +694,7 @@ void *TBoss1Dragon::create(EnemyPlacement *set_data) {
 void TBoss1Dragon::free_resources() {
     if (boss1_dragon_capture_model != NULL) {
         safe_free(boss1_dragon_capture_model);
-        boss1_dragon_capture_model = 0U;
+        boss1_dragon_capture_model = NULL;
     }
     if (boss1_dragon_resource != NULL) {
         delete boss1_dragon_resource;

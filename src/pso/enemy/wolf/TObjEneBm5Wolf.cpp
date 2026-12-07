@@ -1145,7 +1145,7 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
         this->base_heading = *ang;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->current_target == 0U) {
+        if (this->current_target == NULL) {
             this->transition_enemy_state(7);
         } else if (is_passing_frame(this->frame_count - 1.0f) && this->destination_distance < 90.0f) {
             this->transition_enemy_state(10);
@@ -1550,7 +1550,7 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
-            if (this->current_target != 0U) {
+            if (this->current_target != NULL) {
                 this->transition_enemy_state(10);
             } else {
                 this->transition_enemy_state(7);

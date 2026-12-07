@@ -143,7 +143,7 @@ void TItemShoot::run_task() {
 }
 
 s32 TItemShootModel::is_owner_alive() {
-    if (find_equipped_item(m_owner_item_id) == 0U) {
+    if (find_equipped_item(m_owner_item_id) == NULL) {
         return 0;
     }
     return all_parents_unqueued_for_destruction() ? 1 : 0;

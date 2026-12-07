@@ -60,7 +60,7 @@ s32 TWindowMenu::is_locked(s32 buttons) {
 
 s32 TWindowMenu::test_menu_flag(s32 buttons) {
     if (this->menu_flags & 0x200) {
-        return 0U;
+        return 0;
     }
     return test_controller_flag_4c_color(&controller_input_state.keyboard, buttons);
 }

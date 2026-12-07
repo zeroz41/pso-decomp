@@ -189,54 +189,54 @@ TWindowSubSymbolChat::TWindowSubSymbolChat(TObject *parent, s32 client) : TObjec
 }
 
 TWindowSubSymbolChat::~TWindowSubSymbolChat() {
-    if (keyboard != 0U) {
+    if (keyboard != NULL) {
         keyboard->queue_destruction();
         keyboard = NULL;
     }
-    if (option_window != 0U) {
+    if (option_window != NULL) {
         if (has_window_task_root() && (selected_value == 39)) {
             selected_preset->set_flag_bit9(option_window->update_selected_item());
         }
         option_window->close();
         option_window = NULL;
     }
-    if (confirm_window != 0U) {
+    if (confirm_window != NULL) {
         confirm_window->close();
         confirm_window = NULL;
     }
-    if (help_window != 0U) {
+    if (help_window != NULL) {
         help_window->close();
         help_window = NULL;
     }
-    if (face_type_window != 0U) {
+    if (face_type_window != NULL) {
         face_type_window->close();
         face_type_window = NULL;
     }
-    if (parts_set != 0U) {
+    if (parts_set != NULL) {
         parts_set->close();
         parts_set = NULL;
     }
-    if (parts != 0U) {
+    if (parts != NULL) {
         parts->close();
         parts = NULL;
     }
-    if (main_menu != 0U) {
+    if (main_menu != NULL) {
         main_menu->close();
         main_menu = NULL;
     }
-    if (symbol_list != 0U) {
+    if (symbol_list != NULL) {
         symbol_list->close();
         symbol_list = NULL;
     }
-    if (second_symbol_window != 0U) {
+    if (second_symbol_window != NULL) {
         second_symbol_window->close();
         second_symbol_window = NULL;
     }
-    if (symbol_window != 0U) {
+    if (symbol_window != NULL) {
         symbol_window->close();
         symbol_window = NULL;
     }
-    if (selected_preset != 0U) {
+    if (selected_preset != NULL) {
         selected_preset->clear_flag_bit2();
         selected_preset = NULL;
     }

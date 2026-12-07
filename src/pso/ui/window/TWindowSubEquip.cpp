@@ -72,7 +72,7 @@ void TWindowSubEquip::run_task() {
         if (this->equip_kind_list != NULL) {
             equip_window_stub(this->parent, 1);
             this->equip_kind_list->close();
-            this->equip_kind_list = 0U;
+            this->equip_kind_list = NULL;
         }
         this->window_help_item->clear_help_item();
         this->shown_item_id = -1;
@@ -118,7 +118,7 @@ void TWindowSubEquip::run_task() {
             return;
         }
         TObjPlayer *selected_player;
-        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) &&
+        if (((selected_player = get_player_by_client_id(this->client_id)) != NULL) &&
             TWindowSubItem::is_usable(selected_player)) {
             apply_slot_selection();
             this->state = 1U;
@@ -182,7 +182,7 @@ void TWindowShortListCtrl::assign_shortcut(s32 slot, s32 item, s32 client_id) {
             player->send_6x26_unequip_item(item);
             return;
         }
-        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
+        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
             player->send_6x26_unequip_item(item);
         }
         if (slot_value != NULL) {

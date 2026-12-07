@@ -49,7 +49,7 @@ s32 TWindowInputNumber::is_locked(s32 buttons) {
 
 s32 TWindowInputNumber::test_input_flag(s32 buttons) {
     if (this->inputFlags & 0x20) {
-        return 0U;
+        return 0;
     }
     return test_controller_flag_4c_color(&controller_input_state.keyboard, buttons);
 }
@@ -277,7 +277,7 @@ void TWindowInputNumber::move_cursor_next() {
             this->selectedDigit = (digits - 1);
             return;
         }
-        this->selectedDigit = 0U;
+        this->selectedDigit = 0;
     }
 }
 
@@ -286,7 +286,7 @@ void TWindowInputNumber::handle_decrement() {
     this->selectedDigit = (this->selectedDigit - 1);
     if ((s8)this->selectedDigit < 0) {
         if (this->inputFlags & 1) {
-            this->selectedDigit = 0U;
+            this->selectedDigit = 0;
             return;
         }
         this->selectedDigit = (this->digitCount - 1);

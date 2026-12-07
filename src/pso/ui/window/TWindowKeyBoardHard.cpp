@@ -404,7 +404,7 @@ s32 TWindowKeyBoardHard::lookup_key_repeat_state(u8 key, u8 ch) {
     u32 i;
 
     st = poll_input();
-    if (st == 0U && key == 0x32) {
+    if (st == 0 && key == 0x32) {
         return 0;
     }
     for (i = 0; i < 7; i++) {

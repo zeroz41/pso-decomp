@@ -411,7 +411,7 @@ u16 TAdSinglePlyChrSelectGC::get_split_fourth_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->split_screen_battle.place_counts[3];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_split_third_place_count(int client) {
@@ -421,7 +421,7 @@ u16 TAdSinglePlyChrSelectGC::get_split_third_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->split_screen_battle.place_counts[2];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_split_second_place_count(int client) {
@@ -431,7 +431,7 @@ u16 TAdSinglePlyChrSelectGC::get_split_second_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->split_screen_battle.place_counts[1];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_split_first_place_count(int client) {
@@ -441,7 +441,7 @@ u16 TAdSinglePlyChrSelectGC::get_split_first_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->split_screen_battle.place_counts[0];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_online_disconnect_count(int client) {
@@ -451,7 +451,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_disconnect_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->online_battle.disconnect_count;
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_online_fourth_place_count(int client) {
@@ -461,7 +461,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_fourth_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->online_battle.place_counts[3];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_online_third_place_count(int client) {
@@ -471,7 +471,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_third_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->online_battle.place_counts[2];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_online_second_place_count(int client) {
@@ -481,7 +481,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_second_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->online_battle.place_counts[1];
     }
-    return 0U;
+    return 0;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_online_first_place_count(int client) {
@@ -491,7 +491,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_first_place_count(int client) {
     if (character_save_record != NULL) {
         return character_save_record->online_battle.place_counts[0];
     }
-    return 0U;
+    return 0;
 }
 
 s32 TPlyInventory::append_item(TItemData *item) {
@@ -1233,7 +1233,7 @@ s32 TAdSinglePlyChrSelectGC::try_move_char(int src_slot, int dst_slot) {
     if (src_slot <= 3) {
         return 0;
     }
-    if ((card_character_save_buffer != 0U) && (secondary_card_character_save_buffer != 0U) &&
+    if ((card_character_save_buffer != NULL) && (secondary_card_character_save_buffer != NULL) &&
         TAdSinglePlyChrSelectGC::check_page_cross(card_character_save_buffer, src_slot,
                                                   secondary_card_character_save_buffer, dst_slot)) {
         TAdSinglePlyChrSelectGC::increment_counters();
@@ -2144,7 +2144,7 @@ s32 load_and_verify_data(s32 verify_only) {
     copy = new GuildCardSaveData;
     *copy = *guild_card_save_payload;
     sum = copy->checksum;
-    copy->checksum = 0U;
+    copy->checksum = 0;
     if (sum != calc_crc32_bitwise(copy, (u32)(0xE28C))) {
         if (verify_only != 0) {
             ::operator delete(copy);
@@ -2173,7 +2173,7 @@ s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     u32 actual_sum;
     memcpy(system_save_payload, system_save_file_buffer + sizeof(CardSaveHeader), sizeof(*system_save_payload));
     stored_sum = system_save_payload->checksum;
-    system_save_payload->checksum = 0U;
+    system_save_payload->checksum = 0;
     actual_sum = ((u32)calc_crc32_bitwise(system_save_payload, 284));
     if (actual_sum != stored_sum) {
         if (keep_on_mismatch == 0) {
@@ -3320,7 +3320,7 @@ s32 TAdEnterSerialAccessGC::get_serial_seed() {
 CharacterSaveRecord *get_character_save_record(u32 client) {
     if (is_split_screen()) {
         if (client == NO_ENTITY_ID) {
-            return get_split_screen_character_save_record(0U);
+            return get_split_screen_character_save_record(0);
         }
         return get_split_screen_character_save_record(client);
     }

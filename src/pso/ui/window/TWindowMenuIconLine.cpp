@@ -317,7 +317,7 @@ void TWindowMenuIconLine::clamp_item_list_scroll() {
 void TWindowMenuIconLine::center_list_selection() {
     f32 target;
 
-    if ((this->scroll_bar != 0U) && (this->tween_ticks == 0U)) {
+    if ((this->scroll_bar != NULL) && (this->tween_ticks == 0)) {
         f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
         target = 9.0f + (f32)(this->cursor * 20);
         FUSED_SUB_FROM(target, 0.5f, t);

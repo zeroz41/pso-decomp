@@ -2082,7 +2082,7 @@ void qst_op_disp_msg_qb(void) {
 void qst_op_close_msg_qb(void) {
     if (qst_message_window_qb != NULL) {
         qst_message_window_qb->close();
-        qst_message_window_qb = 0U;
+        qst_message_window_qb = NULL;
     }
 }
 
@@ -3600,14 +3600,14 @@ void qst_op_cmode_stage() {
             clamp_and_store_layout_index(stage);
             return;
         }
-        clamp_and_store_layout_index(0U);
+        clamp_and_store_layout_index(0);
         return;
     }
     if (stage < layout_id) {
         set_challenge_stage(stage);
         return;
     }
-    set_challenge_stage(0U);
+    set_challenge_stage(0);
 }
 
 void qst_op_nop_F821(u8 regs) {
@@ -3909,7 +3909,7 @@ void qst_op_ba_set_lives(void) {
     u32 lives;
     lives = (u32)qst_args[0].i;
     if (lives > 99U) {
-        lives = 0U;
+        lives = 0;
     }
     battle_rules.lives = lives;
 }
@@ -3918,7 +3918,7 @@ void qst_op_ba_set_max_tech_level() {
     u32 max_level;
     max_level = (u32)qst_args[0].i;
     if ((max_level != 0xFFU) && (max_level > 29U)) {
-        max_level = 0U;
+        max_level = 0;
     }
     battle_rules.max_tech_level = max_level;
 }
@@ -3927,7 +3927,7 @@ void qst_op_ba_set_char_level(void) {
     u32 char_level;
     char_level = (u32)qst_args[0].i;
     if (char_level > TObjPlayer::get_max_level()) {
-        char_level = 0U;
+        char_level = 0;
     }
     battle_rules.char_level = char_level;
 }
@@ -3936,7 +3936,7 @@ void qst_op_ba_set_time_limit(void) {
     u32 time_limit;
     time_limit = (u32)qst_args[0].i;
     if (time_limit > 0x278D0U) {
-        time_limit = 0U;
+        time_limit = 0;
     }
     battle_rules.time_limit = time_limit;
 }
@@ -4849,7 +4849,7 @@ void qst_op_load_serial_number_to_flag_buf() {
 
     serial_access = TQuestVmDownLoadServer::get_serial_access();
     qst_flag_buf = serial_access;
-    if (serial_access == 0U) {
+    if (serial_access == 0) {
         qst_flag_buf = TQuestVmDownLoadServer::poll_serial_access();
     }
 }
@@ -5829,7 +5829,7 @@ void qst_op_get_section_id() {
     u8 out_reg;
     player = get_player_by_client_id(qst_args[0].i);
     out_reg = (u8)qst_args[1].i;
-    if (player != 0U) {
+    if (player != NULL) {
         qst_registers[out_reg].i = player->get_section_id();
         return;
     }

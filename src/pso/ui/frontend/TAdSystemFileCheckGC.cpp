@@ -506,7 +506,7 @@ void TAdSystemFileCheckGC::close_menu_window() {
 
 void TAdSystemFileCheckGC::close_window_30() {
     TWindowBase *window_base = (TWindowBase *)message_window;
-    if (window_base != 0U) {
+    if (window_base != NULL) {
         window_base->close();
         message_window = NULL;
     }
@@ -619,12 +619,12 @@ void TAdSystemFileCheckGC::close_windows_on_selection() {
     TObject *window;
     if (handle_mode_selection() == 0) {
         window = message_window;
-        if (window != 0U) {
+        if (window != NULL) {
             window->queue_destruction();
             message_window = NULL;
         }
         window = menu_window;
-        if (window != 0U) {
+        if (window != NULL) {
             window->queue_destruction();
             menu_window = NULL;
         }

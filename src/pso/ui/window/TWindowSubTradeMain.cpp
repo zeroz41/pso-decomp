@@ -123,7 +123,7 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
     }
     if (dialog != NULL) {
         reinterpret_cast<TWindowMessageYesNo *>(dialog)->close();
-        dialog = 0U;
+        dialog = NULL;
     }
     if (this->confirm != NULL) {
         this->confirm->close();

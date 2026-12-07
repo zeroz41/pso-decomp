@@ -118,7 +118,7 @@ void TWindowSoundBalance::handle_lr_input() {
             this->selection = (this->selection + 1);
         }
         if ((s8)this->selection < 0) {
-            this->selection = 0U;
+            this->selection = 0;
         }
         if ((s8)this->selection > 1) {
             this->selection = 1U;

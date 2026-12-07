@@ -523,16 +523,16 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
     TObjPlayer *player;
     item = find_item_by_id(item_id);
     if (item != 0) {
-        if (item->get_usable_action_flags(2, 0) != 0U) {
-            if ((item->get_usable_action_flags(1, 0) != 0U) || (get_current_floor_area() == AREA_LOBBY)) {
+        if (item->get_usable_action_flags(2, 0) != 0) {
+            if ((item->get_usable_action_flags(1, 0) != 0) || (get_current_floor_area() == AREA_LOBBY)) {
                 add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(96), 6, 0);
             } else {
                 list->add_text_entry(TWindowSubStatusDisp::get_message_10(96), 6, 0);
             }
         }
         item->get_item_type();
-        if (item->get_usable_action_flags(8, 0) != 0U) {
-            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
+        if (item->get_usable_action_flags(8, 0) != 0) {
+            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
                 if (get_current_floor_area() == AREA_LOBBY) {
                     add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(97), 6, 2);
                 } else {
@@ -551,7 +551,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
                 }
             }
         }
-        if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0U)) {
+        if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0)) {
             add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(95), 6, 3);
         } else {
             list->add_text_entry(TWindowSubStatusDisp::get_message_10(95), 6, 3);
@@ -632,11 +632,11 @@ void TWindowSubItem::close_windows(s32 mode) {
         case 1:
             if (this->confirm_menu != NULL) {
                 this->confirm_menu->close();
-                this->confirm_menu = 0U;
+                this->confirm_menu = NULL;
             }
             if (this->purpose_menu != NULL) {
                 this->purpose_menu->close();
-                this->purpose_menu = 0U;
+                this->purpose_menu = NULL;
             }
             this->state = 10;
             break;

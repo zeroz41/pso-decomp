@@ -142,9 +142,9 @@ void TWindowSubOption::run_task() {
     switch (state) {
     case 0:
     case 1:
-        if (value_window != 0U) {
+        if (value_window != NULL) {
             value_window->close();
-            value_window = 0U;
+            value_window = NULL;
         }
         menu->clear_flag_and_release();
         state = 2;

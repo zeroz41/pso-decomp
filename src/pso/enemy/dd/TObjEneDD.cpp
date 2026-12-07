@@ -1247,7 +1247,7 @@ CsnHit *TObjEneDD_ST::enemy_turn_and_move_xz_clamped(s32 max_step, f32 distance)
 }
 
 s32 TObjEneDD_ST::update_status_effects() {
-    if (is_player_entity_id(target_id) && (get_player_by_client_id(target_id) == 0U)) {
+    if (is_player_entity_id(target_id) && (get_player_by_client_id(target_id) == NULL)) {
         this->enemy_clear_target();
     }
     return TObjEneDD::update_status_effects();
@@ -1258,7 +1258,7 @@ s32 TObjEneDD_ST::enemy_check_target_valid() {
     if (id == NO_ENTITY_ID) {
         return 0;
     }
-    if (find_entity_by_id(id) == 0U) {
+    if (find_entity_by_id(id) == NULL) {
         this->enemy_clear_target();
         return 0;
     }
@@ -1270,7 +1270,7 @@ s32 TObjEneDD_ST::enemy_has_live_target() {
     if (id == NO_ENTITY_ID) {
         return 0;
     }
-    if (find_entity_by_id(id) == 0U) {
+    if (find_entity_by_id(id) == NULL) {
         this->enemy_clear_target();
         return 0;
     }
