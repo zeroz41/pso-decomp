@@ -11,7 +11,6 @@ extern const char *TFontSmallLobby_class_name;
 struct TFontSmallLobby {
     static TFontPlayerStatusHelp *create(s32 id);
     static s32 is_current_area_lobby();
-    static void draw_small_label(int line);
 };
 
 void advance_card_status(s32 local_client_id);

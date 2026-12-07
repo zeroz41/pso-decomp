@@ -102,13 +102,10 @@ enum deferred_player_setup_id {
 };
 
 struct TLobby : public TObject {
-    static int is_flag_set(void *p);
     TLobby(TObject *parent);
     virtual ~TLobby();
     virtual void run_task();
-    void try_close(void *);
     static void on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp);
-    void close_window();
     static s32 get_filtered_event_theme();
     static s32 clear_record_flags_a();
     static s32 clear_record_flags_b();
@@ -124,9 +121,6 @@ struct TLobby : public TObject {
     static void send_status_packet();
     // Empty free half of set_ending_callback in the scene load/free tables
     static int get_lobby_flag();
-    void process_and_dispatch_packet();
-    void bswap_6xa2_fields();
-    void *build_6x06_guild_card_packet();
     static void clear_counters();
     static void disconnect_protocol();
     static char *init_serial_access();
@@ -144,17 +138,10 @@ struct TLobby : public TObject {
     static int rebuild_entry();
     static int init_sub_state();
     static void *create_tl05_object(TObjPlayer *player);
-    s32 get_id();
     static void clear_flag_bit2();
     static int get_com_card_data();
     static s32 get_clamped_time_limit();
     static s32 is_value_out_of_range(s32 seed);
-    static void free_chr_select_slots();
-    void set_flag_and_clear_download();
-    void open_keyboard();
-    void request_change_game_mode();
-    void enter_game_mode_change();
-    void enter_chg_game_mode();
     static void init_once(TRecvInfoBoard *info_board);
     static char *get_info_board_text(); // the player's own info board text (CharacterSaveRecord)
     static TAdDialingMessageWindow *create_dialing_message_window(const char *message, u32 delay);
@@ -164,7 +151,6 @@ struct TLobby : public TObject {
     static void send_6x6D_item_state(s32 client_id);
     static void make_players();
     static void drain_deferred_packets();
-    void add_status_disp_entry(s32 name, s32 id);
     static void send_challenge_records(TChallenge *challenge);
     static void set_fade_params(void (*callback)());
 
@@ -198,12 +184,9 @@ struct TLobby : public TObject {
     static void init_id_tables();
     static s32 is_scene_ready();
     static s32 update_key_machine();
-    static void free_global_buffers();
     static void clear_flag400();
-    void build_trade_item_list();
     static void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
     static void send_trade_proposal_result(s8 what, s8 result);
-    static s32 write_zero_padded_block(void *arg0p);
     static s32 init_floor_enemy_count(s32 floor, u8 *source, s32 size);
     static s32 load_object_set_entries(s32 floor, u8 *rows, s32 byte_size);
     static void append_color_code(s32 color);
@@ -214,8 +197,6 @@ struct TLobby : public TObject {
     static void append_float_value(s32 reg);
     static void append_int_param(s32 reg);
     static void send_simple_mail(s32 target_card_id, void *message);
-    void *get_com_card_list();
-    s32 get_lobby_id();
     static int get_short_mail_ctrl();
     static void clear_lobby_flag();
     static void send_find_user_self_tag(s32 gc_num);
@@ -228,7 +209,6 @@ struct TLobby : public TObject {
     static void close_and_play_effect(int client, s32 local);
     // Members other code calls by their mangled names.
     static void add_lobby_members(TPlyJoinLobbyEntry *, int, int, int);
-    static void *adxf_open(unsigned int, int);
     static void bswap_and_handle_packet(void *packet, int size);
     static void bswap_header_fields(extended_game_command_header *header);
     static void bswap_player_data(PlayerSyncRecord *record);
@@ -238,14 +218,12 @@ struct TLobby : public TObject {
     static void close_and_set_state_13(int msg);
     static void close_com_card_window();
     static void close_menu_windows();
-    static void copy_all_data(int, int);
     static SymbolChatPayload *copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src);
     static void create_warp_menu();
     static void destroy_all_objects();
     static void destroy_child_recursive(TObject *task, TObject *object);
     static void destroy_lobby_ui();
     static void disable_window_flags(const char *mesg);
-    static s32 get_progress_info(void *, void *, void *, void *);
     static const char *get_seq_phase(int);
     static void handle_com_card();
     static void handle_comcard_window();
@@ -282,7 +260,6 @@ struct TLobby : public TObject {
     static void rebuild_all(u8 *quest);
     static void remove_player(unsigned int, int, int);
     static void request_game_list();
-    static void reset(int);
     static void reset_state(int msg);
     static void reset_state_flags();
     static void retire_lobby_player(int, int);
@@ -314,11 +291,7 @@ struct TLobby : public TObject {
     static void update_ship_select_window();
     static void update_short_list();
     static void update_state();
-    static u8 is_ready(void *);
     static void send_modify_trade_proposal(int);
-    static void set_mode(void *, int);
-    static void set_split_screen_flag();
-    static void update_all(int);
 
     // Lobby state shared by the lobby screens.
     static TProtocol *protocol_instance;

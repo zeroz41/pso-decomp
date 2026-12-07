@@ -69,7 +69,6 @@ struct TAdChrSelASlotGC : public TObject {
     void close_windows();
     void create_children(s32 new_mode);
     void init(s32 new_mode);
-    void forward_slot_selection(void *a1, void *a2);
     TAdPlyChrSelPlateGC *plate_a; // 0x34  slot A plate (modes 0 and 1)
     TAdPlyChrSelPlateGC *plate_b; // 0x38  slot B plate (modes 1 and 2)
     TAdSubPlyItemGC *player_items;

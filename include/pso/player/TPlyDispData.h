@@ -49,9 +49,6 @@ struct disp_data_part2 {
 
 class TPlyDispData {
 public:
-    void bswap();
-
-public:
     player_stats m_stats;
     disp_data_part2 m_disp_part2;
     TPlyDispConfig m_config;

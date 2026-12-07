@@ -169,7 +169,6 @@ struct TWindowDD : public TObject {
     static TWindowDDValueList *get_entry(s32 index);
     void handle_confirm_input();
     void update_selection_state();
-    static void update_draw(void *p);
     void enter_state_16();
     void apply_entry_layout();
     void update_state();

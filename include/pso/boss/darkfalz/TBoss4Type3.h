@@ -54,8 +54,6 @@ struct TBoss4Type3 : public TObjEnemy {
     virtual void render();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    void reset_action_to_3(void *);
-    void init_effect(void *);
     void draw_faded_models();
     void update_scale_sound();
     void update_radar_markers();

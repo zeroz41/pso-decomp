@@ -154,10 +154,6 @@ struct TObjPlayer : public TObjChara {
     virtual ~TObjPlayer();
     s32 calc_joint_matrices(NJS_MOTION *with, f32 at_frame, Mtx34 *matrices);
     virtual const char *get_name();
-    void update_swim_flag(void *);
-    void draw_weapon_if_not_hidden(void *);
-    void draw_actor_model(void *);
-    s32 destroy_char_data(int, s16);
     CsnHit *apply_wall_response();
     void apply_battle_level_reset(s32 level);
     void set_action_provider_variant(s16);
@@ -337,8 +333,6 @@ struct TObjPlayer : public TObjChara {
     ActorParamBlock resistance_stats;
     // Guild card tag (tag triplet + guild card number) the lobby entry gives the player.
     PlayerGuildCardTag guild_card_tag;
-    void enter_state_8();
-    void tick_freeze_state();
     // The photon blast gauge's charge, 0-100.
     s32 get_photon_blast_charge();
     int is_frozen();
@@ -711,7 +705,6 @@ struct TObjPlayer : public TObjChara {
     f32 get_class_hp_factor();
     int get_floor_surface_type();
     s32 get_falz_phase();
-    s16 get_section_clamped();
     s32 get_section_id();
     static void split_capped_value(u8 level, u8 *capped, u8 *overflow);
     static s32 validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech);
@@ -728,17 +721,6 @@ struct TObjPlayer : public TObjChara {
     void set_flag_80000();
     static void enable_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
     static void clear_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
-    // The ending movie's finish callback: TMovie::run_task calls it with the movie.
-    void free_indexed_entry(s32 _w1);
-    static void create_cleanup_object(void *parent);
-    static void free_static_buffer();
-    static void alloc_and_run_object();
-    static void push_id_to_list(s32 id);
-    static void spawn_cleanup_helper(void *parent);
-    static void warn_if_gauge_low();
-    static void set_model_fade_alpha(f32 alpha);
-    static void copy_gauge_warn_vec();
-    static void alloc_and_init_object_b4();
     static void draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, f32 frame, f32 alpha);
     static void draw_player_model_by_id(s32 client_id, f32 alpha);
     static void rebuild_players_for_stage(s32 stage);
@@ -755,9 +737,6 @@ struct TObjPlayer : public TObjChara {
     static TObjPlayer *create_player_instance(s32 slot, PlayerCharDataEntry *player);
     static void alloc_shared_buffers();
     static s8 get_rules_active();
-    void draw_trail_pair();
-    void draw_blob_shadows();
-    void set_flag_8_if_check_passes();
     static void new_child_object(u16 player_id);
     int test_motion_blending();
     static void start_photon_blast(s32 kind, s32 client_id);
@@ -952,7 +931,6 @@ struct TObjPlayer : public TObjChara {
     static void spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);
     static void spawn_fire_explosion(TItemWeapon *weapon, const Vec *position);
-    void push_model_fade_color();
     static bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
     s32 can_use_camera_field();
     void init_parts();
@@ -1005,10 +983,8 @@ struct TObjPlayer : public TObjChara {
     void update_run_movement();
     void update_walk_movement();
     void check_idle_movement_request();
-    void push_to_list(s32 id);
     u8 get_mag_level();
     const Vec *get_guild_return_position();
-    static void heap_alloc(void *a0);
     s32 can_guard();
     // Sets the player's cast level of technique `tech`, capped at the level it has learned.
     static void set_technique_level_clamped(TObjPlayer *player, u8 level, s16 tech);
@@ -1142,8 +1118,6 @@ struct TObjPlayer : public TObjChara {
     void clear_lobby_pose_hold();
     s32 get_offline_city_arrival_yaw();
     const PlayerCastMotionRecord *get_cast_motion_record();
-    static void restore_model_render_state();
-    static void save_model_render_state();
     s32 can_equip_item(s32 tech);
     void clear_links();
     void ensure_default();

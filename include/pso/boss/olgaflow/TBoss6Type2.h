@@ -353,7 +353,6 @@ struct TBoss6Type2 : public TObjEnemy {
     void update_charge_timer();
     void init_attack_timers();
     void send_state_action();
-    void turn_toward_target();
     // Battle action handlers (enter / idle / update; table rows: enter / idle / update)
     void update_attack_timer();
     void update_death_sequence();
