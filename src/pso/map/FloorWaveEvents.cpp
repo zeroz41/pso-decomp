@@ -328,15 +328,10 @@ WaveEventAction wave_event_action_table[16] = {
     { dispatch_opcode_two_u16, (WaveEventActionFunc)relink_objects },
 };
 
-#pragma push
-#pragma scheduling off
-
-void set_wave_event_stream(const WaveEventContext *context) {
+void set_wave_event_stream(WaveEventContext *context) {
     wave_event_stream_base = context->stream;
     wave_event_stream_cursor = context->cursor;
 }
-
-#pragma pop
 
 s32 run_wave_event_actions(void) {
     wave_event_stop_requested = 0;

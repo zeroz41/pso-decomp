@@ -20,8 +20,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 
-#pragma opt_common_subs off
-
 extern "C" {
 s32 lbl_805D64A8;
 s32 lbl_805D64AC;
@@ -36,11 +34,10 @@ extern __declspec(section ".rodata") const ChallengeWindowExtentResource quest_l
 
 const char *get_selected_quest_text(void) {
     if (quest_list_challenge_active_instance != NULL) {
-        TWindowMenuIconLine *window = quest_list_challenge_active_instance->list_window;
-        if (window != NULL) {
-            return reinterpret_cast<const char *>(get_quest_list_text(
-                quest_list_challenge_active_instance->text_group,
-                quest_list_challenge_active_instance->entries[window->get_cursor_value()].title_text));
+        if (quest_list_challenge_active_instance->list_window != NULL) {
+            s32 cursor = quest_list_challenge_active_instance->list_window->get_cursor_value();
+            return get_quest_list_text(quest_list_challenge_active_instance->text_group,
+                                       quest_list_challenge_active_instance->entries[cursor].title_text);
         }
     }
     return NULL;

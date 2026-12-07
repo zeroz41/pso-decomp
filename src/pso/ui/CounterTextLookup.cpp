@@ -23,14 +23,13 @@ static const s32 guild_text_play_mode_table[4] = {
     SHOP_TEXT_GROUP_HUNTERS_GUILD, SHOP_TEXT_GROUP_CHALLENGE_COUNTER, SHOP_TEXT_GROUP_DUEL_COUNTER,
     0, // unused: get_game_play_mode returns at most GAME_PLAY_MODE_BATTLE
 };
-#pragma push
-#pragma scheduling off
 
 u16 get_client_split_screen_slot(u16 client) {
-    return is_split_screen() == 1 ? client : (u16)0;
+    if (is_split_screen() == 1) {
+        return client;
+    }
+    return 0;
 }
-
-#pragma pop
 
 void create_named_lobby_object() {
     if (((s32)shop_section_id < 0) || ((s32)shop_section_id > SECTION_ID_COUNT - 1)) {

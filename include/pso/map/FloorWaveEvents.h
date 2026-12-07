@@ -22,7 +22,7 @@ void reset_reload_story_select(void);
 void reset_online_story_select(void);
 void free_forest_rel_work_buffer(void);
 void command_exit_stub(void);
-void set_wave_event_stream(const WaveEventContext *context);
+void set_wave_event_stream(WaveEventContext *context);
 s32 activate_first_floor_event(s32 idx, s32 id);
 void activate_triggered_floor_events(void);
 void bswap_enemy_set_row(EnemySetRecord *row);

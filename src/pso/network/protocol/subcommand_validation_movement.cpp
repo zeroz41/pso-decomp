@@ -5,18 +5,15 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/map/Episode.h"
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 validate_attack_target_count(s32 *count) {
     u8 valid = 0;
-    if (*count >= 0 && *count <= 10) {
-        valid = 1;
+    if (*count >= 0) {
+        if (*count <= 10) {
+            valid = 1;
+        }
     }
     return valid;
 }
-
-#pragma pop
 
 s32 validate_subcommand_client(G_ClientIDHeader *packet) {
     if (find_entity_by_id(packet->client_id) == 0U) {
