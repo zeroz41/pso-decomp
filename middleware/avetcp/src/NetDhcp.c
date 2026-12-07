@@ -551,7 +551,7 @@ s32 dhcp_request_step(void) {
     return dhcp_state;
 }
 s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record);
-/* One step of the DHCP discover state machine (dhcp_step). */
+
 /* Opens the client socket on port 68 for replies from any server on port 67. */
 static inline s16 dhcp_open_reply_socket(NetworkAddress *remote) {
     remote->family = 4;
@@ -559,6 +559,7 @@ static inline s16 dhcp_open_reply_socket(NetworkAddress *remote) {
     return udp_open(NULL, 68, remote, 67, 0, dhcp_handle_reply);
 }
 
+/* One step of the DHCP discover state machine (dhcp_step). */
 s32 dhcp_discover_step(void) {
     s32 now;
     IfConfigRequest req;
