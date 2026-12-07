@@ -1693,7 +1693,7 @@ void qst_op_grev(u16 flag) {
 }
 
 void qst_op_glet(u16 flag, u8 reg) {
-    if ((s32)qst_registers[reg].i != 0) {
+    if (qst_registers[reg].i != 0) {
         set_story_flag_or_send_quest_flag(flag);
         return;
     }
@@ -1733,7 +1733,7 @@ void qst_op_muli(u8 dst, s32 value) {
 }
 
 void qst_op_div(u8 dst, u8 src) {
-    qst_registers[dst].i /= (s32)qst_registers[src].i;
+    qst_registers[dst].i /= qst_registers[src].i;
 }
 
 void qst_op_divi(u8 dst, s32 value) {
@@ -1784,7 +1784,7 @@ void qst_op_call(u16 label) {
 void qst_op_jmp_on(u16 label, u8 count, u8 *regs) {
     s32 i;
     for (i = 0; i < count; i++) {
-        if ((s32)qst_registers[(u8)*regs++].i == 0) {
+        if (qst_registers[(u8)*regs++].i == 0) {
             return;
         }
     }
@@ -1797,7 +1797,7 @@ void qst_op_jmp_off(u16 label, u8 count, u8 *regs) {
         u8 reg = *regs;
         count--;
         regs++;
-        all_off &= (u8)((s32)qst_registers[(u8)reg].i == 0);
+        all_off &= (u8)(qst_registers[(u8)reg].i == 0);
     }
     if (all_off != 0) {
         qst_pc = qst_function_table[label];
@@ -1805,25 +1805,25 @@ void qst_op_jmp_off(u16 label, u8 count, u8 *regs) {
 }
 
 void qst_op_jmp_eq(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i == (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i == qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_eq(u8 reg, s32 value, u16 label) {
-    if (value == (s32)qst_registers[reg].i) {
+    if (value == qst_registers[reg].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmp_ne(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i != (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i != qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_ne(u8 reg, s32 value, u16 label) {
-    if (value != (s32)qst_registers[reg].i) {
+    if (value != qst_registers[reg].i) {
         qst_pc = qst_function_table[label];
     }
 }
@@ -1841,13 +1841,13 @@ void qst_op_ujmpi_gt(u8 reg, s32 value, u16 label) {
 }
 
 void qst_op_jmp_gt(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i > (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i > qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_gt(u8 reg, s32 value, u16 label) {
-    if ((s32)qst_registers[reg].i > value) {
+    if (qst_registers[reg].i > value) {
         qst_pc = qst_function_table[label];
     }
 }
@@ -1865,13 +1865,13 @@ void qst_op_ujmpi_lt(u8 reg, s32 value, u16 label) {
 }
 
 void qst_op_jmp_lt(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i < (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i < qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_lt(u8 reg, s32 value, u16 label) {
-    if ((s32)qst_registers[reg].i < value) {
+    if (qst_registers[reg].i < value) {
         qst_pc = qst_function_table[label];
     }
 }
@@ -1889,13 +1889,13 @@ void qst_op_ujmpi_ge(u8 reg, s32 value, u16 label) {
 }
 
 void qst_op_jmp_ge(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i >= (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i >= qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_ge(u8 reg, s32 value, u16 label) {
-    if ((s32)qst_registers[reg].i >= value) {
+    if (qst_registers[reg].i >= value) {
         qst_pc = qst_function_table[label];
     }
 }
@@ -1913,13 +1913,13 @@ void qst_op_ujmpi_le(u8 reg, s32 value, u16 label) {
 }
 
 void qst_op_jmp_le(u8 reg1, u8 reg2, u16 label) {
-    if ((s32)qst_registers[reg1].i <= (s32)qst_registers[reg2].i) {
+    if (qst_registers[reg1].i <= qst_registers[reg2].i) {
         qst_pc = qst_function_table[label];
     }
 }
 
 void qst_op_jmpi_le(u8 reg, s32 value, u16 label) {
-    if ((s32)qst_registers[reg].i <= value) {
+    if (qst_registers[reg].i <= value) {
         qst_pc = qst_function_table[label];
     }
 }
@@ -4005,7 +4005,7 @@ void qst_op_equip_item(u8 i) {
 }
 
 void qst_op_unequip_item() {
-    handle_player_event((int)(u16)qst_args[0].i, (int)qst_args[1].i);
+    handle_player_event((int)(u16)qst_args[0].i, qst_args[1].i);
 }
 
 void qst_op_p_talk_guild_local(void) {

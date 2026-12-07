@@ -65,7 +65,7 @@ TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(pare
     this->m_name = bgm_col_name;
     this->apply_object_set_data(set_data);
     this->outside = 1;
-    this->radius = (f32)this->scale.x;
+    this->radius = this->scale.x;
     this->category = this->set_params[0] % BGM_ZONE_COUNT;
     if (this->category < 0) {
         this->category = 0;

@@ -35,7 +35,7 @@ void TChCrEffTag::run_task() {
     f32 current_width;
     f32 target;
     s32 current_heading;
-    if (((s32)heading) != ((s32)TChCrEffTag::selected_heading)) {
+    if ((heading) != ((s32)TChCrEffTag::selected_heading)) {
         refresh_label();
     }
     current_heading = heading;

@@ -1465,7 +1465,7 @@ void TLobby::open_lobby_warp_menu() {
     const NJS_POINT2 *window_layout_position;
     TLobby::show_seq_phase_message(3);
     window_layout_position = get_window_layout_position(180);
-    if ((s32)lobby_number < 13) {
+    if (lobby_number < 13) {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 2);
         TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
         TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
@@ -1506,8 +1506,8 @@ void update_state_with_location(void) {
 
 void TLobby::update_state() {
     if (join_lobby_controller != NULL) {
-        if ((s32)player_setup_pending == 0) {
-            if ((s32)lobby_state != LOBBY_STATE_CONNECTION_LOST) {
+        if (player_setup_pending == 0) {
+            if (lobby_state != LOBBY_STATE_CONNECTION_LOST) {
                 TLobby::show_seq_phase_message(33);
                 current_dialog_window->reparent_to_main_ctrl();
                 TLobby::init_player_window_effect();
@@ -1833,7 +1833,7 @@ void TLobby::reset_state_flags() {
     buffer_reset();
     protocol_instance->m_handle_pings_only = 1;
     player_setup_pending = 1;
-    if ((s32)lobby_state == LOBBY_STATE_CONNECTION_LOST) {
+    if (lobby_state == LOBBY_STATE_CONNECTION_LOST) {
         deferred_player_setup_state = DEFERRED_SETUP_UPDATE_LOCATION;
         lobby_state = LOBBY_STATE_DEFERRED_SETUP;
     }
@@ -1894,7 +1894,7 @@ void TLobby::handle_verify_result(unsigned int result) {
         TLobby::dispatch_by_index(1);
         option_state = TLobby::get_option_state();
         protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name,
-                                                  (int)option_state);
+                                                  option_state);
         return;
     case 1:
         protocol_instance->send_register_9c();

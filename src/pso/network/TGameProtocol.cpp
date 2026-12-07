@@ -406,8 +406,8 @@ void recv_pso_data_buf(u8 *cursor, size_t size) {
     while (remaining > 0) {
         command = (game_command_header *)cursor;
         bswap_client_id_header((G_ClientIDHeader *)command);
-        if ((u8)command->size != 0) {
-            u32 command_size = (u8)command->size * 4;
+        if (command->size != 0) {
+            u32 command_size = command->size * 4;
             cursor += command_size;
             remaining -= command_size;
             bswap_client_id_header((G_ClientIDHeader *)command);

@@ -478,7 +478,7 @@ void TWindowSubCustomEquip::draw_cursor(WindowDrawContext *context) {
 
 void TWindowSubCustomEquip::get_cursor_origin(NJS_POINT2 *position) {
     s8 idx;
-    if ((s8)front_bank == 0) {
+    if (front_bank == 0) {
         idx = slot + bank * 3;
     } else {
         idx = slot + (1 - bank) * 3;

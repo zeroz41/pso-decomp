@@ -481,7 +481,7 @@ void TWindowSubMag::update_mag_help() {
 
     toggle_help_window_on_button(this->message, this->client_id);
     selected_blast = photon->get_selected_blast();
-    if (selected_blast != (s8)this->help_blast) {
+    if (selected_blast != this->help_blast) {
         this->help_blast = (u8)selected_blast;
         if (selected_blast == -1) {
             this->message->append_line(mag_empty_line, 0x80);

@@ -403,7 +403,7 @@ void TObjEneMe3Shinowa::run_hit_reaction() {
         clear_attack_receipts();
         return;
     }
-    if ((s16)mode != 12) {
+    if (mode != 12) {
         transition_enemy_state(12);
     }
 }
@@ -516,12 +516,12 @@ void TObjEneMe3Shinowa::select_next_attack_state() {}
 
 void TObjEneMe3Shinowa::halve_evp() {
     this->behavior_flags |= 0x10;
-    this->evp = (s16)((s16)this->normal_evp / 2);
+    this->evp = (s16)(this->normal_evp / 2);
 }
 
 void TObjEneMe3ShinowaReal::consume_spawn_request() {
     behavior_flags &= 0xFFFFFFEF;
-    evp = (s16)normal_evp;
+    evp = normal_evp;
 }
 
 s32 TObjEneMe3Shinowa::update_effect() {
@@ -811,7 +811,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
                 (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             return;
         }
-        this->target_angle = (s32)this->rotation.y;
+        this->target_angle = this->rotation.y;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {

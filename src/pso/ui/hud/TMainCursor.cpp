@@ -1075,7 +1075,7 @@ void TMainCursor::run_task() {
     case 0:
         height -= 1.0f;
         if (!(height > min_height)) {
-            height = (f32)rest_height;
+            height = rest_height;
             this->phase = 1;
             if (!is_flag_8_set()) {
                 if (is_unpickable_target()) {

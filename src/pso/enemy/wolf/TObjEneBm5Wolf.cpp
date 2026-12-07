@@ -401,9 +401,9 @@ void TObjEneBm5Wolf::run_hit_reaction() {
 void TObjEneBm5Wolf::run_miss_reaction() {}
 
 void TObjEneBm5Wolf::update_collision_center() {
-    this->body_center.x = (f32)this->position.x;
+    this->body_center.x = this->position.x;
     this->body_center.y = (this->jump_height) + (10.0f + this->position.y);
-    this->body_center.z = (f32)this->position.z;
+    this->body_center.z = this->position.z;
     VecCopy(&this->center, &this->body_center);
 }
 
@@ -1104,7 +1104,7 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
         if (this->is_passing_frame(5.0f)) {
             spawn_particle_effect(&this->position, 243);
         }
-        if ((s16)this->requested_action == 2) {
+        if (this->requested_action == 2) {
             play_proximity_effect();
         }
         if (validate_target() != 0) {
@@ -1387,7 +1387,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->current_speed = lunge_speed;
         this->near_target = 0;
         this->jump_height = 0.0f;
-        this->stopping_distance = (f32)this->position.y;
+        this->stopping_distance = this->position.y;
         this->sink_depth = 20.0f;
         this->circle_radius = -0.08888889f;
         return;
@@ -1814,7 +1814,7 @@ void TObjEneBm5Wolf::despawn_state(s32 msg) {
 }
 
 void TObjEneBm5Wolf::advance_spawn_timer(NJS_OBJECT *) {
-    if (((s32)bm5_wolf_render_node_index >= 22) && ((s32)bm5_wolf_render_node_index < 24)) {
+    if ((bm5_wolf_render_node_index >= 22) && (bm5_wolf_render_node_index < 24)) {
         rotate_matrix_y(0, bm5_wolf_render_joint_y_rotation);
     }
     bm5_wolf_render_node_index += 1;
@@ -1827,7 +1827,7 @@ void TObjEneBm5Wolf::render() {
         this->render_debug();
         return;
     }
-    if (!(this->status_flags & 2) && ((s16)this->mode != 17)) {
+    if (!(this->status_flags & 2) && (this->mode != 17)) {
         if (is_online()) {
             detail = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
         } else if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
@@ -1836,7 +1836,7 @@ void TObjEneBm5Wolf::render() {
             detail = 0;
         }
         if (detail != 0) {
-            if ((s16)this->mode != 16) {
+            if (this->mode != 16) {
                 direction_to_rotation_xz(&this->ground_normal, &rot[0], &rot[2]);
                 push_matrix();
                 post_translate_matrix(&this->position.x);

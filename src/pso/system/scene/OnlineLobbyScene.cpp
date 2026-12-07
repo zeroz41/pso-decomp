@@ -663,7 +663,7 @@ void reload_floor_scene() {
 void blocking_vsync() {
     TLoadCtrl::set_poll_input(0);
     begin_gx_frame();
-    if ((s32)blocking_vsync_render_only != 0) {
+    if (blocking_vsync_render_only != 0) {
         main_task.begin_frame();
         main_task.run_tl_camera_tasks();
         main_task.render();

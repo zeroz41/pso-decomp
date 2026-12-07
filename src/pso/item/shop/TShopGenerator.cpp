@@ -262,7 +262,7 @@ BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
     }
     Vec facing = { 0.0f, 0.0f, -1.0f };
     push_matrix_from(&identity_matrix);
-    rotate_matrix_y(0, (int)player->rotation.y);
+    rotate_matrix_y(0, player->rotation.y);
     rotate_vector_by_matrix(0, &facing, &facing);
     pop_matrix();
     to_self.x = this->position.x - player->position.x;

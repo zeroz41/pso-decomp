@@ -178,7 +178,7 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
         if (TObjPlayer::validate_and_clear_slot(&player->technique_state, technique) != 0) {
             technique = TECHNIQUE_NONE;
         }
-        if (technique != ((s16)help_technique)) {
+        if (technique != (help_technique)) {
             help_technique = technique;
             if (technique == TECHNIQUE_NONE) {
                 help_window->append_line(technique_empty_line, 0x82);
@@ -238,7 +238,7 @@ void TWindowSubTechnique::run_task() {
     }
     case 3:
         help_window =
-            TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, (s32)playerIndex);
+            TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, playerIndex);
         help_window->set_depth(get_main_menu_layer_depth(parent_menu, 2));
         call_if_split_screen(help_window, playerIndex);
         technique_menu->enable_input();

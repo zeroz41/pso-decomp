@@ -240,7 +240,7 @@ void TAdMultiPlyChrSelectGC::reset_slot_selections() {
 }
 
 s32 TAdMultiPlyChrSelectGC::get_clamped_cursor() {
-    if (((s32)multi_ply_chr_select_active_player < 0) || ((s32)multi_ply_chr_select_active_player > 3)) {
+    if ((multi_ply_chr_select_active_player < 0) || (multi_ply_chr_select_active_player > 3)) {
         multi_ply_chr_select_active_player = 0;
     }
     return multi_ply_chr_select_active_player;
@@ -407,7 +407,7 @@ s32 is_selection_confirmed() {
 }
 
 s32 get_status() {
-    s32 active_player = (s32)multi_ply_chr_select_active_player;
+    s32 active_player = multi_ply_chr_select_active_player;
     if (active_player == 0) {
         return 0;
     }
