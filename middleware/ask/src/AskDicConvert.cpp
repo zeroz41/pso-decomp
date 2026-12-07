@@ -297,10 +297,7 @@ void render_ask_text_page(void) {
 extern "C" AskTextNode *advance_ask_text_entries(AskTextNode *chain, s32 count) {
     s32 i;
     for (i = 0; i != count; i++) {
-        while (chain->flags & 1) {
-            chain = chain->next;
-        }
-        chain = chain->next;
+        chain = next_text_group(chain);
     }
     return chain;
 }
@@ -331,20 +328,21 @@ extern "C" s32 count_ask_text_entries(const AskTextNode *chain) {
 }
 
 AskTextNode *next_ask_text_entry(AskTextNode *chain) {
-    while (chain->flags & 1) {
-        chain = chain->next;
+    return next_text_group(chain);
+}
+
+inline AskTextNode *detach_text_run(AskTextNode *p) {
+    AskTextNode *next;
+    while (p->flags & 1) {
+        p = p->next;
     }
-    return chain->next;
+    next = p->next;
+    p->next = NULL;
+    return next;
 }
 
 extern "C" AskTextNode *detach_ask_text_tail(AskTextNode *chain) {
-    AskTextNode *next;
-    while (chain->flags & 1) {
-        chain = chain->next;
-    }
-    next = chain->next;
-    chain->next = NULL;
-    return next;
+    return detach_text_run(chain);
 }
 
 inline s32 render_group_text(s32 start, s32 count, AskTextNode *node, u16 *buf) {
@@ -451,15 +449,6 @@ void pack_entry_text_chain(s32 start, AskTextNode *node) {
 }
 
 
-inline AskTextNode *detach_text_run(AskTextNode *p) {
-    AskTextNode *next;
-    while (p->flags & 1) {
-        p = p->next;
-    }
-    next = p->next;
-    p->next = NULL;
-    return next;
-}
 AskTextNode *get_next_node(AskQueueNode *p) {
     AskQueueNode *best = NULL;
     AskTextNode *ret;
