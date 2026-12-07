@@ -274,6 +274,9 @@ static inline DnsBuffer *dns_alloc_buffer(DnsResolverState *g) {
     }
     return NULL;
 }
+static inline void dns_free_buffer(DnsBuffer *p) {
+    p->used = 0;
+}
 static inline NetworkAddress *dns_next_server(DnsResolverState *g, DnsQuery *a) {
     s16 t, n, i;
     for (i = 0; i < (n = g->nservers); i++) {
@@ -1194,20 +1197,15 @@ static inline s32 close_query_socket(DnsQuery *query, s32 id) {
     return r;
 }
 s32 close_and_reset_connection(DnsQuery *self) {
-    DnsBuffer *message;
-    DnsBuffer *reply;
-    s32 temp_r3;
     s32 result;
     result = close_query_socket(self, self->socket);
     lock_at_sem();
-    message = self->msg;
-    if (message != NULL) {
-        message->used = 0;
+    if (self->msg != NULL) {
+        dns_free_buffer(self->msg);
         self->msg = NULL;
     }
-    reply = self->reply;
-    if (reply != NULL) {
-        reply->used = 0;
+    if (self->reply != NULL) {
+        dns_free_buffer(self->reply);
         self->reply = NULL;
     }
     self->req.lookup.cb = NULL;
