@@ -156,7 +156,7 @@ s32 get_clock_frames() {
     }
     secs = (mins + secs) * 60;
     secs = d.second + secs;
-    s32 t = (s32)(30.0f * ((f32)(secs)));
+    s32 t = (s32)(30.0f * ((f32)secs));
     t += base;
     return t;
 }

@@ -1127,7 +1127,7 @@ void TObjEneMoja::update_technique_state() {
         }
         break;
     }
-    apply_actor_gravity(this, (s32 *)(0), 0.0f);
+    apply_actor_gravity(this, (s32 *)0, 0.0f);
     update_collisions();
 }
 

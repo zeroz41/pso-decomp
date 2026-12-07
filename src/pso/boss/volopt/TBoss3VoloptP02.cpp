@@ -966,7 +966,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 heal_emitter = NULL;
             }
             n = TBoss3VoloptP02::get_int_param(3) / 5;
-            create_boss_health_font(&body_center, (s32)(0xFF00FF00), 30, "HP", n);
+            create_boss_health_font(&body_center, (s32)0xFF00FF00, 30, "HP", n);
             hp = min_s32(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
                 if (part_hp[i] > 0) {

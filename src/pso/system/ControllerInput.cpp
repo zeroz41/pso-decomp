@@ -510,7 +510,7 @@ void update_keyboard_input_frame() {
 }
 
 s32 keyboard_read_key_checked(u8 key) {
-    return keyboard_check_and_read((s32)(key));
+    return keyboard_check_and_read((s32)key);
 }
 
 // Resets on the reset button while the disc is out; reports a pending reset unless a memory card is busy.

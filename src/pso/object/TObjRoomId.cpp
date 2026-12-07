@@ -32,7 +32,7 @@ void set_player_room_control_flag(TObjPlayer *player);
 
 s32 TObjPlayer::is_local_or_split_screen() {
     if (is_split_screen()) {
-        return (u8)(1U);
+        return (u8)1U;
     }
     return (u8)(this->entity_id == local_client_id);
 }

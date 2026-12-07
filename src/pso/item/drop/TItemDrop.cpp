@@ -226,7 +226,7 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
     if (cnt == 0) {
         return;
     }
-    pick = roll_channel_below((s32)cnt, (u32)(0xB));
+    pick = roll_channel_below((s32)cnt, (u32)0xB);
     n = 0;
     for (i = 0; i < 136; i++) {
         if (unit_star_classes[i] == stars) {
@@ -752,7 +752,7 @@ s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item)
                 item->data1.data_u8[0] = entry->type[0];
                 item->data1.data_u8[1] = entry->type[1];
                 item->data1.data_u8[2] = entry->type[2];
-                switch ((s32)(item->data1.data_u8[0])) {
+                switch ((s32)item->data1.data_u8[0]) {
                 case ITEM_TYPE_WEAPON:
                     attribute_area = roll_channel_below(10, 7);
                     roll_rare_weapon_attributes(item, attribute_area);
@@ -821,7 +821,7 @@ u8 TItemDrop::select_weighted_column_u16(u16 *weights, s32 column, s32 count, s3
     if (total == 0) {
         return 0xFF;
     }
-    r = roll_channel_below((s32)total, (u32)(3));
+    r = roll_channel_below((s32)total, (u32)3);
     for (i = 0; i != count; i++) {
         u16 w = weights[column + i * stride];
         if (w != 0) {

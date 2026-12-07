@@ -33,12 +33,12 @@ void TItemToolMaterial::apply_use_effect() {
         break;
     case 3:
         if (calc_base_hp_bonus(owner->get_entity_id()) < 0xFA) {
-            ((TObjPlayer *)(this->owner))->add_hp_material((u8)(2));
+            ((TObjPlayer *)(this->owner))->add_hp_material((u8)2);
         }
         break;
     case 4:
         if ((calc_base_tp_bonus(owner->get_entity_id()) < 0xFA) && !check_class_equip_permission(this->owner, 0xD7)) {
-            ((TObjPlayer *)(this->owner))->add_tp_material((u8)(2));
+            ((TObjPlayer *)(this->owner))->add_tp_material((u8)2);
         }
         break;
     case 5:

@@ -903,7 +903,7 @@ int TObjEneDarkGunner::is_on_ground() {
 }
 
 void TObjEneDarkGunner::run_miss_reaction() {
-    this->clear_actor_flags((s32)(0x100U));
+    this->clear_actor_flags((s32)0x100U);
     spawn_particle_effect(&body_center, 215);
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }
@@ -1009,7 +1009,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
     case 1:
         advance_animation();
         if (!(this->actorFlags & 0x800000)) {
-            apply_actor_gravity(this, (s32 *)(0), 0.0f);
+            apply_actor_gravity(this, (s32 *)0, 0.0f);
         }
         update_collisions();
         left = hide_timer - 1;
@@ -1038,7 +1038,7 @@ void TObjEneDarkGunner::update_return_home() {
     case 1: {
         advance_animation();
         if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, (s32 *)(0), 0.0f);
+            apply_actor_gravity(this, (s32 *)0, 0.0f);
         }
         calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));
         move_with_wall_slide(this);

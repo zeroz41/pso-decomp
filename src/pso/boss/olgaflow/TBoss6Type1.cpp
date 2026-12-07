@@ -436,7 +436,7 @@ void TBoss6Type1::choose_attack() {
         }
         switch (pick_remapped_list_value(BOSS6_TYPE1_ACTION_KAKUSAN, BOSS6_TYPE1_ACTION_SWORD, 32)) {
         case BOSS6_TYPE1_ACTION_KAKUSAN:
-            send_flow_action_if_idle(this, (s8)(BOSS6_TYPE1_ACTION_KAKUSAN));
+            send_flow_action_if_idle(this, (s8)BOSS6_TYPE1_ACTION_KAKUSAN);
             return;
         case BOSS6_TYPE1_ACTION_SWORD:
             send_flow_action_if_idle(this, rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD2));

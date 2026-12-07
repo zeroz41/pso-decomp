@@ -39,7 +39,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
     w = this->x;
     t = (h / 21.0f) + (w / (context->inner_w));
     t *= 7.5f;
-    t = 17.0f * (((f32)(context->open_tick)) - t);
+    t = 17.0f * (((f32)context->open_tick) - t);
     if (t <= 0.0f) {
         return;
     }

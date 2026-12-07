@@ -240,7 +240,7 @@ void TObjEneShark::render() {
         case 9: {
             s16 *p = model->child->sibling->chunk_model->polygon_list;
             s16 t = p[3];
-            model->child->sibling->chunk_model->polygon_list[3] = (u8)(p[3]);
+            model->child->sibling->chunk_model->polygon_list[3] = (u8)p[3];
             v28 = t;
         } break;
         }

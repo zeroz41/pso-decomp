@@ -239,19 +239,19 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
     case 0:
         if ((voice->previousVolume) != voice->volume) {
             voice->previousVolume = voice->volume;
-            sndFXCtrl((int)(voice->token), 7, (int)((u8)voice->volume));
+            sndFXCtrl((int)voice->token, 7, (int)((u8)voice->volume));
         }
         if ((voice->previousPan) != voice->pan) {
             voice->previousPan = voice->pan;
-            sndFXCtrl((int)(voice->token), 10, (int)((u8)voice->pan));
+            sndFXCtrl((int)voice->token, 10, (int)((u8)voice->pan));
         }
         if (voice->bank == 5) {
-            sndFXCtrl((int)(voice->token), 131, (int)(0));
+            sndFXCtrl((int)voice->token, 131, (int)0);
             return;
         }
         if ((voice->previousSurround) != voice->surround) {
             voice->previousSurround = voice->surround;
-            sndFXCtrl((int)(voice->token), 131, (int)((u8)voice->surround));
+            sndFXCtrl((int)voice->token, 131, (int)((u8)voice->surround));
         }
         break;
     }

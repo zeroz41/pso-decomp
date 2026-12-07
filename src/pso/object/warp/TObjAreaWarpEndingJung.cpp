@@ -592,7 +592,7 @@ void TObjAreaWarp::handle_area_selection() {
 }
 
 void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
-    floor_transition_state.set_next_floor((int)(this->dest_floor), (int)(get_floor_map_terrain(this->dest_floor)));
+    floor_transition_state.set_next_floor((int)this->dest_floor, (int)(get_floor_map_terrain(this->dest_floor)));
     mark_area_change_pending();
     send_inter_level_warp_all(floor_transition_state.get_next_floor());
     send_6x21_inter_level_warp(player, (floor_transition_state.get_next_floor()));
