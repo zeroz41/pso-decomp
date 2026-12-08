@@ -220,7 +220,7 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   ipcp = &((PppProtoBlocks *)base)->ipcp;
   a = ipv6cp->ipv6cp_config;
   b = ipcp->ipcp_config;
-  if (ipcp->state == 5)
+  if (ipcp->state == PPP_FSM_OPENED)
   {
     status->link_up = 1;
   }
@@ -234,7 +234,7 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   status->dns_local_secondary = b->local.want.dns[1];
   status->dns_peer_primary = b->peer.want.dns[0];
   status->dns_peer_secondary = b->peer.want.dns[1];
-  if (ipv6cp->state == 5)
+  if (ipv6cp->state == PPP_FSM_OPENED)
   {
     status->ppp_up = 1;
   }
@@ -321,7 +321,7 @@ s32 ppp_hangup(void) {
     NetSession *sess = &net_session;
     PppFsm *lcp = &blocks->lcp;
     update_connection_state(lcp);
-    if (lcp->state == 6) {
+    if (lcp->state == PPP_FSM_TERM_SENT) {
         while (blocks->phase != 0) {
             unlock_mutex(net_thread_state.mutex);
             process_expired_timers();

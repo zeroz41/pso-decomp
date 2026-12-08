@@ -57,7 +57,7 @@ s16 wait_for_ipcp_open(PppFsm *self) {
         process_expired_timers();
         lock_mutex(pd->mutex);
 test:
-        if (self->state == 5) goto after;
+        if (self->state == PPP_FSM_OPENED) goto after;
         if (ppp_opened_count >= 2) goto after;
     }
 after:
@@ -258,7 +258,7 @@ void ipcp_opening(PppFsm *fsm) {
         p->net_list = init_net_list(a, b);
     }
     lobby_timer_stop(&fsm->timer);
-    fsm->state = 5;
+    fsm->state = PPP_FSM_OPENED;
 }
 
 void ipcp_link_closed(PppFsm *self) {

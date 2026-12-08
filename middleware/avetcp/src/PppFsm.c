@@ -55,7 +55,7 @@ u16 ppp_fcs16_table[256] = {
     0x7bc7, 0x6a4e, 0x58d5, 0x495c, 0x3de3, 0x2c6a, 0x1ef1, 0x0f78,
 };
 
-/* How many PPP protocols have reached the opened state (5); IPCP's wait stops at 2. */
+/* How many PPP protocols have reached PPP_FSM_OPENED; IPCP's wait stops at 2. */
 s32 ppp_opened_count;
 
 void fsm_init(PppFsm *fsm) {
@@ -63,7 +63,7 @@ void fsm_init(PppFsm *fsm) {
     fsm->max_request_attempts = fsm->proto->max_request_attempts;
     fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
     fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
-    fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+    fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
     fsm->retries = fsm->max_request_attempts;
     fsm->peer_attempts_left = fsm->max_peer_attempts;
     fsm->proto->reset_options(fsm);
@@ -77,23 +77,23 @@ void update_connection_state(PppFsm *fsm) {
         return;
     }
     switch (fsm->state) {
-    case 5:
+    case PPP_FSM_OPENED:
         fsm->proto->link_closed(fsm);
-    case 4:
+    case PPP_FSM_ACK_SENT:
         fsm->retries = fsm->max_terminate_attempts;
         if (fsm->retries != 0) {
             fsm->retries--;
             lobby_timer_start(&fsm->timer);
             ppp_fsm_send_packet(fsm, 5, 0, 0);
         }
-        fsm->state = 6;
+        fsm->state = PPP_FSM_TERM_SENT;
         break;
-    case 2:
-    case 3:
+    case PPP_FSM_REQ_SENT:
+    case PPP_FSM_ACK_RCVD:
         fsm->retries = 0;
-        fsm->state = 6;
+        fsm->state = PPP_FSM_TERM_SENT;
         break;
-    case 1:
+    case PPP_FSM_LISTEN:
         if (lobby_session_flags & 2) {
             if (fsm->retries != 0) {
                 fsm->retries--;
@@ -101,9 +101,9 @@ void update_connection_state(PppFsm *fsm) {
                 ppp_fsm_send_packet(fsm, 5, 0, 0);
             }
         }
-        fsm->state = 0;
+        fsm->state = PPP_FSM_CLOSED;
         break;
-    case 6:
+    case PPP_FSM_TERM_SENT:
         break;
     }
 }
@@ -111,19 +111,19 @@ void update_connection_state(PppFsm *fsm) {
 void fsm_lowerdown(PppFsm *fsm) {
     if (fsm->opts != NULL) {
         switch (fsm->state) {
-        case 2:
-        case 3:
-        case 4:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_RCVD:
+        case PPP_FSM_ACK_SENT:
             lobby_timer_stop(&fsm->timer);
-            fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+            fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
             break;
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
-        case 6:
-            fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+        case PPP_FSM_TERM_SENT:
+            fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
@@ -135,11 +135,11 @@ void fsm_lowerdown(PppFsm *fsm) {
 void fsm_open(PppFsm *fsm) {
     if (fsm->opts != NULL && (fsm->flags & 0xC0)) {
         switch (fsm->state) {
-        case 0:
-        case 1:
-        case 6:
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
+        case PPP_FSM_TERM_SENT:
             fsm->proto->start_negotiation(fsm);
-            fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+            fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
@@ -149,7 +149,7 @@ void fsm_open(PppFsm *fsm) {
                     lobby_timer_start(&fsm->timer);
                     ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
                 }
-                fsm->state = 2;
+                fsm->state = PPP_FSM_REQ_SENT;
             }
             break;
         }
@@ -159,27 +159,27 @@ void fsm_open(PppFsm *fsm) {
 void update_countdown_state(PppFsm *self) {
     PppFsm *fsm = (PppFsm *)(u8 *)self;
     switch (fsm->state) {
-    case 2:
-    case 3:
-    case 4:
+    case PPP_FSM_REQ_SENT:
+    case PPP_FSM_ACK_RCVD:
+    case PPP_FSM_ACK_SENT:
         if (fsm->retries != 0) {
             if (fsm->retries > 0) {
                 fsm->retries--;
                 lobby_timer_start(&fsm->timer);
                 ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
-            if (fsm->state == 3) {
-                fsm->state = 2;
+            if (fsm->state == PPP_FSM_ACK_RCVD) {
+                fsm->state = PPP_FSM_REQ_SENT;
             }
         } else {
-            fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+            fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
             fsm->abort = 1;
         }
         break;
-    case 6:
+    case PPP_FSM_TERM_SENT:
         if (fsm->retries != 0) {
             if (fsm->retries > 0) {
                 fsm->retries--;
@@ -188,7 +188,7 @@ void update_countdown_state(PppFsm *self) {
             }
         } else {
             fsm->proto->finish_termination(fsm);
-            fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+            fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
@@ -234,86 +234,86 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
     switch (hdr.code) {
     case 1:
         switch (fsm->state) {
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
-        case 1:
+        case PPP_FSM_LISTEN:
             fsm->proto->start_negotiation(fsm);
             if (fsm->retries != 0) {
                 fsm->retries--;
                 lobby_timer_start(&fsm->timer);
                 ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
-        case 2:
-        case 4:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_SENT:
             if (fsm->proto->check_config_request(fsm, &hdr, payload) == 0) {
-                fsm->state = 4;
+                fsm->state = PPP_FSM_ACK_SENT;
             } else {
-                fsm->state = 2;
+                fsm->state = PPP_FSM_REQ_SENT;
             }
             break;
-        case 3:
+        case PPP_FSM_ACK_RCVD:
             if (fsm->proto->check_config_request(fsm, &hdr, payload) == 0) {
                 lobby_timer_stop(&fsm->timer);
                 fsm->proto->link_opened(fsm);
-                fsm->state = 5;
+                fsm->state = PPP_FSM_OPENED;
                 ppp_opened_count++;
             } else {
                 lobby_timer_start(&fsm->timer);
             }
             break;
-        case 0:
+        case PPP_FSM_CLOSED:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
         }
         break;
     case 2:
         switch (fsm->state) {
-        case 2:
+        case PPP_FSM_REQ_SENT:
             if (fsm->proto->check_config_ack(fsm, &hdr, payload) == 0) {
-                fsm->state = 3;
+                fsm->state = PPP_FSM_ACK_RCVD;
             }
             break;
-        case 4:
+        case PPP_FSM_ACK_SENT:
             if (fsm->proto->check_config_ack(fsm, &hdr, payload) == 0) {
                 lobby_timer_stop(&fsm->timer);
                 fsm->proto->link_opened(fsm);
-                fsm->state = 5;
+                fsm->state = PPP_FSM_OPENED;
                 ppp_opened_count++;
             }
             break;
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
             fsm->proto->start_negotiation(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
-        case 3:
+        case PPP_FSM_ACK_RCVD:
             if (fsm->retries != 0) {
                 fsm->retries--;
                 lobby_timer_start(&fsm->timer);
                 ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
-            fsm->state = 2;
+            fsm->state = PPP_FSM_REQ_SENT;
             break;
-        case 0:
-        case 1:
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
         }
         break;
     case 3:
         switch (fsm->state) {
-        case 2:
-        case 4:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_SENT:
             if (fsm->proto->check_config_nak(fsm, &hdr, payload) == 0) {
                 if (fsm->retries != 0) {
                     fsm->retries--;
@@ -322,33 +322,33 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
                 }
             }
             break;
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
             fsm->proto->start_negotiation(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
-        case 3:
+        case PPP_FSM_ACK_RCVD:
             if (fsm->retries != 0) {
                 fsm->retries--;
                 lobby_timer_start(&fsm->timer);
                 ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
-            fsm->state = 2;
+            fsm->state = PPP_FSM_REQ_SENT;
             break;
-        case 0:
-        case 1:
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
         }
         break;
     case 4:
         switch (fsm->state) {
-        case 2:
-        case 4:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_SENT:
             if (fsm->proto->check_config_reject(fsm, &hdr, payload) == 0) {
                 if (fsm->retries != 0) {
                     fsm->retries--;
@@ -357,64 +357,64 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
                 }
             }
             break;
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
             fsm->proto->start_negotiation(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
-        case 3:
+        case PPP_FSM_ACK_RCVD:
             if (fsm->retries != 0) {
                 fsm->retries--;
                 lobby_timer_start(&fsm->timer);
                 ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
-            fsm->state = 2;
+            fsm->state = PPP_FSM_REQ_SENT;
             break;
-        case 0:
-        case 1:
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
         }
         break;
     case 5:
         switch (fsm->state) {
-        case 5:
+        case PPP_FSM_OPENED:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             fsm->proto->link_closed(fsm);
             fsm->proto->finish_termination(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
             break;
-        case 3:
-        case 4:
-            fsm->state = 2;
-        case 0:
-        case 1:
-        case 2:
-        case 6:
+        case PPP_FSM_ACK_RCVD:
+        case PPP_FSM_ACK_SENT:
+            fsm->state = PPP_FSM_REQ_SENT;
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_TERM_SENT:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
         }
         break;
     case 6:
         switch (fsm->state) {
-        case 6:
+        case PPP_FSM_TERM_SENT:
             lobby_timer_stop(&fsm->timer);
             fsm->proto->finish_termination(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
             break;
-        case 5:
+        case PPP_FSM_OPENED:
             fsm->proto->link_closed(fsm);
-            fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+            fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
             fsm->retries = fsm->max_request_attempts;
             fsm->peer_attempts_left = fsm->max_peer_attempts;
             fsm->proto->reset_options(fsm);
@@ -426,36 +426,36 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
                 rc = ppp_fsm_send_packet(fsm, 1, 0, fsm->proto->build_config_request(fsm));
             }
             if (rc == 0) {
-                fsm->state = 2;
+                fsm->state = PPP_FSM_REQ_SENT;
             }
             break;
-        case 3:
-        case 4:
-            fsm->state = 2;
+        case PPP_FSM_ACK_RCVD:
+        case PPP_FSM_ACK_SENT:
+            fsm->state = PPP_FSM_REQ_SENT;
             break;
         }
         break;
     case 7:
         fsm->proto->finish_termination(fsm);
-        fsm->state = ((fsm->flags & 0xC0) != 0) ? 1 : 0;
+        fsm->state = ((fsm->flags & 0xC0) != 0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
         fsm->retries = fsm->max_request_attempts;
         fsm->peer_attempts_left = fsm->max_peer_attempts;
         fsm->proto->reset_options(fsm);
         break;
     case 9:
         switch (fsm->state) {
-        case 5:
+        case PPP_FSM_OPENED:
             ppp_fsm_send_packet(fsm, 10, hdr.id, payload);
             break;
-        case 2:
-        case 3:
-        case 4:
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_RCVD:
+        case PPP_FSM_ACK_SENT:
             break;
-        case 0:
-        case 1:
+        case PPP_FSM_CLOSED:
+        case PPP_FSM_LISTEN:
             ppp_fsm_send_packet(fsm, 6, hdr.id, 0);
             break;
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
         }
         break;
@@ -475,13 +475,13 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
         payload = newbuf;
         ppp_fsm_send_packet(fsm, 7, hdr.id, payload);
         switch (fsm->state) {
-        case 6:
+        case PPP_FSM_TERM_SENT:
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            fsm->state = 1;
+        case PPP_FSM_REQ_SENT:
+        case PPP_FSM_ACK_RCVD:
+        case PPP_FSM_ACK_SENT:
+        case PPP_FSM_OPENED:
+            fsm->state = PPP_FSM_LISTEN;
             break;
         }
         break;
@@ -489,7 +489,7 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
 }
 #pragma pop
 void fsm_reset(PppFsm *fsm) {
-    fsm->state = (fsm->flags & 0xC0) ? 1 : 0;
+    fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
     fsm->retries = fsm->max_request_attempts;
     fsm->peer_attempts_left = fsm->max_peer_attempts;
     fsm->proto->reset_options(fsm);

@@ -519,21 +519,21 @@ void ppp_input_packet(PppFrame *frame) {
     }
     switch (code) {
     case 0x21:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
         ppp_link_input(frame->data, frame->len, 0x800);
         return;
     case 0x57:
-        if (G->ipv6cp.state != 5) {
+        if (G->ipv6cp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
         ppp_link_input(frame->data, frame->len, -0x7923);
         return;
     case 0x2D:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
@@ -549,7 +549,7 @@ void ppp_input_packet(PppFrame *frame) {
         ppp_link_input(frame->data, frame->len, 0x800);
         return;
     case 0x2F:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
@@ -708,7 +708,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
     u8 pad[0x30];
     if (ty == -0x7923) {
         G = &ppp_proto_blocks;
-        if (G->ipv6cp.state != 5) {
+        if (G->ipv6cp.state != PPP_FSM_OPENED) {
             G->tx_drops++;
             return -1;
         }
@@ -728,7 +728,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
         return ppp_output_frame(t);
     }
     G = &ppp_proto_blocks;
-    if (G->ipcp.state != 5) {
+    if (G->ipcp.state != PPP_FSM_OPENED) {
         G->tx_drops++;
         return -1;
     }

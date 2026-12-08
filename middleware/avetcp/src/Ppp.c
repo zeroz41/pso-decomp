@@ -60,8 +60,8 @@ PppFrame *build_avetcp_net_buffer(PppFsm *c)
 s32 PP_doppp_active(PppFsm *fsm) {
     fsm->flags &= ~0x40;
     fsm->flags |= 0x80;
-    if (fsm->state < 1) {
-        fsm->state = 1;
+    if (fsm->state < PPP_FSM_LISTEN) {
+        fsm->state = PPP_FSM_LISTEN;
     }
     return 0;
 }

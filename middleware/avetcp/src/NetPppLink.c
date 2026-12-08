@@ -220,7 +220,7 @@ s16 ppp_link_get_interface_id(s16 ch, u8 *dst) {
     }
     fsm = &ppp_proto_blocks.ipv6cp;
     e = fsm->ipv6cp_config;
-    if (fsm->state != 5) {
+    if (fsm->state != PPP_FSM_OPENED) {
         return -0x112;
     }
     a = e->local.current.words[0];
