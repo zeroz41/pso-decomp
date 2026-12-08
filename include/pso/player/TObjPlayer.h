@@ -151,6 +151,51 @@ enum player_return_destination {
 };
 
 struct TObjPlayer : public TObjChara {
+    // TObjChara::phase while the action state is PLAYER_ACTION_WARP (entered at FADE_OUT) or
+    // PLAYER_ACTION_SET_POSITION (entered at WAIT_INACTIVE): update_warp_relocation's steps.
+    enum warp_phase_id {
+        WARP_PHASE_FADE_OUT = 0,      // fades out, then moves to the destination
+        WARP_PHASE_WAIT_INACTIVE = 1, // until is_inactive
+        WARP_PHASE_APPEAR_DELAY = 2,  // 4 frames hidden, then the appearance effect
+        WARP_PHASE_FADE_IN = 3,
+        WARP_PHASE_DONE = 4,
+    };
+
+    // TObjChara::phase during PLAYER_ACTION_PHOTON_BLAST.
+    enum photon_blast_phase_id {
+        PHOTON_BLAST_PHASE_WIND_UP = 0,     // the motion runs to its hold frame
+        PHOTON_BLAST_PHASE_HOLD = 1,        // sways about the hold frame for the blast's countdown
+        PHOTON_BLAST_PHASE_RELEASE = 2,     // the motion runs to the release frame
+        PHOTON_BLAST_PHASE_WAIT_LAUNCH = 3, // paused until the blast is launched
+        PHOTON_BLAST_PHASE_LAUNCHED = 4,
+    };
+
+    // TObjChara::phase during PLAYER_ACTION_TECHNIQUE.
+    enum technique_cast_phase_id {
+        TECHNIQUE_CAST_PHASE_START = 0,
+        TECHNIQUE_CAST_PHASE_CHARGE = 1,      // for the technique's charge time
+        TECHNIQUE_CAST_PHASE_RELEASE = 2,     // the motion runs to the cast motion's release frame
+        TECHNIQUE_CAST_PHASE_WAIT_LAUNCH = 3, // paused until the cast is paid for and launched
+        TECHNIQUE_CAST_PHASE_LAUNCHED = 4,    // for the technique's duration
+        TECHNIQUE_CAST_PHASE_DONE = 5,        // back to the idle motion
+    };
+
+    // TObjChara::phase during the three attack stages (PLAYER_ACTION_ATTACK1..3).
+    enum attack_phase_id {
+        ATTACK_PHASE_START = 0,
+        ATTACK_PHASE_CHARGE = 1,      // heavy and special attacks: the charge motion
+        ATTACK_PHASE_CHARGE_HOLD = 2, // paused until recovery_timer (6 from begin) drops below 0: 7 frames
+        ATTACK_PHASE_SWING = 3,       // normal attacks start here
+        ATTACK_PHASE_FINISH = 4,      // back to the idle motion
+    };
+
+    // TObjChara::phase during PLAYER_ACTION_KNOCKED_DOWN.
+    enum knockdown_phase_id {
+        KNOCKDOWN_PHASE_FALL = 0,
+        KNOCKDOWN_PHASE_DOWN = 1, // on the ground until frame_timer (30) drops below 0: 31 frames
+        KNOCKDOWN_PHASE_GET_UP = 2,
+    };
+
     TObjPlayer(TObject *parent, PlayerSyncRecord *record);
     TObjPlayer(TObject *parent, EndingPlayerRecord *src);
     TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record);
