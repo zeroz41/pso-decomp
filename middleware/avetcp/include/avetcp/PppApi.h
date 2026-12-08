@@ -37,12 +37,47 @@ typedef struct NetConnectCfg {
     u8 peer_interface_id[8];
 } NetConnectCfg;
 
-/* Link state filled by ppp_stat (state 0 down, 4 up, 5/8 failed, 6 disconnecting). */
+/* NetLinkStatus.state (lobby_modem_connect_state): where the dial-up connection stands. The names of this enum and
+ * ppp_link_error follow the library's debug build, which prints them ("ppp_stat state ==> ...", "ppp_last error ==> ...",
+ * the errors with an _ERR suffix). */
+enum ppp_link_state {
+    PPP_LINK_UNUSED = 0,
+    PPP_LINK_OPEN_STANDBY = 1, /* ppp_start accepted the request; the network thread dials next */
+    PPP_LINK_DIALING = 2,
+    PPP_LINK_AUTH = 3, /* carrier up: LCP, authentication, IPCP */
+    PPP_LINK_ESTABLISHED = 4,
+    PPP_LINK_DISCONNECTED = 5, /* the transport dropped while negotiating or up */
+    PPP_LINK_CLOSE_STANDBY = 6, /* ppp_stop while a session is active */
+    PPP_LINK_HANG_UP = 7,
+    PPP_LINK_FAIL = 8, /* the connect gave up: NetLinkStatus.error says why */
+    PPP_LINK_TERMINAL_MODE = 9, /* a modem script's TERMINAL step: waits until the state becomes DIALING */
+    PPP_LINK_LISTEN = 10 /* connect flag 2: no dial, waits for the modem's CONNECT */
+};
+
+/* NetLinkStatus.error (lobby_modem_error): why the connect failed. */
+enum ppp_link_error {
+    PPP_ERROR_NONE = 0,
+    PPP_ERROR_MODEM = 1, /* a modem command failed */
+    PPP_ERROR_BUSY = 2,
+    PPP_ERROR_NO_DIAL_TONE = 3,
+    PPP_ERROR_SCRIPT = 4, /* the modem script runner returns it, but no caller stores it in lobby_modem_error */
+    PPP_ERROR_LCP = 5, /* LCP failed, or authentication stopped without a rejection */
+    PPP_ERROR_AUTH = 6,
+    PPP_ERROR_IPCP = 7,
+    PPP_ERROR_NO_CARRIER = 8,
+    PPP_ERROR_NO_ANSWER = 9,
+    PPP_ERROR_DELAYED = 10,
+    PPP_ERROR_BLACKLISTED = 11,
+    PPP_ERROR_TIME_OUT = 12,
+    PPP_ERROR_USER_REQ = 13
+};
+
+/* Link state filled by ppp_stat. */
 typedef struct NetLinkStatus {
     s16 link_up;
     s16 ppp_up;
-    s16 state;
-    s16 error;          /* lobby_modem_error */
+    s16 state;          /* ppp_link_state */
+    s16 error;          /* ppp_link_error (lobby_modem_error) */
     u32 result_code;    /* lobby_modem_reply_value: the number in the modem's last numeric reply */
     s16 session_active; /* ppp_session_active */
     u8 padE[2];

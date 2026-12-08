@@ -58,13 +58,13 @@ s16 ppp_set_dial_string(NetSession *cfg) {
     u8 *buf = lobby_net_session_state.cmd;
 
     if (cfg->phone_number == NULL) {
-        return 1;
+        return PPP_ERROR_MODEM;
     }
     len = NetStringLength((const char*)cfg->phone_number);
     if (cfg->req.has_arg == 1 && cfg->req.arg != NULL) {
         plen = NetStringLength((const char*)cfg->req.arg);
         if (plen + len > 59) {
-            return 1;
+            return PPP_ERROR_MODEM;
         }
         NetMemcpy(buf, cfg->req.arg, plen);
         p = buf + plen;
@@ -72,15 +72,15 @@ s16 ppp_set_dial_string(NetSession *cfg) {
         p[len] = 0;
     } else {
         if (len > 59) {
-            return 1;
+            return PPP_ERROR_MODEM;
         }
         NetMemcpy(buf, cfg->phone_number, len);
         buf[len] = 0;
     }
     if (map_state_to_code((const char *)*pname, cfg->req.type) < 0) {
-        return 1;
+        return PPP_ERROR_MODEM;
     }
-    return 0;
+    return PPP_ERROR_NONE;
 }
 
 s32 ppp_term(void) {
@@ -118,11 +118,11 @@ s16 ppp_init(void) {
         i++;
         p++;
     }
-    lobby_modem_connect_state = 0;
+    lobby_modem_connect_state = PPP_LINK_UNUSED;
     ppp_open_requested = 0;
     lobby_modem_abort_flag = 0;
     ppp_session_active = 0;
-    lobby_modem_error = 0;
+    lobby_modem_error = PPP_ERROR_NONE;
     network_transport_open = 0;
     if (reset_network_timer_list() == 0) {
         ppp_init_protocols(0);
@@ -157,10 +157,10 @@ s32 ppp_stop(NetWaitParam *param) {
     lobby_modem_callback = NULL;
     if (ppp_session_active != 0) {
         lobby_modem_abort_flag = 1;
-        lobby_modem_connect_state = 6;
+        lobby_modem_connect_state = PPP_LINK_CLOSE_STANDBY;
     } else {
         ppp_open_requested = 0;
-        lobby_modem_connect_state = 0;
+        lobby_modem_connect_state = PPP_LINK_UNUSED;
     }
     unlock_mutex(net_thread_state.mutex);
     if (param == NULL || param->wait == 0) {
@@ -169,7 +169,7 @@ s32 ppp_stop(NetWaitParam *param) {
     for (t = 0; t < 300000; t += 200) {
         net_sleep_ms(200);
         ppp_get_link_status(&status);
-        if (status.state == 0) {
+        if (status.state == PPP_LINK_UNUSED) {
             return 0;
         }
     }
@@ -193,11 +193,11 @@ s32 ppp_start(NetConnectCfg *cfg) {
         net_sleep_ms(200);
         ppp_get_link_status(&status);
         switch (status.state) {
-        case 4:
+        case PPP_LINK_ESTABLISHED:
             return 0;
-        case 8:
+        case PPP_LINK_FAIL:
             return -2;
-        case 5:
+        case PPP_LINK_DISCONNECTED:
             return -3;
         }
     }
@@ -288,8 +288,8 @@ s16 NetApplyConnectionConfig(NetConnectCfg *cfg) {
     g->dns_peer_secondary = cfg->dns_peer_secondary;
     NetMemcpy(g->local_interface_id, cfg->local_interface_id, 8);
     NetMemcpy(g->peer_interface_id, cfg->peer_interface_id, 8);
-    lobby_modem_error = 0;
-    lobby_modem_connect_state = 1;
+    lobby_modem_error = PPP_ERROR_NONE;
+    lobby_modem_connect_state = PPP_LINK_OPEN_STANDBY;
     ppp_open_requested = 1;
     lobby_session_flags = g->flags;
     lobby_modem_callback = g->cb;
@@ -310,7 +310,7 @@ s32 is_timed_out(void) {
     NetSession *g = &net_session;
     s32 now;
     get_time_ms(&now);
-    if (lobby_modem_connect_state == 5 || lobby_modem_abort_flag != 0 || (u32)(now - g->connect_ms) > 60000) {
+    if (lobby_modem_connect_state == PPP_LINK_DISCONNECTED || lobby_modem_abort_flag != 0 || (u32)(now - g->connect_ms) > 60000) {
         return 1;
     }
     return 0;
@@ -330,7 +330,7 @@ s32 ppp_hangup(void) {
         }
     }
     lobby_modem_abort_flag = 0;
-    lobby_modem_connect_state = 7;
+    lobby_modem_connect_state = PPP_LINK_HANG_UP;
     close_all_connections();
     if (sess->modem.hangup != 0 && sess->modem.hangup_script != NULL && NetStringLength(sess->modem.hangup_script) != 0) {
         modem_run_script((u8 *)sess->modem.hangup_script, sess);
@@ -342,7 +342,7 @@ s32 ppp_hangup(void) {
     ppp_session_active = 0;
     ppp_open_requested = 0;
     lobby_modem_abort_flag = 0;
-    lobby_modem_connect_state = 0;
+    lobby_modem_connect_state = PPP_LINK_UNUSED;
     return 0;
 }
 
@@ -361,23 +361,23 @@ s32 ppp_open_sub(void) {
     s16 h2;
 
     ppp_open_requested = 0;
-    lobby_modem_connect_state = 2;
+    lobby_modem_connect_state = PPP_LINK_DIALING;
     get_time_ms(&ppp_last_io_ms);
     ppp_session_active = 1;
     rc = ppp_begin_connect(0, 0, g->transport_settings[2], g->transport_settings[1], g->transport_settings[0], 1, g->modem.modem_name, g->flags & 4);
     if (rc != 0 || lobby_modem_abort_flag != 0) {
         if (lobby_modem_abort_flag != 0) {
-            lobby_modem_error = 0xd;
+            lobby_modem_error = PPP_ERROR_USER_REQ;
         } else {
-            lobby_modem_error = 1;
+            lobby_modem_error = PPP_ERROR_MODEM;
         }
-        lobby_modem_connect_state = 8;
+        lobby_modem_connect_state = PPP_LINK_FAIL;
         LOBBY_NOTIFY();
         return 0;
     }
     if (!(g->flags & 4)) {
         if (g->req.has_arg == 1 && (s16)send_atx_command_mode(0) != 0) {
-            LOBBY_ABORT(1, 8);
+            LOBBY_ABORT(PPP_ERROR_MODEM, PPP_LINK_FAIL);
         }
         if (g->modem.send_init != 0) {
             rc = configure_modem_options(g->modem.ms_mode, g->modem.error_correction, g->modem.compression, g->modem.init_count, g->modem.init_command);
@@ -385,16 +385,16 @@ s32 ppp_open_sub(void) {
             rc = configure_modem_options(0, 0, 0, 0, 0);
         }
         if (rc != 0) {
-            LOBBY_ABORT(1, 8);
+            LOBBY_ABORT(PPP_ERROR_MODEM, PPP_LINK_FAIL);
         }
         if (g->flags & 2) {
-            lobby_modem_connect_state = 10;
+            lobby_modem_connect_state = PPP_LINK_LISTEN;
             goto await_link;
         }
         if (g->modem.dial != 0) {
             ret = ppp_set_dial_string(g);
             if (ret != 0) {
-                LOBBY_ABORT(ret, 8);
+                LOBBY_ABORT(ret, PPP_LINK_FAIL);
             }
         }
     }
@@ -411,18 +411,18 @@ s32 ppp_open_sub(void) {
                     if (ret == 0) {
                         break;
                     }
-                    LOBBY_ABORT(ret, 8);
+                    LOBBY_ABORT(ret, PPP_LINK_FAIL);
                 }
             }
             get_time_ms(&t1);
             flag = lobby_modem_abort_flag;
             if ((s16)flag != 0 || (u32)(t1 - t0) > (u32)timeout) {
                 if ((s16)flag != 0) {
-                    lobby_modem_error = 0xd;
+                    lobby_modem_error = PPP_ERROR_USER_REQ;
                 } else {
-                    lobby_modem_error = 0xc;
+                    lobby_modem_error = PPP_ERROR_TIME_OUT;
                 }
-                lobby_modem_connect_state = 8;
+                lobby_modem_connect_state = PPP_LINK_FAIL;
                 LOBBY_NOTIFY();
                 return 0;
             }
@@ -433,17 +433,17 @@ s32 ppp_open_sub(void) {
     }
 await_link:
     if (g->flags & 2) {
-        lobby_modem_connect_state = 10;
-        while (lobby_modem_connect_state == 10) {
+        lobby_modem_connect_state = PPP_LINK_LISTEN;
+        while (lobby_modem_connect_state == PPP_LINK_LISTEN) {
             unlock_mutex(net_thread_state.mutex);
             net_sleep_ms(100);
             process_expired_timers();
             lock_mutex(net_thread_state.mutex);
         }
-        if (lobby_modem_connect_state != 1) {
+        if (lobby_modem_connect_state != PPP_LINK_OPEN_STANDBY) {
             if (g->cb != NULL) {
                 unlock_mutex(net_thread_state.mutex);
-                lobby_modem_error = 1;
+                lobby_modem_error = PPP_ERROR_MODEM;
                 g->cb(lobby_modem_error, 0);
                 lock_mutex(net_thread_state.mutex);
             }
@@ -453,7 +453,7 @@ await_link:
     unlock_mutex(net_thread_state.mutex);
     net_sleep_ms(500);
     lock_mutex(net_thread_state.mutex);
-    lobby_modem_connect_state = 3;
+    lobby_modem_connect_state = PPP_LINK_AUTH;
     ppp_auth_failed = 0;
     get_time_ms(&g->connect_ms);
     ppp_auth_protocol = 0;
@@ -476,7 +476,7 @@ await_link:
     pkt.user = g->user;
     pkt.password = g->password;
     if (lcp_connect(&pkt.lcp) != 0) {
-        LOBBY_ABORT(5, 8);
+        LOBBY_ABORT(PPP_ERROR_LCP, PPP_LINK_FAIL);
     }
     h2 = g->ip_mode;
     if (h2 == 6 || h2 == 0) {
@@ -533,21 +533,21 @@ await_link:
                     return 0;
                 }
             } else {
-                LOBBY_ABORT(6, 8);
+                LOBBY_ABORT(PPP_ERROR_AUTH, PPP_LINK_FAIL);
             }
             if (wait_for_connection(&ppp_proto_blocks.lcp) != 0) {
-                LOBBY_ABORT(0xc, 8);
+                LOBBY_ABORT(PPP_ERROR_TIME_OUT, PPP_LINK_FAIL);
             }
         }
         break;
     }
     if (ok == 0) {
-        LOBBY_ABORT(6, 8);
+        LOBBY_ABORT(PPP_ERROR_AUTH, PPP_LINK_FAIL);
     }
     if (negotiate_ipcp_and_ipv6cp() != 0) {
-        LOBBY_ABORT(7, 8);
+        LOBBY_ABORT(PPP_ERROR_IPCP, PPP_LINK_FAIL);
     }
-    lobby_modem_connect_state = 4;
+    lobby_modem_connect_state = PPP_LINK_ESTABLISHED;
     if (g->cb != NULL) {
         unlock_mutex(net_thread_state.mutex);
         g->cb(0, modem_connect_rate);

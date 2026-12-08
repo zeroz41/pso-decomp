@@ -345,7 +345,7 @@ void parse_modem_command_response(void) {
             modem_line_state = 3;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 3;
+                modem_command_response_state.result = MDM_DIAL_CONNECT;
             }
             modem_connection_info.value = atoi((char *)line + 8);
         } else if (len >= 9 && memcmp(line, "+MCR: ", 6) == 0) {
@@ -364,42 +364,42 @@ void parse_modem_command_response(void) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 1;
+                modem_command_response_state.result = MDM_DIAL_NO_CARRIER;
             }
         } else if (len == 11 && memcmp(line, "NO DIALTONE", 11) == 0) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 0;
+                modem_command_response_state.result = MDM_DIAL_NO_DIALTONE;
             }
         } else if (len == 4 && memcmp(line, "BUSY", 4) == 0) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 2;
+                modem_command_response_state.result = MDM_DIAL_BUSY;
             }
         } else if (len == 4 && memcmp(line, "RING", 4) == 0) {
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 4;
+                modem_command_response_state.result = MDM_DIAL_RING;
             }
         } else if (len == 9 && memcmp(line, "NO ANSWER", 9) == 0) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 5;
+                modem_command_response_state.result = MDM_DIAL_NO_ANSWER;
             }
         } else if (len >= 7 && memcmp(line, "DELAYED", 7) == 0) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 6;
+                modem_command_response_state.result = MDM_DIAL_DELAYED;
             }
         } else if (len == 11 && memcmp(line, "BLACKLISTED", 11) == 0) {
             modem_line_state = 1;
             if (modem_command_response_state.callback != NULL) {
                 modem_command_response_state.done = 1;
-                modem_command_response_state.result = 7;
+                modem_command_response_state.result = MDM_DIAL_BLACKLISTED;
             }
         }
         for (line = p; *line == '\r' || *line == '\n'; line++) {

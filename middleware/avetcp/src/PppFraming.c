@@ -338,11 +338,11 @@ s32 ppp_poll_input(void)
   u16 st;
   u16 n;
   PppBuffers *base;
-  if (lobby_modem_connect_state == 10)
+  if (lobby_modem_connect_state == PPP_LINK_LISTEN)
   {
     if (WaitStringConnect(S16_MAX) == 0)
     {
-      lobby_modem_connect_state = 1;
+      lobby_modem_connect_state = PPP_LINK_OPEN_STANDBY;
     }
     return 0;
   }
@@ -373,9 +373,9 @@ s32 ppp_poll_input(void)
       }
     }
 
-    if ((lobby_modem_connect_state == 4) && (is_transport_connected() == 0))
+    if ((lobby_modem_connect_state == PPP_LINK_ESTABLISHED) && (is_transport_connected() == 0))
     {
-      lobby_modem_connect_state = 5;
+      lobby_modem_connect_state = PPP_LINK_DISCONNECTED;
     }
     return 0;
   }
@@ -441,15 +441,15 @@ s32 ppp_poll_input(void)
   }
 
   tail:
-  if ((((u16) (lobby_modem_connect_state - 3)) <= 1) && (is_transport_connected() == 0))
+  if ((((u16) (lobby_modem_connect_state - PPP_LINK_AUTH)) <= 1) && (is_transport_connected() == 0))
   {
-    if (lobby_modem_callback != NULL && lobby_modem_connect_state == 4)
+    if (lobby_modem_callback != NULL && lobby_modem_connect_state == PPP_LINK_ESTABLISHED)
     {
       unlock_mutex(net_thread_state.mutex);
       lobby_modem_callback(-1, 0);
       lock_mutex(net_thread_state.mutex);
     }
-    lobby_modem_connect_state = 5;
+    lobby_modem_connect_state = PPP_LINK_DISCONNECTED;
   }
 
   return 0;
@@ -949,7 +949,7 @@ s16 ppp_output_frame(PppFrame *p) {
         frame->len = out - frame->data;
     }
     state = lobby_modem_connect_state;
-    if (state == 7 || state == 0) {
+    if (state == PPP_LINK_HANG_UP || state == PPP_LINK_UNUSED) {
         return 0;
     }
     get_time_ms(&ppp_last_io_ms);

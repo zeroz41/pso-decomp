@@ -39,11 +39,11 @@ s16 PP_pap_monitor(PppFsm *fsm, u32 timeout) {
             update_connection_state(&c->blocks->lcp);
             c->abort = 0;
             if (ppp_auth_failed != 0) {
-                lobby_modem_error = 6;
+                lobby_modem_error = PPP_ERROR_AUTH;
             } else {
-                lobby_modem_error = 5;
+                lobby_modem_error = PPP_ERROR_LCP;
             }
-            lobby_modem_connect_state = 8;
+            lobby_modem_connect_state = PPP_LINK_FAIL;
             return -1;
         }
         if (get_remaining(timeout) != 0) {

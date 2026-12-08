@@ -274,15 +274,15 @@ connect_result connect_modem(s32 idx, s16 id) {
             countdown--;
         }
         get_link_state(&state, &reason);
-        if (state == 5 || state == 8 || state == 4) {
+        if (state == PPP_LINK_DISCONNECTED || state == PPP_LINK_FAIL || state == PPP_LINK_ESTABLISHED) {
             break;
         }
         if (cancel != 0) {
             break;
         }
         send_and_handle();
-    } while (state != 4);
-    if (state == 4 && cancel == 0) {
+    } while (state != PPP_LINK_ESTABLISHED);
+    if (state == PPP_LINK_ESTABLISHED && cancel == 0) {
         ppp_stat(&status);
         lobby_if_config.family = 4;
         lobby_if_config.ipv4.addr = status.addr_local;
@@ -300,20 +300,20 @@ connect_result connect_modem(s32 idx, s16 id) {
     do {
         ppp_stat(&final_status);
         send_and_handle();
-    } while (final_status.state != 0);
+    } while (final_status.state != PPP_LINK_UNUSED);
     if (cancel != 0) {
         return result;
     }
     switch (reason) {
-    case 3:
+    case PPP_ERROR_NO_DIAL_TONE:
         return CONNECT_RESULT_NO_LINE;
-    case 2:
+    case PPP_ERROR_BUSY:
         return CONNECT_RESULT_LINE_BUSY;
-    case 6:
+    case PPP_ERROR_AUTH:
         return CONNECT_RESULT_LOGIN_REJECTED;
-    case 0:
-    case 1:
-    case 7:
+    case PPP_ERROR_NONE:
+    case PPP_ERROR_MODEM:
+    case PPP_ERROR_IPCP:
     default:
         return CONNECT_RESULT_PPP_FAILED;
     }
@@ -322,7 +322,7 @@ connect_result connect_modem(s32 idx, s16 id) {
 void get_link_state(s16 *state, s16 *reason) {
     NetLinkStatus status;
     if (ppp_stat(&status) < 0) {
-        status.state = 0;
+        status.state = PPP_LINK_UNUSED;
     }
     *state = status.state;
     *reason = status.error;
@@ -580,7 +580,7 @@ void flush_pending_flags() {
             do {
                 ppp_stat(&status);
                 send_and_handle();
-            } while (status.state != 0);
+            } while (status.state != PPP_LINK_UNUSED);
         }
         if (connect_pending_flags & CONNECT_PENDING_PPP) {
             ppp_term();
@@ -652,10 +652,10 @@ int get_link_status() {
             return 0;
         }
         switch (link.state) {
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case PPP_LINK_DISCONNECTED:
+        case PPP_LINK_CLOSE_STANDBY:
+        case PPP_LINK_HANG_UP:
+        case PPP_LINK_FAIL:
             return 0;
         }
         if (actor_frame_tick % 900 == 0 && (s16)has_modem_adapter() == 0) {
@@ -823,12 +823,12 @@ connect_result connect_pppoe(s32 *out_value) {
             return result;
         }
         get_link_state(&state, &reason);
-        if (state == 5 || state == 8 || state == 4) {
+        if (state == PPP_LINK_DISCONNECTED || state == PPP_LINK_FAIL || state == PPP_LINK_ESTABLISHED) {
             break;
         }
         send_and_handle();
-    } while (state != 4);
-    if (state == 4) {
+    } while (state != PPP_LINK_ESTABLISHED);
+    if (state == PPP_LINK_ESTABLISHED) {
         ppp_stat(&status);
         lobby_local_ip_addr = status.addr_local;
         *out_value = 0;
@@ -840,15 +840,15 @@ connect_result connect_pppoe(s32 *out_value) {
     stop2.wait = 1;
     ppp_stop(&stop2);
     switch (reason) {
-    case 3:
+    case PPP_ERROR_NO_DIAL_TONE:
         return CONNECT_RESULT_NO_LINE;
-    case 2:
+    case PPP_ERROR_BUSY:
         return CONNECT_RESULT_LINE_BUSY;
-    case 6:
+    case PPP_ERROR_AUTH:
         return CONNECT_RESULT_LOGIN_REJECTED;
-    case 0:
-    case 1:
-    case 7:
+    case PPP_ERROR_NONE:
+    case PPP_ERROR_MODEM:
+    case PPP_ERROR_IPCP:
     default:
         return CONNECT_RESULT_PPP_FAILED;
     }

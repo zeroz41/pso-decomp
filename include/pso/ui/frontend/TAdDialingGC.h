@@ -33,9 +33,9 @@ struct TAdDialingGC : public TObject {
     dial_step_id dial_step;
     s32 frame;
     u32 m_28;
-    NetLinkStatus link_status; // update_selection has ppp_stat fill it each frame
+    NetLinkStatus link_status; // poll_link_state has ppp_stat fill it each frame
     u8 _pad64[0x4];
-    s16 prev_selection;
+    s16 prev_link_state;
     u8 pad_6A[0x32];
     s32 status_code;
     u32 wait_frames;
@@ -45,7 +45,7 @@ struct TAdDialingGC : public TObject {
     void update_dial_state();
     void update_state();
     void update_idle_dial_state();
-    void update_selection();
+    void poll_link_state();
     void update_state_display();
     void show_guide_button();
     void update();
