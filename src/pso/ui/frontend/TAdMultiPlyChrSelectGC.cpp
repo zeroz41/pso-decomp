@@ -1549,7 +1549,7 @@ void TAdMultiPlyChrSelectGC::update_exit() {
     case EXIT_NONE:
         break;
     case EXIT_OPENING_MOVIE:
-        set_opening_movie_purpose(1);
+        set_opening_movie_purpose(OPENING_MOVIE_PURPOSE_NEW_CHARACTER);
         request_main_phase(MAIN_PHASE_OPENING_MOVIE);
         break;
     case EXIT_CONFIRM:

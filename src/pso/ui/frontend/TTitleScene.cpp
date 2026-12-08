@@ -271,7 +271,7 @@ void TTitleScene::run_task() {
     }
     if (attract_timeout < attract_tick && start_offline_seq() != 0) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
-        set_opening_movie_purpose(0);
+        set_opening_movie_purpose(OPENING_MOVIE_PURPOSE_ATTRACT);
         request_main_phase(MAIN_PHASE_OPENING_MOVIE);
     }
     attract_tick++;

@@ -19,8 +19,14 @@ void init_movie_phase(void);
 void update_movie_phase(void);
 void exit_movie_phase(void);
 
+// Why MAIN_PHASE_OPENING_MOVIE plays a movie (opening_movie_purpose).
+enum opening_movie_purpose_id {
+    OPENING_MOVIE_PURPOSE_ATTRACT = 0,       // the title screen's attract loop: the two opening movies in turn
+    OPENING_MOVIE_PURPOSE_NEW_CHARACTER = 1, // before character creation
+};
+
 s8 get_opening_movie_purpose(void);
-void set_opening_movie_purpose(int a0);
+void set_opening_movie_purpose(opening_movie_purpose_id purpose);
 
 typedef struct FileIntegrityEntry {
     const char *file;

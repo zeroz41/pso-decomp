@@ -608,7 +608,7 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
         case MENU_CHOICE_CANCEL:
             break;
         case MENU_CHOICE_RECREATE:
-            set_opening_movie_purpose(1);
+            set_opening_movie_purpose(OPENING_MOVIE_PURPOSE_NEW_CHARACTER);
             request_main_phase(MAIN_PHASE_OPENING_MOVIE);
             break;
         }
