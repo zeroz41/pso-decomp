@@ -16,6 +16,7 @@
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include <keyboard/SiPolling.h>
 #include "ArrayCount.h"
+#include "pso/system/KeyboardKey.h"
 
 KeyboardKeyState hardware_keyboard_state;
 
@@ -164,8 +165,9 @@ void KeyboardKeyState::reset_inactive_keys() {
 
 void KeyboardKeyState::push_key_to_buffer(u8 key) {
     u8 count;
-    if ((hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP && key == 0x5B) || (u8)(key - 0x54) <= 2 ||
-        key == 0x57) {
+    if ((hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP && key == KEYBOARD_KEY_MENU) ||
+        (u8)(key - KEYBOARD_KEY_LEFT_SHIFT) <= KEYBOARD_KEY_LEFT_CONTROL - KEYBOARD_KEY_LEFT_SHIFT ||
+        key == KEYBOARD_KEY_ALT) {
         return;
     }
     count = pending_count;
@@ -205,7 +207,7 @@ s32 KeyboardKeyState::has_any_key_pressed() {
 }
 
 s32 KeyboardKeyState::is_shift_held() {
-    if (is_key_pressed(0x54) || is_key_pressed(0x55)) {
+    if (is_key_pressed(KEYBOARD_KEY_LEFT_SHIFT) || is_key_pressed(KEYBOARD_KEY_RIGHT_SHIFT)) {
         return 1;
     }
     return 0;
@@ -215,7 +217,7 @@ s32 KeyboardKeyState::is_shift_held() {
 #pragma bool off
 
 s32 KeyboardKeyState::is_alt_held() {
-    return is_key_pressed(0x57) != 0;
+    return is_key_pressed(KEYBOARD_KEY_ALT) != 0;
 }
 
 s32 KeyboardKeyState::is_menu_key_held() {
@@ -223,11 +225,11 @@ s32 KeyboardKeyState::is_menu_key_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_US)) {
         return 0;
     }
-    return is_key_pressed(0x5B) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
 }
 
 s32 KeyboardKeyState::is_control_held() {
-    if (is_key_pressed(0x56)) {
+    if (is_key_pressed(KEYBOARD_KEY_LEFT_CONTROL)) {
         return 1;
     }
     if (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_JP) {
@@ -238,7 +240,7 @@ s32 KeyboardKeyState::is_control_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         return 0;
     }
-    return is_key_pressed(0x5B) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
 }
 
 #pragma pop

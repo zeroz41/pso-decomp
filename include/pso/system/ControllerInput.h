@@ -30,9 +30,9 @@ s32 keyboard_read_key_checked(u8 key);
 void update_keyboard_input_frame(void);
 void init_pad_state(void);
 void update_pad_recalibration(void);
-// inferred: key 0x56 (left control) held; key 0x5B also counts in some keyboard states.
+// Left control held; on some keyboard layouts the menu key also counts (KeyboardKeyState::is_control_held).
 s32 is_keyboard_control_held(void);
-// inferred: keys 0x54/0x55 held, the shift test get_ascii_key uses.
+// Either shift key held, the shift test keyboard_get_ascii_key uses.
 s32 is_keyboard_shift_held(void);
 s32 is_keyboard_key_pressed(u8 key);
 // Copies all of source into destination; returns destination.

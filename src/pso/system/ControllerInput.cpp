@@ -15,6 +15,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/KeyboardKey.h"
 
 #pragma inline_depth(1)
 
@@ -571,10 +572,10 @@ s32 keyboard_get_ascii_key() {
     result = hardware_keyboard_state.get_pending_key(0);
     key = result;
     shift_held = hardware_keyboard_state.is_shift_held();
-    if ((((s32)key) >= 0x2A) && (((s32)key) <= 0x32)) {
+    if ((((s32)key) >= KEYBOARD_KEY_1) && (((s32)key) <= KEYBOARD_KEY_9)) {
         return key + 7;
     }
-    if ((((s32)key) >= 0x10) && (((s32)key) <= 0x29)) {
+    if ((((s32)key) >= KEYBOARD_KEY_A) && (((s32)key) <= KEYBOARD_KEY_Z)) {
         result = key + 0x51;
         if (shift_held != 0) {
             return key + 0x31;
@@ -582,41 +583,41 @@ s32 keyboard_get_ascii_key() {
         return result;
     }
     switch (key) {
-    case 0x33:
+    case KEYBOARD_KEY_0:
         return '0';
-    case 0x61:
+    case KEYBOARD_KEY_ENTER:
         return '\r';
-    case 0x4C:
+    case KEYBOARD_KEY_ESC:
         return 0x1B;
-    case 0x50:
+    case KEYBOARD_KEY_BACKSPACE:
         return '\b';
-    case 0x51:
+    case KEYBOARD_KEY_TAB:
         return (float)'\t';
-    case 0x3C:
+    case KEYBOARD_KEY_COMMA:
         result = ',';
         if (shift_held != 0) {
             return '<';
         }
         return result;
-    case 0x3D:
+    case KEYBOARD_KEY_PERIOD:
         result = '.';
         if (shift_held != 0) {
             return '>';
         }
         return result;
-    case 0x39:
+    case KEYBOARD_KEY_SEMICOLON:
         result = ';';
         if (shift_held != 0) {
             return '+';
         }
         return result;
-    case 0x3A:
+    case KEYBOARD_KEY_COLON:
         result = ':';
         if (shift_held != 0) {
             return '*';
         }
         return result;
-    case 0x52:
+    case KEYBOARD_KEY_UNDERSCORE:
         if (shift_held != 0) {
             return '_';
         }

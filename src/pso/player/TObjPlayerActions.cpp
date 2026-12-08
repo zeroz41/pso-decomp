@@ -85,6 +85,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
+#include "pso/system/KeyboardKey.h"
 
 extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);
@@ -226,8 +227,8 @@ void TObjPlayer::update_lobby_chair_controls() {
     f32 amount;
     if (!this->is_controls_locked() && this->phase != 0 &&
         (this->pad_binding.is_button_pressed(BUTTON_B) ||
-         (!this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
-         (this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x18)))) {
+         (!this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_U)) ||
+         (this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_I)))) {
         this->run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
         return;
     }
@@ -298,153 +299,153 @@ s16 TObjPlayer::select_idle_action() {
         return -1;
     }
     if ((get_player_action_provider_selector() == 0) && TFontSmallLobby::is_current_area_lobby()) {
-        if ((is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
+        if ((is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_U)) ||
             (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
              pad_binding.is_button_pressed(BUTTON_A))) {
             return action_provider->get_chair_sit_action();
         }
-        if ((is_keyboard_control_held() && keyboard_is_key_down(0x18)) ||
+        if ((is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_I)) ||
             (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
              pad_binding.is_button_pressed(BUTTON_B))) {
             return action_provider->get_alt_chair_sit_action();
         }
         if (is_keyboard_control_held()) {
-            if (keyboard_is_key_down(0x40)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F1)) {
                 return action_provider->get_knockdown_action();
             }
-            if (keyboard_is_key_down(0x41)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F2)) {
                 return action_provider->get_hurt_action();
             }
-            if (keyboard_is_key_down(0x42)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F3)) {
                 return action_provider->get_interact_action();
             }
-            if (keyboard_is_key_down(0x43)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F4)) {
                 return action_provider->get_use_item_action();
             }
-            if (keyboard_is_key_down(0x44)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F5)) {
                 return action_provider->get_key_f5_action();
             }
-            if (keyboard_is_key_down(0x45)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F6)) {
                 return action_provider->get_key_f6_action();
             }
-            if (keyboard_is_key_down(0x46)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F7)) {
                 return action_provider->get_key_f7_action();
             }
-            if (keyboard_is_key_down(0x47)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F8)) {
                 return action_provider->get_key_f8_action();
             }
-            if (keyboard_is_key_down(0x48)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F9)) {
                 return action_provider->get_key_f9_action();
             }
-            if (keyboard_is_key_down(0x49)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F10)) {
                 return action_provider->get_key_f10_action();
             }
-            if (keyboard_is_key_down(0x4A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F11)) {
                 return action_provider->get_key_f11_action();
             }
-            if (keyboard_is_key_down(0x4B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F12)) {
                 return action_provider->get_key_f12_action();
             }
-            if (keyboard_is_key_down(0x1C)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_M)) {
                 return action_provider->get_death_action();
             }
-            if (keyboard_is_key_down(0x2E)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_5)) {
                 return action_provider->get_lock_on_idle_action();
             }
-            if (keyboard_is_key_down(0x2F)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_6)) {
                 return action_provider->get_key_6_action();
             }
-            if (keyboard_is_key_down(0x30)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_7)) {
                 return action_provider->get_key_7_action();
             }
-            if (keyboard_is_key_down(0x31)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_8)) {
                 return action_provider->get_key_8_action();
             }
-            if (keyboard_is_key_down(0x32)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_9)) {
                 return action_provider->get_key_9_action();
             }
-            if (keyboard_is_key_down(0x33)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_0)) {
                 return action_provider->get_key_0_action();
             }
-            if (keyboard_is_key_down(0x17)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_H)) {
                 return action_provider->get_key_h_action();
             }
-            if (keyboard_is_key_down(0x11)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_B)) {
                 return action_provider->get_key_b_action();
             }
-            if (keyboard_is_key_down(0x1E)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_O)) {
                 return action_provider->get_key_o_action();
             }
-            if (keyboard_is_key_down(0x1D)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_N)) {
                 return action_provider->get_key_n_action();
             }
-            if (keyboard_is_key_down(0x20)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Q)) {
                 return action_provider->get_key_q_action();
             }
-            if (keyboard_is_key_down(0x19)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_J)) {
                 return action_provider->get_key_j_action();
             }
-            if (keyboard_is_key_down(0x21)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_R)) {
                 return action_provider->get_key_r_action();
             }
-            if (keyboard_is_key_down(0x1A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_K)) {
                 return action_provider->get_key_k_action();
             }
-            if (keyboard_is_key_down(0x26)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_W)) {
                 return action_provider->get_key_w_action();
             }
-            if (keyboard_is_key_down(0x22)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_S)) {
                 return action_provider->get_key_s_action();
             }
-            if (keyboard_is_key_down(0x23)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_T)) {
                 return action_provider->get_key_t_action();
             }
-            if (keyboard_is_key_down(0x12)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_C)) {
                 return action_provider->get_key_c_action();
             }
-            if (keyboard_is_key_down(0x13)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_D)) {
                 return action_provider->get_key_d_action();
             }
-            if (keyboard_is_key_down(0x15)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F)) {
                 return action_provider->get_key_f_action();
             }
-            if (keyboard_is_key_down(0x16)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_G)) {
                 return action_provider->get_key_g_action();
             }
-            if (keyboard_is_key_down(0x28)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Y)) {
                 return action_provider->get_key_y_action();
             }
-            if (keyboard_is_key_down(0x1F)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_P)) {
                 return action_provider->get_key_p_action();
             }
-            if (keyboard_is_key_down(0x10)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_A)) {
                 return action_provider->get_key_a_action();
             }
-            if (keyboard_is_key_down(0x14)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_E)) {
                 return action_provider->get_key_e_action();
             }
-            if (keyboard_is_key_down(0x29)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Z)) {
                 return action_provider->get_key_z_action();
             }
-            if (keyboard_is_key_down(0x27)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_X)) {
                 return action_provider->get_key_x_action();
             }
-            if (keyboard_is_key_down(0x25)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_V)) {
                 return action_provider->get_key_v_action();
             }
-            if (keyboard_is_key_down(0x1B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_L)) {
                 return action_provider->get_key_l_action();
             }
-            if (keyboard_is_key_down(0x2A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_1)) {
                 return action_provider->get_key_1_action();
             }
-            if (keyboard_is_key_down(0x2B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_2)) {
                 return action_provider->get_key_2_action();
             }
-            if (keyboard_is_key_down(0x2C)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_3)) {
                 return action_provider->get_key_3_action();
             }
-            if (keyboard_is_key_down(0x2D)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_4)) {
                 return action_provider->get_key_4_action();
             }
         }

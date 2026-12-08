@@ -26,6 +26,7 @@
 #include <dolphin/os/OSError.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/ui/frontend/TAdEnterPPPPassGC.h"
+#include "pso/system/KeyboardKey.h"
 
 s32 lobby_local_ip_addr;
 s32 lobby_dns_server_addr;
@@ -262,7 +263,7 @@ connect_result connect_modem(s32 idx, s16 id) {
     do {
         if (countdown == 0) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-                keyboard_read_key_checked(0x4C) != 0) {
+                keyboard_read_key_checked(KEYBOARD_KEY_ESC) != 0) {
                 cancel = 1;
                 result = CONNECT_RESULT_CANCELLED;
             }
@@ -808,7 +809,7 @@ connect_result connect_pppoe(s32 *out_value) {
     do {
         cancel = 0;
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            keyboard_read_key_checked(0x4C) != 0) {
+            keyboard_read_key_checked(KEYBOARD_KEY_ESC) != 0) {
             cancel = 1;
             result = CONNECT_RESULT_CANCELLED;
         }

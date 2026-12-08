@@ -49,6 +49,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/KeyboardKey.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";
@@ -338,28 +339,28 @@ s16 get_function_key_menu(void *menu) {
     if (!is_keyboard_shift_held()) {
         return 31;
     }
-    if (keyboard_is_key_down(0x44)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F5)) {
         return 19;
     }
-    if (keyboard_is_key_down(0x45)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F6)) {
         return 21;
     }
-    if (keyboard_is_key_down(0x46)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F7)) {
         return 14;
     }
-    if (keyboard_is_key_down(0x47)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F8)) {
         return 26;
     }
-    if (keyboard_is_key_down(0x48)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F9)) {
         return 23;
     }
-    if (keyboard_is_key_down(0x49)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F10)) {
         return 12;
     }
-    if (keyboard_is_key_down(0x4A)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F11)) {
         return 11;
     }
-    if (keyboard_is_key_down(0x4B)) {
+    if (keyboard_is_key_down(KEYBOARD_KEY_F12)) {
         return 0;
     }
     return 31;
