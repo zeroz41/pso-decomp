@@ -506,7 +506,7 @@ void init_music_sequencer(s32 program) {
     music_slot_progress[0] = 0;
     music_slot_progress[1] = 0;
     music_sequencer_timer = 0;
-    if (get_video_standard() == 1) {
+    if (get_video_standard() == VIDEO_STANDARD_PAL) {
         music_cue_threshold = music_program->pal;
     } else {
         music_cue_threshold = music_program->ntsc;

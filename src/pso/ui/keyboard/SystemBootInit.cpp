@@ -366,8 +366,8 @@ void shutdown_and_reset_system(void) {
     OSResetSystem(OS_RESET_HOTRESET, 0, TRUE);
 }
 
-int get_video_standard() {
-    return 0;
+video_standard get_video_standard() {
+    return VIDEO_STANDARD_NTSC;
 }
 
 void TKeyBoardControl::update() {}

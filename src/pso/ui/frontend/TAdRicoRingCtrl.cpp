@@ -95,10 +95,10 @@ TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
     angular_velocity = ANGLE_DEGREES(8);
     flags.set(4);
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         angular_acceleration = 18;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         angular_acceleration = 21;
         break;
     }

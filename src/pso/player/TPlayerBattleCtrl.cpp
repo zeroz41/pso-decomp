@@ -755,7 +755,7 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
 
 void init_char_slots(void) {
     battle_mode_data_ptr = 0;
-    battle_frame_rate = get_video_standard() == 1 ? 25 : 30;
+    battle_frame_rate = get_video_standard() == VIDEO_STANDARD_PAL ? 25 : 30;
     lobby_char_slot_array = new PlayerCharDataEntry[CLIENT_SLOT_COUNT];
     TBattleProximitySound::clear_battle_proximity_sound();
     clear_battle_player_ready_flags();

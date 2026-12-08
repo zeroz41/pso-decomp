@@ -106,10 +106,10 @@ TEndingC::TEndingC(TObject *parent) : TObject(parent) {
     render_geometry[2][6] = 1.0f;
     render_geometry[2][7] = 1.0f;
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         timing_rate = 30;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         timing_rate = 25;
         break;
     }

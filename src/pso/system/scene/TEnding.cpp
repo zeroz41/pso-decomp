@@ -76,10 +76,10 @@ TEnding::TEnding() : TObject(tl_window) {
     cleanup_game_objects();
     set_current_floor_area(1);
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         timing_rate = 30;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         timing_rate = 25;
         break;
     }

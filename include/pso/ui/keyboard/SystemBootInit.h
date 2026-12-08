@@ -5,9 +5,15 @@
 #include "pso/system/MainPhase.h"
 
 void run_end_of_render_tasks(void);
-// The console's video standard: 0 NTSC (30 frames a second), 1 PAL (25); this build always says NTSC.
+
+// The console's video standard (the SDK's VI_NTSC / VI_PAL); this build always says NTSC.
 // Callers pick frame-rate dependent timings and the music program's ntsc or pal cue by it.
-int get_video_standard();
+enum video_standard {
+    VIDEO_STANDARD_NTSC = 0, // 30 frames a second
+    VIDEO_STANDARD_PAL = 1,  // 25 frames a second
+};
+
+video_standard get_video_standard();
 
 main_phase_id get_previous_main_phase(void);
 void set_fallback_main_phase(main_phase_id phase);

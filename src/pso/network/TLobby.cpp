@@ -2581,7 +2581,7 @@ void TLobby::send_logout() {
 }
 
 #define CONNECT_TO_LOBBY_SERVER(res, s)                                                                                \
-    if (get_video_standard() == 0) {                                                                                   \
+    if (get_video_standard() == VIDEO_STANDARD_NTSC) {                                                                 \
         res = TLobby::protocol_instance->set_server_info("", "", TLobby::init_serial_access(),                         \
                                                          get_access_key_input_buffer(), s[0].host, s[0].port);         \
     } else {                                                                                                           \

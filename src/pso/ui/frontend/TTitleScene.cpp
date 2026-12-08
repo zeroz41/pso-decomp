@@ -194,7 +194,7 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     TObjEneDolmOlm::reset_count();
     clear_multi_chr_select_slot_chosen();
     lobby_game_mode_state = 0;
-    if (get_video_standard() == 0) {
+    if (get_video_standard() == VIDEO_STANDARD_NTSC) {
         attract_timeout = 1200;
     } else {
         attract_timeout = 800;
