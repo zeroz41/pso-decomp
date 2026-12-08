@@ -12,6 +12,25 @@ enum city_main_warp_select_type {
     CITY_MAIN_WARP_SELECT_TYPE_COUNT = 3,
 };
 
+// Entries of the city main warp menu: bit N of city_main_warp_enabled_destinations and
+// city_main_warp_visible_destination_mask is floor N + 1 of the current episode (get_floor_warp_bit).
+enum city_main_warp_entry {
+    // Episode 1
+    CITY_MAIN_WARP_ENTRY_FOREST1 = 0,
+    CITY_MAIN_WARP_ENTRY_CAVE1 = 2,
+    CITY_MAIN_WARP_ENTRY_MINE1 = 5,
+    CITY_MAIN_WARP_ENTRY_RUINS1 = 7,
+    CITY_MAIN_WARP_ENTRY_DRAGON = 10, // the first boss arena
+    // Episode 2
+    CITY_MAIN_WARP_ENTRY_VR_TEMPLE_ALPHA = 0,
+    CITY_MAIN_WARP_ENTRY_VR_SPACESHIP_ALPHA = 2,
+    CITY_MAIN_WARP_ENTRY_CENTRAL_CONTROL_AREA = 4,
+    CITY_MAIN_WARP_ENTRY_SEABED_UPPER = 9,
+    CITY_MAIN_WARP_ENTRY_GAL_GRYPHON = 11, // the first boss arena
+    CITY_MAIN_WARP_ENTRY_SEASIDE_NIGHT = 15,
+    CITY_MAIN_WARP_ENTRY_COUNT = 17,
+};
+
 struct TObjCityMainWarp : public TObjAreaWarp {
     static void free_resources();
     static const char *class_name;
