@@ -10,7 +10,6 @@ struct AsyncFileReadRequest;
 struct EnemySetRecord;
 struct TChallenge;
 struct TShopSequence;
-class TLobbyIdleTimer;
 class TEnemyTaskList;
 template <size_t size> struct TPlyText;
 class TPlyJoinGame;
@@ -288,7 +287,6 @@ struct TLobby : public TObject {
     static void update_card_list_window();
     static void handle_marker_menu();
     static void update_game_list_menu();
-    static void update_idle_timeout(TLobbyIdleTimer *);
     static void update_make_team_menu();
     static void handle_team_menu();
     static void update_player_window();
@@ -376,7 +374,6 @@ void handle_6x70_sync_player_disp_and_inventory(game_subcommand *subcommand);
 
 class TObject;
 
-u8 *init_idle_timeout_timer(u8 *timer, TObject *parent);
 void queue_join_entry_exit_on_input(TObject *task);
 // A5: the quest info text, shown in the card list window.
 void show_card_list_message(TPlyText<288> &info);

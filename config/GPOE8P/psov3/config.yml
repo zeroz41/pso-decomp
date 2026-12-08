@@ -636,7 +636,6 @@ force_active:
   - __dt__10TChallengeFv
   - reset_to_fallback_main_phase__Fv
   - request_pending_file_read_flush__Fv
-  - init_idle_timeout_timer__FPUcP7TObject
   - show_card_list_message__FR13TPlyText<288>
   - handle_generate_id__F15TRecvGenerateID
   - handle_game_list__FiP13GameListEntryR13GameListEntry
@@ -647,7 +646,6 @@ force_active:
   - show_join_entry_message__Fl
   - show_dialog_value_line__FPCc
   - lobby_init_hook__Fv
-  - render_idle_timeout__Fv
   - init_6x6F_quest_flags_packet__FP26G_SetQuestFlags_V2_V3_6x6F
   - put_byte__4LzssFUc
   - get_challenge_state__Fv
@@ -16014,7 +16012,6 @@ force_active:
   - update_idle_state__12TObjEneLappyFv
   - update_idle_state__13TBoss5GryphonFl
   - update_idle_state__16TObjEneNanoDragoFv
-  - update_idle_timeout__6TLobbyFP15TLobbyIdleTimer
   - update_if_idle__11TBoss6Type1Fv
   - update_if_ready__11TBoss6Type1Fv
   - update_in_inventory__8TItemMagFv

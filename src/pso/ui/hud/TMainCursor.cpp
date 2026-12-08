@@ -1,4 +1,4 @@
-#pragma defer_codegen off
+#define TMAINCURSOR_CPP
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/BmlAccessors.h"
@@ -64,21 +64,12 @@
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
 
-#ifdef __MWERKS__
-extern void *lock_on_list_clear_vtable[6];
-#endif
-
 extern const char *lockon_list_clear_task_name;
 
 extern "C" {
 extern const char *lock_on_start_task_name;
 }
 
-#ifdef __MWERKS__
-extern "C" void render__7TObjectFv();
-extern "C" void render_shadows__7TObjectFv();
-extern "C" void run_task__14TLOC_ListClearFv();
-#endif
 const char *bm_ply_lock_on_cursor_model_names[4] = {
     "obj_f_maincarsol.nj",
     "obj_f_zakocarsol.nj",
@@ -101,17 +92,6 @@ NJS_ARGB target_cursor_color_table[6] = {
     { 1.0f, 0.0f, 0.78f, 0.0f }, { 1.0f, 0.0f, 0.78f, 0.0f }, { 1.0f, 0.7f, 0.7f, 0.7f },
     { 1.0f, 1.0f, 0.0f, 0.0f },  { 1.0f, 0.0f, 0.39f, 0.0f }, { 1.0f, 0.0f, 0.0f, 0.0f },
 };
-// CodeWarrior: TLOC_ListClear's table, which the original keeps ahead of the jump tables (see TLOC_ListClear.h).
-#ifdef __MWERKS__
-void *lock_on_list_clear_vtable[6] = {
-    (void *)0x0,
-    (void *)0x0,
-    (void *)&__dt__14TLOC_ListClearFv,
-    (void *)&run_task__14TLOC_ListClearFv,
-    (void *)&render__7TObjectFv,
-    (void *)&render_shadows__7TObjectFv,
-};
-#endif
 
 struct TLockOnCursor;
 
@@ -130,71 +110,8 @@ NJS_OBJECT *lock_on_cursor_model;
 NJS_OBJECT *TLockOnCursor::target_cursor_model;
 
 NJS_OBJECT *main_cursor_model;
-void reset_target_part_entry(LockOnTargetPart *);
 
-// TMainCursor and TLockOnCursor are one translation unit: their vtables and the lock-on tasks' sit
-// together in .data in reverse key-function order. Deferred code generation is switched on and off
-// across the file; each deferred stretch is written last to first.
-
-void TLOC_ListClear::run_task() {
-    if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {
-        set_action_channel_inactive(&m_target.get_player()->lock_on_cursor->palette_override);
-    }
-}
-
-// CodeWarrior: the dtor and ctor store the hand-written table (see TLOC_ListClear.h).
-#ifdef __MWERKS__
-TLOC_ListClear *__dt__14TLOC_ListClearFv(TLOC_ListClear *task, s16 flags) {
-    if (task != NULL) {
-        *(void ***)((u8 *)task + 0x18) = lock_on_list_clear_vtable;
-        if (task->m_target.resolve() != 0 && task->m_target.get_player()->lock_on_cursor != NULL) {
-            task->m_target.get_player()->lock_on_cursor->set_list_clear_task(NULL);
-        }
-        __dt__10LockOnTaskFv(task, 0);
-        if (flags > 0) {
-            TObject::operator delete(task);
-        }
-    }
-    return task;
-}
-
-void *TLOC_ListClear::init_lockon(TObject *parent, u16 id) {
-    __ct__10LockOnTaskFP7TObjectUs(this, parent, id);
-    *(void ***)((s8 *)this + 0x18) = lock_on_list_clear_vtable;
-    m_name = lockon_list_clear_task_name;
-    return this;
-}
-#else
-TLOC_ListClear::~TLOC_ListClear() {
-    if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {
-        m_target.get_player()->lock_on_cursor->set_list_clear_task(NULL);
-    }
-}
-
-TLOC_ListClear::TLOC_ListClear(TObject *parent, u16 id) : LockOnTask(parent, id) {
-    m_name = lockon_list_clear_task_name;
-}
-#endif
-
-void TLOC_End::run_task() {
-    s32 i;
-    if (m_target.resolve() == 0) {
-        return;
-    }
-    if (m_target.get_player()->lock_on_cursor == NULL) {
-        return;
-    }
-    for (i = 0; i < 4; i++) {
-        m_target.get_player()->lock_on_cursor->sort_list(i);
-        m_target.get_player()->lock_on_cursor->publish_target_list(i);
-    }
-    m_target.get_player()->lock_on_cursor->nearest_target.publish();
-    for (i = 0; i < 4; i++) {
-        m_target.get_player()->lock_on_cursor->action_slots[i].reset_target_list();
-    }
-}
-
-#pragma defer_codegen on
+#include "pso/ui/hud/TMainCursorHelpers.h"
 
 TLockOnCursor::TLockOnCursor(TObject *parent, u16 target_id) : TObject(parent) {
     m_name = lock_on_cursor_class_name;
@@ -202,7 +119,7 @@ TLockOnCursor::TLockOnCursor(TObject *parent, u16 target_id) : TObject(parent) {
     flags.reset();
 }
 
-ActionPriorityList::~ActionPriorityList() {}
+inline ActionPriorityList::~ActionPriorityList() {}
 
 TLockOnCursor::~TLockOnCursor() {
     TObject *task = get_start_task();
@@ -258,15 +175,7 @@ void TLockOnCursor::reset_and_spawn_cursors() {
         set_end_task(new TLOC_End(tl_loc_end, get_target_id()));
     }
     if (get_list_clear_task() == NULL) {
-        // CodeWarrior: the constructor is the plain function init_lockon.
-#ifdef __MWERKS__
-        list_clear = (TLOC_ListClear *)TObject::operator new(sizeof(TLOC_ListClear));
-        if (list_clear != NULL) {
-            list_clear = (TLOC_ListClear *)list_clear->init_lockon(tl_window, get_target_id());
-        }
-#else
         list_clear = new TLOC_ListClear(tl_window, get_target_id());
-#endif
         set_list_clear_task(list_clear);
     }
 }
@@ -1012,6 +921,8 @@ int action_palette_tag_matches(const gc_tag *tag, u8 mode, u8 tag_slot) {
     return matches_action_palette_tag(tag, mode, tag_slot);
 }
 
+#include "pso/ui/hud/TMainCursorMiscHelpers.h"
+
 TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette,
                          s32 palette_slot, u16 client_id, f32 size)
     : TObject(parent) {
@@ -1025,6 +936,8 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
 }
 
 TMainCursor::~TMainCursor() {}
+
+#include "pso/ui/hud/TMainCursorMarkerHelpers.h"
 
 void TMainCursor::refresh_target_marker() {
     TObjPlayer *player = get_owner_player();
@@ -1409,657 +1322,38 @@ TLOC_End::~TLOC_End() {
     }
 }
 
-#pragma defer_codegen off
-
-void set_action_channel_inactive(gc_tag *tag) {
-    tag->tag2 |= 1;
-}
-
-s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((tag->tag2 & 1) ^ 1);
-}
-
-s32 TMainCursor::find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
-    return palette->find_action_slot_for_target(player, mode, tag_slot);
-}
-
-u8 get_action_palette_tag_slot(const gc_tag *tag) {
-    return tag->tag1;
-}
-
-u8 get_action_palette_tag_mode(const gc_tag *tag) {
-    return tag->tag0;
-}
-
-void set_action_palette_tag_slot(gc_tag *tag, u8 slot) {
-    tag->tag1 = slot;
-}
-
-void set_action_palette_tag_mode(gc_tag *tag, u8 mode) {
-    tag->tag0 = mode;
-}
-
-int matches_action_palette_tag(const gc_tag *tag, u8 mode, u8 tag_slot) {
-    s32 matched = 0;
-    if ((mode == get_action_palette_tag_mode(tag)) && (tag_slot == get_action_palette_tag_slot(tag))) {
-        matched = 1;
+void TLOC_End::run_task() {
+    s32 i;
+    if (m_target.resolve() == 0) {
+        return;
     }
-    return (u8)matched;
-}
-
-void set_action_channel_active(gc_tag *tag) {
-    tag->tag2 &= ~1;
-}
-
-TObjPlayer *PlayerRef::get_player() {
-    return player;
-}
-
-PlayerRef::~PlayerRef() {}
-
-void PlayerRef::set_client_id(u16 id) {
-    client_id = id;
-}
-
-PlayerRef::PlayerRef() {
-    client_id = reserved = NO_ENTITY_ID;
-    player = 0;
-}
-
-u16 PlayerRef::get_client_id() {
-    return client_id;
-}
-
-LockOnTask::~LockOnTask() {}
-
-void TLockOnCursor::set_list_clear_task(TObject *task) {
-    tasks.set_list_clear_task(task);
-}
-
-void LockOnTasks::set_list_clear_task(TObject *task) {
-    list_clear_task = task;
-}
-
-LockOnTask::LockOnTask(TObject *parent, u16 id) : TObject(parent) {
-    disallow_rendering();
-    m_target.set_client_id(id);
-}
-
-void LockOnNearestTarget::publish() {
-    set_published_target_id(get_candidate_target_id());
-    set_published_target_dist(get_candidate_target_dist());
-}
-
-void LockOnNearestTarget::set_published_target_dist(f32 dist) {
-    published_target_dist = dist;
-}
-
-f32 LockOnNearestTarget::get_candidate_target_dist() {
-    return candidate_target_dist;
-}
-
-void LockOnNearestTarget::set_published_target_id(u16 id) {
-    published_target_id = id;
-}
-
-u16 LockOnNearestTarget::get_candidate_target_id() {
-    return candidate_target_id;
-}
-
-void TLockOnCursor::set_end_task(TObject *task) {
-    tasks.set_end_task(task);
-}
-
-void LockOnTasks::set_end_task(TObject *task) {
-    end_task = task;
-}
-
-void CursorTarget::set_entity_id(u16 id) {
-    entity_id = id;
-}
-
-void LockOnSelection::update_cursor_pos() {
-    cursor_target.copy_from(&target);
-}
-
-CursorTarget *CursorTarget::copy_from(CursorTarget *src) {
-    palette_tag = src->palette_tag;
-    entity_id = src->entity_id;
-    target_id = src->target_id;
-    return this;
-}
-
-void LockOnNearestTarget::reset() {
-    candidate_part_index = 0;
-    published_target_id = NO_ENTITY_ID;
-    candidate_target_id = NO_ENTITY_ID;
-    published_target_dist = cursor_float_zero;
-    candidate_target_dist = lock_on_max_target_dist;
-}
-
-void TLockOnCursor::set_start_task(TObject *task) {
-    tasks.set_start_task(task);
-}
-
-void LockOnTasks::set_start_task(TObject *task) {
-    start_task = task;
-}
-
-s16 ActionPriorityEntry::get_priority() {
-    return priority;
-}
-
-s32 ActionListBase::get_count() {
-    return count;
-}
-
-ActionPriorityEntry *ActionListBase::get_entries() {
-    return entries;
-}
-
-ActionPriorityEntry::ActionPriorityEntry() {
-    index = 0;
-    priority = 0;
-}
-
-void LockOnTargetRecordList::clear() {
-    count = 0;
-}
-
-void LockOnActionSlot::set_max_targets(s32 v) {
-    max_targets = v;
-}
-
-NJS_OBJECT *TMainCursor::get_cursor_model() {
-    return main_cursor_model;
-}
-
-NJS_OBJECT *get_lock_on_cursor_model(void) {
-    return lock_on_cursor_model;
-}
-
-TObjPlayer *TMainCursor::get_owner_player() {
-    return owner.get_player();
-}
-
-u16 CursorTarget::get_entity_id() {
-    return entity_id;
-}
-
-void TMainCursor::hide() {
-    state_flags.set(2);
-}
-
-u8 get_target_palette_slot(gc_tag *p) {
-    return get_action_palette_tag_slot(p);
-}
-
-u8 get_target_palette_mode(gc_tag *p) {
-    return get_action_palette_tag_mode(p);
-}
-
-int CursorTarget::is_same_target(CursorTarget *other) {
-    u8 result = 0;
-    if (matches_id(other->get_entity_id())) {
-        if (get_action_palette_tag_mode(&palette_tag) == get_action_palette_tag_mode(&other->palette_tag)) {
-            if (get_action_palette_tag_slot(&palette_tag) == get_action_palette_tag_slot(&other->palette_tag)) {
-                result = 1;
-            }
-        }
+    if (m_target.get_player()->lock_on_cursor == NULL) {
+        return;
     }
-    return result;
+    for (i = 0; i < 4; i++) {
+        m_target.get_player()->lock_on_cursor->sort_list(i);
+        m_target.get_player()->lock_on_cursor->publish_target_list(i);
+    }
+    m_target.get_player()->lock_on_cursor->nearest_target.publish();
+    for (i = 0; i < 4; i++) {
+        m_target.get_player()->lock_on_cursor->action_slots[i].reset_target_list();
+    }
 }
 
-int CursorTarget::matches_id(u16 id) {
-    return (u8)(id == get_entity_id());
+TLOC_ListClear::TLOC_ListClear(TObject *parent, u16 id) : LockOnTask(parent, id) {
+    m_name = lockon_list_clear_task_name;
 }
 
-CursorTarget *LockOnSelection::get_target() {
-    return &target;
+TLOC_ListClear::~TLOC_ListClear() {
+    if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {
+        m_target.get_player()->lock_on_cursor->set_list_clear_task(NULL);
+    }
 }
 
-void TMainCursor::mark_target_invalid() {
-    state_flags.set(1);
-}
-
-u16 TMainCursor::get_client_id() {
-    return owner.get_client_id();
-}
-
-u16 CursorOwner::get_client_id() {
-    return client_id;
-}
-
-int TMainCursor::is_hidden() {
-    return state_flags.test_flags_any(2);
-}
-
-int TMainCursor::is_flag_8_set() {
-    return state_flags.test_flags_any(8);
-}
-
-int TMainCursor::is_unpickable_target() {
-    return state_flags.test_flags_any(4);
-}
-
-int TMainCursor::is_target_invalid() {
-    return state_flags.test_flags_any(1);
-}
-
-u8 TMainCursor::is_position_moved() {
-    return (u8)(target.get_target_id());
-}
-
-s16 CursorTarget::get_target_id() {
-    return target_id;
-}
-
-void TMainCursor::set_unpickable_target() {
-    state_flags.set(4);
-}
-
-u8 TMainCursor::get_palette_slot() {
-    return get_target_palette_slot(&target.palette_tag);
-}
-
-u8 TMainCursor::get_palette_mode() {
-    return get_target_palette_mode(&target.palette_tag);
-}
-
-CursorOwner::~CursorOwner() {}
-
-CursorTarget::~CursorTarget() {}
-
-void TMainCursor::set_client_id(u16 id) {
-    owner.set_client_id(id);
-}
-
-void CursorOwner::set_client_id(u16 id) {
-    client_id = id;
-}
-
-void TMainCursor::set_palette_slot(u8 slot) {
-    set_cursor_palette_slot(&target.palette_tag, slot);
-}
-
-void set_cursor_palette_slot(gc_tag *tag, u8 slot) {
-    set_action_palette_tag_slot(tag, slot);
-}
-
-void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode) {
-    set_cursor_palette_mode(&cursor->target.palette_tag, mode);
-}
-
-void set_cursor_palette_mode(gc_tag *tag, u8 mode) {
-    set_action_palette_tag_mode(tag, mode);
-}
-
-void TMainCursor::set_size(f32 v) {
-    this->size = v;
-}
-
-void TMainCursor::set_target_id(u8 target_id) {
-    target.set_target_id(target_id);
-}
-
-void CursorTarget::set_target_id(s16 id) {
-    target_id = id;
-}
-
-void TMainCursor::set_entity_id(u16 id) {
-    target.set_entity_id(id);
-}
-
-CursorTarget::CursorTarget() {
-    reset_target();
-}
-
-void CursorTarget::reset_target() {
-    palette_tag.init();
-    set_entity_id(NO_ENTITY_ID);
-    set_target_id(0);
-}
-
-CursorOwner::CursorOwner() {
-    client_id = NO_ENTITY_ID;
-}
-
-s32 LockOnActionSlot::get_body_exclude_mask() {
-    return body_exclude_mask;
-}
-
-s32 LockOnActionSlot::get_body_include_mask() {
-    return body_include_mask;
-}
-
-s32 LockOnActionSlot::get_actor_exclude_mask() {
-    return actor_exclude_mask;
-}
-
-s32 LockOnActionSlot::get_actor_include_mask() {
-    return actor_include_mask;
-}
-
-void LockOnActionSlot::store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst) {
-    dst->copy_from(src);
-}
-
-void TargetCursorRecord::copy_from(TargetCursorRecord *src) {
-    id = src->id;
-    flag = src->flag;
-    value = src->value;
-}
-
-void TLockOnCursor::init_slot(s32 i) {
-    deactivate_action_channel(&action_slots[i]);
-}
-
-void deactivate_action_channel(LockOnActionSlot *slot) {
-    set_action_channel_inactive(&slot->palette_tag);
-}
-
-int LockOnActionSlot::is_active() {
-    return is_channel_active(&palette_tag);
-}
-
-u8 LockOnActionSlot::get_palette_slot() {
-    return get_action_palette_tag_slot(&palette_tag);
-}
-
-u8 get_cursor_palette_mode(LockOnActionSlot *slot) {
-    return get_action_palette_tag_mode(&slot->palette_tag);
-}
-
-s16 ActionPriorityEntry::get_index() {
-    return index;
-}
-
-void ActionPriorityEntry::set_index(s16 v) {
-    index = v;
-}
-
-void ActionPriorityEntry::set_priority(s16 v) {
-    priority = v;
-}
-
-u16 TLockOnCursor::get_target_id() {
-    return target_id;
-}
-
-int TLockOnCursor::is_cursor_clear() {
-    return (flags.test_flags_any(1)) == 0;
-}
-
-void set_target_part(LockOnTargetPart *target, u16 part, s32 index, s32 flag) {
-    target->actor_id = part;
-    target->collider = index;
-    target->unk_4 = flag;
-}
-
-void LockOnActionSlot::set_actor_include_mask(s32 v) {
-    actor_include_mask = v;
-}
-
-void LockOnActionSlot::set_body_include_mask(s32 v) {
-    body_include_mask = v;
-}
-
-void LockOnActionSlot::set_body_exclude_mask(s32 v) {
-    body_exclude_mask = v;
-}
-
-void LockOnActionSlot::set_actor_exclude_mask(s32 v) {
-    actor_exclude_mask = v;
-}
-
-void activate_action_channel(LockOnActionSlot *slot) {
-    set_action_channel_active(&slot->palette_tag);
-}
-
-void set_cursor_slot(LockOnActionSlot *slot, u8 v) {
-    set_action_palette_tag_slot(&slot->palette_tag, v);
-}
-
-void set_cursor_mode(LockOnActionSlot *slot, u8 v) {
-    set_action_palette_tag_mode(&slot->palette_tag, v);
-}
-
-void LockOnTargetRecordList::set_count(s32 count) {
-    this->count = count;
-}
-
-int LockOnTargetRecord::is_excluded() {
-    return flags.test_flags_any(2);
-}
-
-int LockOnSelection::is_cursor_on_target() {
-    return target.is_same_target(&cursor_target);
-}
-
-void LockOnTargetRecord::set_primary() {
-    flags.set(1);
-}
-
-void LockOnTargetRecord::clear_primary() {
-    flags.clear(1);
-}
-
-void LockOnTargetRecord::set_excluded() {
-    flags.set(2);
-}
-
-int TLockOnCursor::is_inactive() {
-    return (this->flags.test_flags_any(2)) == 0;
-}
-
-void LockOnTargetRecord::clear_excluded() {
-    flags.clear(2);
-}
-
-s32 LockOnActionSlot::get_max_targets() {
-    return max_targets;
-}
-
-NJS_OBJECT *get_target_cursor_model(void) {
-    return TLockOnCursor::target_cursor_model;
-}
-
-int LockOnTargetRecord::is_primary() {
-    return flags.test_flags_any(1);
-}
-
-s32 LockOnTargetRecordList::get_count() {
-    return count;
-}
-
-LockOnActionSlot *TLockOnCursor::get_action_slot(s32 i) {
-    return &action_slots[i];
-}
-
-void LockOnPaletteOverride::clear_active() {
-    active = 0;
-}
-
-void LockOnPaletteOverride::set_active() {
-    active = 1;
-}
-
-TObject *TLockOnCursor::get_list_clear_task() {
-    return tasks.get_list_clear_task();
-}
-
-TObject *LockOnTasks::get_list_clear_task() {
-    return list_clear_task;
-}
-
-TObject *TLockOnCursor::get_end_task() {
-    return tasks.get_end_task();
-}
-
-TObject *LockOnTasks::get_end_task() {
-    return end_task;
-}
-
-TObject *TLockOnCursor::get_start_task() {
-    return tasks.get_start_task();
-}
-
-TObject *LockOnTasks::get_start_task() {
-    return start_task;
-}
-
-void reset_target_part_entry(LockOnTargetPart *entry) {
-    entry->actor_id = NO_ENTITY_ID;
-    entry->collider = 0;
-    entry->unk_4 = 0;
-}
-
-void LockOnSelection::reset_state() {
-    target.reset_target();
-    cursor_target.reset_target();
-    unk_8.init();
-    unk_0 = 0xffff;
-    unk_2 = 0;
-    unk_4 = cursor_float_zero;
-}
-
-ActionListBase::~ActionListBase() {}
-
-LockOnTasks::~LockOnTasks() {}
-
-LockOnActionSlot::~LockOnActionSlot() {}
-
-LockOnTargetRecordList::~LockOnTargetRecordList() {}
-
-LockOnTargetRecord::~LockOnTargetRecord() {}
-
-LockOnSelection::~LockOnSelection() {}
-
-#pragma defer_codegen on
-
-MarkerColor::~MarkerColor() {}
-
-void MarkerColor::set_color(NJS_ARGB *src) {
-    copy_argb(&color, src);
-}
-
-void MarkerColor::set_alpha(f32 alpha) {
-    color.a = alpha;
-}
-
-f32 MarkerColor::get_alpha() {
-    return color.a;
-}
-
-void TargetCursorList::set_count(s32 count) {
-    this->count = count;
-}
-
-s32 TargetCursorList::get_count() {
-    return count;
-}
-
-TargetCursorRecord *TargetCursorList::get_record(int index) {
-    return &records[index];
-}
-
-f32 TargetCursorRecord::get_value() {
-    return value;
-}
-
-void TargetCursorList::increment_count() {
-    count += 1;
-}
-
-void TargetCursorRecord::set_value(f32 value) {
-    this->value = value;
-}
-
-void TargetCursorRecord::set_flag(s16 flag) {
-    this->flag = flag;
-}
-
-void TargetCursorRecord::set_id(u16 id) {
-    this->id = id;
-}
-
-ActionListBase::ActionListBase() {
-    count = 0;
-    entries = NULL;
-}
-
-void ActionListBase::set_count(s32 v) {
-    count = v;
-}
-
-void ActionListBase::set_entries(ActionPriorityEntry *v) {
-    entries = v;
-}
-
-ActionPriorityList::ActionPriorityList() {
-    set_count(4);
-    set_entries(slots);
-}
-
-LockOnTasks::LockOnTasks() {
-    start_task = NULL;
-    end_task = NULL;
-    list_clear_task = NULL;
-}
-
-LockOnTargetRecord::LockOnTargetRecord() {}
-
-LockOnTargetRecordList::LockOnTargetRecordList() {
-    clear();
-}
-
-LockOnActionSlot::LockOnActionSlot() {
-    reset_state();
-}
-
-LockOnSelection::LockOnSelection() {
-    reset_state();
-}
-
-LockOnTargetPart::LockOnTargetPart() {
-    reset_target_part_entry(this);
-}
-
-LockOnNearestTarget::LockOnNearestTarget() {
-    reset();
-}
-
-LockOnPaletteOverride::LockOnPaletteOverride() {
-    active = 0;
-}
-
-void TLockOnCursor::set_target_id(u16 target_id) {
-    this->target_id = target_id;
-}
-
-LockOnPaletteOverride::~LockOnPaletteOverride() {}
-
-#pragma defer_codegen off
-
-MarkerColor::MarkerColor() {
-    clear_marker_color(this);
-}
-
-void clear_marker_color(MarkerColor *marker) {
-    marker->color.b = cursor_float_zero;
-    marker->color.g = cursor_float_zero;
-    marker->color.r = cursor_float_zero;
-    marker->color.a = cursor_float_zero;
-}
-
-int get_empty_action_entry(void) {
-    return -1;
-}
-
-u8 PhotonBlastGauge::get_blast_level(s16 blast) {
-    return blast_levels[blast];
-}
+#include "pso/ui/hud/TMainCursorTagHelpers.h"
 
-int TCameraCtrl::get_mode() {
-    return fixed_npc_camera_active;
+void TLOC_ListClear::run_task() {
+    if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {
+        set_action_channel_inactive(&m_target.get_player()->lock_on_cursor->palette_override);
+    }
 }

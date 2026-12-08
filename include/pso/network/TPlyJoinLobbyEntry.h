@@ -23,7 +23,7 @@ extern TWindowMakeTeam *lobby_make_team_window;
 extern TWindowMenu *lobby_keyboard_prompt_window;
 extern TKeyBoardControl *lobby_keyboard_controller;
 extern TAdScrollWinGC *lobby_scroll_text_window;
-// The idle-timeout warning window TLobby::update_idle_timeout opens.
+// The idle-timeout warning window TLobbyIdleTimer::run_task opens.
 extern TWindowMessage *lobby_idle_timeout_window;
 
 void handle_lobby_text(const char *text);

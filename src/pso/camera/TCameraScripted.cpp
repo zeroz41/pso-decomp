@@ -12,6 +12,9 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/camera/CameraHelpers.h"
+#include <ginja/GinjaView.h>
+#include "pso/system/vector.h"
 
 s32 scripted_camera_saved_fov;
 s32 scripted_camera_fov;
@@ -155,3 +158,62 @@ TCameraController *TCameraScripted::create() {
 }
 
 CameraBank camera_banks[8];
+
+CameraPlayback *get_scripted_camera_playback() {
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    if (camera != NULL) {
+        CameraPlayback *playback = &camera->playback;
+        if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED) {
+            playback->flags |= CameraPlayback::FLAG_DONE;
+        }
+        return playback;
+    }
+    return NULL;
+}
+
+void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov) {
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    if (camera != NULL) {
+        camera->playback.index = playback->index;
+        camera->playback.bank = playback->bank;
+        camera->playback.flags = playback->flags;
+        camera->playback.frame = playback->frame;
+        camera->playback.frame_step = playback->frame_step;
+        camera->bank_file = &camera_path_bank_table[get_current_floor_area()].files[camera->playback.bank];
+        camera->motion = camera_banks[playback->bank].directory->motions[camera->playback.index];
+    }
+}
+
+void CameraPlayback::play(s32 fov) const {
+    if (camera_ctrl_instance != NULL) {
+        scripted_camera_saved_fov = camera_ctrl_instance->fov;
+        scripted_camera_fov = fov;
+    }
+    configure_scripted_camera_playback((CameraPlayback *)this, fov);
+}
+
+void TCameraScripted::post_update_view() {
+    Vec at;
+    Vec dir;
+    dir.x = target.x - position.x;
+    dir.y = target.y - position.y;
+    dir.z = target.z - position.z;
+    direction_to_pitch_yaw(&dir, (s32 *)&camera_ctrl_instance->pitch, (s32 *)&camera_ctrl_instance->yaw);
+    at.x = camera_ctrl_instance->tgt.x;
+    at.y = camera_ctrl_instance->tgt.y;
+    at.z = camera_ctrl_instance->tgt.z;
+    Vec up = { 0.0f, 1.0f, 0.0f };
+    set_camera_look_at(&camera_ctrl_instance->pos, &at, &up);
+    ninja_camera.px = camera_ctrl_instance->pos.x;
+    ninja_camera.py = camera_ctrl_instance->pos.y;
+    ninja_camera.pz = camera_ctrl_instance->pos.z;
+}
+
+void set_scripted_camera_origin(const Vec *position, const Vec *target, const Angle3 *angles) {
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    if (camera != NULL) {
+        VecCopy(&camera->position_origin, position);
+        VecCopy(&camera->target_origin, target);
+        camera->angles.y = angles->y;
+    }
+}

@@ -91,8 +91,9 @@ alignment. Many are still provisional and move as units are folded together or s
 - The game code is built with `-sym on`, as the original was: functions defined in headers (inline or not, and the
   compiler-generated functions they use) go to extra `.text` sections after the unit's own code and its `__sinit`.
   Code the original has in that tail lives in a header private to its unit, named after it (`TLobbyHelpers.h`
-  for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`). Only that unit includes it, at the point the
-  header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header stops with `#error` otherwise.
+  for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`; `TMainCursor.cpp` has four). Only that unit
+  includes it, at the point the header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header
+  stops with `#error` otherwise.
   `TObjCharaHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
 - `middleware/<library>/` holds the prebuilt middleware, one folder per library in configure.py's `MIDDLEWARE`
   (MusyX's two entries share `musyx`): `musyx` (Factor 5 MusyX), `cri` (CRI ADX, LSC, SJ, MFCI and GCRNA), `ginja`

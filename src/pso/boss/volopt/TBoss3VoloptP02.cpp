@@ -46,7 +46,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/ui/font/TFontSmallTask.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/PlayerSlots.h"

@@ -140,11 +140,11 @@ public:
 };
 
 #ifdef __MWERKS__
-// TObject's constructor and destructor by symbol, for CodeWarrior-only code that builds and destroys a TObject
-// in place (C++ cannot take a constructor's or destructor's address).
+// TObject's destructor and render_shadows by symbol, for CodeWarrior's hand-built TLobbyIdleTimer vtable and
+// destructor (C++ cannot take a destructor's address or put a member function in a void * table).
 extern "C" {
-void *__ct__7TObjectFP7TObject(void *object, TObject *parent);
 void __dt__7TObjectFv(void *object, s16 flags);
+void render_shadows__7TObjectFv();
 }
 #endif
 

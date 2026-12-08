@@ -49,13 +49,7 @@ public:
     static void *create(TObject *parent);
 };
 
-s32 init_jungle_area(void);
-
-s32 initialize_boss_scene(void);
-
 void start_challenge_countdown();
-void update_floor_state_deferred();
-void update_scene_alt();
 
 s32 is_multi_ready();
 

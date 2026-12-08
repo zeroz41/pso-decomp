@@ -5,7 +5,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/darkfalz/TBoss4Uro.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"

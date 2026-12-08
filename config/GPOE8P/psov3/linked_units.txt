@@ -738,6 +738,8 @@ pso/ui/charcreate/CreationResourceFree.cpp
 pso/quest/challenge/TChallenge4P.cpp
 pso/map/area/Dragon2Scene.cpp
 pso/map/area/Delo2Scene.cpp
+pso/map/area/JungleScene.cpp
+pso/map/area/SeabedScene.cpp
 pso/object/TObjChallenge4PRetry.cpp
 pso/player/GamePlayerActionProvider.cpp
 pso/camera/TCameraVolOptFollow.cpp

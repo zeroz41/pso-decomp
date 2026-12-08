@@ -13,7 +13,6 @@ struct G_SetQuestFlags_V2_V3_6x6F;
 struct G_ResumeGame_6x72;
 
 // Free functions of TLobbyHelpers.h, which TLobby.cpp includes near its end; its code calls them earlier.
-void render_idle_timeout(void);
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
 void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
 void bswap_and_send_extended_subcommand(void *p, u32 client_id);

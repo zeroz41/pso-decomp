@@ -47,6 +47,9 @@ struct WarpPartyCheck {
 
 LAYOUT_ASSERT(TAdVIConfigGC_size, sizeof(TAdVIConfigGC) == 0x4C);
 
+// Recomputes which party members stand within the check's radius.
+void update_players_in_range(WarpPartyCheck *check);
+
 extern s32 logo_clear_flag;
 
 #endif

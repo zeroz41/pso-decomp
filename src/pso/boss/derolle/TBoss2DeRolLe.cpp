@@ -98,7 +98,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/CsnQuery.h"

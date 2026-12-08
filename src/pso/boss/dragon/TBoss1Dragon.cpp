@@ -273,7 +273,7 @@ static Vec boss1_dragon_held_camera_eye_offsets[4] = {
 static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/TObjCharaHelpers.h"

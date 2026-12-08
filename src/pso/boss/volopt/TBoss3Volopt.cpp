@@ -25,7 +25,7 @@
 #include "pso/boss/volopt/TBoss3VoloptFadeIn.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/AngleLookup.h>
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TFogCtrl.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

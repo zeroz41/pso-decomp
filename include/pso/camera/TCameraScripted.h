@@ -85,4 +85,14 @@ LAYOUT_ASSERT(TCameraScripted_size, sizeof(TCameraScripted) == 0xA4);
 LAYOUT_ASSERT(TCameraScripted_position_origin, offsetof(TCameraScripted, position_origin) == 0x6C);
 LAYOUT_ASSERT(TCameraScripted_playback, offsetof(TCameraScripted, playback) == 0x98);
 
+// Places the scripted camera: motions of banks without flag 4 play relative to
+// position and angles->yaw. target is kept in target_origin, which nothing reads.
+void set_scripted_camera_origin(const Vec *position, const Vec *target, const Angle3 *angles);
+// Copies playback into the scripted camera and picks its motion from the
+// current floor area's banks; fov is not used.
+void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov);
+// The scripted camera's playback, or NULL; marked done while another camera
+// mode is active.
+CameraPlayback *get_scripted_camera_playback();
+
 #endif

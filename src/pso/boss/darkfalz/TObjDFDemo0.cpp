@@ -14,7 +14,7 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/darkfalz/TBoss4Uro.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
