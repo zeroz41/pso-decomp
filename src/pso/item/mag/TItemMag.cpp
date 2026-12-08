@@ -1735,16 +1735,16 @@ s32 TItemMag::roll_trigger(s32 trigger) {
     rate = 0;
     if (trigger_actions[trigger] != 0) {
         switch (trigger_modes[trigger]) {
-        case 0:
+        case TRIGGER_MODE_ACTIVATION:
             rate = activation_rate;
             break;
-        case 1:
+        case TRIGGER_MODE_ACTIVATION_PLUS_SYNCHRO:
             rate = activation_rate + synchro_rate;
             break;
-        case 2:
+        case TRIGGER_MODE_SYNCHRO:
             rate = synchro_rate;
             break;
-        case 3:
+        case TRIGGER_MODE_ACTIVATION_MINUS_10:
             base = activation_rate;
             if (base > 10) {
                 rate = base - 10;
@@ -1752,7 +1752,7 @@ s32 TItemMag::roll_trigger(s32 trigger) {
                 rate = 0;
             }
             break;
-        case 4:
+        case TRIGGER_MODE_SYNCHRO_MINUS_10:
             if (synchro_rate > 10) {
                 rate = synchro_rate - 10;
             } else {
