@@ -686,7 +686,7 @@ void TObjPlayer::run_off_floor_state_phase(s16 phase) {
 #define CAT2(a, b) a##b
 #define CAT(a, b)  CAT2(a, b)
 
-void TObjPlayer::start_action_21() {
+void TObjPlayer::enter_set_position_action() {
     this->action_state = PLAYER_ACTION_SET_POSITION;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     cleanup_idle_entry();
@@ -733,7 +733,7 @@ void TObjPlayer::send_position_update() {
     }
 }
 
-void TObjPlayer::handle_warp_phase(s16 phase) {
+void TObjPlayer::run_set_position_action_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
         warp_phase7_nop();
@@ -742,7 +742,7 @@ void TObjPlayer::handle_warp_phase(s16 phase) {
         warp_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->check_state_dead();
+        this->send_position_when_warp_done();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
         warp_phase8_nop();
@@ -751,13 +751,13 @@ void TObjPlayer::handle_warp_phase(s16 phase) {
         this->send_position_update();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->start_action_21();
+        this->enter_set_position_action();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         this->update_warp_relocation();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        this->init_flags_vec4();
+        this->restore_after_warp();
         break;
     }
 }
@@ -775,7 +775,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
     }
 }
 
-void TObjPlayer::init_flags_vec4() {
+void TObjPlayer::restore_after_warp() {
     set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_fade_color();
 }
@@ -841,7 +841,7 @@ void TObjPlayer::update_warp_relocation() {
     }
 }
 
-void TObjPlayer::set_dead_state() {
+void TObjPlayer::enter_warp_action() {
     this->action_state = PLAYER_ACTION_WARP;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     clear_velocity();
@@ -882,7 +882,7 @@ void TObjPlayer::send_warp_position() {
 
 void TObjPlayer::warp_phase8_nop() {}
 
-void TObjPlayer::check_state_dead() {
+void TObjPlayer::send_position_when_warp_done() {
     if (this->phase == WARP_PHASE_DONE) {
         send_current_position();
     }
@@ -901,7 +901,7 @@ void TObjPlayer::run_warp_action_phase(s16 phase) {
         warp_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        check_state_dead();
+        send_position_when_warp_done();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
         warp_phase8_nop();
@@ -910,13 +910,13 @@ void TObjPlayer::run_warp_action_phase(s16 phase) {
         send_warp_position();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->set_dead_state();
+        this->enter_warp_action();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         update_warp_relocation();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        this->init_flags_vec4();
+        this->restore_after_warp();
         break;
     }
 }
@@ -1687,7 +1687,7 @@ void TObjPlayer::update_fall_reaction() {
     }
 }
 
-void TObjPlayer::start_action_0e() {
+void TObjPlayer::enter_fall_reaction() {
     Vec saved_velocity;
 
     VecCopy(&saved_velocity, &this->velocity);
@@ -1796,7 +1796,7 @@ void TObjPlayer::run_fall_reaction_phase(s16 phase) {
         begin_fall_reaction();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        start_action_0e();
+        enter_fall_reaction();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         update_fall_reaction();
@@ -2528,7 +2528,7 @@ void TObjPlayer::prepare_photon_blast_action() {
     }
 }
 
-void TObjPlayer::update_band_state() {
+void TObjPlayer::pause_at_photon_blast_release() {
     if ((s16)this->phase == PHOTON_BLAST_PHASE_RELEASE) {
         if (is_passing_frame(this->photon_blast_gauge.get_dist())) {
             this->phase = PHOTON_BLAST_PHASE_WAIT_LAUNCH;
@@ -2537,7 +2537,7 @@ void TObjPlayer::update_band_state() {
     }
 }
 
-void TObjPlayer::update_target_approach() {
+void TObjPlayer::send_photon_blast_at_release() {
     if (this->motion_flags & MOTION_HELD) {
         send_current_position();
         return;
@@ -2566,10 +2566,10 @@ void TObjPlayer::dispatch_photon_blast_action(s16 phase) {
         photon_blast_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->update_target_approach();
+        this->send_photon_blast_at_release();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        this->update_band_state();
+        this->pause_at_photon_blast_release();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->prepare_photon_blast_action();
@@ -2968,13 +2968,14 @@ void TObjPlayer::request_technique_cast() {
     }
 }
 
-void TObjPlayer::check_anim_done() {
+// The remote phase slot runs the same check as finish_technique_cast.
+void TObjPlayer::finish_technique_cast_remote() {
     if (((s16)this->phase == TECHNIQUE_CAST_PHASE_DONE) && this->is_anim_finished()) {
         run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
 }
 
-void TObjPlayer::update_state5_action() {
+void TObjPlayer::finish_technique_cast() {
     if (((s16)this->phase == TECHNIQUE_CAST_PHASE_DONE) && this->is_anim_finished()) {
         run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
@@ -2995,10 +2996,10 @@ void TObjPlayer::dispatch_technique_cast_state(s16 phase) {
         technique_cast_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->update_state5_action();
+        this->finish_technique_cast();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        this->check_anim_done();
+        this->finish_technique_cast_remote();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->request_technique_cast();
@@ -4452,7 +4453,7 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
         run_warp_action_phase(phase);
         break;
     case PLAYER_ACTION_SET_POSITION:
-        handle_warp_phase(phase);
+        run_set_position_action_phase(phase);
         break;
     case PLAYER_ACTION_OFF_FLOOR:
         run_off_floor_state_phase(phase);
