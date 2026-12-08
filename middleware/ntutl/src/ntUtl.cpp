@@ -155,29 +155,29 @@ u32 cached_adapter_type;
 
 s32 get_network_adapter_type(s32 *out_type) {
     u32 adapter_type;
-    if (cached_adapter_type == 2U) {
-        *out_type = 2;
-    } else if (cached_adapter_type == 5U) {
-        *out_type = 5;
+    if (cached_adapter_type == NETWORK_ADAPTER_MODEM) {
+        *out_type = NETWORK_ADAPTER_MODEM;
+    } else if (cached_adapter_type == NETWORK_ADAPTER_BROADBAND) {
+        *out_type = NETWORK_ADAPTER_BROADBAND;
     } else if (EXIGetType(0, 2, &adapter_type) != 0) {
         switch (adapter_type) {
         case -1:
-            *out_type = 0;
+            *out_type = NETWORK_ADAPTER_NONE;
             break;
-        case 33685504:
-            *out_type = 2;
-            cached_adapter_type = 2U;
+        case EXI_MODEM:
+            *out_type = NETWORK_ADAPTER_MODEM;
+            cached_adapter_type = NETWORK_ADAPTER_MODEM;
             break;
-        case 67240448:
+        case EXI_ETHER:
             if (exi_read_status_byte() == 0) {
-                *out_type = 5;
-                cached_adapter_type = 5U;
+                *out_type = NETWORK_ADAPTER_BROADBAND;
+                cached_adapter_type = NETWORK_ADAPTER_BROADBAND;
             } else {
-                *out_type = 1;
+                *out_type = NETWORK_ADAPTER_UNRECOGNIZED;
             }
             break;
         default:
-            *out_type = 1;
+            *out_type = NETWORK_ADAPTER_UNRECOGNIZED;
             break;
         }
     } else {

@@ -9,6 +9,15 @@ void launch_iwanaga_dol(DolHeader *dol_image, s32 param);
 void init_shared_memory();
 s32 set_disc_error_message(s32 index, const char *text);
 s32 ntUtlExSetDialType(s8 value);
+/* What get_network_adapter_type finds in serial port 1. */
+enum network_adapter_type {
+    NETWORK_ADAPTER_NONE = 0,
+    NETWORK_ADAPTER_UNRECOGNIZED = 1, /* another device, or a broadband adapter whose status byte is not 0 */
+    NETWORK_ADAPTER_MODEM = 2,
+    NETWORK_ADAPTER_BROADBAND_CONFIG = 4, /* ntInf's broadband device type: load_network_info turns 5 into it; never reported here */
+    NETWORK_ADAPTER_BROADBAND = 5
+};
+
 s32 get_network_adapter_type(s32 *out_type);
 s32 set_modem_check_char(s8 value);
 s32 set_modem_check_param(s32 value);

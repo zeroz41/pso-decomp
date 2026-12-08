@@ -542,7 +542,7 @@ s32 MDMInit(const char *country) {
     EXIImm(0, &id, 4, EXI_READ, NULL);
     EXISync(0);
     EXIDeselect(0);
-    if (id != 0x02020000) {
+    if (id != EXI_MODEM) {
         EXIUnlock(0);
         return -1;
     }
