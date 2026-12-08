@@ -105,6 +105,7 @@
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
+#include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/system/SwitcherLaunch.h"
 #include "pso/object/base/EntityId.h"
 
@@ -188,18 +189,18 @@ void TAdDialingSelectGC::render() {}
 
 void TAdDialingSelectGC::update_dial_image() {
     switch (this->selection) {
-    case 0:
+    case TWindowOptionCtrl::DIAL_SELECTION_NETWORK_SETUP_UNUSED:
         select_dial_image(1, 0);
         return;
-    case 1:
+    case TWindowOptionCtrl::DIAL_SELECTION_NETWORK_SETUP:
         select_dial_image(0, 0);
         return;
-    case 2:
+    case TWindowOptionCtrl::DIAL_SELECTION_LICENSE_PURCHASE_UNUSED:
         select_dial_image(1, 1);
         return;
-    case 3:
+    case TWindowOptionCtrl::DIAL_SELECTION_LICENSE_PURCHASE:
         select_dial_image(0, 1);
-    case 4:
+    case TWindowOptionCtrl::DIAL_SELECTION_NONE:
         return;
     }
 }

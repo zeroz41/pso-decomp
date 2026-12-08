@@ -20,6 +20,16 @@ struct NJS_POINT2;
 class TWindowCheckBox;
 
 struct TWindowOptionCtrl : public TObject {
+    // dial_selection: the page the network option menu asked TAdDialingSelectGC to open. The _UNUSED values open
+    // the same pages with select_dial_image's ignored first argument 1; nothing sets them.
+    enum dial_selection_id {
+        DIAL_SELECTION_NETWORK_SETUP_UNUSED = 0,
+        DIAL_SELECTION_NETWORK_SETUP = 1,
+        DIAL_SELECTION_LICENSE_PURCHASE_UNUSED = 2,
+        DIAL_SELECTION_LICENSE_PURCHASE = 3,
+        DIAL_SELECTION_NONE = 4,
+    };
+
     // The states of run_task. The entries of the main menu and of the network option menu carry the state they start
     // as their value.
     enum state_id {
@@ -60,7 +70,7 @@ struct TWindowOptionCtrl : public TObject {
     s16 saved_sound_mode; // the sound_mode_option when the window opened
     s16 sound_mode;       // sound_mode_option
     u8 pad_22[0x2];
-    s32 dial_selection; // read by TAdDialingSelectGC: 1 network setup, 3 license purchase (web mode), 4 none
+    s32 dial_selection; // dial_selection_id, read by TAdDialingSelectGC
     TWindowMenu *main_menu;
     TWindowMenu *sub_menu;
     TWindowMenu *confirm_menu;

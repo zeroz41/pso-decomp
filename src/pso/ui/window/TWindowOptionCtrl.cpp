@@ -95,7 +95,7 @@ TWindowOptionCtrl::TWindowOptionCtrl(TObject *parent) : TObject(parent) {
     card_format_dialog = NULL;
     player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_OPTION_WINDOW);
     init_selection_indices();
-    dial_selection = 4;
+    dial_selection = DIAL_SELECTION_NONE;
     flags = 0;
     state = STATE_INIT;
 }
@@ -359,9 +359,9 @@ void TWindowOptionCtrl::run_task() {
         } else if (yes_no_window->is_child_visible()) {
             if (yes_no_window->get_selected_value() == 0) {
                 if (sub_menu->get_selected_value() == STATE_PROVIDER_OPTION) {
-                    dial_selection = 1;
+                    dial_selection = DIAL_SELECTION_NETWORK_SETUP;
                 } else {
-                    dial_selection = 3;
+                    dial_selection = DIAL_SELECTION_LICENSE_PURCHASE;
                 }
                 state = STATE_END;
             } else {

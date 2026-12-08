@@ -41,7 +41,7 @@ void TAdDialingSelectGC::run_task() {
                 this->state = STATE_CLOSE_OPTION_WINDOW;
             } else {
                 this->selection = this->option_window->get_dial_selection();
-                if (this->selection != 4) {
+                if (this->selection != TWindowOptionCtrl::DIAL_SELECTION_NONE) {
                     this->state = STATE_CLOSE_OPTION_WINDOW;
                 }
             }
@@ -126,7 +126,7 @@ TAdDialingSelectGC::TAdDialingSelectGC() : TObject(tl_00) {
     void *o2 = new TAdBackTxtGC(this);
     new TAdTitleGC(this, 3);
     set_fallback_main_phase(MAIN_PHASE_TIME_SET);
-    this->selection = 4;
+    this->selection = TWindowOptionCtrl::DIAL_SELECTION_NONE;
     this->state = STATE_START;
     this->timer = 0;
     this->option_window = new TWindowOptionCtrl(this);
