@@ -377,12 +377,12 @@ void TObjNpcBase::update_conversation() {
         subtract_vector(&d, &position);
         ang = RADIANS_TO_ANGLE * atan2_float(d.x, d.z);
         switch (object_number) {
-        case 0x3E9:
-        case 0x3EA:
-        case 0x3EB:
-        case 0x41A:
-        case 0x41B:
-        case 0x41F:
+        case OBJECT_NUMBER_PRINCIPAL_TYRELL:
+        case OBJECT_NUMBER_IRENE:
+        case OBJECT_NUMBER_PIONEER_HISTORY:
+        case OBJECT_NUMBER_NATASHA:
+        case OBJECT_NUMBER_DAN:
+        case OBJECT_NUMBER_ELLY:
             phase = CONVERSATION_BEGIN;
             request_action(MOTION_STAND);
             pkt1.init();
@@ -411,27 +411,27 @@ void TObjNpcBase::update_conversation() {
         phase = CONVERSATION_WAIT_QUEST_THREAD;
         if (!is_split_screen_active()) {
             switch (object_number) {
-            case 0x3E9:
+            case OBJECT_NUMBER_PRINCIPAL_TYRELL:
                 conversation_camera = create_conversation_camera(7);
                 hide_local_player();
                 break;
-            case 0x3EA:
+            case OBJECT_NUMBER_IRENE:
                 conversation_camera = create_conversation_camera(9);
                 hide_local_player();
                 break;
-            case 0x3EB:
+            case OBJECT_NUMBER_PIONEER_HISTORY:
                 conversation_camera = create_conversation_camera(8);
                 hide_local_player();
                 break;
-            case 0x41A:
+            case OBJECT_NUMBER_NATASHA:
                 conversation_camera = create_conversation_camera(17);
                 hide_local_player();
                 break;
-            case 0x41B:
+            case OBJECT_NUMBER_DAN:
                 conversation_camera = create_conversation_camera(18);
                 hide_local_player();
                 break;
-            case 0x41F:
+            case OBJECT_NUMBER_ELLY:
                 conversation_camera = create_conversation_camera(19);
                 hide_local_player();
                 break;
@@ -453,12 +453,12 @@ void TObjNpcBase::update_conversation() {
             phase = CONVERSATION_END;
             move_timer = 0;
             switch (object_number) {
-            case 0x3E9:
-            case 0x3EA:
-            case 0x3EB:
-            case 0x41A:
-            case 0x41B:
-            case 0x41F:
+            case OBJECT_NUMBER_PRINCIPAL_TYRELL:
+            case OBJECT_NUMBER_IRENE:
+            case OBJECT_NUMBER_PIONEER_HISTORY:
+            case OBJECT_NUMBER_NATASHA:
+            case OBJECT_NUMBER_DAN:
+            case OBJECT_NUMBER_ELLY:
                 show_local_player();
                 if (conversation_camera != 0) {
                     conversation_camera->queue_destruction();
