@@ -2,8 +2,8 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/object/TDeadSpotEmitter.h"
-#include "pso/object/TDeadSpotGroundEmitter.h"
+#include "pso/object/TRadPtcl.h"
+#include "pso/object/TDeadPtcl.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>

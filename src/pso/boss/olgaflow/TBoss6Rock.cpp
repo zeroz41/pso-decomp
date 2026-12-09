@@ -9,7 +9,7 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
-#include "pso/boss/TBoss6RockMarker.h"
+#include "pso/boss/TBoss6DrawTransRock.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>

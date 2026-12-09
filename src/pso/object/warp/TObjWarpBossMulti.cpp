@@ -61,7 +61,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"

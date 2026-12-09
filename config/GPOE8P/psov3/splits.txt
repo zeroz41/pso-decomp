@@ -1593,7 +1593,7 @@ pso/enemy/nanodrago/TObjEneNanoDrago.cpp:
 	.sbss       start:0x805D5248 end:0x805D5278
 	.sdata2     start:0x805DA3F8 end:0x805DA478
 
-pso/enemy/nanodrago/TObjNanoDragoSingleBeam.cpp:
+pso/enemy/nanodrago/TObjEneNanoDragoBeam.cpp:
 	.text       start:0x800DC420 end:0x800DC9EC
 	.rodata     start:0x8043C908 end:0x8043C920
 	.data       start:0x80494E10 end:0x80494E48
@@ -3031,7 +3031,7 @@ pso/npc/TObjNpcFemaleTall.cpp:
 	.sdata      start:0x805D2DA0 end:0x805D2DA8
 	.sbss       start:0x805D5790 end:0x805D5798
 
-pso/npc/TObjNpcFomarl.cpp:
+pso/npc/TObjNpcForce.cpp:
 	.text       start:0x8014AA28 end:0x8014AB24
 	.rodata     start:0x8043F9C8 end:0x8043F9E8
 	.data       start:0x804A92A8 end:0x804A9420
@@ -5564,7 +5564,7 @@ pso/ui/window/TWindowComCard.cpp:
 	.sdata      start:0x805D38C0 end:0x805D38C4
 	.sdata2     start:0x805DCBC8 end:0x805DCBD0
 
-pso/ui/window/TWindowComCardFollower.cpp:
+pso/ui/window/TWindowCondition.cpp:
 	.text       start:0x80249CBC end:0x8024A054
 	.rodata     start:0x8044EBC0 end:0x8044EBC8
 	.data       start:0x804CE918 end:0x804CE9C8
@@ -6114,7 +6114,7 @@ pso/ui/chat/TWindowSubShortMail.cpp:
 	.sdata      start:0x805D3A98 end:0x805D3AA0
 	.sdata2     start:0x805DD6C8 end:0x805DD6D8
 
-pso/ui/window/TWindowStatusCategoryMenu.cpp:
+pso/ui/window/TWindowSubStatus.cpp:
 	.text       start:0x8027FB00 end:0x8027FD88
 	.data       start:0x804D1AD0 end:0x804D1AE8
 	.sdata2     start:0x805DD6D8 end:0x805DD6E0
@@ -8160,7 +8160,7 @@ pso/ui/window/WordSelectLayout.cpp:
 	.text       start:0x803403F8 end:0x8034055C
 	.sdata2     start:0x805DFB18 end:0x805DFC40
 
-pso/ui/window/TWindowWordSelectMode.cpp:
+pso/ui/window/TWindowDD_WS_Func.cpp:
 	.text       start:0x8034055C end:0x80340A78
 	.ctors      start:0x80434000 end:0x80434004
 	.data       start:0x804EFB90 end:0x804EFBC8

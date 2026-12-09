@@ -12,7 +12,7 @@
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/npc/TObjNpcFemale.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 #include "pso/npc/TObjNpcMale.h"
 #include "pso/enemy/dubchik/TObjEneDubchik.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"

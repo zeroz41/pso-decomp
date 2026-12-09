@@ -93,7 +93,7 @@
 #include "pso/object/door/TODoor.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/player/PlayerActionProvider.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/ui/window/SmallFontText.h"

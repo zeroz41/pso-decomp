@@ -33,7 +33,7 @@
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"

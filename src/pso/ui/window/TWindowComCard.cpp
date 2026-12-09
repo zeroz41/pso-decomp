@@ -16,7 +16,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowSubComCard.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TWindowDuelResult.h"

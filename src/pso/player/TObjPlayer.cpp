@@ -125,7 +125,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/DebugFont.h>
 #include "pso/player/TPlayerBattleCtrl.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/network/protocol/subcommand_validation.h"
 #include "pso/network/protocol/subcommand_validation_player.h"

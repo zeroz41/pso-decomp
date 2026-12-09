@@ -3,8 +3,8 @@
 #include "pso/system/vector.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/ChunkMaterialState.h>
-#include "pso/boss/derolle/TBoss2FloorMine.h"
-#include "pso/boss/derolle/TBoss2TargetMine.h"
+#include "pso/boss/derolle/TBoss2Mine1.h"
+#include "pso/boss/derolle/TBoss2Mine2.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include <ginja/TextureState.h>

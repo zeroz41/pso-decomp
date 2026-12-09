@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include <stddef.h>
-#include "pso/ui/window/TWindowStatusCategoryMenu.h"
+#include "pso/ui/window/TWindowSubStatus.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowCtrl.h"

@@ -5,7 +5,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowComCard.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/window/TWindowLockOn.h"
 #include "pso/ui/window/TWindowSimpleStatus.h"
 #include "pso/ui/window/TWindowBase.h"

@@ -1,5 +1,5 @@
-#ifndef PSO_UI_WINDOW_TWINDOW_WORD_SELECT_MODE_H
-#define PSO_UI_WINDOW_TWINDOW_WORD_SELECT_MODE_H
+#ifndef PSO_UI_WINDOW_TWINDOWDD_WS_FUNC_H
+#define PSO_UI_WINDOW_TWINDOWDD_WS_FUNC_H
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 

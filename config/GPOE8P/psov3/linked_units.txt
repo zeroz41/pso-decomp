@@ -429,7 +429,7 @@ pso/enemy/darkgunner/TObjEneDarkGunnerBeam.cpp
 pso/quest/challenge/ChallengeForceLoadouts.cpp
 pso/quest/challenge/ChallengeHunterLoadouts.cpp
 pso/quest/challenge/ChallengeRangerLoadouts.cpp
-pso/ui/window/TWindowStatusCategoryMenu.cpp
+pso/ui/window/TWindowSubStatus.cpp
 pso/weapon/TItemWeaponSRankJCutter.cpp
 pso/weapon/TItemWeaponSRankSlicer.cpp
 pso/item/TItemFollowStarLight.cpp
@@ -1014,7 +1014,7 @@ pso/ui/window/TWindowCheckBox.cpp
 pso/ui/window/TWindowMenuInfomation.cpp
 pso/ui/window/ChatBalloonOverlap.cpp
 pso/ui/window/TWindowComCard.cpp
-pso/ui/window/TWindowComCardFollower.cpp
+pso/ui/window/TWindowCondition.cpp
 pso/ui/window/TWindowCost.cpp
 pso/ui/window/TWindowCtrl.cpp
 pso/ui/window/TWindowCtrlMain.cpp
@@ -1022,7 +1022,7 @@ pso/ui/font/TFontSmallLobby.cpp
 pso/ui/window/TWindowCtrl_Flags.cpp
 pso/ui/window/TWindowBase_Position.cpp
 pso/ui/window/WordSelectLayout.cpp
-pso/ui/window/TWindowWordSelectMode.cpp
+pso/ui/window/TWindowDD_WS_Func.cpp
 pso/ui/window/TWindowDD_WS_ScrollBar.cpp
 pso/ui/window/TWindowDD_WS_String.cpp
 pso/ui/window/TWindowDD_WS_Word.cpp
@@ -1175,7 +1175,7 @@ pso/npc/TObjNpcEnemy.cpp
 pso/npc/TObjNpcExpertBase.cpp
 pso/npc/TObjNpcFemaleBase.cpp
 pso/npc/TObjNpcFemale.cpp
-pso/npc/TObjNpcFomarl.cpp
+pso/npc/TObjNpcForce.cpp
 pso/npc/TObjNpcFemaleChild.cpp
 pso/npc/TObjNpcFemaleDwarf.cpp
 pso/npc/TObjNpcFemaleFat.cpp
@@ -1538,7 +1538,7 @@ pso/ui/chat/SymbolChatCommand.cpp
 pso/network/protocol/choice_search.cpp
 pso/effect/TDuelEffectCtrl.cpp
 pso/network/LegacyEnemyKill.cpp
-pso/enemy/nanodrago/TObjNanoDragoSingleBeam.cpp
+pso/enemy/nanodrago/TObjEneNanoDragoBeam.cpp
 pso/system/TFadeCtrl.cpp
 pso/system/AsyncFileRead.cpp
 pso/system/GslArchiveStubs.cpp

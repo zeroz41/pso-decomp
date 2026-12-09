@@ -35,7 +35,7 @@
 #include "pso/map/FloorArea.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/network/LegacyEnemyKill.h"
 #include <string.h>
@@ -50,7 +50,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include <dolphin/os/OSTime.h>
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"

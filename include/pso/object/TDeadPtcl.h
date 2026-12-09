@@ -1,7 +1,7 @@
-#ifndef PSO_OBJECT_TDEADSPOTGROUNDEMITTER_H
-#define PSO_OBJECT_TDEADSPOTGROUNDEMITTER_H
+#ifndef PSO_OBJECT_TDEADPTCL_H
+#define PSO_OBJECT_TDEADPTCL_H
 #include "types.h"
-#include "pso/object/TDeadSpotEmitter.h"
+#include "pso/object/TRadPtcl.h"
 
 class TDeadPtcl : public TRadPtcl {
 public:

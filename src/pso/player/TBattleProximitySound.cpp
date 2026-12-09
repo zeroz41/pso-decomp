@@ -2,7 +2,7 @@
 #include "pso/player/TBattleProximitySound.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

@@ -86,7 +86,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "dolphin/base/PPCArch.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/quest/QuestStoryFlags.h"

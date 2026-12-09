@@ -7,7 +7,7 @@
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowComCard.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/chat/TWindowChat.h"
 #include "pso/ui/window/TWindowDD.h"

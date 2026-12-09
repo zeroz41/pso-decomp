@@ -114,7 +114,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/system/task/TMainTask.h"

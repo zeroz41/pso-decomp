@@ -89,9 +89,9 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TBoss2Mine.h"
 #include "pso/system/ControllerInput.h"
 
-#include "pso/boss/derolle/TBoss2TargetMine.h"
+#include "pso/boss/derolle/TBoss2Mine2.h"
 
-#include "pso/boss/derolle/TBoss2FloorMine.h"
+#include "pso/boss/derolle/TBoss2Mine1.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>

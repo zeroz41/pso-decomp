@@ -5,7 +5,7 @@
 #include "pso/npc/TObjNpcHFW00.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/player/TObjPlayer.h"

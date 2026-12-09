@@ -1,6 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/enemy/nanodrago/TObjNanoDragoSingleBeam.h"
+#include "pso/enemy/nanodrago/TObjEneNanoDragoBeam.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"

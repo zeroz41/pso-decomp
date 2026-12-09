@@ -1,5 +1,5 @@
-#ifndef PSO_NPC_TOBJNPCFOMARL_H
-#define PSO_NPC_TOBJNPCFOMARL_H
+#ifndef PSO_NPC_TOBJNPCFORCE_H
+#define PSO_NPC_TOBJNPCFORCE_H
 #include "types.h"
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/object/base/TObjMotion.h"

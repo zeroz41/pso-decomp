@@ -2,7 +2,7 @@
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/TWindowWordSelectMode.h"
+#include "pso/ui/window/TWindowDD_WS_Func.h"
 
 #include "types.h"
 #include "pso/ui/window/WindowDrawContext.h"

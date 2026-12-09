@@ -76,7 +76,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"

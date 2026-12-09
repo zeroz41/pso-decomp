@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 #include "pso/object/base/TObjMotion.h"
 
 const TObjMotionAction TObjNpcForce::action_table[2] = {

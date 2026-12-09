@@ -10,7 +10,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"

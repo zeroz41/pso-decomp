@@ -2,7 +2,7 @@
 #define PSO_NPC_TOBJNPCHFW01_H
 
 #include "types.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 
 struct TObjNpcHFW01 : public TObjNpcForce {
     TObjNpcHFW01(TObject *parent, EnemyPlacement *set_data);

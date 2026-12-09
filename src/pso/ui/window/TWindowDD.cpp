@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 
-#include "pso/ui/window/TWindowWordSelectMode.h"
+#include "pso/ui/window/TWindowDD_WS_Func.h"
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowDD_WS_ScrollBar.h"

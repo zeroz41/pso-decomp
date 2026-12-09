@@ -1,5 +1,5 @@
-#ifndef PSO_PLAYER_TBATTLEMUSICGAINTASK_H
-#define PSO_PLAYER_TBATTLEMUSICGAINTASK_H
+#ifndef PSO_PLAYER_TBGMVOLOFS_H
+#define PSO_PLAYER_TBGMVOLOFS_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/BattleRanking.h"

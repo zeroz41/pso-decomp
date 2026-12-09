@@ -1,5 +1,5 @@
-#ifndef PSO_UI_WINDOW_TWINDOW_COM_CARD_FOLLOWER_H
-#define PSO_UI_WINDOW_TWINDOW_COM_CARD_FOLLOWER_H
+#ifndef PSO_UI_WINDOW_TWINDOWCONDITION_H
+#define PSO_UI_WINDOW_TWINDOWCONDITION_H
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 
@@ -58,7 +58,7 @@ status_effect_icon_id get_status_effect_icon_index(u32 effect_type);
 // The status icon of the player's place in a photon blast chain.
 s32 get_chain_help_mode(s32 chain_slot);
 
-// Defined in TWindowComCardFollower.cpp.
+// Defined in TWindowCondition.cpp.
 void request_active_window_close(void);
 
 #endif

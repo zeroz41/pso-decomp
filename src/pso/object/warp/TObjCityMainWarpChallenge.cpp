@@ -42,7 +42,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"

@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_TBOSS6ROCKMARKER_H
-#define PSO_BOSS_TBOSS6ROCKMARKER_H
+#ifndef PSO_BOSS_TBOSS6DRAWTRANSROCK_H
+#define PSO_BOSS_TBOSS6DRAWTRANSROCK_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"

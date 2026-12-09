@@ -1,5 +1,5 @@
-#ifndef PSO_EFFECT_TOBJFREEZESHELL_H
-#define PSO_EFFECT_TOBJFREEZESHELL_H
+#ifndef PSO_EFFECT_TEFFFREEZE_H
+#define PSO_EFFECT_TEFFFREEZE_H
 #include "types.h"
 #include "pso/object/base/TObjAction.h"
 

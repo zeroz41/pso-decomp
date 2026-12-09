@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_TDEADSPOTEMITTER_H
-#define PSO_OBJECT_TDEADSPOTEMITTER_H
+#ifndef PSO_OBJECT_TRADPTCL_H
+#define PSO_OBJECT_TRADPTCL_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx/GeoTypes.h>

@@ -9,7 +9,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/AreaSound.h"
-#include "pso/enemy/nanodrago/TObjNanoDragoSingleBeam.h"
+#include "pso/enemy/nanodrago/TObjEneNanoDragoBeam.h"
 #include "pso/object/TObjControl.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"

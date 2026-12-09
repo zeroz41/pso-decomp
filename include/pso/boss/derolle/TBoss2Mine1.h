@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_DEROLLE_TBOSS2FLOORMINE_H
-#define PSO_BOSS_DEROLLE_TBOSS2FLOORMINE_H
+#ifndef PSO_BOSS_DEROLLE_TBOSS2MINE1_H
+#define PSO_BOSS_DEROLLE_TBOSS2MINE1_H
 #include "types.h"
 #include "pso/boss/derolle/TBoss2Mine.h"
 
