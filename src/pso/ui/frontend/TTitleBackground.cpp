@@ -35,17 +35,17 @@ void clear_lobby_global_flags(void) {
 void free_lobby_global_flags() {}
 
 // frame is not set: it starts with the word the object heap's block held.
-TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scene) {
+TTitleBack::TTitleBack(TTitle *scene) : TObject((TObject *)scene) {
     this->scene = scene;
 }
 
-TTitleBackground::~TTitleBackground() {}
+TTitleBack::~TTitleBack() {}
 
-void TTitleBackground::run_task() {
+void TTitleBack::run_task() {
     frame++;
 }
 
-void TTitleBackground::render() {
+void TTitleBack::render() {
     if (TMainTask::get_render_pass() != 0) {
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();
@@ -58,7 +58,7 @@ void TTitleBackground::render() {
     }
 }
 
-void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
+void TTitleBack::draw_title_rings(f32 depth, s32 frame) {
     TitleQuad q;
     f32 pos[2];
     s32 angle;
@@ -112,7 +112,7 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     set_default_alpha_blend();
 }
 
-void TTitleBackground::rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius) {
+void TTitleBack::rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius) {
     f32 sin_r = radius * sin_table_lookup(angle);
     f32 cos_r = radius * cos_table_lookup(angle);
     q->x = __fmadds(0.5f, sin_r - cos_r, center[0]);
@@ -126,7 +126,7 @@ void TTitleBackground::rotate_title_background_quad(TitleQuad *q, f32 *center, s
 #pragma push
 #pragma fp_contract on
 
-void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
+void TTitleBack::draw_title_background_pulse(f32 depth, s32 frame) {
     TitlePulseQuad q;
     f32 t;
     u8 c;

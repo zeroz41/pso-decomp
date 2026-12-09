@@ -685,8 +685,8 @@ force_active:
   - probe_gba_device__Fv
   - gba_clear_identifiers__Fv
   - reset_joyboot_state__FP15GbaJoybootState
-  - title_choice_stub__FP11TTitleScene
-  - dispatch_title_choice__11TTitleSceneFv
+  - title_choice_stub__FP6TTitle
+  - dispatch_title_choice__6TTitleFv
   - __as__14TRecvInfoBoardFRC14TRecvInfoBoard
   - __ct__18TSymbolChatCaptureFP7TObject
   - reset_init_ref_count
@@ -2330,8 +2330,8 @@ force_active:
   - __dt__15TTelepipeMarkerFv
   - __dt__19TEffIndirectSamplerFv
   - __dt__18TGbaAramUploadTaskFv
-  - __dt__10TTitleLogoFv
-  - __dt__16TTitleBackgroundFv
+  - __dt__11TTitleFrontFv
+  - __dt__10TTitleBackFv
   - __dt__23TIndirectEffectDrawTaskFv
   - __dt__15TItemEffPGModelFv
   - __dt__19TItemToolRandomItemFv
@@ -3098,7 +3098,7 @@ force_active:
   - __vt__15TTelepipeMarker
   - __vt__19TEffIndirectSampler
   - __vt__18TGbaAramUploadTask
-  - __vt__10TTitleLogo
+  - __vt__11TTitleFront
   - __vt__23TIndirectEffectDrawTask
   - __vt__15TItemEffPGModel
   - __vt__19TItemToolRandomItem
@@ -5633,9 +5633,9 @@ force_active:
   - draw_tab__12TWindowTimerFP17WindowDrawContext
   - draw_text_glyphs__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2
   - draw_tiled_background__Fv
-  - draw_title_background_pulse__16TTitleBackgroundFfl
+  - draw_title_background_pulse__10TTitleBackFfl
   - draw_title_layer__10TAdTitleGCFll
-  - draw_title_rings__16TTitleBackgroundFfl
+  - draw_title_rings__10TTitleBackFfl
   - draw_value__13TWindowMesetaFP17WindowDrawContext
   - draw_window_frame_strips__11TWindowBaseFP12TexturedQuadP17WindowDrawContext
   - draw_window_scanlines__FP11TWindowBaseP17WindowDrawContext
@@ -5753,13 +5753,13 @@ force_active:
   - enter_attack_cast__15TObjEneDelDepthFv
   - enter_bura__11TBoss4Type3Fv
   - enter_capture__11TBoss4Type3Fv
-  - enter_chg_game_mode__11TTitleSceneFv
+  - enter_chg_game_mode__6TTitleFv
   - enter_cut__11TBoss4Type3Fv
   - enter_dark_magic__11TBoss4Type3Fv
   - enter_dead__11TBoss4Type3Fv
   - enter_fall_to_ground__15TObjEneDelDepthFv
   - idle_waitnext__11TBoss6Type1Fv
-  - enter_game_mode_change__11TTitleSceneFv
+  - enter_game_mode_change__6TTitleFv
   - enter_go_down__11TBoss4Type3Fv
   - enter_go_up__11TBoss4Type3Fv
   - enter_ground_mode__13TBoss5GryphonFv
@@ -6594,7 +6594,7 @@ force_active:
   - heaven_punisher_strike_locks__25TItemWeaponHeavenPunisherFv
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
-  - hide_title_layers_and_release__FP11TTitleScene
+  - hide_title_layers_and_release__FP6TTitle
   - hit_object_in_radius__23TObjNanoDragoSingleBeamFP10TObjActionP9TObjColli
   - hit_target_in_range__23TObjEneMorfosGroundShotFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
@@ -8458,7 +8458,7 @@ force_active:
   - open_item_list_window__20TShopItemTecSequenceFv
   - open_judgment_window__17TJudgmentSequenceFv
   - open_cancel_choice__22THunterGuildSeqOfflineFv
-  - open_keyboard__11TTitleSceneFv
+  - open_keyboard__6TTitleFv
   - open_keyboard_window__17TAdEnterPPPPassGCFv
   - open_keyboard_window__18TAdEnterPasswordGCFv
   - open_keyboard_window__6TLobbyFv
@@ -13345,8 +13345,8 @@ force_active:
   - render__22TBoss8DragonLeaderPartFv
   - render__12TEndingMovieFv
   - render__15TTelepipeMarkerFv
-  - render__10TTitleLogoFv
-  - render__16TTitleBackgroundFv
+  - render__11TTitleFrontFv
+  - render__10TTitleBackFv
   - render__15TItemEffPGModelFv
   - render__16TBoss6RockMarkerFv
   - render__17TBoss7LaserImpactFv
@@ -13698,7 +13698,7 @@ force_active:
   - request_action__12TObjNpcEnemyFl
   - request_action__8TItemMagFl
   - request_aram_load_state__18TGbaAramUploadTaskFv
-  - request_change_game_mode__11TTitleSceneFv
+  - request_change_game_mode__6TTitleFv
   - on_quest_accepted__22THunterGuildSeqOfflineFP15TShopWindowBase
   - request_death_effect__18TObjEneRe4SorcererFv
   - request_default_follow_camera__11TBoss6Type2Fv
@@ -13834,7 +13834,7 @@ force_active:
   - roll_shop_weapon_second_bonus__FP9TItemData
   - roll_shop_weapon_special__FP9TItemData
   - roll_trigger__8TItemMagFl
-  - rotate_title_background_quad__16TTitleBackgroundFP9TitleQuadPflf
+  - rotate_title_background_quad__10TTitleBackFP9TitleQuadPflf
   - route_around_object__10TNpcPlayerFP3Vec
   - run_active_state__18TObjEneBalClawClawFv
   - __ct__21EquippedItemDrawQueueFv
@@ -14028,8 +14028,8 @@ force_active:
   - run_task__12TEndingMovieFv
   - run_task__15TTelepipeMarkerFv
   - run_task__18TGbaAramUploadTaskFv
-  - run_task__10TTitleLogoFv
-  - run_task__16TTitleBackgroundFv
+  - run_task__11TTitleFrontFv
+  - run_task__10TTitleBackFv
   - run_task__15TItemEffPGModelFv
   - run_task__17TItemQuestBgmTaskFv
   - run_task__16TBoss6RockMarkerFv
@@ -14585,7 +14585,7 @@ force_active:
   - set_flag_10__21TWindowMenuInfomationFv
   - enter_flight_mode__13TBoss5GryphonFv
   - set_flag__16TObjEneBm5GibonUFv
-  - set_flag_and_clear_download__11TTitleSceneFv
+  - set_flag_and_clear_download__6TTitleFv
   - set_flag_and_notify__12TObjEneLappyFv
   - set_flag_and_notify__11BmlResourceFv
   - set_flags__13MagOwnerWatchFUl
@@ -15433,7 +15433,7 @@ force_active:
   - init__18TItemWpnCardEffectFv
   - update_state_effects__9TBoss6MagFv
   - render_body_effects__9TBoss6MagFv
-  - close_auxiliary_window__11TTitleSceneFv
+  - close_auxiliary_window__6TTitleFv
   - act_revival__9TBoss6MagFv
   - act_dead__9TBoss6MagFv
   - act_chase_pl__9TBoss6MagFv
@@ -15587,7 +15587,7 @@ force_active:
   - update_tail_attack__15TObjEneSlimeOneFv
   - tick_trap_countdown__11TBoss6Type1Fv
   - title_pulse_color_table
-  - title_scene_instance
+  - title_instance
   - title_texture_entries
   - tl_00_name
   - tl_01_name

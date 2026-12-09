@@ -59,14 +59,14 @@ FloorResourceCallbacks lobby_load_callback_table[4] = {
     { load_title_background_resources, free_title_background_resources },
 };
 
-typedef void (TTitleScene::*TitleStateHandler)();
+typedef void (TTitle::*TitleStateHandler)();
 
 // Indexed by lobby_game_mode_state (each handler stores its own index).
 TitleStateHandler state_handler_pmf_table[4] = {
-    &TTitleScene::enter_chg_game_mode,
-    &TTitleScene::enter_game_mode_change,
-    &TTitleScene::request_change_game_mode,
-    &TTitleScene::open_keyboard,
+    &TTitle::enter_chg_game_mode,
+    &TTitle::enter_game_mode_change,
+    &TTitle::request_change_game_mode,
+    &TTitle::open_keyboard,
 };
 
 // Sprite cells of the title textures (size, centre, uv rectangle, texture id),
@@ -153,7 +153,7 @@ const TitleTextureFilenameTable title_texture_filename_table = {
     { "Title", "Title_eng", "Title_eng", "Title_eng", "Title_eng" },
 };
 
-TTitleScene *title_scene_instance;
+TTitle *title_instance;
 int lobby_game_mode_state;
 NJS_TEXLIST *lobby_title_texture_list;
 
@@ -165,7 +165,7 @@ void clear_multi_chr_select_slot_chosen() {
 }
 
 void initialize_lobby_title_scene(void) {
-    title_scene_instance = NULL;
+    title_instance = NULL;
     update_menu_cursor();
     TitleTextureFilenameTable names = title_texture_filename_table;
     lobby_title_texture_list = &title_texture_list;
@@ -183,8 +183,8 @@ void destroy_global_object() {
     }
 }
 
-TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
-    title_scene_instance = this;
+TTitle::TTitle(TObject *parent) : TObject(parent) {
+    title_instance = this;
     pad_30 = 0;
     attract_tick = 0;
     auxiliary_window = NULL;
@@ -199,9 +199,9 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     } else {
         attract_timeout = 800;
     }
-    title_layer = new TTitleBackground(this);
+    title_layer = new TTitleBack(this);
     transition_controller = new TTitleMenu(this);
-    overlay_layer = new TTitleLogo(tl_clipout);
+    overlay_layer = new TTitleFront(tl_clipout);
     pad_28 = 0;
     if (transition_controller != NULL) {
         transition_controller->suspend_update();
@@ -230,8 +230,8 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     TItemReverseTechCtrl::create(this);
 }
 
-TTitleScene::~TTitleScene() {
-    title_scene_instance = NULL;
+TTitle::~TTitle() {
+    title_instance = NULL;
     if (overlay_layer != NULL) {
         overlay_layer->queue_destruction();
     }
@@ -240,14 +240,14 @@ TTitleScene::~TTitleScene() {
     stop_audio_streams();
 }
 
-void TTitleScene::close_auxiliary_window() {
+void TTitle::close_auxiliary_window() {
     if (auxiliary_window != NULL) {
         auxiliary_window->queue_destruction();
         auxiliary_window = NULL;
     }
 }
 
-void TTitleScene::run_task() {
+void TTitle::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
         for (s32 i = 0; i != ARRAY_COUNT(transition_children); i++) {
@@ -277,9 +277,9 @@ void TTitleScene::run_task() {
     attract_tick++;
 }
 
-void TTitleScene::render() {}
+void TTitle::render() {}
 
-void TTitleScene::dispatch_title_choice() {
+void TTitle::dispatch_title_choice() {
     if (transition_controller->is_title_choice_confirmed()) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
         if (start_offline_seq() != 0) {
@@ -290,29 +290,29 @@ void TTitleScene::dispatch_title_choice() {
     }
 }
 
-void TTitleScene::enter_chg_game_mode() {
+void TTitle::enter_chg_game_mode() {
     lobby_game_mode_state = 0;
     TAdMultiChgGameModeGC::open_ex_net_confirm_scene();
 }
 
-void TTitleScene::enter_game_mode_change() {
+void TTitle::enter_game_mode_change() {
     lobby_game_mode_state = 1;
     TAdMultiChgGameModeGC::open_select_game_mode_scene();
 }
 
-void TTitleScene::request_change_game_mode() {
+void TTitle::request_change_game_mode() {
     lobby_game_mode_state = 2;
     TAdMultiChgGameModeGC::open_dialing_select_scene();
 }
 
-void TTitleScene::open_keyboard() {
+void TTitle::open_keyboard() {
     lobby_game_mode_state = 3;
     request_main_phase(MAIN_PHASE_MODEM_CHECK);
 }
 
-void title_choice_stub(TTitleScene *scene) {}
+void title_choice_stub(TTitle *scene) {}
 
-void TTitleScene::set_flag_and_clear_download() {
+void TTitle::set_flag_and_clear_download() {
     transition_flags |= 1;
     if (transition_controller != NULL) {
         // This shared out-of-line helper clears the common TObject update flag.
@@ -320,7 +320,7 @@ void TTitleScene::set_flag_and_clear_download() {
     }
 }
 
-void hide_title_layers_and_release(TTitleScene *scene) {
+void hide_title_layers_and_release(TTitle *scene) {
     scene->transition_flags |= 4;
     if (scene->title_layer != NULL) {
         scene->title_layer->disallow_rendering();
@@ -341,19 +341,19 @@ void hide_title_layers_and_release(TTitleScene *scene) {
 
 void destroy_download_server(TObject *fade) {
     fade->queue_destruction();
-    if (title_scene_instance != NULL) {
-        title_scene_instance->set_flag_and_clear_download();
+    if (title_instance != NULL) {
+        title_instance->set_flag_and_clear_download();
     }
 }
 
 void queue_destruction_and_cleanup(TObject *fade) {
     fade->queue_destruction();
-    if (title_scene_instance != NULL) {
-        hide_title_layers_and_release(title_scene_instance);
+    if (title_instance != NULL) {
+        hide_title_layers_and_release(title_instance);
     }
 }
 
-s32 TTitleScene::start_offline_seq() {
+s32 TTitle::start_offline_seq() {
     if (!(transition_flags & 2)) {
         new TFadeOut(tl_fade, queue_destruction_and_cleanup);
         transition_flags |= 2;

@@ -6,13 +6,13 @@
 #include "pso/system/task/TObject.h"
 
 class TTitleMenu;
-class TTitleLogo;
-class TTitleBackground;
+class TTitleFront;
+class TTitleBack;
 
-class TTitleScene : public TObject {
+class TTitle : public TObject {
 public:
-    TTitleScene(TObject *parent);
-    virtual ~TTitleScene();
+    TTitle(TObject *parent);
+    virtual ~TTitle();
     virtual void run_task();
     virtual void render();
     void set_flag_and_clear_download();
@@ -25,8 +25,8 @@ public:
     void open_keyboard();
     void close_auxiliary_window();
 
-    TTitleBackground *title_layer;
-    TTitleLogo *overlay_layer;
+    TTitleBack *title_layer;
+    TTitleFront *overlay_layer;
     TTitleMenu *transition_controller;
     s32 pad_28;
     TObject *auxiliary_window;
@@ -37,19 +37,19 @@ public:
     TObject *transition_children[3];
 };
 
-void hide_title_layers_and_release(TTitleScene *scene);
-LAYOUT_ASSERT(TTitleScene_size, sizeof(TTitleScene) == 0x4C);
+void hide_title_layers_and_release(TTitle *scene);
+LAYOUT_ASSERT(TTitle_size, sizeof(TTitle) == 0x4C);
 
-LAYOUT_ASSERT(TTitleScene_title_layer_offset, offsetof(TTitleScene, title_layer) == 0x1C);
-LAYOUT_ASSERT(TTitleScene_controller_offset, offsetof(TTitleScene, transition_controller) == 0x24);
-LAYOUT_ASSERT(TTitleScene_auxiliary_window_offset, offsetof(TTitleScene, auxiliary_window) == 0x2C);
-LAYOUT_ASSERT(TTitleScene_attract_tick_offset, offsetof(TTitleScene, attract_tick) == 0x34);
-LAYOUT_ASSERT(TTitleScene_flags_offset, offsetof(TTitleScene, transition_flags) == 0x3C);
-LAYOUT_ASSERT(TTitleScene_children_offset, offsetof(TTitleScene, transition_children) == 0x40);
+LAYOUT_ASSERT(TTitle_title_layer_offset, offsetof(TTitle, title_layer) == 0x1C);
+LAYOUT_ASSERT(TTitle_controller_offset, offsetof(TTitle, transition_controller) == 0x24);
+LAYOUT_ASSERT(TTitle_auxiliary_window_offset, offsetof(TTitle, auxiliary_window) == 0x2C);
+LAYOUT_ASSERT(TTitle_attract_tick_offset, offsetof(TTitle, attract_tick) == 0x34);
+LAYOUT_ASSERT(TTitle_flags_offset, offsetof(TTitle, transition_flags) == 0x3C);
+LAYOUT_ASSERT(TTitle_children_offset, offsetof(TTitle, transition_children) == 0x40);
 
 s8 lobby_server_choice_stub(void);
 
-void title_choice_stub(TTitleScene *scene);
+void title_choice_stub(TTitle *scene);
 void initialize_lobby_title_scene(void);
 
 #endif

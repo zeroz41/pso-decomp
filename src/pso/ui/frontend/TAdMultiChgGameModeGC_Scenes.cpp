@@ -321,7 +321,7 @@ void TAdMultiChgGameModeGC::create_mode_scene() {
     }
     switch (current_game_mode_scene) {
     case GAME_MODE_SCENE_TITLE:
-        game_mode_scene_instance = new TTitleScene(tl_01);
+        game_mode_scene_instance = new TTitle(tl_01);
         break;
     case GAME_MODE_SCENE_STORY_SELECT:
         game_mode_scene_instance = new TAdStorySelectGC(tl_01);

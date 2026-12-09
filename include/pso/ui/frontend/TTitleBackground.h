@@ -3,26 +3,26 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-class TTitleScene;
+class TTitle;
 struct TitleQuad;
 
 // The title screen's background layer: the logo, the pulse and the rotating
 // rings, animated from a frame counter.
-class TTitleBackground : public TObject {
+class TTitleBack : public TObject {
 public:
-    TTitleBackground(TTitleScene *scene);
-    virtual ~TTitleBackground();
+    TTitleBack(TTitle *scene);
+    virtual ~TTitleBack();
     virtual void render();
     virtual void run_task();
     // Not const: x is stored before y is read.
     void rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius);
     void draw_title_background_pulse(f32 depth, s32 frame);
     void draw_title_rings(f32 depth, s32 frame);
-    TTitleScene *scene;
+    TTitle *scene;
     s32 frame;
 };
 
-LAYOUT_ASSERT(TTitleBackground_size, sizeof(TTitleBackground) == 0x24);
+LAYOUT_ASSERT(TTitleBack_size, sizeof(TTitleBack) == 0x24);
 
 // Hooks of lobby_load_callback_table: the lobby flags entry (cleared on load, nothing to release)
 // and the background's own entry; the empty ones do nothing.
