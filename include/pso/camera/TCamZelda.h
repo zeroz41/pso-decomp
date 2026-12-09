@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERAFOLLOW_H
-#define PSO_CAMERA_TCAMERAFOLLOW_H
+#ifndef PSO_CAMERA_TCAMZELDA_H
+#define PSO_CAMERA_TCAMZELDA_H
 
 #include "types.h"
 #include "pso/camera/TCamera.h"

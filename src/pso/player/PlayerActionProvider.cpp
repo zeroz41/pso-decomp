@@ -4,7 +4,7 @@
 #include "pso/system/RlcArchive.h"
 #include "pso/system/ControllerInputState.h"
 #include "types.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSnapShot.h"
 #include "pso/player/TObjPlayer.h"

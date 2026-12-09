@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERAVOLOPT_H
-#define PSO_CAMERA_TCAMERAVOLOPT_H
+#ifndef PSO_CAMERA_TCAMBOSS03VOLOPT_H
+#define PSO_CAMERA_TCAMBOSS03VOLOPT_H
 
 #include "types.h"
 #include "pso/camera/TCamera.h"

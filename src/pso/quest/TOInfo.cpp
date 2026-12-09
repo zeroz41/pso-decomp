@@ -3,7 +3,7 @@
 #include "pso/quest/TOInfo.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/quest/TQuestTask.h"

@@ -3,7 +3,7 @@
 #include "pso/object/base/ActorFlags.h"
 #include "pso/camera/TCamera.h"
 #include "pso/camera/CameraHelpers.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/system/vector.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"

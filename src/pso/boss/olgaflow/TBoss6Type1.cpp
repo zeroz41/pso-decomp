@@ -53,7 +53,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"

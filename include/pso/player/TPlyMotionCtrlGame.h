@@ -1,8 +1,8 @@
-#ifndef PSO_PLAYER_GAMEPLAYERACTIONPROVIDER_H
-#define PSO_PLAYER_GAMEPLAYERACTIONPROVIDER_H
+#ifndef PSO_PLAYER_TPLYMOTIONCTRLGAME_H
+#define PSO_PLAYER_TPLYMOTIONCTRLGAME_H
 #include "types.h"
 #include "pso/system/BmlResource.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 
 class TPlyMotionCtrlGame : public TPlyMotionCtrl {
 public:

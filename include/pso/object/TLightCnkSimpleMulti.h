@@ -1,7 +1,7 @@
-#ifndef PSO_OBJECT_TSCENEAMBIENTLIGHT_H
-#define PSO_OBJECT_TSCENEAMBIENTLIGHT_H
+#ifndef PSO_OBJECT_TLIGHTCNKSIMPLEMULTI_H
+#define PSO_OBJECT_TLIGHTCNKSIMPLEMULTI_H
 #include "types.h"
-#include "pso/object/TSceneLight.h"
+#include "pso/object/TLight.h"
 
 class TLightCnkSimpleMulti : public TLight {
 public:

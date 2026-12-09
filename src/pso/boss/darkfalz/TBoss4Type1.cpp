@@ -52,7 +52,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/boss/darkfalz/TObjDFJisin.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/object/base/TObjBase.h"

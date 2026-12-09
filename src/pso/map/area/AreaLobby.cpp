@@ -12,7 +12,7 @@
 #include "pso/ui/frontend/TAdMcSelectGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"

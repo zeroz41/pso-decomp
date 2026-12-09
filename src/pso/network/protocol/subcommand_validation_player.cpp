@@ -10,7 +10,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/map/Episode.h"
 
 s32 validate_6xAE_set_animation_state(G_SetAnimationState_6xAE *packet) {

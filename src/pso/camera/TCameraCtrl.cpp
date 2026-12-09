@@ -4,10 +4,10 @@
 #include "types.h"
 #include "pso/camera/TCamFix.h"
 #include "pso/camera/TCamPath.h"
-#include "pso/camera/TCameraDebugOrbit.h"
+#include "pso/camera/TCamFree.h"
 #include "pso/camera/TCamSetEditor.h"
-#include "pso/camera/TCameraOrbit.h"
-#include "pso/camera/TCameraWatchPlayer.h"
+#include "pso/camera/TCamChkPlayer.h"
+#include "pso/camera/TCamPointPlayer.h"
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCamera.h"
@@ -28,9 +28,9 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/camera/TCameraVolOpt.h"
-#include "pso/camera/TCameraFollow.h"
-#include "pso/camera/TCameraVolOptFollow.h"
+#include "pso/camera/TCamBoss03Volopt.h"
+#include "pso/camera/TCamZelda.h"
+#include "pso/camera/TCamBoss03VoloptZelda.h"
 #include <ginja/DebugFont.h>
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixVector.h>

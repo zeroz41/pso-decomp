@@ -2,7 +2,7 @@
 // motion set flags.
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
-#include "pso/player/LobbyPlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrlLobby.h"
 #include "pso/player/PlayerClassFlags.h"
 
 void TPlyMotionCtrlLobby::clear_loaded_motions() {

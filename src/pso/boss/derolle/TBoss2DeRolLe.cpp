@@ -346,7 +346,7 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 #include <stddef.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/object/TSceneAmbientLight.h"
+#include "pso/object/TLightCnkSimpleMulti.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"

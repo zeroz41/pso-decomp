@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERAWATCHPLAYER_H
-#define PSO_CAMERA_TCAMERAWATCHPLAYER_H
+#ifndef PSO_CAMERA_TCAMPOINTPLAYER_H
+#define PSO_CAMERA_TCAMPOINTPLAYER_H
 #include "types.h"
 #include "pso/camera/TCamera.h"
 

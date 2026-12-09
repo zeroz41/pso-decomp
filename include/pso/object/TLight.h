@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_TSCENELIGHT_H
-#define PSO_OBJECT_TSCENELIGHT_H
+#ifndef PSO_OBJECT_TLIGHT_H
+#define PSO_OBJECT_TLIGHT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

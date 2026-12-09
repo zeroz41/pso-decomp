@@ -613,13 +613,13 @@ pso/effect/TBGLightningCtrl.cpp
 pso/effect/TBreakUpMdl.cpp
 pso/object/ambient/TButterfly.cpp
 pso/camera/TCameraCtrl.cpp
-pso/camera/TCameraVolOpt.cpp
+pso/camera/TCamBoss03Volopt.cpp
 pso/camera/TCamera.cpp
 pso/camera/TCameraConversation.cpp
 pso/camera/CameraHelpers.cpp
 pso/camera/TCamPath.cpp
-pso/camera/TCameraWatchPlayer.cpp
-pso/camera/TCameraFollow.cpp
+pso/camera/TCamPointPlayer.cpp
+pso/camera/TCamZelda.cpp
 GinjaView.c
 GinjaScreen.c
 GinjaPerspective.c
@@ -742,8 +742,8 @@ pso/map/area/JungleScene.cpp
 pso/map/area/SeabedScene.cpp
 pso/object/TObjChallenge4PRetry.cpp
 pso/player/GamePlayerActionProvider.cpp
-pso/camera/TCameraVolOptFollow.cpp
-pso/camera/TCameraDebugOrbit.cpp
+pso/camera/TCamBoss03VoloptZelda.cpp
+pso/camera/TCamFree.cpp
 pso/camera/TCamSetEditor.cpp
 pso/network/TradeItemList.cpp
 pso/npc/NpcEnemyAnimReset.cpp
@@ -1673,7 +1673,7 @@ pso/weapon/TItemWpnOnSpreadGunB.cpp
 pso/weapon/TItemWpnOnSpreadNeedle.cpp
 pso/weapon/TItemWpnOnWindCane.cpp
 pso/weapon/TItemWpnOriginalName.cpp
-pso/camera/TCameraOrbit.cpp
+pso/camera/TCamChkPlayer.cpp
 pso/weapon/TItemWpnCBringer.cpp
 pso/weapon/TItemWpnChacram.cpp
 pso/weapon/TItemWpnChainSaw.cpp

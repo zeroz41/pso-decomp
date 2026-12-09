@@ -84,7 +84,7 @@
 #include "pso/network/client_id.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/effect/TEffFreeze.h"
 #include "dolphin/base/PPCArch.h"

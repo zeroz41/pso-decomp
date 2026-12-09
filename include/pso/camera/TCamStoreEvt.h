@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERACONVERSATION_H
-#define PSO_CAMERA_TCAMERACONVERSATION_H
+#ifndef PSO_CAMERA_TCAMSTOREEVT_H
+#define PSO_CAMERA_TCAMSTOREEVT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>
@@ -31,7 +31,7 @@ public:
 
 LAYOUT_ASSERT(TCamStoreEvt_size, sizeof(TCamStoreEvt) == 0x38);
 
-// camera_override_flags (TCameraFollow.h).
+// camera_override_flags (TCamZelda.h).
 s32 get_camera_override_flags();
 
 // The local player's conversation camera, or NULL in split screen.

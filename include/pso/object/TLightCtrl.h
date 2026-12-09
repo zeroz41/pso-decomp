@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_TACTORLIGHTTABLE_H
-#define PSO_OBJECT_TACTORLIGHTTABLE_H
+#ifndef PSO_OBJECT_TLIGHTCTRL_H
+#define PSO_OBJECT_TLIGHTCTRL_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

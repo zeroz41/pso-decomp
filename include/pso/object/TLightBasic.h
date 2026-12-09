@@ -1,7 +1,7 @@
-#ifndef PSO_OBJECT_TSCENEDIRECTIONALLIGHT_H
-#define PSO_OBJECT_TSCENEDIRECTIONALLIGHT_H
+#ifndef PSO_OBJECT_TLIGHTBASIC_H
+#define PSO_OBJECT_TLIGHTBASIC_H
 #include "types.h"
-#include "pso/object/TSceneLight.h"
+#include "pso/object/TLight.h"
 
 // The scene's environment light (init_map_lights / init_menu_scene_lights create it).
 class TLightBasic : public TLight {

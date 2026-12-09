@@ -30,7 +30,7 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerPkState.h"
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/ui/window/ActionPaletteTag.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"

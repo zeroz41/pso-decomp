@@ -3,7 +3,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/camera/TCamera.h"
 #include "pso/camera/CameraHelpers.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/camera/CameraViewParams.h"

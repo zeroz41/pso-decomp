@@ -1,7 +1,7 @@
-#ifndef PSO_PLAYER_LOBBYPLAYERACTIONPROVIDER_H
-#define PSO_PLAYER_LOBBYPLAYERACTIONPROVIDER_H
+#ifndef PSO_PLAYER_TPLYMOTIONCTRLLOBBY_H
+#define PSO_PLAYER_TPLYMOTIONCTRLLOBBY_H
 #include "types.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/system/data/FlagWord.h"
 
 class TPlyMotionCtrlLobby : public TPlyMotionCtrl {

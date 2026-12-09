@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERADEBUGORBIT_H
-#define PSO_CAMERA_TCAMERADEBUGORBIT_H
+#ifndef PSO_CAMERA_TCAMFREE_H
+#define PSO_CAMERA_TCAMFREE_H
 #include "types.h"
 #include "pso/camera/TCamera.h"
 

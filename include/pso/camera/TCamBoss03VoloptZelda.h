@@ -1,7 +1,7 @@
-#ifndef PSO_CAMERA_TCAMERAVOLOPTFOLLOW_H
-#define PSO_CAMERA_TCAMERAVOLOPTFOLLOW_H
+#ifndef PSO_CAMERA_TCAMBOSS03VOLOPTZELDA_H
+#define PSO_CAMERA_TCAMBOSS03VOLOPTZELDA_H
 #include "types.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 
 // CAMERA_MODE_VOL_OPT_FOLLOW, the Vol Opt fight: while Vol Opt has a camera focus the camera
 // stands behind the followed player, looking past it at the focus. Within 100

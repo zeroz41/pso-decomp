@@ -1,7 +1,7 @@
 // The Vol Opt camera (CAMERA_MODE_VOL_OPT), and the TCamera virtuals that do
 // nothing.
 #include "types.h"
-#include "pso/camera/TCameraVolOpt.h"
+#include "pso/camera/TCamBoss03Volopt.h"
 #include "pso/camera/TCamera.h"
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

@@ -6,7 +6,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/TShopMessage.h"
-#include "pso/camera/TCameraConversation.h"
+#include "pso/camera/TCamStoreEvt.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjBase.h"

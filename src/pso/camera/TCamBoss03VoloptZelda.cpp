@@ -1,7 +1,7 @@
 // The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCamera::set_target and
 // TCamZelda::set_target_yaw.
 #include "types.h"
-#include "pso/camera/TCameraVolOptFollow.h"
+#include "pso/camera/TCamBoss03VoloptZelda.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

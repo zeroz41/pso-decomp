@@ -80,7 +80,7 @@ const char *TBoss4Type3_name = TBoss4Type3_type_name;
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include <ginja/GinjaDrawUtil.h>
 #include <ginja/MatrixVector.h>
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/network/client_id.h"

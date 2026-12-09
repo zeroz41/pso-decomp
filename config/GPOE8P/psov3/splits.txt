@@ -674,18 +674,18 @@ pso/object/collision/TObjCollision.cpp:
 	.sdata      start:0x805D2830 end:0x805D2838
 	.sdata2     start:0x805D8F20 end:0x805D8F28
 
-pso/camera/TCameraVolOpt.cpp:
+pso/camera/TCamBoss03Volopt.cpp:
 	.text       start:0x80067654 end:0x8006782C
 	.data       start:0x804887C8 end:0x804887F8
 	.sdata2     start:0x805D8F28 end:0x805D8F38
 
-pso/camera/TCameraVolOptFollow.cpp:
+pso/camera/TCamBoss03VoloptZelda.cpp:
 	.text       start:0x8006782C end:0x80067CE8
 	.rodata     start:0x80438150 end:0x80438168
 	.data       start:0x804887F8 end:0x80488838
 	.sdata2     start:0x805D8F38 end:0x805D8F64
 
-pso/camera/TCameraOrbit.cpp:
+pso/camera/TCamChkPlayer.cpp:
 	.text       start:0x80067CE8 end:0x8006809C
 	.data       start:0x80488838 end:0x80488868
 	.sdata2     start:0x805D8F68 end:0x805D8F80
@@ -712,7 +712,7 @@ pso/camera/TCameraConversation.cpp:
 	.sbss       start:0x805D4E10 end:0x805D4E18
 	.sdata2     start:0x805D8FF8 end:0x805D9008
 
-pso/camera/TCameraDebugOrbit.cpp:
+pso/camera/TCamFree.cpp:
 	.text       start:0x8006BAE4 end:0x8006BCD8
 	.data       start:0x80488B38 end:0x80488B68
 	.sdata2     start:0x805D9008 end:0x805D9014
@@ -730,7 +730,7 @@ pso/camera/TCamPath.cpp:
 	.sbss       start:0x805D4E18 end:0x805D4E20
 	.sdata2     start:0x805D9028 end:0x805D9034
 
-pso/camera/TCameraWatchPlayer.cpp:
+pso/camera/TCamPointPlayer.cpp:
 	.text       start:0x8006C7C4 end:0x8006C92C
 	.rodata     start:0x804383F8 end:0x804384E8
 	.data       start:0x80488B98 end:0x80488DA0
@@ -742,7 +742,7 @@ pso/camera/TCamSetEditor.cpp:
 	.data       start:0x80488DA0 end:0x80488DD0
 	.sdata2     start:0x805D9040 end:0x805D904C
 
-pso/camera/TCameraFollow.cpp:
+pso/camera/TCamZelda.cpp:
 	.text       start:0x8006CCEC end:0x8006E8A0
 	.rodata     start:0x80438528 end:0x80438548
 	.data       start:0x80488DD0 end:0x80488E40

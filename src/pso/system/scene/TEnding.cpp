@@ -27,7 +27,7 @@
 #include "pso/ui/frontend/TAdRicoRingCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/TFadeOut.h"

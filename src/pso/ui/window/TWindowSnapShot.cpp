@@ -5,7 +5,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "types.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSnapShot.h"
 #include "pso/player/TObjPlayer.h"

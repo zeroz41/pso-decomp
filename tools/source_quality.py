@@ -3421,7 +3421,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1128 1888 1913",
             "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "166",
             "src/pso/camera/TCameraCtrl.cpp": "1311",
-            "src/pso/camera/TCameraFollow.cpp": "578",
+            "src/pso/camera/TCamZelda.cpp": "578",
             "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "185",
             "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "299",
             "src/pso/enemy/lappy/TObjEneLappy.cpp": "1140",

@@ -125,7 +125,7 @@
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/item/TItemList.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/camera/TCamFixModeEvt.h"
 #include "pso/system/TTokenList.h"
 #include "pso/system/TFadeOut.h"

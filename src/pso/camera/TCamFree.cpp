@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/camera/TCameraDebugOrbit.h"
+#include "pso/camera/TCamFree.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
 

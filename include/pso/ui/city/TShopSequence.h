@@ -5,7 +5,7 @@
 
 struct NJS_POINT2;
 #include "pso/ui/city/TShopWindowBase.h"
-#include "pso/camera/TCameraConversation.h"
+#include "pso/camera/TCamStoreEvt.h"
 
 struct TObjPlayer;
 class TShopMessage;

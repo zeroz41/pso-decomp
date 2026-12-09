@@ -38,7 +38,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/boss/barbaray/TBoss7Crawfish.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/TPlyPtclObjectLeftHand.h"

@@ -26,7 +26,7 @@
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdRicoRing.h"
-#include "pso/camera/TCameraConversation.h"
+#include "pso/camera/TCamStoreEvt.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/system/vector.h"

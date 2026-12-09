@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TCAMERAORBIT_H
-#define PSO_CAMERA_TCAMERAORBIT_H
+#ifndef PSO_CAMERA_TCAMCHKPLAYER_H
+#define PSO_CAMERA_TCAMCHKPLAYER_H
 #include "types.h"
 #include "pso/camera/TCamera.h"
 
