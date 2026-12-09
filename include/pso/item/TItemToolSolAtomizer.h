@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolSolAtomizer : public TItemObject {
+class TItemObjSolAtomizer : public TItemObject {
 public:
-    TItemToolSolAtomizer(TObject *parent, TItemData *item);
-    virtual ~TItemToolSolAtomizer();
+    TItemObjSolAtomizer(TObject *parent, TItemData *item);
+    virtual ~TItemObjSolAtomizer();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

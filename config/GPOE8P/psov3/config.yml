@@ -1828,19 +1828,19 @@ force_active:
   - __ct__8TCamPathFv
   - __ct__22TGlobalNewDeleteObjectFv
   - __ct__19TItemEffEquipAnchorFP7TObjectUsl
-  - __ct__13TItemToolMateFP7TObjectP9TItemData
-  - __ct__16TItemToolMagCellFP7TObjectP9TItemData
-  - __ct__21TItemToolMoonAtomizerFP7TObjectP9TItemData
-  - __ct__19TItemToolStatusCureFP7TObjectP9TItemData
-  - __ct__20TItemToolSolAtomizerFP7TObjectP9TItemData
-  - __ct__21TItemToolStarAtomizerFP7TObjectP9TItemData
-  - __ct__17TItemToolMaterialFP7TObjectP9TItemData
-  - __ct__22TItemToolTechniqueDiskFP7TObjectP9TItemData
-  - __ct__17TItemToolTelepipeFP7TObjectP9TItemData
-  - __ct__14TItemToolFluidFP7TObjectP9TItemData
+  - __ct__17TItemObjHpRecoverFP7TObjectP9TItemData
+  - __ct__18TItemObjMagChangerFP7TObjectP9TItemData
+  - __ct__20TItemObjMoonAtomizerFP7TObjectP9TItemData
+  - __ct__16TItemObjRecoveryFP7TObjectP9TItemData
+  - __ct__19TItemObjSolAtomizerFP7TObjectP9TItemData
+  - __ct__20TItemObjStarAtomizerFP7TObjectP9TItemData
+  - __ct__16TItemObjStatusUpFP7TObjectP9TItemData
+  - __ct__15TItemObjTecBookFP7TObjectP9TItemData
+  - __ct__16TItemObjTeleportFP7TObjectP9TItemData
+  - __ct__17TItemObjTpRecoverFP7TObjectP9TItemData
   - __ct__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
-  - __ct__19TItemToolTrapVisionFP7TObjectP9TItemData
-  - __ct__16TItemToolGrinderFP7TObjectP9TItemData
+  - __ct__18TItemObjTrapVisionFP7TObjectP9TItemData
+  - __ct__18TItemObjWpnPowerUpFP7TObjectP9TItemData
   - __ct__17TItemEffDevilCaneFP7TObjectll
   - __ct__18TItemWpnMachineGunFP7TObjectP9TItemData
   - __ct__19TItemWpnYasuShotGunFP7TObjectP9TItemData
@@ -1849,7 +1849,7 @@ force_active:
   - __ct__10TQuestTaskFP7TObjectPvl
   - __ct__13TOpeningMovieFv
   - __ct__22TBoss8DragonLeaderPartFP7TObjectP14EnemyPlacement
-  - __ct__16TItemToolAddSlotFP7TObjectP9TItemData
+  - __ct__15TItemObjAddSlotFP7TObjectP9TItemData
   - __ct__19TItemToolRandomItemFP7TObjectP9TItemData
   - __ct__17TItemQuestBgmTaskFP7TObjectUl
   - __ct__17TItemToolQuestBgmFP7TObjectP9TItemData
@@ -2227,19 +2227,19 @@ force_active:
   - __dt__18TItemEffShieldAuraFv
   - __dt__18TItemWpnMachineGunFv
   - __dt__20TItemWpnOriginalShotFv
-  - __dt__13TItemToolMateFv
-  - __dt__16TItemToolMagCellFv
-  - __dt__21TItemToolMoonAtomizerFv
-  - __dt__19TItemToolStatusCureFv
-  - __dt__20TItemToolSolAtomizerFv
-  - __dt__21TItemToolStarAtomizerFv
-  - __dt__17TItemToolMaterialFv
-  - __dt__22TItemToolTechniqueDiskFv
-  - __dt__17TItemToolTelepipeFv
-  - __dt__14TItemToolFluidFv
+  - __dt__17TItemObjHpRecoverFv
+  - __dt__18TItemObjMagChangerFv
+  - __dt__20TItemObjMoonAtomizerFv
+  - __dt__16TItemObjRecoveryFv
+  - __dt__19TItemObjSolAtomizerFv
+  - __dt__20TItemObjStarAtomizerFv
+  - __dt__16TItemObjStatusUpFv
+  - __dt__15TItemObjTecBookFv
+  - __dt__16TItemObjTeleportFv
+  - __dt__17TItemObjTpRecoverFv
   - __dt__19TItemTrapVisionTaskFv
-  - __dt__19TItemToolTrapVisionFv
-  - __dt__16TItemToolGrinderFv
+  - __dt__18TItemObjTrapVisionFv
+  - __dt__18TItemObjWpnPowerUpFv
   - __dt__16TItemWpnAnoRifleFv
   - __dt__16TItemWpnBasyoSenFv
   - __dt__19TItemShootBasyoSen2Fv
@@ -2324,7 +2324,7 @@ force_active:
   - __dt__13TBoss7BreakUpFv
   - __dt__24TBoss7DeRolLeCLaserTrailFv
   - __dt__22TBoss8DragonLeaderPartFv
-  - __dt__16TItemToolAddSlotFv
+  - __dt__15TItemObjAddSlotFv
   - __dt__12TEndingMovieFv
   - __dt__21TItemWpnRainbowBattonFv
   - __dt__16TEffIndFramePolyFv
@@ -3028,19 +3028,19 @@ force_active:
   - __vt__19TItemEffEquipAnchor
   - __vt__19TItemEffShieldPulse
   - __vt__18TItemEffShieldAura
-  - __vt__13TItemToolMate
-  - __vt__16TItemToolMagCell
-  - __vt__21TItemToolMoonAtomizer
-  - __vt__19TItemToolStatusCure
-  - __vt__20TItemToolSolAtomizer
-  - __vt__21TItemToolStarAtomizer
-  - __vt__17TItemToolMaterial
-  - __vt__22TItemToolTechniqueDisk
-  - __vt__17TItemToolTelepipe
-  - __vt__14TItemToolFluid
+  - __vt__17TItemObjHpRecover
+  - __vt__18TItemObjMagChanger
+  - __vt__20TItemObjMoonAtomizer
+  - __vt__16TItemObjRecovery
+  - __vt__19TItemObjSolAtomizer
+  - __vt__20TItemObjStarAtomizer
+  - __vt__16TItemObjStatusUp
+  - __vt__15TItemObjTecBook
+  - __vt__16TItemObjTeleport
+  - __vt__17TItemObjTpRecover
   - __vt__19TItemTrapVisionTask
-  - __vt__19TItemToolTrapVision
-  - __vt__16TItemToolGrinder
+  - __vt__18TItemObjTrapVision
+  - __vt__18TItemObjWpnPowerUp
   - __vt__18TItemWpnBigHarisen
   - __vt__15TItemWpnCatHand
   - __vt__12TItemWpnClub
@@ -3094,7 +3094,7 @@ force_active:
   - __vt__13TBoss7BreakUp
   - __vt__24TBoss7DeRolLeCLaserTrail
   - __vt__22TBoss8DragonLeaderPart
-  - __vt__16TItemToolAddSlot
+  - __vt__15TItemObjAddSlot
   - __vt__16TEffIndFramePoly
   - __vt__20TEffIndirectFrameSet
   - __vt__13TJoyBootCache
@@ -3783,19 +3783,19 @@ force_active:
   - append__18TObjEneBm5WolfListFP18TObjEneBm5WolfNode
   - apply_unit_effect_flags__12TItemProUnitFv
   - apply_use_effect__11TItemObjectFv
-  - apply_use_effect__13TItemToolMateFv
-  - apply_use_effect__16TItemToolMagCellFv
-  - apply_use_effect__21TItemToolMoonAtomizerFv
-  - apply_use_effect__19TItemToolStatusCureFv
-  - apply_use_effect__20TItemToolSolAtomizerFv
-  - apply_use_effect__21TItemToolStarAtomizerFv
-  - apply_use_effect__17TItemToolMaterialFv
-  - apply_use_effect__22TItemToolTechniqueDiskFv
-  - apply_use_effect__17TItemToolTelepipeFv
-  - apply_use_effect__14TItemToolFluidFv
-  - apply_use_effect__19TItemToolTrapVisionFv
-  - apply_use_effect__16TItemToolGrinderFv
-  - apply_use_effect__16TItemToolAddSlotFv
+  - apply_use_effect__17TItemObjHpRecoverFv
+  - apply_use_effect__18TItemObjMagChangerFv
+  - apply_use_effect__20TItemObjMoonAtomizerFv
+  - apply_use_effect__16TItemObjRecoveryFv
+  - apply_use_effect__19TItemObjSolAtomizerFv
+  - apply_use_effect__20TItemObjStarAtomizerFv
+  - apply_use_effect__16TItemObjStatusUpFv
+  - apply_use_effect__15TItemObjTecBookFv
+  - apply_use_effect__16TItemObjTeleportFv
+  - apply_use_effect__17TItemObjTpRecoverFv
+  - apply_use_effect__18TItemObjTrapVisionFv
+  - apply_use_effect__18TItemObjWpnPowerUpFv
+  - apply_use_effect__15TItemObjAddSlotFv
   - apply_use_effect__19TItemToolRandomItemFv
   - apply_use_effect__17TItemToolQuestBgmFv
   - apply_use_effect__20TItemToolKillCounterFv
@@ -4552,7 +4552,7 @@ force_active:
   - calc_hit_zone_index__16TBoss3VoloptCoreFv
   - calc_i8_tiled_texel_offset__FUcUcUl
   - gba_calc_joyboot_checksum__Fv
-  - calc_large_tp__14TItemToolFluidFv
+  - calc_large_tp__17TItemObjTpRecoverFv
   - calc_lightning_scatter_direction__12TTecZondeEffFQ212TTecZondeEff7axis_idP3Vec
   - calc_loading_cursor_pos__FP11TLoadingCur
   - calc_move_state__12TObjEneSaverFv
@@ -4581,7 +4581,7 @@ force_active:
   - calc_shock_chance__FP10TObjActionP8TObjBaseP8TObjBasef
   - calc_slot_offset_position__18TObjEneBalClawBodyFlP3VecPl
   - calc_font_scale__14TFontSmallTaskFv
-  - calc_small_tp__14TItemToolFluidFv
+  - calc_small_tp__17TItemObjTpRecoverFv
   - calc_spherical_camera_position__13TCamCharaMakeFv
   - calc_spin_value__16TBoss3VoloptCoreFv
   - calc_text_pos__10TAdTitleGCFPfPCc
@@ -6332,7 +6332,7 @@ force_active:
   - get_material_index__18TPlayerLobbyMarkerFv
   - get_material_limit_for_class__FSc
   - get_max_difficulty_for_party_level__21TAdMultiSelGameModeGCFv
-  - get_max_tp__14TItemToolFluidFv
+  - get_max_tp__17TItemObjTpRecoverFv
   - get_message_10__17TWindowSubComCardFl
   - get_model__14TDrawableModelFv
   - get_model__15TORockJungleS01Fl

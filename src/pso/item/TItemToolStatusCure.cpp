@@ -4,18 +4,18 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 
-TItem *TItemToolStatusCure::create(TItemData *item) {
+TItem *TItemObjRecovery::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolStatusCure(tl_05, item);
+        return new TItemObjRecovery(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolStatusCure::TItemToolStatusCure(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjRecovery::TItemObjRecovery(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolStatusCure::~TItemToolStatusCure() {}
+TItemObjRecovery::~TItemObjRecovery() {}
 
-void TItemToolStatusCure::apply_use_effect() {
+void TItemObjRecovery::apply_use_effect() {
     switch ((s32)this->get_item_index()) {
     case 0:
         owner->cure_poison_ailment();

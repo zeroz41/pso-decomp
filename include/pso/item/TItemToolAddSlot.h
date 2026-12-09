@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolAddSlot : public TItemObject {
+class TItemObjAddSlot : public TItemObject {
 public:
-    TItemToolAddSlot(TObject *parent, TItemData *item);
-    virtual ~TItemToolAddSlot();
+    TItemObjAddSlot(TObject *parent, TItemData *item);
+    virtual ~TItemObjAddSlot();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

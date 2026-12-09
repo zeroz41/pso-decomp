@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolFluid : public TItemObject {
+class TItemObjTpRecover : public TItemObject {
 public:
-    TItemToolFluid(TObject *parent, TItemData *item);
-    virtual ~TItemToolFluid();
+    TItemObjTpRecover(TObject *parent, TItemData *item);
+    virtual ~TItemObjTpRecover();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
     // The TP the three kinds give (by item index).

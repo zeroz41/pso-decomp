@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolTrapVision : public TItemObject {
+class TItemObjTrapVision : public TItemObject {
 public:
-    TItemToolTrapVision(TObject *parent, TItemData *item);
-    virtual ~TItemToolTrapVision();
+    TItemObjTrapVision(TObject *parent, TItemData *item);
+    virtual ~TItemObjTrapVision();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

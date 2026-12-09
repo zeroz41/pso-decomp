@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolStatusCure : public TItemObject {
+class TItemObjRecovery : public TItemObject {
 public:
-    TItemToolStatusCure(TObject *parent, TItemData *item);
-    virtual ~TItemToolStatusCure();
+    TItemObjRecovery(TObject *parent, TItemData *item);
+    virtual ~TItemObjRecovery();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

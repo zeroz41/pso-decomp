@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolMagCell : public TItemObject {
+class TItemObjMagChanger : public TItemObject {
 public:
-    TItemToolMagCell(TObject *parent, TItemData *item);
-    virtual ~TItemToolMagCell();
+    TItemObjMagChanger(TObject *parent, TItemData *item);
+    virtual ~TItemObjMagChanger();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

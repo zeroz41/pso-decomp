@@ -393,14 +393,14 @@ ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
 };
 // Tool item factories, indexed by the tool type byte.
 ItemCreateFunction item_tool_factory_table[TOOL_GROUP_COUNT] = {
-    TItemToolMate::create,        TItemToolFluid::create,        TItemToolTechniqueDisk::create,
-    TItemToolSolAtomizer::create, TItemToolMoonAtomizer::create, TItemToolStarAtomizer::create,
-    TItemToolStatusCure::create,  TItemToolTelepipe::create,     TItemToolTrapVision::create,
-    TItemObject::create,          TItemToolGrinder::create,      TItemToolMaterial::create,
-    TItemToolMagCell::create,     TItemObject::create,           TItemObject::create,
-    TItemToolAddSlot::create,     TItemObject::create,           TItemObject::create,
-    TItemObject::create,          TItemObject::create,           TItemToolUseEffect::create,
-    TItemToolRandomItem::create,  TItemToolQuestBgm::create,     TItemToolKillCounter::create,
+    TItemObjHpRecover::create,   TItemObjTpRecover::create,    TItemObjTecBook::create,
+    TItemObjSolAtomizer::create, TItemObjMoonAtomizer::create, TItemObjStarAtomizer::create,
+    TItemObjRecovery::create,    TItemObjTeleport::create,     TItemObjTrapVision::create,
+    TItemObject::create,         TItemObjWpnPowerUp::create,   TItemObjStatusUp::create,
+    TItemObjMagChanger::create,  TItemObject::create,          TItemObject::create,
+    TItemObjAddSlot::create,     TItemObject::create,          TItemObject::create,
+    TItemObject::create,         TItemObject::create,          TItemToolUseEffect::create,
+    TItemToolRandomItem::create, TItemToolQuestBgm::create,    TItemToolKillCounter::create,
 };
 
 // The item class resource sets, one {load, unload} pair each, ended by a null pair;

@@ -8,18 +8,18 @@
 #include "pso/item/TItem.h"
 #include "pso/item/ItemType.h"
 
-TItem *TItemToolMaterial::create(TItemData *item) {
+TItem *TItemObjStatusUp::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolMaterial(tl_05, item);
+        return new TItemObjStatusUp(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMaterial::TItemToolMaterial(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjStatusUp::TItemObjStatusUp(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolMaterial::~TItemToolMaterial() {}
+TItemObjStatusUp::~TItemObjStatusUp() {}
 
-void TItemToolMaterial::apply_use_effect() {
+void TItemObjStatusUp::apply_use_effect() {
     switch (get_item_index()) {
     case MATERIAL_POWER:
         this->owner->add_power_material(2);

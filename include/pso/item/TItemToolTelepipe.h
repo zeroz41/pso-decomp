@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolTelepipe : public TItemObject {
+class TItemObjTeleport : public TItemObject {
 public:
-    TItemToolTelepipe(TObject *parent, TItemData *item);
-    virtual ~TItemToolTelepipe();
+    TItemObjTeleport(TObject *parent, TItemData *item);
+    virtual ~TItemObjTeleport();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

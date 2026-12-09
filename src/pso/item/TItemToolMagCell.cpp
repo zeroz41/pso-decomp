@@ -4,18 +4,18 @@
 #include "pso/item/TItemToolMagCell.h"
 #include "pso/player/TObjPlayer.h"
 
-TItem *TItemToolMagCell::create(TItemData *item) {
+TItem *TItemObjMagChanger::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolMagCell(tl_05, item);
+        return new TItemObjMagChanger(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMagCell::TItemToolMagCell(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjMagChanger::TItemObjMagChanger(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolMagCell::~TItemToolMagCell() {}
+TItemObjMagChanger::~TItemObjMagChanger() {}
 
-void TItemToolMagCell::apply_use_effect() {
+void TItemObjMagChanger::apply_use_effect() {
     TItemMag *mag;
 
     mag = (TItemMag *)this->owner->get_equipped_mag();

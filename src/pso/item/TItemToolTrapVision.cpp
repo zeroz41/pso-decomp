@@ -9,18 +9,18 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-TItem *TItemToolTrapVision::create(TItemData *item) {
+TItem *TItemObjTrapVision::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolTrapVision(tl_05, item);
+        return new TItemObjTrapVision(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolTrapVision::TItemToolTrapVision(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjTrapVision::TItemObjTrapVision(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolTrapVision::~TItemToolTrapVision() {}
+TItemObjTrapVision::~TItemObjTrapVision() {}
 
-void TItemToolTrapVision::apply_use_effect() {
+void TItemObjTrapVision::apply_use_effect() {
     TItemTrapVisionTask::create(tl_05, owner);
 }
 

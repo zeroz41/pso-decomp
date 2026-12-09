@@ -7,18 +7,18 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-TItem *TItemToolMoonAtomizer::create(TItemData *item) {
+TItem *TItemObjMoonAtomizer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolMoonAtomizer(tl_05, item);
+        return new TItemObjMoonAtomizer(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjMoonAtomizer::TItemObjMoonAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
+TItemObjMoonAtomizer::~TItemObjMoonAtomizer() {}
 
-void TItemToolMoonAtomizer::apply_use_effect() {
+void TItemObjMoonAtomizer::apply_use_effect() {
     LockOnActionSlot *slot;
     TLockOnCursor *cursor;
     if (this->owner->is_local_or_split_screen()) {

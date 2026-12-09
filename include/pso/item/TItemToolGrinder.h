@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 
-class TItemToolGrinder : public TItemObject {
+class TItemObjWpnPowerUp : public TItemObject {
 public:
-    TItemToolGrinder(TObject *parent, TItemData *item);
-    virtual ~TItemToolGrinder();
+    TItemObjWpnPowerUp(TObject *parent, TItemData *item);
+    virtual ~TItemObjWpnPowerUp();
     virtual void apply_use_effect();
     static TItem *create(TItemData *item);
 };

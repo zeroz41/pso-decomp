@@ -5,18 +5,18 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/weapon/TItemWeapon.h"
 
-TItem *TItemToolGrinder::create(TItemData *item) {
+TItem *TItemObjWpnPowerUp::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolGrinder(tl_05, item);
+        return new TItemObjWpnPowerUp(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolGrinder::TItemToolGrinder(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjWpnPowerUp::TItemObjWpnPowerUp(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolGrinder::~TItemToolGrinder() {}
+TItemObjWpnPowerUp::~TItemObjWpnPowerUp() {}
 
-void TItemToolGrinder::apply_use_effect() {
+void TItemObjWpnPowerUp::apply_use_effect() {
     TItemWeapon *weapon;
 
     weapon = static_cast<TItemWeapon *>(this->owner->get_equipped_weapon());

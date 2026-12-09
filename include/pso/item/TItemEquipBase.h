@@ -16,7 +16,7 @@ struct TechniqueBoostParam;
 // apply_equip_effects starts for them.
 typedef enum {
     EQUIP_EFFECT_MODEL_REQUESTED = 0x1,
-    // The trap vision lock TItemToolTrapVision takes (TItemTimerEvent::start_event_by_index).
+    // The trap vision lock TItemObjTrapVision takes (TItemTimerEvent::start_event_by_index).
     EQUIP_EFFECT_TIMER_EVENT = 0x2,
     EQUIP_EFFECT_TIMER_EVENT_STARTED = 0x4,
     // 0x8 and 0x80-0x20000 hold StatusImmunityLocks effects 0-6 (lock_effect).

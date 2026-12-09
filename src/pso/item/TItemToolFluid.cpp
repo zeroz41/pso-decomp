@@ -6,18 +6,18 @@
 #include "pso/item/TItem.h"
 #include "pso/ui/TLevelSelect.h"
 
-TItem *TItemToolFluid::create(TItemData *item) {
+TItem *TItemObjTpRecover::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolFluid(tl_05, item);
+        return new TItemObjTpRecover(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolFluid::TItemToolFluid(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjTpRecover::TItemObjTpRecover(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolFluid::~TItemToolFluid() {}
+TItemObjTpRecover::~TItemObjTpRecover() {}
 
-void TItemToolFluid::apply_use_effect() {
+void TItemObjTpRecover::apply_use_effect() {
     s16 stat_value;
 
     stat_value = 0;
@@ -35,14 +35,14 @@ void TItemToolFluid::apply_use_effect() {
     add_actor_tp(this->owner, stat_value);
 }
 
-s16 TItemToolFluid::calc_small_tp() {
+s16 TItemObjTpRecover::calc_small_tp() {
     return (game_difficulty_selection * 25) + get_pmt_amount();
 }
 
-s16 TItemToolFluid::calc_large_tp() {
+s16 TItemObjTpRecover::calc_large_tp() {
     return (game_difficulty_selection * 50) + get_pmt_amount();
 }
 
-s16 TItemToolFluid::get_max_tp() {
+s16 TItemObjTpRecover::get_max_tp() {
     return this->owner->get_tpmax();
 }

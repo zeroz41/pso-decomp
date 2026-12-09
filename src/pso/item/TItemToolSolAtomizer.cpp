@@ -3,17 +3,17 @@
 #include "pso/item/TItemToolSolAtomizer.h"
 #include "pso/player/TObjPlayer.h"
 
-TItem *TItemToolSolAtomizer::create(TItemData *item) {
+TItem *TItemObjSolAtomizer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolSolAtomizer(tl_05, item);
+        return new TItemObjSolAtomizer(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolSolAtomizer::TItemToolSolAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjSolAtomizer::TItemObjSolAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolSolAtomizer::~TItemToolSolAtomizer() {}
+TItemObjSolAtomizer::~TItemObjSolAtomizer() {}
 
-void TItemToolSolAtomizer::apply_use_effect() {
+void TItemObjSolAtomizer::apply_use_effect() {
     owner->clear_harmful_statuses();
 }

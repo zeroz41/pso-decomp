@@ -4,17 +4,17 @@
 #include "pso/item/TItemToolStarAtomizer.h"
 #include "pso/player/TObjPlayer.h"
 
-TItem *TItemToolStarAtomizer::create(TItemData *item) {
+TItem *TItemObjStarAtomizer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolStarAtomizer(tl_05, item);
+        return new TItemObjStarAtomizer(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolStarAtomizer::TItemToolStarAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjStarAtomizer::TItemObjStarAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolStarAtomizer::~TItemToolStarAtomizer() {}
+TItemObjStarAtomizer::~TItemObjStarAtomizer() {}
 
-void TItemToolStarAtomizer::apply_use_effect() {
+void TItemObjStarAtomizer::apply_use_effect() {
     send_star_atomizer_targets(this->owner);
 }

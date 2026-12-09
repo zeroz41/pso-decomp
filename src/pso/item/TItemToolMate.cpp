@@ -6,20 +6,20 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/TLevelSelect.h"
 
-TItem *TItemToolMate::create(TItemData *item) {
+TItem *TItemObjHpRecover::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolMate(tl_05, item);
+        return new TItemObjHpRecover(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMate::TItemToolMate(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjHpRecover::TItemObjHpRecover(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolMate::~TItemToolMate() {}
+TItemObjHpRecover::~TItemObjHpRecover() {}
 
 // Monomate and dimate heal their PMT amount plus half of it per difficulty
 // level; the trimate fills HP.
-void TItemToolMate::apply_use_effect() {
+void TItemObjHpRecover::apply_use_effect() {
     s32 t;
     if (get_item_index() != 2) {
         int heal;

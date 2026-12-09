@@ -3,17 +3,17 @@
 #include "pso/item/TItemToolTelepipe.h"
 #include "pso/technique/TTecCtrl.h"
 
-TItem *TItemToolTelepipe::create(TItemData *item) {
+TItem *TItemObjTeleport::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolTelepipe(tl_05, item);
+        return new TItemObjTeleport(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolTelepipe::TItemToolTelepipe(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjTeleport::TItemObjTeleport(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolTelepipe::~TItemToolTelepipe() {}
+TItemObjTeleport::~TItemObjTeleport() {}
 
-void TItemToolTelepipe::apply_use_effect() {
+void TItemObjTeleport::apply_use_effect() {
     launch_technique(14, 0, this->owner);
 }

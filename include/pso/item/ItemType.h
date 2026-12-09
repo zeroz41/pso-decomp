@@ -47,7 +47,7 @@ enum tool_group_id {
 };
 
 // Byte 2 of a TOOL_GROUP_MATERIAL item, named after the TObjPlayer
-// add_*_material call TItemToolMaterial::apply_use_effect makes for it.
+// add_*_material call TItemObjStatusUp::apply_use_effect makes for it.
 enum material_id {
     MATERIAL_POWER = 0,
     MATERIAL_MIND = 1,
