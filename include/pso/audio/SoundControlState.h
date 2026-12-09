@@ -64,7 +64,7 @@ public:
     void update_sound_bank_load();
     // Frees bank id's buffers and starts reading its four AFS files; 0, or 2/3 when an open or
     // allocation fails.
-    s32 start_sound_bank_load(int id);
+    s32 LoadBankAFS(int id);
     int sound_retrace_stub();
     s32 update_sound_frame();
     s32 init_sound_aux_effects();

@@ -652,7 +652,7 @@ int TSeSound::sound_retrace_stub() {
     return 0;
 }
 
-s32 TSeSound::start_sound_bank_load(int id) {
+s32 TSeSound::LoadBankAFS(int id) {
     s32 i;
     s32 ret;
     if (ents[id].file_data[3] != 0) {
@@ -745,7 +745,7 @@ void TSeSound::update_sound_bank_load() {
     }
     if (pos == -1) {
         route_pos = 0;
-        start_sound_bank_load(route[route_pos]);
+        LoadBankAFS(route[route_pos]);
         return;
     }
     errors = 0;
@@ -797,7 +797,7 @@ void TSeSound::update_sound_bank_load() {
         }
         route_pos++;
         if (route[route_pos] >= 0) {
-            start_sound_bank_load(route[route_pos]);
+            LoadBankAFS(route[route_pos]);
             return;
         }
         group_state = next_group_state;
