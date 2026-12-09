@@ -5024,7 +5024,7 @@ force_active:
   - update_no_card__20TAdSystemFileCheckGCFv
   - constant_material_color
   - __ct__12T_OWEHMS_ExpFP10TObjPlayer
-  - __ct__24ItemTextureArchiveLoaderFPCcll
+  - __ct__22TItemLoadTexturePrsAfsFPCcll
   - __ct__7TVMSaveFv
   - __ct__9TTecJelinFP8TObjBaseP3VecP3Vecl
   - __ct__16TItemWeaponAgitoFP7TObjectP9TItemData
@@ -5057,7 +5057,7 @@ force_active:
   - __ct__22TWindowDD_WS_ScrollBarFv
   - __ct__17TItemEffCartridgeFP7TObjectP5TItemP3VecP3VecPl
   - __ct__11TItemWpnRodFP7TObjectP9TItemData
-  - __ct__20ItemModelChunkLoaderFPCcll
+  - __ct__20TItemLoadModelPrsAfsFPCcll
   - consume_counter__14TOTrapChainSawFP10TObjPlayer
   - container_break_particle_parameters
   - container_break_small_debris_parameters
@@ -16053,7 +16053,7 @@ force_active:
   - update_live_camera__18TObjLiveCameraCtrlFv
   - update_load_progress__12TChCrLoadReqFv
   - update_wait_checked_save__16TAdChrSelASlotGCFv
-  - update_load_state__13AfsFileLoaderFv
+  - update_load_state__15TItemLoadPrsAfsFv
   - update_load_status__12TQuestListVMFv
   - update_lobby_pigeon_visibility__15TObjLobbyPigeonFv
   - update_lobby_selection__12TQuestListVMFv
