@@ -139,7 +139,7 @@ FloorResourceCallbacks offline_game_scene_callbacks[48] = {
     { load_set_gsl_files, clear_map_set_data },
     { load_area_event_sets, (FloorResourceCallback)free_area_event_sets },
     { alloc_work_buffer, free_deferred_packet_buffer },
-    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { TEffFreeze::load_freeze_ice_resource, TEffFreeze::free_freeze_ice_resource },
     { load_word_select_data, TWindowDD::free_buffers },
     { init_switch_table, clear_switch_table },
     { reset_shop_stock_and_params, clear_all_shop_stock },

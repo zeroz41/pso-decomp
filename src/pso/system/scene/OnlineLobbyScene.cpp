@@ -141,7 +141,7 @@ FloorResourceCallbacks online_lobby_scene_callback_table[43] = {
     { TRaderMapCore::create_heap, TRaderMapCore::free_heap },
     { alloc_work_buffer, free_deferred_packet_buffer },
     { init_switch_table, clear_switch_table },
-    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { TEffFreeze::load_freeze_ice_resource, TEffFreeze::free_freeze_ice_resource },
     { reset_shop_stock_and_params, clear_all_shop_stock },
     { THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks },
     { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },

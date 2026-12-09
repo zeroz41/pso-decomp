@@ -6,7 +6,7 @@
 struct CollisionBody;
 class TParticleCtrl;
 
-// The life of a freeze shell (TObjFreezeShell::state).
+// The life of a freeze shell (TEffFreeze::state).
 enum freeze_shell_state {
     FREEZE_SHELL_GROW,
     FREEZE_SHELL_HOLD,
@@ -16,14 +16,14 @@ enum freeze_shell_state {
 
 // The ice shell a freezing hit puts around a character: it grows to the
 // character's size, holds while the character stays frozen, and fades out.
-class TObjFreezeShell : public TObjAction {
+class TEffFreeze : public TObjAction {
 public:
-    TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32 duration);
+    TEffFreeze(TObjAction *chara, CollisionBody *body, s32 duration);
     // Puts a shell around chara (at body when given) unless items are off in this area.
     static void create(TObjAction *chara, CollisionBody *body, s32 duration);
     static void free_freeze_ice_resource();
     static void load_freeze_ice_resource();
-    virtual ~TObjFreezeShell();
+    virtual ~TEffFreeze();
     void freeze_shell_grow();
     void freeze_shell_hold();
     void update_freeze_shell_timer();
@@ -47,8 +47,8 @@ public:
     Vec owner_position;     // where the character stood when it froze
 };
 
-LAYOUT_ASSERT(TObjFreezeShell_state, offsetof(TObjFreezeShell, state) == 0x334);
-LAYOUT_ASSERT(TObjFreezeShell_owner_position, offsetof(TObjFreezeShell, owner_position) == 0x35C);
-LAYOUT_ASSERT(TObjFreezeShell_size, sizeof(TObjFreezeShell) == 0x368);
+LAYOUT_ASSERT(TEffFreeze_state, offsetof(TEffFreeze, state) == 0x334);
+LAYOUT_ASSERT(TEffFreeze_owner_position, offsetof(TEffFreeze, owner_position) == 0x35C);
+LAYOUT_ASSERT(TEffFreeze_size, sizeof(TEffFreeze) == 0x368);
 
 #endif

@@ -3608,9 +3608,9 @@ void TObjAction::play_shock_feedback(s32 play_sound) {
 void TObjAction::spawn_freeze_shell_effect(CollisionBody *body, s32 play_sound) {
     if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         if (body != NULL) {
-            TObjFreezeShell::create(this, body, 150);
+            TEffFreeze::create(this, body, 150);
         } else if (this->bodies != NULL) {
-            TObjFreezeShell::create(this, this->bodies, 150);
+            TEffFreeze::create(this, this->bodies, 150);
         }
         if (play_sound != 0) {
             play_sound_effect(0xB20F, &position, 0, 0);

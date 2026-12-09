@@ -2213,7 +2213,7 @@ force_active:
   - __dt__18TCameraWatchPlayerFv
   - __dt__13TCamSetEditorFv
   - __dt__22TGlobalNewDeleteObjectFv
-  - __dt__15TObjFreezeShellFv
+  - __dt__10TEffFreezeFv
   - __dt__21TEffSunShineCollisionFv
   - __dt__12TEffSunShineFv
   - __dt__21TObjEneDarkGunnerBeamFv
@@ -3016,7 +3016,7 @@ force_active:
   - __vt__8TCamPath
   - __vt__13TCamSetEditor
   - __vt__22TGlobalNewDeleteObject
-  - __vt__15TObjFreezeShell
+  - __vt__10TEffFreeze
   - __vt__21TEffSunShineCollision
   - __vt__12TEffSunShine
   - __vt__10TDarkAlpha
@@ -4534,7 +4534,7 @@ force_active:
   - calc_scale_and_alpha__17TDuelEffectStringFPfPfl
   - calc_dir_angles__9TBoss6MagFPlPlP3Vec
   - calc_distance_accuracy_penalty__11TOVS2Wall01FP10TObjActionP13CollisionBodyPC3Vecf
-  - calc_distance_accuracy_penalty__15TObjFreezeShellFP10TObjActionP13CollisionBodyPC3Vecf
+  - calc_distance_accuracy_penalty__10TEffFreezeFP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__15TOAttackableColFP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__19TContainerAncient01FP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__20TContainerAncient01RFP10TObjActionP13CollisionBodyPC3Vecf
@@ -6162,8 +6162,8 @@ force_active:
   - free_resources__14TObjEneIllGillFv
   - free_lobby_action_motion_buffer__Fv
   - free_floor_event_sets__Fv
-  - freeze_shell_grow__15TObjFreezeShellFv
-  - freeze_shell_hold__15TObjFreezeShellFv
+  - freeze_shell_grow__10TEffFreezeFv
+  - freeze_shell_hold__10TEffFreezeFv
   - frozen_shooter_freeze_hit__FlP12ActorBodyHitP3Vec
   - fs_obj_do_doa01_a_model_names
   - fs_obj_do_doa01_a_motion_names
@@ -13111,7 +13111,7 @@ force_active:
   - rebuild_parts__15TBoss3VoloptP02Fv
   - receive_direct_attack__15TObjEneMe1GiGueFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__11TOVS2Wall01FP8TObjBase19DirectAttackPayloadP13CollisionBodyll
-  - receive_direct_attack__15TObjFreezeShellFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
+  - receive_direct_attack__10TEffFreezeFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TBoss3VoloptP02FP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TOAttackableColFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TObjEneSlimeOneFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
@@ -13132,7 +13132,7 @@ force_active:
   - receive_physical_attack__9TBoss6MagFP10TObjActionf
   - receive_state_request__12TBoss1DragonFP24G_DragonBossActions_6x12
   - receive_weapon_special_attack__11TOVS2Wall01FP10TObjActionP13CollisionBody
-  - receive_weapon_special_attack__15TObjFreezeShellFP10TObjActionP13CollisionBody
+  - receive_weapon_special_attack__10TEffFreezeFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__15TOAttackableColFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__15TObjEneMe1GiGueFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__18TObjEneEpsilonBodyFP10TObjActionP13CollisionBody
@@ -14430,7 +14430,7 @@ force_active:
   - select_item_icon__19TWindowItemIconLineFlUcUcl
   - select_lobby_pigeon_model__15TObjLobbyPigeonFv
   - select_melee_contact_body__11TOVS2Wall01FP10TObjActionf
-  - select_melee_contact_body__15TObjFreezeShellFP10TObjActionf
+  - select_melee_contact_body__10TEffFreezeFP10TObjActionf
   - select_melee_contact_body__15TOAttackableColFP10TObjActionf
   - select_melee_contact_body__19TContainerAncient01FP10TObjActionf
   - select_models__18TObjLazerFenceNormFv
