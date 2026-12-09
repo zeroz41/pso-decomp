@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/object/base/TAttackCollider.h"
 
-class TBoss1DragonAttackCollider : public TAttackCollider {
+class TBoss1DragonAttackCollider : public TObjEneDD_Damage {
 public:
     TBoss1DragonAttackCollider(TObject *parent, TObjBase *owner);
     virtual ~TBoss1DragonAttackCollider();

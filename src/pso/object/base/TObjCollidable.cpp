@@ -285,7 +285,7 @@ CollisionBody *TObjColli::check_actor_body_contact(TObjColli *target, f32 range)
     return NULL;
 }
 
-void TAttackCollider::update_body_contact_flag(f32 range) {
+void TObjEneDD_Damage::update_body_contact_flag(f32 range) {
     CollisionBody *body = bodies;
     if (body) {
         body->flags &= ~COLLISION_BODY_TOUCHES_PLAYER;

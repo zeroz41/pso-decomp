@@ -9,7 +9,7 @@ class AreaAttackHistory;
 // (setup_dir_shot) and that deals one hit per AreaAttackHistory entry. Its ctor names it with
 // bringer_tp_absorb_effect_name ("TObjEneDf2Bringer_Eff_TpAbsorb1"), shared with TObjEneDf2BringerTpDrainPoint and
 // TObjEneDf2BringerRing; the twin of TObjEneDellBiter_Eff_TpAbsorb1.
-class TObjEneDf2Bringer_Eff_TpAbsorb1 : public TAttackCollider {
+class TObjEneDf2Bringer_Eff_TpAbsorb1 : public TObjEneDD_Damage {
 public:
     TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, AreaAttackHistory *history);
     virtual ~TObjEneDf2Bringer_Eff_TpAbsorb1();

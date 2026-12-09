@@ -7,7 +7,7 @@
 class AreaAttackHistory;
 class TBoss8Dragon;
 
-struct TBoss8DragonEffTail : public TAttackCollider {
+struct TBoss8DragonEffTail : public TObjEneDD_Damage {
     TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes);
     virtual ~TBoss8DragonEffTail();
     virtual void apply_hit_if_active(TObjAction *target, const f32 *recoil);

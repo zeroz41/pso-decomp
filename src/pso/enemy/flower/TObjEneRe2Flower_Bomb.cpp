@@ -30,7 +30,7 @@ extern const DragonAttackParams flower_bomb_attack = { 0xF, 2.0f, 2.0f, { 0.0f, 
 const char *TObjEneRe2Flower_Bomb::class_name = "TObjEneRe2Flower_Bomb";
 
 TObjEneRe2Flower_Bomb::TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading)
-    : TAttackCollider(owner, owner) {
+    : TObjEneDD_Damage(owner, owner) {
     f32 s;
     f32 c;
     m_name = class_name;

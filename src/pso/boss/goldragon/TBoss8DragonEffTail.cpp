@@ -52,7 +52,7 @@ void TBoss8DragonEffTail::free_statics() {
 }
 
 TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
+    : TObjEneDD_Damage(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
     CollisionBody *data;
     s32 i;
     data = boss8_dragon_eff_tail_init_data;

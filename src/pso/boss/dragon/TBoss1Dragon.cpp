@@ -479,7 +479,7 @@ NJS_OBJECT *TBoss1Dragon::cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *ou
 }
 
 TBoss1DragonAttackCollider::TBoss1DragonAttackCollider(TObject *parent, TObjBase *owner)
-    : TAttackCollider(parent, owner) {}
+    : TObjEneDD_Damage(parent, owner) {}
 
 TBoss1DragonAttackCollider::~TBoss1DragonAttackCollider() {}
 
@@ -1913,7 +1913,7 @@ f32 TBoss1Dragon::get_crater_attack_power() {
 
 void TBoss1Dragon::emit_v2_enemy_effect(const Vec *position, const DragonAttackParams *params,
                                         AreaAttackHistory *history) {
-    ((TAttackCollider *)this->attack_collider)->set_position_from(position);
+    ((TObjEneDD_Damage *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
     this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
@@ -1927,7 +1927,7 @@ void TBoss1Dragon::emit_v2_effect_at_position(const DragonAttackParams *params) 
 }
 
 void TBoss1Dragon::setup_v2_instance(const Vec *position, DragonAttackParams *params, AreaAttackHistory *history) {
-    ((TAttackCollider *)this->attack_collider)->set_position_from(position);
+    ((TObjEneDD_Damage *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
     this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |

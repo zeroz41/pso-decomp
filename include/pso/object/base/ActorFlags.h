@@ -44,7 +44,7 @@ enum actor_flag_id {
     // damage numbers or status effects and is skipped by the nearest-target
     // searches. TObjPlayer::set_hidden sets it.
     ACTOR_FLAG_HIDDEN = 0x02000000,
-    // Attacks pass it by: TAttackCollider::is_target_eligible and the accuracy
+    // Attacks pass it by: TObjEneDD_Damage::is_target_eligible and the accuracy
     // rolls refuse it. Players have it while their protection frames last.
     ACTOR_FLAG_INVULNERABLE = 0x04000000,
     // The kind of actor. TObjBase::get_or_assign_entity_id picks the entity id

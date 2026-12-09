@@ -104,7 +104,7 @@ s32 TObjBoss1Crater::is_count_below_limit() {
     return instance_count < 20;
 }
 
-TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TAttackCollider(parent, owner) {
+TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TObjEneDD_Damage(parent, owner) {
     f32 r = boss1_crater_attack_params.radius;
     s32 i;
     m_name = name;

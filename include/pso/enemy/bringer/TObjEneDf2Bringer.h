@@ -8,7 +8,7 @@
 
 class AreaAttackHistory;
 struct BmlResource;
-class TAttackCollider;
+class TObjEneDD_Damage;
 class TObjEneDf2Bringer_Eff_TpAbsorb1;
 class TAttackTraceStrip;
 class TParticleCtrl;
@@ -133,14 +133,14 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     s32 status_flags; // bit 0 hidden (init_enemy), 1 body fade, 2 no flinch, 3 hit since the emerge
     MaterialShadeFade body_fade;
     RenderFadeState renderFadeStates[4];
-    Vec node_points[4];        // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
-    s32 twist_angle;           // turns toward the target within +-45 degrees; render rotates a node by it
-    s32 stagger_timer;         // stagger_frames after a charge hit, counted down
-    s32 face_texture;          // texture copied into slot 1: 1, 5 or 6 by hit_count
-    s32 combo_count;           // slashes in a row
-    s32 rush_count;            // charges since the last slash; the walk charges only below 2
-    s32 hit_count;             // hits taken; 5 starts the shot (check_stage_advance)
-    TAttackCollider *collider; // built over the Bringer's collision bodies
+    Vec node_points[4];         // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
+    s32 twist_angle;            // turns toward the target within +-45 degrees; render rotates a node by it
+    s32 stagger_timer;          // stagger_frames after a charge hit, counted down
+    s32 face_texture;           // texture copied into slot 1: 1, 5 or 6 by hit_count
+    s32 combo_count;            // slashes in a row
+    s32 rush_count;             // charges since the last slash; the walk charges only below 2
+    s32 hit_count;              // hits taken; 5 starts the shot (check_stage_advance)
+    TObjEneDD_Damage *collider; // built over the Bringer's collision bodies
     AreaAttackHistory *attack_history;
     TObjEneDf2Bringer_Eff_TpAbsorb1 *shot_launcher;
     TAttackTraceStrip *attack_trail;

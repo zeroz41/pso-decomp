@@ -9,7 +9,7 @@
 struct TObjEneRe2Flower;
 class TParticleCtrl;
 
-class TObjEneRe2Flower_Bomb : public TAttackCollider {
+class TObjEneRe2Flower_Bomb : public TObjEneDD_Damage {
 public:
     TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading);
     virtual ~TObjEneRe2Flower_Bomb();

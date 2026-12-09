@@ -34,7 +34,7 @@ TObjEneRe7BeruraPunch *TObjEneRe7Berura::spawn_punch() {
 }
 
 TObjEneRe7BeruraPunch::TObjEneRe7BeruraPunch(TObject *parent, TObjBase *owner)
-    : TAttackCollider(parent, owner, re7_berura_punch_collision_body_templates, 2) {
+    : TObjEneDD_Damage(parent, owner, re7_berura_punch_collision_body_templates, 2) {
     m_name = re7_berura_punch_name;
     owner_id = owner->get_entity_id();
     init();
@@ -292,7 +292,7 @@ void TObjEneRe7BeruraPunch::render() {
 void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjAction *target, const f32 *hit) {
     TObjAction *entity;
 
-    TAttackCollider::apply_hit_if_active(target, hit);
+    TObjEneDD_Damage::apply_hit_if_active(target, hit);
     if (TObjEneDD::check_v2_mode()) {
         if (is_player_entity_id(target->get_entity_id())) {
             entity = (TObjAction *)find_entity_by_id(this->owner_id);

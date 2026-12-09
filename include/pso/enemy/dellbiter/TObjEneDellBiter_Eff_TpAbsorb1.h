@@ -4,7 +4,7 @@
 class TParticleCtrl;
 class AreaAttackHistory;
 
-class TObjEneDellBiter_Eff_TpAbsorb1 : public TAttackCollider {
+class TObjEneDellBiter_Eff_TpAbsorb1 : public TObjEneDD_Damage {
 public:
     static const char *class_name;
     TObjEneDellBiter_Eff_TpAbsorb1(TObject *, TObjBase *, const Vec *, s32, AreaAttackHistory *, f32);

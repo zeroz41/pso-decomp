@@ -76,7 +76,7 @@ void TBoss2PhotonPad::run_task() {
 void TBoss2PhotonPad::render() {}
 
 TBoss2PhotonBullet::TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *pos, Vec *dir, f32 speed)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = name;
     VecCopy(&travel, pos);
     VecCopy(&position, &travel);

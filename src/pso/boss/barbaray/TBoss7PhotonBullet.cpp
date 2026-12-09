@@ -56,7 +56,7 @@ void TBoss7PhotonPad::run_task() {
 void TBoss7PhotonPad::render() {}
 
 TBoss7PhotonBullet::TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const Vec *origin, const Vec *aim, f32 scale)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = name;
     VecCopy(&position, VecCopy(&travel, origin));
     VecCopy(&this->aim, aim);

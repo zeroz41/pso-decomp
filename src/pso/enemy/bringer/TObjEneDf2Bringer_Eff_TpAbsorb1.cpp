@@ -238,7 +238,7 @@ void TObjEneDf2BringerTpDrainPoint::render() {}
 
 TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent, TObjBase *owner,
                                                                  AreaAttackHistory *history)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = bringer_tp_absorb_effect_name;
     active = 0;
     power = 0.0f;

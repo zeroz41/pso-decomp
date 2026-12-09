@@ -9,7 +9,7 @@ class PointerBuffer;
 class TParticleCtrl;
 struct Vec;
 
-struct TObjBoss1Crater : public TAttackCollider {
+struct TObjBoss1Crater : public TObjEneDD_Damage {
     TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos);
     virtual ~TObjBoss1Crater();
     virtual void area_attack_receive_direct(TObjAction *target, const f32 *recoil, DirectAttackPayload *attack);

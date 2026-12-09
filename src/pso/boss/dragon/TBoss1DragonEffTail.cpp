@@ -24,7 +24,7 @@ CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {
 };
 
 TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
+    : TObjEneDD_Damage(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
     CollisionBody *data = collision_body_templates;
     s32 i;
     m_name = name;
@@ -67,7 +67,7 @@ void TBoss1DragonEffTail::apply_hit_if_active(TObjAction *target, const f32 *) {
 }
 
 // Pushes the hit object along this tail's sweep vector (its velocity, which the base
-// TAttackCollider::area_attack_apply_recoil also moves).
+// TObjEneDD_Damage::area_attack_apply_recoil also moves).
 void TBoss1DragonEffTail::area_attack_apply_recoil(TObjAction *target, f32) {
     vec3_add_to(&target->velocity, &sweep_vector);
 }

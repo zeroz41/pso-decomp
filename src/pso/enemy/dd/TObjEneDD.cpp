@@ -56,7 +56,7 @@ extern const f32 view_detail_near_depth = 155.0f;
 
 #include <stddef.h>
 extern "C" {
-TAttackCollider *obj_ene_dd_instance;
+TObjEneDD_Damage *obj_ene_dd_instance;
 }
 
 #include <ginja/ChunkModelDraw.h>
@@ -102,7 +102,7 @@ int TObjEneDD::get_enemy_count() {
 }
 
 void TObjEneDD::create_instance() {
-    obj_ene_dd_instance = new TAttackCollider(NULL, NULL);
+    obj_ene_dd_instance = new TObjEneDD_Damage(NULL, NULL);
 }
 
 void TObjEneDD::release_resource() {

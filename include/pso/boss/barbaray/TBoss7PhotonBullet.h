@@ -6,7 +6,7 @@
 
 class TParticleCtrl;
 
-struct TBoss7PhotonBullet : public TAttackCollider {
+struct TBoss7PhotonBullet : public TObjEneDD_Damage {
     TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const Vec *origin, const Vec *aim, f32 scale);
     virtual ~TBoss7PhotonBullet();
     virtual void render();

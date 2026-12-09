@@ -70,7 +70,7 @@ void TObjEneDellBiter_Eff_Rush::render() {}
 
 TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, const Vec *origin,
                                                                s32 angle, AreaAttackHistory *history, f32 attack_power)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = class_name;
     power = attack_power;
     distance = 0.0f;

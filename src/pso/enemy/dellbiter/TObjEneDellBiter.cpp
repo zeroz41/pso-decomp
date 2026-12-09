@@ -247,8 +247,8 @@ void TObjEneDellBiter::init_params() {
     combo_count = 0;
     rush_count = 0;
     effect_timer = 0;
-    attack_bodies[0] = new TAttackCollider(this, this, &dell_biter_collision_bodies[1], 1);
-    attack_bodies[1] = new TAttackCollider(this, this, &dell_biter_collision_bodies[2], 1);
+    attack_bodies[0] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[1], 1);
+    attack_bodies[1] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[2], 1);
     rush_body = new TObjColli(NULL);
     init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);

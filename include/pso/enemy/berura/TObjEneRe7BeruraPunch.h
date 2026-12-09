@@ -8,7 +8,7 @@
 class TParticleCtrl;
 class AreaAttackHistory;
 
-struct TObjEneRe7BeruraPunch : public TAttackCollider {
+struct TObjEneRe7BeruraPunch : public TObjEneDD_Damage {
     // Values of state.
     enum state_id {
         STATE_IDLE = 0,

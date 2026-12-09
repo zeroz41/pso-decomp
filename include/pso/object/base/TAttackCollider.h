@@ -7,11 +7,11 @@
 
 class AreaAttackHistory;
 
-class TAttackCollider : public TObjColli {
+class TObjEneDD_Damage : public TObjColli {
 public:
-    TAttackCollider(TObject *, TObjBase *);
-    TAttackCollider(TObject *, TObjBase *, const CollisionBody *, s32);
-    virtual ~TAttackCollider();
+    TObjEneDD_Damage(TObject *, TObjBase *);
+    TObjEneDD_Damage(TObject *, TObjBase *, const CollisionBody *, s32);
+    virtual ~TObjEneDD_Damage();
     void update_body_contact_flag(f32);
     virtual s32 call_vt13_with_default(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                        AreaAttackHistory *history);
@@ -33,6 +33,6 @@ public:
     TObjBase *owner; // the actor that fired this hitbox
 };
 
-LAYOUT_ASSERT(TAttackCollider_size, sizeof(TAttackCollider) == 0xB0);
+LAYOUT_ASSERT(TObjEneDD_Damage_size, sizeof(TObjEneDD_Damage) == 0xB0);
 
 #endif

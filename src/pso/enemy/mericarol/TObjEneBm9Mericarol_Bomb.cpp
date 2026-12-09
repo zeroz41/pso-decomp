@@ -24,7 +24,7 @@ const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
 TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power,
                                                    f32 speed, s32 final_blast)
-    : TAttackCollider(owner, owner) {
+    : TObjEneDD_Damage(owner, owner) {
     Vec d;
     f32 k;
     m_name = class_name;
