@@ -6,18 +6,18 @@
 class TItemWpnOnRocketPunch;
 
 // The shot model TObjPlayer::spawn_shot_effect news for TItemWpnOnRocketPunch.
-class TItemShootSRankPunch : public TItemShootModel {
+class TItemShootRocketPunchON : public TItemShootModel {
 public:
-    TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
+    TItemShootRocketPunchON(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void render();
-    virtual ~TItemShootSRankPunch();
+    virtual ~TItemShootRocketPunchON();
     virtual void hook();
 };
 
 // Picks the model the owning weapon draws its shots with (0x188 while flag 4 is set, else 0x184).
 NJS_OBJECT *get_punch_shot_model(TItemWpnOnRocketPunch *punch);
 
-LAYOUT_ASSERT(TItemShootSRankPunch_size, sizeof(TItemShootSRankPunch) == 0x6C);
+LAYOUT_ASSERT(TItemShootRocketPunchON_size, sizeof(TItemShootRocketPunchON) == 0x6C);
 
 #endif

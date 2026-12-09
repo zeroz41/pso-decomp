@@ -3,15 +3,15 @@
 #include "types.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
 
-class TItemShootWindmill : public TItemShootModel {
+class TItemShootWindCane : public TItemShootModel {
 public:
-    TItemShootWindmill(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
+    TItemShootWindCane(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void render();
-    virtual ~TItemShootWindmill();
+    virtual ~TItemShootWindCane();
     virtual void hook();
 };
 
-LAYOUT_ASSERT(TItemShootWindmill_size, sizeof(TItemShootWindmill) == 0x6C);
+LAYOUT_ASSERT(TItemShootWindCane_size, sizeof(TItemShootWindCane) == 0x6C);
 
 #endif

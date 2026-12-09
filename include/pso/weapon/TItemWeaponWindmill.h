@@ -4,7 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // A spinning cane-type weapon class: spins faster while attacking and, once fast enough,
-// releases a charged shot (TItemShootWindmill shoot models via
+// releases a charged shot (TItemShootWindCane shoot models via
 // create_shoot_model). Made by TItemWpnWindCane::create.
 class TItemWpnWindCane : public TItemWeapon {
 public:
@@ -27,7 +27,7 @@ public:
     Vec gun_point;     // 0x208: get_gun_point, where shots start
 };
 
-// The TItemWpnWindCane shot callback: a TItemShootWindmill from owner.
+// The TItemWpnWindCane shot callback: a TItemShootWindCane from owner.
 TItemShoot *create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
 // Item timer: sets charge_ready again 30 frames after a charged release.
 void charge_ready_timer(TObject *weapon);

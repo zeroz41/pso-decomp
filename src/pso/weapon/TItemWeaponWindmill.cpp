@@ -28,7 +28,7 @@ void charge_ready_timer(TObject *weapon) {
     }
 }
 
-TItemShootWindmill::~TItemShootWindmill() {}
+TItemShootWindCane::~TItemShootWindCane() {}
 
 TItem *TItemWpnWindCane::create(TItemData *item) {
     if (item != NULL) {
@@ -120,23 +120,23 @@ void TItemWpnWindCane::activate_effect(s32) {
 }
 
 TItemShoot *create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    TItemShootWindmill *shot = NULL;
+    TItemShootWindCane *shot = NULL;
     if (owner != NULL) {
-        shot = new TItemShootWindmill(owner, pos, dir, life);
+        shot = new TItemShootWindCane(owner, pos, dir, life);
     }
     return shot;
 }
 
-TItemShootWindmill::TItemShootWindmill(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
+TItemShootWindCane::TItemShootWindCane(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
     rot.x = 0;
 }
 
-void TItemShootWindmill::hook() {
+void TItemShootWindCane::hook() {
     this->rot.x = (this->rot.x + ANGLE_DEGREES(18));
 }
 
-void TItemShootWindmill::render() {
+void TItemShootWindCane::render() {
     if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
         push_matrix();
         set_texlist(this->texture_list);

@@ -33,7 +33,7 @@ void expire_weapon_casing(TObject *p) {
     p->queue_destruction();
 }
 
-TWeaponCasing::~TWeaponCasing() {}
+TItemEffCartridge::~TItemEffCartridge() {}
 
 TItem *TItemWpnSpreadGunB::create(TItemData *item) {
     if (item != NULL) {
@@ -82,7 +82,7 @@ void TItemWpnSpreadGunB::transform_model_node() {
     }
 }
 
-TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation)
+TItemEffCartridge::TItemEffCartridge(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation)
     : TObject(parent) {
     item_id = item->get_item_id();
     VecCopy(&this->position, position);
@@ -93,7 +93,7 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
     this->velocity.z *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
 }
 
-void TWeaponCasing::run_task() {
+void TItemEffCartridge::run_task() {
     if (find_equipped_item(item_id) == NULL) {
         queue_destruction();
         return;
@@ -102,7 +102,7 @@ void TWeaponCasing::run_task() {
     velocity.y += -0.2f;
 }
 
-void TWeaponCasing::render() {
+void TItemEffCartridge::render() {
     NJS_OBJECT *child;
     TItemEquipBase *equipped_item;
 
@@ -127,7 +127,7 @@ void launch_weapon_casing(TObject *parent, TItemWeapon *item, s32 joint, Vec *ve
     TObject *object;
     if ((parent != NULL) && (item != NULL) && (velocity != NULL) && (angle != NULL) &&
         (item->get_joint_position(joint, &joint_pos) != 0)) {
-        object = new TWeaponCasing(parent, item, &joint_pos, velocity, angle);
+        object = new TItemEffCartridge(parent, item, &joint_pos, velocity, angle);
         TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 15);
     }
 }
@@ -135,7 +135,7 @@ void launch_weapon_casing(TObject *parent, TItemWeapon *item, s32 joint, Vec *ve
 void spawn_weapon_casing(TObject *parent, TItem *item, Vec *pos, Vec *velocity, s32 *angle) {
     TObject *p;
     if ((parent != NULL) && (item != NULL) && (pos != NULL) && (velocity != NULL) && (angle != NULL)) {
-        p = new TWeaponCasing(parent, item, pos, velocity, angle);
+        p = new TItemEffCartridge(parent, item, pos, velocity, angle);
         TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 15);
     }
 }

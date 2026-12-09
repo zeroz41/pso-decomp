@@ -7,10 +7,10 @@ class TItemWeapon;
 class TParticleCtrl;
 
 // Keeps a particle emitter on a weapon joint while the weapon is out.
-class TItemFollowEffect : public TObject {
+class TItemEffFireWand : public TObject {
 public:
-    TItemFollowEffect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id);
-    virtual ~TItemFollowEffect();
+    TItemEffFireWand(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id);
+    virtual ~TItemEffFireWand();
     virtual void run_task();
 
     s32 item_id;
@@ -19,7 +19,7 @@ public:
     u32 item_generation; // get_item_system_generation() when built; a change ends it
 };
 
-LAYOUT_ASSERT(TItemFollowEffect_size, sizeof(TItemFollowEffect) == 0x2C);
+LAYOUT_ASSERT(TItemEffFireWand_size, sizeof(TItemEffFireWand) == 0x2C);
 
 void spawn_item_follow_effect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id);
 

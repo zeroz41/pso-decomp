@@ -47,7 +47,7 @@ void drill_launcher_return_timer(TObject *weapon) {
     }
 }
 
-TItemShootDrillLauncher::~TItemShootDrillLauncher() {}
+TItemShootDorillArm::~TItemShootDorillArm() {}
 
 TItem *TItemWpnDorillArm::create(TItemData *item) {
     if (item != NULL) {
@@ -140,11 +140,11 @@ void TItemWpnDorillArm::emit_marker_effects() {
 }
 
 TItemShoot *drill_launcher_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    TItemShootDrillLauncher *shot = NULL;
+    TItemShootDorillArm *shot = NULL;
     TItemShootParticle *particle;
 
     if (owner != NULL) {
-        shot = new TItemShootDrillLauncher(owner, pos, dir, life);
+        shot = new TItemShootDorillArm(owner, pos, dir, life);
     }
     particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (particle != NULL) {
@@ -153,12 +153,12 @@ TItemShoot *drill_launcher_create_shot(TItemWeapon *owner, const Vec *pos, const
     return shot;
 }
 
-TItemShootDrillLauncher::TItemShootDrillLauncher(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
+TItemShootDorillArm::TItemShootDorillArm(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {}
 
-void TItemShootDrillLauncher::hook() {}
+void TItemShootDorillArm::hook() {}
 
-void TItemShootDrillLauncher::render() {
+void TItemShootDorillArm::render() {
     NJS_OBJECT *render_node;
     NJS_OBJECT *object;
 

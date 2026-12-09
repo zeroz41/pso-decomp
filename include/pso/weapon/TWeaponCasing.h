@@ -8,10 +8,10 @@ class TItem;
 
 // Weapon casing ejected by the Inferno Bazooka; falls under gravity until the
 // weapon is no longer equipped.
-class TWeaponCasing : public TObject {
+class TItemEffCartridge : public TObject {
 public:
-    TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation);
-    virtual ~TWeaponCasing();
+    TItemEffCartridge(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation);
+    virtual ~TItemEffCartridge();
     virtual void render();
     virtual void run_task();
     s32 item_id;
@@ -22,6 +22,6 @@ public:
     s32 rotation_z;
 };
 
-LAYOUT_ASSERT(TWeaponCasing_size, sizeof(TWeaponCasing) == 0x44);
+LAYOUT_ASSERT(TItemEffCartridge_size, sizeof(TItemEffCartridge) == 0x44);
 
 #endif

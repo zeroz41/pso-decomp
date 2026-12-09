@@ -42,7 +42,7 @@ void TItemWpnOnRocketPunch::clear_rico_ring_flag(TObject *object) {
     }
 }
 
-TItemShootSRankPunch::~TItemShootSRankPunch() {}
+TItemShootRocketPunchON::~TItemShootRocketPunchON() {}
 
 TItem *TItemWpnOnRocketPunch::create(TItemData *item) {
     if (item != NULL) {
@@ -124,10 +124,10 @@ void TItemWpnOnRocketPunch::emit_marker_effects() {
 }
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {
-    TItemShootSRankPunch *model = NULL;
+    TItemShootRocketPunchON *model = NULL;
     TItemShootParticle *particle;
     if (owner != NULL) {
-        model = new TItemShootSRankPunch(owner, origin, end, frames);
+        model = new TItemShootRocketPunchON(owner, origin, end, frames);
         particle = TItemShootParticle::spawn_shoot_particle(owner, origin, end, frames);
         if ((model != NULL) && (particle != NULL)) {
             particle->spawn_slot_emitter(443, 0);
@@ -137,14 +137,14 @@ TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *
     return model;
 }
 
-TItemShootSRankPunch::TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
+TItemShootRocketPunchON::TItemShootRocketPunchON(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
     set_render_model(get_punch_shot_model((TItemWpnOnRocketPunch *)owner), owner->get_texlist());
 }
 
-void TItemShootSRankPunch::hook() {}
+void TItemShootRocketPunchON::hook() {}
 
-void TItemShootSRankPunch::render() {
+void TItemShootRocketPunchON::render() {
     if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
         push_matrix();
         set_texlist(texture_list);

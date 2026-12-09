@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItemShootPlantainHugeFan::~TItemShootPlantainHugeFan() {}
+TItemShootBasyoSen2::~TItemShootBasyoSen2() {}
 
 TItem *TItemWpnBasyoSen2::create(TItemData *item) {
     if (item != NULL) {
@@ -36,23 +36,23 @@ void TItemWpnBasyoSen2::emit_marker_effects() {
 }
 
 TItemShoot *create_item_shoot_model(TItemWeapon *weapon, const Vec *origin, const Vec *end, f32 frames) {
-    TItemShootPlantainHugeFan *model = NULL;
+    TItemShootBasyoSen2 *model = NULL;
     if (weapon != NULL) {
-        model = new TItemShootPlantainHugeFan(weapon, origin, end, frames);
+        model = new TItemShootBasyoSen2(weapon, origin, end, frames);
     }
     return model;
 }
 
-TItemShootPlantainHugeFan::TItemShootPlantainHugeFan(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
+TItemShootBasyoSen2::TItemShootBasyoSen2(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
     rot.z = 0;
 }
 
-void TItemShootPlantainHugeFan::hook() {
+void TItemShootBasyoSen2::hook() {
     rot.z += ANGLE_DEGREES(72);
 }
 
-void TItemShootPlantainHugeFan::render() {
+void TItemShootBasyoSen2::render() {
     if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
         push_matrix();
         begin_effect_render();

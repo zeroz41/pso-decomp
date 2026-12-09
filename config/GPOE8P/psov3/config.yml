@@ -1424,7 +1424,7 @@ force_active:
   - copy_ezrope_end__FP13TObjEZRopeEndP13TObjEZRopeEnd
   - copy_ezrope_segment__FP17TObjEZRopeSegmentP17TObjEZRopeSegment
   - __ct__22TItemWpnChineseFlypan2FP7TObjectP9TItemData
-  - __dt__20TItemFollowStarLightFv
+  - __dt__17TItemEffDevilCaneFv
   - __ct__17TItemWpnDevilCaneFP7TObjectP9TItemData
   - __ct__19TItemWpnDoubleCanonFP7TObjectP9TItemData
   - __ct__18TItemWpnLavisBladeFP7TObjectP9TItemData
@@ -1841,7 +1841,7 @@ force_active:
   - __ct__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
   - __ct__19TItemToolTrapVisionFP7TObjectP9TItemData
   - __ct__16TItemToolGrinderFP7TObjectP9TItemData
-  - __ct__20TItemFollowStarLightFP7TObjectll
+  - __ct__17TItemEffDevilCaneFP7TObjectll
   - __ct__18TItemWpnMachineGunFP7TObjectP9TItemData
   - __ct__19TItemWpnYasuShotGunFP7TObjectP9TItemData
   - __ct__10TQuestTaskFP7TObjectPCc
@@ -2242,7 +2242,7 @@ force_active:
   - __dt__16TItemToolGrinderFv
   - __dt__16TItemWpnAnoRifleFv
   - __dt__16TItemWpnBasyoSenFv
-  - __dt__25TItemShootPlantainHugeFanFv
+  - __dt__19TItemShootBasyoSen2Fv
   - __dt__16TItemWpnBearCaneFv
   - __dt__18TItemWpnBerlaCanonFv
   - __dt__18TItemWpnBigHarisenFv
@@ -2263,7 +2263,7 @@ force_active:
   - __dt__15TItemWpnCSorcerFv
   - __dt__16TItemWpnDelsabreFv
   - __dt__17TItemWpnDevilCaneFv
-  - __dt__23TItemShootDrillLauncherFv
+  - __dt__19TItemShootDorillArmFv
   - __dt__17TItemWpnDorillArmFv
   - __dt__19TItemWpnDoubleCanonFv
   - __dt__18TItemWpnDragonClawFv
@@ -2279,7 +2279,7 @@ force_active:
   - __dt__17TItemWpnMaserBeamFv
   - __dt__18TItemWpnNaganoClawFv
   - __dt__15TItemWpnNyoibouFv
-  - __dt__20TItemShootSRankPunchFv
+  - __dt__23TItemShootRocketPunchONFv
   - __dt__18TItemWpnOnShurikenFv
   - __dt__16TItemWpnOnSlicerFv
   - __dt__21TItemWpnOriginalSaberFv
@@ -2294,7 +2294,7 @@ force_active:
   - __dt__13TItemWpnSambaFv
   - __dt__13TItemWpnSBeatFv
   - __dt__16TItemWpnShurikenFv
-  - __dt__13TWeaponCasingFv
+  - __dt__17TItemEffCartridgeFv
   - __dt__20TItemWpnSpreadNeedleFv
   - __dt__16TItemWpnStingTipFv
   - __dt__13TItemWpnSwordFv
@@ -2303,7 +2303,7 @@ force_active:
   - __dt__19TItemWpnThunderCaneFv
   - __dt__15TItemWpnTwinGunFv
   - __dt__12TItemWpnWandFv
-  - __dt__18TItemShootWindmillFv
+  - __dt__18TItemShootWindCaneFv
   - __dt__19TItemWpnYasuShotGunFv
   - __dt__29TObjFogCollisionPoison_TickerFv
   - __dt__17TNpcPlayerSpawnerFv
@@ -3044,10 +3044,10 @@ force_active:
   - __vt__18TItemWpnBigHarisen
   - __vt__15TItemWpnCatHand
   - __vt__12TItemWpnClub
-  - __vt__20TItemFollowStarLight
+  - __vt__17TItemEffDevilCane
   - __vt__20TItemWpnOriginalShot
   - __vt__17TItemWpnDevilCane
-  - __vt__23TItemShootDrillLauncher
+  - __vt__19TItemShootDorillArm
   - __vt__17TItemWpnDorillArm
   - __vt__18TItemWpnIkedaSythe
   - __vt__15TItemWpnNyoibou
@@ -3063,7 +3063,7 @@ force_active:
   - __vt__13TItemWpnSamba
   - __vt__13TItemWpnSBeat
   - __vt__16TItemWpnShuriken
-  - __vt__13TWeaponCasing
+  - __vt__17TItemEffCartridge
   - __vt__20TItemWpnSpreadNeedle
   - __vt__16TItemWpnStingTip
   - __vt__13TItemWpnSword
@@ -5041,7 +5041,7 @@ force_active:
   - __ct__9TTecMegidFP8TObjBaseP3Vecll
   - __ct__17TTecGrantsEffRingFlP7TObjectP3Vecf
   - __ct__15TItemWpnHandGunFP7TObjectP9TItemData
-  - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
+  - __ct__16TItemEffFireWandFP7TObjectP11TItemWeaponll
   - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
   - __ct__21TEffSunShineCollisionFP13ObjectSetDataP7TObject
   - __ct__10TSearchPosFP7TObjectP8TObjBasePC3Vecl
@@ -5055,7 +5055,7 @@ force_active:
   - __ct__10TTecRaFoieFP8TObjBaseP3VecP16TargetCursorListl
   - __ct__9TTecBartaFP8TObjBaseP3Vecll
   - __ct__22TWindowDD_WS_ScrollBarFv
-  - __ct__13TWeaponCasingFP7TObjectP5TItemP3VecP3VecPl
+  - __ct__17TItemEffCartridgeFP7TObjectP5TItemP3VecP3VecPl
   - __ct__11TItemWpnRodFP7TObjectP9TItemData
   - __ct__20ItemModelChunkLoaderFPCcll
   - consume_counter__14TOTrapChainSawFP10TObjPlayer
@@ -5267,7 +5267,7 @@ force_active:
   - creation_stick_zero
   - cri_copyright_string
   - __ct__13TSearchPutPosFP7TObjectP11TPutPosCtrlP8TObjBasePC3Vecl
-  - __ct__23TItemShootDrillLauncherFP11TItemWeaponPC3VecPC3Vecf
+  - __ct__19TItemShootDorillArmFP11TItemWeaponPC3VecPC3Vecf
   - __ct__18TItemWpnRabbitCaneFP7TObjectP9TItemData
   - cull_sections__6TSceneFv
   - current_floor_area_type
@@ -5378,7 +5378,7 @@ force_active:
   - destroy_effects__12TBoss6ThanksFv
   - __dt__23TWindowItemWriteMessageFv
   - update_close__9TSaveChCrFv
-  - __dt__17TItemFollowEffectFv
+  - __dt__16TItemEffFireWandFv
   - destroy_lobby_ui__6TLobbyFv
   - destroy_dead_spots__19TPlayerBattleCtrl4PFP7TObject
   - destroy_matching_children__6TLobbyFv
@@ -6599,7 +6599,7 @@ force_active:
   - hit_target_in_range__23TObjEneMorfosGroundShotFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
   - hook__13TItemEffLavisFv
-  - hook__23TItemShootDrillLauncherFv
+  - hook__19TItemShootDorillArmFv
   - hook__21TItemShootRocketPunchFv
   - hook__15TItemEffBringerFv
   - hospital_position_table_by_episode
@@ -7000,7 +7000,7 @@ force_active:
   - item_eff_armor_particle_class_name
   - item_effect_object_table
   - item_equip_base_class_name
-  - __vt__17TItemFollowEffect
+  - __vt__16TItemEffFireWand
   - item_id_counters
   - item_kt_archive_filename
   - item_mag_class_name
@@ -13333,9 +13333,9 @@ force_active:
   - render__19TBoss3VoloptMissileFv
   - render__21TEffSunShineCollisionFv
   - render__12TEffSunShineFv
-  - render__23TItemShootDrillLauncherFv
+  - render__19TItemShootDorillArmFv
   - render__21TItemShootRocketPunchFv
-  - render__13TWeaponCasingFv
+  - render__17TItemEffCartridgeFv
   - render__16TObjCityElevatorFv
   - render__13TObjEvtPlayerFv
   - render__17TTecGrantsEffRingFv
@@ -14004,9 +14004,9 @@ force_active:
   - run_task__19TItemEffEquipAnchorFv
   - run_task__19TItemEffShieldPulseFv
   - run_task__19TItemTrapVisionTaskFv
-  - run_task__20TItemFollowStarLightFv
-  - run_task__17TItemFollowEffectFv
-  - run_task__13TWeaponCasingFv
+  - run_task__17TItemEffDevilCaneFv
+  - run_task__16TItemEffFireWandFv
+  - run_task__17TItemEffCartridgeFv
   - run_task__16TObjCityElevatorFv
   - run_task__17TNpcPlayerSpawnerFv
   - run_task__13TObjEvtPlayerFv
