@@ -198,7 +198,7 @@ public:
     s32 target_slot;     // guard slot counter handed to select_slot_target, +1 per pick (the fire state)
     f32 effect_scale;    // 0..1 x/z scale of the warp effect model (handle_warp_state, render_body_effect); the fire
                          // state keeps the facing cosine toward its destination here
-    Vec fire_position;   // where the fire state's fire travels to and explodes (a TFireExplosion fire explosion)
+    Vec fire_position;   // where the fire state's fire travels to and explodes (a TTecRaFoieEff fire explosion)
     Vec target_position; // copied from the target player's position
 };
 

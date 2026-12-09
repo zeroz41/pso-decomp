@@ -1290,8 +1290,8 @@ s32 TObjAction::update_attack_stat_status() {
                     }
                     break;
                 }
-                new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired,
-                                45, this, tl_07);
+                new TTecLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                              this, tl_07);
             }
             return 1;
         }
@@ -1331,8 +1331,8 @@ s32 TObjAction::update_defense_stat_status() {
                     }
                     break;
                 }
-                new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired,
-                                45, this, tl_07);
+                new TTecLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired,
+                              45, this, tl_07);
             }
             return 1;
         }
@@ -1753,8 +1753,8 @@ void TObjAction::apply_attack_stat_status(DirectAttackPayload *receipt) {
         this->adjust_atp_range((s32)(new_amount * (f32)this->get_base_atp_range()));
         this->set_status_effect_timer(STATUS_SLOT_ATTACK, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-            new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
-                            this, tl_07);
+            new TTecLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                          this, tl_07);
         }
     }
 }
@@ -1783,8 +1783,8 @@ void TObjAction::apply_defense_stat_status(DirectAttackPayload *receipt) {
         this->adjust_dfp((s32)(new_amount * (f32)this->get_base_dfp()));
         this->set_status_effect_timer(STATUS_SLOT_DEFENSE, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-            new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45,
-                            this, tl_07);
+            new TTecLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                          this, tl_07);
         }
     }
 }

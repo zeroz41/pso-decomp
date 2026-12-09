@@ -10,10 +10,10 @@ struct TObjPlayer;
 // it follows the caster m_actor and lives while the charge flag 0x80 is set, up to
 // 180 frames.
 
-class TTecFireCharge : public TObject {
+class TTecFireStoreEff : public TObject {
 public:
-    TTecFireCharge(TObjPlayer *actor, TObject *parent);
-    virtual ~TTecFireCharge();
+    TTecFireStoreEff(TObjPlayer *actor, TObject *parent);
+    virtual ~TTecFireStoreEff();
     virtual void run_task();
     TObjPlayer *m_actor;
     Vec m_position;
@@ -21,6 +21,6 @@ public:
     s32 m_sound_handle;
 };
 
-LAYOUT_ASSERT(TTecFireCharge_size, sizeof(TTecFireCharge) == 0x34);
+LAYOUT_ASSERT(TTecFireStoreEff_size, sizeof(TTecFireStoreEff) == 0x34);
 
 #endif

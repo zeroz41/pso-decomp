@@ -5,10 +5,10 @@
 
 // The selectable field of a telepipe (TTecLuker) or of a warp (TObjWarpBase): a 0.01 sphere the
 // cursor offers as a telepipe action, latched once a player interacts with it.
-class TTelepipeSelectField : public TObjColli {
+class TTecLukerCol : public TObjColli {
 public:
-    TTelepipeSelectField(Vec *pos, TObject *parent, s32 always_selectable);
-    virtual ~TTelepipeSelectField();
+    TTecLukerCol(Vec *pos, TObject *parent, s32 always_selectable);
+    virtual ~TTecLukerCol();
     virtual void run_task();
     virtual void interact(u16 client);
     s32 get_interacted();
@@ -19,6 +19,6 @@ public:
     s32 interacted;
 };
 
-LAYOUT_ASSERT(TTelepipeSelectField_size, sizeof(TTelepipeSelectField) == 0xB4);
+LAYOUT_ASSERT(TTecLukerCol_size, sizeof(TTecLukerCol) == 0xB4);
 
 #endif

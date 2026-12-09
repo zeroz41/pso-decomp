@@ -691,7 +691,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
     {                                                                                                                  \
         NJS_ARGB c = { A, R, G, B };                                                                                   \
         Vec v = { 0.0f, -1.0f, 0.0f };                                                                                 \
-        new TActorLight(0.1f, 0.35f, scene_light_state.intensity, &c, &v, base, (TObjBase *)owner, tl_07);             \
+        new TTecLight(0.1f, 0.35f, scene_light_state.intensity, &c, &v, base, (TObjBase *)owner, tl_07);               \
         if (((TObjAction *)owner)->is_locally_controlled()) {                                                          \
             new INIT((TObjPlayer *)owner, tl_07);                                                                      \
         }                                                                                                              \
@@ -702,41 +702,41 @@ void create_technique_charge_light(u32 kind, void *owner) {
     s32 base = p->charge_speed + p->duration + 50;
     switch (kind) {
     case TECHNIQUE_GIFOIE:
-        CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireCharge)
+        CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireStoreEff)
         break;
     case TECHNIQUE_FOIE:
     case TECHNIQUE_RAFOIE:
-        CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireCharge)
+        CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireStoreEff)
         break;
     case TECHNIQUE_BARTA:
     case TECHNIQUE_GIBARTA:
-        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecIceCharge)
+        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecIceStoreEff)
         break;
     case TECHNIQUE_RABARTA:
-        CHARGE_LIGHT(1.0f, 0.3f, 0.7f, 1.0f, TTecIceCharge)
+        CHARGE_LIGHT(1.0f, 0.3f, 0.7f, 1.0f, TTecIceStoreEff)
         break;
     case TECHNIQUE_ZONDE:
     case TECHNIQUE_GIZONDE:
     case TECHNIQUE_RAZONDE:
-        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 0.3f, TTecThunderCharge)
+        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 0.3f, TTecThunderStoreEff)
         break;
     case TECHNIQUE_GRANTS:
     case TECHNIQUE_RESTA:
     case TECHNIQUE_ANTI:
     case TECHNIQUE_REVERSER:
-        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecLightCharge)
+        CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecLightStoreEff)
         break;
     case TECHNIQUE_DEBAND:
     case TECHNIQUE_JELLEN:
     case TECHNIQUE_ZALURE:
     case TECHNIQUE_RYUKER:
-        CHARGE_LIGHT(1.0f, 0.3f, 0.9f, 1.0f, TTecSupportCharge)
+        CHARGE_LIGHT(1.0f, 0.3f, 0.9f, 1.0f, TTecOtherStoreEff)
         break;
     case TECHNIQUE_SHIFTA:
-        CHARGE_LIGHT(1.0f, 0.9f, 0.3f, 1.0f, TTecSupportCharge)
+        CHARGE_LIGHT(1.0f, 0.9f, 0.3f, 1.0f, TTecOtherStoreEff)
         break;
     case TECHNIQUE_MEGID:
-        CHARGE_LIGHT(1.0f, 0.6f, 0.2f, 0.7f, TTecMegidCharge)
+        CHARGE_LIGHT(1.0f, 0.6f, 0.2f, 0.7f, TTecDarkStoreEff)
         break;
     }
 }

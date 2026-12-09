@@ -8,10 +8,10 @@ struct TObjPlayer;
 
 // Support technique charge effect: follows the casting player and spawns particles
 // until the charge ends.
-class TTecSupportCharge : public TObject {
+class TTecOtherStoreEff : public TObject {
 public:
-    TTecSupportCharge(TObjPlayer *actor, TObject *parent);
-    virtual ~TTecSupportCharge();
+    TTecOtherStoreEff(TObjPlayer *actor, TObject *parent);
+    virtual ~TTecOtherStoreEff();
     virtual void run_task();
     TObjPlayer *actor;
     Vec position;
@@ -19,6 +19,6 @@ public:
     s32 sound;
 };
 
-LAYOUT_ASSERT(TTecSupportCharge_size, sizeof(TTecSupportCharge) == 0x34);
+LAYOUT_ASSERT(TTecOtherStoreEff_size, sizeof(TTecOtherStoreEff) == 0x34);
 
 #endif

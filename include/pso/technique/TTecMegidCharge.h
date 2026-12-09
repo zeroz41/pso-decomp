@@ -8,10 +8,10 @@ class TObjPlayer;
 
 // The dark technique charge: spawns its three particles every 10 frames at
 // the caster m_actor while the charge flag 0x80 is set, up to 180 frames.
-class TTecMegidCharge : public TObject {
+class TTecDarkStoreEff : public TObject {
 public:
-    TTecMegidCharge(TObjPlayer *actor, TObject *parent);
-    virtual ~TTecMegidCharge();
+    TTecDarkStoreEff(TObjPlayer *actor, TObject *parent);
+    virtual ~TTecDarkStoreEff();
     virtual void run_task();
     TObjPlayer *m_actor;
     Vec m_position;
@@ -19,6 +19,6 @@ public:
     s32 m_sound_handle;
 };
 
-LAYOUT_ASSERT(TTecMegidCharge_size, sizeof(TTecMegidCharge) == 0x34);
+LAYOUT_ASSERT(TTecDarkStoreEff_size, sizeof(TTecDarkStoreEff) == 0x34);
 
 #endif

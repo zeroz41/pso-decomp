@@ -9,18 +9,18 @@
 
 __declspec(section ".data") u32 ice_technique_charge_particle_ids[2] = { 187, 188 };
 
-TTecIceCharge::TTecIceCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
+TTecIceStoreEff::TTecIceStoreEff(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     m_actor = actor;
     VecCopy(&m_position, &m_actor->body_center);
     m_age = 0;
     m_sound_handle = play_sound_effect(0x4002B21D, &m_position, 0, 0);
 }
 
-TTecIceCharge::~TTecIceCharge() {
+TTecIceStoreEff::~TTecIceStoreEff() {
     stop_sound_request(m_sound_handle);
 }
 
-void TTecIceCharge::run_task() {
+void TTecIceStoreEff::run_task() {
     ++m_age;
     if (m_age % 10 == 0) {
         for (int i = 0; i < 2; ++i) {

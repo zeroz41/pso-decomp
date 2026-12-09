@@ -9,10 +9,10 @@ class TEffIndFramePoly;
 // The visual of a telepipe (TTecLuker, TObjLuker): three looping particle effects on the ground
 // below it, tinted by the owner's slot, and a marker above it. run_task pauses them while every
 // player (or the camera) is far away.
-class TTelepipeEffect : public TObject {
+class TTecLukerEff : public TObject {
 public:
-    TTelepipeEffect(Vec *pos, u32 owner, TObject *parent);
-    virtual ~TTelepipeEffect();
+    TTecLukerEff(Vec *pos, u32 owner, TObject *parent);
+    virtual ~TTecLukerEff();
     virtual void run_task();
     TParticleCtrl *particles[3];
     TEffIndFramePoly *marker; // only outside split screen
@@ -20,6 +20,6 @@ public:
     Vec ground_pos; // csnVecterUnder(pos), else pos
 };
 
-LAYOUT_ASSERT(TTelepipeEffect_size, sizeof(TTelepipeEffect) == 0x44);
+LAYOUT_ASSERT(TTecLukerEff_size, sizeof(TTecLukerEff) == 0x44);
 
 #endif

@@ -120,36 +120,36 @@ s32 TTecGiZonde::find_chain_targets() {
     switch (band) {
     case 0:
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, 0.5f);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
         break;
     case 1:
         scale *= 1.2f;
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, scale);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
         break;
     case 2:
         scale *= 1.4f;
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, scale);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
         break;
     case 3:
         scale *= 1.2f;
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, scale);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
         break;
     case 4:
         scale *= 1.4f;
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, scale);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
         break;
     case 5:
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, 5.0f);
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, 0.5f);
         new TTecZondeEff(tl_07, &position, &d, 0x14000000, 20, len, 0.5f);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
-        new TTecZondeHitEffect(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x19F);
+        new TTecZondeEffSub(&e->bodies[targetList.records[0].flag].center, &position, tl_07, 0x188);
         break;
     }
     if (targetList.count == 1) {

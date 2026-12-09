@@ -2314,11 +2314,11 @@ force_active:
   - __dt__17TTecGrantsEffRingFv
   - __dt__13TTecGrantsEffFv
   - __dt__6TTecSEFv
-  - __dt__11TActorLightFv
-  - __dt__14TFireExplosionFv
+  - __dt__9TTecLightFv
+  - __dt__13TTecRaFoieEffFv
   - __dt__12TTecRestaEffFv
   - __dt__15TTecReverserEffFv
-  - __dt__18TTecZondeHitEffectFv
+  - __dt__15TTecZondeEffSubFv
   - __dt__13TOpeningMovieFv
   - __dt__12TEffIndirectFv
   - __dt__13TBoss7BreakUpFv
@@ -3084,11 +3084,11 @@ force_active:
   - __vt__11TTecAntiEff
   - __vt__8TTecBomb
   - __vt__17TTecGrantsEffRing
-  - __vt__11TActorLight
-  - __vt__14TFireExplosion
+  - __vt__9TTecLight
+  - __vt__13TTecRaFoieEff
   - __vt__12TTecRestaEff
   - __vt__15TTecReverserEff
-  - __vt__18TTecZondeHitEffect
+  - __vt__15TTecZondeEffSub
   - __vt__13TOpeningMovie
   - __vt__12TEffIndirect
   - __vt__13TBoss7BreakUp
@@ -4928,7 +4928,7 @@ force_active:
   - clear_part_flags__11TBoss6Type2Fv
   - clear_photon_blast_donations__Fv
   - clear_photon_blast_slots__10TObjPlayerFv
-  - clear_interacted__20TTelepipeSelectFieldFv
+  - clear_interacted__12TTecLukerColFv
   - clear_player_grav_flags__14TBoss6GravBallFv
   - clear_ref_if_destroyed__12TObjComputerFv
   - clear_render_deferred__7TObjectFv
@@ -5241,7 +5241,7 @@ force_active:
   - create_player_select_window__17TWindowSubComCardFv
   - create_quest_bgm_object__FP7TObjectUl
   - create_quest_list_window__19TQuestListChallengeFv
-  - __ct__14TFireExplosionFP3VecssP7TObjectf
+  - __ct__13TTecRaFoieEffFP3VecssP7TObjectf
   - create_result_window__16TObjOnlineEndingFv
   - create_result_windows__23TShopJudgmentItemWindowFv
   - create_right_hand__19PlayerHandParticlesFP8TObjBase
@@ -6356,7 +6356,7 @@ force_active:
   - get_part_group__12TBoss3VoloptFl
   - get_part_id__12TBoss3VoloptFl
   - get_particle__20TPlayerParticleOwnerFv
-  - get_interacted__20TTelepipeSelectFieldFv
+  - get_interacted__12TTecLukerColFv
   - is_mode_plate_faded_in__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - get_player__11TPlayerSoulFv
   - get_battle_param_movement__Fll
@@ -13339,7 +13339,7 @@ force_active:
   - render__16TObjCityElevatorFv
   - render__13TObjEvtPlayerFv
   - render__17TTecGrantsEffRingFv
-  - render__14TFireExplosionFv
+  - render__13TTecRaFoieEffFv
   - render__16TWindowConditionFv
   - render__13TOpeningMovieFv
   - render__22TBoss8DragonLeaderPartFv
@@ -14016,11 +14016,11 @@ force_active:
   - run_task__17TTecGrantsEffRingFv
   - run_task__13TTecGrantsEffFv
   - run_task__6TTecSEFv
-  - run_task__11TActorLightFv
-  - run_task__14TFireExplosionFv
+  - run_task__9TTecLightFv
+  - run_task__13TTecRaFoieEffFv
   - run_task__12TTecRestaEffFv
   - run_task__15TTecReverserEffFv
-  - run_task__18TTecZondeHitEffectFv
+  - run_task__15TTecZondeEffSubFv
   - run_task__16TWindowConditionFv
   - run_task__13TOpeningMovieFv
   - run_task__24TBoss7DeRolLeCLaserTrailFv
@@ -15080,7 +15080,7 @@ force_active:
   - spawn_player_hit_effects__14TBoss6PlotFalzFv
   - spawn_player_tombstones2__Fv
   - spawn_poison_effect__10TObjActionFl
-  - spawn_rafoie_explosion_bursts__14TFireExplosionFv
+  - spawn_rafoie_explosion_bursts__13TTecRaFoieEffFv
   - spawn_random_effect__11TBoss4Type3Fv
   - spawn_recipe_particles__14TItemEffShieldFv
   - spawn_recoil_dust__14TObjEneBm5WolfFP3Vec

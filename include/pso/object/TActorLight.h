@@ -9,12 +9,12 @@ class TObjBase;
 
 // A light task tied to `source` for `duration` frames: its direction and scalars move from the
 // scene light towards `desired`, `peak` and `intensity` for the first half, then back.
-class TActorLight : public TObject {
+class TTecLight : public TObject {
 public:
-    TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source,
-                TObject *parent);
-    TActorLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent);
-    virtual ~TActorLight();
+    TTecLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source,
+              TObject *parent);
+    TTecLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent);
+    virtual ~TTecLight();
     virtual void run_task();
     s32 duration;
     u32 phase;
@@ -30,7 +30,7 @@ public:
     u8 pad_62[0x2];
 };
 
-LAYOUT_ASSERT(TActorLight_size, sizeof(TActorLight) == 0x64);
+LAYOUT_ASSERT(TTecLight_size, sizeof(TTecLight) == 0x64);
 
 // Moves `center` `distance` units toward the camera into `out`.
 void offset_point_toward_camera(Vec *center, Vec *out, f32 distance);

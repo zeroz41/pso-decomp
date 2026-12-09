@@ -43,7 +43,7 @@ void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos) {
     VecCopy(&info.position, pos);
     info.hits = 10;
     new TExplosionCollider(tl_05, &info);
-    new TFireExplosion(10.0f, &info.position, 0, tl_particle);
+    new TTecRaFoieEff(10.0f, &info.position, 0, tl_particle);
 }
 
 void spawn_nug2000_hit_explosion(s32 item_id, ActorBodyHit *hit, Vec *velocity) {

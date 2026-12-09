@@ -186,12 +186,12 @@ void spawn_mirror_pair(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase
 }
 
 void weapon_fire_explosion_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase) {
-    TFireExplosion *obj;
+    TTecRaFoieEff *obj;
     if (phase == 0) {
         spawn_particle_effect(&player->body_center, 105);
     }
     if (phase == 1) {
-        obj = new TFireExplosion(10.0f, pos, 0, tl_particle);
+        obj = new TTecRaFoieEff(10.0f, pos, 0, tl_particle);
         if (obj != NULL) {
             obj->scale.x = 0.6f;
             obj->scale.y = 0.6f;

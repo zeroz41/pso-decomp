@@ -15,7 +15,7 @@ public:
 };
 
 TItem *create_nug2000_bazooka(TItemData *item);
-// The shot's explosion at pos: a TExplosionCollider with the weapon's status and a TFireExplosion.
+// The shot's explosion at pos: a TExplosionCollider with the weapon's status and a TTecRaFoieEff.
 void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos);
 // The wall_effect: the explosion where the shot hits a wall.
 void spawn_nug2000_wall_explosion(s32 item_id, const Vec *pos, Vec *velocity);

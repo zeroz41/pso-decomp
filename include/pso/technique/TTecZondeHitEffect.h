@@ -6,10 +6,10 @@
 
 // Zonde/Gizonde hit effect: spawns a particle effect at the struck point and
 // lives for 70 frames.
-class TTecZondeHitEffect : public TObject {
+class TTecZondeEffSub : public TObject {
 public:
-    TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id);
-    virtual ~TTecZondeHitEffect();
+    TTecZondeEffSub(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id);
+    virtual ~TTecZondeEffSub();
     virtual void run_task();
 
     Vec m_hit_pos;
@@ -19,6 +19,6 @@ public:
     s32 m_effect_id;
 };
 
-LAYOUT_ASSERT(TTecZondeHitEffect_size, sizeof(TTecZondeHitEffect) == 0x40);
+LAYOUT_ASSERT(TTecZondeEffSub_size, sizeof(TTecZondeEffSub) == 0x40);
 
 #endif

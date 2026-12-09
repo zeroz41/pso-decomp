@@ -98,7 +98,7 @@ s32 TItemWeapon::is_special_attack() {
 void TItemWeapon::spawn_light_task() {
     Vec direction = weapon_light_direction;
     NJS_ARGB color = weapon_light_color;
-    new TActorLight(0.2f, &color, &direction, 1, owner, tl_07);
+    new TTecLight(0.2f, &color, &direction, 1, owner, tl_07);
 }
 
 void TItemWeapon::restore_action_type() {

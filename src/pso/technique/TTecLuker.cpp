@@ -130,11 +130,11 @@ void G_SetTelepipeState_6x68::send() {
     send_subcommand(this);
 }
 
-s32 TTelepipeSelectField::get_interacted() {
+s32 TTecLukerCol::get_interacted() {
     return interacted;
 }
 
-void TTelepipeSelectField::clear_interacted() {
+void TTecLukerCol::clear_interacted() {
     interacted = 0;
 }
 
@@ -360,12 +360,12 @@ void TTecLuker::run_task() {
 
 void TTecLuker::setup_telepipe_field() {
     s32 id = source->get_entity_id();
-    visual = new TTelepipeEffect(&pipe_pos, id, tl_07);
+    visual = new TTecLukerEff(&pipe_pos, id, tl_07);
     phase = PHASE_OPEN;
     if (field != NULL) {
         field->set_position_from(&pipe_pos);
     } else {
-        field = new TTelepipeSelectField(&pipe_pos, tl_05, 0);
+        field = new TTecLukerCol(&pipe_pos, tl_05, 0);
     }
     if (traveller == source->get_entity_id()) {
         s16 room;
@@ -387,7 +387,7 @@ void TTecLuker::apply_to_target(TObjAction *target) {
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
 
-TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(parent) {
+TTecLukerEff::TTecLukerEff(Vec *at, u32 id, TObject *parent) : TObject(parent) {
     Vec v;
     Vec v2;
     long long off;
@@ -431,7 +431,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
     }
 }
 
-TTelepipeEffect::~TTelepipeEffect() {
+TTecLukerEff::~TTecLukerEff() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (is_parents_unqueued(particles[i])) {
@@ -445,7 +445,7 @@ TTelepipeEffect::~TTelepipeEffect() {
     }
 }
 
-void TTelepipeEffect::run_task() {
+void TTecLukerEff::run_task() {
     f32 dist_sq;
     f32 nearest_sq = 10000.0f;
     s32 j = get_current_floor_area();
@@ -677,7 +677,7 @@ void TTecLuker::apply_all_players() {
     } while (i < 4);
 }
 
-TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjColli(parent) {
+TTecLukerCol::TTecLukerCol(Vec *pos, TObject *parent, s32 always) : TObjColli(parent) {
     VecCopy(&position, pos);
     init_collision_body_parts(this, &telepipe_field_collision_body_template, 1);
     set_actor_flags(ACTOR_FLAG_OBJECT);
@@ -687,13 +687,13 @@ TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always
     always_selectable = always;
 }
 
-TTelepipeSelectField::~TTelepipeSelectField() {
+TTecLukerCol::~TTecLukerCol() {
     unregister_object_by_id();
     free_collision_body_parts(this);
     interacted = 0;
 }
 
-void TTelepipeSelectField::run_task() {
+void TTecLukerCol::run_task() {
     if (is_split_screen()) {
         if (always_selectable != 0) {
             submit_cursor_candidate(this, -1);
@@ -707,6 +707,6 @@ void TTelepipeSelectField::run_task() {
     }
 }
 
-void TTelepipeSelectField::interact(u16) {
+void TTecLukerCol::interact(u16) {
     interacted = 1;
 }

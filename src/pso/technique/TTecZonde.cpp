@@ -112,7 +112,7 @@ void TTecZonde::run_task() {
             break;
         }
         if (band != 5) {
-            new TTecZondeHitEffect(&segs[0].start, &t->position, tl_07, 0x19F);
+            new TTecZondeEffSub(&segs[0].start, &t->position, tl_07, 0x19F);
         }
         {
             s32 h;

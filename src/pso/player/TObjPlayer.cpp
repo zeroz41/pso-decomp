@@ -3133,7 +3133,7 @@ void TObjPlayer::spawn_level_change_feedback(const char *message) {
     player_feedback_light_color.r = player_feedback_light_color.a = player_one;
     player_feedback_light_color.g = player_feedback_light_green;
     player_feedback_light_color.b = player_feedback_light_blue;
-    new TActorLight(player_feedback_light_step, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
+    new TTecLight(player_feedback_light_step, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
     publish_actor_light_scalars(get_entity_id(), player_one, player_half);
 }
 

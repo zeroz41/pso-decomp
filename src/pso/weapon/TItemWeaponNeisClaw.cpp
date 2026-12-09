@@ -139,7 +139,7 @@ void TObjPlayer::spawn_fire_explosion(TItemWeapon *weapon, const Vec *position) 
     VecCopy(&info.position, position);
     info.hits = 10;
     new TExplosionCollider(tl_05, &info);
-    new TFireExplosion(10.0f, &info.position, 0, tl_particle);
+    new TTecRaFoieEff(10.0f, &info.position, 0, tl_particle);
 }
 
 void TObjPlayer::spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity) {

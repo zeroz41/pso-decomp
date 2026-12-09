@@ -104,7 +104,7 @@ void TObjLuker::run_task() {
         if (p->telepipe.is_placed()) {
             this->warp_active = 1;
             if (this->effect_pending != 0 && this->effect == NULL) {
-                this->effect = new TTelepipeEffect(&this->position, this->owner_id, tl_07);
+                this->effect = new TTecLukerEff(&this->position, this->owner_id, tl_07);
                 this->effect_pending = 0;
             }
             play_persistent_sound(0x4002B219, this, &this->position, 0, 0);

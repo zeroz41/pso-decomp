@@ -3291,7 +3291,7 @@ void TObjPlayer::start_attack_preparation() {
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;
         player_feedback_light_color.b = 1.0f;
-        new TActorLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
+        new TTecLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
         publish_actor_light_scalars(this->get_entity_id(), 1.0f, 0.5f);
         this->play_sound_if_on_floor(0x1AD1C);
         break;
@@ -3303,7 +3303,7 @@ void TObjPlayer::start_attack_preparation() {
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;
         player_feedback_light_color.b = 1.0f;
-        new TActorLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
+        new TTecLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
         publish_actor_light_scalars(this->get_entity_id(), 1.0f, 0.5f);
         this->play_sound_if_on_floor(0x1AD1D);
         break;
