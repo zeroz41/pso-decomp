@@ -60,7 +60,7 @@ void destroy_golla_photon_blast_model(void) {
     golla_photon_blast_buffer_pair = NULL;
 }
 
-TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBase() {
     Vec pos;
     TObjColli *owner_object;
     m_name = class_name;

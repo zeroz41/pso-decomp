@@ -6,7 +6,7 @@
 
 // The Pilla photon blast summon: it raises a pillar of lasers around its
 // summoner and hits every player in battle.
-class TPhotonPilla : public TPhotonBlastSummon {
+class TPhotonPilla : public TPhotonBase {
 public:
     static const char *class_name;
 

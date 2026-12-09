@@ -5,7 +5,7 @@
 #include "pso/effect/photon/TPhotonConcentrate.h"
 
 // Golla, the photon blast summon that fires concentrated beams at the nearest enemy in front of its owner.
-class TPhotonGolla : public TPhotonBlastSummon {
+class TPhotonGolla : public TPhotonBase {
 public:
     static const char *class_name;
 

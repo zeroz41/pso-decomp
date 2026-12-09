@@ -5,7 +5,7 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 
 // Mylla, the photon blast summon that comes with Youlla and strikes the area around its owner.
-class TPhotonMylla : public TPhotonBlastSummon {
+class TPhotonMylla : public TPhotonBase {
 public:
     static const char *class_name;
 

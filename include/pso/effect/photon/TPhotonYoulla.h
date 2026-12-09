@@ -6,7 +6,7 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 
 // Youlla, the photon blast summon that plays the attachment effects of blast 6 and fades out.
-class TPhotonYoulla : public TPhotonBlastSummon {
+class TPhotonYoulla : public TPhotonBase {
 public:
     static const char *class_name;
 

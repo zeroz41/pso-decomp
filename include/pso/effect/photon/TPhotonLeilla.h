@@ -5,7 +5,7 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 
 // Leilla, the photon blast summon of blast 4.
-class TPhotonLeilla : public TPhotonBlastSummon {
+class TPhotonLeilla : public TPhotonBase {
 public:
     static const char *class_name;
 

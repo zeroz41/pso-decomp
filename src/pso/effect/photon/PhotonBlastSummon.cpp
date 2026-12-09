@@ -123,7 +123,7 @@ void queue_photon_blast_support(u32 identity, s32 kind, s32 allow_duplicate) {
     queue_photon_blast_hit(identity, kind, allow_duplicate, 1.0f);
 }
 
-void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
+void TPhotonBase::begin_photon_summon_camera(s8 script) {
     CameraPlayback playback;
     playback.index = script;
     playback.bank = (s8)(get_current_floor_area() == AREA_DARK_FALZ);
@@ -142,7 +142,7 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
 #pragma push
 #pragma inline_depth(1)
 
-void TPhotonBlastSummon::update_camera_pose(f32 speed) {
+void TPhotonBase::update_camera_pose(f32 speed) {
     CameraParams parameters;
     approach_vector_fixed_distance(&camera_position, &camera_position_goal, &camera_position, 0.48f);
     approach_vector_fixed_distance(&camera_target, &camera_target_goal, &camera_target, 0.55f);
@@ -200,18 +200,18 @@ void publish_photon_blast_joint_origins(NJS_OBJECT *) {
 
 #pragma pop
 
-void TPhotonBlastSummon::clear_photon_blast_joint_callback() {
+void TPhotonBase::clear_photon_blast_joint_callback() {
     set_chunk_model_node_callback(0);
 }
 
-void TPhotonBlastSummon::set_photon_blast_joint_callback() {
+void TPhotonBase::set_photon_blast_joint_callback() {
     photon_blast_joint_index = 0;
     photon_blast_joint_origins[0].list = attachments;
     photon_blast_joint_origins[0].count = attachment_count;
     set_chunk_model_node_callback(publish_photon_blast_joint_origins);
 }
 
-void TPhotonBlastSummon::update_photon_blast_attachments() {
+void TPhotonBase::update_photon_blast_attachments() {
     u32 i;
     PhotonBlastAttachment *e;
     for (i = 0; i < attachment_count; i++) {
@@ -229,13 +229,13 @@ void TPhotonBlastSummon::update_photon_blast_attachments() {
     }
 }
 
-void TPhotonBlastSummon::free_photon() {
+void TPhotonBase::free_photon() {
     void *m = attachments;
     if (m)
         ::operator delete[](m);
 }
 
-void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
+void TPhotonBase::spawn_photon_blast_attachment_effects(s32 kind) {
     PhotonBlastEffectSet *set = &photon_blast_attachment_table[kind];
     attachment_count = set->attachment_count;
     if (attachment_count != 0) {
@@ -286,15 +286,15 @@ void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
     }
 }
 
-void TPhotonBlastSummon::restore_fog() {
+void TPhotonBase::restore_fog() {
     TFogCtrl::update_all(0);
 }
 
-void TPhotonBlastSummon::apply_fog() {
+void TPhotonBase::apply_fog() {
     TFogCtrl::apply_all(63, 0);
 }
 
-void TPhotonBlastSummon::update_if_active() {
+void TPhotonBase::update_if_active() {
     if (!(summon_flags & PHOTON_SUMMON_ANOTHER_FOLLOWS)) {
         restore_camera();
         show_sky();
@@ -306,7 +306,7 @@ void TPhotonBlastSummon::update_if_active() {
     }
 }
 
-void TPhotonBlastSummon::enter_scene() {
+void TPhotonBase::enter_scene() {
     setup_photon_blast_camera();
     hide_sky();
     apply_fog();
@@ -316,21 +316,21 @@ void TPhotonBlastSummon::enter_scene() {
     }
 }
 
-void TPhotonBlastSummon::show_sky() {
+void TPhotonBase::show_sky() {
     TScene::set_ready();
     if (TSceneSora::instance != 0) {
         TSceneSora::sky_active_flag = 1;
     }
 }
 
-void TPhotonBlastSummon::hide_sky() {
+void TPhotonBase::hide_sky() {
     TScene::reset_counter();
     if (TSceneSora::instance != 0) {
         TSceneSora::sky_active_flag = 0;
     }
 }
 
-void TPhotonBlastSummon::update_state() {
+void TPhotonBase::update_state() {
     switch (camera_state) {
     case PHOTON_BLAST_SUMMON_CAMERA_EASE_IN:
         update_camera_pose(1.0f);
@@ -344,12 +344,12 @@ void TPhotonBlastSummon::update_state() {
     }
 }
 
-void TPhotonBlastSummon::restore_camera() {
+void TPhotonBase::restore_camera() {
     restore_player_cameras();
     TCameraCtrl::release_photon_blast_camera();
 }
 
-void TPhotonBlastSummon::setup_photon_blast_camera() {
+void TPhotonBase::setup_photon_blast_camera() {
     Vec position = { -3.0f, 6.7f, 11.0f };
     Vec position_goal = { -9.0f, 58.0f, 32.0f };
     Vec target = { 0.0f, 8.0f, 0.0f };
@@ -393,11 +393,11 @@ void TPhotonBlastSummon::setup_photon_blast_camera() {
     }
 }
 
-TPhotonBlastSummon::~TPhotonBlastSummon() {
+TPhotonBase::~TPhotonBase() {
     attachments = 0;
 }
 
-TPhotonBlastSummon::TPhotonBlastSummon() : TObjMotion(tl_06) {
+TPhotonBase::TPhotonBase() : TObjMotion(tl_06) {
     this->camera_script = 0;
     this->attachment_count = 0;
     this->blast_kind = 0;

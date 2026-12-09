@@ -4,7 +4,7 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 
 // Farlla, the photon blast summon that strikes every enemy inside its collision body.
-class TPhotonFarlla : public TPhotonBlastSummon {
+class TPhotonFarlla : public TPhotonBase {
 public:
     static const char *class_name;
 

@@ -72,7 +72,7 @@ void destroy_pilla_photon_blast_model(void) {
     pilla_photon_blast_model = NULL;
 }
 
-TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBase() {
     m_name = class_name;
     blast_kind = PHOTON_BLAST_PILLA;
     VecCopy(&position, &params->position);

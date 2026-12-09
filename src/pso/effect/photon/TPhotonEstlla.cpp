@@ -61,7 +61,7 @@ void destroy_estlla_photon_blast_model(void) {
     estlla_photon_blast_model = NULL;
 }
 
-TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBase() {
     TObjColli *owner;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_ESTLLA;

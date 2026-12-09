@@ -53,7 +53,7 @@ void destroy_farlla_photon_blast_model(void) {
     farlla_photon_blast_model_buffers = NULL;
 }
 
-TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBase() {
     Vec pos;
     TObjColli *owner_object;
     m_name = class_name;
