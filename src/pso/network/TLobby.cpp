@@ -14,7 +14,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
-#include "pso/network/TLobbyIdleTimer.h"
+#include "pso/network/TDialCut.h"
 #include "pso/system/date.h"
 #include "pso/system/memory.h"
 #include "pso/system/byteswap.h"
@@ -209,19 +209,19 @@ char player_joined_message[128];
 char lobby_idle_timeout_text_buffer[256];
 char lobby_scroll_text_buffer[0x1000];
 
-// CodeWarrior: the idle timer's vtable and destructor are laid out by hand.
+// CodeWarrior: TDialCut's vtable and destructor are laid out by hand.
 #ifdef __MWERKS__
-void *__vt__15TLobbyIdleTimer[6] = { 0,
-                                     0,
-                                     (void *)__dt__15TLobbyIdleTimerFv,
-                                     (void *)run_task__15TLobbyIdleTimerFv,
-                                     (void *)render__15TLobbyIdleTimerFv,
-                                     (void *)render_shadows__7TObjectFv };
+void *__vt__8TDialCut[6] = { 0,
+                             0,
+                             (void *)__dt__8TDialCutFv,
+                             (void *)run_task__8TDialCutFv,
+                             (void *)render__8TDialCutFv,
+                             (void *)render_shadows__7TObjectFv };
 
 extern "C" {
-void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
+void *__dt__8TDialCutFv(void *object, s16 dtor_flags) {
     if (object != NULL) {
-        *(void ***)((s8 *)object + 0x18) = __vt__15TLobbyIdleTimer;
+        *(void ***)((s8 *)object + 0x18) = __vt__8TDialCut;
         __dt__7TObjectFv(object, 0);
         if (dtor_flags > 0) {
             TObject::operator delete(object);
@@ -231,7 +231,7 @@ void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
 }
 }
 #else
-TLobbyIdleTimer::~TLobbyIdleTimer() {}
+TDialCut::~TDialCut() {}
 #endif
 
 TQuestThread *create_quest_stats_thread(s32 label) {
@@ -388,7 +388,7 @@ void TLobby::send_game_character() {
                                                  choice_search_config, blocked_senders, auto_reply, c);
 }
 
-void TLobbyIdleTimer::run_task() {
+void TDialCut::run_task() {
     NJS_POINT2 tmp = idle_timeout_window_size[0];
     DateStamp ds;
     u32 allowed;
@@ -438,7 +438,7 @@ void TLobbyIdleTimer::run_task() {
     }
 }
 
-TLobbyIdleTimer::TLobbyIdleTimer(TObject *parent) : TObject(parent) {
+TDialCut::TDialCut(TObject *parent) : TObject(parent) {
     DateStamp date;
     getDateStamp(&date);
     DateToSeconds(&date, &now);
@@ -2598,7 +2598,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
         reset_controller_input_state();
         getDateStamp(&date);
         DateToSeconds(&date, &date_seconds);
-        new TLobbyIdleTimer(parent);
+        new TDialCut(parent);
         join_state_flag = 1;
         win = create_dialing_message_window(get_connection_message_text(TEXT_CONNECTION_MESSAGES_CONNECTING_TO_DNS), 1);
         switch (lobby_server_choice_stub()) {

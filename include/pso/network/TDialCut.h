@@ -1,10 +1,10 @@
-#ifndef PSO_NETWORK_TLOBBYIDLETIMER_H
-#define PSO_NETWORK_TLOBBYIDLETIMER_H
+#ifndef PSO_NETWORK_TDIALCUT_H
+#define PSO_NETWORK_TDIALCUT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-// The lobby idle timer: run_task warns when the idle limit is near and ends the session at it.
-class TLobbyIdleTimer : public TObject {
+// Cuts the line when the player stays idle: run_task warns near the idle limit and ends the session at it.
+class TDialCut : public TObject {
 public:
     // state: WARNING once the "(No.121) Your controller was inactive" window is shown, 30 seconds before
     // the limit; any input goes back to COUNTING.
@@ -13,8 +13,8 @@ public:
         STATE_WARNING = 1,
     };
 
-    TLobbyIdleTimer(TObject *parent);
-    virtual ~TLobbyIdleTimer();
+    TDialCut(TObject *parent);
+    virtual ~TDialCut();
     virtual void run_task();
     virtual void render();
 
@@ -25,7 +25,7 @@ public:
     u8 pad_29[0x3];
 };
 
-LAYOUT_ASSERT(TLobbyIdleTimer_size, sizeof(TLobbyIdleTimer) == 0x2C);
+LAYOUT_ASSERT(TDialCut_size, sizeof(TDialCut) == 0x2C);
 
 // The idle time allowed for the client, from its character's idle timeout setting.
 s32 get_idle_timeout_limit(u32 client_id);
@@ -34,9 +34,9 @@ s32 get_idle_timeout_limit(u32 client_id);
 // also declared by their linker names for the table.
 #ifdef __MWERKS__
 extern "C" {
-void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags);
-void run_task__15TLobbyIdleTimerFv();
-void render__15TLobbyIdleTimerFv();
+void *__dt__8TDialCutFv(void *object, s16 dtor_flags);
+void run_task__8TDialCutFv();
+void render__8TDialCutFv();
 }
 #endif
 

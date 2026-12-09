@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/network/client_id.h"
 #include "pso/network/TLobby.h"
-#include "pso/network/TLobbyIdleTimer.h"
+#include "pso/network/TDialCut.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/MusicControl.h"
