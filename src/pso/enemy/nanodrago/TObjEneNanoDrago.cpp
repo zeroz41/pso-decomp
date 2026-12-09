@@ -581,7 +581,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
             play_persistent_sound(0x4003AD1E, this, &position, 0, 0);
             if (frame >= 20.0f) {
                 capture_beam_origins();
-                new TObjNanoDragoSingleBeam(&beamOrigins[0], &target->body_center, !(actorFlags & 0x01000000), this);
+                new TObjEneNanoDragoBeam(&beamOrigins[0], &target->body_center, !(actorFlags & 0x01000000), this);
                 spawn_beam_particle(0);
                 play_sound_effect(0x4003A527, &position, 0, 0);
                 state = SINGLE_BEAM_STEP_HOLD;

@@ -28,7 +28,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
-TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
+TObjEneNanoDragoBeam::TObjEneNanoDragoBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
     : TObjColli(tl_06) {
     Angle3 angle;
     f32 s;
@@ -58,7 +58,7 @@ TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s
     }
 }
 
-TObjNanoDragoSingleBeam::~TObjNanoDragoSingleBeam() {
+TObjEneNanoDragoBeam::~TObjEneNanoDragoBeam() {
     if (effect != NULL) {
         effect->queue_destruction();
         effect = NULL;
@@ -69,7 +69,7 @@ TObjNanoDragoSingleBeam::~TObjNanoDragoSingleBeam() {
     }
 }
 
-void TObjNanoDragoSingleBeam::run_task() {
+void TObjEneNanoDragoBeam::run_task() {
     TObjColli *shooter;
     s32 i;
     TObjPlayer *player;
@@ -109,7 +109,7 @@ void TObjNanoDragoSingleBeam::run_task() {
     }
 }
 
-s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
+s32 TObjEneNanoDragoBeam::snap_to_ground(Vec *origin) {
     CsnHit *hit = csnVecterUnder(origin, 0x16EF);
     if (hit == NULL) {
         return 0;
@@ -118,7 +118,7 @@ s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
     return 1;
 }
 
-void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjAction *target, TObjColli *shooter) {
+void TObjEneNanoDragoBeam::hit_object_in_radius(TObjAction *target, TObjColli *shooter) {
     if (target == NULL) {
         return;
     }

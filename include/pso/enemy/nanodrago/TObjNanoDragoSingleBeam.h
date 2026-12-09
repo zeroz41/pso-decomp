@@ -9,10 +9,10 @@ class TObjEneNanoDrago;
 
 // The straight beam TObjEneNanoDrago::update_single_beam_state fires at its target. On the
 // ground it also drags a trail effect along the floor under the beam.
-class TObjNanoDragoSingleBeam : public TObjColli {
+class TObjEneNanoDragoBeam : public TObjColli {
 public:
-    TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner);
-    virtual ~TObjNanoDragoSingleBeam();
+    TObjEneNanoDragoBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner);
+    virtual ~TObjEneNanoDragoBeam();
     virtual void run_task();
     // Moves origin onto the ground straight below it; 0 when there is none.
     s32 snap_to_ground(Vec *origin);
@@ -31,6 +31,6 @@ public:
     u8 pad_FE[0x2];
 };
 
-LAYOUT_ASSERT(TObjNanoDragoSingleBeam_size, sizeof(TObjNanoDragoSingleBeam) == 0x100);
+LAYOUT_ASSERT(TObjEneNanoDragoBeam_size, sizeof(TObjEneNanoDragoBeam) == 0x100);
 
 #endif

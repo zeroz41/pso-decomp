@@ -2219,7 +2219,7 @@ force_active:
   - __dt__21TObjEneDarkGunnerBeamFv
   - __dt__19TObjEneMe1GeeLeaderFv
   - __dt__20TAttackTrace_PolygonFv
-  - __dt__23TObjNanoDragoSingleBeamFv
+  - __dt__20TObjEneNanoDragoBeamFv
   - __dt__21TFontPlayerStatusHelpFv
   - __dt__18TItemEffArmorPulseFv
   - __dt__19TItemEffEquipAnchorFv
@@ -3023,7 +3023,7 @@ force_active:
   - __vt__21TObjEneDarkGunnerBeam
   - __vt__11TObjEneZako
   - __vt__12TAppearAlpha
-  - __vt__23TObjNanoDragoSingleBeam
+  - __vt__20TObjEneNanoDragoBeam
   - __vt__18TItemEffArmorPulse
   - __vt__19TItemEffEquipAnchor
   - __vt__19TItemEffShieldPulse
@@ -6595,7 +6595,7 @@ force_active:
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
   - hide_title_layers_and_release__FP6TTitle
-  - hit_object_in_radius__23TObjNanoDragoSingleBeamFP10TObjActionP9TObjColli
+  - hit_object_in_radius__20TObjEneNanoDragoBeamFP10TObjActionP9TObjColli
   - hit_target_in_range__23TObjEneMorfosGroundShotFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
   - hook__13TItemEffLavisFv
@@ -13998,7 +13998,7 @@ force_active:
   - run_task__21TEffSunShineCollisionFv
   - run_task__12TEffSunShineFv
   - run_task__21TObjEneDarkGunnerBeamFv
-  - run_task__23TObjNanoDragoSingleBeamFv
+  - run_task__20TObjEneNanoDragoBeamFv
   - run_task__21TFontPlayerStatusHelpFv
   - run_task__18TItemEffArmorPulseFv
   - run_task__19TItemEffEquipAnchorFv
@@ -14798,7 +14798,7 @@ force_active:
   - slime_tail_attack_zero_vec
   - slot_entity_dispatcher_instance
   - smpcmp
-  - snap_to_ground__23TObjNanoDragoSingleBeamFP3Vec
+  - snap_to_ground__20TObjEneNanoDragoBeamFP3Vec
   - snap_to_ground__11TBoss6Type2Fv
   - snap_to_ground__23TObjEneMorfosGroundShotFP3Vec
   - snap_to_ground__21TObjEneRe7BeruraPunchFv
