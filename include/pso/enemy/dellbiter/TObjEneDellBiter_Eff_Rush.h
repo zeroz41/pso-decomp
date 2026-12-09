@@ -4,16 +4,16 @@
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx/GeoTypes.h>
 class TObjBase;
-class TObjChara;
+class TObjAction;
 
 class TObjEneDellBiter_Eff_Rush : public TObject {
 public:
     static const char *class_name;
-    TObjEneDellBiter_Eff_Rush(TObject *, TObjBase *, TObjChara *, f32);
+    TObjEneDellBiter_Eff_Rush(TObject *, TObjBase *, TObjAction *, f32);
     virtual ~TObjEneDellBiter_Eff_Rush();
     virtual void render();
     virtual void run_task();
-    TObjChara *target;
+    TObjAction *target;
     Vec direction;
     f32 strength;
     s32 pad_30;

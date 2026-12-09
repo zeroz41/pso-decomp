@@ -261,7 +261,7 @@ void TObjEneNanoDrago::run_task() {
         run_demo_task();
         return;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     release_destroyed_target();
     update_proximity_state();
     if (mode != next_action) {
@@ -1051,7 +1051,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     refresh_collision_body_centers();
 }
 
-void TObjEneNanoDrago::trigger_hit_camera_shake(TObjChara *victim) {
+void TObjEneNanoDrago::trigger_hit_camera_shake(TObjAction *victim) {
     if ((victim == get_player_by_client_id(0)) && (cameraShakeCooldown <= 0)) {
         cameraShakeCooldown = 30;
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
@@ -1087,7 +1087,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
     }
 }
 
-void TObjEneNanoDrago::add_target_in_front_arc(TObjChara *candidate) {
+void TObjEneNanoDrago::add_target_in_front_arc(TObjAction *candidate) {
     f32 dx;
     int heading;
     if ((((beamTargetCount < 12) && (candidate != 0)) && (candidate != this)) &&
@@ -1197,7 +1197,7 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
 #pragma pop
 
 s32 TObjEneNanoDrago::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }

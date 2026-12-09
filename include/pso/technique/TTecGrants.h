@@ -8,7 +8,7 @@
 struct TTecGrants : public TTecCircle {
     TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level);
     virtual ~TTecGrants();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     TargetCursorList targets;
     s32 frames;

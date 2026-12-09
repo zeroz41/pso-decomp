@@ -126,32 +126,32 @@ void TTecRaBarta::play_cast_sound() {
 
     switch (this->band) {
     case 0:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, 0x100, 0);
         }
         return;
     case 1:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         return;
     case 2:
     case 3:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x180, 0);
         }
         break;
     case 4:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x250, 0);
         }
         break;
     case 5:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x100, 0);
@@ -174,7 +174,7 @@ void TTecRaBarta::calc_parameters() {
     }
 }
 
-void TTecRaBarta::apply_to_target(TObjChara *target) {
+void TTecRaBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {

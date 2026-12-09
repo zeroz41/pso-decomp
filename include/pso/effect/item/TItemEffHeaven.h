@@ -6,7 +6,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 
 class TParticleCtrl;
-class TObjChara;
+class TObjAction;
 struct TObjPlayer;
 
 // Heaven Punisher's strike on one locked target: a glow on the target's
@@ -19,7 +19,7 @@ public:
     virtual void run_task();
 
     u16 target_id;
-    TObjChara *target; // looked up again each frame
+    TObjAction *target; // looked up again each frame
     s32 body_index;
     s32 frame;
     TParticleCtrl *emitters[3];

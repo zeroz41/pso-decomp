@@ -354,7 +354,7 @@ void TObjEneDubchik::run_task() {
         return;
     }
     load_params();
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     release_destroyed_target();
     update_proximity_state();
     if (mode != next_action) {
@@ -466,7 +466,7 @@ void TObjEneDubchik::render() {
 void TObjEneDubchik::run_demo_task() {}
 
 void TObjEneDubchik::update_proximity_state() {
-    TObjChara *current_target;
+    TObjAction *current_target;
     switch (this->mode) {
     case MODE_RETURN_HOME:
     case MODE_WAIT:
@@ -488,7 +488,7 @@ void TObjEneDubchik::update_proximity_state() {
             if ((parameters[0] >= 0.0f) && (this->random_ratio() < 0.35f)) {
                 this->targetId = pick_random_nearby_player(150.0f);
                 if (this->targetId != NO_ENTITY_ID) {
-                    target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
+                    target = static_cast<TObjAction *>(find_active_entity_by_id(this->targetId));
                     this->update_if_active(MODE_SHOOT);
                     return;
                 }
@@ -1111,7 +1111,7 @@ void TObjEneDubchik::apply_broken_part_visibility() {
 }
 
 s32 TObjEneDubchik::update_shock_clock() {
-    if (TObjChara::update_shock_clock() != 0) {
+    if (TObjAction::update_shock_clock() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -1119,7 +1119,7 @@ s32 TObjEneDubchik::update_shock_clock() {
 }
 
 s32 TObjEneDubchik::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }

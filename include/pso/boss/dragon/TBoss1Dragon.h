@@ -19,7 +19,7 @@ class TObject;
 class TBoss1DragonColli;
 class TBoss1DragonAttackCollider;
 class TObjBoss1MokoHill_SoloM;
-class TObjChara;
+class TObjAction;
 struct TObjPlayer;
 struct ControllerInputContext;
 
@@ -465,7 +465,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
 
 void get_dragon_follow_camera_offsets(Vec *target_offset, Vec *eye_offset);
 // The movement ailment (kind 0) the Dragon's hit boxes, tail and craters give a target not in state 2.
-void apply_dragon_hit_ailment(TObjChara *target);
+void apply_dragon_hit_ailment(TObjAction *target);
 
 void handle_6x10_dragon_boss_actions(game_subcommand *subcommand);
 void handle_6x11_dragon_boss_actions(game_subcommand *subcommand);

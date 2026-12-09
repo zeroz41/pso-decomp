@@ -20,7 +20,8 @@ const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_T
 extern const AreaAttackContact dell_biter_tp_absorb_hit_params = { 3.0f, 3 };
 extern const DirectAttackPayload dell_biter_tp_absorb_attack = { ATTACK_KIND_PHYSICAL, 20.0f };
 
-TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
+TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjAction *recipient,
+                                                     f32 speed)
     : TObject(parent) {
     Vec displacement;
     m_name = class_name;

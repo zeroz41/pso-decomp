@@ -593,8 +593,8 @@ void TBoss7TentacleNeedle::damage_nearby_players() {
     for (i = 0; (u16)i != CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id((u16)i);
         if (player != NULL && horizontal_distance_squared(&player->position, &position) < 100.0f) {
-            if (timer == 0 && player->roll_physical_accuracy((TObjChara *)m_up, 0, 10.0f) != 0) {
-                player->receive_physical_attack((TObjChara *)m_up, 1.0f);
+            if (timer == 0 && player->roll_physical_accuracy((TObjAction *)m_up, 0, 10.0f) != 0) {
+                player->receive_physical_attack((TObjAction *)m_up, 1.0f);
             }
             if (!player->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_STATUS_POISON)) {
                 DirectAttackPayload hit;

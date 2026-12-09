@@ -214,7 +214,7 @@ void TObjEneBm5Wolf::load_resources() {
 }
 
 // A random float below range. Dead-stripped from the game: only its literal remains.
-static f32 actor_rand_float(TObjChara *actor, s32 range) {
+static f32 actor_rand_float(TObjAction *actor, s32 range) {
     return (f32)range * actor->random_ratio();
 }
 
@@ -980,7 +980,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
     f32 dx;
     f32 square;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
@@ -1495,7 +1495,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         if (this->enemy_has_live_target() != 0) {
             Vec a;
             Vec d;
-            TObjChara *t;
+            TObjAction *t;
             a.x = sin_table_lookup(this->rotation.y);
             a.z = cos_table_lookup(this->rotation.y);
             t = this->current_target;

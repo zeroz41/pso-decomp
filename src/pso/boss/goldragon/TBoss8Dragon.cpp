@@ -4877,7 +4877,7 @@ f32 TBoss8Dragon::receive_direct_attack(TObjBase *attacker, DirectAttackPayload 
     case ATTACK_KIND_ZALURE:
         return 0.0f;
     }
-    return TObjChara::receive_direct_attack(attacker, payload, collision, tech, flags);
+    return TObjAction::receive_direct_attack(attacker, payload, collision, tech, flags);
 }
 
 #pragma push

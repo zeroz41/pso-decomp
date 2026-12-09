@@ -8,7 +8,7 @@
 struct TTecGiZonde : public TTecShot {
     TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level);
     virtual ~TTecGiZonde();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     s32 find_chain_targets();
     static void create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level);
     void run_task();

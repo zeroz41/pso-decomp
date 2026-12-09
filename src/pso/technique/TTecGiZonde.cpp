@@ -84,7 +84,7 @@ void TTecGiZonde::deliver_chain_hits() {
     for (i = 0; i < targetList.count; i++) {
         actor = find_entity_by_id(targetList.records[i].id);
         if (is_parents_unqueued(actor) && TObjColli::is_valid_and_active(actor)) {
-            apply_to_target((TObjChara *)actor);
+            apply_to_target((TObjAction *)actor);
         }
     }
 }
@@ -101,12 +101,12 @@ s32 TTecGiZonde::find_chain_targets() {
     f32 scale = 0.5f;
     f32 len;
     f32 len2;
-    TObjChara *e;
+    TObjAction *e;
     s32 i;
-    TObjChara *a;
-    TObjChara *b;
+    TObjAction *a;
+    TObjAction *b;
     void *p;
-    e = (TObjChara *)find_entity_by_id(targetList.records[0].id);
+    e = (TObjAction *)find_entity_by_id(targetList.records[0].id);
     if (!is_parents_unqueued(e)) {
         return 0;
     }
@@ -156,8 +156,8 @@ s32 TTecGiZonde::find_chain_targets() {
         return 1;
     }
     for (i = 0; i < targetList.count - 1; i++) {
-        a = (TObjChara *)find_entity_by_id(targetList.records[i].id);
-        b = (TObjChara *)find_entity_by_id(targetList.records[i + 1].id);
+        a = (TObjAction *)find_entity_by_id(targetList.records[i].id);
+        b = (TObjAction *)find_entity_by_id(targetList.records[i + 1].id);
         if (is_parents_unqueued(a) && is_parents_unqueued(b)) {
             if ((a->actorFlags & ACTOR_FLAG_ENEMY) && (b->actorFlags & ACTOR_FLAG_ENEMY) &&
                 TObjColli::is_valid_and_active(a) && TObjColli::is_valid_and_active(b) && a->is_actor_dead() &&
@@ -209,7 +209,7 @@ s32 TTecGiZonde::find_chain_targets() {
     return 1;
 }
 
-void TTecGiZonde::apply_to_target(TObjChara *target) {
+void TTecGiZonde::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;

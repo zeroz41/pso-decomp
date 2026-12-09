@@ -31,7 +31,7 @@ void TItemWeaponImperialPick::update_attack() {
     f32 flo;
     f32 fhi;
     if (this->owner != NULL) {
-        speed = ((TObjChara *)(this->owner))->get_frame();
+        speed = ((TObjAction *)(this->owner))->get_frame();
         flag = (this->owner)->test_motion_blending();
         ok = 1;
         if (this->owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {

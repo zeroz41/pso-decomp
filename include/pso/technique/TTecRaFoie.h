@@ -10,7 +10,7 @@ struct TTecRaFoie : public TTecCircle {
     virtual void run_task();
     virtual void play_cast_sound();
     virtual void spawn_effects(Vec *pos);
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual ~TTecRaFoie();
     TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level);
     TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level);

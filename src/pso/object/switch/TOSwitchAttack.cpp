@@ -56,7 +56,7 @@ void TOSwitchAttack::run_task() {
     TObjColli *q;
     s32 n;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     s32 end;
     CollisionBody *rec;
     if (effect_timer > 0) {
@@ -103,7 +103,7 @@ void TOSwitchAttack::run_task() {
                 rec = q->bodies;
                 for (k = 0; k != q->body_count; k++, rec++) {
                     if (horizontal_distance_squared(&rec->center, &position) < range_sq) {
-                        TObjChara *p2 = resolve_hittable_target(i, k);
+                        TObjAction *p2 = resolve_hittable_target(i, k);
                         if (p2 != NULL) {
                             DirectAttackPayload b;
                             b.kind = ATTACK_KIND_PHYSICAL;

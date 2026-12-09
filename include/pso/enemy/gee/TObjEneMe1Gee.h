@@ -135,7 +135,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     virtual void apply_model_color();
     virtual void run_demo_task();
     virtual void render_demo();
-    virtual int can_member_attack_target(TObjChara *target);
+    virtual int can_member_attack_target(TObjAction *target);
     virtual void remove_member(TObjEneMe1Gee *member);
     virtual void refresh_target();
     virtual void run_death_reaction();
@@ -218,7 +218,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     static TObjEneMe1Gee *create(TObjEneMe1Gee *leader, Vec *pos, u16 id, s32 index);
     static TObjEnemy *create(EnemyPlacement *set_data);
     void order_attack();
-    void order_activation(TObjChara *target, s32 delay);
+    void order_activation(TObjAction *target, s32 delay);
     void update();
     void state_vanish(s32 mode);
     // Entered by run_hit_reaction; back to next_mode once the damage motion ends.
@@ -233,7 +233,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void release_from_formation();
     void order_activation_now();
     // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
-    TObjChara *get_attacking_target();
+    TObjAction *get_attacking_target();
     s32 has_status_flag(s32 mask);
     int is_activated();
     void play_high_appear_sound(); // persistent sound 0x3BC16 each frame of the high appear climb (name inferred)

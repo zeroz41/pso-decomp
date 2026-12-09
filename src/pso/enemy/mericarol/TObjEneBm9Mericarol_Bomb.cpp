@@ -190,7 +190,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
                                                          AreaAttackHistory *history, f32 range) {
     s32 hit = 0;
     u32 mask = 0;
-    TObjChara *obj;
+    TObjAction *obj;
     s32 i;
     s32 ok;
     if (this->owner == 0) {

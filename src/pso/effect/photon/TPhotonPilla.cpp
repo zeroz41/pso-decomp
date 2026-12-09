@@ -232,7 +232,7 @@ void TPhotonPilla::apply_photon_blast_effects() {
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         index = 0;
         do {
-            TObjChara *player = TObjPlayer::get_hit_actor(index);
+            TObjAction *player = TObjPlayer::get_hit_actor(index);
             if (player != NULL) {
                 queue_photon_blast_hit(player->get_entity_id(), 2, 0, power);
             }

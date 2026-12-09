@@ -104,7 +104,7 @@ void TTecZarua::run_task() {
         for (i = 0; i < targets.count; i++) {
             target = find_entity_by_id(targets.records[i].id);
             if (is_parents_unqueued(target)) {
-                apply_to_target((TObjChara *)target);
+                apply_to_target((TObjAction *)target);
             }
         }
     } else {
@@ -119,7 +119,7 @@ void TTecZarua::create_instance(TObjBase *source, Vec *pos, Vec *target, s32 lev
     new TTecZarua(source, pos, target, level);
 }
 
-void TTecZarua::apply_to_target(TObjChara *target) {
+void TTecZarua::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_ZALURE;
     hit.power = this->params.power;

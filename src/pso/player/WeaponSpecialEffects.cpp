@@ -130,7 +130,7 @@ WeaponSpecialEffect weapon_special_effect_callbacks[WEAPON_SPECIAL_ID_COUNT] = {
 
 void update_battle_control_on_unlock(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase);
 
-void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *pos, s32 phase) {
+void dispatch_weapon_special_effect(TObjAction *attacker, TObjBase *target, Vec *pos, s32 phase) {
     TObjPlayer *player;
     TItemWeapon *weapon;
     u8 selector;

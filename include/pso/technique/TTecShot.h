@@ -7,7 +7,7 @@
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/technique/TechniqueParams.h"
 
-class TObjChara;
+class TObjAction;
 struct CsnGroup;
 struct CollisionBody;
 struct TechniqueContactList;
@@ -28,7 +28,7 @@ public:
     // Runs when the shot ends on a wall or without a character to hit.
     virtual void spawn_miss_effect();
     virtual void debug_print_tech_params();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     void advance_lifetime_or_destroy();
     void dispatch_all_technique_contacts();
     void dispatch_technique_contact(s32);

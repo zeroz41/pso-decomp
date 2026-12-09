@@ -483,13 +483,13 @@ TBoss1DragonAttackCollider::TBoss1DragonAttackCollider(TObject *parent, TObjBase
 
 TBoss1DragonAttackCollider::~TBoss1DragonAttackCollider() {}
 
-void apply_dragon_hit_ailment(TObjChara *target) {
+void apply_dragon_hit_ailment(TObjAction *target) {
     if (!target->is_remotely_controlled()) {
         target->apply_movement_ailment(0);
     }
 }
 
-void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjChara *chara, const f32 *,
+void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjAction *chara, const f32 *,
                                                             DirectAttackPayload *payload) {
     s32 i;
     CollisionBody *e;
@@ -505,8 +505,8 @@ void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjChara *chara, co
     }
 }
 
-void TBoss1DragonAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *) {
-    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
+void TBoss1DragonAttackCollider::apply_hit_if_active(TObjAction *target, const f32 *) {
+    target->receive_physical_attack((TObjAction *)this->owner, 1.0f);
     apply_dragon_hit_ailment(target);
 }
 
@@ -1183,15 +1183,15 @@ void TBoss1Dragon::update_damage_threshold() {
 }
 
 s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
-    TObjChara *p;
-    TObjChara *list[12];
+    TObjAction *p;
+    TObjAction *list[12];
     s32 top;
     s32 count;
     s32 i;
     s32 best;
     Vec *apos;
-    TObjChara *a;
-    TObjChara *b;
+    TObjAction *a;
+    TObjAction *b;
     s32 found;
     s32 i2;
     s32 j;

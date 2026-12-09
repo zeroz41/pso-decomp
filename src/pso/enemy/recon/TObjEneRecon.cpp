@@ -400,7 +400,7 @@ void TObjEneRecon::check_collisions() {
 
 void TObjEneRecon::update_body_colliders() {
     f32 d;
-    TObjChara *t = current_target;
+    TObjAction *t = current_target;
     if (t != NULL && this->mode == MODE_ATTACK) {
         position.y = t->position.y;
     } else {
@@ -827,7 +827,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
     f32 r;
     f32 h;
     f32 k;
-    TObjChara *t;
+    TObjAction *t;
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
@@ -983,13 +983,13 @@ void TObjEneRecon::state_damage(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         state_step++;
-        velocity.x = TObjChara::velocity.x;
-        velocity.z = TObjChara::velocity.z;
+        velocity.x = TObjAction::velocity.x;
+        velocity.z = TObjAction::velocity.z;
         v = normalize_vector_xz(&velocity);
         set_flag2(velocity.x, velocity.z, v);
         clamp_min_height();
-        TObjChara::velocity.x *= 0.5f;
-        TObjChara::velocity.z *= 0.5f;
+        TObjAction::velocity.x *= 0.5f;
+        TObjAction::velocity.z *= 0.5f;
         check_collisions();
         break;
     case ENEMY_STATE_LEAVE:
@@ -1010,8 +1010,8 @@ void TObjEneRecon::state_death(s32 reason) {
         debug_effect_hook_scaled(241, 1.0f);
         state_step = DEATH_STEP_FALL;
         rise_speed = 0.0f;
-        velocity.x = TObjChara::velocity.x;
-        velocity.z = TObjChara::velocity.z;
+        velocity.x = TObjAction::velocity.x;
+        velocity.z = TObjAction::velocity.z;
         move_speed = normalize_vector_xz(&velocity);
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80C), &position, 0, 0);
         break;

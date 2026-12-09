@@ -1011,7 +1011,7 @@ void TItem::set_owner_technique_level(s16 technique, s16 level) {
     if (technique >= 0 && technique < TECHNIQUE_COUNT && level >= 0 && level <= 29) {
         TObjPlayer *owner = get_player_by_client_id(get_owner_client());
         if (owner != NULL) {
-            s16 hp = ((TObjChara *)owner)->get_actor_hp();
+            s16 hp = ((TObjAction *)owner)->get_actor_hp();
             s16 tp = owner->get_actor_tp();
             s32 slot;
             for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
@@ -1164,7 +1164,7 @@ void TItem::remove_equip_stats(s32) {}
 void TItemEquipBase::refresh_owner_stats() {
     TObjPlayer *player = owner;
     if (player != NULL) {
-        s16 hp = ((TObjChara *)player)->get_actor_hp();
+        s16 hp = ((TObjAction *)player)->get_actor_hp();
         s16 tp = owner->get_actor_tp();
         remove_equip_stats(0);
         add_equip_stats(0);

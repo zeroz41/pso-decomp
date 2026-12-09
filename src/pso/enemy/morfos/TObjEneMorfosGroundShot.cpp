@@ -23,7 +23,7 @@
 
 #pragma inline_depth(1)
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner) : TObjColli(tl_06) {
+TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner) : TObjColli(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);
     distance = 0.0f;
@@ -77,7 +77,7 @@ void TObjEneMorfosGroundShot::run_task() {
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (is_valid_and_active(p) && fabs_float(pos.y - p->body_center.y) < 20.0f) {
-                hit_target_in_range((TObjChara *)p, owner);
+                hit_target_in_range((TObjAction *)p, owner);
             }
         }
     }
@@ -92,7 +92,7 @@ s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
     return 1;
 }
 
-void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjColli *owner) {
+void TObjEneMorfosGroundShot::hit_target_in_range(TObjAction *target, TObjColli *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
     if (target != 0 && target != owner &&

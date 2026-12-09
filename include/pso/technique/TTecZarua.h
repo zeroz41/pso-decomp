@@ -10,7 +10,7 @@ struct TTecZarua : public TTecCircle {
     TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level);
     TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecZarua();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     void calc_range();
     static void create_instance(TObjBase *source, Vec *pos, Vec *target, s32 level);

@@ -34,7 +34,7 @@ void TOTrap::draw_debug_home_marker() {}
 
 void TOTrap::update_effects() {}
 
-TOTrap::TOTrap(TObject *parent) : TObjChara(parent) {
+TOTrap::TOTrap(TObject *parent) : TObjAction(parent) {
     m_name = class_name;
     range = dist = 0.0f;
     player = NO_ENTITY_ID;
@@ -88,7 +88,7 @@ void TOTrap::run_task() {
     }
 }
 
-f32 TOTrap::receive_physical_attack(TObjChara *source, f32) {
+f32 TOTrap::receive_physical_attack(TObjAction *source, f32) {
     QuestObjectEntry saved;
     TObjPlayer *pl;
     u16 id;
@@ -177,7 +177,7 @@ void TOTrap::update_holding() {
     calc_attach_pos();
     refresh_collision_body_centers();
     if (this->set_params[0] < 0) {
-        TObjChara *p;
+        TObjAction *p;
         this->receive_physical_attack(this->target, 1.0f);
         p = this->target;
         if (p != NULL) {

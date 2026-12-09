@@ -1167,7 +1167,7 @@ s32 TNpcPlayer::update_follow_target() {
 
 s32 TNpcPlayer::check_return_to_leader() {
     NpcPlayerView *t;
-    TObjChara *o;
+    TObjAction *o;
     f32 r2;
 
     t = self_view->target_list();
@@ -1185,7 +1185,7 @@ s32 TNpcPlayer::check_return_to_leader() {
         if (t->target_count != 0) {
             partner_counters.increment(5);
             if (partner_counters.reset_if_reached(5, 3) != 0) {
-                o = (TObjChara *)find_active_entity_by_id(t->targets[0].entity_id);
+                o = (TObjAction *)find_active_entity_by_id(t->targets[0].entity_id);
                 ai_flags &= ~NPC_AI_DOUBLE_AGGRESSION;
                 if (o != 0) {
                     if (horizontal_distance_squared(&o->position, &self_view->player->position) <
@@ -2071,7 +2071,7 @@ NpcPlayerView::~NpcPlayerView() {
 
 s32 NpcPlayerView::is_target_line_clear(u32 id) {
     Vec target;
-    VecCopy(&target, &((TObjChara *)find_active_entity_by_id(id))->body_center);
+    VecCopy(&target, &((TObjAction *)find_active_entity_by_id(id))->body_center);
     target.y = player->body_center.y;
     if (csnVector(&player->body_center, &target, 0x2100) != NULL) {
         return 0;

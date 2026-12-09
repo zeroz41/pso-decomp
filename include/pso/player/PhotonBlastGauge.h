@@ -5,7 +5,7 @@
 #include "pso/system/data/FlagWord.h"
 #include <stddef.h>
 
-class TObjChara;
+class TObjAction;
 
 // One photon blast target: the entity id and its part index (find_entity_by_id
 // and set_cursor_pos read them).
@@ -69,7 +69,7 @@ struct PhotonBlastGauge {
     void send_6x39_photon_blast_ready();
     s32 is_ready();
     void reset_targets();
-    void donate_to_photon_blast(TObjChara *donor, u16 target_id);
+    void donate_to_photon_blast(TObjAction *donor, u16 target_id);
     s32 subtract_photon_blast_charge(f32 amount);
     void add_photon_blast_charge(f32 amount);
     void send_photon_blast_ready();

@@ -52,7 +52,7 @@ enum status_effect_icon_id {
     STATUS_EFFECT_ICON_NONE = 14,         // no icon: the sprite is hidden
 };
 
-// The status icon a TObjChara status effect type (an attack_kind) is shown with.
+// The status icon a TObjAction status effect type (an attack_kind) is shown with.
 status_effect_icon_id get_status_effect_icon_index(u32 effect_type);
 
 // The status icon of the player's place in a photon blast chain.

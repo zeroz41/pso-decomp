@@ -258,7 +258,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
                 transition_enemy_state(STATE_BREAK);
             }
         } else {
-            current_target = (TObjChara *)body;
+            current_target = (TObjAction *)body;
             target_id = current_target->get_entity_id();
             enemy_copy_target_destination();
             update_effect_attack();
@@ -277,7 +277,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
 void TObjEneEpsilonGuard::update_effect_attack() {
     f32 lim;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     TObjEneEpsilonBody *body;
     if (flags & 0x20) {
         switch (effect_step) {
@@ -753,18 +753,18 @@ s32 TObjEneEpsilonGuard::test_flag_80() {
 f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body,
                                                s32 tech, s32 flags) {
     if (msg.kind == ATTACK_KIND_ACTION_HOLD) {
-        return TObjChara::receive_direct_attack(attacker, msg, body, tech, flags);
+        return TObjAction::receive_direct_attack(attacker, msg, body, tech, flags);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonGuard::receive_physical_attack(TObjChara *, f32) {
+f32 TObjEneEpsilonGuard::receive_physical_attack(TObjAction *, f32) {
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonGuard::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TObjEneEpsilonGuard::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }

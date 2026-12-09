@@ -258,7 +258,7 @@ void TOHealGeneral::update_closing() {
         if (is_local_player(heal_target)) {
             player = get_player_by_client_id(heal_target);
             if (player != NULL) {
-                hp = ((TObjChara *)player)->get_actor_hp();
+                hp = ((TObjAction *)player)->get_actor_hp();
                 if (hp > 0) {
                     send_6x2F_change_player_hp(NO_ENTITY_ID, heal_target, hp);
                 }

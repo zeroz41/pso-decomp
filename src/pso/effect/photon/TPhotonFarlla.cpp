@@ -221,7 +221,7 @@ void TPhotonFarlla::render() {
 
 void TPhotonFarlla::collect_hit_targets() {
     s32 i;
-    TObjChara *candidate;
+    TObjAction *candidate;
     clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {

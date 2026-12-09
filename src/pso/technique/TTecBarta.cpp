@@ -72,7 +72,7 @@ struct TechniqueParticleEmitter;
 void TTecCircle::apply_technique_to_area_targets() {
     TechniqueContactList *list;
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     if (collidable == 0) {
         queue_destruction();
         return;
@@ -88,7 +88,7 @@ void TTecCircle::apply_technique_to_area_targets() {
     }
     for (i = 0; i < list->count; i++) {
         if (TObjColli::is_valid_and_active(list->actors[i])) {
-            target = (TObjChara *)list->actors[i];
+            target = (TObjAction *)list->actors[i];
             contact = list->bodies[i];
             apply_to_target(target);
         }
@@ -175,7 +175,7 @@ TTecBarta::~TTecBarta() {
     delete[] emitters;
 }
 
-void TTecBarta::apply_to_target(TObjChara *target) {
+void TTecBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

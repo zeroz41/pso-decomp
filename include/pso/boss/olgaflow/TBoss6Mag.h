@@ -76,7 +76,7 @@ struct TBoss6Mag : public TObjEnemy {
     virtual ~TBoss6Mag();
     virtual void run_task();
     virtual void render();
-    virtual f32 receive_physical_attack(TObjChara *attacker, f32 scale);
+    virtual f32 receive_physical_attack(TObjAction *attacker, f32 scale);
     virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
                                       s32 tech, s32 flags);
     virtual void run_hit_reaction();

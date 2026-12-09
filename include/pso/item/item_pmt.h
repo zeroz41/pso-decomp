@@ -7,7 +7,7 @@
 #include "pso/item/ItemType.h"
 
 struct TObjPlayer;
-class TObjChara;
+class TObjAction;
 struct TItem;
 struct TItemData;
 struct WeaponColorDescriptor;
@@ -20,7 +20,7 @@ struct ItemSoundRequest {
     u8 pad_2[2];
     TObjPlayer *player;
     s32 unused;
-    TObjChara *target;
+    TObjAction *target;
     s32 collider;
 
     void clear();

@@ -11,7 +11,7 @@ struct TItem;
 struct TItemData;
 struct CsnHit;
 class TItemEffectWeapon;
-class TObjChara;
+class TObjAction;
 struct TObjPlayer;
 
 struct WeaponMotionRecord {
@@ -113,7 +113,7 @@ struct TItemWeapon : public TItemEquipBase {
     // (apply_weapon_node_material), to move or turn that node.
     virtual void transform_model_node();
     // body indexes the target's collision bodies.
-    virtual void deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+    virtual void deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind, f32 scale,
                              s32 body);
 
     // Copies what an item of this class keeps when it is replaced by a new

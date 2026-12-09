@@ -76,9 +76,9 @@ void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescrip
 }
 
 void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
-    TObjChara *target;
+    TObjAction *target;
     if (hit != NULL && obj_is_hit_receivable(hit->target)) {
-        target = (TObjChara *)hit->target;
+        target = (TObjAction *)hit->target;
         target->apply_movement_ailment(&target->bodies[hit->body]);
         target->sync_enemy_state(0);
     }

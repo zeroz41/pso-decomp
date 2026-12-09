@@ -4,23 +4,23 @@
 // Bits of TObjBase::actorFlags above the status ailment bits.
 enum actor_flag_id {
     // Set and cleared by add_status_cleanse/remove_status_cleanse: while it is
-    // set, TObjChara::update_evp_status clears the harmful statuses.
+    // set, TObjAction::update_evp_status clears the harmful statuses.
     ACTOR_FLAG_STATUS_CLEANSE = 0x40,
     // An attack on it missed: set where the accuracy roll fails
-    // (TObjChara::roll_physical_accuracy, calc_distance_accuracy_penalty). An
+    // (TObjAction::roll_physical_accuracy, calc_distance_accuracy_penalty). An
     // enemy answers with run_miss_reaction, a player guards (TObjPlayer::can_guard).
     ACTOR_FLAG_ATTACK_MISSED = 0x100,
-    // Set by every damage path; TObjChara::was_hit reads it and the actor's
+    // Set by every damage path; TObjAction::was_hit reads it and the actor's
     // own state code clears it once it has reacted.
     ACTOR_FLAG_HIT = 0x200,
-    // Set with HIT when the damage is heavy (TObjChara::check_heavy_damage_flag:
+    // Set with HIT when the damage is heavy (TObjAction::check_heavy_damage_flag:
     // over a quarter of the maximum HP) and by the attacks that always knock
     // down: a hit player is knocked down instead of hurt.
     ACTOR_FLAG_HEAVY_DAMAGE = 0x400,
-    // Set when damage takes the HP to zero, cleared by TObjChara::resurrect;
-    // TObjChara::is_actor_dead reads it.
+    // Set when damage takes the HP to zero, cleared by TObjAction::resurrect;
+    // TObjAction::is_actor_dead reads it.
     ACTOR_FLAG_DEAD = 0x800,
-    // Set by TObjChara::apply_action_hold_status; update_action_hold_status
+    // Set by TObjAction::apply_action_hold_status; update_action_hold_status
     // clears it when the STATUS_SLOT_ACTION_HOLD timer runs out.
     ACTOR_FLAG_ACTION_HOLD = 0x4000,
     // TObjPlayer::is_action_available is false and the action palette entries

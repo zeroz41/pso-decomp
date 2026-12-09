@@ -90,7 +90,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     void calc_orb_positions();
     void apply_mylla_effect();
     void set_photon_state();
-    s32 check_shield(TObjChara *target);
+    s32 check_shield(TObjAction *target);
     void advance_anim_frame();
     void request_death_effect();
     s32 try_attack(f32 ranger_range_sq, f32 range_sq);
@@ -101,7 +101,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     static void free_bits();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
-    s32 update_farthest_target(TObjChara *player, f32 *farthest);
+    s32 update_farthest_target(TObjAction *player, f32 *farthest);
 
     s16 strip_scroll;
     u8 pad_3c2[0x2];

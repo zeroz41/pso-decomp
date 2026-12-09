@@ -142,7 +142,7 @@ void TTecRaFoie::update_detonation(Vec *pos) {
 }
 
 void TTecRaFoie::run_task() {
-    TObjChara *chara;
+    TObjAction *chara;
     if (collidable == 0) {
         queue_destruction();
         return;
@@ -160,7 +160,7 @@ void TTecRaFoie::run_task() {
         queue_destruction();
         return;
     }
-    chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
+    chara = (TObjAction *)find_entity_by_id(m_targets.records[0].id);
     if (is_parents_unqueued(chara) && TObjColli::is_valid_and_active(chara)) {
         update_detonation(&chara->body_center);
     }
@@ -168,7 +168,7 @@ void TTecRaFoie::run_task() {
 
 void TTecRaFoie::render() {}
 
-void TTecRaFoie::apply_to_target(TObjChara *target) {
+void TTecRaFoie::apply_to_target(TObjAction *target) {
     DirectAttackPayload attack;
     attack.kind = ATTACK_KIND_FIRE;
     attack.power = params.power;
@@ -317,7 +317,7 @@ void TTecRaFoie::calc_area_parameters() {
 
 void TTecRaFoie::spawn_effects(Vec *) {
     TParticleCtrl *emitter;
-    TObjChara *chara;
+    TObjAction *chara;
     if (bursts_in_place == 1) {
         if (is_split_screen()) {
             spawn_particle_effect(&target, 57);
@@ -333,7 +333,7 @@ void TTecRaFoie::spawn_effects(Vec *) {
         return;
     }
     if (m_targets.count != 0) {
-        chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
+        chara = (TObjAction *)find_entity_by_id(m_targets.records[0].id);
         if (is_parents_unqueued(chara) && TObjColli::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
             spawn_particle_effect(&point, 57);

@@ -1006,14 +1006,14 @@ void TBoss2DeRolLe::reload_stats_for_phase(stat_phase_id kind) {
 }
 
 // A ceiling junk piece that lands on a player (TObjBoss2CeilJunk) hits it through the boss.
-void TBoss2DeRolLe::forward_ceil_junk_hit(TObjChara *victim) {
+void TBoss2DeRolLe::forward_ceil_junk_hit(TObjAction *victim) {
     if (instance != NULL) {
         instance->hit_with_ceil_junk_stats(victim);
     }
 }
 
 // Hits victim with the TBoss2DeRolLe::STAT_PHASE_CEIL_JUNK stats, then restores the running phase's stats.
-void TBoss2DeRolLe::hit_with_ceil_junk_stats(TObjChara *victim) {
+void TBoss2DeRolLe::hit_with_ceil_junk_stats(TObjAction *victim) {
     if (victim->bodies != NULL) {
         victim->bodies->flags |= COLLISION_BODY_HIT;
         reload_stats_for_phase(STAT_PHASE_CEIL_JUNK);

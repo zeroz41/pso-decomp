@@ -4,7 +4,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 class TParticleCtrl;
-class TObjChara;
+class TObjAction;
 class TObjEneNanoDrago;
 
 // The straight beam TObjEneNanoDrago::update_single_beam_state fires at its target. On the
@@ -17,7 +17,7 @@ public:
     // Moves origin onto the ground straight below it; 0 when there is none.
     s32 snap_to_ground(Vec *origin);
     // Hits target when it is within nano_drago_single_beam_speed of the beam.
-    void hit_object_in_radius(TObjChara *target, TObjColli *shooter);
+    void hit_object_in_radius(TObjAction *target, TObjColli *shooter);
     Vec pos;
     Vec velocity;
     u8 pad_C4[0x18];

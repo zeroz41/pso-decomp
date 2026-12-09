@@ -5,7 +5,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/technique/TechniqueParams.h"
 
-class TObjChara;
+class TObjAction;
 struct TechniqueContactList;
 
 // Base of the area techniques: TTecGrants, TTecJelin, TTecZarua, TTecReverser, TTecRaBarta,
@@ -21,7 +21,7 @@ public:
     TTecCircle(TObjBase *source, Vec *pos, s32 level);
     TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecCircle();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void tick_lifetime();
     virtual void spawn_effects(Vec *pos);
     virtual void play_cast_sound();

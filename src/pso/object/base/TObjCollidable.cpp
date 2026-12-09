@@ -982,7 +982,7 @@ void handle_6x0B_update_object_state(game_subcommand *subcommand) {
     }
 }
 
-TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
+TObjAction *resolve_hittable_target(u16 actor_id, s16 collider) {
     TObjColli *target = find_entity_by_id(actor_id);
     if (target == NULL) {
         return NULL;
@@ -997,7 +997,7 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
     if (obj_is_hit_receivable(target) == 0) {
         return NULL;
     }
-    return static_cast<TObjChara *>(target);
+    return static_cast<TObjAction *>(target);
 }
 
 f32 TObjColli::get_collision_body_radius(s32 body) {

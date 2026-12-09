@@ -12,7 +12,7 @@ struct TTecFoie : public TTecShot {
     TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecFoie();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void spawn_miss_effect();
     void play_foie_cast_sound();
     void run_task();

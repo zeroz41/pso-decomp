@@ -264,7 +264,7 @@ void TOTrapAncient01::update_springing() {
 
 void TOTrapAncient01::update_holding() {
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     calc_attach_pos();
     damage_timer -= 1.0f;
     if (damage_timer < 0.0f) {
@@ -342,7 +342,7 @@ void TOTrapAncient01::update_holding() {
 
 void TOTrapAncient01::update_effects() {}
 
-f32 TOTrapAncient01::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TOTrapAncient01::receive_physical_attack(TObjAction *attacker, f32 scale) {
     release_trapped_player();
     return TOTrap::receive_physical_attack(attacker, scale);
 }

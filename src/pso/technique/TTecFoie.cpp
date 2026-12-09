@@ -98,7 +98,7 @@ void TTecFoie::create_ex(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
     new TTecFoie(source, origin, aim, level);
 }
 
-void TTecFoie::apply_to_target(TObjChara *target) {
+void TTecFoie::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_FIRE;
     hit.power = this->params.power;

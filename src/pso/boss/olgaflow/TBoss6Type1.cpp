@@ -1286,7 +1286,7 @@ void TBoss6Type1::check_laser_hits() {
             m.z *= -1.0f;
         }
         vec3_add_to(&m, &pl->position);
-        if (project_actor_to_ground((TObjChara *)this, &m, 0) == 0) {
+        if (project_actor_to_ground((TObjAction *)this, &m, 0) == 0) {
             m.y = 0.0f;
             if (vector_length(&m) <= 0.00001f) {
                 continue;

@@ -64,9 +64,9 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     void render_guard_effect();
     virtual void update_body_colliders();
     virtual void check_collisions();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void run_death_reaction();
     virtual void run_hit_reaction();
     virtual void run_miss_reaction();

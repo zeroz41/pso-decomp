@@ -558,7 +558,7 @@ void TObjEneDelDepth::update_slide() {
     Vec p;
     Vec n;
     s32 i;
-    TObjChara *pl;
+    TObjAction *pl;
     s32 k;
     s32 ang;
     s32 rot;
@@ -1079,8 +1079,8 @@ void TObjEneDelDepth::update_ground_check() {
 
 const char *del_depth_bomb_name = "TObjEneDelDepthBomb";
 
-TObjEneDelDepthBomb::TObjEneDelDepthBomb(TObjEneDelDepth *parent, TObjChara *attacker, const Vec *origin, s32 level)
-    : TObjChara(parent) {
+TObjEneDelDepthBomb::TObjEneDelDepthBomb(TObjEneDelDepth *parent, TObjAction *attacker, const Vec *origin, s32 level)
+    : TObjAction(parent) {
     m_name = del_depth_bomb_name;
     source = attacker;
     rotation.y = ((TObjEneDelDepth *)m_up)->rotation.y;
@@ -1098,7 +1098,7 @@ TObjEneDelDepthBomb::TObjEneDelDepthBomb(TObjEneDelDepth *parent, TObjChara *att
 
 TObjEneDelDepthBomb::~TObjEneDelDepthBomb() {}
 
-TObjEneDelDepthBomb *TObjEneDelDepthBomb::create(TObjEneDelDepth *parent, TObjChara *source, const Vec *position,
+TObjEneDelDepthBomb *TObjEneDelDepthBomb::create(TObjEneDelDepth *parent, TObjAction *source, const Vec *position,
                                                  s32 level) {
     return new TObjEneDelDepthBomb(parent, source, position, level);
 }

@@ -11,7 +11,7 @@ public:
     void draw_with_alt_model(s32);
     void set_active();
     void init_float_params();
-    void set_target_player(TObjChara *player);
+    void set_target_player(TObjAction *player);
     void enemy_clear_target();
     void enemy_init_acquire_period(s32);
     s32 select_and_apply_target(f32);
@@ -42,11 +42,11 @@ public:
 
     u16 target_id; // NO_ENTITY_ID: no target
     u8 pad_38E[0x2];
-    TObjChara *current_target; // the entity target_id names
-    Vec destination;           // set_target_destination's point
-    Vec destination_direction; // towards destination, normalized in xz
-    f32 destination_distance;  // xz distance to destination
-    s32 acquire_counter;       // update_target_acquisition re-picks a target every acquire_period frames
+    TObjAction *current_target; // the entity target_id names
+    Vec destination;            // set_target_destination's point
+    Vec destination_direction;  // towards destination, normalized in xz
+    f32 destination_distance;   // xz distance to destination
+    s32 acquire_counter;        // update_target_acquisition re-picks a target every acquire_period frames
     s32 acquire_period;
     s32 validate_counter; // the held target is re-checked every validate_period frames
     s32 validate_period;

@@ -8,7 +8,7 @@ struct BmlResource;
 
 class TObjEneRecon;
 
-struct TObjEneReconBomb : public TObjChara {
+struct TObjEneReconBomb : public TObjAction {
     // The bomb's states (run_task).
     enum state_id {
         STATE_FALLING = 0,

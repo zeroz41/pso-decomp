@@ -28,7 +28,7 @@ const char *ending_c_class_name = ending_c_class_name_text;
 NJS_TEXLIST *ending_c_wall_texture_list;
 
 s32 TObjEneBalClaw::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -36,7 +36,7 @@ s32 TObjEneBalClaw::update_action_hold_status() {
 }
 
 s32 TObjEneBalClaw::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }

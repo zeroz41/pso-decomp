@@ -289,13 +289,13 @@ void TObjEneRe7BeruraPunch::render() {
     }
 }
 
-void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjChara *target, const f32 *hit) {
-    TObjChara *entity;
+void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjAction *target, const f32 *hit) {
+    TObjAction *entity;
 
     TAttackCollider::apply_hit_if_active(target, hit);
     if (TObjEneDD::check_v2_mode()) {
         if (is_player_entity_id(target->get_entity_id())) {
-            entity = (TObjChara *)find_entity_by_id(this->owner_id);
+            entity = (TObjAction *)find_entity_by_id(this->owner_id);
             if ((entity != NULL) && (entity->random_ratio() < 0.1f)) {
                 TObjEneDD::inflict_confusion(entity, target);
             }

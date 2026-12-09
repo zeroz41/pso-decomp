@@ -7,7 +7,7 @@
 
 struct TTecKafun : public TTecCircle {
     virtual ~TTecKafun();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     f32 hit_value;           // apply_to_target passes it with hit_kind to the target
     s32 effect;              // particle effect run_task spawns at its position
     s32 second_effect;       // spawned too while has_second_effect is 1

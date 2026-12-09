@@ -68,35 +68,35 @@ void TOAttackableCol::set_hits_left(s32 v) {
 
 void TOAttackableCol::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TOAttackableCol::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
+f32 TOAttackableCol::receive_weapon_special_attack(TObjAction *player, CollisionBody *) {
     return this->apply_hit(player);
 }
 
 f32 TOAttackableCol::receive_direct_attack(TObjBase *player, DirectAttackPayload, CollisionBody *, s32, s32) {
-    return this->apply_hit(static_cast<TObjChara *>(player));
+    return this->apply_hit(static_cast<TObjAction *>(player));
 }
 
-f32 TOAttackableCol::receive_physical_attack(TObjChara *player, f32) {
+f32 TOAttackableCol::receive_physical_attack(TObjAction *player, f32) {
     return this->apply_hit(player);
 }
 
-int TOAttackableCol::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TOAttackableCol::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TOAttackableCol::select_melee_contact_body(TObjChara *, f32) {
+s32 TOAttackableCol::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-s32 TOAttackableCol::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TOAttackableCol::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TOAttackableCol::try_start_action(TObjChara *, s32, f32) {
+s32 TOAttackableCol::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
-TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
+TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjAction(tl_05) {
     m_name = attackable_col_name;
     apply_object_set_data(set_data);
     calc_attach_pos();
@@ -161,7 +161,7 @@ void TOAttackableCol::release() {
     queue_destruction();
 }
 
-f32 TOAttackableCol::apply_hit(TObjChara *player) {
+f32 TOAttackableCol::apply_hit(TObjAction *player) {
     s32 id;
     s32 kind;
     s32 is_local_player = 0;

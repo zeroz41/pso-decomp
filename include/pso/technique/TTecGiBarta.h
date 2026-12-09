@@ -11,7 +11,7 @@ struct TTecGiBarta : public TTecShot {
     TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecGiBarta();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     TParticleCtrl **emitters;
     u16 hitIds[32];
     s32 hitCursor;

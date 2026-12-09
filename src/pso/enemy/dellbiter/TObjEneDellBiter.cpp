@@ -435,7 +435,7 @@ void TObjEneDellBiter::update_contact_attacks() {
 
 s32 TObjEneDellBiter::check_rush_collisions() {
     s32 hit;
-    TObjChara *target;
+    TObjAction *target;
     s32 i;
     DirectAttackPayload attack;
     hit = 0;
@@ -567,7 +567,7 @@ s32 TObjEneDellBiter::validate_or_update_target() {
 
 s32 TObjEneDellBiter::select_farthest_visible_player() {
     s32 count;
-    TObjChara *player;
+    TObjAction *player;
     u16 id;
     s32 i;
     f32 distance;
@@ -595,7 +595,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
 
 void TObjEneDellBiter::confuse_nearby_players() {
     s32 count;
-    TObjChara *player;
+    TObjAction *player;
     s32 i;
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {

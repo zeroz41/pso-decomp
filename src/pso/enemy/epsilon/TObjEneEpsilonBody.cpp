@@ -1357,24 +1357,24 @@ f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPa
     s32 flags = this->flags;
     if (!(flags & 2) && !(flags & 0x40)) {
         if (payload.kind != get_table_value_by_index()) {
-            return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
+            return TObjAction::receive_direct_attack(attacker, payload, source, tech, attack_flags);
         }
     } else if (payload.kind == ATTACK_KIND_ACTION_HOLD) {
-        return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
+        return TObjAction::receive_direct_attack(attacker, payload, source, tech, attack_flags);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonBody::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TObjEneEpsilonBody::receive_physical_attack(TObjAction *attacker, f32 scale) {
     if (!(flags & 2) && !(flags & 0x40)) {
-        return TObjChara::receive_physical_attack(attacker, scale);
+        return TObjAction::receive_physical_attack(attacker, scale);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionBody *hit) {
+f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjAction *src, CollisionBody *hit) {
     if (!(flags & 2) && !(flags & 0x40)) {
         s16 kind = src->get_special_kind();
         s32 strong;
@@ -1415,7 +1415,7 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
             return 0.0f;
         }
         if (src->get_special_kind() != get_immune_special_kind()) {
-            return TObjChara::receive_weapon_special_attack(src, hit);
+            return TObjAction::receive_weapon_special_attack(src, hit);
         }
     }
     try_apply_damage(&body_center, 0);

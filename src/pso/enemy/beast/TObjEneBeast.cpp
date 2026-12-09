@@ -414,7 +414,7 @@ void TObjEneBeast::select_model_record(s32 i) {
     texlist = ene_beast_bml_resource->models[i].texlist;
 }
 
-void TObjChara::init_position_vectors() {
+void TObjAction::init_position_vectors() {
     VecCopy(&prev_position, VecCopy(&move_origin, VecCopy(&move_destination, &position)));
 }
 

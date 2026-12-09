@@ -4,7 +4,7 @@
 #include "types.h"
 
 class TObjBase;
-class TObjChara;
+class TObjAction;
 struct Vec;
 
 // Squared distance between actor positions in the x/z plane. A null target
@@ -12,7 +12,7 @@ struct Vec;
 f32 calc_xz_distance_sq(const TObjBase *actor, const TObjBase *target, Vec *offset);
 
 // The nearest visible player on the current floor, with its direction if requested.
-u16 find_nearest_visible_player(TObjChara *searcher, Vec *direction, f32 range);
+u16 find_nearest_visible_player(TObjAction *searcher, Vec *direction, f32 range);
 
 // The nearest hit-receivable enemy within range of the searcher (NO_ENTITY_ID for none), with its offset if requested.
 u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range);

@@ -109,7 +109,7 @@ void TTecGrants::run_task() {
     frames += 1;
     if (frames > 30) {
         if ((entity != NULL) && is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity)) {
-            apply_to_target((TObjChara *)entity);
+            apply_to_target((TObjAction *)entity);
         }
         queue_destruction();
     }
@@ -119,7 +119,7 @@ void TTecGrants::create(TObjBase *source, Vec *origin, TargetCursorList *targets
     new TTecGrants(source, origin, targets, level);
 }
 
-void TTecGrants::apply_to_target(TObjChara *target) {
+void TTecGrants::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_LIGHT;
     hit.power = this->params.power;

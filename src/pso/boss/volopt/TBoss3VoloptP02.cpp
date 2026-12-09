@@ -1452,7 +1452,7 @@ s32 TBoss3VoloptP02::count_dead_parts() {
     return count;
 }
 
-f32 TBoss3VoloptP02::receive_physical_attack(TObjChara *source, f32 damage) {
+f32 TBoss3VoloptP02::receive_physical_attack(TObjAction *source, f32 damage) {
     u32 mask = BEHAVIOR_FLAG_PART_A_HIT;
     s32 i;
     for (i = 0; i < VOLOPT_P02_PART_COUNT; i++) {
@@ -1461,7 +1461,7 @@ f32 TBoss3VoloptP02::receive_physical_attack(TObjChara *source, f32 damage) {
         }
         mask <<= 1;
     }
-    return TObjChara::receive_physical_attack(source, damage);
+    return TObjAction::receive_physical_attack(source, damage);
 }
 
 f32 TBoss3VoloptP02::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32,
@@ -1474,7 +1474,7 @@ f32 TBoss3VoloptP02::receive_direct_attack(TObjBase *source, DirectAttackPayload
         }
         mask <<= 1;
     }
-    return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
+    return TObjAction::receive_direct_attack(source, payload, collider, -1, -1);
 }
 
 void TBoss3VoloptP02::send_random_params() {

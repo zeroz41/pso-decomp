@@ -125,7 +125,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     virtual void apply_model_color();
     virtual void run_demo_task();
     virtual void render_demo();
-    virtual int can_member_attack_target(TObjChara *);
+    virtual int can_member_attack_target(TObjAction *);
     virtual void remove_member(TObjEneMe1Canadin *member);
     void run_death_reaction();
     void run_hit_reaction();
@@ -219,7 +219,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void deliver_discharge_attack(Vec *pos);
     void order_activation_now();
     // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
-    TObjChara *get_attacking_target();
+    TObjAction *get_attacking_target();
     void wake_leader();
     void hover_toward(f32 height);
     void approach_hover_y(f32 height);
@@ -227,7 +227,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void set_flag3c8_bit20();
     void set_flag3c8_bit8();
     void start_formation();
-    void order_activation(TObjChara *target, s32 delay);
+    void order_activation(TObjAction *target, s32 delay);
     void update_fade_sequence();
 };
 

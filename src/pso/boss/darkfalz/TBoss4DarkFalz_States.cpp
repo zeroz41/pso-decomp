@@ -231,7 +231,7 @@ void TBoss4DarkFalz::spawn_ancient_trap() {
 void TBoss4DarkFalz::start_demo1() {
     freeze_all_players();
     if (type1_instance != NULL) {
-        TObjChara *form = type1_instance;
+        TObjAction *form = type1_instance;
         TObjDFDemo1::create(this, &form->position, form->rotation.y);
     } else {
         TObjDFDemo1::create(this, &dark_falz_demo1_position, 0);
@@ -421,7 +421,7 @@ void TBoss4DarkFalz::begin_defeat_sequence() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED);
     TBoss4Thanks::try_set_thanks_ready();
     if (type3_instance != NULL) {
-        TObjChara *form = type3_instance;
+        TObjAction *form = type3_instance;
         TObjDFDemo5::create(this, &form->position, form->rotation.y);
     } else {
         TObjDFDemo5::create(this, &dark_falz_demo5_position, 0);

@@ -119,7 +119,7 @@ s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
     return 1;
 }
 
-void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjColli *shooter) {
+void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjAction *target, TObjColli *shooter) {
     if (target == NULL) {
         return;
     }

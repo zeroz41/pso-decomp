@@ -86,10 +86,10 @@ struct TObjEneDD : public TObjEnemy {
     void add_machine_attribute();
     void add_altered_beast_attribute();
     void add_native_attribute();
-    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // ATTACK_KIND_SLOW
-    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_PARALYSIS
-    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_CONFUSE
-    static void inflict_poison(TObjChara *attacker, TObjChara *target);
+    static void inflict_slow(TObjAction *attacker, TObjAction *target);      // ATTACK_KIND_SLOW
+    static void inflict_paralysis(TObjAction *attacker, TObjAction *target); // ATTACK_KIND_PARALYSIS
+    static void inflict_confusion(TObjAction *attacker, TObjAction *target); // ATTACK_KIND_CONFUSE
+    static void inflict_poison(TObjAction *attacker, TObjAction *target);
     void emit_effect_at_position(const DragonAttackParams *params);
     void emit_effect(const Vec *pos, const DragonAttackParams *params);
     void emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history);
@@ -127,7 +127,7 @@ struct TObjEneDD : public TObjEnemy {
     // The living players within range (squared, all when range <= 0), nearest first; returns how
     // many it wrote to out.
     s32 collect_enemy_target_candidates(TargetCandidate *out, f32 range);
-    s32 is_target_unobstructed_from(TObjChara *target);
+    s32 is_target_unobstructed_from(TObjAction *target);
     // The entity id of the nearest living player (squared range) the actor can see, NO_ENTITY_ID when none.
     u16 enemy_nearest_visible_player_sq(f32 range);
     u16 enemy_find_nearest_player_in_range(f32 range);
@@ -163,8 +163,8 @@ s32 pack_debug_text_position(s32 x, s32 y);
 void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance);
 void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params);
 // The class flags of a target that is a player.
-int is_target_android(TObjChara *target);
-int is_target_ranger(TObjChara *target);
+int is_target_android(TObjAction *target);
+int is_target_ranger(TObjAction *target);
 void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src);
 
 void set_collider_contact_high(CollisionBody *body);
@@ -179,7 +179,7 @@ extern const f32 view_detail_near_depth;
 // The fall speed (-0.1) enemies add each frame; the bosses scale it for their own lift and fall.
 extern const f32 enemy_gravity_accel;
 
-class TObjChara;
+class TObjAction;
 struct BmlResource;
 struct BmlResourceDescriptor;
 

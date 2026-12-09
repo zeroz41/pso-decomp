@@ -692,7 +692,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         NJS_ARGB c = { A, R, G, B };                                                                                   \
         Vec v = { 0.0f, -1.0f, 0.0f };                                                                                 \
         new TActorLight(0.1f, 0.35f, scene_light_state.intensity, &c, &v, base, (TObjBase *)owner, tl_07);             \
-        if (((TObjChara *)owner)->is_locally_controlled()) {                                                           \
+        if (((TObjAction *)owner)->is_locally_controlled()) {                                                          \
             new INIT((TObjPlayer *)owner, tl_07);                                                                      \
         }                                                                                                              \
     }
@@ -836,4 +836,4 @@ void TTecCircle::play_cast_sound() {}
 
 void TTecCircle::spawn_effects(Vec *) {}
 
-void TTecCircle::apply_to_target(TObjChara *) {}
+void TTecCircle::apply_to_target(TObjAction *) {}

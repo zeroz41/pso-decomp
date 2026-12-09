@@ -9,7 +9,7 @@ struct BmlMotionEntry;
 class TQuestThread;
 
 struct TObjNpcBase : public TObjEnemy {
-    // TObjNpcBase's mode (TObjChara::mode), named after the handlers run_task calls for it. run_move_action picks
+    // TObjNpcBase's mode (TObjAction::mode), named after the handlers run_task calls for it. run_move_action picks
     // MODE_STANDING or MODE_WANDERING by variant, interact starts MODE_CONVERSATION with the local player and
     // run_idle_action returns to MODE_IDLE.
     enum mode_id {

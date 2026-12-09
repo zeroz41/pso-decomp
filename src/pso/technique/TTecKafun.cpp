@@ -78,7 +78,7 @@ void TTecKafun::create(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effe
     new TTecKafun(source, pos, kind, effect, second_effect, level, value, radius);
 }
 
-void TTecKafun::apply_to_target(TObjChara *target) {
+void TTecKafun::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.power = this->hit_value;
     switch (this->hit_kind) {

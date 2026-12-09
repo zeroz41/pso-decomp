@@ -451,7 +451,7 @@ BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
         targetId = player_distance < xz_distance_squared(&position, (Vec *)&find_entity_by_id(enemy)->position) ? player
                                                                                                                 : enemy;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     if (target != NULL) {
         return TRUE;
     }
@@ -462,13 +462,13 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
     Vec offset;
     u16 best;
     s32 i;
-    TObjChara *entity;
+    TObjAction *entity;
     f32 best_distance = radius * radius;
     f32 distance;
     u16 id;
     best = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
-        entity = (TObjChara *)TObjPlayer::get_player_data(i);
+        entity = (TObjAction *)TObjPlayer::get_player_data(i);
         if (entity == NULL) {
             break;
         }
@@ -518,7 +518,7 @@ void TObjEneDubchik::target_nearest_player(f32 radius) {
         }
     }
     targetId = best;
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
 }
 
 u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {

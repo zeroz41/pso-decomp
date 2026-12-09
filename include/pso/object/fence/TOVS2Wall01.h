@@ -7,7 +7,7 @@
 
 struct QuestObjectEntry;
 
-struct TOVS2Wall01 : public TObjChara {
+struct TOVS2Wall01 : public TObjAction {
     // mode, also kept in its saved object state's flags.
     enum mode_id {
         MODE_INTACT = 0,
@@ -27,14 +27,14 @@ struct TOVS2Wall01 : public TObjChara {
     void interact_player_neg1();
     virtual void run_task();
     virtual void render();
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
     static TObjBase *create(ObjectSetData *set_data);
     static void release_model();
     static void load_resources();

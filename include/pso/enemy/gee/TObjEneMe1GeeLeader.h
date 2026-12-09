@@ -28,7 +28,7 @@ public:
     virtual void select_model();
     virtual void select_next_attack_state();
     virtual s32 check_retreat_trigger();
-    virtual int can_member_attack_target(TObjChara *target);
+    virtual int can_member_attack_target(TObjAction *target);
     virtual void apply_model_color();
     virtual int has_no_members();
     virtual void state_activate(s32);

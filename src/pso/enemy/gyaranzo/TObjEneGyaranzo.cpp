@@ -430,7 +430,7 @@ void TObjEneGyaranzo::run_demo_task() {}
 
 void TObjEneGyaranzo::update_chase_target() {
     Vec node;
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     switch ((s32)state) {
     case STATE_ENTER:
         bodies->flags &=
@@ -846,7 +846,7 @@ void TObjEneGyaranzo::select_targets() {
     s32 n;
     s32 best;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     s32 j;
     s32 k;
     f32 dist;
@@ -980,7 +980,7 @@ void TObjEneGyaranzo::update_return_home() {
 }
 
 s32 TObjEneGyaranzo::update_shock_clock() {
-    if (TObjChara::update_shock_clock() != 0) {
+    if (TObjAction::update_shock_clock() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -988,7 +988,7 @@ s32 TObjEneGyaranzo::update_shock_clock() {
 }
 
 s32 TObjEneGyaranzo::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }

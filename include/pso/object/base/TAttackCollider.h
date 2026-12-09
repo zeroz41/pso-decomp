@@ -23,9 +23,9 @@ public:
     virtual s32 area_attack_deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history, f32 range);
     // Delivers a physical hit to every eligible player in reach, with no hit history (inferred name).
     virtual void deliver_physical_no_history(const AreaAttackContact *contact);
-    virtual void area_attack_apply_recoil(TObjChara *target, f32 recoil);
-    virtual void area_attack_receive_direct(TObjChara *target, const f32 *recoil, DirectAttackPayload *attack);
-    virtual void apply_hit_if_active(TObjChara *target, const f32 *recoil);
+    virtual void area_attack_apply_recoil(TObjAction *target, f32 recoil);
+    virtual void area_attack_receive_direct(TObjAction *target, const f32 *recoil, DirectAttackPayload *attack);
+    virtual void apply_hit_if_active(TObjAction *target, const f32 *recoil);
     // Takes the firing actor and its room.
     void set_owner(TObjBase *actor);
     void set_position_from(const Vec *pos);

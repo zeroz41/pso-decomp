@@ -289,7 +289,7 @@ void TObjEneGibbles::init_params() {
 }
 
 void TObjEneGibbles::run_task() {
-    TObjChara *chased;
+    TObjAction *chased;
     if (check_demo_mode() == 1) {
         run_task_stub();
         return;
@@ -484,7 +484,7 @@ void TObjEneGibbles::refresh_target() {
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (is_valid_and_active(p) && p != (TObjChara *)this) {
+            if (is_valid_and_active(p) && p != (TObjAction *)this) {
                 id = p->get_entity_id();
                 if (id < FIRST_OBJECT_ID && id != entity_id &&
                     !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -580,7 +580,7 @@ void TObjEneGibbles::refresh_target() {
 }
 
 s32 TObjEneGibbles::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (this->mode) {
         case MODE_INIT:
         case MODE_WAIT_HIDDEN:
@@ -602,7 +602,7 @@ s32 TObjEneGibbles::update_action_hold_status() {
 }
 
 s32 TObjEneGibbles::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (this->mode) {
         case MODE_INIT:
         case MODE_WAIT_HIDDEN:
@@ -915,7 +915,7 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
     f32 rad;
     f32 dist;
     s32 ang;
-    TObjChara *obj;
+    TObjAction *obj;
     CollisionBody *body;
     if (this->mode >= MODE_CHASE_TARGET) {
         obj = this->target;
@@ -1067,7 +1067,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
             if (!obj_is_hit_receivable(candidate)) {
                 continue;
             }
-            TObjChara *target = (TObjChara *)candidate;
+            TObjAction *target = (TObjAction *)candidate;
             if (!target->select_melee_contact_body(this, 1.0f)) {
                 continue;
             }
@@ -1110,7 +1110,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
             if (!obj_is_hit_receivable(candidate)) {
                 continue;
             }
-            TObjChara *target = (TObjChara *)candidate;
+            TObjAction *target = (TObjAction *)candidate;
             if (!target->select_melee_contact_body(this, 1.0f)) {
                 continue;
             }

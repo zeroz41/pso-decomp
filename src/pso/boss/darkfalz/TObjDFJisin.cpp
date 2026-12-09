@@ -634,7 +634,7 @@ TObjDFHorming *TBoss4Type3::create_horming(TObject *parent, const Vec *position,
 
 #pragma fp_contract on
 
-TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjChara(parent) {
+TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjAction(parent) {
     f32 scale;
     s32 ang;
     TObjPlayer *p;

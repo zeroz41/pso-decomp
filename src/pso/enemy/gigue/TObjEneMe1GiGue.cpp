@@ -272,7 +272,7 @@ void TObjEneMe1GiGue::run_task() {
         run_demo_task();
         return;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     release_destroyed_target();
     update_proximity_state();
     if (mode != next_action) {
@@ -1074,7 +1074,7 @@ void TObjEneMe1GiGue::init_move() {
     refresh_collision_body_centers();
 }
 
-void TObjEneMe1GiGue::apply_hit_shake(TObjChara *player) {
+void TObjEneMe1GiGue::apply_hit_shake(TObjAction *player) {
     if (player == get_player_by_client_id(0) && cameraShakeCooldown <= 0) {
         cameraShakeCooldown = 30;
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
@@ -1165,7 +1165,7 @@ void TObjEneMe1GiGue::update_appear() {
     }
 }
 
-void TObjEneMe1GiGue::add_target_in_cone(TObjChara *target) {
+void TObjEneMe1GiGue::add_target_in_cone(TObjAction *target) {
     int angle;
     if (this->targetCount < 12 && target != NULL && target != this &&
         !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE))) {
@@ -1184,7 +1184,7 @@ s32 TObjEneMe1GiGue::collect_shot_targets() {
     s32 i;
     targetCount = 0;
     for (i = 0; i < registered_player_count; i++) {
-        TObjChara *player = (TObjChara *)TObjPlayer::get_player_data(i);
+        TObjAction *player = (TObjAction *)TObjPlayer::get_player_data(i);
         add_target_in_cone(player);
     }
     return targetCount;
@@ -1262,7 +1262,7 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
 #pragma pool_data reset
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -1338,13 +1338,13 @@ void TObjEneMe1GiGue::clear_barrier_active() {
     behavior_flags &= ~0x80000;
 }
 
-f32 TObjEneMe1GiGue::receive_physical_attack(TObjChara *attacker, f32 power) {
+f32 TObjEneMe1GiGue::receive_physical_attack(TObjAction *attacker, f32 power) {
     f32 damage = 0.0f;
     if (behavior_flags & 0x80000) {
         show_miss_popup(&body_center);
         set_state(MODE_MISSILE);
     } else {
-        damage = TObjChara::receive_physical_attack(attacker, power);
+        damage = TObjAction::receive_physical_attack(attacker, power);
     }
     return damage;
 }
@@ -1356,18 +1356,18 @@ f32 TObjEneMe1GiGue::receive_direct_attack(TObjBase *attacker, DirectAttackPaylo
         show_miss_popup(&body_center);
         set_state(MODE_MISSILE);
     } else {
-        damage = TObjChara::receive_direct_attack(attacker, hit, source, -1, -1);
+        damage = TObjAction::receive_direct_attack(attacker, hit, source, -1, -1);
     }
     return damage;
 }
 
-f32 TObjEneMe1GiGue::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *weapon) {
+f32 TObjEneMe1GiGue::receive_weapon_special_attack(TObjAction *attacker, CollisionBody *weapon) {
     f32 damage = 0.0f;
     if (behavior_flags & 0x80000) {
         show_miss_popup(&body_center);
         set_state(MODE_MISSILE);
     } else {
-        damage = TObjChara::receive_weapon_special_attack(attacker, weapon);
+        damage = TObjAction::receive_weapon_special_attack(attacker, weapon);
     }
     return damage;
 }

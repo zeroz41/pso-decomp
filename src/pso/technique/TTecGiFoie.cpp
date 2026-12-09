@@ -156,7 +156,7 @@ TTecGiFoie::~TTecGiFoie() {
     }
 }
 
-void TTecGiFoie::apply_to_target(TObjChara *target) {
+void TTecGiFoie::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

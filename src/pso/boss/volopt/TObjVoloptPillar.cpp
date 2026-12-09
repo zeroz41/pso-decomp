@@ -74,7 +74,7 @@ void TObjVoloptPillar::cache_target_values() {
 
 void TObjVoloptPillar::run_task() {
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     s32 angle;
     switch (state) {
     case STATE_START:

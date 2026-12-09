@@ -131,7 +131,7 @@ void TOVS2Wall01::set_remaining_hits(s32 count) {
 
 void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) {
+f32 TOVS2Wall01::receive_weapon_special_attack(TObjAction *attacker, CollisionBody *) {
     return take_hit(attacker);
 }
 
@@ -139,23 +139,23 @@ f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, 
     return take_hit(attacker);
 }
 
-f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) {
+f32 TOVS2Wall01::receive_physical_attack(TObjAction *attacker, f32) {
     return take_hit(attacker);
 }
 
-int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TOVS2Wall01::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) {
+s32 TOVS2Wall01::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TOVS2Wall01::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) {
+s32 TOVS2Wall01::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
@@ -266,7 +266,7 @@ TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
-TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara(tl_05) {
+TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjAction(tl_05) {
     s32 initial_hits;
     m_name = vs2_wall01_class_name;
     apply_object_set_data(set_data);

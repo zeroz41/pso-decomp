@@ -120,17 +120,17 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 BmlResource *container_ancient01_bml_resource;
 BmlResource *container_ancient01_r_bml_resource;
 
-s32 TContainerAncient01::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TContainerAncient01::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TContainerAncient01::try_start_action(TObjChara *, s32, f32) {
+s32 TContainerAncient01::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
 void TContainerAncient01::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TContainerAncient01::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TContainerAncient01::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     receive_physical_attack(NULL, ancient01_one[0]);
     return ancient01_zero[0];
 }
@@ -143,22 +143,22 @@ int TContainerAncient01::get_table_entry(int a0) {
     return container_ancient01_effect_id_table[a0];
 }
 
-s32 TContainerAncient01R::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TContainerAncient01R::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TContainerAncient01R::try_start_action(TObjChara *, s32, f32) {
+s32 TContainerAncient01R::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
 void TContainerAncient01R::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TContainerAncient01R::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TContainerAncient01R::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     receive_physical_attack(NULL, ancient01_one[0]);
     return ancient01_zero[0];
 }
 
-TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
+TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {
     m_name = container_ancient01_name;
     this->apply_object_set_data(set_data);
     this->model = get_bml_model(container_ancient01_bml_resource, 0);
@@ -280,11 +280,11 @@ void TContainerAncient01::render() {
     }
 }
 
-s32 TContainerAncient01::select_melee_contact_body(TObjChara *target, f32) {
+s32 TContainerAncient01::select_melee_contact_body(TObjAction *target, f32) {
     return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
-int TContainerAncient01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TContainerAncient01::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
@@ -299,7 +299,7 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
     return ancient01_zero[0];
 }
 
-f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
+f32 TContainerAncient01::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry saved_state;
 
     if (this->entity_id >= 0x1000U) {
@@ -462,7 +462,7 @@ void TContainerAncient01::spawn_effect(const Vec *position, s32 effect_id) {
     spawn_particle_effect(position, effect_id);
 }
 
-TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
+TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {
     m_name = container_ancient01_r_name;
     apply_object_set_data(set_data);
     model = get_bml_model(container_ancient01_r_bml_resource, 0);
@@ -566,11 +566,11 @@ void TContainerAncient01R::render() {
     }
 }
 
-s32 TContainerAncient01R::select_melee_contact_body(TObjChara *target, f32) {
+s32 TContainerAncient01R::select_melee_contact_body(TObjAction *target, f32) {
     return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
-int TContainerAncient01R::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TContainerAncient01R::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
@@ -585,7 +585,7 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
     return ancient01_zero[0];
 }
 
-f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
+f32 TContainerAncient01R::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry saved_state;
     if (this->entity_id >= 0x1000U) {
         this->hit_count = (this->hit_count + 1);

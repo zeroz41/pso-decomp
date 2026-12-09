@@ -51,7 +51,7 @@ AreaAttackHistory::AreaAttackHistory(s32 capacity) : PointerBuffer(capacity, NUL
 
 AreaAttackHistory::~AreaAttackHistory() {}
 
-s32 attack_target_history_add(AreaAttackHistory *history, TObjChara *target) {
+s32 attack_target_history_add(AreaAttackHistory *history, TObjAction *target) {
     if (pointer_buffer_has_space(history) && !attack_target_history_contains(history, target)) {
         push_attack_target_entry(history, target);
         return 1;

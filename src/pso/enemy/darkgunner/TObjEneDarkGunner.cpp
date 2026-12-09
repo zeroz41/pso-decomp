@@ -1106,7 +1106,7 @@ void TObjEneDarkGunner::step_along_ground() {
 }
 
 s32 TObjEneDarkGunner::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -1114,7 +1114,7 @@ s32 TObjEneDarkGunner::update_action_hold_status() {
 }
 
 s32 TObjEneDarkGunner::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }

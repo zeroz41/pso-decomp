@@ -130,7 +130,7 @@ void TObjBoss2CeilJunk::run_task() {
                         subtract_vector(&d, &position);
                         if (normalize_vector_xz(&d) < rad) {
                             hit = 1;
-                            TBoss2DeRolLe::forward_ceil_junk_hit((TObjChara *)pl);
+                            TBoss2DeRolLe::forward_ceil_junk_hit((TObjAction *)pl);
                         }
                     }
                 }

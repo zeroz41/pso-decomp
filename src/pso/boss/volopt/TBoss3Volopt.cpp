@@ -1503,7 +1503,7 @@ u16 TBoss3Volopt::find_strongest_player() {
     for (i = 0; i < volopt_candidate_count; i++) {
         player = candidate_players[i];
         if (player != NULL) {
-            s16 hp = ((TObjChara *)player)->get_actor_hp();
+            s16 hp = ((TObjAction *)player)->get_actor_hp();
             if (hp > best_hp) {
                 best_hp = hp;
                 best = player;

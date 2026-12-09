@@ -2122,7 +2122,7 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
 
 f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
                                               s32, s32) {
-    f32 damage = TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
+    f32 damage = TObjAction::receive_direct_attack(source, payload, collider, -1, -1);
     if (this->stealthed == 1 && random_ratio() <= this->stealth_off_chance) {
         transition_enemy_state(MODE_STEALTH_OFF);
     } else if (mode == MODE_CHASE) {

@@ -113,7 +113,7 @@ void TOTrapAncient02R::init_trap_param_clamped() {
     }
 }
 
-f32 TOTrapAncient02R::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TOTrapAncient02R::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     return receive_physical_attack(NULL, 1.0f);
 }
 
@@ -121,19 +121,19 @@ f32 TOTrapAncient02R::receive_direct_attack(TObjBase *, DirectAttackPayload, Col
     return receive_physical_attack(NULL, 1.0f);
 }
 
-int TOTrapAncient02R::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TOTrapAncient02R::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TOTrapAncient02R::select_melee_contact_body(TObjChara *, f32) {
+s32 TOTrapAncient02R::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-s32 TOTrapAncient02R::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TOTrapAncient02R::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TOTrapAncient02R::try_start_action(TObjChara *, s32, f32) {
+s32 TOTrapAncient02R::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
@@ -543,7 +543,7 @@ TObjBase *TOTrapAncient02R::create(ObjectSetData *set_data) {
     return new TOTrapAncient02R(tl_05, set_data);
 }
 
-f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
+f32 TOTrapAncient02R::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry state;
     if (entity_id >= FIRST_OBJECT_ID && set_entry != NULL) {
         Vec v = position;

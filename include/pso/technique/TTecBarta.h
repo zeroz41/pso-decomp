@@ -13,7 +13,7 @@ struct TTecBarta : public TTecShot {
     TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecBarta();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     TechniqueParticleEmitter **emitters;
     u16 hitIds[32];
     s32 hitCursor;

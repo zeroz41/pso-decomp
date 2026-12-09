@@ -297,7 +297,7 @@ s32 PhotonBlastGauge::subtract_photon_blast_charge(f32 amount) {
     return 1;
 }
 
-void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
+void PhotonBlastGauge::donate_to_photon_blast(TObjAction *donor, u16 target_id) {
     G_DonateToPhotonBlast_6x38 pkt;
 
     set_donated();
@@ -374,7 +374,7 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand) {
 
 void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
-    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
+    TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
     if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
         pkt.header.client_id = client_id;

@@ -559,7 +559,7 @@ s32 TObjEnePanBARA::find_target_in_front() {
 }
 
 void TObjEnePanBARA::attack_target_player(s32 id) {
-    TObjChara *player = get_player_by_client_id(id);
+    TObjAction *player = get_player_by_client_id(id);
     f32 roll;
     s32 level;
     if (player != NULL) {

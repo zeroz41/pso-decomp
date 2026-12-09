@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "pso/system/data/FlagWord.h"
 
-// An actor's attack parameters (TObjChara::attack_params, read with
+// An actor's attack parameters (TObjAction::attack_params, read with
 // get_attack_params_atp_min/_atp_max and get_ata). An
 // equipped item keeps its own bonus in the same layout and adds it to them.
 struct AttackParams {
@@ -42,7 +42,7 @@ LAYOUT_ASSERT(AttackParamsAngleOffset, offsetof(AttackParams, attack_angle) == 0
 LAYOUT_ASSERT(AttackParamsRadiusOffset, offsetof(AttackParams, damage_radius) == 0x10);
 LAYOUT_ASSERT(AttackParamsSize, sizeof(AttackParams) == 0x30);
 
-// An actor's parameter block (TObjChara at 0x31C); an equipped item keeps
+// An actor's parameter block (TObjAction at 0x31C); an equipped item keeps
 // its own bonus in the same layout and adds it to it.
 struct ActorParamBlock {
     s16 values[6];
@@ -64,10 +64,10 @@ struct ActorParamBlock {
     void sub_evp(s32 amount);
 };
 
-class TObjChara;
+class TObjAction;
 
 // The blocks an actor points at from 0x318 and 0x31C.
-ActorParamBlock *get_actor_param_block(TObjChara *actor);
-AttackParams *get_actor_attack_params(TObjChara *actor);
+ActorParamBlock *get_actor_param_block(TObjAction *actor);
+AttackParams *get_actor_attack_params(TObjAction *actor);
 
 #endif

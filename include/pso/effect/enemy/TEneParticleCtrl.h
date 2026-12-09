@@ -5,11 +5,11 @@
 #include "pso/object/base/TObjMotion.h"
 
 class TParticleCtrl;
-class TObjChara;
+class TObjAction;
 
 // A collidable that carries a continuous particle effect at its owner's body centre.
 struct TEneParticleCtrl : public TObjColli {
-    TEneParticleCtrl(TObjChara *owner, s32 effect_index);
+    TEneParticleCtrl(TObjAction *owner, s32 effect_index);
     virtual ~TEneParticleCtrl();
     virtual Vec *get_center();
     u16 owner_id; // get_entity_id(owner) in the ctor

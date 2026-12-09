@@ -96,7 +96,7 @@ s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     return 1;
 }
 
-TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
+TObjEnemy::TObjEnemy(TObject *parent) : TObjAction(parent) {
     m_name = TObjEnemy_class_name;
     targetId = NO_ENTITY_ID;
     variant = 0;
@@ -541,7 +541,7 @@ void TObjEnemy::refresh_lobby_state() {
     query_lobby_state();
 }
 
-TObjChara *get_enemy_entity(u16 entity_id) {
+TObjAction *get_enemy_entity(u16 entity_id) {
     s32 low;
     s32 mid;
     s32 high;
@@ -556,7 +556,7 @@ TObjChara *get_enemy_entity(u16 entity_id) {
                 high = mid;
             }
         }
-        TObjChara *e = static_cast<TObjChara *>(entity_table[low]);
+        TObjAction *e = static_cast<TObjAction *>(entity_table[low]);
         if (e != 0 && entity_id == e->get_entity_id()) {
             return e;
         }
@@ -719,7 +719,7 @@ void TObjEnemy::send_6x9C_enemy_low_game_flags(s32 arg) {
 
 void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) {
     G_SetEnemyLowGameFlagsUltimate_6x9C *command = static_cast<G_SetEnemyLowGameFlagsUltimate_6x9C *>(subcommand);
-    TObjChara *e;
+    TObjAction *e;
     s32 flags;
     if (command == NULL) {
         return;
@@ -734,7 +734,7 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) 
     if (command->header.entity_id >= FIRST_OBJECT_ID) {
         return;
     }
-    e = (TObjChara *)find_active_entity_by_id(command->header.entity_id);
+    e = (TObjAction *)find_active_entity_by_id(command->header.entity_id);
     if (e == NULL) {
         return;
     }
@@ -777,10 +777,10 @@ TObjControl::~TObjControl() {}
 
 void TObjControl::run_task() {
     s16 mode;
-    TObjChara *enemy;
+    TObjAction *enemy;
     ControllerInputContext *input;
 
-    enemy = (TObjChara *)m_down;
+    enemy = (TObjAction *)m_down;
     if (enemy == NULL) {
         queue_destruction();
         return;

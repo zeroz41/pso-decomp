@@ -4,18 +4,18 @@
 #include "pso/object/base/TObjMotion.h"
 
 class TParticleCtrl;
-class TObjChara;
+class TObjAction;
 class TObjEneMorfos;
 
 // Morfos's ground shot: flies straight from start along angle (particle 0x213), hits players it passes and
 // dies after 500 units or on a wall (made by TObjEneMorfos; it overrides the dtor and run_task).
 class TObjEneMorfosGroundShot : public TObjColli {
 public:
-    TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner);
+    TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner);
     s32 snap_to_ground(Vec *position);
     virtual ~TObjEneMorfosGroundShot();
     virtual void run_task();
-    void hit_target_in_range(TObjChara *target, TObjColli *owner);
+    void hit_target_in_range(TObjAction *target, TObjColli *owner);
     Vec pos;
     Vec vel;
     u8 pad_C4[0x18];

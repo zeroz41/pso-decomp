@@ -176,7 +176,7 @@ void TWindowLockOn::update_for_target(TObjColli *actor) {
         return;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_ENEMY)) {
-        update_for_enemy((TObjChara *)actor);
+        update_for_enemy((TObjAction *)actor);
     }
 }
 
@@ -231,7 +231,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     tween_ticks = 0;
 }
 
-void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
+void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     static const char *type_names[LOCK_ON_ENEMY_TYPE_COUNT] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
     static u32 type_colors[LOCK_ON_ENEMY_TYPE_COUNT] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
     u32 width;
@@ -299,13 +299,13 @@ void TWindowLockOn::refresh_ground_item() {}
 
 void TWindowLockOn::refresh_enemy_statuses() {
     s32 i;
-    TObjChara *enemy;
+    TObjAction *enemy;
     s32 mode;
     TWindowStatusGaugeFeedback *g;
     if (target_id == NO_ENTITY_ID) {
         return;
     }
-    enemy = (TObjChara *)find_entity_by_id(target_id);
+    enemy = (TObjAction *)find_entity_by_id(target_id);
     if (enemy == NULL) {
         return;
     }
@@ -334,7 +334,7 @@ s32 TWindowLockOn::is_lockable_target(TObjColli *actor) {
         return 0;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        if (((TObjChara *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
+        if (((TObjAction *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;
@@ -366,7 +366,7 @@ void TWindowLockOn::validate_target() {
             }
         } else if (!target->test_actor_flags(ACTOR_FLAG_PLAYER)) {
             if (target->test_actor_flags(ACTOR_FLAG_ENEMY)) {
-                if (((TObjChara *)target)->is_actor_dead()) {
+                if (((TObjAction *)target)->is_actor_dead()) {
                     target_id = NO_ENTITY_ID;
                     if ((f32)frames_left > 15.0f) {
                         frames_left = 15;

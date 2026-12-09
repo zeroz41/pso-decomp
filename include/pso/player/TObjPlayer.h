@@ -150,8 +150,8 @@ enum player_return_destination {
     PLAYER_RETURN_HUNTERS_GUILD = 1,
 };
 
-struct TObjPlayer : public TObjChara {
-    // TObjChara::phase while the action state is PLAYER_ACTION_WARP (entered at FADE_OUT) or
+struct TObjPlayer : public TObjAction {
+    // TObjAction::phase while the action state is PLAYER_ACTION_WARP (entered at FADE_OUT) or
     // PLAYER_ACTION_SET_POSITION (entered at WAIT_INACTIVE): update_warp_relocation's steps.
     enum warp_phase_id {
         WARP_PHASE_FADE_OUT = 0,      // fades out, then moves to the destination
@@ -161,7 +161,7 @@ struct TObjPlayer : public TObjChara {
         WARP_PHASE_DONE = 4,
     };
 
-    // TObjChara::phase during PLAYER_ACTION_PHOTON_BLAST.
+    // TObjAction::phase during PLAYER_ACTION_PHOTON_BLAST.
     enum photon_blast_phase_id {
         PHOTON_BLAST_PHASE_WIND_UP = 0,     // the motion runs to its hold frame
         PHOTON_BLAST_PHASE_HOLD = 1,        // sways about the hold frame for the blast's countdown
@@ -170,7 +170,7 @@ struct TObjPlayer : public TObjChara {
         PHOTON_BLAST_PHASE_LAUNCHED = 4,
     };
 
-    // TObjChara::phase during PLAYER_ACTION_TECHNIQUE.
+    // TObjAction::phase during PLAYER_ACTION_TECHNIQUE.
     enum technique_cast_phase_id {
         TECHNIQUE_CAST_PHASE_START = 0,
         TECHNIQUE_CAST_PHASE_CHARGE = 1,      // for the technique's charge time
@@ -180,7 +180,7 @@ struct TObjPlayer : public TObjChara {
         TECHNIQUE_CAST_PHASE_DONE = 5,        // back to the idle motion
     };
 
-    // TObjChara::phase during the three attack stages (PLAYER_ACTION_ATTACK1..3).
+    // TObjAction::phase during the three attack stages (PLAYER_ACTION_ATTACK1..3).
     enum attack_phase_id {
         ATTACK_PHASE_START = 0,
         ATTACK_PHASE_CHARGE = 1,      // heavy and special attacks: the charge motion
@@ -189,7 +189,7 @@ struct TObjPlayer : public TObjChara {
         ATTACK_PHASE_FINISH = 4,      // back to the idle motion
     };
 
-    // TObjChara::phase during PLAYER_ACTION_KNOCKED_DOWN.
+    // TObjAction::phase during PLAYER_ACTION_KNOCKED_DOWN.
     enum knockdown_phase_id {
         KNOCKDOWN_PHASE_FALL = 0,
         KNOCKDOWN_PHASE_DOWN = 1, // on the ground until frame_timer (30) drops below 0: 31 frames
@@ -232,7 +232,7 @@ struct TObjPlayer : public TObjChara {
     virtual void enemy_spawn_jellen_effect();
     virtual void trigger_switch_attack();
     virtual void enemy_spawn_zalure_effect();
-    virtual f32 receive_physical_attack(TObjChara *attacker, f32 scale);
+    virtual f32 receive_physical_attack(TObjAction *attacker, f32 scale);
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
     virtual s32 update_flag30_timer();
@@ -410,7 +410,7 @@ struct TObjPlayer : public TObjChara {
     void apply_velocity();
     void damp_planar_velocity();
     s16 clamp_tp();
-    static void clear_s16_arrays(TObjChara *p);
+    static void clear_s16_arrays(TObjAction *p);
     s32 add_capped_counter_999(s32 amount);
     int get_tp_materials_clamped();
     int get_hp_material_points();
@@ -422,7 +422,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_on_current_floor();
     s32 get_area();
     static s32 get_player_count();
-    static TObjChara *get_hit_actor(int index);
+    static TObjAction *get_hit_actor(int index);
     s32 check_player_flag1();
     s32 check_flag(s32 flag);
     // Set while a menu window holds the player's input, with the action buttons masked.
@@ -1002,7 +1002,7 @@ struct TObjPlayer : public TObjChara {
     void set_action_flag_2();
     int check_flag_48();
     int is_status_locked();
-    int has_hit_flag(); // the non-virtual twin of TObjChara::was_hit (ACTOR_FLAG_HIT)
+    int has_hit_flag(); // the non-virtual twin of TObjAction::was_hit (ACTOR_FLAG_HIT)
     void set_floor_index(s32 v);
     GC_Mtx *item_node_matrices;
     void revive_or_spawn_marker();

@@ -52,7 +52,7 @@ u8 *TQuestListVM::get_quest_bin() {
     return decrypted_quest_buffer;
 }
 
-player_stats *TObjChara::get_stats() {
+player_stats *TObjAction::get_stats() {
     return stat_block;
 }
 

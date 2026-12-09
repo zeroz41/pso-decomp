@@ -14,7 +14,7 @@
 extern const char TObjWarnChime_class_name[] = "TObjWarnChime";
 const char *TObjWarnChime_name = TObjWarnChime_class_name;
 
-s16 TObjChara::get_hpmax() {
+s16 TObjAction::get_hpmax() {
     return hpmax;
 }
 

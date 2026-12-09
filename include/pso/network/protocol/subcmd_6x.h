@@ -1843,7 +1843,7 @@ struct G_UpdateAttackableColState_6x91 : G_UpdateObjectState_6x0B {
 LAYOUT_ASSERT(G_UpdateAttackableColState_6x91Size, sizeof(G_UpdateAttackableColState_6x91) == 0x14);
 
 // 6x9A: a player's HP, TP or meseta changes; the header carries the player's client id.
-// Sent by TObjChara::send_update_entity_stat; received by handle_6x9A_update_entity_stat. Size
+// Sent by TObjAction::send_update_entity_stat; received by handle_6x9A_update_entity_stat. Size
 // checked: G_UpdateEntityStat_6x9A::init sets the header size to 2 words.
 struct G_UpdateEntityStat_6x9A : game_subcommand {
     struct G_ClientIDHeader header;

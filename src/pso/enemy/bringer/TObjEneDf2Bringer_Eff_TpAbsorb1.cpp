@@ -34,7 +34,7 @@ extern const DirectAttackPayload bringer_tp_absorb_attack = { ATTACK_KIND_PHYSIC
 Vec bringer_effect_vec_table[6];
 u32 bringer_effect_color_table[12];
 
-TObjEneDf2Bringer_Eff_Rush::TObjEneDf2Bringer_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient,
+TObjEneDf2Bringer_Eff_Rush::TObjEneDf2Bringer_Eff_Rush(TObject *parent, TObjBase *source, TObjAction *recipient,
                                                        f32 speed)
     : TObject(parent) {
     Vec displacement;

@@ -7,7 +7,7 @@
 
 struct QuestObjectEntry;
 
-struct TContainerAncient01R : public TObjChara {
+struct TContainerAncient01R : public TObjAction {
     // mode, in TContainerAncient01's words (check_open_trigger waits for a player as
     // update_wait_for_player does).
     enum mode_id {
@@ -17,20 +17,20 @@ struct TContainerAncient01R : public TObjChara {
     };
 
     TContainerAncient01R(TObject *parent, ObjectSetData *set_data);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual ~TContainerAncient01R();
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     void open_container();
     void check_open_trigger();
     void update_spawning();
     void update_blast();
     void reset_state();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual void render();
     virtual void run_task();

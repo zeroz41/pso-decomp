@@ -65,7 +65,7 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
                                                 AreaAttackHistory *history, f32 range) {
     s32 hit = 0;
     s32 mask = 0;
-    TObjChara *t;
+    TObjAction *t;
     s32 i;
     s32 ok;
     if (owner == NULL) {
@@ -113,7 +113,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
                                                   f32 range) {
     s32 hit = 0;
     s32 mask = 0;
-    TObjChara *t;
+    TObjAction *t;
     s32 i;
     s32 ok;
     s32 j;
@@ -160,7 +160,7 @@ void TAttackCollider::deliver_physical_no_history(const AreaAttackContact *conta
     this->call_vt16_with_default(contact, 0);
 }
 
-void TAttackCollider::area_attack_apply_recoil(TObjChara *target, f32 recoil) {
+void TAttackCollider::area_attack_apply_recoil(TObjAction *target, f32 recoil) {
     Vec v;
     VecCopy(&v, &target->position);
     subtract_vector(&v, &position);
@@ -169,7 +169,7 @@ void TAttackCollider::area_attack_apply_recoil(TObjChara *target, f32 recoil) {
     target->velocity.z = __fmadds(v.z, recoil, target->velocity.z);
 }
 
-void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *recoil, DirectAttackPayload *attack) {
+void TAttackCollider::area_attack_receive_direct(TObjAction *target, const f32 *recoil, DirectAttackPayload *attack) {
     s32 i;
     CollisionBody *rec;
     for (i = 0; i < target->body_count; i++) {
@@ -184,8 +184,8 @@ void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *r
     }
 }
 
-void TAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *recoil) {
-    target->receive_physical_attack((TObjChara *)owner, 1.0f);
+void TAttackCollider::apply_hit_if_active(TObjAction *target, const f32 *recoil) {
+    target->receive_physical_attack((TObjAction *)owner, 1.0f);
     if (!target->is_remotely_controlled()) {
         this->area_attack_apply_recoil(target, *recoil);
     }

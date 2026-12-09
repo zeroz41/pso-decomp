@@ -75,7 +75,7 @@ TObjGyaranzoMissile::~TObjGyaranzoMissile() {
 }
 
 void TObjGyaranzoMissile::run_task() {
-    TObjChara *chased = (TObjChara *)find_active_entity_by_id(target_id);
+    TObjAction *chased = (TObjAction *)find_active_entity_by_id(target_id);
     f32 dist;
     if (chased != NULL) {
         Vec d = chased->body_center;
@@ -134,7 +134,7 @@ void TObjGyaranzoMissile::render() {
 void TObjGyaranzoMissile::explode() {
     TObjColli *owner = find_entity_by_id(owner_id);
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     bodies->radius = 6.0f;
     clear_hit_actors();
     check_player_collisions();

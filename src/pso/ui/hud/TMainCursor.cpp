@@ -370,7 +370,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     set_cursor_slot(cur, tag_slot);
     switch (mode) {
     case ACTION_PALETTE_MODE_INTERACT:
-        if (!((TObjChara *)player)->is_local_npc()) {
+        if (!((TObjAction *)player)->is_local_npc()) {
             activate_action_channel(cur);
             cur->set_body_include_mask(COLLISION_BODY_INTERACT);
             cur->set_body_exclude_mask(COLLISION_BODY_ENEMY);

@@ -511,7 +511,7 @@ void TObjEneBeastBase::beast_update_group_chase() {
 }
 
 s32 TObjEneBeastBase::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (mode) {
         case MODE_APPEAR:
             appearing = 0;
@@ -528,7 +528,7 @@ s32 TObjEneBeastBase::update_action_hold_status() {
 }
 
 s32 TObjEneBeastBase::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (mode) {
         case MODE_APPEAR:
             appearing = 0;

@@ -13,9 +13,9 @@ class TBoss1Dragon;
 struct TBoss1DragonEffTail : public TAttackCollider {
     TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes);
     virtual ~TBoss1DragonEffTail();
-    virtual void apply_hit_if_active(TObjChara *target, const f32 *recoil);
+    virtual void apply_hit_if_active(TObjAction *target, const f32 *recoil);
     virtual void run_task();
-    virtual void area_attack_apply_recoil(TObjChara *target, f32 recoil);
+    virtual void area_attack_apply_recoil(TObjAction *target, f32 recoil);
     TBoss1Dragon *dragon; // its owner: run_task follows it and refreshes its tail hit points
     Vec *nodes;           // the owner's node positions the 17 bodies are placed on
     AreaAttackHistory *attack_history;

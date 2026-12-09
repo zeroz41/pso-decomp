@@ -993,7 +993,7 @@ void TObjEneBm5GibonU::empty_state(s32) {}
 void TObjEneBm5GibonU::roaming_state(s32 msg) {
     s32 angle;
     f32 radius;
-    TObjChara *target;
+    TObjAction *target;
     f32 dx;
     f32 dz;
 
@@ -1506,7 +1506,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
     Vec diff;
     Vec *home = &this->work_vector;
     f32 range = this->stopping_distance;
-    TObjChara *tgt;
+    TObjAction *tgt;
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;

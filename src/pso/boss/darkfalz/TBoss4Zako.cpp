@@ -88,9 +88,9 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     collision = init_collision_body_parts(this, TBoss4Zako_collision_body_parts, 1);
     VecCopy(&body_center, &position);
-    TObjChara::velocity.z = 0.0f;
-    TObjChara::velocity.y = 0.0f;
-    TObjChara::velocity.x = 0.0f;
+    TObjAction::velocity.z = 0.0f;
+    TObjAction::velocity.y = 0.0f;
+    TObjAction::velocity.x = 0.0f;
     target = 0;
     bind_enemy_combat_stats(get_battle_stats_params(53), get_battle_attack_params(53),
                             get_battle_resistance_params(53));

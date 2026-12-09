@@ -1968,7 +1968,7 @@ void qst_op_message(void) {
     s32 speaker = qst_args[0].i;
     const char *text = qst_args[1].str;
     s32 first;
-    TObjChara *actor;
+    TObjAction *actor;
     s32 end;
     s32 i;
     close_window_if_active(local_client_id);
@@ -2106,7 +2106,7 @@ void qst_op_add_msg(void) {
 
 void qst_op_mesend(void) {
     s32 id;
-    TObjChara *p;
+    TObjAction *p;
     s32 start;
     s32 end;
     s32 i;
@@ -2572,7 +2572,7 @@ void qst_op_p_hpstat(void) {
     s32 reg;
     f32 pct;
     f32 limit;
-    TObjChara *obj;
+    TObjAction *obj;
     f32 hp;
     s32 player;
     QuestValue *args = qst_args;
@@ -6011,7 +6011,7 @@ void qst_op_chat_box() {
 void qst_op_chat_bubble(void) {
     s32 id = qst_args[0].i;
     const char *text = qst_args[1].str;
-    TObjChara *player;
+    TObjAction *player;
     s32 start;
     s32 end;
     s32 i;

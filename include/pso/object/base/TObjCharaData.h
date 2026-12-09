@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// TObjChara's constants, defined in TObjCharaData.cpp (interim data unit until it folds into TObjChara).
+// TObjAction's constants, defined in TObjCharaData.cpp (interim data unit until it folds into TObjAction).
 // Hit-chance loss per unit of attacker-to-target distance.
 extern const f64 accuracy_distance_penalty_scale;
 // The 0.5 and 3.0 of the Newton step 0.5 * g * (3 - x * g * g) for 1 / sqrt(x).

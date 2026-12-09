@@ -4,7 +4,7 @@
 #include "types.h"
 
 class TObjBase;
-class TObjChara;
+class TObjAction;
 
 // The ring vertex directions and colors TObjEneDf2BringerRing reads; TObjEneDf2Bringer fills them at load.
 void init_bringer_effect_tables(void);

@@ -16,7 +16,7 @@ struct EnemyMoveParams {
     s32 pad_0C[4];
 };
 
-struct TObjEnemy : public TObjChara {
+struct TObjEnemy : public TObjAction {
     TObjEnemy(TObject *parent);
     void refresh_and_send_entity_flags();
     void submit_default_cursor_candidate();

@@ -7,7 +7,7 @@
 
 struct SymbolChatPayload;
 
-struct TOSymbolchatColli : public TObjChara {
+struct TOSymbolchatColli : public TObjAction {
     TOSymbolchatColli(TObject *parent, ObjectSetData *set_data);
     virtual ~TOSymbolchatColli();
     virtual void run_task();

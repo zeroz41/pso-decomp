@@ -20,7 +20,7 @@
 
 const char *TPhotonLaser::class_name = "TPhotonLaser";
 
-TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjChara(parent) {
+TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjAction(parent) {
     m_name = class_name;
     VecCopy(&origin, VecCopy(&pos, &params->pos));
     owner_id = owner;

@@ -282,7 +282,7 @@ void TObjEneLappy::cancel_appearance() {
 }
 
 s32 TObjEneLappy::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -290,7 +290,7 @@ s32 TObjEneLappy::update_movement_status() {
 }
 
 s32 TObjEneLappy::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -538,7 +538,7 @@ void TObjEneLappy::run_miss_reaction() {
 }
 
 void TObjEneLappy::update_attacking() {
-    TObjChara *hit;
+    TObjAction *hit;
     advance_animation();
     switch (phase) {
     case ATTACKING_PHASE_TURN:
@@ -615,7 +615,7 @@ void TObjEneLappy::update_moving() {
     f32 dist;
     s32 turn;
     u32 flags;
-    TObjChara *chased;
+    TObjAction *chased;
     EnemyMoveParams *params;
     advance_animation();
     if ((actorFlags & 0x1000) && !(lappy_flags & LAPPY_FLEEING)) {
@@ -720,7 +720,7 @@ void TObjEneLappy::update_moving() {
 }
 
 void TObjEneLappy::run_move_action() {
-    TObjChara *chased;
+    TObjAction *chased;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
         !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
         if (this->mode != MODE_MOVING) {
@@ -911,7 +911,7 @@ void TObjEneLappy::run_task() {
         run_task_stub();
         return;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     if (target != NULL && (target->actorFlags & ACTOR_FLAG_DEAD)) {
         target = NULL;
         targetId = NO_ENTITY_ID;

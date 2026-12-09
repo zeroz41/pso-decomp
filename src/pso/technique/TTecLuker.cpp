@@ -382,7 +382,7 @@ void TTecLuker::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecLuker(source, pos, target, level);
 }
 
-void TTecLuker::apply_to_target(TObjChara *target) {
+void TTecLuker::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_RYUKER;
     hit.power = 10.0f;

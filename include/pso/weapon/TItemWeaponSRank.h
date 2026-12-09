@@ -31,11 +31,11 @@ public:
     TItemWeaponSRank(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRank();
-    void send_srank_stat_extra(TObjChara *target, s32 body);
+    void send_srank_stat_extra(TObjAction *target, s32 body);
     void send_srank_stat_extra_to_locks();
     virtual void emit_marker_effects();
     virtual void on_equipped();
-    virtual void deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+    virtual void deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind, f32 scale,
                              s32 body);
     void set_special_selector(u8);
     // First virtual of its own, run first by emit_marker_effects: the weapon's

@@ -10,7 +10,7 @@ struct TTecMegid : public TTecShot {
     TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecMegid();
     void run_task();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     void **emitters; // one particle per row of the band's megid_emitter_bands entry
     u16 hitIds[32];  // entities already hit, NO_ENTITY_ID when free
     s32 hitCursor;   // next free hitIds slot, capped at 31

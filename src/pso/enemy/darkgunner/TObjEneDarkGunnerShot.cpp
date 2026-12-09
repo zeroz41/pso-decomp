@@ -80,7 +80,7 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
     TObjColli *owner;
     s32 result = 0;
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     owner = find_entity_by_id(id);
     if (owner == NULL) {
         return 0;

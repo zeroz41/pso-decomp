@@ -23,7 +23,7 @@ struct TOCtrlDubchik : public TObjEnemy {
 
     TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data);
     virtual ~TOCtrlDubchik();
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     // The handlers run_task picks by mode.
     void update_waiting();      // hovers high until a Dubchik of its room goes down
     void update_parts_spread(); // sinks and spreads the parts apart
@@ -32,9 +32,9 @@ struct TOCtrlDubchik : public TObjEnemy {
     void kill_room_dubchiks();  // start_dying on every Dubchik (variant 0) of its room
     void run_demo_task();       // run_task's demo branch (empty)
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
     virtual void render();
     f32 view_range;   // update_object_view_visibility's arguments

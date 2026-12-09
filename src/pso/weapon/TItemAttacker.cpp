@@ -109,7 +109,7 @@ void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, Delay
 }
 
 void TItemAttacker::deliver_delayed_weapon_hit() {
-    TObjChara *target;
+    TObjAction *target;
     Vec *target_body;
     TObjPlayer *player;
     TItem *item;

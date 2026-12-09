@@ -9,7 +9,7 @@ struct QuestObjectEntry;
 
 struct BmlResource;
 
-struct TContainerAncient01 : public TObjChara {
+struct TContainerAncient01 : public TObjAction {
     // mode, named after run_task's handlers.
     enum mode_id {
         MODE_WAIT_FOR_PLAYER = 0,
@@ -18,19 +18,19 @@ struct TContainerAncient01 : public TObjChara {
     };
 
     TContainerAncient01(TObject *parent, ObjectSetData *set_data);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
     virtual ~TContainerAncient01();
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     void open_container();
     void update_spawning();
     void update_blast(); // the open blast (sounds, effects, attack_nearby_players) until active_limit
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     u8 pad_334[0x4];
     f32 wait_limit;   // frames it waits for a player before it opens anyway (300 + scale.x - 1)
     f32 active_limit; // frames the open blast runs (210 + scale.y - 1)

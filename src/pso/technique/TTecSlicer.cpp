@@ -246,7 +246,7 @@ void TTecSlicer::destroy_on_collision() {
 }
 
 void TTecSlicer::deliver_target_hit() {
-    TObjChara *target;
+    TObjAction *target;
     if (targetId != NO_ENTITY_ID) {
         f32 dist = horizontal_distance_squared(&origin, &position);
         f32 reach = range + radius;
@@ -274,7 +274,7 @@ void SlicerTargetList::add_target(u16 id, s8 part) {
 }
 
 s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *out_part, f32 *out_radius) {
-    TObjChara *hit;
+    TObjAction *hit;
     s32 found;
     if (out_pos != NULL) {
         while (idx < count && idx < ARRAY_COUNT(ids)) {

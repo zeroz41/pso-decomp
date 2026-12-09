@@ -71,7 +71,7 @@ struct NJS_OBJECT;
 // The weapon attack code calls this with an s32 uid at one site (clrlwi at the call) and
 // as ActorCollision.h's (u16, s16) at three; no single prototype gives both.
 extern "C" {
-TObjChara *resolve_hittable_target(s32, s32);
+TObjAction *resolve_hittable_target(s32, s32);
 }
 
 void TItemWeapon::set_weapon_category_flags() {
@@ -85,7 +85,7 @@ void TItemWeapon::set_weapon_category_flags() {
 
 void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
     if (owner != NULL) {
-        subtract_actor_hp(owner, fraction * (f32)((TObjChara *)owner)->get_hpmax());
+        subtract_actor_hp(owner, fraction * (f32)((TObjAction *)owner)->get_hpmax());
     }
 }
 
@@ -341,8 +341,8 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     found = 0;
     if (lockon_targets->get_captured_target_count() != 0) {
         CapturedTarget *e = lockon_targets->get_captured_target_entry(lockon_targets->get_captured_target_count() - 1);
-        TObjChara *t = ((TObjChara * (*)(u16, s16)) resolve_hittable_target)(e->get_uid(),
-                                                                             e->get_captured_target_collider_index());
+        TObjAction *t = ((TObjAction * (*)(u16, s16)) resolve_hittable_target)(e->get_uid(),
+                                                                               e->get_captured_target_collider_index());
         if (t != NULL) {
             CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
             VecCopy(&pos, &part->center);
@@ -372,8 +372,8 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     if (enable != 0) {
         for (s32 i = 0; i != lockon_targets->get_captured_target_count(); i++) {
             CapturedTarget *e = lockon_targets->get_captured_target_entry(i);
-            TObjChara *t = ((TObjChara * (*)(u16, s16))
-                                resolve_hittable_target)(e->get_uid(), e->get_captured_target_collider_index());
+            TObjAction *t = ((TObjAction * (*)(u16, s16))
+                                 resolve_hittable_target)(e->get_uid(), e->get_captured_target_collider_index());
             if (t != NULL) {
                 CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
                 CapturedTarget *e2 = lockon_targets->get_captured_target_entry(i);
@@ -411,7 +411,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
     CapturedTargetList *targets;
     CollisionBody *target_body;
     CsnHit *wall_hit;
-    TObjChara *aim_target;
+    TObjAction *aim_target;
     launched = 0;
     if (is_active_in_game()) {
         targets = owner->get_lockon_targets();
@@ -421,7 +421,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
             Vec endpoint = *origin;
             if (target < targets->get_captured_target_count()) {
                 aim_entry = targets->get_captured_target_entry(target);
-                aim_target = ((TObjChara * (*)(u16, s16)) resolve_hittable_target)(
+                aim_target = ((TObjAction * (*)(u16, s16)) resolve_hittable_target)(
                     aim_entry->get_uid(), aim_entry->get_captured_target_collider_index());
                 if (aim_target != NULL) {
                     target_body = &aim_target->bodies[aim_entry->get_captured_target_collider_index()];
@@ -488,7 +488,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
 }
 
 void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
-    TObjChara *target;
+    TObjAction *target;
     u16 uid;
     CapturedTargetList *lockon_targets;
     s32 i;
@@ -578,7 +578,7 @@ u32 TItemWeapon::get_attack_flags() {
     return flags;
 }
 
-void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind, f32 scale,
                               s32 body) {
     ItemSoundRequest sound;
     f32 accuracy;
@@ -761,7 +761,7 @@ void TItemWeapon::update_equipped() {
         }
         register_technique_boosts(technique_boosts);
         this->update_weapon();
-        if (!((TObjChara *)this->owner)->is_in_fixed_pose())
+        if (!((TObjAction *)this->owner)->is_in_fixed_pose())
             this->advance_weapon_photon_phase();
         if (this->is_hidden()) {
             count = 0;
@@ -1204,11 +1204,11 @@ void set_weapon_trail_joints(TItemWeapon *weapon, s32 trail, s32 start_joint, s3
     weapon->trail_end_joints[trail] = end_joint;
 }
 
-void TObjChara::set_model_param(s16 v) {
+void TObjAction::set_model_param(s16 v) {
     this->special_power = v;
 }
 
-void TObjChara::set_model_id(s16 v) {
+void TObjAction::set_model_id(s16 v) {
     this->special_kind = v;
 }
 

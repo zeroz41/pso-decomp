@@ -15,7 +15,7 @@ struct PhotonLineParams {
 
 // A wave that sweeps along the ground and hits each player it crosses once
 // (at most nine); it ends when a wall blocks its path.
-class TPhotonLine : public TObjChara {
+class TPhotonLine : public TObjAction {
 public:
     static const char *class_name;
     TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id);

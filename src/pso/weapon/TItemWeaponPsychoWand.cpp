@@ -102,7 +102,7 @@ void TItemWeaponPsychoWand::update_weapon() {
         }
         if (spent > 0) {
             subtract_actor_hp(owner, spent);
-            add_actor_tp((TObjChara *)owner, spent / 2);
+            add_actor_tp((TObjAction *)owner, spent / 2);
         }
     }
 }

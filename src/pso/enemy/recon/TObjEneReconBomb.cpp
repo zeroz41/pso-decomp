@@ -50,7 +50,7 @@ TObjEneReconBomb *TObjEneReconBomb::create(TObject *parent, TObjEneRecon *recon,
 
 void TObjEneReconBomb::release_resources() {}
 
-TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjChara(parent) {
+TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjAction(parent) {
     f32 s;
     f32 c;
 

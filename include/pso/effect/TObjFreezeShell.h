@@ -16,11 +16,11 @@ enum freeze_shell_state {
 
 // The ice shell a freezing hit puts around a character: it grows to the
 // character's size, holds while the character stays frozen, and fades out.
-class TObjFreezeShell : public TObjChara {
+class TObjFreezeShell : public TObjAction {
 public:
-    TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32 duration);
+    TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32 duration);
     // Puts a shell around chara (at body when given) unless items are off in this area.
-    static void create(TObjChara *chara, CollisionBody *body, s32 duration);
+    static void create(TObjAction *chara, CollisionBody *body, s32 duration);
     static void free_freeze_ice_resource();
     static void load_freeze_ice_resource();
     virtual ~TObjFreezeShell();
@@ -30,11 +30,11 @@ public:
     // State 3: the shell has faded out and removes itself.
     void freeze_shell_done();
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual void render();
     virtual void run_task();
     s32 state;              // freeze_shell_state

@@ -145,7 +145,7 @@ void TTecGiBarta::create(TObjBase *owner, Vec *position, Vec *target, s32 level)
     new TTecGiBarta(owner, position, target, level);
 }
 
-void TTecGiBarta::apply_to_target(TObjChara *target) {
+void TTecGiBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

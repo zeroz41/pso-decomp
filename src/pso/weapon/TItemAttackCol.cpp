@@ -169,12 +169,12 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     ItemSoundRequest sound;
     CollisionBody *target_body;
     s32 damage;
-    TObjChara *target;
+    TObjAction *target;
     TObjPlayer *player;
     TItem *item;
     player_attack_kind kind;
     f32 dealt;
-    target = (TObjChara *)hit->target;
+    target = (TObjAction *)hit->target;
     player = get_player_by_client_id(this->client_id);
     item = find_item_by_id(this->item_id);
     target_body = &hit->target->bodies[hit->body];
@@ -450,7 +450,7 @@ void TItemAttackCol::on_hit(ActorBodyHit *hit) {
             TItemWeapon *weapon = (TItemWeapon *)find_item_by_id(item_id);
             TObjPlayer *attacker = get_player_by_client_id(client_id);
             if (weapon != NULL) {
-                weapon->deliver_hit(attacker, (TObjChara *)hit->target, attack_kind, damage_scale, hit->body);
+                weapon->deliver_hit(attacker, (TObjAction *)hit->target, attack_kind, damage_scale, hit->body);
             }
         }
     }

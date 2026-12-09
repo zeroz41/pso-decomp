@@ -24,7 +24,7 @@ CollisionBody photon_line_collision_body_part[1] = {
 };
 // clang-format on
 
-TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjChara(parent) {
+TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjAction(parent) {
     s32 i;
 
     m_name = class_name;

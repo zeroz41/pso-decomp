@@ -420,7 +420,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
             switch (this->kinds[this->summon_index]) {
             case PHOTON_BLAST_GOLLA:
             case PHOTON_BLAST_PILLA: {
-                TObjChara *anchor = (TObjChara *)find_entity_by_id(last_photon_blast_hit_identity);
+                TObjAction *anchor = (TObjAction *)find_entity_by_id(last_photon_blast_hit_identity);
                 if (anchor != NULL) {
                     VecCopy(&this->position, &anchor->position);
                 }
@@ -486,7 +486,7 @@ void clear_photon_blast_donations(void);
 void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
     s32 i;
     for (i = 0; i < deferred_photon_blast_hit_count; i++) {
-        TObjChara *target = (TObjChara *)find_entity_by_id(deferred_photon_blast_hit_queue[i].identity);
+        TObjAction *target = (TObjAction *)find_entity_by_id(deferred_photon_blast_hit_queue[i].identity);
         if (target != NULL) {
             DirectAttackPayload payload;
             f32 power = calc_photon_blast_power(deferred_photon_blast_hit_queue[i].kind,
@@ -585,7 +585,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
 void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
     s32 i;
     for (i = 0; i < photon_blast_hit_count; i++) {
-        TObjChara *target = (TObjChara *)find_entity_by_id(photon_blast_hit_queue[i].identity);
+        TObjAction *target = (TObjAction *)find_entity_by_id(photon_blast_hit_queue[i].identity);
         if (target != NULL) {
             DirectAttackPayload payload;
             f32 power = calc_photon_blast_power(photon_blast_hit_queue[i].kind, photon_blast_hit_queue[i].value);

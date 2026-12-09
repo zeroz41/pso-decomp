@@ -45,7 +45,7 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     }
     pop_matrix();
     timer = delay;
-    target = (Vec *)&((TObjChara *)find_entity_by_id(target_id))->body_center.x;
+    target = (Vec *)&((TObjAction *)find_entity_by_id(target_id))->body_center.x;
     {
         Angle3 ang;
         ang.x = 0;
@@ -75,14 +75,14 @@ TObjEneMe1GiGueHomingShot::~TObjEneMe1GiGueHomingShot() {
 
 void TObjEneMe1GiGueHomingShot::run_task() {
     TObjEneMe1GiGue *src;
-    TObjChara *tgt;
+    TObjAction *tgt;
     Vec v;
     src = (TObjEneMe1GiGue *)find_entity_by_id(src_id);
     if (src == NULL) {
         queue_destruction();
         return;
     }
-    tgt = (TObjChara *)find_active_entity_by_id(target_id);
+    tgt = (TObjAction *)find_active_entity_by_id(target_id);
     switch (state) {
     case STATE_WAIT:
         timer--;

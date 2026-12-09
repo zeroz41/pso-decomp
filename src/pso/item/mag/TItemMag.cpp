@@ -354,7 +354,7 @@ void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
     blast_levels[blast] = level;
 }
 
-s32 TObjChara::is_in_fixed_pose() {
+s32 TObjAction::is_in_fixed_pose() {
     return control_state == CONTROL_STATE_FIXED_POSE;
 }
 
@@ -560,7 +560,7 @@ void TItemMag::on_equip() {
     if (owner_watch.area == -1) {
         owner_watch.area = get_current_floor_area();
     }
-    owner_watch.hp = ((TObjChara *)owner)->get_actor_hp();
+    owner_watch.hp = ((TObjAction *)owner)->get_actor_hp();
     owner_watch.tp = owner->get_actor_tp();
     if (effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
         state &= ~MAG_INACTIVE;
@@ -744,7 +744,7 @@ void TItemMag::update_resta_action() {
 
     frames = action_frames;
     if (frames == 90) {
-        if (((TObjChara *)owner)->get_actor_hp() > 0) {
+        if (((TObjAction *)owner)->get_actor_hp() > 0) {
             cast_support_technique(15);
         }
     } else if (frames > 90) {
@@ -1820,7 +1820,7 @@ void TItemMag::load_param_record() {
 s32 TItemMag::can_perform_action(s32 action) {
     s16 hp;
 
-    hp = ((TObjChara *)owner)->get_actor_hp();
+    hp = ((TObjAction *)owner)->get_actor_hp();
     if (action == MAG_ACTION_REVERSER) {
         if (hp != 0) {
             return 0;

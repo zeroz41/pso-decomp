@@ -147,7 +147,7 @@ void TTecMegid::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecMegid(source, pos, target, level);
 }
 
-void TTecMegid::apply_to_target(TObjChara *target) {
+void TTecMegid::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

@@ -316,7 +316,7 @@ int TObjQuestColApc::is_triggered() {
     TObjPlayer *p;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && ((TObjChara *)p)->is_local_npc() == 1) {
+        if (p != NULL && ((TObjAction *)p)->is_local_npc() == 1) {
             if (xyz_distance_squared(&p->position, &position) < radius * radius) {
                 return 1;
             }

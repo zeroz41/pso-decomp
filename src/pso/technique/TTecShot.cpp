@@ -17,7 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TTecShot::apply_to_target(TObjChara *) {}
+void TTecShot::apply_to_target(TObjAction *) {}
 
 // The facing form: the technique starts at `pos` and flies along the y angle
 // `angle` instead of towards a target point.

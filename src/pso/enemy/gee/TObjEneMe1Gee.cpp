@@ -695,7 +695,7 @@ s32 TObjEneMe1Gee::has_status_flag(s32 mask) {
     return (u8)((this->status_flags & mask) != 0);
 }
 
-TObjChara *TObjEneMe1Gee::get_attacking_target() {
+TObjAction *TObjEneMe1Gee::get_attacking_target() {
     if (this->status_flags & 0x40000) {
         return this->current_target;
     }
@@ -704,7 +704,7 @@ TObjChara *TObjEneMe1Gee::get_attacking_target() {
 
 void TObjEneMe1Gee::remove_member(TObjEneMe1Gee *) {}
 
-int TObjEneMe1Gee::can_member_attack_target(TObjChara *) {
+int TObjEneMe1Gee::can_member_attack_target(TObjAction *) {
     return 1;
 }
 
@@ -713,7 +713,7 @@ void TObjEneMe1Gee::order_activation_now() {
     this->status_flags |= 1;
 }
 
-void TObjEneMe1Gee::order_activation(TObjChara *target, s32 delay) {
+void TObjEneMe1Gee::order_activation(TObjAction *target, s32 delay) {
     this->set_target_player(target);
     this->attack_delay = delay;
     this->status_flags |= 1;
@@ -2012,7 +2012,7 @@ void TObjEneMe1GeeLeader::remove_member(TObjEneMe1Gee *member) {
     }
 }
 
-int TObjEneMe1GeeLeader::can_member_attack_target(TObjChara *) {
+int TObjEneMe1GeeLeader::can_member_attack_target(TObjAction *) {
     s32 n = 0;
     s32 i;
     for (i = 0; i < this->member_count; i++) {

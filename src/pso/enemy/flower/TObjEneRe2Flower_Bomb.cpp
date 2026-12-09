@@ -147,7 +147,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
                                                       AreaAttackHistory *history, f32 range) {
     s32 result = 0;
     s32 flags = 0;
-    TObjChara *p;
+    TObjAction *p;
     s32 i;
     s32 ok;
     if (this->owner == 0) {

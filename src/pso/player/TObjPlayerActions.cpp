@@ -1699,7 +1699,7 @@ void TObjPlayer::enter_fall_reaction() {
     this->clear_actor_flags(0x10000);
     this->play_sound_if_on_floor(0x4000AD13);
     if (this->is_remotely_controlled()) {
-        this->TObjChara::trigger_switch_attack(this->get_center());
+        this->TObjAction::trigger_switch_attack(this->get_center());
     }
     this->phase = KNOCKDOWN_PHASE_FALL;
     this->set_action_state(PLAYER_ACTION_KNOCKED_DOWN, this->get_action_animation());
@@ -1837,7 +1837,7 @@ void TObjPlayer::start_hurt_reaction() {
     }
     this->play_sound_if_on_floor(0x4000AD12);
     if (this->is_remotely_controlled()) {
-        this->TObjChara::trigger_switch_attack(this->get_center());
+        this->TObjAction::trigger_switch_attack(this->get_center());
     }
     this->clear_actor_flags(0x10000);
     this->set_action_state(PLAYER_ACTION_HURT, this->call_model_m24());
@@ -2613,7 +2613,7 @@ void handle_6x33_revive_player(game_subcommand *subcommand) {
 
 void send_6x33_revive_player(u16 client_id, u16 target_id) {
     G_RevivePlayer_6x33 pkt;
-    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
+    TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
     if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
         pkt.header.client_id = client_id;
@@ -3072,7 +3072,7 @@ void TObjPlayer::send_attack_stage3_request() {
     s32 heading;
     Vec *position;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
@@ -3201,7 +3201,7 @@ void TObjPlayer::send_attack_stage2_request() {
     s32 heading;
     Vec *position;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
@@ -3345,7 +3345,7 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
     for (i = 0; i < count; i++) {
         u16 uid = entry->get_uid();
         s16 collider = entry->get_captured_target_collider_index();
-        TObjChara *target = resolve_hittable_target(uid, collider);
+        TObjAction *target = resolve_hittable_target(uid, collider);
         if (target == NULL) {
             continue;
         }

@@ -34,7 +34,7 @@ RecoveryEffectRow resta_self_recovery_effect_table[3] = {
 };
 }
 
-void TTecReverser::apply_to_target(TObjChara *target) {
+void TTecReverser::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_REVIVE;
     hit.power = params.power;

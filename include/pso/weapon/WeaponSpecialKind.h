@@ -1,8 +1,8 @@
 #ifndef PSO_WEAPON_WEAPONSPECIALKIND_H
 #define PSO_WEAPON_WEAPONSPECIALKIND_H
 
-// The effect of a weapon special (TObjChara::special_kind, from the weapon's special via
-// get_weapon_special_type_amount), as TObjChara::receive_weapon_special_attack applies it.
+// The effect of a weapon special (TObjAction::special_kind, from the weapon's special via
+// get_weapon_special_type_amount), as TObjAction::receive_weapon_special_attack applies it.
 // The comments give each kind's special names, in the order of the item text (TextEnglish 460-499).
 enum weapon_special_kind {
     WEAPON_SPECIAL_NONE = 0,

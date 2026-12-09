@@ -116,7 +116,7 @@ void TBoss3VoloptCageShot::render() {}
 
 s32 TBoss3VoloptCageShot::try_capture_target() {
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     TObject *owner;
     clear_hit_actors();
     this->check_player_collisions();

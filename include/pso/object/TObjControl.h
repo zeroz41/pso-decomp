@@ -7,7 +7,7 @@
 
 extern s32 area_random_seed;
 
-class TObjChara;
+class TObjAction;
 
 class TObjControl : public TObject {
 public:
@@ -27,7 +27,7 @@ public:
     virtual void run_task();
 };
 
-TObjChara *get_enemy_entity(u16 entity_id);
+TObjAction *get_enemy_entity(u16 entity_id);
 
 void object_control_on_floor_free_stub(void);
 

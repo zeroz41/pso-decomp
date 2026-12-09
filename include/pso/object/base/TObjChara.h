@@ -17,7 +17,7 @@ struct ControllerInputContext;
 struct CsnGroup;
 struct CsnHit;
 
-// What a 6x9A (TObjChara::send_update_entity_stat) does to the player, named after the calls
+// What a 6x9A (TObjAction::send_update_entity_stat) does to the player, named after the calls
 // handle_6x9A_update_entity_stat makes for each.
 enum entity_stat_change {
     ENTITY_STAT_SUBTRACT_HP = 0,
@@ -38,7 +38,7 @@ struct StatusEffect {
     s32 timer; // frames left
 };
 
-// TObjChara::target_attribute_mask bits: the kind of target a weapon's attribute bonus (WeaponAttribute::area) hits.
+// TObjAction::target_attribute_mask bits: the kind of target a weapon's attribute bonus (WeaponAttribute::area) hits.
 enum target_attribute {
     TARGET_ATTRIBUTE_NATIVE = 0x1,
     TARGET_ATTRIBUTE_A_BEAST = 0x2,
@@ -48,7 +48,7 @@ enum target_attribute {
     TARGET_ATTRIBUTE_HIDDEN = 0x40,
 };
 
-// TObjChara::control_state: what drives the actor. TObjPlayer::setup_control_role picks it from the player's
+// TObjAction::control_state: what drives the actor. TObjPlayer::setup_control_role picks it from the player's
 // control role; other actors keep NONE.
 enum chara_control_state {
     CONTROL_STATE_NONE = 0,
@@ -59,11 +59,11 @@ enum chara_control_state {
     CONTROL_STATE_FIXED_POSE = 7, // none: it holds a fixed pose (is_in_fixed_pose)
 };
 
-class TObjChara : public TObjMotion {
+class TObjAction : public TObjMotion {
 public:
-    TObjChara(TObject *parent);
+    TObjAction(TObject *parent);
     f32 random_ratio();
-    virtual ~TObjChara();
+    virtual ~TObjAction();
     f32 get_frame();
     s16 get_actor_hp();
     s16 get_hpmax();
@@ -134,7 +134,7 @@ public:
     // Puts `id` in the first free attack-credit slot unless a slot holds it.
     void add_id_to_slots(u16 id);
     // Takes over `source`'s credit: its slots (split screen) or its local attacker.
-    void assign_slots_from_list(TObjChara *source);
+    void assign_slots_from_list(TObjAction *source);
     // Subtracts `amount` HP unless it is in state 2.
     s32 damage_hp(s32 amount);
     // Hit sparks at `pos` and its switch attack, unless it is hidden (ACTOR_FLAG_HIDDEN).
@@ -162,14 +162,14 @@ public:
     virtual CsnHit *update_actor_ground_y();
     virtual CsnHit *update_actor_ground_y_at(Vec *pos);
     virtual s32 is_actor_cadence_frame(s32);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual s32 try_start_action(TObjChara *attacker, s32 collider, f32 accuracy);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
+    virtual s32 try_start_action(TObjAction *attacker, s32 collider, f32 accuracy);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
     virtual void refresh_target();
     virtual int has_no_target();
     virtual s32 is_target_in_attack_range();
@@ -262,7 +262,7 @@ public:
     StatusEffect status_effects[STATUS_SLOT_COUNT];
     Vec move_origin;      // where the current move started (calc_velocity_toward_destination's from)
     Vec move_destination; // where the current move goes
-    TObjChara *target;
+    TObjAction *target;
     s32 move_timer;           // frames spent on the current move; reset when a new destination is picked
     player_stats *stat_block; // the stat block get_stats returns
     f32 frame_timer;          // frames counted up or down by the current behaviour
@@ -312,29 +312,29 @@ public:
     u32 low_game_flags;
 };
 
-LAYOUT_ASSERT(TObjCharaHpMaxOffset, offsetof(TObjChara, hpmax) == 0x2B8);
-LAYOUT_ASSERT(TObjCharaTpMaxOffset, offsetof(TObjChara, tpmax) == 0x2BA);
-LAYOUT_ASSERT(TObjCharaHpBonusOffset, offsetof(TObjChara, hp_bonus) == 0x2BC);
-LAYOUT_ASSERT(TObjCharaTpBonusOffset, offsetof(TObjChara, tp_bonus) == 0x2BE);
-LAYOUT_ASSERT(TObjCharaHpOffset, offsetof(TObjChara, hp) == 0x32C);
-LAYOUT_ASSERT(TObjCharaBodyCenterOffset, offsetof(TObjChara, body_center) == 0x2FC);
-LAYOUT_ASSERT(TObjCharaTpOffset, offsetof(TObjChara, tp) == 0x32E);
-LAYOUT_ASSERT(TObjCharaBaseStatsOffset, offsetof(TObjChara, stat_block) == 0x2B0);
-LAYOUT_ASSERT(TObjCharaAttackParamsOffset, offsetof(TObjChara, attack_params) == 0x318);
-LAYOUT_ASSERT(TObjCharaResistanceParamsOffset, offsetof(TObjChara, param_block) == 0x31C);
-LAYOUT_ASSERT(TObjCharaSize, sizeof(TObjChara) == 0x334);
-LAYOUT_ASSERT(TObjCharaGroundNormalOffset, offsetof(TObjChara, ground_normal) == 0x248);
+LAYOUT_ASSERT(TObjActionHpMaxOffset, offsetof(TObjAction, hpmax) == 0x2B8);
+LAYOUT_ASSERT(TObjActionTpMaxOffset, offsetof(TObjAction, tpmax) == 0x2BA);
+LAYOUT_ASSERT(TObjActionHpBonusOffset, offsetof(TObjAction, hp_bonus) == 0x2BC);
+LAYOUT_ASSERT(TObjActionTpBonusOffset, offsetof(TObjAction, tp_bonus) == 0x2BE);
+LAYOUT_ASSERT(TObjActionHpOffset, offsetof(TObjAction, hp) == 0x32C);
+LAYOUT_ASSERT(TObjActionBodyCenterOffset, offsetof(TObjAction, body_center) == 0x2FC);
+LAYOUT_ASSERT(TObjActionTpOffset, offsetof(TObjAction, tp) == 0x32E);
+LAYOUT_ASSERT(TObjActionBaseStatsOffset, offsetof(TObjAction, stat_block) == 0x2B0);
+LAYOUT_ASSERT(TObjActionAttackParamsOffset, offsetof(TObjAction, attack_params) == 0x318);
+LAYOUT_ASSERT(TObjActionResistanceParamsOffset, offsetof(TObjAction, param_block) == 0x31C);
+LAYOUT_ASSERT(TObjActionSize, sizeof(TObjAction) == 0x334);
+LAYOUT_ASSERT(TObjActionGroundNormalOffset, offsetof(TObjAction, ground_normal) == 0x248);
 
-LAYOUT_ASSERT(TObjCharaAttackCreditSlotsOffset, offsetof(TObjChara, attack_credit_slots) == 0xFC);
+LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_credit_slots) == 0xFC);
 
 // Advances position through the wall and ground probes.
-void move_with_wall_slide(TObjChara *actor);
+void move_with_wall_slide(TObjAction *actor);
 
-s32 add_actor_hp(TObjChara *actor, s16 amount);
-s32 subtract_actor_hp(TObjChara *actor, s32 amount);
-s32 add_actor_tp(TObjChara *actor, s16 amount);
-s32 add_actor_hp_bonus(TObjChara *actor, s32 amount);
-s32 add_actor_tp_bonus(TObjChara *actor, s32 amount);
+s32 add_actor_hp(TObjAction *actor, s16 amount);
+s32 subtract_actor_hp(TObjAction *actor, s32 amount);
+s32 add_actor_tp(TObjAction *actor, s16 amount);
+s32 add_actor_hp_bonus(TObjAction *actor, s32 amount);
+s32 add_actor_tp_bonus(TObjAction *actor, s32 amount);
 
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 

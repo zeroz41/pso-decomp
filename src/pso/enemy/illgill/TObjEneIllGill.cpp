@@ -378,7 +378,7 @@ void TObjEneIllGill::refresh_target() {
 }
 
 s32 TObjEneIllGill::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (mode) {
         default:
             break;
@@ -395,7 +395,7 @@ s32 TObjEneIllGill::update_action_hold_status() {
 }
 
 s32 TObjEneIllGill::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (mode) {
         default:
             break;
@@ -644,7 +644,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
     s32 ang;
     f32 rad;
     u16 id;
-    TObjChara *pl;
+    TObjAction *pl;
 
     if (this->target != NULL && this->attack_params != NULL &&
         !(this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -739,8 +739,8 @@ void TObjEneIllGill::update_weapon_attack() {
     TParticleCtrl *secondary;
     TParticleCtrl *tertiary;
     TObjPlayer *player;
-    TObjChara *hit_target;
-    TObjChara *chase_target;
+    TObjAction *hit_target;
+    TObjAction *chase_target;
     if (target_id < 0x1000U) {
         player = get_player_by_client_id(target_id);
         if ((player != NULL) && (player->get_floor() == get_current_floor())) {
@@ -1293,8 +1293,8 @@ void TObjEneIllGill::update_charge_attack() {
         break;
     }
     case CHARGE_ATTACK_PHASE_CHARGE: {
-        TObjChara **hit;
-        TObjChara *p;
+        TObjAction **hit;
+        TObjAction *p;
         s32 i;
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
@@ -1305,7 +1305,7 @@ void TObjEneIllGill::update_charge_attack() {
         for (i = 0; i < ARRAY_COUNT(this->chargeHits); i++) {
             hit = &this->chargeHits[i];
             if (*hit == NULL) {
-                p = (TObjChara *)TObjPlayer::get_player_data(i);
+                p = (TObjAction *)TObjPlayer::get_player_data(i);
                 if (p == NULL) {
                     break;
                 }

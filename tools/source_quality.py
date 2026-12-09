@@ -258,7 +258,7 @@ CATALOG: tuple[Pattern, ...] = (
        "types", needle=r"void"),
     _p("byte_new", "Allocations by byte count", "operator new(0x1C)",
        r"\boperator\s+new\s*\(\s*(?:0x[0-9A-Fa-f]+|\d+)[uUlL]*\s*\)", "types", needle=r"operator"),
-    _p("cast_macro", "Function macros that cast their arguments", "#define HP(p) (((TObjChara *)(p))->hp)", _NEVER,
+    _p("cast_macro", "Function macros that cast their arguments", "#define HP(p) (((TObjAction *)(p))->hp)", _NEVER,
        "types", needle=r"define"),
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),

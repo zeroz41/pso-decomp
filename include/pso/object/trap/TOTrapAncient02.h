@@ -6,7 +6,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 
 struct TOTrapAncient02 : public TOTrap {
-    // TObjChara::phase values of update_springing and update_holding: h344 is the vertical offset of the model's root
+    // TObjAction::phase values of update_springing and update_holding: h344 is the vertical offset of the model's root
     // node, h348 that of its child (drawn on top of the root). RAISED looks for a player to hold (update_springing) or
     // holds one (update_holding).
     enum phase_id {

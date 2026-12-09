@@ -62,7 +62,7 @@ void TBoss3VoloptHiraisin::load_params_from_table(s32 index) {
     texlist = volopt_hiraisin_resources->models[index].texlist;
 }
 
-void TObjChara::copy_position() {
+void TObjAction::copy_position() {
     VecCopy(&center, &body_center);
 }
 

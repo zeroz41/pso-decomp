@@ -132,7 +132,7 @@ void TBoss3VoloptMissile::render() {
 void TBoss3VoloptMissile::explode_and_destroy() {
     DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);
     if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
         attack.kind = ATTACK_KIND_SLOW;

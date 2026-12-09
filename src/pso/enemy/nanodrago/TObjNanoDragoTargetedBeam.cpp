@@ -46,7 +46,7 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
         matrix_mult_vec(0, &forward, &velocity);
         pop_matrix();
         timer = delay;
-        target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
+        target_pos = &static_cast<TObjAction *>(find_entity_by_id(target_id))->body_center;
         angle.x = 0;
         angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) +
                   ANGLE_DEGREES(90);
@@ -71,12 +71,12 @@ TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
 void TObjNanoDragoTargetedBeam::run_task() {
     Vec dir;
     TObjColli *shooter = find_entity_by_id(shooter_id);
-    TObjChara *target;
+    TObjAction *target;
     if (shooter == NULL) {
         queue_destruction();
         return;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(target_id));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(target_id));
     switch (state) {
     case STATE_WAIT:
         timer--;

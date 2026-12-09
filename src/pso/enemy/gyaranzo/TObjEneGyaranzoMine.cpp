@@ -154,7 +154,7 @@ void TObjEneGyaranzoMine::render() {
 void TObjEneGyaranzoMine::explode() {
     TObjColli *owner = find_entity_by_id(owner_id);
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     bodies->radius = 5.0f;
     clear_hit_actors();
     check_player_collisions();

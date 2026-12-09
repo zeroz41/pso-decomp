@@ -140,7 +140,7 @@ TObjBoss1Crater::~TObjBoss1Crater() {
     }
 }
 
-void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, DirectAttackPayload *attack) {
+void TObjBoss1Crater::area_attack_receive_direct(TObjAction *chara, const f32 *, DirectAttackPayload *attack) {
     s32 off = 0;
     s32 i;
     CollisionBody *body;

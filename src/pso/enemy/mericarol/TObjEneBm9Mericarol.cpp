@@ -667,7 +667,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
     s32 i;
     Vec *points1;
     Vec *points0;
-    TObjChara *p;
+    TObjAction *p;
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
@@ -865,7 +865,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
 s32 TObjEneBm9Mericarol::check_attack_hits() {
     s32 ret;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     ret = 0;
     clear_hit_actors();
     check_player_collisions();

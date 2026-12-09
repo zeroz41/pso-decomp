@@ -8,7 +8,7 @@
 #include "pso/object/base/TObjCollidable.h"
 
 struct Vec;
-class TObjChara;
+class TObjAction;
 struct CollisionBox;
 struct CollisionSphere;
 struct G_UpdateObjectState_6x0B;
@@ -61,7 +61,7 @@ u16 register_entity_by_id(TObjColli *actor);
 extern "C" {
 // The actor with this entity id if it can be hit on that collision body now,
 // else NULL.
-TObjChara *resolve_hittable_target(u16 actor_id, s16 collider);
+TObjAction *resolve_hittable_target(u16 actor_id, s16 collider);
 }
 // The eight world corners of a box body of an actor at origin turned by
 // facing; 1 when written to *out.

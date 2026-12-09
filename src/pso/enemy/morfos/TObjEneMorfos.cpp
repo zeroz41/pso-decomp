@@ -275,7 +275,7 @@ void TObjEneMorfos::run_death_reaction() {
     }
 }
 
-f32 TObjEneMorfos::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TObjEneMorfos::receive_physical_attack(TObjAction *attacker, f32 scale) {
     Vec v;
     f32 ret = 0.0f;
     s32 d;
@@ -293,10 +293,10 @@ f32 TObjEneMorfos::receive_physical_attack(TObjChara *attacker, f32 scale) {
         } else {
             morfos_flags &= ~0x10;
             morfos_flags |= 0x20;
-            ret = TObjChara::receive_physical_attack(attacker, scale);
+            ret = TObjAction::receive_physical_attack(attacker, scale);
         }
     } else {
-        ret = TObjChara::receive_physical_attack(attacker, scale);
+        ret = TObjAction::receive_physical_attack(attacker, scale);
     }
     return ret;
 }

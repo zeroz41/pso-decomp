@@ -75,7 +75,7 @@ void TObjEneMe1Gee_NEEDLE::render() {
 TObjEneMe1Gee_NEEDLE::~TObjEneMe1Gee_NEEDLE() {}
 
 void TObjEneMe1Gee_NEEDLE::on_target_hit(TObjColli *actor) {
-    TObjChara *target = static_cast<TObjChara *>(actor);
+    TObjAction *target = static_cast<TObjAction *>(actor);
     DirectAttackPayload attack;
     attack.kind = ATTACK_KIND_PHYSICAL;
     attack.power = power;

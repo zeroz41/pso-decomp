@@ -50,11 +50,11 @@ struct TOMineTrap : public TOMine {
     // of range or this is a boss or no-item area; NULL then.
     static TOMineTrap *create_placed_trap(TObjBase *owner, s16 kind, s16 slot);
     void *get_mine_data_ptr();
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     void send_state_packet(u16 idx);
-    s32 show_owner_message(TObjChara *player);
+    s32 show_owner_message(TObjAction *player);
 };
 
 LAYOUT_ASSERT(TOMineTrap_size, sizeof(TOMineTrap) == 0x384);

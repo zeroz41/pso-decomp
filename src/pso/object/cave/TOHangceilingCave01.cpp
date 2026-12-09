@@ -82,15 +82,15 @@ void TOHangceilingCaveBase::set_damage(f32 v) {
 
 void TOHangceilingCaveBase::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TOHangceilingCaveBase::receive_physical_attack(TObjChara *, f32) {
+f32 TOHangceilingCaveBase::receive_physical_attack(TObjAction *, f32) {
     return 0.0f;
 }
 
-s32 TOHangceilingCaveBase::select_melee_contact_body(TObjChara *, f32) {
+s32 TOHangceilingCaveBase::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
+TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {
     apply_object_set_data(set_data);
     model = get_bml_model(hangceiling_cave01_model_archive, turiten_singo_key_model_index);
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, hanging_ceiling_motion_index);
@@ -260,11 +260,11 @@ f32 TOHangceilingCaveBase::receive_direct_attack(TObjBase *, DirectAttackPayload
     return 0.0f;
 }
 
-f32 TOHangceilingCaveBase::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TOHangceilingCaveBase::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     return 0.0f;
 }
 
-int TOHangceilingCaveBase::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TOHangceilingCaveBase::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 

@@ -9,7 +9,7 @@ struct TTecZonde : public TTecShot {
     TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level);
     virtual ~TTecZonde();
     static void create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level);
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     void init_parameters();
     void render();
     void run_task();
