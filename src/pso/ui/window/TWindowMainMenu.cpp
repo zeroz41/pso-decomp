@@ -56,7 +56,7 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/ui/window/TWindowSubLog.h"
 #include "pso/ui/window/TWindowSubShortCut.h"
 #include "pso/ui/window/TWindowSubInformationBoard.h"
-#include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
+#include "pso/ui/frontend/TWindowSubStatusSimple.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
 
@@ -306,7 +306,7 @@ void TWindowMainMenu::create_submenu(u32 id) {
 void TWindowMainMenu1P::create_char_select_slot() {
     destroy_submenu();
     reset_depth_base();
-    this->submenu = new TAdMultiPlyChrSelectTransitionGC(this, client_index);
+    this->submenu = new TWindowSubStatusSimple(this, client_index);
 }
 
 void TWindowMainMenu::destroy_submenu() {
