@@ -3215,7 +3215,7 @@ force_active:
   - __vt__15TODoorMachine01
   - __vt__15TODoorMachine02
   - __vt__15TODoorVS2Door01
-  - __vt__15TOQuestTalkBase
+  - __vt__6TOInfo
   - __vt__15TORainbowCave01
   - __vt__15TORockJungleM01
   - __vt__15TObjBoss1Crater
@@ -13421,7 +13421,7 @@ force_active:
   - render__15TODoorMachine01Fv
   - render__15TODoorMachine02Fv
   - render__15TODoorVS2Door01Fv
-  - render__15TOQuestTalkBaseFv
+  - render__6TOInfoFv
   - render__15TORainbowCave01Fv
   - render__15TObjBoss1CraterFv
   - render__15TObjBoss2TunnelFv
@@ -14655,7 +14655,7 @@ force_active:
   - set_pos_target__13TCameraFollowFP3VecP3Vecl
   - set_position__15TWindowQuantityFP17WindowDrawContext
   - set_primary_p01s__12TBoss3VoloptFl
-  - set_quest_label__15TOQuestTalkBaseFl
+  - set_quest_label__6TOInfoFl
   - handle_delete_chosen__18TCheckRoomSequenceFv
   - start_online_quest__FP7TObject
   - set_random_param__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
@@ -14667,7 +14667,7 @@ force_active:
   - set_damage__21TOHangceilingCaveBaseFf
   - set_scene_light_diffuse__22TSceneDirectionalLightFv
   - set_screen_pos__11TBoss6Type2Fv
-  - set_script_id__15TOQuestTalkBaseFl
+  - set_script_id__6TOInfoFl
   - set_selected_card__17TWindowSubComCardFl
   - set_selection_index__18TObjItemNameSelectFi
   - set_slot_min_clamped_value__16TObjEneMe3StelthFlf

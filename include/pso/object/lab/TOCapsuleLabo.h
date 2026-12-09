@@ -8,7 +8,7 @@
 
 // The Lab's info capsule: its lid spins and its light node (node 3) shows
 // only while it is active.
-struct TOCapsuleLabo : public TOQuestTalkBase {
+struct TOCapsuleLabo : public TOInfo {
     TOCapsuleLabo(TObject *parent, ObjectSetData *set_data);
     virtual ~TOCapsuleLabo();
     virtual void animate();

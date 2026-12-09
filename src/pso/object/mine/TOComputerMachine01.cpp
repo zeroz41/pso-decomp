@@ -36,9 +36,9 @@ GinjaModel *TOComputerMachine01::screen_meshes[4];
 
 // The base's empty animation step (see TOQuestTalkBase.h): this TU is the
 // first in link order whose vtable uses it.
-void TOQuestTalkBase::animate() {}
+void TOInfo::animate() {}
 
-TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOQuestTalkBase(tl_05) {
+TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOInfo(tl_05) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = model_resource->models->model;

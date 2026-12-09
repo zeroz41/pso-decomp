@@ -9,7 +9,7 @@
 // stays drawn while the camera is within its radius.
 struct GinjaModel;
 
-struct TOComputerMachine01 : public TOQuestTalkBase {
+struct TOComputerMachine01 : public TOInfo {
     TOComputerMachine01(ObjectSetData *set_data);
     virtual ~TOComputerMachine01();
     virtual s32 update_object_view_visibility(f32 range, f32 radius);

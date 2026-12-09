@@ -36,7 +36,7 @@ void TOCapsuleAncient01::animate() {
 }
 
 // Episode II's online mode and split screen do without the capsule.
-TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
+TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data) : TOInfo(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = model_resource->models->model;
