@@ -149,12 +149,12 @@ TObjEnvSound::TObjEnvSound(TObject *parent, ObjectSetData *set_data) : TObjBase(
     if (radius <= 0.0f) {
         radius = 200.0f;
     }
-    attenuation = set_params[1];
-    if (attenuation < -127) {
-        attenuation = -127;
+    volume = set_params[1];
+    if (volume < -127) {
+        volume = -127;
     }
-    if (attenuation > 127) {
-        attenuation = 127;
+    if (volume > 127) {
+        volume = 127;
     }
     disallow_rendering();
 }
@@ -171,7 +171,7 @@ void TObjEnvSound::run_task() {
             play_persistent_sound(this->sound.cue, this, &position, 0, 0);
             return;
         case ENV_SOUND_VOLUME_DRIVEN:
-            play_persistent_sound(this->sound.cue, this, &position, this->attenuation, 2);
+            play_persistent_sound(this->sound.cue, this, &position, this->volume, 2);
             break;
         }
     }
@@ -297,7 +297,7 @@ void TObjEnvSoundGlobal::run_task() {
         play_persistent_sound(sound.cue, this, &position, 0, 0);
         break;
     case ENV_SOUND_VOLUME_DRIVEN:
-        play_persistent_sound(sound.cue, this, NULL, (s32)attenuation, 2);
+        play_persistent_sound(sound.cue, this, NULL, (s32)volume, 2);
         break;
     }
 }
@@ -319,12 +319,12 @@ s32 TObjEnvSoundGlobal::setup_sound() {
         this->sound.cue = -1;
         this->sound.mode = ENV_SOUND_NO_ROW;
     }
-    attenuation = (f32)set_params[1];
-    if (attenuation < (-127.0f)) {
-        attenuation = -127.0f;
+    volume = (f32)set_params[1];
+    if (volume < (-127.0f)) {
+        volume = -127.0f;
     }
-    if (attenuation > 127.0f) {
-        attenuation = 127.0f;
+    if (volume > 127.0f) {
+        volume = 127.0f;
     }
     return result;
 }

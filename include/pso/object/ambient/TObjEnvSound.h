@@ -23,7 +23,7 @@ struct TObjEnvSound : public TObjBase {
     TObjEnvSound(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjEnvSound();
     f32 radius;        // scale.z, or 200 when that is not positive
-    s32 attenuation;   // set_params[1] clamped to -127..127
+    s32 volume;        // set_params[1] clamped to -127..127
     EnvSoundRow sound; // the area's table row (cue and env_sound_mode)
     virtual void render();
     virtual void run_task();
