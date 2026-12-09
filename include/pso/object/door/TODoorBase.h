@@ -8,7 +8,7 @@
 // TOBarrierEnergy01...). run_task steps the door through its open states
 // (m_ac) while its lock follows a floor switch; the open amount is the motion
 // frame m_b0, which moves by m_b8 per update between 0 and m_b4.
-class TODoorBase : public TObjMapObject {
+class TODoorBase : public TOBase {
 public:
     // Door states, kept in m_ac.
     enum { DOOR_CLOSED = 0, DOOR_OPENING = 1, DOOR_OPEN = 2, DOOR_CLOSING = 3 };

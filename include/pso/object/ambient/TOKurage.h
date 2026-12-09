@@ -7,7 +7,7 @@
 
 struct NJS_MOTION;
 
-struct TOKurage : public TObjMapObject {
+struct TOKurage : public TOBase {
     // The jellyfish's states: it hovers, drifts ahead and turns at random, swims back home once it strays more than scale.y
     // from it, and fades out moving away from home while a player is within scale.x.
     enum state_id {

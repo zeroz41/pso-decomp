@@ -22,7 +22,7 @@ BmlResourceDescriptor bm_fs_obj_dokanban02_resource_descriptor = {
 const char *sign_cave02_class_name = "TOSignCave02";
 BmlResource *sign_cave02_bml_resource;
 
-TOSignCave02::TOSignCave02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOSignCave02::TOSignCave02(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = sign_cave02_class_name;
     apply_object_set_data(set_data);
     model = sign_cave02_bml_resource->models[0].model;

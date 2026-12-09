@@ -53,7 +53,7 @@ Vec *TOHealGeneral::get_center() {
     return &effect_pos[1];
 }
 
-TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TOBase(tl_05) {
     s32 i;
     m_name = class_name;
     apply_object_set_data(set_data);

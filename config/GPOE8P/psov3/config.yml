@@ -2985,7 +2985,7 @@ force_active:
   - __vt__13TObjHashiBase
   - __vt__13TObjItemLight
   - __vt__13TObjLobbyMain
-  - __vt__13TObjMapObject
+  - __vt__6TOBase
   - __vt__13TObjNpcKenkyu
   - __vt__13TObjPlayerSet
   - __vt__13TObjRaderIcon
@@ -15304,7 +15304,7 @@ force_active:
   - set_object_number__11TObjNpcBaseFl
   - set_message_label__11TObjNpcBaseFl
   - clear_hit_receive_state__9TObjColliFv
-  - run_task_stub__13TObjMapObjectFv
+  - run_task_stub__6TOBaseFv
   - update_motion__6TOBindFv
   - kill_room_dubchiks__13TOCtrlDubchikFv
   - update_effect_grow__13TOCtrlDubchikFv

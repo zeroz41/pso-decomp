@@ -121,5 +121,5 @@ s32 TOComputerMachine01::update_object_view_visibility(f32 range, f32 radius) {
         visibility = 1;
         return visibility;
     }
-    return TObjMapObject::update_object_view_visibility(range, radius);
+    return TOBase::update_object_view_visibility(range, radius);
 }

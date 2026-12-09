@@ -8,7 +8,7 @@ struct NJS_OBJECT;
 
 // The seabed tank set object (object 0x223): four kinds, each with its own
 // model, motion and particle effect.
-class TObjSeabedSuiso_CH : public TObjMapObject {
+class TObjSeabedSuiso_CH : public TOBase {
 public:
     // kind, named after the model each kind draws.
     enum kind_id {

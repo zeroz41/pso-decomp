@@ -31,7 +31,7 @@ s32 lbl_805D58C4;
 s32 capsule_machine01_last_update_frame_tick;
 GinjaModel *capsule_machine_ginja_mesh_handle;
 
-TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TOBase(tl_05) {
     m_name = TOCapsuleMachine01_class_name;
     apply_object_set_data(set_data);
     model = capsule_machine01_model_resource->models[0].model;

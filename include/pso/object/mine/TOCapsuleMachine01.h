@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
-struct TOCapsuleMachine01 : public TObjMapObject {
+struct TOCapsuleMachine01 : public TOBase {
     TOCapsuleMachine01(ObjectSetData *set_data);
     virtual ~TOCapsuleMachine01();
     virtual void run_task();

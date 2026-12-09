@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
-struct TOAirconCave01 : public TObjMapObject {
+struct TOAirconCave01 : public TOBase {
     TOAirconCave01(TObject *parent, ObjectSetData *set_data);
     virtual ~TOAirconCave01();
     virtual void render();

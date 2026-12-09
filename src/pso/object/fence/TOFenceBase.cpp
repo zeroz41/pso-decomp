@@ -20,7 +20,7 @@ void TOFenceBase::close() {}
 
 void TOFenceBase::open() {}
 
-TOFenceBase::TOFenceBase(TObject *parent) : TObjMapObject(parent) {
+TOFenceBase::TOFenceBase(TObject *parent) : TOBase(parent) {
     object_state = STATE_CLOSED;
     switch_id = -1;
     trigger_mode = TRIGGER_NEVER;

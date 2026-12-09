@@ -64,7 +64,7 @@ TObjBase *TObjCamera::create(ObjectSetData *set_data) {
     return new TObjCamera(tl_05, set_data);
 }
 
-TObjCamera::TObjCamera(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjCamera::TObjCamera(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     s32 i;
     m_name = obj_camera_class_name;
     StarLightParameters params = camera_lamp_params;

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
-class TORevlightCave01 : public TObjMapObject {
+class TORevlightCave01 : public TOBase {
 public:
     TORevlightCave01(TObject *parent, ObjectSetData *set_data);
     virtual ~TORevlightCave01();

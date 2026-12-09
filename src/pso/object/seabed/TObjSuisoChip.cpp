@@ -274,7 +274,7 @@ NJS_MOTION *TObjSeabedSuisoBrakable::get_bml_motion_by_index(s32 index) {
     return NULL;
 }
 
-TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     init_kind_params();

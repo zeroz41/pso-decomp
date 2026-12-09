@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
-struct TOCakeshopCave01 : public TObjMapObject {
+struct TOCakeshopCave01 : public TOBase {
     // blink_state: what each light is doing.
     enum blink_state_id {
         BLINK_LIT = 0,

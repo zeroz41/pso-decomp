@@ -69,7 +69,7 @@ GinjaModel *TObjLobbyMain::computer_screen_model;
 GinjaModel *TObjLobbyMain::computer_screen_model_b;
 s32 TObjLobbyMain::computer_last_frame_tick;
 
-TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_lobby_main_class_name;
     apply_object_set_data(set_data);
     emitter0 = create_particle_emitter(&position, 546);

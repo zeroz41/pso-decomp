@@ -11,7 +11,7 @@ class TQuestThread;
 // (TOCapsuleAncient01, TOCapsuleLabo, TOComputerMachine01,
 // TOMonumentAncient01). No class name string survives for it; it is named
 // for that role.
-class TOQuestTalkBase : public TObjMapObject {
+class TOQuestTalkBase : public TOBase {
 public:
     // TOQuestTalkBase's object_state: waits for an active state and a player nearby, then is offered as a cursor
     // target until interact() holds the player, then runs the quest label's conversation.

@@ -10,7 +10,7 @@
 
 const char *obj_particle_lobby_class_name = "TObjParticleLobby";
 
-TObjParticleLobby::TObjParticleLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjParticleLobby::TObjParticleLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_particle_lobby_class_name;
     apply_object_set_data(set_data);
     emitter = create_particle_emitter(&position, 1);

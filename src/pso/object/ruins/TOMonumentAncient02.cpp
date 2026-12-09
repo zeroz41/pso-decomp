@@ -60,7 +60,7 @@ CollisionBody monument_ancient02_collision_parts[] = {
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;
 
-TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     floor_area area;
     m_name = monument_ancient02_class_name;
     apply_object_set_data(set_data);

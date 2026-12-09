@@ -7,7 +7,7 @@
 // A small flier (the dragonflies, the mechanical fish and the biwa bugs)
 // that idles near its set position, wanders to random points around it and
 // flees from players who come close, bobbing up and down as it goes.
-struct TODragonfly : public TObjMapObject {
+struct TODragonfly : public TOBase {
     // TODragonfly's object_state, named after the run_task handler each runs.
     enum state_id {
         STATE_IDLE = 0,   // update_idle

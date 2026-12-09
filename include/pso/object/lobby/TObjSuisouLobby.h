@@ -11,7 +11,7 @@ struct BmlResource;
 // The lobby fish tank: shown while a lobby event runs, it fades in when the
 // lobby connects and out when a lobby object takes over, with bubbles rising
 // in front of and behind it while it is not fully shown.
-struct TObjSuisouLobby : public TObjMapObject {
+struct TObjSuisouLobby : public TOBase {
     TObjSuisouLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjSuisouLobby();
     virtual void render();

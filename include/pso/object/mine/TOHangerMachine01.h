@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
-struct TOHangerMachine01 : public TObjMapObject {
+struct TOHangerMachine01 : public TOBase {
     TOHangerMachine01(ObjectSetData *set_data);
     virtual ~TOHangerMachine01();
     virtual void run_task();

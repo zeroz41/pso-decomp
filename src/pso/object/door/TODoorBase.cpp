@@ -12,7 +12,7 @@ s32 switch_doors_force_closed;
 
 void TODoorBase::update_demo() {}
 
-TODoorBase::TODoorBase(TObject *parent) : TObjMapObject(parent) {
+TODoorBase::TODoorBase(TObject *parent) : TOBase(parent) {
     switch_id = -1;
     lock_mode = LOCK_LOCKED;
     door_flags = 0;

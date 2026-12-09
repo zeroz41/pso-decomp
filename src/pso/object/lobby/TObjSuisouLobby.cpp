@@ -28,7 +28,7 @@ const Vec obj_suisou_lobby_back_bubbles = { 0.0f, 0.0f, -60.0f };
 BmlResource *TObjSuisouLobby::model_resource;
 NJS_TEXLIST *TObjSuisouLobby::lobby_texlist;
 
-TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_suisou_lobby_class_name;
     apply_object_set_data(set_data);
     {

@@ -24,7 +24,7 @@ BmlResourceDescriptor bm_obj_lobby_rainbow_resource_descriptor = { "bm_obj_lobby
 const char *obj_rainbow_lobby_class_name = "TObjRainbowLobby";
 BmlResource *TObjRainbowLobby::shared_model_resource;
 
-TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_rainbow_lobby_class_name;
     apply_object_set_data(set_data);
     if (is_lobby_event_active()) {

@@ -5,7 +5,7 @@
 
 // The base of the fences (TOFenceAncient01-04): a map object that opens
 // when a player comes near or a floor switch is set (TOFenceBase::TRIGGER_PLAYER_NEAR or TOFenceBase::TRIGGER_SWITCH).
-class TOFenceBase : public TObjMapObject {
+class TOFenceBase : public TOBase {
 public:
     // trigger_mode: what opens the fence.
     enum trigger_id {

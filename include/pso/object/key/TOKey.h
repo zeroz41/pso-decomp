@@ -15,7 +15,7 @@ enum {
 // A map object that sets or toggles one floor switch (set param 4) when a
 // player presses the action button on it, then waits press_delay frames
 // before it sends the 6x05 switch command.
-class TOKey : public TObjMapObject {
+class TOKey : public TOBase {
 public:
     TOKey(TObject *parent);
     virtual ~TOKey();

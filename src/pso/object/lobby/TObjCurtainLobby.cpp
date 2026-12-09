@@ -24,7 +24,7 @@ const char *obj_curtain_lobby_class_name = "TObjCurtainLobby";
 BmlResource *TObjCurtainLobby::model_resource;
 NJS_TEXLIST *TObjCurtainLobby::lobby_texlist;
 
-TObjCurtainLobby::TObjCurtainLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjCurtainLobby::TObjCurtainLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_curtain_lobby_class_name;
     apply_object_set_data(set_data);
     if (get_lobby_theme_clamped() == LOBBY_EVENT_KOUHAKU) {

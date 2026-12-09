@@ -201,7 +201,7 @@ NJS_TEXLIST *TOTrapChainSaw::get_texlist(s32 index) {
     return NULL;
 }
 
-TOTrapChainSaw::TOTrapChainSaw(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOTrapChainSaw::TOTrapChainSaw(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = trap_chain_saw_name;
     apply_object_set_data(set_data);
     clear_hit_cooldowns();

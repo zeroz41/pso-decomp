@@ -4,7 +4,7 @@
 #include "pso/object/base/TObjMapObject.h"
 
 // A bridge that rises into place once its floor switch is set.
-class TObjHashiBase : public TObjMapObject {
+class TObjHashiBase : public TOBase {
 public:
     // Values of object_state.
     enum state_id {

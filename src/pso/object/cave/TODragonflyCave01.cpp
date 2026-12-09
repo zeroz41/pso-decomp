@@ -37,7 +37,7 @@ const char *TODragonfly::class_name = "TODragonfly";
 const char *TODragonflyCave01::class_name = "TODragonflyCave01";
 BmlResource *TODragonflyCave01::model_resource;
 
-TODragonfly::TODragonfly() : TObjMapObject(tl_05) {
+TODragonfly::TODragonfly() : TOBase(tl_05) {
     m_name = class_name;
     wait_timer = 0;
     wander_radius = 50.0f + scale.x;

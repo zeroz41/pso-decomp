@@ -10,7 +10,7 @@
 #include <ginja/MatrixReflect.h>
 
 // Both sign models use this branch order and the same nested effect passes.
-inline void render_cave_sign(TObjMapObject *sign) {
+inline void render_cave_sign(TOBase *sign) {
     NJS_OBJECT *node;
     if (sign->update_object_view_visibility(sign->view_range, sign->model_radius) != 0) {
         set_texture_list(sign->texlist);

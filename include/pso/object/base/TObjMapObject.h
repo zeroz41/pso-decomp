@@ -7,10 +7,10 @@
 // The base of the map objects (TOKey, TODoor*, TOSign*, TOAircon* and the
 // other TO* set objects): a collidable that loops one model motion and draws
 // itself when it is in view.
-class TObjMapObject : public TObjColli {
+class TOBase : public TObjColli {
 public:
-    TObjMapObject(TObject *parent);
-    virtual ~TObjMapObject();
+    TOBase(TObject *parent);
+    virtual ~TOBase();
     void update_anim_phase();
     // 1 unless its first collision body (at least min_radius) lies wholly in
     // front of the camera's near plane.
@@ -31,6 +31,6 @@ public:
     f32 model_radius;
 };
 
-LAYOUT_ASSERT(TObjMapObjectSize, sizeof(TObjMapObject) == 0xC8);
+LAYOUT_ASSERT(TOBaseSize, sizeof(TOBase) == 0xC8);
 
 #endif

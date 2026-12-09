@@ -138,7 +138,7 @@ void TODoorVS2Door01::render() {
 }
 
 s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
-    return TObjMapObject::is_in_view_depth(min_radius) || object_state != DOOR_CLOSED;
+    return TOBase::is_in_view_depth(min_radius) || object_state != DOOR_CLOSED;
 }
 
 void TODoorVS2Door01::update_closed() {

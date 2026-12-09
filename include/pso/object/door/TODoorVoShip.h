@@ -10,7 +10,7 @@ struct BmlResource;
 // The sealed door of Vol Opt's ship: three seal lights burn on its signal
 // model, each going out once its story flag is set; with all three out the
 // door stops blocking players.
-struct TODoorVoShip : public TObjMapObject {
+struct TODoorVoShip : public TOBase {
     enum {
         SEAL_LIGHT_1 = 0x2, // out once STORY_FLAG_FOREST_MONUMENT is set
         SEAL_LIGHT_2 = 0x4, // out once STORY_FLAG_CAVE_MONUMENT is set

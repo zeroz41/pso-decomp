@@ -25,7 +25,7 @@ void CursorAction::set_talk() {
     kind = CURSOR_ACTION_TALK;
 }
 
-TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
+TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TOBase(parent) {
     switch_id = -1;
     activation = 0;
     object_state = STATE_WAIT;

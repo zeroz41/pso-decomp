@@ -34,7 +34,7 @@ static CollisionBody door_vo_ship_collision_body[1] = {
 
 BmlResource *TODoorVoShip::bml_resource;
 
-TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = door_vo_ship_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(bml_resource, 1);

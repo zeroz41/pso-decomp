@@ -23,7 +23,7 @@ const char *obj_kabocha_lobby_class_name = "TObjKabochaLobby";
 BmlResource *TObjKabochaLobby::model_resource;
 NJS_TEXLIST *TObjKabochaLobby::lobby_texlist;
 
-TObjKabochaLobby::TObjKabochaLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjKabochaLobby::TObjKabochaLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_kabocha_lobby_class_name;
     apply_object_set_data(set_data);
     if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_HALLOWEEN) {

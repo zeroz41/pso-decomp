@@ -8,7 +8,7 @@ class TParticleCtrl;
 
 // A lobby set object that runs one particle effect while the lobby's event
 // theme is the one its set data names, fading the effect in and out.
-struct TObjParticleLobby : public TObjMapObject {
+struct TObjParticleLobby : public TOBase {
     TObjParticleLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjParticleLobby();
     virtual void render();

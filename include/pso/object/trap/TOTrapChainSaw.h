@@ -12,7 +12,7 @@ struct NJS_TEXLIST;
 // A floor chainsaw: while its switch is off it runs back and forth (or sweeps
 // round), hitting the players it touches; the switch pulls it back home. The
 // saw advances animation_end_frame by animation_step as its motion frame.
-struct TOTrapChainSaw : public TObjMapObject {
+struct TOTrapChainSaw : public TOBase {
     TOTrapChainSaw(TObject *parent, ObjectSetData *set_data);
     virtual ~TOTrapChainSaw();
     virtual void draw_debug_labels();

@@ -44,7 +44,7 @@ void TQuestDamageTask::run_task() {
     }
 }
 
-TObjTreeLobby::TObjTreeLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjTreeLobby::TObjTreeLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_tree_lobby_class_name;
     apply_object_set_data(set_data);
     if (is_lobby_event_active()) {

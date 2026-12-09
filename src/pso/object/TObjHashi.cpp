@@ -104,7 +104,7 @@ void handle_6x78(game_subcommand *subcommand) {
     start_handle_6x78_entry(cmd->client_id);
 }
 
-TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     switchId = set_params[0];

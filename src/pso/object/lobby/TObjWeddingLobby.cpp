@@ -27,7 +27,7 @@ const char *obj_wedding_lobby_class_name = "TObjWeddingLobby";
 BmlResource *TObjWeddingLobby::resource_bundle;
 NJS_TEXLIST *TObjWeddingLobby::lobby_texlist;
 
-TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_wedding_lobby_class_name;
     apply_object_set_data(set_data);
     if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_WEDDING) {

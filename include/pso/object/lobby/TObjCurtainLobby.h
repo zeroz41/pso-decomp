@@ -8,7 +8,7 @@ struct BmlResource;
 
 // The lobby red-and-white curtain pillars: grow in while LOBBY_EVENT_KOUHAKU (or
 // LOBBY_EVENT_SAKURA_KOUHAKU, clamped to it) runs and shrink away when it ends.
-struct TObjCurtainLobby : public TObjMapObject {
+struct TObjCurtainLobby : public TOBase {
     TObjCurtainLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCurtainLobby();
     s32 state; // lobby_theme_fade_state

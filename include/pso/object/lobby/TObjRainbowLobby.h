@@ -8,7 +8,7 @@ struct BmlResource;
 
 // The lobby rainbow: shown while a lobby event runs, it grows in when the
 // lobby connects and shrinks away when a lobby object takes over.
-struct TObjRainbowLobby : public TObjMapObject {
+struct TObjRainbowLobby : public TOBase {
     TObjRainbowLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRainbowLobby();
     s32 state; // lobby_theme_fade_state

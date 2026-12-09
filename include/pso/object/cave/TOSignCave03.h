@@ -6,7 +6,7 @@
 
 // A cave signboard: its model tree drawn node by node, each branch below the
 // root node drawn in the effect pass.
-class TOSignCave03 : public TObjMapObject {
+class TOSignCave03 : public TOBase {
 public:
     TOSignCave03(TObject *parent, ObjectSetData *set_data);
     virtual ~TOSignCave03();

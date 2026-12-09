@@ -7,7 +7,7 @@ struct TObjMapCsn;
 
 // The base of the VS2 wreck objects (TOVS2Wreck01-06): one model of the
 // VS2 resource with its collision body and a map-collision object.
-class TOVS2 : public TObjMapObject {
+class TOVS2 : public TOBase {
 public:
     TOVS2(ObjectSetData *set_data, s32 index);
     virtual ~TOVS2();

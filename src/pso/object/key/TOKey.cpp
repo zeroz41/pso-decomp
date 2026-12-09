@@ -57,7 +57,7 @@ void TOKey::update_switch_off() {}
 
 void TOKey::update_switch_on() {}
 
-TOKey::TOKey(TObject *parent) : TObjMapObject(parent) {
+TOKey::TOKey(TObject *parent) : TOBase(parent) {
     m_name = key_class_name;
     switch_id = -1;
     activate_range = 20.0f;
@@ -425,7 +425,7 @@ void TOKey::handle_switch_trigger(G_SwitchStateChanged_6x05 *cmd) {
 }
 
 s32 TOKey::update_object_view_visibility(f32 near, f32 far) {
-    if (TObjMapObject::update_object_view_visibility(near, far) == 1) {
+    if (TOBase::update_object_view_visibility(near, far) == 1) {
         in_view = 1;
         return 1;
     }
