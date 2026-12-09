@@ -1,6 +1,6 @@
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponAngelHarp.h"
+#include "pso/weapon/TItemWpnAngelHarp.h"
 #include "pso/weapon/shoot/TItemShootGun.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"

@@ -1,6 +1,6 @@
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponRainbowBaton.h"
+#include "pso/weapon/TItemWpnRainbowBatton.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/NinjaTypes.h"

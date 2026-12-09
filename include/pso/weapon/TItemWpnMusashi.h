@@ -1,0 +1,15 @@
+#ifndef PSO_WEAPON_TITEMWPNMUSASHI_H
+#define PSO_WEAPON_TITEMWPNMUSASHI_H
+#include "types.h"
+#include "pso/weapon/TItemWeapon.h"
+
+// WEAPON_GROUP_MUSASHI: Musashi, Yamato, Asuka and Sange & Yasha; the second model goes in the other hand.
+class TItemWpnMusashi : public TItemWeapon {
+public:
+    TItemWpnMusashi(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item); // weapon_factory_table entry
+    virtual ~TItemWpnMusashi();
+    virtual void draw_held_model();
+};
+
+#endif

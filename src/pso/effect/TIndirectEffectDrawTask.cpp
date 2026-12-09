@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/MatrixStack.h>
-#include "pso/weapon/TItemWeaponSBerillsHands.h"
+#include "pso/weapon/TItemWpnBerilKnuckle.h"
 #include "pso/effect/TIndirectEffectDrawTask.h"
 #include "pso/render/render_util.h"
 #include "pso/render/CameraCapture.h"

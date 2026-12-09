@@ -1,7 +1,7 @@
 #ifndef PSO_WEAPON_TITEMWEAPONSRANKLAUNCHER_H
 #define PSO_WEAPON_TITEMWEAPONSRANKLAUNCHER_H
 #include "types.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 
 class TItemWeaponSRankLauncher : public TItemWpnOriginalName {
 public:

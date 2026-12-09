@@ -1,0 +1,59 @@
+#include "pso/math/ClampedStep.h"
+#include "types.h"
+#include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/TItemWpnSRed.h"
+#include "pso/item/TItem.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/technique/TTecDeband.h"
+#include "pso/technique/TTecSifta.h"
+#include <ginja/MatrixOps.h>
+#include "pso/system/task/TMainTask.h"
+#include "AngleUnits.h"
+
+TItemWpnSRed::~TItemWpnSRed() {}
+
+TItem *TItemWpnSRed::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnSRed(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnSRed::TItemWpnSRed(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    rotation_x = ANGLE_DEGREES(60);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY |
+                     WEAPON_FLAG_NO_DEFAULT_ATTACK);
+    set_technique_roll_range(2);
+}
+
+void TItemWpnSRed::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        rotate_matrix_x(NULL, rotation_x);
+    }
+}
+
+void TItemWpnSRed::on_equipped() {
+    roll_technique();
+    roll_technique();
+}
+
+void TItemWpnSRed::update_attack() {
+    ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0);
+}
+
+void TItemWpnSRed::update_idle() {
+    ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60));
+}
+
+void TItemWpnSRed::emit_marker_effects() {
+    if (is_special_attack()) {
+        if (get_tp() == 0) {
+            TTecDeband::create(owner, &owner->position, 2);
+        } else {
+            TTecSifta::create(owner, &owner->position, 2);
+        }
+        roll_technique();
+        return;
+    }
+    update_active_game_effect();
+}

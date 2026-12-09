@@ -2,7 +2,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/weapon/TItemWeapon.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponDarkFlow.h"
+#include "pso/weapon/TItemWpnDarkFlow.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"

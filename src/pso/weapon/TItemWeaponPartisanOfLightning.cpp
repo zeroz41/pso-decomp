@@ -1,7 +1,7 @@
 #include "pso/math/ClampedStep.h"
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponPartisanOfLightning.h"
+#include "pso/weapon/TItemWpnBeamNaginata.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"

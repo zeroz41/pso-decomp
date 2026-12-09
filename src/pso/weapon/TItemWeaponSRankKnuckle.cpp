@@ -9,7 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/PlayerAttackController.h"
-#include "pso/weapon/TItemWeaponFist.h"
+#include "pso/weapon/TItemWpnHand.h"
 
 TItemWeaponSRankKnuckle::~TItemWeaponSRankKnuckle() {}
 

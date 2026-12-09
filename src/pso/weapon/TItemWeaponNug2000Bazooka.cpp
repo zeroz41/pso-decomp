@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/weapon/TItemWeaponNug2000Bazooka.h"
+#include "pso/weapon/TItemWpnBazookaR.h"
 #include "pso/item/TItem.h"
 #include "pso/object/base/TObjColli.h"
 #include "pso/system/vector.h"

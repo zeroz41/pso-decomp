@@ -585,8 +585,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/player/TPlyCharData.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/weapon/TItemWeaponMadamsParasol.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/weapon/TItemWeaponMadamsUmbrella.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/weapon/TItemWpnSunShade.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/weapon/TItemWpnUmbrella.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Each string is reached by its own lis/addi: -pool off.
     "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -826,8 +826,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubTechnique.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/SpecialProjectileWeapons.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWeaponBringersRifle.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWeaponChainSawd.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWpnCBringer.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWpnChainSaw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/TItemWeapon.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command

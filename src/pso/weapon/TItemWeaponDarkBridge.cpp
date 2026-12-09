@@ -1,8 +1,8 @@
 #include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponDarkBridge.h"
-#include "pso/weapon/TItemWeaponFrozenShooter.h"
+#include "pso/weapon/TItemWpnOrgaFlowRod.h"
+#include "pso/weapon/TItemWpnFreezeBeam.h"
 #include "pso/item/TItemTimerEventParalysisCurse.h"
 #include "pso/item/TItemTimerEventConfusionCurse.h"
 #include "pso/item/TItemTimerEventFreezeCurse.h"

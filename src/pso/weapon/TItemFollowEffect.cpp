@@ -1,4 +1,4 @@
-#include "pso/weapon/TItemFollowEffect.h"
+#include "pso/weapon/TItemEffFireWand.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemWeapon.h"

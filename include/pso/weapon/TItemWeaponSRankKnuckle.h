@@ -1,7 +1,7 @@
 #ifndef PSO_WEAPON_TITEMWEAPONSRANKKNUCKLE_H
 #define PSO_WEAPON_TITEMWEAPONSRANKKNUCKLE_H
 #include "types.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 
 class TItemWeaponSRankKnuckle : public TItemWpnOriginalName {
 public:

@@ -3,7 +3,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/weapon/TItemWeaponPhotonLauncher.h"
+#include "pso/weapon/TItemWpnBazooka.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/weapon/TItemWeapon.h"

@@ -1,7 +1,7 @@
 #ifndef PSO_WEAPON_TITEMWEAPONSRANKCARD_H
 #define PSO_WEAPON_TITEMWEAPONSRANKCARD_H
 #include "types.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 
 // WEAPON_GROUP_S_RANK_CARDS: the S-rank cards. On the third step of a combo they throw
 // three cards in a fan and the held model is drawn three times.

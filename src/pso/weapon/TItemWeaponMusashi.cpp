@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/weapon/TItemWeaponMusashi.h"
+#include "pso/weapon/TItemWpnMusashi.h"
 #include "pso/system/task/TMainTask.h"
 
 TItemWpnMusashi::~TItemWpnMusashi() {}

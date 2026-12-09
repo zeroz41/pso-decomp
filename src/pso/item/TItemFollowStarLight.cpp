@@ -1,4 +1,4 @@
-#include "pso/item/TItemFollowStarLight.h"
+#include "pso/item/TItemEffDevilCane.h"
 #include "pso/effect/TEffStarLight2D.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemMenuCtrl.h"

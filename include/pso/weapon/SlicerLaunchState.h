@@ -29,7 +29,7 @@ struct SlicerLaunchState {
     Vec second_joint;
 };
 
-// The defaults of a SlicerLaunchState. TItemWeaponSRankJCutter.cpp keeps the copy the
+// The defaults of a SlicerLaunchState. TItemWpnOnShuriken.cpp keeps the copy the
 // game links; TItemWpnSlicer's TU compiled this inline body too:
 // its literal pool opens with these 1.0/0.0, emitted with the weak copy right
 // after emit_marker_effects, ahead of update_idle's literals.

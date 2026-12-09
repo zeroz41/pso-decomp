@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
-#include "pso/weapon/TItemWeaponSBerillsHands.h"
+#include "pso/weapon/TItemWpnBerilKnuckle.h"
 #include "pso/system/movie/TEndingMovie.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"

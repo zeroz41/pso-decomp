@@ -1,0 +1,32 @@
+#include "types.h"
+#include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/TItemWpnBasyoSen.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/system/task/TMainTask.h"
+#include "pso/weapon/TItemWpnBasyoSen2.h"
+
+TItem *TItemWpnBasyoSen::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnBasyoSen(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnBasyoSen::TItemWpnBasyoSen(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
+    shot_callback = create_item_shoot_model;
+    shot_speed = 10.0f;
+}
+
+TItemWpnBasyoSen::~TItemWpnBasyoSen() {}
+
+void TItemWpnBasyoSen::emit_marker_effects() {
+    Vec pos;
+
+    if (is_special_attack()) {
+        get_gun_point(&pos);
+        launch_shot(&pos, 0, 0, 1);
+        return;
+    }
+    update_active_game_effect();
+}

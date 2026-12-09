@@ -1,0 +1,44 @@
+#include "pso/math/ClampedStep.h"
+#include "types.h"
+#include "pso/weapon/TItemWpnRifle.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/weapon/TItemWeapon.h"
+#include "pso/effect/item/TItemEffLandHit.h"
+#include "pso/system/task/TMainTask.h"
+#include "pso/item/TItem.h"
+#include <ginja/MatrixOps.h>
+
+TItemWpnRifle::~TItemWpnRifle() {}
+
+TItem *TItemWpnRifle::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnRifle(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnRifle::TItemWpnRifle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    impact_callback = spawn_weapon_impact_effect;
+    barrel_scale = 1.0f;
+    if (item->data1.data_u8[2] >= 5U) {
+        set_color_node(-1);
+    }
+}
+
+void TItemWpnRifle::update_attack() {
+    if (get_item_index() == 5) {
+        ::approach_value(&barrel_scale, 0.2f, 1.0f);
+    }
+}
+
+void TItemWpnRifle::update_idle() {
+    if (get_item_index() == 5) {
+        ::approach_value(&barrel_scale, 0.1f, 0.6f);
+    }
+}
+
+void TItemWpnRifle::transform_model_node() {
+    if ((get_item_index() == 5) && (get_model_node_counter() == 3)) {
+        scale_matrix(NULL, 1.0f, barrel_scale, 1.0f);
+    }
+}

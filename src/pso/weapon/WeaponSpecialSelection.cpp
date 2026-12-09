@@ -1,6 +1,6 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/WeaponSpecialSelection.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/WeaponSpecialId.h"
 

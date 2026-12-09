@@ -1,0 +1,25 @@
+#include "pso/effect/particle/ParticleFactory.h"
+#include "types.h"
+#include "pso/weapon/TItemWpnBouquet.h"
+#include "pso/weapon/TItemWeapon.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/item/TItem.h"
+#include "pso/system/task/TMainTask.h"
+
+TItem *TItemWpnBouquet::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnBouquet(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnBouquet::TItemWpnBouquet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+
+TItemWpnBouquet::~TItemWpnBouquet() {}
+
+void TItemWpnBouquet::emit_marker_effects() {
+    Vec muzzle;
+
+    get_joint_position(1, &muzzle);
+    spawn_particle_effect(&muzzle, 193);
+}

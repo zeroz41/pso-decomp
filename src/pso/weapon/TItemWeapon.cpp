@@ -13,7 +13,7 @@ struct NJS_OBJECT;
 #include "pso/weapon/TItemWeaponTsumikiri.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/weapon/TItemWeaponWindmill.h"
+#include "pso/weapon/TItemWpnWindCane.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemAttackCol.h"
@@ -23,7 +23,7 @@ struct NJS_OBJECT;
 #include "pso/weapon/WeaponAttackActions.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
-#include "pso/weapon/TItemWeaponPartisan.h"
+#include "pso/weapon/TItemWpnPartisan.h"
 #include "pso/system/PadRumble.h"
 #include "pso/item/TItemEquipBase.h"
 #include <stddef.h>

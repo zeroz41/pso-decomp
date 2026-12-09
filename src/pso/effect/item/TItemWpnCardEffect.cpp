@@ -6,7 +6,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/TFadeBase.h"
-#include "pso/weapon/TItemWeaponGuardianna.h"
+#include "pso/weapon/TItemWpnGuardian.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/ui/hud/TNowLoading.h"

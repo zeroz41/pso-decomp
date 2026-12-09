@@ -1,7 +1,7 @@
 #include "pso/math/ClampedStep.h"
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponDemolitionComet.h"
+#include "pso/weapon/TItemWpnBenkei.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TMainTask.h"
