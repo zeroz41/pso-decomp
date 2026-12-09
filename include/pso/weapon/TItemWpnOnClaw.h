@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank claw.
 class TItemWpnOnClaw : public TItemWpnOriginalName {
 public:
     TItemWpnOnClaw(TObject *parent, TItemData *item);

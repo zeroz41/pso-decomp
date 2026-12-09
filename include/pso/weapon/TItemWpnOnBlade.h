@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank blade.
 class TItemWpnOnBlade : public TItemWpnOriginalName {
 public:
     TItemWpnOnBlade(TObject *parent, TItemData *item);

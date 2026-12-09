@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The daggers (WEAPON_GROUP_DAGGER).
 class TItemWpnBlade : public TItemWeapon {
 public:
     virtual ~TItemWpnBlade();

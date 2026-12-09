@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Holy Ray.
 class TItemWpnRay : public TItemWeapon {
 public:
     virtual ~TItemWpnRay();

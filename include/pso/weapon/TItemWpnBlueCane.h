@@ -4,6 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/WeaponOpenState.h"
 
+// The Hildeblue's Cane.
 class TItemWpnBlueCane : public TItemWeapon {
 public:
     virtual ~TItemWpnBlueCane();

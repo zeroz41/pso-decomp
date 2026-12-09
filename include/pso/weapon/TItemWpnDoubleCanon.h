@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Double Cannon.
 class TItemWpnDoubleCanon : public TItemWeapon {
 public:
     TItemWpnDoubleCanon(TObject *parent, TItemData *item);

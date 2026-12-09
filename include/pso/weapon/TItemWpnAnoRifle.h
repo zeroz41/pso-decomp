@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Special Gun.
 class TItemWpnAnoRifle : public TItemWeapon {
 public:
     virtual ~TItemWpnAnoRifle();

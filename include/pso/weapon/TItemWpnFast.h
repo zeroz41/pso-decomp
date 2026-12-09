@@ -4,6 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/object/base/TObjColli.h"
 
+// The Panzer Faust.
 class TItemWpnFast : public TItemWeapon {
 public:
     virtual ~TItemWpnFast();

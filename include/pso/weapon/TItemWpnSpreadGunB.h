@@ -4,6 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/BazookaRecoilState.h"
 
+// The Inferno Bazooka.
 class TItemWpnSpreadGunB : public TItemWeapon {
 public:
     virtual ~TItemWpnSpreadGunB();

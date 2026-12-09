@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank psychogun.
 class TItemWpnOnTwinGun : public TItemWpnOriginalName {
 public:
     TItemWpnOnTwinGun(TObject *parent, TItemData *item);

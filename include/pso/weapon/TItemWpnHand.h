@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Fist.
 class TItemWpnHand : public TItemWeapon {
 public:
     virtual ~TItemWpnHand();

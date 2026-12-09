@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Dark Flow.
 class TItemWpnDarkFlow : public TItemWeapon {
 public:
     TItemWpnDarkFlow(TObject *parent, TItemData *item);

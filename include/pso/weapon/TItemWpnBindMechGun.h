@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Guld Milla.
 class TItemWpnBindMechGun : public TItemWeapon {
 public:
     virtual ~TItemWpnBindMechGun();

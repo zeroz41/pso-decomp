@@ -4,6 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/CapturedTargetList.h"
 
+// The Heaven Punisher.
 class TItemWpnOriginalShot : public TItemWeapon {
 public:
     TItemWpnOriginalShot(TObject *parent, TItemData *item);

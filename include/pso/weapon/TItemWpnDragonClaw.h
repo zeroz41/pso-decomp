@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Dragon's Claw.
 class TItemWpnDragonClaw : public TItemWeapon {
 public:
     TItemWpnDragonClaw(TObject *parent, TItemData *item);

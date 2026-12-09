@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank shot.
 class TItemWpnOnSpreadGun : public TItemWpnOriginalName {
 public:
     TItemWpnOnSpreadGun(TObject *parent, TItemData *item);

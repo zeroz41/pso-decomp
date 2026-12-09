@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Heart of Poumn.
 class TItemWpnNaganoClaw : public TItemWeapon {
 public:
     TItemWpnNaganoClaw(TObject *parent, TItemData *item);

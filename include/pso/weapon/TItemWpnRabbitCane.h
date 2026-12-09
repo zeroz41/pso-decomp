@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Rabbit Wand.
 class TItemWpnRabbitCane : public TItemWeapon {
 public:
     virtual ~TItemWpnRabbitCane();

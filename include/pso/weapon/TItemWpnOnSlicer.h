@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank slicer.
 class TItemWpnOnSlicer : public TItemWpnOriginalName {
 public:
     TItemWpnOnSlicer(TObject *parent, TItemData *item);

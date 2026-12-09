@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Plantain Huge Fan.
 class TItemWpnBasyoSen2 : public TItemWeapon {
 public:
     virtual ~TItemWpnBasyoSen2();

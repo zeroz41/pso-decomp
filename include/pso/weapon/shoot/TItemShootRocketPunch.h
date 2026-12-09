@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
 
+// The Rocket Punch.
 class TItemWpnRocketPunch;
 
 // The rocket punch's shot (rocket_punch_create_shot).

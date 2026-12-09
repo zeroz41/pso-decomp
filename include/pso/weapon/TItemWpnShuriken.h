@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Flight Cutter.
 class TItemWpnShuriken : public TItemWeapon {
 public:
     virtual ~TItemWpnShuriken();

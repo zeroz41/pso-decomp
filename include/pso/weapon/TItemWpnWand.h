@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The canes (WEAPON_GROUP_CANE). The Trial Edition calls this class TItemWpnWand and the wands TItemWpnCane.
 class TItemWpnWand : public TItemWeapon {
 public:
     TItemWpnWand(TObject *parent, TItemData *item);

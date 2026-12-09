@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Twin Blaze.
 class TItemWpnFireWand : public TItemWeapon {
 public:
     TItemWpnFireWand(TObject *parent, TItemData *item);

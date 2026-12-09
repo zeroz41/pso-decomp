@@ -5,6 +5,7 @@
 #include "pso/weapon/WeaponOpenState.h"
 #include <dolphin/mtx/GeoTypes.h>
 
+// The Yasminkov 7000V.
 class TItemWpnYasuShotGun : public TItemWeapon {
 public:
     TItemWpnYasuShotGun(TObject *parent, TItemData *item);

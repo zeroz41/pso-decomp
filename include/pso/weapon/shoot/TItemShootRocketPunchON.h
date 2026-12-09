@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
 
+// The S-rank punch.
 class TItemWpnOnRocketPunch;
 
 // The shot model TObjPlayer::spawn_shot_effect news for TItemWpnOnRocketPunch.

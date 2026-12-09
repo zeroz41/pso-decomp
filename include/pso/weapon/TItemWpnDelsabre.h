@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Delsaber's Buster.
 class TItemWpnDelsabre : public TItemWeapon {
 public:
     virtual ~TItemWpnDelsabre();

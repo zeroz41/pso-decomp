@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Angel Harp.
 class TItemWpnAngelHarp : public TItemWeapon {
 public:
     TItemWpnAngelHarp(TObject *parent, TItemData *item);

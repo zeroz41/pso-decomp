@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Lavis Blade.
 class TItemWpnLavisBlade : public TItemWeapon {
 public:
     TItemWpnLavisBlade(TObject *parent, TItemData *item);

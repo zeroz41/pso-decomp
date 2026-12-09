@@ -4,6 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include <dolphin/mtx/GeoTypes.h>
 
+// The Monkey King Bar.
 class TItemWpnNyoibou : public TItemWeapon {
 public:
     TItemWpnNyoibou(TObject *parent, TItemData *item);

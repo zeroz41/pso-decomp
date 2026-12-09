@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Maser Beam.
 class TItemWpnMaserBeam : public TItemWeapon {
 public:
     TItemWpnMaserBeam(TObject *parent, TItemData *item);

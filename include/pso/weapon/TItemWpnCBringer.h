@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Bringer's Rifle.
 class TItemWpnCBringer : public TItemWeapon {
 public:
     // No destructor of its own: the compiler's comes last in the TU.

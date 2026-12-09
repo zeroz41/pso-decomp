@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The G-Assassin's Sabers.
 class TItemWpnTwinAssasin : public TItemWeapon {
 public:
     TItemWpnTwinAssasin(TObject *parent, TItemData *item);

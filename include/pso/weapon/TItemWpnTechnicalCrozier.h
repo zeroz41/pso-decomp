@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Technical Crozier.
 class TItemWpnTechnicalCrozier : public TItemWeapon {
 public:
     virtual ~TItemWpnTechnicalCrozier();

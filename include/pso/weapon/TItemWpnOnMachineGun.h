@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank Mechgun.
 class TItemWpnOnMachineGun : public TItemWpnOriginalName {
 public:
     TItemWpnOnMachineGun(TObject *parent, TItemData *item);

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Egg Blaster.
 class TItemWpnEggman : public TItemWeapon {
 public:
     virtual ~TItemWpnEggman();

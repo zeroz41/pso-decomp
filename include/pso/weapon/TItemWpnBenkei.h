@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Demolition Comet.
 class TItemWpnBenkei : public TItemWeapon {
 public:
     TItemWpnBenkei(TObject *parent, TItemData *item);

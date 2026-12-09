@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank needle.
 class TItemWpnOnSpreadNeedle : public TItemWpnOriginalName {
 public:
     TItemWpnOnSpreadNeedle(TObject *parent, TItemData *item);

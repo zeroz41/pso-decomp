@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank scythe.
 class TItemWpnOnScythe : public TItemWpnOriginalName {
 public:
     TItemWpnOnScythe(TObject *parent, TItemData *item);

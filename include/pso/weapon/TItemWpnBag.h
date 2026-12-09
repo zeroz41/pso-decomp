@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Marina's Bag.
 class TItemWpnBag : public TItemWeapon {
 public:
     virtual ~TItemWpnBag();

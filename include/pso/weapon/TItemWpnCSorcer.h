@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Sorcerer's Cane.
 class TItemWpnCSorcer : public TItemWeapon {
 public:
     // scale_state: an attack steps scale_step up to 7, idling steps it back to 0.

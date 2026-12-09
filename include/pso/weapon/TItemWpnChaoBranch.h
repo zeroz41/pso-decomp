@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Branch of Pakupaku.
 class TItemWpnChaoBranch : public TItemWeapon {
 public:
     virtual ~TItemWpnChaoBranch();

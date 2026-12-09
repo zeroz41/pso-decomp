@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Baranz Launcher.
 class TItemWpnGyaranzo : public TItemWeapon {
 public:
     TItemWpnGyaranzo(TObject *parent, TItemData *item);

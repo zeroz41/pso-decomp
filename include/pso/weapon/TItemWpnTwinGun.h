@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Twin Psychogun.
 class TItemWpnTwinGun : public TItemWeapon {
 public:
     virtual ~TItemWpnTwinGun();

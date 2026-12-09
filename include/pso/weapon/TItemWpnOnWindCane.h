@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank windmill.
 class TItemWpnOnWindCane : public TItemWpnOriginalName {
 public:
     TItemWpnOnWindCane(TObject *parent, TItemData *item);

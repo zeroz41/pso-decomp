@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Partisan of Lightning.
 class TItemWpnBeamNaginata : public TItemWeapon {
 public:
     TItemWpnBeamNaginata(TObject *parent, TItemData *item);

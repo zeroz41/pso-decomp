@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank J-Cutter.
 class TItemWpnOnShuriken : public TItemWpnOriginalName {
 public:
     TItemWpnOnShuriken(TObject *parent, TItemData *item);

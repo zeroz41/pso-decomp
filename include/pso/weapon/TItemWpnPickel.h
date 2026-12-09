@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Imperial Pick.
 class TItemWpnPickel : public TItemWeapon {
 public:
     virtual ~TItemWpnPickel();

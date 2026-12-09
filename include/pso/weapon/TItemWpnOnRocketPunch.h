@@ -6,6 +6,7 @@
 
 class TItemShoot;
 
+// The S-rank punch.
 class TItemWpnOnRocketPunch : public TItemWpnOriginalName {
 public:
     TItemWpnOnRocketPunch(TObject *parent, TItemData *item);

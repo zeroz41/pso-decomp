@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Rainbow Baton.
 class TItemWpnRainbowBatton : public TItemWeapon {
 public:
     TItemWpnRainbowBatton(TObject *parent, TItemData *item);

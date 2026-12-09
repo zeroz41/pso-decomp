@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Belra Cannon.
 class TItemWpnBerlaCanon : public TItemWeapon {
 public:
     virtual ~TItemWpnBerlaCanon();

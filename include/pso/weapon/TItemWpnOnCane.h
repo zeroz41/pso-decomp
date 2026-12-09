@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnOriginalName.h"
 
+// The S-rank wand.
 class TItemWpnOnCane : public TItemWpnOriginalName {
 public:
     TItemWpnOnCane(TObject *parent, TItemData *item);

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Striker of Chao.
 class TItemWpnChaoCane : public TItemWeapon {
 public:
     virtual ~TItemWpnChaoCane();

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Mechgun.
 class TItemWpnMachineGun : public TItemWeapon {
 public:
     TItemWpnMachineGun(TObject *parent, TItemData *item);

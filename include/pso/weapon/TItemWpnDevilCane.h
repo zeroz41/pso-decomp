@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// The Evil Curst.
 class TItemWpnDevilCane : public TItemWeapon {
 public:
     TItemWpnDevilCane(TObject *parent, TItemData *item);
