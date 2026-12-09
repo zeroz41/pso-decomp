@@ -4,13 +4,13 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TObject.h"
 
-// The flash TTecGrantsEffect spawns every fifth frame: a ring-wave sprite that
+// The flash TTecGrantsEff spawns every fifth frame: a ring-wave sprite that
 // follows its owner entity, grows towards 1.2 and fades out.
 // inferred names: owner_id, position, scale, color, frame, scale_rate.
-class TTecGrantsFlash : public TObject {
+class TTecGrantsEffRing : public TObject {
 public:
-    TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 start_scale);
-    virtual ~TTecGrantsFlash();
+    TTecGrantsEffRing(s32 owner_id, TObject *parent, Vec *pos, f32 start_scale);
+    virtual ~TTecGrantsEffRing();
     virtual void render();
     virtual void run_task();
     u16 owner_id;   // find_entity_by_id'd each frame; NO_ENTITY_ID = no owner, use pos
@@ -21,6 +21,6 @@ public:
     f32 scale_rate;
 };
 
-LAYOUT_ASSERT(TTecGrantsFlash_size, sizeof(TTecGrantsFlash) == 0x50);
+LAYOUT_ASSERT(TTecGrantsEffRing_size, sizeof(TTecGrantsEffRing) == 0x50);
 
 #endif

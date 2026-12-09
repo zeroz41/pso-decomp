@@ -2311,9 +2311,9 @@ force_active:
   - __dt__16TPlacementSearchFv
   - __dt__13TQuestManagerFv
   - __dt__11TTecAntiEffFv
-  - __dt__15TTecGrantsFlashFv
-  - __dt__16TTecGrantsEffectFv
-  - __dt__19TDelayedSoundEffectFv
+  - __dt__17TTecGrantsEffRingFv
+  - __dt__13TTecGrantsEffFv
+  - __dt__6TTecSEFv
   - __dt__11TActorLightFv
   - __dt__14TFireExplosionFv
   - __dt__12TTecRestaEffFv
@@ -3083,7 +3083,7 @@ force_active:
   - __vt__13TQuestManager
   - __vt__11TTecAntiEff
   - __vt__8TTecBomb
-  - __vt__15TTecGrantsFlash
+  - __vt__17TTecGrantsEffRing
   - __vt__11TActorLight
   - __vt__14TFireExplosion
   - __vt__12TTecRestaEff
@@ -5039,7 +5039,7 @@ force_active:
   - __ct__12TPlyJoinGameFv
   - __ct__11TTecGiBartaFP8TObjBaseP3Vecll
   - __ct__9TTecMegidFP8TObjBaseP3Vecll
-  - __ct__15TTecGrantsFlashFlP7TObjectP3Vecf
+  - __ct__17TTecGrantsEffRingFlP7TObjectP3Vecf
   - __ct__18TItemWeaponHandgunFP7TObjectP9TItemData
   - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
   - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
@@ -13338,7 +13338,7 @@ force_active:
   - render__13TWeaponCasingFv
   - render__21TObjCityVerticalModelFv
   - render__15TNpcTalkTriggerFv
-  - render__15TTecGrantsFlashFv
+  - render__17TTecGrantsEffRingFv
   - render__14TFireExplosionFv
   - render__22TWindowComCardFollowerFv
   - render__13TOpeningMovieFv
@@ -14013,9 +14013,9 @@ force_active:
   - run_task__13TQuestManagerFv
   - run_task__11TTecAntiEffFv
   - run_task__8TTecBombFv
-  - run_task__15TTecGrantsFlashFv
-  - run_task__16TTecGrantsEffectFv
-  - run_task__19TDelayedSoundEffectFv
+  - run_task__17TTecGrantsEffRingFv
+  - run_task__13TTecGrantsEffFv
+  - run_task__6TTecSEFv
   - run_task__11TActorLightFv
   - run_task__14TFireExplosionFv
   - run_task__12TTecRestaEffFv

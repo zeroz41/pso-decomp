@@ -8,13 +8,13 @@ class TParticleCtrl;
 class TObjBase;
 
 // The Grants effect TTecGrants::run_task spawns on its target: keeps one particle emitter per
-// grants_effect_emitter_table part and a looping sound alive, spawns a TTecGrantsFlash flash every fifth
+// grants_effect_emitter_table part and a looping sound alive, spawns a TTecGrantsEffRing flash every fifth
 // frame and, after 30 frames, the closing effects of technique_effect_entry_table and a timed sound.
 
-class TTecGrantsEffect : public TObject {
+class TTecGrantsEff : public TObject {
 public:
-    TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent);
-    virtual ~TTecGrantsEffect();
+    TTecGrantsEff(TObjBase *src, s32 level, TObject *parent);
+    virtual ~TTecGrantsEff();
     virtual void run_task();
     TParticleCtrl **emitters; // one per part of grants_effect_emitter_table[tier]
     s32 sound;                // play_sound_effect handle, stopped by the dtor
@@ -25,6 +25,6 @@ public:
     Vec position;             // the target's position at spawn
 };
 
-LAYOUT_ASSERT(TTecGrantsEffect_size, sizeof(TTecGrantsEffect) == 0x3C);
+LAYOUT_ASSERT(TTecGrantsEff_size, sizeof(TTecGrantsEff) == 0x3C);
 
 #endif

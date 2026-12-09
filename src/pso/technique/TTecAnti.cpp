@@ -146,7 +146,7 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 15, 0x4002AD11, tl_07);
+        new TTecSE(&player->body_center, 15, 0x4002AD11, tl_07);
     }
 }
 

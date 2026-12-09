@@ -6,10 +6,10 @@
 
 // Plays a sound effect at a point once a delay in frames has run out, then
 // destroys itself (spawned by Anti, Resta and Reverser).
-class TDelayedSoundEffect : public TObject {
+class TTecSE : public TObject {
 public:
-    TDelayedSoundEffect(Vec *pos, s16 delay, s32 sound_id, TObject *parent);
-    virtual ~TDelayedSoundEffect();
+    TTecSE(Vec *pos, s16 delay, s32 sound_id, TObject *parent);
+    virtual ~TTecSE();
     virtual void run_task();
 
     s16 m_delay;
@@ -18,6 +18,6 @@ public:
     Vec m_pos;
 };
 
-LAYOUT_ASSERT(TDelayedSoundEffect_size, sizeof(TDelayedSoundEffect) == 0x30);
+LAYOUT_ASSERT(TTecSE_size, sizeof(TTecSE) == 0x30);
 
 #endif

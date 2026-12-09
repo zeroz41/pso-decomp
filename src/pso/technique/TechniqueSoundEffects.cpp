@@ -4,16 +4,16 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundRequests.h"
 
-TDelayedSoundEffect::TDelayedSoundEffect(Vec *pos, s16 delay, s32 sound_id, TObject *parent) : TObject(parent) {
+TTecSE::TTecSE(Vec *pos, s16 delay, s32 sound_id, TObject *parent) : TObject(parent) {
     m_delay = delay;
     m_timer = 0;
     m_sound_id = sound_id;
     VecCopy(&m_pos, pos);
 }
 
-TDelayedSoundEffect::~TDelayedSoundEffect() {}
+TTecSE::~TTecSE() {}
 
-void TDelayedSoundEffect::run_task() {
+void TTecSE::run_task() {
     m_timer++;
     if (m_timer > m_delay) {
         play_sound_effect(m_sound_id, &m_pos, 0, 0);
@@ -21,7 +21,7 @@ void TDelayedSoundEffect::run_task() {
     }
 }
 
-TTimedSoundEffect::TTimedSoundEffect(Vec *pos, s16 frames, s32 sound, s32 pitch, TObject *parent) : TObject(parent) {
+TTecSEStop::TTecSEStop(Vec *pos, s16 frames, s32 sound, s32 pitch, TObject *parent) : TObject(parent) {
     this->frames = frames;
     age = 0;
     this->sound = sound;
@@ -31,13 +31,13 @@ TTimedSoundEffect::TTimedSoundEffect(Vec *pos, s16 frames, s32 sound, s32 pitch,
     }
 }
 
-TTimedSoundEffect::~TTimedSoundEffect() {
+TTecSEStop::~TTecSEStop() {
     if (sound_handle >= 0) {
         stop_sound_request(sound_handle);
     }
 }
 
-void TTimedSoundEffect::run_task() {
+void TTecSEStop::run_task() {
     age++;
     if (age > frames) {
         queue_destruction();

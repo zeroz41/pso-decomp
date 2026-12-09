@@ -39,7 +39,7 @@ void TTecReverser::apply_to_target(TObjAction *target) {
     hit.kind = ATTACK_KIND_REVIVE;
     hit.power = params.power;
     target->receive_direct_attack(source, hit, 0, -1, -1);
-    new TDelayedSoundEffect(&target->position, 45, 0x4002AD13, tl_07);
+    new TTecSE(&target->position, 45, 0x4002AD13, tl_07);
 }
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
@@ -140,7 +140,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 20, 0x4002A80F, tl_07);
+        new TTecSE(&player->body_center, 20, 0x4002A80F, tl_07);
     }
 }
 

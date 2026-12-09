@@ -47,7 +47,7 @@
 NJS_TEXNAME grants_ring_texname[1];
 NJS_TEXLIST grants_ring_texlist = { grants_ring_texname, 1 };
 
-// Per level tier (get_technique_level_tier): the particle emitters TTecGrantsEffect keeps alive and
+// Per level tier (get_technique_level_tier): the particle emitters TTecGrantsEff keeps alive and
 // the effects it spawns when it ends.
 // inferred names: grants_emitter_parts_<tier> and grants_effect_entries_<tier> are the rows of
 // grants_effect_emitter_table and technique_effect_entry_table for each tier.
@@ -104,7 +104,7 @@ void TTecGrants::run_task() {
     }
     entity = find_entity_by_id(targets.records[0].id);
     if (is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity) && (frames == 0)) {
-        new TTecGrantsEffect(entity, level, tl_07);
+        new TTecGrantsEff(entity, level, tl_07);
     }
     frames += 1;
     if (frames > 30) {
@@ -128,7 +128,7 @@ void TTecGrants::apply_to_target(TObjAction *target) {
 
 void TTecGrants::render() {}
 
-TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : TObject(parent) {
+TTecGrantsEff::TTecGrantsEff(TObjBase *src, s32 level, TObject *parent) : TObject(parent) {
     u32 i;
     VecCopy(&position, &src->position);
     timer = 0;
@@ -180,7 +180,7 @@ TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : 
     }
 }
 
-TTecGrantsEffect::~TTecGrantsEffect() {
+TTecGrantsEff::~TTecGrantsEff() {
     u32 i;
     for (i = 0; i < grants_effect_emitter_table[tier].count; i++) {
         if (emitters[i] != NULL) {
@@ -191,14 +191,14 @@ TTecGrantsEffect::~TTecGrantsEffect() {
     delete[] emitters;
 }
 
-void TTecGrantsEffect::run_task() {
+void TTecGrantsEff::run_task() {
     u32 i;
     s32 dir;
     TObjColli *obj;
     TParticleCtrl *r;
     timer++;
     if (timer % 5 == 0) {
-        new TTecGrantsFlash(owner_id, tl_07, NULL, 1.0f);
+        new TTecGrantsEffRing(owner_id, tl_07, NULL, 1.0f);
     }
     if (timer >= 30) {
         for (i = 0; i < technique_effect_entry_table[tier].count; i++) {
@@ -233,12 +233,12 @@ void TTecGrantsEffect::run_task() {
             dir = -0x100;
             break;
         }
-        new TTimedSoundEffect(&position, 15, 0x4002A60D, dir, tl_07);
+        new TTecSEStop(&position, 15, 0x4002A60D, dir, tl_07);
         queue_destruction();
     }
 }
 
-TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 start_scale) : TObject(parent) {
+TTecGrantsEffRing::TTecGrantsEffRing(s32 owner_id, TObject *parent, Vec *pos, f32 start_scale) : TObject(parent) {
     this->owner_id = owner_id;
     position.x = 0.0f;
     position.y = 0.0f;
@@ -261,9 +261,9 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
     frame = 0;
 }
 
-TTecGrantsFlash::~TTecGrantsFlash() {}
+TTecGrantsEffRing::~TTecGrantsEffRing() {}
 
-void TTecGrantsFlash::run_task() {
+void TTecGrantsEffRing::run_task() {
     TObjColli *entity = find_entity_by_id(owner_id);
     if (entity != NULL) {
         VecCopy(&position, &entity->position);
@@ -277,7 +277,7 @@ void TTecGrantsFlash::run_task() {
     }
 }
 
-void TTecGrantsFlash::render() {
+void TTecGrantsEffRing::render() {
     TextureFrameSlot ctx;
     s32 id;
     if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2 ||

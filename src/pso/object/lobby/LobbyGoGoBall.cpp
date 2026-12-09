@@ -888,14 +888,14 @@ void TGoGoBallGoal::update_effects() {
                 VecCopy(&vda, &this->pos);
                 vda.y += 7.0f;
                 spawn_particle_effect_with_flags(&vda, 526, PARTICLE_FLAG_ANY_DISTANCE);
-                new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
+                new TTecSEStop(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         } else {
             if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vdb, &this->pos);
                 vdb.y += 7.0f;
                 spawn_particle_effect_with_flags(&vdb, 527, PARTICLE_FLAG_ANY_DISTANCE);
-                new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
+                new TTecSEStop(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         }
     }
