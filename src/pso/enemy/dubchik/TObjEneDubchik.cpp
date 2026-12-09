@@ -212,7 +212,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     } else {
         set_param(RT_INDEX_DUBCHIC);
     }
-    saver = TAttackTraceStrip::create(0x00FFFFFF, 0xA0707070);
+    saver = TAttackTrace_Polygon::create(0x00FFFFFF, 0xA0707070);
     if (set_data->wave != 0) {
         start_appear();
     }

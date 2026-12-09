@@ -12,7 +12,7 @@ class TNowLoading;
 class TParticleCtrl;
 class AreaAttackHistory;
 class TObjEneDD_Damage;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 struct DelbiterMovementParameters {
     f32 rush_speed;
@@ -140,7 +140,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     TObjEneDD_Damage *attack_bodies[2];
     TObjColli *rush_body;
     AreaAttackHistory *attack_history;
-    TAttackTraceStrip *saver;
+    TAttackTrace_Polygon *saver;
     f32 howl_chance;
     f32 confuse_chance;
     f32 confuse_distance;

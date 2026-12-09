@@ -321,8 +321,8 @@ void TObjEneRe7Berura::init_enemy() {
         VecCopy(&hand_positions[i], &position);
         hand_emitters[i] = 0;
     }
-    attack_trails[0] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
-    attack_trails[1] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
+    attack_trails[0] = TAttackTrace_Polygon::create(0xFF00FF00, 0xA0703030);
+    attack_trails[1] = TAttackTrace_Polygon::create(0xFF00FF00, 0xA0703030);
     for (j = 0; j < ARRAY_COUNT(camera_fades); j++) {
         camera_fades[j].activate_and_dispatch();
     }

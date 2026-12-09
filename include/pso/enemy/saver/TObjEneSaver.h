@@ -7,7 +7,7 @@
 
 struct TObjPlayer;
 struct TEneParticleCtrl;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 struct TObjEneSaver : public TObjEnemy {
     // The modes, named after their handlers in run_task.
@@ -156,7 +156,7 @@ struct TObjEneSaver : public TObjEnemy {
     s32 facing_angle;
     TEneParticleCtrl *particle_ctrl;
     TDarkAlpha body_fade;
-    TAttackTraceStrip *attack_traces[3];
+    TAttackTrace_Polygon *attack_traces[3];
 };
 
 LAYOUT_ASSERT(TObjEneSaver_size, sizeof(TObjEneSaver) == 0x3CC);

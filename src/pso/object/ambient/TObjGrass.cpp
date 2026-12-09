@@ -174,8 +174,8 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     fade.reset_obstruction_fade();
     fading_in = 1;
-    savers[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
-    savers[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
+    savers[0] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
+    savers[1] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
     view_detail = 0;
     clear_lobby_object_state();
 }

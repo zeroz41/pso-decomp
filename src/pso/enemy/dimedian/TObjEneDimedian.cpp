@@ -122,7 +122,7 @@ void TObjEneDimedian::update_attack_trail() {
     Vec trail[2];
     Vec *e;
     s32 idx;
-    TAttackTraceStrip *eff;
+    TAttackTrace_Polygon *eff;
     if (!(this->frame < 12.0f)) {
         return;
     }
@@ -550,8 +550,8 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
             break;
         }
     }
-    attack_trails[0] = TAttackTraceStrip::create(0xA0303030, color);
-    attack_trails[1] = TAttackTraceStrip::create(0xA0303030, color);
+    attack_trails[0] = TAttackTrace_Polygon::create(0xA0303030, color);
+    attack_trails[1] = TAttackTrace_Polygon::create(0xA0303030, color);
     appearing = 1;
     far_move_speed = dimedian_battle_movement_params[subtype][0];
     far_anim_speed = dimedian_battle_movement_params[subtype][1];

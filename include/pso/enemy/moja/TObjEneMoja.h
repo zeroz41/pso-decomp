@@ -4,7 +4,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/render/RenderFadeState.h"
 
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 struct BmlResource;
 
 extern BmlResource *moja_bml_resource;
@@ -100,7 +100,7 @@ struct TObjEneMoja : public TObjEnemy {
     f32 sinkOffset;
     f32 techniqueChance;
     f32 jumpChance;
-    TAttackTraceStrip *attack_trace;
+    TAttackTrace_Polygon *attack_trace;
     RenderFadeState camera_fades[4];
     static TObjEnemy *create(EnemyPlacement *setData);
     static void free_resources();

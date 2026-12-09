@@ -342,8 +342,8 @@ void TObjEneMe3Shinowa::init_enemy() {
     attack_count = 0;
     mirage_index = 0;
     normal_evp = evp;
-    attack_traces[0] = TAttackTraceStrip::create((u32)0xFF0000FF, (u32)0xA08000A0);
-    attack_traces[1] = TAttackTraceStrip::create((u32)0xFF0000FF, (u32)0xA08000A0);
+    attack_traces[0] = TAttackTrace_Polygon::create((u32)0xFF0000FF, (u32)0xA08000A0);
+    attack_traces[1] = TAttackTrace_Polygon::create((u32)0xFF0000FF, (u32)0xA08000A0);
     fade.reset_obstruction_fade();
     state_step = 0;
     state_timer = 0;

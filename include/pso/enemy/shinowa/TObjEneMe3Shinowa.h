@@ -6,7 +6,7 @@
 #include "pso/enemy/TAppearAlpha.h"
 
 class TParticleCtrl;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 // Laid out like TObjEneMe3SinowZoaParams (the Sinow Zoa block).
 struct TObjEneMe3ShinowaParams {
@@ -135,7 +135,7 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     s32 mirage_index; // formation slot 0..4; the real one picks one, the mirages take the rest
     s32 attack_count; // attacks since the mirages left; the second spawns them again
     s16 normal_evp;
-    TAttackTraceStrip *attack_traces[2]; // fed from the two motion sample tables in apply_effect_pair
+    TAttackTrace_Polygon *attack_traces[2]; // fed from the two motion sample tables in apply_effect_pair
     TAppearAlpha fade;
     s32 state_step;
     s32 state_timer;

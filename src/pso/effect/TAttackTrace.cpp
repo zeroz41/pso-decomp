@@ -16,11 +16,11 @@ TAttackTrace::TAttackTrace(TObject *parent) : TObject(parent) {
 
 TAttackTrace::~TAttackTrace() {}
 
-void TAttackTraceStrip::clear_segments() {
+void TAttackTrace_Polygon::clear_segments() {
     segment_count = 0;
 }
 
-TAttackTraceStrip::TAttackTraceStrip(TObject *parent, u32 color_a, u32 color_b) : TAttackTrace(parent) {
+TAttackTrace_Polygon::TAttackTrace_Polygon(TObject *parent, u32 color_a, u32 color_b) : TAttackTrace(parent) {
     s32 i;
     TrailStripVertex *v;
     set_edge_colors(color_a, color_b);
@@ -32,9 +32,9 @@ TAttackTraceStrip::TAttackTraceStrip(TObject *parent, u32 color_a, u32 color_b) 
     }
 }
 
-TAttackTraceStrip::~TAttackTraceStrip() {}
+TAttackTrace_Polygon::~TAttackTrace_Polygon() {}
 
-void TAttackTraceStrip::shift_line_buffer_down() {
+void TAttackTrace_Polygon::shift_line_buffer_down() {
     TrailStripVertex *p;
     TrailStripVertex *q;
     s32 lim;
@@ -54,7 +54,7 @@ void TAttackTraceStrip::shift_line_buffer_down() {
 }
 
 // Appends one segment (the two edge points) to the strip; a full strip drops its oldest segment first.
-void TAttackTraceStrip::add_segment(Vec *edge_a, Vec *edge_b) {
+void TAttackTrace_Polygon::add_segment(Vec *edge_a, Vec *edge_b) {
     TrailStripVertex *v;
     if (segment_count >= 16) {
         shift_line_buffer_down();
@@ -71,14 +71,14 @@ void TAttackTraceStrip::add_segment(Vec *edge_a, Vec *edge_b) {
     segment_count++;
 }
 
-void TAttackTraceStrip::set_edge_colors(u32 color_a, u32 color_b) {
+void TAttackTrace_Polygon::set_edge_colors(u32 color_a, u32 color_b) {
     edge_colors[0] = color_a;
     edge_colors[1] = color_b;
 }
 
 // Fades the strip's oldest colours, passing them on toward the newest
 // segment; once the oldest pair has faded out, that segment is dropped.
-void TAttackTraceStrip::run_task() {
+void TAttackTrace_Polygon::run_task() {
     u32 color_a;
     u32 color_b;
     s32 faded;
@@ -120,7 +120,7 @@ void TAttackTraceStrip::run_task() {
     vertices[1].color = color_b;
 }
 
-void TAttackTraceStrip::render() {
+void TAttackTrace_Polygon::render() {
     if ((this->defer_render() == 0) && (this->segment_count > 1)) {
         set_additive_blend();
         draw_trail_strip(vertices, this->segment_count * 2, 1);

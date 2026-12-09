@@ -2218,7 +2218,7 @@ force_active:
   - __dt__12TEffSunShineFv
   - __dt__21TObjEneDarkGunnerBeamFv
   - __dt__19TObjEneMe1GeeLeaderFv
-  - __dt__17TAttackTraceStripFv
+  - __dt__20TAttackTrace_PolygonFv
   - __dt__23TObjNanoDragoSingleBeamFv
   - __dt__21TFontPlayerStatusHelpFv
   - __dt__18TItemEffArmorPulseFv

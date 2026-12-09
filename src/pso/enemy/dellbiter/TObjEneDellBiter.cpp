@@ -251,7 +251,7 @@ void TObjEneDellBiter::init_params() {
     rush_body = new TObjColli(NULL);
     init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);
-    saver = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);
+    saver = TAttackTrace_Polygon::create(0xFF5050FF, 0x80000080);
     state_timer = 0;
     step = 0;
     drained_tp = 0;

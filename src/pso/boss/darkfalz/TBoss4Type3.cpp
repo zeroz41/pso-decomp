@@ -248,10 +248,10 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     body = get_bml_model(archive, boss4_type3_model_ids[0]);
     trail_samples[0] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
     trail_samples[0]->sample_two_nodes(body, get_bml_motion(archive, anim_state_table[3].motions[0]), 22, 23);
-    trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
+    trails[0] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
     trail_samples[1] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
     trail_samples[1]->sample_two_nodes(body, get_bml_motion(archive, anim_state_table[4].motions[0]), 9, 10);
-    trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
+    trails[1] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
     clear_motion_packed_rotation();
     create_particle_emitters();
     node_tables.init(boss4_type3_model_node_specs, ARRAY_COUNT(boss4_type3_model_node_specs));

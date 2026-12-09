@@ -10,7 +10,7 @@ class AreaAttackHistory;
 struct BmlResource;
 class TObjEneDD_Damage;
 class TObjEneDf2Bringer_Eff_TpAbsorb1;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 class TParticleCtrl;
 
 // The Bringer's tuning row (get_battle_movement_params(13)).
@@ -143,7 +143,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     TObjEneDD_Damage *collider; // built over the Bringer's collision bodies
     AreaAttackHistory *attack_history;
     TObjEneDf2Bringer_Eff_TpAbsorb1 *shot_launcher;
-    TAttackTraceStrip *attack_trail;
+    TAttackTrace_Polygon *attack_trail;
     s32 texture_scroll;
     s32 step;
     s32 counter;

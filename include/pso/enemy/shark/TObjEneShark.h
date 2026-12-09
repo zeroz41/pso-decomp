@@ -6,7 +6,7 @@
 #include "pso/enemy/TAppearAlpha.h"
 #include "pso/render/RenderFadeState.h"
 
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 class TObjEneShark : public TObjEneZako {
 public:
@@ -42,7 +42,7 @@ public:
     void apply_clamped_mode_param();
 
     TAppearAlpha fade;
-    TAttackTraceStrip *attack_trails[2]; // fed the sampled attack-motion points by update_attack_trail
+    TAttackTrace_Polygon *attack_trails[2]; // fed the sampled attack-motion points by update_attack_trail
     RenderFadeState camera_fades[4];
 };
 

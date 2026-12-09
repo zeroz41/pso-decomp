@@ -176,7 +176,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
     actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     sinkOffset = 0.0f;
-    attack_trace = TAttackTraceStrip::create(0xFF303030, 0x0A303030);
+    attack_trace = TAttackTrace_Polygon::create(0xFF303030, 0x0A303030);
     for (s32 i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
@@ -894,7 +894,7 @@ void TObjEneMoja::update_punch_attack() {
     s32 n;
     s32 i;
     TObjAction *p;
-    TAttackTraceStrip *trace;
+    TAttackTrace_Polygon *trace;
     Vec *e;
     switch (phase) {
     case PUNCH_ATTACK_PHASE_START:

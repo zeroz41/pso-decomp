@@ -6,7 +6,7 @@
 #include "pso/render/RenderFadeState.h"
 
 class TObject;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 struct TObjEneBeast : public TObjEneZako {
     // The phases (phase) of beast_update_appear.
@@ -35,8 +35,8 @@ struct TObjEneBeast : public TObjEneZako {
     void play_alert_sound();
     void spawn_death_effect();
     void update_attack_trail();
-    TAttackTraceStrip *attack_trails[2]; // fed by update_attack_trail from the claw samples
-    RenderFadeState camera_fades[4];     // one per camera (render indexes it by camera mode)
+    TAttackTrace_Polygon *attack_trails[2]; // fed by update_attack_trail from the claw samples
+    RenderFadeState camera_fades[4];        // one per camera (render indexes it by camera mode)
     void select_subtype();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();

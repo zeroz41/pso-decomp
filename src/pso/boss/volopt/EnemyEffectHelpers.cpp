@@ -281,8 +281,8 @@ void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, N
                     rotation_y);
 }
 
-TAttackTraceStrip *TAttackTraceStrip::create(u32 color_a, u32 color_b) {
-    return new TAttackTraceStrip(tl_05, color_a, color_b);
+TAttackTrace_Polygon *TAttackTrace_Polygon::create(u32 color_a, u32 color_b) {
+    return new TAttackTrace_Polygon(tl_05, color_a, color_b);
 }
 
 void enable_player_particle_effect(void) {
