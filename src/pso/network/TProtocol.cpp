@@ -726,7 +726,7 @@ void TProtocol::recv_pso_regist_check(packet &pkt) {
     }
 }
 
-void TProtocol::recv_pso_regist_connect(packet &pkt) {
+void TProtocol::RcvPsoRegistConnect(packet &pkt) {
     TRecvPsoRegistConnect tmp = as(TRecvPsoRegistConnect &, pkt);
     tmp.bswap();
     if (!strcmp(port_map_copyright, tmp.copyright)) {
@@ -746,7 +746,7 @@ void TProtocol::recv_pso_regist_connect(packet &pkt) {
     }
 }
 
-void TProtocol::recv_exit_lobby(packet &pkt) {
+void TProtocol::RcvExitLobby(packet &pkt) {
     TRecvExit<true> tmp = as(TRecvExit<true> &, pkt);
     tmp.bswap();
 
@@ -755,7 +755,7 @@ void TProtocol::recv_exit_lobby(packet &pkt) {
     }
 }
 
-void TProtocol::recv_burst_lobby(packet &pkt) {
+void TProtocol::RcvBurstLobby(packet &pkt) {
     TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
     tmp.bswap();
 
@@ -764,7 +764,7 @@ void TProtocol::recv_burst_lobby(packet &pkt) {
     }
 }
 
-void TProtocol::recv_exit_game(packet &pkt) {
+void TProtocol::RcvExitGame(packet &pkt) {
     TRecvExit<false> tmp = as(TRecvExit<false> &, pkt);
     tmp.bswap();
 
@@ -773,7 +773,7 @@ void TProtocol::recv_exit_game(packet &pkt) {
     }
 }
 
-void TProtocol::recv_burst_game(packet &pkt) {
+void TProtocol::RcvBurstGame(packet &pkt) {
     TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
     tmp.bswap();
 
@@ -782,8 +782,8 @@ void TProtocol::recv_burst_game(packet &pkt) {
     }
 }
 
-void TProtocol::send_create_game(const char *name, const char *password, u8 difficulty, u8 battle_mode,
-                                 u8 challenge_mode, s32 episode) {
+void TProtocol::SndCreateGame(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
+                              s32 episode) {
     if (m_connected) {
         TCreateGame tmp;
         tmp.header.command = CMD_C1_CREATE_GAME;
@@ -801,7 +801,7 @@ void TProtocol::send_create_game(const char *name, const char *password, u8 diff
     }
 }
 
-void TProtocol::send_find_user(TPlyGuildCardTag tag, u32 gc_num) {
+void TProtocol::SndFindUser(TPlyGuildCardTag tag, u32 gc_num) {
     if (m_connected) {
         TFindUser tmp;
         memset(&tmp, 0, sizeof(tmp));
@@ -814,7 +814,7 @@ void TProtocol::send_find_user(TPlyGuildCardTag tag, u32 gc_num) {
     }
 }
 
-void TProtocol::send_room_change(int idx) {
+void TProtocol::SndRoomChange(int idx) {
     if (m_connected) {
         TRoomChange tmp;
         tmp.header.command = CMD_84_ROOM_CHANGE;
@@ -832,7 +832,7 @@ void bswap_generate_id_packet(TRecvGenerateID &pkt) {
     pkt.bswap();
 }
 
-void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t size) {
+void TProtocol::SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size) {
     const int header_size = sizeof(packet_header);
     const int command_size = sizeof(long_game_command);
     if (m_connected) {
@@ -870,7 +870,7 @@ void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t
     }
 }
 
-void TProtocol::send_pso_data2(u32 flags, game_command_header &packet, u32 size) {
+void TProtocol::SndPsoData2(u32 flags, game_command_header &packet, u32 size) {
     char buf[128];
     sprintf(buf, "SndPsoData2 %d %d %d", packet.command, size, flags);
     if (this->m_connected != 0) {
@@ -886,7 +886,7 @@ void TProtocol::send_pso_data2(u32 flags, game_command_header &packet, u32 size)
     }
 }
 
-void TProtocol::send_pso_data(game_command_header &packet, u32 size) {
+void TProtocol::SndPsoData(game_command_header &packet, u32 size) {
     char buf[128];
     sprintf(buf, "SndPsoData %d %d", packet.command, size);
     if (this->m_connected != 0) {
@@ -902,10 +902,9 @@ void TProtocol::send_pso_data(game_command_header &packet, u32 size) {
     }
 }
 
-void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
-                                          TPlyChoiceSearchConfig &choice_search_config,
-                                          TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply,
-                                          char *info_board) {
+void TProtocol::SndUpdateCharaData(TPlyCharData &char_data, TPlyChallenge &challenge,
+                                   TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
+                                   TPlyText<512> &auto_reply, char *info_board) {
     if (m_connected) {
         validate_player_visual_record(&char_data.m_disp_part2);
         m_character_data = char_data;
@@ -931,9 +930,9 @@ void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge
     }
 }
 
-void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
-                                   TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
-                                   TPlyText<512> &auto_reply, char *info_board) {
+void TProtocol::SndCharaData(TPlyCharData &char_data, TPlyChallenge &challenge,
+                             TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
+                             TPlyText<512> &auto_reply, char *info_board) {
     if (m_connected) {
         validate_player_visual_record(&char_data.m_disp_part2);
         m_character_data = char_data;
@@ -959,7 +958,7 @@ void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &chall
     }
 }
 
-void TProtocol::send_text_list() {
+void TProtocol::SndTextList() {
     if (m_connected) {
         packet_header tmp;
 
@@ -972,7 +971,7 @@ void TProtocol::send_text_list() {
     }
 }
 
-void TProtocol::send_game_list() {
+void TProtocol::SndGameList() {
     if (m_connected) {
         packet_header tmp;
 
@@ -985,7 +984,7 @@ void TProtocol::send_game_list() {
     }
 }
 
-void TProtocol::send_info(TPlyGuildCardTag &tag) {
+void TProtocol::SndInfo(TPlyGuildCardTag &tag) {
     if (m_connected) {
         TSendAction<0> tmp;
 
@@ -999,7 +998,7 @@ void TProtocol::send_info(TPlyGuildCardTag &tag) {
     }
 }
 
-void TProtocol::send_action(GameListEntry &selection, u8 flags, const char *action_name, const char *password) {
+void TProtocol::SndAction(GameListEntry &selection, u8 flags, const char *action_name, const char *password) {
     if (m_connected) {
         switch (selection.flags & 3) {
         case 0: {
@@ -1058,7 +1057,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, const char *acti
     }
 }
 
-void TProtocol::send_action(GameListEntry &selection, const char *action_name, const char *password) {
+void TProtocol::SndAction(GameListEntry &selection, const char *action_name, const char *password) {
     if (m_connected) {
         switch (selection.flags & 3) {
         case 0: {
@@ -1117,7 +1116,7 @@ void TProtocol::send_action(GameListEntry &selection, const char *action_name, c
     }
 }
 
-void TProtocol::send_chat(TPlyGuildCardTag &tag, char *mesg) {
+void TProtocol::SndChat(TPlyGuildCardTag &tag, char *mesg) {
     if (m_connected) {
         TMessageBox tmp;
 
@@ -1135,7 +1134,7 @@ void TProtocol::send_chat(TPlyGuildCardTag &tag, char *mesg) {
     }
 }
 
-void TProtocol::send_logout() {
+void TProtocol::SndLogout() {
     packet_header tmp;
     tmp.command = CMD_05_LOGOUT;
     tmp.flags = 0;
@@ -1146,7 +1145,7 @@ void TProtocol::send_logout() {
     m_connected = 0;
 }
 
-int TProtocol::send_login3() {
+int TProtocol::SndLogin3() {
     int ret;
     set_ip_address(new_ip_addr);
     set_port(new_port);
@@ -1159,7 +1158,7 @@ int TProtocol::send_login3() {
     return ret;
 }
 
-int TProtocol::send_login2(int disable_udp) {
+int TProtocol::SndLogin2(int disable_udp) {
     m_udp_disabled = disable_udp;
     TRegister tmp;
 
@@ -1178,7 +1177,7 @@ int TProtocol::send_login2(int disable_udp) {
     return 0;
 }
 
-void TProtocol::send_regist() {
+void TProtocol::SndRegist() {
     TRegister tmp;
 
     memset(&tmp, 0, sizeof(tmp));
@@ -1194,7 +1193,7 @@ void TProtocol::send_regist() {
     send(&tmp, sizeof(tmp));
 }
 
-void TProtocol::recv_emergency_call(packet &pkt) {
+void TProtocol::RcvEmergencyCall(packet &pkt) {
     TMessageBox tmp = as(TMessageBox &, pkt);
     tmp.bswap();
     if (m_recv_handlers.handle_B0_recv_emergency_call != nullptr) {
@@ -1211,7 +1210,7 @@ void TProtocol::recv_quest_info(packet &pkt) {
     }
 };
 
-void TProtocol::recv_quest_list(packet &pkt) {
+void TProtocol::RcvQuestList(packet &pkt) {
     typedef TMenuList<QuestListEntry, 30, 0> quest_list;
     quest_list tmp = as(quest_list &, pkt);
     tmp.bswap();
@@ -1246,7 +1245,7 @@ void TProtocol::recv_quest_menu_list(packet &pkt) {
     }
 };
 
-void TProtocol::recv_chat_message(packet &pkt) {
+void TProtocol::RcvChatMessage(packet &pkt) {
     TChatMessage tmp = as(TChatMessage &, pkt);
     tmp.bswap();
 
@@ -1255,7 +1254,7 @@ void TProtocol::recv_chat_message(packet &pkt) {
     }
 };
 
-void TProtocol::recv_ping(packet &pkt) {
+void TProtocol::RcvPing(packet &pkt) {
     packet_header tmp;
     tmp.command = CMD_1D_PING;
     tmp.flags = 0;
@@ -1265,7 +1264,7 @@ void TProtocol::recv_ping(packet &pkt) {
     send(&tmp, sizeof(tmp));
 };
 
-void TProtocol::recv_user_ans(packet &pkt) {
+void TProtocol::RcvUserAns(packet &pkt) {
     TUserAns tmp = as(TUserAns &, pkt);
     tmp.bswap();
 
@@ -1274,7 +1273,7 @@ void TProtocol::recv_user_ans(packet &pkt) {
     }
 };
 
-void TProtocol::recv_room_info(packet &pkt) {
+void TProtocol::RcvRoomInfo(packet &pkt) {
     typedef TMenuList<LobbyListEntry, 16, 0> lobby_list;
     lobby_list tmp = as(lobby_list &, pkt);
     tmp.bswap();
@@ -1302,7 +1301,7 @@ LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
     return *this;
 }
 
-void TProtocol::recv_generate_id(packet &pkt) {
+void TProtocol::RcvGenerateID(packet &pkt) {
     TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
     tmp.bswap();
 
@@ -1311,26 +1310,26 @@ void TProtocol::recv_generate_id(packet &pkt) {
     }
 };
 
-void TProtocol::recv_pso_data_long(packet &pkt) {
+void TProtocol::RcvPsoDataLong(packet &pkt) {
     TRecvPsoDataLong &tmp = as(TRecvPsoDataLong &, pkt);
     tmp.bswap();
     recv_pso_data_buf(tmp.data.bytes, tmp.header.size - sizeof(packet_header));
 };
 
-void TProtocol::recv_pso_data(packet &pkt) {
+void TProtocol::RcvPsoData(packet &pkt) {
     TRecvPsoData tmp = as(TRecvPsoData &, pkt);
     tmp.bswap();
     recv_pso_data_buf(tmp.data.pkt.bytes, tmp.header.size - sizeof(packet_header));
 };
 
-void TProtocol::recv_system_file(packet &pkt) {};
+void TProtocol::RcvSystemFile(packet &pkt) {};
 
-void TProtocol::recv_battle_data(packet &pkt) {
+void TProtocol::RcvBattleData(packet &pkt) {
     packet_header tmp = pkt.pkt.header;
     tmp.bswap();
 };
 
-void TProtocol::seq_jump(TRecvPort &port_info, TPlyMeetUserExtension &extension) {
+void TProtocol::SeqJump(TRecvPort &port_info, TPlyMeetUserExtension &extension) {
     new_ip_addr = port_info.ip_addr;
     new_port = port_info.port;
     meet_user_settings = extension;
@@ -1342,14 +1341,14 @@ void TProtocol::seq_jump(TRecvPort &port_info, TPlyMeetUserExtension &extension)
     m_packet_offset = 0;
     m_packet_size = 0;
 
-    if (send_login3()) {
+    if (SndLogin3()) {
         m_is_invalid_packet = true;
     } else {
         recv();
     }
 }
 
-void TProtocol::recv_port(packet &pkt) {
+void TProtocol::RcvPort(packet &pkt) {
     TRecvPort tmp = as(TRecvPort &, pkt);
     tmp.bswap();
 
@@ -1362,12 +1361,12 @@ void TProtocol::recv_port(packet &pkt) {
     m_packet_offset = 0;
     m_packet_size = 0;
 
-    if (send_login3()) {
+    if (SndLogin3()) {
         m_is_invalid_packet = true;
     }
 };
 
-void TProtocol::recv_message(packet &pkt) {
+void TProtocol::RcvMessage(packet &pkt) {
     TMessageBox tmp = as(TMessageBox &, pkt);
     tmp.bswap();
     if (m_recv_handlers.handle_11_recv_message != nullptr) {
@@ -1375,9 +1374,9 @@ void TProtocol::recv_message(packet &pkt) {
     }
 };
 
-void TProtocol::recv_upload(packet &pkt) {};
+void TProtocol::RcvUpLoad(packet &pkt) {};
 
-void TProtocol::recv_download(packet &pkt) {
+void TProtocol::RcvDownLoad(packet &pkt) {
     TSendDownloadHead tmp2;
     TRecvDownload tmp = as(TRecvDownload &, pkt);
     tmp.bswap();
@@ -1395,7 +1394,7 @@ void TProtocol::recv_download(packet &pkt) {
     send(&tmp2, sizeof(tmp2));
 };
 
-void TProtocol::recv_vm_download(packet &pkt) {
+void TProtocol::RcvVMDownLoad(packet &pkt) {
     TSendDownloadHead tmp2;
     TRecvDownload tmp = as(TRecvDownload &, pkt);
     tmp.bswap();
@@ -1413,7 +1412,7 @@ void TProtocol::recv_vm_download(packet &pkt) {
     send(&tmp2, sizeof(tmp2));
 };
 
-void TProtocol::recv_vm_download_head(packet &pkt) {
+void TProtocol::RcvVMDownLoadHead(packet &pkt) {
     TSendDownloadHead tmp2;
     TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
     tmp.bswap();
@@ -1431,7 +1430,7 @@ void TProtocol::recv_vm_download_head(packet &pkt) {
     send(&tmp2, sizeof(tmp2));
 };
 
-void TProtocol::recv_download_head(packet &pkt) {
+void TProtocol::RcvDownLoadHead(packet &pkt) {
     TSendDownloadHead tmp2;
     TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
     tmp.bswap();
@@ -1449,10 +1448,10 @@ void TProtocol::recv_download_head(packet &pkt) {
     send(&tmp2, sizeof(tmp2));
 };
 
-void TProtocol::recv_banner_head(packet &pkt) {};
-void TProtocol::recv_banner(packet &pkt) {};
+void TProtocol::RcvBanerHead(packet &pkt) {};
+void TProtocol::RcvBaner(packet &pkt) {};
 
-void TProtocol::recv_start_lobby2(packet &pkt) {
+void TProtocol::RcvStartLobby2(packet &pkt) {
     TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
     tmp.bswap();
 
@@ -1465,7 +1464,7 @@ void TProtocol::recv_start_lobby2(packet &pkt) {
     }
 };
 
-void TProtocol::recv_start_game3(packet &pkt) {
+void TProtocol::RcvStartGame3(packet &pkt) {
     TPlyJoinGame tmp = as(TPlyJoinGame &, pkt);
     tmp.bswap();
 
@@ -1477,7 +1476,7 @@ void TProtocol::recv_start_game3(packet &pkt) {
     }
 };
 
-void TProtocol::recv_start_game(packet &pkt) {
+void TProtocol::RcvStartGame(packet &pkt) {
     int lobby_entry_idx;
     TPlyStartGame tmp = as(TPlyStartGame &, pkt);
     tmp.bswap();
@@ -1502,7 +1501,7 @@ void TProtocol::recv_start_game(packet &pkt) {
     }
 };
 
-void TProtocol::recv_text_list(packet &pkt) {
+void TProtocol::RcvTextList(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> text_list;
     text_list tmp = as(text_list &, pkt);
     tmp.bswap();
@@ -1536,7 +1535,7 @@ GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
     return *this;
 }
 
-void TProtocol::recv_game_list(packet &pkt) {
+void TProtocol::RcvGameList(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> game_list;
     game_list tmp = as(game_list &, pkt);
     tmp.bswap();
@@ -1552,7 +1551,7 @@ void TProtocol::recv_game_list(packet &pkt) {
     }
 };
 
-void TProtocol::recv_dir_list(packet &pkt) {
+void TProtocol::RcvDirList(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> dir_list;
     dir_list tmp = as(dir_list &, pkt);
     tmp.bswap();
@@ -1568,7 +1567,7 @@ void TProtocol::recv_dir_list(packet &pkt) {
     }
 };
 
-void TProtocol::recv_chat(packet &pkt) {
+void TProtocol::RcvChat(packet &pkt) {
     TMessageBox tmp = as(TMessageBox &, pkt);
     tmp.bswap();
     if (m_recv_handlers.handle_06_recv_chat != nullptr) {
@@ -1576,7 +1575,7 @@ void TProtocol::recv_chat(packet &pkt) {
     }
 };
 
-void TProtocol::recv_logout(packet &pkt) {
+void TProtocol::RcvLogOut(packet &pkt) {
     close();
 
     m_is_encrypted = false;
@@ -1589,7 +1588,7 @@ void TProtocol::recv_logout(packet &pkt) {
     }
 };
 
-void TProtocol::recv_login(packet &pkt) {
+void TProtocol::RcvLogin(packet &pkt) {
     TPlyRecvLogin tmp = as(TPlyRecvLogin &, pkt);
     tmp.bswap();
     if (!tmp.header.flags) {
@@ -1603,7 +1602,7 @@ void TProtocol::recv_login(packet &pkt) {
     }
 };
 
-void TProtocol::recv_regist(packet &pkt) {
+void TProtocol::RcvRegist(packet &pkt) {
     packet_header tmp = pkt.pkt.header;
     tmp.bswap();
     m_regist_state = tmp.flags;
@@ -1612,14 +1611,14 @@ void TProtocol::recv_regist(packet &pkt) {
     }
 };
 
-void TProtocol::recv_text(packet &pkt) {
+void TProtocol::RcvText(packet &pkt) {
     TPlyText<1024> tmp = as(TPlyText<1024> &, pkt);
     if (m_recv_handlers.handle_1A_D5_recv_text != nullptr) {
         m_recv_handlers.handle_1A_D5_recv_text(tmp.text);
     }
 };
 
-void TProtocol::recv_error(packet &pkt) {
+void TProtocol::RcvError(packet &pkt) {
     TMessageBox tmp = as(TMessageBox &, pkt);
     tmp.bswap();
     if (m_recv_handlers.handle_01_recv_error != nullptr) {
@@ -1628,58 +1627,58 @@ void TProtocol::recv_error(packet &pkt) {
 };
 
 int TProtocol::handle_command(union packet *pkt) {
-    static const command_handler_entry handlers[] = { { CMD_01_ERROR, &TProtocol::recv_error },
-                                                      { CMD_03_REGIST, &TProtocol::recv_regist },
-                                                      { CMD_04_LOGIN, &TProtocol::recv_login },
-                                                      { CMD_05_LOGOUT, &TProtocol::recv_logout },
-                                                      { CMD_06_CHAT, &TProtocol::recv_chat },
-                                                      { CMD_07_DIR_LIST, &TProtocol::recv_dir_list },
-                                                      { CMD_08_GAME_LIST, &TProtocol::recv_game_list },
-                                                      { CMD_0E_START_GAME, &TProtocol::recv_start_game },
-                                                      { CMD_64_JOIN_GAME, &TProtocol::recv_start_game3 },
-                                                      { CMD_12_BANNER, &TProtocol::recv_banner },
-                                                      { CMD_16_BANNER_HEAD, &TProtocol::recv_banner_head },
-                                                      { CMD_44_DOWNLOAD_HEAD, &TProtocol::recv_download_head },
-                                                      { CMD_13_DOWNLOAD, &TProtocol::recv_download },
-                                                      { CMD_14_UPLOAD, &TProtocol::recv_upload },
-                                                      { CMD_11_MESSAGE, &TProtocol::recv_message },
+    static const command_handler_entry handlers[] = { { CMD_01_ERROR, &TProtocol::RcvError },
+                                                      { CMD_03_REGIST, &TProtocol::RcvRegist },
+                                                      { CMD_04_LOGIN, &TProtocol::RcvLogin },
+                                                      { CMD_05_LOGOUT, &TProtocol::RcvLogOut },
+                                                      { CMD_06_CHAT, &TProtocol::RcvChat },
+                                                      { CMD_07_DIR_LIST, &TProtocol::RcvDirList },
+                                                      { CMD_08_GAME_LIST, &TProtocol::RcvGameList },
+                                                      { CMD_0E_START_GAME, &TProtocol::RcvStartGame },
+                                                      { CMD_64_JOIN_GAME, &TProtocol::RcvStartGame3 },
+                                                      { CMD_12_BANNER, &TProtocol::RcvBaner },
+                                                      { CMD_16_BANNER_HEAD, &TProtocol::RcvBanerHead },
+                                                      { CMD_44_DOWNLOAD_HEAD, &TProtocol::RcvDownLoadHead },
+                                                      { CMD_13_DOWNLOAD, &TProtocol::RcvDownLoad },
+                                                      { CMD_14_UPLOAD, &TProtocol::RcvUpLoad },
+                                                      { CMD_11_MESSAGE, &TProtocol::RcvMessage },
                                                       { CMD_18_REGIST_CHECK, &TProtocol::handle_cmd_90 },
                                                       { CMD_17_PORT_MAP_GREETING, &TProtocol::handle_cmd_9B },
-                                                      { CMD_19_PORT, &TProtocol::recv_port },
-                                                      { CMD_1A_TEXT, &TProtocol::recv_text },
-                                                      { CMD_1B_BATTLE_DATA, &TProtocol::recv_battle_data },
-                                                      { CMD_1C_SYSTEM_FILE, &TProtocol::recv_system_file },
-                                                      { CMD_60_PSO_DATA, &TProtocol::recv_pso_data },
-                                                      { CMD_62_PSO_DATA, &TProtocol::recv_pso_data },
-                                                      { CMD_6C_PSO_DATA_LONG, &TProtocol::recv_pso_data_long },
-                                                      { CMD_6D_PSO_DATA_LONG, &TProtocol::recv_pso_data_long },
-                                                      { CMD_81_SIMPLE_MAIL, &TProtocol::recv_chat_message },
-                                                      { CMD_41_USER_ANS, &TProtocol::recv_user_ans },
+                                                      { CMD_19_PORT, &TProtocol::RcvPort },
+                                                      { CMD_1A_TEXT, &TProtocol::RcvText },
+                                                      { CMD_1B_BATTLE_DATA, &TProtocol::RcvBattleData },
+                                                      { CMD_1C_SYSTEM_FILE, &TProtocol::RcvSystemFile },
+                                                      { CMD_60_PSO_DATA, &TProtocol::RcvPsoData },
+                                                      { CMD_62_PSO_DATA, &TProtocol::RcvPsoData },
+                                                      { CMD_6C_PSO_DATA_LONG, &TProtocol::RcvPsoDataLong },
+                                                      { CMD_6D_PSO_DATA_LONG, &TProtocol::RcvPsoDataLong },
+                                                      { CMD_81_SIMPLE_MAIL, &TProtocol::RcvChatMessage },
+                                                      { CMD_41_USER_ANS, &TProtocol::RcvUserAns },
                                                       { CMD_88_ARROW_COLOR_LIST, &TProtocol::handle_cmd_88 },
                                                       { CMD_8A_LOBBY_NAME, &TProtocol::handle_cmd_8A },
-                                                      { CMD_80_GENERATE_ID, &TProtocol::recv_generate_id },
-                                                      { CMD_67_JOIN_LOBBY, &TProtocol::recv_start_lobby2 },
-                                                      { CMD_83_ROOM_INFO, &TProtocol::recv_room_info },
-                                                      { CMD_1D_PING, &TProtocol::recv_ping },
-                                                      { CMD_65_BURST_GAME, &TProtocol::recv_burst_game },
-                                                      { CMD_66_EXIT_GAME, &TProtocol::recv_exit_game },
-                                                      { CMD_68_BURST_LOBBY, &TProtocol::recv_burst_lobby },
-                                                      { CMD_69_EXIT_LOBBY, &TProtocol::recv_exit_lobby },
+                                                      { CMD_80_GENERATE_ID, &TProtocol::RcvGenerateID },
+                                                      { CMD_67_JOIN_LOBBY, &TProtocol::RcvStartLobby2 },
+                                                      { CMD_83_ROOM_INFO, &TProtocol::RcvRoomInfo },
+                                                      { CMD_1D_PING, &TProtocol::RcvPing },
+                                                      { CMD_65_BURST_GAME, &TProtocol::RcvBurstGame },
+                                                      { CMD_66_EXIT_GAME, &TProtocol::RcvExitGame },
+                                                      { CMD_68_BURST_LOBBY, &TProtocol::RcvBurstLobby },
+                                                      { CMD_69_EXIT_LOBBY, &TProtocol::RcvExitLobby },
                                                       { CMD_90_REGIST_CHECK, &TProtocol::handle_cmd_90 },
-                                                      { CMD_91_PORT_MAP_GREETING, &TProtocol::recv_pso_regist_connect },
+                                                      { CMD_91_PORT_MAP_GREETING, &TProtocol::RcvPsoRegistConnect },
                                                       { CMD_92_REGISTER, &TProtocol::handle_cmd_92 },
                                                       { CMD_95_REQUEST_CHARACTER_DATA, &TProtocol::handle_cmd_95 },
-                                                      { CMD_A0_SHIP_LIST, &TProtocol::recv_dir_list },
-                                                      { CMD_A1_BLOCK_LIST, &TProtocol::recv_dir_list },
+                                                      { CMD_A0_SHIP_LIST, &TProtocol::RcvDirList },
+                                                      { CMD_A1_BLOCK_LIST, &TProtocol::RcvDirList },
                                                       { CMD_A2_QUEST_MENU_LIST, &TProtocol::recv_quest_menu_list },
                                                       { CMD_A3_QUEST_MENU_INFO, &TProtocol::recv_quest_menu_info },
-                                                      { CMD_A4_QUEST_LIST, &TProtocol::recv_quest_list },
+                                                      { CMD_A4_QUEST_LIST, &TProtocol::RcvQuestList },
                                                       { CMD_A5_QUEST_INFO, &TProtocol::recv_quest_info },
-                                                      { CMD_A6_VM_DOWNLOAD_HEAD, &TProtocol::recv_vm_download_head },
-                                                      { CMD_A7_VM_DOWNLOAD, &TProtocol::recv_vm_download },
+                                                      { CMD_A6_VM_DOWNLOAD_HEAD, &TProtocol::RcvVMDownLoadHead },
+                                                      { CMD_A7_VM_DOWNLOAD, &TProtocol::RcvVMDownLoad },
                                                       { CMD_97_CHECKSUM_REPLY, &TProtocol::handle_cmd_97 },
-                                                      { CMD_B0_EMERGENCY_CALL, &TProtocol::recv_emergency_call },
-                                                      { CMD_1F_TEXT_LIST, &TProtocol::recv_text_list },
+                                                      { CMD_B0_EMERGENCY_CALL, &TProtocol::RcvEmergencyCall },
+                                                      { CMD_1F_TEXT_LIST, &TProtocol::RcvTextList },
                                                       { CMD_B1_SERVER_TIME, &TProtocol::handle_cmd_B1 },
                                                       { CMD_C0_CHOICE_SEARCH_OPTIONS, &TProtocol::handle_cmd_C0 },
                                                       { CMD_C4_CHOICE_SEARCH_RESULTS, &TProtocol::handle_cmd_C4 },

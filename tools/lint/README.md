@@ -66,7 +66,7 @@ Each option below was tried on its own over the whole game tree, built, and ever
 | indentation, `ColumnLimit` 0/80/120, `BreakStringLiterals`, `AlignConsecutive*`, `PointerAlignment`, `IndentCaseLabels`, `IndentExternBlock`, `IndentPPDirectives` (around `#pragma` too), `MaxEmptyLinesToKeep: 0`, short functions/ifs/loops on one line, `InsertNewlineAtEOF`, `FixNamespaceComments` | objects identical |
 | `InsertBraces`, `QualifierAlignment` | objects identical in this tree, but off: they add or move tokens. `InsertBraces` around an unbraced multi-statement macro changes what the `if` covers |
 | `RemoveBracesLLVM` | **changes code**: drops the braces around multi-statement macros (`if (x) { BIND(2) }` in TObjGrass.cpp) |
-| `RemoveSemicolon` | **changes code**: the `;` after recv_room_info, followed by the `#pragma push` / `scheduling off` block, decides whether TMenuList's generated copy constructor is compiled before or after the pragma (TProtocol.cpp; recv_text_list has the same shape) |
+| `RemoveSemicolon` | **changes code**: the `;` after RcvRoomInfo, followed by the `#pragma push` / `scheduling off` block, decides whether TMenuList's generated copy constructor is compiled before or after the pragma (TProtocol.cpp; RcvTextList has the same shape) |
 | `RemoveParentheses` (`MultipleParentheses`, `ReturnStatement`) | does not compile: strips the parentheses of comma expressions passed as one argument (TLobby.cpp, TNeedleShoot.cpp) |
 | `SortIncludes` (either case), `IncludeBlocks: Regroup`, stock `BasedOnStyle: LLVM` | does not compile: 14-18 units have headers that need another header first; every unit that still compiles is identical |
 | `IntegerLiteralSeparator` | does not compile (C++14 digit separators) |

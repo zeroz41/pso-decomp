@@ -284,7 +284,7 @@ void send_subcommand(game_subcommand *cmd) {
     game_command_header *packet = static_cast<game_command_header *>(cmd);
     s32 size = packet->size * 4;
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data(*packet, size);
+        TLobby::protocol_instance->SndPsoData(*packet, size);
     }
     dispatching_own_subcommand = 1;
     dispatch_6x_subcommand(packet);
@@ -294,7 +294,7 @@ void send_subcommand(game_subcommand *cmd) {
 void game_subcommand::send() {
     int size = static_cast<game_command_header *>(this)->size * 4;
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data(*static_cast<game_command_header *>(this), size);
+        TLobby::protocol_instance->SndPsoData(*static_cast<game_command_header *>(this), size);
     }
 }
 
@@ -308,7 +308,7 @@ void game_subcommand::send_to_client(u32 client_id) {
         return;
     }
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data2(client_id, *static_cast<game_command_header *>(this), size);
+        TLobby::protocol_instance->SndPsoData2(client_id, *static_cast<game_command_header *>(this), size);
     }
 }
 
@@ -324,7 +324,7 @@ void send_subcommand_to_leader(game_subcommand *cmd) {
         return;
     }
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data2(designated_client_id, *packet, size);
+        TLobby::protocol_instance->SndPsoData2(designated_client_id, *packet, size);
     }
 }
 
@@ -340,7 +340,7 @@ void long_game_command_union::send_to_client(u32 client_id) {
         return;
     }
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data_long2(client_id, game_cmd, size);
+        TLobby::protocol_instance->SndPsoDataLong2(client_id, game_cmd, size);
     }
 }
 

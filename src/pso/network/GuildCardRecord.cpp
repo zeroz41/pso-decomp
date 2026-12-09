@@ -41,7 +41,7 @@ void handle_user_search_answer(TUserAns &response) {
 
 void TLobby::send_find_user_self_tag(s32 gc_num) {
     if (protocol_instance != NULL) {
-        protocol_instance->send_find_user(protocol_instance->m_guildcard_tag, gc_num);
+        protocol_instance->SndFindUser(protocol_instance->m_guildcard_tag, gc_num);
     }
 }
 
@@ -159,7 +159,7 @@ void jump_to_guild_card_owner(GuildCardRecord *entry) {
         memset(lobby_ship_name, 0, sizeof(entry->ship_name));
         strncpy(lobby_ship_name, entry->ship_name, sizeof(entry->ship_name) - 1);
         lobby_ship_name[sizeof(entry->ship_name) - 1] = 0;
-        TLobby::protocol_instance->seq_jump(entry->recv_port, entry->ext);
+        TLobby::protocol_instance->SeqJump(entry->recv_port, entry->ext);
     }
 }
 

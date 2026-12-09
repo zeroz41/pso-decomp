@@ -13145,46 +13145,46 @@ force_active:
   - record_camera_path_point__13TObjEneMorfosFP10NJS_OBJECT
   - record_local_battle_placement__FPv
   - record_local_damage_if_enabled__FP10TObjActionP8TObjBasel
-  - recv_banner__9TProtocolFR6packet
-  - recv_banner_head__9TProtocolFR6packet
-  - recv_battle_data__9TProtocolFR6packet
-  - recv_burst_game__9TProtocolFR6packet
-  - recv_burst_lobby__9TProtocolFR6packet
-  - recv_chat__9TProtocolFR6packet
-  - recv_chat_message__9TProtocolFR6packet
-  - recv_dir_list__9TProtocolFR6packet
-  - recv_download__9TProtocolFR6packet
-  - recv_download_head__9TProtocolFR6packet
-  - recv_emergency_call__9TProtocolFR6packet
-  - recv_error__9TProtocolFR6packet
-  - recv_exit_game__9TProtocolFR6packet
-  - recv_exit_lobby__9TProtocolFR6packet
-  - recv_game_list__9TProtocolFR6packet
-  - recv_generate_id__9TProtocolFR6packet
-  - recv_login__9TProtocolFR6packet
-  - recv_logout__9TProtocolFR6packet
-  - recv_message__9TProtocolFR6packet
-  - recv_ping__9TProtocolFR6packet
-  - recv_port__9TProtocolFR6packet
-  - recv_pso_data__9TProtocolFR6packet
-  - recv_pso_data_long__9TProtocolFR6packet
-  - recv_pso_regist_connect__9TProtocolFR6packet
+  - RcvBaner__9TProtocolFR6packet
+  - RcvBanerHead__9TProtocolFR6packet
+  - RcvBattleData__9TProtocolFR6packet
+  - RcvBurstGame__9TProtocolFR6packet
+  - RcvBurstLobby__9TProtocolFR6packet
+  - RcvChat__9TProtocolFR6packet
+  - RcvChatMessage__9TProtocolFR6packet
+  - RcvDirList__9TProtocolFR6packet
+  - RcvDownLoad__9TProtocolFR6packet
+  - RcvDownLoadHead__9TProtocolFR6packet
+  - RcvEmergencyCall__9TProtocolFR6packet
+  - RcvError__9TProtocolFR6packet
+  - RcvExitGame__9TProtocolFR6packet
+  - RcvExitLobby__9TProtocolFR6packet
+  - RcvGameList__9TProtocolFR6packet
+  - RcvGenerateID__9TProtocolFR6packet
+  - RcvLogin__9TProtocolFR6packet
+  - RcvLogOut__9TProtocolFR6packet
+  - RcvMessage__9TProtocolFR6packet
+  - RcvPing__9TProtocolFR6packet
+  - RcvPort__9TProtocolFR6packet
+  - RcvPsoData__9TProtocolFR6packet
+  - RcvPsoDataLong__9TProtocolFR6packet
+  - RcvPsoRegistConnect__9TProtocolFR6packet
   - recv_quest_info__9TProtocolFR6packet
-  - recv_quest_list__9TProtocolFR6packet
+  - RcvQuestList__9TProtocolFR6packet
   - recv_quest_menu_info__9TProtocolFR6packet
   - recv_quest_menu_list__9TProtocolFR6packet
-  - recv_regist__9TProtocolFR6packet
-  - recv_room_info__9TProtocolFR6packet
-  - recv_start_game3__9TProtocolFR6packet
-  - recv_start_game__9TProtocolFR6packet
-  - recv_start_lobby2__9TProtocolFR6packet
-  - recv_system_file__9TProtocolFR6packet
-  - recv_text__9TProtocolFR6packet
-  - recv_text_list__9TProtocolFR6packet
-  - recv_upload__9TProtocolFR6packet
-  - recv_user_ans__9TProtocolFR6packet
-  - recv_vm_download__9TProtocolFR6packet
-  - recv_vm_download_head__9TProtocolFR6packet
+  - RcvRegist__9TProtocolFR6packet
+  - RcvRoomInfo__9TProtocolFR6packet
+  - RcvStartGame3__9TProtocolFR6packet
+  - RcvStartGame__9TProtocolFR6packet
+  - RcvStartLobby2__9TProtocolFR6packet
+  - RcvSystemFile__9TProtocolFR6packet
+  - RcvText__9TProtocolFR6packet
+  - RcvTextList__9TProtocolFR6packet
+  - RcvUpLoad__9TProtocolFR6packet
+  - RcvUserAns__9TProtocolFR6packet
+  - RcvVMDownLoad__9TProtocolFR6packet
+  - RcvVMDownLoadHead__9TProtocolFR6packet
   - ref_counted_load_buffer
   - refill_gstream_buffer__FP10AdxfHandle
   - reflect_velocity_off_collision__10TObjSoccerFP3VecP3Vec
@@ -14473,7 +14473,7 @@ force_active:
   - send__15G_GoGoBall_6x79Fv
   - update_in_card_file__14GuildCardEntryFv
   - send__23G_UpdateEntityStat_6x9AFv
-  - send_login3__9TProtocolFv
+  - SndLogin3__9TProtocolFv
   - send_packed_action__11TBoss4Type3Flll
   - load_motion__20PlayerActionProviderFllll
   - send_partner_attack_stage_request__10TNpcPlayerFv

@@ -26,7 +26,7 @@ void submit_chat_text(char *text) {
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             const TPlyGuildCardTag &made = TPlyGuildCardTag(0, 0);
             SubmitChatTextTag tmp = *(SubmitChatTextTag *)&made;
-            TLobby::protocol_instance->send_chat(*(TPlyGuildCardTag *)&tmp, text);
+            TLobby::protocol_instance->SndChat(*(TPlyGuildCardTag *)&tmp, text);
         } else {
             TWindowCtrl::open(player->get_entity_id(), text, 0xCB);
         }

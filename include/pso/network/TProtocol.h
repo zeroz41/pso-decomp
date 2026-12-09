@@ -58,7 +58,7 @@ enum SerialNumberLength { SERIAL_NUMBER_LENGTH = 8 };
 enum AccessKeyLength { ACCESS_KEY_LENGTH = 12 };
 
 // 90: the serial number and access key the client answers the port map's 91 greeting with
-// (TProtocol::recv_pso_regist_connect).
+// (TProtocol::RcvPsoRegistConnect).
 class TSendPsoRegistConnect {
 public:
     packet_header header;
@@ -72,7 +72,7 @@ public:
 
 // 02, 17/9B and 91: a server greeting with its copyright text and the two encryption keys.
 // TProtocol::handle_cmd_02 answers the lobby server's 02 with 9E (TSendLogin); handle_cmd_9B answers the
-// port map's 17 and 9B with DB (TSendVerifyLicense); recv_pso_regist_connect answers 91 with 90.
+// port map's 17 and 9B with DB (TSendVerifyLicense); RcvPsoRegistConnect answers 91 with 90.
 class TRecvPsoRegistConnect {
 public:
     packet_header header;
@@ -459,48 +459,48 @@ public:
     void handle_cmd_AC(packet &pkt);
     int handle_command(union packet *pkt);
     void parse_packet();
-    void seq_jump(TRecvPort &port_info, TPlyMeetUserExtension &extension);
+    void SeqJump(TRecvPort &port_info, TPlyMeetUserExtension &extension);
 
-    void recv_error(packet &pkt);
-    void recv_text(packet &pkt);
-    void recv_regist(packet &pkt);
-    void recv_login(packet &pkt);
-    void recv_logout(packet &pkt);
-    void recv_chat(packet &pkt);
-    void recv_dir_list(packet &pkt);
-    void recv_game_list(packet &pkt);
-    void recv_text_list(packet &pkt);
-    void recv_start_game(packet &pkt);
-    void recv_start_game3(packet &pkt);
-    void recv_start_lobby2(packet &pkt);
-    void recv_banner(packet &pkt);
-    void recv_banner_head(packet &pkt);
-    void recv_download_head(packet &pkt);
-    void recv_vm_download_head(packet &pkt);
-    void recv_vm_download(packet &pkt);
-    void recv_download(packet &pkt);
-    void recv_upload(packet &pkt);
-    void recv_message(packet &pkt);
-    void recv_port(packet &pkt);
-    void recv_battle_data(packet &pkt);
-    void recv_system_file(packet &pkt);
-    void recv_pso_data(packet &pkt);
-    void recv_pso_data_long(packet &pkt);
-    void recv_generate_id(packet &pkt);
-    void recv_room_info(packet &pkt);
-    void recv_user_ans(packet &pkt);
-    void recv_ping(packet &pkt);
-    void recv_chat_message(packet &pkt);
+    void RcvError(packet &pkt);
+    void RcvText(packet &pkt);
+    void RcvRegist(packet &pkt);
+    void RcvLogin(packet &pkt);
+    void RcvLogOut(packet &pkt);
+    void RcvChat(packet &pkt);
+    void RcvDirList(packet &pkt);
+    void RcvGameList(packet &pkt);
+    void RcvTextList(packet &pkt);
+    void RcvStartGame(packet &pkt);
+    void RcvStartGame3(packet &pkt);
+    void RcvStartLobby2(packet &pkt);
+    void RcvBaner(packet &pkt);
+    void RcvBanerHead(packet &pkt);
+    void RcvDownLoadHead(packet &pkt);
+    void RcvVMDownLoadHead(packet &pkt);
+    void RcvVMDownLoad(packet &pkt);
+    void RcvDownLoad(packet &pkt);
+    void RcvUpLoad(packet &pkt);
+    void RcvMessage(packet &pkt);
+    void RcvPort(packet &pkt);
+    void RcvBattleData(packet &pkt);
+    void RcvSystemFile(packet &pkt);
+    void RcvPsoData(packet &pkt);
+    void RcvPsoDataLong(packet &pkt);
+    void RcvGenerateID(packet &pkt);
+    void RcvRoomInfo(packet &pkt);
+    void RcvUserAns(packet &pkt);
+    void RcvPing(packet &pkt);
+    void RcvChatMessage(packet &pkt);
     void recv_quest_menu_list(packet &pkt);
     void recv_quest_menu_info(packet &pkt);
-    void recv_quest_list(packet &pkt);
+    void RcvQuestList(packet &pkt);
     void recv_quest_info(packet &pkt);
-    void recv_emergency_call(packet &pkt);
-    void recv_burst_game(packet &pkt);
-    void recv_exit_game(packet &pkt);
-    void recv_burst_lobby(packet &pkt);
-    void recv_exit_lobby(packet &pkt);
-    void recv_pso_regist_connect(packet &pkt);
+    void RcvEmergencyCall(packet &pkt);
+    void RcvBurstGame(packet &pkt);
+    void RcvExitGame(packet &pkt);
+    void RcvBurstLobby(packet &pkt);
+    void RcvExitLobby(packet &pkt);
+    void RcvPsoRegistConnect(packet &pkt);
     void recv_pso_regist_check(packet &pkt);
     void recv_trade_result(packet &pkt);
     void recv_advance_trade_state(packet &pkt);
@@ -538,29 +538,28 @@ public:
     void send_keepalive();
     void send_register_9c();
 
-    void send_regist();
-    int send_login2(int disable_udp);
-    int send_login3();
-    void send_logout();
-    void send_chat(TPlyGuildCardTag &tag, char *mesg);
-    void send_action(GameListEntry &selection, const char *action_name, const char *password);
-    void send_action(GameListEntry &selection, u8 flags, const char *action_name, const char *password);
-    void send_info(TPlyGuildCardTag &tag);
-    void send_game_list();
-    void send_text_list();
-    void send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
+    void SndRegist();
+    int SndLogin2(int disable_udp);
+    int SndLogin3();
+    void SndLogout();
+    void SndChat(TPlyGuildCardTag &tag, char *mesg);
+    void SndAction(GameListEntry &selection, const char *action_name, const char *password);
+    void SndAction(GameListEntry &selection, u8 flags, const char *action_name, const char *password);
+    void SndInfo(TPlyGuildCardTag &tag);
+    void SndGameList();
+    void SndTextList();
+    void SndCharaData(TPlyCharData &char_data, TPlyChallenge &challenge, TPlyChoiceSearchConfig &choice_search_config,
+                      TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply, char *info_board);
+    void SndUpdateCharaData(TPlyCharData &char_data, TPlyChallenge &challenge,
                             TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
                             TPlyText<512> &auto_reply, char *info_board);
-    void send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
-                                   TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
-                                   TPlyText<512> &auto_reply, char *info_board);
-    void send_pso_data(game_command_header &packet, u32 size);
-    void send_pso_data2(u32 flags, game_command_header &packet, u32 size);
-    void send_pso_data_long2(u32 flags, long_game_command &packet, size_t size);
-    void send_room_change(int idx);
-    void send_find_user(TPlyGuildCardTag tag, u32 gc_num);
-    void send_create_game(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
-                          s32 episode);
+    void SndPsoData(game_command_header &packet, u32 size);
+    void SndPsoData2(u32 flags, game_command_header &packet, u32 size);
+    void SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size);
+    void SndRoomChange(int idx);
+    void SndFindUser(TPlyGuildCardTag tag, u32 gc_num);
+    void SndCreateGame(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
+                       s32 episode);
 };
 
 // The bits of lobby_state_flags the game reads: update_periodic_tick sends a keepalive every 900 frames, and
