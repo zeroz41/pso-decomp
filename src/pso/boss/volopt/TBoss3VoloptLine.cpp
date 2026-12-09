@@ -19,16 +19,16 @@ static NJS_POINT3COL volopt_line = {
     4,
 };
 
-TBoss3VoloptLine::TBoss3VoloptLine(Vec *from, Vec *to) : TObject(tl_05) {
+TEffVoloptLaser::TEffVoloptLaser(Vec *from, Vec *to) : TObject(tl_05) {
     this->from = from;
     this->to = to;
 }
 
-TBoss3VoloptLine::~TBoss3VoloptLine() {}
+TEffVoloptLaser::~TEffVoloptLaser() {}
 
-void TBoss3VoloptLine::run_task() {}
+void TEffVoloptLaser::run_task() {}
 
-void TBoss3VoloptLine::render() {
+void TEffVoloptLaser::render() {
     VecCopy(&volopt_line_points[0], from);
     VecCopy(&volopt_line_points[1], to);
     set_additive_blend();

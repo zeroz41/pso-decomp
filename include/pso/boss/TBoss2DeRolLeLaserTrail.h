@@ -8,7 +8,7 @@ class TParticleCtrl;
 
 // De Rol Le's laser trail: a ring of the last 20 points fed by push_ring_point, replayed through a
 // continuous particle effect once m_limit points have been pushed (the Barba Ray twin is TBoss7DeRolLeCLaserTrail).
-class TBoss2DeRolLeLaserTrail : public TObject {
+class TBoss2LaserTracePtcl : public TObject {
 public:
     // Values of m_state.
     enum state_id {
@@ -27,13 +27,13 @@ public:
     TParticleCtrl *m_particle;
     state_id m_state;
 
-    TBoss2DeRolLeLaserTrail(TObject *parent, s32 limit, s32 effect_id);
-    virtual ~TBoss2DeRolLeLaserTrail();
+    TBoss2LaserTracePtcl(TObject *parent, s32 limit, s32 effect_id);
+    virtual ~TBoss2LaserTracePtcl();
     virtual void run_task();
 
     void push_ring_point(const Vec *pos);
 };
 
-LAYOUT_ASSERT(TBoss2DeRolLeLaserTrail_size, sizeof(TBoss2DeRolLeLaserTrail) == 0x124);
+LAYOUT_ASSERT(TBoss2LaserTracePtcl_size, sizeof(TBoss2LaserTracePtcl) == 0x124);
 
 #endif

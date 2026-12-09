@@ -7,7 +7,7 @@
 
 // A line Vol Opt draws from one point towards another; it sweeps sideways
 // (rotation_y += sweep_speed) until its lifetime runs out.
-class TBoss3VoloptSweepLine : public TObject {
+class TEffVoloptCageLaser : public TObject {
 public:
     Vec *from;
     Vec *to;
@@ -19,12 +19,12 @@ public:
     u8 pad_3c[0x4];
     f32 length;
 
-    TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32 lifetime);
-    virtual ~TBoss3VoloptSweepLine();
+    TEffVoloptCageLaser(Vec *from, Vec *to, s32 spread, s32 lifetime);
+    virtual ~TEffVoloptCageLaser();
     virtual void run_task();
     virtual void render();
 };
 
-LAYOUT_ASSERT(TBoss3VoloptSweepLine_size, sizeof(TBoss3VoloptSweepLine) == 0x44);
+LAYOUT_ASSERT(TEffVoloptCageLaser_size, sizeof(TEffVoloptCageLaser) == 0x44);
 
 #endif

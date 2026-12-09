@@ -45,7 +45,7 @@ f32 TObjVoloptCage::get_float_param(s32 index) {
     return volopt_cage_movement_params->float_params[index];
 }
 
-TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjColli(owner) {
+TObjVoloptBeam::TObjVoloptBeam(TObjEnemy *owner, Vec *pos, s32 target) : TObjColli(owner) {
     init_collision_body_parts(this, volopt_shot_collision_body, 1);
     entity_id = owner->get_entity_id();
     VecCopy(&position, pos);
@@ -64,7 +64,7 @@ TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 targe
     lifetime = TObjVoloptCage::get_int_param(0);
 }
 
-TBoss3VoloptCageShot::~TBoss3VoloptCageShot() {
+TObjVoloptBeam::~TObjVoloptBeam() {
     free_collision_body_parts(this);
     if (trail != NULL) {
         ((TObject *)trail)->queue_destruction();
@@ -77,7 +77,7 @@ TBoss3VoloptCageShot::~TBoss3VoloptCageShot() {
     }
 }
 
-void TBoss3VoloptCageShot::run_task() {
+void TObjVoloptBeam::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);
     if (player != NULL) {
         Vec steer = player->body_center;
@@ -112,9 +112,9 @@ void TBoss3VoloptCageShot::run_task() {
     play_persistent_sound(0x4003C11D, this, &position, 0, 0);
 }
 
-void TBoss3VoloptCageShot::render() {}
+void TObjVoloptBeam::render() {}
 
-s32 TBoss3VoloptCageShot::try_capture_target() {
+s32 TObjVoloptBeam::try_capture_target() {
     s32 i;
     TObjAction *target;
     TObject *owner;

@@ -16,21 +16,21 @@
 #include <ginja/DebugFont.h>
 #include "AngleUnits.h"
 
-__declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {
+__declspec(section ".data") static RgbaColor volopt_cage_laser_colors[2] = {
     { 0x80FF4040 },
     { 0x80FF4040 },
 };
 
-static Vec volopt_sweep_line_points[2];
+static Vec volopt_cage_laser_points[2];
 
-static NJS_POINT3COL volopt_sweep_line = {
-    volopt_sweep_line_points,
-    &volopt_sweep_line_colors[0].color,
+static NJS_POINT3COL volopt_cage_laser = {
+    volopt_cage_laser_points,
+    &volopt_cage_laser_colors[0].color,
     NULL,
     4,
 };
 
-TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32 lifetime) : TObject(tl_05) {
+TEffVoloptCageLaser::TEffVoloptCageLaser(Vec *from, Vec *to, s32 spread, s32 lifetime) : TObject(tl_05) {
     this->from = from;
     this->to = to;
     this->lifetime = lifetime;
@@ -44,25 +44,25 @@ TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32
     sweep_speed = spread * (s32)(1820.0f * (__fmadds(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f) / (f32)lifetime));
 }
 
-TBoss3VoloptSweepLine::~TBoss3VoloptSweepLine() {}
+TEffVoloptCageLaser::~TEffVoloptCageLaser() {}
 
-void TBoss3VoloptSweepLine::run_task() {
+void TEffVoloptCageLaser::run_task() {
     rotation_y += sweep_speed;
     if (--lifetime <= 0) {
         queue_destruction();
     }
 }
 
-void TBoss3VoloptSweepLine::render() {
+void TEffVoloptCageLaser::render() {
     Vec *end;
     s32 alpha;
     if (lifetime < 10) {
         alpha = (lifetime << 7) / 10;
-        volopt_sweep_line_colors[0].rgba.a = alpha;
-        volopt_sweep_line_colors[0].rgba.a = alpha;
+        volopt_cage_laser_colors[0].rgba.a = alpha;
+        volopt_cage_laser_colors[0].rgba.a = alpha;
     }
-    VecCopy(&volopt_sweep_line_points[0], from);
-    end = &volopt_sweep_line_points[1];
+    VecCopy(&volopt_cage_laser_points[0], from);
+    end = &volopt_cage_laser_points[1];
     VecCopy(end, to);
     push_matrix();
     set_matrix_identity(0);
@@ -76,6 +76,6 @@ void TBoss3VoloptSweepLine::render() {
     }
     pop_matrix();
     set_additive_blend();
-    draw_line_list(&volopt_sweep_line, 1, 5);
+    draw_line_list(&volopt_cage_laser, 1, 5);
     set_default_alpha_blend();
 }

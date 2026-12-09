@@ -287,7 +287,7 @@ void TBoss3VoloptCore::update_charge_state() {
             angles[1] = facing_angle;
             angles[0] = 0;
             angles[2] = ANGLE_DEGREES(90);
-            new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 283, 8, angles, 0.5f, 0.0f);
+            new TEdgeEff(&volopt_slot_positions[slot_index], 283, 8, angles, 0.5f, 0.0f);
         }
         break;
     case CHARGE_STEP_CHASE:

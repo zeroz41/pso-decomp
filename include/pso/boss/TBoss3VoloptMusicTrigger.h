@@ -4,13 +4,13 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-class TBoss3VoloptMusicTrigger : public TObject {
+class TBoss3VoloptBgmChange : public TObject {
 public:
-    TBoss3VoloptMusicTrigger();
-    virtual ~TBoss3VoloptMusicTrigger();
+    TBoss3VoloptBgmChange();
+    virtual ~TBoss3VoloptBgmChange();
     virtual void run_task();
 };
 
-LAYOUT_ASSERT(TBoss3VoloptMusicTrigger_size, sizeof(TBoss3VoloptMusicTrigger) == 0x1C);
+LAYOUT_ASSERT(TBoss3VoloptBgmChange_size, sizeof(TBoss3VoloptBgmChange) == 0x1C);
 
 #endif

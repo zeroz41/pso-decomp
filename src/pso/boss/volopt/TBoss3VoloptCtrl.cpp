@@ -52,7 +52,7 @@ void TBoss3VoloptCtrl::run_task() {
                     unhide_room_set_objects(get_current_floor(), 0, 1);
                 }
                 unhide_room_set_objects(get_current_floor(), 0, 3);
-                new TBoss3VoloptMusicTrigger;
+                new TBoss3VoloptBgmChange;
                 phase = PHASE_RELEASE_PLAYERS;
                 break;
             }
@@ -95,13 +95,13 @@ void TBoss3VoloptCtrl::dispatch_state(state_id state) {
     }
 }
 
-TBoss3VoloptMusicTrigger::TBoss3VoloptMusicTrigger() : TObject(tl_02) {
+TBoss3VoloptBgmChange::TBoss3VoloptBgmChange() : TObject(tl_02) {
     disallow_rendering();
 }
 
-TBoss3VoloptMusicTrigger::~TBoss3VoloptMusicTrigger() {}
+TBoss3VoloptBgmChange::~TBoss3VoloptBgmChange() {}
 
-void TBoss3VoloptMusicTrigger::run_task() {
+void TBoss3VoloptBgmChange::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL && player->position.z >= 4000.0f) {
         init_music_sequencer(MUSIC_PROGRAM_ANCIENT);

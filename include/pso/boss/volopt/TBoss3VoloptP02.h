@@ -58,7 +58,7 @@ public:
         BEHAVIOR_FLAG_PART_B_BROKEN = 0x20000,        // no attack and no ring attack
         BEHAVIOR_FLAG_PART_C_BROKEN = 0x40000,        // no pillar heal
         BEHAVIOR_FLAG_PART_D_BROKEN = 0x80000,        // no back attack
-        BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT = 0x100000, // until the TBoss3VoloptCageShot ends (clear_cage_shot_in_flight)
+        BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT = 0x100000, // until the TObjVoloptBeam ends (clear_cage_shot_in_flight)
         BEHAVIOR_FLAG_CAGE_CREATED = 0x200000,        // the shot caged its target (create_cage)
         BEHAVIOR_FLAG_HAS_PART_HP = 0x400000,         // the parameter table gives the parts HP
         BEHAVIOR_FLAG_PART_A_HIT = 0x800000,          // << part: the part's body took the hit being handled
@@ -97,12 +97,12 @@ public:
     // the cage.
     enum front_attack_step_id {
         FRONT_ATTACK_STEP_TURN = 1,         // turns to face the target
-        FRONT_ATTACK_STEP_CHARGE_SHOT = 2,  // 45 frames, then creates the TBoss3VoloptCageShot
+        FRONT_ATTACK_STEP_CHARGE_SHOT = 2,  // 45 frames, then creates the TObjVoloptBeam
         FRONT_ATTACK_STEP_WAIT_SHOT = 3,    // until the shot ends: idle if it made no cage
         FRONT_ATTACK_STEP_WIND_UP = 4,      // the motion up to frame 30
         FRONT_ATTACK_STEP_SHOW_CHAINS = 5,  // the chain nodes appear one by one while the pulse speeds up
         FRONT_ATTACK_STEP_CHARGE_SWEEP = 6, // 15 frames, then damages the caged player
-        FRONT_ATTACK_STEP_SWEEP = 7,        // the TBoss3VoloptSweepLines run for 30 frames
+        FRONT_ATTACK_STEP_SWEEP = 7,        // the TEffVoloptCageLaser lasers run for 30 frames
         FRONT_ATTACK_STEP_RECOVER = 8,      // the motion ends
     };
 

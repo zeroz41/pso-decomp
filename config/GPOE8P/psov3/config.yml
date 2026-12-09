@@ -2196,15 +2196,15 @@ force_active:
   - __dt__13TQuestBgmCtrlFv
   - __dt__13TQuestColCtrlFv
   - __dt__26TBoss1DragonAttackColliderFv
-  - __dt__23TBoss2DeRolLeLaserTrailFv
+  - __dt__20TBoss2LaserTracePtclFv
   - __dt__20TObjBoss2TunnelSlideFv
-  - __dt__24TBoss3VoloptMusicTriggerFv
-  - __dt__21TBoss3VoloptSweepLineFv
-  - __dt__16TBoss3VoloptLineFv
-  - __dt__25TBoss3VoloptParticleSprayFv
+  - __dt__21TBoss3VoloptBgmChangeFv
+  - __dt__19TEffVoloptCageLaserFv
+  - __dt__15TEffVoloptLaserFv
+  - __dt__8TEdgeEffFv
   - __dt__12TFadeWhiteInFv
   - __dt__13TFadeWhiteOutFv
-  - __dt__20TBoss3VoloptCageShotFv
+  - __dt__14TObjVoloptBeamFv
   - __dt__19TBoss3VoloptMissileFv
   - __dt__13TCameraVolOptFv
   - __dt__19TCameraConversationFv
@@ -2999,15 +2999,15 @@ force_active:
   - __vt__13TQuestBgmCtrl
   - __vt__13TQuestColCtrl
   - __vt__26TBoss1DragonAttackCollider
-  - __vt__23TBoss2DeRolLeLaserTrail
+  - __vt__20TBoss2LaserTracePtcl
   - __vt__20TObjBoss2TunnelSlide
-  - __vt__24TBoss3VoloptMusicTrigger
-  - __vt__21TBoss3VoloptSweepLine
-  - __vt__16TBoss3VoloptLine
-  - __vt__25TBoss3VoloptParticleSpray
+  - __vt__21TBoss3VoloptBgmChange
+  - __vt__19TEffVoloptCageLaser
+  - __vt__15TEffVoloptLaser
+  - __vt__8TEdgeEff
   - __vt__12TFadeWhiteIn
   - __vt__13TFadeWhiteOut
-  - __vt__20TBoss3VoloptCageShot
+  - __vt__14TObjVoloptBeam
   - __vt__19TBoss3VoloptMissile
   - __vt__13TCameraVolOpt
   - __vt__7TCamera
@@ -13327,9 +13327,9 @@ force_active:
   - render__13TObjWarpLobbyFv
   - render__13TPhotonFarllaFv
   - render__13TQuestColCtrlFv
-  - render__21TBoss3VoloptSweepLineFv
-  - render__16TBoss3VoloptLineFv
-  - render__20TBoss3VoloptCageShotFv
+  - render__19TEffVoloptCageLaserFv
+  - render__15TEffVoloptLaserFv
+  - render__14TObjVoloptBeamFv
   - render__19TBoss3VoloptMissileFv
   - render__17TLightGlareSwitchFv
   - render__11TLightGlareFv
@@ -13982,13 +13982,13 @@ force_active:
   - run_task__13TQuestBgmCtrlFv
   - run_task__13TQuestColCtrlFv
   - run_task__20TObjBoss2TunnelSlideFv
-  - run_task__24TBoss3VoloptMusicTriggerFv
-  - run_task__21TBoss3VoloptSweepLineFv
-  - run_task__16TBoss3VoloptLineFv
-  - run_task__25TBoss3VoloptParticleSprayFv
+  - run_task__21TBoss3VoloptBgmChangeFv
+  - run_task__19TEffVoloptCageLaserFv
+  - run_task__15TEffVoloptLaserFv
+  - run_task__8TEdgeEffFv
   - run_task__12TFadeWhiteInFv
   - run_task__13TFadeWhiteOutFv
-  - run_task__20TBoss3VoloptCageShotFv
+  - run_task__14TObjVoloptBeamFv
   - run_task__19TBoss3VoloptMissileFv
   - run_task__13TCameraVolOptFv
   - run_task__19TCameraConversationFv
@@ -15649,7 +15649,7 @@ force_active:
   - try_attack__18TObjEneRe4SorcererFff
   - try_begin_load__12TChCrLoadAfsFv
   - try_begin_load__22TChCrLoadAfsTextureReqFv
-  - try_capture_target__20TBoss3VoloptCageShotFv
+  - try_capture_target__14TObjVoloptBeamFv
   - update_dive__15TObjEneDelDepthFv
   - try_enter_low_hp_state__13TObjEneMorfosFv
   - run_death_reaction__11TBoss4BishiFv

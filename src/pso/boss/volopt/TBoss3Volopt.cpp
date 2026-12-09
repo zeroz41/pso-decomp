@@ -1119,7 +1119,7 @@ void TBoss3Volopt::update_phase2() {
             set_actor_flags(ACTOR_FLAG_DEAD);
             sync_enemy_state(0);
             next_action = MODE_DEAD;
-            new TBoss3VoloptMusicTrigger;
+            new TBoss3VoloptBgmChange;
         }
         play_persistent_sound(0x4003C601, this, NULL, 0, 0);
         break;
@@ -1239,7 +1239,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
 void TBoss3Volopt::set_primary_p01s(s32 count) {
     s32 i;
     TBoss3VoloptP01 *p01;
-    s16 id; // held signed, like TBoss3VoloptCageShot::entity_id
+    s16 id; // held signed, like TObjVoloptBeam::entity_id
     if (count == 0) {
         return;
     }

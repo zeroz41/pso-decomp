@@ -21,7 +21,7 @@ class TParticleCtrl;
 struct TBoss2LaserLight;
 class TBoss2FloorMine;
 class TBoss2TargetMine;
-class TBoss2DeRolLeLaserTrail;
+class TBoss2LaserTracePtcl;
 class AreaAttackHistory;
 
 // The boss's models and motions, loaded from bm_boss2_de_rol_le(_a).bml by load_resources.
@@ -430,9 +430,9 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TBoss2LaserLight *laser_light;
     Vec laser_light_pos; // the position the laser light follows
     AreaAttackHistory *attack_history;
-    TBoss2DeRolLeLaserTrail *hit_trail;      // ring trail of the laser's hit point (limit 6, effect 0x124)
-    TBoss2DeRolLeLaserTrail *hit_trail_long; // the same with limit 15, effect 0x125
-    f32 pulse_phase;                         // 0..2, advanced by pulse_speed (advance_phase_wrap)
+    TBoss2LaserTracePtcl *hit_trail;      // ring trail of the laser's hit point (limit 6, effect 0x124)
+    TBoss2LaserTracePtcl *hit_trail_long; // the same with limit 15, effect 0x125
+    f32 pulse_phase;                      // 0..2, advanced by pulse_speed (advance_phase_wrap)
     f32 pulse_speed;
     s32 laser_shot_count; // laser shots since the state that clears it; 4 ends the laser runs
     s32 state_step;       // the running state's step (every state handler switches on it)

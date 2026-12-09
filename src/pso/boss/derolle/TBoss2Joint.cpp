@@ -32,7 +32,7 @@ __declspec(section ".data") s32 TBoss2Joint::resistance_param_ids[2] = { 16, 16 
 EnemyMoveParams TBoss2Joint::movement = { 225.0f, 0.0f, 0x600 };
 CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 
-void TBoss2DeRolLeLaserTrail::run_task() {
+void TBoss2LaserTracePtcl::run_task() {
     if (m_particle == NULL) {
         m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
         if (m_particle != NULL) {

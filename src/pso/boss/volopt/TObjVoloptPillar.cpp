@@ -126,7 +126,7 @@ void TObjVoloptPillar::run_task() {
             {
                 Vec pos = *&position;
                 pos.y = 5.0f;
-                new TBoss3VoloptParticleSpray(&pos, 286, 15, NULL, 0.25f, 40.0f);
+                new TEdgeEff(&pos, 286, 15, NULL, 0.25f, 40.0f);
             }
             TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
             play_sound_effect(0x4003AD09, &position, 0, 0);
