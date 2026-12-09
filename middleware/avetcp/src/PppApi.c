@@ -77,7 +77,7 @@ s16 ppp_set_dial_string(NetSession *cfg) {
         NetMemcpy(buf, cfg->phone_number, len);
         buf[len] = 0;
     }
-    if (map_state_to_code((const char *)*pname, cfg->req.type) < 0) {
+    if (start_modem_dial((const char *)*pname, cfg->req.type) < 0) {
         return PPP_ERROR_MODEM;
     }
     return PPP_ERROR_NONE;
@@ -406,7 +406,7 @@ s32 ppp_open_sub(void) {
                 break;
             }
             if (!(g->flags & 4)) {
-                ret = map_state_to_mode_id();
+                ret = get_modem_dial_link_error();
                 if (ret >= 0) {
                     if (ret == 0) {
                         break;

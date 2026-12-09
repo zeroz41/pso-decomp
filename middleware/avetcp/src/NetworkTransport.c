@@ -53,7 +53,7 @@ typedef struct NetSendChunk {
 LAYOUT_ASSERT(NetSendChunkSize, sizeof(NetSendChunk) == 8);
 
 void subtract_network_queue_timeout(s32 elapsed_ms);
-void set_lobby_map_state_code(s32 code);
+void set_modem_dial_result(s32 code);
 NetSendChunk *get_next_send_chunk(void);
 u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit);
 
@@ -62,7 +62,7 @@ s16 net_slot_id = -1;
 s32 lobby_send_chunk_size;
 s16 network_pppoe_transport_enabled;
 s32 queue_timeout_remaining;
-s32 lobby_map_state_code;
+s32 modem_dial_result;
 NetSendChunk next_send_chunk;
 s32 lobby_send_ring_pending_bytes;
 s32 lobby_send_ring_read_pos;
@@ -353,8 +353,8 @@ s32 write_ring_buffer(u8 *src, s32 len) {
     return 1;
 }
 
-void set_lobby_map_state_code(s32 code) {
-    lobby_map_state_code = code;
+void set_modem_dial_result(s32 code) {
+    modem_dial_result = code;
 }
 
 void subtract_network_queue_timeout(s32 elapsed_ms) {
@@ -362,8 +362,8 @@ void subtract_network_queue_timeout(s32 elapsed_ms) {
 }
 
 /* Maps the dial result to a link error (PPP_ERROR_NONE once connected, -1 while no reply has come). */
-s16 map_state_to_mode_id(void) {
-    switch ((u32)lobby_map_state_code) {
+s16 get_modem_dial_link_error(void) {
+    switch ((u32)modem_dial_result) {
     case MDM_DIAL_CONNECT:
         return PPP_ERROR_NONE;
     case MDM_DIAL_BUSY:
@@ -385,7 +385,7 @@ s16 map_state_to_mode_id(void) {
     }
 }
 
-s32 map_state_to_code(const char *number, s16 kind) {
+s32 start_modem_dial(const char *number, s16 kind) {
     s32 mode;
     switch (kind) {
     case 0:
@@ -397,8 +397,8 @@ s32 map_state_to_code(const char *number, s16 kind) {
     default:
         return -1;
     }
-    lobby_map_state_code = MDM_DIAL_RING; /* no reply yet: read as "keep waiting" */
-    if (MDMDial(number, mode, set_lobby_map_state_code) != 1) {
+    modem_dial_result = MDM_DIAL_RING; /* no reply yet: read as "keep waiting" */
+    if (MDMDial(number, mode, set_modem_dial_result) != 1) {
         return -1;
     }
     return 0;
