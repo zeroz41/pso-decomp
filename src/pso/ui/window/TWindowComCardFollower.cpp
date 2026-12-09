@@ -15,16 +15,16 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/object/base/AttackKind.h"
 
-ComCardFollowerLayout com_card_follower_layout_entries = {
+TWindowConditionLayout window_condition_layout_entries = {
     1,
     1,
     { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
 };
 
-WindowDescriptor com_card_follower_window_descriptor = {
+WindowDescriptor window_condition_window_descriptor = {
     { 32.0f, 28.0f },
     70050.0f,
-    &com_card_follower_layout_entries,
+    &window_condition_layout_entries,
     0x82B,
 };
 
@@ -47,7 +47,7 @@ void TWindowTradeRequest::close_request_window() {
 }
 
 TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
-    : TWindowBase(&com_card_follower_window_descriptor, (s16)client, get_zero_vec2()) {
+    : TWindowBase(&window_condition_window_descriptor, (s16)client, get_zero_vec2()) {
     parent_window = parent;
     offset.x = ofs->x;
     offset.y = ofs->y;

@@ -15,7 +15,7 @@ public:
 
 LAYOUT_ASSERT(TBgmVolOfs_size, sizeof(TBgmVolOfs) == 0x24);
 
-extern "C" TBgmVolOfs *battle_music_gain_task;
+extern "C" TBgmVolOfs *bgm_vol_ofs;
 
 // The rankings of the running battle: the split-screen table in split screen, else the network duel table.
 BattleRanking *get_battle_rankings(void);

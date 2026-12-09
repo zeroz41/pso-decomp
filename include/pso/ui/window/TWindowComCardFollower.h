@@ -7,7 +7,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 // The follower window draws a single HUD sprite.
-struct ComCardFollowerLayout {
+struct TWindowConditionLayout {
     u32 cols;
     u32 rows;
     SpritePartLayoutRecord panel;
@@ -27,9 +27,9 @@ public:
     s32 help_mode;
 };
 
-LAYOUT_ASSERT(ComCardFollowerParentOffset, offsetof(TWindowCondition, parent_window) == 0x60);
-LAYOUT_ASSERT(ComCardFollowerPositionOffset, offsetof(TWindowCondition, offset) == 0x64);
-LAYOUT_ASSERT(ComCardFollowerModeOffset, offsetof(TWindowCondition, help_mode) == 0x70);
+LAYOUT_ASSERT(TWindowConditionParentOffset, offsetof(TWindowCondition, parent_window) == 0x60);
+LAYOUT_ASSERT(TWindowConditionPositionOffset, offsetof(TWindowCondition, offset) == 0x64);
+LAYOUT_ASSERT(TWindowConditionModeOffset, offsetof(TWindowCondition, help_mode) == 0x70);
 LAYOUT_ASSERT(TWindowCondition_size, sizeof(TWindowCondition) == 0x74);
 
 // The status effect icons a TWindowCondition shows beside a status window (TWindowItemTexture::set_help_mode): the

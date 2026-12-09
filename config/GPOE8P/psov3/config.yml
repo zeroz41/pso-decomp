@@ -1636,7 +1636,7 @@ force_active:
   - __ct__14TWindowComCardFPC10NJS_POINT2P14GuildCardEntry
   - __dt__16TWindowConditionFv
   - com_card_window_descriptor
-  - com_card_follower_window_descriptor
+  - window_condition_window_descriptor
   - get_clip_out_window_root__Fv
   - draw_viewport_fill__Fl
   - class_name__14TWindowCtrlSub
@@ -7620,7 +7620,7 @@ force_active:
   - ar_stack_index
   - card_file_search_channels
   - com_card_layout_entries
-  - com_card_follower_layout_entries
+  - window_condition_layout_entries
   - __vt__16TWindowCondition
   - __vt__20TWindowItemParamItem
   - __vt__15TWindowItemRare

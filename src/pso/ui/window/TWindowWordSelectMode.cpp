@@ -10,8 +10,8 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 
-__declspec(section ".data") NJS_POINT2 word_select_mode_window_position = { mode_window_x, mode_window_y };
-WindowDescriptor word_select_mode_window_placement = {
+__declspec(section ".data") NJS_POINT2 dd_ws_func_window_position = { mode_window_x, mode_window_y };
+WindowDescriptor dd_ws_func_window_placement = {
     { mode_window_placement_x, mode_window_placement_y }, mode_window_depth, NULL, 3
 };
 
@@ -19,8 +19,7 @@ TWindowDD_WS_Func *TWindowDD_WS_Func::create() {
     return new TWindowDD_WS_Func;
 }
 
-TWindowDD_WS_Func::TWindowDD_WS_Func()
-    : TWindowBase(&word_select_mode_window_placement, 4, &word_select_mode_window_position) {
+TWindowDD_WS_Func::TWindowDD_WS_Func() : TWindowBase(&dd_ws_func_window_placement, 4, &dd_ws_func_window_position) {
     highlight_hidden = 1;
     grey_row_count = 2;
     selected_row = 2;
