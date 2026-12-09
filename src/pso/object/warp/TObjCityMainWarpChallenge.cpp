@@ -1,4 +1,3 @@
-#include "pso/object/city/CityTraffic.h"
 #include "types.h"
 #include <string.h>
 #include "pso/system/TextGroup.h"
@@ -117,8 +116,8 @@ TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetD
     }
     state_step = BOSS_WARP_STEP_ENTER;
     state_flags = 0;
-    model = city_common_model_archive->models[0].model;
-    motion = city_common_model_archive->motions[5].motion;
+    model = model_archive->models[0].model;
+    motion = model_archive->motions[5].motion;
     if (field_collider != NULL) {
         field_collider->queue_destruction();
         field_collider = NULL;
@@ -162,14 +161,13 @@ void TObjCityMainWarpChallenge::render() {
     } else if (update_object_view_visibility(400.0f, 40.0f) == 0) {
         return;
     }
-    set_texture_list(city_common_texture_list);
+    set_texture_list(texture_list);
     push_matrix();
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(0, this->rotation.y);
-    draw_ginja_object(city_common_model_archive->models[12].model);
+    draw_ginja_object(model_archive->models[12].model);
     begin_effect_render();
-    draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
-                                 city_common_model_archive->motions[5].motion, frame);
+    draw_ginja_model_with_motion(model_archive->models[0].model, model_archive->motions[5].motion, frame);
     end_effect_render();
     pop_matrix();
 }
@@ -327,8 +325,8 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
         warp_triggered = 0;
         warp_effect_timer = 0;
         state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
-        model = city_common_model_archive->models[0].model;
-        motion = city_common_model_archive->motions[5].motion;
+        model = model_archive->models[0].model;
+        motion = model_archive->motions[5].motion;
         break;
     case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER:
         if (find_local_city_warp_player(this, warp_range) != 0) {
@@ -402,8 +400,8 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
         this->warp_countdown = 300;
         play_sound_effect(0x40003205, &this->position, 0, 0);
         this->state_step = BOSS_WARP_ACTIVATED_STEP_COUNTDOWN;
-        this->model = city_common_model_archive->models[0].model;
-        this->motion = city_common_model_archive->motions[5].motion;
+        this->model = model_archive->models[0].model;
+        this->motion = model_archive->motions[5].motion;
         break;
     case BOSS_WARP_ACTIVATED_STEP_COUNTDOWN:
         if (find_local_city_warp_player(this, this->warp_range) != 0) {
@@ -444,8 +442,8 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
         state_timer = 150;
         state_step = BOSS_WARP_TRANSFER_STEP_WAIT;
         state_flags |= BOSS_WARP_FLAG_HOLD_STATE;
-        model = city_common_model_archive->models[0].model;
-        motion = city_common_model_archive->motions[5].motion;
+        model = model_archive->models[0].model;
+        motion = model_archive->motions[5].motion;
         return;
     case BOSS_WARP_TRANSFER_STEP_WAIT:
         if (TObjCityMainWarp::get_phase_flag() == 0) {

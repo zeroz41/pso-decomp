@@ -1215,6 +1215,7 @@ pso/npc/TObjNpcSecretaryBase.cpp
 pso/npc/TObjNpcSoldierBase.cpp
 pso/npc/TObjNpcSoldierMacho.cpp
 pso/npc/TObjNpcSoutokufu.cpp
+pso/object/city/TObjCityCommon.cpp
 pso/object/city/TObjCityDoorBase.cpp
 pso/object/city/TObjCity_Season_Base.cpp
 pso/object/city/TObjCityElevator.cpp

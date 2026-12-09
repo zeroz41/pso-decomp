@@ -2,7 +2,7 @@
 #define PSO_OBJECT_CITY_TOBJCITYDOORBASE_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/system/BmlResourceDescriptor.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 // The tuning table each city door class hands its base.
 struct CityDoorParams {
@@ -17,7 +17,7 @@ struct CityDoorParams {
 
 // The base of the city's motion-driven doors (shop, guild, warp, medical
 // center): it opens while a player stands near and closes when they leave.
-class TObjCityDoorBase : public TObjColli {
+class TObjCityDoorBase : public TObjColli, public TObjCityCommon {
 public:
     // Values of phase.
     enum phase_id {
@@ -47,9 +47,7 @@ public:
     const CityDoorParams *params;
 };
 
-struct BmObjCityCommonResourceDescriptor {
-    BmlResourceDescriptor archive;
-    u32 padding;
-};
+// The challenge task's state, or -1 when no challenge is running.
+s32 get_challenge_state();
 
 #endif

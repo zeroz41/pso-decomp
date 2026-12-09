@@ -4,8 +4,9 @@
 #include "types.h"
 #include "pso/map/CsnGeometry.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/city/TObjCityCommon.h"
 
-struct TObjCityDoor_Lobby : public TObjBase {
+struct TObjCityDoor_Lobby : public TObjBase, public TObjCityCommon {
     static const char *class_name;
     TObjCityDoor_Lobby(TObject *parent, ObjectSetData *set);
     virtual ~TObjCityDoor_Lobby();

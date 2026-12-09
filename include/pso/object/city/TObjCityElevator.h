@@ -2,9 +2,10 @@
 #define PSO_OBJECT_CITY_TOBJCITYELEVATOR_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 // City model that rises and sinks along y every 300 frames.
-class TObjCityElevator : public TObjBase {
+class TObjCityElevator : public TObjBase, public TObjCityCommon {
 public:
     TObjCityElevator(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCityElevator();

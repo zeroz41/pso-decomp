@@ -2,11 +2,12 @@
 #define PSO_OBJECT_CITY_TOBJCITYAIRCAR_CAR_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 class TParticleCtrl;
 
 // One air car of the city traffic: flies along its lane's path motion.
-class TObjCityAirCar_Car : public TObjBase {
+class TObjCityAirCar_Car : public TObjBase, public TObjCityCommon {
 public:
     static const char *class_name;
     TObjCityAirCar_Car(TObject *parent, s32 lane, s32 model_type, f32 path_speed);

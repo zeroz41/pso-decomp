@@ -4,7 +4,6 @@
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/city/CityTraffic.h"
 #include "pso/object/city/TObjCityElevator.h"
 #include <ginja/TextureState.h>
 #include <ginja/MatrixReflect.h>
@@ -62,12 +61,12 @@ void TObjCityElevator::render() {
             y_offset = y_offset;
             return;
         }
-        set_texture_list(city_common_texture_list);
+        set_texture_list(texture_list);
         push_matrix();
         post_translate_matrix(&position.x);
         translate_matrix(0, 0.0f, y_offset, 0.0f);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_object(get_city_common_model(8));
+        draw_ginja_object(get_model(8));
         pop_matrix();
     }
 }

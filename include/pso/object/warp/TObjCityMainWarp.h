@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/object/warp/TObjAreaWarp.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 // The destination sets of the city main warp (TObjCityMainWarp::select_type), as debug_print_area_num prints them.
 enum city_main_warp_select_type {
@@ -31,8 +32,8 @@ enum city_main_warp_entry {
     CITY_MAIN_WARP_ENTRY_COUNT = 17,
 };
 
-struct TObjCityMainWarp : public TObjAreaWarp {
-    static void free_resources();
+struct TObjCityMainWarp : public TObjAreaWarp, public TObjCityCommon {
+    static void unload();
     static const char *class_name;
     TObjCityMainWarp(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCityMainWarp();

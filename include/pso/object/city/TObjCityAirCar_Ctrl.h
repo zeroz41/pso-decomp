@@ -2,11 +2,12 @@
 #define PSO_OBJECT_CITY_TOBJCITYAIRCAR_CTRL_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 class TObjCityAirCar_Car;
 
 // Spawns the city's air cars, at most two per lane.
-class TObjCityAirCar_Ctrl : public TObject {
+class TObjCityAirCar_Ctrl : public TObject, public TObjCityCommon {
 public:
     static const char *class_name;
 
