@@ -4,13 +4,13 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Built by TItemWeaponDarkBridge::create. While the owner's TP drops, half of the loss
+// Built by TItemWpnOrgaFlowRod::create. While the owner's TP drops, half of the loss
 // is taken from their HP and given back as TP (update_weapon).
-class TItemWeaponDarkBridge : public TItemWeapon {
+class TItemWpnOrgaFlowRod : public TItemWeapon {
 public:
-    TItemWeaponDarkBridge(TObject *parent, TItemData *item);
+    TItemWpnOrgaFlowRod(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponDarkBridge();
+    virtual ~TItemWpnOrgaFlowRod();
     virtual void update_weapon();
     virtual void on_equipped();
     virtual void on_unequipped();

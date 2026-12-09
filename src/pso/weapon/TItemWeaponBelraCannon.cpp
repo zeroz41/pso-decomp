@@ -11,21 +11,21 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponBelraCannon::create(TItemData *item) {
+TItem *TItemWpnBerlaCanon::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponBelraCannon(tl_05, item);
+        return new TItemWpnBerlaCanon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBerlaCanon::TItemWpnBerlaCanon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     shot_speed = 7.0f;
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_ready = 1;
 }
 
-TItemWeaponBelraCannon::~TItemWeaponBelraCannon() {}
+TItemWpnBerlaCanon::~TItemWpnBerlaCanon() {}
 
 TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShoot *shot = TItemShootModel::create_shoot_model(owner, pos, dir, life);
@@ -69,7 +69,7 @@ TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, 
     return model_shot;
 }
 
-void TItemWeaponBelraCannon::update_weapon() {
+void TItemWpnBerlaCanon::update_weapon() {
     NJS_OBJECT *model = item_model;
     if (model != NULL) {
         NJS_OBJECT *child = model->child;
@@ -84,7 +84,7 @@ void TItemWeaponBelraCannon::update_weapon() {
     }
 }
 
-void TItemWeaponBelraCannon::emit_marker_effects() {
+void TItemWpnBerlaCanon::emit_marker_effects() {
     Vec v;
     if (is_special_attack()) {
         shot_callback = belra_cannon_create_extra_shot;

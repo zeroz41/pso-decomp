@@ -3,9 +3,9 @@
 #include "types.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
 
-class TItemWeaponSRankPunch;
+class TItemWpnOnRocketPunch;
 
-// The shot model TObjPlayer::spawn_shot_effect news for TItemWeaponSRankPunch.
+// The shot model TObjPlayer::spawn_shot_effect news for TItemWpnOnRocketPunch.
 class TItemShootSRankPunch : public TItemShootModel {
 public:
     TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
@@ -16,7 +16,7 @@ public:
 };
 
 // Picks the model the owning weapon draws its shots with (0x188 while flag 4 is set, else 0x184).
-NJS_OBJECT *get_punch_shot_model(TItemWeaponSRankPunch *punch);
+NJS_OBJECT *get_punch_shot_model(TItemWpnOnRocketPunch *punch);
 
 LAYOUT_ASSERT(TItemShootSRankPunch_size, sizeof(TItemShootSRankPunch) == 0x6C);
 

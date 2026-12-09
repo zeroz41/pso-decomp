@@ -5,15 +5,15 @@
 #include <dolphin/mtx/GeoTypes.h>
 
 // Weapon class (old ctor name setup_effect), made by
-// TItemWeaponChameleonScythe::create.
-class TItemWeaponChameleonScythe : public TItemWeapon {
+// TItemWpnIkedaSythe::create.
+class TItemWpnIkedaSythe : public TItemWeapon {
 public:
-    virtual ~TItemWeaponChameleonScythe();
+    virtual ~TItemWpnIkedaSythe();
     virtual void on_equipped();
     virtual void transform_model_node();
     virtual void update_idle();
     virtual void update_attack();
-    TItemWeaponChameleonScythe(TObject *parent, TItemData *item);
+    TItemWpnIkedaSythe(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     Vec scale; // scale_current_matrix of model 2; z eases to 4 attacking, 1 idle
 };

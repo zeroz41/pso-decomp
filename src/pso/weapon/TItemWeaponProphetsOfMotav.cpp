@@ -7,21 +7,21 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponProphetsOfMotav::create(TItemData *item) {
+TItem *TItemWpnMagicBook::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponProphetsOfMotav(tl_05, item);
+        return new TItemWpnMagicBook(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMagicBook::TItemWpnMagicBook(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(2);
 }
 
-TItemWeaponProphetsOfMotav::~TItemWeaponProphetsOfMotav() {}
+TItemWpnMagicBook::~TItemWpnMagicBook() {}
 
-void TItemWeaponProphetsOfMotav::emit_marker_effects() {
+void TItemWpnMagicBook::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn_pair(tl_05, this, 2, 1);
     }
@@ -37,7 +37,7 @@ void TItemWeaponProphetsOfMotav::emit_marker_effects() {
     update_active_game_effect();
 }
 
-void TItemWeaponProphetsOfMotav::on_equipped() {
+void TItemWpnMagicBook::on_equipped() {
     roll_technique();
     roll_technique();
 }

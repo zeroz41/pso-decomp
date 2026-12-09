@@ -7,20 +7,20 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItemWeaponTechnicalCrozier::~TItemWeaponTechnicalCrozier() {}
+TItemWpnTechnicalCrozier::~TItemWpnTechnicalCrozier() {}
 
-TItem *TItemWeaponTechnicalCrozier::create(TItemData *item) {
+TItem *TItemWpnTechnicalCrozier::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponTechnicalCrozier(tl_05, item);
+        return new TItemWpnTechnicalCrozier(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnTechnicalCrozier::TItemWpnTechnicalCrozier(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponTechnicalCrozier::emit_marker_effects() {
+void TItemWpnTechnicalCrozier::emit_marker_effects() {
     Vec pos;
 
     if (get_attack_stage() == 0) {

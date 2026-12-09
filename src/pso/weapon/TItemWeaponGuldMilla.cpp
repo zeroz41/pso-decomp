@@ -7,21 +7,21 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponGuldMilla::create(TItemData *item) {
+TItem *TItemWpnBindMechGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponGuldMilla(tl_05, item);
+        return new TItemWpnBindMechGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBindMechGun::TItemWpnBindMechGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = spawn_weapon_impact_effect;
 }
 
-TItemWeaponGuldMilla::~TItemWeaponGuldMilla() {}
+TItemWpnBindMechGun::~TItemWpnBindMechGun() {}
 
-void TItemWeaponGuldMilla::draw_held_model() {
+void TItemWpnBindMechGun::draw_held_model() {
     NJS_OBJECT *model;
 
     model = item_model;
@@ -33,7 +33,7 @@ void TItemWeaponGuldMilla::draw_held_model() {
     item_model = model;
 }
 
-void TItemWeaponGuldMilla::emit_marker_effects() {
+void TItemWpnBindMechGun::emit_marker_effects() {
     if (is_special_attack()) {
         shot_callback = create_shoot_model_rot_z;
         impact_callback = NULL;

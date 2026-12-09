@@ -13,35 +13,35 @@
 // The spread of the five shots (launch_shot angles).
 s32 s_rank_shot_marker_offsets[5] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25) };
 
-TItemWeaponSRankShot::~TItemWeaponSRankShot() {}
+TItemWpnOnSpreadGun::~TItemWpnOnSpreadGun() {}
 
-TItem *TItemWeaponSRankShot::create(TItemData *item) {
+TItem *TItemWpnOnSpreadGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankShot(tl_05, item);
+        return new TItemWpnOnSpreadGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnSpreadGun::TItemWpnOnSpreadGun(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     barrel_angle = ANGLE_DEGREES(45);
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_gun_shot;
     shot_speed = 15.0f;
 }
 
-void TItemWeaponSRankShot::update_attack() {
+void TItemWpnOnSpreadGun::update_attack() {
     if (barrel_angle > 0) {
         ::add_angle_clamped(&barrel_angle, -ANGLE_DEGREES(45), 0);
     }
 }
 
-void TItemWeaponSRankShot::update_idle() {
+void TItemWpnOnSpreadGun::update_idle() {
     if (barrel_angle < ANGLE_DEGREES(45)) {
         ::add_angle_clamped(&barrel_angle, ANGLE_DEGREES(4), ANGLE_DEGREES(45));
     }
 }
 
-void TItemWeaponSRankShot::emit_marker_effects() {
+void TItemWpnOnSpreadGun::emit_marker_effects() {
     Vec pos;
     debug_weapon_attack_hook();
     get_joint_position(7, &pos);
@@ -58,7 +58,7 @@ void TItemWeaponSRankShot::emit_marker_effects() {
 }
 
 // Spins the barrels by barrel_angle (the name s_rank_shot_turn_barrels was inferred).
-void TItemWeaponSRankShot::transform_model_node() {
+void TItemWpnOnSpreadGun::transform_model_node() {
     if (get_model_node_counter() == 1) {
         rotate_matrix_z(NULL, barrel_angle);
     }

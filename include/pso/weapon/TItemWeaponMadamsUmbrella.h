@@ -6,14 +6,14 @@
 
 // The Madam's Umbrella weapon class: the canopy opens while
 // idle and closes during an attack; on_equipped starts a regeneration timer.
-class TItemWeaponMadamsUmbrella : public TItemWeapon {
+class TItemWpnUmbrella : public TItemWeapon {
 public:
     virtual void transform_model_node();
     virtual void on_equipped();
     virtual void update_idle();
     virtual void update_attack();
-    virtual ~TItemWeaponMadamsUmbrella();
-    TItemWeaponMadamsUmbrella(TObject *parent, TItemData *item);
+    virtual ~TItemWpnUmbrella();
+    TItemWpnUmbrella(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     WeaponCanopyScale scale; // canopy scale (scale_current_matrix)
 };

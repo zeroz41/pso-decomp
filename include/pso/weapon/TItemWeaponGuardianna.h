@@ -4,10 +4,10 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // The guardianna weapon class, made by create_guardianna.
-class TItemWeaponGuardianna : public TItemWeapon {
+class TItemWpnGuardian : public TItemWeapon {
 public:
-    TItemWeaponGuardianna(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponGuardianna();
+    TItemWpnGuardian(TObject *parent, TItemData *item);
+    virtual ~TItemWpnGuardian();
     virtual void emit_marker_effects();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 };

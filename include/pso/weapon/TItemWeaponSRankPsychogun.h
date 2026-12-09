@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankPsychogun : public TItemWeaponSRank {
+class TItemWpnOnTwinGun : public TItemWpnOriginalName {
 public:
-    TItemWeaponSRankPsychogun(TObject *parent, TItemData *item);
+    TItemWpnOnTwinGun(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponSRankPsychogun();
+    virtual ~TItemWpnOnTwinGun();
     virtual void draw_held_model();
     virtual void emit_marker_effects();
     // The two points emit_marker_effects shoots from (launch_shot origins);

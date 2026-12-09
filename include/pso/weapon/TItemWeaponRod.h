@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Made by TItemWeaponRod::create (weapon_factory_table+0x2C).
-class TItemWeaponRod : public TItemWeapon {
+// Made by TItemWpnRod::create (weapon_factory_table+0x2C).
+class TItemWpnRod : public TItemWeapon {
 public:
-    virtual ~TItemWeaponRod();
-    TItemWeaponRod(TObject *parent, TItemData *item);
+    virtual ~TItemWpnRod();
+    TItemWpnRod(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

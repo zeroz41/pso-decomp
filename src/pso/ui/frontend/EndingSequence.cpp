@@ -105,16 +105,16 @@ NJS_TEXLIST *get_shared_capture_texture_list(void) {
     return &shared_capture_texture_list;
 }
 
-TItemWeaponSBerillsHands::~TItemWeaponSBerillsHands() {}
+TItemWpnBerilKnuckle::~TItemWpnBerilKnuckle() {}
 
 TItem *create_s_berills_hands_weapon(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSBerillsHands(tl_05, item);
+        return new TItemWpnBerilKnuckle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBerilKnuckle::TItemWpnBerilKnuckle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     if (get_item_index() == 1) {
         set_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
@@ -124,7 +124,7 @@ TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, TItemData *i
     sway_angle = 0;
 }
 
-void TItemWeaponSBerillsHands::transform_model_node() {
+void TItemWpnBerilKnuckle::transform_model_node() {
     s32 player_list;
     if (charge_ticks == 0) {
         player_list = get_model_node_counter();
@@ -133,7 +133,7 @@ void TItemWeaponSBerillsHands::transform_model_node() {
     }
 }
 
-void TItemWeaponSBerillsHands::update_weapon() {
+void TItemWpnBerilKnuckle::update_weapon() {
     if (charge_ticks > 0) {
         if (get_item_index() == 1) {
             charge_ticks--;
@@ -147,7 +147,7 @@ void TItemWeaponSBerillsHands::update_weapon() {
     }
 }
 
-void TItemWeaponSBerillsHands::draw_held_model() {
+void TItemWpnBerilKnuckle::draw_held_model() {
     NJS_OBJECT *model = item_model;
     draw_weapon_model();
     item_model = second_model;
@@ -155,7 +155,7 @@ void TItemWeaponSBerillsHands::draw_held_model() {
     item_model = model;
 }
 
-void TItemWeaponSBerillsHands::emit_marker_effects() {
+void TItemWpnBerilKnuckle::emit_marker_effects() {
     charge_ticks = 5;
     clear_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
 }

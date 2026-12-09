@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponPlantainHugeFan : public TItemWeapon {
+class TItemWpnBasyoSen2 : public TItemWeapon {
 public:
-    virtual ~TItemWeaponPlantainHugeFan();
+    virtual ~TItemWpnBasyoSen2();
     virtual void emit_marker_effects();
-    TItemWeaponPlantainHugeFan(TObject *parent, TItemData *item);
+    TItemWpnBasyoSen2(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     u8 pad_1f8[0x204 - 0x1F8]; // size from create_state_34; not touched in this TU
 };

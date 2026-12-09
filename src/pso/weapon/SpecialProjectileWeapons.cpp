@@ -38,7 +38,7 @@ struct TItemEquipBase;
 #include "pso/render/model_render_state.h"
 #include "pso/system/scene/TScene.h"
 
-void TItemWeaponEvilCurst::emit_marker_effects() {
+void TItemWpnDevilCane::emit_marker_effects() {
     Vec joint_position;
     TObjPlayer *owner;
     if (is_special_attack()) {
@@ -52,7 +52,7 @@ void TItemWeaponEvilCurst::emit_marker_effects() {
     }
 }
 
-void TItemWeaponEvilCurst::update_weapon() {
+void TItemWpnDevilCane::update_weapon() {
     s32 floor;
     if (swing_direction == 1) {
         swing_angle += ANGLE_DEGREES(15);
@@ -76,7 +76,7 @@ void TItemWeaponEvilCurst::update_weapon() {
     }
 }
 
-void TItemWeaponEvilCurst::transform_model_node() {
+void TItemWpnDevilCane::transform_model_node() {
     switch (((u32)get_model_node_counter())) {
     case 1:
         rotate_matrix_y(0, swing_angle);
@@ -99,7 +99,7 @@ void TItemWeaponEvilCurst::transform_model_node() {
     }
 }
 
-void TItemWeaponEvilCurst::draw_held_model() {
+void TItemWpnDevilCane::draw_held_model() {
     Vec joint_position;
     NJS_OBJECT *model_link;
     NJS_OBJECT *effect_model;
@@ -129,7 +129,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
     }
 }
 
-void TItemWeaponEvilCurst::on_equipped() {
+void TItemWpnDevilCane::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
         new TItemTimerEventTpDrain(effect_objects, get_owner_client(), 90);
@@ -138,9 +138,9 @@ void TItemWeaponEvilCurst::on_equipped() {
     roll_technique();
 }
 
-TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {}
+TItemWpnDevilCane::~TItemWpnDevilCane() {}
 
-TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnDevilCane::TItemWpnDevilCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(12);
@@ -149,9 +149,9 @@ TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, TItemData *item) : T
     floor_area = -1;
 }
 
-TItem *TItemWeaponEvilCurst::create(TItemData *item) {
+TItem *TItemWpnDevilCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponEvilCurst(tl_05, item);
+        return new TItemWpnDevilCane(tl_05, item);
     }
     return NULL;
 }

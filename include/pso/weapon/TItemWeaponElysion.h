@@ -4,12 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // The weapon class whose emit_marker_effects launches TTecFoie at joint 1
-// Made by TItemWeaponElysion::create.
-class TItemWeaponElysion : public TItemWeapon {
+// Made by TItemWpnMagicSaber::create.
+class TItemWpnMagicSaber : public TItemWeapon {
 public:
-    virtual ~TItemWeaponElysion();
+    virtual ~TItemWpnMagicSaber();
     virtual void emit_marker_effects();
-    TItemWeaponElysion(TObject *parent, TItemData *item);
+    TItemWpnMagicSaber(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

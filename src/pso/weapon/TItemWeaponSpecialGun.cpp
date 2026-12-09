@@ -6,15 +6,15 @@
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponSpecialGun::create(TItemData *item) {
+TItem *TItemWpnAnoRifle::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSpecialGun(tl_05, item);
+        return new TItemWpnAnoRifle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSpecialGun::TItemWeaponSpecialGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnAnoRifle::TItemWpnAnoRifle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
 }
 
-TItemWeaponSpecialGun::~TItemWeaponSpecialGun() {}
+TItemWpnAnoRifle::~TItemWpnAnoRifle() {}

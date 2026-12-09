@@ -19,20 +19,20 @@ s32 knuckle_marker_joint_table[18] = {
     0x09, 0x12, 0x30, 0x30, 0x12, 0x12, 0x30, 0x30, 0x30, 0x23, 0x30, 0x30, 0x23, 0x30, 0x12, 0x30, 0x12, 0x12,
 };
 
-TItemWeaponFist::~TItemWeaponFist() {}
+TItemWpnHand::~TItemWpnHand() {}
 
-TItem *TItemWeaponFist::create(TItemData *item) {
+TItem *TItemWpnHand::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponFist(tl_05, item);
+        return new TItemWpnHand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFist::TItemWeaponFist(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnHand::TItemWpnHand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW | 0x40);
 }
 
-void TItemWeaponFist::draw_held_model() {
+void TItemWpnHand::draw_held_model() {
     if (get_item_index() == 3) {
         knuckle_second_hand_pass = 0;
         draw_weapon_model();
@@ -41,7 +41,7 @@ void TItemWeaponFist::draw_held_model() {
     }
 }
 
-void TItemWeaponFist::emit_marker_effects() {
+void TItemWpnHand::emit_marker_effects() {
     Vec marker_pos;
     s32 k;
     s16 stage;
@@ -60,7 +60,7 @@ void TItemWeaponFist::emit_marker_effects() {
     }
 }
 
-void TItemWeaponFist::transform_model_node() {
+void TItemWpnHand::transform_model_node() {
     ReflectionPlane plane;
     if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
         plane.point.x = plane.point.y = plane.point.z = 0.0f;
@@ -70,7 +70,7 @@ void TItemWeaponFist::transform_model_node() {
     }
 }
 
-void TItemWeaponFist::on_equipped() {
+void TItemWpnHand::on_equipped() {
     f32 scale;
     u8 item_index;
 
@@ -93,6 +93,6 @@ void TItemWeaponFist::on_equipped() {
     owner->attack_state.set_evp(scale);
 }
 
-void TItemWeaponFist::on_unequipped() {
+void TItemWpnHand::on_unequipped() {
     owner->attack_state.set_evp(1.0f);
 }

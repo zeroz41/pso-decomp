@@ -25,25 +25,25 @@ s16 TObjPlayer::get_kill_count() {
     return this->kill_count;
 }
 
-TItem *TItemWeaponSealedJSword::create(TItemData *item) {
+TItem *TItemWpnSealNodachi::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSealedJSword(tl_05, item);
+        return new TItemWpnSealNodachi(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSealedJSword::TItemWeaponSealedJSword(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnSealNodachi::TItemWpnSealNodachi(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponSealedJSword::~TItemWeaponSealedJSword() {}
+TItemWpnSealNodachi::~TItemWpnSealNodachi() {}
 
-void TItemWeaponSealedJSword::on_equipped() {
+void TItemWpnSealNodachi::on_equipped() {
     if (effect_objects != NULL) {
         new TItemTimerEventSlowCurse(effect_objects, get_owner_client(), 3600, 0.25f);
     }
     kill_count_seen = owner->get_kill_count();
 }
 
-void TItemWeaponSealedJSword::update_weapon() {
+void TItemWpnSealNodachi::update_weapon() {
     if (kill_count_seen < owner->get_kill_count()) {
         set_kill_count(get_kill_count() + 1);
         kill_count_seen = owner->get_kill_count();
@@ -53,7 +53,7 @@ void TItemWeaponSealedJSword::update_weapon() {
     }
 }
 
-void TItemWeaponSealedJSword::use() {
+void TItemWpnSealNodachi::use() {
     TItemData item_data;
     if (get_kill_count() >= 0x59D8U) {
         item_data.data1.data_u8[0] = ITEM_TYPE_WEAPON;

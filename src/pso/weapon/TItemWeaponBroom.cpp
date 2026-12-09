@@ -6,18 +6,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponBroom::create(TItemData *item) {
+TItem *TItemWpnBroom::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponBroom(tl_05, item);
+        return new TItemWpnBroom(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBroom::TItemWeaponBroom(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnBroom::TItemWpnBroom(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponBroom::~TItemWeaponBroom() {}
+TItemWpnBroom::~TItemWpnBroom() {}
 
-void TItemWeaponBroom::emit_marker_effects() {
+void TItemWpnBroom::emit_marker_effects() {
     if (this->get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 1);
     }

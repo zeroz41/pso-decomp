@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponMechgun : public TItemWeapon {
+class TItemWpnMachineGun : public TItemWeapon {
 public:
-    TItemWeaponMechgun(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponMechgun();
+    TItemWpnMachineGun(TObject *parent, TItemData *item);
+    virtual ~TItemWpnMachineGun();
     static TItem *create(TItemData *item);
     virtual void transform_model_node();
     virtual void draw_held_model();

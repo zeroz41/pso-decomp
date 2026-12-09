@@ -4,12 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Weapon class: draw_held_model also
-// draws the second model at joint 0x23. Made by TItemWeaponWokOfAkikosShop::create.
-class TItemWeaponWokOfAkikosShop : public TItemWeapon {
+// draws the second model at joint 0x23. Made by TItemWpnChineseFlypan2::create.
+class TItemWpnChineseFlypan2 : public TItemWeapon {
 public:
-    virtual ~TItemWeaponWokOfAkikosShop();
+    virtual ~TItemWpnChineseFlypan2();
     virtual void draw_held_model();
-    TItemWeaponWokOfAkikosShop(TObject *parent, TItemData *item);
+    TItemWpnChineseFlypan2(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

@@ -5,12 +5,12 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // The weapon class whose effect descriptor carries spawn_flame_effect.
-// Made by TItemWeaponFlameVisit::create (weapon_factory_table+0x54).
-class TItemWeaponFlameVisit : public TItemWeapon {
+// Made by TItemWpnFrameVisit::create (weapon_factory_table+0x54).
+class TItemWpnFrameVisit : public TItemWeapon {
 public:
-    TItemWeaponFlameVisit(TObject *parent, TItemData *item);
+    TItemWpnFrameVisit(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponFlameVisit();
+    virtual ~TItemWpnFrameVisit();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 
     s32 hits; // 10 for item index 1, else 1; copied to the descriptor's +0x10

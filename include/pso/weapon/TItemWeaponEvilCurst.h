@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponEvilCurst : public TItemWeapon {
+class TItemWpnDevilCane : public TItemWeapon {
 public:
-    TItemWeaponEvilCurst(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponEvilCurst();
+    TItemWpnDevilCane(TObject *parent, TItemData *item);
+    virtual ~TItemWpnDevilCane();
     virtual void on_equipped();
     virtual void transform_model_node();
     virtual void draw_held_model();
@@ -20,6 +20,6 @@ public:
     s32 floor_area;      // floor update_weapon last spawned its star light on
 };
 
-LAYOUT_ASSERT(TItemWeaponEvilCurst_size, sizeof(TItemWeaponEvilCurst) == 0x208);
+LAYOUT_ASSERT(TItemWpnDevilCane_size, sizeof(TItemWpnDevilCane) == 0x208);
 
 #endif

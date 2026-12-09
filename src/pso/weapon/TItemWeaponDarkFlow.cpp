@@ -8,20 +8,20 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponDarkFlow::create(TItemData *item) {
+TItem *TItemWpnDarkFlow::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDarkFlow(tl_05, item);
+        return new TItemWpnDarkFlow(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnDarkFlow::TItemWpnDarkFlow(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponDarkFlow::~TItemWeaponDarkFlow() {}
+TItemWpnDarkFlow::~TItemWpnDarkFlow() {}
 
-void TItemWeaponDarkFlow::update_weapon() {
+void TItemWpnDarkFlow::update_weapon() {
     NJS_OBJECT *model;
 
     model = item_model;
@@ -30,7 +30,7 @@ void TItemWeaponDarkFlow::update_weapon() {
     }
 }
 
-void TItemWeaponDarkFlow::emit_marker_effects() {
+void TItemWpnDarkFlow::emit_marker_effects() {
     if (is_special_attack()) {
         if (owner->get_actor_hp() * 8 < owner->get_hpmax()) {
             fire_shot_at_target(&owner->position, NULL, -ANGLE_DEGREES(50));
@@ -47,7 +47,7 @@ void TItemWeaponDarkFlow::emit_marker_effects() {
     update_active_game_effect();
 }
 
-void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->range = 160.0f;
     desc->particle = 474;
 }

@@ -6,26 +6,26 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItem.h"
 
-TItem *TItemWeaponMonkeyKingBar::create(TItemData *item) {
+TItem *TItemWpnNyoibou::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMonkeyKingBar(tl_05, item);
+        return new TItemWpnNyoibou(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMonkeyKingBar::TItemWeaponMonkeyKingBar(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnNyoibou::TItemWpnNyoibou(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItemWeaponMonkeyKingBar::~TItemWeaponMonkeyKingBar() {}
+TItemWpnNyoibou::~TItemWpnNyoibou() {}
 
-void TItemWeaponMonkeyKingBar::transform_model_node() {
+void TItemWpnNyoibou::transform_model_node() {
     if (get_model_node_counter() == 0) {
         scale_current_matrix(&scale.x);
     }
 }
 
-void TItemWeaponMonkeyKingBar::update_attack() {
+void TItemWpnNyoibou::update_attack() {
     if (scale.z < 1.0f) {
         scale.z += 0.3f;
         if (1.0f < scale.z) {
@@ -34,7 +34,7 @@ void TItemWeaponMonkeyKingBar::update_attack() {
     }
 }
 
-void TItemWeaponMonkeyKingBar::update_idle() {
+void TItemWpnNyoibou::update_idle() {
     if (0.08f < scale.z) {
         scale.z -= 0.3f;
         if (scale.z < 0.08f) {

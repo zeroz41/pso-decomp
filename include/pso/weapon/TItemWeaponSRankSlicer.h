@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankSlicer : public TItemWeaponSRank {
+class TItemWpnOnSlicer : public TItemWpnOriginalName {
 public:
-    TItemWeaponSRankSlicer(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponSRankSlicer();
+    TItemWpnOnSlicer(TObject *parent, TItemData *item);
+    virtual ~TItemWpnOnSlicer();
     virtual void emit_marker_effects();
 };
 

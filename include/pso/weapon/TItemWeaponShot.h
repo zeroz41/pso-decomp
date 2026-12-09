@@ -9,16 +9,16 @@
 // joint; update_idle/update_attack open and close barrel_angle and
 // slide_offset, which the model hook (slot 60) applies to the barrel and
 // slide nodes. The joint and node numbers depend on item code byte 2 (5, 6,
-// 7, other). Made by TItemWeaponShot::create.
-class TItemWeaponShot : public TItemWeapon {
+// 7, other). Made by TItemWpnSpreadGun::create.
+class TItemWpnSpreadGun : public TItemWeapon {
 public:
     virtual void transform_model_node();
     virtual void emit_marker_effects();
     virtual void update_idle();
     virtual void update_attack();
-    TItemWeaponShot(TObject *parent, TItemData *item);
+    TItemWpnSpreadGun(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponShot();
+    virtual ~TItemWpnSpreadGun();
     s32 muzzle_joints[5]; // 0x1F8: get_joint_position joints of the shots (inferred name)
     s32 barrel_nodes[4];  // 0x20C: rotated by +/-barrel_angle in transform_model_node (inferred name)
     s32 slide_node;       // 0x21C: translated by slide_offset in transform_model_node (inferred name)

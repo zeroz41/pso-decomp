@@ -10,14 +10,14 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponYasminkov2000H::create(TItemData *item) {
+TItem *TItemWpnYasumuraShiki2::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponYasminkov2000H(tl_05, item);
+        return new TItemWpnYasumuraShiki2(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov2000H::TItemWeaponYasminkov2000H(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnYasumuraShiki2::TItemWpnYasumuraShiki2(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
@@ -27,9 +27,9 @@ TItemWeaponYasminkov2000H::TItemWeaponYasminkov2000H(TObject *parent, TItemData 
     slide.x = slide.y = slide.z = 0.0f;
 }
 
-TItemWeaponYasminkov2000H::~TItemWeaponYasminkov2000H() {}
+TItemWpnYasumuraShiki2::~TItemWpnYasumuraShiki2() {}
 
-void TItemWeaponYasminkov2000H::emit_marker_effects() {
+void TItemWpnYasumuraShiki2::emit_marker_effects() {
     Vec muzzle;
 
     slide_state = WEAPON_OPEN_STATE_OPENING;
@@ -37,7 +37,7 @@ void TItemWeaponYasminkov2000H::emit_marker_effects() {
     spawn_particle_effect(&muzzle, 9);
 }
 
-void TItemWeaponYasminkov2000H::update_weapon() {
+void TItemWpnYasumuraShiki2::update_weapon() {
     Vec dir;
     s32 angle[3];
     s32 a;
@@ -71,21 +71,21 @@ void TItemWeaponYasminkov2000H::update_weapon() {
     }
 }
 
-void TItemWeaponYasminkov2000H::update_attack() {
+void TItemWpnYasumuraShiki2::update_attack() {
     if (shown == 0) {
         shown = !shown;
         scale.x = scale.y = scale.z = 1.0f;
     }
 }
 
-void TItemWeaponYasminkov2000H::update_idle() {
+void TItemWpnYasumuraShiki2::update_idle() {
     if (shown == 1) {
         shown = !shown;
         scale.x = scale.y = scale.z = 1e-05f;
     }
 }
 
-void TItemWeaponYasminkov2000H::transform_model_node() {
+void TItemWpnYasumuraShiki2::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
         post_translate_matrix(&slide.x);

@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponMorningGlory : public TItemWeapon {
+class TItemWpnBarlog : public TItemWeapon {
 public:
     // No destructor of its own: the compiler's comes last in the TU.
-    TItemWeaponMorningGlory(TObject *parent, TItemData *item);
+    TItemWpnBarlog(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     virtual void draw_held_model();
     virtual void update_weapon();

@@ -125,7 +125,7 @@ enum weapon_group_id {
     WEAPON_GROUP_DOUBLE_CANNON = 0x30,
     WEAPON_GROUP_HUGE_BATTLE_FAN = 0x31,
     WEAPON_GROUP_TSUMIKIRI_J_SWORD = 0x32,
-    WEAPON_GROUP_SEALED_J_SWORD = 0x33, // TItemWeaponSealedJSword::use turns it into the Tsumikiri J-Sword
+    WEAPON_GROUP_SEALED_J_SWORD = 0x33, // TItemWpnSealNodachi::use turns it into the Tsumikiri J-Sword
     WEAPON_GROUP_RED_SWORD = 0x34,
     WEAPON_GROUP_CRAZY_TUNE = 0x35,
     WEAPON_GROUP_TWIN_CHAKRAM = 0x36,

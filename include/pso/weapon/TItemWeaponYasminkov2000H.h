@@ -9,16 +9,16 @@
 // update_idle show or shrink model node 2 (scale), emit_marker_effects
 // starts the slide and update_weapon moves slide.y and ejects a casing; the
 // model hook (slot 60) translates node 1 by slide. Made by
-// TItemWeaponYasminkov2000H::create.
-class TItemWeaponYasminkov2000H : public TItemWeapon {
+// TItemWpnYasumuraShiki2::create.
+class TItemWpnYasumuraShiki2 : public TItemWeapon {
 public:
     virtual void transform_model_node();
     virtual void update_idle();
     virtual void update_attack();
     virtual void update_weapon();
     virtual void emit_marker_effects();
-    virtual ~TItemWeaponYasminkov2000H();
-    TItemWeaponYasminkov2000H(TObject *parent, TItemData *item);
+    virtual ~TItemWpnYasumuraShiki2();
+    TItemWpnYasumuraShiki2(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     s32 shown; // 0x1F8: 1 while scale is full size (inferred name)
     Vec scale; // scale_current_matrix in transform_model_node

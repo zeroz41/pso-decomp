@@ -8,26 +8,26 @@
 #include "pso/weapon/TExplosionCollider.h"
 #include "AngleUnits.h"
 
-TItemWeaponNug2000Bazooka::~TItemWeaponNug2000Bazooka() {}
+TItemWpnBazookaR::~TItemWpnBazookaR() {}
 
 TItem *create_nug2000_bazooka(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponNug2000Bazooka(tl_05, item);
+        return new TItemWpnBazookaR(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBazookaR::TItemWpnBazookaR(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponNug2000Bazooka::emit_marker_effects() {
+void TItemWpnBazookaR::emit_marker_effects() {
     Vec origin;
     get_joint_position(1, &origin);
     fire_shot_at_target(&origin, second_model, 0);
 }
 
-void TItemWeaponNug2000Bazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnBazookaR::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->hit_effect = spawn_nug2000_hit_explosion;
     desc->wall_effect = spawn_nug2000_wall_explosion;
     desc->spin[0] = -ANGLE_DEGREES(90);

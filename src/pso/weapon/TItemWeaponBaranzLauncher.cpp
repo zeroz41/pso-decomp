@@ -10,16 +10,16 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-TItem *TItemWeaponBaranzLauncher::create(TItemData *item) {
+TItem *TItemWpnGyaranzo::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponBaranzLauncher(tl_05, item);
+        return new TItemWpnGyaranzo(tl_05, item);
     }
     return NULL;
 }
 
 TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life);
 
-TItemWeaponBaranzLauncher::TItemWeaponBaranzLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnGyaranzo::TItemWpnGyaranzo(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = baranz_launcher_create_shot;
     spin_speed = 0;
@@ -27,16 +27,16 @@ TItemWeaponBaranzLauncher::TItemWeaponBaranzLauncher(TObject *parent, TItemData 
     shot_speed = 7.0f;
 }
 
-TItemWeaponBaranzLauncher::~TItemWeaponBaranzLauncher() {}
+TItemWpnGyaranzo::~TItemWpnGyaranzo() {}
 
-void TItemWeaponBaranzLauncher::update_weapon() {
+void TItemWpnGyaranzo::update_weapon() {
     if (spin_speed > 0) {
         spin_speed -= ANGLE_DEGREES(12);
         rotation_y -= ANGLE_DEGREES(12);
     }
 }
 
-void TItemWeaponBaranzLauncher::emit_marker_effects() {
+void TItemWpnGyaranzo::emit_marker_effects() {
     Vec pos;
     spin_speed += ANGLE_DEGREES(60);
     if (is_model_shown()) {
@@ -52,7 +52,7 @@ void TItemWeaponBaranzLauncher::emit_marker_effects() {
 }
 
 // Baranz Launcher (inferred)
-void TItemWeaponBaranzLauncher::transform_model_node() {
+void TItemWpnGyaranzo::transform_model_node() {
     if (get_model_node_counter() == 1) {
         rotate_matrix_y(NULL, rotation_y);
     }

@@ -4,11 +4,11 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Same shape as TItemWeaponSRankLauncher; made by its weapon_factory_table entry.
-class TItemWeaponPhotonLauncher : public TItemWeapon {
+class TItemWpnBazooka : public TItemWeapon {
 public:
-    TItemWeaponPhotonLauncher(TObject *parent, TItemData *item);
+    TItemWpnBazooka(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item); // weapon_factory_table entry
-    virtual ~TItemWeaponPhotonLauncher();
+    virtual ~TItemWpnBazooka();
     virtual void transform_model_node();
     virtual void update_idle();
     virtual void emit_marker_effects();

@@ -5,18 +5,18 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponRabbitWand::create(TItemData *item) {
+TItem *TItemWpnRabbitCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponRabbitWand(tl_05, item);
+        return new TItemWpnRabbitCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRabbitWand::TItemWeaponRabbitWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnRabbitCane::TItemWpnRabbitCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponRabbitWand::~TItemWeaponRabbitWand() {}
+TItemWpnRabbitCane::~TItemWpnRabbitCane() {}
 
-void TItemWeaponRabbitWand::transform_model_node() {
+void TItemWpnRabbitCane::transform_model_node() {
     s32 player_list;
 
     player_list = get_model_node_counter();

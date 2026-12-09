@@ -4,10 +4,10 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // The weapon class whose emit_marker_effects launches TTecFoie.
-class TItemWeaponCaduceus : public TItemWeapon {
+class TItemWpnCaduseus : public TItemWeapon {
 public:
-    virtual ~TItemWeaponCaduceus();
-    TItemWeaponCaduceus(TObject *parent, TItemData *item);
+    virtual ~TItemWpnCaduseus();
+    TItemWpnCaduseus(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     virtual void emit_marker_effects();
 };

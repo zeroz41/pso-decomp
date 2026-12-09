@@ -18,24 +18,24 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItemWeaponPsychoWand::~TItemWeaponPsychoWand() {}
+TItemWpnPsychowand::~TItemWpnPsychowand() {}
 
-void TItemWeaponPsychoWand::on_unequipped() {
+void TItemWpnPsychowand::on_unequipped() {
     last_tp = -1;
 }
 
-void TItemWeaponPsychoWand::on_equipped() {
+void TItemWpnPsychowand::on_equipped() {
     last_tp = -1;
 }
 
-TItem *TItemWeaponPsychoWand::create(TItemData *item) {
+TItem *TItemWpnPsychowand::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPsychoWand(tl_05, item);
+        return new TItemWpnPsychowand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnPsychowand::TItemWpnPsychowand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_z = 0;
     extension = 0.0f;
@@ -45,21 +45,21 @@ TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) :
     targets.count = 0;
 }
 
-void TItemWeaponPsychoWand::update_attack() {
+void TItemWpnPsychowand::update_attack() {
     ::approach_value(&extension, -2.0f, 0.0f);
     if (extension == 0.0f) {
         ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(10), 0);
     }
 }
 
-void TItemWeaponPsychoWand::update_idle() {
+void TItemWpnPsychowand::update_idle() {
     ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(5), ANGLE_DEGREES(60));
     if (rotation_z == ANGLE_DEGREES(60)) {
         ::approach_value(&extension, 0.5f, 6.0f);
     }
 }
 
-void TItemWeaponPsychoWand::transform_model_node() {
+void TItemWpnPsychowand::transform_model_node() {
     switch (get_model_node_counter()) {
     case 2:
         rotate_matrix_z(NULL, rotation_z);
@@ -78,7 +78,7 @@ void TItemWeaponPsychoWand::transform_model_node() {
     }
 }
 
-void TItemWeaponPsychoWand::emit_marker_effects() {
+void TItemWpnPsychowand::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 4);
     }
@@ -89,7 +89,7 @@ void TItemWeaponPsychoWand::emit_marker_effects() {
     update_active_game_effect();
 }
 
-void TItemWeaponPsychoWand::update_weapon() {
+void TItemWpnPsychowand::update_weapon() {
     s16 tp;
     s16 spent;
 
@@ -106,7 +106,7 @@ void TItemWeaponPsychoWand::update_weapon() {
     }
 }
 
-void TItemWeaponPsychoWand::psycho_wand_roll_extra() {
+void TItemWpnPsychowand::psycho_wand_roll_extra() {
     CapturedTargetList *lockon_targets;
     CapturedTarget *target;
 
@@ -125,7 +125,7 @@ void TItemWeaponPsychoWand::psycho_wand_roll_extra() {
     send_activate_effect(3.0f * ((1.0f / 32768.0f) * (f32)rand()));
 }
 
-void TItemWeaponPsychoWand::activate_effect(s32 effect) {
+void TItemWpnPsychowand::activate_effect(s32 effect) {
     if (owner != NULL && is_current_area_item_enabled()) {
         if (get_current_floor() == owner->get_floor()) {
             switch (effect) {

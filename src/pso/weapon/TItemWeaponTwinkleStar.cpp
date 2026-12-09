@@ -6,30 +6,30 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponTwinkleStar::create(TItemData *item) {
+TItem *TItemWpnStarCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponTwinkleStar(tl_05, item);
+        return new TItemWpnStarCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinkleStar::TItemWeaponTwinkleStar(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnStarCane::TItemWpnStarCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     star_angle = 0;
 }
 
-TItemWeaponTwinkleStar::~TItemWeaponTwinkleStar() {}
+TItemWpnStarCane::~TItemWpnStarCane() {}
 
-void TItemWeaponTwinkleStar::emit_marker_effects() {
+void TItemWpnStarCane::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn_pair(tl_05, this, 2, 4);
     }
 }
 
-void TItemWeaponTwinkleStar::update_weapon() {
+void TItemWpnStarCane::update_weapon() {
     star_angle += ANGLE_DEGREES(18);
 }
 
-void TItemWeaponTwinkleStar::transform_model_node() {
+void TItemWpnStarCane::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
         begin_effect_render();

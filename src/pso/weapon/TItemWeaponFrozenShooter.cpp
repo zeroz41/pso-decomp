@@ -19,14 +19,14 @@ TItemTimerEventFreezeCurse::TItemTimerEventFreezeCurse(TItemHeapObject *parent, 
     chance = rate;
 }
 
-TItem *TItemWeaponFrozenShooter::create(TItemData *item) {
+TItem *TItemWpnFreezeBeam::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponFrozenShooter(tl_05, item);
+        return new TItemWpnFreezeBeam(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnFreezeBeam::TItemWpnFreezeBeam(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     if (get_item_index() == 1) {
         hits = 10;
@@ -38,16 +38,16 @@ TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, TItemData *i
     skip_freeze = 0;
 }
 
-TItemWeaponFrozenShooter::~TItemWeaponFrozenShooter() {}
+TItemWpnFreezeBeam::~TItemWpnFreezeBeam() {}
 
 // Starts the freeze curse timer on the equip effect objects.
-void TItemWeaponFrozenShooter::on_equipped() {
+void TItemWpnFreezeBeam::on_equipped() {
     if (effect_objects != NULL) {
         new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
     }
 }
 
-void TItemWeaponFrozenShooter::emit_marker_effects() {
+void TItemWpnFreezeBeam::emit_marker_effects() {
     Vec point;
     Vec *p;
     get_gun_point(&point);
@@ -65,7 +65,7 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
 
 void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity);
 
-void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnFreezeBeam::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     if (skip_freeze == 0) {
         desc->hit_effect = frozen_shooter_freeze_hit;
     }

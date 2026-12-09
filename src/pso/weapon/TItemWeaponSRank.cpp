@@ -18,14 +18,14 @@ extern "C" {
 TObjAction *resolve_hittable_target(s32, s32);
 }
 
-TItem *TItemWeaponSRank::create(TItemData *item) {
+TItem *TItemWpnOriginalName::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRank(tl_05, item);
+        return new TItemWpnOriginalName(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRank::TItemWeaponSRank(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnOriginalName::TItemWpnOriginalName(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     kind = (kind_id)get_item_index();
     switch (kind) {
@@ -80,9 +80,9 @@ TItemWeaponSRank::TItemWeaponSRank(TObject *parent, TItemData *item) : TItemWeap
     }
 }
 
-TItemWeaponSRank::~TItemWeaponSRank() {}
+TItemWpnOriginalName::~TItemWpnOriginalName() {}
 
-void TItemWeaponSRank::on_equipped() {
+void TItemWpnOriginalName::on_equipped() {
     switch (kind) {
     case KIND_HP_REGENERATION:
         new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
@@ -93,7 +93,7 @@ void TItemWeaponSRank::on_equipped() {
     }
 }
 
-void TItemWeaponSRank::emit_marker_effects() {
+void TItemWpnOriginalName::emit_marker_effects() {
     Vec gun_point;
     s32 attack_flags;
     start_attack_effect();
@@ -119,8 +119,8 @@ void TItemWeaponSRank::emit_marker_effects() {
     }
 }
 
-void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind, f32 scale,
-                                   s32 body) {
+void TItemWpnOriginalName::deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind,
+                                       f32 scale, s32 body) {
     TObjPlayer *player;
     if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
@@ -142,7 +142,7 @@ void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjAction *target, pla
     }
 }
 
-void TItemWeaponSRank::send_srank_stat_extra(TObjAction *target, s32 body) {
+void TItemWpnOriginalName::send_srank_stat_extra(TObjAction *target, s32 body) {
     TObjAction *obj = target;
     TObjPlayer *sender;
     DirectAttackPayload t1;
@@ -167,7 +167,7 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjAction *target, s32 body) {
     }
 }
 
-void TItemWeaponSRank::send_srank_stat_extra_to_locks() {
+void TItemWpnOriginalName::send_srank_stat_extra_to_locks() {
     CapturedTargetList *lockon_targets = owner->get_lockon_targets();
     s32 i;
     CapturedTarget *e;

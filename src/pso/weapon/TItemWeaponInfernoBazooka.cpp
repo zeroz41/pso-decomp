@@ -23,11 +23,11 @@
 #include <ginja/MatrixOps.h>
 #include "AngleUnits.h"
 
-void TItemWeaponInfernoBazooka::emit_marker_effects() {
+void TItemWpnSpreadGunB::emit_marker_effects() {
     recoil_state = BAZOOKA_RECOIL_SLIDING_BACK;
 }
 
-TItemWeaponInfernoBazooka::~TItemWeaponInfernoBazooka() {}
+TItemWpnSpreadGunB::~TItemWpnSpreadGunB() {}
 
 void expire_weapon_casing(TObject *p) {
     p->queue_destruction();
@@ -35,14 +35,14 @@ void expire_weapon_casing(TObject *p) {
 
 TWeaponCasing::~TWeaponCasing() {}
 
-TItem *TItemWeaponInfernoBazooka::create(TItemData *item) {
+TItem *TItemWpnSpreadGunB::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponInfernoBazooka(tl_05, item);
+        return new TItemWpnSpreadGunB(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnSpreadGunB::TItemWpnSpreadGunB(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = BAZOOKA_RECOIL_AT_REST;
@@ -51,7 +51,7 @@ TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, TItemData 
     shot_speed = 15.0f;
 }
 
-void TItemWeaponInfernoBazooka::update_weapon() {
+void TItemWpnSpreadGunB::update_weapon() {
     s32 ang;
     Vec v;
     s32 rotation[3];
@@ -76,7 +76,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     }
 }
 
-void TItemWeaponInfernoBazooka::transform_model_node() {
+void TItemWpnSpreadGunB::transform_model_node() {
     if (get_model_node_counter() == 1) {
         translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }

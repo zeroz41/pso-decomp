@@ -12,20 +12,20 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
-TItemWeaponSRankSlicer::~TItemWeaponSRankSlicer() {}
+TItemWpnOnSlicer::~TItemWpnOnSlicer() {}
 
 TItem *create_s_rank_slicer_weapon(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankSlicer(tl_05, item);
+        return new TItemWpnOnSlicer(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankSlicer::TItemWeaponSRankSlicer(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnSlicer::TItemWpnOnSlicer(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponSRankSlicer::emit_marker_effects() {
+void TItemWpnOnSlicer::emit_marker_effects() {
     SlicerLaunchState tec;
     debug_weapon_attack_hook();
     init_slicer_launch_state(&tec);

@@ -6,34 +6,34 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDragonsClaw::create(TItemData *item) {
+TItem *TItemWpnDragonClaw::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDragonsClaw(tl_05, item);
+        return new TItemWpnDragonClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnDragonClaw::TItemWpnDragonClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 6, 5);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(13);
 }
 
-TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
+TItemWpnDragonClaw::~TItemWpnDragonClaw() {}
 
-void TItemWeaponDragonsClaw::on_equipped() {
+void TItemWpnDragonClaw::on_equipped() {
     this->roll_technique();
     this->roll_technique();
 }
 
-void TItemWeaponDragonsClaw::draw_held_model() {
+void TItemWpnDragonClaw::draw_held_model() {
     draw_weapon_at_joint(49);
     update_trail_slot(0);
     update_trail_slot(1);
     update_trail_slot(2);
 }
 
-void TItemWeaponDragonsClaw::emit_marker_effects() {
+void TItemWpnDragonClaw::emit_marker_effects() {
     Vec origin;
     TObjPlayer *owner;
 

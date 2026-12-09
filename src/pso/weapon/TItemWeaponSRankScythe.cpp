@@ -8,20 +8,20 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItemWeaponSRankScythe::~TItemWeaponSRankScythe() {}
+TItemWpnOnScythe::~TItemWpnOnScythe() {}
 
-TItem *TItemWeaponSRankScythe::create(TItemData *item) {
+TItem *TItemWpnOnScythe::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankScythe(tl_05, item);
+        return new TItemWpnOnScythe(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnScythe::TItemWpnOnScythe(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     rotation = 0;
 }
 
-void TItemWeaponSRankScythe::update_attack() {
+void TItemWpnOnScythe::update_attack() {
     s32 flag;
     s32 ok;
     s32 lo;
@@ -67,12 +67,12 @@ void TItemWeaponSRankScythe::update_attack() {
     }
 }
 
-void TItemWeaponSRankScythe::transform_model_node() {
+void TItemWpnOnScythe::transform_model_node() {
     if (get_model_node_counter() == 0) {
         rotate_matrix_z(NULL, rotation);
     }
 }
 
-void TItemWeaponSRankScythe::update_idle() {
+void TItemWpnOnScythe::update_idle() {
     rotation = 0;
 }

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankLauncher : public TItemWeaponSRank {
+class TItemWeaponSRankLauncher : public TItemWpnOriginalName {
 public:
     TItemWeaponSRankLauncher(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item); // weapon_factory_table entry

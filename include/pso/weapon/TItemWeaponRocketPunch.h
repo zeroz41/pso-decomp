@@ -4,12 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/data/FlagWord.h"
 
-// The ROCKET PUNCH, weapon type 0x47 (weapon_factory_table: TItemWeaponRocketPunch::create).
+// The ROCKET PUNCH, weapon type 0x47 (weapon_factory_table: TItemWpnRocketPunch::create).
 // Each attack fires both fists as TItemShootRocketPunch shots (rocket_punch_create_shot).
-class TItemWeaponRocketPunch : public TItemWeapon {
+class TItemWpnRocketPunch : public TItemWeapon {
 public:
-    TItemWeaponRocketPunch(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponRocketPunch();
+    TItemWpnRocketPunch(TObject *parent, TItemData *item);
+    virtual ~TItemWpnRocketPunch();
     static TItem *create(TItemData *item);
     virtual void transform_model_node();
     virtual void draw_held_model();
@@ -21,7 +21,7 @@ public:
     Vec shot_origins[2];  // the two fists' joint 1, where launch_shot starts
 };
 
-LAYOUT_ASSERT(TItemWeaponRocketPunch_size, sizeof(TItemWeaponRocketPunch) == 0x214);
+LAYOUT_ASSERT(TItemWpnRocketPunch_size, sizeof(TItemWpnRocketPunch) == 0x214);
 
 // Clears punch_flags 2 when a fist comes back (TItemAttacker::spawn_item_timer).
 void rocket_punch_return_timer(TObject *weapon);

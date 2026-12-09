@@ -6,22 +6,22 @@
 #include "pso/weapon/TItemWeaponMonkeyKingBar.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponHeartOfPoumn::create(TItemData *item) {
+TItem *TItemWpnNaganoClaw::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponHeartOfPoumn(tl_05, item);
+        return new TItemWpnNaganoClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnNaganoClaw::TItemWpnNaganoClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 1, 2);
     set_weapon_trail_joints(this, 3, 3, 4);
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-TItemWeaponHeartOfPoumn::~TItemWeaponHeartOfPoumn() {}
+TItemWpnNaganoClaw::~TItemWpnNaganoClaw() {}
 
-void TItemWeaponHeartOfPoumn::draw_held_model() {
+void TItemWpnNaganoClaw::draw_held_model() {
     NJS_OBJECT *saved_model;
     draw_weapon_at_joint(49);
     update_trail_slot(0);

@@ -4,11 +4,11 @@
 #include "pso/weapon/TItemWeapon.h"
 #include <dolphin/mtx/GeoTypes.h>
 
-class TItemWeaponMonkeyKingBar : public TItemWeapon {
+class TItemWpnNyoibou : public TItemWeapon {
 public:
-    TItemWeaponMonkeyKingBar(TObject *parent, TItemData *item);
+    TItemWpnNyoibou(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponMonkeyKingBar();
+    virtual ~TItemWpnNyoibou();
     virtual void transform_model_node();
     virtual void update_idle();
     virtual void update_attack();

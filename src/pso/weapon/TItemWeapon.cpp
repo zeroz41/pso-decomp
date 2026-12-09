@@ -486,7 +486,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
     return launched;
 }
 
-void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
+void TItemWpnWindCane::for_each_target_in_range(f32 range) {
     TObjAction *target;
     u16 uid;
     CapturedTargetList *lockon_targets;
@@ -513,7 +513,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     }
 }
 
-void TItemWeaponPartisan::apply_scale_if_active(f32 damage_scale) {
+void TItemWpnPartisan::apply_scale_if_active(f32 damage_scale) {
     if (this->is_active_in_game()) {
         this->remap_extra_attack_type();
         owner->deliver_attack_hits(damage_scale);

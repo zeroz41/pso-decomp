@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponDarkFlow : public TItemWeapon {
+class TItemWpnDarkFlow : public TItemWeapon {
 public:
-    TItemWeaponDarkFlow(TObject *parent, TItemData *item);
+    TItemWpnDarkFlow(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponDarkFlow();
+    virtual ~TItemWpnDarkFlow();
     virtual void emit_marker_effects();
     virtual void update_weapon();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);

@@ -9,20 +9,20 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/player/CapturedTargetList.h"
 
-TItemWeaponMagicalPiece::~TItemWeaponMagicalPiece() {}
+TItemWpnMagicalPiece::~TItemWpnMagicalPiece() {}
 
-TItem *TItemWeaponMagicalPiece::create(TItemData *item) {
+TItem *TItemWpnMagicalPiece::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMagicalPiece(tl_05, item);
+        return new TItemWpnMagicalPiece(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMagicalPiece::TItemWpnMagicalPiece(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponMagicalPiece::emit_marker_effects() {
+void TItemWpnMagicalPiece::emit_marker_effects() {
     Vec pos;
     CapturedTargetList *lockon_targets;
     get_joint_position(2, &pos);

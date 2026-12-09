@@ -6,12 +6,12 @@
 struct ActorBodyHit;
 
 // The NUG2000-Bazooka (WEAPON_GROUP_NUG2000_BAZOOKA): one shot from joint 1 that explodes where it hits.
-class TItemWeaponNug2000Bazooka : public TItemWeapon {
+class TItemWpnBazookaR : public TItemWeapon {
 public:
-    virtual ~TItemWeaponNug2000Bazooka();
+    virtual ~TItemWpnBazookaR();
     virtual void emit_marker_effects();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
-    TItemWeaponNug2000Bazooka(TObject *parent, TItemData *item);
+    TItemWpnBazookaR(TObject *parent, TItemData *item);
 };
 
 TItem *create_nug2000_bazooka(TItemData *item);

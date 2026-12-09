@@ -4,12 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Needle-shooting weapon class (old ctor name init_state_2): fires five
-// needles from joint 1. Made by TItemWeaponSpreadNeedle::create.
-class TItemWeaponSpreadNeedle : public TItemWeapon {
+// needles from joint 1. Made by TItemWpnSpreadNeedle::create.
+class TItemWpnSpreadNeedle : public TItemWeapon {
 public:
-    virtual ~TItemWeaponSpreadNeedle();
+    virtual ~TItemWpnSpreadNeedle();
     virtual void emit_marker_effects();
-    TItemWeaponSpreadNeedle(TObject *parent, TItemData *item);
+    TItemWpnSpreadNeedle(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

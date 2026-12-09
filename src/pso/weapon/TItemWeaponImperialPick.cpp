@@ -9,20 +9,20 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponImperialPick::create(TItemData *item) {
+TItem *TItemWpnPickel::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponImperialPick(tl_05, item);
+        return new TItemWpnPickel(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnPickel::TItemWpnPickel(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
 }
 
-TItemWeaponImperialPick::~TItemWeaponImperialPick() {}
+TItemWpnPickel::~TItemWpnPickel() {}
 
-void TItemWeaponImperialPick::update_attack() {
+void TItemWpnPickel::update_attack() {
     s32 flag;
     s32 ok;
     s32 lo;
@@ -68,11 +68,11 @@ void TItemWeaponImperialPick::update_attack() {
     }
 }
 
-void TItemWeaponImperialPick::update_idle() {
+void TItemWpnPickel::update_idle() {
     rotation_z = 0;
 }
 
-void TItemWeaponImperialPick::transform_model_node() {
+void TItemWpnPickel::transform_model_node() {
     if (get_model_node_counter() == 0) {
         rotate_matrix_z(NULL, rotation_z);
     }

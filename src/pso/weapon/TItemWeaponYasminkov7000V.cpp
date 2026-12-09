@@ -14,14 +14,14 @@
 #include "AngleUnits.h"
 
 // Yasminkov 7000V (inferred)
-TItem *TItemWeaponYasminkov7000V::create(TItemData *item) {
+TItem *TItemWpnYasuShotGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponYasminkov7000V(tl_05, item);
+        return new TItemWpnYasuShotGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnYasuShotGun::TItemWpnYasuShotGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
@@ -29,16 +29,16 @@ TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData 
     model_offset.x = model_offset.y = model_offset.z = 0.0f;
 }
 
-TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {}
+TItemWpnYasuShotGun::~TItemWpnYasuShotGun() {}
 
-void TItemWeaponYasminkov7000V::emit_marker_effects() {
+void TItemWpnYasuShotGun::emit_marker_effects() {
     Vec muzzle;
     this->state = WEAPON_OPEN_STATE_OPENING;
     get_gun_point(&muzzle);
     spawn_particle_effect(&muzzle, 9);
 }
 
-void TItemWeaponYasminkov7000V::update_weapon() {
+void TItemWpnYasuShotGun::update_weapon() {
     Vec casing_velocity;
     s32 casing_angles[3];
     s32 angle;
@@ -73,7 +73,7 @@ void TItemWeaponYasminkov7000V::update_weapon() {
     }
 }
 
-void TItemWeaponYasminkov7000V::transform_model_node() {
+void TItemWpnYasuShotGun::transform_model_node() {
     if (get_model_node_counter() == 1) {
         post_translate_matrix(&this->model_offset.x);
     }

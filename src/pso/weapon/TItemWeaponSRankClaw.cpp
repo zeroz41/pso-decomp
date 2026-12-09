@@ -4,20 +4,20 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponSRankClaw::~TItemWeaponSRankClaw() {}
+TItemWpnOnClaw::~TItemWpnOnClaw() {}
 
-TItem *TItemWeaponSRankClaw::create(TItemData *item) {
+TItem *TItemWpnOnClaw::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankClaw(tl_05, item);
+        return new TItemWpnOnClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankClaw::TItemWeaponSRankClaw(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnClaw::TItemWpnOnClaw(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-void TItemWeaponSRankClaw::draw_held_model() {
+void TItemWpnOnClaw::draw_held_model() {
     draw_weapon_at_joint(49);
     update_trail_slot(0);
     update_trail_slot(1);

@@ -6,31 +6,31 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDemolitionComet::create(TItemData *item) {
+TItem *TItemWpnBenkei::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDemolitionComet(tl_05, item);
+        return new TItemWpnBenkei(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDemolitionComet::TItemWeaponDemolitionComet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBenkei::TItemWpnBenkei(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     z_offset = 0.0f;
     alpha_offset = 1.0f;
 }
 
-TItemWeaponDemolitionComet::~TItemWeaponDemolitionComet() {}
+TItemWpnBenkei::~TItemWpnBenkei() {}
 
-void TItemWeaponDemolitionComet::update_attack() {
+void TItemWpnBenkei::update_attack() {
     ::approach_value(&z_offset, -1.0f, 0.0f);
     ::approach_value(&alpha_offset, 0.2f, 0.0f);
 }
 
-void TItemWeaponDemolitionComet::update_idle() {
+void TItemWpnBenkei::update_idle() {
     ::approach_value(&z_offset, 0.5f, 5.0f);
     ::approach_value(&alpha_offset, -0.1f, -1.0f);
 }
 
-void TItemWeaponDemolitionComet::transform_model_node() {
+void TItemWpnBenkei::transform_model_node() {
     switch (get_model_node_counter()) {
     case 2: {
         NJS_ARGB color = { alpha_offset, 0.0f, 0.0f, 0.0f };

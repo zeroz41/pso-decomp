@@ -24,16 +24,16 @@ CapturedTargetList::CapturedTargetList() {
     clear_lockon_list();
 }
 
-TItemWeaponHeavenPunisher::~TItemWeaponHeavenPunisher() {}
+TItemWpnOriginalShot::~TItemWpnOriginalShot() {}
 
 TItem *create_heaven_punisher(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponHeavenPunisher(tl_05, item);
+        return new TItemWpnOriginalShot(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnOriginalShot::TItemWpnOriginalShot(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
@@ -52,7 +52,7 @@ u32 *copy_attack_targets(u32 *dst, u32 *src) {
     return dst;
 }
 
-void TItemWeaponHeavenPunisher::emit_marker_effects() {
+void TItemWpnOriginalShot::emit_marker_effects() {
     Vec origin;
     s32 effect;
     if (is_special_attack()) {
@@ -69,7 +69,7 @@ void TItemWeaponHeavenPunisher::emit_marker_effects() {
     this->launch_shot(&origin, 0, 0, 1);
 }
 
-void TItemWeaponHeavenPunisher::heaven_punisher_strike_locks() {
+void TItemWpnOriginalShot::heaven_punisher_strike_locks() {
     Vec muzzle;
     s32 v;
     s32 i;
@@ -86,7 +86,7 @@ void TItemWeaponHeavenPunisher::heaven_punisher_strike_locks() {
     }
 }
 
-void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
+void TItemWpnOriginalShot::activate_effect(s32 effect_variant) {
     if (owner != NULL) {
         if (is_current_area_item_enabled()) {
             if (get_current_floor() == owner->get_floor()) {

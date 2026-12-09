@@ -6,16 +6,16 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
 
-TItemWeaponEggBlaster::~TItemWeaponEggBlaster() {}
+TItemWpnEggman::~TItemWpnEggman() {}
 
-TItem *TItemWeaponEggBlaster::create(TItemData *item) {
+TItem *TItemWpnEggman::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponEggBlaster(tl_05, item);
+        return new TItemWpnEggman(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponEggBlaster::TItemWeaponEggBlaster(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnEggman::TItemWpnEggman(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = spawn_shoot_particle_9f;
     shot_speed = 11.0f;
 }

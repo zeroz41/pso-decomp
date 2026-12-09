@@ -4,12 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Weapon class (old ctor name init_variant_34), made by
-// TItemWeaponMagicalPiece::create.
-class TItemWeaponMagicalPiece : public TItemWeapon {
+// TItemWpnMagicalPiece::create.
+class TItemWpnMagicalPiece : public TItemWeapon {
 public:
-    virtual ~TItemWeaponMagicalPiece();
+    virtual ~TItemWpnMagicalPiece();
     virtual void emit_marker_effects();
-    TItemWeaponMagicalPiece(TObject *parent, TItemData *item);
+    TItemWpnMagicalPiece(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

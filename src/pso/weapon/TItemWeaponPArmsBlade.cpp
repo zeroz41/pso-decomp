@@ -7,28 +7,28 @@
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
 
-s16 TItemWeaponPArmsBlade::get_photon_color_id() {
+s16 TItemWpnPArms::get_photon_color_id() {
     return this->photon_color_id;
 }
 
-void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) {
+void TItemWpnPArms::set_photon_color_id(s16 v) {
     this->photon_color_id = v;
 }
 
-TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
+TItemWpnPArms::~TItemWpnPArms() {}
 
-TItem *TItemWeaponPArmsBlade::create(TItemData *item) {
+TItem *TItemWpnPArms::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPArmsBlade(tl_05, item);
+        return new TItemWpnPArms(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnPArms::TItemWpnPArms(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-void TItemWeaponPArmsBlade::draw_held_model() {
+void TItemWpnPArms::draw_held_model() {
     s32 saved = get_photon_color_id();
     NJS_OBJECT *saved_model = item_model;
     if (is_rand_below_threshold() == 0) {
@@ -54,7 +54,7 @@ void TItemWeaponPArmsBlade::draw_held_model() {
     set_photon_color_id(saved);
 }
 
-s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
+s32 TItemWpnPArms::is_rand_below_threshold() {
     if ((1.0f / 32768.0f) * (f32)rand() < 0.3f) {
         return 0;
     }

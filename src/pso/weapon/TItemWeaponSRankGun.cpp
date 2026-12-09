@@ -5,15 +5,15 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponSRankGun::~TItemWeaponSRankGun() {}
+TItemWpnOnHandGun::~TItemWpnOnHandGun() {}
 
-TItem *TItemWeaponSRankGun::create(TItemData *item) {
+TItem *TItemWpnOnHandGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankGun(tl_05, item);
+        return new TItemWpnOnHandGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankGun::TItemWeaponSRankGun(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnHandGun::TItemWpnOnHandGun(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
 }

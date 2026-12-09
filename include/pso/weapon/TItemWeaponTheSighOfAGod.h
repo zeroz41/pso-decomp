@@ -6,13 +6,13 @@
 
 // Weapon class (old ctor name TObjPlayer::initialize_effect_object):
 // its special casts Gizonde from joint 0 at the owner's captured targets. Made by
-// TItemWeaponTheSighOfAGod::create.
-class TItemWeaponTheSighOfAGod : public TItemWeapon {
+// TItemWpnThunderCane::create.
+class TItemWpnThunderCane : public TItemWeapon {
 public:
-    virtual ~TItemWeaponTheSighOfAGod();
+    virtual ~TItemWpnThunderCane();
     virtual void on_equipped();
     virtual void emit_marker_effects();
-    TItemWeaponTheSighOfAGod(TObject *parent, TItemData *item);
+    TItemWpnThunderCane(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     Vec cast_point;           // 0x1F8: joint 0, where Gizonde starts (inferred name)
     TargetCursorList targets; // 0x204: Gizonde's targets

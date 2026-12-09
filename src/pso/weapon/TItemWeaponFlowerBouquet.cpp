@@ -6,18 +6,18 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponFlowerBouquet::create(TItemData *item) {
+TItem *TItemWpnBouquet::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponFlowerBouquet(tl_05, item);
+        return new TItemWpnBouquet(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlowerBouquet::TItemWeaponFlowerBouquet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnBouquet::TItemWpnBouquet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponFlowerBouquet::~TItemWeaponFlowerBouquet() {}
+TItemWpnBouquet::~TItemWpnBouquet() {}
 
-void TItemWeaponFlowerBouquet::emit_marker_effects() {
+void TItemWpnBouquet::emit_marker_effects() {
     Vec muzzle;
 
     get_joint_position(1, &muzzle);

@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponDemolitionComet : public TItemWeapon {
+class TItemWpnBenkei : public TItemWeapon {
 public:
-    TItemWeaponDemolitionComet(TObject *parent, TItemData *item);
+    TItemWpnBenkei(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponDemolitionComet();
+    virtual ~TItemWpnBenkei();
     virtual void update_attack();
     virtual void update_idle();
     virtual void transform_model_node();

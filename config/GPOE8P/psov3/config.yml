@@ -574,7 +574,7 @@ force_active:
   - TItemTexLoad_class_name
   - TItemTexLoad_name
   - set__18TItemTimerCallbackFP7TObjectPFP7TObject_v
-  - __ct__19TItemWeaponPartisanFP7TObjectP9TItemData
+  - __ct__16TItemWpnPartisanFP7TObjectP9TItemData
   - name__5TItem
   - on_judgment_closed__17TJudgmentSequenceFP15TShopWindowBase
   - on_judgment_item_window_state_8__FP15TShopWindowBase
@@ -1423,14 +1423,14 @@ force_active:
   - copy_ezrope_collider__FP18TObjEZRopeColliderP18TObjEZRopeCollider
   - copy_ezrope_end__FP13TObjEZRopeEndP13TObjEZRopeEnd
   - copy_ezrope_segment__FP17TObjEZRopeSegmentP17TObjEZRopeSegment
-  - __ct__26TItemWeaponWokOfAkikosShopFP7TObjectP9TItemData
+  - __ct__22TItemWpnChineseFlypan2FP7TObjectP9TItemData
   - __dt__20TItemFollowStarLightFv
-  - __ct__20TItemWeaponEvilCurstFP7TObjectP9TItemData
-  - __ct__23TItemWeaponDoubleCannonFP7TObjectP9TItemData
-  - __ct__21TItemWeaponLavisBladeFP7TObjectP9TItemData
-  - __ct__21TItemWeaponPArmsBladeFP7TObjectP9TItemData
-  - __ct__21TItemShootRocketPunchFP22TItemWeaponRocketPunchPC3VecPC3Vecf
-  - __ct__23TItemWeaponSealedJSwordFP7TObjectP9TItemData
+  - __ct__17TItemWpnDevilCaneFP7TObjectP9TItemData
+  - __ct__19TItemWpnDoubleCanonFP7TObjectP9TItemData
+  - __ct__18TItemWpnLavisBladeFP7TObjectP9TItemData
+  - __ct__13TItemWpnPArmsFP7TObjectP9TItemData
+  - __ct__21TItemShootRocketPunchFP19TItemWpnRocketPunchPC3VecPC3Vecf
+  - __ct__19TItemWpnSealNodachiFP7TObjectP9TItemData
   - __as__13ActionPaletteFRC13ActionPalette
   - collect_body_contacts__FP16CollisionBodySetll
   - set_hit_actor_slot__FiP9TObjColli
@@ -1475,7 +1475,7 @@ force_active:
   - draw_model_tinted_opaque__17TAdChrSelPlayerGCFP10NJS_OBJECTP25CharacterAppearanceFields
   - boss7_run_task_stub__Fv
   - draw_boss4_zako_entries
-  - __ct__21TItemWeaponDarkBridgeFP7TObjectP9TItemData
+  - __ct__19TItemWpnOrgaFlowRodFP7TObjectP9TItemData
   - is_button_enabled__16PlayerPadBindingFl
   - __dt__13PalettexStateFv
   - __ct__21TEquippedItemDrawTaskFP7TObject
@@ -1842,8 +1842,8 @@ force_active:
   - __ct__19TItemToolTrapVisionFP7TObjectP9TItemData
   - __ct__16TItemToolGrinderFP7TObjectP9TItemData
   - __ct__20TItemFollowStarLightFP7TObjectll
-  - __ct__18TItemWeaponMechgunFP7TObjectP9TItemData
-  - __ct__25TItemWeaponYasminkov7000VFP7TObjectP9TItemData
+  - __ct__18TItemWpnMachineGunFP7TObjectP9TItemData
+  - __ct__19TItemWpnYasuShotGunFP7TObjectP9TItemData
   - __ct__10TQuestTaskFP7TObjectPCc
   - __ct__10TQuestTaskFP7TObjectPCc18quest_manager_kind
   - __ct__10TQuestTaskFP7TObjectPvl
@@ -2225,8 +2225,8 @@ force_active:
   - __dt__19TItemEffEquipAnchorFv
   - __dt__19TItemEffShieldPulseFv
   - __dt__18TItemEffShieldAuraFv
-  - __dt__18TItemWeaponMechgunFv
-  - __dt__25TItemWeaponHeavenPunisherFv
+  - __dt__18TItemWpnMachineGunFv
+  - __dt__20TItemWpnOriginalShotFv
   - __dt__13TItemToolMateFv
   - __dt__16TItemToolMagCellFv
   - __dt__21TItemToolMoonAtomizerFv
@@ -2240,71 +2240,71 @@ force_active:
   - __dt__19TItemTrapVisionTaskFv
   - __dt__19TItemToolTrapVisionFv
   - __dt__16TItemToolGrinderFv
-  - __dt__21TItemWeaponSpecialGunFv
-  - __dt__22TItemWeaponPlantainFanFv
+  - __dt__16TItemWpnAnoRifleFv
+  - __dt__16TItemWpnBasyoSenFv
   - __dt__25TItemShootPlantainHugeFanFv
-  - __dt__25TItemWeaponHildebearsCaneFv
-  - __dt__22TItemWeaponBelraCannonFv
-  - __dt__24TItemWeaponHugeBattleFanFv
-  - __dt__20TItemWeaponGuldMillaFv
-  - __dt__17TItemWeaponDaggerFv
-  - __dt__25TItemWeaponHildebluesCaneFv
-  - __dt__24TItemWeaponFlowerBouquetFv
-  - __dt__16TItemWeaponBroomFv
-  - __dt__15TItemWeaponWandFv
-  - __dt__23TItemWeaponPanthersClawFv
-  - __dt__24TItemWeaponBringersRifleFv
-  - __dt__20TItemWeaponChainSawdFv
-  - __dt__27TItemWeaponBranchOfPakupakuFv
-  - __dt__24TItemWeaponStrikerOfChaoFv
-  - __dt__26TItemWeaponWokOfAkikosShopFv
-  - __dt__15TItemWeaponClawFv
-  - __dt__23TItemWeaponMeteorCudgelFv
-  - __dt__24TItemWeaponSorcerersCaneFv
-  - __dt__26TItemWeaponDelsabersBusterFv
-  - __dt__20TItemWeaponEvilCurstFv
+  - __dt__16TItemWpnBearCaneFv
+  - __dt__18TItemWpnBerlaCanonFv
+  - __dt__18TItemWpnBigHarisenFv
+  - __dt__19TItemWpnBindMechGunFv
+  - __dt__13TItemWpnBladeFv
+  - __dt__16TItemWpnBlueCaneFv
+  - __dt__15TItemWpnBouquetFv
+  - __dt__13TItemWpnBroomFv
+  - __dt__12TItemWpnCaneFv
+  - __dt__15TItemWpnCatHandFv
+  - __dt__16TItemWpnCBringerFv
+  - __dt__16TItemWpnChainSawFv
+  - __dt__18TItemWpnChaoBranchFv
+  - __dt__16TItemWpnChaoCaneFv
+  - __dt__22TItemWpnChineseFlypan2Fv
+  - __dt__12TItemWpnClawFv
+  - __dt__12TItemWpnClubFv
+  - __dt__15TItemWpnCSorcerFv
+  - __dt__16TItemWpnDelsabreFv
+  - __dt__17TItemWpnDevilCaneFv
   - __dt__23TItemShootDrillLauncherFv
-  - __dt__24TItemWeaponDrillLauncherFv
-  - __dt__23TItemWeaponDoubleCannonFv
-  - __dt__22TItemWeaponDragonsClawFv
-  - __dt__21TItemWeaponEggBlasterFv
-  - __dt__20TItemWeaponTwinBlazeFv
-  - __dt__21TItemWeaponFlowerCaneFv
-  - __dt__25TItemWeaponBaranzLauncherFv
-  - __dt__15TItemWeaponFistFv
-  - __dt__26TItemWeaponChameleonScytheFv
+  - __dt__17TItemWpnDorillArmFv
+  - __dt__19TItemWpnDoubleCanonFv
+  - __dt__18TItemWpnDragonClawFv
+  - __dt__14TItemWpnEggmanFv
+  - __dt__16TItemWpnFireWandFv
+  - __dt__18TItemWpnFlowerCaneFv
+  - __dt__16TItemWpnGyaranzoFv
+  - __dt__12TItemWpnHandFv
+  - __dt__18TItemWpnIkedaSytheFv
   - __dt__16TItemWeaponAgitoFv
-  - __dt__21TItemWeaponLavisBladeFv
-  - __dt__23TItemWeaponMagicalPieceFv
-  - __dt__20TItemWeaponMaserBeamFv
-  - __dt__23TItemWeaponHeartOfPoumnFv
-  - __dt__24TItemWeaponMonkeyKingBarFv
+  - __dt__18TItemWpnLavisBladeFv
+  - __dt__20TItemWpnMagicalPieceFv
+  - __dt__17TItemWpnMaserBeamFv
+  - __dt__18TItemWpnNaganoClawFv
+  - __dt__15TItemWpnNyoibouFv
   - __dt__20TItemShootSRankPunchFv
-  - __dt__23TItemWeaponSRankJCutterFv
-  - __dt__22TItemWeaponSRankSlicerFv
-  - __dt__22TItemWeaponLavisCannonFv
-  - __dt__21TItemWeaponPArmsBladeFv
-  - __dt__23TItemWeaponImperialPickFv
-  - __dt__21TItemWeaponRabbitWandFv
-  - __dt__18TItemWeaponHolyRayFv
-  - __dt__16TItemWeaponRifleFv
+  - __dt__18TItemWpnOnShurikenFv
+  - __dt__16TItemWpnOnSlicerFv
+  - __dt__21TItemWpnOriginalSaberFv
+  - __dt__13TItemWpnPArmsFv
+  - __dt__14TItemWpnPickelFv
+  - __dt__18TItemWpnRabbitCaneFv
+  - __dt__11TItemWpnRayFv
+  - __dt__13TItemWpnRifleFv
   - __dt__21TItemShootRocketPunchFv
-  - __dt__22TItemWeaponRocketPunchFv
-  - __dt__16TItemWeaponSaberFv
-  - __dt__23TItemWeaponSambaMaracasFv
-  - __dt__22TItemWeaponSBeatsBladeFv
-  - __dt__23TItemWeaponFlightCutterFv
+  - __dt__19TItemWpnRocketPunchFv
+  - __dt__13TItemWpnSaberFv
+  - __dt__13TItemWpnSambaFv
+  - __dt__13TItemWpnSBeatFv
+  - __dt__16TItemWpnShurikenFv
   - __dt__13TWeaponCasingFv
-  - __dt__23TItemWeaponSpreadNeedleFv
-  - __dt__19TItemWeaponStingTipFv
-  - __dt__16TItemWeaponSwordFv
-  - __dt__27TItemWeaponTechnicalCrozierFv
-  - __dt__20TItemWeaponFlightFanFv
-  - __dt__24TItemWeaponTheSighOfAGodFv
-  - __dt__24TItemWeaponTwinPsychogunFv
-  - __dt__15TItemWeaponCaneFv
+  - __dt__20TItemWpnSpreadNeedleFv
+  - __dt__16TItemWpnStingTipFv
+  - __dt__13TItemWpnSwordFv
+  - __dt__24TItemWpnTechnicalCrozierFv
+  - __dt__14TItemWpnTessenFv
+  - __dt__19TItemWpnThunderCaneFv
+  - __dt__15TItemWpnTwinGunFv
+  - __dt__12TItemWpnWandFv
   - __dt__18TItemShootWindmillFv
-  - __dt__25TItemWeaponYasminkov7000VFv
+  - __dt__19TItemWpnYasuShotGunFv
   - __dt__29TObjFogCollisionPoison_TickerFv
   - __dt__17TNpcPlayerSpawnerFv
   - __dt__13TObjEvtPlayerFv
@@ -2326,7 +2326,7 @@ force_active:
   - __dt__22TBoss8DragonLeaderPartFv
   - __dt__16TItemToolAddSlotFv
   - __dt__12TEndingMovieFv
-  - __dt__23TItemWeaponRainbowBatonFv
+  - __dt__21TItemWpnRainbowBattonFv
   - __dt__16TEffIndFramePolyFv
   - __dt__20TEffIndirectFrameSetFv
   - __dt__13TJoyBootCacheFv
@@ -3041,38 +3041,38 @@ force_active:
   - __vt__19TItemTrapVisionTask
   - __vt__19TItemToolTrapVision
   - __vt__16TItemToolGrinder
-  - __vt__24TItemWeaponHugeBattleFan
-  - __vt__23TItemWeaponPanthersClaw
-  - __vt__23TItemWeaponMeteorCudgel
+  - __vt__18TItemWpnBigHarisen
+  - __vt__15TItemWpnCatHand
+  - __vt__12TItemWpnClub
   - __vt__20TItemFollowStarLight
-  - __vt__25TItemWeaponHeavenPunisher
-  - __vt__20TItemWeaponEvilCurst
+  - __vt__20TItemWpnOriginalShot
+  - __vt__17TItemWpnDevilCane
   - __vt__23TItemShootDrillLauncher
-  - __vt__24TItemWeaponDrillLauncher
-  - __vt__26TItemWeaponChameleonScythe
-  - __vt__24TItemWeaponMonkeyKingBar
-  - __vt__22TItemWeaponLavisCannon
-  - __vt__21TItemWeaponPArmsBlade
-  - __vt__23TItemWeaponImperialPick
-  - __vt__21TItemWeaponRabbitWand
-  - __vt__18TItemWeaponHolyRay
-  - __vt__16TItemWeaponRifle
+  - __vt__17TItemWpnDorillArm
+  - __vt__18TItemWpnIkedaSythe
+  - __vt__15TItemWpnNyoibou
+  - __vt__21TItemWpnOriginalSaber
+  - __vt__13TItemWpnPArms
+  - __vt__14TItemWpnPickel
+  - __vt__18TItemWpnRabbitCane
+  - __vt__11TItemWpnRay
+  - __vt__13TItemWpnRifle
   - __vt__21TItemShootRocketPunch
-  - __vt__22TItemWeaponRocketPunch
-  - __vt__16TItemWeaponSaber
-  - __vt__23TItemWeaponSambaMaracas
-  - __vt__22TItemWeaponSBeatsBlade
-  - __vt__23TItemWeaponFlightCutter
+  - __vt__19TItemWpnRocketPunch
+  - __vt__13TItemWpnSaber
+  - __vt__13TItemWpnSamba
+  - __vt__13TItemWpnSBeat
+  - __vt__16TItemWpnShuriken
   - __vt__13TWeaponCasing
-  - __vt__23TItemWeaponSpreadNeedle
-  - __vt__19TItemWeaponStingTip
-  - __vt__16TItemWeaponSword
-  - __vt__27TItemWeaponTechnicalCrozier
-  - __vt__20TItemWeaponFlightFan
-  - __vt__24TItemWeaponTheSighOfAGod
-  - __vt__24TItemWeaponTwinPsychogun
-  - __vt__15TItemWeaponCane
-  - __vt__25TItemWeaponYasminkov7000V
+  - __vt__20TItemWpnSpreadNeedle
+  - __vt__16TItemWpnStingTip
+  - __vt__13TItemWpnSword
+  - __vt__24TItemWpnTechnicalCrozier
+  - __vt__14TItemWpnTessen
+  - __vt__19TItemWpnThunderCane
+  - __vt__15TItemWpnTwinGun
+  - __vt__12TItemWpnWand
+  - __vt__19TItemWpnYasuShotGun
   - __vt__13TObjNpcFemale
   - __vt__29TObjFogCollisionPoison_Ticker
   - __vt__17TNpcPlayerSpawner
@@ -3577,7 +3577,7 @@ force_active:
   - state_hover__17TObjEneMe1CanadinFl
   - update_appear__18TObjEneBalClawClawFv
   - action__18TObjEneEpsilonBodyFl
-  - activate_effect__25TItemWeaponHeavenPunisherFl
+  - activate_effect__20TItemWpnOriginalShotFl
   - activate_effect__20TItemWeaponTsumikiriFl
   - activate_effect__8TItemMagFl
   - activate_switch_attacks__10TObjActionFPC3Vec
@@ -5029,12 +5029,12 @@ force_active:
   - __ct__9TTecJelinFP8TObjBaseP3VecP3Vecl
   - __ct__16TItemWeaponAgitoFP7TObjectP9TItemData
   - __ct__11TTecRaBartaFP8TObjBaseP3Vecl
-  - __ct__15TItemWeaponCaneFP7TObjectP9TItemData
+  - __ct__12TItemWpnWandFP7TObjectP9TItemData
   - __ct__13GuildCardListFv
   - __ct__13GuildCardTagsFv
   - __ct__18TObjCityAirCar_CarFP7TObjectllf
   - __ct__16TObjCityElevatorFP7TObjectP13ObjectSetData
-  - __ct__17TItemWeaponDaggerFP7TObjectP9TItemData
+  - __ct__13TItemWpnBladeFP7TObjectP9TItemData
   - __ct__22ChoiceSearchResultListFv
   - __ct__12TPlyJoinGameFv
   - __ct__11TTecGiBartaFP8TObjBaseP3Vecll
@@ -5045,18 +5045,18 @@ force_active:
   - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
   - __ct__21TEffSunShineCollisionFP13ObjectSetDataP7TObject
   - __ct__10TSearchPosFP7TObjectP8TObjBasePC3Vecl
-  - __ct__23TItemWeaponSRankJCutterFP7TObjectP9TItemData
-  - __ct__22TItemWeaponSRankSlicerFP7TObjectP9TItemData
+  - __ct__18TItemWpnOnShurikenFP7TObjectP9TItemData
+  - __ct__16TItemWpnOnSlicerFP7TObjectP9TItemData
   - __ct__11TTecAntiEffFP3VecP3VecUsP7TObject
   - __ct__12TTecRestaEffFP3VecP8TObjBaseP7TObject
-  - __ct__15TItemWeaponShotFP7TObjectP9TItemData
-  - __ct__17TItemWeaponSlicerFP7TObjectP9TItemData
-  - __ct__20TItemWeaponSoulEaterFP7TObjectP9TItemData
+  - __ct__17TItemWpnSpreadGunFP7TObjectP9TItemData
+  - __ct__14TItemWpnSlicerFP7TObjectP9TItemData
+  - __ct__14TItemWpnScytheFP7TObjectP9TItemData
   - __ct__10TTecRaFoieFP8TObjBaseP3VecP16TargetCursorListl
   - __ct__9TTecBartaFP8TObjBaseP3Vecll
   - __ct__22TWindowDD_WS_ScrollBarFv
   - __ct__13TWeaponCasingFP7TObjectP5TItemP3VecP3VecPl
-  - __ct__14TItemWeaponRodFP7TObjectP9TItemData
+  - __ct__11TItemWpnRodFP7TObjectP9TItemData
   - __ct__20ItemModelChunkLoaderFPCcll
   - consume_counter__14TOTrapChainSawFP10TObjPlayer
   - container_break_particle_parameters
@@ -5268,7 +5268,7 @@ force_active:
   - cri_copyright_string
   - __ct__13TSearchPutPosFP7TObjectP11TPutPosCtrlP8TObjBasePC3Vecl
   - __ct__23TItemShootDrillLauncherFP11TItemWeaponPC3VecPC3Vecf
-  - __ct__21TItemWeaponRabbitWandFP7TObjectP9TItemData
+  - __ct__18TItemWpnRabbitCaneFP7TObjectP9TItemData
   - cull_sections__6TSceneFv
   - current_floor_area_type
   - cursor_action_priority_table
@@ -5645,7 +5645,7 @@ force_active:
   - drawing__11TItemMagSub
   - drawn_node__11TItemMagSub
   - drill_launcher_create_shot__FP11TItemWeaponPC3VecPC3Vecf
-  - __ct__24TItemWeaponDrillLauncherFP7TObjectP9TItemData
+  - __ct__17TItemWpnDorillArmFP7TObjectP9TItemData
   - drill_launcher_return_timer__FP7TObject
   - dspInitCallback
   - dspResumeCallback
@@ -5667,23 +5667,23 @@ force_active:
   - emit_deband_support_effect__19PlayerHandParticlesFUs
   - emit_grass_footstep_particle__19PlayerHandParticlesFPC3Vec
   - emit_jellen_support_effect__19PlayerHandParticlesFv
-  - emit_marker_effects__25TItemWeaponHeavenPunisherFv
-  - emit_marker_effects__24TItemWeaponHugeBattleFanFv
-  - emit_marker_effects__20TItemWeaponEvilCurstFv
-  - emit_marker_effects__24TItemWeaponDrillLauncherFv
-  - emit_marker_effects__23TItemWeaponSRankJCutterFv
-  - emit_marker_effects__22TItemWeaponSRankSlicerFv
-  - emit_marker_effects__22TItemWeaponLavisCannonFv
-  - emit_marker_effects__22TItemWeaponRocketPunchFv
-  - emit_marker_effects__23TItemWeaponSambaMaracasFv
-  - emit_marker_effects__23TItemWeaponFlightCutterFv
-  - emit_marker_effects__23TItemWeaponSpreadNeedleFv
-  - emit_marker_effects__27TItemWeaponTechnicalCrozierFv
-  - emit_marker_effects__20TItemWeaponFlightFanFv
-  - emit_marker_effects__24TItemWeaponTheSighOfAGodFv
-  - emit_marker_effects__24TItemWeaponTwinPsychogunFv
-  - emit_marker_effects__25TItemWeaponYasminkov7000VFv
-  - emit_marker_effects__23TItemWeaponRainbowBatonFv
+  - emit_marker_effects__20TItemWpnOriginalShotFv
+  - emit_marker_effects__18TItemWpnBigHarisenFv
+  - emit_marker_effects__17TItemWpnDevilCaneFv
+  - emit_marker_effects__17TItemWpnDorillArmFv
+  - emit_marker_effects__18TItemWpnOnShurikenFv
+  - emit_marker_effects__16TItemWpnOnSlicerFv
+  - emit_marker_effects__21TItemWpnOriginalSaberFv
+  - emit_marker_effects__19TItemWpnRocketPunchFv
+  - emit_marker_effects__13TItemWpnSambaFv
+  - emit_marker_effects__16TItemWpnShurikenFv
+  - emit_marker_effects__20TItemWpnSpreadNeedleFv
+  - emit_marker_effects__24TItemWpnTechnicalCrozierFv
+  - emit_marker_effects__14TItemWpnTessenFv
+  - emit_marker_effects__19TItemWpnThunderCaneFv
+  - emit_marker_effects__15TItemWpnTwinGunFv
+  - emit_marker_effects__19TItemWpnYasuShotGunFv
+  - emit_marker_effects__21TItemWpnRainbowBattonFv
   - emit_marker_effects__20TItemWeaponTsumikiriFv
   - emit_part_attack_effect__13TBoss5GryphonFi
   - emit_photon_blast_feedback__19PlayerHandParticlesFUs
@@ -5774,7 +5774,7 @@ force_active:
   - enter_emerge__15TObjEneSlimeOneFv
   - enter_emerge__15TObjEneDelDepthFv
   - enter_state_3__11TBoss4BishiFv
-  - __ct__23TItemWeaponSambaMaracasFP7TObjectP9TItemData
+  - __ct__13TItemWpnSambaFP7TObjectP9TItemData
   - environment_sound_tables_by_area
   - ep2_area_gsl_filename_table
   - ep2_multi_area_gsl_filename_table
@@ -6312,7 +6312,7 @@ force_active:
   - get_gstream_buffered_bytes__Fv
   - get_handle_6x78_entry__FUs
   - get_hit_count__11TBoss6Type2Fv
-  - get_shot_model__22TItemWeaponRocketPunchFv
+  - get_shot_model__19TItemWpnRocketPunchFv
   - get_indirect_recipe__Fl
   - get_indirect_source_id__FUc
   - get_indirect_source_pixels__FUc
@@ -6590,8 +6590,8 @@ force_active:
   - hashi_versus1_collision_bodies
   - hashi_versus2_collision_bodies
   - heal_general_collision_body_part
-  - __ct__25TItemWeaponHeavenPunisherFP7TObjectP9TItemData
-  - heaven_punisher_strike_locks__25TItemWeaponHeavenPunisherFv
+  - __ct__20TItemWpnOriginalShotFP7TObjectP9TItemData
+  - heaven_punisher_strike_locks__20TItemWpnOriginalShotFv
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
   - hide_title_layers_and_release__FP6TTitle
@@ -6702,16 +6702,16 @@ force_active:
   - init_drop_table__9TItemDropFv
   - update_loop__15TObjBoss7TunnelFv
   - init_effect_slot_1__11TBoss6Type1Fv
-  - __ct__19TItemWeaponStingTipFP7TObjectP9TItemData
+  - __ct__16TItemWpnStingTipFP7TObjectP9TItemData
   - init_enemy__16TObjEneRe7BeruraFv
   - init_enemy__17TObjEneDf2BringerFv
   - init_enemy__18TObjEneRe4SorcererFv
-  - __ct__25TItemWeaponMadamsUmbrellaFP7TObjectP9TItemData
+  - __ct__16TItemWpnUmbrellaFP7TObjectP9TItemData
   - init_floor_encounter_sections__6TLobbyFv
   - __ct__19PlayerHandParticlesFv
   - init_follow_target__10TNpcPlayerFv
   - init_fresh_character_slot__Fl
-  - __ct__16TItemWeaponSwordFP7TObjectP9TItemData
+  - __ct__13TItemWpnSwordFP7TObjectP9TItemData
   - init_from_table_entry__9TObjGrassFl
   - init_gauge_entry__19TWindowSimpleStatusFv
   - init_geometry__21TOHangceilingCaveBaseFv
@@ -6785,7 +6785,7 @@ force_active:
   - init_plate_rects__20TAdChrSelMovePlateGCFv
   - init__16PlayerScaleStateFv
   - init_player_window_effect__6TLobbyFv
-  - __ct__20TItemWeaponFlightFanFP7TObjectP9TItemData
+  - __ct__14TItemWpnTessenFP7TObjectP9TItemData
   - init_positions__10TEndingPicFv
   - init_proto1_adx__14TBoss6PlotFalzFv
   - init_queue_from_start__15TObjBoss2TunnelFv
@@ -6808,20 +6808,20 @@ force_active:
   - init_sound_params__14TObjEnvSoundExFv
   - init_spin_params__10TBoss6RockFv
   - enter_damage__15TObjEneSlimeOneFv
-  - __ct__27TItemWeaponGAssassinsSabersFP7TObjectP9TItemData
-  - __ct__22TItemWeaponSBeatsBladeFP7TObjectP9TItemData
-  - __ct__23TItemWeaponSpreadNeedleFP7TObjectP9TItemData
-  - __ct__18TItemWeaponMusashiFP7TObjectP9TItemData
+  - __ct__19TItemWpnTwinAssasinFP7TObjectP9TItemData
+  - __ct__13TItemWpnSBeatFP7TObjectP9TItemData
+  - __ct__20TItemWpnSpreadNeedleFP7TObjectP9TItemData
+  - __ct__15TItemWpnMusashiFP7TObjectP9TItemData
   - init_state_90__11TBoss6Type1Fv
   - init_state__10TNpcPlayerFv
-  - __ct__16TItemWeaponSaberFP7TObjectP9TItemData
-  - __ct__23TItemWeaponMeteorCudgelFP7TObjectP9TItemData
+  - __ct__13TItemWpnSaberFP7TObjectP9TItemData
+  - __ct__12TItemWpnClubFP7TObjectP9TItemData
   - init_state__11TBoss6Type1Fv
   - init_state__13TObjEneMe1GeeFv
   - enter_miss__15TObjEneDelDepthFv
   - enter_wait_search__15TObjEneSlimeOneFv
-  - __ct__22TItemWeaponLavisCannonFP7TObjectP9TItemData
-  - __ct__24TItemWeaponHugeBattleFanFP7TObjectP9TItemData
+  - __ct__21TItemWpnOriginalSaberFP7TObjectP9TItemData
+  - __ct__18TItemWpnBigHarisenFP7TObjectP9TItemData
   - init_state_vectors__19TContainerAncient01Fv
   - init_state_zero__13TBoss5GryphonFv
   - __ct__18LockOnTargetRecordFv
@@ -6834,16 +6834,16 @@ force_active:
   - init_texture_table__22TChCrLoadAfsTextureReqFv
   - init_timer__13TObjCHTimeWinFv
   - show_prize_error__18TChallenge4PResultFv
-  - __ct__22TItemWeaponRocketPunchFP7TObjectP9TItemData
-  - __ct__23TItemWeaponFlightCutterFP7TObjectP9TItemData
-  - __ct__21TItemWeaponSRedsBladeFP7TObjectP9TItemData
+  - __ct__19TItemWpnRocketPunchFP7TObjectP9TItemData
+  - __ct__16TItemWpnShurikenFP7TObjectP9TItemData
+  - __ct__12TItemWpnSRedFP7TObjectP9TItemData
   - init_vertex_table__17TObjEneBm3FlyNestFv
-  - __ct__30TItemWeaponPartisanOfLightningFP7TObjectP9TItemData
-  - __ct__27TItemWeaponTechnicalCrozierFP7TObjectP9TItemData
+  - __ct__20TItemWpnBeamNaginataFP7TObjectP9TItemData
+  - __ct__24TItemWpnTechnicalCrozierFP7TObjectP9TItemData
   - __ct__23TEquippedWeaponDrawTaskFP7TObject
-  - __ct__23TItemWeaponImperialPickFP7TObjectP9TItemData
-  - __ct__18TItemWeaponHolyRayFP7TObjectP9TItemData
-  - __ct__20TItemWeaponAngelHarpFP7TObjectP9TItemData
+  - __ct__14TItemWpnPickelFP7TObjectP9TItemData
+  - __ct__11TItemWpnRayFP7TObjectP9TItemData
+  - __ct__17TItemWpnAngelHarpFP7TObjectP9TItemData
   - init_warp__7TVMSaveFv
   - init_warp_params__17TObjWarpBossMultiFv
   - init_warps__7TVMSaveFv
@@ -6852,9 +6852,9 @@ force_active:
   - init_with_global_table__9TBoss6MagFv
   - init_work__11TBoss6Type1Fv
   - __ct__13TBoss7BreakUpFP7TObject
-  - __ct__16TItemWeaponRifleFP7TObjectP9TItemData
+  - __ct__13TItemWpnRifleFP7TObjectP9TItemData
   - initialize_battle__19TPlayerBattleCtrl4PFv
-  - __ct__24TItemWeaponTheSighOfAGodFP7TObjectP9TItemData
+  - __ct__19TItemWpnThunderCaneFP7TObjectP9TItemData
   - initialize_fmt1_materials__6TSceneFv
   - initialize_fmt2_materials__6TSceneFv
   - initialize_from_placement__13TObjRaderIconFv
@@ -6962,7 +6962,7 @@ force_active:
   - is_primary_sequence__12TBoss1DragonFv
   - is_printable_key__19TWindowKeyBoardHardFUc
   - is_rader_map_active__17TObjCityDoor_WarpFv
-  - is_rand_below_threshold__21TItemWeaponPArmsBladeFv
+  - is_rand_below_threshold__13TItemWpnPArmsFv
   - is_remote__16G_ClientIDHeaderFv
   - is_render_deferred__7TObjectFv
   - is_rock_valid__10TBoss6RockFl
@@ -8232,7 +8232,7 @@ force_active:
   - monument_ancient01_collision_body
   - monument_ancient02_collision_parts
   - morfos_resource_descriptor
-  - __ct__23TItemWeaponMorningGloryFP7TObjectP9TItemData
+  - __ct__14TItemWpnBarlogFP7TObjectP9TItemData
   - motorcycle_resource_descriptor
   - state_formation__17TObjEneMe1CanadinFl
   - move_along_angle__13TBoss5GryphonFfl
@@ -13015,8 +13015,8 @@ force_active:
   - project_step_to_ground__14TObjEneIllGillFl
   - project_to_screen__13TObjTombstoneCFP10NJS_POINT2PC3Vec
   - prs_read_control_bit__9PrsReaderFv
-  - __ct__21TItemWeaponPsychoWandFP7TObjectP9TItemData
-  - psycho_wand_roll_extra__21TItemWeaponPsychoWandFv
+  - __ct__18TItemWpnPsychowandFP7TObjectP9TItemData
+  - psycho_wand_roll_extra__18TItemWpnPsychowandFv
   - publish_light__12TAdEndPlayerFv
   - push_actors_out__12TBoss3VoloptFl
   - push_attack_target_entry__FP13PointerBufferPv
@@ -13717,12 +13717,12 @@ force_active:
   - request_transition__17TAdEnterPPPPassGCFv
   - request_transition__18TAdEnterPasswordGCFv
   - request_transition__8TFogCtrlFll
-  - draw_held_model__23TItemWeaponPanthersClawFv
-  - draw_held_model__20TItemWeaponEvilCurstFv
-  - draw_held_model__21TItemWeaponPArmsBladeFv
-  - draw_held_model__22TItemWeaponRocketPunchFv
-  - draw_held_model__23TItemWeaponSambaMaracasFv
-  - draw_held_model__24TItemWeaponTwinPsychogunFv
+  - draw_held_model__15TItemWpnCatHandFv
+  - draw_held_model__17TItemWpnDevilCaneFv
+  - draw_held_model__13TItemWpnPArmsFv
+  - draw_held_model__19TItemWpnRocketPunchFv
+  - draw_held_model__13TItemWpnSambaFv
+  - draw_held_model__15TItemWpnTwinGunFv
   - resetTechniqueContactQuery__Fv
   - reset__11TItemMagSubFv
   - reset__14TBoss2TentacleFv
@@ -14482,8 +14482,8 @@ force_active:
   - send_run_request__10TNpcPlayerFv
   - send_selected_character__6TLobbyFv
   - get_recent_symbol_chat__18TSymbolChatCaptureFUsP17SymbolChatPayload
-  - send_srank_stat_extra__16TItemWeaponSRankFP10TObjActionl
-  - send_srank_stat_extra_to_locks__16TItemWeaponSRankFv
+  - send_srank_stat_extra__20TItemWpnOriginalNameFP10TObjActionl
+  - send_srank_stat_extra_to_locks__20TItemWpnOriginalNameFv
   - send__17G_NPCControl_6x69Fv
   - send_state__12TODoorCave01FP16QuestObjectEntry
   - send_state_change__15TOAttackableColFUs
@@ -14621,9 +14621,9 @@ force_active:
   - show_information_prompt__6TLobbyFv
   - set_message_by_index__9TSaveChCrFQ29TSaveChCr10message_id
   - set_min_clamped_entry_value__16TObjEneDellBiterFlf
-  - __ct__26TItemWeaponDemolitionCometFP7TObjectP9TItemData
+  - __ct__14TItemWpnBenkeiFP7TObjectP9TItemData
   - set_mode_index_from_state__13TObjLobbyMainFv
-  - __ct__24TItemWeaponMadamsParasolFP7TObjectP9TItemData
+  - __ct__16TItemWpnSunShadeFP7TObjectP9TItemData
   - set_model__11TItemMagSubFP10NJS_OBJECTP11NJS_TEXLISTP10NJS_MOTION
   - set_model__19TBoss3VoloptMonitorFl
   - set_motion_row_stride
@@ -14677,7 +14677,7 @@ force_active:
   - set_speed__15PlayerMoveSpeedFf
   - set_state3__10TBoss4ZakoFv
   - set_state4_if_ready__14TBoss6PlotFalzFv
-  - __ct__22TItemWeaponTwinkleStarFP7TObjectP9TItemData
+  - __ct__16TItemWpnStarCaneFP7TObjectP9TItemData
   - start_attribute_switch__11TBoss6Type2Fv
   - set_state_2__13TBoss5GryphonFv
   - set_state__15TObjEneSlimeOneFl
@@ -14707,7 +14707,7 @@ force_active:
   - set_next_floor_index__15FloorTransitionFl
   - set_visible_flag__14TBoss6PlotFalzFv
   - set_volopt_cage_flag__Fv
-  - __ct__23TItemWeaponRainbowBatonFP7TObjectP9TItemData
+  - __ct__21TItemWpnRainbowBattonFP7TObjectP9TItemData
   - setup__13TObjTombstoneFlPC19TObjTombstoneRecord
   - setup_actor_draw_lighting__Fv
   - setup_counter_camera__17TJudgmentSequenceFv
@@ -15298,8 +15298,8 @@ force_active:
   - lerp_color__17TColorOverlayFadeFf
   - save_bone_angles_recursive__17TObjEZBoneRotBaseFP10NJS_OBJECT
   - save_bone_angles__17TObjEZBoneRotBaseFv
-  - set_photon_color_id__21TItemWeaponPArmsBladeFs
-  - get_photon_color_id__21TItemWeaponPArmsBladeFv
+  - set_photon_color_id__13TItemWpnPArmsFs
+  - get_photon_color_id__13TItemWpnPArmsFv
   - clear_groups__11TMapCsnCtrlFv
   - set_object_number__11TObjNpcBaseFl
   - set_message_label__11TObjNpcBaseFl
@@ -15673,7 +15673,7 @@ force_active:
   - turn_toward_player__11TBoss4Type3Fl
   - turn_toward_target__12TObjEneSaverFv
   - tv_render_mode_obj
-  - __ct__24TItemWeaponTwinPsychogunFP7TObjectP9TItemData
+  - __ct__15TItemWpnTwinGunFP7TObjectP9TItemData
   - udp_socket_slots
   - ultimate_area_gsl_filename_table
   - unicode_to_UTF8
@@ -15730,17 +15730,17 @@ force_active:
   - update_armed_switch__11TObjDoorKeyFv
   - update_attachment__14TItemEffNeedleFv
   - update_attachment__18TItemEffNeedleBaseFv
-  - update_attack__23TItemWeaponPanthersClawFv
-  - update_attack__23TItemWeaponMeteorCudgelFv
-  - update_attack__24TItemWeaponSorcerersCaneFv
-  - update_attack__26TItemWeaponChameleonScytheFv
-  - update_attack__24TItemWeaponMonkeyKingBarFv
-  - update_attack__23TItemWeaponImperialPickFv
-  - update_attack__18TItemWeaponHolyRayFv
-  - update_attack__16TItemWeaponRifleFv
-  - update_attack__22TItemWeaponSBeatsBladeFv
-  - update_attack__20TItemWeaponFlightFanFv
-  - update_attack__15TItemWeaponCaneFv
+  - update_attack__15TItemWpnCatHandFv
+  - update_attack__12TItemWpnClubFv
+  - update_attack__15TItemWpnCSorcerFv
+  - update_attack__18TItemWpnIkedaSytheFv
+  - update_attack__15TItemWpnNyoibouFv
+  - update_attack__14TItemWpnPickelFv
+  - update_attack__11TItemWpnRayFv
+  - update_attack__13TItemWpnRifleFv
+  - update_attack__13TItemWpnSBeatFv
+  - update_attack__14TItemWpnTessenFv
+  - update_attack__12TItemWpnWandFv
   - update_attack__15TBoss3VoloptP01Fv
   - update_attack_cast__15TObjEneDelDepthFv
   - update_attack_child__17TObjEneDf2BringerFv
@@ -15994,17 +15994,17 @@ force_active:
   - update_upper_hover_height__17TObjEneMe1CanadinFv
   - update_hp_tp_values__13TWindowStatusFv
   - update_hurt__12TObjEneLappyFv
-  - update_idle__23TItemWeaponPanthersClawFv
-  - update_idle__23TItemWeaponMeteorCudgelFv
-  - update_idle__24TItemWeaponSorcerersCaneFv
-  - update_idle__26TItemWeaponChameleonScytheFv
-  - update_idle__24TItemWeaponMonkeyKingBarFv
-  - update_idle__23TItemWeaponImperialPickFv
-  - update_idle__18TItemWeaponHolyRayFv
-  - update_idle__16TItemWeaponRifleFv
-  - update_idle__22TItemWeaponSBeatsBladeFv
-  - update_idle__20TItemWeaponFlightFanFv
-  - update_idle__15TItemWeaponCaneFv
+  - update_idle__15TItemWpnCatHandFv
+  - update_idle__12TItemWpnClubFv
+  - update_idle__15TItemWpnCSorcerFv
+  - update_idle__18TItemWpnIkedaSytheFv
+  - update_idle__15TItemWpnNyoibouFv
+  - update_idle__14TItemWpnPickelFv
+  - update_idle__11TItemWpnRayFv
+  - update_idle__13TItemWpnRifleFv
+  - update_idle__13TItemWpnSBeatFv
+  - update_idle__14TItemWpnTessenFv
+  - update_idle__12TItemWpnWandFv
   - update_idle__13TCamCharaMakeFv
   - update_idle__14TObjEneIllGillFv
   - update_idle_action__8TItemMagFv
@@ -16378,13 +16378,13 @@ force_active:
   - update_warp_occupants__12TObjWarpBossFv
   - update_warp_state__12TObjWarpBossFv
   - update_water_bomb__15TObjEneSlimeOneFv
-  - update_weapon__24TItemWeaponHugeBattleFanFv
-  - update_weapon__20TItemWeaponEvilCurstFv
-  - update_weapon__24TItemWeaponDrillLauncherFv
-  - update_weapon__16TItemWeaponSaberFv
-  - update_weapon__19TItemWeaponStingTipFv
-  - update_weapon__16TItemWeaponSwordFv
-  - update_weapon__25TItemWeaponYasminkov7000VFv
+  - update_weapon__18TItemWpnBigHarisenFv
+  - update_weapon__17TItemWpnDevilCaneFv
+  - update_weapon__17TItemWpnDorillArmFv
+  - update_weapon__13TItemWpnSaberFv
+  - update_weapon__16TItemWpnStingTipFv
+  - update_weapon__13TItemWpnSwordFv
+  - update_weapon__19TItemWpnYasuShotGunFv
   - update_weapon_attack__14TObjEneIllGillFv
   - update_web_attack__9TObjGrassFv
   - update_when_camera_active__13TObjWarnChimeFv
@@ -16516,24 +16516,24 @@ force_active:
   - run_move_action__17TObjEneDarkGunnerFv
   - run_attack_action__12TObjEneLappyFv
   - run_attack_action__12TObjEneSaverFv
-  - transform_model_node__24TItemWeaponHugeBattleFanFv
-  - transform_model_node__23TItemWeaponMeteorCudgelFv
-  - transform_model_node__20TItemWeaponEvilCurstFv
-  - transform_model_node__24TItemWeaponDrillLauncherFv
-  - transform_model_node__26TItemWeaponChameleonScytheFv
-  - transform_model_node__24TItemWeaponMonkeyKingBarFv
-  - transform_model_node__22TItemWeaponLavisCannonFv
-  - transform_model_node__23TItemWeaponImperialPickFv
-  - transform_model_node__21TItemWeaponRabbitWandFv
-  - transform_model_node__18TItemWeaponHolyRayFv
-  - transform_model_node__16TItemWeaponRifleFv
-  - transform_model_node__22TItemWeaponRocketPunchFv
-  - transform_model_node__22TItemWeaponSBeatsBladeFv
-  - transform_model_node__19TItemWeaponStingTipFv
-  - transform_model_node__16TItemWeaponSwordFv
-  - transform_model_node__20TItemWeaponFlightFanFv
-  - transform_model_node__15TItemWeaponCaneFv
-  - transform_model_node__25TItemWeaponYasminkov7000VFv
+  - transform_model_node__18TItemWpnBigHarisenFv
+  - transform_model_node__12TItemWpnClubFv
+  - transform_model_node__17TItemWpnDevilCaneFv
+  - transform_model_node__17TItemWpnDorillArmFv
+  - transform_model_node__18TItemWpnIkedaSytheFv
+  - transform_model_node__15TItemWpnNyoibouFv
+  - transform_model_node__21TItemWpnOriginalSaberFv
+  - transform_model_node__14TItemWpnPickelFv
+  - transform_model_node__18TItemWpnRabbitCaneFv
+  - transform_model_node__11TItemWpnRayFv
+  - transform_model_node__13TItemWpnRifleFv
+  - transform_model_node__19TItemWpnRocketPunchFv
+  - transform_model_node__13TItemWpnSBeatFv
+  - transform_model_node__16TItemWpnStingTipFv
+  - transform_model_node__13TItemWpnSwordFv
+  - transform_model_node__14TItemWpnTessenFv
+  - transform_model_node__12TItemWpnWandFv
+  - transform_model_node__19TItemWpnYasuShotGunFv
   - run_attack_action__14TObjEneDolmOlmFv
   - run_attack_action__14TObjEneIllGillFv
   - run_attack_action__15TObjEneMe1GiGueFv
@@ -16792,8 +16792,8 @@ force_active:
   - write_quest_data__22TQuestVmDownLoadServerFv
   - write_quest_data_named__22TQuestVmDownLoadServerFv
   - write_telepipe_record__13TelepipeStateFUssPC3Vecl
-  - __ct__25TItemWeaponYasminkov2000HFP7TObjectP9TItemData
-  - yasminkov_9000m_eject_casing__25TItemWeaponYasminkov9000MFP3Vecl
+  - __ct__22TItemWpnYasumuraShiki2FP7TObjectP9TItemData
+  - yasminkov_9000m_eject_casing__22TItemWpnYasuMachineGunFP3Vecl
   - adxt_encode_into_input
   - adxt_entry_count_decrement
   - adxt_entry_count_increment

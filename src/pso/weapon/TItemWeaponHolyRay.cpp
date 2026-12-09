@@ -10,16 +10,16 @@
 #include <ginja/MatrixOps.h>
 #include "AngleUnits.h"
 
-TItemWeaponHolyRay::~TItemWeaponHolyRay() {}
+TItemWpnRay::~TItemWpnRay() {}
 
-TItem *TItemWeaponHolyRay::create(TItemData *item) {
+TItem *TItemWpnRay::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponHolyRay(tl_05, item);
+        return new TItemWpnRay(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHolyRay::TItemWeaponHolyRay(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnRay::TItemWpnRay(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = TItemShoot::spawn_shoot_particle_attached;
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;
@@ -27,7 +27,7 @@ TItemWeaponHolyRay::TItemWeaponHolyRay(TObject *parent, TItemData *item) : TItem
     rotation_x = 0;
 }
 
-void TItemWeaponHolyRay::transform_model_node() {
+void TItemWpnRay::transform_model_node() {
     s32 player_list;
 
     player_list = get_model_node_counter();
@@ -44,12 +44,12 @@ void TItemWeaponHolyRay::transform_model_node() {
     }
 }
 
-void TItemWeaponHolyRay::update_attack() {
+void TItemWpnRay::update_attack() {
     ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), 0);
     ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), 0);
 }
 
-void TItemWeaponHolyRay::update_idle() {
+void TItemWpnRay::update_idle() {
     ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(5), -ANGLE_DEGREES(40));
     ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(5), -ANGLE_DEGREES(50));
 }

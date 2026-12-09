@@ -25,7 +25,7 @@
 #include "pso/object/base/TObjColli.h"
 #include "AngleUnits.h"
 
-NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
+NJS_OBJECT *TItemWpnRocketPunch::get_shot_model() {
     if (punch_flags.test_flags_any(4)) {
         return second_model;
     }
@@ -34,15 +34,15 @@ NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
 
 void rocket_punch_return_timer(TObject *weapon) {
     if (weapon != NULL) {
-        static_cast<TItemWeaponRocketPunch *>(weapon)->punch_flags.clear(2);
+        static_cast<TItemWpnRocketPunch *>(weapon)->punch_flags.clear(2);
     }
 }
 
 TItemShootRocketPunch::~TItemShootRocketPunch() {}
 
-TItem *TItemWeaponRocketPunch::create(TItemData *item) {
+TItem *TItemWpnRocketPunch::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponRocketPunch(tl_05, item);
+        return new TItemWpnRocketPunch(tl_05, item);
     }
     return NULL;
 }
@@ -53,7 +53,7 @@ void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 targ
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 
-TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnRocketPunch::TItemWpnRocketPunch(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = rocket_punch_wall_impact;
@@ -63,9 +63,9 @@ TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, TItemData *item)
     punch_flags.reset();
 }
 
-TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {}
+TItemWpnRocketPunch::~TItemWpnRocketPunch() {}
 
-void TItemWeaponRocketPunch::draw_held_model() {
+void TItemWpnRocketPunch::draw_held_model() {
     NJS_OBJECT *saved_model = item_model;
     punch_flags.set(1);
     draw_weapon_model();
@@ -77,7 +77,7 @@ void TItemWeaponRocketPunch::draw_held_model() {
     item_model = saved_model;
 }
 
-void TItemWeaponRocketPunch::transform_model_node() {
+void TItemWpnRocketPunch::transform_model_node() {
     NJS_OBJECT *model;
     switch (get_model_node_counter()) {
     case 1:
@@ -95,7 +95,7 @@ void TItemWeaponRocketPunch::transform_model_node() {
     }
 }
 
-void TItemWeaponRocketPunch::emit_marker_effects() {
+void TItemWpnRocketPunch::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 burst_count;
     TObjPlayer *player = owner;
@@ -126,7 +126,7 @@ TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const V
     TItemShootParticle *particle;
 
     if (owner != NULL) {
-        shot = new TItemShootRocketPunch((TItemWeaponRocketPunch *)owner, pos, dir, life);
+        shot = new TItemShootRocketPunch((TItemWpnRocketPunch *)owner, pos, dir, life);
         particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
         if ((shot != NULL) && (particle != NULL)) {
             particle->spawn_slot_emitter(443, 0);
@@ -136,7 +136,7 @@ TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const V
     return shot;
 }
 
-TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
+TItemShootRocketPunch::TItemShootRocketPunch(TItemWpnRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
     set_render_model(owner->get_shot_model(), owner->get_texlist());
 }

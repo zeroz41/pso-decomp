@@ -12,22 +12,22 @@
 #include "pso/weapon/SlicerLaunchState.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponFlightFan::create(TItemData *item) {
+TItem *TItemWpnTessen::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponFlightFan(tl_05, item);
+        return new TItemWpnTessen(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnTessen::TItemWpnTessen(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItemWeaponFlightFan::~TItemWeaponFlightFan() {}
+TItemWpnTessen::~TItemWpnTessen() {}
 
-void TItemWeaponFlightFan::emit_marker_effects() {
+void TItemWpnTessen::emit_marker_effects() {
     SlicerLaunchState tec;
 
     init_slicer_launch_state(&tec);
@@ -48,17 +48,17 @@ void TItemWeaponFlightFan::emit_marker_effects() {
     TTecSlicer::create(&tec);
 }
 
-void TItemWeaponFlightFan::update_attack() {
+void TItemWpnTessen::update_attack() {
     rotation_x = ANGLE_DEGREES(60);
     scale.x = scale.y = scale.z = 10.0f;
 }
 
-void TItemWeaponFlightFan::update_idle() {
+void TItemWpnTessen::update_idle() {
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-void TItemWeaponFlightFan::transform_model_node() {
+void TItemWpnTessen::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
         rotate_matrix_x(NULL, rotation_x);

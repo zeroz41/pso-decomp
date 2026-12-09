@@ -7,25 +7,25 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponTwinPsychogun::create(TItemData *item) {
+TItem *TItemWpnTwinGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponTwinPsychogun(tl_05, item);
+        return new TItemWpnTwinGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnTwinGun::TItemWpnTwinGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK |
                      WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-TItemWeaponTwinPsychogun::~TItemWeaponTwinPsychogun() {}
+TItemWpnTwinGun::~TItemWpnTwinGun() {}
 
-void TItemWeaponTwinPsychogun::draw_held_model() {
+void TItemWpnTwinGun::draw_held_model() {
     sample_dual_muzzles(&gun_point, &second_gun_point);
 }
 
-void TItemWeaponTwinPsychogun::emit_marker_effects() {
+void TItemWpnTwinGun::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 i;
     if (is_special_attack()) {

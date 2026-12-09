@@ -3,12 +3,12 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// The frozen shooter weapon class, made by TItemWeaponFrozenShooter::create.
-class TItemWeaponFrozenShooter : public TItemWeapon {
+// The frozen shooter weapon class, made by TItemWpnFreezeBeam::create.
+class TItemWpnFreezeBeam : public TItemWeapon {
 public:
-    TItemWeaponFrozenShooter(TObject *parent, TItemData *item);
+    TItemWpnFreezeBeam(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponFrozenShooter();
+    virtual ~TItemWpnFreezeBeam();
     virtual void emit_marker_effects();
     virtual void on_equipped();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);

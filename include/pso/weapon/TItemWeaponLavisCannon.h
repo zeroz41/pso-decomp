@@ -4,13 +4,13 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Lavis shot weapon class (old ctor name init_state_object): its special
-// drains 5% of the owner's HP. Made by TItemWeaponLavisCannon::create.
-class TItemWeaponLavisCannon : public TItemWeapon {
+// drains 5% of the owner's HP. Made by TItemWpnOriginalSaber::create.
+class TItemWpnOriginalSaber : public TItemWeapon {
 public:
-    virtual ~TItemWeaponLavisCannon();
+    virtual ~TItemWpnOriginalSaber();
     virtual void transform_model_node();
     virtual void emit_marker_effects();
-    TItemWeaponLavisCannon(TObject *parent, TItemData *item);
+    TItemWpnOriginalSaber(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     s32 rotation_z; // rotate_matrix_z angle of the model hook, spun there
 };

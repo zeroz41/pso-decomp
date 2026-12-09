@@ -32,31 +32,31 @@ const CaneScaleTable cane_node4_scale_steps = {
     },
 };
 
-void TItemWeaponSorcerersCane::on_unequipped() {
+void TItemWpnCSorcer::on_unequipped() {
     cached_tp = -1;
 }
 
 // Sorcerer's Cane (inferred): both reset the cached owner TP.
-void TItemWeaponSorcerersCane::on_equipped() {
+void TItemWpnCSorcer::on_equipped() {
     cached_tp = -1;
 }
 
-TItem *TItemWeaponSorcerersCane::create(TItemData *item) {
+TItem *TItemWpnCSorcer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSorcerersCane(tl_05, item);
+        return new TItemWpnCSorcer(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnCSorcer::TItemWpnCSorcer(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale_state = SCALE_AT_FIRST_STEP;
     scale_step = 0;
     cached_tp = -1;
 }
 
-TItemWeaponSorcerersCane::~TItemWeaponSorcerersCane() {}
+TItemWpnCSorcer::~TItemWpnCSorcer() {}
 
-void TItemWeaponSorcerersCane::update_attack() {
+void TItemWpnCSorcer::update_attack() {
     s16 scale_state;
 
     scale_state = this->scale_state;
@@ -65,7 +65,7 @@ void TItemWeaponSorcerersCane::update_attack() {
     }
 }
 
-void TItemWeaponSorcerersCane::update_idle() {
+void TItemWpnCSorcer::update_idle() {
     s16 scale_state;
 
     scale_state = this->scale_state;
@@ -74,7 +74,7 @@ void TItemWeaponSorcerersCane::update_idle() {
     }
 }
 
-void TItemWeaponSorcerersCane::update_weapon() {
+void TItemWpnCSorcer::update_weapon() {
     s16 tp_drop;
     s16 tp;
     s32 scale_step;
@@ -107,7 +107,7 @@ void TItemWeaponSorcerersCane::update_weapon() {
     }
 }
 
-void TItemWeaponSorcerersCane::transform_model_node() {
+void TItemWpnCSorcer::transform_model_node() {
     s32 player_list = get_model_node_counter();
     s32 scale_step;
     s32 step;

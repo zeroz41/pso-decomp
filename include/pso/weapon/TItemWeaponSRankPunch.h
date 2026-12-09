@@ -6,11 +6,11 @@
 
 class TItemShoot;
 
-class TItemWeaponSRankPunch : public TItemWeaponSRank {
+class TItemWpnOnRocketPunch : public TItemWpnOriginalName {
 public:
-    TItemWeaponSRankPunch(TObject *parent, TItemData *item);
+    TItemWpnOnRocketPunch(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponSRankPunch();
+    virtual ~TItemWpnOnRocketPunch();
     virtual void transform_model_node();
     virtual void draw_held_model();
     virtual void emit_marker_effects();

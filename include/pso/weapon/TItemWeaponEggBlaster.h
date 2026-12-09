@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponEggBlaster : public TItemWeapon {
+class TItemWpnEggman : public TItemWeapon {
 public:
-    virtual ~TItemWeaponEggBlaster();
-    TItemWeaponEggBlaster(TObject *parent, TItemData *item);
+    virtual ~TItemWpnEggman();
+    TItemWpnEggman(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

@@ -12,21 +12,21 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItemWeaponSRankBazooka::~TItemWeaponSRankBazooka() {}
+TItemWpnOnSpreadGunB::~TItemWpnOnSpreadGunB() {}
 
 // Starts the recoil (the name s_rank_bazooka_marker was inferred).
-void TItemWeaponSRankBazooka::start_attack_effect() {
+void TItemWpnOnSpreadGunB::start_attack_effect() {
     recoil_state = BAZOOKA_RECOIL_SLIDING_BACK;
 }
 
-TItem *TItemWeaponSRankBazooka::create(TItemData *item) {
+TItem *TItemWpnOnSpreadGunB::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankBazooka(tl_05, item);
+        return new TItemWpnOnSpreadGunB(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnSpreadGunB::TItemWpnOnSpreadGunB(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = BAZOOKA_RECOIL_AT_REST;
@@ -37,7 +37,7 @@ TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, TItemData *ite
 
 // The recoil after a shot (the name s_rank_bazooka_recoil was inferred): the barrel
 // slides back, throws a casing, then returns.
-void TItemWeaponSRankBazooka::update_weapon() {
+void TItemWpnOnSpreadGunB::update_weapon() {
     s32 ang;
     Vec v;
     s32 a[3];
@@ -63,7 +63,7 @@ void TItemWeaponSRankBazooka::update_weapon() {
 }
 
 // Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
-void TItemWeaponSRankBazooka::transform_model_node() {
+void TItemWpnOnSpreadGunB::transform_model_node() {
     if (get_model_node_counter() == 1) {
         translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }

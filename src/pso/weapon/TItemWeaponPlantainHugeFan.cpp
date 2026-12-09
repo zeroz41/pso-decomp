@@ -12,22 +12,22 @@
 
 TItemShootPlantainHugeFan::~TItemShootPlantainHugeFan() {}
 
-TItem *TItemWeaponPlantainHugeFan::create(TItemData *item) {
+TItem *TItemWpnBasyoSen2::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPlantainHugeFan(tl_05, item);
+        return new TItemWpnBasyoSen2(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBasyoSen2::TItemWpnBasyoSen2(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_item_shoot_model;
     shot_speed = 10.0f;
 }
 
-TItemWeaponPlantainHugeFan::~TItemWeaponPlantainHugeFan() {}
+TItemWpnBasyoSen2::~TItemWpnBasyoSen2() {}
 
-void TItemWeaponPlantainHugeFan::emit_marker_effects() {
+void TItemWpnBasyoSen2::emit_marker_effects() {
     if (is_special_attack()) {
         launch_rare_weapon_special(NULL, 1, 1.0f);
         return;

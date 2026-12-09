@@ -6,19 +6,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponBranchOfPakupaku::create(TItemData *item) {
+TItem *TItemWpnChaoBranch::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponBranchOfPakupaku(tl_05, item);
+        return new TItemWpnChaoBranch(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBranchOfPakupaku::TItemWeaponBranchOfPakupaku(TObject *parent, TItemData *item)
-    : TItemWeapon(parent, item) {}
+TItemWpnChaoBranch::TItemWpnChaoBranch(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponBranchOfPakupaku::~TItemWeaponBranchOfPakupaku() {}
+TItemWpnChaoBranch::~TItemWpnChaoBranch() {}
 
-void TItemWeaponBranchOfPakupaku::emit_marker_effects() {
+void TItemWpnChaoBranch::emit_marker_effects() {
     if (this->get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 1);
     }

@@ -7,24 +7,24 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponMadamsParasol::create(TItemData *item) {
+TItem *TItemWpnSunShade::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMadamsParasol(tl_05, item);
+        return new TItemWpnSunShade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMadamsParasol::TItemWeaponMadamsParasol(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnSunShade::TItemWpnSunShade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItemWeaponMadamsParasol::~TItemWeaponMadamsParasol() {}
+TItemWpnSunShade::~TItemWpnSunShade() {}
 
-void TItemWeaponMadamsParasol::update_attack() {
+void TItemWpnSunShade::update_attack() {
     scale.close();
 }
 
-void TItemWeaponMadamsParasol::update_idle() {
+void TItemWpnSunShade::update_idle() {
     if (scale.open() == 1) {
         play_sound_effect(0x4001AA24, &owner->position, 0, 0);
     }
@@ -32,13 +32,13 @@ void TItemWeaponMadamsParasol::update_idle() {
 
 // Starts a 90-frame timer event on the effect objects (named
 // madam_parasol_start_regen before; vtable slot 57).
-void TItemWeaponMadamsParasol::on_equipped() {
+void TItemWpnSunShade::on_equipped() {
     if (effect_objects != NULL) {
         new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
     }
 }
 
-void TItemWeaponMadamsParasol::transform_model_node() {
+void TItemWpnSunShade::transform_model_node() {
     if (get_model_node_counter() == 2) {
         scale_current_matrix(&scale.x);
     }

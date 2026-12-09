@@ -5,18 +5,18 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDelsabersBuster::create(TItemData *item) {
+TItem *TItemWpnDelsabre::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDelsabersBuster(tl_05, item);
+        return new TItemWpnDelsabre(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnDelsabre::TItemWpnDelsabre(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponDelsabersBuster::~TItemWeaponDelsabersBuster() {}
+TItemWpnDelsabre::~TItemWpnDelsabre() {}
 
-void TItemWeaponDelsabersBuster::update_weapon() {
+void TItemWpnDelsabre::update_weapon() {
     NJS_OBJECT *model;
 
     refresh_owner_stats();

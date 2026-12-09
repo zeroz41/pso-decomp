@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponSRankWindmill::create(TItemData *item) {
+TItem *TItemWpnOnWindCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankWindmill(tl_05, item);
+        return new TItemWpnOnWindCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnWindCane::TItemWpnOnWindCane(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     blade_angle = 0;
     blade_speed = ANGLE_DEGREES(18);
@@ -24,13 +24,13 @@ TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, TItemData *i
     blend_off = 1;
 }
 
-TItemWeaponSRankWindmill::~TItemWeaponSRankWindmill() {}
+TItemWpnOnWindCane::~TItemWpnOnWindCane() {}
 
-void TItemWeaponSRankWindmill::update_weapon() {
+void TItemWpnOnWindCane::update_weapon() {
     advance_angle_wrap(&blade_angle, blade_speed);
 }
 
-void TItemWeaponSRankWindmill::update_attack() {
+void TItemWpnOnWindCane::update_attack() {
     s32 speed;
 
     attack_frames++;
@@ -42,7 +42,7 @@ void TItemWeaponSRankWindmill::update_attack() {
     }
 }
 
-void TItemWeaponSRankWindmill::update_idle() {
+void TItemWpnOnWindCane::update_idle() {
     s32 speed;
 
     speed = blade_speed;
@@ -51,7 +51,7 @@ void TItemWeaponSRankWindmill::update_idle() {
     }
 }
 
-void TItemWeaponSRankWindmill::draw_held_model() {
+void TItemWpnOnWindCane::draw_held_model() {
     NJS_OBJECT *blend_node;
 
     if (owner != NULL) {
@@ -68,7 +68,7 @@ void TItemWeaponSRankWindmill::draw_held_model() {
 }
 
 // Turns the blade by blade_angle (the name s_rank_windmill_turn_blade was inferred).
-void TItemWeaponSRankWindmill::transform_model_node() {
+void TItemWpnOnWindCane::transform_model_node() {
     if (get_model_node_counter() == 3) {
         rotate_matrix_x(NULL, blade_angle);
     }

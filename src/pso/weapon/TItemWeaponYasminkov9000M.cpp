@@ -10,14 +10,14 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponYasminkov9000M::create(TItemData *item) {
+TItem *TItemWpnYasuMachineGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponYasminkov9000M(tl_05, item);
+        return new TItemWpnYasuMachineGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov9000M::TItemWeaponYasminkov9000M(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnYasuMachineGun::TItemWpnYasuMachineGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
@@ -26,9 +26,9 @@ TItemWeaponYasminkov9000M::TItemWeaponYasminkov9000M(TObject *parent, TItemData 
     slide.x = slide.y = slide.z = 0.0f;
 }
 
-TItemWeaponYasminkov9000M::~TItemWeaponYasminkov9000M() {}
+TItemWpnYasuMachineGun::~TItemWpnYasuMachineGun() {}
 
-void TItemWeaponYasminkov9000M::yasminkov_9000m_eject_casing(Vec *pos, s32 angle_offset) {
+void TItemWpnYasuMachineGun::yasminkov_9000m_eject_casing(Vec *pos, s32 angle_offset) {
     Vec dir;
     s32 angle[3];
     s32 a;
@@ -45,7 +45,7 @@ void TItemWeaponYasminkov9000M::yasminkov_9000m_eject_casing(Vec *pos, s32 angle
     }
 }
 
-void TItemWeaponYasminkov9000M::emit_marker_effects() {
+void TItemWpnYasuMachineGun::emit_marker_effects() {
     slide_state = WEAPON_OPEN_STATE_OPENING;
     if (launch_shot(&muzzles[0], 0, 0, 1) != 0) {
         launch_shot(&muzzles[1], 0, 0, 0);
@@ -56,7 +56,7 @@ void TItemWeaponYasminkov9000M::emit_marker_effects() {
     spawn_particle_effect(&muzzles[1], 9);
 }
 
-void TItemWeaponYasminkov9000M::update_weapon() {
+void TItemWpnYasuMachineGun::update_weapon() {
     switch (slide_state) {
     case WEAPON_OPEN_STATE_CLOSING:
         slide.y -= 0.29999998f;
@@ -80,13 +80,13 @@ void TItemWeaponYasminkov9000M::update_weapon() {
     }
 }
 
-void TItemWeaponYasminkov9000M::transform_model_node() {
+void TItemWpnYasuMachineGun::transform_model_node() {
     if (get_model_node_counter() == 2) {
         post_translate_matrix(&slide.x);
     }
 }
 
-void TItemWeaponYasminkov9000M::draw_held_model() {
+void TItemWpnYasuMachineGun::draw_held_model() {
     draw_weapon_model();
     get_joint_position(3, &muzzles[0]);
     get_joint_position(1, &ejectors[0]);

@@ -10,14 +10,14 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponYasminkov3000R::create(TItemData *item) {
+TItem *TItemWpnYasumuraShiki::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponYasminkov3000R(tl_05, item);
+        return new TItemWpnYasumuraShiki(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov3000R::TItemWeaponYasminkov3000R(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnYasumuraShiki::TItemWpnYasumuraShiki(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
@@ -25,9 +25,9 @@ TItemWeaponYasminkov3000R::TItemWeaponYasminkov3000R(TObject *parent, TItemData 
     slide_state = WEAPON_OPEN_STATE_CLOSED;
 }
 
-TItemWeaponYasminkov3000R::~TItemWeaponYasminkov3000R() {}
+TItemWpnYasumuraShiki::~TItemWpnYasumuraShiki() {}
 
-void TItemWeaponYasminkov3000R::update_weapon() {
+void TItemWpnYasumuraShiki::update_weapon() {
     switch (slide_state) {
     case WEAPON_OPEN_STATE_CLOSING:
         if (0.0f < slide.z) {
@@ -53,7 +53,7 @@ void TItemWeaponYasminkov3000R::update_weapon() {
     }
 }
 
-void TItemWeaponYasminkov3000R::emit_marker_effects() {
+void TItemWpnYasumuraShiki::emit_marker_effects() {
     Vec dir;
     s32 angle[3];
     Vec muzzle;
@@ -72,7 +72,7 @@ void TItemWeaponYasminkov3000R::emit_marker_effects() {
     spawn_particle_effect(&muzzle, 9);
 }
 
-void TItemWeaponYasminkov3000R::transform_model_node() {
+void TItemWpnYasumuraShiki::transform_model_node() {
     if (get_model_node_counter() == 1) {
         post_translate_matrix(&slide.x);
     }

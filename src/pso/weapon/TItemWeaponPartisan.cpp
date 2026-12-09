@@ -13,14 +13,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponPartisan::create(TItemData *item) {
+TItem *TItemWpnPartisan::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPartisan(tl_05, item);
+        return new TItemWpnPartisan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnPartisan::TItemWpnPartisan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation = 0;
     scale.x = 1.0f;
     scale.y = 1.0f;
@@ -37,7 +37,7 @@ TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, TItemData *item) : TIt
     }
 }
 
-void TItemWeaponPartisan::update_weapon() {
+void TItemWpnPartisan::update_weapon() {
     s32 speed;
 
     if (get_item_index() == 6) {
@@ -50,7 +50,7 @@ void TItemWeaponPartisan::update_weapon() {
     }
 }
 
-void TItemWeaponPartisan::update_attack() {
+void TItemWpnPartisan::update_attack() {
     if (get_item_index() == 5) {
         ::approach_value(&first_translation.y, 0.5f, 0.0f);
         ::approach_value(&second_translation.y, -0.25f, 0.0f);
@@ -60,7 +60,7 @@ void TItemWeaponPartisan::update_attack() {
     }
 }
 
-void TItemWeaponPartisan::update_idle() {
+void TItemWpnPartisan::update_idle() {
     if (get_item_index() == 5) {
         ::approach_value(&scale.z, 0.2f, 0.0f);
         if (scale.z <= 0.0f) {
@@ -70,7 +70,7 @@ void TItemWeaponPartisan::update_idle() {
     }
 }
 
-void TItemWeaponPartisan::transform_model_node() {
+void TItemWpnPartisan::transform_model_node() {
     switch ((s32)get_item_index()) {
     case 6:
         if (get_model_node_counter() == 4) {
@@ -93,7 +93,7 @@ void TItemWeaponPartisan::transform_model_node() {
     }
 }
 
-void TItemWeaponPartisan::emit_marker_effects() {
+void TItemWpnPartisan::emit_marker_effects() {
     switch (get_item_index()) {
     case 6:
         if (is_special_attack() && owner->get_actor_meseta() >= 10000) {
@@ -112,4 +112,4 @@ void TItemWeaponPartisan::emit_marker_effects() {
     }
 }
 
-TItemWeaponPartisan::~TItemWeaponPartisan() {}
+TItemWpnPartisan::~TItemWpnPartisan() {}

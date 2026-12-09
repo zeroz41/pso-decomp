@@ -16,28 +16,28 @@ s32 TItemWeapon::get_tp() {
     return (this->previous_technique_roll);
 }
 
-TItem *TItemWeaponHildebearsCane::create(TItemData *item) {
+TItem *TItemWpnBearCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponHildebearsCane(tl_05, item);
+        return new TItemWpnBearCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHildebearsCane::TItemWeaponHildebearsCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBearCane::TItemWpnBearCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
     open_state = WEAPON_OPEN_STATE_CLOSED;
     set_technique_roll_range(10);
 }
 
-TItemWeaponHildebearsCane::~TItemWeaponHildebearsCane() {}
+TItemWpnBearCane::~TItemWpnBearCane() {}
 
-void TItemWeaponHildebearsCane::on_equipped() {
+void TItemWpnBearCane::on_equipped() {
     roll_technique();
     roll_technique();
 }
 
-void TItemWeaponHildebearsCane::update_weapon() {
+void TItemWpnBearCane::update_weapon() {
     weapon_open_state state;
     s32 angle;
 
@@ -63,7 +63,7 @@ void TItemWeaponHildebearsCane::update_weapon() {
     }
 }
 
-void TItemWeaponHildebearsCane::update_attack() {
+void TItemWpnBearCane::update_attack() {
     weapon_open_state state;
 
     state = open_state;
@@ -72,7 +72,7 @@ void TItemWeaponHildebearsCane::update_attack() {
     }
 }
 
-void TItemWeaponHildebearsCane::update_idle() {
+void TItemWpnBearCane::update_idle() {
     if (open_state == WEAPON_OPEN_STATE_OPEN) {
         open_state = WEAPON_OPEN_STATE_CLOSING;
     }
@@ -81,13 +81,13 @@ void TItemWeaponHildebearsCane::update_idle() {
     }
 }
 
-void TItemWeaponHildebearsCane::transform_model_node() {
+void TItemWpnBearCane::transform_model_node() {
     if (get_model_node_counter() == 1) {
         rotate_matrix_x(NULL, open_angle);
     }
 }
 
-void TItemWeaponHildebearsCane::emit_marker_effects() {
+void TItemWpnBearCane::emit_marker_effects() {
     Vec pos;
     TObjPlayer *player;
 

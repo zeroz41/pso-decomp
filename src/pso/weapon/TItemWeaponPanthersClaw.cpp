@@ -6,21 +6,21 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 
-TItem *TItemWeaponPanthersClaw::create(TItemData *item) {
+TItem *TItemWpnCatHand::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPanthersClaw(tl_05, item);
+        return new TItemWpnCatHand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnCatHand::TItemWpnCatHand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     scale.x = scale.y = scale.z = 0.0f;
 }
 
-TItemWeaponPanthersClaw::~TItemWeaponPanthersClaw() {}
+TItemWpnCatHand::~TItemWpnCatHand() {}
 
-void TItemWeaponPanthersClaw::draw_held_model() {
+void TItemWpnCatHand::draw_held_model() {
     NJS_OBJECT *saved_model = item_model;
     draw_weapon_at_joint(47);
     update_trail_slot(0);
@@ -30,7 +30,7 @@ void TItemWeaponPanthersClaw::draw_held_model() {
     item_model = saved_model;
 }
 
-void TItemWeaponPanthersClaw::update_attack() {
+void TItemWpnCatHand::update_attack() {
     if (scale.z < 1.0f) {
         scale.z += 0.3f;
         if (1.0f < scale.z) {
@@ -40,7 +40,7 @@ void TItemWeaponPanthersClaw::update_attack() {
     }
 }
 
-void TItemWeaponPanthersClaw::update_idle() {
+void TItemWpnCatHand::update_idle() {
     if (1e-05f < scale.z) {
         scale.z -= 0.3f;
         if (scale.z < 1e-05f) {
@@ -50,7 +50,7 @@ void TItemWeaponPanthersClaw::update_idle() {
     }
 }
 
-void TItemWeaponPanthersClaw::transform_model_node() {
+void TItemWpnCatHand::transform_model_node() {
     if (get_model_node_counter() == 1) {
         scale_current_matrix(&scale.x);
     }

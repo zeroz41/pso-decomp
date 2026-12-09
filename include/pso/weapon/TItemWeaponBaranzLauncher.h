@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponBaranzLauncher : public TItemWeapon {
+class TItemWpnGyaranzo : public TItemWeapon {
 public:
-    TItemWeaponBaranzLauncher(TObject *parent, TItemData *item);
+    TItemWpnGyaranzo(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponBaranzLauncher();
+    virtual ~TItemWpnGyaranzo();
     virtual void update_weapon();
     virtual void emit_marker_effects();
     virtual void transform_model_node();

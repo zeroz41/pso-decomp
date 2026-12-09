@@ -13,23 +13,23 @@ const s32 needle_spread_angles[6] = {
     0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0
 };
 
-TItemWeaponSRankNeedle::~TItemWeaponSRankNeedle() {}
+TItemWpnOnSpreadNeedle::~TItemWpnOnSpreadNeedle() {}
 
-TItem *TItemWeaponSRankNeedle::create(TItemData *item) {
+TItem *TItemWpnOnSpreadNeedle::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankNeedle(tl_05, item);
+        return new TItemWpnOnSpreadNeedle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnSpreadNeedle::TItemWpnOnSpreadNeedle(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;
     shot_callback = TItemShootModel::create_shoot_model;
 }
 
-void TItemWeaponSRankNeedle::emit_marker_effects() {
+void TItemWpnOnSpreadNeedle::emit_marker_effects() {
     Vec pos;
     debug_weapon_attack_hook();
     get_joint_position(1, &pos);

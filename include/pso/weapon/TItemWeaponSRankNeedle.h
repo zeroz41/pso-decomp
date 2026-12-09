@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankNeedle : public TItemWeaponSRank {
+class TItemWpnOnSpreadNeedle : public TItemWpnOriginalName {
 public:
-    TItemWeaponSRankNeedle(TObject *parent, TItemData *item);
+    TItemWpnOnSpreadNeedle(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponSRankNeedle();
+    virtual ~TItemWpnOnSpreadNeedle();
     virtual void emit_marker_effects();
 };
 

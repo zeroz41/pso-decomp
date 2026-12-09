@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponRabbitWand : public TItemWeapon {
+class TItemWpnRabbitCane : public TItemWeapon {
 public:
-    virtual ~TItemWeaponRabbitWand();
+    virtual ~TItemWpnRabbitCane();
     virtual void transform_model_node();
-    TItemWeaponRabbitWand(TObject *parent, TItemData *item);
+    TItemWpnRabbitCane(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

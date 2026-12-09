@@ -36,18 +36,18 @@ void enlarge_s_rank_j_cutter_blade(TObject *object) {
 
 TItem *create_s_rank_j_cutter_weapon(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankJCutter(tl_05, item);
+        return new TItemWpnOnShuriken(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankJCutter::TItemWeaponSRankJCutter(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnShuriken::TItemWpnOnShuriken(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponSRankJCutter::~TItemWeaponSRankJCutter() {}
+TItemWpnOnShuriken::~TItemWpnOnShuriken() {}
 
-void TItemWeaponSRankJCutter::emit_marker_effects() {
+void TItemWpnOnShuriken::emit_marker_effects() {
     SlicerLaunchState tec;
     debug_weapon_attack_hook();
     init_slicer_launch_state(&tec);

@@ -3,14 +3,14 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponTwinPsychogun : public TItemWeapon {
+class TItemWpnTwinGun : public TItemWeapon {
 public:
-    virtual ~TItemWeaponTwinPsychogun();
+    virtual ~TItemWpnTwinGun();
     virtual void emit_marker_effects();
     virtual void draw_held_model();
-    TItemWeaponTwinPsychogun(TObject *parent, TItemData *item);
+    TItemWpnTwinGun(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    Vec gun_point;        // first gun's shot origin (as TItemWeaponGuldMilla)
+    Vec gun_point;        // first gun's shot origin (as TItemWpnBindMechGun)
     Vec second_gun_point; // second gun's
 };
 

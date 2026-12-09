@@ -4,9 +4,9 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/object/base/TObjColli.h"
 
-class TItemWeaponPanzerFaust : public TItemWeapon {
+class TItemWpnFast : public TItemWeapon {
 public:
-    virtual ~TItemWeaponPanzerFaust();
+    virtual ~TItemWpnFast();
     virtual void update_weapon();
     virtual void emit_marker_effects();
     // Clears reload_timer.
@@ -14,7 +14,7 @@ public:
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
     // Draws the loaded projectile (second_model) while reload_timer is 0.
     virtual void transform_model_node();
-    TItemWeaponPanzerFaust(TObject *parent, TItemData *item);
+    TItemWpnFast(TObject *parent, TItemData *item);
     f32 pad_1f8;
     f32 pad_1fc;
     f32 pad_200;
@@ -24,7 +24,7 @@ public:
     u32 descriptor_flags; // attack_col_flag bits ORed into the effect descriptor's flags
 };
 
-LAYOUT_ASSERT(TItemWeaponPanzerFaust_size, sizeof(TItemWeaponPanzerFaust) == 0x240);
+LAYOUT_ASSERT(TItemWpnFast_size, sizeof(TItemWpnFast) == 0x240);
 
 TItem *create_panzer_faust(TItemData *item);
 // The Panzer Faust's hit and wall-hit callbacks.

@@ -43,20 +43,20 @@ void PlayerAttackController::increment_burst_count() {
 
 void drill_launcher_return_timer(TObject *weapon) {
     if (weapon != NULL) {
-        static_cast<TItemWeaponDrillLauncher *>(weapon)->projectile_visible = 1;
+        static_cast<TItemWpnDorillArm *>(weapon)->projectile_visible = 1;
     }
 }
 
 TItemShootDrillLauncher::~TItemShootDrillLauncher() {}
 
-TItem *TItemWeaponDrillLauncher::create(TItemData *item) {
+TItem *TItemWpnDorillArm::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDrillLauncher(tl_05, item);
+        return new TItemWpnDorillArm(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnDorillArm::TItemWpnDorillArm(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = drill_launcher_create_shot;
     shot_speed = 9.0f;
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
@@ -65,9 +65,9 @@ TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, TItemData *i
     recoil_angle = 0;
 }
 
-TItemWeaponDrillLauncher::~TItemWeaponDrillLauncher() {}
+TItemWpnDorillArm::~TItemWpnDorillArm() {}
 
-void TItemWeaponDrillLauncher::update_weapon() {
+void TItemWpnDorillArm::update_weapon() {
     NJS_OBJECT *second;
     NJS_OBJECT *angled;
     projectile_spin = (projectile_spin + ANGLE_DEGREES(36));
@@ -99,7 +99,7 @@ void TItemWeaponDrillLauncher::update_weapon() {
     }
 }
 
-void TItemWeaponDrillLauncher::transform_model_node() {
+void TItemWpnDorillArm::transform_model_node() {
     s32 player_list = get_model_node_counter();
     if ((player_list > 0) && (player_list < 4)) {
         rotate_matrix_z(0, recoil_angle);
@@ -114,7 +114,7 @@ void TItemWeaponDrillLauncher::transform_model_node() {
     }
 }
 
-void TItemWeaponDrillLauncher::emit_marker_effects() {
+void TItemWpnDorillArm::emit_marker_effects() {
     Vec gun_point;
     PlayerAttackController *attack_state;
     s32 burst_added;

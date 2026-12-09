@@ -26,26 +26,26 @@ s16 PlayerAttackController::get_hit_count() {
     return hit_count;
 }
 
-TItem *TItemWeaponDoubleCannon::create(TItemData *item) {
+TItem *TItemWpnDoubleCanon::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDoubleCannon(tl_05, item);
+        return new TItemWpnDoubleCanon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnDoubleCanon::TItemWpnDoubleCanon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_speed = 10.0f;
     rotation_z = 0;
 }
 
-TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {}
+TItemWpnDoubleCanon::~TItemWpnDoubleCanon() {}
 
-void TItemWeaponDoubleCannon::update_weapon() {
+void TItemWpnDoubleCanon::update_weapon() {
     rotation_z += ANGLE_DEGREES(15);
 }
 
-void TItemWeaponDoubleCannon::transform_model_node() {
+void TItemWpnDoubleCanon::transform_model_node() {
     s32 player_list;
 
     player_list = get_model_node_counter();
@@ -61,7 +61,7 @@ void TItemWeaponDoubleCannon::transform_model_node() {
     }
 }
 
-void TItemWeaponDoubleCannon::emit_marker_effects() {
+void TItemWpnDoubleCanon::emit_marker_effects() {
     if (is_special_attack()) {
         if (owner->attack_state.get_hit_count() == 0) {
             drain_owner_hp_fraction(0.05f);
@@ -72,7 +72,7 @@ void TItemWeaponDoubleCannon::emit_marker_effects() {
     }
 }
 
-void TItemWeaponDoubleCannon::fire_special_shots() {
+void TItemWpnDoubleCanon::fire_special_shots() {
     CapturedTargetList *lockon_targets;
     Vec *pos;
     CapturedTarget *e;

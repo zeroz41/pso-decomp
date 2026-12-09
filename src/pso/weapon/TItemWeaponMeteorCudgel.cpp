@@ -6,28 +6,28 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponMeteorCudgel::create(TItemData *item) {
+TItem *TItemWpnClub::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMeteorCudgel(tl_05, item);
+        return new TItemWpnClub(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMeteorCudgel::TItemWeaponMeteorCudgel(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnClub::TItemWpnClub(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 0, 3, 2);
     set_weapon_trail_joints(this, 1, 4, 5);
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItemWeaponMeteorCudgel::~TItemWeaponMeteorCudgel() {}
+TItemWpnClub::~TItemWpnClub() {}
 
-void TItemWeaponMeteorCudgel::transform_model_node() {
+void TItemWpnClub::transform_model_node() {
     if (get_model_node_counter() == 0) {
         scale_current_matrix(&scale.x);
     }
 }
 
-void TItemWeaponMeteorCudgel::update_attack() {
+void TItemWpnClub::update_attack() {
     if (scale.z < 1.0f) {
         scale.z += 0.2f;
         if (1.0f < scale.z) {
@@ -36,7 +36,7 @@ void TItemWeaponMeteorCudgel::update_attack() {
     }
 }
 
-void TItemWeaponMeteorCudgel::update_idle() {
+void TItemWpnClub::update_idle() {
     if (0.3f < scale.z) {
         scale.z -= 0.2f;
         if (scale.z < 0.3f) {

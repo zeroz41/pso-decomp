@@ -13,22 +13,22 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponStrikerOfChao::create(TItemData *item) {
+TItem *TItemWpnChaoCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponStrikerOfChao(tl_05, item);
+        return new TItemWpnChaoCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnChaoCane::TItemWpnChaoCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     swing_angle = 0;
     swing_rising = 1;
 }
 
-TItemWeaponStrikerOfChao::~TItemWeaponStrikerOfChao() {}
+TItemWpnChaoCane::~TItemWpnChaoCane() {}
 
-void TItemWeaponStrikerOfChao::update_weapon() {
+void TItemWpnChaoCane::update_weapon() {
     if (swing_rising != 0) {
         swing_angle += ANGLE_DEGREES(5);
         if (swing_angle >= ANGLE_DEGREES(30)) {
@@ -44,13 +44,13 @@ void TItemWeaponStrikerOfChao::update_weapon() {
     }
 }
 
-void TItemWeaponStrikerOfChao::emit_marker_effects() {
+void TItemWpnChaoCane::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 4);
     }
 }
 
-void TItemWeaponStrikerOfChao::draw_held_model() {
+void TItemWpnChaoCane::draw_held_model() {
     Vec pos;
 
     if ((item_model != NULL) && !is_hidden()) {

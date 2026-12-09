@@ -3,12 +3,12 @@
 #include "types.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
 
-class TItemWeaponRocketPunch;
+class TItemWpnRocketPunch;
 
 // The rocket punch's shot (rocket_punch_create_shot).
 class TItemShootRocketPunch : public TItemShootModel {
 public:
-    TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life);
+    TItemShootRocketPunch(TItemWpnRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life);
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void render();
     virtual ~TItemShootRocketPunch();

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankKnuckle : public TItemWeaponSRank {
+class TItemWeaponSRankKnuckle : public TItemWpnOriginalName {
 public:
     TItemWeaponSRankKnuckle(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);

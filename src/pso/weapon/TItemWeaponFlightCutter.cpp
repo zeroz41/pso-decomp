@@ -21,20 +21,20 @@ void enlarge_flight_cutter_slicer(TObject *object) {
     }
 }
 
-TItem *TItemWeaponFlightCutter::create(TItemData *item) {
+TItem *TItemWpnShuriken::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponFlightCutter(tl_05, item);
+        return new TItemWpnShuriken(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlightCutter::TItemWeaponFlightCutter(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnShuriken::TItemWpnShuriken(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponFlightCutter::~TItemWeaponFlightCutter() {}
+TItemWpnShuriken::~TItemWpnShuriken() {}
 
-void TItemWeaponFlightCutter::emit_marker_effects() {
+void TItemWpnShuriken::emit_marker_effects() {
     SlicerLaunchState tec;
 
     init_slicer_launch_state(&tec);

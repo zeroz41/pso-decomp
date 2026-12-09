@@ -4,14 +4,14 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponRod::create(TItemData *item) {
+TItem *TItemWpnRod::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponRod(tl_05, item);
+        return new TItemWpnRod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRod::TItemWeaponRod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnRod::TItemWpnRod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     switch (item->data1.data_u8[2]) {
     case 5:
     case 6:
@@ -29,4 +29,4 @@ TItemWeaponRod::TItemWeaponRod(TObject *parent, TItemData *item) : TItemWeapon(p
     }
 }
 
-TItemWeaponRod::~TItemWeaponRod() {}
+TItemWpnRod::~TItemWpnRod() {}

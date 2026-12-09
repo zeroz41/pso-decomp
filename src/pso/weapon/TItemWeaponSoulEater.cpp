@@ -11,23 +11,23 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItemWeaponSoulEater::~TItemWeaponSoulEater() {}
+TItemWpnScythe::~TItemWpnScythe() {}
 
-TItem *TItemWeaponSoulEater::create(TItemData *item) {
+TItem *TItemWpnScythe::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSoulEater(tl_05, item);
+        return new TItemWpnScythe(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnScythe::TItemWpnScythe(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
     if (get_item_index() == 1) {
         set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     }
 }
 
-void TItemWeaponSoulEater::emit_marker_effects() {
+void TItemWpnScythe::emit_marker_effects() {
     Vec pos;
 
     if (get_item_index() == 1) {
@@ -43,7 +43,7 @@ void TItemWeaponSoulEater::emit_marker_effects() {
     }
 }
 
-void TItemWeaponSoulEater::on_equipped() {
+void TItemWpnScythe::on_equipped() {
     if (effect_objects != NULL) {
         if (get_item_index() == 0) {
             new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
@@ -53,7 +53,7 @@ void TItemWeaponSoulEater::on_equipped() {
     }
 }
 
-void TItemWeaponSoulEater::update_attack() {
+void TItemWpnScythe::update_attack() {
     s32 flag;
     s32 ok;
     s32 lo;
@@ -100,12 +100,12 @@ void TItemWeaponSoulEater::update_attack() {
     }
 }
 
-void TItemWeaponSoulEater::transform_model_node() {
+void TItemWpnScythe::transform_model_node() {
     if (get_model_node_counter() == 0) {
         rotate_matrix_z(NULL, rotation_z);
     }
 }
 
-void TItemWeaponSoulEater::update_idle() {
+void TItemWpnScythe::update_idle() {
     rotation_z = 0;
 }

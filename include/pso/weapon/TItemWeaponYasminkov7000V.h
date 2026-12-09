@@ -5,11 +5,11 @@
 #include "pso/weapon/WeaponOpenState.h"
 #include <dolphin/mtx/GeoTypes.h>
 
-class TItemWeaponYasminkov7000V : public TItemWeapon {
+class TItemWpnYasuShotGun : public TItemWeapon {
 public:
-    TItemWeaponYasminkov7000V(TObject *parent, TItemData *item);
+    TItemWpnYasuShotGun(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponYasminkov7000V();
+    virtual ~TItemWpnYasuShotGun();
     virtual void update_weapon();
     virtual void emit_marker_effects();
     virtual void transform_model_node();

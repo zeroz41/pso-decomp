@@ -12,11 +12,11 @@ public:
     static TItem *create(TItemData *item);
 };
 
-// Made by TItemWeaponSuppressedGun::create. No destructor of its own: the
+// Made by TItemWpnHandGunSilent::create. No destructor of its own: the
 // compiler's comes last in the TU.
-class TItemWeaponSuppressedGun : public TItemWeapon {
+class TItemWpnHandGunSilent : public TItemWeapon {
 public:
-    TItemWeaponSuppressedGun(TObject *parent, TItemData *item);
+    TItemWpnHandGunSilent(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

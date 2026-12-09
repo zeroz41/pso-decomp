@@ -9,16 +9,16 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-TItemWeaponMechgun::~TItemWeaponMechgun() {}
+TItemWpnMachineGun::~TItemWpnMachineGun() {}
 
-TItem *TItemWeaponMechgun::create(TItemData *item) {
+TItem *TItemWpnMachineGun::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMechgun(tl_05, item);
+        return new TItemWpnMachineGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMechgun::TItemWeaponMechgun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMachineGun::TItemWpnMachineGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     this->set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = spawn_weapon_impact_effect;
     this->effectJoint = -1;
@@ -40,11 +40,11 @@ TItemWeaponMechgun::TItemWeaponMechgun(TObject *parent, TItemData *item) : TItem
     }
 }
 
-void TItemWeaponMechgun::draw_held_model() {
+void TItemWpnMachineGun::draw_held_model() {
     sample_dual_muzzles(&muzzle[0], &muzzle[1]);
 }
 
-void TItemWeaponMechgun::update_weapon() {
+void TItemWpnMachineGun::update_weapon() {
     s32 effectFrame;
     if (this->effectScaleJoint != -1) {
         effectFrame = this->effectFrame;
@@ -57,7 +57,7 @@ void TItemWeaponMechgun::update_weapon() {
     }
 }
 
-void TItemWeaponMechgun::emit_marker_effects() {
+void TItemWpnMachineGun::emit_marker_effects() {
     if (launch_shot(&muzzle[0], 0, 0, 1) != 0) {
         launch_shot(&muzzle[1], 0, 0, 0);
     } else {
@@ -67,7 +67,7 @@ void TItemWeaponMechgun::emit_marker_effects() {
     effectFrame = 1;
 }
 
-void TItemWeaponMechgun::transform_model_node() {
+void TItemWpnMachineGun::transform_model_node() {
     if (this->effectJoint == get_model_node_counter()) {
         rotate_matrix_y(0, this->effectAngle);
     }

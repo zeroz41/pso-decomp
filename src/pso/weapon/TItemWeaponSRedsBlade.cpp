@@ -10,42 +10,42 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItemWeaponSRedsBlade::~TItemWeaponSRedsBlade() {}
+TItemWpnSRed::~TItemWpnSRed() {}
 
-TItem *TItemWeaponSRedsBlade::create(TItemData *item) {
+TItem *TItemWpnSRed::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRedsBlade(tl_05, item);
+        return new TItemWpnSRed(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnSRed::TItemWpnSRed(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
     set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY |
                      WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(2);
 }
 
-void TItemWeaponSRedsBlade::transform_model_node() {
+void TItemWpnSRed::transform_model_node() {
     if (get_model_node_counter() == 1) {
         rotate_matrix_x(NULL, rotation_x);
     }
 }
 
-void TItemWeaponSRedsBlade::on_equipped() {
+void TItemWpnSRed::on_equipped() {
     roll_technique();
     roll_technique();
 }
 
-void TItemWeaponSRedsBlade::update_attack() {
+void TItemWpnSRed::update_attack() {
     ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0);
 }
 
-void TItemWeaponSRedsBlade::update_idle() {
+void TItemWpnSRed::update_idle() {
     ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60));
 }
 
-void TItemWeaponSRedsBlade::emit_marker_effects() {
+void TItemWpnSRed::emit_marker_effects() {
     if (is_special_attack()) {
         if (get_tp() == 0) {
             TTecDeband::create(owner, &owner->position, 2);

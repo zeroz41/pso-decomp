@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-class TItemWeaponSRankWindmill : public TItemWeaponSRank {
+class TItemWpnOnWindCane : public TItemWpnOriginalName {
 public:
-    TItemWeaponSRankWindmill(TObject *parent, TItemData *item);
+    TItemWpnOnWindCane(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponSRankWindmill();
+    virtual ~TItemWpnOnWindCane();
     virtual void transform_model_node();
     virtual void update_idle();
     virtual void update_weapon();

@@ -9,12 +9,12 @@
 // psycho_wand_equip/unequip, psycho_wand_node_callback): refunds spent TP
 // out of the owner's HP, and its extra technique roll casts Zonde, Foie or
 // Barta from joint 4 at the owner's first locked target. Made by
-// TItemWeaponPsychoWand::create.
-class TItemWeaponPsychoWand : public TItemWeapon {
+// TItemWpnPsychowand::create.
+class TItemWpnPsychowand : public TItemWeapon {
 public:
-    TItemWeaponPsychoWand(TObject *parent, TItemData *item);
+    TItemWpnPsychowand(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponPsychoWand();
+    virtual ~TItemWpnPsychowand();
     virtual void activate_effect(s32);
     virtual void update_idle();
     virtual void update_attack();

@@ -8,28 +8,28 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-TItem *TItemWeaponHildebluesCane::create(TItemData *item) {
+TItem *TItemWpnBlueCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponHildebluesCane(tl_05, item);
+        return new TItemWpnBlueCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBlueCane::TItemWpnBlueCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
     open_state = WEAPON_OPEN_STATE_CLOSED;
     set_technique_roll_range(10);
 }
 
-TItemWeaponHildebluesCane::~TItemWeaponHildebluesCane() {}
+TItemWpnBlueCane::~TItemWpnBlueCane() {}
 
-void TItemWeaponHildebluesCane::on_equipped() {
+void TItemWpnBlueCane::on_equipped() {
     roll_technique();
     roll_technique();
 }
 
-void TItemWeaponHildebluesCane::update_weapon() {
+void TItemWpnBlueCane::update_weapon() {
     weapon_open_state open_state;
     s32 open_angle;
     s32 angle;
@@ -55,7 +55,7 @@ void TItemWeaponHildebluesCane::update_weapon() {
     }
 }
 
-void TItemWeaponHildebluesCane::update_attack() {
+void TItemWpnBlueCane::update_attack() {
     weapon_open_state open_state;
 
     open_state = this->open_state;
@@ -64,7 +64,7 @@ void TItemWeaponHildebluesCane::update_attack() {
     }
 }
 
-void TItemWeaponHildebluesCane::update_idle() {
+void TItemWpnBlueCane::update_idle() {
     if (this->open_state == WEAPON_OPEN_STATE_OPEN) {
         this->open_state = WEAPON_OPEN_STATE_CLOSING;
     }
@@ -73,13 +73,13 @@ void TItemWeaponHildebluesCane::update_idle() {
     }
 }
 
-void TItemWeaponHildebluesCane::transform_model_node() {
+void TItemWpnBlueCane::transform_model_node() {
     if (get_model_node_counter() == 1) {
         rotate_matrix_x(0, this->open_angle);
     }
 }
 
-void TItemWeaponHildebluesCane::emit_marker_effects() {
+void TItemWpnBlueCane::emit_marker_effects() {
     Vec muzzle;
     TObjPlayer *owner;
 

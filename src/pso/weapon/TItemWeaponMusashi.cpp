@@ -2,20 +2,20 @@
 #include "pso/weapon/TItemWeaponMusashi.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponMusashi::~TItemWeaponMusashi() {}
+TItemWpnMusashi::~TItemWpnMusashi() {}
 
-TItem *TItemWeaponMusashi::create(TItemData *item) {
+TItem *TItemWpnMusashi::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMusashi(tl_05, item);
+        return new TItemWpnMusashi(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMusashi::TItemWpnMusashi(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
-void TItemWeaponMusashi::draw_held_model() {
+void TItemWpnMusashi::draw_held_model() {
     NJS_OBJECT *second;
     NJS_OBJECT *model;
 

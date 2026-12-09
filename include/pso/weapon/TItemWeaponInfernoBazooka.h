@@ -4,13 +4,13 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/BazookaRecoilState.h"
 
-class TItemWeaponInfernoBazooka : public TItemWeapon {
+class TItemWpnSpreadGunB : public TItemWeapon {
 public:
-    virtual ~TItemWeaponInfernoBazooka();
+    virtual ~TItemWpnSpreadGunB();
     virtual void transform_model_node();
     virtual void update_weapon();
     virtual void emit_marker_effects();
-    TItemWeaponInfernoBazooka(TObject *parent, TItemData *item);
+    TItemWpnSpreadGunB(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     f32 barrel_offset; // approached to -2.0 then back to 0.0 by update_weapon (transform_model_node offset)
     bazooka_recoil_state recoil_state;

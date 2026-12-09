@@ -3,13 +3,13 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Weapon class made by TItemWeaponSaber::create (old ctor name
+// Weapon class made by TItemWpnSaber::create (old ctor name
 // TObjPlayer::init_state(long, void *)).
-class TItemWeaponSaber : public TItemWeapon {
+class TItemWpnSaber : public TItemWeapon {
 public:
-    virtual ~TItemWeaponSaber();
+    virtual ~TItemWpnSaber();
     virtual void update_weapon();
-    TItemWeaponSaber(TObject *parent, TItemData *item);
+    TItemWpnSaber(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

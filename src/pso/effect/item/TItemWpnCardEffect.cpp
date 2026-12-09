@@ -270,20 +270,20 @@ void TItemWpnCardModelEffect::render() {
 
 TItemWpnCardModelEffect::~TItemWpnCardModelEffect() {}
 
-TItemWeaponGuardianna::~TItemWeaponGuardianna() {}
+TItemWpnGuardian::~TItemWpnGuardian() {}
 
 TItem *create_guardianna(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponGuardianna(tl_05, item);
+        return new TItemWpnGuardian(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnGuardian::TItemWpnGuardian(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponGuardianna::emit_marker_effects() {
+void TItemWpnGuardian::emit_marker_effects() {
     Vec origin;
 
     get_joint_position(4, &origin);
@@ -299,7 +299,7 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     }
 }
 
-void TItemWeaponGuardianna::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnGuardian::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->particle = 374;
     desc->hit_effect = start_guardianna_hit_card;
     desc->wall_effect = start_guardianna_wall_card;

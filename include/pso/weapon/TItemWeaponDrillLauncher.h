@@ -3,8 +3,8 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Made by TItemWeaponDrillLauncher::create.
-class TItemWeaponDrillLauncher : public TItemWeapon {
+// Made by TItemWpnDorillArm::create.
+class TItemWpnDorillArm : public TItemWeapon {
 public:
     // recoil_phase: a shot swings the launcher back (recoil_angle to -70 degrees), then it returns.
     enum recoil_phase_id {
@@ -14,9 +14,9 @@ public:
         RECOIL_BACK = 3,
     };
 
-    TItemWeaponDrillLauncher(TObject *parent, TItemData *item);
+    TItemWpnDorillArm(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponDrillLauncher();
+    virtual ~TItemWpnDorillArm();
     virtual void transform_model_node();
     virtual void emit_marker_effects();
     virtual void update_weapon();

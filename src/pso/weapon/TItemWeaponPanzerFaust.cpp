@@ -18,12 +18,12 @@ void spawn_faust_explosion(TItemWeapon *weapon, const Vec &pos);
 
 TItem *create_panzer_faust(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPanzerFaust(tl_05, item);
+        return new TItemWpnFast(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnFast::TItemWpnFast(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     pad_200 = 0.1f;
     pad_1fc = 0.1f;
     pad_1f8 = 0.1f;
@@ -39,23 +39,23 @@ TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, TItemData *item)
     }
 }
 
-TItemWeaponPanzerFaust::~TItemWeaponPanzerFaust() {}
+TItemWpnFast::~TItemWpnFast() {}
 
-void TItemWeaponPanzerFaust::on_equipped() {
+void TItemWpnFast::on_equipped() {
     reload_timer = 0;
 }
 
-void TItemWeaponPanzerFaust::update_weapon() {
+void TItemWpnFast::update_weapon() {
     if (reload_timer > 0) {
         reload_timer--;
     }
 }
 
-void TItemWeaponPanzerFaust::emit_marker_effects() {
+void TItemWpnFast::emit_marker_effects() {
     reload_timer = 60;
 }
 
-void TItemWeaponPanzerFaust::transform_model_node() {
+void TItemWpnFast::transform_model_node() {
     NJS_OBJECT *child;
 
     if (get_model_node_counter() == 1) {
@@ -76,7 +76,7 @@ void TItemWeaponPanzerFaust::transform_model_node() {
     }
 }
 
-void TItemWeaponPanzerFaust::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnFast::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->hit_effect = spawn_faust_hit_explosion;
     desc->wall_effect = spawn_faust_wall_explosion;
     desc->spin[0] = -ANGLE_DEGREES(90);

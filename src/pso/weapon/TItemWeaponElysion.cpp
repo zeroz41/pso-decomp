@@ -5,20 +5,20 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponElysion::create(TItemData *item) {
+TItem *TItemWpnMagicSaber::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponElysion(tl_05, item);
+        return new TItemWpnMagicSaber(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponElysion::TItemWeaponElysion(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMagicSaber::TItemWpnMagicSaber(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponElysion::~TItemWeaponElysion() {}
+TItemWpnMagicSaber::~TItemWpnMagicSaber() {}
 
-void TItemWeaponElysion::emit_marker_effects() {
+void TItemWpnMagicSaber::emit_marker_effects() {
     Vec pos;
     TObjPlayer *player;
 

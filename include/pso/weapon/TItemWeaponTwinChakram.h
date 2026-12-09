@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Made by TItemWeaponTwinChakram::create.
-class TItemWeaponTwinChakram : public TItemWeapon {
+// Made by TItemWpnChacram::create.
+class TItemWpnChacram : public TItemWeapon {
 public:
-    virtual ~TItemWeaponTwinChakram();
-    TItemWeaponTwinChakram(TObject *parent, TItemData *item);
+    virtual ~TItemWpnChacram();
+    TItemWpnChacram(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

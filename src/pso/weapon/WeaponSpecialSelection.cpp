@@ -4,7 +4,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/WeaponSpecialId.h"
 
-void TItemWeaponSRank::set_special_selector(u8 value) {
+void TItemWpnOriginalName::set_special_selector(u8 value) {
     special_selector = value;
 }
 

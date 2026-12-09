@@ -11,29 +11,29 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 
-TItemWeaponPhotonLauncher::~TItemWeaponPhotonLauncher() {}
+TItemWpnBazooka::~TItemWpnBazooka() {}
 
-TItem *TItemWeaponPhotonLauncher::create(TItemData *item) {
+TItem *TItemWpnBazooka::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponPhotonLauncher(tl_05, item);
+        return new TItemWpnBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPhotonLauncher::TItemWeaponPhotonLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBazooka::TItemWpnBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     muzzle_offset = 0.0f;
 }
 
-void TItemWeaponPhotonLauncher::update_attack() {
+void TItemWpnBazooka::update_attack() {
     ::approach_value(&muzzle_offset, -1.0f, 0.0f);
 }
 
-void TItemWeaponPhotonLauncher::update_idle() {
+void TItemWpnBazooka::update_idle() {
     ::approach_value(&muzzle_offset, 0.5f, 4.0f);
 }
 
-void TItemWeaponPhotonLauncher::emit_marker_effects() {
+void TItemWpnBazooka::emit_marker_effects() {
     Vec position;
 
     get_gun_point(&position);
@@ -42,7 +42,7 @@ void TItemWeaponPhotonLauncher::emit_marker_effects() {
     fire_shot_at_target(&position, 0, 0);
 }
 
-void TItemWeaponPhotonLauncher::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnBazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->flags |= ATTACK_COL_FLAG_DAMAGE_FALLOFF | ATTACK_COL_FLAG_REFRACTION_PARTICLE |
                    ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
     // copy_argb reads the color get_weapon_color returns, with no named copy.
@@ -58,7 +58,7 @@ void TItemWeaponPhotonLauncher::init_weapon_effect_descriptor(WeaponEffectDescri
     desc->wall_effect = spawn_wall_hit_particles;
 }
 
-void TItemWeaponPhotonLauncher::transform_model_node() {
+void TItemWpnBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
         translate_matrix(0, 0.0f, muzzle_offset, 0.0f);
     }

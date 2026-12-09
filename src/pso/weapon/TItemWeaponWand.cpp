@@ -6,18 +6,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItemWeaponWand::~TItemWeaponWand() {}
+TItemWpnCane::~TItemWpnCane() {}
 
-TItem *TItemWeaponWand::create(TItemData *item) {
+TItem *TItemWpnCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponWand(tl_05, item);
+        return new TItemWpnCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponWand::TItemWeaponWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnCane::TItemWpnCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-void TItemWeaponWand::emit_marker_effects() {
+void TItemWpnCane::emit_marker_effects() {
     if ((get_item_index() < 4U) && (get_attack_stage() == 0)) {
         TItemEffCane::spawn_pair(tl_05, this, 1, 2);
     }

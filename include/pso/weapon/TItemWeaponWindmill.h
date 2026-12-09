@@ -5,8 +5,8 @@
 
 // A spinning cane-type weapon class: spins faster while attacking and, once fast enough,
 // releases a charged shot (TItemShootWindmill shoot models via
-// create_shoot_model). Made by TItemWeaponWindmill::create.
-class TItemWeaponWindmill : public TItemWeapon {
+// create_shoot_model). Made by TItemWpnWindCane::create.
+class TItemWpnWindCane : public TItemWeapon {
 public:
     virtual void activate_effect(s32 effect);
     virtual void emit_marker_effects();
@@ -15,8 +15,8 @@ public:
     virtual void update_idle();
     virtual void update_attack();
     virtual void update_weapon();
-    virtual ~TItemWeaponWindmill();
-    TItemWeaponWindmill(TObject *parent, TItemData *item);
+    virtual ~TItemWpnWindCane();
+    TItemWpnWindCane(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     void for_each_target_in_range(f32);
 
@@ -27,7 +27,7 @@ public:
     Vec gun_point;     // 0x208: get_gun_point, where shots start
 };
 
-// The TItemWeaponWindmill shot callback: a TItemShootWindmill from owner.
+// The TItemWpnWindCane shot callback: a TItemShootWindmill from owner.
 TItemShoot *create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
 // Item timer: sets charge_ready again 30 frames after a charged release.
 void charge_ready_timer(TObject *weapon);

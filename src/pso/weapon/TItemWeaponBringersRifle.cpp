@@ -4,7 +4,7 @@
 #include "pso/effect/item/TItemEffBringer.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponBringersRifle::update_weapon() {
+void TItemWpnCBringer::update_weapon() {
     NJS_OBJECT *model;
 
     model = item_model;
@@ -13,14 +13,14 @@ void TItemWeaponBringersRifle::update_weapon() {
     }
 }
 
-TItemWeaponBringersRifle::TItemWeaponBringersRifle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnCBringer::TItemWpnCBringer(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     uv_scroll = 2;
     shot_callback = TItemEffBringer::create;
 }
 
-TItem *TItemWeaponBringersRifle::create(TItemData *item) {
+TItem *TItemWpnCBringer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponBringersRifle(tl_05, item);
+        return new TItemWpnCBringer(tl_05, item);
     }
     return NULL;
 }

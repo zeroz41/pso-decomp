@@ -12,27 +12,27 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 
-TItem *TItemWeaponTheSighOfAGod::create(TItemData *item) {
+TItem *TItemWpnThunderCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponTheSighOfAGod(tl_05, item);
+        return new TItemWpnThunderCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnThunderCane::TItemWpnThunderCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(5);
 }
 
-TItemWeaponTheSighOfAGod::~TItemWeaponTheSighOfAGod() {}
+TItemWpnThunderCane::~TItemWpnThunderCane() {}
 
-void TItemWeaponTheSighOfAGod::on_equipped() {
+void TItemWpnThunderCane::on_equipped() {
     roll_technique();
     roll_technique();
 }
 
-void TItemWeaponTheSighOfAGod::emit_marker_effects() {
+void TItemWpnThunderCane::emit_marker_effects() {
     CapturedTargetList *lockon_targets;
     TargetCursorRecord *record;
     s32 i;

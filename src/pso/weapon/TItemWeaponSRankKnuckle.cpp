@@ -20,7 +20,8 @@ TItem *TItemWeaponSRankKnuckle::create(TItemData *item) {
     return NULL;
 }
 
-TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {}
+TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, TItemData *item)
+    : TItemWpnOriginalName(parent, item) {}
 
 // S-rank knuckle marker (was s_rank_knuckle_marker): effect at the owner's knuckle joint.
 void TItemWeaponSRankKnuckle::start_attack_effect() {

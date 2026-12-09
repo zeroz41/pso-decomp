@@ -7,24 +7,24 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponMadamsUmbrella::create(TItemData *item) {
+TItem *TItemWpnUmbrella::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMadamsUmbrella(tl_05, item);
+        return new TItemWpnUmbrella(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMadamsUmbrella::TItemWeaponMadamsUmbrella(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnUmbrella::TItemWpnUmbrella(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItemWeaponMadamsUmbrella::~TItemWeaponMadamsUmbrella() {}
+TItemWpnUmbrella::~TItemWpnUmbrella() {}
 
-void TItemWeaponMadamsUmbrella::update_attack() {
+void TItemWpnUmbrella::update_attack() {
     scale.close();
 }
 
-void TItemWeaponMadamsUmbrella::update_idle() {
+void TItemWpnUmbrella::update_idle() {
     if (scale.open() == 1) {
         play_sound_effect(0x4001AA24, &owner->position, 0, 0);
     }
@@ -32,13 +32,13 @@ void TItemWeaponMadamsUmbrella::update_idle() {
 
 // Starts a 90-frame timer event on the effect objects (named
 // madam_umbrella_start_regen before; vtable slot 57).
-void TItemWeaponMadamsUmbrella::on_equipped() {
+void TItemWpnUmbrella::on_equipped() {
     if (effect_objects != NULL) {
         new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
     }
 }
 
-void TItemWeaponMadamsUmbrella::transform_model_node() {
+void TItemWpnUmbrella::transform_model_node() {
     if (get_model_node_counter() == 2) {
         scale_current_matrix(&scale.x);
     }

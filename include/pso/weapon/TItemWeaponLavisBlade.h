@@ -3,11 +3,11 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-class TItemWeaponLavisBlade : public TItemWeapon {
+class TItemWpnLavisBlade : public TItemWeapon {
 public:
-    TItemWeaponLavisBlade(TObject *parent, TItemData *item);
+    TItemWpnLavisBlade(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponLavisBlade();
+    virtual ~TItemWpnLavisBlade();
     virtual void emit_marker_effects();
 };
 

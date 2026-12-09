@@ -4,7 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Base of the S-rank weapons (create_srank_common_weapon makes the plain one).
-class TItemWeaponSRank : public TItemWeapon {
+class TItemWpnOriginalName : public TItemWeapon {
 public:
     // kind, the S-rank weapon's special (its item index): Jellen and Zalure hit with those attack kinds,
     // the regenerations start an HP or TP regeneration timer, the others set the weapon special of the same name.
@@ -28,9 +28,9 @@ public:
         KIND_KINGS = 16,
     };
 
-    TItemWeaponSRank(TObject *parent, TItemData *item);
+    TItemWpnOriginalName(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    virtual ~TItemWeaponSRank();
+    virtual ~TItemWpnOriginalName();
     void send_srank_stat_extra(TObjAction *target, s32 body);
     void send_srank_stat_extra_to_locks();
     virtual void emit_marker_effects();
@@ -40,7 +40,7 @@ public:
     void set_special_selector(u8);
     // First virtual of its own, run first by emit_marker_effects: the weapon's
     // own effect or animation start. The empty base body sits at the end of
-    // TItemWeaponSRankBlade's text.
+    // TItemWpnOnBlade's text.
     virtual void start_attack_effect();
 
     kind_id kind; // get_item_index()

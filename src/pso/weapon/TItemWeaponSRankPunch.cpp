@@ -28,15 +28,15 @@ void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_t
     texture_list = new_texture_list;
 }
 
-NJS_OBJECT *get_punch_shot_model(TItemWeaponSRankPunch *punch) {
+NJS_OBJECT *get_punch_shot_model(TItemWpnOnRocketPunch *punch) {
     if (punch->flags.test_flags_any(4)) {
         return punch->second_model;
     }
     return punch->model_data[1];
 }
 
-void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
-    TItemWeaponSRankPunch *weapon = (TItemWeaponSRankPunch *)object;
+void TItemWpnOnRocketPunch::clear_rico_ring_flag(TObject *object) {
+    TItemWpnOnRocketPunch *weapon = (TItemWpnOnRocketPunch *)object;
     if (weapon != NULL) {
         weapon->flags.clear(2);
     }
@@ -44,14 +44,14 @@ void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
 
 TItemShootSRankPunch::~TItemShootSRankPunch() {}
 
-TItem *TItemWeaponSRankPunch::create(TItemData *item) {
+TItem *TItemWpnOnRocketPunch::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankPunch(tl_05, item);
+        return new TItemWpnOnRocketPunch(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWpnOnRocketPunch::TItemWpnOnRocketPunch(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     this->effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = notify_hit_target;
@@ -61,9 +61,9 @@ TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, TItemData *item) :
     flags.reset();
 }
 
-TItemWeaponSRankPunch::~TItemWeaponSRankPunch() {}
+TItemWpnOnRocketPunch::~TItemWpnOnRocketPunch() {}
 
-void TItemWeaponSRankPunch::draw_held_model() {
+void TItemWpnOnRocketPunch::draw_held_model() {
     NJS_OBJECT *saved_model;
 
     saved_model = item_model;
@@ -77,7 +77,7 @@ void TItemWeaponSRankPunch::draw_held_model() {
     item_model = saved_model;
 }
 
-void TItemWeaponSRankPunch::transform_model_node() {
+void TItemWpnOnRocketPunch::transform_model_node() {
     NJS_OBJECT *p;
     switch (get_model_node_counter()) {
     case 1:
@@ -95,7 +95,7 @@ void TItemWeaponSRankPunch::transform_model_node() {
     }
 }
 
-void TItemWeaponSRankPunch::emit_marker_effects() {
+void TItemWpnOnRocketPunch::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 i;
     TObjPlayer *player;
@@ -139,7 +139,7 @@ TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *
 
 TItemShootSRankPunch::TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(get_punch_shot_model((TItemWeaponSRankPunch *)owner), owner->get_texlist());
+    set_render_model(get_punch_shot_model((TItemWpnOnRocketPunch *)owner), owner->get_texlist());
 }
 
 void TItemShootSRankPunch::hook() {}
@@ -158,7 +158,7 @@ void TItemShootSRankPunch::render() {
 
 void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
     if ((weapon != NULL) && (end != NULL)) {
-        TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
+        TItemWpnOnRocketPunch::clear_rico_ring_flag(weapon);
         spawn_particle_effect(end, 69);
         play_sound_effect(0x4001C112, 0, 0, 0);
     }
@@ -166,7 +166,7 @@ void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start,
 
 void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_id, s32 body) {
     TObjColli *o;
-    TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
+    TItemWpnOnRocketPunch::clear_rico_ring_flag(weapon);
     o = find_entity_by_id(target_id);
     if (o != 0 && o->bodies != 0 && body < o->body_count) {
         spawn_particle_effect(&o->bodies[body].center, 69);

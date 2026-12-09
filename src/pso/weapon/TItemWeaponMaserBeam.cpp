@@ -8,20 +8,20 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/player/TargetCursorList.h"
 
-TItem *TItemWeaponMaserBeam::create(TItemData *item) {
+TItem *TItemWpnMaserBeam::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponMaserBeam(tl_05, item);
+        return new TItemWpnMaserBeam(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnMaserBeam::TItemWpnMaserBeam(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponMaserBeam::~TItemWeaponMaserBeam() {}
+TItemWpnMaserBeam::~TItemWpnMaserBeam() {}
 
-void TItemWeaponMaserBeam::emit_marker_effects() {
+void TItemWpnMaserBeam::emit_marker_effects() {
     CapturedTarget *item;
     s32 level;
     CapturedTargetList *lockon_targets;

@@ -15,16 +15,16 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
-TItemWeaponSlicer::~TItemWeaponSlicer() {}
+TItemWpnSlicer::~TItemWpnSlicer() {}
 
-TItem *TItemWeaponSlicer::create(TItemData *item) {
+TItem *TItemWpnSlicer::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSlicer(tl_05, item);
+        return new TItemWpnSlicer(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnSlicer::TItemWpnSlicer(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation = 0;
     switch (item->data1.data_u8[2]) {
@@ -43,7 +43,7 @@ TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, TItemData *item) : TItemWe
     }
 }
 
-void TItemWeaponSlicer::update_attack() {
+void TItemWpnSlicer::update_attack() {
     switch (get_item_index()) {
     case 5:
         ::approach_value(&scale.z, 0.2f, 1.0f);
@@ -59,7 +59,7 @@ void TItemWeaponSlicer::update_attack() {
     }
 }
 
-void TItemWeaponSlicer::update_idle() {
+void TItemWpnSlicer::update_idle() {
     int limit;
     switch (get_item_index()) {
     case 5:
@@ -78,7 +78,7 @@ void TItemWeaponSlicer::update_idle() {
     }
 }
 
-void TItemWeaponSlicer::emit_marker_effects() {
+void TItemWpnSlicer::emit_marker_effects() {
     SlicerLaunchState launch;
     init_slicer_launch_state(&launch);
     launch.player_id = owner->get_entity_id();
@@ -101,7 +101,7 @@ void TItemWeaponSlicer::emit_marker_effects() {
     TTecSlicer::create(&launch);
 }
 
-void TItemWeaponSlicer::transform_model_node() {
+void TItemWpnSlicer::transform_model_node() {
     s32 player_list;
 
     switch (get_item_index()) {

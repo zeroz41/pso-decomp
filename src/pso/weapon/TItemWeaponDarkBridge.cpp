@@ -18,22 +18,22 @@ TItemTimerEventParalysisCurse::TItemTimerEventParalysisCurse(TItemHeapObject *pa
     chance = rate;
 }
 
-TItem *TItemWeaponDarkBridge::create(TItemData *item) {
+TItem *TItemWpnOrgaFlowRod::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDarkBridge(tl_05, item);
+        return new TItemWpnOrgaFlowRod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkBridge::TItemWeaponDarkBridge(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnOrgaFlowRod::TItemWpnOrgaFlowRod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     owner_tp = -1;
     update_count = 0;
 }
 
-TItemWeaponDarkBridge::~TItemWeaponDarkBridge() {}
+TItemWpnOrgaFlowRod::~TItemWpnOrgaFlowRod() {}
 
 // Starts the freeze, confusion and paralysis curse timers (was dark_bridge_start_timers).
-void TItemWeaponDarkBridge::on_equipped() {
+void TItemWpnOrgaFlowRod::on_equipped() {
     owner_tp = owner->get_actor_tp();
     update_count = 0;
     if (effect_objects != NULL) {
@@ -43,12 +43,12 @@ void TItemWeaponDarkBridge::on_equipped() {
     }
 }
 
-void TItemWeaponDarkBridge::on_unequipped() {
+void TItemWpnOrgaFlowRod::on_unequipped() {
     owner_tp = -1;
     update_count = 0;
 }
 
-void TItemWeaponDarkBridge::update_weapon() {
+void TItemWpnOrgaFlowRod::update_weapon() {
     s16 lost;
     s16 tp;
     s32 half;

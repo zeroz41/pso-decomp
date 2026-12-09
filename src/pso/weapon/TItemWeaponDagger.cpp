@@ -11,16 +11,16 @@ void TItemWeapon::set_color_node(s16 node) {
     color_node = node;
 }
 
-TItemWeaponDagger::~TItemWeaponDagger() {}
+TItemWpnBlade::~TItemWpnBlade() {}
 
-TItem *TItemWeaponDagger::create(TItemData *item) {
+TItem *TItemWpnBlade::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDagger(tl_05, item);
+        return new TItemWpnBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDagger::TItemWeaponDagger(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnBlade::TItemWpnBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     u8 kind;
     set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
     blade_scale = 1.0f;
@@ -30,19 +30,19 @@ TItemWeaponDagger::TItemWeaponDagger(TObject *parent, TItemData *item) : TItemWe
     }
 }
 
-void TItemWeaponDagger::update_attack() {
+void TItemWpnBlade::update_attack() {
     if (get_item_index() == 5) {
         ::approach_value(&blade_scale, 0.5f, 1.0f);
     }
 }
 
-void TItemWeaponDagger::update_idle() {
+void TItemWpnBlade::update_idle() {
     if (get_item_index() == 5) {
         ::approach_value(&blade_scale, 0.2f, 0.0f);
     }
 }
 
-void TItemWeaponDagger::transform_model_node() {
+void TItemWpnBlade::transform_model_node() {
     if (get_item_index() == 5) {
         s32 n = get_model_node_counter();
         switch (n) {

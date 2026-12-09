@@ -6,18 +6,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItemWeaponSRankWand::~TItemWeaponSRankWand() {}
+TItemWpnOnCane::~TItemWpnOnCane() {}
 
-TItem *TItemWeaponSRankWand::create(TItemData *item) {
+TItem *TItemWpnOnCane::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSRankWand(tl_05, item);
+        return new TItemWpnOnCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankWand::TItemWeaponSRankWand(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {}
+TItemWpnOnCane::TItemWpnOnCane(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {}
 
-void TItemWeaponSRankWand::start_attack_effect() {
+void TItemWpnOnCane::start_attack_effect() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn_pair(tl_05, this, 1, 2);
     }

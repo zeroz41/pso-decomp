@@ -19,22 +19,22 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"
 
-TItem *TItemWeaponTwinBlaze::create(TItemData *item) {
+TItem *TItemWpnFireWand::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponTwinBlaze(tl_05, item);
+        return new TItemWpnFireWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnFireWand::TItemWpnFireWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(10);
     floor_area = -1;
 }
 
-TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {}
+TItemWpnFireWand::~TItemWpnFireWand() {}
 
-void TItemWeaponTwinBlaze::update_weapon() {
+void TItemWpnFireWand::update_weapon() {
     s32 area = get_current_floor_area();
     if ((area != floor_area) && this->is_model_shown()) {
         floor_area = area;
@@ -45,7 +45,7 @@ void TItemWeaponTwinBlaze::update_weapon() {
     }
 }
 
-void TItemWeaponTwinBlaze::on_equipped() {
+void TItemWpnFireWand::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
         new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
@@ -54,11 +54,11 @@ void TItemWeaponTwinBlaze::on_equipped() {
     this->roll_technique();
 }
 
-void TItemWeaponTwinBlaze::on_unequipped() {
+void TItemWpnFireWand::on_unequipped() {
     floor_area = -1;
 }
 
-void TItemWeaponTwinBlaze::emit_marker_effects() {
+void TItemWpnFireWand::emit_marker_effects() {
     Vec pos;
     if (is_special_attack()) {
         if ((owner->attack_state.get_hit_count() == 0) && (get_joint_position(0, &pos) != 0)) {

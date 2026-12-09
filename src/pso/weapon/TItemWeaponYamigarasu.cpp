@@ -13,18 +13,18 @@ TItemTimerEventConfusionCurse::TItemTimerEventConfusionCurse(TItemHeapObject *pa
     chance = rate;
 }
 
-TItem *TItemWeaponYamigarasu::create(TItemData *item) {
+TItem *TItemWpnMuramasa::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponYamigarasu(tl_05, item);
+        return new TItemWpnMuramasa(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYamigarasu::TItemWeaponYamigarasu(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
+TItemWpnMuramasa::TItemWpnMuramasa(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
-TItemWeaponYamigarasu::~TItemWeaponYamigarasu() {}
+TItemWpnMuramasa::~TItemWpnMuramasa() {}
 
-void TItemWeaponYamigarasu::on_equipped() {
+void TItemWpnMuramasa::on_equipped() {
     if (effect_objects != NULL) {
         new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 3600, 0.25f);
         new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
