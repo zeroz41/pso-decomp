@@ -46,7 +46,7 @@ void TWindowTradeRequest::close_request_window() {
     }
 }
 
-TWindowComCardFollower::TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
+TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
     : TWindowBase(&com_card_follower_window_descriptor, (s16)client, get_zero_vec2()) {
     parent_window = parent;
     offset.x = ofs->x;
@@ -59,9 +59,9 @@ TWindowComCardFollower::TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *
     static_cast<TWindowItemTexture *>(get_array_entry(0))->set_help_mode(mode);
 }
 
-TWindowComCardFollower::~TWindowComCardFollower() {}
+TWindowCondition::~TWindowCondition() {}
 
-void TWindowComCardFollower::run_task() {
+void TWindowCondition::run_task() {
     target_position[1] = parent_window->frame_position[1] + offset.y;
     frame_position[1] = target_position[1];
     update_window();
@@ -69,12 +69,12 @@ void TWindowComCardFollower::run_task() {
     update_window_entry_list(&entry_list);
 }
 
-void TWindowComCardFollower::render() {
+void TWindowCondition::render() {
     WindowDrawContext *context = draw_default_entry();
     draw_visible_window_entries(this, &entry_list, context);
 }
 
-void TWindowComCardFollower::set_column(s32 column) {
+void TWindowCondition::set_column(s32 column) {
     if (card_column != column) {
         card_column = column;
         target_position[0] = __fmadds(16.0f, (f32)card_column, parent_window->frame_position[0] + offset.x);
@@ -82,7 +82,7 @@ void TWindowComCardFollower::set_column(s32 column) {
     }
 }
 
-void TWindowComCardFollower::set_selected_index(s32 value) {
+void TWindowCondition::set_selected_index(s32 value) {
     if (help_mode != value) {
         help_mode = value;
         static_cast<TWindowItemTexture *>(get_array_entry(0))->set_help_mode(help_mode);

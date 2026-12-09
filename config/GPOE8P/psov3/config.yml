@@ -1634,7 +1634,7 @@ force_active:
   - is_cancelled__21TWindowChatSymbolCtrlFv
   - class_name__14TWindowComCard
   - __ct__14TWindowComCardFPC10NJS_POINT2P14GuildCardEntry
-  - __dt__22TWindowComCardFollowerFv
+  - __dt__16TWindowConditionFv
   - com_card_window_descriptor
   - com_card_follower_window_descriptor
   - get_clip_out_window_root__Fv
@@ -7621,7 +7621,7 @@ force_active:
   - card_file_search_channels
   - com_card_layout_entries
   - com_card_follower_layout_entries
-  - __vt__22TWindowComCardFollower
+  - __vt__16TWindowCondition
   - __vt__20TWindowItemParamItem
   - __vt__15TWindowItemRare
   - __vt__17TWindowItemString
@@ -13340,7 +13340,7 @@ force_active:
   - render__13TObjEvtPlayerFv
   - render__17TTecGrantsEffRingFv
   - render__14TFireExplosionFv
-  - render__22TWindowComCardFollowerFv
+  - render__16TWindowConditionFv
   - render__13TOpeningMovieFv
   - render__22TBoss8DragonLeaderPartFv
   - render__12TEndingMovieFv
@@ -14021,7 +14021,7 @@ force_active:
   - run_task__12TTecRestaEffFv
   - run_task__15TTecReverserEffFv
   - run_task__18TTecZondeHitEffectFv
-  - run_task__22TWindowComCardFollowerFv
+  - run_task__16TWindowConditionFv
   - run_task__13TOpeningMovieFv
   - run_task__24TBoss7DeRolLeCLaserTrailFv
   - run_task__22TBoss8DragonLeaderPartFv

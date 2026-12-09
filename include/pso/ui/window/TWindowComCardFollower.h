@@ -13,10 +13,10 @@ struct ComCardFollowerLayout {
     SpritePartLayoutRecord panel;
 };
 
-class TWindowComCardFollower : public TWindowBase {
+class TWindowCondition : public TWindowBase {
 public:
-    TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *offset, s32 column, s32 mode, s32 client);
-    virtual ~TWindowComCardFollower();
+    TWindowCondition(TWindowBase *parent, NJS_POINT2 *offset, s32 column, s32 mode, s32 client);
+    virtual ~TWindowCondition();
     void set_selected_index(s32 mode);
     void set_column(s32 column);
     virtual void render();
@@ -27,12 +27,12 @@ public:
     s32 help_mode;
 };
 
-LAYOUT_ASSERT(ComCardFollowerParentOffset, offsetof(TWindowComCardFollower, parent_window) == 0x60);
-LAYOUT_ASSERT(ComCardFollowerPositionOffset, offsetof(TWindowComCardFollower, offset) == 0x64);
-LAYOUT_ASSERT(ComCardFollowerModeOffset, offsetof(TWindowComCardFollower, help_mode) == 0x70);
-LAYOUT_ASSERT(TWindowComCardFollower_size, sizeof(TWindowComCardFollower) == 0x74);
+LAYOUT_ASSERT(ComCardFollowerParentOffset, offsetof(TWindowCondition, parent_window) == 0x60);
+LAYOUT_ASSERT(ComCardFollowerPositionOffset, offsetof(TWindowCondition, offset) == 0x64);
+LAYOUT_ASSERT(ComCardFollowerModeOffset, offsetof(TWindowCondition, help_mode) == 0x70);
+LAYOUT_ASSERT(TWindowCondition_size, sizeof(TWindowCondition) == 0x74);
 
-// The status effect icons a TWindowComCardFollower shows beside a status window (TWindowItemTexture::set_help_mode): the
+// The status effect icons a TWindowCondition shows beside a status window (TWindowItemTexture::set_help_mode): the
 // columns of com_card_help_panel_rect_table.
 enum status_effect_icon_id {
     STATUS_EFFECT_ICON_CONFUSE = 0,       // ATTACK_KIND_CONFUSE
