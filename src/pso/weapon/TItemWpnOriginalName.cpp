@@ -6,8 +6,8 @@
 #include "pso/item/TItemEquipBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/item/armor/TItemProShield.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
+#include "pso/item/TItemUpTP.h"
+#include "pso/item/TItemUpHP.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/object/base/AttackKind.h"
@@ -85,10 +85,10 @@ TItemWpnOriginalName::~TItemWpnOriginalName() {}
 void TItemWpnOriginalName::on_equipped() {
     switch (kind) {
     case KIND_HP_REGENERATION:
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
+        new TItemUpHP(effect_objects, get_owner_client(), 90);
         return;
     case KIND_TP_REGENERATION:
-        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
+        new TItemUpTP(effect_objects, get_owner_client(), 90);
         break;
     }
 }

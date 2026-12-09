@@ -856,7 +856,7 @@ struct TObjPlayer : public TObjAction {
     s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
     // State flag 0x20000. While it is set the player's items stay hidden: TItem::update_owner_visibility
-    // hides them, TItemTimerEventArmorParticle spawns no particle and TItemMag::on_unequip keeps the
+    // hides them, TItemTimerParticle spawns no particle and TItemMag::on_unequip keeps the
     // photon blast charge (set off-floor, where items are disabled, and around silent re-equips).
     s32 are_items_hidden();
     s32 is_hidden();

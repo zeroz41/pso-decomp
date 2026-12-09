@@ -2,13 +2,13 @@
 #include "pso/weapon/TItemWpnMuramasa.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventConfusionCurse.h"
-#include "pso/item/TItemTimerEventHpDrain.h"
+#include "pso/item/TItemRandomConfuse.h"
+#include "pso/item/TItemDownHP.h"
 #include "pso/system/task/TMainTask.h"
 
 // This object's copy of the confusion curse timer's constructor (on_equipped
 // calls it first).
-TItemTimerEventConfusionCurse::TItemTimerEventConfusionCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
+TItemRandomConfuse::TItemRandomConfuse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
     : TItemTimerEvent(parent, client, period) {
     chance = rate;
 }
@@ -26,7 +26,7 @@ TItemWpnMuramasa::~TItemWpnMuramasa() {}
 
 void TItemWpnMuramasa::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 3600, 0.25f);
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
+        new TItemRandomConfuse(effect_objects, get_owner_client(), 3600, 0.25f);
+        new TItemDownHP(effect_objects, get_owner_client(), 90);
     }
 }

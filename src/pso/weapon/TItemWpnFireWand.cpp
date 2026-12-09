@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/weapon/TItemWpnFireWand.h"
-#include "pso/item/TItemTimerEventHpDrain.h"
+#include "pso/item/TItemDownHP.h"
 #include "pso/system/task/TObject.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItemEquipBase.h"
@@ -48,7 +48,7 @@ void TItemWpnFireWand::update_weapon() {
 void TItemWpnFireWand::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
+        new TItemDownHP(effect_objects, get_owner_client(), 90);
     }
     this->roll_technique();
     this->roll_technique();

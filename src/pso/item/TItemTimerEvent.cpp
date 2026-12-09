@@ -2,15 +2,15 @@
 #include "types.h"
 #include "pso/item/TItemTimerEvent.h"
 #include "pso/item/TItemTimerEventParalysisCurse.h"
-#include "pso/item/TItemTimerEventConfusionCurse.h"
-#include "pso/item/TItemTimerEventSlowCurse.h"
-#include "pso/item/TItemTimerEventArmorParticle.h"
-#include "pso/item/TItemTimerEventFreezeCurse.h"
-#include "pso/item/TItemTimerEventPbCharge.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
-#include "pso/item/TItemTimerEventTpDrain.h"
-#include "pso/item/TItemTimerEventHpDrain.h"
+#include "pso/item/TItemRandomConfuse.h"
+#include "pso/item/TItemRandomSlow.h"
+#include "pso/item/TItemTimerParticle.h"
+#include "pso/item/TItemRandomFreeze.h"
+#include "pso/item/TItemUpPB.h"
+#include "pso/item/TItemUpTP.h"
+#include "pso/item/TItemUpHP.h"
+#include "pso/item/TItemDownTP.h"
+#include "pso/item/TItemDownHP.h"
 #include "pso/item/TItemLockCountCtrl.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"
@@ -84,23 +84,23 @@ void TItemTimerEvent::clear_timer_slot(u16 client_id) {
     }
 }
 
-TItemTimerEventHpDrain::~TItemTimerEventHpDrain() {}
+TItemDownHP::~TItemDownHP() {}
 
-TItemTimerEventTpDrain::~TItemTimerEventTpDrain() {}
+TItemDownTP::~TItemDownTP() {}
 
-TItemTimerEventHpRegen::~TItemTimerEventHpRegen() {}
+TItemUpHP::~TItemUpHP() {}
 
-TItemTimerEventTpRegen::~TItemTimerEventTpRegen() {}
+TItemUpTP::~TItemUpTP() {}
 
-TItemTimerEventPbCharge::~TItemTimerEventPbCharge() {}
+TItemUpPB::~TItemUpPB() {}
 
-TItemTimerEventFreezeCurse::~TItemTimerEventFreezeCurse() {}
+TItemRandomFreeze::~TItemRandomFreeze() {}
 
-TItemTimerEventArmorParticle::~TItemTimerEventArmorParticle() {}
+TItemTimerParticle::~TItemTimerParticle() {}
 
-TItemTimerEventSlowCurse::~TItemTimerEventSlowCurse() {}
+TItemRandomSlow::~TItemRandomSlow() {}
 
-TItemTimerEventConfusionCurse::~TItemTimerEventConfusionCurse() {}
+TItemRandomConfuse::~TItemRandomConfuse() {}
 
 TItemTimerEventParalysisCurse::~TItemTimerEventParalysisCurse() {}
 
@@ -133,51 +133,51 @@ void TItemTimerEvent::advance_timer() {
     this->elapsed = (this->elapsed + 1);
 }
 
-void TItemTimerEventHpDrain::advance_timer() {
+void TItemDownHP::advance_timer() {
     if (this->player->test_action_mask(0x1C)) {
         this->elapsed = (this->elapsed + 1);
     }
 }
 
-void TItemTimerEventHpDrain::apply_effect() {
+void TItemDownHP::apply_effect() {
     if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
         !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         subtract_actor_hp(this->player, 1);
     }
 }
 
-void TItemTimerEventTpDrain::advance_timer() {
+void TItemDownTP::advance_timer() {
     if (this->player->test_action_mask(0x1C)) {
         this->elapsed = (this->elapsed + 1);
     }
 }
 
-void TItemTimerEventTpDrain::apply_effect() {
+void TItemDownTP::apply_effect() {
     if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
         !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->player->subtract_actor_tp(1);
     }
 }
 
-void TItemTimerEventHpRegen::apply_effect() {
+void TItemUpHP::apply_effect() {
     if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         add_actor_hp(this->player, 1);
     }
 }
 
-void TItemTimerEventTpRegen::apply_effect() {
+void TItemUpTP::apply_effect() {
     if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         add_actor_tp(this->player, 1);
     }
 }
 
-void TItemTimerEventPbCharge::apply_effect() {
+void TItemUpPB::apply_effect() {
     if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->player->gain_photon_blast_charge(1.0f);
     }
 }
 
-void TItemTimerEventFreezeCurse::apply_effect() {
+void TItemRandomFreeze::apply_effect() {
     if (!this->player->is_remotely_controlled()) {
         if (!this->player->is_actor_dead()) {
             if ((is_item_area_enabled(this->player->get_area()) == 1) &&
@@ -189,7 +189,7 @@ void TItemTimerEventFreezeCurse::apply_effect() {
     }
 }
 
-void TItemTimerEventArmorParticle::apply_effect() {
+void TItemTimerParticle::apply_effect() {
     TParticleCtrl *particle;
 
     if (!this->player->is_hidden() && !this->player->are_items_hidden()) {
@@ -202,7 +202,7 @@ void TItemTimerEventArmorParticle::apply_effect() {
     }
 }
 
-void TItemTimerEventSlowCurse::apply_effect() {
+void TItemRandomSlow::apply_effect() {
     DirectAttackPayload attack;
     if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
         attack.kind = ATTACK_KIND_SLOW;
@@ -211,7 +211,7 @@ void TItemTimerEventSlowCurse::apply_effect() {
     }
 }
 
-void TItemTimerEventConfusionCurse::apply_effect() {
+void TItemRandomConfuse::apply_effect() {
     DirectAttackPayload attack;
     if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
         attack.kind = ATTACK_KIND_CONFUSE;

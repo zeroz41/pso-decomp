@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnBag.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
+#include "pso/item/TItemUpHP.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
@@ -21,7 +21,7 @@ TItemWpnBag::~TItemWpnBag() {}
 // marina_bag_start_regen before; vtable slot 57).
 void TItemWpnBag::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
+        new TItemUpHP(effect_objects, get_owner_client(), 90);
     }
 }
 

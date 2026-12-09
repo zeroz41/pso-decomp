@@ -2,7 +2,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemWpnFreezeBeam.h"
-#include "pso/item/TItemTimerEventFreezeCurse.h"
+#include "pso/item/TItemRandomFreeze.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/armor/TItemProArmor.h"
@@ -14,7 +14,7 @@
 
 // This object's copy of the freeze curse timer's constructor (on_equipped
 // calls it first).
-TItemTimerEventFreezeCurse::TItemTimerEventFreezeCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
+TItemRandomFreeze::TItemRandomFreeze(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
     : TItemTimerEvent(parent, client, period) {
     chance = rate;
 }
@@ -43,7 +43,7 @@ TItemWpnFreezeBeam::~TItemWpnFreezeBeam() {}
 // Starts the freeze curse timer on the equip effect objects.
 void TItemWpnFreezeBeam::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+        new TItemRandomFreeze(effect_objects, get_owner_client(), 3600, 0.25f);
     }
 }
 

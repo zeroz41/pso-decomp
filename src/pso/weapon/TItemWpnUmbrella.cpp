@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnUmbrella.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
+#include "pso/item/TItemUpTP.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
@@ -34,7 +34,7 @@ void TItemWpnUmbrella::update_idle() {
 // madam_umbrella_start_regen before; vtable slot 57).
 void TItemWpnUmbrella::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
+        new TItemUpTP(effect_objects, get_owner_client(), 90);
     }
 }
 

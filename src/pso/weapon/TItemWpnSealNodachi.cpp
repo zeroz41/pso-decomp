@@ -1,7 +1,7 @@
 #include "pso/item/TItemData.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemWpnSealNodachi.h"
-#include "pso/item/TItemTimerEventSlowCurse.h"
+#include "pso/item/TItemRandomSlow.h"
 #include "types.h"
 #include <stddef.h>
 #include "pso/player/TObjPlayer.h"
@@ -16,7 +16,7 @@
 
 // This object's copy of the slow curse timer's constructor (on_equipped calls
 // it first).
-TItemTimerEventSlowCurse::TItemTimerEventSlowCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
+TItemRandomSlow::TItemRandomSlow(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
     : TItemTimerEvent(parent, client, period) {
     chance = rate;
 }
@@ -38,7 +38,7 @@ TItemWpnSealNodachi::~TItemWpnSealNodachi() {}
 
 void TItemWpnSealNodachi::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventSlowCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+        new TItemRandomSlow(effect_objects, get_owner_client(), 3600, 0.25f);
     }
     kill_count_seen = owner->get_kill_count();
 }

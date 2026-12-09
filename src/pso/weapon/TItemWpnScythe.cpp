@@ -3,7 +3,7 @@
 #include "pso/weapon/TItemWpnScythe.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventHpDrain.h"
+#include "pso/item/TItemDownHP.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TTecMegid.h"
 #include <ginja/MatrixOps.h>
@@ -46,9 +46,9 @@ void TItemWpnScythe::emit_marker_effects() {
 void TItemWpnScythe::on_equipped() {
     if (effect_objects != NULL) {
         if (get_item_index() == 0) {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
+            new TItemDownHP(effect_objects, get_owner_client(), 150);
         } else {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
+            new TItemDownHP(effect_objects, get_owner_client(), 90);
         }
     }
 }

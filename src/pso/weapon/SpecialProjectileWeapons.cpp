@@ -5,7 +5,7 @@
 #include "pso/technique/TTecMegid.h"
 #include "pso/weapon/TItemWpnDevilCane.h"
 #include "pso/item/TItemEffDevilCane.h"
-#include "pso/item/TItemTimerEventTpDrain.h"
+#include "pso/item/TItemDownTP.h"
 #include "pso/weapon/shoot/TItemShootDorillArm.h"
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
@@ -132,7 +132,7 @@ void TItemWpnDevilCane::draw_held_model() {
 void TItemWpnDevilCane::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
-        new TItemTimerEventTpDrain(effect_objects, get_owner_client(), 90);
+        new TItemDownTP(effect_objects, get_owner_client(), 90);
     }
     roll_technique();
     roll_technique();

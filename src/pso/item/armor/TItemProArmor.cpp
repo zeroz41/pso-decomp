@@ -5,10 +5,10 @@
 #include "pso/item/TItemHeapObject.h"
 #include "pso/effect/item/TItemEffArmor.h"
 #include "pso/item/TItemTimerEvent.h"
-#include "pso/item/TItemTimerEventTpDrain.h"
-#include "pso/item/TItemTimerEventHpDrain.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
+#include "pso/item/TItemDownTP.h"
+#include "pso/item/TItemDownHP.h"
+#include "pso/item/TItemUpTP.h"
+#include "pso/item/TItemUpHP.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/data/FlagWord.h"
@@ -22,17 +22,13 @@ const char *item_pro_armor_class_name = "TItemProArmor";
 // The four timer event constructors, last in this unit's code, are this object's copies of the ones on_equip
 // calls (TItemProShield and TItemProUnit call two of them too).
 
-TItemTimerEventHpRegen::TItemTimerEventHpRegen(TItemHeapObject *parent, u16 client, s32 period)
-    : TItemTimerEvent(parent, client, period) {}
+TItemUpHP::TItemUpHP(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventTpRegen::TItemTimerEventTpRegen(TItemHeapObject *parent, u16 client, s32 period)
-    : TItemTimerEvent(parent, client, period) {}
+TItemUpTP::TItemUpTP(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventHpDrain::TItemTimerEventHpDrain(TItemHeapObject *parent, u16 client, s32 period)
-    : TItemTimerEvent(parent, client, period) {}
+TItemDownHP::TItemDownHP(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventTpDrain::TItemTimerEventTpDrain(TItemHeapObject *parent, u16 client, s32 period)
-    : TItemTimerEvent(parent, client, period) {}
+TItemDownTP::TItemDownTP(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 
 TItemProArmor::~TItemProArmor() {}
 
@@ -87,25 +83,25 @@ void TItemProArmor::on_equip() {
     }
     switch (get_item_index()) {
     case 27:
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 150);
+        new TItemUpHP(effect_objects, get_owner_client(), 150);
         break;
     case 28:
-        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 300);
+        new TItemUpTP(effect_objects, get_owner_client(), 300);
         break;
     case 32:
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 300);
+        new TItemDownHP(effect_objects, get_owner_client(), 300);
         break;
     case 33:
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 240);
+        new TItemDownHP(effect_objects, get_owner_client(), 240);
         break;
     case 34:
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 210);
+        new TItemDownHP(effect_objects, get_owner_client(), 210);
         break;
     case 43:
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
+        new TItemDownHP(effect_objects, get_owner_client(), 150);
         break;
     case 49:
-        new TItemTimerEventTpDrain(effect_objects, get_owner_client(), 150);
+        new TItemDownTP(effect_objects, get_owner_client(), 150);
         break;
     case 45:
         new TItemEffArmorPulse(effect_objects, get_owner_client());

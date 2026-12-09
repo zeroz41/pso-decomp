@@ -4,8 +4,8 @@
 #include "pso/weapon/TItemWpnOrgaFlowRod.h"
 #include "pso/weapon/TItemWpnFreezeBeam.h"
 #include "pso/item/TItemTimerEventParalysisCurse.h"
-#include "pso/item/TItemTimerEventConfusionCurse.h"
-#include "pso/item/TItemTimerEventFreezeCurse.h"
+#include "pso/item/TItemRandomConfuse.h"
+#include "pso/item/TItemRandomFreeze.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/map/FloorArea.h"
 #include "pso/player/TObjPlayer.h"
@@ -37,8 +37,8 @@ void TItemWpnOrgaFlowRod::on_equipped() {
     owner_tp = owner->get_actor_tp();
     update_count = 0;
     if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 9000, 0.5f);
-        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 9000, 0.5f);
+        new TItemRandomFreeze(effect_objects, get_owner_client(), 9000, 0.5f);
+        new TItemRandomConfuse(effect_objects, get_owner_client(), 9000, 0.5f);
         new TItemTimerEventParalysisCurse(effect_objects, get_owner_client(), 9000, 0.5f);
     }
 }
