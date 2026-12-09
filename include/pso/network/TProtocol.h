@@ -184,7 +184,7 @@ struct TArrowColorList {
 LAYOUT_ASSERT(TArrowColorListSize, sizeof(TArrowColorList) == 0xC4);
 
 // B1: the server's current time as text, the answer to TProtocol::send_server_time_request. The three
-// bytes after it carry the lobby state flags (lobby_state_flags). TProtocol::handle_cmd_B1 passes the text
+// bytes after it carry the lobby state flags (lobby_state_flags). TProtocol::RcvServerTime passes the text
 // to TLobby::reset_lobby_state.
 struct TRecvServerTime {
     packet_header header;
@@ -435,14 +435,14 @@ public:
     virtual short send(void *data, size_t size);
 
     void some_stub();
-    void handle_cmd_90(packet &pkt);
+    void RcvPsoRegistCheck(packet &pkt);
     void handle_cmd_9B(packet &pkt);
     void handle_cmd_88(packet &pkt);
     void handle_cmd_8A(packet &pkt);
-    void handle_cmd_92(packet &pkt);
-    void handle_cmd_95(packet &pkt);
-    void handle_cmd_97(packet &pkt);
-    void handle_cmd_B1(packet &pkt);
+    void RcvPsoRegist(packet &pkt);
+    void RcvRecognition(packet &pkt);
+    void RcvSaveCountCheck(packet &pkt);
+    void RcvServerTime(packet &pkt);
     void handle_cmd_C0(packet &pkt);
     void handle_cmd_C4(packet &pkt);
     void handle_cmd_02(packet &pkt);

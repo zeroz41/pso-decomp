@@ -26,7 +26,7 @@
  *   12 16 1C 14                     RcvBaner, RcvBanerHead, RcvSystemFile, RcvUpLoad: empty
  *   13 A7     TRecvDownload         RcvDownLoad, RcvVMDownLoad (acknowledged with TSendDownloadHead)
  *   17 9B     TRecvPsoRegistConnect handle_cmd_9B (port map greeting; answered with DB)
- *   18 90 9A  packet_header         handle_cmd_90, handle_cmd_9A -> TLobby::handle_regist_check_result (flags)
+ *   18 90 9A  packet_header         RcvPsoRegistCheck, handle_cmd_9A -> TLobby::handle_regist_check_result (flags)
  *   19        TRecvPort             RcvPort (reconnect to the address it carries)
  *   1A D5     TPlyText<1024>, TPlyText<0x1000>  RcvText, handle_cmd_D5 -> TLobby::open_scroll_text_window
  *   1B        packet_header         RcvBattleData (ignored)
@@ -48,9 +48,9 @@
  *   88        TArrowColorList       handle_cmd_88 -> apply_arrow_colors
  *   8A        TRecvLobbyName        handle_cmd_8A -> receive_lobby_name
  *   91        TRecvPsoRegistConnect RcvPsoRegistConnect (port map greeting; answered with 90)
- *   92 9C     packet_header         handle_cmd_92, handle_cmd_9C -> TLobby::handle_register_result (flags)
- *   95        packet_header         handle_cmd_95 -> TLobby::send_selected_character (sends 61)
- *   97        packet_header         handle_cmd_97 -> TLobby::handle_checksum_reply (flags)
+ *   92 9C     packet_header         RcvPsoRegist, handle_cmd_9C -> TLobby::handle_register_result (flags)
+ *   95        packet_header         RcvRecognition -> TLobby::send_selected_character (sends 61)
+ *   97        packet_header         RcvSaveCountCheck -> TLobby::handle_checksum_reply (flags)
  *   9F        packet_header         handle_cmd_9F (answered with TSendClientConfig)
  *   A2 A4     TMenuList<QuestListEntry, 30, 0>  recv_quest_menu_list, RcvQuestList ->
  *                                   copy_quest_list_data, TLobby::open_download_list_window
@@ -59,7 +59,7 @@
  *   AB        TRecvQuestStats       handle_cmd_AB -> the lobby's AB handler
  *   AC        packet_header         handle_cmd_AC -> handle_quest_ready (flags 0)
  *   B0        TMessageBox           RcvEmergencyCall -> TLobby::disable_window_flags
- *   B1        TRecvServerTime       handle_cmd_B1 -> TLobby::reset_lobby_state
+ *   B1        TRecvServerTime       RcvServerTime -> TLobby::reset_lobby_state
  *   C0        TRecvChoiceSearchOptions  handle_cmd_C0 -> TLobby::handle_choice_search_options
  *   C4        ChoiceSearchResultList    handle_cmd_C4 -> TLobby::handle_choice_search_results
  *   C5        TRecvChallengeData    handle_cmd_C5 -> TLobby::copy_player_records

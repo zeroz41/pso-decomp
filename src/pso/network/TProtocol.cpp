@@ -502,7 +502,7 @@ void TProtocol::send_choice_search_options_request() {
 // The lobby registers a no-argument function as the B1 handler; the protocol passes it the time text.
 typedef void (*server_time_handler)(char *time);
 
-void TProtocol::handle_cmd_B1(packet &pkt) {
+void TProtocol::RcvServerTime(packet &pkt) {
     TRecvServerTime recv = as(TRecvServerTime &, pkt);
     server_time_handler handler;
     s32 low = recv.time_flags_low;
@@ -573,7 +573,7 @@ void TProtocol::send_quest_menu_closed() {
 
 // ---- pso/network/TProtocol_801DB630
 
-void TProtocol::handle_cmd_97(packet &pkt) {
+void TProtocol::RcvSaveCountCheck(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
     u8 flags = header.flags;
@@ -649,7 +649,7 @@ void TProtocol::send_simple_mail(TChatMessage &message) {
 
 // ---- pso/network/TProtocol_801DB8EC
 
-void TProtocol::handle_cmd_95(packet &pkt) {
+void TProtocol::RcvRecognition(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
     if (m_recv_handlers.handle_95_request_character_data_packet != NULL) {
@@ -657,7 +657,7 @@ void TProtocol::handle_cmd_95(packet &pkt) {
     }
 }
 
-void TProtocol::handle_cmd_92(packet &pkt) {
+void TProtocol::RcvPsoRegist(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
     m_regist_state = header.flags;
@@ -683,7 +683,7 @@ void TProtocol::send_register_9c() {
 
 // ---- pso/network/TProtocol_801DBA58
 
-void TProtocol::handle_cmd_90(packet &pkt) {
+void TProtocol::RcvPsoRegistCheck(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
     m_regist_state = header.flags;
@@ -1642,7 +1642,7 @@ int TProtocol::handle_command(union packet *pkt) {
                                                       { CMD_13_DOWNLOAD, &TProtocol::RcvDownLoad },
                                                       { CMD_14_UPLOAD, &TProtocol::RcvUpLoad },
                                                       { CMD_11_MESSAGE, &TProtocol::RcvMessage },
-                                                      { CMD_18_REGIST_CHECK, &TProtocol::handle_cmd_90 },
+                                                      { CMD_18_REGIST_CHECK, &TProtocol::RcvPsoRegistCheck },
                                                       { CMD_17_PORT_MAP_GREETING, &TProtocol::handle_cmd_9B },
                                                       { CMD_19_PORT, &TProtocol::RcvPort },
                                                       { CMD_1A_TEXT, &TProtocol::RcvText },
@@ -1664,10 +1664,10 @@ int TProtocol::handle_command(union packet *pkt) {
                                                       { CMD_66_EXIT_GAME, &TProtocol::RcvExitGame },
                                                       { CMD_68_BURST_LOBBY, &TProtocol::RcvBurstLobby },
                                                       { CMD_69_EXIT_LOBBY, &TProtocol::RcvExitLobby },
-                                                      { CMD_90_REGIST_CHECK, &TProtocol::handle_cmd_90 },
+                                                      { CMD_90_REGIST_CHECK, &TProtocol::RcvPsoRegistCheck },
                                                       { CMD_91_PORT_MAP_GREETING, &TProtocol::RcvPsoRegistConnect },
-                                                      { CMD_92_REGISTER, &TProtocol::handle_cmd_92 },
-                                                      { CMD_95_REQUEST_CHARACTER_DATA, &TProtocol::handle_cmd_95 },
+                                                      { CMD_92_REGISTER, &TProtocol::RcvPsoRegist },
+                                                      { CMD_95_REQUEST_CHARACTER_DATA, &TProtocol::RcvRecognition },
                                                       { CMD_A0_SHIP_LIST, &TProtocol::RcvDirList },
                                                       { CMD_A1_BLOCK_LIST, &TProtocol::RcvDirList },
                                                       { CMD_A2_QUEST_MENU_LIST, &TProtocol::recv_quest_menu_list },
@@ -1676,10 +1676,10 @@ int TProtocol::handle_command(union packet *pkt) {
                                                       { CMD_A5_QUEST_INFO, &TProtocol::recv_quest_info },
                                                       { CMD_A6_VM_DOWNLOAD_HEAD, &TProtocol::RcvVMDownLoadHead },
                                                       { CMD_A7_VM_DOWNLOAD, &TProtocol::RcvVMDownLoad },
-                                                      { CMD_97_CHECKSUM_REPLY, &TProtocol::handle_cmd_97 },
+                                                      { CMD_97_CHECKSUM_REPLY, &TProtocol::RcvSaveCountCheck },
                                                       { CMD_B0_EMERGENCY_CALL, &TProtocol::RcvEmergencyCall },
                                                       { CMD_1F_TEXT_LIST, &TProtocol::RcvTextList },
-                                                      { CMD_B1_SERVER_TIME, &TProtocol::handle_cmd_B1 },
+                                                      { CMD_B1_SERVER_TIME, &TProtocol::RcvServerTime },
                                                       { CMD_C0_CHOICE_SEARCH_OPTIONS, &TProtocol::handle_cmd_C0 },
                                                       { CMD_C4_CHOICE_SEARCH_RESULTS, &TProtocol::handle_cmd_C4 },
                                                       { CMD_02_LOBBY_SERVER_GREETING, &TProtocol::handle_cmd_02 },
