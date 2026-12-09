@@ -154,7 +154,7 @@ void TObjEneMerillLia::select_model_record(s32 i) {
     texlist = merill_lia_bml_resource->models[i].texlist;
 }
 
-TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : TObjEneBeastBase(parent) {
+TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
     m_name = merill_lia_class_name;
     apply_set_data(setData);
     init_behavior_params();
@@ -595,7 +595,7 @@ void TObjEneMerillLia::beast_idle_update() {
     }
     child_count = countChildren();
     {
-        TObjEneBeastBase *other = (TObjEneBeastBase *)next;
+        TObjEneZako *other = (TObjEneZako *)next;
         if (other != NULL) {
             s32 diff = other->child_count - child_count;
             if (diff > 1) {

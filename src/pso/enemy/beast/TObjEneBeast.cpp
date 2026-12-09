@@ -418,17 +418,17 @@ void TObjAction::init_position_vectors() {
     VecCopy(&prev_position, VecCopy(&move_origin, VecCopy(&move_destination, &position)));
 }
 
-void TObjEneBeastBase::request_stand_action() {
+void TObjEneZako::request_stand_action() {
     this->requested_action = 0;
 }
 
-int TObjEneBeastBase::should_run_miss_reaction() {
+int TObjEneZako::should_run_miss_reaction() {
     return 0;
 }
 
-void TObjEneBeastBase::select_post_attack_mode() {}
+void TObjEneZako::select_post_attack_mode() {}
 
-TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 i;
 
     m_name = beast_class_name;

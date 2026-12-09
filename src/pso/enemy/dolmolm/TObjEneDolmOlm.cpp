@@ -160,7 +160,7 @@ void TObjEneDolmOlm::load_params_from_table(s32 i) {
     texlist = dolm_olm_resource_bundle->models[i].texlist;
 }
 
-TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     u32 col;
     m_name = obj_ene_dolm_olm_class_name;
     apply_set_data(set_data);
@@ -518,7 +518,7 @@ void TObjEneDolmOlm::select_post_attack_mode() {
 }
 
 // TObjEneDolmOlm::MODE_RETREAT: backs away from the target (heading turned 180 degrees) at four times its speed until it has
-// gone 50 units or is out of the target's reach, then goes back to TObjEneBeastBase::MODE_APPROACH.
+// gone 50 units or is out of the target's reach, then goes back to TObjEneZako::MODE_APPROACH.
 void TObjEneDolmOlm::update_retreat() {
     Vec v;
     f32 f;

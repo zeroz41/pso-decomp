@@ -8,7 +8,7 @@
 class TObject;
 class TAttackTraceStrip;
 
-struct TObjEneBeast : public TObjEneBeastBase {
+struct TObjEneBeast : public TObjEneZako {
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {
         APPEAR_PHASE_START = 0,  // plays the appear motion only when appearing is set

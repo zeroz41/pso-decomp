@@ -491,7 +491,7 @@ void TObjEneDimedian::load_dimedian_param_entry(s32 i) {
     texlist = dimedian_resource_ptr->models[i].texlist;
 }
 
-TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 color;
     s32 i;
     m_name = TObjEneDimedian_name_ref;

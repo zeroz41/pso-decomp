@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 
-class TObjEneBeastBase : public TObjEnemy {
+class TObjEneZako : public TObjEnemy {
 public:
     // The mode numbers, named after the handlers run_task calls for them.
     enum mode_id {
@@ -27,8 +27,8 @@ public:
     };
 
     virtual void run_task();
-    virtual ~TObjEneBeastBase();
-    TObjEneBeastBase(TObject *parent);
+    virtual ~TObjEneZako();
+    TObjEneZako(TObject *parent);
     virtual void refresh_target();
     virtual void run_idle_action();
     virtual void run_death_reaction();

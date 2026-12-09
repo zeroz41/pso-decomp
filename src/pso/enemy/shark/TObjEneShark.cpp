@@ -518,9 +518,9 @@ void TObjEneShark::set_model_variant(s32 i) {
     texlist = shark_bml_resource->models[i].texlist;
 }
 
-void TObjEneBeastBase::play_group_chase_sound() {}
+void TObjEneZako::play_group_chase_sound() {}
 
-TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBeastBase(parent) {
+TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
     s32 color;
     s32 i;
 

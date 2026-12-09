@@ -214,7 +214,7 @@ s32 TObjEnemy::has_group() {
     return groupRoot() != NULL ? 1 : 0;
 }
 
-s32 TObjEneBeastBase::countChildren() {
+s32 TObjEneZako::countChildren() {
     TObjEnemy *child = children;
     s32 count = 0;
     if (child) {
@@ -228,7 +228,7 @@ s32 TObjEneBeastBase::countChildren() {
     return count;
 }
 
-void TObjEneBeastBase::link_into_group_chain() {
+void TObjEneZako::link_into_group_chain() {
     TObjEnemy *p;
     TObjEnemy *head;
     TObjEnemy *tail;
@@ -320,7 +320,7 @@ void TObjEneBeastBase::link_into_group_chain() {
 
 #undef FIND_LIST_TAIL
 
-void TObjEneBeastBase::unlink_enemy_group_relations() {
+void TObjEneZako::unlink_enemy_group_relations() {
     TObjEnemy *head_next_children;
     TObjEnemy *children;
     TObjEnemy *mid_next_children;

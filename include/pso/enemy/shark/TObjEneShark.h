@@ -8,7 +8,7 @@
 
 class TAttackTraceStrip;
 
-class TObjEneShark : public TObjEneBeastBase {
+class TObjEneShark : public TObjEneZako {
 public:
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {

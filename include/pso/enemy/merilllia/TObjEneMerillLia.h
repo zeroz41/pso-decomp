@@ -17,8 +17,8 @@ struct MerillLiaBehaviorParams {
     s32 react_hp_percent; // a hit at or below this share of its hp picks a reaction
 };
 
-struct TObjEneMerillLia : public TObjEneBeastBase {
-    // The modes the Merill Lia adds to TObjEneBeastBase::mode_id, named after their handlers in run_task.
+struct TObjEneMerillLia : public TObjEneZako {
+    // The modes the Merill Lia adds to TObjEneZako::mode_id, named after their handlers in run_task.
     enum mode_id {
         MODE_KAFUN_ATTACK = 10,
         MODE_BURROW = 11,

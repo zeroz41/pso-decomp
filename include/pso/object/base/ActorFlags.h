@@ -34,7 +34,7 @@ enum actor_flag_id {
     ACTOR_FLAG_UNTARGETABLE = 0x40000,
     // The actor's target is near. TObjPlayer::update_target_lock sets it while
     // the lock-on cursor's nearest target is in lock range and in the facing
-    // cone; TObjEneBeastBase::update_target_near_flag by the distance to its
+    // cone; TObjEneZako::update_target_near_flag by the distance to its
     // target (it picks the near move speed).
     ACTOR_FLAG_TARGET_NEAR = 0x100000,
     // Set and cleared by the ground snap of the enemies (the actor rests on the

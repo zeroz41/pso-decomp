@@ -10,7 +10,7 @@
 class TObject;
 class TAttackTraceStrip;
 
-struct TObjEneDimedian : public TObjEneBeastBase {
+struct TObjEneDimedian : public TObjEneZako {
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {
         APPEAR_PHASE_START = 0,   // fades in only when appearing is set
