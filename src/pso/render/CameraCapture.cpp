@@ -668,17 +668,16 @@ void free_camera_render_target() {
     }
 }
 
-TLiveCameraView::TLiveCameraView(TObject *parent, s32 id, const Vec *eye, const Vec *target, f32 value)
-    : TObject(parent) {
+TFrameBufTask::TFrameBufTask(TObject *parent, s32 id, const Vec *eye, const Vec *target, f32 value) : TObject(parent) {
     pad_38 = value;
     VecCopy(&this->eye, eye);
     VecCopy(&this->target, target);
     flags = 0;
 }
 
-TLiveCameraView::~TLiveCameraView() {}
+TFrameBufTask::~TFrameBufTask() {}
 
-void TLiveCameraView::render_shadows() {
+void TFrameBufTask::render_shadows() {
     if (!is_split_screen()) {
         TCameraCtrl::restore_full_screen_view();
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
@@ -716,18 +715,18 @@ void TLiveCameraView::render_shadows() {
     }
 }
 
-void TLiveCameraView::run_task() {}
+void TFrameBufTask::run_task() {}
 
-void TLiveCameraView::render() {}
+void TFrameBufTask::render() {}
 
-void TLiveCameraView::bind_texture() {
+void TFrameBufTask::bind_texture() {
     if (!is_split_screen() && (camera_render_target_singleton != NULL)) {
         set_texture_list(&camera_render_target_singleton->texture_list);
         load_list_texture(0, 0, 0, 0);
     }
 }
 
-void TLiveCameraView::set_view(const Vec *eye, const Vec *target) {
+void TFrameBufTask::set_view(const Vec *eye, const Vec *target) {
     VecCopy(&this->eye, eye);
     VecCopy(&this->target, target);
 }
@@ -809,11 +808,11 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
     }
 }
 
-void TLiveCameraView::enable() {
+void TFrameBufTask::enable() {
     flags &= ~4;
 }
 
-void TLiveCameraView::disable() {
+void TFrameBufTask::disable() {
     flags |= 4;
 }
 

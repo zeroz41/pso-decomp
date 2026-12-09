@@ -9,11 +9,11 @@ class TObjEneMorfos;
 
 // Morfos's ground shot: flies straight from start along angle (particle 0x213), hits players it passes and
 // dies after 500 units or on a wall (made by TObjEneMorfos; it overrides the dtor and run_task).
-class TObjEneMorfosGroundShot : public TObjColli {
+class TObjEneMorfosLaser : public TObjColli {
 public:
-    TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner);
+    TObjEneMorfosLaser(const Vec *start, s32 angle, TObjAction *owner);
     s32 snap_to_ground(Vec *position);
-    virtual ~TObjEneMorfosGroundShot();
+    virtual ~TObjEneMorfosLaser();
     virtual void run_task();
     void hit_target_in_range(TObjAction *target, TObjColli *owner);
     Vec pos;
@@ -28,6 +28,6 @@ public:
     u8 pad_FA[0x2];
 };
 
-LAYOUT_ASSERT(TObjEneMorfosGroundShot_size, sizeof(TObjEneMorfosGroundShot) == 0xFC);
+LAYOUT_ASSERT(TObjEneMorfosLaser_size, sizeof(TObjEneMorfosLaser) == 0xFC);
 
 #endif

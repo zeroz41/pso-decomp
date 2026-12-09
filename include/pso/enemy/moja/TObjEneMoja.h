@@ -101,7 +101,7 @@ struct TObjEneMoja : public TObjEnemy {
     f32 techniqueChance;
     f32 jumpChance;
     TAttackTrace_Polygon *attack_trace;
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
     static TObjEnemy *create(EnemyPlacement *setData);
     static void free_resources();
     s32 calc_technique_level();

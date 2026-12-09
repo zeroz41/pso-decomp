@@ -307,7 +307,7 @@ void TObjEnePanarms::run_task() {
 
 void TObjEnePanarms::render() {
     s32 cam;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 draw_now;
     if (this->update_object_view_visibility(500.0f, 20.0f) == 0) {
         return;

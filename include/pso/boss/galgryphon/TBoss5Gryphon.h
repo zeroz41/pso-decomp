@@ -284,7 +284,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     Vec last_body_center;       // body_center, copied at the end of each run_task
     AreaAttackHistory *attack_history;
     TBoss5GryphonColli *collider;
-    RenderFadeState renderFadeStates[4];
+    TCloseUpAlpha renderFadeStates[4];
     const s32 *effect_ids;
     SubtractiveRng rng;
 

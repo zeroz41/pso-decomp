@@ -99,11 +99,11 @@ int get_player_motion_max_entries() {
     return 600;
 }
 
-u8 *RlcArchive::get_buffer() {
+u8 *TRelChunk::get_buffer() {
     return buffer;
 }
 
-RlcHeader *RlcArchive::get_header() {
+RlcHeader *TRelChunk::get_header() {
     return header;
 }
 
@@ -111,7 +111,7 @@ s32 load_player_motion_data(void) {
     if (player_motion_archive != NULL) {
         return 0;
     }
-    player_motion_archive = new RlcArchive;
+    player_motion_archive = new TRelChunk;
     if (player_motion_archive == NULL) {
         return 0;
     }
@@ -137,7 +137,7 @@ void upload_player_motion_data() {
     aram_transfer_sync(1, player_motion_archive->get_buffer(), player_motion_aram_addr, player_motion_aram_size);
 }
 
-RlcArchive *player_motion_archive;
+TRelChunk *player_motion_archive;
 RlcHeader *player_motion_directory;
 s32 player_motion_directory_size;
 s32 player_motion_aram_addr;

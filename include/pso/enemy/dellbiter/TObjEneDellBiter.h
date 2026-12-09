@@ -131,7 +131,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     u32 ground_flags; // collision flags of the ground below it; with 0x4000 it draws a reflection instead of a shadow
     Vec reflection_position;
     TDarkAlpha fade;
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
     Vec part_positions[3];
     s32 part_rotation_x;
     s32 combo_count;

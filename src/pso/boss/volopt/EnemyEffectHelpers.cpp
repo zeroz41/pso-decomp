@@ -275,7 +275,7 @@ void play_area_variant_sound(Vec *position) {
     }
 }
 
-void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
+void create_breakup_mdl(TBreakUpMdlInfo *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
                         const Vec *position, s32 rotation_y) {
     new TBreakUpMdl(tl_05, model, const_cast<BreakUpParamRow *>(params), texlist, const_cast<Vec *>(position),
                     rotation_y);

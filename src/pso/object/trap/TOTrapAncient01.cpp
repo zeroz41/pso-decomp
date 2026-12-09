@@ -146,7 +146,7 @@ TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
 }
 
 void TOTrapAncient01::render() {
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     NJS_OBJECT *n;
     s32 i;
     Vec v;

@@ -232,10 +232,10 @@ TObjFogCollisionPoison::TObjFogCollisionPoison(TObject *parent, ObjectSetData *s
     init_params();
     if (is_split_screen()) {
         for (i = 0; i != 4; i++) {
-            new TObjFogCollisionPoison_Ticker(ticker_parent, i);
+            new TObjFogCollisionPoisonSub(ticker_parent, i);
         }
     } else {
-        new TObjFogCollisionPoison_Ticker(ticker_parent, local_client_id);
+        new TObjFogCollisionPoisonSub(ticker_parent, local_client_id);
     }
 }
 
@@ -437,16 +437,16 @@ void TObjFogCollision_Manager::run_task() {
 
 // Per-client poison ticker under a TObjFogCollisionPoison (its constructor creates one
 // per client; callers pass the client as u16).
-TObjFogCollisionPoison_Ticker::TObjFogCollisionPoison_Ticker(TObject *parent, u16 client) : TObject(parent) {
+TObjFogCollisionPoisonSub::TObjFogCollisionPoisonSub(TObject *parent, u16 client) : TObject(parent) {
     this->client = client;
     damage_interval = 150;
     damage_timer = 0;
     contact_ticks = 0;
 }
 
-TObjFogCollisionPoison_Ticker::~TObjFogCollisionPoison_Ticker() {}
+TObjFogCollisionPoisonSub::~TObjFogCollisionPoisonSub() {}
 
-void TObjFogCollisionPoison_Ticker::run_task() {
+void TObjFogCollisionPoisonSub::run_task() {
     TObjFogCollisionPoison *poison;
 
     poison = (TObjFogCollisionPoison *)m_up;

@@ -167,7 +167,7 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
     Vec hand_positions[2]; // the hand emitters follow these
     TParticleCtrl *hand_emitters[2];
     TAttackTrace_Polygon *attack_trails[2];
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
     s32 turn_limit; // turning this far in total makes it dizzy (STATE_DIZZY)
     s32 turn_total;
     s32 step; // state work variables

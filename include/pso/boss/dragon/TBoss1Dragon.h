@@ -17,7 +17,7 @@ class TParticleCtrl;
 class AreaAttackHistory;
 class TObject;
 class TBoss1DragonColli;
-class TBoss1DragonAttackCollider;
+class TBoss1Dragon_FreezeDamage;
 class TObjBoss1MokoHill_SoloM;
 class TObjAction;
 struct TObjPlayer;
@@ -330,7 +330,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     s32 burrow_run_count;                     // burrow runs so far; calc_burrow_speed grows with it
     s32 run_mode_locked;                      // while set, run_task stops refreshing run_mode
     ControllerInputContext *controller_input; // controller_input_state.controllers[2], [0] once init_control_mode runs
-    RenderFadeState viewFade[4];
+    TCloseUpAlpha viewFade[4];
     s32 pad_758;
     s32 pad_75c;
     s32 player_controlled; // init_control_mode: a player (target_client_id) steers the Dragon
@@ -339,7 +339,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     s32 controlTimer;
     s32 facingAngle;
     s32 attack_kind; // the fire attacks' DragonAttackParams kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE_NO_FREEZE in V2
-    TBoss1DragonAttackCollider *attack_collider; // the V2 attacks place this sphere instead of TObjEneDD's effects
+    TBoss1Dragon_FreezeDamage *attack_collider; // the V2 attacks place this sphere instead of TObjEneDD's effects
     DragonEffectResource *effectResource;
     SubtractiveRng randomState;
     s32 stateStep;

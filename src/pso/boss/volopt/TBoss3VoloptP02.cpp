@@ -112,7 +112,7 @@ static inline s32 min_s32(s32 a, s32 b) {
 
 static u8 lbl_804FF008[40];
 static s16 wave_delays[3];
-static TBreakUpMdlData *breakup_models[5];
+static TBreakUpMdlInfo *breakup_models[5];
 static NJS_OBJECT *breakup_flags_a[32];
 static NJS_OBJECT *breakup_flags_b[16];
 static NJS_OBJECT *breakup_flags_c[16];
@@ -126,7 +126,7 @@ static ActorParamBlock *p02_resistance_params;
 VoloptP02Params *volopt_p02_movement_params;
 static s32 *p02_part_movement_params;
 BmlResource *volopt_p02_resources;
-static TBreakUpMdlData *breakup_model;
+static TBreakUpMdlInfo *breakup_model;
 static NJS_OBJECT *model_node_44;
 static NJS_OBJECT *model_node_39;
 static NJS_OBJECT *model_node_27;
@@ -249,7 +249,7 @@ TObjEnemy *TBoss3VoloptP02::create(EnemyPlacement *set_data) {
 }
 
 void TBoss3VoloptP02::load_resources() {
-    TBreakUpMdlData *model;
+    TBreakUpMdlInfo *model;
     NJS_OBJECT *nodes[5];
     NJS_OBJECT *parts[5];
     s32 i;
@@ -257,7 +257,7 @@ void TBoss3VoloptP02::load_resources() {
     s32 n;
 
     volopt_p02_resources = boss3_volopt_resources;
-    model = new TBreakUpMdlData(volopt_p02_resources->models[19].model);
+    model = new TBreakUpMdlInfo(volopt_p02_resources->models[19].model);
     breakup_model = model;
     NJS_OBJECT *const root = volopt_p02_resources->models[20].model;
     find_model_node(root, 0x44)->evalflags |= NJD_EVAL_HIDE;
@@ -270,7 +270,7 @@ void TBoss3VoloptP02::load_resources() {
     }
     for (j = 0; j < ARRAY_COUNT(breakup_models); j++) {
         nodes[j]->sibling = NULL;
-        model = new TBreakUpMdlData(nodes[j]);
+        model = new TBreakUpMdlInfo(nodes[j]);
         breakup_models[j] = model;
     }
     NJS_OBJECT *const render_root = volopt_p02_resources->models[19].model;

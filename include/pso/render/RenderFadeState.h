@@ -3,10 +3,10 @@
 
 #include "pso/render/TFadeBase.h"
 
-class RenderFadeState : public TFadeBase {
+class TCloseUpAlpha : public TFadeBase {
 public:
-    RenderFadeState();
-    virtual ~RenderFadeState();
+    TCloseUpAlpha();
+    virtual ~TCloseUpAlpha();
     virtual void set_flags_and_apply_damage_color();
     void activate_and_dispatch();
     // Fades out while position is closer than 28 to the camera, back in otherwise; nonzero while faded.
@@ -20,8 +20,8 @@ public:
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(RenderFadeAdjustmentOffset, offsetof(RenderFadeState, color) == 0);
-LAYOUT_ASSERT(RenderFadeDirectionOffset, offsetof(RenderFadeState, restoring) == 0x18);
-LAYOUT_ASSERT(RenderFadeSize, sizeof(RenderFadeState) == 0x1C);
+LAYOUT_ASSERT(TCloseUpAlpha_color, offsetof(TCloseUpAlpha, color) == 0);
+LAYOUT_ASSERT(TCloseUpAlpha_restoring, offsetof(TCloseUpAlpha, restoring) == 0x18);
+LAYOUT_ASSERT(TCloseUpAlpha_size, sizeof(TCloseUpAlpha) == 0x1C);
 
 #endif

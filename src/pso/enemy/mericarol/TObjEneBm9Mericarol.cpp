@@ -1172,7 +1172,7 @@ void TObjEneBm9Mericarol::update_particle_effect(NJS_OBJECT *) {
 
 void TObjEneBm9Mericarol::render() {
     s32 vis;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s16 saved;
     s32 detail;
     s32 cam;

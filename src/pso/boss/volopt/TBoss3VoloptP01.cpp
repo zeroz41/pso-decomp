@@ -57,7 +57,7 @@ static AttackParams *volopt_p01_attack_params;
 static ActorParamBlock *volopt_p01_resistance_params;
 static TBoss3VoloptP01Params *volopt_p01_movement_params;
 BmlResource *TBoss3VoloptP01::resource_bundle;
-TBreakUpMdlData *TBoss3VoloptP01::breakup_model;
+TBreakUpMdlInfo *TBoss3VoloptP01::breakup_model;
 static NJS_OBJECT *volopt_p01_chunk_list;
 static u8 *volopt_p01_breakup_color_ptr;
 
@@ -175,7 +175,7 @@ TObjEnemy *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
 
 void TBoss3VoloptP01::init_breakup_effect() {
     resource_bundle = boss3_volopt_resources;
-    breakup_model = new TBreakUpMdlData(resource_bundle->models[17].model);
+    breakup_model = new TBreakUpMdlInfo(resource_bundle->models[17].model);
     volopt_p01_chunk_list = find_model_node(resource_bundle->models[17].model, 13);
     volopt_p01_stats_params = get_battle_stats_params(34);
     volopt_p01_attack_params = get_battle_attack_params(34);

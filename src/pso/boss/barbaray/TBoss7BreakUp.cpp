@@ -120,7 +120,7 @@ TBoss7BreakUp::~TBoss7BreakUp() {
 }
 
 void TBoss7BreakUp::alloc_breakup_model(NJS_OBJECT *root) {
-    this->model = new TBreakUpMdlData(root);
+    this->model = new TBreakUpMdlInfo(root);
     count = this->model->m_count;
     scale_node_velocities_xz();
     pieces = new BarbaRayBreakupPiece[count];

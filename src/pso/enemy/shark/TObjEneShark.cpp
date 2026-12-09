@@ -216,7 +216,7 @@ void TObjEneShark::render() {
     }
     fade = 0;
     if (TObjEneDD::check_v2_mode()) {
-        RenderFadeState *f = &camera_fades[camera];
+        TCloseUpAlpha *f = &camera_fades[camera];
         f->update();
         fade = f->updateFromCamera(&body_center);
     }

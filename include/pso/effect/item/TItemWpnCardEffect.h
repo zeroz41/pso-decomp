@@ -40,11 +40,11 @@ public:
 LAYOUT_ASSERT(TItemWpnCardEffect_size, sizeof(TItemWpnCardEffect) == 0x70);
 
 // The card drawn with the weapon's second model, fading in while flashing.
-class TItemWpnCardModelEffect : public TItemWpnCardEffect {
+class TItemWpnCardEffectModel : public TItemWpnCardEffect {
 public:
-    TItemWpnCardModelEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id);
-    TItemWpnCardModelEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id);
-    virtual ~TItemWpnCardModelEffect();
+    TItemWpnCardEffectModel(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id);
+    TItemWpnCardEffectModel(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id);
+    virtual ~TItemWpnCardEffectModel();
     void init_offset_vectors();
     virtual void render();
     virtual void update_fade();
@@ -55,7 +55,7 @@ public:
     NJS_ARGB color; // the constant material colour render draws the card with; a fades between -1 and 0
 };
 
-LAYOUT_ASSERT(TItemWpnCardModelEffect_size, sizeof(TItemWpnCardModelEffect) == 0x90);
+LAYOUT_ASSERT(TItemWpnCardEffectModel_size, sizeof(TItemWpnCardEffectModel) == 0x90);
 
 // Guardianna's yellow card where a shot hits a wall; the red and untinted cards of other weapons.
 void start_guardianna_wall_card(s32 item_id, const Vec *position, Vec *velocity);

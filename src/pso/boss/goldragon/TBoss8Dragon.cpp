@@ -4724,7 +4724,7 @@ void TBoss8Dragon::draw() {
 }
 
 void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     if (!(this->position.y <= -400.0f)) {
         set_texture_list(this->texlist);
         enable_model_depth_write();

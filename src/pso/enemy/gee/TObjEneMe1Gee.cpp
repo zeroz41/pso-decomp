@@ -69,8 +69,8 @@ BmlResource *me1_gee_resource_bundle;
 NJS_OBJECT *gee_model_node7;
 s32 me1_gee_render_node_index;
 Vec *gee_camera_ctrl_step_ptr;
-TBreakUpMdlData *gee_leader_breakup_model;
-TBreakUpMdlData *gee_breakup_model;
+TBreakUpMdlInfo *gee_leader_breakup_model;
+TBreakUpMdlInfo *gee_breakup_model;
 // The colour word of model node 4's first material chunk (polygon_list + 2); apply_model_color writes core_color_packed.
 s32 *gee_node4_diffuse;
 EnemyMoveParams me1_gee_init_params = { 225.0f, 0.0f, 0x600 };
@@ -133,7 +133,7 @@ static Vec gee_camera_ctrl_vec;
 
 void TObjEneMe1Gee::load_resources() {
     s32 i;
-    TBreakUpMdlData *p;
+    TBreakUpMdlInfo *p;
     Vec *v;
     v = &gee_camera_ctrl_vec;
     gee_camera_ctrl_vec.x = 0.0f;
@@ -153,9 +153,9 @@ void TObjEneMe1Gee::load_resources() {
         gee_movement_params[i] = (TObjEneMe1GeeParams *)get_battle_movement_params(gee_movement_param_ids[i]);
     }
     me1_gee_render_node_index = 0;
-    p = new TBreakUpMdlData(me1_gee_resource_bundle->models->model);
+    p = new TBreakUpMdlInfo(me1_gee_resource_bundle->models->model);
     gee_leader_breakup_model = p;
-    p = new TBreakUpMdlData(me1_gee_resource_bundle->models->model);
+    p = new TBreakUpMdlInfo(me1_gee_resource_bundle->models->model);
     gee_breakup_model = p;
     gee_node4_diffuse =
         (s32 *)(find_model_node(me1_gee_resource_bundle->models->model, 4)->chunk_model->polygon_list + 2);

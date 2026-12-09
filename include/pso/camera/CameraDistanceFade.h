@@ -9,10 +9,10 @@
 // fade_distance from it (color.a runs from 0, opaque, down to -1, gone),
 // and draws it with its own constant material colour. The laser fences and
 // the containers keep one as a member.
-class CameraDistanceFade : public TFadeBase {
+class TFadeInOut : public TFadeBase {
 public:
-    CameraDistanceFade();
-    virtual ~CameraDistanceFade();
+    TFadeInOut();
+    virtual ~TFadeInOut();
     virtual void set_flags_and_apply_damage_color();
     virtual void clear_flag_and_notify();
     // Picks the fade direction from the camera distance; FALSE once the
@@ -29,6 +29,6 @@ public:
     f32 fade_distance;
 };
 
-LAYOUT_ASSERT(CameraDistanceFadeSize, sizeof(CameraDistanceFade) == 0x20);
+LAYOUT_ASSERT(TFadeInOutSize, sizeof(TFadeInOut) == 0x20);
 
 #endif

@@ -7,16 +7,16 @@ struct TObjPlayer;
 
 // Keeps a player's item timer event running for three frames
 // (TItemTimerEvent::start_event_by_index), started by TItemObjTrapVision.
-class TItemTrapVisionTask : public TObject {
+class TItemObjectTV : public TObject {
 public:
-    TItemTrapVisionTask(TObject *parent, TObjPlayer *player);
-    virtual ~TItemTrapVisionTask();
+    TItemObjectTV(TObject *parent, TObjPlayer *player);
+    virtual ~TItemObjectTV();
     virtual void run_task();
     static void create(TObject *parent, TObjPlayer *player);
     u16 client_id;
     s16 frames_left;
 };
 
-LAYOUT_ASSERT(TItemTrapVisionTask_size, sizeof(TItemTrapVisionTask) == 0x20);
+LAYOUT_ASSERT(TItemObjectTV_size, sizeof(TItemObjectTV) == 0x20);
 
 #endif

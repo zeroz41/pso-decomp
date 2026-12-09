@@ -11,14 +11,14 @@ struct SceneModel {
     f32 center[3];
     f32 radius;
 };
-class TEffIndirect;
+class TEffIndirectSet;
 class UvScrollBuffer;
 
 // The indirect-texture record of a flag-0x200 scene object: the model it draws and
 // the effect, sampler and scale of its indirect stage (from the material info file).
 struct SceneIndirectRecord {
     NJS_OBJECT *node;
-    TEffIndirect *effect;
+    TEffIndirectSet *effect;
     u32 sampler;
     u16 material_id;
     u8 scale;

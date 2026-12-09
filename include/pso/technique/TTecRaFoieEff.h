@@ -6,7 +6,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 
-struct TEffIndirect;
+struct TEffIndirectSet;
 
 // Fire explosion (Rafoie's blast, also used by enemy and weapon fire): a
 // growing fireball with particle bursts that fades out over 110 frames.
@@ -22,7 +22,7 @@ public:
     u8 pad_1C[4];
     u16 band; // row of rafoie_burst_table
     u16 level;
-    TEffIndirect *indirect_effect;
+    TEffIndirectSet *indirect_effect;
     Vec position;
     Vec scale;
     f32 target_scale;

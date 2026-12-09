@@ -81,7 +81,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     u32 target_ids[4];     // select_targets, nearest first
     s32 target_count;
     TAppearAlpha appear_fade;
-    RenderFadeState camera_fades[4]; // one per camera (render indexes it by camera mode)
+    TCloseUpAlpha camera_fades[4]; // one per camera (render indexes it by camera mode)
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_static_instances();

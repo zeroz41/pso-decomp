@@ -978,7 +978,7 @@ void TObjEneBm3FlyNest::handle_attachment_sample(NJS_OBJECT *object) {
 }
 
 void TObjEneBm3FlyNest::render() {
-    RenderFadeState *cm;
+    TCloseUpAlpha *cm;
     s32 cam;
     s32 res;
     s32 visible;

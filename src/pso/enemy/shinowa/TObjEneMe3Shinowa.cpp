@@ -70,7 +70,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 BmlResource *TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
-TBreakUpMdlData *TObjEneMe3ShinowaMirage::breakup_model;
+TBreakUpMdlInfo *TObjEneMe3ShinowaMirage::breakup_model;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_a;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_b;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::attack_trail;
@@ -224,8 +224,8 @@ void load_shinowa_mirage_resources() {
         TObjEneMe3ShinowaMirage::material_color_pointers[2] = NULL;
     }
     motion = TObjEneMe3ShinowaMirage::bml_resource->motions[shinowa_mirage_motion_param_table[4].motion].motion;
-    TBreakUpMdlData *breakup =
-        new TBreakUpMdlData(TObjEneMe3ShinowaMirage::bml_resource->models->model, motion, motion->nbFrame - 1);
+    TBreakUpMdlInfo *breakup =
+        new TBreakUpMdlInfo(TObjEneMe3ShinowaMirage::bml_resource->models->model, motion, motion->nbFrame - 1);
     TObjEneMe3ShinowaMirage::breakup_model = breakup;
     {
         Vec first;

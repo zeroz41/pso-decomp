@@ -781,7 +781,7 @@ void TScene::init_material_nodes() {
                     if (node->effect == NULL) {
                         info = find_material_entry_by_id(node->material_id);
                         if (info != NULL) {
-                            node->effect = new TEffIndirect(info->effect_id, this);
+                            node->effect = new TEffIndirectSet(info->effect_id, this);
                             node->sampler = indirect_sampler_table[info->texture_index];
                             node->scale = indirect_scale_table[info->scale_index];
                             node->effect_id = info->effect_id;
@@ -800,7 +800,7 @@ void TScene::init_material_nodes() {
                     if (node2->effect == NULL) {
                         info2 = find_material_entry_by_id(node2->material_id);
                         if (info2 != NULL) {
-                            node2->effect = new TEffIndirect(info2->effect_id, this);
+                            node2->effect = new TEffIndirectSet(info2->effect_id, this);
                             node2->sampler = indirect_sampler_table[info2->texture_index];
                             node2->scale = indirect_scale_table[info2->scale_index];
                             node2->effect_id = info2->effect_id;
@@ -946,7 +946,7 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
     SceneMaterialStatic *e;
     s32 i;
     NJS_OBJECT *node;
-    TEffIndirect *tex;
+    TEffIndirectSet *tex;
 
     for (i = 0, e = scene_material_section->objects; i < scene_material_section->count; i++, e++) {
         if (flagged_only != 0 && !(e->flags & 0x10000)) {
@@ -1056,7 +1056,7 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
 }
 
 void TScene::render_animated_map_section(SceneMaterialSection *scene_material_section, s32 flagged_only) {
-    TEffIndirect *texture;
+    TEffIndirectSet *texture;
     SceneMaterialAnimated *e;
     s32 i;
     NJS_OBJECT *node;
@@ -1110,7 +1110,7 @@ void TScene::render_animated_map_section(SceneMaterialSection *scene_material_se
         if (e->flags & 0x200) {
             SceneIndirectRecord *m = e->indirect;
             if (m != 0) {
-                TEffIndirect *tex = m->effect;
+                TEffIndirectSet *tex = m->effect;
                 if (tex != 0) {
                     enable_indirect_tev(texture = tex, m->sampler, m->scale, 0);
                     set_texture_list(scene_material_root->texlist);

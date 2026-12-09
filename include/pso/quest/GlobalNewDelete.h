@@ -17,11 +17,11 @@ u8 *alloc_zeroed_array(s32 count, s32 size);
 
 void debug_printf(const char *format, ...);
 
-class TGlobalNewDeleteObject : public TObject {
+class TMallocInfo : public TObject {
 public:
-    TGlobalNewDeleteObject() : TObject(0) {}
+    TMallocInfo() : TObject(0) {}
 
-    virtual ~TGlobalNewDeleteObject() {}
+    virtual ~TMallocInfo() {}
 };
 
 #endif

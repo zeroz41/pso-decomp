@@ -38,7 +38,7 @@ struct PlayerMotionAramEntry {
 
 LAYOUT_ASSERT(PlayerMotionAramEntry_size, sizeof(PlayerMotionAramEntry) == 8);
 
-extern RlcArchive *player_motion_archive;
+extern TRelChunk *player_motion_archive;
 extern RlcHeader *player_motion_directory;
 extern s32 player_motion_directory_size;
 extern s32 player_motion_aram_addr;

@@ -57,8 +57,8 @@ struct TObjEnePanarms : public TObjEnemy {
     s32 spin_count;
     s32 max_hp; // the split starts at max_hp / 3
     s32 has_split;
-    s32 move_count;           // moves since the last split check
-    RenderFadeState fades[4]; // one per camera (render)
+    s32 move_count;         // moves since the last split check
+    TCloseUpAlpha fades[4]; // one per camera (render)
     f32 pad_470;
     s32 search_range; // range passed to find_nearest_visible_player while waiting hidden
     s32 wait_frames;  // state timer start value of the hidden wait

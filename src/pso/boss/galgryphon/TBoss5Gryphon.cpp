@@ -3719,7 +3719,7 @@ void TBoss5Gryphon::render_model() {
 }
 
 void TBoss5Gryphon::render_with_fade(s32 fade_index) {
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     set_texture_list(this->texlist);
     enable_model_depth_write();
     saved_model_render_flags = model_render_flags;

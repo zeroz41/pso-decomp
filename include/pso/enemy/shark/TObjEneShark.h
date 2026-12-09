@@ -43,14 +43,14 @@ public:
 
     TAppearAlpha fade;
     TAttackTrace_Polygon *attack_trails[2]; // fed the sampled attack-motion points by update_attack_trail
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
 };
 
 #include <stddef.h>
 LAYOUT_ASSERT(Shark_fade_offset, offsetof(TObjEneShark, fade) == 0x3A8);
 LAYOUT_ASSERT(Shark_attack_trails_offset, offsetof(TObjEneShark, attack_trails) == 0x3C4);
 LAYOUT_ASSERT(Shark_camera_fades_offset, offsetof(TObjEneShark, camera_fades) == 0x3CC);
-LAYOUT_ASSERT(SharkFadeStride, sizeof(RenderFadeState) == 0x1C);
+LAYOUT_ASSERT(SharkFadeStride, sizeof(TCloseUpAlpha) == 0x1C);
 LAYOUT_ASSERT(SharkSize, sizeof(TObjEneShark) == 0x43C);
 
 void moja_run_task_stub(void *);

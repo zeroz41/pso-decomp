@@ -36,7 +36,7 @@ struct TObjEneBeast : public TObjEneZako {
     void spawn_death_effect();
     void update_attack_trail();
     TAttackTrace_Polygon *attack_trails[2]; // fed by update_attack_trail from the claw samples
-    RenderFadeState camera_fades[4];        // one per camera (render indexes it by camera mode)
+    TCloseUpAlpha camera_fades[4];          // one per camera (render indexes it by camera mode)
     void select_subtype();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();

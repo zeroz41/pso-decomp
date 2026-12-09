@@ -146,7 +146,7 @@ NJS_OBJECT *gyaranzo_broken_node25;
 
 NJS_OBJECT *gyaranzo_broken_node13;
 
-TBreakUpMdlData *gyaranzo_breakup_model_obj;
+TBreakUpMdlInfo *gyaranzo_breakup_model_obj;
 
 s32 gyaranzo_missile_volley_end_time;
 
@@ -219,7 +219,7 @@ void TObjEneGyaranzo::load_resources() {
     gyaranzo_broken_node25 = find_model_node(gyaranzo_bml_resource->models[3].model, 25);
     gyaranzo_broken_node13 = find_model_node(gyaranzo_bml_resource->models[3].model, 13);
     gyaranzo_breakup_model_obj =
-        new TBreakUpMdlData(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
+        new TBreakUpMdlInfo(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
     gyaranzo_stats_params = get_battle_stats_params(29);
     gyaranzo_attack_params = get_battle_attack_params(29);
     gyaranzo_resistance_params = get_battle_resistance_params(29);
@@ -365,7 +365,7 @@ void TObjEneGyaranzo::update_target_selection() {
 
 void TObjEneGyaranzo::render() {
     s32 detail;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 draw_shadow;
     if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         s32 camera = 0;

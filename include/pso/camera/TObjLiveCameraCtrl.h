@@ -7,10 +7,10 @@
 #include <dolphin/mtx.h>
 #include <stddef.h>
 
-class TLiveCameraView;
+class TFrameBufTask;
 
 // A live camera of the Gol Dragon floor: it picks a random shot every few
-// seconds and moves its TLiveCameraView, whose picture the arena's monitors
+// seconds and moves its TFrameBufTask, whose picture the arena's monitors
 // show. The camera is switched off while Gol Dragon's live monitor count is
 // at or below its slot.
 class TObjLiveCameraCtrl : public TObject {
@@ -60,7 +60,7 @@ public:
     Vec eye;
     Vec target;
     s32 slot;
-    TLiveCameraView *view;
+    TFrameBufTask *view;
     SubtractiveRng rng;
 
     static s32 next_slot;

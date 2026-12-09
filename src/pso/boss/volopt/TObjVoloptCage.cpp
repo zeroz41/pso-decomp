@@ -43,7 +43,7 @@ BreakUpParamRow volopt_cage_breakup_params = {
 
 player_stats *volopt_cage_stats_params;
 VoloptCageParams *volopt_cage_movement_params;
-static TBreakUpMdlData *volopt_cage_breakup_model;
+static TBreakUpMdlInfo *volopt_cage_breakup_model;
 static NJS_OBJECT *volopt_cage_model;
 static NJS_TEXLIST *volopt_cage_textures;
 
@@ -165,7 +165,7 @@ void TObjVoloptCage::render() {
 
 void TObjVoloptCage::init_break_model() {
     volopt_cage_model = boss3_volopt_resources->models[18].model;
-    volopt_cage_breakup_model = new TBreakUpMdlData(volopt_cage_model);
+    volopt_cage_breakup_model = new TBreakUpMdlInfo(volopt_cage_model);
     volopt_cage_stats_params = get_battle_stats_params(38);
     volopt_cage_movement_params = (VoloptCageParams *)get_battle_movement_params(38);
 }

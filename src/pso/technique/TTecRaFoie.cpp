@@ -195,7 +195,7 @@ TTecRaFoieEff::TTecRaFoieEff(f32 radius, const Vec *pos, s16 band, TObject *pare
     raised.y += 5.0f;
     VecCopy(&position, &raised);
     spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
+    indirect_effect = new TEffIndirectSet(0x11, this);
     target_scale = 1.9f;
 }
 
@@ -219,7 +219,7 @@ TTecRaFoieEff::TTecRaFoieEff(Vec *pos, s16 band, s16 level, TObject *parent, f32
     raised.y += 5.0f;
     VecCopy(&position, &raised);
     spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
+    indirect_effect = new TEffIndirectSet(0x11, this);
     target_scale = 1.9f;
 }
 

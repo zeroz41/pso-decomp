@@ -130,7 +130,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonUNode pack_node;
     TObjEneBm5GibonUNode instance_node;
     TAppearAlpha appear_fade;
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
     s32 is_leader;              // render_debug "L/M:LEADER" / "MEMBER"
     s32 technique_type;         // state_cast_technique switch, case 1 casts GiBarta
     s32 group_id;               // render_debug "GROUP:%2d"

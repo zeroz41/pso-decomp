@@ -42,7 +42,7 @@ void BreakUpParamRow::copy(BreakUpParamRow *src) {
     rise_scale = src->rise_scale;
 }
 
-TBreakUpMdlData::TBreakUpMdlData(NJS_OBJECT *model) {
+TBreakUpMdlInfo::TBreakUpMdlInfo(NJS_OBJECT *model) {
     alloc_breakup_piece_records(model);
     push_matrix_from(&identity_matrix);
     build_node_records(model, 0);
@@ -50,7 +50,7 @@ TBreakUpMdlData::TBreakUpMdlData(NJS_OBJECT *model) {
     is_ginja = 0;
 }
 
-TBreakUpMdlData::TBreakUpMdlData(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
+TBreakUpMdlInfo::TBreakUpMdlInfo(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
     is_ginja = 0;
     alloc_breakup_piece_records(model);
     bind_motion_context(motion, frame);
@@ -59,7 +59,7 @@ TBreakUpMdlData::TBreakUpMdlData(NJS_OBJECT *model, NJS_MOTION *motion, f32 fram
     pop_matrix();
 }
 
-TBreakUpMdlData::TBreakUpMdlData(long model, long motion, f32 frame) {
+TBreakUpMdlInfo::TBreakUpMdlInfo(long model, long motion, f32 frame) {
     is_ginja = 1;
     alloc_breakup_piece_records((NJS_OBJECT *)model);
     bind_motion_context((NJS_MOTION *)motion, frame);
@@ -68,7 +68,7 @@ TBreakUpMdlData::TBreakUpMdlData(long model, long motion, f32 frame) {
     pop_matrix();
 }
 
-void TBreakUpMdlData::alloc_breakup_piece_records(NJS_OBJECT *model) {
+void TBreakUpMdlInfo::alloc_breakup_piece_records(NJS_OBJECT *model) {
     s32 i;
     m_count = count_visible_nodes(model);
     m_records = new BreakupNodeRecord[m_count];
@@ -80,12 +80,12 @@ void TBreakUpMdlData::alloc_breakup_piece_records(NJS_OBJECT *model) {
     }
 }
 
-TBreakUpMdlData::~TBreakUpMdlData() {
+TBreakUpMdlInfo::~TBreakUpMdlInfo() {
     delete[] m_records;
     m_records = NULL;
 }
 
-s32 TBreakUpMdlData::build_node_records(NJS_OBJECT *node, s32 index) {
+s32 TBreakUpMdlInfo::build_node_records(NJS_OBJECT *node, s32 index) {
     BreakupNodeRecord *record;
     u32 flags;
     do {
@@ -111,7 +111,7 @@ s32 TBreakUpMdlData::build_node_records(NJS_OBJECT *node, s32 index) {
     return index;
 }
 
-s32 TBreakUpMdlData::collect_node_positions(NJS_OBJECT *node, s32 index) {
+s32 TBreakUpMdlInfo::collect_node_positions(NJS_OBJECT *node, s32 index) {
     BreakupNodeRecord *record;
     u32 flags;
     do {
@@ -135,7 +135,7 @@ s32 TBreakUpMdlData::collect_node_positions(NJS_OBJECT *node, s32 index) {
     return index;
 }
 
-TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRow *params, NJS_TEXLIST *texlist,
+TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlInfo *model, BreakUpParamRow *params, NJS_TEXLIST *texlist,
                          Vec *position, s32 rotation_y)
     : TObject(parent) {
     f32 base;

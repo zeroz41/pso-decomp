@@ -5,7 +5,7 @@
 #include <dolphin/mtx.h>
 #include "pso/system/task/TObject.h"
 
-class TBreakUpMdlData;
+class TBreakUpMdlInfo;
 struct NJS_OBJECT;
 
 // One flying piece of a De Rol Le breakup.
@@ -29,7 +29,7 @@ struct BarbaRayBreakupPiece {
 
 LAYOUT_ASSERT(BarbaRayBreakupPiece_size, sizeof(BarbaRayBreakupPiece) == 0x2C);
 
-// Base of the De Rol Le breakup effects: a TBreakUpMdlData and one piece per node.
+// Base of the De Rol Le breakup effects: a TBreakUpMdlInfo and one piece per node.
 class TBoss7BreakUp : public TObject {
 public:
     TBoss7BreakUp(TObject *parent);
@@ -37,7 +37,7 @@ public:
     void scale_node_velocities_xz();
     void alloc_breakup_model(NJS_OBJECT *root);
 
-    TBreakUpMdlData *model;
+    TBreakUpMdlInfo *model;
     s32 age;   // frames alive; run_task destroys the effect at 0xA0
     s32 count; // node count, copied from model->m_count
     BarbaRayBreakupPiece *pieces;

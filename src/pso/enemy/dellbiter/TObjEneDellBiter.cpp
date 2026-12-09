@@ -1466,7 +1466,7 @@ void TObjEneDellBiter::step_demo_script(NJS_OBJECT *) {
 void TObjEneDellBiter::render() {
     s32 cam;
     s32 vis;
-    RenderFadeState *camera_fade;
+    TCloseUpAlpha *camera_fade;
     s32 draw;
     s32 i;
 

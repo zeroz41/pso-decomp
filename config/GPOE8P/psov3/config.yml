@@ -739,7 +739,7 @@ force_active:
   - set_target__13NpcPlayerViewFUll
   - clear__15PartnerCountersFv
   - __ct__26G_CastTechniqueParams_6x47Fv
-  - __ct__17TNpcPlayerSpawnerFPC3VecllllP7TObject
+  - __ct__11TGetNpcDataFPC3VecllllP7TObject
   - aircon_cave01_model_archive
   - aircon_cave01_shared_resource_desc
   - TOAirconCave01_class_name
@@ -1387,8 +1387,8 @@ force_active:
   - set_status_effect_type__10TObjActionFll
   - set_status_effect_amount__10TObjActionFlf
   - clear_immunity_flags__10TObjActionFv
-  - spread_piece_velocities__13TBoss2BreakUpFP15TBreakUpMdlDatal
-  - scale_piece_positions__13TBoss2BreakUpFP15TBreakUpMdlDatal
+  - spread_piece_velocities__13TBoss2BreakUpFP15TBreakUpMdlInfol
+  - scale_piece_positions__13TBoss2BreakUpFP15TBreakUpMdlInfol
   - draw_capture_caption_bar__Fv
   - is_shadow_pass_requested__Fv
   - request_shadow_pass__10TObjPlayerFv
@@ -1826,8 +1826,8 @@ force_active:
   - __ct__13TObjWarnChimeFP7TObject
   - __ct__8TCamFreeFv
   - __ct__8TCamPathFv
-  - __ct__22TGlobalNewDeleteObjectFv
-  - __ct__19TItemEffEquipAnchorFP7TObjectUsl
+  - __ct__11TMallocInfoFv
+  - __ct__18TItemEffActionPartFP7TObjectUsl
   - __ct__17TItemObjHpRecoverFP7TObjectP9TItemData
   - __ct__18TItemObjMagChangerFP7TObjectP9TItemData
   - __ct__20TItemObjMoonAtomizerFP7TObjectP9TItemData
@@ -1838,7 +1838,7 @@ force_active:
   - __ct__15TItemObjTecBookFP7TObjectP9TItemData
   - __ct__16TItemObjTeleportFP7TObjectP9TItemData
   - __ct__17TItemObjTpRecoverFP7TObjectP9TItemData
-  - __ct__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
+  - __ct__13TItemObjectTVFP7TObjectP10TObjPlayer
   - __ct__18TItemObjTrapVisionFP7TObjectP9TItemData
   - __ct__18TItemObjWpnPowerUpFP7TObjectP9TItemData
   - __ct__17TItemEffDevilCaneFP7TObjectll
@@ -1847,7 +1847,7 @@ force_active:
   - __ct__10TQuestTaskFP7TObjectPCc
   - __ct__10TQuestTaskFP7TObjectPCc18quest_manager_kind
   - __ct__10TQuestTaskFP7TObjectPvl
-  - __ct__13TOpeningMovieFv
+  - __ct__9TPrologueFv
   - __ct__22TBoss8DragonLeaderPartFP7TObjectP14EnemyPlacement
   - __ct__15TItemObjAddSlotFP7TObjectP9TItemData
   - __ct__19TItemToolRandomItemFP7TObjectP9TItemData
@@ -2195,9 +2195,9 @@ force_active:
   - __dt__13TPlyOnCreatedFv
   - __dt__13TQuestBgmCtrlFv
   - __dt__13TQuestColCtrlFv
-  - __dt__26TBoss1DragonAttackColliderFv
+  - __dt__25TBoss1Dragon_FreezeDamageFv
   - __dt__20TBoss2LaserTracePtclFv
-  - __dt__20TObjBoss2TunnelSlideFv
+  - __dt__17TBoss2Tunnel_DoorFv
   - __dt__21TBoss3VoloptBgmChangeFv
   - __dt__19TEffVoloptCageLaserFv
   - __dt__15TEffVoloptLaserFv
@@ -2212,7 +2212,7 @@ force_active:
   - __dt__8TCamPathFv
   - __dt__15TCamPointPlayerFv
   - __dt__13TCamSetEditorFv
-  - __dt__22TGlobalNewDeleteObjectFv
+  - __dt__11TMallocInfoFv
   - __dt__10TEffFreezeFv
   - __dt__21TEffSunShineCollisionFv
   - __dt__12TEffSunShineFv
@@ -2222,7 +2222,7 @@ force_active:
   - __dt__20TObjEneNanoDragoBeamFv
   - __dt__21TFontPlayerStatusHelpFv
   - __dt__18TItemEffArmorPulseFv
-  - __dt__19TItemEffEquipAnchorFv
+  - __dt__18TItemEffActionPartFv
   - __dt__19TItemEffShieldPulseFv
   - __dt__18TItemEffShieldAuraFv
   - __dt__18TItemWpnMachineGunFv
@@ -2237,7 +2237,7 @@ force_active:
   - __dt__15TItemObjTecBookFv
   - __dt__16TItemObjTeleportFv
   - __dt__17TItemObjTpRecoverFv
-  - __dt__19TItemTrapVisionTaskFv
+  - __dt__13TItemObjectTVFv
   - __dt__18TItemObjTrapVisionFv
   - __dt__18TItemObjWpnPowerUpFv
   - __dt__16TItemWpnAnoRifleFv
@@ -2305,8 +2305,8 @@ force_active:
   - __dt__12TItemWpnWandFv
   - __dt__18TItemShootWindCaneFv
   - __dt__19TItemWpnYasuShotGunFv
-  - __dt__29TObjFogCollisionPoison_TickerFv
-  - __dt__17TNpcPlayerSpawnerFv
+  - __dt__25TObjFogCollisionPoisonSubFv
+  - __dt__11TGetNpcDataFv
   - __dt__13TObjEvtPlayerFv
   - __dt__10TSearchPosFv
   - __dt__10TQuestTaskFv
@@ -2319,8 +2319,8 @@ force_active:
   - __dt__12TTecRestaEffFv
   - __dt__15TTecReverserEffFv
   - __dt__15TTecZondeEffSubFv
-  - __dt__13TOpeningMovieFv
-  - __dt__12TEffIndirectFv
+  - __dt__9TPrologueFv
+  - __dt__15TEffIndirectSetFv
   - __dt__13TBoss7BreakUpFv
   - __dt__24TBoss7DeRolLeCLaserTrailFv
   - __dt__22TBoss8DragonLeaderPartFv
@@ -2998,9 +2998,9 @@ force_active:
   - __vt__13TParticleCtrl
   - __vt__13TQuestBgmCtrl
   - __vt__13TQuestColCtrl
-  - __vt__26TBoss1DragonAttackCollider
+  - __vt__25TBoss1Dragon_FreezeDamage
   - __vt__20TBoss2LaserTracePtcl
-  - __vt__20TObjBoss2TunnelSlide
+  - __vt__17TBoss2Tunnel_Door
   - __vt__21TBoss3VoloptBgmChange
   - __vt__19TEffVoloptCageLaser
   - __vt__15TEffVoloptLaser
@@ -3015,7 +3015,7 @@ force_active:
   - __vt__8TCamFree
   - __vt__8TCamPath
   - __vt__13TCamSetEditor
-  - __vt__22TGlobalNewDeleteObject
+  - __vt__11TMallocInfo
   - __vt__10TEffFreeze
   - __vt__21TEffSunShineCollision
   - __vt__12TEffSunShine
@@ -3025,7 +3025,7 @@ force_active:
   - __vt__12TAppearAlpha
   - __vt__20TObjEneNanoDragoBeam
   - __vt__18TItemEffArmorPulse
-  - __vt__19TItemEffEquipAnchor
+  - __vt__18TItemEffActionPart
   - __vt__19TItemEffShieldPulse
   - __vt__18TItemEffShieldAura
   - __vt__17TItemObjHpRecover
@@ -3038,7 +3038,7 @@ force_active:
   - __vt__15TItemObjTecBook
   - __vt__16TItemObjTeleport
   - __vt__17TItemObjTpRecover
-  - __vt__19TItemTrapVisionTask
+  - __vt__13TItemObjectTV
   - __vt__18TItemObjTrapVision
   - __vt__18TItemObjWpnPowerUp
   - __vt__18TItemWpnBigHarisen
@@ -3074,8 +3074,8 @@ force_active:
   - __vt__12TItemWpnWand
   - __vt__19TItemWpnYasuShotGun
   - __vt__13TObjNpcFemale
-  - __vt__29TObjFogCollisionPoison_Ticker
-  - __vt__17TNpcPlayerSpawner
+  - __vt__25TObjFogCollisionPoisonSub
+  - __vt__11TGetNpcData
   - __vt__13TObjEvtPlayer
   - __vt__14TCustomObjBase
   - __vt__10TSearchPos
@@ -3089,8 +3089,8 @@ force_active:
   - __vt__12TTecRestaEff
   - __vt__15TTecReverserEff
   - __vt__15TTecZondeEffSub
-  - __vt__13TOpeningMovie
-  - __vt__12TEffIndirect
+  - __vt__9TPrologue
+  - __vt__15TEffIndirectSet
   - __vt__13TBoss7BreakUp
   - __vt__24TBoss7DeRolLeCLaserTrail
   - __vt__22TBoss8DragonLeaderPart
@@ -3176,7 +3176,7 @@ force_active:
   - __vt__14TSetEvtDestroy
   - __vt__14TWindowComCard
   - __vt__14TWindowCtrlSub
-  - __vt__15RenderFadeState
+  - __vt__13TCloseUpAlpha
   - __vt__15TAdChrSelSlotGC
   - __vt__15TAdDrawLineCtrl
   - __vt__15TAdDrawLineTask
@@ -3352,7 +3352,7 @@ force_active:
   - __vt__17TWindowSetLevelUp
   - __vt__17TWindowSubAreaMap
   - __vt__17TWindowSubGameEnd
-  - __vt__18CameraDistanceFade
+  - __vt__10TFadeInOut
   - __vt__18TAdAgreementBaseGC
   - __vt__18TAdChrMoveEffectGC
   - __vt__18TAdGameStartBackGC
@@ -3670,7 +3670,7 @@ force_active:
   - alloc_game_action_motion_buffer__Fv
   - alloc_boss_target_slot__16TBoss3VoloptCoreFv
   - alloc_breakup_model__13TBoss7BreakUpFP10NJS_OBJECT
-  - alloc_breakup_piece_records__15TBreakUpMdlDataFP10NJS_OBJECT
+  - alloc_breakup_piece_records__15TBreakUpMdlInfoFP10NJS_OBJECT
   - alloc_char_records__23TAdSinglePlyChrSelectGCFP20CharacterBufferTable
   - alloc_download_buffer__7TVMSaveFv
   - alloc_download_quest__17QuestDownloadFileFlPl
@@ -3730,7 +3730,7 @@ force_active:
   - apply_head_fall_attack__12TBoss1DragonFv
   - apply_heal_to_target__13TOHealGeneralFv
   - apply_hit__15TOAttackableColFP10TObjAction
-  - apply_hit_if_active__26TBoss1DragonAttackColliderFP10TObjActionPCf
+  - apply_hit_if_active__25TBoss1Dragon_FreezeDamageFP10TObjActionPCf
   - apply_hit_if_active__19TBoss1DragonEffTailFP10TObjActionPCf
   - apply_hit_if_active__21TObjEneRe7BeruraPunchFP10TObjActionPCf
   - apply_item_flags__5TItemFP9TItemData
@@ -3813,7 +3813,7 @@ force_active:
   - are_p01s_idle__12TBoss3VoloptFv
   - area_allows_win_timer__15TObjSoloPlayWinFv
   - area_attack_apply_recoil__19TBoss1DragonEffTailFP10TObjActionf
-  - area_attack_receive_direct__26TBoss1DragonAttackColliderFP10TObjActionPCfP19DirectAttackPayload
+  - area_attack_receive_direct__25TBoss1Dragon_FreezeDamageFP10TObjActionPCfP19DirectAttackPayload
   - area_attack_receive_direct__15TObjBoss1CraterFP10TObjActionPCfP19DirectAttackPayload
   - area_dialogue_file_ancient_e
   - area_dialogue_file_ancient_e_u
@@ -4907,7 +4907,7 @@ force_active:
   - clear_log_active__15TWindowMainMenuFv
   - enable_help_toggle__15TWindowHelpItemFv
   - show_selection_highlight__11TWindowMenuFv
-  - clear_flag_and_notify__18CameraDistanceFadeFv
+  - clear_flag_and_notify__10TFadeInOutFv
   - clear_confirmed__18TWindowInputNumberFv
   - cancel_appearance__15TObjEneGyaranzoFv
   - clear_return_city_open__11TWindowCtrlFv
@@ -5172,7 +5172,7 @@ force_active:
   - create__13TObjBs4CutAtkFP7TObjectll
   - create__13TObjDFRecBallFP7TObjectPC3VecPC3Vec
   - create__13TObjEneMe1GeeFP13TObjEneMe1GeeP3VecUsl
-  - create__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
+  - create__13TItemObjectTVFP7TObjectP10TObjPlayer
   - create__13TWindowSubMagFv
   - create__14TChCrTagPlBackFl
   - create__15TObjEneSlimeOneFP12TObjEneSlimeP14EnemyPlacement
@@ -6268,7 +6268,7 @@ force_active:
   - get_boss_warp_motion__Fv
   - get_center__12TObjEneSaverFv
   - get_center__13TOHealGeneralFv
-  - get_center__19TItemEffEquipAnchorFv
+  - get_center__18TItemEffActionPartFv
   - get_center__22TPlyFollowParticleCtrlFv
   - get_center__22TPlyPtclObjectLeftHandFv
   - get_center__23TPlyPtclObjectRightHandFv
@@ -6596,7 +6596,7 @@ force_active:
   - hide_part__9TObjLukerFUs
   - hide_title_layers_and_release__FP6TTitle
   - hit_object_in_radius__20TObjEneNanoDragoBeamFP10TObjActionP9TObjColli
-  - hit_target_in_range__23TObjEneMorfosGroundShotFP10TObjActionP9TObjColli
+  - hit_target_in_range__18TObjEneMorfosLaserFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
   - hook__13TItemEffLavisFv
   - hook__19TItemShootDorillArmFv
@@ -6661,7 +6661,7 @@ force_active:
   - start_retreat__16TObjEneMerillLiaFv
   - init_attack_timer__11TBoss6Type1Fv
   - init_attack_timers__11TBoss6Type1Fv
-  - __ct__26TBoss1DragonAttackColliderFP7TObjectP8TObjBase
+  - __ct__25TBoss1Dragon_FreezeDamageFP7TObjectP8TObjBase
   - init_battle_round__17TPlayerBattleCtrlFv
   - init_body_sub__14TObjEneDolmOlmFv
   - init_bolt_points__12TTecZondeEffFv
@@ -6752,7 +6752,7 @@ force_active:
   - __ct__12TFogCtrl_EORFv
   - __ct__18T_ATS_DrawCalendarFP7TObject
   - __ct__6TLightFP7TObject
-  - init_offset_vectors__23TItemWpnCardModelEffectFv
+  - init_offset_vectors__23TItemWpnCardEffectModelFv
   - init_override_params__Fv
   - init__23G_UpdateEntityStat_6x9AFv
   - init_parameters__9TTecBartaFv
@@ -6987,7 +6987,7 @@ force_active:
   - get_gender__19TPlyMotionCtrlLobbyFl
   - is_value_out_of_range__6TLobbyFl
   - is_visible__14TBoss7CrawfishFv
-  - is_visible__18CameraDistanceFadeFv
+  - is_visible__10TFadeInOutFv
   - clear_attack_history__19TBoss1DragonEffTailFv
   - is_visible__8TObjDoorFff
   - is_within_camera_distance__FPvP3Vecf
@@ -13341,7 +13341,7 @@ force_active:
   - render__17TTecGrantsEffRingFv
   - render__13TTecRaFoieEffFv
   - render__16TWindowConditionFv
-  - render__13TOpeningMovieFv
+  - render__9TPrologueFv
   - render__22TBoss8DragonLeaderPartFv
   - render__12TEndingMovieFv
   - render__16TEffIndFramePolyFv
@@ -13981,7 +13981,7 @@ force_active:
   - run_task__13TPhotonFarllaFv
   - run_task__13TQuestBgmCtrlFv
   - run_task__13TQuestColCtrlFv
-  - run_task__20TObjBoss2TunnelSlideFv
+  - run_task__17TBoss2Tunnel_DoorFv
   - run_task__21TBoss3VoloptBgmChangeFv
   - run_task__19TEffVoloptCageLaserFv
   - run_task__15TEffVoloptLaserFv
@@ -14001,14 +14001,14 @@ force_active:
   - run_task__20TObjEneNanoDragoBeamFv
   - run_task__21TFontPlayerStatusHelpFv
   - run_task__18TItemEffArmorPulseFv
-  - run_task__19TItemEffEquipAnchorFv
+  - run_task__18TItemEffActionPartFv
   - run_task__19TItemEffShieldPulseFv
-  - run_task__19TItemTrapVisionTaskFv
+  - run_task__13TItemObjectTVFv
   - run_task__17TItemEffDevilCaneFv
   - run_task__16TItemEffFireWandFv
   - run_task__17TItemEffCartridgeFv
   - run_task__16TObjCityElevatorFv
-  - run_task__17TNpcPlayerSpawnerFv
+  - run_task__11TGetNpcDataFv
   - run_task__13TObjEvtPlayerFv
   - run_task__10TQuestTaskFv
   - run_task__11TTecAntiEffFv
@@ -14022,7 +14022,7 @@ force_active:
   - run_task__15TTecReverserEffFv
   - run_task__15TTecZondeEffSubFv
   - run_task__16TWindowConditionFv
-  - run_task__13TOpeningMovieFv
+  - run_task__9TPrologueFv
   - run_task__24TBoss7DeRolLeCLaserTrailFv
   - run_task__22TBoss8DragonLeaderPartFv
   - run_task__12TEndingMovieFv
@@ -14591,8 +14591,8 @@ force_active:
   - set_flags__13MagOwnerWatchFUl
   - set_flags_and_apply_damage_color__10TDarkAlphaFv
   - set_flags_and_apply_damage_color__12TAppearAlphaFv
-  - set_flags_and_apply_damage_color__15RenderFadeStateFv
-  - set_flags_and_apply_damage_color__18CameraDistanceFadeFv
+  - set_flags_and_apply_damage_color__13TCloseUpAlphaFv
+  - set_flags_and_apply_damage_color__10TFadeInOutFv
   - set_flight_height__13TBoss5GryphonFv
   - request_scroll_start__15TObjBoss2TunnelFv
   - set_grid_pos__11TBoss4Type2FP3Vec
@@ -14800,7 +14800,7 @@ force_active:
   - smpcmp
   - snap_to_ground__20TObjEneNanoDragoBeamFP3Vec
   - snap_to_ground__11TBoss6Type2Fv
-  - snap_to_ground__23TObjEneMorfosGroundShotFP3Vec
+  - snap_to_ground__18TObjEneMorfosLaserFP3Vec
   - snap_to_ground__21TObjEneRe7BeruraPunchFv
   - snap_to_ground__5TItemFv
   - snap_to_owner__8TItemMagFv

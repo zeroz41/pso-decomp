@@ -689,7 +689,7 @@ void TPlayerBattleCtrl4P::reset_players() {
         }
     }
     destroy_dead_spots(tl_05);
-    TBattleProximitySound::destroy();
+    TPlayerSonar::destroy();
 }
 
 void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {

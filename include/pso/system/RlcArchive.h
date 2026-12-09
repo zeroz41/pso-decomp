@@ -31,7 +31,7 @@ LAYOUT_ASSERT(RlcHeader_size, sizeof(RlcHeader) == 0x20);
 // TGStream::read_whole_file); the player motion data is loaded into player_motion_archive. Its vtable
 // holds only the destructor. CW places the vptr after the members
 // declared before the first virtual, here at 0x3C.
-class RlcArchive {
+class TRelChunk {
 public:
     // error: the file has no size (init), reading it failed (open_stream), no file name was given
     // (start_capture), the buffer could not be allocated (alloc_buffer), or the header is not set (get_chunk_count).
@@ -53,8 +53,8 @@ public:
     error_id error; // 0x18 set by set_error
     char name[32];  // 0x1C the file name, cut to 31 characters
 
-    RlcArchive();
-    virtual ~RlcArchive();
+    TRelChunk();
+    virtual ~TRelChunk();
     s32 get_chunk_count();
     void set_directory_pointer();
     void set_header_pointer();
@@ -73,6 +73,6 @@ public:
     u8 *get_buffer();
 };
 
-LAYOUT_ASSERT(RlcArchive_size, sizeof(RlcArchive) == 0x40);
+LAYOUT_ASSERT(TRelChunk_size, sizeof(TRelChunk) == 0x40);
 
 #endif

@@ -14,21 +14,21 @@
 #include "pso/render/NinjaUtil.h"
 #include "fused.h"
 
-TBattleProximitySound *TBattleProximitySound::instance;
+TPlayerSonar *TPlayerSonar::instance;
 
-TBattleProximitySound::TBattleProximitySound(TObject *parent) : TObject(parent) {
+TPlayerSonar::TPlayerSonar(TObject *parent) : TObject(parent) {
     life = 990;
     timer = 30;
     owner = get_local_player();
 }
 
-TBattleProximitySound::~TBattleProximitySound() {
+TPlayerSonar::~TPlayerSonar() {
     instance = NULL;
 }
 
 #pragma fp_contract on
 
-void TBattleProximitySound::run_task() {
+void TPlayerSonar::run_task() {
     s32 i;
     TObjPlayer *p;
     f32 min;
@@ -59,7 +59,7 @@ void TBattleProximitySound::run_task() {
 
 #pragma fp_contract reset
 
-s32 TBattleProximitySound::create() {
+s32 TPlayerSonar::create() {
     s32 area = get_current_floor_area();
     if ((area != AREA_BATTLE1) && (area != AREA_BATTLE2)) {
         return 0;
@@ -67,15 +67,15 @@ s32 TBattleProximitySound::create() {
     if (instance != NULL) {
         return 0;
     }
-    instance = new TBattleProximitySound(tl_00);
+    instance = new TPlayerSonar(tl_00);
     return 1;
 }
 
-void TBattleProximitySound::clear_battle_proximity_sound() {
+void TPlayerSonar::clear_player_sonar() {
     instance = NULL;
 }
 
-void TBattleProximitySound::destroy() {
+void TPlayerSonar::destroy() {
     if (instance != NULL) {
         instance->queue_destruction();
     }

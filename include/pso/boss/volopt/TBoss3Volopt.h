@@ -8,7 +8,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 
 struct BmlResource;
-class TBreakUpMdlData;
+class TBreakUpMdlInfo;
 struct BreakUpParamRow;
 struct GinjaTextureList;
 class TBoss3VoloptCore;

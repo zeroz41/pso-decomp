@@ -32,8 +32,8 @@
 Vec epsilon_zero_vector;
 u8 *epsilon_guard_part_color_table[9];
 BmlResource *epsilon_bml_resource;
-TBreakUpMdlData *epsilon_body_breakup_model;
-TBreakUpMdlData *epsilon_guard_breakup_model;
+TBreakUpMdlInfo *epsilon_body_breakup_model;
+TBreakUpMdlInfo *epsilon_guard_breakup_model;
 
 const char *bm_ene_epsilon_model_names[8] = {
     "re6_b_bcbody.nj", "re6_b_bal_body.nj", "re6_b_claw_body.nj", "bc1_bc_body.nj",
@@ -64,8 +64,8 @@ void TObjEneEpsilon::load_assets() {
     epsilon_zero_vector.y = 0.0f;
     epsilon_zero_vector.z = 0.0f;
     epsilon_bml_resource = new BmlResource(1, &epsilon_guard_resource_descriptor, 0, 0, NULL);
-    epsilon_body_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 5));
-    epsilon_guard_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 6));
+    epsilon_body_breakup_model = new TBreakUpMdlInfo(get_bml_model(epsilon_bml_resource, 5));
+    epsilon_guard_breakup_model = new TBreakUpMdlInfo(get_bml_model(epsilon_bml_resource, 6));
     epsilon_body_stats_params = get_battle_stats_params(35);
     epsilon_body_attack_params = get_battle_attack_params(35);
     epsilon_body_resistance_params = get_battle_resistance_params(35);

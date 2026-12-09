@@ -26,10 +26,10 @@ LAYOUT_ASSERT(TObjFogCollisionPoison_size, sizeof(TObjFogCollisionPoison) == 0x9
 // inferred name: one per client under a TObjFogCollisionPoison, whose constructor is
 // the only creator. While the poison's switch is on it counts the client's ticks inside
 // the fog, deals the poison damage and plays the poison sounds.
-class TObjFogCollisionPoison_Ticker : public TObject {
+class TObjFogCollisionPoisonSub : public TObject {
 public:
-    TObjFogCollisionPoison_Ticker(TObject *parent, u16 client);
-    virtual ~TObjFogCollisionPoison_Ticker();
+    TObjFogCollisionPoisonSub(TObject *parent, u16 client);
+    virtual ~TObjFogCollisionPoisonSub();
     virtual void run_task();
     s32 damage_interval; // ticks between poison damage (150 first, then 30)
     s32 damage_timer;    // ticks since the last damage
@@ -38,7 +38,7 @@ public:
     u8 pad_2A[0x2];
 };
 
-LAYOUT_ASSERT(TObjFogCollisionPoison_Ticker_size, sizeof(TObjFogCollisionPoison_Ticker) == 0x2C);
+LAYOUT_ASSERT(TObjFogCollisionPoisonSub_size, sizeof(TObjFogCollisionPoisonSub) == 0x2C);
 void fog_reset_stub(void);
 void record_fog_collision_hit(s32 client, s32 param_no, s32 link_on);
 

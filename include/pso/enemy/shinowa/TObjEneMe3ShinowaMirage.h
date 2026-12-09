@@ -5,7 +5,7 @@
 
 struct NJS_OBJECT;
 struct BmlResource;
-struct TBreakUpMdlData;
+struct TBreakUpMdlInfo;
 struct SampledMotionPoints;
 struct player_stats;
 struct AttackParams;
@@ -46,7 +46,7 @@ struct TObjEneMe3ShinowaMirage : public TObjEneMe3Shinowa {
     static const char *class_name;
     static BmlResource *bml_resource;
     static s32 render_node_index;
-    static TBreakUpMdlData *breakup_model;
+    static TBreakUpMdlInfo *breakup_model;
     static SampledMotionPoints *sword_trail_a;
     static SampledMotionPoints *sword_trail_b;
     static SampledMotionPoints *attack_trail;

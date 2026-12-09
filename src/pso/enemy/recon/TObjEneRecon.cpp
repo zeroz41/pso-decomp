@@ -77,7 +77,7 @@ AttackParams *recon_attack_params;
 ActorParamBlock *recon_resistance_params;
 ReconParams *recon_movement_params;
 BmlResource *recon_recobox_static_instance;
-TBreakUpMdlData *boss3_volopt_instance;
+TBreakUpMdlInfo *boss3_volopt_instance;
 s32 recon_intro_stage;
 Vec *recon_model_matrix_ptr;
 
@@ -105,7 +105,7 @@ f32 TObjEneRecobox::get_recon_rotate_rad() {
 
 void TObjEneRecon::load_resources() {
     recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
-    boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
+    boss3_volopt_instance = new TBreakUpMdlInfo(recon_recobox_static_instance->models->model);
     recon_intro_stage = 0;
     recon_model_matrix_ptr = 0;
     recon_stats_params = get_battle_stats_params(66);

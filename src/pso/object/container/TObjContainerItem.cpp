@@ -171,7 +171,7 @@ extern const f32 container_item_view_range;
 extern const f32 container_item_model_radius;
 extern const f32 container_item_fade_distance;
 
-void CameraDistanceFade::set_fade_distance(f32 distance) {
+void TFadeInOut::set_fade_distance(f32 distance) {
     fade_distance = distance;
 }
 

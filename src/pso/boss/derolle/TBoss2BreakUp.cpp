@@ -36,8 +36,8 @@ extern const f32 breakup_gravity;
 extern const f32 breakup_fade_step;
 extern const f32 breakup_floor_height;
 
-TBreakUpMdlData *joint_breakup_model;
-TBreakUpMdlData *body_breakup_model;
+TBreakUpMdlInfo *joint_breakup_model;
+TBreakUpMdlInfo *body_breakup_model;
 f32 boss2_breakup_water_level = boss2_water_level;
 
 #pragma push
@@ -96,7 +96,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
 
 #pragma pop
 
-void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlData *model, s32 n) {
+void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlInfo *model, s32 n) {
     s32 i;
     push_matrix();
     set_matrix_identity(0);
@@ -107,7 +107,7 @@ void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlData *model, s32 n) {
     pop_matrix();
 }
 
-void TBoss2BreakUp::spread_piece_velocities(TBreakUpMdlData *model, s32 n) {
+void TBoss2BreakUp::spread_piece_velocities(TBreakUpMdlInfo *model, s32 n) {
     s32 i;
     push_matrix();
     set_matrix_identity(0);
@@ -125,7 +125,7 @@ TBoss2BreakUp::TBoss2BreakUp(TObject *parent) : TObject(parent) {
 TBoss2BreakUp::~TBoss2BreakUp() {}
 
 void TBoss2JointBreakUp::create_model() {
-    TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[6].model);
+    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[6].model);
     joint_breakup_model = model;
     scale_piece_positions(model, 19);
     spread_piece_velocities(joint_breakup_model, 19);
@@ -223,7 +223,7 @@ void TBoss2JointBreakUp::render() {
 }
 
 void TBoss2BodyBreakUp::create_model() {
-    TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[5].model);
+    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[5].model);
     body_breakup_model = model;
     spread_piece_velocities(model, 28);
 }

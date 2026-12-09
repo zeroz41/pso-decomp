@@ -974,7 +974,7 @@ void TObjEneEpsilonBody::draw_debug_line() {
 
 void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     s32 i;
-    RenderFadeState *r;
+    TCloseUpAlpha *r;
     i = 0;
     if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();

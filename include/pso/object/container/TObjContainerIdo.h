@@ -25,7 +25,7 @@ struct TObjContainerIdo : public TCustomObjBase {
     f32 target_distance; // step_distance for every switch that is on
     f32 step_distance;   // scale.x / switch_count
     f32 speed;           // scale.y, distance moved per frame
-    RenderFadeState fade;
+    TCloseUpAlpha fade;
 };
 
 LAYOUT_ASSERT(TObjContainerIdo_size, sizeof(TObjContainerIdo) == 0x10C);

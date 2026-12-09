@@ -67,7 +67,7 @@ NJS_TEXLIST *dubchik_variant_texlist;
 }
 NJS_OBJECT *lbl_805D509C;
 NJS_OBJECT *lbl_805D50A0;
-TBreakUpMdlData *breakup_model_ptr;
+TBreakUpMdlInfo *breakup_model_ptr;
 
 extern "C" {
 
@@ -266,7 +266,7 @@ void TObjEneDubchik::load_resources() {
     lbl_805D509C = find_model_node(dubchik_resource->models[0].model, 21);
     lbl_805D50A0 = find_model_node(dubchik_resource->models[0].model, 42);
     find_model_node(dubchik_resource->models[1].model, 21)->evalflags |= NJD_EVAL_HIDE;
-    breakup_model_ptr = new TBreakUpMdlData(dubchik_resource->models[0].model);
+    breakup_model_ptr = new TBreakUpMdlInfo(dubchik_resource->models[0].model);
     dubchik_scratch_trail0_points[0] = new SampledMotionPoints(2, 28.0f, 35.0f, 1.0f);
     dubchik_scratch_trail0_points[0]->sample_two_nodes(get_bml_model(dubchik_resource, 0),
                                                        get_bml_motion(dubchik_resource, 6), 28, 36);

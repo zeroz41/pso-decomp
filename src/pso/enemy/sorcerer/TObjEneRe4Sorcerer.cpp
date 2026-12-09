@@ -1271,7 +1271,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
 
 void TObjEneRe4Sorcerer::render() {
     s32 camera;
-    RenderFadeState *camera_fade;
+    TCloseUpAlpha *camera_fade;
     s32 fading;
     s32 detail;
     s32 draw_model;

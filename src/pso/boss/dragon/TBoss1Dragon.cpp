@@ -477,10 +477,10 @@ NJS_OBJECT *TBoss1Dragon::cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *ou
     return output;
 }
 
-TBoss1DragonAttackCollider::TBoss1DragonAttackCollider(TObject *parent, TObjBase *owner)
+TBoss1Dragon_FreezeDamage::TBoss1Dragon_FreezeDamage(TObject *parent, TObjBase *owner)
     : TObjEneDD_Damage(parent, owner) {}
 
-TBoss1DragonAttackCollider::~TBoss1DragonAttackCollider() {}
+TBoss1Dragon_FreezeDamage::~TBoss1Dragon_FreezeDamage() {}
 
 void apply_dragon_hit_ailment(TObjAction *target) {
     if (!target->is_remotely_controlled()) {
@@ -488,8 +488,8 @@ void apply_dragon_hit_ailment(TObjAction *target) {
     }
 }
 
-void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjAction *chara, const f32 *,
-                                                            DirectAttackPayload *payload) {
+void TBoss1Dragon_FreezeDamage::area_attack_receive_direct(TObjAction *chara, const f32 *,
+                                                           DirectAttackPayload *payload) {
     s32 i;
     CollisionBody *e;
 
@@ -504,7 +504,7 @@ void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjAction *chara, c
     }
 }
 
-void TBoss1DragonAttackCollider::apply_hit_if_active(TObjAction *target, const f32 *) {
+void TBoss1Dragon_FreezeDamage::apply_hit_if_active(TObjAction *target, const f32 *) {
     target->receive_physical_attack((TObjAction *)this->owner, 1.0f);
     apply_dragon_hit_ailment(target);
 }
@@ -827,7 +827,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
         this->effectResource = (DragonEffectResource *)boss1_dragon_normal_particle_table;
         break;
     }
-    this->attack_collider = new TBoss1DragonAttackCollider(NULL, this);
+    this->attack_collider = new TBoss1Dragon_FreezeDamage(NULL, this);
     this->stateStep = 0;
     this->impactAge = 0;
     this->action_frames = 0;
@@ -5080,7 +5080,7 @@ void TBoss1Dragon::render() {
     s32 view;
     NJS_OBJECT *saved_model;
     s32 i;
-    RenderFadeState *ch;
+    TCloseUpAlpha *ch;
     s32 visible;
     s16 state;
     TObjColli *ent;

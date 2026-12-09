@@ -30,7 +30,7 @@
 #include "fused.h"
 
 u32 TObjBoss2Tunnel::global_flags;
-// Two sibling nodes of common model 10 (clear_target_flags); TObjBoss2TunnelSlide slides them apart
+// Two sibling nodes of common model 10 (clear_target_flags); TBoss2Tunnel_Door slides them apart
 // along x after 30 frames, a to +70 and b to -70.
 NJS_OBJECT *boss2_tunnel_slide_node_b;
 NJS_OBJECT *boss2_tunnel_slide_node_a;
@@ -73,14 +73,14 @@ static Vec boss2_tunnel_particle_pos_table[4] = {
     { -26.0f, -19.0f, 0.0f },
 };
 
-TObjBoss2TunnelSlide::TObjBoss2TunnelSlide(TObject *parent) : TObject(parent) {
+TBoss2Tunnel_Door::TBoss2Tunnel_Door(TObject *parent) : TObject(parent) {
     frame = 0;
     slide = 0.0f;
 }
 
-TObjBoss2TunnelSlide::~TObjBoss2TunnelSlide() {}
+TBoss2Tunnel_Door::~TBoss2Tunnel_Door() {}
 
-void TObjBoss2TunnelSlide::run_task() {
+void TBoss2Tunnel_Door::run_task() {
     f32 offset;
     frame += 1;
     if (frame > 30) {
@@ -393,7 +393,7 @@ void TObjBoss2Tunnel::run_task() {
             brake_pos = segment_pos;
             brake_speed = scroll_speed;
             brake_frame = 0;
-            new TObjBoss2TunnelSlide(this);
+            new TBoss2Tunnel_Door(this);
         }
         dust_timer--;
         if (dust_timer <= 0) {

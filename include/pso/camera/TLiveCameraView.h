@@ -9,12 +9,12 @@
 // The picture of a live camera (TObjLiveCameraCtrl) on the Gol Dragon floor:
 // in the shadow pass it renders the scene from eye towards target into the
 // camera render target, which the arena's monitors show as their texture.
-class TLiveCameraView : public TObject {
+class TFrameBufTask : public TObject {
 public:
     // id is the camera's view id (0xF44E8 + its slot), which the view keeps
     // nowhere; value is kept in pad_38, which nothing reads.
-    TLiveCameraView(TObject *parent, s32 id, const Vec *eye, const Vec *target, f32 value);
-    virtual ~TLiveCameraView();
+    TFrameBufTask(TObject *parent, s32 id, const Vec *eye, const Vec *target, f32 value);
+    virtual ~TFrameBufTask();
     virtual void render_shadows();
     virtual void render();
     virtual void run_task();
@@ -30,7 +30,7 @@ public:
     f32 pad_38;
 };
 
-LAYOUT_ASSERT(TLiveCameraView_eye, offsetof(TLiveCameraView, eye) == 0x20);
-LAYOUT_ASSERT(TLiveCameraView_size, sizeof(TLiveCameraView) == 0x3C);
+LAYOUT_ASSERT(TFrameBufTask_eye, offsetof(TFrameBufTask, eye) == 0x20);
+LAYOUT_ASSERT(TFrameBufTask_size, sizeof(TFrameBufTask) == 0x3C);
 
 #endif

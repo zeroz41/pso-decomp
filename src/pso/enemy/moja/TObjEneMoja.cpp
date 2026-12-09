@@ -344,7 +344,7 @@ void TObjEneMoja::run_task() {
 
 void TObjEneMoja::render() {
     Vec pos;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 cam = 0;
     s32 vis;
     s32 draw;

@@ -20,7 +20,7 @@ struct TOVS2Wall01 : public TObjAction {
     f32 view_range;
     f32 model_radius;
     u32 hits_left;
-    RenderFadeState fade;
+    TCloseUpAlpha fade;
     u32 in_view;
     void spawn_debris(s32 index);
     void release();

@@ -12,7 +12,7 @@ struct Vec;
 enum CameraCaptureFlag {
     CAPTURE_VIEWPORT_CAPTURED = 0x01,   // the capture pass copied the frame into the capture texture
     CAPTURE_OVERLAY_REQUESTED = 0x02,   // draw the capture over the screen (TBoss5GryphonDemo)
-    CAPTURE_LIVE_VIEW_RENDERING = 0x04, // a TLiveCameraView is rendering the scene; capture is skipped
+    CAPTURE_LIVE_VIEW_RENDERING = 0x04, // a TFrameBufTask is rendering the scene; capture is skipped
     CAPTURE_CLEAR_ON_COPY = 0x08,       // the viewport copy clears the frame buffer
     CAPTURE_SCREEN_BW = 0x10,           // quest opcode set_screen_bw: grey TEV swap for the next frame
 };
@@ -25,7 +25,7 @@ extern u8 camera_capture_flags;
 extern NJS_TEXLIST shared_capture_texture_list;
 extern NJS_TEXLIST shadow_map_texture_list;
 
-// The Gol Dragon floor's live-camera render target: a 640x480 texture TLiveCameraView
+// The Gol Dragon floor's live-camera render target: a 640x480 texture TFrameBufTask
 // renders into.
 extern GinjaRenderTarget *camera_render_target_singleton;
 

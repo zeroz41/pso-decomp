@@ -69,7 +69,7 @@ AttackParams *gigue_attack_params;
 ActorParamBlock *gigue_resistance_params;
 GiGueParameters *gigue_battle_movement_params;
 BmlResource *gigue_resource;
-TBreakUpMdlData *gigue_breakup_model;
+TBreakUpMdlInfo *gigue_breakup_model;
 f32 gigue_missile_speed;
 f32 gigue_shot_speed;
 f32 gigue_shot_homing;
@@ -237,7 +237,7 @@ void TObjEneMe1GiGue::load_resources() {
     gigue_attack_params = get_battle_attack_params(26);
     gigue_resistance_params = get_battle_resistance_params(26);
     gigue_battle_movement_params = (GiGueParameters *)get_battle_movement_params(26);
-    gigue_breakup_model = new TBreakUpMdlData(gigue_resource->models->model);
+    gigue_breakup_model = new TBreakUpMdlInfo(gigue_resource->models->model);
     TObjEneMe1GiGueMissile::init_global();
     TObjEneMe1GiGueBarrier::init_global();
     {

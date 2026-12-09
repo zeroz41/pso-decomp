@@ -7,10 +7,10 @@
 // Made by TObjEvtPlayer when the local player comes near: waits for
 // npcplayerchar.dat to load, then its destructor creates the NPC player in
 // slot and teleports it to position.
-class TNpcPlayerSpawner : public TObject {
+class TGetNpcData : public TObject {
 public:
-    TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot, s32 record, s32 mode, TObject *parent);
-    virtual ~TNpcPlayerSpawner();
+    TGetNpcData(const Vec *position, s32 heading, s32 slot, s32 record, s32 mode, TObject *parent);
+    virtual ~TGetNpcData();
     virtual void run_task();
     Vec position;
     s32 heading;
@@ -20,6 +20,6 @@ public:
     s32 mode;   // 1: injured pose and quest control flag
 };
 
-LAYOUT_ASSERT(TNpcPlayerSpawner_size, sizeof(TNpcPlayerSpawner) == 0x3C);
+LAYOUT_ASSERT(TGetNpcData_size, sizeof(TGetNpcData) == 0x3C);
 
 #endif

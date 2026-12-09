@@ -386,7 +386,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && is_usable(p) && TBattleProximitySound::create() != 0) {
+            if (p != 0 && is_usable(p) && TPlayerSonar::create() != 0) {
                 p->sonar_stock.consume(1);
                 this->state = STATE_OPEN_ITEM_LIST;
                 return;

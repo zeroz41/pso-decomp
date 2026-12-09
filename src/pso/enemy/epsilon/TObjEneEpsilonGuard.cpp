@@ -592,7 +592,7 @@ void TObjEneEpsilonGuard::render() {
 
 void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     s32 i;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     i = 0;
     if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();

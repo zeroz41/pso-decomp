@@ -123,7 +123,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     TAppearAlpha appearFade;
     f32 flightHeight;
     f32 descentSpeed;
-    RenderFadeState cameraFades[4];
+    TCloseUpAlpha cameraFades[4];
 };
 
 LAYOUT_ASSERT(TObjEneNanoDrago_size, sizeof(TObjEneNanoDrago) == 0x47C);

@@ -55,7 +55,7 @@ static ActorParamBlock *volopt_hiraisin_resistance_params;
 static BattleMovementParams *volopt_hiraisin_movement_params;
 static BmlResource *volopt_hiraisin_resources;
 static NJS_OBJECT *volopt_hiraisin_spin_node;
-static TBreakUpMdlData *volopt_hiraisin_breakup_model;
+static TBreakUpMdlInfo *volopt_hiraisin_breakup_model;
 
 void TBoss3VoloptHiraisin::load_params_from_table(s32 index) {
     model = volopt_hiraisin_resources->models[index].model;
@@ -121,11 +121,11 @@ TObjEnemy *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
 }
 
 void TBoss3VoloptHiraisin::init_models() {
-    TBreakUpMdlData *breakup;
+    TBreakUpMdlInfo *breakup;
     volopt_hiraisin_resources = boss3_volopt_resources;
     volopt_hiraisin_spin_node = find_model_node(get_bml_model(boss3_volopt_resources, 16), 11);
     volopt_hiraisin_spin_node->evalflags &= ~NJD_EVAL_UNIT_ANG;
-    breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 16));
+    breakup = new TBreakUpMdlInfo(get_bml_model(volopt_hiraisin_resources, 16));
     volopt_hiraisin_breakup_model = breakup;
     volopt_hiraisin_stats_params = get_battle_stats_params(36);
     volopt_hiraisin_attack_params = get_battle_attack_params(36);

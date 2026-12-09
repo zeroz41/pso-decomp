@@ -1365,7 +1365,7 @@ void TObjEneRe7Berura::advance_state(NJS_OBJECT *) {
 }
 
 void TObjEneRe7Berura::render() {
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 visible;
     s32 cam;
     s32 i;

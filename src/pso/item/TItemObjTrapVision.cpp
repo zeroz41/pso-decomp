@@ -21,26 +21,26 @@ TItemObjTrapVision::TItemObjTrapVision(TObject *parent, TItemData *item) : TItem
 TItemObjTrapVision::~TItemObjTrapVision() {}
 
 void TItemObjTrapVision::apply_use_effect() {
-    TItemTrapVisionTask::create(tl_05, owner);
+    TItemObjectTV::create(tl_05, owner);
 }
 
-void TItemTrapVisionTask::create(TObject *parent, TObjPlayer *player) {
+void TItemObjectTV::create(TObject *parent, TObjPlayer *player) {
     if (parent != NULL && player != NULL) {
-        new TItemTrapVisionTask(parent, player);
+        new TItemObjectTV(parent, player);
     }
 }
 
-TItemTrapVisionTask::TItemTrapVisionTask(TObject *parent, TObjPlayer *player) : TObject(parent) {
+TItemObjectTV::TItemObjectTV(TObject *parent, TObjPlayer *player) : TObject(parent) {
     client_id = player->get_entity_id();
     TItemTimerEvent::start_event_by_index(client_id);
     frames_left = 3;
 }
 
-TItemTrapVisionTask::~TItemTrapVisionTask() {
+TItemObjectTV::~TItemObjectTV() {
     TItemTimerEvent::clear_timer_slot(client_id);
 }
 
-void TItemTrapVisionTask::run_task() {
+void TItemObjectTV::run_task() {
     s32 frames;
 
     if (get_player_by_client_id(client_id) == NULL) {

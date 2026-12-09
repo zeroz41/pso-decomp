@@ -20,7 +20,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner) : TObjColli(tl_06) {
+TObjEneMorfosLaser::TObjEneMorfosLaser(const Vec *start, s32 angle, TObjAction *owner) : TObjColli(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);
     distance = 0.0f;
@@ -37,13 +37,13 @@ TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TO
     ground_timer = 0;
 }
 
-TObjEneMorfosGroundShot::~TObjEneMorfosGroundShot() {
+TObjEneMorfosLaser::~TObjEneMorfosLaser() {
     if (effect != NULL) {
         effect->queue_destruction();
     }
 }
 
-void TObjEneMorfosGroundShot::run_task() {
+void TObjEneMorfosLaser::run_task() {
     TObjColli *owner;
     s32 i;
     TObjPlayer *p;
@@ -80,7 +80,7 @@ void TObjEneMorfosGroundShot::run_task() {
     }
 }
 
-s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
+s32 TObjEneMorfosLaser::snap_to_ground(Vec *position) {
     CsnHit *hit = csnVecterUnder(position, 0x16EF);
     if (hit == NULL) {
         return 0;
@@ -89,7 +89,7 @@ s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
     return 1;
 }
 
-void TObjEneMorfosGroundShot::hit_target_in_range(TObjAction *target, TObjColli *owner) {
+void TObjEneMorfosLaser::hit_target_in_range(TObjAction *target, TObjColli *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
     if (target != 0 && target != owner &&

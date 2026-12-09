@@ -169,7 +169,7 @@ struct TObjEneGibbles : public TObjEnemy {
     TObjColli *attack_colliders[2];
     s32 head_angle; // x turn of node 0x18, eased toward clamp_angle's target
     TAppearAlpha fade;
-    RenderFadeState fades[4];
+    TCloseUpAlpha fades[4];
     // sets gibbles_action_table[action].speed, at least 0.1 (this is unused)
     void set_min_clamped_entry_value(s32 action, f32 speed);
     s32 spawn_ground_impact_effects(const Vec *pos, f32 scale);

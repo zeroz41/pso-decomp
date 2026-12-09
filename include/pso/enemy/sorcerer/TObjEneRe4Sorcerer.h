@@ -116,7 +116,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     f32 effect_scale;
     TDarkAlpha fade;
     TargetCursorList targets;
-    RenderFadeState fades[4];
+    TCloseUpAlpha fades[4];
     s32 state_timer;
     s32 state_step;
     f32 farthest_distance;

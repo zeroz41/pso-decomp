@@ -9,15 +9,15 @@ struct GinjaTextureInput;
 
 // Scene-side handle of an indirect (texture warp) effect: the scene's map models and Ra Foie
 // create one per warped surface; its constructor registers a TEffIndirectCtrl for `kind`.
-class TEffIndirect : public TObject {
+class TEffIndirectSet : public TObject {
 public:
-    TEffIndirect(s32 kind, TObject *parent);
-    virtual ~TEffIndirect();
+    TEffIndirectSet(s32 kind, TObject *parent);
+    virtual ~TEffIndirectSet();
 
     u8 kind;
 };
 
-LAYOUT_ASSERT(TEffIndirect_size, sizeof(TEffIndirect) == 0x20);
+LAYOUT_ASSERT(TEffIndirectSet_size, sizeof(TEffIndirectSet) == 0x20);
 
 // One row of indinfo.dat: how a kind warps its indirect texture every frame.
 // indinfo.dat holds this many recipes.
@@ -117,8 +117,8 @@ void reset_indirect_effect_ctrl_table();
 void clear_indirect_effect_ctrl_table();
 s8 find_indirect_effect_ctrl(s32 kind);
 void register_indirect_effect_ctrl(s32 kind);
-void enable_indirect_tev(TEffIndirect *effect, s32 sampler, s32 scale, s32 mode);
-void disable_indirect_tev(TEffIndirect *effect, s32 direct);
+void enable_indirect_tev(TEffIndirectSet *effect, s32 sampler, s32 scale, s32 mode);
+void disable_indirect_tev(TEffIndirectSet *effect, s32 direct);
 void play_particle_at_active_slot(s32 kind, s32 sampler, s32 scale, s32 alternate, s32 unused, s32 second);
 
 #endif

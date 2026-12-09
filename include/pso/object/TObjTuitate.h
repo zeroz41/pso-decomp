@@ -13,8 +13,8 @@ struct TObjTuitate : public TObjColli {
     virtual ~TObjTuitate();
     void render();
     void run_task();
-    RenderFadeState fade; // fades the model out while the camera is close
-    TObjMapCsn *map_csn;  // the object's map collision
+    TCloseUpAlpha fade;  // fades the model out while the camera is close
+    TObjMapCsn *map_csn; // the object's map collision
     static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
     static CollisionBody collision_parts[1];

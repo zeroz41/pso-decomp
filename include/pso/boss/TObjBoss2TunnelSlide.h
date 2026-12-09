@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-class TObjBoss2TunnelSlide : public TObject {
+class TBoss2Tunnel_Door : public TObject {
 public:
-    TObjBoss2TunnelSlide(TObject *parent);
-    virtual ~TObjBoss2TunnelSlide();
+    TBoss2Tunnel_Door(TObject *parent);
+    virtual ~TBoss2Tunnel_Door();
     virtual void run_task();
     // TObjBoss2Tunnel creates it when the brake starts: after 30 frames it slides the two
     // NJS_OBJECTs clear_target_flags picked 1 unit apart per frame, up to 70.
@@ -14,6 +14,6 @@ public:
     f32 slide;
 };
 
-LAYOUT_ASSERT(TObjBoss2TunnelSlide_size, sizeof(TObjBoss2TunnelSlide) == 0x24);
+LAYOUT_ASSERT(TBoss2Tunnel_Door_size, sizeof(TBoss2Tunnel_Door) == 0x24);
 
 #endif

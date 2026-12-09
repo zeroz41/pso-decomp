@@ -1260,7 +1260,7 @@ void bringer_render_node_callback(NJS_OBJECT *) {
 void TObjEneDf2Bringer::render() {
     s32 detail;
     s32 fading;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 show;
     GinjaTextureState *saved_texture;
     s32 view;

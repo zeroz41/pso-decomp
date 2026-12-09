@@ -350,7 +350,7 @@ void TObjEneNanoDrago::render() {
     f32 shadowRadius;
     f32 modelScale;
     s32 cameraIndex;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 viewDetail;
     s32 rendered;
     cameraIndex = 0;

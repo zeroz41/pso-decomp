@@ -11,10 +11,10 @@ class TEffIndirectFrameSet;
 // Renders the scene mirrored in the reflective floor under the player into a
 // texture each frame (the Sora reflection pass). Defined in
 // pso/render/reflection.cpp, which emits its vtable.
-class TFloorReflection : public TObject {
+class TEffMirror : public TObject {
 public:
-    TFloorReflection(TObject *parent = NULL);
-    virtual ~TFloorReflection();
+    TEffMirror(TObject *parent = NULL);
+    virtual ~TEffMirror();
     virtual void run_task();
     virtual void render();
     virtual void render_shadows();
@@ -27,6 +27,6 @@ public:
     ReflectionPlane reflect_plane;
 };
 
-LAYOUT_ASSERT(TFloorReflection_size, sizeof(TFloorReflection) == 0x3C);
+LAYOUT_ASSERT(TEffMirror_size, sizeof(TEffMirror) == 0x3C);
 
 #endif

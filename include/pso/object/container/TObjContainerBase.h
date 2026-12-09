@@ -37,7 +37,7 @@ public:
     f32 view_range;     // 0x334: render() passes it to update_object_view_visibility (inferred name, as TOBoss4)
     f32 model_radius;   // 0x338: the radius argument of that test (inferred name)
     f32 melee_range_sq; // 0x33C: squared reach tested by select_melee_contact_body (inferred name)
-    CameraDistanceFade distance_fade;
+    TFadeInOut distance_fade;
     s32 random_item; // 0x360: debug_print_item_box_info prints "<- RANDOM ITEM" when set, "<- FIXED ITEM" otherwise
     s32 in_view; // 0x364: set by render() when the view test passes, cleared by run_task() after update_state (inferred name)
 };
