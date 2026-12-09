@@ -13,7 +13,7 @@ class TWindowItemString;
 class TWindowDD_WS_Word;
 class TWindowDD_WS_String;
 class TWindowDD_WS_ScrollBar;
-class TWindowWordSelectMode;
+class TWindowDD_WS_Func;
 struct TWindowInputNumber;
 struct NJS_TEXLIST;
 
@@ -172,7 +172,7 @@ struct TWindowDD : public TObject {
     word_select_state level_states[8];  // the state a level was in when the next level was opened
     TWindowDD_WS_String *labels[6];     // SELECT, NEXT, the entry text, the message text and two cursor labels
     TWindowDD_WS_ScrollBar *scroll_bar; // shows where the visible rows sit in the word list
-    TWindowWordSelectMode *mode_window; // the three-row mode indicator
+    TWindowDD_WS_Func *mode_window;     // the three-row mode indicator
     TWindowInputNumber *number_window;  // the TWindowInputNumber of a numeric entry
     s32 list_ids[3];                    // element lists of pages depth .. depth + 2
     s32 result_flags;

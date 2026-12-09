@@ -15,11 +15,11 @@ WindowDescriptor word_select_mode_window_placement = {
     { mode_window_placement_x, mode_window_placement_y }, mode_window_depth, NULL, 3
 };
 
-TWindowWordSelectMode *TWindowWordSelectMode::create() {
-    return new TWindowWordSelectMode;
+TWindowDD_WS_Func *TWindowDD_WS_Func::create() {
+    return new TWindowDD_WS_Func;
 }
 
-TWindowWordSelectMode::TWindowWordSelectMode()
+TWindowDD_WS_Func::TWindowDD_WS_Func()
     : TWindowBase(&word_select_mode_window_placement, 4, &word_select_mode_window_position) {
     highlight_hidden = 1;
     grey_row_count = 2;
@@ -27,9 +27,9 @@ TWindowWordSelectMode::TWindowWordSelectMode()
     open_tick = 0x01000000;
 }
 
-TWindowWordSelectMode::~TWindowWordSelectMode() {}
+TWindowDD_WS_Func::~TWindowDD_WS_Func() {}
 
-void TWindowWordSelectMode::set_clamped_selection(s32 clamped_selection) {
+void TWindowDD_WS_Func::set_clamped_selection(s32 clamped_selection) {
     if (clamped_selection < grey_row_count) {
         clamped_selection = grey_row_count;
     } else if (clamped_selection >= 3) {
@@ -39,11 +39,11 @@ void TWindowWordSelectMode::set_clamped_selection(s32 clamped_selection) {
     highlight_hidden = 0;
 }
 
-void TWindowWordSelectMode::hide_selection() {
+void TWindowDD_WS_Func::hide_selection() {
     highlight_hidden = 1;
 }
 
-void TWindowWordSelectMode::handle_input() {
+void TWindowDD_WS_Func::handle_input() {
     s32 previous_row = selected_row;
     if (TWindowDD::apply_both_choices(&highlight_hidden, 0x10) != 0) {
         selected_row--;
@@ -66,11 +66,11 @@ void TWindowWordSelectMode::handle_input() {
     }
 }
 
-s32 TWindowWordSelectMode::get_selected_row() {
+s32 TWindowDD_WS_Func::get_selected_row() {
     return selected_row;
 }
 
-void TWindowWordSelectMode::set_clamped_page(s32 clamped_page) {
+void TWindowDD_WS_Func::set_clamped_page(s32 clamped_page) {
     if (clamped_page < 0) {
         grey_row_count = 0;
         return;
@@ -82,12 +82,12 @@ void TWindowWordSelectMode::set_clamped_page(s32 clamped_page) {
     grey_row_count = clamped_page;
 }
 
-void TWindowWordSelectMode::run_task() {
+void TWindowDD_WS_Func::run_task() {
     update_window();
     update_fade();
 }
 
-void TWindowWordSelectMode::render() {
+void TWindowDD_WS_Func::render() {
     NJS_TEXTURE_VTX points[8];
     TexturedQuad q;
     s32 count;

@@ -4,15 +4,15 @@
 #include "pso/ui/window/TWindowBase.h"
 
 // The three-row mode indicator owned by the Word Select window.
-class TWindowWordSelectMode : public TWindowBase {
+class TWindowDD_WS_Func : public TWindowBase {
 public:
-    TWindowWordSelectMode();
-    virtual ~TWindowWordSelectMode();
+    TWindowDD_WS_Func();
+    virtual ~TWindowDD_WS_Func();
     virtual void run_task();
     virtual void render();
     s32 get_selected_row();
     void hide_selection();
-    static TWindowWordSelectMode *create();
+    static TWindowDD_WS_Func *create();
     void set_clamped_selection(s32 clamped_selection);
     void handle_input();
     void set_clamped_page(s32 clamped_page);
@@ -21,10 +21,10 @@ public:
     s32 selected_row;
 };
 
-LAYOUT_ASSERT(TWindowWordSelectMode_size, sizeof(TWindowWordSelectMode) == 0x6C);
+LAYOUT_ASSERT(TWindowDD_WS_Func_size, sizeof(TWindowDD_WS_Func) == 0x6C);
 
-LAYOUT_ASSERT(TWindowWordSelectMode_highlight_hidden, offsetof(TWindowWordSelectMode, highlight_hidden) == 0x60);
-LAYOUT_ASSERT(TWindowWordSelectMode_grey_row_count, offsetof(TWindowWordSelectMode, grey_row_count) == 0x64);
-LAYOUT_ASSERT(TWindowWordSelectMode_selected_row, offsetof(TWindowWordSelectMode, selected_row) == 0x68);
+LAYOUT_ASSERT(TWindowDD_WS_Func_highlight_hidden, offsetof(TWindowDD_WS_Func, highlight_hidden) == 0x60);
+LAYOUT_ASSERT(TWindowDD_WS_Func_grey_row_count, offsetof(TWindowDD_WS_Func, grey_row_count) == 0x64);
+LAYOUT_ASSERT(TWindowDD_WS_Func_selected_row, offsetof(TWindowDD_WS_Func, selected_row) == 0x68);
 
 #endif
