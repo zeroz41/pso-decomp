@@ -23,8 +23,7 @@
 
 #pragma inline_depth(1)
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner)
-    : TObjCollidable(tl_06) {
+TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner) : TObjColli(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);
     distance = 0.0f;
@@ -48,7 +47,7 @@ TObjEneMorfosGroundShot::~TObjEneMorfosGroundShot() {
 }
 
 void TObjEneMorfosGroundShot::run_task() {
-    TObjCollidable *owner;
+    TObjColli *owner;
     s32 i;
     TObjPlayer *p;
     Vec v = pos;
@@ -93,7 +92,7 @@ s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
     return 1;
 }
 
-void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollidable *owner) {
+void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjColli *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
     if (target != 0 && target != owner &&

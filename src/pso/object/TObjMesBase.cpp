@@ -16,7 +16,7 @@
 
 const char *mes_base_class_name = "TObjMesBase";
 
-TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjColli(parent) {
     m_name = mes_base_class_name;
     apply_object_set_data(placement);
     messageLabel = set_params[0];

@@ -143,7 +143,7 @@ TPhotonPilla::~TPhotonPilla() {
 
 void TPhotonPilla::run_task() {
     Vec at;
-    TObjCollidable *summoner;
+    TObjColli *summoner;
     s32 frame;
 
     timer++;

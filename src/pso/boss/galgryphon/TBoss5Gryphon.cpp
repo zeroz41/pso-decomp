@@ -3755,7 +3755,7 @@ s32 TBoss5Gryphon::blocks_camera_view() {
     Vec cam;
     Vec dir;
     f32 len;
-    TObjCollidable *pl;
+    TObjColli *pl;
     s32 i;
     if (camera_ctrl_instance == 0) {
         return 0;

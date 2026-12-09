@@ -216,7 +216,7 @@ void TObjWarpBase::free_globals() {
 s32 quest_warp_enabled = 1;
 const char *TObjWarpBase::class_name = "TObjWarpBase";
 
-TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     warp_range = 10.0f;

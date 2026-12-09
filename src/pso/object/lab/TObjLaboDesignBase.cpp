@@ -144,7 +144,7 @@ CollisionBody *get_labo_design_entry(labo_design_id design) {
 }
 
 TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, labo_design_id design_id)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     labo_design_id kind;
     m_name = class_name;
     apply_object_set_data(set_data);

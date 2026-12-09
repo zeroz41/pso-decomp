@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-struct TObjTank : public TObjCollidable {
+struct TObjTank : public TObjColli {
     TObjTank(TObject *parent, ObjectSetData *placement);
     virtual ~TObjTank();
     virtual void render();

@@ -70,7 +70,7 @@ static CollisionBody trap_ancient01_collision_body[1] = {
 // clang-format on
 const char *trap_ancient01_class_name = "TOTrapAncient01";
 
-f32 TObjCollidable::get_body_radius(s32 body) {
+f32 TObjColli::get_body_radius(s32 body) {
     return bodies[body].radius;
 }
 

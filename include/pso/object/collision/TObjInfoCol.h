@@ -5,7 +5,7 @@
 #include <dolphin/mtx.h>
 #include "pso/object/base/TObjMotion.h"
 
-class TObjInfoCol : public TObjCollidable {
+class TObjInfoCol : public TObjColli {
 public:
     TObjInfoCol(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjInfoCol();

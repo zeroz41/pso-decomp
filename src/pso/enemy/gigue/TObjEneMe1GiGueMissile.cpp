@@ -92,7 +92,7 @@ void TObjEneMe1GiGueMissile::create(TObjBase *owner, Vec *from, Vec *to, f32 spe
     new TObjEneMe1GiGueMissile(owner, from, to, speed, power);
 }
 
-void TObjEneMe1GiGueMissile::on_target_hit(TObjCollidable *target) {
+void TObjEneMe1GiGueMissile::on_target_hit(TObjColli *target) {
     explode(&target->position);
     TObject::queue_destruction();
 }

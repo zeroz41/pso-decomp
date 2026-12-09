@@ -57,7 +57,7 @@ TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) :
     collisionBody.shape = COLLISION_SHAPE_SPHERE;
     collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
                           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
-    target = new TObjCollidable(this);
+    target = new TObjColli(this);
     if (target != NULL) {
         init_collision_body_parts(target, &collisionBody, 1);
     }
@@ -108,7 +108,7 @@ void TTecPlayerInfluence::deliver_technique_to_party_targets() {
         list = find_support_technique_contact_for_target(source);
     }
     for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
+        if (TObjColli::is_valid_and_active(list->actors[i])) {
             apply_to_player((TObjPlayer *)list->actors[i]);
         }
     }

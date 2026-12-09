@@ -21,7 +21,7 @@ struct PhotonConcentrateParams {
 
 // A photon that flies from origin to target on a spiral, carrying a particle
 // emitter; it bursts when it reaches the target.
-class TPhotonConcentrate : public TObjCollidable {
+class TPhotonConcentrate : public TObjColli {
 public:
     static const char *class_name;
     TPhotonConcentrate(PhotonConcentrateParams *params, TObject *parent, u16 owner_id);
@@ -40,7 +40,7 @@ public:
     TObjChara *target_object;
     u8 pad_F4[0x4];
     TParticleCtrl *emitter;
-    TObjCollidable *owner; // its spiral turns with the owner's y rotation
+    TObjColli *owner; // its spiral turns with the owner's y rotation
     u8 pad_100[0xC];
 };
 

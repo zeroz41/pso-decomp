@@ -131,7 +131,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     orbit_angle_step = 0;
     mode = STATE_FOLLOW_BODY;
     dispatch_action(mode, ENEMY_STATE_ENTER);
-    collider = new TObjCollidable(NULL);
+    collider = new TObjColli(NULL);
     init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
     emitter = NULL;
     add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
@@ -158,7 +158,7 @@ TObjEneEpsilonGuard *TObjEneEpsilonGuard::create(TObjEneEpsilonBody *body, s32 e
 }
 
 void TObjEneEpsilonGuard::run_task() {
-    TObjCollidable *body;
+    TObjColli *body;
     if (update_status_effects() != 4) {
         update_guard_state();
         update_action_state();
@@ -247,7 +247,7 @@ void TObjEneEpsilonGuard::check_collisions() {
 
 void TObjEneEpsilonGuard::update_guard_state() {
     s16 state;
-    TObjCollidable *body;
+    TObjColli *body;
 
     if (!(flags & 0x40)) {
         body = find_entity_by_id(body_id);

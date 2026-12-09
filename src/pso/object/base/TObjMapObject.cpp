@@ -16,7 +16,7 @@
 
 void TObjMapObject::run_task_stub() {}
 
-TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
+TObjMapObject::TObjMapObject(TObject *parent) : TObjColli(parent) {
     object_state = 0;
     animation_frame = 0.0f;
     animation_end_frame = 0.0f;

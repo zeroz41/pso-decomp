@@ -728,7 +728,7 @@ force_active:
   - clear_marker_color__FP11MarkerColor
   - clear_bodies_collision_flag__FP13CollisionBodyl
   - set_bodies_collision_flag__FP13CollisionBodyl
-  - is_body_flag_valid__14TObjCollidableFlUs
+  - is_body_flag_valid__9TObjColliFlUs
   - TMainTask_name
   - slot_flags__17TMedicalCenterMes
   - previous_member_count__12TMemberCheck
@@ -1433,7 +1433,7 @@ force_active:
   - __ct__23TItemWeaponSealedJSwordFP7TObjectP9TItemData
   - __as__18TPlyDispConfigSmthFRC18TPlyDispConfigSmth
   - collect_body_contacts__FP16CollisionBodySetll
-  - set_hit_actor_slot__FiP14TObjCollidable
+  - set_hit_actor_slot__FiP9TObjColli
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
   - copy_collision_sphere__FP15CollisionSphereP15CollisionSphere
   - __dt__16TObjCityDoorBaseFv
@@ -3159,7 +3159,7 @@ force_active:
   - __vt__14TObjBgmColCtrl
   - __vt__14TObjBigTuitate
   - __vt__14TObjBoss1Floor
-  - __vt__14TObjCollidable
+  - __vt__9TObjColli
   - __vt__14TObjEZRopeBase
   - __vt__14TObjEneBalClaw
   - __vt__14TObjEneDolmOlm
@@ -3599,7 +3599,7 @@ force_active:
   - add_pow__8MagStatsFs
   - add_synchro__8MagStatsFl
   - add_target_in_front_arc__16TObjEneNanoDragoFP9TObjChara
-  - add_unique_pair_entry__FP14TObjCollidablel
+  - add_unique_pair_entry__FP9TObjCollil
   - adjust_height_to_ground__15TObjEneDelDepthFv
   - advance_afterimage__11TBoss4Type2Fv
   - advance_afterimage__11TBoss4Type3Fv
@@ -4774,7 +4774,7 @@ force_active:
   - check_open_trigger__20TContainerAncient01RFv
   - check_owner__13TObjTombstoneFv
   - check_page_cross__23TAdSinglePlyChrSelectGCFP13CharacterFileiP13CharacterFilei
-  - check_parts_visible__12TBoss1DragonFP14TObjCollidable
+  - check_parts_visible__12TBoss1DragonFP9TObjColli
   - check_path_ahead__14TObjEneDolmOlmFlf
   - check_phase_advance__12TBoss1DragonFv
   - check_player_contact__14TOTrapChainSawFv
@@ -5002,7 +5002,7 @@ force_active:
   - close_with_callback__22TChallenge4PItemSelectFv
   - cmicon_instance
   - collect_beam_targets__16TObjEneNanoDragoFv
-  - collect_body_contacts__10TTecCircleFP14TObjCollidableP13CollisionBodyP8TObjBase
+  - collect_body_contacts__10TTecCircleFP9TObjColliP13CollisionBodyP8TObjBase
   - collect_candidate_players__12TBoss3VoloptFv
   - collect_hit_targets__12TPhotonGollaFv
   - collect_node_matrices__16TObjEneRe7BeruraFP10NJS_OBJECTl
@@ -5878,7 +5878,7 @@ force_active:
   - send_6xB2_play_sound__FP16G_PlaySound_6xB2
   - find_active_pad_rumble_effect_by_id__FPCv
   - find_archive_entry__FP7SjChunkPCcPCcP7SjChunk
-  - find_area_technique_contact__10TTecCircleFP14TObjCollidableP13CollisionBodyP8TObjBase
+  - find_area_technique_contact__10TTecCircleFP9TObjColliP13CollisionBodyP8TObjBase
   - find_attack_target__13TObjEneMe1GeeFPff
   - find_cached_glyph__FUs
   - find_chain_targets__11TTecGiZondeFv
@@ -5899,14 +5899,14 @@ force_active:
   - refresh_target__12TObjEneSaverFv
   - find_open_direction__15TObjEneMe1GiGueFP3Vec
   - find_open_direction__16TObjEneNanoDragoFP3Vec
-  - add_hit_actor__FP14TObjCollidable
+  - add_hit_actor__FP9TObjColli
   - find_parts_in_range__13NpcPlayerViewFP3VecUsf
   - find_obstruction__16TPlacementSearchFP16CollisionBodySet
   - find_player_on_floor__12TBoss1DragonFv
   - find_player_texture_name_ordinal__FP22TChCrLoadAfsTextureReq
   - find_random_player__12TBoss3VoloptFv
   - find_strongest_player__12TBoss3VoloptFv
-  - find_support_technique_contact__19TTecPlayerInfluenceFP14TObjCollidableP13CollisionBodyP8TObjBase
+  - find_support_technique_contact__19TTecPlayerInfluenceFP9TObjColliP13CollisionBodyP8TObjBase
   - find_table_entry_id
   - find_target_player__16TOTrapAncient02RFv
   - find_target_player__6TOMineFv
@@ -6230,7 +6230,7 @@ force_active:
   - game_start_background_texture_list
   - game_start_player_instance
   - game_state_load__Fv
-  - gather_player_contacts__19TTecPlayerInfluenceFP14TObjCollidableP13CollisionBodyPv
+  - gather_player_contacts__19TTecPlayerInfluenceFP9TObjColliP13CollisionBodyPv
   - gb_advance_collision_body_parts
   - gba_joyboot_transfer_callback__Fll
   - gcci_version_string
@@ -6595,8 +6595,8 @@ force_active:
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
   - hide_title_layers_and_release__FP11TTitleScene
-  - hit_object_in_radius__23TObjNanoDragoSingleBeamFP9TObjCharaP14TObjCollidable
-  - hit_target_in_range__23TObjEneMorfosGroundShotFP9TObjCharaP14TObjCollidable
+  - hit_object_in_radius__23TObjNanoDragoSingleBeamFP9TObjCharaP9TObjColli
+  - hit_target_in_range__23TObjEneMorfosGroundShotFP9TObjCharaP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
   - hook__13TItemEffLavisFv
   - hook__23TItemShootDrillLauncherFv
@@ -13793,17 +13793,17 @@ force_active:
   - reset_visual_state__15TBoss3VoloptP02Fv
   - close_windows__16TAdChrSelBSlotGCFv
   - resolve_active_quest_result__22THunterGuildSeqOfflineFv
-  - resolve_actor_sphere_contact__FP14TObjCollidableP14TObjCollidableP13CollisionBody
+  - resolve_actor_sphere_contact__FP9TObjColliP9TObjColliP13CollisionBody
   - resolve_anchor_obstruction__11TCameraCtrlFP17TCameraController
   - resolve_color__8TItemMagFv
   - resolve_indirect_node_record__FPvP19SceneMaterialStatic
   - resolve_indirect_object_record__FPvP21SceneMaterialAnimated
   - resolve_owner_heading__11TItemMagSubFv
-  - resolve_player_box_contact__FP14TObjCollidableP14TObjCollidableP13CollisionBody
+  - resolve_player_box_contact__FP9TObjColliP9TObjColliP13CollisionBody
   - resolve_set_row_factory_indices__FPvP17FloorObjectSetRowi
   - resolve_theme_index__13TObjLobbyMainFv
   - resource_bundle__16TObjWeddingLobby
-  - respond_to_body_contact__FP14TObjCollidableP14TObjCollidableP13CollisionBody
+  - respond_to_body_contact__FP9TObjColliP9TObjColliP13CollisionBody
   - restart_primary_sequence__12TBoss1DragonFv
   - restorePosition__12TBoss1DragonFv
   - restoreTargetPosition__12TBoss1DragonFv
@@ -15303,7 +15303,7 @@ force_active:
   - clear_groups__11TMapCsnCtrlFv
   - set_object_number__11TObjNpcBaseFl
   - set_message_label__11TObjNpcBaseFl
-  - clear_hit_receive_state__14TObjCollidableFv
+  - clear_hit_receive_state__9TObjColliFv
   - run_task_stub__13TObjMapObjectFv
   - update_motion__6TOBindFv
   - kill_room_dubchiks__13TOCtrlDubchikFv
@@ -16735,12 +16735,12 @@ force_active:
   - play_group_chase_sound__16TObjEneMerillLiaFv
   - play_cast_sound__10TTecRaFoieFv
   - play_cast_sound__11TTecRaBartaFv
-  - on_target_hit__12TNeedleShootFP14TObjCollidable
+  - on_target_hit__12TNeedleShootFP9TObjColli
   - on_cancel__17TAdLicAgreementGCFv
   - on_submenu_closed__17TWindowMainMenu4PFv
   - on_no_chosen__20TAdSnAkPassConfirmGCFv
-  - on_target_hit__20TObjEneMe1Gee_NEEDLEFP14TObjCollidable
-  - on_target_hit__22TObjEneMe1GiGueMissileFP14TObjCollidable
+  - on_target_hit__20TObjEneMe1Gee_NEEDLEFP9TObjColli
+  - on_target_hit__22TObjEneMe1GiGueMissileFP9TObjColli
   - voiceRemovePriority
   - voiceResetLastStarted
   - volopt_cage_breakup_params

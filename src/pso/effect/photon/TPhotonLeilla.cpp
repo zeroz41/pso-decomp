@@ -59,7 +59,7 @@ void destroy_leilla_photon_blast_model(void) {
 
 TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_LEILLA;
     VecCopy(&position, &params->position);
@@ -126,7 +126,7 @@ TPhotonLeilla::~TPhotonLeilla() {
 void TPhotonLeilla::run_task() {
     Vec square_pos;
     f32 alpha;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;

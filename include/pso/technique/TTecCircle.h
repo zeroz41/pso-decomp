@@ -25,9 +25,9 @@ public:
     virtual void tick_lifetime();
     virtual void spawn_effects(Vec *pos);
     virtual void play_cast_sound();
-    TechniqueContactList *find_area_technique_contact(TObjCollidable *target, CollisionBody *body, TObjBase *player);
+    TechniqueContactList *find_area_technique_contact(TObjColli *target, CollisionBody *body, TObjBase *player);
     TechniqueContactList *find_area_contact(TObjBase *player);
-    TechniqueContactList *collect_body_contacts(TObjCollidable *target, CollisionBody *body, TObjBase *player);
+    TechniqueContactList *collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player);
     TechniqueContactList *collect_body_contacts_for_target(TObjBase *player);
     void apply_technique_to_area_targets();
     void move_toward_target();
@@ -44,7 +44,7 @@ public:
     u8 pad_B6[0x2];
     CollisionBody *contact; // the body of the target being hit
     CollisionBody collisionBody;
-    TObjCollidable *collidable;
+    TObjColli *collidable;
 };
 
 LAYOUT_ASSERT(TTecCircleSize, sizeof(TTecCircle) == 0xEC);

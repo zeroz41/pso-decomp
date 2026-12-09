@@ -16,7 +16,7 @@ enum quest_col_trigger_state {
 
 // A quest collision trigger (TObjQuestCol.cpp holds the whole family and TQuestColCtrl).
 // run_task asks the subclass whether it triggered and, if so, has it start its quest thread.
-struct TObjQuestColBase : public TObjCollidable {
+struct TObjQuestColBase : public TObjColli {
     TObjQuestColBase(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjQuestColBase();
     virtual void draw_debug_bounds();

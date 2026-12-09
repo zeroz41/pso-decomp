@@ -30,7 +30,7 @@ extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 
 TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay,
                                                      u16 shooter_id)
-    : TObjCollidable(tl_04) {
+    : TObjColli(tl_04) {
     Vec *target_pos;
     this->target_id = target_id;
     this->shooter_id = shooter_id;
@@ -70,7 +70,7 @@ TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
 
 void TObjNanoDragoTargetedBeam::run_task() {
     Vec dir;
-    TObjCollidable *shooter = find_entity_by_id(shooter_id);
+    TObjColli *shooter = find_entity_by_id(shooter_id);
     TObjChara *target;
     if (shooter == NULL) {
         queue_destruction();

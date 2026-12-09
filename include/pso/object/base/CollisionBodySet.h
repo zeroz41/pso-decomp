@@ -4,7 +4,7 @@
 #include "pso/system/vector.h"
 
 struct CollisionBody;
-class TObjCollidable;
+class TObjColli;
 struct TObjMapWarp;
 
 struct CollisionBodySet {
@@ -17,7 +17,7 @@ struct CollisionBodySet {
 CollisionBody *refresh_actor_body_spheres(CollisionBodySet source_set, CollisionBodySet destination_set);
 // 1 if source's bodies at pos touch another registered non-player actor's;
 // that body is copied to *out.
-s32 test_player_overlap_with_players(TObjCollidable *actor, TObjCollidable *source, Vec *pos, CollisionBody *out);
-s32 test_player_body_overlap_at(TObjMapWarp *warp, TObjCollidable *player, const Vec *position);
+s32 test_player_overlap_with_players(TObjColli *actor, TObjColli *source, Vec *pos, CollisionBody *out);
+s32 test_player_body_overlap_at(TObjMapWarp *warp, TObjColli *player, const Vec *position);
 
 #endif

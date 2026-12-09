@@ -27,7 +27,7 @@ f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 k = (f32)amount;
 
     v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+    if (static_cast<TObjColli *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         v = slot->bonus_weight;
     }
     return k * v;

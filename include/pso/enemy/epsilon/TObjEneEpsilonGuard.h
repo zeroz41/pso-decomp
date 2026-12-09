@@ -86,7 +86,7 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     s32 effect_timer;           // frames the effect is held (update_effect_attack)
     f32 effect_frame;           // motion frame of effect_motion
     f32 effect_scale;           // 0..1 scale of the effect model and of model_desc[1]
-    TObjCollidable *collider;   // the second collision body (model_desc[1]), built in init_model_and_state
+    TObjColli *collider;        // the second collision body (model_desc[1]), built in init_model_and_state
     Vec effect_anchor;          // filled by the camera-ctrl callback; the effects spawn there
     s32 flags;                  // state bits; bit 4 while it follows the body
     u16 body_id;                // entity id of the TObjEneEpsilonBody that spawned it

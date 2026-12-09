@@ -110,9 +110,9 @@ struct NpcPlayerView {
     u32 status;    // NpcPlayerStatus bits
     u32 condition; // NpcPlayerCondition bits
     TObjPlayer *player;
-    s32 goal_angle;        // heading from the player to its goal
-    Vec last_position;     // where the player last moved from
-    TObjCollidable *probe; // collider swept ahead of the player
+    s32 goal_angle;    // heading from the player to its goal
+    Vec last_position; // where the player last moved from
+    TObjColli *probe;  // collider swept ahead of the player
     CollisionBody probe_body;
     CollisionBody obstacle_body; // body of the obstacle probe hit
     s32 obstacle_angle;

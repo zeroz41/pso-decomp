@@ -17,7 +17,7 @@ void CursorAction::set_pick_up() {
     kind = CURSOR_ACTION_PICK_UP;
 }
 
-s32 TObjCollidable::has_interactor() {
+s32 TObjColli::has_interactor() {
     return interactor != NO_ENTITY_ID;
 }
 

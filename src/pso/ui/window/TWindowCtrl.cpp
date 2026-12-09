@@ -1017,7 +1017,7 @@ f32 TWindowCtrl::get_squared_distance_to_entity(TObjBase *from, u16 id) {
     f32 dz;
     f32 dy;
     f32 dx;
-    TObjCollidable *entity;
+    TObjColli *entity;
     if (id == ((-1) & 0xFFFF)) {
         return 1000000.0f;
     }

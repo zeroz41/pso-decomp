@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-struct TObjTradeCollision : public TObjCollidable {
+struct TObjTradeCollision : public TObjColli {
     TObjTradeCollision(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjTradeCollision();
     s32 is_player_outside_trade_radius(u32 client);

@@ -35,7 +35,7 @@ void destroy_magic_square_photon_blast_model(void) {}
 
 // The circle under the player who starts a photon blast (start_photon_blast).
 TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 owner_id) : TObjBase(parent) {
-    TObjCollidable *owner;
+    TObjColli *owner;
     m_name = photon_magic_square_class_name;
     model = photon_blast_shared_resource->models[2].model;
     motion = photon_blast_shared_resource->motions[2].motion;

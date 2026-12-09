@@ -91,7 +91,7 @@ TObjBase *TObjDoor::create(ObjectSetData *set_data) {
     return new TObjDoor(tl_05, set_data);
 }
 
-TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     this->m_name = name;
     apply_object_set_data(set_data);
     this->state = STATE_LOCKED;

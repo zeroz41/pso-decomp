@@ -765,7 +765,7 @@ void clear_photon_blast_donations(void) {
 
 void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, s32 owner_client_id) {
     TObjPlayer *player;
-    TObjCollidable *owner;
+    TObjColli *owner;
     s32 i;
     DirectAttackPayload hold1;
     DirectAttackPayload hold2;

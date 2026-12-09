@@ -150,10 +150,10 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     Vec shot_origin;      // node 0x43, where the bomb starts
     TObjEnemyColorFade appear_fade;
     AreaAttackHistory *attack_history;
-    TObjCollidable *attack_body; // the swipe's 50-radius hit body
-    s32 state_step;              // step inside the current state
-    s32 state_timer;             // frame counter of the current state
-    s32 rush_delay;              // frames before the rush starts
+    TObjColli *attack_body; // the swipe's 50-radius hit body
+    s32 state_step;         // step inside the current state
+    s32 state_timer;        // frame counter of the current state
+    s32 rush_delay;         // frames before the rush starts
     s32 pad_49c;
     s32 target_angle;             // rotation_y turns toward it
     f32 slide_speed;              // the rush's slowing speed; the death sink depth

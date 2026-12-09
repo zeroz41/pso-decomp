@@ -80,10 +80,10 @@ void TTecGiZonde::run_task() {
 
 void TTecGiZonde::deliver_chain_hits() {
     s32 i;
-    TObjCollidable *actor;
+    TObjColli *actor;
     for (i = 0; i < targetList.count; i++) {
         actor = find_entity_by_id(targetList.records[i].id);
-        if (is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
+        if (is_parents_unqueued(actor) && TObjColli::is_valid_and_active(actor)) {
             apply_to_target((TObjChara *)actor);
         }
     }
@@ -160,8 +160,8 @@ s32 TTecGiZonde::find_chain_targets() {
         b = (TObjChara *)find_entity_by_id(targetList.records[i + 1].id);
         if (is_parents_unqueued(a) && is_parents_unqueued(b)) {
             if ((a->actorFlags & ACTOR_FLAG_ENEMY) && (b->actorFlags & ACTOR_FLAG_ENEMY) &&
-                TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
-                a->is_actor_dead() && b->is_actor_dead()) {
+                TObjColli::is_valid_and_active(a) && TObjColli::is_valid_and_active(b) && a->is_actor_dead() &&
+                b->is_actor_dead()) {
                 return 0;
             }
             d2.x = b->bodies[targetList.records[i].flag].center.x - a->bodies[targetList.records[i + 1].flag].center.x;

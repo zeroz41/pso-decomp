@@ -5,7 +5,7 @@
 
 struct NJS_OBJECT;
 
-class TObjEneGyaranzoMine : public TObjCollidable {
+class TObjEneGyaranzoMine : public TObjColli {
 public:
     enum state_id {
         STATE_FALLING = 0,

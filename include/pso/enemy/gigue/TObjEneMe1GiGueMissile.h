@@ -7,7 +7,7 @@
 struct TObjEneMe1GiGueMissile : public TNeedleShoot {
     TObjEneMe1GiGueMissile(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power);
     virtual ~TObjEneMe1GiGueMissile();
-    virtual void on_target_hit(TObjCollidable *target);
+    virtual void on_target_hit(TObjColli *target);
     virtual void on_wall_hit();
     void explode(const Vec *pos);
     static void create(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power);

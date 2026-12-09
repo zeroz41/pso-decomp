@@ -40,7 +40,7 @@ TBoss6GravBall *TBoss6Type1::create_grav_ball(const Vec *position) {
     return new TBoss6GravBall(this, position);
 }
 
-TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCollidable(owner) {
+TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjColli(owner) {
     s32 i;
     m_name = name;
     this->owner = owner;

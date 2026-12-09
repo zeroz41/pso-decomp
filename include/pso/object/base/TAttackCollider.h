@@ -7,7 +7,7 @@
 
 class AreaAttackHistory;
 
-class TAttackCollider : public TObjCollidable {
+class TAttackCollider : public TObjColli {
 public:
     TAttackCollider(TObject *, TObjBase *);
     TAttackCollider(TObject *, TObjBase *, const CollisionBody *, s32);

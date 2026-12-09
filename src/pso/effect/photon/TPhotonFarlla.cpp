@@ -55,7 +55,7 @@ void destroy_farlla_photon_blast_model(void) {
 
 TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_FARLLA;
     VecCopy(&position, &params->position);
@@ -134,7 +134,7 @@ void TPhotonFarlla::run_task() {
     Vec flash_pos;
     f32 alpha;
     s32 now;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;

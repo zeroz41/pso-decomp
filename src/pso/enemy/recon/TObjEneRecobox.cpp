@@ -724,7 +724,7 @@ void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
     }
 }
 
-void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
+void TObjEneRecobox::remove_child_entity(TObjColli *child) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {

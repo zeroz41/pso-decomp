@@ -68,7 +68,7 @@ TObjQuestCol2::~TObjQuestCol2() {}
 
 const char *quest_col_base_class_name = "TObjQuestColBase";
 
-TObjQuestColBase::TObjQuestColBase(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjQuestColBase::TObjQuestColBase(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = quest_col_base_class_name;
     apply_object_set_data(set_data);
     if (entity_id == NO_ENTITY_ID) {

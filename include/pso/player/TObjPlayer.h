@@ -862,7 +862,7 @@ struct TObjPlayer : public TObjChara {
     s32 can_use_item(TItem *item);
     s32 dispatch_palette_action(u32 act);
     s32 handle_palette_button_input();
-    s32 execute_palette_action(s32 slot, TObjCollidable *target);
+    s32 execute_palette_action(s32 slot, TObjColli *target);
     void hold_battle_music();
     void release_battle_music();
     void start_battle_music();
@@ -1041,7 +1041,7 @@ struct TObjPlayer : public TObjChara {
     static void foreach_player(void (*callback)(TObjPlayer *));
     s32 calc_scaled_value(s32 value);
     void prepare_guild_return(s32);
-    void apply_camera_shake(TObjCollidable *target, s32 damage);
+    void apply_camera_shake(TObjColli *target, s32 damage);
     static s32 begin_action_state(TPlyCharData *character);
     // Calls callback with each occupied entry of the player table.
     static void for_each_player_slot(void (*callback)(TObjPlayer *));
@@ -1276,7 +1276,7 @@ void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s
 void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color);
 
 // Whether any of mask is set in the flags of collision body `body` (name inferred).
-s32 has_collision_body_flags(TObjCollidable *obj, s32 body, u32 mask);
+s32 has_collision_body_flags(TObjColli *obj, s32 body, u32 mask);
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 
 void emit_water_footstep_effect(PlayerFollowParticles *particles);

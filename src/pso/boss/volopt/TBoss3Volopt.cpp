@@ -1390,7 +1390,7 @@ void TBoss3Volopt::send_position(TObjPlayer *player, Vec *pos, s32 rotation_y) {
 
 void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
     TBoss3VoloptPositionPacket *packet = static_cast<TBoss3VoloptPositionPacket *>(subcommand);
-    TObjCollidable *actor;
+    TObjColli *actor;
 
     packet->swap();
     actor = find_entity_by_id(packet->header.entity_id);

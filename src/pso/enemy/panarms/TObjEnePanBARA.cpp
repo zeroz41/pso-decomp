@@ -653,7 +653,7 @@ void TObjEnePanBARA::update_wait() {
     s32 angle;
     s32 ok;
     TObjPlayer *p;
-    TObjCollidable *e;
+    TObjColli *e;
 
     if (--this->action_timer > 0) {
         return;
@@ -918,7 +918,7 @@ void TObjEnePanBARA::enter_chase_target() {
 
 void TObjEnePanBARA::update_chase_target() {
     Vec step;
-    TObjCollidable *p;
+    TObjColli *p;
 
     p = find_entity_by_id((u16)this->target_id);
     if (p == NULL || (p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -1018,7 +1018,7 @@ void TObjEnePanBARA::enter_attack() {
 }
 
 void TObjEnePanBARA::update_attack() {
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     entity = find_entity_by_id((u16)this->target_id);
     if (entity == NULL || (entity->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {

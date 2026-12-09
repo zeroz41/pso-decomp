@@ -120,7 +120,7 @@ TObjBase *TObjLazerFenceNorm::create(ObjectSetData *set_data) {
     return new TObjLazerFenceNorm(tl_05, set_data);
 }
 
-TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = obj_lazer_fence_norm_class_name;
     apply_object_set_data(set_data);
     state = LAZER_FENCE_CLOSED;
@@ -244,7 +244,7 @@ TObjBase *TObjLazerFenceExtra::create(ObjectSetData *set_data) {
     return new TObjLazerFenceExtra(tl_05, set_data);
 }
 
-TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     s32 i;
     m_name = lazer_fence_extra_class_name;
     apply_object_set_data(set_data);

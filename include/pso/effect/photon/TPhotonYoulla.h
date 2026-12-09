@@ -20,7 +20,7 @@ public:
     u8 pad_158[0x24];
     u16 owner_id;
     u8 pad_17E[2];
-    TObjCollidable *owner;
+    TObjColli *owner;
     NJS_ARGB material_color; // run_task fades its alpha out at the end
     s16 last_action;
     u8 pad_196[2];

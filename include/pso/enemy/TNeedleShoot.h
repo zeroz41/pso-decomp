@@ -18,7 +18,7 @@ struct TNeedleShoot : public TObject {
     virtual void queue_destruction();
     virtual void vfunc_8();
     // Called by check_target_hit with the first receivable contact.
-    virtual void on_target_hit(TObjCollidable *target);
+    virtual void on_target_hit(TObjColli *target);
     TObjBase *owner; // the shooter; run_task refreshes it from owner_id
     f32 range;       // the shot is destroyed once distance passes it
     f32 distance;    // speed summed each frame
@@ -27,7 +27,7 @@ struct TNeedleShoot : public TObject {
     u8 _pad36[0x2];
     CollisionBody *contact_body;  // the body check_target_hit hit
     CollisionBody collision_body; // collider's only body
-    TObjCollidable *collider;
+    TObjColli *collider;
     Vec pos;
     u8 pad_78[0x10];
     Vec pad_88; // set to 1, 1, 1
@@ -48,7 +48,7 @@ struct TNeedleShoot : public TObject {
     void update_stopped(); // run_task step once active is cleared: calls queue_destruction
     // Empties technique_contact_list.
     void clear_technique_contacts();
-    s32 is_hit_receivable_target(TObjCollidable *target);
+    s32 is_hit_receivable_target(TObjColli *target);
     // The contact collectors check_target_hit picks by contact_mode: players the collider touches, skipping the
     // shooter, into technique_contact_list; NULL when it touches a blocking object first.
     TechniqueContactList *collect_contacts(TObjBase *src);

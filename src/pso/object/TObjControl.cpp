@@ -76,11 +76,11 @@ void TObject::resume_update() {
     m_flags &= ~PAUSE_UPDATE;
 }
 
-void TObjCollidable::set_shadow_flag() {
+void TObjColli::set_shadow_flag() {
     this->m_flags |= RENDERING_SHADOWS;
 }
 
-void TObjCollidable::clear_shadow_flag() {
+void TObjColli::clear_shadow_flag() {
     this->m_flags &= ~RENDERING_SHADOWS;
 }
 

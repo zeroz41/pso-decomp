@@ -14,7 +14,7 @@ struct TBoss6RockChaseKind {
 };
 
 // A rock that drops on a player and crushes the floor where it lands.
-struct TBoss6RockChase : public TObjCollidable {
+struct TBoss6RockChase : public TObjColli {
     TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind);
     virtual ~TBoss6RockChase();
     TObject *owner;

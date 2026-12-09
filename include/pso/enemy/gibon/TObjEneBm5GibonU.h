@@ -148,7 +148,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     f32 back_foie_chance; // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
     s32 status_flags;
     TargetCursorList targets;
-    TObjCollidable *attack_collider;
+    TObjColli *attack_collider;
     s32 reaction_delay;
     u16 reaction_attacker_id;
     u8 _pad516[0x2];

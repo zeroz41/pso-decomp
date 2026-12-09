@@ -270,7 +270,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
     WeaponRangeRecord *range;
     CapturedTargetList *lockon_targets;
     CapturedTarget *item;
-    TObjCollidable *ph;
+    TObjColli *ph;
     CsnHit *hit;
     s32 off;
     if (is_active_in_game()) {

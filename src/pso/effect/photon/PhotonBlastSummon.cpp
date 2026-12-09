@@ -155,7 +155,7 @@ void TPhotonBlastSummon::update_camera_pose(f32 speed) {
 void spawn_photon_blast_opening_effects(s32 kind, s32 owner_id) {
     PhotonOpeningEffect effect;
     Vec pos;
-    TObjCollidable *owner = find_entity_by_id(owner_id);
+    TObjColli *owner = find_entity_by_id(owner_id);
     PhotonBlastEffectSet *set;
     PhotonOpeningEffect *effects;
     s32 count;

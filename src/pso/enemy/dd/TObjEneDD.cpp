@@ -633,7 +633,7 @@ void TObjEneDD::update_local_colliders_from_world(Vec *world_points) {
     pop_matrix();
 }
 
-void TObjEneDD::set_part_position(TObjCollidable *actor, Vec *v, int i) {
+void TObjEneDD::set_part_position(TObjColli *actor, Vec *v, int i) {
     Vec *p;
     VecCopy(&actor->bodies[i].offset, v);
     p = &actor->bodies[i].center;

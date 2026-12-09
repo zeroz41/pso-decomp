@@ -782,7 +782,7 @@ TForceOperate::TForceOperate(TObject *parent, u16 id) : TObject(parent) {
 
 void TForceOperate::run_task() {
     TObjPlayer *player;
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     if (player_ref.resolve() != 0) {
         player = player_ref.get_player();

@@ -62,7 +62,7 @@ void destroy_golla_photon_blast_model(void) {
 
 TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = 2;
     VecCopy(&position, &params->position);
@@ -143,7 +143,7 @@ TPhotonGolla::~TPhotonGolla() {
 void TPhotonGolla::run_task() {
     Vec pos;
     s32 now;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
@@ -221,7 +221,7 @@ void TPhotonGolla::collect_hit_targets() {
             if (candidate != NULL) {
                 if (target != NULL) {
                     Vec selected_delta = target->body_center;
-                    TObjCollidable *owner_object;
+                    TObjColli *owner_object;
                     f32 selected_distance;
                     subtract_vector(&selected_delta, &position);
                     Vec candidate_delta = candidate->body_center;
@@ -277,7 +277,7 @@ void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
     Vec local;
     Vec rotated;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     u32 angle;
     TPhotonConcentrate *beam;
     if (hit_target == NULL) {

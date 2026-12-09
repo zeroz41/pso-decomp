@@ -139,7 +139,7 @@ s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f3
 
 extern "C" {
 s32 select_destination_away_from(TObjChara *chara, Vec point);
-void obj_setField96_1(TObjCollidable *p);
+void obj_setField96_1(TObjColli *p);
 const f32 player_attack_stat_status_light_colors[4] = { 1.0f, 0.9f, 0.5f, 0.2f };
 const f32 player_defense_stat_status_light_colors[4] = { 1.0f, 0.4f, 0.8f, 1.0f };
 const f32 status_light_desired[3] = { 0.0f, 1.0f, 0.0f };
@@ -263,11 +263,11 @@ u16 TObjBase::get_entity_id() {
     return entity_id;
 }
 
-s32 TObjCollidable::test_actor_flags(u32 mask) {
+s32 TObjColli::test_actor_flags(u32 mask) {
     return actorFlags & mask;
 }
 
-void obj_setField96_1(TObjCollidable *p) {
+void obj_setField96_1(TObjColli *p) {
     p->hit_receive_state = 1;
 }
 
@@ -275,11 +275,11 @@ TObjPlayer *TObjPlayer::get_player_data(int index) {
     return static_cast<TObjPlayer *>(entity_table[index]);
 }
 
-s32 obj_is_hit_receivable(const TObjCollidable *target) {
+s32 obj_is_hit_receivable(const TObjColli *target) {
     return target->hit_receive_state == 1;
 }
 
-void TObjCollidable::interact(u16 client) {
+void TObjColli::interact(u16 client) {
     this->interactor = client;
 }
 
@@ -2962,7 +2962,7 @@ u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
     f32 dist;
     u16 result = NO_ENTITY_ID;
     s32 i;
-    TObjCollidable *p;
+    TObjColli *p;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == NULL) {
@@ -3319,7 +3319,7 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
 }
 
 s32 is_entity_locally_controlled(u16 id) {
-    TObjCollidable *p;
+    TObjColli *p;
     if (id == NO_ENTITY_ID || id >= FIRST_ENEMY_ID) {
         return 0;
     }

@@ -461,7 +461,7 @@ void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
     s32 n;
     PhotonBlastTarget *targets;
     s32 i;
-    TObjCollidable *ent;
+    TObjColli *ent;
     ofs.x = 0.0f;
     ofs.y = 0.0f;
     ofs.z = 100.0f;

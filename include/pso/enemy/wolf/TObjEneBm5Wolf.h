@@ -121,7 +121,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     f32 current_speed;
     u32 status_flags;
     f32 jump_height; // lunge hop above position (body centre, render translation)
-    TObjCollidable *attack_collider;
+    TObjColli *attack_collider;
     s32 reaction_delay;
     u16 reaction_attacker_id; // attacker of a fallen pack member (schedule_pack_reaction)
     u8 pad_41a[0x2];

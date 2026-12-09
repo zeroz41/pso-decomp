@@ -77,7 +77,7 @@ TObjBase *TOSymbolchatColli::create(ObjectSetData *set_data) {
 
 void TOSymbolchatColli::run_task() {
     u16 i;
-    TObjCollidable *player;
+    TObjColli *player;
     for (i = 0; i != ARRAY_COUNT(player_inside); i++) {
         player = find_entity_by_id(i);
         if (player != NULL && ((TObjChara *)player)->is_locally_controlled()) {

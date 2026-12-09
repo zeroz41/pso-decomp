@@ -46,7 +46,7 @@ public:
     TechniqueParams params; // calc_technique_parameters for the cast's level
     CollisionBody *contact;
     CollisionBody collisionBody;
-    TObjCollidable *collidable;
+    TObjColli *collidable;
     f32 halfWidth;
 };
 

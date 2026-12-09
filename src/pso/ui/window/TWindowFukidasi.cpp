@@ -749,7 +749,7 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
 #pragma fp_contract reset
 
 s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
-    TObjCollidable *e;
+    TObjColli *e;
     Vec tmp;
 
     if (speaker_id == NO_ENTITY_ID) {

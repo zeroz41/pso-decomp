@@ -64,7 +64,7 @@ const char *TObjCity_Season_FireWork::class_name = "TObjCity_Season_FireWork";
 const NJS_ARGB firework_area_box_color = { 0.8f, 0.2f, 1.0f, 0.9f };
 
 TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     apply_object_set_data(set_data);
     model_index = kind;
     if (get_anim_frame() != NULL) {

@@ -115,7 +115,7 @@ void TORainbowCave01::init_light_params() {
 #pragma fp_contract reset
 
 s32 TORainbowCave01::is_player_in_range(f32 range_sq) {
-    TObjCollidable *player = find_entity_by_id((u16)local_client_id);
+    TObjColli *player = find_entity_by_id((u16)local_client_id);
     if (player != NULL && horizontal_distance_squared(&position, &player->position) < range_sq) {
         return 1;
     }

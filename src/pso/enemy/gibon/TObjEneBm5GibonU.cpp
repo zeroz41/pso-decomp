@@ -322,7 +322,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->desired_speed = 0.0f;
     this->current_speed = 0.0f;
     this->status_flags = 0;
-    this->attack_collider = new TObjCollidable(NULL);
+    this->attack_collider = new TObjColli(NULL);
     init_collision_body_parts(this->attack_collider, &gibon_collision_body_templates[2], 1);
     this->reaction_delay = 0;
     this->reaction_attacker_id = NO_ENTITY_ID;
@@ -639,7 +639,7 @@ void TObjEneBm5GibonU::schedule_pack_reaction(s32 timer, u16 id) {
 }
 
 void TObjEneBm5GibonU::damage_linked_entity_type10() {
-    TObjCollidable *r = find_entity_by_id(leader_id);
+    TObjColli *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
         d.kind = ATTACK_KIND_DEBAND;
@@ -649,7 +649,7 @@ void TObjEneBm5GibonU::damage_linked_entity_type10() {
 }
 
 void TObjEneBm5GibonU::damage_linked_entity() {
-    TObjCollidable *r = find_entity_by_id(leader_id);
+    TObjColli *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
         d.kind = ATTACK_KIND_SHIFTA;

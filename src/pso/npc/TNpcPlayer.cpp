@@ -2043,7 +2043,7 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     probe_body.shape = COLLISION_SHAPE_SPHERE;
     probe_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
                        COLLISION_BODY_NO_RESPONSE_ATTACK;
-    probe = new TObjCollidable(tl_05);
+    probe = new TObjColli(tl_05);
     if (probe != 0) {
         init_collision_body_parts(probe, &probe_body, 1);
     }
@@ -2081,7 +2081,7 @@ s32 NpcPlayerView::is_target_line_clear(u32 id) {
 
 s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     Vec origin;
-    TObjCollidable *actor;
+    TObjColli *actor;
     s32 found = 0;
     s32 i;
     s32 c;
@@ -2097,7 +2097,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     i = TLobby::get_registered_player_count();
     range *= range;
     for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
-        actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
+        actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
         }
@@ -2126,7 +2126,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
 }
 
 s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
-    TObjCollidable *actor;
+    TObjColli *actor;
     s32 found;
     s32 i;
     f32 d;
@@ -2201,9 +2201,9 @@ s32 NpcPlayerView::partition_targets(NpcPlayerViewTarget *a, int lo, int hi) {
 
 s32 NpcPlayerView::probe_obstacles() {
     s32 i;
-    TObjCollidable *actor;
+    TObjColli *actor;
     CollisionBody *contact;
-    TObjCollidable *sweep = probe;
+    TObjColli *sweep = probe;
     if (sweep == NULL) {
         return 0;
     }
@@ -2212,7 +2212,7 @@ s32 NpcPlayerView::probe_obstacles() {
     for (i = TLobby::get_registered_player_count();
          i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count();
          i++) {
-        actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
+        actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
             contact = probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
@@ -2703,7 +2703,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     G_Attack_6x44 cmd44;
     G_Attack_6x45 cmd45;
     TObjPlayer *player;
-    TObjCollidable *target;
+    TObjColli *target;
     switch (partner_counters.get(1)) {
     case 0:
         cmd43.init();

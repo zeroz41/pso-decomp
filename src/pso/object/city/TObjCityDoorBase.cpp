@@ -150,7 +150,7 @@ s32 get_challenge_state() {
 }
 
 TObjCityDoorBase::TObjCityDoorBase(TObject *parent, ObjectSetData *set, const CityDoorParams *params)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     apply_object_set_data(set);
     phase = PHASE_CLOSED;
     end_frame = 0.0f;

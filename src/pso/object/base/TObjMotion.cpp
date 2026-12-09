@@ -58,7 +58,7 @@ inline TDrawableModel::~TDrawableModel() {}
 
 TMotionModel::~TMotionModel() {}
 
-TObjMotion::TObjMotion(TObject *parent) : TObjCollidable(parent) {
+TObjMotion::TObjMotion(TObject *parent) : TObjColli(parent) {
     m_name = class_name;
     reset_motion_fields();
     action_table = NULL;

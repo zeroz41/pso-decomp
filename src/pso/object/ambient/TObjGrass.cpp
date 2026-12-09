@@ -1368,7 +1368,7 @@ void TObjGrass::update_dying() {
 
 void TObjGrass::update_demo() {}
 
-TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjCollidable *target) : TObjBase(parent) {
+TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjColli *target) : TObjBase(parent) {
     if (target != NULL) {
         m_name = grass_web_class_name;
         VecCopy(&position, &target->position);

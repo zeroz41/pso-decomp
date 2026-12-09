@@ -761,7 +761,7 @@ struct G_UpdateEnemyState_6x0A : game_subcommand {
 LAYOUT_ASSERT(G_UpdateEnemyState_6x0ASize, sizeof(G_UpdateEnemyState_6x0A) == 0xC);
 
 // 6x0B: An object's state flags. Sent by send_object_state,
-// TObjCollidable::send_object_state_update, TODoorAncient08::door_ancient08_sync_state,
+// TObjColli::send_object_state_update, TODoorAncient08::door_ancient08_sync_state,
 // TODoorAncient09::door_ancient09_sync_state and 1 more; received by
 // handle_6x0B_update_object_state. Size checked: G_UpdateObjectState_6x0B::init sets the header
 // size to 3 words.

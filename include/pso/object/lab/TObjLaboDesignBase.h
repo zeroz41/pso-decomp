@@ -20,7 +20,7 @@ enum labo_design_id {
     LABO_DESIGN_COUNT = 6,
 };
 
-struct TObjLaboDesignBase : public TObjCollidable {
+struct TObjLaboDesignBase : public TObjColli {
     static const char *class_name;
     TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, labo_design_id design_id);
     virtual ~TObjLaboDesignBase();

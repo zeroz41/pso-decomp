@@ -5033,7 +5033,7 @@ s32 TBoss1Dragon::is_sphere_visible(Vec *center, f32 radius) {
     return 0;
 }
 
-s32 TBoss1Dragon::check_parts_visible(TObjCollidable *parts) {
+s32 TBoss1Dragon::check_parts_visible(TObjColli *parts) {
     s32 n;
     s32 i;
     n = parts->body_count;
@@ -5098,7 +5098,7 @@ void TBoss1Dragon::render() {
     RenderFadeState *ch;
     s32 visible;
     s16 state;
-    TObjCollidable *ent;
+    TObjColli *ent;
     s32 hit;
     f32 dist;
     view = 0;

@@ -426,7 +426,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void start_rumble(); // pad rumble at the Dragon (start_pad_rumble_at)
     f32 calc_burrow_speed();
     void calc_target_vector();
-    s32 check_parts_visible(TObjCollidable *parts);
+    s32 check_parts_visible(TObjColli *parts);
     s32 is_sphere_visible(Vec *center, f32 radius);
     s32 check_attack_ready();
     void sweep_head_fall_spheres_late();

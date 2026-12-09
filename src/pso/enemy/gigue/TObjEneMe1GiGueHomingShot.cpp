@@ -29,7 +29,7 @@
 
 TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay,
                                                      s32 double_hit, u16 src_id)
-    : TObjCollidable(tl_04) {
+    : TObjColli(tl_04) {
     Vec *target;
     this->target_id = target_id;
     this->src_id = src_id;

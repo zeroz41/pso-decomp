@@ -309,7 +309,7 @@ void TObjPlayer::set_input_mode(s32 v) {
     this->input_mode = v;
 }
 
-s32 has_collision_body_flags(TObjCollidable *obj, s32 body, u32 mask) {
+s32 has_collision_body_flags(TObjColli *obj, s32 body, u32 mask) {
     return (u8)((obj->bodies[body].flags & mask) != 0);
 }
 

@@ -297,7 +297,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     current_speed = 0.0f;
     status_flags = 0;
     jump_height = 0.0f;
-    attack_collider = new TObjCollidable(NULL);
+    attack_collider = new TObjColli(NULL);
     init_collision_body_parts(attack_collider, &bm5_wolf_collider_params[1], 1);
     reaction_delay = 0;
     reaction_attacker_id = NO_ENTITY_ID;

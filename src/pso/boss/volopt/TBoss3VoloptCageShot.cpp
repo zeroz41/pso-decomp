@@ -45,7 +45,7 @@ f32 TObjVoloptCage::get_float_param(s32 index) {
     return volopt_cage_movement_params->float_params[index];
 }
 
-TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjCollidable(owner) {
+TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjColli(owner) {
     init_collision_body_parts(this, volopt_shot_collision_body, 1);
     entity_id = owner->get_entity_id();
     VecCopy(&position, pos);

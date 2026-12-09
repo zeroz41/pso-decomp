@@ -679,7 +679,7 @@ void TTecLuker::apply_all_players() {
     } while (i < 4);
 }
 
-TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjCollidable(parent) {
+TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjColli(parent) {
     VecCopy(&position, pos);
     init_collision_body_parts(this, &telepipe_field_collision_body_template, 1);
     set_actor_flags(ACTOR_FLAG_OBJECT);

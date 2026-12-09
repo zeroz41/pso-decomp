@@ -140,7 +140,7 @@ TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {
 }
 
 void TWindowLockOn::bind_target(u16 id) {
-    TObjCollidable *actor;
+    TObjColli *actor;
 
     if (id == NO_ENTITY_ID) {
         queue_destruction();
@@ -165,7 +165,7 @@ void TWindowLockOn::bind_target(u16 id) {
     }
 }
 
-void TWindowLockOn::update_for_target(TObjCollidable *actor) {
+void TWindowLockOn::update_for_target(TObjColli *actor) {
     reinterpret_cast<WindowLayoutEntries *>(&entry_list)->destroy_all_items();
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         update_for_other_player(actor);
@@ -180,7 +180,7 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
     }
 }
 
-void TWindowLockOn::update_for_other_player(TObjCollidable *player) {
+void TWindowLockOn::update_for_other_player(TObjColli *player) {
     WindowTextEntry *name;
     u16 id;
     init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_params,
@@ -329,7 +329,7 @@ void TWindowLockOn::refresh_enemy_statuses() {
     }
 }
 
-s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
+s32 TWindowLockOn::is_lockable_target(TObjColli *actor) {
     if (actor == NULL) {
         return 0;
     }
@@ -356,7 +356,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
 
 void TWindowLockOn::validate_target() {
     u16 id = target_id;
-    TObjCollidable *target;
+    TObjColli *target;
     if (id != NO_ENTITY_ID) {
         target = find_entity_by_id(id);
         if (target == NULL || !target->all_parents_unqueued_for_destruction()) {

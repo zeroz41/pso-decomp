@@ -11,7 +11,7 @@ struct NJS_OBJECT;
 struct GinjaModel;
 struct NJS_TEXLIST;
 
-struct TObjLazerFenceNorm : public TObjCollidable {
+struct TObjLazerFenceNorm : public TObjColli {
     TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLazerFenceNorm();
     void update_closed();

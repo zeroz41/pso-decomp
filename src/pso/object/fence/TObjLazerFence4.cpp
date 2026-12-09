@@ -55,7 +55,7 @@ CollisionBody laser_fence4_collision_body_sets[2][5] = {
 
 const char *lazer_fence4_class_name = "TObjLazerFence4";
 
-TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     s32 i;
     m_name = lazer_fence4_class_name;
     apply_object_set_data(set_data);

@@ -85,7 +85,7 @@ void TItemWeaponRappysFan::emit_marker_effects() {
 }
 
 void TObjPlayer::spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body) {
-    TObjCollidable *entity = find_entity_by_id(id);
+    TObjColli *entity = find_entity_by_id(id);
     if (entity != NULL) {
         CollisionBody *bodies = entity->bodies;
         if (bodies != NULL && body < entity->body_count) {

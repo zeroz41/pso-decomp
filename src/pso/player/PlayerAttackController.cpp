@@ -124,7 +124,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
 s32 PlayerAttackController::get_first_target_position(Vec *out) {
     CapturedTarget *target = get_first_target();
     u16 uid = target->get_uid();
-    TObjCollidable *actor;
+    TObjColli *actor;
     if (uid == NO_ENTITY_ID) {
         return 0;
     }

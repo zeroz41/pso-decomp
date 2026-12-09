@@ -58,7 +58,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }
@@ -108,7 +108,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }

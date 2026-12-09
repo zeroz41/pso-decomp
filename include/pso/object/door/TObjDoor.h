@@ -18,7 +18,7 @@ struct DoorModelSet {
     NJS_OBJECT *signal_back;  // fs_obj_doa_shingo_ura
 };
 
-struct TObjDoor : public TObjCollidable {
+struct TObjDoor : public TObjColli {
     // state: the index into run_task's and render's per-state tables.
     enum state_id {
         STATE_LOCKED = 0,        // waiting for switchId

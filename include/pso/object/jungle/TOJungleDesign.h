@@ -7,7 +7,7 @@
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
-struct TOJungleDesign : public TObjCollidable {
+struct TOJungleDesign : public TObjColli {
     TOJungleDesign(TObject *parent, ObjectSetData *set_data);
     virtual ~TOJungleDesign();
     NJS_OBJECT *design_model;

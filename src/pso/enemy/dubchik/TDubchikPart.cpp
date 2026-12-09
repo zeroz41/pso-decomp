@@ -24,8 +24,7 @@
 // The model node of each of the three parts in the dubchik's model.
 static const s32 part_model_nodes[3] = { 20, 43, 23 };
 
-TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset)
-    : TObjCollidable(tl_06) {
+TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset) : TObjColli(tl_06) {
     Vec v;
     Vec out;
     CsnHit *hit;

@@ -6,7 +6,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/player/PlayerFollowParticles.h"
 
-struct TPlyFollowParticleCtrl : public TObjCollidable {
+struct TPlyFollowParticleCtrl : public TObjColli {
     // owner: the actor it follows (its id goes to owner_id, its center is the
     // starting position).
     TPlyFollowParticleCtrl(TObjBase *owner);

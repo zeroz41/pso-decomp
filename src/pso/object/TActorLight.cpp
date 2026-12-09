@@ -136,7 +136,7 @@ extern "C" {
 const f64 actor_light_half[1] = { 0.5 };
 }
 
-s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
+s32 TObjColli::is_valid_and_active(const TObjColli *actor) {
     if (actor == NULL) {
         return 0;
     }
@@ -150,7 +150,7 @@ TechniqueContactList technique_contact_query_results;
 
 void resetTechniqueContactQuery();
 
-TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCollidable *target, CollisionBody *body,
+TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjColli *target, CollisionBody *body,
                                                                           TObjBase *player) {
     Vec pos;
     f32 range;
@@ -185,7 +185,7 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable *target, CollisionBody *body,
+TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjColli *target, CollisionBody *body,
                                                                   void *player) {
     Vec pos;
     TObjPlayer *pl;
@@ -214,7 +214,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *target, CollisionBody *body,
+TechniqueContactList *TTecCircle::find_area_technique_contact(TObjColli *target, CollisionBody *body,
                                                               TObjBase *player) {
     Vec pos;
     f32 range;
@@ -249,9 +249,9 @@ TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *ta
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, CollisionBody *body, TObjBase *player) {
+TechniqueContactList *TTecCircle::collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player) {
     Vec pos;
-    TObjCollidable *e;
+    TObjColli *e;
     TObjPlayer *pd;
     s32 i;
     s32 n;
@@ -387,7 +387,7 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
     Vec d;
     f32 range;
     Vec *prev;
-    TObjCollidable *e;
+    TObjColli *e;
     TObjPlayer *pd;
     s32 i;
     s32 n;

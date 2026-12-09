@@ -1956,7 +1956,7 @@ TObjEneMe3ShinowaMirage::TObjEneMe3ShinowaMirage(TObject *parent, TObjEneMe3Shin
 TObjEneMe3ShinowaMirage::~TObjEneMe3ShinowaMirage() {}
 
 void TObjEneMe3ShinowaMirage::run_task() {
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     if ((owner = find_entity_by_id(owner_id)) == NULL || !owner->all_parents_unqueued_for_destruction()) {
         queue_destruction();

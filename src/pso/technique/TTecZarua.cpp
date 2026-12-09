@@ -94,7 +94,7 @@ TTecZarua::~TTecZarua() {}
 
 void TTecZarua::run_task() {
     s32 i;
-    TObjCollidable *target;
+    TObjColli *target;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();

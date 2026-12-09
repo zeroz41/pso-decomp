@@ -674,7 +674,7 @@ void TObjWarpBoss::send_cmd_6A(u16 value) {
 
 void handle_6x6A_set_boss_warp_state(game_subcommand *subcommand) {
     G_SetBossWarpState_6x6A *packet = static_cast<G_SetBossWarpState_6x6A *>(subcommand);
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     packet->bswap();
     entity = find_entity_by_id(packet->header.entity_id);

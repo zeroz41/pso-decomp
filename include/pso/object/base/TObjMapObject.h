@@ -7,7 +7,7 @@
 // The base of the map objects (TOKey, TODoor*, TOSign*, TOAircon* and the
 // other TO* set objects): a collidable that loops one model motion and draws
 // itself when it is in view.
-class TObjMapObject : public TObjCollidable {
+class TObjMapObject : public TObjColli {
 public:
     TObjMapObject(TObject *parent);
     virtual ~TObjMapObject();

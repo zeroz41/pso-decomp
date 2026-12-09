@@ -9,7 +9,7 @@ struct TObjPlayer;
 struct TWindowMenu;
 class TTelepipeSelectField;
 
-struct TObjWarpBase : public TObjCollidable {
+struct TObjWarpBase : public TObjColli {
     static const char *class_name;
     TObjWarpBase(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjWarpBase();

@@ -61,7 +61,7 @@ TObjBase *TObjTank::create(ObjectSetData *set_data) {
     return new TObjTank(tl_05, set_data);
 }
 
-TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjColli(parent) {
     m_name = tank_class_name;
     VecCopy(&position, &placement->position);
     copy_xyz(&rotation, placement->rotation);

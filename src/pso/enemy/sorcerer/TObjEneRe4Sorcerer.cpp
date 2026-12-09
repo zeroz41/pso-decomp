@@ -277,7 +277,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
 
 TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
     s32 i;
-    TObjCollidable *p;
+    TObjColli *p;
     for (i = 0; i < 2; i++) {
         if ((p = find_entity_by_id(bit_ids[i])) != NULL) {
             p->queue_destruction();
@@ -289,7 +289,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
 
 void TObjEneRe4Sorcerer::run_task() {
     s32 i;
-    TObjCollidable *p;
+    TObjColli *p;
     if (check_demo_mode()) {
         run_demo_task();
         return;

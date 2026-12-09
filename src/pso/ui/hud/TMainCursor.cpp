@@ -195,7 +195,7 @@ void TLockOnCursor::render() {
     s32 n;
     LockOnTargetRecord *p;
     CollisionBody *body;
-    TObjCollidable *o;
+    TObjColli *o;
     if (is_split_screen()) {
         if (TCameraCtrl::get_camera_no() != TCameraCtrl::get_split_screen_view_index(get_target_id())) {
             return;
@@ -262,7 +262,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
     LockOnActionSlot *sub = &action_slots[slot];
     TargetCursorRecord *item;
     s32 n;
-    TObjCollidable *ent;
+    TObjColli *ent;
     CollisionBody *part;
     publish_mode_id mode;
     LockOnTargetRecord *cur;
@@ -732,7 +732,7 @@ void LockOnActionSlot::reset_target_list() {
     } while (i < 10);
 }
 
-s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
+s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjColli *candidate, TObjPlayer *owner,
                                           LockOnNearestTarget *best) {
     f32 dist;
     s32 slot = 0;
@@ -970,7 +970,7 @@ void TMainCursor::refresh_target_marker() {
 }
 
 void TMainCursor::update_position() {
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     entity = find_entity_by_id(target.get_entity_id());
     if (entity != NULL) {
@@ -1144,7 +1144,7 @@ void TMainCursor::validate_target() {
 }
 
 s32 TMainCursor::is_unpickable_item_target() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());

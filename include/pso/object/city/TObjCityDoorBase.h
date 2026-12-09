@@ -17,7 +17,7 @@ struct CityDoorParams {
 
 // The base of the city's motion-driven doors (shop, guild, warp, medical
 // center): it opens while a player stands near and closes when they leave.
-class TObjCityDoorBase : public TObjCollidable {
+class TObjCityDoorBase : public TObjColli {
 public:
     // Values of phase.
     enum phase_id {

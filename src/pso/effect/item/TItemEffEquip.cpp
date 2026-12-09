@@ -26,7 +26,7 @@ extern const CollisionBody equip_anchor_body = {
 };
 const char *TItemEffEquip::class_name = "TItemEffEquip";
 
-TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node) : TObjCollidable(parent) {
+TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node) : TObjColli(parent) {
     this->client_id = client_id;
     this->node = node;
     copy_collision_body(&body, &equip_anchor_body);

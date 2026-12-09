@@ -46,7 +46,7 @@ TPhotonLaser::~TPhotonLaser() {
 void TPhotonLaser::run_task() {
     Vec step;
     Vec turned;
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     timer += 1.0f;
     step.y = step.x = 0.0f;

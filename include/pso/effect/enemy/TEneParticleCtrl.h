@@ -8,7 +8,7 @@ class TParticleCtrl;
 class TObjChara;
 
 // A collidable that carries a continuous particle effect at its owner's body centre.
-struct TEneParticleCtrl : public TObjCollidable {
+struct TEneParticleCtrl : public TObjColli {
     TEneParticleCtrl(TObjChara *owner, s32 effect_index);
     virtual ~TEneParticleCtrl();
     virtual Vec *get_center();

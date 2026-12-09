@@ -249,7 +249,7 @@ void TObjEneDellBiter::init_params() {
     effect_timer = 0;
     attack_bodies[0] = new TAttackCollider(this, this, &dell_biter_collision_bodies[1], 1);
     attack_bodies[1] = new TAttackCollider(this, this, &dell_biter_collision_bodies[2], 1);
-    rush_body = new TObjCollidable(NULL);
+    rush_body = new TObjColli(NULL);
     init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);
     saver = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);

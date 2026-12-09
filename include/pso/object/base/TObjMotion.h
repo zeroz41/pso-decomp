@@ -56,7 +56,7 @@ enum {
 // An actor that plays motions on its model: actions from action_table pick
 // a motion from motion_list and a play mode, and changing action blends
 // from the old motion into the new one.
-class TObjMotion : public TObjCollidable {
+class TObjMotion : public TObjColli {
 public:
     TObjMotion(TObject *parent);
     virtual ~TObjMotion();
@@ -182,7 +182,7 @@ extern void *motion_blend_buffer;
 enum MotionBlendBufferSize { MOTION_BLEND_BUFFER_SIZE = 0x6000 };
 
 LAYOUT_ASSERT(TObjBaseSize, sizeof(TObjBase) == 0x90);
-LAYOUT_ASSERT(TObjCollidableSize, sizeof(TObjCollidable) == 0xAC);
+LAYOUT_ASSERT(TObjColliSize, sizeof(TObjColli) == 0xAC);
 LAYOUT_ASSERT(CollisionBodySize, sizeof(CollisionBody) == 0x2C);
 LAYOUT_ASSERT(TObjMotionSize, sizeof(TObjMotion) == 0xFC);
 LAYOUT_ASSERT(WorldActorModelOffset, offsetof(TObjBase, model) == 0x34);

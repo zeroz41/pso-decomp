@@ -107,7 +107,7 @@ void TORockCave::post_draw() {}
 
 void TORockCave::pre_draw() {}
 
-TORockCave::TORockCave() : TObjCollidable(tl_05) {
+TORockCave::TORockCave() : TObjColli(tl_05) {
     m_name = rock_cave_class_name;
     view_far_depth = 500.0f;
     view_radius = 0.0f;

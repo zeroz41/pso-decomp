@@ -19,7 +19,7 @@ struct MapCsnSetData {
     s32 params[2];
 };
 
-struct TObjMapCsn : public TObjCollidable {
+struct TObjMapCsn : public TObjColli {
     TObjMapCsn(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjMapCsn();
     CsnGroup collision_group;

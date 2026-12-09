@@ -18,7 +18,7 @@ TObjBase *TObjTradeCollision::create(ObjectSetData *set_data) {
     return o;
 }
 
-TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = trade_collision_name;
     apply_object_set_data(set_data);
     trade_radius = this->scale.x;

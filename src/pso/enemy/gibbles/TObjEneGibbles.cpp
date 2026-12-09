@@ -204,9 +204,9 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     armor_state = 0x101;
     reported_armor_state = 0x101;
-    attack_colliders[0] = new TObjCollidable(NULL);
+    attack_colliders[0] = new TObjColli(NULL);
     init_collision_body_parts(attack_colliders[0], &gibbles_collision_bodies[1], 1);
-    attack_colliders[1] = new TObjCollidable(NULL);
+    attack_colliders[1] = new TObjColli(NULL);
     init_collision_body_parts(attack_colliders[1], &gibbles_collision_bodies[2], 1);
     fade.reset_obstruction_fade();
     for (i = 0; i < ARRAY_COUNT(fades); i++) {
@@ -1050,7 +1050,7 @@ s32 TObjEneGibbles::landing_damage_players() {
 bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
-    TObjCollidable *candidate;
+    TObjColli *candidate;
     DirectAttackPayload attack;
     if (actor_frame_tick % 5 != 0) {
         return false;
@@ -1093,7 +1093,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
 bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
-    TObjCollidable *candidate;
+    TObjColli *candidate;
     DirectAttackPayload attack;
     if (actor_frame_tick % 5 != 0) {
         return false;

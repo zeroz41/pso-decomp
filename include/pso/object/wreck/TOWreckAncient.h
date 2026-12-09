@@ -5,7 +5,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/wreck/TOWreckAncientResources.h"
 
-struct TOWreckAncient : public TObjCollidable {
+struct TOWreckAncient : public TObjColli {
     static const CollisionBody collision_body_templates[7];
     TOWreckAncient(s32 model_index);
     virtual ~TOWreckAncient();

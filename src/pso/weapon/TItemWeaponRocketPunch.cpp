@@ -164,7 +164,7 @@ void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec 
 }
 
 void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 target, s32 extra) {
-    TObjCollidable *o;
+    TObjColli *o;
     rocket_punch_return_timer(weapon);
     o = find_entity_by_id(target);
     if (o && o->bodies && extra < o->body_count) {

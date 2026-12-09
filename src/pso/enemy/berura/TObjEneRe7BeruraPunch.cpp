@@ -170,7 +170,7 @@ void TObjEneRe7BeruraPunch::deactivate() {
 }
 
 void TObjEneRe7BeruraPunch::launch(s32 arm, const Vec *position, const Vec *destination) {
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     this->arm = arm;
     VecCopy(&this->travel_position, position);

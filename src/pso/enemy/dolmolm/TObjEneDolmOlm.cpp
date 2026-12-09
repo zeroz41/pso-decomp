@@ -671,7 +671,7 @@ void TObjEneDolmOlm::update_special_attack() {
             t = dolm_olm_battle_movement_params[variant];
             if (a < t->special_angle && d < t->special_range * t->special_range) {
                 u16 id = target->get_entity_id();
-                if (!((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
+                if (!((TObjColli *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
                         !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {

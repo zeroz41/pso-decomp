@@ -8,7 +8,7 @@ class TParticleCtrl;
 
 // GiGue's homing shot: waits `timer` frames, then flies from *start toward target_id and hits it
 // (made by TObjEneMe1GiGue; it overrides only the dtor and run_task).
-class TObjEneMe1GiGueHomingShot : public TObjCollidable {
+class TObjEneMe1GiGueHomingShot : public TObjColli {
 public:
     enum state_id {
         STATE_WAIT = 0,

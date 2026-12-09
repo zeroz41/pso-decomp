@@ -14,7 +14,7 @@ struct TObjGrassWeb : public TObjBase {
         STATE_DONE = 2,
     };
 
-    TObjGrassWeb(TObject *parent, TObjCollidable *target);
+    TObjGrassWeb(TObject *parent, TObjColli *target);
     virtual ~TObjGrassWeb();
     virtual void run_task();
     virtual void render();

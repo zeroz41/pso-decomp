@@ -26,7 +26,7 @@ public:
     u8 pad_340[0x4];
     f32 power;
     u8 pad_348[0x8];
-    TObjCollidable *owner;
+    TObjColli *owner;
     u16 hit_ids[10]; // entity ids already hit
     u16 hit_count;
     u8 pad_36A[0xE];

@@ -189,7 +189,7 @@ void TTecGiBarta::create_particles() {
     Vec v;
     u32 i;
     TParticleCtrl *emitter;
-    TObjCollidable *src;
+    TObjColli *src;
 
     angles.x = this->angles[0];
     angles.y = 0;

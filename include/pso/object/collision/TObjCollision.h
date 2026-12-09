@@ -9,7 +9,7 @@ struct ObjectSetData;
 
 // An invisible collision volume placed by the map's set data: one body, a
 // sphere or (scale.z < 0) a box sized by the set scale.
-struct TObjCollision : public TObjCollidable {
+struct TObjCollision : public TObjColli {
     static const char *class_name;
     TObjCollision(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCollision();

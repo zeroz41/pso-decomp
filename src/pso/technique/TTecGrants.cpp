@@ -92,7 +92,7 @@ TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_li
 TTecGrants::~TTecGrants() {}
 
 void TTecGrants::run_task() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -103,12 +103,12 @@ void TTecGrants::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
+    if (is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity) && (frames == 0)) {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames += 1;
     if (frames > 30) {
-        if ((entity != NULL) && is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
+        if ((entity != NULL) && is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
         queue_destruction();
@@ -194,7 +194,7 @@ TTecGrantsEffect::~TTecGrantsEffect() {
 void TTecGrantsEffect::run_task() {
     u32 i;
     s32 dir;
-    TObjCollidable *obj;
+    TObjColli *obj;
     TParticleCtrl *r;
     timer++;
     if (timer % 5 == 0) {
@@ -264,7 +264,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
 TTecGrantsFlash::~TTecGrantsFlash() {}
 
 void TTecGrantsFlash::run_task() {
-    TObjCollidable *entity = find_entity_by_id(owner_id);
+    TObjColli *entity = find_entity_by_id(owner_id);
     if (entity != NULL) {
         VecCopy(&position, &entity->position);
     }

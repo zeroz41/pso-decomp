@@ -60,7 +60,7 @@ void TTecShot::dispatch_all_technique_contacts() {
         return;
     }
     for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
+        if (TObjColli::is_valid_and_active(list->actors[i])) {
             TObjChara *p = (TObjChara *)list->actors[i];
             if (p != NULL) {
                 contact = list->bodies[i];
@@ -90,7 +90,7 @@ void TTecShot::dispatch_technique_contact(s32) {
         queue_destruction();
         return;
     }
-    if (TObjCollidable::is_valid_and_active(list->actors[0])) {
+    if (TObjColli::is_valid_and_active(list->actors[0])) {
         TObjChara *p = (TObjChara *)list->actors[0];
         if (p != NULL) {
             contact = list->bodies[0];
@@ -118,7 +118,7 @@ void TTecReverser::create(TObjBase *source, Vec *origin, TargetCursorList *targe
 }
 
 void TTecReverser::run_task() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -129,7 +129,7 @@ void TTecReverser::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (!entity->is_active() && TObjCollidable::is_valid_and_active(entity)) {
+    if (!entity->is_active() && TObjColli::is_valid_and_active(entity)) {
         apply_to_target((TObjChara *)entity);
     }
     queue_destruction();

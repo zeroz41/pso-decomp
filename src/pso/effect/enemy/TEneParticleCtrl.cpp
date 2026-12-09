@@ -17,7 +17,7 @@ Vec *TEneParticleCtrl::get_position_ptr() {
     return &position;
 }
 
-TEneParticleCtrl::TEneParticleCtrl(TObjChara *owner, s32 effect_index) : TObjCollidable(owner) {
+TEneParticleCtrl::TEneParticleCtrl(TObjChara *owner, s32 effect_index) : TObjColli(owner) {
     m_name = class_name;
     init_collision_body_parts(this, &collision_body, 1);
     register_object_by_id();

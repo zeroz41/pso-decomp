@@ -24,7 +24,7 @@ struct TObjEneDD : public TObjEnemy {
     TObjEneDD(TObject *parent);
     virtual ~TObjEneDD();
     void set_part_local_pos(Vec *v, s32 i);
-    static void set_part_position(TObjCollidable *actor, Vec *v, int i);
+    static void set_part_position(TObjColli *actor, Vec *v, int i);
     void transition_enemy_state(s32);
     void save_mode();
     void invoke_initialization_hook(EnemyPlacement *set_data);

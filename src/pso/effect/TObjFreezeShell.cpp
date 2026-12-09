@@ -150,7 +150,7 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
 void TObjFreezeShell::render() {
     s32 visible = 1;
-    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
+    TObjColli *owner = find_active_entity_by_id(this->owner_id);
     if (owner != NULL && owner->all_parents_unqueued_for_destruction()) {
         visible = owner->update_object_view_visibility(400.0f, 20.0f);
     }
@@ -240,7 +240,7 @@ void TObjFreezeShell::freeze_shell_grow() {
 }
 
 void TObjFreezeShell::freeze_shell_hold() {
-    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
+    TObjColli *owner = find_active_entity_by_id(this->owner_id);
     TParticleCtrl *effect;
     if (owner == NULL) {
         return;

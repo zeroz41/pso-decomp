@@ -40,7 +40,7 @@ void TItemEffFlame::run_task() {
     if (emitter == NULL) {
         return;
     }
-    TObjCollidable *target = find_entity_by_id(target_id);
+    TObjColli *target = find_entity_by_id(target_id);
     if (target == NULL) {
         return;
     }

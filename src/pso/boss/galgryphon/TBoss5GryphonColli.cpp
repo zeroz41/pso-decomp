@@ -28,8 +28,7 @@ CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
 const char *TBoss5GryphonColli_C::name = "TBoss5GryphonColli_C";
 const char *TBoss5GryphonColli::name = "TBoss5GryphonColli";
 
-TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len)
-    : TObjCollidable(parent) {
+TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len) : TObjColli(parent) {
     f32 zero;
     f32 step;
     f32 z;

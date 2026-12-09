@@ -13,7 +13,7 @@
 
 const char *TObjCollision::class_name = "TObjCollision";
 
-TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     VecCopy(&position, &set_data->position);
     copy_xyz(&rotation, set_data->rotation);

@@ -208,6 +208,6 @@ s32 CursorAction::get() {
     return kind;
 }
 
-s32 TObjCollidable::get_cursor_action() {
+s32 TObjColli::get_cursor_action() {
     return cursor_action.get();
 }

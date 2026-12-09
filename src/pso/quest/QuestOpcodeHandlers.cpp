@@ -2500,7 +2500,7 @@ void qst_op_particle_id(u8 first) {
     s32 lifetime = qst_registers[i++].i;
     u16 id = (u16)qst_registers[i++].i;
     f32 height = (f32)qst_registers[i].i;
-    TObjCollidable *actor = find_entity_by_id(id);
+    TObjColli *actor = find_entity_by_id(id);
     if (actor != NULL) {
         VecCopy(&point, &actor->position);
         point.y += height;
@@ -2530,7 +2530,7 @@ void qst_op_player_effect_nc(u8 regs) {
     s16 kind;
     s32 extra;
     f32 dy;
-    TObjCollidable *actor;
+    TObjColli *actor;
     TParticleCtrl *r;
     s32 i;
 

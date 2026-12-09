@@ -12,7 +12,7 @@ struct TObjEnemyCustom;
 // hits is caught in a cage (TBoss3Volopt::create_cage).
 class TParticleCtrl;
 
-class TBoss3VoloptCageShot : public TObjCollidable {
+class TBoss3VoloptCageShot : public TObjColli {
 public:
     u8 pad_ac[0x8];
     Vec velocity;

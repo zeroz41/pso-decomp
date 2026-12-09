@@ -53,7 +53,7 @@ void TOSwitchAttack::run_task() {
     u8 busy;
     s32 ok;
     u8 r;
-    TObjCollidable *q;
+    TObjColli *q;
     s32 n;
     s32 i;
     TObjChara *p;

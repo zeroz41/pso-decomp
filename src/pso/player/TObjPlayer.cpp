@@ -1134,7 +1134,7 @@ void TObjPlayer::load_pending_actions_from_sync_record(u8 *record) {
 void TObjPlayer::reset_motion_fields() {
     player_return_destination destination;
     TObjBase::reset_motion_fields();
-    this->TObjCollidable::reset_motion_fields();
+    this->TObjColli::reset_motion_fields();
     this->TObjMotion::reset_motion_fields();
     this->TObjChara::reset_motion_fields();
     this->reset_state();
@@ -3448,7 +3448,7 @@ void TObjPlayer::update_ground_contact() {
 void TObjPlayer::select_contextual_pickup_action() {
     s32 type;
     CursorTarget *cursor;
-    TObjCollidable *ent;
+    TObjColli *ent;
     TLockOnCursor *obj = this->lock_on_cursor;
     if (obj != NULL) {
         cursor = &obj->selection.target;
@@ -3927,7 +3927,7 @@ void TObjPlayer::update_facing_vector() {
     this->contact_surface.check_surface_exit();
 }
 
-void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
+void submit_target_to_player_cursor(TObjColli *target, s32 id) {
     s32 i;
     TObjPlayer *player;
     LockOnActionSlot *entry;
@@ -3945,7 +3945,7 @@ void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
     }
 }
 
-void submit_cursor_candidate(TObjCollidable *target, s32) {
+void submit_cursor_candidate(TObjColli *target, s32) {
     s32 j;
     s32 i;
     TObjPlayer *o;
@@ -4249,7 +4249,7 @@ void TObjPlayer::stop_battle_music() {
     battle_music.stop_music();
 }
 
-s32 TObjPlayer::execute_palette_action(s32 slot, TObjCollidable *target) {
+s32 TObjPlayer::execute_palette_action(s32 slot, TObjColli *target) {
     s16 kind = get_action_palette_mode(this, slot);
     s16 act = get_action_palette_entry(slot);
     action_palette_state.set_mode(kind);
@@ -4309,7 +4309,7 @@ s32 TObjPlayer::execute_palette_action(s32 slot, TObjCollidable *target) {
 s32 TObjPlayer::handle_palette_button_input() {
     if (pad_binding.is_button_pressed(BUTTON_A) && is_palette_slot_enabled(ACTION_PALETTE_SLOT_A)) {
         s32 slot;
-        TObjCollidable *target;
+        TObjColli *target;
         if (has_cursor_action()) {
             target = find_entity_by_id(this->lock_on_cursor->selection.target.get_entity_id());
             slot = ACTION_PALETTE_SLOT_TARGET;
@@ -5880,7 +5880,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
             (owner = static_cast<TOMineTrap *>(source)->get_owner_entity_id()) != 0xFFFF) {
             source = find_entity_by_id(owner);
         }
-        if (!static_cast<TObjCollidable *>(source)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+        if (!static_cast<TObjColli *>(source)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
             if (victim->is_locally_controlled()) {
                 accumulate_damage_stats(&static_cast<TObjPlayer *>(victim)->battle_score.damage_taken, source, damage);
             }
@@ -5905,7 +5905,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
 
 void handle_6x8E(game_subcommand *) {}
 
-void TObjPlayer::apply_camera_shake(TObjCollidable *target, s32 damage) {
+void TObjPlayer::apply_camera_shake(TObjColli *target, s32 damage) {
     if (is_technique_ready() && !target->test_actor_flags(ACTOR_FLAG_PLAYER) && is_locally_controlled()) {
         accumulate_damage_stats(&battle_score.damage_given, target, damage);
     }
@@ -5915,7 +5915,7 @@ void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
     G_AddBattleDamageScores_6x8F *command = static_cast<G_AddBattleDamageScores_6x8F *>(subcommand);
     G_AddBattleDamageScores_6x8F pkt;
     TObjPlayer *player;
-    TObjCollidable *target;
+    TObjColli *target;
     TObjPlayer *other;
     pkt.init();
     pkt = *command;

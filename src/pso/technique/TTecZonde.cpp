@@ -148,7 +148,7 @@ void TTecZonde::run_task() {
             }
         }
     }
-    if (t != NULL && is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
+    if (t != NULL && is_parents_unqueued(t) && TObjColli::is_valid_and_active(t)) {
         apply_to_target(t);
     }
     queue_destruction();

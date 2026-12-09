@@ -108,7 +108,7 @@ TItemEffNeedle::TItemEffNeedle(TObject *parent, TItem *item, u16 target_id, s32 
     m_name = class_name;
     this->target_id = target_id;
     this->body_index = body_index;
-    TObjCollidable *target = find_entity_by_id(this->target_id);
+    TObjColli *target = find_entity_by_id(this->target_id);
     if (target != NULL) {
         VecCopy(&position, &target->bodies[this->body_index].center);
         copy_xyz(rotation_offset, rotation);
@@ -117,7 +117,7 @@ TItemEffNeedle::TItemEffNeedle(TObject *parent, TItem *item, u16 target_id, s32 
 }
 
 int TItemEffNeedle::update_attachment() {
-    TObjCollidable *target = find_entity_by_id(target_id);
+    TObjColli *target = find_entity_by_id(target_id);
     if (target == NULL) {
         queue_destruction();
         return 0;

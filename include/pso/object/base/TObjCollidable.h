@@ -61,7 +61,7 @@ enum collision_body_flag {
     COLLISION_BODY_TEAM0 = 0x80000000,
 };
 
-// One collision body of an actor (TObjCollidable::bodies points at the actor's
+// One collision body of an actor (TObjColli::bodies points at the actor's
 // array of them); init_collision_body_parts copies a static table of these.
 struct CollisionBody {
     Vec offset;     // from the actor's position, turned by its y rotation
@@ -76,15 +76,15 @@ struct CollisionBody {
 // *dst = *src, the copy CodeWarrior 1.3.2 generates (TBoss1DragonColli's TU).
 void copy_collision_body(CollisionBody *dst, const CollisionBody *src);
 
-class TObjCollidable : public TObjBase {
+class TObjColli : public TObjBase {
 public:
-    TObjCollidable(TObject *parent);
-    virtual ~TObjCollidable();
+    TObjColli(TObject *parent);
+    virtual ~TObjColli();
     f32 get_collision_body_radius(s32);
     // Whether collision body `body` has any of `flags` set (0 without bodies).
     s32 test_collision_body_flags(s32 body, s32 flags);
     virtual void reset_motion_fields();
-    CollisionBody *find_actor_body_contact(TObjCollidable *target, f32 limit);
+    CollisionBody *find_actor_body_contact(TObjColli *target, f32 limit);
     void set_collision_body_flags(s32, s32);
     void clear_collision_body_flags(s32, u32);
     // actorFlags & flags.
@@ -92,7 +92,7 @@ public:
     s32 access_object_saved_state(QuestObjectEntry *saved_state, s16 load);
     void clear_hit_receive_state();
     // 1 when actor is set and obj_is_hit_receivable(actor) holds.
-    static s32 is_valid_and_active(const TObjCollidable *actor);
+    static s32 is_valid_and_active(const TObjColli *actor);
     // Empty in this build; the ancient trap and chainsaw call it from their demo and debug-draw updates.
     void collision_update_stub();
     void *set_collision_body(CollisionBody *body);
@@ -108,7 +108,7 @@ public:
     void clear_body_flag(s32 index, u16 client);
     // The radius of collision body `body`.
     f32 get_body_radius(s32 body);
-    CollisionBody *check_actor_body_contact(TObjCollidable *, f32);
+    CollisionBody *check_actor_body_contact(TObjColli *, f32);
     void mark_enemy_body_contacts();
     void update_object_contact_flags();
     void check_player_collisions();
@@ -140,11 +140,11 @@ public:
     s32 body_count;
 };
 
-LAYOUT_ASSERT(TObjCollidableHitReceiveStateOffset, offsetof(TObjCollidable, hit_receive_state) == 0x96);
+LAYOUT_ASSERT(TObjColliHitReceiveStateOffset, offsetof(TObjColli, hit_receive_state) == 0x96);
 
 // The actor and collision body a weapon's hit reports.
 struct ActorBodyHit {
-    TObjCollidable *target;
+    TObjColli *target;
     s32 body; // index into target->bodies
 };
 
@@ -153,10 +153,10 @@ void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
 struct game_subcommand;
 void handle_6x0B_update_object_state(game_subcommand *subcommand);
 
-void free_collision_body_parts(TObjCollidable *actor);
+void free_collision_body_parts(TObjColli *actor);
 
 // Mark body index of bodies as COLLISION_BODY_TEAM0 or COLLISION_BODY_TEAM1 for battle mode; actor is unused.
-void set_collision_body_team0(TObjCollidable *actor, CollisionBody *bodies, s32 index);
-void set_collision_body_team1(TObjCollidable *actor, CollisionBody *bodies, s32 index);
+void set_collision_body_team0(TObjColli *actor, CollisionBody *bodies, s32 index);
+void set_collision_body_team1(TObjColli *actor, CollisionBody *bodies, s32 index);
 
 #endif

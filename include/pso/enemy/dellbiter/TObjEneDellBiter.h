@@ -138,7 +138,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     s32 rush_count;
     s32 effect_timer;
     TAttackCollider *attack_bodies[2];
-    TObjCollidable *rush_body;
+    TObjColli *rush_body;
     AreaAttackHistory *attack_history;
     TAttackTraceStrip *saver;
     f32 howl_chance;

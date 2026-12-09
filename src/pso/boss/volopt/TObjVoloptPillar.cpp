@@ -44,7 +44,7 @@ static CollisionBody volopt_pillar_collision_body[1] = {
 };
 // clang-format on
 
-TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
+TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjColli(tl_04) {
     f32 dist;
     m_name = TObjVoloptPillar_name;
     init_collision_body_parts(this, volopt_pillar_collision_body, 1);

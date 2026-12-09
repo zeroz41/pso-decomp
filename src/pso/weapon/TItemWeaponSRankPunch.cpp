@@ -165,7 +165,7 @@ void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start,
 }
 
 void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_id, s32 body) {
-    TObjCollidable *o;
+    TObjColli *o;
     TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
     o = find_entity_by_id(target_id);
     if (o != 0 && o->bodies != 0 && body < o->body_count) {

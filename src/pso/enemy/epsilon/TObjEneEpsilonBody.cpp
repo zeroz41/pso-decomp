@@ -178,7 +178,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (guard_ids[i] != 0) {
-            TObjCollidable *guard = find_entity_by_id(guard_ids[i]);
+            TObjColli *guard = find_entity_by_id(guard_ids[i]);
             if (guard != NULL) {
                 guard->queue_destruction();
             }
@@ -1255,7 +1255,7 @@ s32 TObjEneEpsilonBody::all_guards_active() {
 
 void TObjEneEpsilonBody::update_flag_20() {
     s32 i;
-    TObjCollidable *guard;
+    TObjColli *guard;
     flags &= ~0x20;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0 && ((TObjEneEpsilonGuard *)guard)->test_flag_80() == 1) {
@@ -1282,7 +1282,7 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
 
 void TObjEneEpsilonBody::set_guards_flag_2() {
     s32 i;
-    TObjCollidable *guard;
+    TObjColli *guard;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0) {
             ((TObjEneEpsilonGuard *)guard)->set_flag_2_and_clear_status();

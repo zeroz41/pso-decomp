@@ -7,7 +7,7 @@ struct BmlResource;
 
 // Common base of the seasonal city decorations (EasterEgg, ValentineHeart,
 // XmasTree, 21_21, SonicAdv2); its vtable follows theirs in CitySeason's .data.
-class TObjCitySeasonBase : public TObjCollidable {
+class TObjCitySeasonBase : public TObjColli {
 public:
     TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius);
     virtual ~TObjCitySeasonBase();

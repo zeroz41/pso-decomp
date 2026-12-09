@@ -415,7 +415,7 @@ void TParticleBallistic::run_task() {
         }
     }
     if (flags & 0x10) {
-        TObjCollidable *target_obj = find_entity_by_id(target_id);
+        TObjColli *target_obj = find_entity_by_id(target_id);
         if (target_obj == NULL) {
             queue_destruction();
             return;

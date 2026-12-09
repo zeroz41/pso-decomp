@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-class TObjCollidable;
+class TObjColli;
 
-s32 obj_is_hit_receivable(const TObjCollidable *target);
+s32 obj_is_hit_receivable(const TObjColli *target);
 
 #endif

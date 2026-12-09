@@ -191,7 +191,7 @@ void TOHealGeneral::find_heal_target() {
         if (id >= FIRST_ENEMY_ID) {
             continue;
         }
-        r = 10.0f - ((TObjCollidable *)player)->get_collision_body_radius(0);
+        r = 10.0f - ((TObjColli *)player)->get_collision_body_radius(0);
         if (!(horizontal_distance_squared(&player->position, &position) < r * r)) {
             continue;
         }

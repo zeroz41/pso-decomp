@@ -24,7 +24,7 @@ struct RockKindParams {
 // One of the 32 rocks of the Olga Flow arena (TBoss6Type2): it waits at its
 // point until commanded (set_rock_target), then falls from 450 units, lands
 // as a TObjMapCsn collision box and later breaks into TBoss6CrushRock pieces.
-struct TBoss6Rock : public TObjCollidable {
+struct TBoss6Rock : public TObjColli {
     // Values of fall_state.
     enum fall_state_id {
         FALL_STATE_WAITING = 0,

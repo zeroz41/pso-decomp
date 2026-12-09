@@ -23,7 +23,7 @@ CollisionBody construct_collision_body_parts = {
     0.0f
 };
 
-TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner) : TObjCollidable(parent) {
+TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner) : TObjColli(parent) {
     init_collision_body_parts(this, &construct_collision_body_parts, 1);
     if (owner != NULL) {
         set_owner(owner);
@@ -33,7 +33,7 @@ TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner) : TObjCollida
 }
 
 TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner, const CollisionBody *parts, s32 count)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     init_collision_body_parts(this, parts, count);
     this->owner = owner;
 }

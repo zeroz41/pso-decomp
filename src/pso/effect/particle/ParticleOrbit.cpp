@@ -205,7 +205,7 @@ void TParticleOrbit::run_task() {
 
     orbit_angle += (s32)(DEGREES_TO_ANGLE * step.x);
     if (flags & 0x10) {
-        TObjCollidable *target_obj = find_entity_by_id(target_id);
+        TObjColli *target_obj = find_entity_by_id(target_id);
         if (target_obj == NULL) {
             queue_destruction();
             return;

@@ -40,7 +40,7 @@ static CollisionBody volopt_missile_collision_body[1] = {
 
 static s32 volopt_missile_expire_tick;
 
-TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjCollidable(parent) {
+TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjColli(parent) {
     init_collision_body_parts(this, volopt_missile_collision_body, 1);
     bodies->radius = 5.0f;
     VecCopy(&position, pos);

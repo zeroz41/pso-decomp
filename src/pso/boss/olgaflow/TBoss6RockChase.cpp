@@ -49,7 +49,7 @@ TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
     return new TBoss6RockChase(parent, &point, variant);
 }
 
-TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
+TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjColli(parent) {
     m_name = name;
     owner = parent;
     this->size_kind = size_kind;

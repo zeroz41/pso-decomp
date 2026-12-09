@@ -166,7 +166,7 @@ struct TObjEneGibbles : public TObjEnemy {
     TObjPlayer *guarded_player; // the attacker the guard check found
     // One-body collidables built from gibbles_collision_bodies[1] and [2]; the
     // attack states move [0] to a joint and hit with it.
-    TObjCollidable *attack_colliders[2];
+    TObjColli *attack_colliders[2];
     s32 head_angle; // x turn of node 0x18, eased toward clamp_angle's target
     TObjEnemyColorFade fade;
     RenderFadeState fades[4];

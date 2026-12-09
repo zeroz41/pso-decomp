@@ -62,7 +62,7 @@ void destroy_estlla_photon_blast_model(void) {
 }
 
 TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
-    TObjCollidable *owner;
+    TObjColli *owner;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_ESTLLA;
     VecCopy(&position, &params->position);
@@ -134,7 +134,7 @@ TPhotonEstlla::~TPhotonEstlla() {
 
 void TPhotonEstlla::run_task() {
     Vec at;
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     timer++;
     if (timer == 50 && started == 0) {
@@ -202,7 +202,7 @@ void TPhotonEstlla::render() {
 }
 
 void TPhotonEstlla::spawn_line() {
-    TObjCollidable *owner;
+    TObjColli *owner;
     Vec forward;
     Vec direction;
     owner = find_entity_by_id(owner_id);

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-struct TObjBoss7TunnelCol : public TObjCollidable {
+struct TObjBoss7TunnelCol : public TObjColli {
     TObjBoss7TunnelCol(TObject *parent);
     virtual ~TObjBoss7TunnelCol();
     CollisionBody collision_body; // copied from TObjBoss7TunnelCol__col_desc, then set_collision_body

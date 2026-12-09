@@ -1485,11 +1485,11 @@ void TObjPlayer::update_death_pose() {
 }
 
 void TObjPlayer::enter_death_state() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     u32 entity_id;
     u32 other;
     u16 killer;
-    TObjCollidable *culprit;
+    TObjColli *culprit;
     CharacterSaveRecord *character_save_record;
     CharacterSaveRecord *save_record;
     this->action_state = PLAYER_ACTION_DEATH;
@@ -2434,7 +2434,7 @@ void TObjPlayer::update_photon_blast_action() {
 void TObjPlayer::enter_photon_blast_action() {
     PhotonBlastTarget *slot;
     u16 id;
-    TObjCollidable *actor;
+    TObjColli *actor;
     this->action_state = PLAYER_ACTION_PHOTON_BLAST;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     slot = this->photon_blast_gauge.get_target(0);
@@ -2839,7 +2839,7 @@ void TObjPlayer::update_technique_cast() {
 void TObjPlayer::enter_technique_cast() {
     PhotonBlastTarget *td;
     u16 target;
-    TObjCollidable *actor;
+    TObjColli *actor;
     action_state = PLAYER_ACTION_TECHNIQUE;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     td = technique_state.get_technique_data();

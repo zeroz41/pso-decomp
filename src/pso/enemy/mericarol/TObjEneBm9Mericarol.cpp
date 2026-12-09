@@ -263,7 +263,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     hit_cooldown = 0;
     blink_level = 0;
     appear_fade.reset_obstruction_fade();
-    attack_body = new TObjCollidable(0);
+    attack_body = new TObjColli(0);
     init_collision_body_parts(attack_body, &mericarol_collision_bodies[1], 1);
     attack_history = new AreaAttackHistory(8);
     state_step = 0;

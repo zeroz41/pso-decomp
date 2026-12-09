@@ -18,7 +18,7 @@
 const char *TPhotonConcentrate::class_name = "TPhotonConcentrate";
 
 TPhotonConcentrate::TPhotonConcentrate(PhotonConcentrateParams *params, TObject *parent, u16 owner_id)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     m_name = class_name;
     VecCopy(&origin, VecCopy(&pos, &params->origin));
     VecCopy(&target, &params->target);
@@ -43,7 +43,7 @@ TPhotonConcentrate::~TPhotonConcentrate() {
 
 void TPhotonConcentrate::run_task() {
     Vec delta;
-    TObjCollidable *owner_obj;
+    TObjColli *owner_obj;
     u32 phase;
 
     VecCopy(&delta, &pos);

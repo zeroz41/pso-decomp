@@ -24,7 +24,7 @@ public:
     u8 pad_16C[0x30];
     TObjChara *hit_target; // the target collect_hit_targets queued a hit on
     u8 pad_1A0[4];
-    TObjCollidable *owner;
+    TObjColli *owner;
     TObjChara *target; // the nearest enemy inside the owner's front arc
     Vec beam_origin;   // the muzzle the beams leave from (attachment 2)
     s16 last_action;

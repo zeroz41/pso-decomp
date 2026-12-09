@@ -166,7 +166,7 @@ void TItem::operator delete(void *p) {
     obj_heap->heap_free(p);
 }
 
-TItem::TItem(TObject *parent, TItemData *item) : TObjCollidable(parent) {
+TItem::TItem(TObject *parent, TItemData *item) : TObjColli(parent) {
     m_name = name;
     set_actor_flags(ACTOR_FLAG_ITEM);
     copy_collision_body(&collision_body, &item_collider_body);
@@ -315,7 +315,7 @@ void TItem::interact(u16 client) {
     u16 id = client;
     if (id != NO_ENTITY_ID) {
         if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && !has_interactor()) {
-            TObjCollidable::interact(client);
+            TObjColli::interact(client);
             G_PickUpItemRequest_6x5A cmd;
             cmd.header.client_id = client;
             cmd.item_id = get_item_id();
@@ -324,7 +324,7 @@ void TItem::interact(u16 client) {
             pickup_wait_frames = 0;
         }
     } else {
-        TObjCollidable::interact(0xFFFF);
+        TObjColli::interact(0xFFFF);
     }
 }
 

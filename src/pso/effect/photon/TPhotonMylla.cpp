@@ -55,7 +55,7 @@ void destroy_mylla_photon_blast_model(void) {
 
 TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_MYLLA_YOULLA;
     VecCopy(&position, &params->position);
@@ -139,7 +139,7 @@ void TPhotonMylla::run_task() {
     Vec second_flash_pos;
     Vec strike_pos;
     f32 alpha;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
         owner_object = find_entity_by_id(owner_id);

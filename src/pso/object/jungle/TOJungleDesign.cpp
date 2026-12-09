@@ -61,7 +61,7 @@ NJS_TEXLIST *get_jungle_design_texlist(s32 index) {
     return NULL;
 }
 
-TOJungleDesign::TOJungleDesign(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TOJungleDesign::TOJungleDesign(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     this->m_name = jungle_design_name;
     this->apply_object_set_data(set_data);
     this->init_design_variant();

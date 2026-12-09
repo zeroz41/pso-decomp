@@ -1136,7 +1136,7 @@ void TObjEneIllGill::update_shadow_attack() {
                 subtract_vector(&w, &shadowEffectPosition);
                 atan2_float(w.z, newton_sqrtf(w.x * w.x + w.y * w.y));
                 atan2_float(w.x, w.y);
-                if (this->action_flags != 4 && !((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
+                if (this->action_flags != 4 && !((TObjColli *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     new TObjIllGillKage(tl_05, this->target);
                 }
             } else {

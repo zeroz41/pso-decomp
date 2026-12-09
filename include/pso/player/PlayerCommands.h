@@ -8,14 +8,14 @@ struct game_subcommand;
 struct Vec;
 struct TItem;
 class TObject;
-class TObjCollidable;
+class TObjColli;
 
 // Thin wrapper: sends 6x29 to delete the item with this id (count of it) from the player.
 void delete_item(TObjPlayer *player, s32 id, s32 count);
 s32 try_send_6x27_use_item(TObjPlayer *player, s32 key);
-void submit_cursor_candidate(TObjCollidable *object, s32 id);
+void submit_cursor_candidate(TObjColli *object, s32 id);
 // Offers target to the lock-on cursor of player `id` (a client id below FIRST_ENEMY_ID).
-void submit_target_to_player_cursor(TObjCollidable *target, s32 id);
+void submit_target_to_player_cursor(TObjColli *target, s32 id);
 // Lets every player move again after a boss cutscene.
 void release_players_from_cutscene(void);
 // 6x2F: sets a player's HP (sender NO_ENTITY_ID when an object, not a player, sets it).
