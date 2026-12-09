@@ -166,9 +166,9 @@ struct TRaderMapCore : public TObjBase {
 
 // A TObject subclass of this unit: its destructor is the unit's last function and its
 // vtable follows TRaderMapCore's. Nothing in the DOL constructs it.
-class TRaderMapUnusedObject : public TObject {
+class TRaderPlayer : public TObject {
 public:
-    virtual ~TRaderMapUnusedObject();
+    virtual ~TRaderPlayer();
 };
 
 LAYOUT_ASSERT(RadarPlayerMarkerSize, sizeof(RadarPlayerMarker) == 0x28);
