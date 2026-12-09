@@ -8,7 +8,7 @@
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/ui/window/HeadingEntry.h"
-#include "pso/ui/window/TWindowLayoutRect.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "pso/player/LocalClientId.h"
 
 const char *TWindowSubItemList::class_name = "TWindowSubItemList";

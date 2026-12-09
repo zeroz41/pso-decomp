@@ -85,7 +85,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/CollisionActorLookup.h"

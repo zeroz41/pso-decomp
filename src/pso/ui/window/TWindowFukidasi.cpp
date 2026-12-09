@@ -40,7 +40,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"

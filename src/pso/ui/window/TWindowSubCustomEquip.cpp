@@ -1,5 +1,5 @@
 #include "pso/system/TextGroup.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -21,7 +21,7 @@
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/TWindowActionPalette.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/player/PlayerSlots.h"

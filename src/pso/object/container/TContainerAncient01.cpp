@@ -110,7 +110,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 
 #include "pso/object/container/TObjContainerIdo.h"
 
-#include "pso/object/container/TObjContainerIdoBase.h"
+#include "pso/object/container/TCustomObjBase.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
 #include <ginja/ModelDrawContext.h>

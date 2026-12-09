@@ -29,7 +29,7 @@
 #include <ginja/TextureState.h>
 #include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/beast/TObjEneBeast.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"

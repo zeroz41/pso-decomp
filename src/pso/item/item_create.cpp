@@ -90,7 +90,7 @@
 #include "pso/weapon/TItemWeaponDelsabersBuster.h"
 #include "pso/weapon/TItemWeaponFlameVisit.h"
 #include "pso/weapon/TItemWeaponFrozenShooter.h"
-#include "pso/weapon/TItemWeaponHandgun.h"
+#include "pso/weapon/TItemWpnHandGun.h"
 #include "pso/weapon/TItemWeaponAgito.h"
 #include "pso/weapon/TItemWeaponLavisBlade.h"
 #include "pso/weapon/TItemWeaponMagicalPiece.h"

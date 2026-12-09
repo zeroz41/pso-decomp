@@ -13,7 +13,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/render/Draw2D.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"

@@ -41,7 +41,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include <ginja/MatrixVector.h>
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/effect/particle/TTelepipeMarker.h"
+#include "pso/effect/particle/TEffIndFramePoly.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/render/render_util.h"

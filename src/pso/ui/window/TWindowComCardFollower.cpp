@@ -1,6 +1,6 @@
 // Emit the follower vtable before the status-icon jump table.
 
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TObject.h"

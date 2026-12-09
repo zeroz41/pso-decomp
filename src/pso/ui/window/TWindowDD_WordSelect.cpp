@@ -13,7 +13,7 @@
 #include "pso/ui/Language.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowDD_WS_ScrollBar.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowDD_WS_String.h"
 #include "pso/ui/window/TWindowInputNumber.h"

@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
 
 // Per-kind parameter block from get_battle_movement_params, one for each of

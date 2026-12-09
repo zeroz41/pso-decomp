@@ -8,7 +8,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/effect/particle/TParticle.h"
+#include "pso/effect/particle/TParticleBehaiv.h"
 
 TObject *TObjBoss2Tunnel::particle_parent;
 

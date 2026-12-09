@@ -2,7 +2,7 @@
 #define PSO_ENEMY_DARKGUNNER_TOBJENEDARKGUNNER_H
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 struct BmlResource;
 

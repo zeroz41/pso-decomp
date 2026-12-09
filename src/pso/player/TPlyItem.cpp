@@ -23,7 +23,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemData.h"
-#include "pso/item/TPlacementSearch.h"
+#include "pso/item/TSearchPos.h"
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/enemy/dd/TObjEneDD.h"

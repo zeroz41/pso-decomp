@@ -2,7 +2,7 @@
 #define PSO_CAMERA_TCAMERAVOLOPT_H
 
 #include "types.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 
 // CAMERA_MODE_VOL_OPT, the Vol Opt fight: looks at TBoss3Volopt::get_camera_focus
 // from 30 units behind player 0.

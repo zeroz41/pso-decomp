@@ -14,12 +14,12 @@
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueEmitterFlag.h"
-#include "pso/technique/TTecGrantsFlash.h"
+#include "pso/technique/TTecGrantsEffRing.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/system/vector.h"
-#include "pso/technique/TTecGrantsEffect.h"
-#include "pso/technique/TTimedSoundEffect.h"
+#include "pso/technique/TTecGrantsEff.h"
+#include "pso/technique/TTecSEStop.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"

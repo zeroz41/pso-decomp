@@ -1,6 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"

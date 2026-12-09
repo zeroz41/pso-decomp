@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 
-#include "pso/system/TScreenFadeOut.h"
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeOut.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdSEGAlogo.h"
 #include "types.h"
 #include "pso/ui/frontend/LogoState.h"

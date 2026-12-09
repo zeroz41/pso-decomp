@@ -6,7 +6,7 @@
 
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TObject.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "AngleUnits.h"
 
 const char *TBoss1DragonDemo::name = "TBoss1DragonDemo";

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 struct BmlResource;
 struct TObjEneRecon;

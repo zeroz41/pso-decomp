@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 class TParticleCtrl;
 class AreaAttackHistory;

@@ -4,7 +4,7 @@
 #include "pso/boss/volopt/TBoss3VoloptCore.h"
 #include "pso/boss/volopt/TBoss3VoloptMonitor.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/boss/volopt/TBoss3VoloptParticleSpray.h"
+#include "pso/boss/volopt/TEdgeEff.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include <ginja/TextureState.h>
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"

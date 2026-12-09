@@ -2,8 +2,8 @@
 // quest cam_pan camera.
 #include "types.h"
 #include "pso/camera/TCameraConversation.h"
-#include "pso/camera/TCameraFixed.h"
-#include "pso/camera/TCameraPan.h"
+#include "pso/camera/TCamFix.h"
+#include "pso/camera/TCamFixModeEvt.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCameraFollow.h"

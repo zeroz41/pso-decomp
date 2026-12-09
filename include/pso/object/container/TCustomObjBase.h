@@ -1,0 +1,19 @@
+#ifndef PSO_OBJECT_CONTAINER_TCUSTOMOBJBASE_H
+#define PSO_OBJECT_CONTAINER_TCUSTOMOBJBASE_H
+#include "types.h"
+#include "pso/object/base/TObjMotion.h"
+
+class TCustomObjBase : public TObjColli {
+public:
+    TCustomObjBase(TObject *parent);
+    virtual ~TCustomObjBase();
+    virtual void update_state();
+    virtual void draw_model();
+    virtual void render();
+    virtual void run_task();
+    // The far_depth and radius render passes to update_object_view_visibility.
+    f32 view_far_depth;
+    f32 view_radius;
+};
+
+#endif

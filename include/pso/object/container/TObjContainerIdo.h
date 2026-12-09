@@ -2,7 +2,7 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERIDO_H
 
 #include "types.h"
-#include "pso/object/container/TObjContainerIdoBase.h"
+#include "pso/object/container/TCustomObjBase.h"
 #include "pso/render/RenderFadeState.h"
 
 struct TObjContainerIdo : public TCustomObjBase {

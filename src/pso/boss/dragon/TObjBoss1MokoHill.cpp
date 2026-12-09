@@ -19,7 +19,7 @@
 
 #include "types.h"
 
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 
 #include "pso/system/memory.h"
 

@@ -2,9 +2,9 @@
 #include "pso/ui/Language.h"
 
 #include "types.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/player/GuildCardEntry.h"
 #include "pso/system/task/TObject.h"

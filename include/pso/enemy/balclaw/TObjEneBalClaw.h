@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 struct TObjEneBalClaw : public TObjEnemyCustom {
     // The mode numbers the body and the claws share, named after the handlers their update_state calls (9..11:

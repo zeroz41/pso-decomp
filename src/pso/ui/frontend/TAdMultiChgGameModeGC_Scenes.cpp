@@ -71,13 +71,13 @@
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/ui/frontend/TTitleScene.h"
+#include "pso/ui/frontend/TTitle.h"
 #include "pso/map/area/AreaScene.h"
 #include <ginja/GinjaView.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "AngleUnits.h"
 

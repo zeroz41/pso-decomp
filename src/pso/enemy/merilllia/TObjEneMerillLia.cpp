@@ -32,7 +32,7 @@
 
 #include "pso/system/vector.h"
 
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

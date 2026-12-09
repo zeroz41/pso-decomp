@@ -17,8 +17,8 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/ui/window/TWindowStatusGaugeFeedback.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemBarDouble.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/player/PlayerSlots.h"
 #include <string.h>
 #include "pso/map/FloorArea.h"
@@ -34,8 +34,8 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/item/PhotonBlast.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/ui/window/WindowSpritePart.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemTexture.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "ArrayCount.h"
 

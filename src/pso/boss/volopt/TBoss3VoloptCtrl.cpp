@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/boss/TBoss3VoloptMusicTrigger.h"
+#include "pso/boss/TBoss3VoloptBgmChange.h"
 #include "pso/boss/volopt/TBoss3VoloptCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TObjPlayer.h"

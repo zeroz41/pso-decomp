@@ -3,7 +3,7 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/ui/window/TWindowStatusGauge.h"
+#include "pso/ui/window/TWindowItemBar.h"
 #include "types.h"
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
@@ -20,7 +20,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "fused.h"
 
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {

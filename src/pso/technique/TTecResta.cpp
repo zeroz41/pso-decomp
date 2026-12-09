@@ -4,7 +4,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecResta.h"
 #include "pso/technique/TTecRestaEff.h"
-#include "pso/technique/TDelayedSoundEffect.h"
+#include "pso/technique/TTecSE.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/vector.h"
 #include "pso/technique/TTecReverser.h"

@@ -1,6 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/ui/window/TWindowBase.h"

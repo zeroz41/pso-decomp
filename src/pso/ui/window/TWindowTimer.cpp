@@ -5,7 +5,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TextBuilder.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/object/lobby/LobbyGoGoBall.h"
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/TWindowBase.h"

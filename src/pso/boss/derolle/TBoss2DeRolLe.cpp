@@ -76,7 +76,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TBoss2PhotonPad.h"
 #include "pso/boss/derolle/TBoss2LaserLight.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/boss/TBoss2DeRolLeLaserTrail.h"
+#include "pso/boss/TBoss2LaserTracePtcl.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
@@ -98,7 +98,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/CsnQuery.h"

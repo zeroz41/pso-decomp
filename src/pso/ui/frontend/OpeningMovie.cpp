@@ -22,7 +22,7 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/movie/TMovie.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
 

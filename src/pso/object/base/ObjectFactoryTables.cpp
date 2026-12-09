@@ -126,7 +126,7 @@
 #include "pso/player/TObjPlayerSet.h"
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/effect/TBGLightningCtrl.h"
-#include "pso/effect/particle/LightGlare.h"
+#include "pso/effect/particle/TEffSunShine.h"
 
 #include "pso/object/warp/TObjMapWarpForest.h"
 #include "pso/object/warp/TObjMapForceWarp.h"
@@ -247,7 +247,7 @@
 #include "pso/object/TObjJungleEbi.h"
 #include "pso/object/TObjLobbyPigeon.h"
 #include "pso/object/warp/Boss7TunnelAreaWarp.h"
-#include "pso/object/city/CityVerticalModel.h"
+#include "pso/object/city/TObjCityElevator.h"
 ObjectFactoryEntry object_factories_floor_00[50] = {
     { OBJECT_TYPE_PLAYER_SET, TObjPlayerSet::create, 250000.0f, 0 },
     { OBJECT_TYPE_PARTICLE, TObjParticle::create, 160000.0f, 0 },
@@ -279,7 +279,7 @@ ObjectFactoryEntry object_factories_floor_00[50] = {
     { OBJECT_TYPE_CITY_DOOR_GUILD, TObjCityDoor_Guild::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_DOOR_WARP, TObjCityDoor_Warp::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_DOOR_MED, TObjCityDoor_Med::create, 250000.0f, 0 },
-    { OBJECT_TYPE_CITY_VERTICAL_MODEL, create_city_vertical_model, 250000.0f, 0 },
+    { OBJECT_TYPE_CITY_VERTICAL_MODEL, TObjCityElevator::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_EASTER_EGG, TObjCity_Season_EasterEgg::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_VALENTINE_HEART, TObjCity_Season_ValentineHeart::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_XMAS_TREE, TObjCity_Season_XmasTree::create, 250000.0f, 0 },

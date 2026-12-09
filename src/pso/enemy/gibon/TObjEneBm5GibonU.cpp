@@ -58,7 +58,7 @@ struct NJS_OBJECT;
 #include "pso/technique/TTecMegid.h"
 #include <ginja/TextureState.h>
 
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <ginja/AngleLookup.h>
 #include "pso/player/TPlyDispData.h"
 #include "pso/ui/TLevelSelect.h"

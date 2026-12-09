@@ -1,5 +1,5 @@
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"

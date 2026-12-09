@@ -18,8 +18,8 @@
 #include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/WindowTextEntry.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "fused.h"
 
 const char *TWindowStatus::class_name = "TWindowStatus";

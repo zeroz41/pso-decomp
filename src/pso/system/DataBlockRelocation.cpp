@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/DataBlockRelocation.h"
-#include "pso/item/TRelDataFile.h"
+#include "pso/item/TLoadInfo.h"
 #include "pso/item/drop/TItemDrop.h"
 
 // Relocates a loaded data block in place through a temporary resource file

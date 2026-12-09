@@ -2,7 +2,7 @@
 #define PSO_CAMERA_TCAMERAFOLLOW_H
 
 #include "types.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 
 // Four records the constructor clears; nothing else reads or writes them.
 struct FollowCameraSlot {

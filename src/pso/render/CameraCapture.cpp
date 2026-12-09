@@ -80,7 +80,7 @@ Vec shadow_light_position = { 0.0f, 0.0f, 0.0f };
 #include <ginja/GinjaView.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/memory.h"
-#include "pso/player/TCameraCapturePass.h"
+#include "pso/player/TEffFrameBufTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/FloorArea.h"

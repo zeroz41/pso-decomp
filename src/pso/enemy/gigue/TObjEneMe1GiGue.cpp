@@ -34,9 +34,9 @@
 #include "pso/enemy/gigue/TObjEneMe1GiGueMissile.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/technique/TTecJelin.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
-#include "pso/enemy/gigue/TObjEneMe1GiGueHomingShot.h"
+#include "pso/enemy/gigue/TObjEneMe1GiGueBomb.h"
 #include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>

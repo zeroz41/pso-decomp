@@ -1,6 +1,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowDrawContext.h"

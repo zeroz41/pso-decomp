@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/effect/TEF_PvrWave.h"
-#include "pso/render/TTextureWave.h"
+#include "pso/render/TPvrWave.h"
 #include "pso/system/scene/TSceneMaterial.h"
 
 const char *TEF_PvrWave::class_name = "TEF_PvrWave";

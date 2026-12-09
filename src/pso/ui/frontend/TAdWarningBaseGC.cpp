@@ -2,7 +2,7 @@
 #include <dolphin/ar.h>
 #include <dolphin/os/OSCache.h>
 #include "pso/system/GbaAramCache.h"
-#include "pso/system/TGbaAramUploadTask.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/ui/frontend/TAdWarningBaseGC.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/task/TMainTask.h"

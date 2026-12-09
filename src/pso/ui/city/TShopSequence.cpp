@@ -5,7 +5,7 @@
 #include "pso/ui/city/TShopSequence.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "pso/camera/TCameraConversation.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"

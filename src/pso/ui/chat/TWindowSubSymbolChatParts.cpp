@@ -9,7 +9,7 @@
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/ui/window/TWindowAddition.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/HeadingEntry.h"
 

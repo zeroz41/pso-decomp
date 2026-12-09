@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/boss/derolle/TBoss2LaserLight.h"
-#include "pso/boss/TBoss2DeRolLeLaserTrail.h"
+#include "pso/boss/TBoss2LaserTracePtcl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/PointLight.h"

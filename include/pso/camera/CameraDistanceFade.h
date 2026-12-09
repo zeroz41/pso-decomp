@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <dolphin/mtx.h>
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 
 // Outside split screen, fades an object out while the camera is farther than
 // fade_distance from it (color.a runs from 0, opaque, down to -1, gone),

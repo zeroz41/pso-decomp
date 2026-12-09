@@ -1,4 +1,4 @@
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/object/switch/TOChatSensorCapture.h"
 
 #include "pso/ui/Language.h"

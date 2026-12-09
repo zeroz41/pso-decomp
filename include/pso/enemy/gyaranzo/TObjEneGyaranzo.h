@@ -5,7 +5,7 @@
 #include "dolphin/mtx.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 struct BmlResource;
 

@@ -2,7 +2,7 @@
 // nothing.
 #include "types.h"
 #include "pso/camera/TCameraVolOpt.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/player/PlayerSlots.h"

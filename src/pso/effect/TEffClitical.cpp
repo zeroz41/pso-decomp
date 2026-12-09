@@ -1,7 +1,7 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/TEffClitical.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>

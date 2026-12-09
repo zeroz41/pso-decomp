@@ -26,7 +26,7 @@
 #include "pso/quest/TQuestListVM.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -54,7 +54,7 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFlagCommand.h"
-#include "pso/system/TScreenFadeController.h"
+#include "pso/system/TFadeCtrl.h"
 #include "pso/map/Episode.h"
 
 extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";

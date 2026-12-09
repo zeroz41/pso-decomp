@@ -16,7 +16,7 @@
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
-#include "pso/boss/volopt/TBoss3VoloptParticleSpray.h"
+#include "pso/boss/volopt/TEdgeEff.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixReflect.h>

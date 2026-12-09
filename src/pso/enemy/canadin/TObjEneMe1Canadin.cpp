@@ -26,7 +26,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/AltModel.h"
 
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
 
 #include "pso/enemy/canadin/TObjEneMe1CanadinLeader.h"

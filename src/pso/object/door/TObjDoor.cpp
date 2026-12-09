@@ -7,7 +7,7 @@
 #include "pso/object/door/TObjDoor.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/vector.h"
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/object/base/TObjMotion.h"

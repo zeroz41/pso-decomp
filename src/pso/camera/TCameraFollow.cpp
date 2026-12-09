@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/system/vector.h"

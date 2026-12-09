@@ -12,7 +12,7 @@
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/charcreate/TObjCMAssignMenu.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
-#include "pso/camera/CreationCamera.h"
+#include "pso/camera/TCamCharaMake.h"
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/ui/charcreate/TObjCMAutoMkData.h"
 #include "pso/ui/charcreate/CharacterCreationModels.h"

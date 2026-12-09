@@ -31,7 +31,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixReflect.h>

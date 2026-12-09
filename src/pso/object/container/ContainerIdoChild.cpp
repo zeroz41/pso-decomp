@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/container/TObjContainerIdoBase.h"
+#include "pso/object/container/TCustomObjBase.h"
 #include "pso/object/container/TObjContainerIdo.h"
 
 void TCustomObjBase::draw_model() {}

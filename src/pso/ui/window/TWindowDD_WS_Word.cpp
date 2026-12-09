@@ -2,7 +2,7 @@
 
 #include <ginja/GinjaMaterialState.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "types.h"
 #include "pso/system/task/TObject.h"

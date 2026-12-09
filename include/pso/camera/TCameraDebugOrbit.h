@@ -1,7 +1,7 @@
 #ifndef PSO_CAMERA_TCAMERADEBUGORBIT_H
 #define PSO_CAMERA_TCAMERADEBUGORBIT_H
 #include "types.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 
 // CAMERA_MODE_DEBUG_ORBIT: orbits its target, turned by the second controller's stick;
 // its buttons BUTTON_L and BUTTON_R move it out and in.

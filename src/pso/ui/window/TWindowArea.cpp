@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "fused.h"
 #include "pso/ui/window/TWindowArea.h"
 #include "pso/enemy/BattleParamTables.h"
@@ -18,7 +18,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 
 s32 TWindowArea::count_ratio_value;
 const char *TWindowArea::class_name = "TWindowArea";

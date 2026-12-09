@@ -28,7 +28,7 @@
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/prs.h"
 #include <ginja/GinjaView.h>
@@ -37,8 +37,8 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/frontend/TTitleBackground.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/frontend/TTitleBack.h"
+#include "pso/ui/TVMSave.h"
 #include "ArrayCount.h"
 
 NJS_TEXLIST *TItemReverseTech::texture_list;

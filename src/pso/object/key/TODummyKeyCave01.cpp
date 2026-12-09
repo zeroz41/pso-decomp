@@ -9,7 +9,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/system/BmlResource.h"
 #include "pso/map/FloorArea.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/render/ChunkMaterialColor.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>

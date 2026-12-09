@@ -1,5 +1,5 @@
 #include "pso/system/SoundEffect.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/item/MagStats.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "types.h"

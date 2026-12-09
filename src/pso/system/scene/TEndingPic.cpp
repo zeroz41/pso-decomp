@@ -2,7 +2,7 @@
 #include <ginja/TextureState.h>
 #include "pso/system/scene/TEndingPic.h"
 #include "pso/system/scene/TEndingAB.h"
-#include "pso/system/scene/TEndingPicStage.h"
+#include "pso/system/scene/TAdEndPlayer.h"
 #include <ginja/ScreenQuadDraw.h>
 
 #include "types.h"

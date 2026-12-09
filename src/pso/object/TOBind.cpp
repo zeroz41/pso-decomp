@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/quest/TQuestThread.h"
 
 __declspec(section ".data")

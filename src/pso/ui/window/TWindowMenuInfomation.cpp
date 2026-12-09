@@ -9,7 +9,7 @@
 #include "pso/ui/window/TWindowMenuInfomation.h"
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/LabelValueRow.h"
+#include "pso/ui/window/TWindowItemWriteMessage.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -17,12 +17,12 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/TWindowLayoutRect.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "fused.h"
 
 const char *TWindowMenuInfomation::class_name = "TWindowMenuInfomation";

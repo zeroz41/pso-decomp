@@ -1,5 +1,5 @@
 #include "pso/ui/window/TextBuilder.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/MessageWindowSettingsAbi.h"
 #include "pso/system/memory.h"
 #include "types.h"

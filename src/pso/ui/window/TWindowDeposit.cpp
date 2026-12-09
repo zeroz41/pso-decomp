@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -14,7 +14,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/ui/window/TWindowLayoutRect.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "pso/ui/window/WindowLayout.h"
 
 DepositWindowLayout window_deposit_layout_entries = {

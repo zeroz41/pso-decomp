@@ -56,7 +56,7 @@ class TChCrTagPlBack;
 #include "pso/network/client_id.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 
 const char *TWindowSubComCard::class_name = "TWindowSubComCard";
 

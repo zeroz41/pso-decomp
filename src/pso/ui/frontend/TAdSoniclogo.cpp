@@ -1,5 +1,5 @@
-#include "pso/system/TScreenFadeOut.h"
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeOut.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdADXlogo.h"
 #include "pso/ui/frontend/TAdSoniclogo.h"
 
@@ -12,7 +12,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 
 NJS_TEXLIST *sonic_logo_object;
 int TAdSoniclogo::state;

@@ -7,7 +7,7 @@ struct NJS_OBJECT;
 struct TObjEneRecobox;
 class TParticleCtrl;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // The Recon parameter block get_battle_movement_params(66) hands out (recon_movement_params).
 struct ReconParams {

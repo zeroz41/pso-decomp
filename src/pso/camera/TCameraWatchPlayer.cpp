@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/camera/TCameraWatchPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 

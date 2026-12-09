@@ -6,7 +6,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/technique/TTecAntiEff.h"
-#include "pso/technique/TDelayedSoundEffect.h"
+#include "pso/technique/TTecSE.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/vector.h"
 

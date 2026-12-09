@@ -1,7 +1,7 @@
 #ifndef PSO_CAMERA_TCAMERAORBIT_H
 #define PSO_CAMERA_TCAMERAORBIT_H
 #include "types.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 
 struct ControllerInputContext;
 

@@ -19,7 +19,7 @@
 #include "pso/quest/challenge/TChallenge.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include <ginja/TextureState.h>
-#include "pso/object/TObjCityVerticalModel.h"
+#include "pso/object/city/TObjCityElevator.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/city/TObjCityDoorBase.h"
 #include "pso/object/base/TObjMotion.h"

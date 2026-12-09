@@ -8,7 +8,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowActionPalette.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowAddition.h"
 #include "pso/ui/window/TWindowSubCustomSelect.h"

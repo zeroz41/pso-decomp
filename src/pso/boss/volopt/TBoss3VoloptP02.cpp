@@ -12,10 +12,10 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
-#include "pso/boss/volopt/TBoss3VoloptCageShot.h"
+#include "pso/boss/volopt/TObjVoloptBeam.h"
 #include "pso/boss/volopt/TBoss3VoloptMissile.h"
-#include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
-#include "pso/boss/volopt/TBoss3VoloptLine.h"
+#include "pso/boss/volopt/TEffVoloptCageLaser.h"
+#include "pso/boss/volopt/TEffVoloptLaser.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include <ginja/AngleLookup.h>
@@ -46,7 +46,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/ui/font/TFontSmallTask.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/PlayerSlots.h"

@@ -10,7 +10,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/boss/goldragon/BossAssetVariant.h"
 #include "ArrayCount.h"
 #include "AngleUnits.h"

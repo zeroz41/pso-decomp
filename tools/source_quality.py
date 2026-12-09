@@ -3501,7 +3501,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1923",
             "src/pso/ui/window/TWindowHelpItem.cpp": "1298",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
-            "src/pso/ui/window/WindowTextEntry.cpp": "157",
+            "src/pso/ui/window/TWindowItemString.cpp": "157",
         },
     },
     "flag_var_bool": {
@@ -3513,8 +3513,8 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
         "the mask test compiles to other bytes (another rlwinm sequence or size)": {
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1869 1870",
             "src/pso/ui/window/TWindowHelpItem.cpp": "1138",
-            "src/pso/ui/window/TWindowLayoutNumber.cpp": "45",
-            "src/pso/ui/window/WindowTextEntry.cpp": "158",
+            "src/pso/ui/window/TWindowItemNumber.cpp": "45",
+            "src/pso/ui/window/TWindowItemString.cpp": "158",
         },
     },
     "two_step_build": {

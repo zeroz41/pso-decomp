@@ -10,7 +10,7 @@
 #include "pso/player/TPlyOnCountOver.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TPlyOnCreated.h"
 #include "pso/player/TPlayerSoul.h"

@@ -1,6 +1,6 @@
 #include "pso/ui/ItemTextureConstants.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "types.h"
 #include "pso/ui/window/TWindowLoadItemTexture.h"
 #include "pso/item/TItemTexLoad.h"

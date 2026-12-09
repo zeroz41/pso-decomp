@@ -87,7 +87,7 @@
 #include "pso/network/NetworkConnect.h"
 #include "pso/map/Episode.h"
 #include "pso/object/base/TObjActionHelpers.h"
-#include "pso/ui/frontend/TTitleScene.h"
+#include "pso/ui/frontend/TTitle.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/player/TObjPlayerCreate.h"
 #include "pso/player/PlayerSyncRecord.h"

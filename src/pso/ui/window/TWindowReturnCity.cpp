@@ -1,4 +1,4 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "types.h"
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/LocalClientId.h"

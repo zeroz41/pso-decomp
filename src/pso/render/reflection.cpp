@@ -24,7 +24,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/render/FloorReflection.h"
-#include "pso/effect/TEffIndirectSampler.h"
+#include "pso/effect/TEffIndirectFrameSet.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>

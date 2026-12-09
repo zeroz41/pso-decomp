@@ -5,7 +5,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/weapon/TItemWeaponGuardianna.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"

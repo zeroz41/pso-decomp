@@ -9,8 +9,8 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/ui/window/WindowTextEntry.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/chat/TWindowChat.h"
 #include "pso/ui/window/HeadingEntry.h"
 
@@ -25,7 +25,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/network/client_id.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 
 #pragma opt_propagation off
 

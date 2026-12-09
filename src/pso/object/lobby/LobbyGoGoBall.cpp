@@ -14,7 +14,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TTimedSoundEffect.h"
+#include "pso/technique/TTecSEStop.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
@@ -26,7 +26,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/lobby/TGoGoBallRocket.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/TLanguage.h"
 #include "pso/network/TLobby.h"
@@ -36,7 +36,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/lobby/TObjGoGoBall.h"
+#include "pso/object/lobby/TObjSoccer.h"
 #include "pso/object/lobby/TGoGoBallGame.h"
 #include <stddef.h>
 #include "pso/render/render_util.h"

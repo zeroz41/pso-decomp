@@ -21,7 +21,7 @@ struct TWindowSubItem;
 
 #include "pso/ui/window/TWindowSubMag.h"
 
-#include "pso/ui/window/TCustomizeMenuCtrl.h"
+#include "pso/ui/window/TWindowSubCustom.h"
 #include "pso/ui/window/TWindowSubGameEnd.h"
 #include "pso/ui/window/TWindowSubQuestBoard.h"
 #include "pso/ui/window/TWindowSubOption.h"

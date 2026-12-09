@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowMenuTeamStatus.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/ui/window/TGameListRow.h"
+#include "pso/ui/window/TWindowItemTeamStatus.h"
 #include "pso/ui/window/WindowLayout.h"
 
 // The class-name string TWindowMenuTeamStatus::init stores to m_name.

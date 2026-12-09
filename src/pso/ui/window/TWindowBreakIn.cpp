@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/chat/TWindowSubShortMail.h"
-#include "pso/ui/window/TWindowLayoutEntry.h"
+#include "pso/ui/window/TWindowItem.h"
 
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"

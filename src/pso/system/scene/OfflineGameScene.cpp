@@ -1,6 +1,6 @@
 #define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "types.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/player/LocalClientId.h"
@@ -102,7 +102,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

@@ -24,7 +24,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/TDeferredRenderQueue.h"
+#include "pso/render/TEffParticleModelListCtrl.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SoundRequests.h"
 #include <ginja/DebugFont.h>

@@ -16,7 +16,7 @@
 #include "pso/player/TObjPlayer.h"
 #include <ginja/DebugFont.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/MatrixStack.h>

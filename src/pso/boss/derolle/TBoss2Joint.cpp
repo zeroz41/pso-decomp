@@ -3,7 +3,7 @@
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/boss/derolle/TBoss2Joint.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
-#include "pso/boss/TBoss2DeRolLeLaserTrail.h"
+#include "pso/boss/TBoss2LaserTracePtcl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/TObjPlayer.h"

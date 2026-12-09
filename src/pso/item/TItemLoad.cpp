@@ -5,7 +5,7 @@
 #include "pso/system/NinjaChunk.h"
 #include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
-#include "pso/item/TRelDataFile.h"
+#include "pso/item/TLoadInfo.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"

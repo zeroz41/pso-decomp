@@ -1,5 +1,5 @@
-#include "pso/system/TScreenFadeOut.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/system/TFadeOut.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "types.h"

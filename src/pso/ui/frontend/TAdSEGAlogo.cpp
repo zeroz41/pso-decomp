@@ -1,6 +1,6 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdSEGAlogo.h"
 #include "types.h"
 #include "pso/ui/frontend/LogoState.h"
@@ -14,7 +14,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/TLogo.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 
 // The logo textures: eight ADX, eight SEGA and eight Sonic Team frames.
 NJS_TEXNAME texture_logo_e_texnames[24] = {

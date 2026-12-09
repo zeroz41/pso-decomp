@@ -29,8 +29,8 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/morfos/TObjEneMorfosGroundShot.h"
 #include "pso/system/task/TObject.h"
-#include "pso/render/MaterialShadeFade.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/render/TDarkAlpha.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"

@@ -2,7 +2,7 @@
 #define PSO_UI_CITY_TMEDICALCENTERMES_H
 
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "types.h"
 
 struct TObjPlayer;

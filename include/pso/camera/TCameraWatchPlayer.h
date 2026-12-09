@@ -1,7 +1,7 @@
 #ifndef PSO_CAMERA_TCAMERAWATCHPLAYER_H
 #define PSO_CAMERA_TCAMERAWATCHPLAYER_H
 #include "types.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 
 // CAMERA_MODE_WATCH_PLAYER: looks at player 0 from the position the camera params give.
 class TCameraWatchPlayer : public TCamera {

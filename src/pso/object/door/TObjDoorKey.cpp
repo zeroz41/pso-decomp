@@ -4,7 +4,7 @@
 #include "pso/system/BmlResource.h"
 #include "types.h"
 #include "pso/object/door/TObjDoorKey.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/object/ambient/TObjEnvSoundGlobal.h"
 #include <dolphin/base/PPCArch.h>
 #include "pso/render/ChunkMaterialColor.h"

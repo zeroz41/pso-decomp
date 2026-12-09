@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/beast/TObjEneZako.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // The row of merill_lia_battle_movement_params a Merill Lia's subtype picks (what
 // get_battle_movement_params(74 + subtype) returns).

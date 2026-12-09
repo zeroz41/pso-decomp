@@ -457,11 +457,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
     # run_task and get_target_position reach each .rodata object with its own lis/addi: -pool off.
-    "pso/camera/TCameraDebugView.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/camera/TCamSetEditor.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # setup_photon_blast_camera reaches its four .rodata camera offsets with a lis/addi each: -pool off.
     "pso/effect/photon/PhotonBlastSummon.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # render reaches each of its .rodata vectors and angles with its own lis/addi (no shared base): -pool off.
-    "pso/effect/particle/ParticleBallistic.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/effect/particle/TParticleEmit.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TPhotonMylla__ct reaches its packet template with its own lis/addi (no shared .rodata base): -pool off.
     "pso/effect/photon/TPhotonMylla.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # the TAdStorySelectGC ctor reaches each of its .rodata initialisers with its own lis/addi (no shared base): -pool off.
@@ -596,7 +596,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/charcreate/TChCrLoadReq.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/hud/TRaderMapCore.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/window/TWindowMenu.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/ui/window/TWindowStatusGaugeFeedback.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/ui/window/TWindowItemBarDouble.cpp": {"mw_version": "GC/1.3.2"},
     # TAdDialingGC (0x80328210-0x80328F7C, create/close/open last): the quad drawer 0x80328B24 takes
     # `const f32 *` (its callers pass .rodata arrays); 2.x CSEs every const read across the polygon
     # stores, 1.3.2 hoists only the first point's loads and reloads the rest, as the original does.
@@ -700,8 +700,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/collision/TObjFogCollision.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TLobby_801F3A24.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/quest/QuestFloorDesignation.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TSymbolChatMenu.cpp's ctor reaches each .rodata point with its own lis/addi: -pool off.
-    "pso/ui/chat/TSymbolChatMenu.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # TWindowChatSymbolCtrl.cpp's ctor reaches each .rodata point with its own lis/addi: -pool off.
+    "pso/ui/chat/TWindowChatSymbolCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # The TAdSnAkPassConfirmGC constructor reaches each of its three .rodata window rects with its own lis/addi: -pool off.
     "pso/ui/frontend/TAdSnAkPassConfirmGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -sdata 8: these units keep an 8-byte variable in small data, in the order below: lbl_805D5DD8 and

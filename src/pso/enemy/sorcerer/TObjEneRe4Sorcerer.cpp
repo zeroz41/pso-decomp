@@ -64,7 +64,7 @@
 
 #include <ginja/TextureState.h>
 
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 

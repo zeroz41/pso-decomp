@@ -10,7 +10,7 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/effect/photon/TPhotonMylla.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
 #include <ginja/MatrixStack.h>

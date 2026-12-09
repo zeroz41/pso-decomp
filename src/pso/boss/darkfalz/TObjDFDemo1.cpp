@@ -7,7 +7,7 @@
 #include "pso/boss/darkfalz/TBoss4Uro.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include <ginja/AngleLookup.h>
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"

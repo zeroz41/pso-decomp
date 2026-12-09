@@ -7,7 +7,7 @@ struct TObjPlayer;
 #include <stddef.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // gibbles_battle_movement_params, get_battle_movement_params(61) (names inferred)
 struct GibblesAiParams {

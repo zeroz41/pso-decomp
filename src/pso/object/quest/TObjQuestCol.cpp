@@ -1,5 +1,5 @@
 // The quest collision triggers (TObjQuestColBase and its subclasses) and TQuestColCtrl, the task that owns them.
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TObject.h"

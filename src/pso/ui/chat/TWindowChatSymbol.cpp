@@ -20,7 +20,7 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/system/task/TObject.h"
 
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
 #include "ArrayCount.h"
 

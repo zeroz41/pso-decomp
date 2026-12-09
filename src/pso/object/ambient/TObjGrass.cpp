@@ -28,7 +28,7 @@
 #include <ginja/DebugFont.h>
 
 #include "pso/object/ambient/TObjGrass.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/map/FloorArea.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

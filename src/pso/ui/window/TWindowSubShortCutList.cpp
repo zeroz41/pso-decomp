@@ -18,7 +18,7 @@
 #include "pso/ui/chat/ChatShortcut.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/window/HeadingEntry.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 
 const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 // Size argument of the shortcut list window.

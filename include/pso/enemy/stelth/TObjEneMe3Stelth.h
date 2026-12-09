@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // One variant's row get_battle_movement_params returns to load_shared_resources.
 struct StelthBehaviorParams {

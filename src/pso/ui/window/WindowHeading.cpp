@@ -10,7 +10,7 @@
 #include <string.h>
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TextBuilder.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/HeadingEntry.h"
 
 const f32 heading_title_offset[2] = { 0.0f, -13.0f };

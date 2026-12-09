@@ -217,7 +217,7 @@ const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 
 // ---- folded from src/pso/player/TObjPlayer_800EBE2C.cpp ----
 
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/render/BlobShadow.h"
 #include "pso/player/PlayerSlots.h"

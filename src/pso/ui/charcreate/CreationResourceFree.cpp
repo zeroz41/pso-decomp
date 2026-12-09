@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/ui/keyboard/KeyboardKeyState.h"
 #include "pso/ui/UISprite.h"
-#include "pso/camera/CreationCamera.h"
+#include "pso/camera/TCamCharaMake.h"
 #include "pso/network/TLobby.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowCtrlMain.h"

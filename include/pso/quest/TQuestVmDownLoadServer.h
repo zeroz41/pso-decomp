@@ -2,7 +2,7 @@
 #define PSO_QUEST_TQUESTVMDOWNLOADSERVER_H
 
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "types.h"
 
 class TMCFormatSequence;

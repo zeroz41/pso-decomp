@@ -11,7 +11,7 @@
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
 #include "pso/object/base/TObjMotion.h"
 #include <stddef.h>
