@@ -711,8 +711,8 @@ struct TObjPlayer : public TObjAction {
     s32 regen_timer; // frames toward the next regeneration tick (tick_regen_timer)
     MaterialUsage materials;
     // Inferred: the action provider init_action_provider creates
-    // (GamePlayerActionProvider or LobbyPlayerActionProvider).
-    PlayerActionProvider *action_provider;
+    // (TPlyMotionCtrlGame or TPlyMotionCtrlLobby).
+    TPlyMotionCtrl *action_provider;
     PlayerFollowParticles follow_particles;
     player_return_destination return_destination; // where the player returns from the field
     TPlayerLobbyMarker *lobby_marker;             // set_lobby_marker creates it on the lobby floor

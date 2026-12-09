@@ -210,7 +210,7 @@ TAdDialingGC *TAdDialingGC::get_instance(void) {
 }
 
 void select_game_player_actions(void) {
-    player_action_provider_selector = 1;
+    ply_motion_ctrl_selector = 1;
 }
 
 void TLobby::reset_counter() {

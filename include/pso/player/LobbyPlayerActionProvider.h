@@ -4,11 +4,11 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/system/data/FlagWord.h"
 
-class LobbyPlayerActionProvider : public PlayerActionProvider {
+class TPlyMotionCtrlLobby : public TPlyMotionCtrl {
 public:
-    LobbyPlayerActionProvider();
+    TPlyMotionCtrlLobby();
     virtual u8 *get_cell_address(s32, s32);
-    virtual ~LobbyPlayerActionProvider();
+    virtual ~TPlyMotionCtrlLobby();
     virtual const s32 *get_motion_files(s32 body_type, s32 motion_type);
     virtual int get_motion_file(s32 body_type, s32 motion_type, s32 slot);
     virtual int is_female();
@@ -89,6 +89,6 @@ extern u8 *lobby_action_motion_buffer;
 // Bit 1 once the male motion set is loaded, bit 2 once the female one is.
 extern FlagWord lobby_loaded_motion_sets;
 
-LAYOUT_ASSERT(LobbyPlayerActionProvider_size, sizeof(LobbyPlayerActionProvider) == 0xC);
+LAYOUT_ASSERT(TPlyMotionCtrlLobby_size, sizeof(TPlyMotionCtrlLobby) == 0xC);
 
 #endif

@@ -176,14 +176,14 @@ BmlMotionEntry lobby_female_motions[56];
 u8 *lobby_action_motion_buffer;
 FlagWord lobby_loaded_motion_sets;
 
-LobbyPlayerActionProvider::LobbyPlayerActionProvider() {}
+TPlyMotionCtrlLobby::TPlyMotionCtrlLobby() {}
 
-LobbyPlayerActionProvider::~LobbyPlayerActionProvider() {}
+TPlyMotionCtrlLobby::~TPlyMotionCtrlLobby() {}
 
 void init_lobby_player_actions() {
-    set_player_action_provider_selector(0);
+    set_ply_motion_ctrl_selector(0);
     if (alloc_lobby_action_motion_buffer() == NULL) {
-        set_player_action_provider_selector(1);
+        set_ply_motion_ctrl_selector(1);
         return;
     }
     TPlyPhotonChair::load_resources();
@@ -192,8 +192,8 @@ void init_lobby_player_actions() {
 void release_lobby_player_actions() {
     TPlyPhotonChair::free_static_model();
     free_lobby_action_motion_buffer();
-    set_player_action_provider_selector(0);
-    LobbyPlayerActionProvider::clear_loaded_motions();
+    set_ply_motion_ctrl_selector(0);
+    TPlyMotionCtrlLobby::clear_loaded_motions();
 }
 
 u8 *alloc_lobby_action_motion_buffer() {
@@ -207,7 +207,7 @@ void free_lobby_action_motion_buffer() {
     }
 }
 
-int LobbyPlayerActionProvider::load_motions(s32) {
+int TPlyMotionCtrlLobby::load_motions(s32) {
     if (male_motions_loaded() == 0) {
         set_male_motions_loaded();
         load_action_motion_pairs(0, 0, 0);
@@ -219,11 +219,11 @@ int LobbyPlayerActionProvider::load_motions(s32) {
     return 1;
 }
 
-int LobbyPlayerActionProvider::load_motion_set(s32, s32, s32) {
+int TPlyMotionCtrlLobby::load_motion_set(s32, s32, s32) {
     return 1;
 }
 
-const TObjMotionAction *LobbyPlayerActionProvider::get_motion_actions(s32 body_type, s32) {
+const TObjMotionAction *TPlyMotionCtrlLobby::get_motion_actions(s32 body_type, s32) {
     s32 gender = get_gender(body_type);
     if (is_valid_body_type(gender)) {
         return *lobby_action_tables[gender];
@@ -231,7 +231,7 @@ const TObjMotionAction *LobbyPlayerActionProvider::get_motion_actions(s32 body_t
     return NULL;
 }
 
-const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
+const s32 *TPlyMotionCtrlLobby::get_motion_files(s32 body_type, s32 motion_type) {
     if (!is_valid_body_type(body_type)) {
         return NULL;
     }
@@ -241,11 +241,11 @@ const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion
     return NULL;
 }
 
-int LobbyPlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
+int TPlyMotionCtrlLobby::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
     return town_player_motion_clip_index_tables[body_type][motion_type][slot];
 }
 
-BmlMotionEntry *LobbyPlayerActionProvider::get_motion_list(s32 body_type) {
+BmlMotionEntry *TPlyMotionCtrlLobby::get_motion_list(s32 body_type) {
     switch (get_gender(body_type)) {
     case GENDER_MALE:
         return lobby_male_motions;
@@ -256,15 +256,15 @@ BmlMotionEntry *LobbyPlayerActionProvider::get_motion_list(s32 body_type) {
     }
 }
 
-BmlMotionEntry *LobbyPlayerActionProvider::get_current_motion_list() {
+BmlMotionEntry *TPlyMotionCtrlLobby::get_current_motion_list() {
     return get_motion_list(get_body_type());
 }
 
-int LobbyPlayerActionProvider::get_gender() {
+int TPlyMotionCtrlLobby::get_gender() {
     return get_gender(get_body_type());
 }
 
-int LobbyPlayerActionProvider::get_gender(s32 body_type) {
+int TPlyMotionCtrlLobby::get_gender(s32 body_type) {
     switch (body_type) {
     case BODY_TYPE_MALE:
     case BODY_TYPE_FOMAR:
@@ -279,15 +279,15 @@ int LobbyPlayerActionProvider::get_gender(s32 body_type) {
     }
 }
 
-u8 *LobbyPlayerActionProvider::get_cell_address(s32 set, s32 slot) {
+u8 *TPlyMotionCtrlLobby::get_cell_address(s32 set, s32 slot) {
     return lobby_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
 }
 
-int LobbyPlayerActionProvider::get_idle_action() {
+int TPlyMotionCtrlLobby::get_idle_action() {
     return ((get_body_type() - 2) == 0) ? 3 : 0;
 }
 
-int LobbyPlayerActionProvider::get_walk_action() {
+int TPlyMotionCtrlLobby::get_walk_action() {
     s32 t = get_body_type();
     s32 r = 1;
     if (t == 2) {
@@ -296,7 +296,7 @@ int LobbyPlayerActionProvider::get_walk_action() {
     return r;
 }
 
-int LobbyPlayerActionProvider::get_run_action() {
+int TPlyMotionCtrlLobby::get_run_action() {
     s32 t = get_body_type();
     s32 r = 2;
     if (t == 2) {

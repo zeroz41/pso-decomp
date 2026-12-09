@@ -4800,7 +4800,7 @@ force_active:
   - check_trigger__7TOFenceFv
   - check_sound_admission__FPC3Vecl
   - action_palette_tag_matches__6gc_tagCFUcUc
-  - get_gender__25LobbyPlayerActionProviderFv
+  - get_gender__19TPlyMotionCtrlLobbyFv
   - check_vector_bit__15TObjEneMe1GiGueFP3Vec
   - choose_attack_heading_sector__11TBoss4Type3Fv
   - choose_attack_target__10TNpcPlayerFv
@@ -6984,7 +6984,7 @@ force_active:
   - is_target_line_clear__13NpcPlayerViewFUl
   - is_target_unobstructed__10TObjActionFPC3Vec
   - is_valid_battle_param_index__Fl
-  - get_gender__25LobbyPlayerActionProviderFl
+  - get_gender__19TPlyMotionCtrlLobbyFl
   - is_value_out_of_range__6TLobbyFl
   - is_visible__14TBoss7CrawfishFv
   - is_visible__18CameraDistanceFadeFv
@@ -14475,7 +14475,7 @@ force_active:
   - send__23G_UpdateEntityStat_6x9AFv
   - SndLogin3__9TProtocolFv
   - send_packed_action__11TBoss4Type3Flll
-  - load_motion__20PlayerActionProviderFllll
+  - load_motion__14TPlyMotionCtrlFllll
   - send_partner_attack_stage_request__10TNpcPlayerFv
   - send_position__12TBoss3VoloptFP10TObjPlayerP3Vecl
   - send_position_update__6TLobbyFv

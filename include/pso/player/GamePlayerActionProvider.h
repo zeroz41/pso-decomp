@@ -4,12 +4,12 @@
 #include "pso/system/BmlResource.h"
 #include "pso/player/PlayerActionProvider.h"
 
-class GamePlayerActionProvider : public PlayerActionProvider {
+class TPlyMotionCtrlGame : public TPlyMotionCtrl {
 public:
     BmlMotionEntry motions[16];
-    GamePlayerActionProvider();
+    TPlyMotionCtrlGame();
     virtual u8 *get_cell_address(s32, s32);
-    virtual ~GamePlayerActionProvider();
+    virtual ~TPlyMotionCtrlGame();
     virtual int load_motions(s32 set);
     virtual int load_motion_set(s32 set, s32 body_type, s32 motion_type);
     virtual const TObjMotionAction *get_motion_actions(s32 body_type, s32 motion_type);
@@ -38,6 +38,6 @@ public:
     virtual BmlMotionEntry *get_current_motion_list();
 };
 
-LAYOUT_ASSERT(GamePlayerActionProvider_size, sizeof(GamePlayerActionProvider) == 0x8C);
+LAYOUT_ASSERT(TPlyMotionCtrlGame_size, sizeof(TPlyMotionCtrlGame) == 0x8C);
 
 #endif

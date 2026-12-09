@@ -247,11 +247,11 @@ s32 ContactSurfaceState::get_contact_surface_type() {
     return has_foot_stamp_flag() ? (s32)CONTACT_SURFACE_TYPE_FOOT_STAMP : (s32)CONTACT_SURFACE_TYPE_NONE;
 }
 
-void *PlayerActionProvider::operator new(size_t size) {
+void *TPlyMotionCtrl::operator new(size_t size) {
     return obj_heap->heap_alloc(size);
 }
 
-void PlayerActionProvider::operator delete(void *p) {
+void TPlyMotionCtrl::operator delete(void *p) {
     obj_heap->heap_free(p);
 }
 

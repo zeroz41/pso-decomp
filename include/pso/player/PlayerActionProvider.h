@@ -39,19 +39,19 @@ public:
 // Bytes of one motion cell of a provider's motion buffer (get_cell_address): one decrypted motion file.
 enum player_motion_cell_size { PLAYER_MOTION_CELL_SIZE = 0x4000 };
 
-// Base of the player action providers (GamePlayerActionProvider,
-// LobbyPlayerActionProvider) that TObjPlayer::init_action_provider creates;
+// Base of the player action providers (TPlyMotionCtrlGame,
+// TPlyMotionCtrlLobby) that TObjPlayer::init_action_provider creates;
 // allocated from obj_heap.
-class PlayerActionProvider {
+class TPlyMotionCtrl {
 public:
     PlayerMotionKey key;
-    PlayerActionProvider();
+    TPlyMotionCtrl();
     s32 get_motion_type();
     s32 get_body_type();
     static void *operator new(size_t size);
     static void operator delete(void *p);
     virtual u8 *get_cell_address(s32, s32);
-    virtual ~PlayerActionProvider();
+    virtual ~TPlyMotionCtrl();
     virtual u8 *get_motion_buffer();
     virtual int load_motions(s32 set);
     virtual int load_motion_set(s32 set, s32 body_type, s32 motion_type);
@@ -143,14 +143,14 @@ public:
 
 extern const char *player_motion_data_filename_ptr;
 
-// player_action_provider_selector picks the class TObjPlayer::init_action_provider
-// creates: 1 = GamePlayerActionProvider, 0 = LobbyPlayerActionProvider. Each scene's
+// ply_motion_ctrl_selector picks the class TObjPlayer::init_action_provider
+// creates: 1 = TPlyMotionCtrlGame, 0 = TPlyMotionCtrlLobby. Each scene's
 // load hook selects one and allocates its motion buffer (the lobby hook selects the
 // game provider when its allocation fails); the release hook frees it and selects 0.
 // New-game setup also selects the game provider (select_game_player_actions).
-extern int player_action_provider_selector;
-int get_player_action_provider_selector();
-void set_player_action_provider_selector(int selector);
+extern int ply_motion_ctrl_selector;
+int get_ply_motion_ctrl_selector();
+void set_ply_motion_ctrl_selector(int selector);
 void select_game_player_actions();
 s32 get_player_action_motion_count();
 s32 is_action_id_none(s32 animation_number);

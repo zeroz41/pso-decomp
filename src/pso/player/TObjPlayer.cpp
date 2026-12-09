@@ -682,10 +682,10 @@ void TObjPlayer::init_battle(void *record) {
 }
 
 void TObjPlayer::init_action_provider() {
-    if (get_player_action_provider_selector() == 1) {
-        action_provider = new GamePlayerActionProvider;
-    } else if (get_player_action_provider_selector() == 0) {
-        action_provider = new LobbyPlayerActionProvider;
+    if (get_ply_motion_ctrl_selector() == 1) {
+        action_provider = new TPlyMotionCtrlGame;
+    } else if (get_ply_motion_ctrl_selector() == 0) {
+        action_provider = new TPlyMotionCtrlLobby;
     }
     pad_33b = 0;
     battle_mode = 0;

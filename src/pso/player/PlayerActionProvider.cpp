@@ -1,4 +1,4 @@
-// PlayerActionProvider, the base of the player action providers: its constructor,
+// TPlyMotionCtrl, the base of the player action providers: its constructor,
 // destructor and key function (get_cell_address), so its table is emitted here.
 #include <string.h>
 #include "pso/system/RlcArchive.h"
@@ -24,11 +24,11 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/quest/TQuestListVM.h"
 
-// This TU's .rodata, .sdata and .sbss: each sits between GamePlayerActionProvider's and
+// This TU's .rodata, .sdata and .sbss: each sits between TPlyMotionCtrlGame's and
 // TWindowSnapShot's sections, padded to an 8-byte unit boundary.
 const char *player_motion_data_filename_ptr = "PlyMotionData.rlc";
 
-int player_action_provider_selector;
+int ply_motion_ctrl_selector;
 
 void read_player_motion(s32 aram_addr, void *dest, s32 size) {
     aram_dma_blocking(2, aram_addr, dest, size);
@@ -90,31 +90,31 @@ s32 PlayerMotionAramEntry::get_aram_addr() {
     return aram_addr;
 }
 
-int PlayerActionProvider::get_motion_count() {
+int TPlyMotionCtrl::get_motion_count() {
     return 0;
 }
 
-void PlayerActionProvider::mark_attack_motions() {}
+void TPlyMotionCtrl::mark_attack_motions() {}
 
-int PlayerActionProvider::get_motion_file(s32, s32, s32) {
+int TPlyMotionCtrl::get_motion_file(s32, s32, s32) {
     return 0;
 }
 
-const s32 *PlayerActionProvider::get_motion_files(s32, s32) {
+const s32 *TPlyMotionCtrl::get_motion_files(s32, s32) {
     return NULL;
 }
 
-u8 *PlayerActionProvider::get_motion_buffer() {
+u8 *TPlyMotionCtrl::get_motion_buffer() {
     return NULL;
 }
 
-u8 *PlayerActionProvider::get_cell_address(s32, s32) {
+u8 *TPlyMotionCtrl::get_cell_address(s32, s32) {
     return NULL;
 }
 
-PlayerActionProvider::PlayerActionProvider() {}
+TPlyMotionCtrl::TPlyMotionCtrl() {}
 
-PlayerActionProvider::~PlayerActionProvider() {}
+TPlyMotionCtrl::~TPlyMotionCtrl() {}
 
 BmlMotionEntry &BmlMotionEntry::operator=(BmlMotionEntry &other) {
     unknown = other.unknown;
@@ -122,7 +122,7 @@ BmlMotionEntry &BmlMotionEntry::operator=(BmlMotionEntry &other) {
     return *this;
 }
 
-s32 PlayerActionProvider::load_action_motion_pairs(s32 set, s32 body_type, s32 motion_type) {
+s32 TPlyMotionCtrl::load_action_motion_pairs(s32 set, s32 body_type, s32 motion_type) {
     PlayerMotionAramEntry entry;
     const s32 *slots;
     s32 i;
@@ -153,7 +153,7 @@ s32 PlayerActionProvider::load_action_motion_pairs(s32 set, s32 body_type, s32 m
     return 1;
 }
 
-s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_addr) {
+s32 TPlyMotionCtrl::load_motion(s32 set, s32 index, s32 size, s32 aram_addr) {
     s32 result;
     s32 aligned;
     QuestDownloadFile *file;
@@ -172,7 +172,7 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
 
 s32 get_player_action_motion_count() {
     s32 selector;
-    selector = get_player_action_provider_selector();
+    selector = get_ply_motion_ctrl_selector();
     switch (selector) {
     case 0:
         return 56;
@@ -187,14 +187,14 @@ void PlayerMotionKey::set_motion_type(s32 motion_type) {
     this->motion_type = motion_type;
 }
 
-void set_player_action_provider_selector(int selector) {
-    player_action_provider_selector = selector;
+void set_ply_motion_ctrl_selector(int selector) {
+    ply_motion_ctrl_selector = selector;
 }
 
-int PlayerActionProvider::matches_motion_key(s32 body_type, s32 motion_type) {
+int TPlyMotionCtrl::matches_motion_key(s32 body_type, s32 motion_type) {
     return key.matches(body_type, motion_type);
 }
 
-void PlayerActionProvider::set_motion_type(s32 motion_type) {
+void TPlyMotionCtrl::set_motion_type(s32 motion_type) {
     key.set_motion_type(motion_type);
 }
