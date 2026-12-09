@@ -31,7 +31,7 @@
 #include "pso/map/TObjMapCsn.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/vector.h"
 #include "pso/render/NinjaUtil.h"

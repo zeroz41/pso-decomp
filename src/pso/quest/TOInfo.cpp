@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraFollow.h"

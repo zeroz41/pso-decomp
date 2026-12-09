@@ -36,7 +36,7 @@ struct NJS_OBJECT;
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
@@ -69,7 +69,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/TObjEnemyCustom.h"

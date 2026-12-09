@@ -7,7 +7,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/system/PadRumble.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
@@ -44,7 +44,7 @@
 #include <ginja/GinjaDrawUtil.h>
 
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include <ginja/DebugFont.h>

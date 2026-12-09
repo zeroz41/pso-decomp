@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECRABARTA_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 class TParticleCtrl;
 

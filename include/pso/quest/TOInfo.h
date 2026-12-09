@@ -1,7 +1,7 @@
-#ifndef PSO_QUEST_TOQUESTTALKBASE_H
-#define PSO_QUEST_TOQUESTTALKBASE_H
+#ifndef PSO_QUEST_TOINFO_H
+#define PSO_QUEST_TOINFO_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct QuestObjectEntry;
 

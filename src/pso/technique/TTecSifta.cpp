@@ -1,8 +1,8 @@
 #include "types.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecSifta.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TTecLuker.h"

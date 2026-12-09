@@ -5,7 +5,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -17,7 +17,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/enemy/flower/TObjEneRe2Flower.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/TObjEnemy.h"

@@ -2,7 +2,7 @@
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/boss/dragon/TBoss1DragonEffTail.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -15,7 +15,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/DebugFont.h>
 
 const char *TBoss1DragonEffTail::name = "TBoss1DragonEffTail";

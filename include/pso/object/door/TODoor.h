@@ -1,7 +1,7 @@
-#ifndef PSO_OBJECT_DOOR_TODOORBASE_H
-#define PSO_OBJECT_DOOR_TODOORBASE_H
+#ifndef PSO_OBJECT_DOOR_TODOOR_H
+#define PSO_OBJECT_DOOR_TODOOR_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 // The base of the switch-locked doors (TODoorAncient*, TODoorCave*,
 // TODoorMachine*, TODoorFourLight*, TODoorJungleMain, TObjDoorJung,

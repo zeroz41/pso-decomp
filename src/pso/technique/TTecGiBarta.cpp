@@ -13,7 +13,7 @@
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/technique/TTecBarta.h"
 #include "pso/technique/TTecAnti.h"

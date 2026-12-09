@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT06_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct NJS_TEXLIST;
 

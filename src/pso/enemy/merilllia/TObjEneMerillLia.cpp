@@ -7,9 +7,9 @@
 #include "types.h"
 #include "pso/system/AreaSound.h"
 #include <ginja/ChunkModelDraw.h>
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/merilllia/TObjEneMerillLia.h"
@@ -47,7 +47,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/math/ScratchVectors.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"

@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct NJS_OBJECT;
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
 class TAttackTraceStrip;

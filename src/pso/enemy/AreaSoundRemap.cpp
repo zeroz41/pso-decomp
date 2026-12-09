@@ -2,7 +2,7 @@
 #include "pso/map/Episode.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 AreaSoundRemapEntry area_sound_remap_table_a[] = {
     { -1, 0 }, { 0, 0 },  { 0, 0 },  { 11, 34 }, { 11, 34 }, { -1, 0 }, { -1, 0 },  { -1, 0 },  { -1, 0 },  { -1, 0 },

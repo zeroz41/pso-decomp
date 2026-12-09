@@ -10,7 +10,7 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 

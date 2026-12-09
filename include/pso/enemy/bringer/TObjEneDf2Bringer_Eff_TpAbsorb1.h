@@ -1,7 +1,7 @@
 #ifndef PSO_ENEMY_BRINGER_TOBJENEDF2BRINGER_EFF_TPABSORB1_H
 #define PSO_ENEMY_BRINGER_TOBJENEDF2BRINGER_EFF_TPABSORB1_H
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class AreaAttackHistory;
 

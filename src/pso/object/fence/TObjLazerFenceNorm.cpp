@@ -19,7 +19,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/object/switch/TSwitch.h"
 #include "pso/render/GinjaTexture.h"

@@ -2,7 +2,7 @@
 #define PSO_ENEMY_TOBJENEMY_H
 #include "types.h"
 #include "pso/enemy/EnemyStateRecord.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct player_stats;
 struct EnemyPlacement;

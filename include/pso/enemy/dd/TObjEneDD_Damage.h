@@ -1,8 +1,8 @@
-#ifndef PSO_OBJECT_BASE_TATTACKCOLLIDER_H
-#define PSO_OBJECT_BASE_TATTACKCOLLIDER_H
+#ifndef PSO_ENEMY_DD_TOBJENEDD_DAMAGE_H
+#define PSO_ENEMY_DD_TOBJENEDD_DAMAGE_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/AreaAttackContact.h"
 
 class AreaAttackHistory;

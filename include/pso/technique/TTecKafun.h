@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/base/AttackKind.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 struct TTecKafun : public TTecBomb {
     virtual ~TTecKafun();

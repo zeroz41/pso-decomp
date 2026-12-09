@@ -3,7 +3,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecZarua.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 #include <stddef.h>
 

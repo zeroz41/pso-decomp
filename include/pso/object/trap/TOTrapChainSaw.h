@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TObjPlayer;
 struct NJS_OBJECT;

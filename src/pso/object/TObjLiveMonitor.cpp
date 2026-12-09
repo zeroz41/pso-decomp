@@ -29,7 +29,7 @@
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/CameraCapture.h"
 #include "AngleUnits.h"

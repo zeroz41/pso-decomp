@@ -18,8 +18,8 @@
 
 #include "types.h"
 #include "pso/system/AreaSound.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/enemy/beast/TObjEneZako.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
@@ -58,7 +58,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"

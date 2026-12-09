@@ -7,7 +7,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/player/PlayerSlots.h"

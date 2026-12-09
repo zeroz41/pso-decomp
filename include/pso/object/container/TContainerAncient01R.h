@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct QuestObjectEntry;
 

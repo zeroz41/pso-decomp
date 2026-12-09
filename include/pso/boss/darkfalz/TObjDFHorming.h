@@ -2,7 +2,7 @@
 #define PSO_BOSS_DARKFALZ_TOBJDFHORMING_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <dolphin/mtx.h>
 #include <stddef.h>
 

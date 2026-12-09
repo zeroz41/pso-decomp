@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/TWindowMessage.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/enemy/BattleParamTables.h"

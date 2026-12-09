@@ -42,7 +42,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixTransforms.h>
 #include "pso/render/model_render_state.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"

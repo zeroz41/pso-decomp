@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/item/TItem.h"
 #include "pso/item/item_pmt.h"
 #include <ginja/ChunkMaterialState.h>

@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORMACHINE02_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/system/NinjaTypes.h"
 
 struct NJS_TEXLIST;

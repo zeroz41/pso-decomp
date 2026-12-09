@@ -9,7 +9,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
@@ -56,7 +56,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>

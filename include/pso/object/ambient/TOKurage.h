@@ -2,7 +2,7 @@
 #define PSO_OBJECT_AMBIENT_TOKURAGE_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/system/NinjaTypes.h"
 
 struct NJS_MOTION;

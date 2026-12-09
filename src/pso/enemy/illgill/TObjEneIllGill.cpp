@@ -16,7 +16,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/illgill/TObjEneIllGill.h"
@@ -42,7 +42,7 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/TRaderMapCore.h"

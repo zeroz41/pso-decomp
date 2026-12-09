@@ -14,7 +14,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include "pso/enemy/wolf/TObjEneBm5WolfHelpers.h"
@@ -40,7 +40,7 @@
 #include <ginja/TextureState.h>
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjCGrass.h"
 #include "pso/render/BlobShadow.h"
 #include "pso/render/render_util.h"

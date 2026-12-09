@@ -27,7 +27,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/client_id.h"

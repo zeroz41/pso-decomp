@@ -11,7 +11,7 @@
 #include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/container/TObjContainerJungEnemy.h"
 
 #include "pso/object/container/TObjContainerIdoBase.h"

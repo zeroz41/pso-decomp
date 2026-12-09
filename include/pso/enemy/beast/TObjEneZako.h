@@ -1,5 +1,5 @@
-#ifndef PSO_ENEMY_BEAST_TOBJENEBEASTBASE_H
-#define PSO_ENEMY_BEAST_TOBJENEBEASTBASE_H
+#ifndef PSO_ENEMY_BEAST_TOBJENEZAKO_H
+#define PSO_ENEMY_BEAST_TOBJENEZAKO_H
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 

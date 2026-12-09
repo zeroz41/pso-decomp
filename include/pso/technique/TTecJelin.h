@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECJELIN_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/player/TargetCursorList.h"
 
 struct TTecJelin : public TTecBomb {

@@ -2,7 +2,7 @@
 #define PSO_BOSS_GOLDRAGON_TBOSS8DRAGONEFFTAIL_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class AreaAttackHistory;
 class TBoss8Dragon;

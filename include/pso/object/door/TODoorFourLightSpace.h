@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct QuestObjectEntry;
 

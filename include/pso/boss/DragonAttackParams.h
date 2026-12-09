@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/AreaAttackContact.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <stddef.h>
 
 // The area attack block TObjEneDD::setup_instance delivers. radius sizes the hit body (above 100 the attack goes

@@ -31,7 +31,7 @@ struct NJS_OBJECT;
 #include "pso/map/FloorArea.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/item/mag/TItemMag.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/item/item_param.h"

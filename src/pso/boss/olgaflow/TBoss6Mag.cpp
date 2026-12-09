@@ -16,11 +16,11 @@
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>

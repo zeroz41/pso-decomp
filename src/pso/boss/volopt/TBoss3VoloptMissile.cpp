@@ -10,7 +10,7 @@
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/system/vector.h"
@@ -27,7 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

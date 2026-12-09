@@ -5,8 +5,8 @@
 #include "pso/technique/TTecReverserEff.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecBomb.h"
+#include "pso/technique/TTecShoot.h"
 
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 

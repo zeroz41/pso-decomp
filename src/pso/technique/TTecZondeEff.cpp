@@ -16,7 +16,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/DebugFont.h>

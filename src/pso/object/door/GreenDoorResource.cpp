@@ -10,7 +10,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/galgryphon/Boss5CommonResource.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"

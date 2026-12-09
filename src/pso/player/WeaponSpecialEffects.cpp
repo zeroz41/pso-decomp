@@ -24,7 +24,7 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
 #include "pso/player/WeaponSpecialEffects.h"

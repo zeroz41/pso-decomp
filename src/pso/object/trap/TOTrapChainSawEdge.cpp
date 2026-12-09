@@ -28,7 +28,7 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 
@@ -40,7 +40,7 @@
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 

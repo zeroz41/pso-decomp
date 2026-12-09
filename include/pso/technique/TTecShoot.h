@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECSHOT_H
-#define PSO_TECHNIQUE_TTECSHOT_H
+#ifndef PSO_TECHNIQUE_TTECSHOOT_H
+#define PSO_TECHNIQUE_TTECSHOOT_H
 #include <stddef.h>
 #include "types.h"
 #include "pso/effect/TEffect.h"

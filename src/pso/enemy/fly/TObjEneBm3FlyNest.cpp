@@ -12,14 +12,14 @@
 #include "types.h"
 #include "pso/enemy/fly/TObjEneBm3FlyNest_CarryFly.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/fly/TObjEneBm3Fly.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include <ginja/ProjectedStripDraw.h>

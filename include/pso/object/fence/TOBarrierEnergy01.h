@@ -2,7 +2,7 @@
 #define PSO_OBJECT_FENCE_TOBARRIERENERGY01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 // The laser guard (bm_fs_obj_lazerguard.bml): a switch-locked energy barrier
 // that hums while it stands and swaps to its "open" texture list when its lock

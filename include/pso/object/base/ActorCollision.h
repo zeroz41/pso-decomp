@@ -5,7 +5,7 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 
 struct Vec;
 class TObjAction;

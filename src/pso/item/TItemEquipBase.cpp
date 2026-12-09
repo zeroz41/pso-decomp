@@ -11,7 +11,7 @@
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/vector.h"

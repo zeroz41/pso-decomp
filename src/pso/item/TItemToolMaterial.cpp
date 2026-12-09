@@ -3,7 +3,7 @@
 #include "pso/item/TItemToolMaterial.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/item_create.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
 #include "pso/item/ItemType.h"

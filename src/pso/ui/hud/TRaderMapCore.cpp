@@ -63,7 +63,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/RadarMapData.h"
 #include "pso/system/scene/TSceneMaterial.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/TWindowKeyBoardHard.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/FileExtension.h"

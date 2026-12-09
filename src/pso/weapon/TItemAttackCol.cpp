@@ -16,7 +16,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/system/task/TObject.h"

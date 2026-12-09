@@ -5,7 +5,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/GinjaMaterial.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/ChunkMaterialState.h>

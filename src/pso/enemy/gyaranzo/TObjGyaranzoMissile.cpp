@@ -24,8 +24,8 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/render/model_render_state.h"

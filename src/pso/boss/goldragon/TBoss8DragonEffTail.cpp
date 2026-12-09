@@ -6,7 +6,7 @@
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/boss/goldragon/TBoss8DragonEffTail.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
@@ -18,7 +18,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 #include "pso/enemy/AttackTargetHistory.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/dragon/TBoss1DragonEffTail.h"
 #include "pso/render/GinjaTexture.h"

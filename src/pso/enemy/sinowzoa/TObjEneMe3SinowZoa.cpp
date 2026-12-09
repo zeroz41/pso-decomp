@@ -38,7 +38,7 @@
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include <ginja/MotionContext.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <stddef.h>
@@ -61,7 +61,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
 #include "AngleUnits.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/GinjaView.h>
 
 #include "pso/player/PlayerAttackParams.h"

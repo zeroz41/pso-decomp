@@ -4,7 +4,7 @@
 #include "pso/effect/photon/TPhotonLaser.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/photon/TPhotonLeilla.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"

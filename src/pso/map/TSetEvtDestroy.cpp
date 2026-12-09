@@ -1,7 +1,7 @@
 #include "pso/enemy/TEnemyTaskList.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/item/drop/TItemDrop.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/TSetManager.h"
 #include "pso/system/EventShuffleTable.h"

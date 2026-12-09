@@ -20,7 +20,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MemoryMove.h>
 #include <ginja/TextureLoad.h>
 #include "pso/quest/GlobalNewDelete.h"

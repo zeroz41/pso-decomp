@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 struct TechniqueParams;
 

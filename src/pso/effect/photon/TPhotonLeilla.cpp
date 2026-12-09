@@ -36,7 +36,7 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/model_render_state.h"
 
 StripBufferPair *leilla_photon_buffer_pair;

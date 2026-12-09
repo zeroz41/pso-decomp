@@ -55,7 +55,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/ui/window/TWindowCheckBox.h"
 #include "pso/ui/window/WindowLayout.h"

@@ -1,6 +1,6 @@
 #ifndef PSO_TECHNIQUE_BAND_SOUND_H
 #define PSO_TECHNIQUE_BAND_SOUND_H
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundRequests.h"
 

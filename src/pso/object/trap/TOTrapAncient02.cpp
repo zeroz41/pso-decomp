@@ -5,7 +5,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/trap/TOTrap.h"
 #include "pso/object/trap/TOTrapAncient02.h"
 #include "pso/object/trap/TOTrapAncient02R.h"
@@ -13,7 +13,7 @@
 #include <ginja/TextureState.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"

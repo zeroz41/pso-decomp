@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "pso/enemy/AreaAttackContact.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 struct TObjEneRe2Flower;
 class TParticleCtrl;

@@ -6,7 +6,7 @@
 #include "pso/item/TItem.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TPlyDispData.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>

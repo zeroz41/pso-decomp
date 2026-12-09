@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponImperialPick.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"

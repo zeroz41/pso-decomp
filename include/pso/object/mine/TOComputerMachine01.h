@@ -2,7 +2,7 @@
 #define PSO_OBJECT_MINE_TOCOMPUTERMACHINE01_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 
 // The Mines' research computer: four screens scroll their textures, and it

@@ -2,7 +2,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 #include "pso/system/vector.h"
 #include "pso/technique/TTecReverser.h"
@@ -11,7 +11,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"

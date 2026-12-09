@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/fence/TOFenceBase.h"
+#include "pso/object/fence/TOFence.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/TextureState.h>

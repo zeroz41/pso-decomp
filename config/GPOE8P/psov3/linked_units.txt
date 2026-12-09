@@ -338,7 +338,7 @@ pso/effect/TEffIndirectCtrl.cpp
 pso/effect/TEffStarLight2D.cpp
 pso/effect/TEffect.cpp
 pso/technique/TTecMegidCharge.cpp
-pso/technique/TTecShot.cpp
+pso/technique/TTecShoot.cpp
 NetDispatcher.c
 pso/network/PSOV3Encryption.cpp
 pso/network/PSOV3EncryptionTCP.cpp
@@ -356,7 +356,7 @@ pso/enemy/balclaw/TObjEneBalClaw.cpp
 pso/enemy/balclaw/TObjEneBalClawBody.cpp
 pso/enemy/balclaw/TObjEneBalClawClaw.cpp
 pso/enemy/beast/TObjEneBeast.cpp
-pso/enemy/beast/TObjEneBeastBase.cpp
+pso/enemy/beast/TObjEneZako.cpp
 pso/enemy/fly/TObjEneBm3Fly.cpp
 pso/enemy/fly/TObjEneBm3FlyNest.cpp
 pso/enemy/gibon/GibonData.cpp
@@ -840,7 +840,7 @@ pso/object/door/TODoorAncient06.cpp
 pso/object/door/TODoorAncient07.cpp
 pso/object/door/TODoorAncient08.cpp
 pso/object/door/TODoorAncient09.cpp
-pso/object/door/TODoorBase.cpp
+pso/object/door/TODoor.cpp
 pso/object/door/TODoorCave01.cpp
 pso/object/door/TODoorCave02.cpp
 pso/object/door/TODoorCave03.cpp
@@ -859,7 +859,7 @@ pso/object/fence/TOFenceAncient01.cpp
 pso/object/fence/TOFenceAncient02.cpp
 pso/object/fence/TOFenceAncient03.cpp
 pso/object/fence/TOFenceAncient04.cpp
-pso/object/fence/TOFenceBase.cpp
+pso/object/fence/TOFence.cpp
 pso/object/jungle/TOGrassJungle.cpp
 pso/object/cave/TOHangceilingCave01.cpp
 pso/object/mine/TOHangerMachine01.cpp
@@ -883,7 +883,7 @@ pso/object/trap/TOMineIcon04.cpp
 pso/object/mine/TOMonitorMachine01.cpp
 pso/object/ruins/TOMonumentAncient01.cpp
 pso/object/ruins/TOMonumentAncient02.cpp
-pso/quest/TOQuestTalkBase.cpp
+pso/quest/TOInfo.cpp
 pso/object/cave/TORainbowCave01.cpp
 pso/object/cave/TORevlightCave01.cpp
 pso/object/cave/TORockCave.cpp
@@ -1216,7 +1216,7 @@ pso/npc/TObjNpcSoldierBase.cpp
 pso/npc/TObjNpcSoldierMacho.cpp
 pso/npc/TObjNpcSoutokufu.cpp
 pso/object/city/TObjCityDoorBase.cpp
-pso/object/city/TObjCitySeasonBase.cpp
+pso/object/city/TObjCity_Season_Base.cpp
 pso/object/city/CityVerticalModel.cpp
 pso/object/lobby/LobbyGoGoBall.cpp
 pso/object/lobby/TObjPathObj.cpp
@@ -1278,7 +1278,7 @@ pso/object/lobby/TObjLobbyMain.cpp
 pso/object/TObjLuker.cpp
 pso/object/DisplayNames.cpp
 pso/map/TObjMapCsn.cpp
-pso/object/base/TObjMapObject.cpp
+pso/object/base/TOBase.cpp
 pso/object/warp/TObjMapWarpAncient.cpp
 pso/object/TObjMesBase.cpp
 pso/object/ambient/TObjMistCtrl.cpp
@@ -1330,7 +1330,7 @@ pso/ui/city/JudgeItem.cpp
 pso/weapon/TItemWeaponFist.cpp
 pso/player/TObjPlayerAccessors.cpp
 pso/player/TObjPlayerSet.cpp
-pso/object/base/TObjChara.cpp
+pso/object/base/TObjAction.cpp
 pso/boss/derolle/TBoss2BreakUp.cpp
 pso/boss/derolle/RandomAngle.cpp
 pso/player/TObjPlayerDemoMode.cpp
@@ -1342,7 +1342,7 @@ pso/enemy/nanodrago/TObjNanoDragoTargetedBeam.cpp
 pso/render/GinjaTextureEntryCopy.cpp
 pso/render/AltModel.cpp
 pso/object/TObjHMS_EZRope_Player.cpp
-pso/object/base/TObjCollidable.cpp
+pso/object/base/TObjColli.cpp
 pso/player/TObjPlayer.cpp
 pso/player/PlayerTrapCounts.cpp
 pso/player/TObjPlayerActions.cpp
@@ -1419,7 +1419,7 @@ pso/system/THeap.cpp
 pso/system/TMemberCheck.cpp
 pso/ui/font/TNECFontEORFunction.cpp
 pso/map/TSetEvtDestroy.cpp
-pso/object/base/TObjCharaData.cpp
+pso/object/base/TObjActionData.cpp
 pso/ui/frontend/TAdADXlogo.cpp
 pso/ui/frontend/TAdAgreementBaseGC.cpp
 pso/ui/frontend/TAdBackGC.cpp
@@ -1565,7 +1565,7 @@ pso/item/shop/ShopSinglePurchase.cpp
 pso/player/OtherPlayersHold.cpp
 pso/ui/chat/ChatKeyword.cpp
 pso/system/ToUpperLatin1.cpp
-pso/technique/TTecCircle.cpp
+pso/technique/TTecBomb.cpp
 pso/system/save/CardFileChannel.cpp
 pso/ui/window/TWindowAddition.cpp
 pso/ui/window/TWindowChoiceSetting.cpp
@@ -1683,7 +1683,7 @@ pso/weapon/TItemWeaponBringersRifle.cpp
 pso/weapon/TItemWeaponTwinChakram.cpp
 pso/weapon/TItemWeaponChainSawd.cpp
 pso/weapon/TItemWeaponHandgun.cpp
-pso/object/base/TAttackCollider.cpp
+pso/enemy/dd/TObjEneDD_Damage.cpp
 NetworkRuntime.c
 NetworkThreadRuntime.c
 pso/object/ambient/TObjFish.cpp

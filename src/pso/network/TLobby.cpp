@@ -86,7 +86,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/network/NetworkConnect.h"
 #include "pso/map/Episode.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/frontend/TTitleScene.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/player/TObjPlayerCreate.h"

@@ -2,7 +2,7 @@
 #define PSO_OBJECT_LOBBY_TOBJSUISOULOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TParticleCtrl;
 

@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 // The ruins door (bm_fe_obj_o_door01l.bml). Closed, it draws its frame and
 // three glowing panels by hand; opening and closing play its motion. The

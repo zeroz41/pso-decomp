@@ -10,8 +10,8 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/technique/TTecShot.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecShoot.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecPlayerInfluence.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/player/TObjPlayer.h"
@@ -26,7 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "ArrayCount.h"
 
 static const f32 actor_light_one[1] = { 1.0f };

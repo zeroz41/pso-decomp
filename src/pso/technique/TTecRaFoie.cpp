@@ -1,10 +1,10 @@
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlAccessors.h"
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/technique/TTecRaFoie.h"

@@ -2,7 +2,7 @@
 #define PSO_EFFECT_PHOTON_TPHOTONLASER_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 class TParticleCtrl;
 

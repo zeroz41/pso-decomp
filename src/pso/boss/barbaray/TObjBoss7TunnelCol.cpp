@@ -27,7 +27,7 @@
 #include "pso/boss/barbaray/Boss7CommonResource.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

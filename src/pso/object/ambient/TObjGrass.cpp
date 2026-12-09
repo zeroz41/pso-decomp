@@ -22,8 +22,8 @@
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/DebugFont.h>
 
@@ -64,7 +64,7 @@
 #include "pso/network/client_id.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/ActorCollision.h"

@@ -20,7 +20,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>

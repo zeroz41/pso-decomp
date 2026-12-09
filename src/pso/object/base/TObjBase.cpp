@@ -8,10 +8,10 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include <stddef.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/EntityId.h"

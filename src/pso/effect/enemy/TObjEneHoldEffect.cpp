@@ -11,7 +11,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjBase.h"

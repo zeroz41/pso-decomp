@@ -12,7 +12,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleBallistic.h"
 #include "pso/effect/particle/TParticleRadial.h"

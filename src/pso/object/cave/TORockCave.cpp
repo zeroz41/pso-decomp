@@ -38,7 +38,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "ArrayCount.h"
 
 extern const char *bm_o_rock_cave01_motion_names[1];

@@ -16,7 +16,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/effect/TBreakUpMdl.h"
@@ -55,7 +55,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>

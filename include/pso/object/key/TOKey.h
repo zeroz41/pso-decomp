@@ -2,7 +2,7 @@
 #define PSO_OBJECT_KEY_TOKEY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/network/protocol/protocol_types.h"
 
 // What pressing a key does (TOKey::mode).

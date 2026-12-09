@@ -8,7 +8,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 struct BmlMotionEntry;
 
 // One entry of TObjMotion::action_table: what an action plays and how.

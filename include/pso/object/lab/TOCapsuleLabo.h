@@ -2,7 +2,7 @@
 #define PSO_OBJECT_LAB_TOCAPSULELABO_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 

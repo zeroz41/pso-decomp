@@ -2,7 +2,7 @@
 #define PSO_BOSS_DRAGON_TBOSS1DRAGONEFFTAIL_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/system/vector.h"
 
 class AreaAttackHistory;

@@ -15,7 +15,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"

@@ -13,12 +13,12 @@
 #include "pso/math/FloatRounding.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"

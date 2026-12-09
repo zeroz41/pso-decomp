@@ -15,7 +15,7 @@
 #include "pso/ui/window/TWindowFukidasi.h"
 #include "pso/ui/window/WindowCtrlCallback.h"
 #include "pso/ui/window/TWindowBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <stddef.h>
 #include "pso/ui/chat/TWindowChat.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -41,7 +41,7 @@
 #include "pso/system/ControllerInput.h"
 #include <ginja/AngleLookup.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/TWindowPartyStatus.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TWindowMessageLog.h"

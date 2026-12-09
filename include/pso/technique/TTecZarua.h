@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECZARUA_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/player/TargetCursorList.h"
 
 struct TTecZarua : public TTecBomb {

@@ -1,6 +1,6 @@
 #ifndef PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
 #define PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixTransforms.h>

@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "types.h"
 #include "pso/enemy/AreaAttackContact.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
 class TObjEneBm9Mericarol;

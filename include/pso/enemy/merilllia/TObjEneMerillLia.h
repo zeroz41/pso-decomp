@@ -2,7 +2,7 @@
 #define PSO_ENEMY_MERILLLIA_TOBJENEMERILLLIA_H
 
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
 // The row of merill_lia_battle_movement_params a Merill Lia's subtype picks (what

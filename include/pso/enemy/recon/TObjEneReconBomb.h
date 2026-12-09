@@ -2,7 +2,7 @@
 #define PSO_ENEMY_RECON_TOBJENERECONBOMB_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct BmlResource;
 

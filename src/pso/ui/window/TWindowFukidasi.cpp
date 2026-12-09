@@ -1,7 +1,7 @@
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "types.h"
@@ -25,7 +25,7 @@
 #include "pso/ui/window/WindowTextDraw.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/AngleLookup.h>
 #include "pso/ui/window/TWindowSubComCard.h"

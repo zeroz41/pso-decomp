@@ -6,7 +6,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/AttackKind.h"

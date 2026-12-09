@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECGIZONDE_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/player/TargetCursorList.h"
 
 struct TTecGiZonde : public TTecShoot {

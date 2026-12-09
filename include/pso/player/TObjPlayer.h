@@ -25,7 +25,7 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerStats.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/RenderMaterialState.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/PlayerGuildCardTag.h"

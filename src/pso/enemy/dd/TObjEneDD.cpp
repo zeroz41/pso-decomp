@@ -52,7 +52,7 @@ extern const f32 view_detail_near_depth = 155.0f;
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/model_render_state.h"
 
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 #include <stddef.h>
 extern "C" {
@@ -80,7 +80,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/network/TProtocol.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "ArrayCount.h"

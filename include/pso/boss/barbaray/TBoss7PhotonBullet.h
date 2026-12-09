@@ -2,7 +2,7 @@
 #define PSO_BOSS_BARBARAY_TBOSS7PHOTONBULLET_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class TParticleCtrl;
 

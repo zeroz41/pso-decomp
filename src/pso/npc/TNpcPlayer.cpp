@@ -7,7 +7,7 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/system/ResourceFile.h"
 #include "pso/network/TGameProtocol.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/technique/TechniqueId.h"
 #include "types.h"
@@ -47,7 +47,7 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"

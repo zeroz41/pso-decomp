@@ -5,10 +5,10 @@
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
 
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_Bomb.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"

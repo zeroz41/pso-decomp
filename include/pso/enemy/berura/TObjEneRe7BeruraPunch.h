@@ -2,7 +2,7 @@
 #define PSO_ENEMY_BERURA_TOBJENERE7BERURAPUNCH_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/render/MaterialShadeFade.h"
 
 class TParticleCtrl;

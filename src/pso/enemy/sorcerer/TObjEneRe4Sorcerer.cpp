@@ -16,7 +16,7 @@
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/object/base/TObjMotion.h"
 
@@ -44,7 +44,7 @@
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include "types.h"
 #include "pso/system/SoundEffect.h"

@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECMEGID_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 struct TTecMegid : public TTecShoot {
     static const char *class_name;

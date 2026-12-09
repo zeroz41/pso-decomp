@@ -20,7 +20,7 @@ struct NJS_MOTION;
 
 #include "pso/object/base/TObjMotion.h"
 
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 #include "pso/object/key/TOKeyJungleMain.h"
 
@@ -38,7 +38,7 @@ struct NJS_MOTION;
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/MatrixStack.h>
 

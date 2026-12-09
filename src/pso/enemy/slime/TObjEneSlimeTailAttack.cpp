@@ -19,7 +19,7 @@ struct NJS_OBJECT;
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/enemy/slime/SlimeAnimationState.h"
 #include <ginja/ChunkModelNodeCallback.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -48,7 +48,7 @@ struct NJS_OBJECT;
 #include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/CsnQuery.h"

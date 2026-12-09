@@ -14,7 +14,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/enemy/recon/TObjEneRecon.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -37,7 +37,7 @@
 #include "pso/enemy/recon/TObjEneRecobox.h"
 #include "pso/enemy/recon/TObjEneReconBomb.h"
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaReal.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/TObjEnemyColorFade.h"

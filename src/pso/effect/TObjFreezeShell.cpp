@@ -14,7 +14,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/vector.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"

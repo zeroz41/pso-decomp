@@ -12,9 +12,9 @@
 
 #include "pso/system/vector.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 
 #include "pso/object/TObjControl.h"
 
@@ -46,7 +46,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/font/TFontSmallTask.h"

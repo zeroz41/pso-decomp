@@ -2,7 +2,7 @@
 #define PSO_OBJECT_RUINS_TOMONUMENTANCIENT01_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 
 // The Ruins' stone tablet: the stone, then its crystal and its letters drawn

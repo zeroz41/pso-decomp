@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/hud/CollisionBodyFlags.h"
 #include "pso/object/base/EntityId.h"

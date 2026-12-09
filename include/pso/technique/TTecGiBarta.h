@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECGIBARTA_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 class TParticleCtrl;
 

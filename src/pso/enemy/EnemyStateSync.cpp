@@ -118,7 +118,7 @@
 #include "pso/object/ambient/TObjGrass.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/LegacyEnemyKill.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/object/TDeadSpot.h"

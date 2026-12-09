@@ -49,7 +49,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

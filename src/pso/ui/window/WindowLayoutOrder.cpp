@@ -7,7 +7,7 @@
 #include "pso/ui/window/WindowLayoutCamera2Data.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/WindowLayout.h"
 
 f32 TWindowBase::get_scale() {

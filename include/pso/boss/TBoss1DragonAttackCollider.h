@@ -1,7 +1,7 @@
 #ifndef PSO_BOSS_TBOSS1DRAGONATTACKCOLLIDER_H
 #define PSO_BOSS_TBOSS1DRAGONATTACKCOLLIDER_H
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class TBoss1DragonAttackCollider : public TObjEneDD_Damage {
 public:

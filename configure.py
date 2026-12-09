@@ -500,7 +500,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # the ctor loads each .rodata table with its own lis/addi: -pool off.
     "pso/ui/frontend/TAdSelectGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -pool off: vfunc_13 reaches each of its debug strings by symbol (lis/addi per string).
-    "pso/object/city/TObjCitySeasonBase.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/city/TObjCity_Season_Base.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TEnding: start_ending_scene reaches each .rodata object with its own lis/addi.
     "pso/system/scene/TEnding.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TAdEnterBaseGC (+5 folded parts): draw_masked_password_field reaches each .rodata object with its own lis/addi.
@@ -590,7 +590,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/map/CsnQuery.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/TObjChip.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/TObjTombstone.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/object/base/TObjChara.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/object/base/TObjAction.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/ending/TObjOnlineEndingHexLine.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/challenge/TChallenge4P.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/charcreate/TChCrLoadReq.cpp": {"mw_version": "GC/1.3.2"},

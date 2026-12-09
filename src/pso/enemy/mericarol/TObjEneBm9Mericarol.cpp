@@ -18,7 +18,7 @@
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/TextureState.h>
 #include "pso/render/RenderFadeState.h"
 #include "pso/render/render_util.h"
@@ -42,7 +42,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"

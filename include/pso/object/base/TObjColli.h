@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_BASE_TOBJCOLLIDABLE_H
-#define PSO_OBJECT_BASE_TOBJCOLLIDABLE_H
+#ifndef PSO_OBJECT_BASE_TOBJCOLLI_H
+#define PSO_OBJECT_BASE_TOBJCOLLI_H
 
 #include "types.h"
 #include <stddef.h>

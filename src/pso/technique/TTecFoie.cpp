@@ -11,7 +11,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"

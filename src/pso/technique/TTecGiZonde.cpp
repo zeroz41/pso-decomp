@@ -9,7 +9,7 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"

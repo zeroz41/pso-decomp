@@ -10,7 +10,7 @@
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/network/protocol/choice_search.h"
@@ -18,7 +18,7 @@
 
 #include "types.h"
 #include "pso/ui/window/TWindowMainMenu.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"

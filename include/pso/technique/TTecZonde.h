@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 struct TTecZonde : public TTecShoot {
     TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level);

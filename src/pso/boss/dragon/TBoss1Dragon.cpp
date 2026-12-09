@@ -45,7 +45,7 @@ struct NJS_OBJECT;
 #include <ginja/DebugFont.h>
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
@@ -79,7 +79,7 @@ struct NJS_OBJECT;
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
 #include <ginja/MatrixOps.h>
@@ -276,7 +276,7 @@ static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/camera/TCameraScripted.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
 extern "C" {

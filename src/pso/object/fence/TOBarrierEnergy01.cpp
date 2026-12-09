@@ -19,7 +19,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 const char *bm_fs_obj_lazerguard_model_names[3] = {
     "fe_obj_laz_guard_moto.gj",

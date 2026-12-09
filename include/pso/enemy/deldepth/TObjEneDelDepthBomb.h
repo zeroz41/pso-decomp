@@ -2,7 +2,7 @@
 #define PSO_ENEMY_DELDEPTH_TOBJENEDELDEPTHBOMB_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct TObjEneDelDepthBomb : public TObjAction {
     TObjEneDelDepthBomb(struct TObjEneDelDepth *parent, TObjAction *source, const Vec *position, s32 level);

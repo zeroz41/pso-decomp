@@ -46,13 +46,13 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/DebugFont.h>
 #include "pso/enemy/saver/SaverLifecycle.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>

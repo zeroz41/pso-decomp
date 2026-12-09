@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECGIFOIE_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>

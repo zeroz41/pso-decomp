@@ -19,7 +19,7 @@
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>

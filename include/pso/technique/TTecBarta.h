@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/technique/TechniqueEmitterTable.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 struct TechniqueParticleEmitter;
 

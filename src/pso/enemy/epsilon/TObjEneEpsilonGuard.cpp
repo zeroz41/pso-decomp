@@ -12,7 +12,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
@@ -37,7 +37,7 @@ struct NJS_OBJECT;
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"

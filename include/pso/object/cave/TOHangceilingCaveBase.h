@@ -1,7 +1,7 @@
 #ifndef PSO_OBJECT_CAVE_TOHANGCEILINGCAVEBASE_H
 #define PSO_OBJECT_CAVE_TOHANGCEILINGCAVEBASE_H
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/Difficulty.h"
 
 // Base of the TOHangceilingCave01 hanging-ceiling objects.

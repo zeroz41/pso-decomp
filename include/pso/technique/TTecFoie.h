@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECFOIE_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/technique/TechniqueEmitterTable.h"
 #include "pso/technique/TechniqueLevelTier.h"
 

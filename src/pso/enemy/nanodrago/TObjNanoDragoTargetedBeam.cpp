@@ -12,7 +12,7 @@
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
@@ -20,7 +20,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "AngleUnits.h"

@@ -13,7 +13,7 @@
 #include "pso/enemy/morfos/TObjEneMorfos.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
 extern "C" {

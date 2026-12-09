@@ -19,7 +19,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/gee/TObjEneMe1GeeLeader.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/gee/TObjEneMe1Gee.h"
@@ -53,7 +53,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/AltModel.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"

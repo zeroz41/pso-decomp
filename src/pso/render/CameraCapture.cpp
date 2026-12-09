@@ -15,7 +15,7 @@
 #include <dolphin/gx/GXLighting.h>
 #include <dolphin/gx/GXVert.h>
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/CameraCapture.h"
 #include <ginja/ScreenPrimitiveDraw.h>

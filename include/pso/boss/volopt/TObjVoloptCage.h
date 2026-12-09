@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 // The cage Vol Opt traps a player in: it rises out of the floor (RISE), holds the
 // player (CAPTURE), can be hit (HIT) and breaks apart (BREAKUP).

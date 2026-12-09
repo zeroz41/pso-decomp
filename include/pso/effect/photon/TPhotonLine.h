@@ -2,7 +2,7 @@
 #define PSO_EFFECT_PHOTON_TPHOTONLINE_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <stddef.h>
 
 // What a photon blast passes to the line it fires.

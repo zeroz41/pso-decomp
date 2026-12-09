@@ -20,7 +20,7 @@
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"

@@ -16,7 +16,7 @@
 #include "pso/weapon/TItemWeaponYasminkov9000M.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixStack.h>

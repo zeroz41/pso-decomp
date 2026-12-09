@@ -25,7 +25,7 @@
 #include "pso/system/save/CardFileChannel.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MemoryMove.h>
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardFileAccess.h"

@@ -19,7 +19,7 @@
 #include "pso/effect/enemy/TeneFakeTecThunderEff.h"
 #include "pso/system/AreaSound.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
@@ -52,7 +52,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>

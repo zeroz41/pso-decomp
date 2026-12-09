@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol_Bomb.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
@@ -15,7 +15,7 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/TObjChip.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <dolphin/mtx.h>
 
 // A pillar Vol Opt drops on the floor: it waits, crashes down, damages and

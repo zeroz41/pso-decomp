@@ -2,7 +2,7 @@
 #define PSO_OBJECT_FENCE_TOFENCEANCIENT03_H
 
 #include "types.h"
-#include "pso/object/fence/TOFenceBase.h"
+#include "pso/object/fence/TOFence.h"
 
 struct NJS_TEXLIST;
 

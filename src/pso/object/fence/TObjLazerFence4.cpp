@@ -1,5 +1,5 @@
 #include "pso/system/BmlAccessors.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "pso/object/fence/TObjLazerFenceNorm.h"
 #include "types.h"

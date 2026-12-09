@@ -2,7 +2,7 @@
 #define PSO_CAMERA_TOBJCAMERA_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/effect/TEffStarLight2D.h"
 #include <dolphin/mtx/GeoTypes.h>
 

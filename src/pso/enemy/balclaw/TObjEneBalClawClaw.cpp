@@ -22,7 +22,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/network/TLobby.h"
 #include <ginja/MatrixReflect.h>

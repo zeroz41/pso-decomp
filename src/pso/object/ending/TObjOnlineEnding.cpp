@@ -9,7 +9,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/system/BmlAccessors.h"

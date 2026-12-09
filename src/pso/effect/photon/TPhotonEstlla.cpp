@@ -23,7 +23,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/system/vector.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 #include "pso/effect/photon/TPhotonLine.h"

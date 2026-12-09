@@ -1,7 +1,7 @@
-#ifndef PSO_OBJECT_FENCE_TOFENCEBASE_H
-#define PSO_OBJECT_FENCE_TOFENCEBASE_H
+#ifndef PSO_OBJECT_FENCE_TOFENCE_H
+#define PSO_OBJECT_FENCE_TOFENCE_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 // The base of the fences (TOFenceAncient01-04): a map object that opens
 // when a player comes near or a floor switch is set (TOFence::TRIGGER_PLAYER_NEAR or TOFence::TRIGGER_SWITCH).

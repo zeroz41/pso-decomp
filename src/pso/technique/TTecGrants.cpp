@@ -34,7 +34,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include <stddef.h>
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TargetCursorList.h"

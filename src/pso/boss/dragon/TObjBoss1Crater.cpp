@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/enemy/AreaAttackContact.h"
 #include "pso/boss/DragonAttackParams.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -16,12 +16,12 @@
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"

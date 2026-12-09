@@ -41,7 +41,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"

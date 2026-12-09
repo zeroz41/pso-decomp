@@ -1,5 +1,5 @@
 #include "pso/system/BmlResource.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "pso/render/GinjaTexture.h"
@@ -11,7 +11,7 @@
 struct BmlResource;
 struct NJS_TEXLIST;
 
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/door/TODoorAncient01.h"
 #include "pso/system/scene/TScene.h"
@@ -22,7 +22,7 @@ struct NJS_TEXLIST;
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
 #include "pso/object/switch/TSwitch.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include <dolphin/base/PPCArch.h>
 #include <ginja/MatrixStack.h>

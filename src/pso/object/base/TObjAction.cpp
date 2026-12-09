@@ -44,9 +44,9 @@
 
 #include "pso/enemy/TObjEnemy.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -57,7 +57,7 @@
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
 
 #include "pso/player/DamageBookkeeping.h"
-#include "pso/object/base/TObjCharaData.h"
+#include "pso/object/base/TObjActionData.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/scene/TScene.h"
 

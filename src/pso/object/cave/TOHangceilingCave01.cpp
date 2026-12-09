@@ -19,7 +19,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/GinjaMaterial.h>

@@ -14,7 +14,7 @@
 
 #include "pso/system/vector.h"
 
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 #include <stddef.h>
 

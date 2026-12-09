@@ -32,7 +32,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
@@ -40,7 +40,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/trap/TOMineIcon02.h"
 #include "pso/object/trap/TOMineIcon03.h"
 #include "pso/object/trap/TOMineIcon04.h"
@@ -64,7 +64,7 @@
 #include "pso/map/area/AreaScene.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "fused.h"
 

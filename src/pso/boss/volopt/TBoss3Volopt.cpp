@@ -6,7 +6,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/task/TObject.h"
@@ -48,7 +48,7 @@
 #include "pso/object/ruins/TOCapsuleAncient01.h"
 #include "pso/object/base/ActorCollision.h"
 #include <stdlib.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/SoundEffect.h"

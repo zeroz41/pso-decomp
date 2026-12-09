@@ -8,8 +8,8 @@
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlResource.h"
 #include "pso/technique/TTecBarta.h"
-#include "pso/technique/TTecCircle.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecBomb.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 

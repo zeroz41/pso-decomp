@@ -6,7 +6,7 @@
 
 #include "pso/object/container/TContainerAncient01.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/object/base/TObjMotion.h"
 
@@ -22,7 +22,7 @@
 
 #include "pso/system/SoundEffect.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/AttackKind.h"
@@ -43,7 +43,7 @@ static const f32 ancient01_zero[1] = { 0.0f };
 #include "pso/render/render_util.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 

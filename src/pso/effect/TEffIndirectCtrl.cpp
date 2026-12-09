@@ -8,7 +8,7 @@
 #include "pso/effect/TEffIndirectCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/TextureState.h>
 #include <ginja/AngleLookup.h>
 #include "pso/render/GinjaTexture.h"

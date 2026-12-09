@@ -23,7 +23,7 @@ struct NJS_OBJECT;
 #include <ginja/ChunkModelDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
@@ -51,7 +51,7 @@ struct NJS_OBJECT;
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/render/render_util.h"

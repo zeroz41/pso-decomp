@@ -9,12 +9,12 @@
 #include <string.h>
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/system/data/FlagWord.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/BoxCollision.h>
-#include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>

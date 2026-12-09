@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>

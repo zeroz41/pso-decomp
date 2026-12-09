@@ -4,7 +4,7 @@
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "ArrayCount.h"
 

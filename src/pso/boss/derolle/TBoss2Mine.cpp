@@ -22,7 +22,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyStateEvent.h"

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/base/TObjCharaData.h"
+#include "pso/object/base/TObjActionData.h"
 #include "AngleUnits.h"
 
 // TObjAction's constants (doubles, MESETA/MISS, angle scale).

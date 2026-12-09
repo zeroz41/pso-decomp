@@ -14,7 +14,7 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"
@@ -24,7 +24,7 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

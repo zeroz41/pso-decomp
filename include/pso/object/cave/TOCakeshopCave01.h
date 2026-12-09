@@ -2,7 +2,7 @@
 #define PSO_OBJECT_CAVE_TOCAKESHOPCAVE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct TOCakeshopCave01 : public TOBase {
     // blink_state: what each light is doing.

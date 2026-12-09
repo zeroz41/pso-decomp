@@ -8,7 +8,7 @@
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/HitEligibility.h"
 #include "AngleUnits.h"
 

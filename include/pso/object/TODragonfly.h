@@ -2,7 +2,7 @@
 #define PSO_OBJECT_TODRAGONFLY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 // A small flier (the dragonflies, the mechanical fish and the biwa bugs)
 // that idles near its set position, wanders to random points around it and

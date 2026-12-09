@@ -1,13 +1,13 @@
 #include "pso/object/switch/TSwitch.h"
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/door/TODoorFourLightRuins.h"
 #include "pso/object/door/TODoorFourLightSpace.h"
 #include "pso/object/door/TODoorFourLightBase.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include <ginja/TextureState.h>
 
 #include "pso/effect/particle/TParticleCtrl.h"

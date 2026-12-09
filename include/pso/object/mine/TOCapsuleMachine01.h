@@ -2,7 +2,7 @@
 #define PSO_OBJECT_MINE_TOCAPSULEMACHINE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct TOCapsuleMachine01 : public TOBase {
     TOCapsuleMachine01(ObjectSetData *set_data);

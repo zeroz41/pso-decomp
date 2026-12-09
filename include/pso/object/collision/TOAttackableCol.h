@@ -2,7 +2,7 @@
 #define PSO_OBJECT_COLLISION_TOATTACKABLECOL_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct QuestObjectEntry;
 

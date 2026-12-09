@@ -22,7 +22,7 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "AngleUnits.h"
 
 NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {

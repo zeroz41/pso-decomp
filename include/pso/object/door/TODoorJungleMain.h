@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORJUNGLEMAIN_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct QuestObjectEntry;
 

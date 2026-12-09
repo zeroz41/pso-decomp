@@ -2,7 +2,7 @@
 #define PSO_BOSS_DRAGON_TOBJBOSS1CRATER_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class AreaAttackHistory;
 class PointerBuffer;

@@ -18,13 +18,13 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/door/TODoorAncient01.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include <ginja/TextureState.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/render/GinjaTexture.h"

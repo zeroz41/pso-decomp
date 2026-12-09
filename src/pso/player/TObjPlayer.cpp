@@ -51,7 +51,7 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/object/container/TObjContainerBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorFlags.h"
 
 #include "pso/boss/barbaray/TBoss7Crawfish.h"
@@ -124,7 +124,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/DebugFont.h>
 #include "pso/player/TPlayerBattleCtrl.h"

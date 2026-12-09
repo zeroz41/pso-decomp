@@ -1,7 +1,7 @@
 #ifndef PSO_EFFECT_TOBJFREEZESHELL_H
 #define PSO_EFFECT_TOBJFREEZESHELL_H
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct CollisionBody;
 class TParticleCtrl;

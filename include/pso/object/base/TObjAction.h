@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_BASE_TOBJCHARA_H
-#define PSO_OBJECT_BASE_TOBJCHARA_H
+#ifndef PSO_OBJECT_BASE_TOBJACTION_H
+#define PSO_OBJECT_BASE_TOBJACTION_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/CsnGroundCandidates.h"

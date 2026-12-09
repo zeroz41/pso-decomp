@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECCIRCLE_H
-#define PSO_TECHNIQUE_TTECCIRCLE_H
+#ifndef PSO_TECHNIQUE_TTECBOMB_H
+#define PSO_TECHNIQUE_TTECBOMB_H
 #include "types.h"
 #include "pso/effect/TEffect.h"
 #include "pso/object/base/TObjMotion.h"

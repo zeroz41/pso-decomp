@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/base/HitEligibility.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixTransforms.h>
@@ -9,7 +9,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 
 CollisionBody construct_collision_body_parts = {

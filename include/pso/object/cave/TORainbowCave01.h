@@ -2,7 +2,7 @@
 #define PSO_OBJECT_CAVE_TORAINBOWCAVE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TORainbowCave01 : public TOBase {
 public:

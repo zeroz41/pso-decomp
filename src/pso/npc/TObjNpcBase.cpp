@@ -20,7 +20,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TGameProtocol.h"
@@ -48,7 +48,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

@@ -8,7 +8,7 @@
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"

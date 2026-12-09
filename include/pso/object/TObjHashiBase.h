@@ -1,7 +1,7 @@
 #ifndef PSO_OBJECT_TOBJHASHIBASE_H
 #define PSO_OBJECT_TOBJHASHIBASE_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 // A bridge that rises into place once its floor switch is set.
 class TObjHashiBase : public TOBase {

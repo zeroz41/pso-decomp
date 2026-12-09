@@ -8,7 +8,7 @@
 #include "pso/enemy/flower/TObjEneRe2Flower_EffCurse3.h"
 
 #include "pso/enemy/flower/TObjEneRe2Flower_Bomb.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/beast/TObjEneBeast.h"
 #include "pso/player/TObjPlayer.h"
@@ -20,12 +20,12 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/TObjControl.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/hud/TRaderMapCore.h"

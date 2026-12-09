@@ -9,7 +9,7 @@
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerCommands.h"
@@ -21,7 +21,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"

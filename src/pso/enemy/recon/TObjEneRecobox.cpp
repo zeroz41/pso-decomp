@@ -41,7 +41,7 @@
 
 #include <ginja/MatrixReflect.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/MatrixOps.h>
 
@@ -62,7 +62,7 @@
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/map/FloorArea.h"
 

@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_BASE_TOBJMAPOBJECT_H
-#define PSO_OBJECT_BASE_TOBJMAPOBJECT_H
+#ifndef PSO_OBJECT_BASE_TOBASE_H
+#define PSO_OBJECT_BASE_TOBASE_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"

@@ -18,7 +18,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/protocol/subcmd_6x.h"

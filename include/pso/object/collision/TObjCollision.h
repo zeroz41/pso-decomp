@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 
 struct ObjectSetData;
 

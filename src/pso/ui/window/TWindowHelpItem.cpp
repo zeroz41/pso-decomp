@@ -8,7 +8,7 @@
 #include "pso/item/TItemData.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/mag/TItemMag.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerStats.h"

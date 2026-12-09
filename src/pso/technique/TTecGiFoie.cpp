@@ -9,7 +9,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecBarta.h"
 #include <ginja/DebugFont.h>
 
@@ -22,7 +22,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/CollisionActorLookup.h"

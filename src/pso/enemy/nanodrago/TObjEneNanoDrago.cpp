@@ -15,7 +15,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -37,7 +37,7 @@
 #include "AngleUnits.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
