@@ -30,7 +30,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/map/FloorArea.h"
 #include "types.h"

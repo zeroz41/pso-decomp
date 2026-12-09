@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_TOBJBOSS2TUNNELSLIDE_H
-#define PSO_BOSS_TOBJBOSS2TUNNELSLIDE_H
+#ifndef PSO_BOSS_TBOSS2TUNNEL_DOOR_H
+#define PSO_BOSS_TBOSS2TUNNEL_DOOR_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

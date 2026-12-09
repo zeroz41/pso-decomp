@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/boss/galgryphon/Boss5GryphonMotionEntry.h"
 #include "pso/system/SubtractiveRng.h"
 #include <stddef.h>

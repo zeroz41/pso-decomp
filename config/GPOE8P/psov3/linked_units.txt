@@ -1485,7 +1485,7 @@ pso/ui/frontend/TAdSelectCurGC.cpp
 pso/ui/frontend/TAdSelectTxtGC.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_GlobalState.cpp
-pso/player/TBattleProximitySound.cpp
+pso/player/TPlayerSonar.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp
 pso/ui/city/BankItemRecord.cpp

@@ -1,5 +1,5 @@
-#ifndef PSO_NPC_TNPCPLAYERSPAWNER_H
-#define PSO_NPC_TNPCPLAYERSPAWNER_H
+#ifndef PSO_NPC_TGETNPCDATA_H
+#define PSO_NPC_TGETNPCDATA_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

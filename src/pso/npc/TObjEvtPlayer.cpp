@@ -2,7 +2,7 @@
 #include "pso/npc/TObjEvtPlayer.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/npc/TNpcPlayerSpawner.h"
+#include "pso/npc/TGetNpcData.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/TObjPlayer.h"

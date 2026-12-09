@@ -24,7 +24,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include <ginja/TextureState.h>
 #include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/object/base/TObjAction.h"

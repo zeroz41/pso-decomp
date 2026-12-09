@@ -41,7 +41,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/BlobShadow.h"
 #include <ginja/MatrixVector.h>

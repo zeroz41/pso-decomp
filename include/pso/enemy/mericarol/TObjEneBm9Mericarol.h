@@ -6,7 +6,7 @@
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/enemy/TAppearAlpha.h"
 #include "pso/effect/TAttackTrace.h"
 #include "pso/enemy/AttackTargetHistory.h"

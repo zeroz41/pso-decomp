@@ -47,7 +47,7 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/enemy/recon/TObjEneRecon.h"
 #include "pso/item/TItemData.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>

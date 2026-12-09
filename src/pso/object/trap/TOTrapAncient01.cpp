@@ -9,7 +9,7 @@
 #include "pso/object/trap/TOTrap.h"
 #include "pso/object/trap/TOTrapAncient01.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include <ginja/TextureState.h>

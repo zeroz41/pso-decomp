@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TAppearAlpha.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/BmlResource.h"
 
 // The tuning block get_battle_movement_params hands out for the Gi Gue

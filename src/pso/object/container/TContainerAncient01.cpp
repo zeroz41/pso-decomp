@@ -100,7 +100,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 
 #include "pso/npc/TObjNpcEnemy.h"
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 #include "pso/ui/hud/TRaderMapCore.h"
 

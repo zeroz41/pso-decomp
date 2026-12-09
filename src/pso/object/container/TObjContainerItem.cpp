@@ -34,7 +34,7 @@
 #include "pso/render/NinjaUtil.h"
 
 #include "pso/object/fence/TLazerFenceSw.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/object/cave/TOAirconCave01.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"

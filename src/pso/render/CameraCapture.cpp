@@ -72,7 +72,7 @@ NJS_TEXLIST shadow_map_texture_list = { &shadow_map_texture_entry, 1 };
 Vec shadow_light_position = { 0.0f, 0.0f, 0.0f };
 
 #include "pso/system/task/TMainTask.h"
-#include "pso/camera/TLiveCameraView.h"
+#include "pso/camera/TFrameBufTask.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureLoad.h>
 #include "pso/camera/CameraViewParams.h"

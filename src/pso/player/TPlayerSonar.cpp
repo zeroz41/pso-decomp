@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/player/TBgmVolOfs.h"

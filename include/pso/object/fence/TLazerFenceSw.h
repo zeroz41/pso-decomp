@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/key/TOKey.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 
 struct TLazerFenceSw : public TOKey {
     TLazerFenceSw(TObject *parent, ObjectSetData *set_entry);

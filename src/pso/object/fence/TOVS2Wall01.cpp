@@ -4,7 +4,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/fence/TOBarrierEnergy01.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"

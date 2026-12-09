@@ -25,7 +25,7 @@ struct NJS_OBJECT;
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
-#include "pso/boss/TBoss1DragonAttackCollider.h"
+#include "pso/boss/TBoss1Dragon_FreezeDamage.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/ChunkModelNodeCallback.h>
@@ -73,7 +73,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"

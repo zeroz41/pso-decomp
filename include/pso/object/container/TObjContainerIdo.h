@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/container/TCustomObjBase.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct TObjContainerIdo : public TCustomObjBase {
     TObjContainerIdo(TObject *parent, ObjectSetData *set);

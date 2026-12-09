@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TAppearAlpha.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class TAttackTrace_Polygon;
 

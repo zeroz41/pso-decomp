@@ -7,7 +7,7 @@ struct G_DragonBossActions_6x10_6x11;
 struct G_DragonBossActions_6x12;
 
 struct NJS_TEXLIST;
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/system/SubtractiveRng.h"

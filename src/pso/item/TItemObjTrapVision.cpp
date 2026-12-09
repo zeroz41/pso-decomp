@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjTrapVision.h"
-#include "pso/item/TItemTrapVisionTask.h"
+#include "pso/item/TItemObjectTV.h"
 #include "pso/item/TItemTimerEvent.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjAction.h"

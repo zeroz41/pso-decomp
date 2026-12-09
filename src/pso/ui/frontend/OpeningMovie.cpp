@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/ui/frontend/TOpeningMovie.h"
+#include "pso/ui/frontend/TPrologue.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/task/TMainTask.h"

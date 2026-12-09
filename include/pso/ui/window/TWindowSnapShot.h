@@ -4,7 +4,7 @@
 #include "types.h"
 struct NJS_POINT2;
 #include "pso/ui/window/TWindowBase.h"
-#include "pso/system/RlcArchive.h"
+#include "pso/system/TRelChunk.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct TWindowSnapShot : public TWindowBase {

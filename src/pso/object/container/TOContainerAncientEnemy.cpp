@@ -27,7 +27,7 @@
 #include "pso/object/container/TOContainerAncientItemCommon.h"
 #include "pso/object/container/TObjContainerItem.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/npc/TObjNpcEnemy.h"

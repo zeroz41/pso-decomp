@@ -12,7 +12,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>

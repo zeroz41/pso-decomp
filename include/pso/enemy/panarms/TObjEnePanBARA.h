@@ -5,7 +5,7 @@ struct EnemyPlacement;
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class ModelNodePositionCapture;
 class TObjEnePanarms;

@@ -1,5 +1,5 @@
-#ifndef PSO_UI_FRONTEND_TOPENINGMOVIE_H
-#define PSO_UI_FRONTEND_TOPENINGMOVIE_H
+#ifndef PSO_UI_FRONTEND_TPROLOGUE_H
+#define PSO_UI_FRONTEND_TPROLOGUE_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

@@ -33,7 +33,7 @@
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 #include <ginja/TextureState.h>
 

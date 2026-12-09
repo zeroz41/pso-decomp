@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include <ginja/ProjectedStripDraw.h>

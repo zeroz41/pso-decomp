@@ -1,7 +1,7 @@
 // TPlyMotionCtrl, the base of the player action providers: its constructor,
 // destructor and key function (get_cell_address), so its table is emitted here.
 #include <string.h>
-#include "pso/system/RlcArchive.h"
+#include "pso/system/TRelChunk.h"
 #include "pso/system/ControllerInputState.h"
 #include "types.h"
 #include "pso/player/TPlyMotionCtrl.h"

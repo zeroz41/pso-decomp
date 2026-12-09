@@ -17,7 +17,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/fence/TLazerFenceSw.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

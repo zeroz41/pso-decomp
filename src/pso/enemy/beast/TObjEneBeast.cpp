@@ -30,7 +30,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/task/TObject.h"
 
 #include "pso/system/vector.h"

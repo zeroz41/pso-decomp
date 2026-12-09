@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_CAMERADISTANCEFADE_H
-#define PSO_CAMERA_CAMERADISTANCEFADE_H
+#ifndef PSO_CAMERA_TFADEINOUT_H
+#define PSO_CAMERA_TFADEINOUT_H
 
 #include "types.h"
 #include <dolphin/mtx.h>

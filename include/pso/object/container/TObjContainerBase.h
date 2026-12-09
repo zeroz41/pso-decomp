@@ -2,7 +2,7 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERBASE_H
 #include "types.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 
 struct QuestObjectEntry;
 

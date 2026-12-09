@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTRAPVISIONTASK_H
-#define PSO_ITEM_TITEMTRAPVISIONTASK_H
+#ifndef PSO_ITEM_TITEMOBJECTTV_H
+#define PSO_ITEM_TITEMOBJECTTV_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

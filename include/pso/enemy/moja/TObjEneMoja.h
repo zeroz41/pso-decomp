@@ -2,7 +2,7 @@
 #define PSO_ENEMY_MOJA_TOBJENEMOJA_H
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class TAttackTrace_Polygon;
 struct BmlResource;

@@ -15,7 +15,7 @@
 #include <ginja/TextureState.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/boss/TObjBoss2TunnelSlide.h"
+#include "pso/boss/TBoss2Tunnel_Door.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/system/SoundEffect.h"

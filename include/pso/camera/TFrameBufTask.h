@@ -1,5 +1,5 @@
-#ifndef PSO_CAMERA_TLIVECAMERAVIEW_H
-#define PSO_CAMERA_TLIVECAMERAVIEW_H
+#ifndef PSO_CAMERA_TFRAMEBUFTASK_H
+#define PSO_CAMERA_TFRAMEBUFTASK_H
 
 #include "types.h"
 #include "pso/system/task/TObject.h"

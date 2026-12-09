@@ -3,7 +3,7 @@
 
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TAppearAlpha.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct BmlResource;
 

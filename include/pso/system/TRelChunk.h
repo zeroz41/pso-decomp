@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_RLC_ARCHIVE_H
-#define PSO_SYSTEM_RLC_ARCHIVE_H
+#ifndef PSO_SYSTEM_TRELCHUNK_H
+#define PSO_SYSTEM_TRELCHUNK_H
 
 #include "types.h"
 

@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/beast/TObjEneZako.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class TObject;
 class TAttackTrace_Polygon;

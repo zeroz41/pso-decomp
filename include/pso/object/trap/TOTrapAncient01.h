@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/trap/TOTrap.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct QuestObjectEntry;
 

@@ -6,7 +6,7 @@
 struct NJS_OBJECT;
 #include <stddef.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct BmlResource;
 struct TObjEneBm3Fly;

@@ -1,5 +1,5 @@
-#ifndef PSO_PLAYER_TBATTLEPROXIMITYSOUND_H
-#define PSO_PLAYER_TBATTLEPROXIMITYSOUND_H
+#ifndef PSO_PLAYER_TPLAYERSONAR_H
+#define PSO_PLAYER_TPLAYERSONAR_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

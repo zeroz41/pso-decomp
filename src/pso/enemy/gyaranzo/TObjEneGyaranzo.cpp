@@ -14,7 +14,7 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/TAppearAlpha.h"

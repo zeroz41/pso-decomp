@@ -5,7 +5,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "dolphin/mtx.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/BmlResource.h"
 
 // The 6x85 message: Vol Opt ver.2 phase-2 commands.
