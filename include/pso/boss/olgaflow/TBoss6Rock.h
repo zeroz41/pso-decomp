@@ -7,7 +7,7 @@ struct TObjMapCsn;
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
 
-class TBoss6RockMarker;
+class TBoss6DrawTransRock;
 struct BmlResource;
 struct NJS_TEXLIST;
 struct TBoss6Type2;
@@ -47,21 +47,21 @@ struct TBoss6Rock : public TObjColli {
     virtual void run_task();
     virtual void render();
     void create_map_csn();
-    s32 rock_index;           // index into TBoss6Rock__instance_table and the point table
-    TObjMapCsn *map_csn;      // the TObjMapCsn made when it lands
-    s32 kind_index;           // kind (index into boss6_rock_kind_params)
-    s32 next_kind_index;      // kind of the next fall
-    s32 fast_fall;            // fast fall (1)
-    s32 next_fast_fall;       // fast fall of the next fall
-    s32 fall_state;           // a fall_state_id
-    command_id command;       // COMMAND_DROP also holds the landed rock
-    f32 fall_speed;           // fall speed
-    s32 spin_speed;           // y spin per frame
-    Vec rock_point;           // its point
-    s32 push_timer;           // frame counter of the landed push-out
-    TBoss6RockMarker *marker; // the marker object
+    s32 rock_index;              // index into TBoss6Rock__instance_table and the point table
+    TObjMapCsn *map_csn;         // the TObjMapCsn made when it lands
+    s32 kind_index;              // kind (index into boss6_rock_kind_params)
+    s32 next_kind_index;         // kind of the next fall
+    s32 fast_fall;               // fast fall (1)
+    s32 next_fast_fall;          // fast fall of the next fall
+    s32 fall_state;              // a fall_state_id
+    command_id command;          // COMMAND_DROP also holds the landed rock
+    f32 fall_speed;              // fall speed
+    s32 spin_speed;              // y spin per frame
+    Vec rock_point;              // its point
+    s32 push_timer;              // frame counter of the landed push-out
+    TBoss6DrawTransRock *marker; // the marker object
     static const char *class_name;
-    static TBoss6RockMarker *create();
+    static TBoss6DrawTransRock *create();
     static TBoss6Rock *create(s32 index);
     static s32 is_rock_valid(s32 i);
     static s32 has_drop_command(int i);

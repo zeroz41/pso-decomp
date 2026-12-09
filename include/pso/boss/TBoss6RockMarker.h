@@ -11,10 +11,10 @@ struct NJS_TEXLIST;
 // The second object of a TBoss6Rock (TBoss6Rock::marker, made by
 // TBoss6Rock::create()): it draws the rock's model at the falling rock's
 // position while the rock is airborne (inferred: the rock's falling shadow).
-class TBoss6RockMarker : public TObject {
+class TBoss6DrawTransRock : public TObject {
 public:
-    TBoss6RockMarker(TObject *parent);
-    virtual ~TBoss6RockMarker();
+    TBoss6DrawTransRock(TObject *parent);
+    virtual ~TBoss6DrawTransRock();
     virtual void run_task();
     virtual void render();
     void set_target(s32 enabled, Vec *position, s32 *rotation, NJS_TEXLIST *texlist, NJS_OBJECT *model, f32 radius);
@@ -28,6 +28,6 @@ public:
     NJS_OBJECT *model;
 };
 
-LAYOUT_ASSERT(TBoss6RockMarker_size, sizeof(TBoss6RockMarker) == 0x44);
+LAYOUT_ASSERT(TBoss6DrawTransRock_size, sizeof(TBoss6DrawTransRock) == 0x44);
 
 #endif

@@ -1854,7 +1854,7 @@ force_active:
   - __ct__17TItemQuestBgmTaskFP7TObjectUl
   - __ct__17TItemToolQuestBgmFP7TObjectP9TItemData
   - __ct__20TItemToolKillCounterFP7TObjectP9TItemData
-  - __ct__16TBoss6RockMarkerFP7TObject
+  - __ct__19TBoss6DrawTransRockFP7TObject
   - __ct__13TCamCharaMakeFv
   - __ct__14LobbyListEntryFv
   - __ct__14QuestListEntryFRC14QuestListEntry
@@ -2338,7 +2338,7 @@ force_active:
   - __dt__17TItemQuestBgmTaskFv
   - __dt__17TItemToolQuestBgmFv
   - __dt__20TItemToolKillCounterFv
-  - __dt__16TBoss6RockMarkerFv
+  - __dt__19TBoss6DrawTransRockFv
   - __dt__20TItemWeaponTsumikiriFv
   - __dt__17TBoss7LaserImpactFv
   - __dt__21TEquippedItemDrawTaskFv
@@ -3105,7 +3105,7 @@ force_active:
   - __vt__17TItemQuestBgmTask
   - __vt__17TItemToolQuestBgm
   - __vt__20TItemToolKillCounter
-  - __vt__16TBoss6RockMarker
+  - __vt__19TBoss6DrawTransRock
   - __vt__20TItemWeaponTsumikiri
   - __vt__21TEquippedItemDrawTask
   - __vt__23TEquippedWeaponDrawTask
@@ -13348,7 +13348,7 @@ force_active:
   - render__11TTitleFrontFv
   - render__10TTitleBackFv
   - render__15TItemEffPGModelFv
-  - render__16TBoss6RockMarkerFv
+  - render__19TBoss6DrawTransRockFv
   - render__17TBoss7LaserImpactFv
   - render__23TEquippedWeaponDrawTaskFv
   - render__13TBoss6MagMineFv
@@ -14032,7 +14032,7 @@ force_active:
   - run_task__10TTitleBackFv
   - run_task__15TItemEffPGModelFv
   - run_task__17TItemQuestBgmTaskFv
-  - run_task__16TBoss6RockMarkerFv
+  - run_task__19TBoss6DrawTransRockFv
   - run_task__17TBoss7LaserImpactFv
   - run_task__21TEquippedItemDrawTaskFv
   - run_task__23TEquippedWeaponDrawTaskFv
@@ -14691,7 +14691,7 @@ force_active:
   - set_subs_visible__8TItemMagFl
   - set_talk__12CursorActionFv
   - set_target__11TCameraCtrlFii
-  - set_target__16TBoss6RockMarkerFlP3VecPlP11NJS_TEXLISTP10NJS_OBJECTf
+  - set_target__19TBoss6DrawTransRockFlP3VecPlP11NJS_TEXLISTP10NJS_OBJECTf
   - set_target_coords__11TCameraCtrlFii
   - set_body_flag__15TObjEneSlimeOneFv
   - set_target_from_action__13TBoss5GryphonFP28G_GalGryphonBossActions_6x9F
