@@ -4,15 +4,15 @@
 #include "pso/camera/TCamera.h"
 
 // CAMERA_MODE_WATCH_PLAYER: looks at player 0 from the position the camera params give.
-class TCameraWatchPlayer : public TCamera {
+class TCamPointPlayer : public TCamera {
 public:
-    TCameraWatchPlayer();
-    virtual ~TCameraWatchPlayer();
+    TCamPointPlayer();
+    virtual ~TCamPointPlayer();
     static TCamera *create();
     virtual void apply_camera_params(s32 pass);
     virtual void run_task();
 };
 
-LAYOUT_ASSERT(TCameraWatchPlayer_size, sizeof(TCameraWatchPlayer) == 0x6C);
+LAYOUT_ASSERT(TCamPointPlayer_size, sizeof(TCamPointPlayer) == 0x6C);
 
 #endif

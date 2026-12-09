@@ -6,7 +6,7 @@
 // CAMERA_MODE_VOL_OPT_FOLLOW, the Vol Opt fight: while Vol Opt has a camera focus the camera
 // stands behind the followed player, looking past it at the focus. Within 100
 // units of the focus it locks the target and eye offsets from the player instead.
-class TCameraVolOptFollow : public TCameraFollow {
+class TCamBoss03VoloptZelda : public TCamZelda {
 public:
     // Values of follow_state.
     enum state_id {
@@ -15,8 +15,8 @@ public:
         STATE_LOCK_OFFSETS,
     };
 
-    TCameraVolOptFollow();
-    virtual ~TCameraVolOptFollow();
+    TCamBoss03VoloptZelda();
+    virtual ~TCamBoss03VoloptZelda();
     static TCamera *create();
     virtual void run_task();
     virtual void update_follow_settings();
@@ -27,6 +27,6 @@ public:
     Vec locked_eye_offset;    // position minus the player's position when the lock began
 };
 
-LAYOUT_ASSERT(TCameraVolOptFollow_size, sizeof(TCameraVolOptFollow) == 0x130);
+LAYOUT_ASSERT(TCamBoss03VoloptZelda_size, sizeof(TCamBoss03VoloptZelda) == 0x130);
 
 #endif

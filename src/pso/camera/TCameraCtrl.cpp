@@ -80,10 +80,19 @@ TCamera *camera_controller_registry[CAMERA_MODE_COUNT] = {
 };
 // One factory per registry slot; the constructor fills the registry from them.
 CameraControllerFactory camera_controller_factories[CAMERA_MODE_COUNT] = {
-    &TCameraFollow::create,       &TCameraFollow::create, &TCameraFollow::create,      &TCameraFollow::create,
-    &TCameraDebugOrbit::create,   &TCamPath::create,      &TCamSetEditor::create,      &TCameraOrbit::create,
-    &TCamCharaMake::create,       &TCamFix::create,       &TCameraWatchPlayer::create, &TCameraVolOpt::create,
-    &TCameraVolOptFollow::create,
+    &TCamZelda::create,
+    &TCamZelda::create,
+    &TCamZelda::create,
+    &TCamZelda::create,
+    &TCamFree::create,
+    &TCamPath::create,
+    &TCamSetEditor::create,
+    &TCamChkPlayer::create,
+    &TCamCharaMake::create,
+    &TCamFix::create,
+    &TCamPointPlayer::create,
+    &TCamBoss03Volopt::create,
+    &TCamBoss03VoloptZelda::create,
 };
 
 void set_fixed_camera(const Vec *position, const Vec *target) {

@@ -40,7 +40,7 @@ struct CameraParams {
     s32 pad_04;
     s32 pad_08;
     f32 pad_0C;
-    f32 eye_rate; // the event camera's eye_rate (TCamFix, TCameraWatchPlayer)
+    f32 eye_rate; // the event camera's eye_rate (TCamFix, TCamPointPlayer)
     // Field of view: in degrees for the event cameras' apply_camera_params, a turn = 0x10000
     // for set_active_camera_pose_from_params.
     s32 fov;

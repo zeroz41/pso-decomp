@@ -125,7 +125,7 @@ int TShopSequence::is_message_ready() {
     return 1;
 }
 
-TCameraConversation *set_service_counter_camera(void *sequence, s32 counter) {
+TCamStoreEvt *set_service_counter_camera(void *sequence, s32 counter) {
     if (get_episode() == EPISODE_1) {
         return create_conversation_camera(service_counter_camera_table[counter]);
     }

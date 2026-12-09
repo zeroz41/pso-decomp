@@ -6,14 +6,14 @@
 
 // CAMERA_MODE_VOL_OPT, the Vol Opt fight: looks at TBoss3Volopt::get_camera_focus
 // from 30 units behind player 0.
-class TCameraVolOpt : public TCamera {
+class TCamBoss03Volopt : public TCamera {
 public:
-    TCameraVolOpt();
-    virtual ~TCameraVolOpt();
+    TCamBoss03Volopt();
+    virtual ~TCamBoss03Volopt();
     virtual void run_task();
     static TCamera *create();
 };
 
-LAYOUT_ASSERT(TCameraVolOpt_size, sizeof(TCameraVolOpt) == 0x6C);
+LAYOUT_ASSERT(TCamBoss03Volopt_size, sizeof(TCamBoss03Volopt) == 0x6C);
 
 #endif

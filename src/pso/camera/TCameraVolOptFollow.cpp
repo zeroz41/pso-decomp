@@ -1,5 +1,5 @@
 // The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCamera::set_target and
-// TCameraFollow::set_target_yaw.
+// TCamZelda::set_target_yaw.
 #include "types.h"
 #include "pso/camera/TCameraVolOptFollow.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -19,34 +19,34 @@ const Vec vol_opt_follow_eye_offsets[2] = {
     { 0.0f, 30.0f, 40.0f },
 };
 
-void TCameraFollow::set_target_yaw(s32 yaw) {
+void TCamZelda::set_target_yaw(s32 yaw) {
     target_yaw = yaw;
 }
 
-TCameraVolOptFollow::TCameraVolOptFollow() {
+TCamBoss03VoloptZelda::TCamBoss03VoloptZelda() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
     eye_rate = 0.65f;
     follow_state = STATE_TRACK_FOCUS;
     pad_110 = 0;
 }
 
-TCameraVolOptFollow::~TCameraVolOptFollow() {}
+TCamBoss03VoloptZelda::~TCamBoss03VoloptZelda() {}
 
-void TCameraVolOptFollow::run_task() {
+void TCamBoss03VoloptZelda::run_task() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
     if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_R)) {
-        TCameraFollow::run_task();
+        TCamZelda::run_task();
     } else {
         update_target_follow();
     }
     flags |= FLAG_SMOOTH_TARGET_HEIGHT;
 }
 
-TCamera *TCameraVolOptFollow::create() {
-    return new TCameraVolOptFollow();
+TCamera *TCamBoss03VoloptZelda::create() {
+    return new TCamBoss03VoloptZelda();
 }
 
-void TCameraVolOptFollow::update_follow_settings() {
+void TCamBoss03VoloptZelda::update_follow_settings() {
     Vec to_target;
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
     eye_rate = 1.65f;
@@ -65,7 +65,7 @@ void TCameraVolOptFollow::update_follow_settings() {
     VecCopy(&eye_offset, &vol_opt_follow_eye_offsets[0]);
 }
 
-void TCameraVolOptFollow::update_target_follow() {
+void TCamBoss03VoloptZelda::update_target_follow() {
     Vec dir;
     Vec *focus = TBoss3Volopt::get_camera_focus();
     if (focus != NULL) {

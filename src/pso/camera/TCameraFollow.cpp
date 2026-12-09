@@ -76,15 +76,15 @@ void FollowCameraSlot::clear() {
     pad_0[5] = 0.0f;
 }
 
-s32 TCameraFollow::get_target_yaw() {
+s32 TCamZelda::get_target_yaw() {
     return this->target_yaw;
 }
 
-void TCameraFollow::set_close_up(s32 on) {
+void TCamZelda::set_close_up(s32 on) {
     this->close_up = on;
 }
 
-TCameraFollow::TCameraFollow() {
+TCamZelda::TCamZelda() {
     s32 i;
     camera_override_flags = 0;
     camera_override_client_id = NO_ENTITY_ID;
@@ -109,12 +109,12 @@ TCameraFollow::TCameraFollow() {
     }
 }
 
-TCameraFollow::~TCameraFollow() {
+TCamZelda::~TCamZelda() {
     actor = 0;
     close_up = 0;
 }
 
-void TCameraFollow::run_task() {
+void TCamZelda::run_task() {
     s32 i;
     TObjPlayer *player;
     u32 actor_flags;
@@ -208,7 +208,7 @@ void TCameraFollow::run_task() {
     clear_follow_flags();
 }
 
-void TCameraFollow::compute_follow_target() {
+void TCamZelda::compute_follow_target() {
     Vec o;
     Vec d;
     f32 k;
@@ -246,11 +246,11 @@ void TCameraFollow::compute_follow_target() {
     this->target.y += this->target_y_offset;
 }
 
-TCamera *TCameraFollow::create() {
-    return new TCameraFollow();
+TCamera *TCamZelda::create() {
+    return new TCamZelda();
 }
 
-void TCameraFollow::init_pose() {
+void TCamZelda::init_pose() {
     Vec v = follow_camera_init_eye_offset;
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     s32 area = get_current_floor_area();
@@ -295,9 +295,9 @@ void TCameraFollow::init_pose() {
     update_camera_state(this->position.x, this->position.y, this->position.z);
 }
 
-void TCameraFollow::apply_camera_params(s32) {}
+void TCamZelda::apply_camera_params(s32) {}
 
-void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
+void TCamZelda::reset_to_actor(TObjPlayer *actor) {
     Vec v = follow_camera_reset_eye_offset;
     Vec d;
     CsnHit *hit;
@@ -328,7 +328,7 @@ void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
     }
 }
 
-void TCameraFollow::reset_to_actor_offset(TObjPlayer *actor, Vec *offset) {
+void TCamZelda::reset_to_actor_offset(TObjPlayer *actor, Vec *offset) {
     CsnHit *hit;
     if (actor != NULL) {
         this->target.x = actor->position.x;
@@ -344,11 +344,11 @@ void TCameraFollow::reset_to_actor_offset(TObjPlayer *actor, Vec *offset) {
     }
 }
 
-void TCameraFollow::clear_follow_flags() {
+void TCamZelda::clear_follow_flags() {
     this->follow_flags = 0;
 }
 
-void TCameraFollow::update_follow_settings() {
+void TCamZelda::update_follow_settings() {
     Vec *src;
     this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
     if (TCameraCtrl::get_camera_view_count() == 2) {
@@ -385,7 +385,7 @@ void TCameraFollow::update_follow_settings() {
     this->select_follow_camera_offsets();
 }
 
-void TCameraFollow::select_follow_camera_offsets() {
+void TCamZelda::select_follow_camera_offsets() {
     s32 area = get_current_floor_area();
     if (area == AREA_DRAGON) {
         {
@@ -428,7 +428,7 @@ void TCameraFollow::select_follow_camera_offsets() {
     }
 }
 
-void TCameraFollow::calc_follow_position() {
+void TCamZelda::calc_follow_position() {
     Vec v;
     push_matrix_from(identity_matrix);
     rotate_matrix_y(0, this->yaw);
@@ -439,7 +439,7 @@ void TCameraFollow::calc_follow_position() {
     this->position.z = this->actor->position.z + v.z;
 }
 
-void TCameraFollow::update_follow_motion_state() {
+void TCamZelda::update_follow_motion_state() {
     Vec d;
     s32 rate;
     u32 actor_flags;
@@ -526,10 +526,10 @@ void begin_conversation_camera() {
     s32 diff;
     s32 far_heading;
     s32 near_heading;
-    TCameraFollow *camera;
+    TCamZelda *camera;
     TObjPlayer *actor;
     if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
-        camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
+        camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller];
         camera->set_close_up(1);
         actor = camera->actor;
         if (actor != NULL) {
@@ -553,7 +553,7 @@ void begin_conversation_camera() {
     }
 }
 
-s32 TCameraFollow::is_side_obstructed(s32 heading) {
+s32 TCamZelda::is_side_obstructed(s32 heading) {
     Vec eye;
     Vec candidate;
     Vec offset;
@@ -579,9 +579,9 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
 }
 
 void end_conversation_camera() {
-    TCameraFollow *camera;
+    TCamZelda *camera;
     if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
-        camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
+        camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->set_close_up(0);
         }
@@ -589,9 +589,9 @@ void end_conversation_camera() {
 }
 
 void request_follow_camera_recenter() {
-    TCameraFollow *camera;
+    TCamZelda *camera;
     if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
-        camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
+        camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->recenter_requested = 1;
         }
@@ -599,7 +599,7 @@ void request_follow_camera_recenter() {
 }
 
 void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle, u16 client_id) {
-    TCameraFollow *camera;
+    TCamZelda *camera;
     TObjPlayer *player;
     s32 i;
     s32 yaw;
@@ -607,7 +607,7 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
         if (is_split_screen()) {
             if (client_id == CAMERA_ALL_VIEWS) {
                 for (i = 0; i < 4; i++) {
-                    camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller + i];
+                    camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller + i];
                     player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(i));
                     yaw = angle;
                     if (player != 0) {
@@ -617,9 +617,9 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
                 }
                 return;
             }
-            camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller + client_id];
+            camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller + client_id];
         } else {
-            camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
+            camera = (TCamZelda *)camera_controller_registry[TCameraCtrl::view_state.controller];
         }
         if (camera != 0) {
             camera->set_pos_target(target_offset, eye_offset, angle);
@@ -644,7 +644,7 @@ void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 clie
     apply_follow_camera_offsets(target_offset, eye_offset, angle, client_id);
 }
 
-void TCameraFollow::rotate_heading_by_stick() {
+void TCamZelda::rotate_heading_by_stick() {
     ControllerInputContext *pad;
     f32 mag;
     s16 sx;
@@ -671,7 +671,7 @@ void TCameraFollow::rotate_heading_by_stick() {
 
 // The free camera of the keyboard pad: the stick turns and raises the eye, R pulls it in,
 // the 0x10/0x20 buttons zoom.
-void TCameraFollow::update_manual_camera() {
+void TCamZelda::update_manual_camera() {
     PadSlot *pad;
     f32 fx;
     f32 fy;
@@ -727,14 +727,14 @@ void TCameraFollow::update_manual_camera() {
     }
 }
 
-s32 TCameraFollow::is_manual_camera_held() {
+s32 TCamZelda::is_manual_camera_held() {
     if (is_split_screen()) {
         return 0;
     }
     return (get_pad_slot(0x12)->held & BUTTON_L) != 0;
 }
 
-void TCameraFollow::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw) {
+void TCamZelda::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw) {
     follow_flags |= FOLLOW_FLAG_OFFSETS_REQUESTED;
     set_target_yaw(yaw);
     this->target_offset.x = target_offset->x;
@@ -745,7 +745,7 @@ void TCameraFollow::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw)
     this->eye_offset.z = eye_offset->z;
 }
 
-s32 TCameraFollow::apply_override_pose() {
+s32 TCamZelda::apply_override_pose() {
     TObjPlayer *player;
     if (camera_override_flags != 0) {
         this->flags = 0;

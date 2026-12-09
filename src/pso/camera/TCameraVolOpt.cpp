@@ -10,14 +10,14 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 
-TCameraVolOpt::TCameraVolOpt() : TCamera() {
+TCamBoss03Volopt::TCamBoss03Volopt() : TCamera() {
     this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
     this->set_target(get_player_by_client_id(0));
 }
 
-TCameraVolOpt::~TCameraVolOpt() {}
+TCamBoss03Volopt::~TCamBoss03Volopt() {}
 
-void TCameraVolOpt::run_task() {
+void TCamBoss03Volopt::run_task() {
     Vec dir;
     Vec *focus;
     this->eye_rate = 1.0f;
@@ -38,8 +38,8 @@ void TCameraVolOpt::run_task() {
     }
 }
 
-TCamera *TCameraVolOpt::create() {
-    return new TCameraVolOpt();
+TCamera *TCamBoss03Volopt::create() {
+    return new TCamBoss03Volopt();
 }
 
 void TCamera::init_pose() {}

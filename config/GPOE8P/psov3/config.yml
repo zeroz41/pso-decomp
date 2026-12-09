@@ -1824,7 +1824,7 @@ force_active:
   - __ct__13TObjTombstoneFP7TObjectlPC19TObjTombstoneRecord
   - __ct__13TObjTreeLobbyFP7TObjectP13ObjectSetData
   - __ct__13TObjWarnChimeFP7TObject
-  - __ct__17TCameraDebugOrbitFv
+  - __ct__8TCamFreeFv
   - __ct__8TCamPathFv
   - __ct__22TGlobalNewDeleteObjectFv
   - __ct__19TItemEffEquipAnchorFP7TObjectUsl
@@ -2206,11 +2206,11 @@ force_active:
   - __dt__13TFadeWhiteOutFv
   - __dt__14TObjVoloptBeamFv
   - __dt__19TBoss3VoloptMissileFv
-  - __dt__13TCameraVolOptFv
-  - __dt__19TCameraConversationFv
-  - __dt__17TCameraDebugOrbitFv
+  - __dt__16TCamBoss03VoloptFv
+  - __dt__12TCamStoreEvtFv
+  - __dt__8TCamFreeFv
   - __dt__8TCamPathFv
-  - __dt__18TCameraWatchPlayerFv
+  - __dt__15TCamPointPlayerFv
   - __dt__13TCamSetEditorFv
   - __dt__22TGlobalNewDeleteObjectFv
   - __dt__10TEffFreezeFv
@@ -3009,10 +3009,10 @@ force_active:
   - __vt__13TFadeWhiteOut
   - __vt__14TObjVoloptBeam
   - __vt__19TBoss3VoloptMissile
-  - __vt__13TCameraVolOpt
+  - __vt__16TCamBoss03Volopt
   - __vt__7TCamera
-  - __vt__19TCameraConversation
-  - __vt__17TCameraDebugOrbit
+  - __vt__12TCamStoreEvt
+  - __vt__8TCamFree
   - __vt__8TCamPath
   - __vt__13TCamSetEditor
   - __vt__22TGlobalNewDeleteObject
@@ -5066,7 +5066,7 @@ force_active:
   - context_texture_obj
   - controller_default_pad_state
   - controller_device_id_table
-  - is_side_obstructed__13TCameraFollowFl
+  - is_side_obstructed__9TCamZeldaFl
   - convert_quest_object_rows__FP17FloorObjectSetRowUl
   - convert_serial_hex_to_decimal__22TAdEnterSerialAccessGCFPCc
   - copySavedX__12TBoss1DragonFPi
@@ -6685,7 +6685,7 @@ force_active:
   - init_collision_params__17TOSymbolchatColliFv
   - __ct__19TBoss8DragonColli_CFP7TObjectlP3Vecf
   - init_control_mode__12TBoss1DragonFv
-  - __ct__19TCameraConversationFllP7TObject
+  - __ct__12TCamStoreEvtFllP7TObject
   - reset_phase__19TPlayerBattleCtrl4PFv
   - init_cursor_record__18TargetCursorRecordFv
   - enter_spin_search__15TObjEneDelDepthFv
@@ -6912,7 +6912,7 @@ force_active:
   - is_duplicate_shop_weapon__FP9TItemDatal
   - is_enabled__9TItemDropFv
   - is_end__12TCharaMakingFv
-  - is_manual_camera_held__13TCameraFollowFv
+  - is_manual_camera_held__9TCamZeldaFv
   - is_valid__24ModelNodePositionCaptureFPC22ModelNodePositionEntry
   - is_entry_valid__13CharacterFileFi
   - is_entry_valid__Fl
@@ -13990,9 +13990,9 @@ force_active:
   - run_task__13TFadeWhiteOutFv
   - run_task__14TObjVoloptBeamFv
   - run_task__19TBoss3VoloptMissileFv
-  - run_task__13TCameraVolOptFv
-  - run_task__19TCameraConversationFv
-  - run_task__17TCameraDebugOrbitFv
+  - run_task__16TCamBoss03VoloptFv
+  - run_task__12TCamStoreEvtFv
+  - run_task__8TCamFreeFv
   - run_task__8TCamPathFv
   - run_task__13TCamSetEditorFv
   - run_task__21TEffSunShineCollisionFv
@@ -14566,7 +14566,7 @@ force_active:
   - set_owner__18TObjEneBm5WolfNodeFP14TObjEneBm5Wolf
   - set_owner__20TObjEneBm5GibonUNodeFP16TObjEneBm5GibonU
   - set_owner_id__15TPlyPhotonChairFl
-  - set_close_up__13TCameraFollowFl
+  - set_close_up__9TCamZeldaFl
   - set_motion_type__15PlayerMotionKeyFl
   - set_cursor__18TWindowSubItemListFs
   - set_motion__12TMotionModelFP10NJS_MOTION
@@ -14652,7 +14652,7 @@ force_active:
   - set_pick_up__12CursorActionFv
   - set_player_id__11TPlayerSoulFUs
   - set_player_room_control_flag__FP10TObjPlayer
-  - set_pos_target__13TCameraFollowFP3VecP3Vecl
+  - set_pos_target__9TCamZeldaFP3VecP3Vecl
   - set_position__15TWindowQuantityFP17WindowDrawContext
   - set_primary_p01s__12TBoss3VoloptFl
   - set_quest_label__6TOInfoFl
@@ -15227,10 +15227,10 @@ force_active:
   - draw_faded_models__11TBoss4Type3Fv
   - is_not_sinking__10TBoss4ZakoFv
   - is_hunting__10TBoss4ZakoFv
-  - apply_override_pose__13TCameraFollowFv
-  - update_manual_camera__13TCameraFollowFv
-  - clear_follow_flags__13TCameraFollowFv
-  - get_target_yaw__13TCameraFollowFv
+  - apply_override_pose__9TCamZeldaFv
+  - update_manual_camera__9TCamZeldaFv
+  - clear_follow_flags__9TCamZeldaFv
+  - get_target_yaw__9TCamZeldaFv
   - close_message__18TObjChallengeRetryFv
   - open_message__18TObjChallengeRetryFv
   - update_state_0__18TObjChallengeRetryFv
@@ -16626,7 +16626,7 @@ force_active:
   - apply_saved_state__12TODoorCave01FP16QuestObjectEntryl
   - display_shop_message__12TQuestListVMFll
   - on_accept__13TAdVIConfigGCFv
-  - apply_camera_params__18TCameraWatchPlayerFl
+  - apply_camera_params__15TCamPointPlayerFl
   - apply_saved_state__14TOTrapSeabed01FP16QuestObjectEntryl
   - apply_saved_state__15TOAttackableColFP16QuestObjectEntryl
   - apply_saved_state__15TODoorAncient08FP16QuestObjectEntryl

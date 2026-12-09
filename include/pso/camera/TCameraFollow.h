@@ -11,7 +11,7 @@ struct FollowCameraSlot {
     s32 pad_18;
 };
 
-// TCameraFollow::follow_flags, set each frame by update_follow_settings.
+// TCamZelda::follow_flags, set each frame by update_follow_settings.
 enum follow_camera_flag {
     // predict_obstruction found the view blocked.
     FOLLOW_FLAG_OBSTRUCTED = 1,
@@ -25,7 +25,7 @@ enum follow_camera_flag {
 
 // Camera modes 0-3, the default camera, one per view: follows the actor from
 // eye_offset behind it, turned by yaw, and looks at target_offset in front of it.
-class TCameraFollow : public TCamera {
+class TCamZelda : public TCamera {
 public:
     // What update_follow_motion_state does with the camera (motion_state).
     enum motion_state_id {
@@ -35,8 +35,8 @@ public:
         MOTION_STATE_RECENTERING,
     };
 
-    TCameraFollow();
-    virtual ~TCameraFollow();
+    TCamZelda();
+    virtual ~TCamZelda();
     virtual void run_task();
     static TCamera *create();
     s32 get_target_yaw();
@@ -78,7 +78,7 @@ public:
     s32 target_yaw;
 };
 
-LAYOUT_ASSERT(TCameraFollow_size, sizeof(TCameraFollow) == 0x110);
+LAYOUT_ASSERT(TCamZelda_size, sizeof(TCamZelda) == 0x110);
 
 // Pose overrides the quest camera opcodes set (camera_override_flags).
 enum camera_override_flag {

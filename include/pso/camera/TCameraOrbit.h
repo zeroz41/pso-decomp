@@ -8,10 +8,10 @@ struct ControllerInputContext;
 // CAMERA_MODE_ORBIT: orbits player 0, starting behind it. While the first
 // controller holds BUTTON_X its stick turns the camera and BUTTON_L/BUTTON_R move it
 // out and in.
-class TCameraOrbit : public TCamera {
+class TCamChkPlayer : public TCamera {
 public:
-    TCameraOrbit();
-    virtual ~TCameraOrbit();
+    TCamChkPlayer();
+    virtual ~TCamChkPlayer();
     static TCamera *create();
     void update_orbit_camera();
     void reset_behind_player();
@@ -23,6 +23,6 @@ public:
     f32 distance; // from player 0, 15 to 1000
 };
 
-LAYOUT_ASSERT(TCameraOrbit_size, sizeof(TCameraOrbit) == 0x74);
+LAYOUT_ASSERT(TCamChkPlayer_size, sizeof(TCamChkPlayer) == 0x74);
 
 #endif

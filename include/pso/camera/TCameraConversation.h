@@ -19,23 +19,23 @@ extern s32 fixed_npc_camera_active;
 // fixed camera (CAMERA_MODE_FIXED) from the current view, then eases the pose each frame
 // toward one row of fixed_npc_camera_destination_table. Destroying it gives the
 // players their cameras back.
-class TCameraConversation : public TObject {
+class TCamStoreEvt : public TObject {
 public:
-    TCameraConversation(s32 view, s32 destination, TObject *parent);
-    virtual ~TCameraConversation();
+    TCamStoreEvt(s32 view, s32 destination, TObject *parent);
+    virtual ~TCamStoreEvt();
     virtual void run_task();
     Vec position;
     Vec target;
     s32 destination;
 };
 
-LAYOUT_ASSERT(TCameraConversation_size, sizeof(TCameraConversation) == 0x38);
+LAYOUT_ASSERT(TCamStoreEvt_size, sizeof(TCamStoreEvt) == 0x38);
 
 // camera_override_flags (TCameraFollow.h).
 s32 get_camera_override_flags();
 
 // The local player's conversation camera, or NULL in split screen.
-TCameraConversation *create_conversation_camera(s32 destination);
+TCamStoreEvt *create_conversation_camera(s32 destination);
 
 // Hide the local player while an NPC talks to them, and show them again after.
 void hide_local_player();

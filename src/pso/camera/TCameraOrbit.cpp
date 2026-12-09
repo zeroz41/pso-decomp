@@ -16,20 +16,20 @@ void TCamera::set_target_pos(Vec *pos) {
     target.z = pos->z;
 }
 
-TCameraOrbit::TCameraOrbit() {
+TCamChkPlayer::TCamChkPlayer() {
     flags = 0;
     pad = &controller_input_state.controllers[0];
     reset_state();
 }
 
-TCameraOrbit::~TCameraOrbit() {}
+TCamChkPlayer::~TCamChkPlayer() {}
 
-void TCameraOrbit::run_task() {
+void TCamChkPlayer::run_task() {
     follow_player0();
     update_orbit_camera();
 }
 
-void TCameraOrbit::reset_state() {
+void TCamChkPlayer::reset_state() {
     distance = 25.0f;
     pitch = 0;
     roll = 0;
@@ -37,7 +37,7 @@ void TCameraOrbit::reset_state() {
     reset_behind_player();
 }
 
-void TCameraOrbit::follow_player0() {
+void TCamChkPlayer::follow_player0() {
     Vec focus;
     TObjPlayer *player = get_player_by_client_id(0);
     if (player != NULL) {
@@ -48,7 +48,7 @@ void TCameraOrbit::follow_player0() {
     }
 }
 
-void TCameraOrbit::reset_behind_player() {
+void TCamChkPlayer::reset_behind_player() {
     Vec offset;
     TObjPlayer *player = get_player_by_client_id(0);
     if (player != NULL) {
@@ -66,7 +66,7 @@ void TCameraOrbit::reset_behind_player() {
     }
 }
 
-void TCameraOrbit::update_orbit_camera() {
+void TCamChkPlayer::update_orbit_camera() {
     f32 new_distance = distance;
     u32 buttons = pad->buttons;
     s16 stick_x = pad->stick_x;
@@ -95,6 +95,6 @@ void TCameraOrbit::update_orbit_camera() {
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
 
-TCamera *TCameraOrbit::create() {
-    return new TCameraOrbit();
+TCamera *TCamChkPlayer::create() {
+    return new TCamChkPlayer();
 }

@@ -69,15 +69,15 @@ CameraBankList camera_path_bank_table[AREA_COUNT] = {
     { camera_files_common, 1 },
 };
 
-void TCameraWatchPlayer::run_task() {}
+void TCamPointPlayer::run_task() {}
 
-TCameraWatchPlayer::TCameraWatchPlayer() {
+TCamPointPlayer::TCamPointPlayer() {
     flags = FLAG_SMOOTH_POSE;
 }
 
-TCameraWatchPlayer::~TCameraWatchPlayer() {}
+TCamPointPlayer::~TCamPointPlayer() {}
 
-void TCameraWatchPlayer::apply_camera_params(s32) {
+void TCamPointPlayer::apply_camera_params(s32) {
     CameraParams *params;
     TObjPlayer *player;
 
@@ -96,6 +96,6 @@ void TCameraWatchPlayer::apply_camera_params(s32) {
     }
 }
 
-TCamera *TCameraWatchPlayer::create() {
-    return new TCameraWatchPlayer();
+TCamera *TCamPointPlayer::create() {
+    return new TCamPointPlayer();
 }

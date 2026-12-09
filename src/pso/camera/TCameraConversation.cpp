@@ -122,7 +122,7 @@ void TCamFixModeEvt::create(Vec *goal, s32 frames, s32 hold_frames) {
     new TCamFixModeEvt(goal, frames, hold_frames, tl_07);
 }
 
-TCameraConversation::TCameraConversation(s32 view, s32 destination, TObject *parent) : TObject(parent) {
+TCamStoreEvt::TCamStoreEvt(s32 view, s32 destination, TObject *parent) : TObject(parent) {
     this->destination = destination;
     activate_camera_mode(CAMERA_MODE_FIXED);
     if (is_split_screen()) {
@@ -137,12 +137,12 @@ TCameraConversation::TCameraConversation(s32 view, s32 destination, TObject *par
     fixed_npc_camera_active = 0;
 }
 
-TCameraConversation::~TCameraConversation() {
+TCamStoreEvt::~TCamStoreEvt() {
     restore_player_cameras();
     fixed_npc_camera_active = 0;
 }
 
-void TCameraConversation::run_task() {
+void TCamStoreEvt::run_task() {
     // Once there, approach_camera_vector copies the pose back into the table row.
     approach_camera_vector(&position, (Vec *)&fixed_npc_camera_destination_table[destination].position, 0.725f);
     approach_camera_vector(&target, (Vec *)&fixed_npc_camera_destination_table[destination].target, 0.725f);
@@ -150,12 +150,12 @@ void TCameraConversation::run_task() {
     set_active_camera_pose(&position, &target);
 }
 
-TCameraConversation *create_conversation_camera(s32 destination) {
+TCamStoreEvt *create_conversation_camera(s32 destination) {
     if (is_split_screen()) {
         return NULL;
     }
     s32 view = local_client_id;
-    return new TCameraConversation(view, destination, tl_07);
+    return new TCamStoreEvt(view, destination, tl_07);
 }
 
 void hide_local_player() {
