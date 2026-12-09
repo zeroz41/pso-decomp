@@ -32,7 +32,7 @@ LAYOUT_ASSERT(ComCardFollowerPositionOffset, offsetof(TWindowComCardFollower, of
 LAYOUT_ASSERT(ComCardFollowerModeOffset, offsetof(TWindowComCardFollower, help_mode) == 0x70);
 LAYOUT_ASSERT(TWindowComCardFollower_size, sizeof(TWindowComCardFollower) == 0x74);
 
-// The status effect icons a TWindowComCardFollower shows beside a status window (WindowSpritePart::set_help_mode): the
+// The status effect icons a TWindowComCardFollower shows beside a status window (TWindowItemTexture::set_help_mode): the
 // columns of com_card_help_panel_rect_table.
 enum status_effect_icon_id {
     STATUS_EFFECT_ICON_CONFUSE = 0,       // ATTACK_KIND_CONFUSE

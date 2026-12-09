@@ -7,8 +7,7 @@
 
 // A row of at least ten star slots with the first `stars` lit (case 10 of
 // init_window_layout_entries).
-// item rarity star row (class name from what it draws).
-class HelpItemRarityStarRow : public TWindowLayoutEntry {
+class TWindowItemRare : public TWindowItem {
 public:
     f32 pos[2];
     s32 stars;
@@ -16,11 +15,11 @@ public:
     f32 get_item_star_row_width();
     virtual void render(WindowDrawContext *context);
     virtual void update();
-    virtual ~HelpItemRarityStarRow();
-    HelpItemRarityStarRow(PointLayoutRecord *rec, s32 client);
+    virtual ~TWindowItemRare();
+    TWindowItemRare(PointLayoutRecord *rec, s32 client);
 };
 
-LAYOUT_ASSERT(HelpItemRarityStarRow_size, sizeof(HelpItemRarityStarRow) == 0x14);
+LAYOUT_ASSERT(TWindowItemRare_size, sizeof(TWindowItemRare) == 0x14);
 
 struct StarUV {
     f32 u;

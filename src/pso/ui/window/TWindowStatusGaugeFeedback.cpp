@@ -18,8 +18,8 @@
 
 #define CLAMP_CHANNEL(v, lo, hi) ((v) < (lo) ? (lo) : ((v) < (hi) ? (v) : (hi)))
 
-TWindowStatusGaugeFeedback::TWindowStatusGaugeFeedback(LayoutEntryCopyRecord *source, s32 client)
-    : TWindowStatusGauge(&source->gauge, client) {
+TWindowItemBarDouble::TWindowItemBarDouble(LayoutEntryCopyRecord *source, s32 client)
+    : TWindowItemBar(&source->gauge, client) {
     shown = (s16)target;
     rising_color = source->color_rising;
     falling_color = source->color_falling;
@@ -27,9 +27,9 @@ TWindowStatusGaugeFeedback::TWindowStatusGaugeFeedback(LayoutEntryCopyRecord *so
     timer = 0;
 }
 
-TWindowStatusGaugeFeedback::~TWindowStatusGaugeFeedback() {}
+TWindowItemBarDouble::~TWindowItemBarDouble() {}
 
-void TWindowStatusGaugeFeedback::update() {
+void TWindowItemBarDouble::update() {
     if (flags & 0x40) {
         color = update_text_color_transition();
     }
@@ -57,11 +57,11 @@ void TWindowStatusGaugeFeedback::update() {
             set_sound_pitch_request(slot, -0x100, 0);
         }
     } else {
-        TWindowStatusGauge::update();
+        TWindowItemBar::update();
     }
 }
 
-void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
+void TWindowItemBarDouble::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
     f32 scale;
     f32 lo;
@@ -119,8 +119,8 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
     }
 }
 
-void TWindowStatusGaugeFeedback::calc_bar_width() {
-    TWindowStatusGauge::calc_bar_width();
+void TWindowItemBarDouble::calc_bar_width() {
+    TWindowItemBar::calc_bar_width();
     shown = (s16)target;
 }
 
@@ -133,7 +133,7 @@ void copy4(void *destination, const void *source) {
     dst[3] = src[3];
 }
 
-void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {
+void TWindowItemBarDouble::start_text_color_transition(u32 rgb, f32 time) {
     ColorBytes c;
     if (goal_color != rgb) {
         goal_color = rgb;
@@ -156,7 +156,7 @@ void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) 
     }
 }
 
-u32 TWindowStatusGaugeFeedback::update_text_color_transition() {
+u32 TWindowItemBarDouble::update_text_color_transition() {
     s32 done = 1;
     if (fade_current.r < fade_target.r) {
         f32 v = fade_current.r + fade_step.r;

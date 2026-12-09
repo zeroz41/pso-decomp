@@ -156,7 +156,7 @@ void TWindowSubComCardList::draw_card_list_selection(WindowDrawContext *window_k
         if ((page_row >= 0) && (page_row < 7)) {
             array_entry = (u16 *)this->get_array_entry((s32)page_row);
             if ((*array_entry) & 1) {
-                draw_selection_bar(window_key_board_soft, (TWindowLayoutRect *)array_entry, 1);
+                draw_selection_bar(window_key_board_soft, (TWindowItemCursor *)array_entry, 1);
             }
         }
     }

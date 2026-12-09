@@ -62,7 +62,7 @@ s32 get_chain_help_mode(s32 chain_slot) {
     return chain_slot + STATUS_EFFECT_ICON_CHAIN_FIRST;
 }
 
-void WindowSpritePart::set_help_mode(s32 help_mode) {
+void TWindowItemTexture::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
     if (help_mode == STATUS_EFFECT_ICON_NONE) {
@@ -157,21 +157,21 @@ void TWindowComCard::set_display_entry(s32 card_index, GuildCardEntry *cards) {
 }
 
 void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card) {
-    WindowTextEntry *t4;
-    WindowTextEntry *t14;
-    WindowTextEntry *t0;
-    WindowTextEntry *tC;
-    WindowTextEntry *t8;
-    WindowTextEntry *t10;
+    TWindowItemString *t4;
+    TWindowItemString *t14;
+    TWindowItemString *t0;
+    TWindowItemString *tC;
+    TWindowItemString *t8;
+    TWindowItemString *t10;
     void **s = entries->items;
     s32 n;
     s32 id;
-    t0 = (WindowTextEntry *)s[0];
-    tC = (WindowTextEntry *)s[3];
-    t8 = (WindowTextEntry *)s[2];
-    t10 = (WindowTextEntry *)s[4];
-    t4 = (WindowTextEntry *)s[1];
-    t14 = (WindowTextEntry *)s[5];
+    t0 = (TWindowItemString *)s[0];
+    tC = (TWindowItemString *)s[3];
+    t8 = (TWindowItemString *)s[2];
+    t10 = (TWindowItemString *)s[4];
+    t4 = (TWindowItemString *)s[1];
+    t14 = (TWindowItemString *)s[5];
     set_text_entry_string(t0, card->get_name(), 0x220);
     n = card->get_language();
     if (n > ARRAY_COUNT(com_card_status_text_table) - 1) {

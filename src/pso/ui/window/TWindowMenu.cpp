@@ -67,7 +67,7 @@ s32 TWindowMenu::test_menu_flag(s32 buttons) {
 }
 
 s32 TWindowAddition::is_entry_selectable(s32 index) {
-    return ((TWindowLayoutEntry *)entry_list.items[index])->flags & 1;
+    return ((TWindowItem *)entry_list.items[index])->flags & 1;
 }
 
 void WindowScrollBar::set_extent(const NJS_POINT2 *size) {
@@ -178,9 +178,9 @@ void TWindowMenu::render() {
 }
 
 void TWindowMenu::render_selected_entry(WindowDrawContext *context) {
-    TWindowLayoutRect *entry;
+    TWindowItemCursor *entry;
 
-    entry = (TWindowLayoutRect *)this->get_array_entry(selected_row);
+    entry = (TWindowItemCursor *)this->get_array_entry(selected_row);
     if (entry->flags & 1) {
         draw_selection_bar(context, entry, is_decided());
     }
@@ -188,11 +188,11 @@ void TWindowMenu::render_selected_entry(WindowDrawContext *context) {
 
 void TWindowMenu::draw_selected_bar(WindowDrawContext *context) {
     s16 selected_row;
-    TWindowLayoutRect *entry;
+    TWindowItemCursor *entry;
     if (!(actor_frame_tick & 0x10)) {
         selected_row = marked_row;
         if (selected_row >= 0) {
-            entry = (TWindowLayoutRect *)get_array_entry((s32)selected_row);
+            entry = (TWindowItemCursor *)get_array_entry((s32)selected_row);
             if (entry->flags & 1) {
                 draw_selection_bar(context, entry, 1);
             }
@@ -257,13 +257,13 @@ s32 TWindowMenu::add_text_entry(const char *text, s32 flags, s32 id) {
 
 s32 TWindowMenu::add_text_entry(const char *text, s32 flags, s32 id, s32 color) {
     s16 row_index;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     TWindowMenuRow *row;
 
     if (entry_count >= row_count) {
         return 0;
     }
-    entry = static_cast<WindowTextEntry *>(get_array_entry(entry_count));
+    entry = static_cast<TWindowItemString *>(get_array_entry(entry_count));
     row_index = entry_count;
     row = &rows[row_index];
     entry->y = (f32)(row_index * 20);
@@ -305,12 +305,12 @@ void add_gray_text_entry(TWindowMenu *list, const char *text, s32 flags, s32 id)
 
 void TWindowMenu::open() {
     u16 open_flags;
-    WindowTextEntry *selected_entry;
+    TWindowItemString *selected_entry;
 
     open_flags = menu_flags;
     if (!(open_flags & 0x20)) {
         menu_flags = open_flags | 0x20;
-        selected_entry = static_cast<WindowTextEntry *>(get_selected_entry());
+        selected_entry = static_cast<TWindowItemString *>(get_selected_entry());
         target_size[1] = 20.0f + selected_entry->height;
         if (window_flags & 0x40) {
             target_size[1] += 6.0f;
@@ -333,12 +333,12 @@ void TWindowMenu::layout_entries() {
     f64 zero;
     f32 y = 0.0f;
     u32 i;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     f32 h;
     gap = 2.0f;
     zero = com_card_minimum_entry_height;
     for (i = 0; i < row_count; i++) {
-        e = static_cast<WindowTextEntry *>(get_array_entry(i));
+        e = static_cast<TWindowItemString *>(get_array_entry(i));
         if (e->get_text() != 0) {
             e->y = y;
             h = e->height;
@@ -356,7 +356,7 @@ void TWindowMenu::calc_window_size() {
     f64 minimum_entry_height = com_card_minimum_entry_height;
     u32 i;
     for (i = 0; i < row_count; i++) {
-        WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(i));
+        TWindowItemString *e = static_cast<TWindowItemString *>(get_array_entry(i));
         if (e->get_text() != 0) {
             if (e->width > width) {
                 width = e->width;
@@ -380,7 +380,7 @@ void TWindowMenu::update_layout_height(f32 width) {
     f32 sum = 0.0f;
     u32 i;
     for (i = 0; i < row_count; i++) {
-        WindowTextEntry *e = static_cast<WindowTextEntry *>(this->TWindowBase::get_array_entry(i));
+        TWindowItemString *e = static_cast<TWindowItemString *>(this->TWindowBase::get_array_entry(i));
         if (e->get_text() != 0) {
             if (!(e->height <= com_card_minimum_entry_height)) {
                 sum += 2.0f + e->height;
@@ -411,9 +411,9 @@ void TWindowMenu::set_scroll_target(f32 width, f32 max_height) {
 void TWindowMenu::calc_layout_height(f32 width) {
     f32 h = 0.0f;
     u32 i;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     for (i = 0; i < row_count; i++) {
-        e = static_cast<WindowTextEntry *>(get_array_entry(i));
+        e = static_cast<TWindowItemString *>(get_array_entry(i));
         if (e->get_text() != 0 && !(e->height <= com_card_minimum_entry_height)) {
             e->measure_text(width);
             h += 2.0f + e->height;
@@ -434,7 +434,7 @@ void TWindowMenu::align_menu_entry_positions() {
     f32 right = __fmsubs(0.5f, this->target_size[0], 4.0f);
     u32 i;
     for (i = 0; i < this->row_count; i++) {
-        WindowTextEntry *e = static_cast<WindowTextEntry *>(this->get_array_entry(i));
+        TWindowItemString *e = static_cast<TWindowItemString *>(this->get_array_entry(i));
         if (e->get_text() != 0) {
             e->measure_text(left);
             if (e->height > 18.0f) {
@@ -464,7 +464,7 @@ void TWindowMenu::update_scroll_value() {
     u32 *ticks = &tween_ticks;
     u32 n;
     if (menu_flags & 0x20) {
-        v = ((TWindowLayoutRect *)get_selected_entry())->y;
+        v = ((TWindowItemCursor *)get_selected_entry())->y;
     } else {
         v = 0.0f;
         ticks = &tween_ticks;
@@ -481,17 +481,17 @@ void TWindowMenu::update_scroll_value() {
 #pragma pop
 
 void TWindowMenu::advance_past_disabled_menu_rows() {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     s16 t;
     if (row_cursor < row_count) {
-        e = static_cast<WindowTextEntry *>(get_array_entry((s32)row_cursor));
+        e = static_cast<TWindowItemString *>(get_array_entry((s32)row_cursor));
         while (e->get_text() != 0 && (e->flags & 0x10)) {
             t = row_cursor + 1;
             row_cursor = t;
             if (t >= row_count) {
                 break;
             }
-            e = static_cast<WindowTextEntry *>(get_array_entry((s32)row_cursor));
+            e = static_cast<TWindowItemString *>(get_array_entry((s32)row_cursor));
             if (rows[row_cursor].flags & 2) {
                 rows[row_cursor].flags &= ~2;
                 e->flags &= ~8;
@@ -624,7 +624,7 @@ void *TWindowMenu::get_selected_entry() {
 
 // Gives the row its text colour back and enables it.
 void TWindowMenu::enable_row(s16 row, s32 color) {
-    WindowTextEntry *entry = static_cast<WindowTextEntry *>(get_array_entry(row));
+    TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(row));
     TWindowMenuRow *state = rows;
     entry->color = color;
     state[row].flags &= ~0x10;
@@ -632,7 +632,7 @@ void TWindowMenu::enable_row(s16 row, s32 color) {
 
 // Greys the row out and marks it disabled.
 void TWindowMenu::disable_row(s16 row) {
-    WindowTextEntry *entry = static_cast<WindowTextEntry *>(get_array_entry(row));
+    TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(row));
     TWindowMenuRow *state = &rows[row];
     entry->color = 0xFF909090;
     state->flags |= 0x10;
@@ -647,12 +647,12 @@ s32 TWindowMenu::is_row_enabled(s16 row) {
 void TWindowMenu::reset_entries() {
     s32 i;
     TWindowMenuRow *r;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     entry_count = 0;
     row_cursor = 0;
     r = rows;
     for (i = 0; i < row_count; i++, r++) {
-        e = (WindowTextEntry *)get_array_entry(i);
+        e = (TWindowItemString *)get_array_entry(i);
         TWindowDuelResult::set_default_status(e, 0);
         measure_message_text_width_default(e);
         r->flags = 0;

@@ -6,7 +6,7 @@
 struct WindowDrawContext;
 
 // Polymorphic entry stored in a window layout entry list.
-class TWindowLayoutEntry {
+class TWindowItem {
 public:
     int is_flag_4_set() const;
     int is_flag80_set() const;
@@ -16,12 +16,12 @@ public:
     u16 flags;
     s16 client;
 
-    TWindowLayoutEntry(s32 client);
-    virtual ~TWindowLayoutEntry();
+    TWindowItem(s32 client);
+    virtual ~TWindowItem();
     virtual void update();
     virtual void render(WindowDrawContext *context);
 };
 
-LAYOUT_ASSERT(TWindowLayoutEntry_size, sizeof(TWindowLayoutEntry) == 8);
+LAYOUT_ASSERT(TWindowItem_size, sizeof(TWindowItem) == 8);
 
 #endif

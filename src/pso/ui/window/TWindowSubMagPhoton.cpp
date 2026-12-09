@@ -161,7 +161,7 @@ void TWindowSubMagPhoton::init_photon_blast_entries() {
     for (i = 0; i < 3; i++) {
         s32 blast = stats.get_photon_blast(i);
         photon_blasts[photon_blast_slot_order[i]] = blast;
-        WindowSpritePart *e = (WindowSpritePart *)this->get_array_entry(i + 1);
+        TWindowItemTexture *e = (TWindowItemTexture *)this->get_array_entry(i + 1);
         if (blast != -1) {
             draw_action_palette_icon(e, ACTION_PALETTE_MODE_PHOTON_BLAST, blast);
         } else {
@@ -171,7 +171,7 @@ void TWindowSubMagPhoton::init_photon_blast_entries() {
 }
 
 void TWindowSubMagPhoton::get_cursor_origin(NJS_POINT2 *position) {
-    WindowSpritePart *entry = static_cast<WindowSpritePart *>(
+    TWindowItemTexture *entry = static_cast<TWindowItemTexture *>(
         get_array_entry(photon_blast_entry_indices[static_cast<s8>(selected_blast_index)]));
     set_relative_pos(position, entry);
 }

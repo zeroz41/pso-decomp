@@ -28,13 +28,13 @@ NJS_TEXNAME f256_hyouji_texname[13] = {
 NJS_TEXLIST f256_hyouji_texlist = { f256_hyouji_texname, 13 };
 
 void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
-    WindowTextEntry **parts = (WindowTextEntry **)items;
-    WindowTextEntry *entry_1 = parts[1];
-    WindowTextEntry *entry_3 = parts[3];
-    WindowTextEntry *entry_5 = parts[5];
-    WindowTextEntry *entry_7 = parts[7];
-    TWindowLayoutEntry *entry_6 = parts[6];
-    WindowTextEntry *entry_8 = parts[8];
+    TWindowItemString **parts = (TWindowItemString **)items;
+    TWindowItemString *entry_1 = parts[1];
+    TWindowItemString *entry_3 = parts[3];
+    TWindowItemString *entry_5 = parts[5];
+    TWindowItemString *entry_7 = parts[7];
+    TWindowItem *entry_6 = parts[6];
+    TWindowItemString *entry_8 = parts[8];
     text_builder_reset();
     text_builder_append(":");
     text_builder_append(record->get_sub_disp_ptr());

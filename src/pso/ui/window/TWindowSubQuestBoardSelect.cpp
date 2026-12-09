@@ -61,13 +61,13 @@ int TWindowSubQuestBoardSelect::is_shortcut_active() {
 TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     : TWindowBase(&TWindowSubQuestBoardSelect::window_parameters, 4, get_window_layout_position(112)) {
     f32 title_width;
-    WindowTextEntry *entry_0;
+    TWindowItemString *entry_0;
     WindowHeading *heading;
     m_name = class_name;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUEST_BOARD_TITLE), this->client_index);
     this->status_disp = heading;
     state_flags = 0;
-    entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));
+    entry_0 = static_cast<TWindowItemString *>(this->get_array_entry(0));
     set_text_entry_string(entry_0, TQuestThread::get_quest_name(), 0);
     title_width = (f32)calc_text_width(entry_0->get_text());
     entry_0->x = FUSED_SUB_MUL(210.0f, 0.5f, title_width);
@@ -162,7 +162,7 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     NJS_POINT2 v[3];
     NJS_POINT2COL d;
     NJS_COLOR colors[3];
-    WindowTextEntry *e;
+    TWindowItemString *e;
     f32 x;
     f32 y;
     u32 alpha;
@@ -176,7 +176,7 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     if (get_slot_flag(slot) == 0) {
         return;
     }
-    e = static_cast<WindowTextEntry *>(get_array_entry(slot + 2));
+    e = static_cast<TWindowItemString *>(get_array_entry(slot + 2));
     draw_selection_corners(ctx, &e->x, 56.0f, 0.3f);
     x = ctx->inner_x + e->x;
     y = ctx->inner_y + e->y;
@@ -185,7 +185,7 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     } else {
         alpha = 0xFF000000;
     }
-    e = static_cast<WindowTextEntry *>(get_array_entry(1));
+    e = static_cast<TWindowItemString *>(get_array_entry(1));
     depth = 0.1794f + ctx->depth;
     d.p = v;
     d.col = colors;
@@ -223,13 +223,13 @@ void TWindowSubQuestBoardSelect::select_next() {
 void TWindowSubQuestBoardSelect::update_slot_display_flags() {
     s32 i;
     s32 no_slot_open;
-    WindowTextEntry *slot_entry;
-    WindowTextEntry *entry_1;
+    TWindowItemString *slot_entry;
+    TWindowItemString *entry_1;
 
     no_slot_open = 1;
     i = 0;
     do {
-        slot_entry = static_cast<WindowTextEntry *>(get_array_entry(i + 2));
+        slot_entry = static_cast<TWindowItemString *>(get_array_entry(i + 2));
         if (get_slot_flag((s8)i) == 0) {
             slot_entry->flags |= 2;
         } else {
@@ -238,7 +238,7 @@ void TWindowSubQuestBoardSelect::update_slot_display_flags() {
         }
         i += 1;
     } while (i < 6);
-    entry_1 = static_cast<WindowTextEntry *>(get_array_entry(1));
+    entry_1 = static_cast<TWindowItemString *>(get_array_entry(1));
     if (no_slot_open != 0) {
         slot = -1;
         entry_1->flags |= 2;
@@ -261,9 +261,9 @@ s32 TWindowSubQuestBoardSelect::get_slot_flag(s8 slot) {
 
 void TWindowSubQuestBoardSelect::update_slot_title() {
     char *str;
-    WindowTextEntry *entry_1;
+    TWindowItemString *entry_1;
     str = quest_board_handlers[this->slot].title;
-    entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
+    entry_1 = static_cast<TWindowItemString *>(this->get_array_entry(1));
     set_text_entry_string(entry_1, str, 0);
     entry_1->measure_text(100000.0f);
     entry_1->x = 385.0f - entry_1->width;

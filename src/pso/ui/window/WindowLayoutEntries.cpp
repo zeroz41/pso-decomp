@@ -34,7 +34,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
     u32 rows;
     u32 *rec;
     void **out;
-    WindowSpritePart *o;
+    TWindowItemTexture *o;
     if (desc == NULL) {
         entries->count = 0;
         entries->items = NULL;
@@ -55,72 +55,74 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
         while (cols-- != 0) {
             switch (*rec) {
             case LAYOUT_RECORD_RECT:
-                o = (WindowSpritePart *)(new TWindowLayoutRect(reinterpret_cast<WindowLayoutRectRecord *>(rec),
-                                                               client));
+                o = (TWindowItemTexture *)(new TWindowItemCursor(reinterpret_cast<WindowLayoutRectRecord *>(rec),
+                                                                 client));
                 *out = o;
                 rec += 20 / 4;
                 break;
             case LAYOUT_RECORD_STATUS_GAUGE:
-                o = (WindowSpritePart *)(new TWindowStatusGauge(reinterpret_cast<StatusGaugeLayout *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemBar(reinterpret_cast<StatusGaugeLayout *>(rec), client));
                 *out = o;
                 rec += sizeof(StatusGaugeLayout) / 4;
                 break;
             case LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK:
-                o = (WindowSpritePart *)(new TWindowStatusGaugeFeedback(reinterpret_cast<LayoutEntryCopyRecord *>(rec),
-                                                                        client));
+                o = (TWindowItemTexture *)(new TWindowItemBarDouble(reinterpret_cast<LayoutEntryCopyRecord *>(rec),
+                                                                    client));
                 *out = o;
                 rec += sizeof(LayoutEntryCopyRecord) / 4;
                 break;
             case LAYOUT_RECORD_TEXT:
-                o = (WindowSpritePart *)(new WindowTextEntry(reinterpret_cast<TextLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemString(reinterpret_cast<TextLayoutRecord *>(rec), client));
                 *out = o;
                 rec += sizeof(TextLayoutRecord) / 4;
                 break;
             case LAYOUT_RECORD_NUMBER:
-                o = (WindowSpritePart *)(new TWindowLayoutNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 28 / 4;
                 break;
             case LAYOUT_RECORD_COUNTING_NUMBER:
-                o = (WindowSpritePart *)(new TWindowLayoutCountingNumber(reinterpret_cast<ValueLayoutRecord *>(rec),
-                                                                         client));
+                o = (TWindowItemTexture *)(new TWindowItemNumberAdjust(reinterpret_cast<ValueLayoutRecord *>(rec),
+                                                                       client));
                 *out = o;
                 rec += 28 / 4;
                 break;
             case LAYOUT_RECORD_SPRITE_PART:
-                o = new WindowSpritePart(reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
+                o = new TWindowItemTexture(reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
                 *out = o;
                 rec += sizeof(SpritePartLayoutRecord) / 4;
                 break;
             case LAYOUT_RECORD_DIRECT_SPRITE_PART:
-                o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<DirectSpritePartLayoutRecord *>(rec),
-                                                              client));
+                o = (TWindowItemTexture *)(new TWindowItemTexture(reinterpret_cast<DirectSpritePartLayoutRecord *>(rec),
+                                                                  client));
                 *out = o;
                 rec += sizeof(DirectSpritePartLayoutRecord) / 4;
                 break;
             case LAYOUT_RECORD_ITEM_LIST_ROW:
-                o = (WindowSpritePart *)(new ItemListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemIconLine(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;
             case LAYOUT_RECORD_LABEL_VALUE_ROW:
-                o = (WindowSpritePart *)(new LabelValueRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemWriteMessage(reinterpret_cast<TypeLayoutRecord *>(rec),
+                                                                       client));
                 *out = o;
                 rec += 1;
                 break;
             case LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW:
-                o = (WindowSpritePart *)(new HelpItemRarityStarRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemRare(reinterpret_cast<PointLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 12 / 4;
                 break;
             case LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW:
-                o = (WindowSpritePart *)(new HelpItemStatCompareRow(reinterpret_cast<PointLayoutRecord *>(rec),
+                o = (TWindowItemTexture *)(new TWindowItemParamItem(reinterpret_cast<PointLayoutRecord *>(rec),
                                                                     client));
                 *out = o;
                 rec += 12 / 4;
                 break;
             case LAYOUT_RECORD_GAME_LIST_ROW:
-                o = (WindowSpritePart *)(new TGameListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
+                o = (TWindowItemTexture *)(new TWindowItemTeamStatus(reinterpret_cast<TypeLayoutRecord *>(rec),
+                                                                     client));
                 *out = o;
                 rec += 1;
                 break;
@@ -137,7 +139,7 @@ void WindowLayoutEntries::destroy_all_items() {
         entry = items;
         entry += remaining - 1;
         while (remaining-- != 0) {
-            delete static_cast<TWindowLayoutEntry *>(*entry);
+            delete static_cast<TWindowItem *>(*entry);
             entry--;
         }
         delete[] items;
@@ -155,7 +157,7 @@ void TWindowBase::update_window_entry_list(const WindowLayoutEntries *entries) {
     remaining = entries->count;
     part = entries->items;
     while (remaining-- != 0) {
-        static_cast<TWindowLayoutEntry *>(*part)->update();
+        static_cast<TWindowItem *>(*part)->update();
         part++;
     }
 }
@@ -164,7 +166,7 @@ void draw_visible_window_entries(const void *, const WindowLayoutEntries *entrie
     void *const *part;
     u32 remaining;
     for (remaining = entries->count, part = entries->items; remaining != 0; remaining--, part++) {
-        TWindowLayoutEntry *entry = static_cast<TWindowLayoutEntry *>(*part);
+        TWindowItem *entry = static_cast<TWindowItem *>(*part);
         if (!(entry->flags & 2)) {
             entry->render(context);
         }

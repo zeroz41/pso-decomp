@@ -8,8 +8,7 @@
 // A stat line of the help item window: its label, ":", the value and, once a compare value is set, an arrow and the
 // value the item on show would give (LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW in init_window_layout_entries).
 // Flag 4: value set, 8: compare value set, 0x10: compare enabled, 0x20: draw as a percentage.
-// Help item stat compare row (class name from the window it serves).
-class HelpItemStatCompareRow : public TWindowLayoutEntry {
+class TWindowItemParamItem : public TWindowItem {
 public:
     f32 pos[2];
     s32 color; // -1, or the colour of the last change while highlight_timer runs
@@ -18,8 +17,8 @@ public:
     s32 value;
     s32 compare_value;
 
-    HelpItemStatCompareRow(PointLayoutRecord *rec, s32 client);
-    virtual ~HelpItemStatCompareRow();
+    TWindowItemParamItem(PointLayoutRecord *rec, s32 client);
+    virtual ~TWindowItemParamItem();
     virtual void update();
     virtual void render(WindowDrawContext *context);
     void update_visible_flags();
@@ -34,6 +33,6 @@ public:
     s32 get_value();
 };
 
-LAYOUT_ASSERT(HelpItemStatCompareRow_size, sizeof(HelpItemStatCompareRow) == 0x24);
+LAYOUT_ASSERT(TWindowItemParamItem_size, sizeof(TWindowItemParamItem) == 0x24);
 
 #endif

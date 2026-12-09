@@ -84,7 +84,7 @@ void TWindowStatus::run_task() {
 #pragma fp_contract on
 
 void TWindowStatus::render() {
-    TWindowLayoutNumber *entry = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
+    TWindowItemNumber *entry = static_cast<TWindowItemNumber *>(get_array_entry(14));
     WindowDrawContext *ctx;
     entry->calc_size();
     entry->x = FUSED_MUL_ADD(0.5f, entry->width, 68.0f);
@@ -102,7 +102,7 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
     f32 s;
 
     {
-        TWindowLayoutNumber *charge = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
+        TWindowItemNumber *charge = static_cast<TWindowItemNumber *>(get_array_entry(14));
         draw_photon_blast_gauge_ring(this, context, &pos, charge->value, 26.0f);
     }
     begin_screen_draw(1);
@@ -141,17 +141,17 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
 
 void TWindowStatus::update_hp_tp_values() {
     TObjPlayer *player = get_player_by_client_id(get_width());
-    TWindowLayoutCountingNumber *charge;
-    TWindowLayoutNumber *current;
-    TWindowLayoutNumber *maximum;
-    WindowTextEntry *label;
-    WindowTextEntry *slash;
+    TWindowItemNumberAdjust *charge;
+    TWindowItemNumber *current;
+    TWindowItemNumber *maximum;
+    TWindowItemString *label;
+    TWindowItemString *slash;
     s32 color;
     if (player != NULL) {
-        current = (TWindowLayoutNumber *)get_array_entry(7);
-        maximum = (TWindowLayoutNumber *)get_array_entry(9);
-        label = (WindowTextEntry *)get_array_entry(6);
-        slash = (WindowTextEntry *)get_array_entry(8);
+        current = (TWindowItemNumber *)get_array_entry(7);
+        maximum = (TWindowItemNumber *)get_array_entry(9);
+        label = (TWindowItemString *)get_array_entry(6);
+        slash = (TWindowItemString *)get_array_entry(8);
         maximum->value = player->get_hpmax();
         current->value = player->hp;
         color = update_hp_entry();
@@ -163,10 +163,10 @@ void TWindowStatus::update_hp_tp_values() {
         current->calc_size();
         current->x = maximum->x - maximum->width - 12.0f;
         slash->x = current->x;
-        current = (TWindowLayoutNumber *)get_array_entry(11);
-        maximum = (TWindowLayoutNumber *)get_array_entry(13);
-        label = (WindowTextEntry *)get_array_entry(10);
-        slash = (WindowTextEntry *)get_array_entry(12);
+        current = (TWindowItemNumber *)get_array_entry(11);
+        maximum = (TWindowItemNumber *)get_array_entry(13);
+        label = (TWindowItemString *)get_array_entry(10);
+        slash = (TWindowItemString *)get_array_entry(12);
         maximum->value = player->get_tpmax();
         current->value = player->tp;
         color = update_hp_gauge();
@@ -179,7 +179,7 @@ void TWindowStatus::update_hp_tp_values() {
         current->x = maximum->x - maximum->width - 12.0f;
         slash->x = current->x;
         update_status_entry();
-        charge = static_cast<TWindowLayoutCountingNumber *>(get_array_entry(14));
+        charge = static_cast<TWindowItemNumberAdjust *>(get_array_entry(14));
         charge->set_status_entry_target(player->get_photon_blast_charge());
     }
 }

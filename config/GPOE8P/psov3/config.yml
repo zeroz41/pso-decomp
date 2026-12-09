@@ -1649,9 +1649,9 @@ force_active:
   - mark_overlapped__15TWindowFukidasiFv
   - item_layout_entries__15TWindowHelpItem
   - resistance_layout_entries__15TWindowHelpItem
-  - is_flag20_set__22HelpItemStatCompareRowFv
-  - update__21HelpItemRarityStarRowFv
-  - __dt__21HelpItemRarityStarRowFv
+  - is_flag20_set__20TWindowItemParamItemFv
+  - update__15TWindowItemRareFv
+  - __dt__15TWindowItemRareFv
   - show_weapon_requirements__15TWindowHelpItemFv
   - show_weapon_attributes__15TWindowHelpItemFv
   - show_armor_requirements__15TWindowHelpItemFv
@@ -1693,16 +1693,16 @@ force_active:
   - draw_selection_leader_line__26TWindowSubQuestBoardSelectFP17WindowDrawContext
   - find_target_user__19TWindowSubShortMailFv
   - set_replied__14ShortMailEntryFv
-  - __dt__15WindowTextEntryFv
-  - __dt__16WindowSpritePartFv
-  - update__13LabelValueRowFv
+  - __dt__17TWindowItemStringFv
+  - __dt__18TWindowItemTextureFv
+  - update__23TWindowItemWriteMessageFv
   - draw_composition_background__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2PUsUl
   - layout_wrapped_glyphs__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2PUsUll
   - draw_zoom_button_hints__21TWindowSubAreaMapDispFP17WindowDrawContext
   - draw_heading_text__FP12HeadingEntryP17WindowDrawContext
   - is_enabled__12HeadingEntryFv
-  - get_difficulty_name__12TGameListRowFSc
-  - get_flag_4_bit__12TGameListRowFv
+  - get_difficulty_name__21TWindowItemTeamStatusFSc
+  - get_flag_4_bit__21TWindowItemTeamStatusFv
   - draw_scanline_sweep__Fv
   - window_layout__20TWindowSubStatusDisp
   - draw_face_selection__FP28TWindowSubSymbolChatFaceTypeP17WindowDrawContext
@@ -3652,7 +3652,7 @@ force_active:
   - advance_state_4_to_5__17TObjEneMe1CanadinFv
   - advance_state_5_to_4__17TObjEneMe1CanadinFv
   - advance_state__16TObjEneRe7BeruraFP10NJS_OBJECT
-  - update__15WindowTextEntryFv
+  - update__17TWindowItemStringFv
   - wait_for_second_motion__12TBoss4ThanksFv
   - wait_for_second_motion__12TBoss6ThanksFv
   - advance_timer__14TBoss6PlotFalzFv
@@ -5358,7 +5358,7 @@ force_active:
   - __dt__13TPhotonFarllaFv
   - __dt__18TObjEneBm5WolfNodeFv
   - __dt__15TORockJungleL01Fv
-  - __dt__22HelpItemStatCompareRowFv
+  - __dt__20TWindowItemParamItemFv
   - __dt__20TObjEneBm5GibonUNodeFv
   - __dt__16TObjOnlineEndingFv
   - __dt__19TBoss8DragonColli_CFv
@@ -5376,7 +5376,7 @@ force_active:
   - destroy_download_server__FP7TObject
   - destroy_effects__12TBoss4ThanksFv
   - destroy_effects__12TBoss6ThanksFv
-  - __dt__13LabelValueRowFv
+  - __dt__23TWindowItemWriteMessageFv
   - update_close__9TSaveChCrFv
   - __dt__17TItemFollowEffectFv
   - destroy_lobby_ui__6TLobbyFv
@@ -5515,7 +5515,7 @@ force_active:
   - draw_agreement_text__18TAdAgreementBaseGCFP15TWindowCallBackP17WindowDrawContext
   - draw_animated_beam__18TObjLazerFenceNormFv
   - draw_area_chunk_objects__Fv
-  - draw_arrows__18TWindowInputNumberFP17WindowDrawContextP19TWindowLayoutNumberi
+  - draw_arrows__18TWindowInputNumberFP17WindowDrawContextP17TWindowItemNumberi
   - draw_at_joint__14TItemProShieldFl
   - draw_background__13TWindowStatusFP17WindowDrawContext
   - draw_background__17TAdGameStartSubGCFv
@@ -5565,7 +5565,7 @@ force_active:
   - draw_if_visible__15TObjEneDelDepthFv
   - draw_inactive_badge__11TObjDoorKeyFv
   - draw_label__16TAdGuideButtonGCFiPCc
-  - render__13LabelValueRowFP17WindowDrawContext
+  - render__23TWindowItemWriteMessageFP17WindowDrawContext
   - draw_laser_beam__13TLazerFenceSwFv
   - draw_light__12TODoorCave02FP10NJS_OBJECT
   - draw_lights__20TODoorFourLightSpaceFv
@@ -5599,7 +5599,7 @@ force_active:
   - draw_node_tree__16TObjEneRe7BeruraFP10NJS_OBJECT
   - draw_node_tree__18TObjLaboDesignBaseFP10NJS_OBJECT
   - draw_node_tree__19TODoorFourLightBaseFP10NJS_OBJECT
-  - draw_number_value__22HelpItemStatCompareRowFPflll
+  - draw_number_value__20TWindowItemParamItemFPflll
   - draw_object_tree__11TObjDoaEx01FP10NJS_OBJECT
   - draw_object_tree_recursive
   - draw_outline_quad__18TWindowEffectLightFl
@@ -5639,7 +5639,7 @@ force_active:
   - draw_value__13TWindowMesetaFP17WindowDrawContext
   - draw_window_frame_strips__11TWindowBaseFP12TexturedQuadP17WindowDrawContext
   - draw_window_scanlines__FP11TWindowBaseP17WindowDrawContext
-  - render__16WindowSpritePartFP17WindowDrawContext
+  - render__18TWindowItemTextureFP17WindowDrawContext
   - draw_with_fade__18TObjEneEpsilonBodyFl
   - draw_wrapped_text__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2
   - drawing__11TItemMagSub
@@ -6303,7 +6303,7 @@ force_active:
   - prompt_was_accepted__16TCheckMemoryCardFv
   - get_flags__14ShortMailEntryFv
   - stick_enabled__16PlayerPadBindingFv
-  - get_episode_name__12TGameListRowFSc
+  - get_episode_name__21TWindowItemTeamStatusFSc
   - get_floor_surface_type__10TObjPlayerFv
   - get_floor_switch_flag__FUls
   - get_function_key_menu__FPv
@@ -7622,9 +7622,9 @@ force_active:
   - com_card_layout_entries
   - com_card_follower_layout_entries
   - __vt__22TWindowComCardFollower
-  - __vt__22HelpItemStatCompareRow
-  - __vt__21HelpItemRarityStarRow
-  - __vt__15WindowTextEntry
+  - __vt__20TWindowItemParamItem
+  - __vt__15TWindowItemRare
+  - __vt__17TWindowItemString
   - status_window_layout_entries
   - lbl_804D4090
   - creation_sprite_cells_common
@@ -13036,7 +13036,7 @@ force_active:
   - qst_label_address__FUs
   - query_battle_state__17TWindowReturnCityFv
   - query_default__13TBoss5GryphonFv
-  - get_game_mode_name__12TGameListRowFSc
+  - get_game_mode_name__21TWindowItemTeamStatusFSc
   - quest_bgm_area_filename_table
   - quest_bgm_carnaval_filename
   - quest_bgm_chu_f_filename
@@ -13657,7 +13657,7 @@ force_active:
   - render_geometry__9TMainTaskFv
   - render_ground__5TItemFv
   - render_guard_effect__19TObjEneEpsilonGuardFv
-  - render__21HelpItemRarityStarRowFP17WindowDrawContext
+  - render__15TWindowItemRareFP17WindowDrawContext
   - render_lazer_fence_model__19TObjLazerFenceExtraFv
   - render_lights__19TODoorFourLightBaseFv
   - render_low_detail__12TBoss1DragonFv
@@ -13686,8 +13686,8 @@ force_active:
   - render_static_map_section__6TSceneFP20SceneMaterialSectionl
   - render_status__14TWindowDepositFP17WindowDrawContext
   - render_status__18TAdMultiPlayerNoGCFv
-  - render__22HelpItemStatCompareRowFP17WindowDrawContext
-  - render__15WindowTextEntryFP17WindowDrawContext
+  - render__20TWindowItemParamItemFP17WindowDrawContext
+  - render__17TWindowItemStringFP17WindowDrawContext
   - render_tree__10TObjPlayerFP10NJS_OBJECT
   - render_ui__9TMainTaskFv
   - render_with_fade__13TBoss5GryphonFl
@@ -14400,7 +14400,7 @@ force_active:
   - scene_format_dispatch_tables
   - screen_meshes__19TOComputerMachine01
   - scroll_kind2_uvs__18TObjSeabedSuiso_CHFv
-  - scroll_up_line__14TWindowMessageFP15WindowTextEntry
+  - scroll_up_line__14TWindowMessageFP17TWindowItemString
   - seabed01_ginja_mesh_index
   - seabed_dolphin_bml_archive
   - seabed_dolphin_texture_handle
@@ -14427,7 +14427,7 @@ force_active:
   - select_camera_controller__Fl
   - select_farthest_visible_player__16TObjEneDellBiterFv
   - select_forward_target__12TBoss1DragonFv
-  - select_item_icon__11ItemListRowFlUcUcl
+  - select_item_icon__19TWindowItemIconLineFlUcUcl
   - select_lobby_pigeon_model__15TObjLobbyPigeonFv
   - select_melee_contact_body__11TOVS2Wall01FP10TObjActionf
   - select_melee_contact_body__15TObjFreezeShellFP10TObjActionf
@@ -14644,7 +14644,7 @@ force_active:
   - set_password__17TAdEnterPPPPassGCFPCc
   - set_password__18TAdEnterPasswordGCFPCc
   - set_mine_targets__9TBoss6MagFP3Vecl
-  - set_percentage_rows__15TWindowHelpItemFP15WeaponAttributeM22HelpItemStatCompareRowFPCvPvl_v
+  - set_percentage_rows__15TWindowHelpItemFP15WeaponAttributeM20TWindowItemParamItemFPCvPvl_v
   - act_put_mine__11TBoss6Type1Fv
   - set_phase_90__11TBoss6Type1Fv
   - set_phase_timer_3E__11TBoss6Type1Fv
@@ -15574,7 +15574,7 @@ force_active:
   - update_shoot__9TBoss6MagFv
   - tick_battle_music_timer__16BattleMusicStateFv
   - tick_countdown__11TBoss6Type1Fv
-  - update__22HelpItemStatCompareRowFv
+  - update__20TWindowItemParamItemFv
   - tick_fade_counter__9TFadeCtrlFv
   - tick_flee_countdown__11TBoss6Type1Fv
   - tick_fullness_timer__8TItemMagFv
@@ -16025,7 +16025,7 @@ force_active:
   - update_invincibility_action__8TItemMagFv
   - update_miss__12TObjEneLappyFv
   - update_inward_orbit_point__19TMirrorPairParticleFv
-  - update_item_colors__11ItemListRowFP9TItemData
+  - update_item_colors__19TWindowItemIconLineFP9TItemData
   - update_item_select__21TShopDeleteItemWindowFv
   - update_judge_confirm__23TShopJudgmentItemWindowFv
   - update_kafun_attack__16TObjEneMerillLiaFv
@@ -16125,7 +16125,7 @@ force_active:
   - update_owned__8TItemMagFv
   - update_packed_color__13TObjEneMe1GeeFv
   - update_pad_recalibration__Fv
-  - update__16WindowSpritePartFv
+  - update__18TWindowItemTextureFv
   - update_part_positions__11TBoss6Type2Fv
   - update_particle__15TObjSuisouLobbyFv
   - update_particle_by_phase__FP10NJS_OBJECT
@@ -16253,8 +16253,8 @@ force_active:
   - update_spinning_projectile_attack__12TBoss1DragonFUl
   - update_stat_comparison__15TWindowHelpItemFv
   - update_stat_disp2__15TWindowHelpItemFv
-  - update_stat_line__11ItemListRowFl
-  - update_stat_line_if_positive__11ItemListRowFl
+  - update_stat_line__19TWindowItemIconLineFl
+  - update_stat_line_if_positive__19TWindowItemIconLineFl
   - update_stat_messages__17TWindowSetLevelUpFv
   - run_death_reaction__10TBoss4ZakoFv
   - update_state_3__13TBoss5GryphonFv
@@ -16341,7 +16341,7 @@ force_active:
   - update_technique_by_phase__11TTecGiBartaFv
   - update_technique_by_state__9TTecBartaFv
   - update_technique_state__11TObjEneMojaFv
-  - update_text_color_transition__26TWindowStatusGaugeFeedbackFv
+  - update_text_color_transition__20TWindowItemBarDoubleFv
   - update_miss__15TObjEneSlimeOneFv
   - update_tilt__8TOKurageFv
   - update_timer__11TBoss6Type1Fv
@@ -16776,9 +16776,9 @@ force_active:
   - class_name__11TWindowChat
   - window_dd_element_count
   - class_name__17TWindowDuelResult
-  - __vt__13LabelValueRow
+  - __vt__23TWindowItemWriteMessage
   - window_sub_game_end_active_flag
-  - __vt__16WindowSpritePart
+  - __vt__18TWindowItemTexture
   - wolf_attack_params
   - wolf_resistance_params
   - worker_callback_flag_table

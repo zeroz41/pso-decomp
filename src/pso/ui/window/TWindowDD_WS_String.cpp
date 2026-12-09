@@ -37,12 +37,12 @@ TWindowDD_WS_String *TWindowDD_WS_String::create(f32 width, NJS_POINT2 *pos, NJS
 
 TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, const char *str, s32 style)
     : TWindowBase(&word_select_string_descriptor, 4, pos) {
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     m_name = class_name;
     copy_vec2(start_position, pos);
     copy_vec2(end_position, size);
     text_style = style;
-    entry = (WindowTextEntry *)get_array_entry(0);
+    entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
         set_text_entry_string(entry, str, 0x80);
         entry->x = 0.0f;
@@ -59,14 +59,14 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
 TWindowDD_WS_String::~TWindowDD_WS_String() {}
 
 void TWindowDD_WS_String::set_first_entry_text(const char *str) {
-    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
+    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
         set_text_entry_string(entry, str, 0x80);
     }
 }
 
 void TWindowDD_WS_String::fit_width_to_text() {
-    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
+    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
         measure_message_text_width_default(entry);
         target_size[0] = __fmadds(2.0f, window_dd_frame_margin, entry->width);

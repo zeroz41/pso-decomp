@@ -139,14 +139,14 @@ void TWindowInputNumber::render() {
     WindowDrawContext *context = setup_window_draw_context(&scaleX);
     draw_window_frame(context);
     draw_visible_window_entries(this, &entry_list, context);
-    draw_arrows(context, static_cast<TWindowLayoutNumber *>(get_array_entry(selectedDigit)), is_confirmed());
+    draw_arrows(context, static_cast<TWindowItemNumber *>(get_array_entry(selectedDigit)), is_confirmed());
     WindowHeading *heading_window = heading;
     if (heading_window != NULL) {
         heading_window->render(context);
     }
 }
 
-void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowLayoutNumber *digit, int confirmed) {
+void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowItemNumber *digit, int confirmed) {
     ArrowUVs uvs = arrow_uvs;
     ArrowUV *uv;
     TexturedQuad q;
@@ -215,13 +215,13 @@ void TWindowInputNumber::calc_digit_count() {
 
 void TWindowInputNumber::refresh_digit_entries() {
     s32 i;
-    TWindowLayoutNumber *entry;
+    TWindowItemNumber *entry;
     s32 rest;
 
     i = 0;
     rest = value;
     do {
-        entry = (TWindowLayoutNumber *)get_array_entry(i);
+        entry = (TWindowItemNumber *)get_array_entry(i);
         entry->value = rest % 10;
         entry->calc_size();
         rest /= 10;
@@ -238,12 +238,12 @@ void TWindowInputNumber::align_digits() {
     pos = __fmadds(scale, target_size[0] - 8.0f, scale * (f32)(digitCount * 12));
     pos -= 6.0f;
     for (; i < digitCount; i++) {
-        TWindowLayoutNumber *d = static_cast<TWindowLayoutNumber *>(get_array_entry(i));
+        TWindowItemNumber *d = static_cast<TWindowItemNumber *>(get_array_entry(i));
         d->x = __fmadds(scale, d->width, pos);
         pos -= step;
     }
     for (; i < 6; i++) {
-        TWindowLayoutNumber *d = static_cast<TWindowLayoutNumber *>(get_array_entry(i));
+        TWindowItemNumber *d = static_cast<TWindowItemNumber *>(get_array_entry(i));
         d->flags |= 2;
     }
 }

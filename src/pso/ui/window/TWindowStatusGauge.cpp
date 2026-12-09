@@ -15,7 +15,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjActionHelpers.h"
 
-TWindowStatusGauge::TWindowStatusGauge(StatusGaugeLayout *source, s32 client) : TWindowLayoutEntry(client) {
+TWindowItemBar::TWindowItemBar(StatusGaugeLayout *source, s32 client) : TWindowItem(client) {
     width = 0.0f;
     x = source->pos[0];
     y = source->pos[1];
@@ -27,9 +27,9 @@ TWindowStatusGauge::TWindowStatusGauge(StatusGaugeLayout *source, s32 client) : 
     target = source->target;
 }
 
-TWindowStatusGauge::~TWindowStatusGauge() {}
+TWindowItemBar::~TWindowItemBar() {}
 
-void TWindowStatusGauge::update() {
+void TWindowItemBar::update() {
     f32 goal;
     f32 diff;
     flags &= ~4;
@@ -49,7 +49,7 @@ void TWindowStatusGauge::update() {
     }
 }
 
-void TWindowStatusGauge::render(WindowDrawContext *ctx) {
+void TWindowItemBar::render(WindowDrawContext *ctx) {
     NJS_POINT2 pos;
     f32 depth;
     f32 len;
@@ -85,7 +85,7 @@ void TWindowStatusGauge::render(WindowDrawContext *ctx) {
     end_screen_draw();
 }
 
-void TWindowStatusGauge::draw_status_gauge_bar(WindowDrawContext *ctx, NJS_POINT2 *pos, f32 depth, f32 len) {
+void TWindowItemBar::draw_status_gauge_bar(WindowDrawContext *ctx, NJS_POINT2 *pos, f32 depth, f32 len) {
     TexturedQuad q;
     f32 w;
     f32 end;
@@ -141,7 +141,7 @@ void TWindowStatusGauge::draw_status_gauge_bar(WindowDrawContext *ctx, NJS_POINT
     }
 }
 
-void TWindowStatusGauge::draw_gauge_frame(WindowDrawContext *ctx, NJS_POINT2 *pos, f32 depth) {
+void TWindowItemBar::draw_gauge_frame(WindowDrawContext *ctx, NJS_POINT2 *pos, f32 depth) {
     TexturedQuad q;
     f32 w = this->length - -2.0f;
     q.x0 = -1.0f + pos->x;
@@ -179,7 +179,7 @@ void TWindowStatusGauge::draw_gauge_frame(WindowDrawContext *ctx, NJS_POINT2 *po
     }
 }
 
-void TWindowStatusGauge::calc_bar_width() {
+void TWindowItemBar::calc_bar_width() {
     f32 target;
     f32 max = maximum;
     f32 v;

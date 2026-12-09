@@ -3590,7 +3590,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TWindowFukidasi.cpp": "382",
             "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1144",
             "src/pso/ui/window/TWindowLockOn.cpp": "276",
-            "src/pso/ui/window/WindowLayoutEntries.cpp": "137",
+            "src/pso/ui/window/WindowLayoutEntries.cpp": "139",
             "src/pso/weapon/TItemWeaponFist.cpp": "56",
         },
     },

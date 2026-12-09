@@ -9,7 +9,7 @@ struct TextLayoutRecord;
 
 // A text label part of a window entry list (LAYOUT_RECORD_TEXT in init_window_layout_entries): filled by
 // set_text_entry_string, revealed by update and drawn by render.
-class WindowTextEntry : public TWindowLayoutRect {
+class TWindowItemString : public TWindowItemCursor {
 public:
     f32 depth;      // added to the context depth for the text scale
     f32 reveal_pos; // characters revealed so far; a huge value = fully shown
@@ -17,8 +17,8 @@ public:
     s32 color;
     f32 reveal_step; // reveal_pos growth per tick
 
-    WindowTextEntry(TextLayoutRecord *rec, s32 client);
-    virtual ~WindowTextEntry();
+    TWindowItemString(TextLayoutRecord *rec, s32 client);
+    virtual ~TWindowItemString();
     virtual void update();
     virtual void render(WindowDrawContext *context);
     // Sets width and height from the text, wrapping lines at max_width.
@@ -33,8 +33,8 @@ public:
     void show_player_name(s32 client_id);
 };
 
-LAYOUT_ASSERT(WindowTextEntry_size, sizeof(WindowTextEntry) == 0x2C);
+LAYOUT_ASSERT(TWindowItemString_size, sizeof(TWindowItemString) == 0x2C);
 
-void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags);
+void set_text_entry_string(TWindowItemString *entry, const char *str, s32 flags);
 
 #endif

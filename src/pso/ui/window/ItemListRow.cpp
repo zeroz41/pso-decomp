@@ -46,7 +46,7 @@ extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
 
 typedef struct ItemListPosition ItemListPosition;
 
-ItemListRow::ItemListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+TWindowItemIconLine::TWindowItemIconLine(TypeLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
     this->height = 18.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -59,7 +59,7 @@ ItemListRow::ItemListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(
     this->item = 0;
 }
 
-ItemListRow::~ItemListRow() {
+TWindowItemIconLine::~TWindowItemIconLine() {
     u16 flags;
 
     if (this->suffix != 0) {
@@ -78,12 +78,12 @@ ItemListRow::~ItemListRow() {
     }
 }
 
-void ItemListRow::update() {
+void TWindowItemIconLine::update() {
     if (is_flag_4_set())
         return;
 }
 
-void ItemListRow::render(WindowDrawContext *context) {
+void TWindowItemIconLine::render(WindowDrawContext *context) {
     WindowDrawContext *win = context;
     ItemListPosition pos;
     f32 y;
@@ -179,7 +179,7 @@ const NJS_POINT2 *get_entry_ptr(int index) {
     return &status_disp_item_icon_coord_table[(u8)index];
 }
 
-void ItemListRow::calc_row_width() {
+void TWindowItemIconLine::calc_row_width() {
     this->width = 0.0f;
     if (this->is_flag_4_set()) {
         if (this->status_icon != ITEM_LIST_ICON_NONE) {
@@ -197,7 +197,7 @@ void ItemListRow::calc_row_width() {
     }
 }
 
-char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s32 copy) {
+char *TWindowItemIconLine::replace_owned_string(const char *src, char *buf, s32 mask, s32 copy) {
     s32 n;
     if (buf != NULL && (this->flags & mask)) {
         this->flags &= ~mask;
@@ -214,7 +214,7 @@ char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s3
     return buf;
 }
 
-void ItemListRow::init_display(const char *src, s32 item) {
+void TWindowItemIconLine::init_display(const char *src, s32 item) {
     this->x = -36.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -224,7 +224,7 @@ void ItemListRow::init_display(const char *src, s32 item) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::set_ground_item(TItemData *item, s32 index) {
+void TWindowItemIconLine::set_ground_item(TItemData *item, s32 index) {
     s32 item_data;
 
     this->x = 0.0f;
@@ -243,7 +243,7 @@ void ItemListRow::set_ground_item(TItemData *item, s32 index) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::set_item_info(TItemData *item, s32 index, s32 count) {
+void TWindowItemIconLine::set_item_info(TItemData *item, s32 index, s32 count) {
     s32 item_data;
 
     this->x = 0.0f;
@@ -259,7 +259,7 @@ void ItemListRow::set_item_info(TItemData *item, s32 index, s32 count) {
     this->flags = (this->flags | 0x45);
 }
 
-void ItemListRow::init_item_row(TItem *item, s32 index) {
+void TWindowItemIconLine::init_item_row(TItem *item, s32 index) {
     s32 item_data;
     this->x = 0.0f;
     item_data = item->get_icon_index();
@@ -275,7 +275,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::update_from_player(TItem *item, s32 price, s32 index) {
+void TWindowItemIconLine::update_from_player(TItem *item, s32 price, s32 index) {
     s32 item_data;
 
     this->x = 0.0f;
@@ -292,7 +292,7 @@ void ItemListRow::update_from_player(TItem *item, s32 price, s32 index) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
+void TWindowItemIconLine::set_inventory_item(TItem *item, s32 count, s32 sid) {
     s32 item_data;
 
     this->x = 0.0f;
@@ -308,7 +308,7 @@ void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::init_status_entry(u8 category_icon, const char *src, s32 item) {
+void TWindowItemIconLine::init_status_entry(u8 category_icon, const char *src, s32 item) {
     this->x = -18.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = category_icon;
@@ -321,7 +321,7 @@ void ItemListRow::init_status_entry(u8 category_icon, const char *src, s32 item)
     this->flags |= 0x45;
 }
 
-void ItemListRow::init_list_entry(u8 icon, const char *src, s32 item) {
+void TWindowItemIconLine::init_list_entry(u8 icon, const char *src, s32 item) {
     u8 status_icon_value;
 
     status_icon_value = icon;
@@ -344,7 +344,7 @@ void ItemListRow::init_list_entry(u8 icon, const char *src, s32 item) {
     }
 }
 
-void ItemListRow::init_status_entry_by_flag(s32 flag, const char *src, s32 item) {
+void TWindowItemIconLine::init_status_entry_by_flag(s32 flag, const char *src, s32 item) {
     u8 category_icon;
     if (flag) {
         category_icon = 20;
@@ -355,7 +355,7 @@ void ItemListRow::init_status_entry_by_flag(s32 flag, const char *src, s32 item)
     this->x = -18.0f;
 }
 
-void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
+void TWindowItemIconLine::setup_stat_line(const char *src, s32 stat, s32 item) {
     this->x = 0.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = 45;
@@ -378,7 +378,7 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
     this->suffix_style = this->style;
 }
 
-void ItemListRow::init_meseta(s32 meseta, s32 item) {
+void TWindowItemIconLine::init_meseta(s32 meseta, s32 item) {
     this->x = 0.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = 9;
@@ -391,7 +391,7 @@ void ItemListRow::init_meseta(s32 meseta, s32 item) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, const char *src, s32 item) {
+void TWindowItemIconLine::init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, const char *src, s32 item) {
     this->x = 0.0f;
     this->status_icon = status_icon;
     this->category_icon = category_icon;
@@ -403,7 +403,7 @@ void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, con
     this->flags |= 0x245;
 }
 
-void ItemListRow::init_no_item_entry(s32 item) {
+void TWindowItemIconLine::init_no_item_entry(s32 item) {
     this->x = 0.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -413,7 +413,7 @@ void ItemListRow::init_no_item_entry(s32 item) {
     this->flags |= 0xC5;
 }
 
-void ItemListRow::setup_entry_msg_d0(s32 item) {
+void TWindowItemIconLine::setup_entry_msg_d0(s32 item) {
     this->x = 0.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -423,7 +423,7 @@ void ItemListRow::setup_entry_msg_d0(s32 item) {
     this->flags |= 0xC5;
 }
 
-void ItemListRow::setup_entry_msg_d1(s32 item) {
+void TWindowItemIconLine::setup_entry_msg_d1(s32 item) {
     this->x = -18.0f;
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
@@ -433,7 +433,7 @@ void ItemListRow::setup_entry_msg_d1(s32 item) {
     this->flags |= 0xC5;
 }
 
-void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s32 wrapped) {
+void TWindowItemIconLine::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s32 wrapped) {
     if (wrapped != 0) {
         this->category_icon = 8;
         return;
@@ -491,7 +491,7 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
     }
 }
 
-void ItemListRow::update_item_colors(TItemData *item) {
+void TWindowItemIconLine::update_item_colors(TItemData *item) {
     s32 requirement;
     s32 equip_requirements;
     s32 item_flags;
@@ -553,7 +553,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
     }
 }
 
-void ItemListRow::update_item_icon_colors(TItem *item) {
+void TWindowItemIconLine::update_item_icon_colors(TItem *item) {
     s16 requirement;
     s32 item_flags;
     s32 equip_requirements;
@@ -629,20 +629,20 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
     }
 }
 
-void ItemListRow::update_stat_line_if_positive(s32 count) {
+void TWindowItemIconLine::update_stat_line_if_positive(s32 count) {
     if (count > 0) {
         update_stat_line(count);
     }
 }
 
-void ItemListRow::update_stat_line(s32 value) {
+void TWindowItemIconLine::update_stat_line(s32 value) {
     text_builder_reset();
     text_builder_append("\xD7");
     text_builder_append_int(value);
     this->suffix = replace_owned_string(get_shared_text_buffer(), this->suffix, 0x10, 1);
 }
 
-void ItemListRow::reset() {
+void TWindowItemIconLine::reset() {
     this->status_icon = ITEM_LIST_ICON_NONE;
     this->category_icon = ITEM_LIST_ICON_NONE;
     this->status_style = -1;
@@ -661,13 +661,13 @@ void ItemListRow::reset() {
     this->flags &= ~0x1BFD;
 }
 
-void ItemListRow::finalize_state() {
+void TWindowItemIconLine::finalize_state() {
     if (this->category_icon == 21) {
         this->category_icon = 20U;
     }
 }
 
-void ItemListRow::advance_state() {
+void TWindowItemIconLine::advance_state() {
     if (this->category_icon == 20) {
         this->category_icon = 21U;
     }

@@ -7,14 +7,14 @@
 struct LayoutEntryCopyRecord;
 
 // A status gauge that displays color changes and can play a sound when the value changes.
-class TWindowStatusGaugeFeedback : public TWindowStatusGauge {
+class TWindowItemBarDouble : public TWindowItemBar {
 public:
-    virtual ~TWindowStatusGaugeFeedback();
+    virtual ~TWindowItemBarDouble();
     virtual void update();
     virtual void render(WindowDrawContext *context);
     virtual void calc_bar_width();
 
-    TWindowStatusGaugeFeedback(LayoutEntryCopyRecord *source, s32 client);
+    TWindowItemBarDouble(LayoutEntryCopyRecord *source, s32 client);
 
     s16 shown;
     s16 timer;
@@ -31,9 +31,9 @@ public:
     void start_text_color_transition(u32 rgb, f32 time);
 };
 
-LAYOUT_ASSERT(TWindowStatusGaugeFeedback_size, sizeof(TWindowStatusGaugeFeedback) == 0x68);
+LAYOUT_ASSERT(TWindowItemBarDouble_size, sizeof(TWindowItemBarDouble) == 0x68);
 
-// Four colour bytes: a goal colour's channels, or TWindowStatusGauge::color copied in whole.
+// Four colour bytes: a goal colour's channels, or TWindowItemBar::color copied in whole.
 union ColorBytes {
     struct {
         u8 r, g, b, a;

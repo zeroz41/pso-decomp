@@ -92,7 +92,7 @@ void TWindowShop::init_list_window(const char *title) {
 
 void TWindowMenuIconLine::add_list_entry(u8 icon, const char *src, s32 item) {
     if (this->entry_count < this->entry_capacity) {
-        ((ItemListRow *)get_array_entry(entry_count))->init_list_entry(icon, src, item);
+        ((TWindowItemIconLine *)get_array_entry(entry_count))->init_list_entry(icon, src, item);
         this->entry_count = (this->entry_count + 1);
     }
 }

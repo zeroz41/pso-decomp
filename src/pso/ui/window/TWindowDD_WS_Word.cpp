@@ -86,7 +86,7 @@ void TWindowDD_WS_Word::get_cursor_pos(NJS_POINT2 *position) {
 
 char *TWindowDD_WS_Word::get_selected_row_text() {
     if (entry_list.items != NULL) {
-        WindowTextEntry *entry = static_cast<WindowTextEntry *>(get_array_entry(selected_row));
+        TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(selected_row));
         return entry->get_text();
     }
     return 0;
@@ -124,7 +124,7 @@ void TWindowDD_WS_Word::load_element_list() {
     TWindowDDValueList *e = TWindowDD::get_element_ptr(element_list_id);
     s32 i;
     s32 n;
-    WindowTextEntry *ent;
+    TWindowItemString *ent;
     if (e != NULL) {
         token_count = e->count;
         token_ids = new s16[token_count];
@@ -141,7 +141,7 @@ void TWindowDD_WS_Word::load_element_list() {
     }
     visible_entry_count = n;
     for (i = 0; i < visible_entry_count; i++) {
-        ent = (WindowTextEntry *)get_array_entry(i);
+        ent = (TWindowItemString *)get_array_entry(i);
         set_text_entry_string(ent, get_word_select_token_text(token_ids[i]), 0xC0);
         ent->y = i * 20;
         measure_message_text_width_default(ent);
@@ -446,7 +446,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
 
 void TWindowDD_WS_Word::render() {
     WindowDrawContext *entry = draw_default_entry();
-    WindowTextEntry *item;
+    TWindowItemString *item;
     s32 idx;
     s32 i;
     s32 j;
@@ -456,7 +456,7 @@ void TWindowDD_WS_Word::render() {
         needs_text_refresh = 0;
         idx = selected_token_index - selected_row;
         for (i = 0; i < visible_entry_count; i++, idx++) {
-            item = (WindowTextEntry *)get_array_entry(i);
+            item = (TWindowItemString *)get_array_entry(i);
             set_text_entry_string(item, get_word_select_token_text(token_ids[idx]), 0xC0);
             item->y = (f32)(i * 20);
             measure_message_text_width_default(item);
@@ -465,7 +465,7 @@ void TWindowDD_WS_Word::render() {
         }
         if (is_input_enabled()) {
             for (j = 0; j < visible_entry_count; j++) {
-                item = (WindowTextEntry *)get_array_entry(j);
+                item = (TWindowItemString *)get_array_entry(j);
                 if (j == selected_row) {
                     item->color = window_dd_color_black;
                 }

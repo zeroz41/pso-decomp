@@ -35,8 +35,8 @@ const char *TWindowDeposit::class_name = "TWindowDeposit";
 
 TWindowDeposit::TWindowDeposit(s16 client)
     : TWindowBase(&window_deposit_layout, client, get_window_layout_position(41)) {
-    WindowTextEntry *label;
-    TWindowLayoutRect *amount;
+    TWindowItemString *label;
+    TWindowItemCursor *amount;
     f32 text_width;
     const char *text;
 
@@ -44,8 +44,8 @@ TWindowDeposit::TWindowDeposit(s16 client)
     text = get_message_text(TEXT_GAME_MESSAGES_DEPOSIT);
     text_width = (f32)calc_text_width(text);
     width = calc_title_overflow_width(96.0f + (12.0f + text_width));
-    label = (WindowTextEntry *)get_array_entry(0);
-    amount = (TWindowLayoutRect *)get_array_entry(1);
+    label = (TWindowItemString *)get_array_entry(0);
+    amount = (TWindowItemCursor *)get_array_entry(1);
     set_text_entry_string(label, text, 0);
     amount->x = 96.0f + (12.0f + (8.0f + text_width));
     target_size[0] = get_base_y(width);

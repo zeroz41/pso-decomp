@@ -27,10 +27,10 @@ LAYOUT_ASSERT(TWindowChatSymbol_size, sizeof(TWindowChatSymbol) == 0x68);
 
 struct WindowLayoutEntries;
 struct SymbolChatPayload;
-class WindowSpritePart;
+class TWindowItemTexture;
 void get_symbol_chat_frame_size(WindowLayoutEntries *entries, f32 *size);
 void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance);
-int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b);
+int set_symbol_chat_face_sprite(TWindowItemTexture *sprite, u8 b);
 void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payload);
 
 struct SymbolChatSpriteLayout {

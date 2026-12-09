@@ -323,8 +323,8 @@ void TWindowSubStatusDisp::dispatch_page_update() {
 }
 
 void TWindowSubStatusDisp::vt0() {
-    WindowTextEntry *e;
-    WindowSpritePart *portrait;
+    TWindowItemString *e;
+    TWindowItemTexture *portrait;
     TObjPlayer *pl;
     const char *v;
     CharacterAppearanceFields *st;
@@ -332,26 +332,26 @@ void TWindowSubStatusDisp::vt0() {
         this->open_tick = 7;
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::summary_page_layout, this->client_index);
-    e = (WindowTextEntry *)get_array_entry(6);
+    e = (TWindowItemString *)get_array_entry(6);
     set_text_entry_string(e, get_message_10(TEXT_MENU_TOTAL_EXP), 0x20);
-    e = (WindowTextEntry *)get_array_entry(10);
+    e = (TWindowItemString *)get_array_entry(10);
     set_text_entry_string(e, get_message_10(TEXT_MENU_TO_NEXT_LV), 0x20);
-    e = (WindowTextEntry *)get_array_entry(14);
+    e = (TWindowItemString *)get_array_entry(14);
     set_text_entry_string(e, get_message_10(TEXT_MENU_MONEY), 0x20);
-    e = (WindowTextEntry *)get_array_entry(17);
+    e = (TWindowItemString *)get_array_entry(17);
     set_text_entry_string(e, get_meseta_unit(), 0x20);
     pl = get_player_by_client_id(this->client_index);
     if (pl != NULL) {
         st = &pl->appearance;
         if (st != NULL) {
             v = pl->get_name();
-            set_text_entry_string((WindowTextEntry *)((void *)get_array_entry(0)), v, 0x20);
+            set_text_entry_string((TWindowItemString *)((void *)get_array_entry(0)), v, 0x20);
             v = get_class_name_text(st->classId);
-            set_text_entry_string((WindowTextEntry *)((void *)get_array_entry(3)), v, 0);
+            set_text_entry_string((TWindowItemString *)((void *)get_array_entry(3)), v, 0);
             v = get_section_id_name(st->section);
-            set_text_entry_string((WindowTextEntry *)((void *)get_array_entry(4)), v, 0);
+            set_text_entry_string((TWindowItemString *)((void *)get_array_entry(4)), v, 0);
         }
-        portrait = (WindowSpritePart *)get_array_entry(5);
+        portrait = (TWindowItemTexture *)get_array_entry(5);
         portrait->texture_list_slot = &this->body_textures;
         this->body_textures = &pl->body_textures.list;
     }
@@ -360,73 +360,73 @@ void TWindowSubStatusDisp::vt0() {
 void TWindowSubStatusDisp::vt11() {
     TObjPlayer *p = get_player_by_client_id(client_index);
     player_stats *q;
-    TWindowLayoutNumber *e;
+    TWindowItemNumber *e;
     if (p != NULL) {
         q = p->get_stats();
         if (q != NULL) {
-            e = static_cast<TWindowLayoutNumber *>(get_array_entry(2));
+            e = static_cast<TWindowItemNumber *>(get_array_entry(2));
             e->value = p->get_actor_level_index() + 1;
-            e = static_cast<TWindowLayoutNumber *>(get_array_entry(16));
+            e = static_cast<TWindowItemNumber *>(get_array_entry(16));
             e->value = q->meseta;
-            e = static_cast<TWindowLayoutNumber *>(get_array_entry(8));
+            e = static_cast<TWindowItemNumber *>(get_array_entry(8));
             e->value = q->exp;
-            e = static_cast<TWindowLayoutNumber *>(get_array_entry(12));
+            e = static_cast<TWindowItemNumber *>(get_array_entry(12));
             e->value = p->get_next_level_exp() - q->exp;
         }
     }
 }
 
 void TWindowSubStatusDisp::vt1() {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::stat_page_layout, this->client_index);
-    e = (WindowTextEntry *)get_array_entry(0);
+    e = (TWindowItemString *)get_array_entry(0);
     set_text_entry_string(e, get_message_10(TEXT_MENU_ATP), 0x20);
-    e = (WindowTextEntry *)get_array_entry(6);
+    e = (TWindowItemString *)get_array_entry(6);
     set_text_entry_string(e, get_message_10(TEXT_MENU_DFP), 0x20);
-    e = (WindowTextEntry *)get_array_entry(12);
+    e = (TWindowItemString *)get_array_entry(12);
     set_text_entry_string(e, get_message_10(TEXT_MENU_MST), 0x20);
-    e = (WindowTextEntry *)get_array_entry(18);
+    e = (TWindowItemString *)get_array_entry(18);
     set_text_entry_string(e, get_message_10(TEXT_MENU_ATA), 0x20);
-    e = (WindowTextEntry *)get_array_entry(24);
+    e = (TWindowItemString *)get_array_entry(24);
     set_text_entry_string(e, get_message_10(TEXT_MENU_EVP), 0x20);
-    e = (WindowTextEntry *)get_array_entry(30);
+    e = (TWindowItemString *)get_array_entry(30);
     set_text_entry_string(e, get_message_10(TEXT_MENU_LCK), 0x20);
 }
 
 void TWindowSubStatusDisp::vt12() {
     PlayerRequirementStats cur;
     PlayerRequirementStats req;
-    TWindowLayoutNumber *e2;
+    TWindowItemNumber *e2;
     TObjPlayer *pl;
-    TWindowLayoutNumber *e;
+    TWindowItemNumber *e;
     player_stats *q;
     cur.clear_fields();
     req.clear_fields();
     pl = get_player_by_client_id(this->client_index);
     if (pl != NULL) {
-        e2 = (TWindowLayoutNumber *)get_array_entry(2);
+        e2 = (TWindowItemNumber *)get_array_entry(2);
         e2->value = pl->get_atp_range() + (pl->get_atp() + pl->get_actor_attack_params_atp_min());
-        e = (TWindowLayoutNumber *)get_array_entry(8);
+        e = (TWindowItemNumber *)get_array_entry(8);
         e->value = pl->get_dfp();
-        e = (TWindowLayoutNumber *)get_array_entry(20);
+        e = (TWindowItemNumber *)get_array_entry(20);
         e->value = pl->get_ata();
-        e = (TWindowLayoutNumber *)get_array_entry(26);
+        e = (TWindowItemNumber *)get_array_entry(26);
         e->value = pl->get_evp();
         q = pl->get_stats();
         if (q != NULL) {
-            e = (TWindowLayoutNumber *)get_array_entry(14);
+            e = (TWindowItemNumber *)get_array_entry(14);
             e->value = q->stats.mst;
-            e = (TWindowLayoutNumber *)get_array_entry(32);
+            e = (TWindowItemNumber *)get_array_entry(32);
             e->value = q->stats.lck;
         }
     }
     if (pl->build_player_equipment_requirement_stats(&cur) != 0) {
         build_player_class_stat_template(pl, &req);
 #define ROW(idx, k)                                                                                                    \
-    e = (TWindowLayoutNumber *)get_array_entry(idx);                                                                   \
+    e = (TWindowItemNumber *)get_array_entry(idx);                                                                     \
     e->value = cur.k;                                                                                                  \
     if (req.k <= cur.k) {                                                                                              \
         e->color = 0xFFFFFF00;                                                                                         \
@@ -444,111 +444,111 @@ void TWindowSubStatusDisp::vt12() {
 }
 
 void TWindowSubStatusDisp::vt2() {
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::resistance_layout, this->client_index);
-    entry = (WindowTextEntry *)get_array_entry(0);
+    entry = (TWindowItemString *)get_array_entry(0);
     set_text_entry_string(entry, get_message_10(TEXT_MENU_EFR), 0x20);
-    entry = (WindowTextEntry *)get_array_entry(6);
+    entry = (TWindowItemString *)get_array_entry(6);
     set_text_entry_string(entry, get_message_10(TEXT_MENU_EIC), 0x20);
-    entry = (WindowTextEntry *)get_array_entry(12);
+    entry = (TWindowItemString *)get_array_entry(12);
     set_text_entry_string(entry, get_message_10(TEXT_MENU_ETH), 0x20);
-    entry = (WindowTextEntry *)get_array_entry(18);
+    entry = (TWindowItemString *)get_array_entry(18);
     set_text_entry_string(entry, get_message_10(TEXT_MENU_EDK), 0x20);
-    entry = (WindowTextEntry *)get_array_entry(24);
+    entry = (TWindowItemString *)get_array_entry(24);
     set_text_entry_string(entry, get_message_10(TEXT_MENU_ELT), 0x20);
 }
 
 void TWindowSubStatusDisp::vt13() {
     TObjPlayer *player;
-    TWindowLayoutNumber *entry_2;
-    TWindowLayoutNumber *entry_8;
-    TWindowLayoutNumber *entry_e;
-    TWindowLayoutNumber *entry_20;
-    TWindowLayoutNumber *entry_26;
+    TWindowItemNumber *entry_2;
+    TWindowItemNumber *entry_8;
+    TWindowItemNumber *entry_e;
+    TWindowItemNumber *entry_20;
+    TWindowItemNumber *entry_26;
 
     player = get_player_by_client_id(this->client_index);
     if (player != NULL) {
-        entry_2 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(2));
+        entry_2 = static_cast<TWindowItemNumber *>(this->get_array_entry(2));
         entry_2->value = (s32)player->get_efr();
-        entry_8 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(8));
+        entry_8 = static_cast<TWindowItemNumber *>(this->get_array_entry(8));
         entry_8->value = (s32)player->get_eic();
-        entry_e = static_cast<TWindowLayoutNumber *>(this->get_array_entry(14));
+        entry_e = static_cast<TWindowItemNumber *>(this->get_array_entry(14));
         entry_e->value = (s32)player->get_eth();
-        entry_20 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(20));
+        entry_20 = static_cast<TWindowItemNumber *>(this->get_array_entry(20));
         entry_20->value = (s32)player->get_edk();
-        entry_26 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(26));
+        entry_26 = static_cast<TWindowItemNumber *>(this->get_array_entry(26));
         entry_26->value = (s32)player->get_elt();
     }
 }
 
 void TWindowSubStatusDisp::vt3() {
     s32 card_flag;
-    WindowTextEntry *label;
-    TWindowLayoutNumber *number;
+    TWindowItemString *label;
+    TWindowItemNumber *number;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
-    label = (WindowTextEntry *)get_array_entry(0);
+    label = (TWindowItemString *)get_array_entry(0);
     set_text_entry_string(label, get_message_10(TEXT_MENU_ONLINE_BATTLE_RECORD), 0);
-    label = (WindowTextEntry *)get_array_entry(1);
+    label = (TWindowItemString *)get_array_entry(1);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_1ST), 0);
-    label = (WindowTextEntry *)get_array_entry(4);
+    label = (TWindowItemString *)get_array_entry(4);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_2ND), 0);
-    label = (WindowTextEntry *)get_array_entry(7);
+    label = (TWindowItemString *)get_array_entry(7);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_3RD), 0);
-    label = (WindowTextEntry *)get_array_entry(10);
+    label = (TWindowItemString *)get_array_entry(10);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_4TH), 0);
-    label = (WindowTextEntry *)get_array_entry(13);
+    label = (TWindowItemString *)get_array_entry(13);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_DISCONNECTED), 0);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(3));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_first_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(6));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_second_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(9));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(9));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_third_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(12));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(12));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_fourth_place_count((u16)this->client_index);
     card_flag = TAdSinglePlyChrSelectGC::get_online_disconnect_count((u16)this->client_index);
     if (is_battle_mode_running()) {
         card_flag -= 1;
     }
-    static_cast<TWindowLayoutNumber *>(get_array_entry(15))->value = card_flag;
+    static_cast<TWindowItemNumber *>(get_array_entry(15))->value = card_flag;
 }
 
 void TWindowSubStatusDisp::vt14() {}
 
 void TWindowSubStatusDisp::vt7() {
-    WindowTextEntry *label;
-    TWindowLayoutNumber *number;
+    TWindowItemString *label;
+    TWindowItemNumber *number;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
-    label = (WindowTextEntry *)get_array_entry(0);
+    label = (TWindowItemString *)get_array_entry(0);
     set_text_entry_string(label, get_message_10(TEXT_MENU_OFFLINE_BATTLE_RECORD), 0);
-    label = (WindowTextEntry *)get_array_entry(1);
+    label = (TWindowItemString *)get_array_entry(1);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_1ST), 0);
-    label = (WindowTextEntry *)get_array_entry(4);
+    label = (TWindowItemString *)get_array_entry(4);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_2ND), 0);
-    label = (WindowTextEntry *)get_array_entry(7);
+    label = (TWindowItemString *)get_array_entry(7);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_3RD), 0);
-    label = (WindowTextEntry *)get_array_entry(10);
+    label = (TWindowItemString *)get_array_entry(10);
     set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_4TH), 0);
-    ((WindowTextEntry *)get_array_entry(13))->hide();
-    ((WindowTextEntry *)get_array_entry(14))->hide();
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
+    ((TWindowItemString *)get_array_entry(13))->hide();
+    ((TWindowItemString *)get_array_entry(14))->hide();
+    number = static_cast<TWindowItemNumber *>(get_array_entry(3));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_split_first_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(6));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_split_second_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(9));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(9));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_split_third_place_count((u16)this->client_index);
-    number = static_cast<TWindowLayoutNumber *>(get_array_entry(12));
+    number = static_cast<TWindowItemNumber *>(get_array_entry(12));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_split_fourth_place_count((u16)this->client_index);
-    ((TWindowLayoutNumber *)get_array_entry(15))->hide();
+    ((TWindowItemNumber *)get_array_entry(15))->hide();
 }
 
 void TWindowSubStatusDisp::vt18() {}
@@ -566,16 +566,16 @@ void TWindowSubStatusDisp::vt4() {
     init_window_layout_entries(&entry_list, &TWindowSubStatusDisp::rank_time_records_layout, client_index);
     page_indicator->get_type();
     s32 slot = page == PAGE_OFFLINE_SCORE ? RECORD_SET_EP1_SPLIT : RECORD_SET_EP1;
-    WindowTextEntry *title = (WindowTextEntry *)get_array_entry(0);
+    TWindowItemString *title = (TWindowItemString *)get_array_entry(0);
     if (slot == RECORD_SET_EP1) {
         set_text_entry_string(title, get_message_10(TEXT_MENU_ONLINE_CHALLENGE_RANK), 0);
     } else {
         set_text_entry_string(title, get_message_10(TEXT_MENU_OFFLINE_CHALLENGE_RANK), 0);
     }
 
-    title = (WindowTextEntry *)get_array_entry(1);
-    WindowTextEntry *spacer = (WindowTextEntry *)get_array_entry(2);
-    WindowTextEntry *value = (WindowTextEntry *)get_array_entry(3);
+    title = (TWindowItemString *)get_array_entry(1);
+    TWindowItemString *spacer = (TWindowItemString *)get_array_entry(2);
+    TWindowItemString *value = (TWindowItemString *)get_array_entry(3);
     const char *player_name = get_challenge_rank_title(client_index);
     if (slot != RECORD_SET_EP1 || player_name == NULL || *player_name == 0) {
         title->flags |= RecordEntryHidden;
@@ -590,9 +590,9 @@ void TWindowSubStatusDisp::vt4() {
         value->color = get_challenge_title_color(client_index);
     }
 
-    title = (WindowTextEntry *)get_array_entry(4);
-    spacer = (WindowTextEntry *)get_array_entry(5);
-    value = (WindowTextEntry *)get_array_entry(6);
+    title = (TWindowItemString *)get_array_entry(4);
+    spacer = (TWindowItemString *)get_array_entry(5);
+    value = (TWindowItemString *)get_array_entry(6);
     s32 rank = get_challenge_rank(client_index, slot);
     if (rank == 0) {
         title->flags |= RecordEntryHidden;
@@ -610,9 +610,9 @@ void TWindowSubStatusDisp::vt4() {
         set_text_entry_string(value, challenge_rank_letters[rank], 0);
     }
 
-    title = (WindowTextEntry *)get_array_entry(7);
-    spacer = (WindowTextEntry *)get_array_entry(8);
-    value = (WindowTextEntry *)get_array_entry(9);
+    title = (TWindowItemString *)get_array_entry(7);
+    spacer = (TWindowItemString *)get_array_entry(8);
+    value = (TWindowItemString *)get_array_entry(9);
     s32 time = get_challenge_set_time(client_index, slot);
     if (time == 0) {
         title->flags |= RecordEntryHidden;
@@ -636,9 +636,9 @@ void TWindowSubStatusDisp::vt4() {
     if (page == PAGE_OFFLINE_SCORE) {
         slot = RECORD_SET_EP2_SPLIT;
     }
-    title = (WindowTextEntry *)get_array_entry(10);
-    spacer = (WindowTextEntry *)get_array_entry(11);
-    value = (WindowTextEntry *)get_array_entry(12);
+    title = (TWindowItemString *)get_array_entry(10);
+    spacer = (TWindowItemString *)get_array_entry(11);
+    value = (TWindowItemString *)get_array_entry(12);
     rank = get_challenge_rank(client_index, slot);
     if (rank == 0) {
         title->flags |= RecordEntryHidden;
@@ -652,9 +652,9 @@ void TWindowSubStatusDisp::vt4() {
         set_text_entry_string(value, challenge_rank_letters[rank], 0);
     }
 
-    title = (WindowTextEntry *)get_array_entry(13);
-    spacer = (WindowTextEntry *)get_array_entry(14);
-    value = (WindowTextEntry *)get_array_entry(15);
+    title = (TWindowItemString *)get_array_entry(13);
+    spacer = (TWindowItemString *)get_array_entry(14);
+    value = (TWindowItemString *)get_array_entry(15);
     time = get_challenge_set_time(client_index, slot);
     if (time == 0) {
         title->flags |= RecordEntryHidden;
@@ -676,7 +676,7 @@ void TWindowSubStatusDisp::vt15() {}
 void TWindowSubStatusDisp::vt5() {
     s32 type;
     s32 stage_count;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     s32 time;
     s32 i;
     int stage_in_set;
@@ -685,12 +685,12 @@ void TWindowSubStatusDisp::vt5() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::numbered_times_layout, this->client_index);
     type = get_display_mode();
-    e = (WindowTextEntry *)get_array_entry(0);
+    e = (TWindowItemString *)get_array_entry(0);
     set_text_entry_string(e, get_message_10(status_disp_vt5_message_ids[type]), 0);
     stage_count = challenge_set_stage_count(type);
     i = 0;
     do {
-        e = (WindowTextEntry *)get_array_entry(i + 1);
+        e = (TWindowItemString *)get_array_entry(i + 1);
         stage_in_set = stage_count > i;
         if (!stage_in_set) {
             e->flags |= 2;

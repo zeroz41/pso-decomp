@@ -26,7 +26,7 @@
 #define TEXT_ENTRY_LINE_HEIGHT       20.0f
 #define TEXT_ENTRY_HALF              0.5f
 
-WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+TWindowItemString::TWindowItemString(TextLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
     x = rec->pos[0];
     y = rec->pos[1];
     depth = rec->depth;
@@ -43,7 +43,7 @@ WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLay
     text = (char *)rec->text;
 }
 
-WindowTextEntry::~WindowTextEntry() {
+TWindowItemString::~TWindowItemString() {
     u16 old_flags;
     if (text != NULL) {
         old_flags = flags;
@@ -54,7 +54,7 @@ WindowTextEntry::~WindowTextEntry() {
     }
 }
 
-void WindowTextEntry::update() {
+void TWindowItemString::update() {
     if (!(flags & 8)) {
         reveal_pos += reveal_step;
         if (reveal_pos > 900000.0f) {
@@ -63,7 +63,7 @@ void WindowTextEntry::update() {
     }
 }
 
-void WindowTextEntry::render(WindowDrawContext *context) {
+void TWindowItemString::render(WindowDrawContext *context) {
     f32 t;
     f32 a;
     f32 len;
@@ -101,11 +101,11 @@ void WindowTextEntry::render(WindowDrawContext *context) {
     }
 }
 
-void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *text) {
+void TWindowDuelResult::set_default_status(TWindowItemString *entry, const char *text) {
     set_text_entry_string(entry, text, 0);
 }
 
-void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
+void set_text_entry_string(TWindowItemString *entry, const char *str, s32 flags) {
     s32 num;
     u16 old_flags;
     if (entry->text != NULL) {
@@ -131,7 +131,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     entry->flags |= flags & 0x2C1;
 }
 
-void WindowTextEntry::measure_text(f32 max_width) {
+void TWindowItemString::measure_text(f32 max_width) {
     s32 sjis;
     f32 adv;
     f32 lineh;
@@ -221,6 +221,6 @@ void WindowTextEntry::measure_text(f32 max_width) {
     this->height = y;
 }
 
-void WindowTextEntry::reveal_all() {
+void TWindowItemString::reveal_all() {
     reveal_pos = 900000.0f;
 }

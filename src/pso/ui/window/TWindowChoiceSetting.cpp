@@ -120,10 +120,10 @@ TWindowChoiceSetting *TWindowChoiceSetting::create_choice_setting_window(const N
 
 void TWindowChoiceSetting::shrink_to_selected_entry() {
     u16 flags = choice_flags;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     if (!(flags & 1)) {
         choice_flags = flags | 1;
-        entry = (WindowTextEntry *)get_array_entry(get_index());
+        entry = (TWindowItemString *)get_array_entry(get_index());
         target_size[1] = 20.0f + entry->height;
         if (window_flags & 0x40) {
             target_size[1] += 6.0f;
@@ -147,10 +147,10 @@ void TWindowChoiceSetting::begin_scroll(f32 height) {
 void TWindowChoiceSetting::update_scroll_tween() {
     f32 target;
     u32 steps;
-    TWindowLayoutRect *row;
+    TWindowItemCursor *row;
 
     if (this->choice_flags & 1) {
-        row = static_cast<TWindowLayoutRect *>(this->get_array_entry(this->get_index()));
+        row = static_cast<TWindowItemCursor *>(this->get_array_entry(this->get_index()));
         target = row->y;
     } else {
         target = 0.0f;

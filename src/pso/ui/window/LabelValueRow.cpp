@@ -11,11 +11,11 @@
 #include <string.h>
 #include "fused.h"
 
-int LabelValueRow::is_flag_4_set() {
+int TWindowItemWriteMessage::is_flag_4_set() {
     return flags & 4;
 }
 
-LabelValueRow::LabelValueRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+TWindowItemWriteMessage::TWindowItemWriteMessage(TypeLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
     height = 18.0f;
     color = -1;
     label = NULL;
@@ -23,17 +23,17 @@ LabelValueRow::LabelValueRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutR
     id = 0;
 }
 
-LabelValueRow::~LabelValueRow() {
+TWindowItemWriteMessage::~TWindowItemWriteMessage() {
     delete[] value;
     delete[] label;
 }
 
-void LabelValueRow::update() {
+void TWindowItemWriteMessage::update() {
     if (is_flag_4_set())
         return;
 }
 
-void LabelValueRow::render(WindowDrawContext *context) {
+void TWindowItemWriteMessage::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
     if (is_flag_4_set() && context->open_tick >= 0) {
         pos.x = context->inner_x + x;
@@ -52,7 +52,7 @@ void LabelValueRow::render(WindowDrawContext *context) {
 #pragma push
 #pragma fp_contract on
 
-void LabelValueRow::set_text(const char *label_text, s32 id) {
+void TWindowItemWriteMessage::set_text(const char *label_text, s32 id) {
     s32 len;
 
     delete[] label;
@@ -69,7 +69,7 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
 
 #pragma pop
 
-void LabelValueRow::set_text(const char *label_text, const char *string, s32 id) {
+void TWindowItemWriteMessage::set_text(const char *label_text, const char *string, s32 id) {
     s32 len;
 
     delete[] label;
@@ -85,7 +85,7 @@ void LabelValueRow::set_text(const char *label_text, const char *string, s32 id)
     set_string(string);
 }
 
-void LabelValueRow::set_string(const char *string) {
+void TWindowItemWriteMessage::set_string(const char *string) {
     s32 len;
 
     delete[] value;

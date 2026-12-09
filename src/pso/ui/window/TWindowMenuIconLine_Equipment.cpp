@@ -41,7 +41,7 @@ void TWindowMenuIconLine::build_equipment_list() {
 }
 
 void TWindowMenuIconLine::add_status_line(u8 category_icon, TItem *item, s32 slot) {
-    ItemListRow *row = (ItemListRow *)get_array_entry(entry_count);
+    TWindowItemIconLine *row = (TWindowItemIconLine *)get_array_entry(entry_count);
     if (item == NULL) {
         row->init_status_entry(category_icon, 0, slot);
         row->x += 18.0f;

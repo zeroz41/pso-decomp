@@ -95,17 +95,17 @@ void TWindowSubSymbolChatFaceType::render() {
 void TWindowSubSymbolChatFaceType::update_parts_entries() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        WindowSpritePart *e = (WindowSpritePart *)get_array_entry(i);
+        TWindowItemTexture *e = (TWindowItemTexture *)get_array_entry(i);
         e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*color);
     }
 }
 
 void draw_face_selection(TWindowSubSymbolChatFaceType *window, WindowDrawContext *context) {
     int entry_index;
-    WindowSpritePart *face;
+    TWindowItemTexture *face;
     NJS_POINT2 corner;
     entry_index = window->get_face_index();
-    face = (WindowSpritePart *)window->get_array_entry(entry_index);
+    face = (TWindowItemTexture *)window->get_array_entry(entry_index);
     corner.x = face->x - 3.0f;
     corner.y = face->y - 3.0f;
     draw_selection_corners(context, (f32 *)&corner, 66.0f, 0.3f);

@@ -7,7 +7,7 @@ struct TypeLayoutRecord;
 
 // One game of the game list: the lock icon, the game name, its episode, mode and difficulty
 // columns and the player count (LAYOUT_RECORD_GAME_LIST_ROW in init_window_layout_entries).
-class TGameListRow : public TWindowLayoutRect {
+class TWindowItemTeamStatus : public TWindowItemCursor {
 public:
     s32 index;
     s8 icon;
@@ -18,8 +18,8 @@ public:
     s8 max_players;
     char *text;
 
-    TGameListRow(TypeLayoutRecord *rec, s32 client);
-    virtual ~TGameListRow();
+    TWindowItemTeamStatus(TypeLayoutRecord *rec, s32 client);
+    virtual ~TWindowItemTeamStatus();
     virtual void update();
     virtual void render(WindowDrawContext *context);
     void fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode,
@@ -30,6 +30,6 @@ public:
     int get_flag_4_bit();
 };
 
-LAYOUT_ASSERT(TGameListRow_size, sizeof(TGameListRow) == 0x28);
+LAYOUT_ASSERT(TWindowItemTeamStatus_size, sizeof(TWindowItemTeamStatus) == 0x28);
 
 #endif

@@ -6,16 +6,15 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/SoundEffect.h"
 
-TWindowLayoutCountingNumber::TWindowLayoutCountingNumber(ValueLayoutRecord *rec, s32 client)
-    : TWindowLayoutNumber(rec, client) {
+TWindowItemNumberAdjust::TWindowItemNumberAdjust(ValueLayoutRecord *rec, s32 client) : TWindowItemNumber(rec, client) {
     this->target = this->value;
     this->current = this->value;
     this->step = 0.0f;
 }
 
-TWindowLayoutCountingNumber::~TWindowLayoutCountingNumber() {}
+TWindowItemNumberAdjust::~TWindowItemNumberAdjust() {}
 
-void TWindowLayoutCountingNumber::update() {
+void TWindowItemNumberAdjust::update() {
     f32 target;
     f32 distance;
     if (this->target != this->current) {
@@ -33,7 +32,7 @@ void TWindowLayoutCountingNumber::update() {
     }
 }
 
-void TWindowLayoutCountingNumber::set_status_entry_target(s32 value) {
+void TWindowItemNumberAdjust::set_status_entry_target(s32 value) {
     f32 target;
     f32 delta;
     if (this->target != ((f32)value)) {
@@ -52,7 +51,7 @@ void TWindowLayoutCountingNumber::set_status_entry_target(s32 value) {
     }
 }
 
-void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
+void TWindowItemNumberAdjust::set_animated_target(s32 value, f32 frames) {
     f32 target;
     f32 delta;
 
@@ -72,7 +71,7 @@ void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
     }
 }
 
-void TWindowLayoutCountingNumber::set_all_values(s32 value) {
+void TWindowItemNumberAdjust::set_all_values(s32 value) {
     this->target = (f32)value;
     this->current = (f32)value;
     this->value = value;

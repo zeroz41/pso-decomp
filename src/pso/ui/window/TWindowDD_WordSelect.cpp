@@ -2041,12 +2041,12 @@ void TWindowDD::refresh_word_select_child_list() {
 
 void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
     TWindowDD_WS_String *s;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     f32 x;
     format_message(message, work_buffer, local_client_id);
     s = labels[3];
     if (s != NULL) {
-        e = (WindowTextEntry *)s->get_array_entry(0);
+        e = (TWindowItemString *)s->get_array_entry(0);
         if (e != NULL) {
             measure_message_text_width_default(e);
             x = 10.0f + e->width;

@@ -11,7 +11,7 @@ struct NJS_TEXLIST;
 struct SpritePartLayoutRecord;
 struct DirectSpritePartLayoutRecord;
 
-class WindowSpritePart : public TWindowLayoutEntry {
+class TWindowItemTexture : public TWindowItem {
 public:
     f32 x;
     f32 y;
@@ -26,9 +26,9 @@ public:
     NJS_TEXLIST **texture_list_slot;
     s32 texture; // texture number in *texture_list_slot
 
-    WindowSpritePart(SpritePartLayoutRecord *source, s32 client);
-    WindowSpritePart(DirectSpritePartLayoutRecord *source, s32 client);
-    virtual ~WindowSpritePart();
+    TWindowItemTexture(SpritePartLayoutRecord *source, s32 client);
+    TWindowItemTexture(DirectSpritePartLayoutRecord *source, s32 client);
+    virtual ~TWindowItemTexture();
     virtual void update();
     virtual void render(WindowDrawContext *context);
 
@@ -41,8 +41,8 @@ public:
     void set_help_mode(s32 help_mode);
 };
 
-LAYOUT_ASSERT(WindowSpritePartSize, sizeof(WindowSpritePart) == 0x38);
-LAYOUT_ASSERT(WindowSpritePartUvOffset, offsetof(WindowSpritePart, u0) == 0x1C);
-LAYOUT_ASSERT(WindowSpritePartTextureOffset, offsetof(WindowSpritePart, texture) == 0x34);
+LAYOUT_ASSERT(TWindowItemTextureSize, sizeof(TWindowItemTexture) == 0x38);
+LAYOUT_ASSERT(TWindowItemTextureUvOffset, offsetof(TWindowItemTexture, u0) == 0x1C);
+LAYOUT_ASSERT(TWindowItemTextureTextureOffset, offsetof(TWindowItemTexture, texture) == 0x34);
 
 #endif

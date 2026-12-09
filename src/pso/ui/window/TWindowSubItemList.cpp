@@ -50,9 +50,9 @@ TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const 
 
 void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
     s16 selected = this->selected_index;
-    TWindowLayoutRect *entry;
+    TWindowItemCursor *entry;
     if ((selected >= 0) && !(actor_frame_tick & 0x10)) {
-        entry = (TWindowLayoutRect *)get_array_entry((s32)selected);
+        entry = (TWindowItemCursor *)get_array_entry((s32)selected);
         if (entry->flags & 1) {
             draw_selection_bar(context, entry, 1);
         }

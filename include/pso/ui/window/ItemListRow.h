@@ -11,7 +11,7 @@ struct TypeLayoutRecord;
 struct TItem;
 
 // A window list row: two icons, a label and a suffix (LAYOUT_RECORD_ITEM_LIST_ROW in init_window_layout_entries).
-class ItemListRow : public TWindowLayoutRect {
+class TWindowItemIconLine : public TWindowItemCursor {
 public:
     s32 item;
     u8 status_icon;
@@ -24,8 +24,8 @@ public:
     s32 style;
     s32 suffix_style;
 
-    ItemListRow(TypeLayoutRecord *rec, s32 client);
-    virtual ~ItemListRow();
+    TWindowItemIconLine(TypeLayoutRecord *rec, s32 client);
+    virtual ~TWindowItemIconLine();
     virtual void update();
     virtual void render(WindowDrawContext *context);
     s32 get_item();
@@ -62,11 +62,11 @@ struct ItemListPosition {
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(ItemListRow_size, sizeof(ItemListRow) == 0x38);
-LAYOUT_ASSERT(ItemListRow_icons_offset, offsetof(ItemListRow, status_icon) == 0x1C);
-LAYOUT_ASSERT(ItemListRow_label_offset, offsetof(ItemListRow, label) == 0x20);
+LAYOUT_ASSERT(TWindowItemIconLine_size, sizeof(TWindowItemIconLine) == 0x38);
+LAYOUT_ASSERT(TWindowItemIconLine_icons_offset, offsetof(TWindowItemIconLine, status_icon) == 0x1C);
+LAYOUT_ASSERT(TWindowItemIconLine_label_offset, offsetof(TWindowItemIconLine, label) == 0x20);
 
-// The item icon index that draws nothing (ItemListRow::status_icon / category_icon, TGameListRow::icon): one past
+// The item icon index that draws nothing (TWindowItemIconLine::status_icon / category_icon, TWindowItemTeamStatus::icon): one past
 // the last entry of status_disp_item_icon_coord_table.
 #define ITEM_LIST_ICON_NONE 51
 

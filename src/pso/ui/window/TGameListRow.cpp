@@ -11,11 +11,11 @@
 #include <string.h>
 #include "pso/system/GameModeQueries.h"
 
-int TGameListRow::get_flag_4_bit() {
+int TWindowItemTeamStatus::get_flag_4_bit() {
     return (this->flags & 0x4) != 0;
 }
 
-TGameListRow::TGameListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+TWindowItemTeamStatus::TWindowItemTeamStatus(TypeLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
     this->height = 18.0f;
     this->icon = ITEM_LIST_ICON_NONE;
     this->episode = -1;
@@ -27,16 +27,16 @@ TGameListRow::TGameListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRec
     this->index = 0;
 }
 
-TGameListRow::~TGameListRow() {
+TWindowItemTeamStatus::~TWindowItemTeamStatus() {
     if (this->text != NULL) {
         delete[] this->text;
         this->text = NULL;
     }
 }
 
-void TGameListRow::update() {}
+void TWindowItemTeamStatus::update() {}
 
-void TGameListRow::render(WindowDrawContext *context) {
+void TWindowItemTeamStatus::render(WindowDrawContext *context) {
     WindowDrawContext *win = context;
     f32 scale;
     f32 y;
@@ -76,26 +76,26 @@ void TGameListRow::render(WindowDrawContext *context) {
     draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 
-const char *TGameListRow::get_episode_name(s8 episode) {
+const char *TWindowItemTeamStatus::get_episode_name(s8 episode) {
     if (episode == 0) {
         return NULL;
     }
     return TWindowSubStatusDisp::get_message_10(episode + (TEXT_MENU_EPISODE_1 - 1));
 }
 
-const char *TGameListRow::get_game_mode_name(s8 mode) {
+const char *TWindowItemTeamStatus::get_game_mode_name(s8 mode) {
     if (mode == GAME_PLAY_MODE_NORMAL) {
         return NULL;
     }
     return TWindowSubStatusDisp::get_message_10(mode + TEXT_MENU_PLAY_MODE_NORMAL);
 }
 
-const char *TGameListRow::get_difficulty_name(s8 difficulty) {
+const char *TWindowItemTeamStatus::get_difficulty_name(s8 difficulty) {
     return TWindowSubStatusDisp::get_message_10(difficulty + TEXT_MENU_DIFFICULTY_NORMAL);
 }
 
-void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode,
-                        s8 episode, s32 index) {
+void TWindowItemTeamStatus::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode,
+                                 s8 episode, s32 index) {
     s32 len;
     if (locked != 0) {
         this->icon = 24;

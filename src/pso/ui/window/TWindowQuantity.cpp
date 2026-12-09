@@ -40,16 +40,16 @@ TWindowQuantity *create_window_quantity(s32 client) {
 
 TWindowQuantity::TWindowQuantity(s32 client)
     : TWindowBase(&quantity_window_layout, (s16)client, get_window_layout_position(42)) {
-    TWindowLayoutRect *e1;
-    WindowTextEntry *e0;
+    TWindowItemCursor *e1;
+    TWindowItemString *e0;
     const char *id;
     f32 n;
     m_name = class_name;
     id = get_message_text(TEXT_GAME_MESSAGES_ITEM_QUANTITY);
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));
-    e0 = (WindowTextEntry *)this->get_array_entry(0);
-    e1 = (TWindowLayoutRect *)this->get_array_entry(1);
+    e0 = (TWindowItemString *)this->get_array_entry(0);
+    e1 = (TWindowItemCursor *)this->get_array_entry(1);
     set_text_entry_string(e0, id, 0);
     e1->x = 24.0f + (12.0f + (8.0f + n));
     target_size[0] = get_base_y(width);
@@ -83,9 +83,9 @@ void TWindowQuantity::set_position(WindowDrawContext *context) {
 // Shows how many of the item the player carries (1 for an item that does not stack).
 void TWindowQuantity::set_entry_count(TItem *item) {
     s32 amount;
-    TWindowLayoutNumber *entry;
+    TWindowItemNumber *entry;
 
-    entry = (TWindowLayoutNumber *)get_array_entry(1);
+    entry = (TWindowItemNumber *)get_array_entry(1);
     if (item == NULL) {
         entry->value = 0;
         return;
@@ -99,5 +99,5 @@ void TWindowQuantity::set_entry_count(TItem *item) {
 }
 
 void TWindowQuantity::set_quantity(s32 quantity) {
-    ((TWindowLayoutNumber *)get_array_entry(1))->value = quantity;
+    ((TWindowItemNumber *)get_array_entry(1))->value = quantity;
 }

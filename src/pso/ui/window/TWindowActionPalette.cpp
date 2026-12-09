@@ -112,11 +112,11 @@ WindowDescriptor twindow_action_palette_layout = {
 };
 
 // update_palette_item_count_label is the first caller of these two: their copies close the TU.
-void TWindowLayoutEntry::hide() {
+void TWindowItem::hide() {
     flags |= 2;
 }
 
-void TWindowLayoutEntry::show() {
+void TWindowItem::show() {
     flags &= ~2;
 }
 
@@ -153,7 +153,7 @@ void TWindowActionPalette::run_task() {
     u16 v;
     u16 target;
     u8 cnt;
-    WindowSpritePart *help;
+    TWindowItemTexture *help;
     if (player == NULL || (palette = player->refresh_effect()) == NULL) {
         return;
     }
@@ -165,7 +165,7 @@ void TWindowActionPalette::run_task() {
                                      get_control_button_mask(client_index))) {
         help_highlight_frames = 3;
     }
-    help = static_cast<WindowSpritePart *>(get_array_entry(0));
+    help = static_cast<TWindowItemTexture *>(get_array_entry(0));
     set_help_icon_uv(help, client_index);
     cnt = help_highlight_frames;
     if ((s8)cnt > 0) {
@@ -279,20 +279,20 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
 
 void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
     TObjPlayer *player;
-    WindowSpritePart *help;
+    TWindowItemTexture *help;
     gc_tag *cursor;
 
     player = get_player_by_client_id(client_index);
     if (player != NULL) {
-        help = static_cast<WindowSpritePart *>(get_array_entry(action_palette_slot_icon_entries[idx]));
+        help = static_cast<TWindowItemTexture *>(get_array_entry(action_palette_slot_icon_entries[idx]));
         if (player->is_action_channel_available((s32)action_palette_slot_channels[idx])) {
             help->color = -1;
         } else {
             help->color = 0xFF404040;
         }
         update_palette_item_count_label(
-            static_cast<TWindowLayoutNumber *>(get_array_entry(action_palette_slot_count_entries[idx])), help, mode,
-            slot, client_index);
+            static_cast<TWindowItemNumber *>(get_array_entry(action_palette_slot_count_entries[idx])), help, mode, slot,
+            client_index);
         cursor = &resources[idx];
         if (mode != get_action_palette_tag_mode(cursor) || get_action_palette_tag_slot(cursor) != slot) {
             set_action_palette_tag_mode(cursor, mode);
@@ -304,13 +304,13 @@ void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
 
 void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
     if (get_player_by_client_id(client_index) != NULL) {
-        WindowSpritePart *icon = static_cast<WindowSpritePart *>(get_array_entry(4));
+        TWindowItemTexture *icon = static_cast<TWindowItemTexture *>(get_array_entry(4));
         if (is_palettex_enabled((u16)client_index)) {
             icon->color = -1;
         } else {
             icon->color = 0xFF404040;
         }
-        static_cast<TWindowLayoutNumber *>(get_array_entry(5))->hide();
+        static_cast<TWindowItemNumber *>(get_array_entry(5))->hide();
         gc_tag *cur = &resources[idx];
         if (mode != get_action_palette_tag_mode(cur) || get_action_palette_tag_slot(cur) != slot) {
             set_action_palette_tag_mode(cur, mode);
@@ -321,14 +321,14 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
 }
 
 void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
-    WindowSpritePart *sprite = (WindowSpritePart *)get_array_entry(1);
+    TWindowItemTexture *sprite = (TWindowItemTexture *)get_array_entry(1);
     sprite->set_sprite_uv_from_pixels(bank_panel_uv_origins[state][0], bank_panel_uv_origins[state][1]);
 }
 
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     NJS_POINT2 pt;
     s16 kind;
-    WindowSpritePart *e;
+    TWindowItemTexture *e;
     f32 s;
     f32 hw;
     f32 s2;
@@ -339,15 +339,15 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     switch (slot) {
     case ACTION_PALETTE_SLOT_A:
         kind = TWindowEffectLight::KIND_GREEN_OUTLINE;
-        e = static_cast<WindowSpritePart *>(palette->get_array_entry(2));
+        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(2));
         break;
     case ACTION_PALETTE_SLOT_X:
         kind = TWindowEffectLight::KIND_WHITE_OUTLINE;
-        e = static_cast<WindowSpritePart *>(palette->get_array_entry(4));
+        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(4));
         break;
     case ACTION_PALETTE_SLOT_B:
         kind = TWindowEffectLight::KIND_RED_OUTLINE;
-        e = static_cast<WindowSpritePart *>(palette->get_array_entry(6));
+        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(6));
         break;
         return;
     default:
@@ -367,7 +367,7 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     TWindowEffectLight::create(&pt, kind, palette->client_index);
 }
 
-void draw_action_palette_icon(WindowSpritePart *icon, u16 mode, u16 slot) {
+void draw_action_palette_icon(TWindowItemTexture *icon, u16 mode, u16 slot) {
     PaletteIconUV *row;
     switch (mode) {
     case ACTION_PALETTE_MODE_NONE:
@@ -425,7 +425,7 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 mode, u16 slot) {
 #pragma push
 #pragma fp_contract on
 
-void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 mode, u16 slot,
+void update_palette_item_count_label(TWindowItemNumber *label, TWindowItemTexture *icon, u16 mode, u16 slot,
                                      s32 client_id) {
     s32 v;
     TObjPlayer *p;
@@ -486,7 +486,7 @@ s32 get_palette_item_amount(u16 slot, s32 client_id) {
     return item->get_amount();
 }
 
-void set_help_icon_uv(WindowSpritePart *help, s32 client_id) {
+void set_help_icon_uv(TWindowItemTexture *help, s32 client_id) {
     if (TWindowKeyBoardHard::get_button_config_option(client_id)) {
         help->set_sprite_uv_from_pixels(92.0f, 56.0f);
         return;

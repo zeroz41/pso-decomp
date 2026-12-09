@@ -6,7 +6,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct PageIndicator;
-class WindowTextEntry;
+class TWindowItemString;
 
 struct TWindowDuelResult : public TWindowBase {
     static const char *class_name;
@@ -56,7 +56,7 @@ struct TWindowDuelResult : public TWindowBase {
     f32 scale_x;
     f32 scale_y;
     PageIndicator *page_indicator;
-    static void set_default_status(WindowTextEntry *entry, const char *text);
+    static void set_default_status(TWindowItemString *entry, const char *text);
 };
 
 LAYOUT_ASSERT(TWindowDuelResult_size, sizeof(TWindowDuelResult) == 0x6C);

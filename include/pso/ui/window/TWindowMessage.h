@@ -6,7 +6,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct NJS_POINT2;
-class WindowTextEntry;
+class TWindowItemString;
 
 struct TWindowMessageLine {
     s32 flags;
@@ -27,7 +27,7 @@ struct TWindowMessage : public TWindowAddition {
     void update_scroll();
     void retire_scrolled_lines();
     void advance_reveal_cursor();
-    void scroll_up_line(WindowTextEntry *entry);
+    void scroll_up_line(TWindowItemString *entry);
     int append_line(const char *text, int mode);
     static TWindowMessage *create(const NJS_POINT2 *position, const f32 *size, u32 rows, s32 client);
     static TWindowMessage *create(const NJS_POINT2 *pos, const f32 *size, s32 rows);

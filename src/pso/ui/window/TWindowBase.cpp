@@ -51,7 +51,7 @@ int get_area_total(void) {
     return area_total;
 }
 
-char *WindowTextEntry::get_text() {
+char *TWindowItemString::get_text() {
     return text;
 }
 
@@ -296,7 +296,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
     }
 }
 
-void draw_selection_bar(WindowDrawContext *context, TWindowLayoutRect *entry, s32 active) {
+void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active) {
     SelectionBarCoordinates uv = selection_bar_texture_coordinates;
     NJS_POINT2 *p;
     TexturedQuad q;

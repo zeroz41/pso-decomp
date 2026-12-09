@@ -9,7 +9,7 @@
 #include "pso/ui/window/SmallFontText.h"
 #include <ginja/ScreenQuadDraw.h>
 
-TWindowLayoutNumber::TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+TWindowItemNumber::TWindowItemNumber(ValueLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
     this->x = rec->pos[0];
     this->y = rec->pos[1];
     this->depth = rec->depth;
@@ -18,11 +18,11 @@ TWindowLayoutNumber::TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client) : T
     this->value = rec->value;
 }
 
-TWindowLayoutNumber::~TWindowLayoutNumber() {}
+TWindowItemNumber::~TWindowItemNumber() {}
 
-void TWindowLayoutNumber::update() {}
+void TWindowItemNumber::update() {}
 
-void TWindowLayoutNumber::render(WindowDrawContext *context) {
+void TWindowItemNumber::render(WindowDrawContext *context) {
     f32 t;
     TexturedQuad pos;
     f32 x;
@@ -92,7 +92,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
     }
 }
 
-void TWindowLayoutNumber::calc_size() {
+void TWindowItemNumber::calc_size() {
     s32 n = this->value;
     if (this->flags & 4) {
         n /= 10;

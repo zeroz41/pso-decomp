@@ -36,11 +36,11 @@ WindowDescriptor choice_setting_popup_window_descriptor = {
     3,
 };
 
-int LabelValueRow::is_flag80_set() {
+int TWindowItemWriteMessage::is_flag80_set() {
     return flags & 0x80;
 }
 
-s32 LabelValueRow::get_entry_id() {
+s32 TWindowItemWriteMessage::get_entry_id() {
     return id;
 }
 
@@ -141,7 +141,7 @@ TWindowMenuInfomation *create_information_counter_window(s32 rows) {
 
 void TWindowMenuInfomation::init_entries(u32 rows) {
     u32 i;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     m_name = class_name;
     next_entry = 0;
     index = 0;
@@ -150,16 +150,16 @@ void TWindowMenuInfomation::init_entries(u32 rows) {
     heading = NULL;
     scroll_bar = NULL;
     for (i = 0; i < rows; i++) {
-        entry = static_cast<WindowTextEntry *>(get_array_entry(i));
+        entry = static_cast<TWindowItemString *>(get_array_entry(i));
         entry->y = (f32)(i * 20);
     }
     set_depth(39000.0f);
 }
 
 void TWindowMenuInfomation::draw_setting(WindowDrawContext *context) {
-    TWindowLayoutRect *entry;
+    TWindowItemCursor *entry;
 
-    entry = (TWindowLayoutRect *)this->get_array_entry(this->index);
+    entry = (TWindowItemCursor *)this->get_array_entry(this->index);
     if (entry->flags & 1) {
         draw_selection_bar(context, entry, this->is_open());
     }
@@ -261,7 +261,7 @@ void TWindowMenuInfomation::move_next_choice() {
 }
 
 void TWindowMenuInfomation::draw() {
-    if (!static_cast<LabelValueRow *>(get_array_entry(this->index))->is_flag80_set()) {
+    if (!static_cast<TWindowItemWriteMessage *>(get_array_entry(this->index))->is_flag80_set()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 2);
         if (this->heading != 0) {

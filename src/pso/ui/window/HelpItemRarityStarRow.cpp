@@ -20,16 +20,16 @@ extern const StarUV item_rarity_star_uv_table[4] = {
     { 51.0f, 239.0f },
 };
 
-HelpItemRarityStarRow::HelpItemRarityStarRow(PointLayoutRecord *rec, s32 client) : TWindowLayoutEntry(client) {
+TWindowItemRare::TWindowItemRare(PointLayoutRecord *rec, s32 client) : TWindowItem(client) {
     copy_vec2(pos, rec->pos);
     stars = 0;
 }
 
-HelpItemRarityStarRow::~HelpItemRarityStarRow() {}
+TWindowItemRare::~TWindowItemRare() {}
 
-void HelpItemRarityStarRow::update() {}
+void TWindowItemRare::update() {}
 
-void HelpItemRarityStarRow::render(WindowDrawContext *context) {
+void TWindowItemRare::render(WindowDrawContext *context) {
     TexturedQuad q;
     f32 depth2;
     f32 x;
@@ -93,7 +93,7 @@ void HelpItemRarityStarRow::render(WindowDrawContext *context) {
     set_default_alpha_blend();
 }
 
-f32 HelpItemRarityStarRow::get_item_star_row_width() {
+f32 TWindowItemRare::get_item_star_row_width() {
     s32 slots;
 
     slots = stars;

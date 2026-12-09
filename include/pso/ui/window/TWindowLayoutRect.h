@@ -13,20 +13,20 @@ struct WindowLayoutRectRecord {
 };
 
 // A window part with a position and size (LAYOUT_RECORD_RECT in init_window_layout_entries).
-class TWindowLayoutRect : public TWindowLayoutEntry {
+class TWindowItemCursor : public TWindowItem {
 public:
     f32 x;
     f32 y;
     f32 width;
     f32 height;
 
-    TWindowLayoutRect(s32 client);
-    TWindowLayoutRect(WindowLayoutRectRecord *rec, s32 client);
-    virtual ~TWindowLayoutRect();
+    TWindowItemCursor(s32 client);
+    TWindowItemCursor(WindowLayoutRectRecord *rec, s32 client);
+    virtual ~TWindowItemCursor();
     virtual void update();
     virtual void render(WindowDrawContext *context);
 };
 
-LAYOUT_ASSERT(TWindowLayoutRect_size, sizeof(TWindowLayoutRect) == 0x18);
+LAYOUT_ASSERT(TWindowItemCursor_size, sizeof(TWindowItemCursor) == 0x18);
 
 #endif

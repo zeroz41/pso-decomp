@@ -194,10 +194,10 @@ void get_symbol_chat_frame_size(WindowLayoutEntries *entries, f32 *size) {
 }
 
 void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance) {
-    set_symbol_chat_face_sprite(static_cast<WindowSpritePart *>(entries->items[0]), appearance);
+    set_symbol_chat_face_sprite(static_cast<TWindowItemTexture *>(entries->items[0]), appearance);
 }
 
-int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
+int set_symbol_chat_face_sprite(TWindowItemTexture *sprite, u8 b) {
     const NJS_POINT2 *e = &symbol_chat_face_uv_table[b & 3];
     sprite->set_sprite_uv_from_pixels(e->x, e->y);
     return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
@@ -206,27 +206,27 @@ int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
 extern "C" {
 
 void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
-    WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
+    TWindowItemTexture **p = (TWindowItemTexture **)entries->items + cur;
     TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)(u8)packed, (packed >> 8) & 7,
                                                      (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
 }
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_part_sprite(int sel) {
-    return (WindowSpritePart *)get_array_entry(sel + 5);
+TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_part_sprite(int sel) {
+    return (TWindowItemTexture *)get_array_entry(sel + 5);
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
-    return (WindowSpritePart *)get_array_entry(index + 9);
+TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
+    return (TWindowItemTexture *)get_array_entry(index + 9);
 }
 
-WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 1);
+TWindowItemTexture *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
+    return (TWindowItemTexture *)window->get_array_entry(sel + 1);
 }
 
-void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *part_sprite, WindowSpritePart *alternate,
-                                                      WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u,
-                                                      s32 flip_v, s32 uv_index) {
+void TWindowSubSymbolChatPartsSet::setup_part_sprites(TWindowItemTexture *part_sprite, TWindowItemTexture *alternate,
+                                                      TWindowItemTexture *shortcut_icon, u16 code, s32 color,
+                                                      s32 flip_u, s32 flip_v, s32 uv_index) {
     f32 u;
     f32 v;
     const NJS_POINT2 *uv;
@@ -267,18 +267,18 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *part_spr
 }
 
 void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
-    WindowSpritePart *w = static_cast<WindowSpritePart *>(entries->items[index + 13]);
+    TWindowItemTexture *w = static_cast<TWindowItemTexture *>(entries->items[index + 13]);
     u8 f;
     TWindowSubSymbolChatPartsSet::set_pos(w, part->x, part->y);
     f = part->flags;
     TWindowSubSymbolChatPartsSet::set_part_sprite(w, part->id, (s32)(f & 1), (s32)((f >> 1) & 1));
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
-    return (WindowSpritePart *)this->get_array_entry(sel + 13);
+TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
+    return (TWindowItemTexture *)this->get_array_entry(sel + 13);
 }
 
-void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v) {
+void TWindowSubSymbolChatPartsSet::set_part_sprite(TWindowItemTexture *sprite, s16 id, s32 flip_u, s32 flip_v) {
     const NJS_POINT2 *e;
     const NJS_POINT2 *size;
     if (id == -1) {
@@ -307,7 +307,7 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
     }
 }
 
-void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 y) {
+void TWindowSubSymbolChatPartsSet::set_pos(TWindowItemTexture *sprite, s16 x, s16 y) {
     sprite->x = 32.0f + (f32)x;
     sprite->y = (f32)y;
 }
