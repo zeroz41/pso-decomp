@@ -7,7 +7,7 @@ class TObjEneDubchik;
 class TeneFakeTecThunderEff;
 
 // One of the parts a TObjEneDubchik falls apart into (TObjEneDubchik::update_fall_apart news one per part).
-class TDubchikPart : public TObjColli {
+class TObjDubParts : public TObjColli {
 public:
     // Values of state.
     enum state_id {
@@ -17,8 +17,8 @@ public:
         STATE_SETTLED = 3, // at target
     };
 
-    TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset);
-    virtual ~TDubchikPart();
+    TObjDubParts(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset);
+    virtual ~TObjDubParts();
     virtual void run_task();
     virtual void render();
     // TObjEneDubchik::update_fall_apart calls these on its parts.
@@ -42,6 +42,6 @@ public:
     Vec pos;     // where it is drawn (render's post_translate_matrix)
 };
 
-LAYOUT_ASSERT(TDubchikPart_size, sizeof(TDubchikPart) == 0xFC);
+LAYOUT_ASSERT(TObjDubParts_size, sizeof(TObjDubParts) == 0xFC);
 
 #endif

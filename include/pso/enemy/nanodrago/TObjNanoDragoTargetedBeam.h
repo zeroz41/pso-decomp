@@ -9,7 +9,7 @@ class TParticleCtrl;
 
 // The NanoDrago's homing beam (TObjEneNanoDrago::spawn_targeted_beam): it waits at the
 // firing origin for `delay` frames, then steers toward the target for up to 90 frames.
-class TObjNanoDragoTargetedBeam : public TObjColli {
+class TObjEneNanoDragoLaser : public TObjColli {
 public:
     // The beam's states (state): WAIT at the origin for `delay` frames, then FLIGHT toward the target.
     enum state_id {
@@ -17,8 +17,8 @@ public:
         STATE_FLIGHT = 1,
     };
 
-    TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id);
-    virtual ~TObjNanoDragoTargetedBeam();
+    TObjEneNanoDragoLaser(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id);
+    virtual ~TObjEneNanoDragoLaser();
     virtual void run_task();
     Vec beam_pos;
     Vec prev_pos;
@@ -34,8 +34,8 @@ public:
     u16 shooter_id;
 };
 
-LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_size, sizeof(TObjNanoDragoTargetedBeam) == 0x104);
-LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_timer, offsetof(TObjNanoDragoTargetedBeam, timer) == 0xEC);
-LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_target_id, offsetof(TObjNanoDragoTargetedBeam, target_id) == 0x100);
+LAYOUT_ASSERT(TObjEneNanoDragoLaser_size, sizeof(TObjEneNanoDragoLaser) == 0x104);
+LAYOUT_ASSERT(TObjEneNanoDragoLaser_timer, offsetof(TObjEneNanoDragoLaser, timer) == 0xEC);
+LAYOUT_ASSERT(TObjEneNanoDragoLaser_target_id, offsetof(TObjEneNanoDragoLaser, target_id) == 0x100);
 
 #endif

@@ -30,15 +30,15 @@ public:
     f32 scale;                                // 0xC4, drawn while above zero
 };
 
-class TDeadSpotFade : public TDeadSpot {
+class TDeadSpot_Dark : public TDeadSpot {
 public:
-    TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale);
-    virtual ~TDeadSpotFade();
+    TDeadSpot_Dark(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale);
+    virtual ~TDeadSpot_Dark();
     virtual void run_task();
     f32 alpha; // 0-1, fades the spot in once it is drawn
 };
 
-// TDeadSpot::spawn (kinds 1 and 2) or spawn_dead_spot_fade (kind 0) with the selector and maximum scale fixed.
+// TDeadSpot::spawn (kinds 1 and 2) or spawn_dead_spot_dark (kind 0) with the selector and maximum scale fixed.
 void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind0_scale15(const Vec *point, s32 delay);
@@ -53,7 +53,7 @@ void spawn_dead_spot_kind2_scale15(const Vec *point, s32 delay);
 void spawn_dead_spot_kind2_scale25(const Vec *point, s32 delay);
 
 LAYOUT_ASSERT(TDeadSpot_size, sizeof(TDeadSpot) == 0xC8);
-LAYOUT_ASSERT(TDeadSpotFade_size, sizeof(TDeadSpotFade) == 0xCC);
+LAYOUT_ASSERT(TDeadSpot_Dark_size, sizeof(TDeadSpot_Dark) == 0xCC);
 
 extern const char *dead_spot_class_name;
 

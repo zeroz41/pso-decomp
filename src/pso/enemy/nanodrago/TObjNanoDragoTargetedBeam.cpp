@@ -28,8 +28,7 @@
 
 extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 
-TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay,
-                                                     u16 shooter_id)
+TObjEneNanoDragoLaser::TObjEneNanoDragoLaser(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id)
     : TObjColli(tl_04) {
     Vec *target_pos;
     this->target_id = target_id;
@@ -61,14 +60,14 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
     state = STATE_WAIT;
 }
 
-TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
+TObjEneNanoDragoLaser::~TObjEneNanoDragoLaser() {
     if (effect != NULL) {
         effect->queue_destruction();
         effect = NULL;
     }
 }
 
-void TObjNanoDragoTargetedBeam::run_task() {
+void TObjEneNanoDragoLaser::run_task() {
     Vec dir;
     TObjColli *shooter = find_entity_by_id(shooter_id);
     TObjAction *target;

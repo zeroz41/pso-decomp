@@ -8,15 +8,15 @@ class TParticleCtrl;
 
 // GiGue's homing shot: waits `timer` frames, then flies from *start toward target_id and hits it
 // (made by TObjEneMe1GiGue; it overrides only the dtor and run_task).
-class TObjEneMe1GiGueHomingShot : public TObjColli {
+class TObjEneMe1GiGueBomb : public TObjColli {
 public:
     enum state_id {
         STATE_WAIT = 0,
         STATE_FLY = 1,
     };
 
-    TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay, s32 double_hit, u16 src_id);
-    virtual ~TObjEneMe1GiGueHomingShot();
+    TObjEneMe1GiGueBomb(Vec *start, u16 target_id, Angle3 *angles, s32 delay, s32 double_hit, u16 src_id);
+    virtual ~TObjEneMe1GiGueBomb();
     virtual void run_task();
     Vec pos;
     Vec prev;
@@ -34,6 +34,6 @@ public:
     u16 src_id;
 };
 
-LAYOUT_ASSERT(TObjEneMe1GiGueHomingShot_size, sizeof(TObjEneMe1GiGueHomingShot) == 0x10C);
+LAYOUT_ASSERT(TObjEneMe1GiGueBomb_size, sizeof(TObjEneMe1GiGueBomb) == 0x10C);
 
 #endif

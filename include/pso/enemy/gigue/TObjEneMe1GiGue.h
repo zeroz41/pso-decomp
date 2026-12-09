@@ -164,7 +164,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
 
 LAYOUT_ASSERT(TObjEneMe1GiGue_size, sizeof(TObjEneMe1GiGue) == 0x458);
 
-// Shot parameters load_params copies from the GiGue parameter table for TObjEneMe1GiGueHomingShot.
+// Shot parameters load_params copies from the GiGue parameter table for TObjEneMe1GiGueBomb.
 extern f32 gigue_shot_speed;
 extern f32 gigue_shot_homing;
 extern f32 gigue_shot_homing_step;

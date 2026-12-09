@@ -995,8 +995,8 @@ void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
         }
         beam_rotation.y = rotation.y + spreadAngle;
         beam_rotation.z = 0;
-        new TObjNanoDragoTargetedBeam(&beamOrigins[originIndex], beamTargetIds[targetIndex], &beam_rotation,
-                                      targetIndex * 3, entity_id);
+        new TObjEneNanoDragoLaser(&beamOrigins[originIndex], beamTargetIds[targetIndex], &beam_rotation,
+                                  targetIndex * 3, entity_id);
     }
 }
 

@@ -44,8 +44,8 @@ void TDeadSpot::spawn(const Vec *point, s32 selector, s32 delay, f32 maxScale) {
     new TDeadSpot(tl_05, point, corpse_mark_resource->models[0].texlist, selector, delay, maxScale);
 }
 
-void spawn_dead_spot_fade(const Vec *point, s32 selector, s32 delay, f32 maxScale) {
-    new TDeadSpotFade(tl_05, point, TDeadSpot::corpse_mark_resource->models[0].texlist, selector, delay, maxScale);
+void spawn_dead_spot_dark(const Vec *point, s32 selector, s32 delay, f32 maxScale) {
+    new TDeadSpot_Dark(tl_05, point, TDeadSpot::corpse_mark_resource->models[0].texlist, selector, delay, maxScale);
 }
 
 void spawn_dead_spot_kind2_scale25(const Vec *point, s32 delay) {
@@ -82,15 +82,15 @@ void spawn_dead_spot_kind1_scale2_5(const Vec *point, s32 delay) {
 
 // Dead-stripped, see spawn_dead_spot_kind0_scale2_5.
 void spawn_dead_spot_kind0_scale25(const Vec *point, s32 delay) {
-    spawn_dead_spot_fade(point, 0, delay, 25.0f);
+    spawn_dead_spot_dark(point, 0, delay, 25.0f);
 }
 
 void spawn_dead_spot_kind0_scale15(const Vec *point, s32 delay) {
-    spawn_dead_spot_fade(point, 0, delay, 15.0f);
+    spawn_dead_spot_dark(point, 0, delay, 15.0f);
 }
 
 void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay) {
-    spawn_dead_spot_fade(point, 0, delay, 7.5f);
+    spawn_dead_spot_dark(point, 0, delay, 7.5f);
 }
 
 // Dead-stripped from the DOL: the selector-0 corner dead spots come in the same
@@ -100,7 +100,7 @@ void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay) {
 // which first use by the surviving code cannot give. Bodies and names inferred
 // from the family.
 void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay) {
-    spawn_dead_spot_fade(point, 0, delay, 2.5f);
+    spawn_dead_spot_dark(point, 0, delay, 2.5f);
 }
 
 void spawn_effect_at_ground(const Vec *pos, s32 duration) {

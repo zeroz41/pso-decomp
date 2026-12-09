@@ -661,7 +661,7 @@ void TObjEneGyaranzo::spawn_missile() {
     render_anim_model_at_pos();
     this->get_anim_node_position(24, &launch_position);
     spin = (s32)(DEGREES_TO_ANGLE * __fmsubs(240.0f, random_ratio(), 120.0f));
-    new TObjEneGyaranzoMine(this, &launch_position, rotation.y, spin);
+    new TObjGyaranzoMine(this, &launch_position, rotation.y, spin);
     spawn_particle_effect(&launch_position, 243);
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
 }

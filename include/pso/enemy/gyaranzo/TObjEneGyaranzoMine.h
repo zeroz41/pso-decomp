@@ -5,7 +5,7 @@
 
 struct NJS_OBJECT;
 
-class TObjEneGyaranzoMine : public TObjColli {
+class TObjGyaranzoMine : public TObjColli {
 public:
     enum state_id {
         STATE_FALLING = 0,
@@ -15,8 +15,8 @@ public:
 
     // TObjEneGyaranzo::spawn_missile's mine (me4_y_mine.nj): owner's room and id, launch
     // position, yaw and turn rate.
-    TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin);
-    virtual ~TObjEneGyaranzoMine();
+    TObjGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin);
+    virtual ~TObjGyaranzoMine();
     // Hits every hittable character but the owner, then goes off.
     void explode();
     // Falls onto the ground below (height above it); ground receives the ground point.
@@ -39,6 +39,6 @@ public:
     s32 arm_delay;      // frames before collisions set it off
 };
 
-LAYOUT_ASSERT(TObjEneGyaranzoMine_size, sizeof(TObjEneGyaranzoMine) == 0xF0);
+LAYOUT_ASSERT(TObjGyaranzoMine_size, sizeof(TObjGyaranzoMine) == 0xF0);
 
 #endif

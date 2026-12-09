@@ -44,7 +44,7 @@ CollisionBody gyaranzo_mine_collision_body = { { 0.0f, 0.0f, 0.0f },
                                                { 0.0f, 0.0f, 0.0f },
                                                0.0f };
 
-TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjColli(tl_04) {
+TObjGyaranzoMine::TObjGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjColli(tl_04) {
     VecCopy(&position, pos);
     VecCopy(&probe_position, &position);
     probe_position.y += 5.0f;
@@ -72,12 +72,12 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     arm_delay = 15;
 }
 
-TObjEneGyaranzoMine::~TObjEneGyaranzoMine() {
+TObjGyaranzoMine::~TObjGyaranzoMine() {
     unregister_object_by_id();
     free_collision_body_parts(this);
 }
 
-void TObjEneGyaranzoMine::run_task() {
+void TObjGyaranzoMine::run_task() {
     timer++;
     switch (state) {
     case STATE_FALLING:
@@ -140,7 +140,7 @@ void TObjEneGyaranzoMine::run_task() {
     }
 }
 
-void TObjEneGyaranzoMine::render() {
+void TObjGyaranzoMine::render() {
     set_texture_list(mine_textures);
     push_matrix();
     post_translate_matrix(&position.x);
@@ -151,7 +151,7 @@ void TObjEneGyaranzoMine::render() {
     pop_matrix();
 }
 
-void TObjEneGyaranzoMine::explode() {
+void TObjGyaranzoMine::explode() {
     TObjColli *owner = find_entity_by_id(owner_id);
     s32 i;
     TObjAction *target;
@@ -177,7 +177,7 @@ void TObjEneGyaranzoMine::explode() {
     queue_destruction();
 }
 
-void TObjEneGyaranzoMine::update_ground_fall(Vec *ground, f32 height) {
+void TObjGyaranzoMine::update_ground_fall(Vec *ground, f32 height) {
     Vec ground_pos;
     s32 hit;
     VecCopy(&ground_pos, &position);

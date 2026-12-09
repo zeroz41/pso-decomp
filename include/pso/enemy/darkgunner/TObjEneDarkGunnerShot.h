@@ -10,10 +10,10 @@ struct TObjEneDarkGunner;
 // A shot of the Dark Gunner (TObjEneDarkGunner::update_attack fires it at its
 // target). It flies straight at the gunner's float parameter 3 per frame until
 // it hits a player or its range to the first wall runs out.
-class TObjEneDarkGunnerShot : public TObjColli {
+class TObjEneDarkGunnerBeam : public TObjColli {
 public:
-    TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target);
-    virtual ~TObjEneDarkGunnerShot();
+    TObjEneDarkGunnerBeam(TObjEneDarkGunner *owner, Vec *start, Vec *target);
+    virtual ~TObjEneDarkGunnerBeam();
     // Runs the collisions with the owner's bodies masked out; on a player
     // contact it deals int parameter 3 to every player hit and returns 1.
     s32 check_player_hits(u16 owner);
@@ -28,6 +28,6 @@ public:
     TParticleCtrl *trail;
 };
 
-LAYOUT_ASSERT(TObjEneDarkGunnerShot_size, sizeof(TObjEneDarkGunnerShot) == 0xD4);
+LAYOUT_ASSERT(TObjEneDarkGunnerBeam_size, sizeof(TObjEneDarkGunnerBeam) == 0xD4);
 
 #endif

@@ -1030,8 +1030,8 @@ void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
         angles.x = 0;
         angles.y = rotation.y + ((index & 1) ? -ANGLE_DEGREES(45) : ANGLE_DEGREES(45));
         angles.z = 0;
-        new TObjEneMe1GiGueHomingShot(&shotOrigin, targetIds[index], &angles, index * 3,
-                                      random_ratio() <= get_gigue_float_parameter(5), entity_id);
+        new TObjEneMe1GiGueBomb(&shotOrigin, targetIds[index], &angles, index * 3,
+                                random_ratio() <= get_gigue_float_parameter(5), entity_id);
     }
 }
 

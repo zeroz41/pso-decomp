@@ -650,7 +650,7 @@ void TObjEneDarkGunner::update_attack() {
         find_target_in_range(200.0f);
         if (targetId == NO_ENTITY_ID)
             break;
-        new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
+        new TObjEneDarkGunnerBeam(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;
     case ATTACK_STEP_RECOIL:

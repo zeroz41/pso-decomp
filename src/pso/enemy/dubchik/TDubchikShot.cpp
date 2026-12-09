@@ -18,7 +18,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
 
-TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) : TObject(tl_06) {
+TObjEneDubLaser::TObjEneDubLaser(Vec *start, s32 angle, TObjBase *source, s32 power) : TObject(tl_06) {
     VecCopy(&pos, start);
     VecCopy(&prev_pos, start);
     distance = 0.0f;
@@ -37,13 +37,13 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     this->power = power;
 }
 
-TDubchikShot::~TDubchikShot() {
+TObjEneDubLaser::~TObjEneDubLaser() {
     if (particle != NULL) {
         particle->queue_destruction();
     }
 }
 
-void TDubchikShot::run_task() {
+void TObjEneDubLaser::run_task() {
     s32 i;
     vec3_add_to(&pos, &velocity);
     frame += 1;
@@ -68,7 +68,7 @@ void TDubchikShot::run_task() {
     }
 }
 
-void TDubchikShot::try_hit_target(TObjPlayer *player) {
+void TObjEneDubLaser::try_hit_target(TObjPlayer *player) {
     if (player != NULL && !(player->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) &&
         !(xz_distance_squared(&pos, &player->body_center) > 49.0f)) {
         DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, 0.0f };

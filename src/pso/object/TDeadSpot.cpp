@@ -187,8 +187,8 @@ void TDeadSpot::render() {
 
 #pragma fp_contract on
 
-TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay,
-                             f32 maxScale)
+TDeadSpot_Dark::TDeadSpot_Dark(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay,
+                               f32 maxScale)
     : TDeadSpot(parent, point, texture, selector, delay, maxScale) {
     ParticleStripVertex *p;
     s32 i;
@@ -210,9 +210,9 @@ TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *tex
 
 #pragma fp_contract reset
 
-TDeadSpotFade::~TDeadSpotFade() {}
+TDeadSpot_Dark::~TDeadSpot_Dark() {}
 
-void TDeadSpotFade::run_task() {
+void TDeadSpot_Dark::run_task() {
     ParticleStripVertex *p;
     s32 i;
     u32 c;

@@ -25,7 +25,7 @@ CollisionBody dark_gunner_shot_collision_body[] = {
 };
 // clang-format on
 
-TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target) : TObjColli(tl_04) {
+TObjEneDarkGunnerBeam::TObjEneDarkGunnerBeam(TObjEneDarkGunner *owner, Vec *start, Vec *target) : TObjColli(tl_04) {
     CsnHit *wall;
     init_collision_body_parts(this, dark_gunner_shot_collision_body, 1);
     bodies->radius = 0.75f * dark_gunner_shot_speed;
@@ -54,14 +54,14 @@ TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *star
     }
 }
 
-TObjEneDarkGunnerShot::~TObjEneDarkGunnerShot() {
+TObjEneDarkGunnerBeam::~TObjEneDarkGunnerBeam() {
     free_collision_body_parts(this);
     if (trail != NULL) {
         trail->queue_destruction();
     }
 }
 
-void TObjEneDarkGunnerShot::run_task() {
+void TObjEneDarkGunnerBeam::run_task() {
     VecCopy(&prev_position, &position);
     vec3_add_to(&position, &velocity);
     if (trail != NULL) {
@@ -76,7 +76,7 @@ void TObjEneDarkGunnerShot::run_task() {
     }
 }
 
-s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
+s32 TObjEneDarkGunnerBeam::check_player_hits(u16 id) {
     TObjColli *owner;
     s32 result = 0;
     s32 i;

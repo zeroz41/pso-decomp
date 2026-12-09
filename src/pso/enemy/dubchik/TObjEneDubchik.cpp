@@ -667,7 +667,7 @@ void TObjEneDubchik::update_fall_apart() {
         render_model_and_set_attach_points();
         for (i = 0; i < ARRAY_COUNT(part_offsets); i++) {
             if (parts[i] == NULL && random_ratio() >= 0.5f) {
-                parts[i] = new TDubchikPart(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
+                parts[i] = new TObjDubParts(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
                                             &part_offsets[i]);
                 behavior_flags |= 0x20000 << i;
             }
@@ -919,7 +919,7 @@ void TObjEneDubchik::update_shoot() {
         }
         if (--timer <= 0) {
             shot_count--;
-            new TDubchikShot(&muzzle_position, rotation.y, this, get_int_parameter(3));
+            new TObjEneDubLaser(&muzzle_position, rotation.y, this, get_int_parameter(3));
             state = SHOOT_STEP_RECOIL;
             if (effect != NULL) {
                 effect->queue_destruction();

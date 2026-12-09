@@ -1412,7 +1412,7 @@ force_active:
   - state_attack__12TObjEneSaverFv
   - damage_targets_in_reach__12TObjEneSaverFv
   - __dt__15TObjEneDimedianFv
-  - spawn_dead_spot_fade__FPC3Vecllf
+  - spawn_dead_spot_dark__FPC3Vecllf
   - run_task_stub__12TObjEneLappyFv
   - get_slime_tail_pose__FP13SlimeTailPose
   - copy_slime_tail_pose__FP13SlimeTailPoseP13SlimeTailPose
@@ -2216,7 +2216,7 @@ force_active:
   - __dt__15TObjFreezeShellFv
   - __dt__17TLightGlareSwitchFv
   - __dt__11TLightGlareFv
-  - __dt__21TObjEneDarkGunnerShotFv
+  - __dt__21TObjEneDarkGunnerBeamFv
   - __dt__19TObjEneMe1GeeLeaderFv
   - __dt__17TAttackTraceStripFv
   - __dt__23TObjNanoDragoSingleBeamFv
@@ -3020,7 +3020,7 @@ force_active:
   - __vt__17TLightGlareSwitch
   - __vt__11TLightGlare
   - __vt__10TDarkAlpha
-  - __vt__21TObjEneDarkGunnerShot
+  - __vt__21TObjEneDarkGunnerBeam
   - __vt__11TObjEneZako
   - __vt__12TAppearAlpha
   - __vt__23TObjNanoDragoSingleBeam
@@ -13997,7 +13997,7 @@ force_active:
   - run_task__13TCamSetEditorFv
   - run_task__17TLightGlareSwitchFv
   - run_task__11TLightGlareFv
-  - run_task__21TObjEneDarkGunnerShotFv
+  - run_task__21TObjEneDarkGunnerBeamFv
   - run_task__23TObjNanoDragoSingleBeamFv
   - run_task__21TFontPlayerStatusHelpFv
   - run_task__18TItemEffArmorPulseFv
@@ -15245,7 +15245,7 @@ force_active:
   - update_vertex_positions__21TObjEneDf2BringerRingFv
   - update_state__17TObjEneDarkGunnerFv
   - update_hover__17TObjEneDarkGunnerFv
-  - check_player_hits__21TObjEneDarkGunnerShotFUs
+  - check_player_hits__21TObjEneDarkGunnerBeamFUs
   - update_particle_effect__12TObjEneSaverFv
   - state_jump_attack__12TObjEneSaverFv
   - state_appear__12TObjEneSaverFv
@@ -15270,7 +15270,7 @@ force_active:
   - approach_hover_y__13TObjEneMe1GeeFf
   - apply_parameters__13TObjEneMe1GeeFv
   - select_subtype__16TObjEneBm5GibonUFv
-  - explode__19TObjEneGyaranzoMineFv
+  - explode__16TObjGyaranzoMineFv
   - explode__19TObjGyaranzoMissileFv
   - update_fade_in__16TObjEneMerillLiaFv
   - update_fade_alpha__12TAppearAlphaFv
@@ -15653,7 +15653,7 @@ force_active:
   - update_dive__15TObjEneDelDepthFv
   - try_enter_low_hp_state__13TObjEneMorfosFv
   - run_death_reaction__11TBoss4BishiFv
-  - try_hit_target__12TDubchikShotFP10TObjPlayer
+  - try_hit_target__15TObjEneDubLaserFP10TObjPlayer
   - try_open__11TObjDoaEx01Fv
   - update_relocate__15TObjEneDelDepthFv
   - try_spawn_child__12TObjEneSlimeFP3Vec
@@ -15975,7 +15975,7 @@ force_active:
   - update_ground_check__15TObjEneDelDepthFv
   - update_hit_reaction__11TObjEneMojaFv
   - update_ground_effects__13TBoss5GryphonFv
-  - update_ground_fall__19TObjEneGyaranzoMineFP3Vecf
+  - update_ground_fall__16TObjGyaranzoMineFP3Vecf
   - update_ground_lightning_attack__13TBoss5GryphonFl
   - update_ground_pursuit__13TBoss5GryphonFl
   - update_growth_state__16TObjEneNanoDragoFv

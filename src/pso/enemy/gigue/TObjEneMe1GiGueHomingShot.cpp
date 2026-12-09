@@ -27,8 +27,8 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/object/base/AttackKind.h"
 
-TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay,
-                                                     s32 double_hit, u16 src_id)
+TObjEneMe1GiGueBomb::TObjEneMe1GiGueBomb(Vec *start, u16 target_id, Angle3 *angles, s32 delay, s32 double_hit,
+                                         u16 src_id)
     : TObjColli(tl_04) {
     Vec *target;
     this->target_id = target_id;
@@ -62,7 +62,7 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     state = STATE_WAIT;
 }
 
-TObjEneMe1GiGueHomingShot::~TObjEneMe1GiGueHomingShot() {
+TObjEneMe1GiGueBomb::~TObjEneMe1GiGueBomb() {
     if (ptcl0 != NULL) {
         ptcl0->queue_destruction();
         ptcl0 = NULL;
@@ -73,7 +73,7 @@ TObjEneMe1GiGueHomingShot::~TObjEneMe1GiGueHomingShot() {
     }
 }
 
-void TObjEneMe1GiGueHomingShot::run_task() {
+void TObjEneMe1GiGueBomb::run_task() {
     TObjEneMe1GiGue *src;
     TObjAction *tgt;
     Vec v;

@@ -24,7 +24,7 @@
 // The model node of each of the three parts in the dubchik's model.
 static const s32 part_model_nodes[3] = { 20, 43, 23 };
 
-TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset) : TObjColli(tl_06) {
+TObjDubParts::TObjDubParts(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset) : TObjColli(tl_06) {
     Vec v;
     Vec out;
     CsnHit *hit;
@@ -60,14 +60,14 @@ TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texli
     }
 }
 
-TDubchikPart::~TDubchikPart() {
+TObjDubParts::~TObjDubParts() {
     if (thunder_effect != NULL) {
         thunder_effect->queue_destruction();
         thunder_effect = NULL;
     }
 }
 
-void TDubchikPart::run_task() {
+void TObjDubParts::run_task() {
     f32 t;
     f32 step;
     f32 dist_sq;
@@ -127,7 +127,7 @@ void TDubchikPart::run_task() {
     }
 }
 
-void TDubchikPart::render() {
+void TObjDubParts::render() {
     set_texture_list(dubchik_texlist);
     set_texture_list(part_texlist);
     push_matrix();
@@ -139,14 +139,14 @@ void TDubchikPart::render() {
     pop_matrix();
 }
 
-s32 TDubchikPart::get_action_priority() {
+s32 TObjDubParts::get_action_priority() {
     if (state == STATE_SETTLED) {
         return 1;
     }
     return 0;
 }
 
-void TDubchikPart::cancel_action() {
+void TObjDubParts::cancel_action() {
     if (get_action_priority() != 1) {
         if (thunder_effect != NULL) {
             thunder_effect->set_cancel_flag();
