@@ -17,7 +17,7 @@ public:
 
     TCameraVolOptFollow();
     virtual ~TCameraVolOptFollow();
-    static TCameraController *create();
+    static TCamera *create();
     virtual void run_task();
     virtual void update_follow_settings();
     void update_target_follow();

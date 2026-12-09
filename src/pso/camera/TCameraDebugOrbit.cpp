@@ -35,6 +35,6 @@ void TCameraDebugOrbit::run_task() {
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
 
-TCameraController *TCameraDebugOrbit::create() {
+TCamera *TCameraDebugOrbit::create() {
     return new TCameraDebugOrbit();
 }

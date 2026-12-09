@@ -1825,7 +1825,7 @@ force_active:
   - __ct__13TObjTreeLobbyFP7TObjectP13ObjectSetData
   - __ct__13TObjWarnChimeFP7TObject
   - __ct__17TCameraDebugOrbitFv
-  - __ct__15TCameraScriptedFv
+  - __ct__8TCamPathFv
   - __ct__22TGlobalNewDeleteObjectFv
   - __ct__19TItemEffEquipAnchorFP7TObjectUsl
   - __ct__13TItemToolMateFP7TObjectP9TItemData
@@ -1855,7 +1855,7 @@ force_active:
   - __ct__17TItemToolQuestBgmFP7TObjectP9TItemData
   - __ct__20TItemToolKillCounterFP7TObjectP9TItemData
   - __ct__16TBoss6RockMarkerFP7TObject
-  - __ct__14CreationCameraFv
+  - __ct__13TCamCharaMakeFv
   - __ct__14LobbyListEntryFv
   - __ct__14QuestListEntryFRC14QuestListEntry
   - __ct__14QuestListEntryFv
@@ -2209,9 +2209,9 @@ force_active:
   - __dt__13TCameraVolOptFv
   - __dt__19TCameraConversationFv
   - __dt__17TCameraDebugOrbitFv
-  - __dt__15TCameraScriptedFv
+  - __dt__8TCamPathFv
   - __dt__18TCameraWatchPlayerFv
-  - __dt__16TCameraDebugViewFv
+  - __dt__13TCamSetEditorFv
   - __dt__22TGlobalNewDeleteObjectFv
   - __dt__15TObjFreezeShellFv
   - __dt__17TLightGlareSwitchFv
@@ -2349,7 +2349,7 @@ force_active:
   - __dt__20TAdSystemFileCheckGCFv
   - __dt__13TWindowStatusFv
   - __dt__13TWindowSubLogFv
-  - __dt__14CreationCameraFv
+  - __dt__13TCamCharaMakeFv
   - __dt__14TAdFloorLoadGCFv
   - __dt__14TAdGameStartGCFv
   - __dt__14TAdLoadQuestGCFv
@@ -3010,11 +3010,11 @@ force_active:
   - __vt__20TBoss3VoloptCageShot
   - __vt__19TBoss3VoloptMissile
   - __vt__13TCameraVolOpt
-  - __vt__17TCameraController
+  - __vt__7TCamera
   - __vt__19TCameraConversation
   - __vt__17TCameraDebugOrbit
-  - __vt__15TCameraScripted
-  - __vt__16TCameraDebugView
+  - __vt__8TCamPath
+  - __vt__13TCamSetEditor
   - __vt__22TGlobalNewDeleteObject
   - __vt__15TObjFreezeShell
   - __vt__17TLightGlareSwitch
@@ -3115,7 +3115,7 @@ force_active:
   - __vt__20TAdSystemFileCheckGC
   - __vt__13TWindowStatus
   - __vt__13TWindowSubLog
-  - __vt__14CreationCamera
+  - __vt__13TCamCharaMake
   - __vt__14TAdEnterBaseGC
   - __vt__14TAdFloorLoadGC
   - __vt__14TAdGameStartGC
@@ -3627,7 +3627,7 @@ force_active:
   - advance_libera__11TBoss4Type3Fv
   - advance_light_magic__11TBoss4Type3Fv
   - advance_lobby_pigeon_path__15TObjLobbyPigeonFv
-  - advance_manual__14CreationCameraFv
+  - advance_manual__13TCamCharaMakeFv
   - advance_motion_entry__13TBoss5GryphonFv
   - advance_motion_frame__13TObjLobbyMainFv
   - advance_motion_position__14TBoss2TentacleFv
@@ -3645,7 +3645,7 @@ force_active:
   - advance_position__11TBoss6Type2Fv
   - advance_position__14TObjEneDolmOlmFv
   - advance_reveal_cursor__14TWindowMessageFv
-  - advance_review__14CreationCameraFv
+  - advance_review__13TCamCharaMakeFv
   - advance_scene_object_animations__6TSceneFv
   - advance_scroll__13TRaderMapCoreFv
   - advance_spawn_timer__14TObjEneBm5WolfFP10NJS_OBJECT
@@ -3801,7 +3801,7 @@ force_active:
   - apply_use_effect__20TItemToolKillCounterFv
   - apply_variant_speeds__12TObjEneLappyFv
   - apply_velocity__13TBoss5GryphonFv
-  - approach_target__14CreationCameraFllff
+  - approach_target__13TCamCharaMakeFllff
   - approach_target__16TObjEneBm5GibonUFf
   - climb_hover_y__13TObjEneMe1GeeFf
   - approach_value__13TObjEneBm3FlyFff
@@ -3966,7 +3966,7 @@ force_active:
   - begin_meseta_deposit__18TCheckRoomSequenceFv
   - begin_meseta_withdrawal__18TCheckRoomSequenceFv
   - begin_parse__24TMessageWindowControllerFPCcPc
-  - begin_review__14CreationCameraFv
+  - begin_review__13TCamCharaMakeFv
   - begin_state_1__16TObjCityDoorBaseFv
   - berura_init_params
   - bg_lightning_texture_handle
@@ -4582,7 +4582,7 @@ force_active:
   - calc_slot_offset_position__18TObjEneBalClawBodyFlP3VecPl
   - calc_font_scale__14TFontSmallTaskFv
   - calc_small_tp__14TItemToolFluidFv
-  - calc_spherical_camera_position__14CreationCameraFv
+  - calc_spherical_camera_position__13TCamCharaMakeFv
   - calc_spin_value__16TBoss3VoloptCoreFv
   - calc_text_pos__10TAdTitleGCFPfPCc
   - calc_time_from_hms__FPc
@@ -4848,7 +4848,7 @@ force_active:
   - clamp__15PartnerCountersFll
   - clamp_state__12TObjDoorJungFv
   - clamp_to_ground__14TBoss6GravBallFv
-  - clamp_to_target_obstruction__11TCameraCtrlFP17TCameraController
+  - clamp_to_target_obstruction__11TCameraCtrlFP7TCamera
   - class_name__10TBoss6Rock
   - class_name__11TOBiwaMushi
   - class_name__11TOBoss4Bird
@@ -6145,7 +6145,7 @@ force_active:
   - remove_from_pack_member_list__16TObjEneBm5GibonUFv
   - __as__17GuildCardSlotBaseFRC17GuildCardSlotBase
   - copy_card_to_matching_slot__FP17GuildCardSlotBaseP13GuildCardSlotl
-  - frame_menu_selection__14CreationCameraFv
+  - frame_menu_selection__13TCamCharaMakeFv
   - free__23TAdSinglePlyChrSelectGCFv
   - free_buffer__17TCharSaveSequenceFv
   - free_buffer__23TAdSinglePlyChrSelectGCFv
@@ -6398,7 +6398,7 @@ force_active:
   - get_table_entry__19TContainerAncient01Fi
   - get_table_entry_by_clamped_index__10TObjPlayerFv
   - get_table_value__19TAdPlyPltAnimCtrlGCFi
-  - get_demo_camera_position__16TCameraDebugViewFv
+  - get_demo_camera_position__13TCamSetEditorFv
   - get_texlist__23TObjSeabedSuisoBrakableFi
   - get_total_materials_used__13MaterialUsageFv
   - get_type__16PhotonBlastGaugeFv
@@ -13794,7 +13794,7 @@ force_active:
   - close_windows__16TAdChrSelBSlotGCFv
   - resolve_active_quest_result__22THunterGuildSeqOfflineFv
   - resolve_actor_sphere_contact__FP9TObjColliP9TObjColliP13CollisionBody
-  - resolve_anchor_obstruction__11TCameraCtrlFP17TCameraController
+  - resolve_anchor_obstruction__11TCameraCtrlFP7TCamera
   - resolve_color__8TItemMagFv
   - resolve_indirect_node_record__FPvP19SceneMaterialStatic
   - resolve_indirect_object_record__FPvP21SceneMaterialAnimated
@@ -13993,8 +13993,8 @@ force_active:
   - run_task__13TCameraVolOptFv
   - run_task__19TCameraConversationFv
   - run_task__17TCameraDebugOrbitFv
-  - run_task__15TCameraScriptedFv
-  - run_task__16TCameraDebugViewFv
+  - run_task__8TCamPathFv
+  - run_task__13TCamSetEditorFv
   - run_task__17TLightGlareSwitchFv
   - run_task__11TLightGlareFv
   - run_task__21TObjEneDarkGunnerShotFv
@@ -14042,7 +14042,7 @@ force_active:
   - run_task__20TAdSystemFileCheckGCFv
   - run_task__13TWindowStatusFv
   - run_task__13TWindowSubLogFv
-  - run_task__14CreationCameraFv
+  - run_task__13TCamCharaMakeFv
   - run_task__14TAdEnterBaseGCFv
   - run_task__14TAdFloorLoadGCFv
   - run_task__14TAdGameStartGCFv
@@ -15757,7 +15757,7 @@ force_active:
   - update_attack_timer2__11TBoss6Type1Fv
   - update_attack_timer__11TBoss6Type1Fv
   - update_attacking__12TObjEneLappyFv
-  - update_auto__14CreationCameraFv
+  - update_auto__13TCamCharaMakeFv
   - update_backdrop_transition__17TWindowMainMenu1PFv
   - capture_local_player__FP12TPlyCharData
   - update_battle_cleanup_flag__10TChallengeFv
@@ -16005,7 +16005,7 @@ force_active:
   - update_idle__22TItemWeaponSBeatsBladeFv
   - update_idle__20TItemWeaponFlightFanFv
   - update_idle__15TItemWeaponCaneFv
-  - update_idle__14CreationCameraFv
+  - update_idle__13TCamCharaMakeFv
   - update_idle__14TObjEneIllGillFv
   - update_idle_action__8TItemMagFv
   - update_idle_state__11TObjEneMojaFv

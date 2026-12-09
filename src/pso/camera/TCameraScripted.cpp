@@ -60,7 +60,7 @@ void free_camera_banks() {
     }
 }
 
-TCameraScripted::TCameraScripted() {
+TCamPath::TCamPath() {
     flags = 0;
     scripted_camera_fov = 0;
     scripted_camera_saved_fov = 0;
@@ -82,9 +82,9 @@ TCameraScripted::TCameraScripted() {
     bank_file = NULL;
 }
 
-TCameraScripted::~TCameraScripted() {}
+TCamPath::~TCamPath() {}
 
-void TCameraScripted::run_task() {
+void TCamPath::run_task() {
     CameraMotionSample sample;
     Vec forward;
     Vec offset;
@@ -153,14 +153,14 @@ void TCameraScripted::run_task() {
     }
 }
 
-TCameraController *TCameraScripted::create() {
-    return new TCameraScripted();
+TCamera *TCamPath::create() {
+    return new TCamPath();
 }
 
 CameraBank camera_banks[8];
 
 CameraPlayback *get_scripted_camera_playback() {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    TCamPath *camera = (TCamPath *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         CameraPlayback *playback = &camera->playback;
         if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED) {
@@ -172,7 +172,7 @@ CameraPlayback *get_scripted_camera_playback() {
 }
 
 void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov) {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    TCamPath *camera = (TCamPath *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         camera->playback.index = playback->index;
         camera->playback.bank = playback->bank;
@@ -192,7 +192,7 @@ void CameraPlayback::play(s32 fov) const {
     configure_scripted_camera_playback((CameraPlayback *)this, fov);
 }
 
-void TCameraScripted::post_update_view() {
+void TCamPath::post_update_view() {
     Vec at;
     Vec dir;
     dir.x = target.x - position.x;
@@ -210,7 +210,7 @@ void TCameraScripted::post_update_view() {
 }
 
 void set_scripted_camera_origin(const Vec *position, const Vec *target, const Angle3 *angles) {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
+    TCamPath *camera = (TCamPath *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         VecCopy(&camera->position_origin, position);
         VecCopy(&camera->target_origin, target);

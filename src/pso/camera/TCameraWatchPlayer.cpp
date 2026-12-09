@@ -96,6 +96,6 @@ void TCameraWatchPlayer::apply_camera_params(s32) {
     }
 }
 
-TCameraController *TCameraWatchPlayer::create() {
+TCamera *TCameraWatchPlayer::create() {
     return new TCameraWatchPlayer();
 }

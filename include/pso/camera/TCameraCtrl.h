@@ -6,7 +6,7 @@
 
 #include <dolphin/mtx/GeoTypes.h>
 
-class TCameraController;
+class TCamera;
 struct NJS_CAMERA;
 struct TObjPlayer;
 struct CameraViewParams;
@@ -40,7 +40,7 @@ struct CameraParams {
     s32 pad_04;
     s32 pad_08;
     f32 pad_0C;
-    f32 eye_rate; // the event camera's eye_rate (TCameraFixed, TCameraWatchPlayer)
+    f32 eye_rate; // the event camera's eye_rate (TCamFix, TCameraWatchPlayer)
     // Field of view: in degrees for the event cameras' apply_camera_params, a turn = 0x10000
     // for set_active_camera_pose_from_params.
     s32 fov;
@@ -219,8 +219,8 @@ public:
     static void reset_viewport_scissor();
     Vec *get_target();
     // The controller driving the view is passed along but not read.
-    void resolve_anchor_obstruction(TCameraController *controller);
-    void clamp_to_target_obstruction(TCameraController *controller);
+    void resolve_anchor_obstruction(TCamera *controller);
+    void clamp_to_target_obstruction(TCamera *controller);
     void update_target_smoothing();
     void update_position();
     void update_pose_smoothing();
@@ -267,7 +267,7 @@ extern Vec camera_pitch_rotated_up_vector;
 // The camera task; NULL until TCameraCtrl::create makes it.
 extern TCameraCtrl *camera_ctrl_instance;
 // One controller per registry slot, made by the constructor.
-extern TCameraController *camera_controller_registry[CAMERA_MODE_COUNT];
+extern TCamera *camera_controller_registry[CAMERA_MODE_COUNT];
 // The Ninja camera the view matrix is built from each frame: the camera
 // position and the direction to its target.
 extern NJS_CAMERA ninja_camera;

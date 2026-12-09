@@ -66,11 +66,11 @@ struct CameraMotionSample {
 
 // CAMERA_MODE_SCRIPTED: plays a motion of a loaded camera bank (boss intros and
 // deaths), started through CameraPlayback::play.
-class TCameraScripted : public TCameraController {
+class TCamPath : public TCamera {
 public:
-    TCameraScripted();
-    virtual ~TCameraScripted();
-    static TCameraController *create();
+    TCamPath();
+    virtual ~TCamPath();
+    static TCamera *create();
     virtual void post_update_view();
     virtual void run_task();
     Vec position_origin;
@@ -81,9 +81,9 @@ public:
     CameraPlayback playback;
 };
 
-LAYOUT_ASSERT(TCameraScripted_size, sizeof(TCameraScripted) == 0xA4);
-LAYOUT_ASSERT(TCameraScripted_position_origin, offsetof(TCameraScripted, position_origin) == 0x6C);
-LAYOUT_ASSERT(TCameraScripted_playback, offsetof(TCameraScripted, playback) == 0x98);
+LAYOUT_ASSERT(TCamPath_size, sizeof(TCamPath) == 0xA4);
+LAYOUT_ASSERT(TCamPath_position_origin, offsetof(TCamPath, position_origin) == 0x6C);
+LAYOUT_ASSERT(TCamPath_playback, offsetof(TCamPath, playback) == 0x98);
 
 // Places the scripted camera: motions of banks without flag 4 play relative to
 // position and angles->yaw. target is kept in target_origin, which nothing reads.

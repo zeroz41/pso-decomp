@@ -246,7 +246,7 @@ void TCameraFollow::compute_follow_target() {
     this->target.y += this->target_y_offset;
 }
 
-TCameraController *TCameraFollow::create() {
+TCamera *TCameraFollow::create() {
     return new TCameraFollow();
 }
 

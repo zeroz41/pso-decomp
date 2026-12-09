@@ -29,7 +29,7 @@ u32 get_character_creation_selected_entry_id() {
     return creation_menu_selected_entry;
 }
 
-CreationCamera::CreationCamera() {
+TCamCharaMake::TCamCharaMake() {
     flags = 0;
     target.x = 0.0f;
     target.y = 10.5f;
@@ -37,28 +37,28 @@ CreationCamera::CreationCamera() {
     distance = 30.0f;
     yaw = 0;
     pitch = 0;
-    shot = CREATION_SHOT_FULL_BODY;
+    shot = CAM_CHARA_MAKE_SHOT_FULL_BODY;
     shot_timer = 0;
     distance_speed = 0.0f;
     height_speed = 0.0f;
-    creation_camera_mode = CREATION_CAMERA_AUTO;
+    cam_chara_make_mode = CAM_CHARA_MAKE_AUTO;
     fov = ANGLE_DEGREES(95);
 }
 
-CreationCamera::~CreationCamera() {}
+TCamCharaMake::~TCamCharaMake() {}
 
-s32 creation_camera_mode;
+s32 cam_chara_make_mode;
 
-void CreationCamera::run_task() {
-    static void (CreationCamera::*modes[5])() = {
-        &CreationCamera::update_auto, &CreationCamera::begin_review,   &CreationCamera::advance_review,
-        &CreationCamera::update_idle, &CreationCamera::advance_manual,
+void TCamCharaMake::run_task() {
+    static void (TCamCharaMake::*modes[5])() = {
+        &TCamCharaMake::update_auto, &TCamCharaMake::begin_review,   &TCamCharaMake::advance_review,
+        &TCamCharaMake::update_idle, &TCamCharaMake::advance_manual,
     };
-    (this->*modes[creation_camera_mode])();
+    (this->*modes[cam_chara_make_mode])();
     calc_spherical_camera_position();
 }
 
-static CreationHeightBounds creation_camera_height_bounds_table[CHAR_CLASS_COUNT] = {
+static CamCharaMakeHeightBounds cam_chara_make_height_bounds_table[CHAR_CLASS_COUNT] = {
     { 1.05f, 1.58f }, { 1.18f, 1.53f }, { 1.5f, 1.88f },  { 1.23f, 1.63f }, { 1.3f, 1.65f }, { 1.13f, 1.58f },
     { 1.08f, 1.38f }, { 1.28f, 1.68f }, { 1.08f, 1.48f }, { 1.08f, 1.5f },  { 1.2f, 1.7f },  { 1.13f, 1.5f },
 };
@@ -72,11 +72,11 @@ static CameraViewParams creation_view_parameters[2] = {
 };
 // clang-format on
 
-TCameraController *CreationCamera::create() {
-    return new CreationCamera;
+TCamera *TCamCharaMake::create() {
+    return new TCamCharaMake;
 }
 
-void CreationCamera::advance_manual() {
+void TCamCharaMake::advance_manual() {
     s32 stick_angle;
     f32 stick;
     f32 idle_stick;
@@ -128,29 +128,29 @@ void CreationCamera::advance_manual() {
         return;
     }
     if (++timer > 150) {
-        creation_camera_mode = CREATION_CAMERA_IDLE;
+        cam_chara_make_mode = CAM_CHARA_MAKE_IDLE;
     }
 }
 
-void CreationCamera::update_auto() {
+void TCamCharaMake::update_auto() {
     frame_menu_selection();
 }
 
-void CreationCamera::frame_menu_selection() {
-    CreationCameraShot wanted;
+void TCamCharaMake::frame_menu_selection() {
+    CamCharaMakeShot wanted;
     switch (get_character_creation_selected_entry_id()) {
     case CM_MAIN_MENU_ENTRY_HEAD:
     case CM_MAIN_MENU_ENTRY_FACE:
     case CM_MAIN_MENU_ENTRY_HAIR:
     case CM_MAIN_MENU_ENTRY_SKIN:
-        wanted = CREATION_SHOT_FACE;
+        wanted = CAM_CHARA_MAKE_SHOT_FACE;
         break;
     case CM_MAIN_MENU_ENTRY_PROPORTION:
     case CM_MAIN_MENU_ENTRY_AUTO:
-        wanted = CREATION_SHOT_MEDIUM;
+        wanted = CAM_CHARA_MAKE_SHOT_MEDIUM;
         break;
     default:
-        wanted = CREATION_SHOT_FULL_BODY;
+        wanted = CAM_CHARA_MAKE_SHOT_FULL_BODY;
         break;
     }
     if (shot == wanted) {
@@ -163,39 +163,39 @@ void CreationCamera::frame_menu_selection() {
     if (creation_player_character != NULL) {
         f32 height = calc_character_height(creation_player_character);
         switch (shot) {
-        case CREATION_SHOT_FACE:
+        case CAM_CHARA_MAKE_SHOT_FACE:
             approach_target(0, 0, 0.5f * height, 0.91f * height);
             break;
-        case CREATION_SHOT_MEDIUM:
+        case CAM_CHARA_MAKE_SHOT_MEDIUM:
             approach_target(0, 0, 25.0f, 11.0f);
             break;
-        case CREATION_SHOT_FULL_BODY:
+        case CAM_CHARA_MAKE_SHOT_FULL_BODY:
             approach_target(0, 0, 1.25f * height, 0.55f * height);
             break;
         }
     }
 }
 
-void CreationCamera::begin_review() {
+void TCamCharaMake::begin_review() {
     if (creation_player_character != NULL) {
         distance = 0.375f * calc_character_height(creation_player_character);
         review_start_distance = distance;
-        f32 minimum = creation_camera_height_bounds_table[creation_player_character->classId].minimum;
+        f32 minimum = cam_chara_make_height_bounds_table[creation_player_character->classId].minimum;
         target.y =
             10.0f * __fmadds(1.0f - creation_player_character->height,
-                             creation_camera_height_bounds_table[creation_player_character->classId].maximum - minimum,
+                             cam_chara_make_height_bounds_table[creation_player_character->classId].maximum - minimum,
                              minimum);
         yaw = 0;
         pitch = 0;
-        creation_camera_mode = CREATION_CAMERA_REVIEW;
+        cam_chara_make_mode = CAM_CHARA_MAKE_REVIEW;
         timer = 120;
     }
 }
 
-void CreationCamera::advance_review() {
+void TCamCharaMake::advance_review() {
     if (--timer <= 0) {
         timer = 0;
-        creation_camera_mode = CREATION_CAMERA_IDLE;
+        cam_chara_make_mode = CAM_CHARA_MAKE_IDLE;
         return;
     }
     f32 weight = 0.5f * (1.0f + cos_table_lookup((timer << 15) / 120));
@@ -203,10 +203,10 @@ void CreationCamera::advance_review() {
     distance = __fmadds(weight, 25.0f - start, start);
 }
 
-void CreationCamera::update_idle() {
+void TCamCharaMake::update_idle() {
     if (creation_buttons_pressed(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_Y | BUTTON_X)) {
         timer = 0;
-        creation_camera_mode = CREATION_CAMERA_MANUAL;
+        cam_chara_make_mode = CAM_CHARA_MAKE_MANUAL;
         return;
     }
     timer++;
@@ -239,7 +239,7 @@ void CreationCamera::update_idle() {
     }
 }
 
-void CreationCamera::calc_spherical_camera_position() {
+void TCamCharaMake::calc_spherical_camera_position() {
     position.y = __fmadds(distance, sin_table_lookup(pitch), target.y);
     f32 ground = distance * cos_table_lookup(pitch);
     position.x = ground * sin_table_lookup(yaw);
@@ -248,7 +248,7 @@ void CreationCamera::calc_spherical_camera_position() {
 
 // Moves the distance and height toward the wanted ones with a speed that
 // grows while far off (up to 0.1 a frame) and stops inside a 1/150 band.
-void CreationCamera::approach_target(s32 wanted_pitch, s32 wanted_yaw, f32 wanted_distance, f32 wanted_height) {
+void TCamCharaMake::approach_target(s32 wanted_pitch, s32 wanted_yaw, f32 wanted_distance, f32 wanted_height) {
     f32 gap = wanted_distance - distance;
     if (gap > 0.1f) {
         if ((distance_speed += 0.003f) > 0.1f) {

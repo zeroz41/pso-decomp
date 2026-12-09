@@ -117,7 +117,7 @@ void TObjCMMainMenu::rotate_figure(s32 delta) {
 }
 
 void TObjCMMainMenu::set_selection(int selection) {
-    creation_camera_mode = selection;
+    cam_chara_make_mode = selection;
 }
 
 f32 TObjCMMainMenu::get_proportion() {

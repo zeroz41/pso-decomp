@@ -1,4 +1,4 @@
-// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCameraController::set_target and
+// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCamera::set_target and
 // TCameraFollow::set_target_yaw.
 #include "types.h"
 #include "pso/camera/TCameraVolOptFollow.h"
@@ -42,7 +42,7 @@ void TCameraVolOptFollow::run_task() {
     flags |= FLAG_SMOOTH_TARGET_HEIGHT;
 }
 
-TCameraController *TCameraVolOptFollow::create() {
+TCamera *TCameraVolOptFollow::create() {
     return new TCameraVolOptFollow();
 }
 
@@ -116,7 +116,7 @@ void TCameraVolOptFollow::update_target_follow() {
     }
 }
 
-void TCameraController::set_target(TObjPlayer *object) {
+void TCamera::set_target(TObjPlayer *object) {
     actor = object;
     if (object != NULL) {
         actor_id = object->get_entity_id();

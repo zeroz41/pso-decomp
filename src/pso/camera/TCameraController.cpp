@@ -57,9 +57,9 @@ Vec *TObjPlayer::get_prev_position_ptr() {
     return &this->prev_position;
 }
 
-void TCameraController::run_task() {}
+void TCamera::run_task() {}
 
-TCameraController::TCameraController() : TObject(0) {
+TCamera::TCamera() : TObject(0) {
     this->position.x = 0.0f;
     this->position.y = 0.0f;
     this->position.z = 0.0f;
@@ -81,10 +81,10 @@ TCameraController::TCameraController() : TObject(0) {
     this->actor_id = NO_ENTITY_ID;
 }
 
-TCameraController::~TCameraController() {}
+TCamera::~TCamera() {}
 
 // Copies the controller's pose into the view; with a forced or photon blast camera the view snaps to it.
-void apply_camera_controller_pose(TCameraController *controller) {
+void apply_camera_controller_pose(TCamera *controller) {
     s32 no;
     if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) ||
         (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST)) {
@@ -119,7 +119,7 @@ void apply_camera_controller_pose(TCameraController *controller) {
     }
 }
 
-void TCameraController::post_update_view() {
+void TCamera::post_update_view() {
     Vec look;
     Vec d;
     Vec *t;
@@ -159,7 +159,7 @@ void on_camera_reset() {}
 
 // Probes from the eye towards where the actor is heading; on a hit, keeps the point
 // (pulled back 2 units) in obstruction_point.
-s32 TCameraController::predict_obstruction() {
+s32 TCamera::predict_obstruction() {
     Vec dir;
     Vec probe;
     Vec moved;

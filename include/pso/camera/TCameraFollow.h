@@ -25,7 +25,7 @@ enum follow_camera_flag {
 
 // Camera modes 0-3, the default camera, one per view: follows the actor from
 // eye_offset behind it, turned by yaw, and looks at target_offset in front of it.
-class TCameraFollow : public TCameraController {
+class TCameraFollow : public TCamera {
 public:
     // What update_follow_motion_state does with the camera (motion_state).
     enum motion_state_id {
@@ -38,7 +38,7 @@ public:
     TCameraFollow();
     virtual ~TCameraFollow();
     virtual void run_task();
-    static TCameraController *create();
+    static TCamera *create();
     s32 get_target_yaw();
     void clear_follow_flags();
     void set_close_up(s32 on);

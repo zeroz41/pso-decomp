@@ -13,7 +13,7 @@
 
 static const Vec default_target_position = { 0.0f, 0.0f, 0.0f };
 
-Vec TCameraDebugView::get_demo_camera_position() {
+Vec TCamSetEditor::get_demo_camera_position() {
     Vec def = default_target_position;
     CameraParams *camera = demo_camera_params_table[demo_camera_index];
     if (camera != 0) {
@@ -22,17 +22,17 @@ Vec TCameraDebugView::get_demo_camera_position() {
     return def;
 }
 
-TCameraDebugView::TCameraDebugView() {
+TCamSetEditor::TCamSetEditor() {
     distance = 20.0f;
     flags = 0;
 }
 
-TCameraDebugView::~TCameraDebugView() {}
+TCamSetEditor::~TCamSetEditor() {}
 
 #pragma push
 #pragma fp_contract on
 
-void TCameraDebugView::run_task() {
+void TCamSetEditor::run_task() {
     Vec focus = { 0.0f, 0.0f, 0.0f };
     ControllerInputContext *pad = &controller_input_state.controllers[2];
     s16 stick_x = controller_input_state.controllers[2].stick_x;
@@ -81,6 +81,6 @@ void TCameraDebugView::run_task() {
 
 #pragma pop
 
-TCameraController *TCameraDebugView::create() {
-    return new TCameraDebugView();
+TCamera *TCamSetEditor::create() {
+    return new TCamSetEditor();
 }

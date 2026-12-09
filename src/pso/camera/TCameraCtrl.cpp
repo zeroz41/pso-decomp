@@ -73,16 +73,16 @@ s32 TCameraCtrl::pose_snap_flags;
 int TCameraCtrl::camera_view_count;
 s16 TCameraCtrl::camera_mode;
 s16 TCameraCtrl::view_offset_active;
-typedef TCameraController *(*CameraControllerFactory)(void);
+typedef TCamera *(*CameraControllerFactory)(void);
 
-TCameraController *camera_controller_registry[CAMERA_MODE_COUNT] = {
+TCamera *camera_controller_registry[CAMERA_MODE_COUNT] = {
     NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
 };
 // One factory per registry slot; the constructor fills the registry from them.
 CameraControllerFactory camera_controller_factories[CAMERA_MODE_COUNT] = {
-    &TCameraFollow::create,       &TCameraFollow::create,   &TCameraFollow::create,      &TCameraFollow::create,
-    &TCameraDebugOrbit::create,   &TCameraScripted::create, &TCameraDebugView::create,   &TCameraOrbit::create,
-    &CreationCamera::create,      &TCameraFixed::create,    &TCameraWatchPlayer::create, &TCameraVolOpt::create,
+    &TCameraFollow::create,       &TCameraFollow::create, &TCameraFollow::create,      &TCameraFollow::create,
+    &TCameraDebugOrbit::create,   &TCamPath::create,      &TCamSetEditor::create,      &TCameraOrbit::create,
+    &TCamCharaMake::create,       &TCamFix::create,       &TCameraWatchPlayer::create, &TCameraVolOpt::create,
     &TCameraVolOptFollow::create,
 };
 
@@ -114,7 +114,7 @@ s32 TMainTask::get_task_flags() {
     return task_flags;
 }
 
-u16 TCameraController::get_actor_id() {
+u16 TCamera::get_actor_id() {
     return actor_id;
 }
 
@@ -386,7 +386,7 @@ void TCameraCtrl::update_target_from_state() {
 void TCameraCtrl::update_active_controller() {
     s32 flags;
     s32 snap;
-    TCameraController *controller;
+    TCamera *controller;
     s32 camera_no;
     if (view_state.controller != CAMERA_MODE_FOLLOW) {
         camera_no = 0;
@@ -419,18 +419,18 @@ void TCameraCtrl::update_active_controller() {
         if (snap != 0) {
             update_position();
         } else {
-            if (controller->flags & TCameraController::FLAG_CHECK_OBSTRUCTION) {
+            if (controller->flags & TCamera::FLAG_CHECK_OBSTRUCTION) {
                 resolve_anchor_obstruction(controller);
             }
             flags = controller->flags;
-            if (flags & TCameraController::FLAG_SMOOTH_POSE) {
+            if (flags & TCamera::FLAG_SMOOTH_POSE) {
                 update_pose_smoothing();
-            } else if (flags & TCameraController::FLAG_SMOOTH_TARGET) {
+            } else if (flags & TCamera::FLAG_SMOOTH_TARGET) {
                 update_target_smoothing();
             } else {
                 update_position();
             }
-            if (controller->flags & TCameraController::FLAG_CHECK_OBSTRUCTION) {
+            if (controller->flags & TCamera::FLAG_CHECK_OBSTRUCTION) {
                 clamp_to_target_obstruction(controller);
             }
             update_shake();
@@ -444,7 +444,7 @@ void TCameraCtrl::update_active_controller() {
 }
 
 void select_camera_controller(s32 index) {
-    TCameraController *controller;
+    TCamera *controller;
     TCameraCtrl::view_state.controller = index;
     controller = camera_controller_registry[(u8)index];
     if (controller != NULL) {
@@ -472,7 +472,7 @@ void TCameraCtrl::select_active_controller(s8 index) {
     f32 target_x;
     f32 target_y;
     f32 target_z;
-    TCameraController *controller;
+    TCamera *controller;
     view_state.controller = index;
     controller = camera_controller_registry[(u8)index];
     if (controller != NULL) {
@@ -508,7 +508,7 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
     s32 view = 0;
     u16 entity_id;
     s32 count = 0;
-    TCameraController *controller;
+    TCamera *controller;
     s32 id;
     s32 i;
     if (actor == 0) {
@@ -734,7 +734,7 @@ void TCameraCtrl::reset_view_flags() {
 }
 
 s32 activate_camera_mode(s32 index) {
-    TCameraController *controller;
+    TCamera *controller;
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) {
         return 0;
     }
@@ -791,7 +791,7 @@ s32 TCameraCtrl::release_photon_blast_camera() {
 }
 
 void set_active_camera_pose_from_params(CameraParams *params) {
-    TCameraController *controller;
+    TCamera *controller;
     if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST) ||
         (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED)) {
         controller = camera_controller_registry[TCameraCtrl::view_state.controller];
@@ -808,7 +808,7 @@ void set_active_camera_pose_from_params(CameraParams *params) {
 }
 
 void set_active_camera_pose(Vec *position, Vec *target) {
-    TCameraController *controller;
+    TCamera *controller;
     if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST) ||
         (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED)) {
         controller = camera_controller_registry[TCameraCtrl::view_state.controller];
@@ -864,7 +864,7 @@ void TCameraCtrl::update_position() {
 
 void TCameraCtrl::update_target_smoothing() {
     s32 view;
-    TCameraController *controller;
+    TCamera *controller;
     pos.x = eye.x;
     pos.y = eye.y;
     pos.z = eye.z;
@@ -878,13 +878,13 @@ void TCameraCtrl::update_target_smoothing() {
         split_look[view].z = pos.z;
     }
     controller = camera_controller_registry[view_state.controller];
-    if (controller != NULL && !(controller->flags & TCameraController::FLAG_SMOOTH_TARGET_HEIGHT)) {
+    if (controller != NULL && !(controller->flags & TCamera::FLAG_SMOOTH_TARGET_HEIGHT)) {
         tgt.y = at.y;
     }
     approach_camera_vector(&tgt, &at, at_rate);
 }
 
-void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
+void TCameraCtrl::clamp_to_target_obstruction(TCamera *controller) {
     s32 n;
     CsnHit *hit;
     s32 *hit_flag;
@@ -926,7 +926,7 @@ void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
     }
 }
 
-void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
+void TCameraCtrl::resolve_anchor_obstruction(TCamera *controller) {
     Vec d;
     s32 n;
     s32 *hit_flag;
@@ -1141,7 +1141,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
     u16 id;
     s32 index;
     TObjPlayer *actor;
-    TCameraController *controller;
+    TCamera *controller;
     if (is_split_screen()) {
         id = NO_ENTITY_ID;
         if (view < 0) {

@@ -1249,7 +1249,7 @@ void send_impose_hold(TObjPlayer *player, int frames);
 // (TItemEquipBase::set_attach_slot); defined with the player.
 extern s16 item_equip_attach_equip_flag_table[];
 
-// The demo camera check_demo_mode tests; TCameraDebugView looks at its entry of
+// The demo camera check_demo_mode tests; TCamSetEditor looks at its entry of
 // demo_camera_params_table.
 extern s16 demo_camera_index;
 

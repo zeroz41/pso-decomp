@@ -8,11 +8,11 @@ struct ControllerInputContext;
 // CAMERA_MODE_ORBIT: orbits player 0, starting behind it. While the first
 // controller holds BUTTON_X its stick turns the camera and BUTTON_L/BUTTON_R move it
 // out and in.
-class TCameraOrbit : public TCameraController {
+class TCameraOrbit : public TCamera {
 public:
     TCameraOrbit();
     virtual ~TCameraOrbit();
-    static TCameraController *create();
+    static TCamera *create();
     void update_orbit_camera();
     void reset_behind_player();
     // Aims the camera 10 above player 0.

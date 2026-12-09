@@ -9,7 +9,7 @@ class TObjPlayer;
 // One camera behaviour of TCameraCtrl (an entry of camera_controller_registry).
 // Each frame TCameraCtrl runs the active controller, then copies its pose into the
 // view with apply_camera_controller_pose.
-class TCameraController : public TObject {
+class TCamera : public TObject {
 public:
     // flags: how TCameraCtrl::update_active_controller moves the view to the pose.
     enum Flag {
@@ -19,8 +19,8 @@ public:
         FLAG_SMOOTH_TARGET_HEIGHT = 0x10 // with FLAG_SMOOTH_TARGET, ease the target height too
     };
 
-    TCameraController();
-    virtual ~TCameraController();
+    TCamera();
+    virtual ~TCamera();
     void set_target(TObjPlayer *actor);
     void set_target_pos(Vec *pos);
     s32 predict_obstruction();
@@ -51,7 +51,7 @@ public:
     Vec obstruction_point; // predict_obstruction: where the line to the actor is blocked
 };
 
-LAYOUT_ASSERT(TCameraController_size, sizeof(TCameraController) == 0x6C);
+LAYOUT_ASSERT(TCamera_size, sizeof(TCamera) == 0x6C);
 
 // The pose TCameraFollow::init_pose gives the follow camera when there is no local
 // player, per floor area (Pioneer 2 Ep1, Lobby, Pioneer 2 Ep2).
@@ -67,7 +67,7 @@ struct FollowCameraInitPose {
 extern FollowCameraInitPose *follow_camera_init_pose_table[4];
 
 // Copies the controller's pose into TCameraCtrl's view.
-void apply_camera_controller_pose(TCameraController *controller);
+void apply_camera_controller_pose(TCamera *controller);
 
 // Empty hooks: TCameraCtrl::reset and TCameraCtrl::reset_view_state call them.
 void on_camera_reset();

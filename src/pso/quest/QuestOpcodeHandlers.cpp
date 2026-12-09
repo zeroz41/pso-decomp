@@ -2368,7 +2368,7 @@ void qst_op_cam_pan(u8 reg) {
     {
         s32 frames = qst_registers[r++].i;
         s32 hold_frames = qst_registers[r].i;
-        TCameraPan::create(&pos, frames, hold_frames);
+        TCamFixModeEvt::create(&pos, frames, hold_frames);
     }
 }
 
