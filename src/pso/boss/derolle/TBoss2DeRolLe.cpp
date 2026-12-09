@@ -78,7 +78,7 @@ struct NJS_OBJECT;
 #include "pso/boss/TBoss2LaserTracePtcl.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
 
@@ -601,8 +601,8 @@ void TBoss2DeRolLe::load_resources() {
     p = &derolle_breakup_stub_nodes[ARRAY_COUNT(derolle_breakup_stub_nodes) - 1];
     p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE | NJD_EVAL_BREAK;
     p->child = 0;
-    TBoss2JointBreakUp::create_model();
-    TBoss2BodyBreakUp::create_model();
+    TBoss2BreakParts_Shell::create_model();
+    TBoss2BreakParts_Mask::create_model();
     TWindowCtrl::suppress_all_slots();
 }
 
@@ -611,8 +611,8 @@ TObjEnemy *TBoss2DeRolLe::create(EnemyPlacement *set_data) {
 }
 
 void TBoss2DeRolLe::reset_parts() {
-    TBoss2BodyBreakUp::free_model();
-    TBoss2JointBreakUp::free_model();
+    TBoss2BreakParts_Mask::free_model();
+    TBoss2BreakParts_Shell::free_model();
     TBoss2Fin::release_effect_table();
     TBoss2Mine::free_resources();
     TBoss2Tentacle::release_shared_model();
@@ -847,7 +847,7 @@ void TBoss2DeRolLe::run_task() {
     if (flags & FLAG_BODY_BREAKUP_REQUESTED) {
         state_flags = flags & ~FLAG_BODY_BREAKUP_REQUESTED;
         state_flags |= FLAG_BODY_BREAKUP_SPAWNED;
-        new TBoss2BodyBreakUp(this, node_matrices[0]);
+        new TBoss2BreakParts_Mask(this, node_matrices[0]);
     }
     if (is_online() && (debug_pad_active == 0)) {
         if (is_local_floor_leader()) {

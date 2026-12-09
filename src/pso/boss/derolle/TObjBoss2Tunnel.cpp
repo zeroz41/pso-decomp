@@ -17,7 +17,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/TBoss2Tunnel_Door.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixTransforms.h>

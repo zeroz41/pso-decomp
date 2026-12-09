@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_BARBARAY_TBOSS7BREAKUP_H
-#define PSO_BOSS_BARBARAY_TBOSS7BREAKUP_H
+#ifndef PSO_BOSS_BARBARAY_TBOSS7BREAKPARTS_BASE_H
+#define PSO_BOSS_BARBARAY_TBOSS7BREAKPARTS_BASE_H
 
 #include "types.h"
 #include <dolphin/mtx.h>
@@ -30,10 +30,10 @@ struct BarbaRayBreakupPiece {
 LAYOUT_ASSERT(BarbaRayBreakupPiece_size, sizeof(BarbaRayBreakupPiece) == 0x2C);
 
 // Base of the De Rol Le breakup effects: a TBreakUpMdlInfo and one piece per node.
-class TBoss7BreakUp : public TObject {
+class TBoss7BreakParts_Base : public TObject {
 public:
-    TBoss7BreakUp(TObject *parent);
-    virtual ~TBoss7BreakUp();
+    TBoss7BreakParts_Base(TObject *parent);
+    virtual ~TBoss7BreakParts_Base();
     void scale_node_velocities_xz();
     void alloc_breakup_model(NJS_OBJECT *root);
 

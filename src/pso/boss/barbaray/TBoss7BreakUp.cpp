@@ -1,8 +1,8 @@
-#include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "types.h"
-#include "pso/boss/barbaray/TBoss7BodyBreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Mask.h"
 #include "pso/boss/barbaray/TBoss7DeRolLeC.h"
-#include "pso/boss/barbaray/TBoss7JointBreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Shell.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/effect/TBreakUpMdl.h"
@@ -85,7 +85,7 @@ s32 BarbaRayBreakupPiece::update() {
 
 #pragma pop
 
-void TBoss7JointBreakUp::scale_node_positions() {
+void TBoss7BreakParts_Shell::scale_node_positions() {
     s32 i;
     push_matrix();
     set_matrix_identity(NULL);
@@ -96,7 +96,7 @@ void TBoss7JointBreakUp::scale_node_positions() {
     pop_matrix();
 }
 
-void TBoss7BreakUp::scale_node_velocities_xz() {
+void TBoss7BreakParts_Base::scale_node_velocities_xz() {
     s32 i;
     push_matrix();
     set_matrix_identity(NULL);
@@ -107,30 +107,31 @@ void TBoss7BreakUp::scale_node_velocities_xz() {
     pop_matrix();
 }
 
-TBoss7BreakUp::TBoss7BreakUp(TObject *parent) : TObject(parent) {
+TBoss7BreakParts_Base::TBoss7BreakParts_Base(TObject *parent) : TObject(parent) {
     age = 0;
     model = NULL;
     count = 0;
     pieces = NULL;
 }
 
-TBoss7BreakUp::~TBoss7BreakUp() {
+TBoss7BreakParts_Base::~TBoss7BreakParts_Base() {
     delete[] pieces;
     delete model;
 }
 
-void TBoss7BreakUp::alloc_breakup_model(NJS_OBJECT *root) {
+void TBoss7BreakParts_Base::alloc_breakup_model(NJS_OBJECT *root) {
     this->model = new TBreakUpMdlInfo(root);
     count = this->model->m_count;
     scale_node_velocities_xz();
     pieces = new BarbaRayBreakupPiece[count];
 }
 
-void TBoss7JointBreakUp::load_static_resource() {}
+void TBoss7BreakParts_Shell::load_static_resource() {}
 
-void TBoss7BodyBreakUp::destroy_instance() {}
+void TBoss7BreakParts_Mask::destroy_instance() {}
 
-TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index) : TBoss7BreakUp(parent) {
+TBoss7BreakParts_Shell::TBoss7BreakParts_Shell(TObject *parent, Vec *position, s32 index)
+    : TBoss7BreakParts_Base(parent) {
     s32 node;
     BarbaRayBreakupPiece *piece;
     Vec *vel;
@@ -162,9 +163,9 @@ TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index
     }
 }
 
-TBoss7JointBreakUp::~TBoss7JointBreakUp() {}
+TBoss7BreakParts_Shell::~TBoss7BreakParts_Shell() {}
 
-void TBoss7JointBreakUp::run_task() {
+void TBoss7BreakParts_Shell::run_task() {
     s32 i;
     age++;
     if (age >= 160) {
@@ -178,7 +179,7 @@ void TBoss7JointBreakUp::run_task() {
     }
 }
 
-void TBoss7JointBreakUp::render() {
+void TBoss7BreakParts_Shell::render() {
     NJS_OBJECT *node;
     BarbaRayBreakupPiece *piece;
     NJS_OBJECT *root = TBoss7DeRolLeC::get_archive_model(3);
@@ -216,11 +217,11 @@ void TBoss7JointBreakUp::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-void TBoss7BodyBreakUp::load_static_resource() {}
+void TBoss7BreakParts_Mask::load_static_resource() {}
 
-void TBoss7JointBreakUp::destroy_instance() {}
+void TBoss7BreakParts_Shell::destroy_instance() {}
 
-TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7BreakUp(parent) {
+TBoss7BreakParts_Mask::TBoss7BreakParts_Mask(TObject *parent, GC_Mtx *matrices) : TBoss7BreakParts_Base(parent) {
     BarbaRayBreakupPiece *piece;
     s32 i;
     alloc_breakup_model(TBoss7DeRolLeC::get_archive_model(2));
@@ -246,9 +247,9 @@ TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7
     pop_matrix();
 }
 
-TBoss7BodyBreakUp::~TBoss7BodyBreakUp() {}
+TBoss7BreakParts_Mask::~TBoss7BreakParts_Mask() {}
 
-void TBoss7BodyBreakUp::run_task() {
+void TBoss7BreakParts_Mask::run_task() {
     s32 i;
     age++;
     if (age >= 160) {
@@ -262,7 +263,7 @@ void TBoss7BodyBreakUp::run_task() {
     }
 }
 
-void TBoss7BodyBreakUp::render() {
+void TBoss7BreakParts_Mask::render() {
     NJS_OBJECT *node;
     BarbaRayBreakupPiece *piece;
     s32 i;

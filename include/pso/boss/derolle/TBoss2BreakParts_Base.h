@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_DEROLLE_TBOSS2BREAKUP_H
-#define PSO_BOSS_DEROLLE_TBOSS2BREAKUP_H
+#ifndef PSO_BOSS_DEROLLE_TBOSS2BREAKPARTS_BASE_H
+#define PSO_BOSS_DEROLLE_TBOSS2BREAKPARTS_BASE_H
 
 #include "types.h"
 #include <dolphin/mtx.h>
@@ -8,8 +8,8 @@
 
 class TBreakUpMdlInfo;
 
-// One flying piece of the De Rol Le breakup effects (TBoss2BodyBreakUp, TBoss2JointBreakUp).
-// TBoss2BreakUp::move_piece moves it; a falling piece drops (vel.y -= 0.2) with its angles spinning.
+// One flying piece of the De Rol Le breakup effects (TBoss2BreakParts_Mask, TBoss2BreakParts_Shell).
+// TBoss2BreakParts_Base::move_piece moves it; a falling piece drops (vel.y -= 0.2) with its angles spinning.
 struct BreakupPiece {
     // Values of state.
     enum state_id {
@@ -28,10 +28,10 @@ struct BreakupPiece {
     state_id state;
 };
 
-class TBoss2BreakUp : public TObject {
+class TBoss2BreakParts_Base : public TObject {
 public:
-    TBoss2BreakUp(TObject *parent);
-    virtual ~TBoss2BreakUp();
+    TBoss2BreakParts_Base(TObject *parent);
+    virtual ~TBoss2BreakParts_Base();
     // Returns 1 on the frame the piece misses the platform and starts sinking.
     static s32 move_piece(BreakupPiece *piece);
     // Scales the first n piece positions of model by boss2_model_scale.
@@ -42,10 +42,10 @@ public:
 };
 
 // The 28 pieces TBoss2DeRolLe::run_task spawns from body_breakup_model.
-class TBoss2BodyBreakUp : public TBoss2BreakUp {
+class TBoss2BreakParts_Mask : public TBoss2BreakParts_Base {
 public:
-    TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]);
-    virtual ~TBoss2BodyBreakUp();
+    TBoss2BreakParts_Mask(TObject *parent, const f32 (*matrix)[4]);
+    virtual ~TBoss2BreakParts_Mask();
     virtual void render();
     virtual void run_task();
     static void create_model();
@@ -55,13 +55,13 @@ public:
     Vec m_origin;             // m_matrix applied to the origin
 };
 
-LAYOUT_ASSERT(TBoss2BodyBreakUp_size, sizeof(TBoss2BodyBreakUp) == 0x500);
+LAYOUT_ASSERT(TBoss2BreakParts_Mask_size, sizeof(TBoss2BreakParts_Mask) == 0x500);
 
 // The 19 pieces TBoss2Joint spawns from joint_breakup_model.
-class TBoss2JointBreakUp : public TBoss2BreakUp {
+class TBoss2BreakParts_Shell : public TBoss2BreakParts_Base {
 public:
-    TBoss2JointBreakUp(TObject *parent, const Vec *pos);
-    virtual ~TBoss2JointBreakUp();
+    TBoss2BreakParts_Shell(TObject *parent, const Vec *pos);
+    virtual ~TBoss2BreakParts_Shell();
     virtual void run_task();
     virtual void render();
     static void create_model();
@@ -69,7 +69,7 @@ public:
     BreakupPiece m_pieces[19];
 };
 
-LAYOUT_ASSERT(TBoss2JointBreakUp_size, sizeof(TBoss2JointBreakUp) == 0x364);
+LAYOUT_ASSERT(TBoss2BreakParts_Shell_size, sizeof(TBoss2BreakParts_Shell) == 0x364);
 
 // Breakup debris that misses the platform starts sinking below this height.
 extern const f32 boss2_water_level;

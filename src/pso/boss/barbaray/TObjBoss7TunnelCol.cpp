@@ -33,7 +33,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "fused.h"
 
 const s32 boss7_tunnel_kind0_model_indices[3] = { 0, 1, 2 };

@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/boss/derolle/TBoss2Joint.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/TBoss2LaserTracePtcl.h"
@@ -197,7 +197,7 @@ void TBoss2Joint::break_shell() {
                             get_battle_resistance_params(resistance_param_ids[1]));
     hp = 20000;
     hpmax = 20000;
-    new TBoss2JointBreakUp(this, &position);
+    new TBoss2BreakParts_Shell(this, &position);
 }
 
 void TBoss2Joint::start_flash(s32 kind) {

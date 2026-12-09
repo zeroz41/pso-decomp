@@ -1387,8 +1387,8 @@ force_active:
   - set_status_effect_type__10TObjActionFll
   - set_status_effect_amount__10TObjActionFlf
   - clear_immunity_flags__10TObjActionFv
-  - spread_piece_velocities__13TBoss2BreakUpFP15TBreakUpMdlInfol
-  - scale_piece_positions__13TBoss2BreakUpFP15TBreakUpMdlInfol
+  - spread_piece_velocities__21TBoss2BreakParts_BaseFP15TBreakUpMdlInfol
+  - scale_piece_positions__21TBoss2BreakParts_BaseFP15TBreakUpMdlInfol
   - draw_capture_caption_bar__Fv
   - is_shadow_pass_requested__Fv
   - request_shadow_pass__10TObjPlayerFv
@@ -2321,7 +2321,7 @@ force_active:
   - __dt__15TTecZondeEffSubFv
   - __dt__9TPrologueFv
   - __dt__15TEffIndirectSetFv
-  - __dt__13TBoss7BreakUpFv
+  - __dt__21TBoss7BreakParts_BaseFv
   - __dt__24TBoss7DeRolLeCLaserTrailFv
   - __dt__22TBoss8DragonLeaderPartFv
   - __dt__15TItemObjAddSlotFv
@@ -3091,7 +3091,7 @@ force_active:
   - __vt__15TTecZondeEffSub
   - __vt__9TPrologue
   - __vt__15TEffIndirectSet
-  - __vt__13TBoss7BreakUp
+  - __vt__21TBoss7BreakParts_Base
   - __vt__24TBoss7DeRolLeCLaserTrail
   - __vt__22TBoss8DragonLeaderPart
   - __vt__15TItemObjAddSlot
@@ -3669,7 +3669,7 @@ force_active:
   - all_children_gone__18TObjEneEpsilonBodyFv
   - alloc_game_action_motion_buffer__Fv
   - alloc_boss_target_slot__16TBoss3VoloptCoreFv
-  - alloc_breakup_model__13TBoss7BreakUpFP10NJS_OBJECT
+  - alloc_breakup_model__21TBoss7BreakParts_BaseFP10NJS_OBJECT
   - alloc_breakup_piece_records__15TBreakUpMdlInfoFP10NJS_OBJECT
   - alloc_char_records__23TAdSinglePlyChrSelectGCFP20CharacterBufferTable
   - alloc_download_buffer__7TVMSaveFv
@@ -6851,7 +6851,7 @@ force_active:
   - __ct__17GuildCardSaveDataFv
   - init_with_global_table__9TBoss6MagFv
   - init_work__11TBoss6Type1Fv
-  - __ct__13TBoss7BreakUpFP7TObject
+  - __ct__21TBoss7BreakParts_BaseFP7TObject
   - __ct__13TItemWpnRifleFP7TObjectP9TItemData
   - initialize_battle__19TPlayerBattleCtrl4PFv
   - __ct__19TItemWpnThunderCaneFP7TObjectP9TItemData

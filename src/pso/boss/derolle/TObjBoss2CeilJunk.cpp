@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
 #include "pso/boss/derolle/Boss2CommonResource.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/system/BmlResource.h"
 #include "pso/render/TFadeBase.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"

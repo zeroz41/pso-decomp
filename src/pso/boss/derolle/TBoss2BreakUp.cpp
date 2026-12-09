@@ -1,8 +1,8 @@
-// The De Rol Le breakup effects: TBoss2BodyBreakUp (the pieces TBoss2DeRolLe spawns), TBoss2JointBreakUp (the pieces
-// TBoss2Joint spawns), their base TBoss2BreakUp and the breakup models they start from.
+// The De Rol Le breakup effects: TBoss2BreakParts_Mask (the pieces TBoss2DeRolLe spawns), TBoss2BreakParts_Shell (the pieces
+// TBoss2Joint spawns), their base TBoss2BreakParts_Base and the breakup models they start from.
 #include "types.h"
 #include <ginja/MatrixStack.h>
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/system/vector.h"
@@ -43,7 +43,7 @@ f32 boss2_breakup_water_level = boss2_water_level;
 #pragma push
 #pragma opt_common_subs off
 
-s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
+s32 TBoss2BreakParts_Base::move_piece(BreakupPiece *piece) {
     f32 vel_y;
     f32 pos_y;
     f32 x;
@@ -96,7 +96,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
 
 #pragma pop
 
-void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlInfo *model, s32 n) {
+void TBoss2BreakParts_Base::scale_piece_positions(TBreakUpMdlInfo *model, s32 n) {
     s32 i;
     push_matrix();
     set_matrix_identity(0);
@@ -107,7 +107,7 @@ void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlInfo *model, s32 n) {
     pop_matrix();
 }
 
-void TBoss2BreakUp::spread_piece_velocities(TBreakUpMdlInfo *model, s32 n) {
+void TBoss2BreakParts_Base::spread_piece_velocities(TBreakUpMdlInfo *model, s32 n) {
     s32 i;
     push_matrix();
     set_matrix_identity(0);
@@ -118,25 +118,25 @@ void TBoss2BreakUp::spread_piece_velocities(TBreakUpMdlInfo *model, s32 n) {
     pop_matrix();
 }
 
-TBoss2BreakUp::TBoss2BreakUp(TObject *parent) : TObject(parent) {
+TBoss2BreakParts_Base::TBoss2BreakParts_Base(TObject *parent) : TObject(parent) {
     m_frames = 0;
 }
 
-TBoss2BreakUp::~TBoss2BreakUp() {}
+TBoss2BreakParts_Base::~TBoss2BreakParts_Base() {}
 
-void TBoss2JointBreakUp::create_model() {
+void TBoss2BreakParts_Shell::create_model() {
     TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[6].model);
     joint_breakup_model = model;
     scale_piece_positions(model, 19);
     spread_piece_velocities(joint_breakup_model, 19);
 }
 
-void TBoss2JointBreakUp::free_model() {
+void TBoss2BreakParts_Shell::free_model() {
     delete joint_breakup_model;
     joint_breakup_model = NULL;
 }
 
-TBoss2JointBreakUp::TBoss2JointBreakUp(TObject *parent, const Vec *pos) : TBoss2BreakUp(parent) {
+TBoss2BreakParts_Shell::TBoss2BreakParts_Shell(TObject *parent, const Vec *pos) : TBoss2BreakParts_Base(parent) {
     f32 alpha;
     f32 spin_max = breakup_spin_max;
     BreakupPiece *p;
@@ -158,9 +158,9 @@ TBoss2JointBreakUp::TBoss2JointBreakUp(TObject *parent, const Vec *pos) : TBoss2
     }
 }
 
-TBoss2JointBreakUp::~TBoss2JointBreakUp() {}
+TBoss2BreakParts_Shell::~TBoss2BreakParts_Shell() {}
 
-void TBoss2JointBreakUp::run_task() {
+void TBoss2BreakParts_Shell::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
@@ -180,7 +180,7 @@ void TBoss2JointBreakUp::run_task() {
     } while (i < ARRAY_COUNT(m_pieces));
 }
 
-void TBoss2JointBreakUp::render() {
+void TBoss2BreakParts_Shell::render() {
     BmlModelEntry *models = boss2_derolle_resource->models;
     NJS_OBJECT *mdl = models[6].model;
     NJS_ARGB color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -222,18 +222,18 @@ void TBoss2JointBreakUp::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-void TBoss2BodyBreakUp::create_model() {
+void TBoss2BreakParts_Mask::create_model() {
     TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[5].model);
     body_breakup_model = model;
     spread_piece_velocities(model, 28);
 }
 
-void TBoss2BodyBreakUp::free_model() {
+void TBoss2BreakParts_Mask::free_model() {
     delete body_breakup_model;
     body_breakup_model = NULL;
 }
 
-TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : TBoss2BreakUp(parent) {
+TBoss2BreakParts_Mask::TBoss2BreakParts_Mask(TObject *parent, const f32 (*matrix)[4]) : TBoss2BreakParts_Base(parent) {
     BreakupPiece *p = m_pieces;
     s32 i;
     Vec *v;
@@ -260,9 +260,9 @@ TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : 
     pop_matrix();
 }
 
-TBoss2BodyBreakUp::~TBoss2BodyBreakUp() {}
+TBoss2BreakParts_Mask::~TBoss2BreakParts_Mask() {}
 
-void TBoss2BodyBreakUp::run_task() {
+void TBoss2BreakParts_Mask::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
@@ -282,7 +282,7 @@ void TBoss2BodyBreakUp::run_task() {
     } while (i < ARRAY_COUNT(m_pieces));
 }
 
-void TBoss2BodyBreakUp::render() {
+void TBoss2BreakParts_Mask::render() {
     NJS_OBJECT *n;
     BreakupPiece *p = m_pieces;
     s32 i;

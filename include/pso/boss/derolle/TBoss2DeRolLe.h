@@ -286,8 +286,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
         FLAG_HOLD_DEATH = 0x4,              // should_start_death stays false while set
         FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
         FLAG_LASER_LIGHT_ON = 0x10,         // activate_laser_light / free_laser
-        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BodyBreakUp: render hides its nodes
-        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss2BodyBreakUp
+        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BreakParts_Mask: render hides its nodes
+        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss2BreakParts_Mask
         FLAG_LOOP_SOUND_CUES = 0x100,       // the looping sound restarts on motion frames 3 and 20
         FLAG_ALREADY_BEATEN = 0x8000,       // set from the stored object state: run_task removes the boss
     };

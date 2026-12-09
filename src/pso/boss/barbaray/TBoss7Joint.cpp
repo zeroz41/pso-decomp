@@ -12,7 +12,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/boss/barbaray/TBoss7JointBreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Shell.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -152,7 +152,7 @@ void TBoss7Joint::break_shell() {
                             get_battle_resistance_params(16));
     hp = 20000;
     hpmax = 20000;
-    new TBoss7JointBreakUp(this, &position, index);
+    new TBoss7BreakParts_Shell(this, &position, index);
     play_sound_effect(0x3A312, &position, 0, 0);
 }
 

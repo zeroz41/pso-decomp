@@ -5,7 +5,7 @@
 #include "pso/object/TObjEZRopeBase.h"
 #include <ginja/TextureState.h>
 #include "types.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjAction.h"

@@ -5,7 +5,7 @@
 #include "types.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "pso/boss/barbaray/TBoss7DeRolLeC.h"
 
 #include <stddef.h>

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 
 #include "pso/boss/derolle/TBoss2PhotonPad.h"

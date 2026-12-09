@@ -129,13 +129,13 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 #include "pso/system/BmlResource.h"
 
 #include "pso/system/task/TMainTask.h"
-#include "pso/boss/barbaray/TBoss7JointBreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Shell.h"
 #include "pso/camera/TCamPath.h"
 #include "pso/object/TObjControl.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/render/model_render_state.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/boss/barbaray/TBoss7BodyBreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Mask.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestStoryFlags.h"
@@ -662,8 +662,8 @@ const s32 *boss7_derolle_c_crawfish_angle_sets[4] = { boss7_derolle_c_crawfish_a
 
 FloorResourceCallbacks boss7_derolle_c_load_callbacks[6] = {
     { TBoss7Tentacle::load_static_resource, TBoss7Tentacle::destroy_instance },
-    { TBoss7JointBreakUp::load_static_resource, TBoss7JointBreakUp::destroy_instance },
-    { TBoss7BodyBreakUp::load_static_resource, TBoss7BodyBreakUp::destroy_instance },
+    { TBoss7BreakParts_Shell::load_static_resource, TBoss7BreakParts_Shell::destroy_instance },
+    { TBoss7BreakParts_Mask::load_static_resource, TBoss7BreakParts_Mask::destroy_instance },
     { TBoss7Crawfish::load_static_resource, TBoss7Crawfish::destroy_instance },
     { TBoss7TentacleNeedle::load_static_resource, TBoss7TentacleNeedle::destroy_instance },
     { load_static_resource, TBoss7LaserImpact::destroy_instance },
@@ -1040,7 +1040,7 @@ void TBoss7DeRolLeC::run_task() {
     if (flags & FLAG_BODY_BREAKUP_REQUESTED) {
         this->state_flags = flags & ~FLAG_BODY_BREAKUP_REQUESTED;
         this->state_flags |= FLAG_BODY_BREAKUP_SPAWNED;
-        new TBoss7BodyBreakUp(this, node_matrices);
+        new TBoss7BreakParts_Mask(this, node_matrices);
     }
     if (is_online() && (this->debug_pad_active == 0)) {
         if (this->is_local_floor_leader()) {
