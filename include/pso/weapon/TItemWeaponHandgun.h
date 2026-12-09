@@ -3,12 +3,12 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Made by TItemWeaponHandgun::create.
-class TItemWeaponHandgun : public TItemWeapon {
+// Made by TItemWpnHandGun::create.
+class TItemWpnHandGun : public TItemWeapon {
 public:
-    virtual ~TItemWeaponHandgun();
+    virtual ~TItemWpnHandGun();
     virtual void update_weapon();
-    TItemWeaponHandgun(TObject *parent, TItemData *item);
+    TItemWpnHandGun(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
 };
 

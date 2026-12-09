@@ -57,7 +57,7 @@ void TObjMesBase::clear_ref_if_destroyed() {
 void TObjMesBase::interact(u16) {
     s32 label = messageLabel;
     if (label != 0) {
-        TQuestManager *root = NULL;
+        TQuestTask *root = NULL;
         switch (manager_kind) {
         case QUEST_MANAGER_MISSION:
             root = quest_mission_manager;

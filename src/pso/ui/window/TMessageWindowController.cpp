@@ -19,21 +19,21 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-TMessageWindowController::TMessageWindowController() {
+TShopMessage::TShopMessage() {
     window = NULL;
     memset(buffer, 0, sizeof(buffer));
     input = NULL;
     output = NULL;
 }
 
-TMessageWindowController::~TMessageWindowController() {
+TShopMessage::~TShopMessage() {
     if (window != NULL) {
         window->close();
         window = NULL;
     }
 }
 
-TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
+TWindowMessagePage *TShopMessage::create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
     f32 scale;
     if (get_active_view_count() > 2)
         scale = 0.75f;
@@ -47,8 +47,8 @@ TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *po
     return NULL;
 }
 
-TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_POINT2 *position,
-                                                                    const NJS_POINT2 *extent, s32 flags) {
+TWindowMessagePage *TShopMessage::create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent,
+                                                        s32 flags) {
     f32 scale;
     if (get_active_view_count() > 2)
         scale = 0.75f;
@@ -62,14 +62,14 @@ TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_PO
     return NULL;
 }
 
-void TMessageWindowController::close() {
+void TShopMessage::close() {
     if (window != NULL) {
         window->close();
         window = NULL;
     }
 }
 
-void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
+void TShopMessage::format_shop_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = get_shop_text(index);
@@ -79,7 +79,7 @@ void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
     }
 }
 
-void TMessageWindowController::display_message(const char *text, s32 flags) {
+void TShopMessage::display_message(const char *text, s32 flags) {
     if (window != NULL) {
         memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
@@ -87,7 +87,7 @@ void TMessageWindowController::display_message(const char *text, s32 flags) {
     }
 }
 
-void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
+void TShopMessage::format_guild_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = get_guild_text(index);
@@ -97,20 +97,20 @@ void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
     }
 }
 
-void TMessageWindowController::send_message(s32 index, s32 flags) {
+void TShopMessage::send_message(s32 index, s32 flags) {
     if (window != NULL) {
         window->set_message(get_appraisal_text(index), flags | 0x80);
     }
 }
 
-s32 TMessageWindowController::is_ready() {
+s32 TShopMessage::is_ready() {
     TWindowMessagePage *current = window;
     if (current != NULL)
         return current->is_ready();
     return 1;
 }
 
-char *TMessageWindowController::parse_message_text(const char *source, char *destination) {
+char *TShopMessage::parse_message_text(const char *source, char *destination) {
     u8 byte;
     begin_parse(source, destination);
     while (!at_end()) {
@@ -132,40 +132,38 @@ char *TMessageWindowController::parse_message_text(const char *source, char *des
     return destination;
 }
 
-void TMessageWindowController::begin_parse(const char *source, char *destination) {
+void TShopMessage::begin_parse(const char *source, char *destination) {
     input = source;
     output = destination;
 }
 
-void TMessageWindowController::append_byte(u8 byte) {
+void TShopMessage::append_byte(u8 byte) {
     char *old = output;
     output = old + 1;
     *old = byte;
 }
 
-void TMessageWindowController::append_text(const char *text) {
+void TShopMessage::append_text(const char *text) {
     s32 length = strlen(text);
     strcpy(output, text);
     output += length;
 }
 
-u8 TMessageWindowController::read_byte() {
+u8 TShopMessage::read_byte() {
     const char *old = input;
     input = old + 1;
     return *old;
 }
 
-s32 TMessageWindowController::at_end() {
+s32 TShopMessage::at_end() {
     return (u8)((s8)*input == 0);
 }
 
-void TMessageWindowController::parse_tag_command() {
+void TShopMessage::parse_tag_command() {
     MessageTagCommand commands[5] = {
-        { "quest name", &TMessageWindowController::append_quest_name },
-        { "block space", &TMessageWindowController::append_block_space },
-        { "quest title", &TMessageWindowController::append_quest_title },
-        { "title string", &TMessageWindowController::append_title_string },
-        { "file num", &TMessageWindowController::append_file_number },
+        { "quest name", &TShopMessage::append_quest_name },   { "block space", &TShopMessage::append_block_space },
+        { "quest title", &TShopMessage::append_quest_title }, { "title string", &TShopMessage::append_title_string },
+        { "file num", &TShopMessage::append_file_number },
     };
     char buf[64];
     u32 n = 0;
@@ -188,7 +186,7 @@ void TMessageWindowController::parse_tag_command() {
     }
 }
 
-void TMessageWindowController::append_quest_name() {
+void TShopMessage::append_quest_name() {
     const char *text = TQuestThread::get_quest_name();
     if (strcmp(text, "ERROR") == 0) {
         append_text(text);
@@ -197,7 +195,7 @@ void TMessageWindowController::append_quest_name() {
     append_text(text);
 }
 
-void TMessageWindowController::append_quest_title() {
+void TShopMessage::append_quest_title() {
     const char *text = NULL;
     s32 mode;
     if (is_split_screen_active() == 1) {
@@ -218,7 +216,7 @@ void TMessageWindowController::append_quest_title() {
     append_text("ERROR");
 }
 
-void TMessageWindowController::append_block_space() {
+void TShopMessage::append_block_space() {
     char buf[32];
     s32 value = TQuestVmDownLoadServer::get_total_blocks();
     memset(buf, 0, sizeof(buf));
@@ -226,7 +224,7 @@ void TMessageWindowController::append_block_space() {
     append_text(buf);
 }
 
-void TMessageWindowController::append_title_string() {
+void TShopMessage::append_title_string() {
     const char *text = get_challenge_rank_title(local_client_id);
     if (text != NULL) {
         append_text(text);
@@ -235,7 +233,7 @@ void TMessageWindowController::append_title_string() {
     append_text("ERROR");
 }
 
-void TMessageWindowController::append_file_number() {
+void TShopMessage::append_file_number() {
     char buf[32];
     memset(buf, 0, sizeof(buf));
     sprintf(buf, "%d", 2);

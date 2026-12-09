@@ -606,7 +606,7 @@ void TPlayerBattleCtrl4P::start_duel() {
     }
     this->reset_score_counters();
     name = get_current_floor_area() == AREA_BATTLE1 ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 45);
+    new TPlayBgmDelay(this, name, 45);
     for (j = 0; j < ARRAY_COUNT(timed_event_flags); j++) {
         timed_event_flags[j] = 1;
         if (battle_event_second_table[j] == 0) {

@@ -3,10 +3,10 @@
 #include "pso/system/task/TObject.h"
 #include "pso/player/PlayerClassFlags.h"
 
-class TEndingPicStage : public TObject {
+class TAdEndPlayer : public TObject {
 public:
-    TEndingPicStage(TObject *parent);
-    virtual ~TEndingPicStage();
+    TAdEndPlayer(TObject *parent);
+    virtual ~TAdEndPlayer();
     virtual void render();
     virtual void run_task();
     void publish_light();

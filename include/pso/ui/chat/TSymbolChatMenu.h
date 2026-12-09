@@ -6,10 +6,10 @@
 struct TWindowChatSymbol;
 struct TWindowSubComCardList;
 
-class TSymbolChatMenu : public TObject {
+class TWindowChatSymbolCtrl : public TObject {
 public:
-    TSymbolChatMenu(TObject *parent);
-    virtual ~TSymbolChatMenu();
+    TWindowChatSymbolCtrl(TObject *parent);
+    virtual ~TWindowChatSymbolCtrl();
     virtual void render();
     virtual void run_task();
     int get_selected_index();
@@ -19,6 +19,6 @@ public:
     TWindowChatSymbol *chat_symbol;     // the symbol chat editor it opens (inferred)
 };
 
-LAYOUT_ASSERT(TSymbolChatMenu_size, sizeof(TSymbolChatMenu) == 0x24);
+LAYOUT_ASSERT(TWindowChatSymbolCtrl_size, sizeof(TWindowChatSymbolCtrl) == 0x24);
 
 #endif

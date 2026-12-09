@@ -5,10 +5,10 @@
 struct NJS_POINT2;
 class TWindowMessagePage;
 
-class TMessageWindowController {
+class TShopMessage {
 public:
-    TMessageWindowController();
-    virtual ~TMessageWindowController();
+    TShopMessage();
+    virtual ~TShopMessage();
     char buffer[512];
     const char *input;
     char *output;
@@ -35,11 +35,11 @@ public:
     TWindowMessagePage *create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent);
 };
 
-LAYOUT_ASSERT(TMessageWindowController_size_check, sizeof(TMessageWindowController) == 0x210);
+LAYOUT_ASSERT(TShopMessage_size_check, sizeof(TShopMessage) == 0x210);
 
 struct MessageTagCommand {
     const char *name;
-    void (TMessageWindowController::*callback)();
+    void (TShopMessage::*callback)();
 };
 
 #endif

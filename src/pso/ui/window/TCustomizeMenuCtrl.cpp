@@ -43,7 +43,7 @@ int TWindowSubCustomSelect::is_active() {
     return this->state_flags & 0x1;
 }
 
-TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TObject(parent) {
+TWindowSubCustom::TWindowSubCustom(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     main_menu = parent;
     client_id = client;
     custom_equip = new TWindowSubCustomEquip(client_id);
@@ -57,7 +57,7 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     state = STATE_INIT;
 }
 
-TCustomizeMenuCtrl::~TCustomizeMenuCtrl() {
+TWindowSubCustom::~TWindowSubCustom() {
     if (custom_select != NULL) {
         custom_select->close();
         custom_select = NULL;
@@ -72,7 +72,7 @@ TCustomizeMenuCtrl::~TCustomizeMenuCtrl() {
     }
 }
 
-void TCustomizeMenuCtrl::run_task() {
+void TWindowSubCustom::run_task() {
     PaletteAction ev;
     switch (state) {
     case STATE_INIT:
@@ -113,9 +113,9 @@ void TCustomizeMenuCtrl::run_task() {
     }
 }
 
-void TCustomizeMenuCtrl::render() {}
+void TWindowSubCustom::render() {}
 
-void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
+void TWindowSubCustom::update_customize_help_text(const PaletteAction *ev) {
     TObjPlayer *pl;
     s32 lvl;
     toggle_help_window_on_button(help_window, client_id);

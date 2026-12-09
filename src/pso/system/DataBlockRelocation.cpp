@@ -6,7 +6,7 @@
 // Relocates a loaded data block in place through a temporary resource file
 // object (the same pass as apply_rel_relocations) and returns its root.
 void *relocate_data_block_pointers(void *data, u32 size) {
-    TRelDataFile c;
+    TLoadInfo c;
     u16 *idx;
     uaddr p;
     RelFileTrailer *h;

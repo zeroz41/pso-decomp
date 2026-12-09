@@ -13,7 +13,7 @@ struct PaletteAction;
 
 // The main menu's customize submenu (MAIN_MENU_ITEM_ACTION_PALETTE and its _DISABLED twin): the custom
 // equip list, the custom select window it opens and a help window.
-class TCustomizeMenuCtrl : public TObject {
+class TWindowSubCustom : public TObject {
 public:
     // state, named after what run_task does in each.
     enum state_id {
@@ -25,8 +25,8 @@ public:
         STATE_CLOSED = 5,
     };
 
-    TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client);
-    virtual ~TCustomizeMenuCtrl();
+    TWindowSubCustom(TWindowMainMenu *parent, s32 client);
+    virtual ~TWindowSubCustom();
     void update_customize_help_text(const PaletteAction *ev);
     virtual void render();
     virtual void run_task();
@@ -41,6 +41,6 @@ public:
     u16 help_slot; // its slot
 };
 
-LAYOUT_ASSERT(TCustomizeMenuCtrl_size, sizeof(TCustomizeMenuCtrl) == 0x38);
+LAYOUT_ASSERT(TWindowSubCustom_size, sizeof(TWindowSubCustom) == 0x38);
 
 #endif

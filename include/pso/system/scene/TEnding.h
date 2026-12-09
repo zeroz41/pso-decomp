@@ -12,7 +12,7 @@ extern s32 secret_ending_active;
 
 class TEnding : public TObject {
 public:
-    // phase: run_task creates the TEndingPicStage after 140 seconds, then starts the screen fade out 10 seconds
+    // phase: run_task creates the TAdEndPlayer after 140 seconds, then starts the screen fade out 10 seconds
     // after the end text font has loaded.
     enum phase_id {
         PHASE_WAIT_PIC_STAGE = 0,

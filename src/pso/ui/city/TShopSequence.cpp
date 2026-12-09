@@ -22,7 +22,7 @@ static const s32 service_counter_camera_alt_table[7] = { 16, 15, 13, 10, 12, 11,
 
 TShopSequence::TShopSequence(TObject *parent) : TShopWindowBase(parent) {
     m_name = shop_sequence_class_name;
-    message_window = new TMessageWindowController();
+    message_window = new TShopMessage();
 }
 
 TShopSequence::~TShopSequence() {

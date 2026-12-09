@@ -14,7 +14,7 @@ public:
     enum input_mode_id {
         INPUT_MODE_KEYBOARD = 0,    // the soft keyboard
         INPUT_MODE_WORD_SELECT = 1, // TWindowDD
-        INPUT_MODE_SYMBOL_CHAT = 2, // TSymbolChatMenu
+        INPUT_MODE_SYMBOL_CHAT = 2, // TWindowChatSymbolCtrl
         INPUT_MODE_COUNT = 3,
     };
 
@@ -50,7 +50,7 @@ public:
     TWindowKeyBoardSoft *softKeyboard;
     TWindowKeyBoardHard *hardKeyboard;
     class TWindowBase *auxiliaryWindow;
-    class TSymbolChatMenu *symbolChatWindow;
+    class TWindowChatSymbolCtrl *symbolChatWindow;
     class TWindowDD *wordSelectWindow;
     ChatShortcut *result; // what the player chose: its chat_shortcut_kind, then its payload
 public:

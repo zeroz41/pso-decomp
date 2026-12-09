@@ -19,7 +19,7 @@ TObjEndingPlayer *ending_player;
 s8 player_light_index;
 player_class_type ending_player_class_type;
 
-TEndingPicStage::TEndingPicStage(TObject *parent) : TObject(parent) {
+TAdEndPlayer::TAdEndPlayer(TObject *parent) : TObject(parent) {
     TItemData item;
 
     player_light_index = 0;
@@ -31,16 +31,16 @@ TEndingPicStage::TEndingPicStage(TObject *parent) : TObject(parent) {
     item.data1.data_u8[1] = 0;
 }
 
-TEndingPicStage::~TEndingPicStage() {}
+TAdEndPlayer::~TAdEndPlayer() {}
 
-void TEndingPicStage::run_task() {
+void TAdEndPlayer::run_task() {
     set_camera();
     publish_light();
 }
 
-void TEndingPicStage::render() {}
+void TAdEndPlayer::render() {}
 
-void TEndingPicStage::set_picture(s32 picture) {
+void TAdEndPlayer::set_picture(s32 picture) {
     if (game_difficulty_selection != DIFFICULTY_ULTIMATE && !is_secret_ending_active()) {
         player_class_type class_type;
 
@@ -51,7 +51,7 @@ void TEndingPicStage::set_picture(s32 picture) {
     }
 }
 
-void TEndingPicStage::set_camera() {
+void TAdEndPlayer::set_camera() {
     CameraParams camera;
     Vec position = ending_camera_position;
     Vec direction = ending_camera_direction;
@@ -64,7 +64,7 @@ void TEndingPicStage::set_camera() {
     set_active_camera_pose_from_params(&camera);
 }
 
-void TEndingPicStage::publish_light() {
+void TAdEndPlayer::publish_light() {
     NJS_ARGB c;
 
     c.a = player_light_color_argb_table[player_light_index].a / 255.0f;
@@ -91,7 +91,7 @@ player_class_type TObjPlayer::get_class_type() {
     return class_type;
 }
 
-void TEndingPicStage::pose_player(player_class_type class_type, s8 picture) {
+void TAdEndPlayer::pose_player(player_class_type class_type, s8 picture) {
     switch (class_type) {
     case CLASS_TYPE_HUNTER: {
         ending_player->set_position_from(&ending_player_positions_hunter[picture]);

@@ -237,7 +237,7 @@ void TWindowMainMenu::create_submenu(u32 id) {
         return;
     case MAIN_MENU_ITEM_ACTION_PALETTE:
     case MAIN_MENU_ITEM_ACTION_PALETTE_DISABLED:
-        this->submenu = new TCustomizeMenuCtrl(this, this->client_index);
+        this->submenu = new TWindowSubCustom(this, this->client_index);
         return;
     case MAIN_MENU_ITEM_EQUIP:
     case MAIN_MENU_ITEM_EQUIP_DISABLED:

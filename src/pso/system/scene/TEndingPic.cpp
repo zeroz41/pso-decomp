@@ -132,7 +132,7 @@ void TEndingPic::advance_animation_state() {
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
             animation_state = ENDING_PICTURE_STATE_SHOW_FIRST;
-            TEndingPicStage::set_picture(next_picture);
+            TAdEndPlayer::set_picture(next_picture);
             ++next_picture;
         }
         break;
@@ -148,7 +148,7 @@ void TEndingPic::advance_animation_state() {
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
             animation_state = ENDING_PICTURE_STATE_SHOW_SECOND;
-            TEndingPicStage::set_picture(next_picture);
+            TAdEndPlayer::set_picture(next_picture);
             ++next_picture;
             return;
         }

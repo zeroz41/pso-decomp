@@ -13,10 +13,10 @@ struct PendingItemDrop;
 
 // Base of the two item placement searches: walks rings of candidate positions
 // around origin until one has ground below and no player body in the way.
-class TPlacementSearch : public TObject {
+class TSearchPos : public TObject {
 public:
-    TPlacementSearch(TObject *parent, TObjBase *source, const Vec *pos, s32 slot);
-    virtual ~TPlacementSearch();
+    TSearchPos(TObject *parent, TObjBase *source, const Vec *pos, s32 slot);
+    virtual ~TSearchPos();
     void set_ring(u8 index);
     void reset_placement_search_ring();
     void *find_obstruction(CollisionBodySet *probe);
@@ -43,7 +43,7 @@ public:
 };
 
 // Finds the spot for a position queue entry (the telepipe) and stores it.
-class TPositionSearch : public TPlacementSearch {
+class TPositionSearch : public TSearchPos {
 public:
     TPositionSearch(TObject *parent, PositionPlacementQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
     virtual ~TPositionSearch();
@@ -56,7 +56,7 @@ public:
 LAYOUT_ASSERT(TPositionSearch_size, sizeof(TPositionSearch) == 0x58);
 
 // Finds the spot for a pending item drop, then drops the item there.
-class TItemDropSearch : public TPlacementSearch {
+class TItemDropSearch : public TSearchPos {
 public:
     TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
     virtual ~TItemDropSearch();

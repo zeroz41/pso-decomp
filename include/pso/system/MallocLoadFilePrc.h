@@ -7,7 +7,7 @@
 struct AdxfHandle;
 struct GslArchiveEntry;
 struct RelFileTrailer;
-class TRelDataFile;
+class TLoadInfo;
 class TObject;
 
 // A disk error message and where run_disk_error_check draws it.
@@ -36,8 +36,8 @@ void **load_text_resource_pair(const char *name);
 void *load_encrypted_archive_data(const char *name);
 void *alloc_named_object(const char *name, u8 *data, s32 size, RelFileTrailer *relocs);
 void *load_rel_data_file(const char *name, u8 *data, s32 size);
-void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs);
-void *apply_rel_relocations(TRelDataFile *file);
+void *apply_pointer_relocations(TLoadInfo *file, RelFileTrailer *relocs);
+void *apply_rel_relocations(TLoadInfo *file);
 TObject *get_load_fade_task(void);
 
 // Installs the reset callback of the current main phase (run when a reset request aborts a load).

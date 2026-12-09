@@ -16,11 +16,11 @@ struct RelFileTrailer {
 // A loaded relocatable data file: the image, its size and the relocated root. The ones
 // MallocLoadFilePrc.cpp loads by name are children of resource_load_task_root; their m_name
 // points at their own copy of the name (inferred: a resource load task).
-class TRelDataFile : public TObject {
+class TLoadInfo : public TObject {
 public:
-    TRelDataFile(TObject *parent);
-    TRelDataFile();
-    virtual ~TRelDataFile();
+    TLoadInfo(TObject *parent);
+    TLoadInfo();
+    virtual ~TLoadInfo();
 
     u8 *data;
     s32 size;
@@ -28,6 +28,6 @@ public:
     char name[17];
 };
 
-LAYOUT_ASSERT(TRelDataFile_size, sizeof(TRelDataFile) == 0x3C);
+LAYOUT_ASSERT(TLoadInfo_size, sizeof(TLoadInfo) == 0x3C);
 
 #endif

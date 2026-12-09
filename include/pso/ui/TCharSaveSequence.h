@@ -7,7 +7,7 @@ class TCheckMemoryCard;
 struct TWindowMenu;
 struct TWindowMessage;
 
-// TCharSaveSequence::state: the index of run_task's handler table. The RETRY states run handle_retry_menu after an
+// TVMSave::state: the index of run_task's handler table. The RETRY states run handle_retry_menu after an
 // error message.
 enum char_save_state_id {
     CHAR_SAVE_START_CARD_CHECK = 0,      // start_check_memory_card
@@ -30,10 +30,10 @@ enum char_save_state_id {
 
 // Created under tl_01 by init_single_player_char_select_scene; run_task steps the single-player character
 // select through a table of handlers indexed by state.
-class TCharSaveSequence : public TObject {
+class TVMSave : public TObject {
 public:
-    TCharSaveSequence();
-    virtual ~TCharSaveSequence();
+    TVMSave();
+    virtual ~TVMSave();
     void alloc_download_buffer();
     void clear_buffer();
     void free_buffer();
@@ -67,7 +67,7 @@ public:
     TCheckMemoryCard *check_memory_card;
 };
 
-LAYOUT_ASSERT(TCharSaveSequence_size, sizeof(TCharSaveSequence) == 0x44);
+LAYOUT_ASSERT(TVMSave_size, sizeof(TVMSave) == 0x44);
 
 void on_chr_select_fade_out_done(TObject *fade);
 void release_single_ply_chr_select_scene(void);

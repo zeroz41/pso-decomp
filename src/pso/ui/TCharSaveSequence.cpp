@@ -66,7 +66,7 @@ s32 lbl_805D6D88;
 s32 single_ply_quest_download_server;
 s32 char_save_message_flags;
 
-typedef void (TCharSaveSequence::*Handler)();
+typedef void (TVMSave::*Handler)();
 
 FloorResourceCallbacks character_select_scene_resource_callbacks[6] = {
     { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
@@ -82,7 +82,7 @@ void seed_character_select_serial_rng(s32 seed) {
     chr_select_serial_seeds[0] = seed;
 }
 
-TCharSaveSequence::TCharSaveSequence() : TObject(tl_01) {
+TVMSave::TVMSave() : TObject(tl_01) {
     void *p;
     unk_30 = 0;
     unk_34 = 0;
@@ -101,25 +101,22 @@ TCharSaveSequence::TCharSaveSequence() : TObject(tl_01) {
     stop_pad_rumble();
 }
 
-TCharSaveSequence::~TCharSaveSequence() {
+TVMSave::~TVMSave() {
     free_buffer();
 }
 
-void TCharSaveSequence::run_task() {
+void TVMSave::run_task() {
     static Handler table[CHAR_SAVE_STATE_COUNT] = {
-        &TCharSaveSequence::start_check_memory_card, &TCharSaveSequence::wait_card_check,
-        &TCharSaveSequence::start_character_read,    &TCharSaveSequence::handle_load_result,
-        &TCharSaveSequence::update_select_state,     &TCharSaveSequence::wait_character_file_write,
-        &TCharSaveSequence::check_memcard_space,     &TCharSaveSequence::update_setup,
-        &TCharSaveSequence::handle_player_load,      &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,       &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,       &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::queue_destruction,
+        &TVMSave::start_check_memory_card, &TVMSave::wait_card_check,     &TVMSave::start_character_read,
+        &TVMSave::handle_load_result,      &TVMSave::update_select_state, &TVMSave::wait_character_file_write,
+        &TVMSave::check_memcard_space,     &TVMSave::update_setup,        &TVMSave::handle_player_load,
+        &TVMSave::handle_retry_menu,       &TVMSave::handle_retry_menu,   &TVMSave::handle_retry_menu,
+        &TVMSave::handle_retry_menu,       &TVMSave::handle_retry_menu,   &TVMSave::queue_destruction,
     };
     (this->*table[state])();
 }
 
-void TCharSaveSequence::close_message_window() {
+void TVMSave::close_message_window() {
     TWindowMessage *object = message_window;
     if (object != NULL) {
         if (object->all_parents_unqueued_for_destruction()) {
@@ -129,7 +126,7 @@ void TCharSaveSequence::close_message_window() {
     }
 }
 
-void TCharSaveSequence::init_warps() {
+void TVMSave::init_warps() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
     menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SAVE), 6, 0);
@@ -137,14 +134,14 @@ void TCharSaveSequence::init_warps() {
     menu->update_layout_height(289.0f);
 }
 
-void TCharSaveSequence::init_warp() {
+void TVMSave::init_warp() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
     menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);
 }
 
-void TCharSaveSequence::close_window() {
+void TVMSave::close_window() {
     TWindowMenu *object = menu;
     if (object != NULL) {
         if (object->all_parents_unqueued_for_destruction()) {
@@ -169,7 +166,7 @@ void init_single_player_char_select_scene(void) {
     TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     new TWindowCtrlMain();
-    new TCharSaveSequence();
+    new TVMSave();
     set_fallback_main_phase(MAIN_PHASE_TITLE);
     char_save_message_flags = 0;
     play_area_music("title.adx");
@@ -219,14 +216,14 @@ void on_chr_select_fade_out_done(TObject *) {
     request_queued_main_phase();
 }
 
-void TCharSaveSequence::set_char_slots(s32 message, s32 sub_message) {
+void TVMSave::set_char_slots(s32 message, s32 sub_message) {
     message_window->append_line(get_message_text(message), 1);
     if (sub_message != -1) {
         message_window->append_line(get_message_text(sub_message), 8);
     }
 }
 
-void TCharSaveSequence::start_check_memory_card() {
+void TVMSave::start_check_memory_card() {
     TCheckMemoryCard *check;
     check_memory_card = TCheckMemoryCard::create(this, NULL, 0);
     check = check_memory_card;
@@ -236,7 +233,7 @@ void TCharSaveSequence::start_check_memory_card() {
     state = CHAR_SAVE_WAIT_CARD_CHECK;
 }
 
-void TCharSaveSequence::wait_card_check() {
+void TVMSave::wait_card_check() {
     if (check_memory_card != NULL) {
         if (check_memory_card->is_card_ready() == 1) {
             check_memory_card->queue_destruction();
@@ -260,7 +257,7 @@ void TCharSaveSequence::wait_card_check() {
     }
 }
 
-void TCharSaveSequence::start_character_read() {
+void TVMSave::start_character_read() {
     switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_character_card_filename.filename, 0)) {
     case MEMCARD_RESULT_OK:
         if (download_buffer != 0) {
@@ -291,7 +288,7 @@ void TCharSaveSequence::start_character_read() {
     }
 }
 
-void TCharSaveSequence::handle_load_result() {
+void TVMSave::handle_load_result() {
     s32 r;
     CharacterFile *obj;
     u8 *src;
@@ -337,7 +334,7 @@ void TCharSaveSequence::handle_load_result() {
     }
 }
 
-void TCharSaveSequence::update_select_state() {
+void TVMSave::update_select_state() {
     if (start_character_file_write() == 0) {
         state = CHAR_SAVE_WAIT_CHARACTER_WRITE;
         TAdSinglePlyChrSelectGC::set_card_load_sequence_state(CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE);
@@ -348,7 +345,7 @@ void TCharSaveSequence::update_select_state() {
     close_message_window();
 }
 
-void TCharSaveSequence::wait_character_file_write() {
+void TVMSave::wait_character_file_write() {
     if (TAdPlayerLoadGC::probe_card_slot(chr_select_state) == 0) {
         state = CHAR_SAVE_START_CARD_CHECK;
         close_message_window();
@@ -378,7 +375,7 @@ void TCharSaveSequence::wait_character_file_write() {
     }
 }
 
-void TCharSaveSequence::check_memcard_space() {
+void TVMSave::check_memcard_space() {
     switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_guildcard_card_filename.filename, 0)) {
     case MEMCARD_RESULT_OK:
         state = CHAR_SAVE_SETUP;
@@ -398,7 +395,7 @@ void TCharSaveSequence::check_memcard_space() {
     }
 }
 
-void TCharSaveSequence::update_setup() {
+void TVMSave::update_setup() {
     if (TAdSinglePlyChrSelectGC::setup(chr_select_state) == 0) {
         state = CHAR_SAVE_PLAYER_LOAD;
         TAdSinglePlyChrSelectGC::set_card_load_sequence_state(CARD_LOAD_SEQUENCE_WAIT_GUILD_CARD_WRITE);
@@ -408,7 +405,7 @@ void TCharSaveSequence::update_setup() {
     close_message_window();
 }
 
-void TCharSaveSequence::handle_player_load() {
+void TVMSave::handle_player_load() {
     if (TAdPlayerLoadGC::probe_card_slot(chr_select_state) == 0) {
         state = CHAR_SAVE_START_CARD_CHECK;
         close_message_window();
@@ -437,7 +434,7 @@ void TCharSaveSequence::handle_player_load() {
     }
 }
 
-void TCharSaveSequence::handle_retry_menu() {
+void TVMSave::handle_retry_menu() {
     if (menu->is_decided()) {
         switch (menu->get_selected_value()) {
         case 0:
@@ -455,31 +452,31 @@ void TCharSaveSequence::handle_retry_menu() {
     }
 }
 
-void TCharSaveSequence::queue_destruction() {
+void TVMSave::queue_destruction() {
     TObject::queue_destruction();
 }
 
-void TCharSaveSequence::report_missing_file() {
+void TVMSave::report_missing_file() {
     state = CHAR_SAVE_RETRY_MISSING_FILE;
     char_save_message_flags &= 0xFFFFFFFE;
     set_char_slots(TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_ONLINE, chr_select_state + TEXT_GAME_MESSAGES_SLOT_A);
     init_warps();
 }
 
-void TCharSaveSequence::alloc_download_buffer() {
+void TVMSave::alloc_download_buffer() {
     if (download_buffer == NULL) {
         download_buffer_size = 0x16000;
         download_buffer = alloc(download_buffer_size);
     }
 }
 
-void TCharSaveSequence::clear_buffer() {
+void TVMSave::clear_buffer() {
     if (download_buffer != NULL) {
         memset(download_buffer, 0, download_buffer_size);
     }
 }
 
-void TCharSaveSequence::free_buffer() {
+void TVMSave::free_buffer() {
     if (download_buffer != NULL) {
         safe_free(download_buffer);
         download_buffer = NULL;

@@ -1094,7 +1094,7 @@ void TQuestVmDownLoadServer::show_status_message(const char *text, s32 flags) {
 
 void TQuestVmDownLoadServer::close_message() {
     if (this->message_window != 0) {
-        TMessageWindowController::close();
+        TShopMessage::close();
         this->message_window = 0;
     }
 }

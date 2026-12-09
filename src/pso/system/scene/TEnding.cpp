@@ -109,7 +109,7 @@ void TEnding::run_task() {
         ending_frame_counter = ticks;
         s32 rate = timing_rate;
         if (ticks > (u32)(rate * 140)) {
-            new TEndingPicStage(this);
+            new TAdEndPlayer(this);
             phase = PHASE_WAIT_END_TEXT;
             return;
         }

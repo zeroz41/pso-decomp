@@ -14,7 +14,7 @@ enum quest_manager_kind {
     QUEST_MANAGER_AREA = 1,    // quest_area_manager: the area's dialogue script (area_dialogue_script_files)
 };
 
-class TQuestManager : public TObject {
+class TQuestTask : public TObject {
 public:
     u8 pad_1C[0x24 - 0x1C];
     QuestVmContext ctx;
@@ -22,16 +22,16 @@ public:
     u8 pad_19C[4];
     quest_manager_kind kind;
 
-    TQuestManager(TObject *parent, void *script, s32 size);
-    TQuestManager(TObject *parent, const char *filename, quest_manager_kind kind);
-    TQuestManager(TObject *parent, const char *filename);
-    virtual ~TQuestManager();
+    TQuestTask(TObject *parent, void *script, s32 size);
+    TQuestTask(TObject *parent, const char *filename, quest_manager_kind kind);
+    TQuestTask(TObject *parent, const char *filename);
+    virtual ~TQuestTask();
     virtual void run_task();
 };
 
-LAYOUT_ASSERT(TQuestManager_size, sizeof(TQuestManager) == 0x1A4);
+LAYOUT_ASSERT(TQuestTask_size, sizeof(TQuestTask) == 0x1A4);
 
-extern TQuestManager *quest_mission_manager;
-extern TQuestManager *quest_area_manager;
+extern TQuestTask *quest_mission_manager;
+extern TQuestTask *quest_area_manager;
 
 #endif

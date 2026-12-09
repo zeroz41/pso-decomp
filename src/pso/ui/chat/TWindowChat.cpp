@@ -80,15 +80,15 @@ void TWindowChat::set_active_flag() {
     this->flags |= 0x10;
 }
 
-int TSymbolChatMenu::is_cancelled() {
+int TWindowChatSymbolCtrl::is_cancelled() {
     return preset_list->is_cancelled();
 }
 
-int TSymbolChatMenu::is_decided() {
+int TWindowChatSymbolCtrl::is_decided() {
     return preset_list->is_decided();
 }
 
-int TSymbolChatMenu::get_selected_index() {
+int TWindowChatSymbolCtrl::get_selected_index() {
     return preset_list->get_selected_value();
 }
 
@@ -199,7 +199,7 @@ void TWindowChat::open_next_input_window() {
     case INPUT_MODE_SYMBOL_CHAT:
         composer->reset_input();
         result->kind.value = CHAT_SHORTCUT_KIND_SYMBOL_CHAT;
-        symbolChatWindow = new TSymbolChatMenu(this);
+        symbolChatWindow = new TWindowChatSymbolCtrl(this);
         hardKeyboard->reset_status_text();
         return;
     }

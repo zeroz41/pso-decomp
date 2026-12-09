@@ -14,7 +14,7 @@ enum medical_center_mes_state_id {
     MEDICAL_CENTER_MES_CLOSE = 2,
 };
 
-class TMedicalCenterMes : public TObject, public TMessageWindowController {
+class TMedicalCenterMes : public TObject, public TShopMessage {
 public:
     static s32 slot_flags[4];
     TObjPlayer *player;

@@ -159,7 +159,7 @@ void TEndingAB::advance_fade_sequence() {
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
             fade_sequence_state = ENDING_PICTURE_STATE_SHOW_FIRST;
-            TEndingPicStage::set_picture(picture_index);
+            TAdEndPlayer::set_picture(picture_index);
             ++picture_index;
             return;
         }
@@ -176,7 +176,7 @@ void TEndingAB::advance_fade_sequence() {
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
             fade_sequence_state = ENDING_PICTURE_STATE_SHOW_SECOND;
-            TEndingPicStage::set_picture(picture_index);
+            TAdEndPlayer::set_picture(picture_index);
             ++picture_index;
             return;
         }
