@@ -1,5 +1,5 @@
-#ifndef PSO_WEAPON_TITEMWEAPONCARD_H
-#define PSO_WEAPON_TITEMWEAPONCARD_H
+#ifndef PSO_WEAPON_TITEMWPNCARD_H
+#define PSO_WEAPON_TITEMWPNCARD_H
 #include "types.h"
 #include <stddef.h>
 #include "pso/weapon/TItemWeapon.h"
@@ -10,11 +10,11 @@ class TParticleCtrl;
 // The thrown card weapons: WEAPON_GROUP_TALIS (Talis, Mahu, Hitogata, Dancing Hitogata), WEAPON_GROUP_SECTION_ID_CARD,
 // WEAPON_GROUP_GAL_WIND and WEAPON_GROUP_AMORE_ROSE. The held card leaves the hand at the throw; on the third step of a
 // combo it is thrown three times in a fan.
-class TItemWeaponCard : public TItemWeapon {
+class TItemWpnCard : public TItemWeapon {
 public:
-    TItemWeaponCard(TObject *parent, TItemData *item);
+    TItemWpnCard(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item); // weapon_factory_table entry
-    virtual ~TItemWeaponCard();
+    virtual ~TItemWpnCard();
     virtual void emit_marker_effects();
     virtual void draw_held_model();
     virtual void update_weapon();
@@ -32,30 +32,30 @@ public:
 };
 
 // Weapon 0x8C00 and every card group without its own class.
-class TItemWeaponTalis : public TItemWeaponCard {
+class TItemWpnCardTaris : public TItemWpnCard {
 public:
-    TItemWeaponTalis(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponTalis();
+    TItemWpnCardTaris(TObject *parent, TItemData *item);
+    virtual ~TItemWpnCardTaris();
 };
 
 // Weapon 0x8C01.
-class TItemWeaponMahu : public TItemWeaponCard {
+class TItemWpnCardMafu : public TItemWpnCard {
 public:
-    TItemWeaponMahu(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponMahu();
+    TItemWpnCardMafu(TObject *parent, TItemData *item);
+    virtual ~TItemWpnCardMafu();
 };
 
 // Weapon 0x8C02.
-class TItemWeaponHitogata : public TItemWeaponCard {
+class TItemWpnCardHitogata : public TItemWpnCard {
 public:
-    TItemWeaponHitogata(TObject *parent, TItemData *item);
-    virtual ~TItemWeaponHitogata();
+    TItemWpnCardHitogata(TObject *parent, TItemData *item);
+    virtual ~TItemWpnCardHitogata();
     virtual void spawn_throw_effect(Vec *pos);
 };
 
 // Weapon 0x8C03: up to five copies of the model circle the owner, one more
 // every 150 frames; the throw launches a shot from each.
-class TItemWeaponDancingHitogata : public TItemWeaponCard {
+class TItemWeaponDancingHitogata : public TItemWpnCard {
 public:
     TItemWeaponDancingHitogata(TObject *parent, TItemData *item);
     virtual ~TItemWeaponDancingHitogata();
@@ -77,7 +77,7 @@ public:
 };
 
 // WEAPON_GROUP_SECTION_ID_CARD: Viridia Card .. Whitill Card, named for the section IDs.
-class TItemWeaponSectionIdCard : public TItemWeaponCard {
+class TItemWeaponSectionIdCard : public TItemWpnCard {
 public:
     TItemWeaponSectionIdCard(TObject *parent, TItemData *item);
     virtual ~TItemWeaponSectionIdCard();
@@ -88,7 +88,7 @@ public:
 };
 
 // Weapon 0xA400.
-class TItemWeaponAmoreRose : public TItemWeaponCard {
+class TItemWeaponAmoreRose : public TItemWpnCard {
 public:
     TItemWeaponAmoreRose(TObject *parent, TItemData *item);
     virtual ~TItemWeaponAmoreRose();
@@ -97,7 +97,7 @@ public:
 
 // Weapon 0x9600: on the third step of a combo it costs 7% of the owner's HP
 // and hits ten times.
-class TItemWeaponGalWind : public TItemWeaponCard {
+class TItemWeaponGalWind : public TItemWpnCard {
 public:
     TItemWeaponGalWind(TObject *parent, TItemData *item);
     virtual ~TItemWeaponGalWind();
@@ -112,8 +112,8 @@ void spawn_hitogata_particle(Vec *pos);
 // The point where a shot moving along direction meets the struck body's sphere.
 void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction);
 
-LAYOUT_ASSERT(TItemWeaponCardFanFlagsOffset, offsetof(TItemWeaponCard, fan_flags) == 0x1F8);
-LAYOUT_ASSERT(TItemWeaponCardHitEffectOffset, offsetof(TItemWeaponCard, hit_effect) == 0x208);
+LAYOUT_ASSERT(TItemWpnCardFanFlagsOffset, offsetof(TItemWpnCard, fan_flags) == 0x1F8);
+LAYOUT_ASSERT(TItemWpnCardHitEffectOffset, offsetof(TItemWpnCard, hit_effect) == 0x208);
 LAYOUT_ASSERT(TItemWeaponDancingHitogataOrbitOffset, offsetof(TItemWeaponDancingHitogata, orbit_points) == 0x20C);
 LAYOUT_ASSERT(TItemWeaponDancingHitogataAngleOffset, offsetof(TItemWeaponDancingHitogata, orbit_angle) == 0x250);
 

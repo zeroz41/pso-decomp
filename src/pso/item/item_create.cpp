@@ -117,7 +117,7 @@
 #include "pso/weapon/TItemWpnYasumuraShiki2.h"
 #include "pso/weapon/TItemWpnYasuShotGun.h"
 #include "pso/weapon/TItemWpnMusashi.h"
-#include "pso/weapon/TItemWeaponCard.h"
+#include "pso/weapon/TItemWpnCard.h"
 #include "pso/weapon/TItemWpnRainbowBatton.h"
 #include "pso/weapon/TItemWpnOrgaFlowRod.h"
 #include "pso/weapon/TItemWpnBarlog.h"
@@ -360,17 +360,17 @@ ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     TItemWpnMusashi::create,
     create_common_weapon,
     TItemWpnBazooka::create,
-    TItemWeaponCard::create,
+    TItemWpnCard::create,
     create_nug2000_bazooka,
     create_s_berills_hands_weapon,
     TItemWpnSword::create,
     TItemWpnSaber::create,
     TItemWeaponGiGueBazooka::create,
     create_guardianna,
-    TItemWeaponCard::create,
+    TItemWpnCard::create,
     TItemWpnBarlog::create,
     TItemWpnBeamNaginata::create,
-    TItemWeaponCard::create,
+    TItemWpnCard::create,
     create_common_weapon,
     TItemWeaponRikasClaw::create,
     TItemWpnAngelHarp::create,
@@ -384,7 +384,7 @@ ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     TItemWeaponRappysFan::create,
     create_common_weapon,
     TItemWeaponRubyBullet::create,
-    TItemWeaponCard::create,
+    TItemWpnCard::create,
     TItemWpnOnBlade::create,
     TItemWeaponSRankLauncher::create,
     TItemWeaponSRankCard::create,
