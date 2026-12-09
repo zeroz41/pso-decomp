@@ -5,10 +5,10 @@
 
 // Task that keeps an indirect (TEV distortion) effect of one kind registered
 // while it lives.
-class TEffIndirectSampler : public TObject {
+class TEffIndirectFrameSet : public TObject {
 public:
-    TEffIndirectSampler(s32 kind, s32 sampler, TObject *parent);
-    virtual ~TEffIndirectSampler();
+    TEffIndirectFrameSet(s32 kind, s32 sampler, TObject *parent);
+    virtual ~TEffIndirectFrameSet();
     // Sets the indirect stages up for kind (this task's kind when negative).
     void enable_indirect_tev(s32, s16 kind);
     void disable_indirect_tev();
@@ -18,7 +18,7 @@ public:
     u8 pad_1E[0x2];
 };
 
-LAYOUT_ASSERT(TEffIndirectSampler_size, sizeof(TEffIndirectSampler) == 0x20);
+LAYOUT_ASSERT(TEffIndirectFrameSet_size, sizeof(TEffIndirectFrameSet) == 0x20);
 
 void play_indirect_effect_recipe(u8 kind, u16 sampler, s32 second_stage);
 // Makes sure an indirect (TEV distortion) effect controller of this kind exists.

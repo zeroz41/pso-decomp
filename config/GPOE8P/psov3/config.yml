@@ -169,7 +169,7 @@ force_active:
   - run_task__22TWindowChallengeResultFv
   - update_page__17TWindowDuelResultFv
   - build_page__17TWindowDuelResultFv
-  - enqueue__20TDeferredRenderQueueFP7TObject
+  - enqueue__25TEffParticleModelListCtrlFP7TObject
   - input_state__22TAdEnterSerialAccessGC
   - keyboard_control__22TAdEnterSerialAccessGC
   - name__22TAdEnterSerialAccessGC
@@ -1587,7 +1587,7 @@ force_active:
   - empty_floor_loader_1__6TSceneFPCc
   - supplementary_rel_buffer
   - texture_animation_buffer
-  - texture_wave_resource
+  - pvr_wave_resource
   - TSetEvtDestroy_class_name
   - TSetEvtDestroy_name
   - post_step__11TSetManagerFv
@@ -1610,8 +1610,8 @@ force_active:
   - __ct__11TTecGiZondeFP8TObjBaseP3VecP16TargetCursorListl
   - __ct__10TTecGrantsFP8TObjBaseP3VecP16TargetCursorListl
   - __ct__9TTecLukerFP8TObjBaseP3VecP3Vecl
-  - show__15TTelepipeMarkerFv
-  - hide__15TTelepipeMarkerFv
+  - show__16TEffIndFramePolyFv
+  - hide__16TEffIndFramePolyFv
   - is_first_slot_placed__14PlacementQueueFv
   - __ct__9TTecMegidFP8TObjBaseP3VecP3Vecl
   - __ct__11TTecRaBartaFP8TObjBaseP3VecP3Vecl
@@ -2214,8 +2214,8 @@ force_active:
   - __dt__13TCamSetEditorFv
   - __dt__22TGlobalNewDeleteObjectFv
   - __dt__15TObjFreezeShellFv
-  - __dt__17TLightGlareSwitchFv
-  - __dt__11TLightGlareFv
+  - __dt__21TEffSunShineCollisionFv
+  - __dt__12TEffSunShineFv
   - __dt__21TObjEneDarkGunnerBeamFv
   - __dt__19TObjEneMe1GeeLeaderFv
   - __dt__17TAttackTraceStripFv
@@ -2327,8 +2327,8 @@ force_active:
   - __dt__16TItemToolAddSlotFv
   - __dt__12TEndingMovieFv
   - __dt__23TItemWeaponRainbowBatonFv
-  - __dt__15TTelepipeMarkerFv
-  - __dt__19TEffIndirectSamplerFv
+  - __dt__16TEffIndFramePolyFv
+  - __dt__20TEffIndirectFrameSetFv
   - __dt__18TGbaAramUploadTaskFv
   - __dt__11TTitleFrontFv
   - __dt__10TTitleBackFv
@@ -3017,8 +3017,8 @@ force_active:
   - __vt__13TCamSetEditor
   - __vt__22TGlobalNewDeleteObject
   - __vt__15TObjFreezeShell
-  - __vt__17TLightGlareSwitch
-  - __vt__11TLightGlare
+  - __vt__21TEffSunShineCollision
+  - __vt__12TEffSunShine
   - __vt__10TDarkAlpha
   - __vt__21TObjEneDarkGunnerBeam
   - __vt__11TObjEneZako
@@ -3095,8 +3095,8 @@ force_active:
   - __vt__24TBoss7DeRolLeCLaserTrail
   - __vt__22TBoss8DragonLeaderPart
   - __vt__16TItemToolAddSlot
-  - __vt__15TTelepipeMarker
-  - __vt__19TEffIndirectSampler
+  - __vt__16TEffIndFramePoly
+  - __vt__20TEffIndirectFrameSet
   - __vt__18TGbaAramUploadTask
   - __vt__11TTitleFront
   - __vt__23TIndirectEffectDrawTask
@@ -5043,7 +5043,7 @@ force_active:
   - __ct__18TItemWeaponHandgunFP7TObjectP9TItemData
   - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
   - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
-  - __ct__17TLightGlareSwitchFP13ObjectSetDataP7TObject
+  - __ct__21TEffSunShineCollisionFP13ObjectSetDataP7TObject
   - __ct__16TPlacementSearchFP7TObjectP8TObjBasePC3Vecl
   - __ct__23TItemWeaponSRankJCutterFP7TObjectP9TItemData
   - __ct__22TItemWeaponSRankSlicerFP7TObjectP9TItemData
@@ -6778,7 +6778,7 @@ force_active:
   - init_params__20TBoss3VoloptHiraisinFv
   - init_behavior_params__16TObjEneMerillLiaFv
   - bind_capture_texture__23TIndirectEffectDrawTaskFv
-  - __ct__11TLightGlareFP13ObjectSetDataP7TObject
+  - __ct__12TEffSunShineFP13ObjectSetDataP7TObject
   - init_parts__11TBoss6Type2Fv
   - init_parts__13TObjTombstoneFv
   - __ct__14TDrawableModelFv
@@ -13331,8 +13331,8 @@ force_active:
   - render__15TEffVoloptLaserFv
   - render__14TObjVoloptBeamFv
   - render__19TBoss3VoloptMissileFv
-  - render__17TLightGlareSwitchFv
-  - render__11TLightGlareFv
+  - render__21TEffSunShineCollisionFv
+  - render__12TEffSunShineFv
   - render__23TItemShootDrillLauncherFv
   - render__21TItemShootRocketPunchFv
   - render__13TWeaponCasingFv
@@ -13344,7 +13344,7 @@ force_active:
   - render__13TOpeningMovieFv
   - render__22TBoss8DragonLeaderPartFv
   - render__12TEndingMovieFv
-  - render__15TTelepipeMarkerFv
+  - render__16TEffIndFramePolyFv
   - render__11TTitleFrontFv
   - render__10TTitleBackFv
   - render__15TItemEffPGModelFv
@@ -13995,8 +13995,8 @@ force_active:
   - run_task__17TCameraDebugOrbitFv
   - run_task__8TCamPathFv
   - run_task__13TCamSetEditorFv
-  - run_task__17TLightGlareSwitchFv
-  - run_task__11TLightGlareFv
+  - run_task__21TEffSunShineCollisionFv
+  - run_task__12TEffSunShineFv
   - run_task__21TObjEneDarkGunnerBeamFv
   - run_task__23TObjNanoDragoSingleBeamFv
   - run_task__21TFontPlayerStatusHelpFv
@@ -14026,7 +14026,7 @@ force_active:
   - run_task__24TBoss7DeRolLeCLaserTrailFv
   - run_task__22TBoss8DragonLeaderPartFv
   - run_task__12TEndingMovieFv
-  - run_task__15TTelepipeMarkerFv
+  - run_task__16TEffIndFramePolyFv
   - run_task__18TGbaAramUploadTaskFv
   - run_task__11TTitleFrontFv
   - run_task__10TTitleBackFv

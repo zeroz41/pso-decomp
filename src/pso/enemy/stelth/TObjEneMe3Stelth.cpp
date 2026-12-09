@@ -1626,7 +1626,7 @@ void TObjEneMe3Stelth::render() {
     } else {
         detail = 0;
     }
-    if (stealthed != 0 && !is_split_screen() && TDeferredRenderQueue::enqueue_in_instance(this) != 0) {
+    if (stealthed != 0 && !is_split_screen() && TEffParticleModelListCtrl::enqueue_in_instance(this) != 0) {
         return;
     }
     if (detail != 0) {

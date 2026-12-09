@@ -30,17 +30,17 @@
 #include <ginja/MatrixVector.h>
 #include "pso/effect/sprite/TQuadSprite.h"
 
-s32 light_glare_enabled = 1;
+s32 sun_shine_enabled = 1;
 
-TLightGlare::TLightGlare(ObjectSetData *set_data, TObject *parent) : TObjBase(parent) {
+TEffSunShine::TEffSunShine(ObjectSetData *set_data, TObject *parent) : TObjBase(parent) {
     apply_object_set_data(set_data);
     alpha = 225.0f;
-    light_glare_enabled = 1;
+    sun_shine_enabled = 1;
 }
 
-TLightGlare::~TLightGlare() {}
+TEffSunShine::~TEffSunShine() {}
 
-void TLightGlare::run_task() {
+void TEffSunShine::run_task() {
     Vec forward;
     Vec to_glare;
     f32 strength;
@@ -77,7 +77,7 @@ void TLightGlare::run_task() {
     }
 }
 
-void TLightGlare::render() {
+void TEffSunShine::render() {
     NJS_COLOR color;
     QuadSpriteRect quad;
     f32 limit;
@@ -87,7 +87,7 @@ void TLightGlare::render() {
     f32 h;
 
     limit = 225.0f;
-    if (light_glare_enabled == 0) {
+    if (sun_shine_enabled == 0) {
         return;
     }
     if (occluded != 0) {
@@ -160,38 +160,38 @@ void TLightGlare::render() {
     end_effect_render();
 }
 
-TObjBase *TLightGlare::create(ObjectSetData *set_data) {
+TObjBase *TEffSunShine::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }
-    return new TLightGlare(set_data, tl_particle);
+    return new TEffSunShine(set_data, tl_particle);
 }
 
-TObjBase *TLightGlareSwitch::create(ObjectSetData *set_data) {
+TObjBase *TEffSunShineCollision::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }
-    return new TLightGlareSwitch(set_data, tl_particle);
+    return new TEffSunShineCollision(set_data, tl_particle);
 }
 
-TLightGlareSwitch::TLightGlareSwitch(ObjectSetData *set_data, TObject *parent) : TObjBase(parent) {
+TEffSunShineCollision::TEffSunShineCollision(ObjectSetData *set_data, TObject *parent) : TObjBase(parent) {
     apply_object_set_data(set_data);
 }
 
-TLightGlareSwitch::~TLightGlareSwitch() {}
+TEffSunShineCollision::~TEffSunShineCollision() {}
 
-void TLightGlareSwitch::run_task() {
+void TEffSunShineCollision::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL && horizontal_distance_squared(&player->position, &position) < 400.0f) {
         if (scale.x > 0.0f) {
-            light_glare_enabled = 1;
+            sun_shine_enabled = 1;
             return;
         }
-        light_glare_enabled = 0;
+        sun_shine_enabled = 0;
     }
 }
 
-void TLightGlareSwitch::render() {
+void TEffSunShineCollision::render() {
     if (check_demo_mode()) {
         NJS_ARGB color = { 0.5f, 0.0f, 1.0f, 1.0f };
         debug_draw_sphere(&position, &color, 40.0f);

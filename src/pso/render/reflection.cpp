@@ -170,7 +170,7 @@ s32 set_reflection_scissor(const Vec *point, s32) {
 
 void reset_reflection_tev_stages() {
     if (scene_sora_instance != NULL) {
-        TEffIndirectSampler *indirect = scene_sora_instance->get_indirect_effect();
+        TEffIndirectFrameSet *indirect = scene_sora_instance->get_indirect_effect();
         if (indirect != NULL) {
             indirect->disable_indirect_tev();
         }
@@ -179,7 +179,7 @@ void reset_reflection_tev_stages() {
 
 void play_reflection_particles(s16 effect_id) {
     if (scene_sora_instance != NULL) {
-        TEffIndirectSampler *indirect = scene_sora_instance->get_indirect_effect();
+        TEffIndirectFrameSet *indirect = scene_sora_instance->get_indirect_effect();
         if (indirect != NULL) {
             indirect->enable_indirect_tev(0, effect_id);
         }
@@ -476,7 +476,7 @@ TFloorReflection::TFloorReflection(TObject *parent) : TObject(parent) {
     }
     scene_sora_instance = this;
     recon_object = scene_sora_recon_object;
-    indirect_effect = new TEffIndirectSampler(0x28, 1, tl_05);
+    indirect_effect = new TEffIndirectFrameSet(0x28, 1, tl_05);
     reflect_plane.point.x = 0.0f;
     reflect_plane.point.y = 0.0f;
     reflect_plane.point.z = 0.0f;
@@ -485,7 +485,7 @@ TFloorReflection::TFloorReflection(TObject *parent) : TObject(parent) {
     reflect_plane.normal.z = 0.0f;
 }
 
-TEffIndirectSampler *TFloorReflection::get_indirect_effect() {
+TEffIndirectFrameSet *TFloorReflection::get_indirect_effect() {
     return indirect_effect;
 }
 

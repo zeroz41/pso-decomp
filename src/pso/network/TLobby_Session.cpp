@@ -96,7 +96,7 @@ FloorResourceCallbacks session_resource_callbacks[29] = {
     { init_shadow_map_texture, release_shadow_map_texture },
     { load_indirect_dat, TEffIndirectCtrl::free_all },
     { close_trade_request_on_floor_load, close_trade_request_on_floor_unload },
-    { clear_deferred_render_queue_on_floor_load, clear_deferred_render_queue_on_floor_free },
+    { clear_particle_model_list_on_floor_load, clear_particle_model_list_on_floor_free },
     { KeyboardKeyState::reset_global_keys_b, KeyboardKeyState::reset_global_keys_a },
     { clear_game_end_window_on_floor_load, clear_game_end_window_on_floor_free },
     { TIndirectEffectDrawTask::clear_instance_on_floor_load, TIndirectEffectDrawTask::clear_instance_on_floor_free },
@@ -286,9 +286,9 @@ void TLobby::clear_session_buffers() {
 void TLobby::create_tasks() {
     create_area_fog_ctrl();
     if (!is_split_screen()) {
-        new TCameraCapturePass(tl_particlemodel, 1);
-        new TCameraCapturePass(tl_particlemodel, 0);
-        new TDeferredRenderQueue(tl_particlemodel);
+        new TEffFrameBufTask(tl_particlemodel, 1);
+        new TEffFrameBufTask(tl_particlemodel, 0);
+        new TEffParticleModelListCtrl(tl_particlemodel);
         new TIndirectEffectDrawTask(tl_particlemodel);
     }
     cleanup_game_objects();

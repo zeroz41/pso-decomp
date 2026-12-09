@@ -8,7 +8,7 @@ struct NJS_TEXLIST;
 struct GvrTexture;
 
 // A texture image that update_texture_wave_image redraws distorted every frame (TEF_PvrWave).
-class TTextureWave {
+class TPvrWave {
 public:
     s32 height;
     s32 width;
@@ -21,15 +21,15 @@ public:
     u8 *displacement_map;
     s32 phase;
 
-    TTextureWave(NJS_TEXLIST *list);
+    TPvrWave(NJS_TEXLIST *list);
     virtual void advance_wrapped_cursor();
     virtual void update_texture_wave_image();
     // Redraws output from image_data, shifting each texel by the displacement map at the current phase.
     void distort_image();
-    ~TTextureWave();
+    ~TPvrWave();
     void init_image_buffer(GvrTexture *image, u8 *displacement_map);
 };
 
-LAYOUT_ASSERT(TTextureWave_size, sizeof(TTextureWave) == 0x54);
+LAYOUT_ASSERT(TPvrWave_size, sizeof(TPvrWave) == 0x54);
 
 #endif

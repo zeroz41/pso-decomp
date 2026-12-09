@@ -6,10 +6,10 @@
 // Map object 0x001E: the screen glare of a light source at its position (particle definition 31), larger the
 // more the camera faces it and dimmed while the map hides it. scale.x picks the tint (below 0 grey, 10 and up
 // dark orange, orange otherwise).
-class TLightGlare : public TObjBase {
+class TEffSunShine : public TObjBase {
 public:
-    TLightGlare(ObjectSetData *set_data, TObject *parent);
-    virtual ~TLightGlare();
+    TEffSunShine(ObjectSetData *set_data, TObject *parent);
+    virtual ~TEffSunShine();
     virtual void render();
     virtual void run_task();
     // The object factory entry; none in split screen.
@@ -22,23 +22,23 @@ public:
     u8 pad_A8[4];
 };
 
-LAYOUT_ASSERT(TLightGlare_size, sizeof(TLightGlare) == 0xAC);
+LAYOUT_ASSERT(TEffSunShine_size, sizeof(TEffSunShine) == 0xAC);
 
 // Map object 0x01A8: turns the light glares on (scale.x above 0) or off when the local player comes within 20
 // units; drawn as a sphere in demo mode.
-class TLightGlareSwitch : public TObjBase {
+class TEffSunShineCollision : public TObjBase {
 public:
-    TLightGlareSwitch(ObjectSetData *set_data, TObject *parent);
-    virtual ~TLightGlareSwitch();
+    TEffSunShineCollision(ObjectSetData *set_data, TObject *parent);
+    virtual ~TEffSunShineCollision();
     virtual void render();
     virtual void run_task();
     // The object factory entry; none in split screen.
     static TObjBase *create(ObjectSetData *set_data);
 };
 
-LAYOUT_ASSERT(TLightGlareSwitch_size, sizeof(TLightGlareSwitch) == 0x90);
+LAYOUT_ASSERT(TEffSunShineCollision_size, sizeof(TEffSunShineCollision) == 0x90);
 
-// The glares draw only while this is set; TLightGlareSwitch switches it.
-extern s32 light_glare_enabled;
+// The glares draw only while this is set; TEffSunShineCollision switches it.
+extern s32 sun_shine_enabled;
 
 #endif

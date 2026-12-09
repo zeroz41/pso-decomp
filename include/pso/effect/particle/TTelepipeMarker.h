@@ -4,15 +4,15 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
 
-class TEffIndirectSampler;
+class TEffIndirectFrameSet;
 
 // Camera-facing distortion quad drawn through an indirect effect task (the
 // telepipe marker of TTecLuker).
-class TTelepipeMarker : public TObject {
+class TEffIndFramePoly : public TObject {
 public:
-    TTelepipeMarker(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent, s32 depth_override,
-                    s32 lifetime, f32 width, f32 height);
-    virtual ~TTelepipeMarker();
+    TEffIndFramePoly(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent, s32 depth_override,
+                     s32 lifetime, f32 width, f32 height);
+    virtual ~TEffIndFramePoly();
     virtual void render();
     virtual void run_task();
     void hide();
@@ -27,9 +27,9 @@ public:
     s32 depth_override;
     s32 visible;
     s32 lifetime; // frames left; 0 keeps it alive
-    TEffIndirectSampler *indirect;
+    TEffIndirectFrameSet *indirect;
 };
 
-LAYOUT_ASSERT(TTelepipeMarker_size, sizeof(TTelepipeMarker) == 0x44);
+LAYOUT_ASSERT(TEffIndFramePoly_size, sizeof(TEffIndFramePoly) == 0x44);
 
 #endif

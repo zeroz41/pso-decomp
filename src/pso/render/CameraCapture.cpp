@@ -610,21 +610,21 @@ void reset_particle_tev() {
     }
 }
 
-TCameraCapturePass::TCameraCapturePass(TObject *parent, s32 flags) : TObject(parent) {
+TEffFrameBufTask::TEffFrameBufTask(TObject *parent, s32 flags) : TObject(parent) {
     this->flags = flags;
 }
 
-TCameraCapturePass::~TCameraCapturePass() {}
+TEffFrameBufTask::~TEffFrameBufTask() {}
 
-void TCameraCapturePass::run_task() {}
+void TEffFrameBufTask::run_task() {}
 
-void TCameraCapturePass::render_shadows() {
+void TEffFrameBufTask::render_shadows() {
     if (is_screen_bw_requested()) {
         set_tev_swap_mode(0);
     }
 }
 
-void TCameraCapturePass::render() {
+void TEffFrameBufTask::render() {
     if (!(get_camera_capture_flags() & CAPTURE_LIVE_VIEW_RENDERING)) {
         if (flags & 1) {
             if (is_capture_overlay_ready() == 1) {

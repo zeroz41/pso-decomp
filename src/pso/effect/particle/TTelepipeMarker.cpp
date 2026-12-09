@@ -23,22 +23,22 @@
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 
-TEffIndirectSampler::TEffIndirectSampler(s32 kind, s32 sampler, TObject *parent) : TObject(parent) {
+TEffIndirectFrameSet::TEffIndirectFrameSet(s32 kind, s32 sampler, TObject *parent) : TObject(parent) {
     this->kind = kind;
     this->sampler = sampler;
     register_indirect_effect_ctrl(kind);
 }
 
-TEffIndirectSampler::~TEffIndirectSampler() {}
+TEffIndirectFrameSet::~TEffIndirectFrameSet() {}
 
-void TEffIndirectSampler::enable_indirect_tev(s32, s16 kind) {
+void TEffIndirectFrameSet::enable_indirect_tev(s32, s16 kind) {
     if (kind < 0) {
         kind = this->kind;
     }
     play_particle_at_active_slot((u8)kind, (u8)sampler, 0, 0, 0, 1);
 }
 
-void TEffIndirectSampler::disable_indirect_tev() {
+void TEffIndirectFrameSet::disable_indirect_tev() {
     GXSetTevDirect(GX_TEVSTAGE1);
     GXSetNumIndStages(0);
     set_ginja_post_texgen_count(0);
@@ -62,8 +62,8 @@ void reset_indirect_tev(s32 second_stage) {
     set_ginja_post_texgen_count(0);
 }
 
-TTelepipeMarker::TTelepipeMarker(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent, s32 depth_override,
-                                 s32 lifetime, f32 width, f32 height)
+TEffIndFramePoly::TEffIndFramePoly(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent,
+                                   s32 depth_override, s32 lifetime, f32 width, f32 height)
     : TObject(parent) {
     this->width = width;
     this->height = height;
@@ -71,12 +71,12 @@ TTelepipeMarker::TTelepipeMarker(const Vec *position, s8 indirect_kind, s8 textu
     this->indirect_kind = indirect_kind;
     this->texture = texture;
     this->depth_override = depth_override;
-    indirect = new TEffIndirectSampler(0x1F, 0, tl_05);
+    indirect = new TEffIndirectFrameSet(0x1F, 0, tl_05);
     visible = 1;
     this->lifetime = lifetime;
 }
 
-TTelepipeMarker::~TTelepipeMarker() {
+TEffIndFramePoly::~TEffIndFramePoly() {
     if (indirect != NULL) {
         indirect->queue_destruction();
         indirect = NULL;
@@ -84,7 +84,7 @@ TTelepipeMarker::~TTelepipeMarker() {
     indirect = NULL;
 }
 
-void TTelepipeMarker::run_task() {
+void TEffIndFramePoly::run_task() {
     if (indirect == NULL) {
         queue_destruction();
         return;
@@ -96,7 +96,7 @@ void TTelepipeMarker::run_task() {
     }
 }
 
-void TTelepipeMarker::render() {
+void TEffIndFramePoly::render() {
     ParticleStripVertex v[4];
     if (indirect != NULL && visible != 0) {
         v[0].x = 10.0f * width;

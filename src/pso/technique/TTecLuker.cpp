@@ -103,11 +103,11 @@ s32 PlacementQueue::is_first_slot_placed() {
     return slots[0].is_placed();
 }
 
-void TTelepipeMarker::hide() {
+void TEffIndFramePoly::hide() {
     visible = 0;
 }
 
-void TTelepipeMarker::show() {
+void TEffIndFramePoly::show() {
     visible = 1;
 }
 
@@ -427,7 +427,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
     VecCopy(&v2, &pos);
     v2.y += 15.0f;
     if (!is_split_screen()) {
-        marker = new TTelepipeMarker(&v2, 0x1F, 4, tl_particlemodel, 0, 0, 1.9f, 1.9f);
+        marker = new TEffIndFramePoly(&v2, 0x1F, 4, tl_particlemodel, 0, 0, 1.9f, 1.9f);
     } else {
         marker = 0;
     }

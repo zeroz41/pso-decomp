@@ -6,21 +6,21 @@
 // the .sbss instance pointer starts 8-aligned after TAdEnterPasswordGC's PMF guard, and every function of this unit
 // works on this object.
 
-TDeferredRenderQueue *TDeferredRenderQueue::instance;
+TEffParticleModelListCtrl *TEffParticleModelListCtrl::instance;
 
-s32 TDeferredRenderQueue::is_rendering() {
+s32 TEffParticleModelListCtrl::is_rendering() {
     return rendering;
 }
 
-void clear_deferred_render_queue_on_floor_load(void) {
-    TDeferredRenderQueue::instance = NULL;
+void clear_particle_model_list_on_floor_load(void) {
+    TEffParticleModelListCtrl::instance = NULL;
 }
 
-void clear_deferred_render_queue_on_floor_free(void) {
-    TDeferredRenderQueue::instance = NULL;
+void clear_particle_model_list_on_floor_free(void) {
+    TEffParticleModelListCtrl::instance = NULL;
 }
 
-TDeferredRenderQueue::TDeferredRenderQueue(TObject *parent) : TObject(parent) {
+TEffParticleModelListCtrl::TEffParticleModelListCtrl(TObject *parent) : TObject(parent) {
     s32 i;
     queued_count = 0;
     instance = this;
@@ -30,18 +30,18 @@ TDeferredRenderQueue::TDeferredRenderQueue(TObject *parent) : TObject(parent) {
     rendering = 0;
 }
 
-TDeferredRenderQueue::~TDeferredRenderQueue() {
+TEffParticleModelListCtrl::~TEffParticleModelListCtrl() {
     instance = NULL;
 }
 
-void TDeferredRenderQueue::render() {
+void TEffParticleModelListCtrl::render() {
     rendering = 1;
     render_queued();
     rendering = 0;
     clear_queue();
 }
 
-s32 TDeferredRenderQueue::enqueue_in_instance(TObject *object) {
+s32 TEffParticleModelListCtrl::enqueue_in_instance(TObject *object) {
     if (instance != NULL) {
         if (instance->is_rendering()) {
             return 0;
@@ -52,14 +52,14 @@ s32 TDeferredRenderQueue::enqueue_in_instance(TObject *object) {
     return 0;
 }
 
-void TDeferredRenderQueue::enqueue(TObject *object) {
+void TEffParticleModelListCtrl::enqueue(TObject *object) {
     if (queued_count < ARRAY_COUNT(queued)) {
         queued[queued_count] = object;
         queued_count++;
     }
 }
 
-void TDeferredRenderQueue::render_queued() {
+void TEffParticleModelListCtrl::render_queued() {
     s32 i;
     for (i = 0; i < queued_count; i++) {
         if (queued[i] != NULL && queued[i]->all_parents_unqueued_for_destruction()) {
@@ -68,7 +68,7 @@ void TDeferredRenderQueue::render_queued() {
     }
 }
 
-void TDeferredRenderQueue::clear_queue() {
+void TEffParticleModelListCtrl::clear_queue() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(queued); i++) {
         queued[i] = NULL;
