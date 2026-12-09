@@ -8,7 +8,7 @@
 // it draws its frame and three glowing panels by hand; opening and closing
 // play its motion. The texture list follows the lock: [0] locked, [1]
 // unlocked.
-class TODoorAncient04 : public TODoorBase {
+class TODoorAncient04 : public TODoor {
 public:
     TODoorAncient04(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient04();

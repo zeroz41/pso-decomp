@@ -45,7 +45,7 @@ static CollisionBody door_ancient08_collision_body[1] = {
 BmlResource *TODoorAncient08::bml_resource;
 NJS_TEXLIST **TODoorAncient08::texture_lists;
 
-TODoorAncient08::TODoorAncient08(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorAncient08::TODoorAncient08(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = door_ancient08_class_name;
     apply_object_set_data(set_data);
     texlist = texture_lists[0];

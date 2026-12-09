@@ -12,7 +12,7 @@ struct BmlResource;
 // The ancient-area door locked by two floor switches (switch_id and the one
 // after it): one light pair per switch on its frame turns green as the switch
 // is set.
-struct TODoorAncient09 : public TODoorBase {
+struct TODoorAncient09 : public TODoor {
     TODoorAncient09(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient09();
     void door_ancient09_sync_state(QuestObjectEntry *source);

@@ -10,9 +10,9 @@
 
 s32 switch_doors_force_closed;
 
-void TODoorBase::update_demo() {}
+void TODoor::update_demo() {}
 
-TODoorBase::TODoorBase(TObject *parent) : TOBase(parent) {
+TODoor::TODoor(TObject *parent) : TOBase(parent) {
     switch_id = -1;
     lock_mode = LOCK_LOCKED;
     door_flags = 0;
@@ -20,9 +20,9 @@ TODoorBase::TODoorBase(TObject *parent) : TOBase(parent) {
     animation_step = 1.0f;
 }
 
-TODoorBase::~TODoorBase() {}
+TODoor::~TODoor() {}
 
-void TODoorBase::run_task() {
+void TODoor::run_task() {
     if (check_demo_mode() == 1) {
         update_demo();
         return;
@@ -55,7 +55,7 @@ void TODoorBase::run_task() {
     }
 }
 
-void TODoorBase::update_door_switch_state() {
+void TODoor::update_door_switch_state() {
     switch (lock_mode) {
     case LOCK_UNLOCKED:
         play_door_sound();
@@ -81,7 +81,7 @@ void TODoorBase::update_door_switch_state() {
     }
 }
 
-void TODoorBase::update_closed() {
+void TODoor::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
         object_state = DOOR_OPENING;
         set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
@@ -127,7 +127,7 @@ void TODoorBase::update_closed() {
     }
 }
 
-void TODoorBase::update_opening() {
+void TODoor::update_opening() {
     animation_frame += animation_step;
     if (animation_end_frame < animation_frame) {
         animation_frame = animation_end_frame;
@@ -147,7 +147,7 @@ void TODoorBase::update_opening() {
     }
 }
 
-void TODoorBase::update_open() {
+void TODoor::update_open() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(10000.0f)) {
         return;
     }
@@ -186,7 +186,7 @@ void TODoorBase::update_open() {
     }
 }
 
-void TODoorBase::update_closing() {
+void TODoor::update_closing() {
     animation_frame -= animation_step;
     if (animation_frame < 0.0f) {
         animation_frame = 0.0f;
@@ -206,7 +206,7 @@ void TODoorBase::update_closing() {
     }
 }
 
-s32 TODoorBase::init_door_switch_binding() {
+s32 TODoor::init_door_switch_binding() {
     switch_id = set_params[0];
     if (switch_id > 256) {
         lock_mode = LOCK_LOCKED;
@@ -218,7 +218,7 @@ s32 TODoorBase::init_door_switch_binding() {
     return switch_id;
 }
 
-void TODoorBase::play_door_sound() {
+void TODoor::play_door_sound() {
     if (!(door_flags & DOOR_FLAG_UNLOCKED)) {
         switch (get_current_floor_area()) {
         case AREA_PIONEER2_EP1:

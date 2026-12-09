@@ -46,7 +46,7 @@ static CollisionBody door_cave02_collision_body[1] = {
 BmlResource *TODoorCave02::bml_resource;
 NJS_TEXLIST **TODoorCave02::texture_lists;
 
-TODoorCave02::TODoorCave02(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorCave02::TODoorCave02(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = door_cave02_class_name;
     apply_object_set_data(set_data);
     model = bml_resource->models[0].model;

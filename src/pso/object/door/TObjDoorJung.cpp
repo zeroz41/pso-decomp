@@ -55,7 +55,7 @@ s32 door_jung_signal_blue_texture;
 s32 door_jung_beam_red_texture;
 s32 door_jung_beam_blue_texture;
 
-TObjDoorJung::TObjDoorJung(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TObjDoorJung::TObjDoorJung(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     this->m_name = door_jung_class_name;
     apply_object_set_data(set_data);
     init_collision_body_parts(this, &door_jung_collision_desc, 1);

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/door/TODoorBase.h"
 
-struct TObjDoorJung : public TODoorBase {
+struct TObjDoorJung : public TODoor {
     TObjDoorJung(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjDoorJung();
     void clamp_state();

@@ -12,7 +12,7 @@ struct NJS_OBJECT;
 // The ancient-area door with the red/green switch lights: shares
 // TODoorAncient07's bml and draws its first three nodes detached while it is
 // not moving.
-struct TODoorAncient06 : public TODoorBase {
+struct TODoorAncient06 : public TODoor {
     TODoorAncient06(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient06();
     virtual void update_open();

@@ -13,7 +13,7 @@ struct FourLightNodeTable {
     s32 node[8];
 };
 
-struct TODoorFourLightBase : public TODoorBase {
+struct TODoorFourLightBase : public TODoor {
     TODoorFourLightBase(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorFourLightBase();
     // The texture lists draw_node_tree binds: get_lit_textures (the door's

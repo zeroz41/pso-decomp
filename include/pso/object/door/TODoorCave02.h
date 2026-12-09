@@ -11,7 +11,7 @@ struct BmlResource;
 
 // The cave door with two lights on one floor switch; the lights pulse red
 // while it is closed.
-struct TODoorCave02 : public TODoorBase {
+struct TODoorCave02 : public TODoor {
     enum { PULSE_RISING = 0x100000 }; // door_flags: light_color.r is rising
 
     TODoorCave02(TObject *parent, ObjectSetData *set_data);

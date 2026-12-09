@@ -83,7 +83,7 @@ NJS_TEXLIST *door_labo_normal_red_texture_list;
 
 const char *door_four_light_base_class_name = "TODoorFourLightBase";
 
-TODoorFourLightBase::TODoorFourLightBase(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorFourLightBase::TODoorFourLightBase(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     s32 i;
     m_name = door_four_light_base_class_name;
     apply_object_set_data(set_data);

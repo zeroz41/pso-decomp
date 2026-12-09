@@ -2821,7 +2821,7 @@ force_active:
   - __vt__10TItemShoot
   - __vt__10TItemTimer
   - __vt__10TNpcPlayer
-  - __vt__10TODoorBase
+  - __vt__6TODoor
   - __vt__10TORockCave
   - __vt__10TObjBgmCol
   - __vt__10TObjCGrass

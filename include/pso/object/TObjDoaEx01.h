@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/door/TODoorBase.h"
 
-struct TObjDoaEx01 : public TODoorBase {
+struct TObjDoaEx01 : public TODoor {
     TObjDoaEx01(TObject *parent, ObjectSetData *placement);
     virtual ~TObjDoaEx01();
     virtual void update_closing();

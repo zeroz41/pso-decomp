@@ -87,7 +87,7 @@ BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;
 
-TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     motion = get_bml_motion(bml_resource, 0);

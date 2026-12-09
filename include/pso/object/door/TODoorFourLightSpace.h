@@ -7,7 +7,7 @@
 
 struct QuestObjectEntry;
 
-struct TODoorFourLightSpace : public TODoorBase {
+struct TODoorFourLightSpace : public TODoor {
     TODoorFourLightSpace(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorFourLightSpace();
     virtual s32 init_door_switch_binding();

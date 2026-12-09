@@ -67,7 +67,7 @@ TObjBase *TObjDoaEx01::create(ObjectSetData *set_data) {
     return new TObjDoaEx01(tl_05, set_data);
 }
 
-TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoorBase(parent) {
+TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoor(parent) {
     m_name = doa_ex01_name;
     apply_object_set_data(placement);
     init_door_switch_binding();
