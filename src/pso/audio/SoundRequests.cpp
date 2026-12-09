@@ -1,5 +1,5 @@
 #include "pso/system/SoundEffect.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/audio/SoundRequestVoice.h"
 #include "types.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"

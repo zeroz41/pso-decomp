@@ -11,7 +11,7 @@
 #include <musyx/musyx.h>
 #include "pso/network/GbaJoybootState.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/audio/SoundBankTables.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "dolphin/mtx.h"

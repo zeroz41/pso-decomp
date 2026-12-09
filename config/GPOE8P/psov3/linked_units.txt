@@ -731,7 +731,7 @@ pso/ui/CounterTextLookup.cpp
 pso/audio/SoundRequests.cpp
 pso/audio/MusicControl.cpp
 pso/player/PlayerStatusRefresh.cpp
-pso/audio/SoundControlState.cpp
+pso/audio/TSeSound.cpp
 pso/audio/SoundRequestVoice.cpp
 pso/network/GuildCardRecord.cpp
 pso/ui/charcreate/CreationResourceFree.cpp

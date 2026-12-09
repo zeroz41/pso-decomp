@@ -11,7 +11,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/audio/SoundBankTables.h"
 #include "pso/object/base/TObjAction.h"
 

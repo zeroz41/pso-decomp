@@ -405,7 +405,7 @@ u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
     19, 21, 20, 3, 4,  22, 7, 12, 13, 35, 34, 32, 31, 24, 25, 26, 27, 28, 29,
 };
 }
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/system/memory.h"
 
 #include "pso/ui/window/TWindowSubStatusDisp.h"

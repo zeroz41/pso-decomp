@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_SOUNDCONTROLSTATE_H
-#define PSO_AUDIO_SOUNDCONTROLSTATE_H
+#ifndef PSO_AUDIO_TSESOUND_H
+#define PSO_AUDIO_TSESOUND_H
 
 struct AdxfHandle;
 struct AdxtPlayer;

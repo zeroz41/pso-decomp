@@ -66,7 +66,7 @@
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TSnapshotFileSetup.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/main_loop.h"
