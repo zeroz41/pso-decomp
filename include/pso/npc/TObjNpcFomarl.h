@@ -5,10 +5,10 @@
 #include "pso/object/base/TObjMotion.h"
 
 // Base of the FOmarl-model town NPCs (HFW00/HFW01): talk motion 3.
-class TObjNpcFomarl : public TObjNpcBase {
+class TObjNpcForce : public TObjNpcBase {
 public:
-    TObjNpcFomarl(TObject *parent);
-    virtual ~TObjNpcFomarl();
+    TObjNpcForce(TObject *parent);
+    virtual ~TObjNpcForce();
     virtual void request_action(s32 action);
     static void free_resources();
     static void load_resources();

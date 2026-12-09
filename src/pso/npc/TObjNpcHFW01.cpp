@@ -18,7 +18,7 @@ const char *TObjNpcHFW01::name = "TObjNpcHFW01";
 NJS_OBJECT **TObjNpcHFW01::resource_node;
 NJS_TEXLIST *TObjNpcHFW01::texture_handle;
 
-TObjNpcHFW01::TObjNpcHFW01(TObject *parent, EnemyPlacement *set_data) : TObjNpcFomarl(parent) {
+TObjNpcHFW01::TObjNpcHFW01(TObject *parent, EnemyPlacement *set_data) : TObjNpcForce(parent) {
     this->m_name = name;
     this->apply_set_data(set_data);
     init_position_vectors();

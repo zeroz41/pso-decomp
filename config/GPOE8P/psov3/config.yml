@@ -15617,7 +15617,7 @@ force_active:
   - tombstone_name_label_offset_table
   - tombstone_position_table
   - tombstone_resource_descriptor
-  - action_table__13TObjNpcFomarl
+  - action_table__12TObjNpcForce
   - town_player_motion_clip_index_tables
   - trace_from_owner__11TItemWeaponFP3Vec
   - trade_message_class_name

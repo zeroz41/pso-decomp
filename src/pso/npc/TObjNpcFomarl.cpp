@@ -2,30 +2,30 @@
 #include "pso/npc/TObjNpcFomarl.h"
 #include "pso/object/base/TObjMotion.h"
 
-const TObjMotionAction TObjNpcFomarl::action_table[2] = {
+const TObjMotionAction TObjNpcForce::action_table[2] = {
     { MOTION_MODE_LOOP, -1, 0, 0.9f, 1 },
     { MOTION_MODE_LOOP, -1, 3, 1.4f, ACTION_INTERPOLATE | 2 },
 };
-u32 TObjNpcFomarl::shared_resource;
+u32 TObjNpcForce::shared_resource;
 
-TObjNpcFomarl::TObjNpcFomarl(TObject *parent) : TObjNpcBase(parent) {
+TObjNpcForce::TObjNpcForce(TObject *parent) : TObjNpcBase(parent) {
     init_motion((TObjMotionAction *)action_table, *npc_town_motion_data, 0);
     set_motion_interpolation_flag();
 }
 
-TObjNpcFomarl::~TObjNpcFomarl() {}
+TObjNpcForce::~TObjNpcForce() {}
 
-void TObjNpcFomarl::load_resources() {
+void TObjNpcForce::load_resources() {
     shared_resource = town_npc_shared_resource;
 }
 
-void TObjNpcFomarl::free_resources() {
+void TObjNpcForce::free_resources() {
     if (shared_resource != 0) {
         shared_resource = 0;
     }
 }
 
-void TObjNpcFomarl::request_action(s32 action) {
+void TObjNpcForce::request_action(s32 action) {
     if (action != MOTION_WALK) {
         this->requested_action = MOTION_STAND;
         return;

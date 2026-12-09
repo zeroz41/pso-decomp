@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/npc/TObjNpcFomarl.h"
 
-struct TObjNpcHFW00 : public TObjNpcFomarl {
+struct TObjNpcHFW00 : public TObjNpcForce {
     TObjNpcHFW00(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjNpcHFW00();
     static void free_resources();
