@@ -688,10 +688,10 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
                                     boss2_derolle_segment_color_targets[j]);
     }
     for (i = 0; i < ARRAY_COUNT(mines); i++) {
-        mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
+        mines[i] = new TBoss2Mine1(&part_group, id++, set++);
     }
     for (i = 0; i < ARRAY_COUNT(target_mines); i++) {
-        target_mines[i] = new TBoss2TargetMine(&part_group, id++, set++);
+        target_mines[i] = new TBoss2Mine2(&part_group, id++, set++);
     }
     fin = new TBoss2Fin(&part_group, &node_positions[1], &node_positions[10]);
     position_index = 0;

@@ -19,8 +19,8 @@ class TBoss2Fin;
 class TObjAction;
 class TParticleCtrl;
 struct TBoss2LaserLight;
-class TBoss2FloorMine;
-class TBoss2TargetMine;
+class TBoss2Mine1;
+class TBoss2Mine2;
 class TBoss2LaserTracePtcl;
 class AreaAttackHistory;
 
@@ -411,8 +411,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     GC_Mtx *node_matrices;     // 12 matrices of nodes 0x4D-0x58, recorded while the body draws
     GC_Mtx *tentacle_matrices; // one per tentacle root
     TBoss2Tentacle *tentacles[4];
-    TBoss2FloorMine *mines[5];
-    TBoss2TargetMine *target_mines[3]; // launched at the target (init_launch)
+    TBoss2Mine1 *mines[5];
+    TBoss2Mine2 *target_mines[3]; // launched at the target (init_launch)
     TBoss2Fin *fin;
     s32 position_index;
     s32 next_position_index;          // where the running move ends; it becomes position_index

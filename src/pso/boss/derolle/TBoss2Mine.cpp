@@ -414,12 +414,11 @@ void TBoss2Mine::run_demo_task() {}
 
 void TBoss2Mine::render_demo() {}
 
-TBoss2FloorMine::TBoss2FloorMine(TObject *parent, u16 entity_id, s32 set_index)
-    : TBoss2Mine(parent, entity_id, set_index, 0) {}
+TBoss2Mine1::TBoss2Mine1(TObject *parent, u16 entity_id, s32 set_index) : TBoss2Mine(parent, entity_id, set_index, 0) {}
 
-TBoss2FloorMine::~TBoss2FloorMine() {}
+TBoss2Mine1::~TBoss2Mine1() {}
 
-void TBoss2FloorMine::update_body_colliders() {
+void TBoss2Mine1::update_body_colliders() {
     bodies->offset.y = 5.0f + (body_center.y - position.y);
 }
 
@@ -434,7 +433,7 @@ void TBoss2Mine::set_launch_position_velocity(const Vec *start, const Vec *targe
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
-void TBoss2FloorMine::state_launch(s32 reason) {
+void TBoss2Mine1::state_launch(s32 reason) {
     f32 fall_time;
     f32 y;
     s32 angle;
@@ -485,7 +484,7 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     }
 }
 
-void TBoss2FloorMine::state_armed(s32 reason) {
+void TBoss2Mine1::state_armed(s32 reason) {
     u32 flags;
     s32 extra;
     switch (reason) {
@@ -536,8 +535,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
     }
 }
 
-TBoss2TargetMine::TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index)
-    : TBoss2Mine(parent, entity_id, set_index, 1) {
+TBoss2Mine2::TBoss2Mine2(TObject *parent, u16 entity_id, s32 set_index) : TBoss2Mine(parent, entity_id, set_index, 1) {
     owner = NULL;
     slot = 0;
     owner_offset.x = 0.0f;
@@ -548,13 +546,13 @@ TBoss2TargetMine::TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index
     direction.z = 0.0f;
 }
 
-TBoss2TargetMine::~TBoss2TargetMine() {}
+TBoss2Mine2::~TBoss2Mine2() {}
 
-void TBoss2TargetMine::update_body_colliders() {
+void TBoss2Mine2::update_body_colliders() {
     bodies->offset.y = 1.0f + (body_center.y - position.y);
 }
 
-void TBoss2TargetMine::move_mine() {
+void TBoss2Mine2::move_mine() {
     if (is_alive(owner)) {
         VecCopy(&target_pos, &owner->position);
         vec3_add_to(&target_pos, &owner_offset);
@@ -562,7 +560,7 @@ void TBoss2TargetMine::move_mine() {
     }
 }
 
-void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
+void TBoss2Mine2::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     s32 angle;
     s32 heading;
     this->mine_flags |= FLAG_LAUNCH_REQUESTED;
@@ -595,7 +593,7 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
-void TBoss2TargetMine::state_launch(s32 reason) {
+void TBoss2Mine2::state_launch(s32 reason) {
     Vec to_target;
     f32 t;
     switch (reason) {
@@ -672,7 +670,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
     }
 }
 
-void TBoss2TargetMine::state_armed(s32 reason) {
+void TBoss2Mine2::state_armed(s32 reason) {
     Vec to_target;
     f32 s;
     switch (reason) {

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/boss/derolle/TBoss2Mine.h"
 
-class TBoss2TargetMine : public TBoss2Mine {
+class TBoss2Mine2 : public TBoss2Mine {
 public:
     // state_launch's steps (TBoss2Mine::step).
     enum launch_step_id {
@@ -19,8 +19,8 @@ public:
         ARMED_STEP_DONE = 1,      // the mine explodes
     };
 
-    TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index);
-    virtual ~TBoss2TargetMine();
+    TBoss2Mine2(TObject *parent, u16 entity_id, s32 set_index);
+    virtual ~TBoss2Mine2();
     virtual void state_launch(s32 reason);
     virtual void state_armed(s32 reason);
     void move_mine();
@@ -33,6 +33,6 @@ public:
     Vec direction;    // its launch direction
 };
 
-LAYOUT_ASSERT(TBoss2TargetMine_size, sizeof(TBoss2TargetMine) == 0x410);
+LAYOUT_ASSERT(TBoss2Mine2_size, sizeof(TBoss2Mine2) == 0x410);
 
 #endif

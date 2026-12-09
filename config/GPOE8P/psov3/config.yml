@@ -8240,7 +8240,7 @@ force_active:
   - move_cursor_prev__11TWindowMenuFv
   - move_enter__11TBoss4Type2Fv
   - move_idle__11TBoss4Type2Fv
-  - move_mine__16TBoss2TargetMineFv
+  - move_mine__11TBoss2Mine2Fv
   - move_to_motion_destination__13TBoss5GryphonFl
   - move_toward_dest_with_detour__14TObjEneIllGillFv
   - update_approach__15TObjEneDelDepthFv
