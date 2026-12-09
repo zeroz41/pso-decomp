@@ -1291,9 +1291,9 @@ force_active:
   - actor_light_table
   - light_table
   - TObjLight__data_80506A5C
-  - init_stub__18TSceneAmbientLightFv
-  - update_stub__22TSceneDirectionalLightFv
-  - __ct__22TSceneDirectionalLightFP7TObject
+  - init_stub__20TLightCnkSimpleMultiFv
+  - update_stub__11TLightBasicFv
+  - __ct__11TLightBasicFP7TObject
   - __ct__9TObjLukerFP7TObjectP13ObjectSetData
   - __ct__18TObjMapWarpAncientFP7TObjectP13ObjectSetData
   - class_name__11TObjMapWarp
@@ -6651,7 +6651,7 @@ force_active:
   - init__25TBoss3VoloptTargetsPacketFv
   - init__26TBoss3VoloptPositionPacketFv
   - init__8TOKurageFv
-  - __ct__16TActorLightTableFP7TObject
+  - __ct__10TLightCtrlFP7TObject
   - init_action_timer__11TBoss6Type1Fv
   - __ct__13NpcPlayerViewFl
   - init_air_turn__12TBoss1DragonFl
@@ -6737,7 +6737,7 @@ force_active:
   - init_light_tables__9TObjLightFv
   - init_link_points__9TBoss2FinFv
   - init_tree__4LzssFv
-  - __ct__18TSceneAmbientLightFP7TObject
+  - __ct__20TLightCnkSimpleMultiFP7TObject
   - init_material_nodes__6TSceneFv
   - init_model__23TObjSeabedSuisoBrakableFv
   - init_model_and_state__19TObjEneEpsilonGuardFv
@@ -6751,7 +6751,7 @@ force_active:
   - init_network_config_defaults__Fv
   - __ct__12TFogCtrl_EORFv
   - __ct__18T_ATS_DrawCalendarFP7TObject
-  - __ct__11TSceneLightFP7TObject
+  - __ct__6TLightFP7TObject
   - init_offset_vectors__23TItemWpnCardModelEffectFv
   - init_override_params__Fv
   - init__23G_UpdateEntityStat_6x9AFv
@@ -14665,7 +14665,7 @@ force_active:
   - set_rate_from_divisor__12TAppearAlphaFl
   - set_air_turn_direction__12TBoss1DragonFll
   - set_damage__21TOHangceilingCaveBaseFf
-  - set_scene_light_diffuse__22TSceneDirectionalLightFv
+  - set_scene_light_diffuse__11TLightBasicFv
   - set_screen_pos__11TBoss6Type2Fv
   - set_script_id__6TOInfoFl
   - set_selected_card__17TWindowSubComCardFl
@@ -15479,8 +15479,8 @@ force_active:
   - submit_cursor_and_notify__16TOTrapAncient02RFv
   - submit_keyboard_input__11TWindowChatFv
   - submit_particle_quad__FPvPfPfl
-  - submit_scene_ambient_color__18TSceneAmbientLightFv
-  - submit_scene_light_direction__22TSceneDirectionalLightFv
+  - submit_scene_ambient_color__20TLightCnkSimpleMultiFv
+  - submit_scene_light_direction__11TLightBasicFv
   - submit_selected_item__22TChallenge4PItemSelectFv
   - sum_offsets__11TBoss6Type2Fv
   - svm_callback_counts

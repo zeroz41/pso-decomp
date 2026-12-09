@@ -4,16 +4,16 @@
 #include "pso/object/TSceneLight.h"
 
 // The scene's environment light (init_map_lights / init_menu_scene_lights create it).
-class TSceneDirectionalLight : public TSceneLight {
+class TLightBasic : public TLight {
 public:
-    TSceneDirectionalLight(TObject *parent);
+    TLightBasic(TObject *parent);
     virtual void render();
-    virtual ~TSceneDirectionalLight();
+    virtual ~TLightBasic();
     void set_scene_light_diffuse();
     void submit_scene_light_direction();
     void update_stub();
 };
 
-LAYOUT_ASSERT(TSceneDirectionalLight_size, sizeof(TSceneDirectionalLight) == 0x1C);
+LAYOUT_ASSERT(TLightBasic_size, sizeof(TLightBasic) == 0x1C);
 
 #endif

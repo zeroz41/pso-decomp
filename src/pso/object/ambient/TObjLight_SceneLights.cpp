@@ -62,9 +62,9 @@ void LightEntry::bswap_data() {
     bswap_32((u32 *)&ambient_color.b);
 }
 
-TSceneDirectionalLight::~TSceneDirectionalLight() {}
+TLightBasic::~TLightBasic() {}
 
-TSceneAmbientLight::~TSceneAmbientLight() {}
+TLightCnkSimpleMulti::~TLightCnkSimpleMulti() {}
 
 void TObjLight::init_light_tables() {
     s32 i;
@@ -277,9 +277,9 @@ void TObjLight::apply_distant_light() {
     load_gx_light_slot(0);
 }
 
-TSceneLight::TSceneLight(TObject *parent) : TObject(parent) {}
+TLight::TLight(TObject *parent) : TObject(parent) {}
 
-TSceneLight::~TSceneLight() {}
+TLight::~TLight() {}
 
 void load_light_entry_file(void) {
     light_entry_data = NULL;
@@ -315,11 +315,11 @@ void init_area_lights(void) {
     init_map_lights(&default_scene_light_config);
 }
 
-TActorLightTable::TActorLightTable(TObject *parent) : TObject(parent) {}
+TLightCtrl::TLightCtrl(TObject *parent) : TObject(parent) {}
 
-TActorLightTable::~TActorLightTable() {}
+TLightCtrl::~TLightCtrl() {}
 
-void TActorLightTable::run_task() {
+void TLightCtrl::run_task() {
     s32 i;
     s32 j;
     for (i = 0; i < ARRAY_COUNT(actor_light_table); i++) {
@@ -373,9 +373,9 @@ void init_map_lights(LightEntry *entry) {
     scene_light_state.ambient_color.g = entry->ambient_color.g;
     scene_light_state.ambient_color.b = entry->ambient_color.b;
     TObjLight::init_light_tables();
-    new TSceneDirectionalLight(tl_02);
-    new TActorLightTable(tl_02);
-    new TSceneAmbientLight(tl_02);
+    new TLightBasic(tl_02);
+    new TLightCtrl(tl_02);
+    new TLightCnkSimpleMulti(tl_02);
 }
 
 void init_menu_scene_lights(LightEntry *entry, s32) {
@@ -401,8 +401,8 @@ void init_menu_scene_lights(LightEntry *entry, s32) {
     scene_light_state.view_direction.x = entry->view_direction.x;
     scene_light_state.view_direction.y = entry->view_direction.y;
     scene_light_state.view_direction.z = entry->view_direction.z;
-    new TSceneDirectionalLight(tl_02);
-    new TActorLightTable(tl_02);
+    new TLightBasic(tl_02);
+    new TLightCtrl(tl_02);
 }
 
 void set_scene_light_color(f32 r, f32 g, f32 b) {
@@ -411,7 +411,7 @@ void set_scene_light_color(f32 r, f32 g, f32 b) {
     scene_light_state.color.b = b;
 }
 
-TSceneDirectionalLight::TSceneDirectionalLight(TObject *parent) : TSceneLight(parent) {
+TLightBasic::TLightBasic(TObject *parent) : TLight(parent) {
     rotate_vector_by_matrix(0, &scene_light_state.direction, &scene_light_state.view_direction);
     update_stub();
     submit_scene_light_direction();
@@ -419,20 +419,20 @@ TSceneDirectionalLight::TSceneDirectionalLight(TObject *parent) : TSceneLight(pa
     directional_light_instance = this;
 }
 
-void TSceneDirectionalLight::update_stub() {}
+void TLightBasic::update_stub() {}
 
-void TSceneDirectionalLight::submit_scene_light_direction() {
+void TLightBasic::submit_scene_light_direction() {
     init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
                        scene_light_state.view_direction.z);
     GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
                    scene_light_state.view_direction.z);
 }
 
-void TSceneDirectionalLight::set_scene_light_diffuse() {
+void TLightBasic::set_scene_light_diffuse() {
     set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
 }
 
-void TSceneDirectionalLight::render() {
+void TLightBasic::render() {
     Vec v;
     rotate_vector_by_matrix(0, &scene_light_state.direction, &scene_light_state.view_direction);
     v.x = scene_light_state.view_direction.x;
@@ -467,7 +467,7 @@ void TObjLight::init_directional_light() {
 
 void TObjLight::apply_scene_light_stub(TObjLightSceneLightState *state) {}
 
-TSceneAmbientLight::TSceneAmbientLight(TObject *parent) : TSceneLight(parent) {
+TLightCnkSimpleMulti::TLightCnkSimpleMulti(TObject *parent) : TLight(parent) {
     s32 i;
     ambient_light_instance = this;
     active_light_count = 1;
@@ -479,14 +479,14 @@ TSceneAmbientLight::TSceneAmbientLight(TObject *parent) : TSceneLight(parent) {
     }
 }
 
-void TSceneAmbientLight::init_stub() {}
+void TLightCnkSimpleMulti::init_stub() {}
 
-void TSceneAmbientLight::submit_scene_ambient_color() {
+void TLightCnkSimpleMulti::submit_scene_ambient_color() {
     set_light_ambient_color(scene_light_state.ambient_color.r, scene_light_state.ambient_color.g,
                             scene_light_state.ambient_color.b);
 }
 
-void TSceneAmbientLight::update_stub() {}
+void TLightCnkSimpleMulti::update_stub() {}
 
 PointLight *TObjLight::alloc_light_slot() {
     s32 i;
@@ -515,7 +515,7 @@ void PointLight::unregister_and_free() {
     ::operator delete(this);
 }
 
-void TSceneAmbientLight::render() {}
+void TLightCnkSimpleMulti::render() {}
 
 PointLight::PointLight(s32 index) {
     light_id = light_type_id_table[index];
@@ -566,10 +566,10 @@ LightEntry default_scene_light_config = {
     { 0.0f, 0.7f, 0.8f, 0.8f }, { 0.0f, 1.0f, 1.0f, 1.0f },
 };
 
-TSceneDirectionalLight *directional_light_instance;
+TLightBasic *directional_light_instance;
 void *lbl_805D555C;
 TObjLight *current_scene_light;
-TSceneAmbientLight *ambient_light_instance;
+TLightCnkSimpleMulti *ambient_light_instance;
 s32 active_light_count;
 s32 actor_light_count;
 s32 light_count;

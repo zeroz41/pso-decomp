@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-class TSceneLight : public TObject {
+class TLight : public TObject {
 public:
-    TSceneLight(TObject *parent);
-    virtual ~TSceneLight();
+    TLight(TObject *parent);
+    virtual ~TLight();
 };
 
 #endif
