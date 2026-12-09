@@ -55,7 +55,7 @@ TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
     state = LOGO_STATE_FADE_IN;
     sega_logo_done_flag = 0;
     init_logo_state(0);
-    new TScreenFadeIn(tl_00, request_destroy);
+    new TFadeIn(tl_00, request_destroy);
 }
 
 TAdSEGAlogo::~TAdSEGAlogo() {}
@@ -67,7 +67,7 @@ void TAdSEGAlogo::run_task() {
     case LOGO_STATE_SHOW:
         if ((f32)++m_wait_frames > 60.0f) {
             state = LOGO_STATE_FADE_OUT;
-            new TScreenFadeOut(tl_00, destroy_and_mark_done);
+            new TFadeOut(tl_00, destroy_and_mark_done);
         }
         break;
     case LOGO_STATE_FADE_OUT:

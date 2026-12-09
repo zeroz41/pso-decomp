@@ -932,7 +932,7 @@ void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
 
 void TObjAreaWarpEnding::confirm_area_transfer(TObjPlayer *) {
     play_sound_effect(0x40003205, 0, 0, 0);
-    new TScreenFadeOut(tl_00, dispatch_select_phase);
+    new TFadeOut(tl_00, dispatch_select_phase);
 }
 
 void dispatch_select_phase(TObject *) {

@@ -2202,8 +2202,8 @@ force_active:
   - __dt__21TBoss3VoloptSweepLineFv
   - __dt__16TBoss3VoloptLineFv
   - __dt__25TBoss3VoloptParticleSprayFv
-  - __dt__18TBoss3VoloptFadeInFv
-  - __dt__19TBoss3VoloptFadeOutFv
+  - __dt__12TFadeWhiteInFv
+  - __dt__13TFadeWhiteOutFv
   - __dt__20TBoss3VoloptCageShotFv
   - __dt__19TBoss3VoloptMissileFv
   - __dt__13TCameraVolOptFv
@@ -3005,8 +3005,8 @@ force_active:
   - __vt__21TBoss3VoloptSweepLine
   - __vt__16TBoss3VoloptLine
   - __vt__25TBoss3VoloptParticleSpray
-  - __vt__18TBoss3VoloptFadeIn
-  - __vt__19TBoss3VoloptFadeOut
+  - __vt__12TFadeWhiteIn
+  - __vt__13TFadeWhiteOut
   - __vt__20TBoss3VoloptCageShot
   - __vt__19TBoss3VoloptMissile
   - __vt__13TCameraVolOpt
@@ -3019,10 +3019,10 @@ force_active:
   - __vt__15TObjFreezeShell
   - __vt__17TLightGlareSwitch
   - __vt__11TLightGlare
-  - __vt__17MaterialShadeFade
+  - __vt__10TDarkAlpha
   - __vt__21TObjEneDarkGunnerShot
   - __vt__11TObjEneZako
-  - __vt__18TObjEnemyColorFade
+  - __vt__12TAppearAlpha
   - __vt__23TObjNanoDragoSingleBeam
   - __vt__18TItemEffArmorPulse
   - __vt__19TItemEffEquipAnchor
@@ -3299,7 +3299,7 @@ force_active:
   - __vt__16TObjVoloptPillar
   - __vt__16TObjWeddingLobby
   - __vt__16TQuestDamageTask
-  - __vt__17MaterialColorFade
+  - __vt__9TFadeBase
   - __vt__17TAdExNetConfirmGC
   - __vt__17TAdFloorLoadCamGC
   - __vt__17TAdFloorLoadPrtGC
@@ -3657,8 +3657,8 @@ force_active:
   - wait_for_second_motion__12TBoss6ThanksFv
   - advance_timer__14TBoss6PlotFalzFv
   - advance_to_preparation_phase__20TShopArmorListWindowFv
-  - advance_toward_max__17MaterialShadeFadeFv
-  - advance_toward_max__18TObjEnemyColorFadeFv
+  - advance_toward_max__10TDarkAlphaFv
+  - advance_toward_max__12TAppearAlphaFv
   - advance_wait_next__11TBoss4Type3Fv
   - advance_frame__21TOHangceilingCaveBaseFv
   - adventure_map_variation_count_table
@@ -4571,7 +4571,7 @@ force_active:
   - calc_product_and_ratio__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - calc_range__9TTecZaruaFv
   - calc_rate_from_field__14TBoss4DarkFalzFv
-  - calc_recoil_offsets__17MaterialShadeFadeFv
+  - calc_recoil_offsets__10TDarkAlphaFv
   - count_free_inventory_slots__Fv
   - calc_rotated_hex_point__23TObjOnlineEndingHexLineFP10NJS_POINT2P14EndingHexPoint
   - calc_rotated_vector__14TObjEneBm5WolfFlP3VecPl
@@ -5314,8 +5314,8 @@ force_active:
   - decay_glow_and_calc_hp_ratio__9TBoss6MagFv
   - update_parts_close__13TOCtrlDubchikFv
   - update_effect_shrink__13TOCtrlDubchikFv
-  - decay_value_toward_floor__17MaterialShadeFadeFv
-  - decay_value_toward_floor__18TObjEnemyColorFadeFv
+  - decay_value_toward_floor__10TDarkAlphaFv
+  - decay_value_toward_floor__12TAppearAlphaFv
   - decide_action__10TNpcPlayerFv
   - decode_adx_stereo__FPSclPsPsPsPsss
   - decode_adx_stereo_downmix__FPSclPsPsPsPsss
@@ -6584,8 +6584,8 @@ force_active:
   - has_photon_blast__8MagStatsFUc
   - has_serial_input__22TAdEnterSerialAccessGCFP7TObject18serial_entry_field
   - has_valid_slot__FP13CharacterFile
-  - has_visible_opacity__17MaterialShadeFadeFv
-  - has_visible_opacity__18TObjEnemyColorFadeFv
+  - has_visible_opacity__10TDarkAlphaFv
+  - has_visible_opacity__12TAppearAlphaFv
   - hashi_collision_bodies
   - hashi_versus1_collision_bodies
   - hashi_versus2_collision_bodies
@@ -13740,8 +13740,8 @@ force_active:
   - reset__11BmlResourceFv
   - reset_by_door__18TObjLazerFenceNormFv
   - load_view_player_story_flags__Fv
-  - reset_color__17MaterialShadeFadeFv
-  - reset_color__18TObjEnemyColorFadeFv
+  - reset_color__10TDarkAlphaFv
+  - reset_color__12TAppearAlphaFv
   - reset_counters__11TBoss6Type2Fv
   - enter_grow__15TObjEneSlimeOneFv
   - enter_miss__15TObjEneSlimeOneFv
@@ -13767,8 +13767,8 @@ force_active:
   - __ct__15LeaderSelectionFv
   - set_core_color__17TObjEneMe1CanadinFPC8NJS_ARGB
   - reset_matrix__13TObjTombstoneFv
-  - reset_obstruction_fade__17MaterialShadeFadeFv
-  - reset_obstruction_fade__18TObjEnemyColorFadeFv
+  - reset_obstruction_fade__10TDarkAlphaFv
+  - reset_obstruction_fade__12TAppearAlphaFv
   - reset_oscillation__11TItemMagSubFll
   - reset_pad_rumble_effects_and_channels__Fs
   - reset_placement_search_ring__16TPlacementSearchFv
@@ -13986,8 +13986,8 @@ force_active:
   - run_task__21TBoss3VoloptSweepLineFv
   - run_task__16TBoss3VoloptLineFv
   - run_task__25TBoss3VoloptParticleSprayFv
-  - run_task__18TBoss3VoloptFadeInFv
-  - run_task__19TBoss3VoloptFadeOutFv
+  - run_task__12TFadeWhiteInFv
+  - run_task__13TFadeWhiteOutFv
   - run_task__20TBoss3VoloptCageShotFv
   - run_task__19TBoss3VoloptMissileFv
   - run_task__13TCameraVolOptFv
@@ -14589,8 +14589,8 @@ force_active:
   - set_flag_and_notify__12TObjEneLappyFv
   - set_flag_and_notify__11BmlResourceFv
   - set_flags__13MagOwnerWatchFUl
-  - set_flags_and_apply_damage_color__17MaterialShadeFadeFv
-  - set_flags_and_apply_damage_color__18TObjEnemyColorFadeFv
+  - set_flags_and_apply_damage_color__10TDarkAlphaFv
+  - set_flags_and_apply_damage_color__12TAppearAlphaFv
   - set_flags_and_apply_damage_color__15RenderFadeStateFv
   - set_flags_and_apply_damage_color__18CameraDistanceFadeFv
   - set_flight_height__13TBoss5GryphonFv
@@ -14661,8 +14661,8 @@ force_active:
   - set_random_param__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - set_random_timer_15__15TObjEneSlimeOneFv
   - set_random_timer__15TObjEneSlimeOneFll
-  - set_rate_from_divisor__17MaterialShadeFadeFl
-  - set_rate_from_divisor__18TObjEnemyColorFadeFl
+  - set_rate_from_divisor__10TDarkAlphaFl
+  - set_rate_from_divisor__12TAppearAlphaFl
   - set_air_turn_direction__12TBoss1DragonFll
   - set_damage__21TOHangceilingCaveBaseFf
   - set_scene_light_diffuse__22TSceneDirectionalLightFv
@@ -15180,8 +15180,8 @@ force_active:
   - step_cutscene_frame__FP10NJS_OBJECT
   - step_demo_script__16TObjEneDellBiterFP10NJS_OBJECT
   - step_effect_sequence__18TObjEneRe4SorcererFP10NJS_OBJECT
-  - step_fade_opacity_decrease__21TScreenFadeControllerFv
-  - step_fade_opacity_increase__21TScreenFadeControllerFv
+  - step_fade_opacity_decrease__9TFadeCtrlFv
+  - step_fade_opacity_increase__9TFadeCtrlFv
   - step_ground_technique_projectile__9TTecShootFv
   - step_line__23TObjOnlineEndingHexLineFv
   - step_placement_search__16TPlacementSearchFv
@@ -15273,7 +15273,7 @@ force_active:
   - explode__19TObjEneGyaranzoMineFv
   - explode__19TObjGyaranzoMissileFv
   - update_fade_in__16TObjEneMerillLiaFv
-  - update_fade_alpha__18TObjEnemyColorFadeFv
+  - update_fade_alpha__12TAppearAlphaFv
   - hit_enemy__22TObjEnePanarmsAtkColliFP10TObjAction
   - draw_body__22TObjEneSlimeTailAttackFv
   - render_trail__15TObjEneSlimeOneFv
@@ -15575,7 +15575,7 @@ force_active:
   - tick_battle_music_timer__16BattleMusicStateFv
   - tick_countdown__11TBoss6Type1Fv
   - update__22HelpItemStatCompareRowFv
-  - tick_fade_counter__21TScreenFadeControllerFv
+  - tick_fade_counter__9TFadeCtrlFv
   - tick_flee_countdown__11TBoss6Type1Fv
   - tick_fullness_timer__8TItemMagFv
   - tick_key_repeat_timer__16KeyboardKeyStateFUc

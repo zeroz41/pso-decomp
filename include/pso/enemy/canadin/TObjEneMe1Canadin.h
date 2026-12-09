@@ -135,7 +135,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     TObjEneMe1Canadin *leader;
     s32 kind;
     u32 status_flags;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     f32 upper_hover_height;
     f32 hover_height;
     f32 random_hover_height;

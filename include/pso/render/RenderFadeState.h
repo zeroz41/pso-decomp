@@ -3,7 +3,7 @@
 
 #include "pso/render/MaterialColorFade.h"
 
-class RenderFadeState : public MaterialColorFade {
+class RenderFadeState : public TFadeBase {
 public:
     RenderFadeState();
     virtual ~RenderFadeState();

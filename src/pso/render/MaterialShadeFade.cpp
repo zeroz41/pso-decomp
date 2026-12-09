@@ -7,11 +7,11 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/system/memory.h"
 
-MaterialShadeFade::MaterialShadeFade() : MaterialColorFade(), phase(0.0f) {}
+TDarkAlpha::TDarkAlpha() : TFadeBase(), phase(0.0f) {}
 
-MaterialShadeFade::~MaterialShadeFade() {}
+TDarkAlpha::~TDarkAlpha() {}
 
-void MaterialShadeFade::start_fade_in() {
+void TDarkAlpha::start_fade_in() {
     set_rate_from_divisor(10);
     phase = -(20.0f * rate);
     color.a = 0.0f;
@@ -20,7 +20,7 @@ void MaterialShadeFade::start_fade_in() {
     color.b = 0.0f;
 }
 
-void MaterialShadeFade::start_fade_out() {
+void TDarkAlpha::start_fade_out() {
     set_rate_from_divisor(10);
     phase = __fmadds(10.0f, rate, 2.0f);
     color.a = 1.0f;
@@ -29,11 +29,11 @@ void MaterialShadeFade::start_fade_out() {
     color.b = 1.0f;
 }
 
-void MaterialShadeFade::set_rate_from_divisor(s32 divisor) {
+void TDarkAlpha::set_rate_from_divisor(s32 divisor) {
     this->rate = 2.0f / (f32)divisor;
 }
 
-void MaterialShadeFade::reset_color() {
+void TDarkAlpha::reset_color() {
     phase = 2.0f;
     this->color.a = 0.0f;
     this->color.r = 0.0f;
@@ -41,7 +41,7 @@ void MaterialShadeFade::reset_color() {
     this->color.b = 0.0f;
 }
 
-void MaterialShadeFade::reset_obstruction_fade() {
+void TDarkAlpha::reset_obstruction_fade() {
     phase = 0.0f;
     this->color.a = -1.0f;
     this->color.r = -1.0f;
@@ -49,7 +49,7 @@ void MaterialShadeFade::reset_obstruction_fade() {
     this->color.b = -1.0f;
 }
 
-void MaterialShadeFade::calc_recoil_offsets() {
+void TDarkAlpha::calc_recoil_offsets() {
     f32 current;
     f32 shade;
 
@@ -75,7 +75,7 @@ void MaterialShadeFade::calc_recoil_offsets() {
     this->color.b = shade;
 }
 
-s32 MaterialShadeFade::decay_value_toward_floor() {
+s32 TDarkAlpha::decay_value_toward_floor() {
     f32 phase;
     phase = this->phase;
     this->phase = phase - this->rate;
@@ -83,18 +83,18 @@ s32 MaterialShadeFade::decay_value_toward_floor() {
     return this->phase <= 0.0f;
 }
 
-s32 MaterialShadeFade::advance_toward_max() {
+s32 TDarkAlpha::advance_toward_max() {
     f32 current = phase;
     phase = current + this->rate;
     this->calc_recoil_offsets();
     return phase >= 2.0f;
 }
 
-void MaterialShadeFade::set_flags_and_apply_damage_color() {
-    MaterialColorFade::set_flags_and_apply_damage_color();
+void TDarkAlpha::set_flags_and_apply_damage_color() {
+    TFadeBase::set_flags_and_apply_damage_color();
     set_chunk_blend(0x1D00);
 }
 
-s32 MaterialShadeFade::has_visible_opacity() {
+s32 TDarkAlpha::has_visible_opacity() {
     return phase > 0.0f;
 }

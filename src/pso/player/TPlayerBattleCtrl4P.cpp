@@ -544,7 +544,7 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, end_quest_and_reset_rules);
+    new TFadeOut(tl_00, end_quest_and_reset_rules);
     queue_destruction();
 }
 

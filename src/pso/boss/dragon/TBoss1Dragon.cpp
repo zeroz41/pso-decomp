@@ -405,7 +405,7 @@ void TObjMotion::enable_motion_blend() {
     this->motion_flags &= ~MOTION_NO_BLEND;
 }
 
-void MaterialColorFade::set_speed(f32 v) {
+void TFadeBase::set_speed(f32 v) {
     rate = v;
 }
 

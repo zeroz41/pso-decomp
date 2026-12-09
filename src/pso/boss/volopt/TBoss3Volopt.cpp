@@ -1027,7 +1027,7 @@ void TBoss3Volopt::update_phase1() {
         play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
         break;
     case PHASE1_STEP_START_FADE_OUT:
-        new TBoss3VoloptFadeOut(this, NULL);
+        new TFadeWhiteOut(this, NULL);
         stop_rumble();
         state = PHASE1_STEP_WAIT_FADE_OUT;
         break;
@@ -1037,7 +1037,7 @@ void TBoss3Volopt::update_phase1() {
         }
         break;
     case STATE_LEAVE:
-        new TBoss3VoloptFadeIn(this, NULL);
+        new TFadeWhiteIn(this, NULL);
         break;
     }
 }

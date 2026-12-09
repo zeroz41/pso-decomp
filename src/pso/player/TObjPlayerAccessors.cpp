@@ -2103,7 +2103,7 @@ u16 LockOnNearestTarget::get_published_target_id() {
     return published_target_id;
 }
 
-s32 TDeathTintFade::get_viewport_index() {
+s32 TFadeRed::get_viewport_index() {
     return viewport_index;
 }
 

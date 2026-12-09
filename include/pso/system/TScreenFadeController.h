@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/render/RgbaColor.h"
 
-class TScreenFadeController : public TObject {
+class TFadeCtrl : public TObject {
 public:
     enum mode_id {
         MODE_IDLE = 0,
@@ -13,14 +13,14 @@ public:
         MODE_HALF_FADE_UNUSED = 3, // tick_fade_counter: fades to alpha 128; nothing sets it
     };
 
-    TScreenFadeController(TObject *parent);
-    virtual ~TScreenFadeController();
+    TFadeCtrl(TObject *parent);
+    virtual ~TFadeCtrl();
     virtual void run_task();
     virtual void render();
     void step_fade_opacity_decrease();
     void step_fade_opacity_increase();
     void tick_fade_counter();
-    f32 alpha; // 0 to 255, like TScreenFade::alpha
+    f32 alpha; // 0 to 255, like TFade::alpha
 
     union {
         u32 packed_color; // color as one word
@@ -31,7 +31,7 @@ public:
     void (*callback)(); // called once the fade ends
 };
 
-LAYOUT_ASSERT(TScreenFadeController_size, sizeof(TScreenFadeController) == 0x2C);
-TScreenFadeController::mode_id get_screen_fade_mode();
+LAYOUT_ASSERT(TFadeCtrl_size, sizeof(TFadeCtrl) == 0x2C);
+TFadeCtrl::mode_id get_fade_ctrl_mode();
 
 #endif

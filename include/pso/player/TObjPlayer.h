@@ -337,7 +337,7 @@ struct TObjPlayer : public TObjAction {
     PlayerTechniqueState technique_state;
     PhotonBlastGauge photon_blast_gauge;
     TPlyDispConfig action_palettes;
-    TObject *death_fade;                // the TDeathTintFade of a dying player
+    TObject *death_fade;                // the TFadeRed of a dying player
     TFontPlayerStatusHelp *lobby_label; // the TFontSmallLobby name label on lobby floor 15
     PlayerPadBinding pad_binding;
     PlayerScaleState scale_state;
@@ -1236,9 +1236,9 @@ LAYOUT_ASSERT(TObjPlayer_size, sizeof(TObjPlayer) == 0xDB8);
 
 void set_flag_400000(TObjPlayer *player);
 
-class TDeathTintFade;
+class TFadeRed;
 // Runs when a dying player's tint fade reaches full: the player of the fade's viewport goes down.
-void complete_deferred_player_death(TDeathTintFade *fade);
+void complete_deferred_player_death(TFadeRed *fade);
 
 // Sends 6x2D: releases the movement hold on the player.
 void send_release_hold(TObjPlayer *player);

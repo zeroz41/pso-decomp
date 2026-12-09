@@ -4,9 +4,9 @@
 s32 volopt_fade_out_done;
 s32 volopt_fade_in_done;
 
-TScreenFade::TScreenFade(TObject *parent) : TObject(parent) {}
+TFade::TFade(TObject *parent) : TObject(parent) {}
 
-TBoss3VoloptFadeOut::TBoss3VoloptFadeOut(TObject *, VoloptFadeCallback on_done) : TScreenFade(tl_fade) {
+TFadeWhiteOut::TFadeWhiteOut(TObject *, VoloptFadeCallback on_done) : TFade(tl_fade) {
     this->on_done = on_done;
     alpha = 0.0f;
     color.r = 255;
@@ -15,9 +15,9 @@ TBoss3VoloptFadeOut::TBoss3VoloptFadeOut(TObject *, VoloptFadeCallback on_done) 
     volopt_fade_out_done = 0;
 }
 
-TBoss3VoloptFadeOut::~TBoss3VoloptFadeOut() {}
+TFadeWhiteOut::~TFadeWhiteOut() {}
 
-void TBoss3VoloptFadeOut::run_task() {
+void TFadeWhiteOut::run_task() {
     alpha += 8.0f;
     if (alpha >= 255.0f) {
         alpha = 255.0f;
@@ -30,7 +30,7 @@ void TBoss3VoloptFadeOut::run_task() {
     }
 }
 
-TBoss3VoloptFadeIn::TBoss3VoloptFadeIn(TObject *, VoloptFadeCallback on_done) : TScreenFade(tl_fade) {
+TFadeWhiteIn::TFadeWhiteIn(TObject *, VoloptFadeCallback on_done) : TFade(tl_fade) {
     this->on_done = on_done;
     alpha = 255.0f;
     color.r = 255;
@@ -39,11 +39,11 @@ TBoss3VoloptFadeIn::TBoss3VoloptFadeIn(TObject *, VoloptFadeCallback on_done) : 
     volopt_fade_in_done = 0;
 }
 
-TScreenFade::~TScreenFade() {}
+TFade::~TFade() {}
 
-TBoss3VoloptFadeIn::~TBoss3VoloptFadeIn() {}
+TFadeWhiteIn::~TFadeWhiteIn() {}
 
-void TBoss3VoloptFadeIn::run_task() {
+void TFadeWhiteIn::run_task() {
     alpha -= 8.0f;
     if (alpha <= 0.0f) {
         alpha = 0.0f;

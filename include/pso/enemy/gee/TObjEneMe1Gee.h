@@ -162,7 +162,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     TObjEneMe1Gee *leader;
     s32 kind;
     s32 status_flags;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     f32 upper_hover_height;
     f32 hover_height;
     f32 random_hover_height;

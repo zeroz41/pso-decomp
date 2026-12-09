@@ -111,7 +111,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     TeneFakeTecThunderEff *children[4]; // the beams update_attack spawns at child_offsets
     TParticleCtrl *trail_emitter;       // particle 0xD9/0xD4 at shadow_pos while behavior_flags & 0x200000
     TParticleCtrl *glow_emitter;        // particle 0xDB at body_center while behavior_flags & 0x800000
-    MaterialShadeFade render_control;
+    TDarkAlpha render_control;
     s32 material_phase;
     // bm_ene_darkgunner.bml, loaded with the Dark Gunner's resources.
     static BmlResource *bml_resource;

@@ -183,7 +183,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     s16 saved_evp;       // evp at construction
     u8 pad_406[0x2];
     Vec hand_position; // the target player's hand joint when its weapon is knocked off; the particle spot
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     u8 pad_430[0x4];
     s32 state_step;
     s32 state_timer;

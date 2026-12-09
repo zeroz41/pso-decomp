@@ -136,7 +136,7 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     s32 attack_count; // attacks since the mirages left; the second spawns them again
     s16 normal_evp;
     TAttackTraceStrip *attack_traces[2]; // fed from the two motion sample tables in apply_effect_pair
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     s32 state_step;
     s32 state_timer;
     s32 target_angle;

@@ -1451,7 +1451,7 @@ void TObjPlayer::restart_death_pose() {
     death_sink.reset();
     death_sink.calc_height(this);
     if (this->is_locally_controlled()) {
-        this->death_fade = new TDeathTintFade(tl_particlemodel, complete_deferred_player_death, get_entity_id());
+        this->death_fade = new TFadeRed(tl_particlemodel, complete_deferred_player_death, get_entity_id());
     }
 }
 

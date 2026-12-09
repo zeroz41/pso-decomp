@@ -74,7 +74,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     f32 get_recon_rotate_rad();
     f32 get_recon_offset_max();
 
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     mount_type_id mount_type;
     s32 floor_flags; // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
     Vec floor_point; // that floor point: the reflection plane of render_trap_model_if_visible

@@ -155,7 +155,7 @@ struct TObjEneSaver : public TObjEnemy {
     Vec particle_position;
     s32 facing_angle;
     TEneParticleCtrl *particle_ctrl;
-    MaterialShadeFade body_fade;
+    TDarkAlpha body_fade;
     TAttackTraceStrip *attack_traces[3];
 };
 

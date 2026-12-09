@@ -168,7 +168,7 @@ Vec *re4_sorcerer_render_node_ptr;
 
 StripBufferPair *re4_sorcerer_uv_scroll_buffer;
 
-NJS_ARGB *MaterialColorFade::get_color() {
+NJS_ARGB *TFadeBase::get_color() {
     return &color;
 }
 

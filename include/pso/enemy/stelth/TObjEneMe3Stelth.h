@@ -175,7 +175,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     s16 saved_evp;       // evp at construction
     u8 pad_3f6[0x2];
     Vec hand_position; // the target player's hand joint when its weapon is knocked off; the particle spot
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     s32 projection_scroll; // render adds 0x222 a frame; stelth_projection_texture_handle
     s32 state_step;
     s32 state_timer;

@@ -253,7 +253,7 @@ void TCharSaveSequence::wait_card_check() {
             state = CHAR_SAVE_DESTROY;
             close_message_window();
             close_window();
-            new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
+            new TFadeOut(tl_fade, on_chr_select_fade_out_done);
         }
     } else {
         state = CHAR_SAVE_START_CARD_CHECK;
@@ -422,7 +422,7 @@ void TCharSaveSequence::handle_player_load() {
             case MEMCARD_RESULT_OK:
                 state = CHAR_SAVE_DESTROY;
                 close_window();
-                new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
+                new TFadeOut(tl_fade, on_chr_select_fade_out_done);
                 break;
             default:
                 state = CHAR_SAVE_RETRY_SAVE_FAILED;
@@ -449,7 +449,7 @@ void TCharSaveSequence::handle_retry_menu() {
             state = CHAR_SAVE_DESTROY;
             close_message_window();
             close_window();
-            new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
+            new TFadeOut(tl_fade, on_chr_select_fade_out_done);
             break;
         }
     }

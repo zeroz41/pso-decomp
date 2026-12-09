@@ -226,7 +226,7 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
         transition_children[1] = create_particle_controller(&v, 484, 1);
         transition_children[2] = create_particle_controller(&v, 485, 1);
     }
-    new TScreenFadeIn(tl_fade, destroy_download_server);
+    new TFadeIn(tl_fade, destroy_download_server);
     TItemReverseTechCtrl::create(this);
 }
 
@@ -355,7 +355,7 @@ void queue_destruction_and_cleanup(TObject *fade) {
 
 s32 TTitleScene::start_offline_seq() {
     if (!(transition_flags & 2)) {
-        new TScreenFadeOut(tl_fade, queue_destruction_and_cleanup);
+        new TFadeOut(tl_fade, queue_destruction_and_cleanup);
         transition_flags |= 2;
     }
     return transition_flags & 4;

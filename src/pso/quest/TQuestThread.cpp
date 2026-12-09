@@ -725,7 +725,7 @@ void TQuestThread::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
+        if (get_fade_ctrl_mode() == TFadeCtrl::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;
@@ -887,7 +887,7 @@ void TQuestThreadBoard::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
+        if (get_fade_ctrl_mode() == TFadeCtrl::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;

@@ -92,7 +92,7 @@ struct TObjEneIllGill : public TObjEnemy {
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
     virtual void run_idle_action();
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     s32 fadingIn;
     s32 attackType;
     s32 weaponSpecial; // special_id

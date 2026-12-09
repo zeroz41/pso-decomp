@@ -125,7 +125,7 @@ void TEnding::run_task() {
             s32 ticks = elapsed_ticks + 1;
             elapsed_ticks = ticks;
             if (ticks > timing_rate * 10) {
-                new TScreenFadeOut(tl_fade, destroy_keyboard_objects);
+                new TFadeOut(tl_fade, destroy_keyboard_objects);
                 phase = PHASE_FADE_OUT;
             }
         }

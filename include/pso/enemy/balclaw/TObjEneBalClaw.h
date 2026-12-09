@@ -37,7 +37,7 @@ struct TObjEneBalClaw : public TObjEnemyCustom {
     virtual s32 update_action_hold_status();
     virtual s32 is_target_in_attack_range();
     range_band_id range_band; // the target's xz distance band, with hysteresis
-    MaterialShadeFade fade;
+    TDarkAlpha fade;
     f32 hover_height_min;      // hover_height sinks to this (25 body, 15 claw)
     f32 hover_height_max;      // and rises to this while behavior_flags bit 0x10000 is set (40)
     f32 hover_height;          // height of the model and collision body above the floor

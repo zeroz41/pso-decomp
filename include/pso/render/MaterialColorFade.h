@@ -4,12 +4,12 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 
-class MaterialColorFade {
+class TFadeBase {
 public:
-    MaterialColorFade();
+    TFadeBase();
     NJS_ARGB color;
     f32 rate;
-    virtual ~MaterialColorFade();
+    virtual ~TFadeBase();
     virtual void set_rate_from_divisor(s32);
     virtual void reset_color();
     virtual void reset_obstruction_fade();
@@ -24,8 +24,8 @@ public:
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(MaterialColorFadeColorOffset, offsetof(MaterialColorFade, color) == 0);
-LAYOUT_ASSERT(MaterialColorFadeRateOffset, offsetof(MaterialColorFade, rate) == 0x10);
-LAYOUT_ASSERT(MaterialColorFadeSize, sizeof(MaterialColorFade) == 0x18);
+LAYOUT_ASSERT(TFadeBaseColorOffset, offsetof(TFadeBase, color) == 0);
+LAYOUT_ASSERT(TFadeBaseRateOffset, offsetof(TFadeBase, rate) == 0x10);
+LAYOUT_ASSERT(TFadeBaseSize, sizeof(TFadeBase) == 0x18);
 
 #endif

@@ -5139,7 +5139,7 @@ static void end_quest(TObject *fade);
 
 void qst_op_qexit() {
     if (is_quest_active() == 1) {
-        new TScreenFadeOut(tl_00, end_quest);
+        new TFadeOut(tl_00, end_quest);
     }
 }
 

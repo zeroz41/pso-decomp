@@ -120,7 +120,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     s32 cameraShakeCooldown;
     s32 alternateBeam;
     f32 sinkingOffset;
-    TObjEnemyColorFade appearFade;
+    TAppearAlpha appearFade;
     f32 flightHeight;
     f32 descentSpeed;
     RenderFadeState cameraFades[4];

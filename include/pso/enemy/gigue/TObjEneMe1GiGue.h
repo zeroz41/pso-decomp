@@ -114,7 +114,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     u8 pad_3f0[0x4];
     s32 cameraShakeCooldown;
     s32 approachCount;
-    TObjEnemyColorFade appearFade;
+    TAppearAlpha appearFade;
     RenderFadeState cameraFade;
     s32 attackAngle;
     f32 attackRange;

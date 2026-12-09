@@ -37,7 +37,7 @@ TAdADXlogo::TAdADXlogo(TObject *parent) : TObject(parent) {
     m_frames = 0;
     state = LOGO_STATE_FADE_IN;
     done = 0;
-    new TScreenFadeIn(tl_00, fade_in_done);
+    new TFadeIn(tl_00, fade_in_done);
 }
 
 TAdADXlogo::~TAdADXlogo() {}
@@ -49,7 +49,7 @@ void TAdADXlogo::run_task() {
     case LOGO_STATE_SHOW:
         if ((f32)++m_frames > 60.0f) {
             state = LOGO_STATE_FADE_OUT;
-            new TScreenFadeOut(tl_00, fade_out_done);
+            new TFadeOut(tl_00, fade_out_done);
         }
         break;
     case LOGO_STATE_FADE_OUT:

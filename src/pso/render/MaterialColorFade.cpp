@@ -4,32 +4,32 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/ChunkModelDraw.h>
 
-MaterialColorFade::MaterialColorFade() {
+TFadeBase::TFadeBase() {
     rate = 0.04f;
     reset_color();
 }
 
-MaterialColorFade::~MaterialColorFade() {}
+TFadeBase::~TFadeBase() {}
 
-void MaterialColorFade::set_rate_from_divisor(s32 divisor) {
+void TFadeBase::set_rate_from_divisor(s32 divisor) {
     rate = 1.0f / (f32)divisor;
 }
 
-void MaterialColorFade::reset_color() {
+void TFadeBase::reset_color() {
     color.a = 0.0f;
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
 }
 
-void MaterialColorFade::reset_obstruction_fade() {
+void TFadeBase::reset_obstruction_fade() {
     color.a = -1.0f;
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
 }
 
-s32 MaterialColorFade::decay_value_toward_floor() {
+s32 TFadeBase::decay_value_toward_floor() {
     f32 a;
     s32 done;
 
@@ -44,7 +44,7 @@ s32 MaterialColorFade::decay_value_toward_floor() {
     return done;
 }
 
-s32 MaterialColorFade::advance_toward_max() {
+s32 TFadeBase::advance_toward_max() {
     f32 a;
     s32 done;
 
@@ -59,18 +59,18 @@ s32 MaterialColorFade::advance_toward_max() {
     return done;
 }
 
-void MaterialColorFade::set_flags_and_apply_damage_color() {
+void TFadeBase::set_flags_and_apply_damage_color() {
     model_render_flags |= 0x8820;
     set_constant_material(&color);
     set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
 }
 
-void MaterialColorFade::clear_flag_and_notify() {
+void TFadeBase::clear_flag_and_notify() {
     model_render_flags &= ~0x8820;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
 }
 
-s32 MaterialColorFade::has_visible_opacity() {
+s32 TFadeBase::has_visible_opacity() {
     return color.a > -1.0f;
 }

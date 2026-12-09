@@ -298,7 +298,7 @@ void TLobby::create_tasks() {
     activate_triggered_floor_events();
     new TWindowCtrlMain();
     new TWindowCtrl(tl_00);
-    new TScreenFadeController(tl_fade);
+    new TFadeCtrl(tl_fade);
     set_fade_params(0);
     new TCineCtrl(tl_00);
     TRaderMapCore::create();

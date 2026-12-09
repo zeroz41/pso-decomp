@@ -322,13 +322,13 @@ void THunterGuildSeqOnline_Server::close_window() {
         queue_destruction();
         break;
     case HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE:
-        new TScreenFadeOut(tl_00, end_online_quest);
+        new TFadeOut(tl_00, end_online_quest);
         set_shop_slot_active(player->get_entity_id());
         TShopSequence::close_window();
         queue_destruction();
         break;
     case HUNTER_GUILD_ONLINE_EXIT_SET_ONLINE_QUEST_SOURCE:
-        new TScreenFadeOut(tl_00, start_online_quest);
+        new TFadeOut(tl_00, start_online_quest);
         set_shop_slot_active(player->get_entity_id());
         TShopSequence::close_window();
         queue_destruction();

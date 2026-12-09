@@ -114,7 +114,7 @@ public:
     f32 chase_distance;    // 0x3A4: distance walked while chasing; past a threshold it may switch target (inferred)
     TParticleCtrl *effect; // 0x3A8: particle 0x119 while it falls apart (inferred)
     TAttackTraceStrip *saver;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     s32 knockback_timer; // 0x3CC: frames update_knockback waits before set_invuln_flags
     f32 search_range;    // 0x3D0: passed to find_target_in_range (inferred)
     Vec part_offsets[3];

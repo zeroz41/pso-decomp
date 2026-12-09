@@ -20,9 +20,9 @@
 #include "pso/network/client_id.h"
 #include "pso/system/prs.h"
 
-TScreenFadeController *screen_fade_controller;
+TFadeCtrl *fade_ctrl;
 
-void TScreenFade::render() {
+void TFade::render() {
     NJS_POINT2COL q;
     NJS_COLOR col[4];
     NJS_POINT2 pos[4];
@@ -53,7 +53,7 @@ void TScreenFade::render() {
     TCameraCtrl::restore_saved_view();
 }
 
-TScreenFadeOut::TScreenFadeOut(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
+TFadeOut::TFadeOut(TObject *parent, void (*callback)(TObject *)) : TFade(tl_fade) {
     this->callback = callback;
     alpha = 0.0f;
     color.r = 0;
@@ -61,9 +61,9 @@ TScreenFadeOut::TScreenFadeOut(TObject *parent, void (*callback)(TObject *)) : T
     color.b = 0;
 }
 
-TScreenFadeOut::~TScreenFadeOut() {}
+TFadeOut::~TFadeOut() {}
 
-void TScreenFadeOut::run_task() {
+void TFadeOut::run_task() {
     this->alpha += 8.0f;
     if (this->alpha >= 255.0f) {
         this->alpha = 255.0f;
@@ -74,7 +74,7 @@ void TScreenFadeOut::run_task() {
     }
 }
 
-TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
+TFadeIn::TFadeIn(TObject *parent, void (*callback)(TObject *)) : TFade(tl_fade) {
     this->callback = callback;
     alpha = 255.0f;
     color.r = 0;
@@ -82,9 +82,9 @@ TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TSc
     color.b = 0;
 }
 
-TScreenFadeIn::~TScreenFadeIn() {}
+TFadeIn::~TFadeIn() {}
 
-void TScreenFadeIn::run_task() {
+void TFadeIn::run_task() {
     this->alpha -= 8.0f;
     if (this->alpha <= 0.0f) {
         this->alpha = 0.0f;
@@ -95,8 +95,7 @@ void TScreenFadeIn::run_task() {
     }
 }
 
-TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade *fade), s32 viewport_index)
-    : TScreenFade(parent) {
+TFadeRed::TFadeRed(TObject *parent, void (*callback)(TFadeRed *fade), s32 viewport_index) : TFade(parent) {
     this->callback = callback;
     alpha = 0.0f;
     color.g = 0;
@@ -105,11 +104,11 @@ TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade 
     this->viewport_index = viewport_index;
 }
 
-TDeathTintFade::~TDeathTintFade() {
+TFadeRed::~TFadeRed() {
     TWindowCtrlMain::set_fill_color(viewport_index, 0);
 }
 
-void TDeathTintFade::run_task() {
+void TFadeRed::run_task() {
     alpha += 2.0f;
     if (alpha >= 128.0f) {
         alpha = 128.0f;
@@ -122,7 +121,7 @@ void TDeathTintFade::run_task() {
     TWindowCtrlMain::set_fill_color(viewport_index, packed_color);
 }
 
-void TDeathTintFade::render() {}
+void TFadeRed::render() {}
 
 TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, u8 c3, u8 c0, u8 c1, u8 c2)
     : TObject(parent) {
@@ -173,34 +172,34 @@ s32 TColorOverlayFade::lerp_color(f32 t) {
            ((s32)__fmadds(t, (f32)(target_color[3] - a0), (f32)a0) & 0xFF);
 }
 
-TScreenFadeController::TScreenFadeController(TObject *parent) : TObject(parent) {
-    screen_fade_controller = this;
+TFadeCtrl::TFadeCtrl(TObject *parent) : TObject(parent) {
+    fade_ctrl = this;
     mode = MODE_IDLE;
 }
 
-TScreenFadeController::~TScreenFadeController() {
-    screen_fade_controller = NULL;
+TFadeCtrl::~TFadeCtrl() {
+    fade_ctrl = NULL;
 }
 
-TScreenFadeController::mode_id get_screen_fade_mode() {
-    if (screen_fade_controller != NULL) {
-        return screen_fade_controller->mode;
+TFadeCtrl::mode_id get_fade_ctrl_mode() {
+    if (fade_ctrl != NULL) {
+        return fade_ctrl->mode;
     }
-    return TScreenFadeController::MODE_IDLE;
+    return TFadeCtrl::MODE_IDLE;
 }
 
 void TLobby::set_fade_params(void (*callback)()) {
-    if (screen_fade_controller != NULL) {
-        screen_fade_controller->callback = callback;
-        screen_fade_controller->alpha = 255.0f;
-        screen_fade_controller->color.r = 0;
-        screen_fade_controller->color.g = 0;
-        screen_fade_controller->color.b = 0;
-        screen_fade_controller->mode = TScreenFadeController::MODE_FADE_IN;
+    if (fade_ctrl != NULL) {
+        fade_ctrl->callback = callback;
+        fade_ctrl->alpha = 255.0f;
+        fade_ctrl->color.r = 0;
+        fade_ctrl->color.g = 0;
+        fade_ctrl->color.b = 0;
+        fade_ctrl->mode = TFadeCtrl::MODE_FADE_IN;
     }
 }
 
-void TScreenFadeController::step_fade_opacity_decrease() {
+void TFadeCtrl::step_fade_opacity_decrease() {
     alpha -= 8.0f;
     if (alpha <= 0.0f) {
         alpha = 0.0f;
@@ -212,17 +211,17 @@ void TScreenFadeController::step_fade_opacity_decrease() {
 }
 
 void init_fadeout_state(void (*callback)()) {
-    if (screen_fade_controller != NULL) {
-        screen_fade_controller->callback = callback;
-        screen_fade_controller->alpha = 0.0f;
-        screen_fade_controller->color.r = 0;
-        screen_fade_controller->color.g = 0;
-        screen_fade_controller->color.b = 0;
-        screen_fade_controller->mode = TScreenFadeController::MODE_FADE_OUT;
+    if (fade_ctrl != NULL) {
+        fade_ctrl->callback = callback;
+        fade_ctrl->alpha = 0.0f;
+        fade_ctrl->color.r = 0;
+        fade_ctrl->color.g = 0;
+        fade_ctrl->color.b = 0;
+        fade_ctrl->mode = TFadeCtrl::MODE_FADE_OUT;
     }
 }
 
-void TScreenFadeController::step_fade_opacity_increase() {
+void TFadeCtrl::step_fade_opacity_increase() {
     alpha += 8.0f;
     if (alpha >= 255.0f) {
         alpha = 255.0f;
@@ -233,7 +232,7 @@ void TScreenFadeController::step_fade_opacity_increase() {
     }
 }
 
-void TScreenFadeController::tick_fade_counter() {
+void TFadeCtrl::tick_fade_counter() {
     alpha += 1.0f;
     if (alpha >= 128.0f) {
         alpha = 128.0f;
@@ -244,7 +243,7 @@ void TScreenFadeController::tick_fade_counter() {
     }
 }
 
-void TScreenFadeController::run_task() {
+void TFadeCtrl::run_task() {
     switch (mode) {
     case MODE_FADE_IN:
         step_fade_opacity_decrease();
@@ -259,7 +258,7 @@ void TScreenFadeController::run_task() {
     }
 }
 
-void TScreenFadeController::render() {
+void TFadeCtrl::render() {
     NJS_POINT2COL q;
     NJS_COLOR col[4];
     NJS_POINT2 pos[4];

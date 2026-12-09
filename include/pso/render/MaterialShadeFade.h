@@ -5,10 +5,10 @@
 
 // An enemy body fade in two stages over phase 0..2: the colour offset rises from
 // black to full shade over 0..1, then the alpha offset rises over 1..2.
-class MaterialShadeFade : public MaterialColorFade {
+class TDarkAlpha : public TFadeBase {
 public:
-    MaterialShadeFade();
-    virtual ~MaterialShadeFade();
+    TDarkAlpha();
+    virtual ~TDarkAlpha();
     virtual void set_flags_and_apply_damage_color();
     virtual s32 decay_value_toward_floor();
     virtual void set_rate_from_divisor(s32);

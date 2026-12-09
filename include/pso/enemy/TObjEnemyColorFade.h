@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/render/MaterialColorFade.h"
 
-class TObjEnemyColorFade : public MaterialColorFade {
+class TAppearAlpha : public TFadeBase {
 public:
-    TObjEnemyColorFade();
-    virtual ~TObjEnemyColorFade();
+    TAppearAlpha();
+    virtual ~TAppearAlpha();
     virtual void set_rate_from_divisor(s32);
     virtual void reset_color();
     virtual void reset_obstruction_fade();
@@ -25,7 +25,7 @@ public:
     f32 value;
 };
 
-LAYOUT_ASSERT(FadeValueOffset, offsetof(TObjEnemyColorFade, value) == 0x18);
-LAYOUT_ASSERT(FadeValueSize, sizeof(TObjEnemyColorFade) == 0x1c);
+LAYOUT_ASSERT(FadeValueOffset, offsetof(TAppearAlpha, value) == 0x18);
+LAYOUT_ASSERT(FadeValueSize, sizeof(TAppearAlpha) == 0x1c);
 
 #endif

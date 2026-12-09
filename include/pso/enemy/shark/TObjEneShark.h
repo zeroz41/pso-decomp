@@ -41,7 +41,7 @@ public:
     void set_model_variant(s32);
     void apply_clamped_mode_param();
 
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     TAttackTraceStrip *attack_trails[2]; // fed the sampled attack-motion points by update_attack_trail
     RenderFadeState camera_fades[4];
 };

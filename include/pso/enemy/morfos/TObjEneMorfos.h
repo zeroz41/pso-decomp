@@ -122,8 +122,8 @@ struct TObjEneMorfos : public TObjEneDD_ST {
     f32 wall_chance;       // check_low_hp_trigger's roll for raising the wall (flag 0x10)
     f32 burst_chance;      // try_enter_low_hp_state's roll for the burst (STATE_ROTATING_PROJECTILE_BURST)
     s32 can_walk;          // variant <= 0
-    MaterialShadeFade body_fade;
-    TObjEnemyColorFade wall_fade; // draw_body fades the wall model with it
+    TDarkAlpha body_fade;
+    TAppearAlpha wall_fade; // draw_body fades the wall model with it
     RenderFadeState part_fades[4];
     TParticleCtrl *burst_emitter; // the burst's charge particles
     Vec node_points[2];           // record_camera_path_point stores two model nodes here

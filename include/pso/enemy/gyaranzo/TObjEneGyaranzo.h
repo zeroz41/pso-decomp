@@ -80,7 +80,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     s32 fragment_cooldown; // frames until the next spawn_hit_fragments
     u32 target_ids[4];     // select_targets, nearest first
     s32 target_count;
-    TObjEnemyColorFade appear_fade;
+    TAppearAlpha appear_fade;
     RenderFadeState camera_fades[4]; // one per camera (render indexes it by camera mode)
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();

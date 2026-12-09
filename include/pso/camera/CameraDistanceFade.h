@@ -9,7 +9,7 @@
 // fade_distance from it (color.a runs from 0, opaque, down to -1, gone),
 // and draws it with its own constant material colour. The laser fences and
 // the containers keep one as a member.
-class CameraDistanceFade : public MaterialColorFade {
+class CameraDistanceFade : public TFadeBase {
 public:
     CameraDistanceFade();
     virtual ~CameraDistanceFade();

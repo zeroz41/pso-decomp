@@ -226,7 +226,7 @@ TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texli
     fade_out_time = 150;
     ring = NULL;
     instance = this;
-    new TScreenFadeIn(tl_00, TItemReverseTechPart2::destroy_and_flag);
+    new TFadeIn(tl_00, TItemReverseTechPart2::destroy_and_flag);
 }
 
 TItemReverseTechPart1::~TItemReverseTechPart1() {}

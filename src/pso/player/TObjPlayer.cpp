@@ -4564,7 +4564,7 @@ void TObjPlayer::stop_battle() {
     this->set_return_destination(PLAYER_RETURN_MEDICAL_CENTER);
 }
 
-void complete_deferred_player_death(TDeathTintFade *fade) {
+void complete_deferred_player_death(TFadeRed *fade) {
     u8 lvl;
     s16 aim;
     u16 attacker_kind;

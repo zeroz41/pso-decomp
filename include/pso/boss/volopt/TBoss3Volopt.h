@@ -111,7 +111,7 @@ struct TBoss3Volopt : public TObjEnemyCustom {
         PHASE1_STEP_FIGHT = 1,          // select_phase1_attack until every P01 is broken
         PHASE1_STEP_START_SHAKE = 2,    // camera shake and rumble; the P01s stop and the core dies
         PHASE1_STEP_SHAKE = 3,          // 150 frames of particles around the room
-        PHASE1_STEP_START_FADE_OUT = 4, // creates the TBoss3VoloptFadeOut
+        PHASE1_STEP_START_FADE_OUT = 4, // creates the TFadeWhiteOut
         PHASE1_STEP_WAIT_FADE_OUT = 5,
     };
 

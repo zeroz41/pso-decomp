@@ -90,7 +90,7 @@ void THunterGuildSeqOnline_Client::close_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         switch (exit_action) {
         case HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE: {
-            new TScreenFadeOut(tl_00, end_online_quest);
+            new TFadeOut(tl_00, end_online_quest);
             set_shop_slot_active(player->get_entity_id());
             break;
         }
@@ -351,19 +351,19 @@ void THunterGuildSeqOffline::close_window() {
     case HUNTER_GUILD_OFFLINE_EXIT_CLOSE:
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_NONE:
-        new TScreenFadeOut(tl_00, end_offline_quest);
+        new TFadeOut(tl_00, end_offline_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE:
-        new TScreenFadeOut(tl_00, start_offline_file_quest);
+        new TFadeOut(tl_00, start_offline_file_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_MEMCARD_DOWNLOAD:
-        new TScreenFadeOut(tl_00, TQuestListVM::start_memcard_download_quest);
+        new TFadeOut(tl_00, TQuestListVM::start_memcard_download_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE_REFRESH:
-        new TScreenFadeOut(tl_00, start_offline_file_refresh_quest);
+        new TFadeOut(tl_00, start_offline_file_refresh_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     }
