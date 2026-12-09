@@ -451,7 +451,7 @@ void cleanup_online_lobby_scene(void) {
         render_tick();
         i += 1;
     } while (i < 30);
-    cleanup();
+    NetworkDisconnect();
     if (online_connect_result == CONNECT_RESULT_OK) {
         run_area_scene_cleanup(&floor_transition_state);
     }

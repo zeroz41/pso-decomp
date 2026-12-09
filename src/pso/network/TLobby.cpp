@@ -907,7 +907,7 @@ void TLobby::run_task() {
         update_network_wait_icon();
     }
     r = query_task_active();
-    if (protocol_instance->m_is_invalid_packet != 0 || get_link_status() == 0 || r < 0) {
+    if (protocol_instance->m_is_invalid_packet != 0 || CableConnectCheck() == 0 || r < 0) {
         protocol_instance->m_is_invalid_packet = 0;
         close_windows_and_reset();
         if (r < 0) {

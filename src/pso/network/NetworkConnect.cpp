@@ -329,7 +329,7 @@ void get_link_state(s16 *state, s16 *reason) {
     *reason = status.error;
 }
 
-s32 disconnect_network(void) {
+s32 TelephoneDisconnect(void) {
     NetWaitParam stop;
 
     if (lobby_net_session_id != -1) {
@@ -630,11 +630,11 @@ connect_result init_network_and_connect() {
     return connect_with_any_phone_number(ppp_init());
 }
 
-void cleanup() {
+void NetworkDisconnect() {
     if (net_session_mode != NET_SESSION_MODEM) {
         disconnect_lan();
     } else {
-        disconnect_network();
+        TelephoneDisconnect();
     }
     if (connect_pending_flags & CONNECT_PENDING_AVETCP) {
         avetcp_term();
@@ -646,7 +646,7 @@ void cleanup() {
     }
 }
 
-int get_link_status() {
+int CableConnectCheck() {
     NetLinkStatus link;
     if (net_session_mode == NET_SESSION_MODEM) {
         if (ppp_stat(&link) < 0) {
