@@ -5,7 +5,7 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecJelin : public TTecCircle {
+struct TTecJelin : public TTecBomb {
     TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level);
     TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecJelin();

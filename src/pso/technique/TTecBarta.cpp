@@ -69,7 +69,7 @@ static const TechniqueEmitterSourceTable barta_emitter_bands[TECHNIQUE_LEVEL_TIE
 const char *TTecBarta::class_name = "TTecBarta";
 struct TechniqueParticleEmitter;
 
-void TTecCircle::apply_technique_to_area_targets() {
+void TTecBomb::apply_technique_to_area_targets() {
     TechniqueContactList *list;
     s32 i;
     TObjAction *target;

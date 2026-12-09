@@ -21,7 +21,7 @@
 
 const char *tec_jelin_class_name_ptr = "TTecJelin";
 
-TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     s32 r;
     m_name = tec_jelin_class_name_ptr;
     has_targets = 0;
@@ -55,7 +55,7 @@ TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
     }
 }
 
-TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
+TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecBomb(source, pos, level) {
     s32 r;
     m_name = tec_jelin_class_name_ptr;
     has_targets = 1;

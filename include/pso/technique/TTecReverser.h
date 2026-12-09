@@ -7,7 +7,7 @@
 
 struct TechniqueParams;
 
-struct TTecReverser : public TTecCircle {
+struct TTecReverser : public TTecBomb {
     TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level);
     virtual ~TTecReverser();
     // Takes speed and lifetime from the parameters and adds the level to their power.

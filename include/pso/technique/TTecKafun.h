@@ -5,7 +5,7 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/technique/TTecCircle.h"
 
-struct TTecKafun : public TTecCircle {
+struct TTecKafun : public TTecBomb {
     virtual ~TTecKafun();
     virtual void apply_to_target(TObjAction *);
     f32 hit_value;           // apply_to_target passes it with hit_kind to the target

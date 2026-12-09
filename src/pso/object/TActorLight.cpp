@@ -214,8 +214,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjColli *tar
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_technique_contact(TObjColli *target, CollisionBody *body,
-                                                              TObjBase *player) {
+TechniqueContactList *TTecBomb::find_area_technique_contact(TObjColli *target, CollisionBody *body, TObjBase *player) {
     Vec pos;
     f32 range;
     TObjPlayer *pd;
@@ -249,7 +248,7 @@ TechniqueContactList *TTecCircle::find_area_technique_contact(TObjColli *target,
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player) {
+TechniqueContactList *TTecBomb::collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player) {
     Vec pos;
     TObjColli *e;
     TObjPlayer *pd;
@@ -309,11 +308,11 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjColli *target, Colli
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_contact(TObjBase *player) {
+TechniqueContactList *TTecBomb::find_area_contact(TObjBase *player) {
     return find_area_technique_contact(collidable, &collisionBody, player);
 }
 
-TechniqueContactList *TTecCircle::collect_body_contacts_for_target(TObjBase *player) {
+TechniqueContactList *TTecBomb::collect_body_contacts_for_target(TObjBase *player) {
     return collect_body_contacts(collidable, &collisionBody, player);
 }
 

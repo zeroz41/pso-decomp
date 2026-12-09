@@ -10,7 +10,7 @@ class TTelepipeEffect;
 
 // The telepipe technique: places a pipe (field + visual) near its caster and, once a player
 // selects it, warps everyone back to the city. Field names below follow their use.
-struct TTecLuker : public TTecCircle {
+struct TTecLuker : public TTecBomb {
     // phase: run_task's steps from placing the pipe to the warp.
     enum phase_id {
         PHASE_PLACING = 0, // setup_telepipe_field once a spot is found

@@ -169,7 +169,7 @@ void TTecLuker::reset_visit_counts_on_floor_free() {
     }
 }
 
-TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     m_name = name;
     phase = PHASE_PLACING;
     warp_frames = 0;

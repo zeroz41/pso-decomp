@@ -21,7 +21,7 @@
 
 const char *TTecZarua::name = "TTecZarua";
 
-TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     s32 r;
     m_name = name;
     has_targets = 0;
@@ -55,7 +55,7 @@ TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
     }
 }
 
-TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
+TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecBomb(source, pos, level) {
     s32 r;
     m_name = name;
     has_targets = 1;

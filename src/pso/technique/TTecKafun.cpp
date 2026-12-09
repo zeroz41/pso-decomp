@@ -14,7 +14,7 @@
 const char *tec_kafun_class_name_ptr = "TTecKafun";
 
 TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect, s32 level, f32 value, f32 radius)
-    : TTecCircle(source, pos, pos, level) {
+    : TTecBomb(source, pos, pos, level) {
     this->m_name = tec_kafun_class_name_ptr;
     this->hit_value = value;
     this->hit_kind = kind;
@@ -31,7 +31,7 @@ TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect
 
 TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect, s32 second_effect, s32 level,
                      f32 value, f32 radius)
-    : TTecCircle(source, pos, pos, level) {
+    : TTecBomb(source, pos, pos, level) {
     this->m_name = tec_kafun_class_name_ptr;
     this->hit_value = value;
     this->hit_kind = kind;

@@ -5,7 +5,7 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/technique/TTecCircle.h"
 
-struct TTecGrants : public TTecCircle {
+struct TTecGrants : public TTecBomb {
     TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level);
     virtual ~TTecGrants();
     virtual void apply_to_target(TObjAction *);

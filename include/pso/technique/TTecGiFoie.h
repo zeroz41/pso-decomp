@@ -29,7 +29,7 @@ public:
 
 LAYOUT_ASSERT(TTecGiFoieFlame_size, sizeof(TTecGiFoieFlame) == 0x4C);
 
-struct TTecGiFoie : public TTecCircle {
+struct TTecGiFoie : public TTecBomb {
     static const char *name;
     TTecGiFoie(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecGiFoie();

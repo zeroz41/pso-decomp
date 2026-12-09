@@ -5,7 +5,7 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecRaFoie : public TTecCircle {
+struct TTecRaFoie : public TTecBomb {
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void run_task();
     virtual void play_cast_sound();

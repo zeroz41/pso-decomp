@@ -70,7 +70,7 @@ void TTecResta::play_launch_sound() {
     }
 }
 
-TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 ang;
     s32 i;
     s32 j;

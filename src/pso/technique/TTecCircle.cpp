@@ -16,7 +16,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
+TTecBomb::TTecBomb(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     VecCopy(&this->target, target);
@@ -64,7 +64,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
     }
 }
 
-TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
+TTecBomb::TTecBomb(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     this->target.x = 0.0f;
@@ -114,13 +114,13 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     }
 }
 
-TTecCircle::~TTecCircle() {
+TTecBomb::~TTecBomb() {
     if (this->collidable != NULL) {
         free_collision_body_parts(this->collidable);
     }
 }
 
-void TTecCircle::run_task() {
+void TTecBomb::run_task() {
     switch (this->state) {
     case STATE_TRAVELLING:
         move_toward_target();
@@ -132,11 +132,11 @@ void TTecCircle::run_task() {
     }
 }
 
-void TTecCircle::move_toward_target() {
+void TTecBomb::move_toward_target() {
     approach_vector_fixed_distance(&this->position, &this->target, &this->position, this->speed);
 }
 
-void TTecCircle::count_if_within_range() {
+void TTecBomb::count_if_within_range() {
     Vec diff;
     diff.x = this->position.x - this->target.x;
     diff.y = this->position.y - this->target.y;
@@ -146,7 +146,7 @@ void TTecCircle::count_if_within_range() {
     }
 }
 
-void TTecCircle::tick_lifetime() {
+void TTecBomb::tick_lifetime() {
     this->state = STATE_SPREAD;
     this->age = (this->age + 1);
     if ((f32)this->age > this->lifetime) {
@@ -154,7 +154,7 @@ void TTecCircle::tick_lifetime() {
     }
 }
 
-void TTecCircle::render() {
+void TTecBomb::render() {
     Vec full_scale = { 50.0f, 50.0f, 50.0f }; // the scale it grows to once it has arrived
     switch (this->state) {
     case STATE_TRAVELLING:

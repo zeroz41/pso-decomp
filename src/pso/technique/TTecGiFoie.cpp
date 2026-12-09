@@ -54,7 +54,7 @@ static const u8 orbit_counts[TECHNIQUE_LEVEL_TIER_COUNT] = { 1, 1, 1, 2, 2, 3 };
 
 void TTecGiFoie::render() {}
 
-TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 i;
     s32 j;
     s32 k;

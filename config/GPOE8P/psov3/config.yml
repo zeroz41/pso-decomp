@@ -3082,7 +3082,7 @@ force_active:
   - __vt__11TQuadSprite
   - __vt__13TQuestManager
   - __vt__11TTecAntiEff
-  - __vt__10TTecCircle
+  - __vt__8TTecBomb
   - __vt__15TTecGrantsFlash
   - __vt__11TActorLight
   - __vt__14TFireExplosion
@@ -5002,7 +5002,7 @@ force_active:
   - close_with_callback__22TChallenge4PItemSelectFv
   - cmicon_instance
   - collect_beam_targets__16TObjEneNanoDragoFv
-  - collect_body_contacts__10TTecCircleFP9TObjColliP13CollisionBodyP8TObjBase
+  - collect_body_contacts__8TTecBombFP9TObjColliP13CollisionBodyP8TObjBase
   - collect_candidate_players__12TBoss3VoloptFv
   - collect_hit_targets__12TPhotonGollaFv
   - collect_node_matrices__16TObjEneRe7BeruraFP10NJS_OBJECTl
@@ -5151,7 +5151,7 @@ force_active:
   - count_card_layout_entries__Fl
   - count_empty_slots__16SymbolChatPresetFv
   - count_flags__12TAdTimeSetGCFv
-  - count_if_within_range__10TTecCircleFv
+  - count_if_within_range__8TTecBombFv
   - count_matching_values__11TBoss6Type2Fll
   - count_players_in_warp_radius__25TObjCityMainWarpChallengeFv
   - count_plist_strips_by_texture__15StripBufferPairFPsl
@@ -5878,7 +5878,7 @@ force_active:
   - send_6xB2_play_sound__FP16G_PlaySound_6xB2
   - find_active_pad_rumble_effect_by_id__FPCv
   - find_archive_entry__FP7SjChunkPCcPCcP7SjChunk
-  - find_area_technique_contact__10TTecCircleFP9TObjColliP13CollisionBodyP8TObjBase
+  - find_area_technique_contact__8TTecBombFP9TObjColliP13CollisionBodyP8TObjBase
   - find_attack_target__13TObjEneMe1GeeFPff
   - find_cached_glyph__FUs
   - find_chain_targets__11TTecGiZondeFv
@@ -14012,7 +14012,7 @@ force_active:
   - run_task__15TNpcTalkTriggerFv
   - run_task__13TQuestManagerFv
   - run_task__11TTecAntiEffFv
-  - run_task__10TTecCircleFv
+  - run_task__8TTecBombFv
   - run_task__15TTecGrantsFlashFv
   - run_task__16TTecGrantsEffectFv
   - run_task__19TDelayedSoundEffectFv
@@ -15342,7 +15342,7 @@ force_active:
   - wait_for_item_window__18TCheckRoomSequenceFv
   - noop_state_15__18TCheckRoomSequenceFv
   - noop_state_14__18TCheckRoomSequenceFv
-  - move_toward_target__10TTecCircleFv
+  - move_toward_target__8TTecBombFv
   - sync_collision_radius__19TTecPlayerInfluenceFv
   - update_symbol_chat_window__11TWindowChatFv
   - update_word_select_window__11TWindowChatFv

@@ -6,7 +6,7 @@
 
 class TParticleCtrl;
 
-struct TTecRaZonde : public TTecCircle {
+struct TTecRaZonde : public TTecBomb {
     TTecRaZonde(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecRaZonde();
     virtual void spawn_effects(Vec *pos);

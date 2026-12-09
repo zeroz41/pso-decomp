@@ -79,7 +79,7 @@ const GrantsEffectSet technique_effect_entry_table[TECHNIQUE_LEVEL_TIER_COUNT] =
 const char *tec_grants_class_name = "TTecGrants";
 
 TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_list, s32 level)
-    : TTecCircle(owner, origin, level) {
+    : TTecBomb(owner, origin, level) {
     m_name = tec_grants_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);

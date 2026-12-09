@@ -100,7 +100,7 @@ void TTecShoot::dispatch_technique_contact(s32) {
 }
 
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level)
-    : TTecCircle(owner, origin, level) {
+    : TTecBomb(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
     this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
     this->apply_params(&this->params, level);

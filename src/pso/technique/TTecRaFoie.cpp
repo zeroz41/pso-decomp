@@ -58,7 +58,7 @@ extern const NJS_ARGB rafoie_fade_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 #include <ginja/GinjaMaterial.h>
 
 TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level)
-    : TTecCircle(source, origin, origin, level) {
+    : TTecBomb(source, origin, origin, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     bursts_in_place = 0;
@@ -73,7 +73,7 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s3
     play_cast_sound();
 }
 
-TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
+TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecBomb(source, origin, pos, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     clear_target_cursor_list(&m_targets);

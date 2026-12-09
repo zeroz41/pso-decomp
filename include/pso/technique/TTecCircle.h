@@ -10,17 +10,17 @@ struct TechniqueContactList;
 
 // Base of the area techniques: TTecGrants, TTecJelin, TTecZarua, TTecReverser, TTecRaBarta,
 // TTecRaFoie, TTecRaZonde, TTecGiFoie, TTecLuker and TTecKafun derive from it.
-class TTecCircle : public TEffect {
+class TTecBomb : public TEffect {
 public:
-    // TTecCircle's use of TEffect::state.
+    // TTecBomb's use of TEffect::state.
     enum state_id {
         STATE_TRAVELLING = 0, // move_toward_target until it is within one step of the target
         STATE_SPREAD = 1,     // tick_lifetime; render grows it to full scale
     };
 
-    TTecCircle(TObjBase *source, Vec *pos, s32 level);
-    TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level);
-    virtual ~TTecCircle();
+    TTecBomb(TObjBase *source, Vec *pos, s32 level);
+    TTecBomb(TObjBase *source, Vec *pos, Vec *target, s32 level);
+    virtual ~TTecBomb();
     virtual void apply_to_target(TObjAction *);
     virtual void tick_lifetime();
     virtual void spawn_effects(Vec *pos);
@@ -47,6 +47,6 @@ public:
     TObjColli *collidable;
 };
 
-LAYOUT_ASSERT(TTecCircleSize, sizeof(TTecCircle) == 0xEC);
+LAYOUT_ASSERT(TTecBombSize, sizeof(TTecBomb) == 0xEC);
 
 #endif

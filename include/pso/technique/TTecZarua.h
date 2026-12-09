@@ -5,7 +5,7 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecZarua : public TTecCircle {
+struct TTecZarua : public TTecBomb {
     static const char *name;
     TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level);
     TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level);

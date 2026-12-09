@@ -6,7 +6,7 @@
 
 class TParticleCtrl;
 
-struct TTecRaBarta : public TTecCircle {
+struct TTecRaBarta : public TTecBomb {
     TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level);
     TTecRaBarta(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecRaBarta();
