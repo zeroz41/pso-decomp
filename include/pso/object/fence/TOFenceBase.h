@@ -4,8 +4,8 @@
 #include "pso/object/base/TObjMapObject.h"
 
 // The base of the fences (TOFenceAncient01-04): a map object that opens
-// when a player comes near or a floor switch is set (TOFenceBase::TRIGGER_PLAYER_NEAR or TOFenceBase::TRIGGER_SWITCH).
-class TOFenceBase : public TOBase {
+// when a player comes near or a floor switch is set (TOFence::TRIGGER_PLAYER_NEAR or TOFence::TRIGGER_SWITCH).
+class TOFence : public TOBase {
 public:
     // trigger_mode: what opens the fence.
     enum trigger_id {
@@ -14,14 +14,14 @@ public:
         TRIGGER_SWITCH = 2,      // switch_id set
     };
 
-    // TOFenceBase's object_state, set by open and close.
+    // TOFence's object_state, set by open and close.
     enum state_id {
         STATE_CLOSED = 0,
         STATE_OPEN = 1,
     };
 
-    TOFenceBase(TObject *parent);
-    virtual ~TOFenceBase();
+    TOFence(TObject *parent);
+    virtual ~TOFence();
     virtual void run_task();
     virtual void render();
     // trigger_mode's condition met / lost: the fences drop or raise their
@@ -44,6 +44,6 @@ public:
     s32 texture_variant;
 };
 
-LAYOUT_ASSERT(TOFenceBaseSize, sizeof(TOFenceBase) == 0xD8);
+LAYOUT_ASSERT(TOFenceSize, sizeof(TOFence) == 0xD8);
 
 #endif

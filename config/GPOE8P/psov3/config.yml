@@ -2847,7 +2847,7 @@ force_active:
   - __vt__11TOBoss4Bird
   - __vt__11TOBoss4Rock
   - __vt__11TODragonfly
-  - __vt__11TOFenceBase
+  - __vt__7TOFence
   - __vt__11TOKeyCave01
   - __vt__11TOVS2Wall01
   - __vt__11TObjControl
@@ -4797,7 +4797,7 @@ force_active:
   - check_target__17TObjEneMe1CanadinFv
   - check_target_collision__16TBoss3VoloptCoreFv
   - check_team_balance__17TPlayerBattleCtrlFl
-  - check_trigger__11TOFenceBaseFv
+  - check_trigger__7TOFenceFv
   - check_sound_admission__FPC3Vecl
   - action_palette_tag_matches__FPC6gc_tagUcUc
   - get_gender__25LobbyPlayerActionProviderFv
@@ -4940,7 +4940,7 @@ force_active:
   - clear_thread_state__12TQuestThreadFv
   - start_rumble__12TBoss1DragonFv
   - cloneModelHierarchy__12TBoss1DragonFP10NJS_OBJECTP10NJS_OBJECTPv
-  - close__11TOFenceBaseFv
+  - close__7TOFenceFv
   - close__12TQuestListVMFv
   - close__16TOFenceAncient01Fv
   - close__16TOFenceAncient02Fv
@@ -8417,7 +8417,7 @@ force_active:
   - online_floor_map_variation_dimension_table
   - onlineending_dat_model_names
   - onlineending_dat_motion_names
-  - open__11TOFenceBaseFv
+  - open__7TOFenceFv
   - open__16TOFenceAncient01Fv
   - open__16TOFenceAncient02Fv
   - open__16TOFenceAncient03Fv
@@ -15861,7 +15861,7 @@ force_active:
   - update_death_sequence__15TBoss3VoloptP02Fv
   - update_death_state__11TObjEneMojaFv
   - remove_from_instance_list__14TObjEneBm5WolfFv
-  - update_demo__11TOFenceBaseFv
+  - update_demo__7TOFenceFv
   - update_demo__12TODoorCave01Fv
   - update_demo__12TODoorCave02Fv
   - update_demo__12TODoorCave03Fv
@@ -16358,7 +16358,7 @@ force_active:
   - update_trails__11TItemWeaponFv
   - update_transition__11TItemMagSubFv
   - update_transition_state__21TAdMultiSelGameModeGCFv
-  - update_trigger__11TOFenceBaseFv
+  - update_trigger__7TOFenceFv
   - update_unlock_flags__16TObjCityMainWarpFv
   - update_velocity_and_snap__21TObjEneRe7BeruraPunchFv
   - update_visibility__21TWindowSubAreaMapDispFv

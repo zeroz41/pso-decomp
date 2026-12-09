@@ -9,7 +9,7 @@ struct NJS_TEXLIST;
 struct BmlResource;
 
 // The Ruins' 4x4 fence (fd_obj_n_saku_4x4).
-struct TOFenceAncient03 : public TOFenceBase {
+struct TOFenceAncient03 : public TOFence {
     TOFenceAncient03(TObject *parent, ObjectSetData *set_data);
     virtual ~TOFenceAncient03();
     virtual void open();
