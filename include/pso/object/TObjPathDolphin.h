@@ -1,18 +1,18 @@
-#ifndef PSO_OBJECT_TOBJJUNGLEBIRD_H
-#define PSO_OBJECT_TOBJJUNGLEBIRD_H
+#ifndef PSO_OBJECT_TOBJPATHDOLPHIN_H
+#define PSO_OBJECT_TOBJPATHDOLPHIN_H
 #include "types.h"
 #include "pso/object/lobby/TObjPathObj.h"
 
 struct NJS_OBJECT;
 struct NJS_MOTION;
 
-class TObjJungleBird : public TObjPathObj {
+class TObjPathDolphin : public TObjPathObj {
 public:
-    TObjJungleBird(TObject *parent, ObjectSetData *set_data);
+    TObjPathDolphin(TObject *parent, ObjectSetData *set_data);
     static TObjBase *create(ObjectSetData *set_data);
     static void load_static_resource();
     static void destroy_instance();
-    virtual ~TObjJungleBird();
+    virtual ~TObjPathDolphin();
     s32 initialize_path();
     s32 update_path_steering();
     virtual void update();
@@ -30,6 +30,6 @@ public:
     s32 profile; // index into the path profiles, set_params[0] clamped
 };
 
-LAYOUT_ASSERT(TObjJungleBird_size, sizeof(TObjJungleBird) == 0xCC);
+LAYOUT_ASSERT(TObjPathDolphin_size, sizeof(TObjPathDolphin) == 0xCC);
 
 #endif

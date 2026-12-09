@@ -1,20 +1,20 @@
-#ifndef PSO_OBJECT_TOBJSEABEDDOLPHIN_H
-#define PSO_OBJECT_TOBJSEABEDDOLPHIN_H
+#ifndef PSO_OBJECT_TOBJPATHEBI_H
+#define PSO_OBJECT_TOBJPATHEBI_H
 #include "types.h"
 #include "pso/object/lobby/TObjPathObj.h"
 
 struct NJS_OBJECT;
 struct NJS_MOTION;
 
-class TObjSeabedDolphin : public TObjPathObj {
+class TObjPathEbi : public TObjPathObj {
 public:
-    TObjSeabedDolphin(TObject *parent, ObjectSetData *set_data);
+    TObjPathEbi(TObject *parent, ObjectSetData *set_data);
     static TObjBase *create(ObjectSetData *set_data);
     static void load_static_resource();
     static void destroy_instance();
-    virtual ~TObjSeabedDolphin();
+    virtual ~TObjPathEbi();
     s32 initialize_path();
-    s32 update_path_steering();
+    s32 update_path_follow_rotation(const EbiPathProfile *profile, f32 frame);
     virtual void update();
     virtual void draw();
     NJS_OBJECT *model;
@@ -30,6 +30,6 @@ public:
     s32 profile; // index into the path profiles, set_params[0] clamped
 };
 
-LAYOUT_ASSERT(TObjSeabedDolphin_size, sizeof(TObjSeabedDolphin) == 0xCC);
+LAYOUT_ASSERT(TObjPathEbi_size, sizeof(TObjPathEbi) == 0xCC);
 
 #endif

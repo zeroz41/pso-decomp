@@ -16,7 +16,7 @@ struct PathProfile {
     s32 turn_step;
 };
 
-// TObjJungleEbi's rows add flags: update_path_follow_rotation only steers while bit 0 is set.
+// TObjPathEbi's rows add flags: update_path_follow_rotation only steers while bit 0 is set.
 struct EbiPathProfile {
     s32 path_motion;
     f32 path_speed;

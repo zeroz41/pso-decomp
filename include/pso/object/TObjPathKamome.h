@@ -1,20 +1,20 @@
-#ifndef PSO_OBJECT_TOBJJUNGLEEBI_H
-#define PSO_OBJECT_TOBJJUNGLEEBI_H
+#ifndef PSO_OBJECT_TOBJPATHKAMOME_H
+#define PSO_OBJECT_TOBJPATHKAMOME_H
 #include "types.h"
 #include "pso/object/lobby/TObjPathObj.h"
 
 struct NJS_OBJECT;
 struct NJS_MOTION;
 
-class TObjJungleEbi : public TObjPathObj {
+class TObjPathKamome : public TObjPathObj {
 public:
-    TObjJungleEbi(TObject *parent, ObjectSetData *set_data);
+    TObjPathKamome(TObject *parent, ObjectSetData *set_data);
     static TObjBase *create(ObjectSetData *set_data);
     static void load_static_resource();
     static void destroy_instance();
-    virtual ~TObjJungleEbi();
+    virtual ~TObjPathKamome();
     s32 initialize_path();
-    s32 update_path_follow_rotation(const EbiPathProfile *profile, f32 frame);
+    s32 update_path_steering();
     virtual void update();
     virtual void draw();
     NJS_OBJECT *model;
@@ -27,9 +27,10 @@ public:
     s32 path_pitch;
     s32 path_roll; // banks into turns, up to 45 degrees
     s32 roll_speed;
-    s32 profile; // index into the path profiles, set_params[0] clamped
+    s32 profile;   // index into the path profiles, set_params[0] clamped
+    s32 cry_delay; // frames to the next cry, 150 to 270
 };
 
-LAYOUT_ASSERT(TObjJungleEbi_size, sizeof(TObjJungleEbi) == 0xCC);
+LAYOUT_ASSERT(TObjPathKamome_size, sizeof(TObjPathKamome) == 0xD0);
 
 #endif
