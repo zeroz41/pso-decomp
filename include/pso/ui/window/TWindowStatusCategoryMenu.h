@@ -9,10 +9,10 @@ struct TWindowSubStatusDisp;
 
 // Opened by TWindowMainMenu::create_submenu (case 25): a three-entry category menu (messages 266-268)
 // over a TWindowSubStatusDisp page window that follows the selected entry.
-class TWindowStatusCategoryMenu : public TObject {
+class TWindowSubStatus : public TObject {
 public:
-    TWindowStatusCategoryMenu(TWindowMainMenu *parent, s32 client);
-    virtual ~TWindowStatusCategoryMenu();
+    TWindowSubStatus(TWindowMainMenu *parent, s32 client);
+    virtual ~TWindowSubStatus();
     virtual void render();
     virtual void run_task();
     TWindowMenu *create_status_category_menu();
@@ -22,6 +22,6 @@ public:
     TWindowSubStatusDisp *status_disp;
 };
 
-LAYOUT_ASSERT(TWindowStatusCategoryMenu_size, sizeof(TWindowStatusCategoryMenu) == 0x2C);
+LAYOUT_ASSERT(TWindowSubStatus_size, sizeof(TWindowSubStatus) == 0x2C);
 
 #endif

@@ -12,7 +12,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/TextGroup.h"
 
-TWindowStatusCategoryMenu::TWindowStatusCategoryMenu(TWindowMainMenu *parent, s32 client) : TObject(parent) {
+TWindowSubStatus::TWindowSubStatus(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     main_menu = parent;
     client_id = client;
     category_menu = create_status_category_menu();
@@ -23,7 +23,7 @@ TWindowStatusCategoryMenu::TWindowStatusCategoryMenu(TWindowMainMenu *parent, s3
     }
 }
 
-TWindowStatusCategoryMenu::~TWindowStatusCategoryMenu() {
+TWindowSubStatus::~TWindowSubStatus() {
     if (status_disp != NULL) {
         status_disp->close();
         status_disp = NULL;
@@ -35,7 +35,7 @@ TWindowStatusCategoryMenu::~TWindowStatusCategoryMenu() {
 }
 
 // Cancel hands control back to the main menu; the page window follows the selected category.
-void TWindowStatusCategoryMenu::run_task() {
+void TWindowSubStatus::run_task() {
     is_player_input_active(client_id);
     if (category_menu->is_cancelled()) {
         main_menu->on_submenu_closed();
@@ -43,10 +43,10 @@ void TWindowStatusCategoryMenu::run_task() {
     status_disp->set_requested_page(category_menu->get_selected_value());
 }
 
-void TWindowStatusCategoryMenu::render() {}
+void TWindowSubStatus::render() {}
 
 // The category menu: "status" pages 266-268, titled by TEXT_MENU_SELECT_TITLE on the full-screen layouts.
-TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
+TWindowMenu *TWindowSubStatus::create_status_category_menu() {
     TWindowMenu *menu;
     if (TCameraCtrl::get_camera_view_count() > 2) {
         menu = create_window_menu(get_window_layout_position(24), 3, client_id);

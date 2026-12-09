@@ -233,7 +233,7 @@ void TWindowMainMenu::create_submenu(u32 id) {
     reset_depth_base();
     switch (id) {
     case MAIN_MENU_ITEM_STATUS:
-        this->submenu = new TWindowStatusCategoryMenu(this, this->client_index);
+        this->submenu = new TWindowSubStatus(this, this->client_index);
         return;
     case MAIN_MENU_ITEM_ACTION_PALETTE:
     case MAIN_MENU_ITEM_ACTION_PALETTE_DISABLED:
