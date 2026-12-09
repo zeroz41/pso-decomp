@@ -51,10 +51,10 @@ void reset_npc_proximity_target_on_floor_free(void) {
 }
 
 TObjBase *create_npc(ObjectSetData *set_data) {
-    return new TNpcTalkTrigger(tl_05, set_data);
+    return new TObjEvtPlayer(tl_05, set_data);
 }
 
-TNpcTalkTrigger::TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
+TObjEvtPlayer::TObjEvtPlayer(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     apply_object_set_data(set_data);
     npc_slot = 3;
     record = set_params[0];
@@ -63,7 +63,7 @@ TNpcTalkTrigger::TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data) : TOb
     register_object_by_id();
 }
 
-TNpcTalkTrigger::~TNpcTalkTrigger() {
+TObjEvtPlayer::~TObjEvtPlayer() {
     unregister_object_by_id();
     free_collision_body_parts(this);
     if (npc_slot != NO_ENTITY_ID) {
@@ -74,7 +74,7 @@ TNpcTalkTrigger::~TNpcTalkTrigger() {
     }
 }
 
-void TNpcTalkTrigger::run_task() {
+void TObjEvtPlayer::run_task() {
     TObjPlayer *player;
     if (npc_proximity_target_id == set_params[2]) {
         queue_destruction();
@@ -103,7 +103,7 @@ void TNpcTalkTrigger::run_task() {
     }
 }
 
-void TNpcTalkTrigger::render() {}
+void TObjEvtPlayer::render() {}
 
 void set_npc_proximity_target_id(int id) {
     npc_proximity_target_id = id;

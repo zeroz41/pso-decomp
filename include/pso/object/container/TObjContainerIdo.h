@@ -5,7 +5,7 @@
 #include "pso/object/container/TObjContainerIdoBase.h"
 #include "pso/render/RenderFadeState.h"
 
-struct TObjContainerIdo : public TObjContainerIdoBase {
+struct TObjContainerIdo : public TCustomObjBase {
     TObjContainerIdo(TObject *parent, ObjectSetData *set);
     virtual ~TObjContainerIdo();
     virtual s32 update_object_view_visibility(f32 far_depth, f32 radius);

@@ -1935,7 +1935,7 @@ LAYOUT_ASSERT(G_UseStarAtomizer_6x66Size, sizeof(G_UseStarAtomizer_6x66) == 0xC)
 // handle_6x85_vol_opt_phase2_boss_actions reads.
 
 // 6x40: A player walks to a position. Sent by TNpcPlayer::send_walk_request,
-// TObjGoGoBall::send_local_player_walk, TObjPlayer::send_6x40_walk_to_position and qst_op_pl_walk;
+// TObjSoccer::send_local_player_walk, TObjPlayer::send_6x40_walk_to_position and qst_op_pl_walk;
 // received by handle_6x40_walk_to_position. Size checked: G_WalkToPosition_6x40::init sets the
 // header size to 4 words.
 struct G_WalkToPosition_6x40 : game_subcommand {

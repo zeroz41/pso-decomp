@@ -10,10 +10,10 @@ struct TObjPlayer;
 // NPC player into npc_slot; once that player is inactive again and the local
 // player has left, the NPC player is removed. set_params[0] is the NPC record,
 // set_params[1] the spawn mode and set_params[2] the id npc_talk_kill names.
-class TNpcTalkTrigger : public TObjColli {
+class TObjEvtPlayer : public TObjColli {
 public:
-    TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data);
-    virtual ~TNpcTalkTrigger();
+    TObjEvtPlayer(TObject *parent, ObjectSetData *set_data);
+    virtual ~TObjEvtPlayer();
     virtual void render();
     virtual void run_task();
     u16 npc_slot; // the client slot the NPC player takes
@@ -22,7 +22,7 @@ public:
     s32 spawned; // 1 while the NPC player is out
 };
 
-LAYOUT_ASSERT(TNpcTalkTrigger_size, sizeof(TNpcTalkTrigger) == 0xB8);
+LAYOUT_ASSERT(TObjEvtPlayer_size, sizeof(TObjEvtPlayer) == 0xB8);
 
 // npc_talk_kill: every trigger whose set_params[2] is id removes itself.
 void set_npc_proximity_target_id(int id);

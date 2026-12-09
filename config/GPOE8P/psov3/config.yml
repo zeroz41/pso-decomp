@@ -1437,7 +1437,7 @@ force_active:
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
   - copy_collision_sphere__FP15CollisionSphereP15CollisionSphere
   - __dt__16TObjCityDoorBaseFv
-  - draw_shadow_quads__12TObjGoGoBallFP3VecP3VeclP3Vecf
+  - draw_shadow_quads__10TObjSoccerFP3VecP3VeclP3Vecf
   - __ct__22PhotonBlastRequestSlotFv
   - __as__22PhotonBlastRequestSlotFR22PhotonBlastRequestSlot
   - init_body_parts__10TObjPlayerFP15disp_data_part2
@@ -1713,7 +1713,7 @@ force_active:
   - draw_second_window_arrow
   - get_technique_description_text__Fl
   - trade_message_names
-  - send_local_player_walk__12TObjGoGoBallFv
+  - send_local_player_walk__10TObjSoccerFv
   - init__15G_GoGoBall_6x79Fv
   - close_gogo_ball_timer__Fv
   - TextEnglish
@@ -2307,7 +2307,7 @@ force_active:
   - __dt__25TItemWeaponYasminkov7000VFv
   - __dt__29TObjFogCollisionPoison_TickerFv
   - __dt__17TNpcPlayerSpawnerFv
-  - __dt__15TNpcTalkTriggerFv
+  - __dt__13TObjEvtPlayerFv
   - __dt__16TPlacementSearchFv
   - __dt__13TQuestManagerFv
   - __dt__11TTecAntiEffFv
@@ -3076,8 +3076,8 @@ force_active:
   - __vt__13TObjNpcFemale
   - __vt__29TObjFogCollisionPoison_Ticker
   - __vt__17TNpcPlayerSpawner
-  - __vt__15TNpcTalkTrigger
-  - __vt__20TObjContainerIdoBase
+  - __vt__13TObjEvtPlayer
+  - __vt__14TCustomObjBase
   - __vt__16TPlacementSearch
   - __vt__11TQuadSprite
   - __vt__13TQuestManager
@@ -4834,7 +4834,7 @@ force_active:
   - city_door_tick_opening__16TObjCityDoorBaseFv
   - city_door_tick_opening__17TObjCityDoor_WarpFv
   - city_door_warp_params
-  - __vt__21TObjCityVerticalModel
+  - __vt__16TObjCityElevator
   - select_subtype__16TObjEneMerillLiaFv
   - clamp_pad_axes
   - clamp_destination_index__15TObjCityMapWarpFv
@@ -5033,7 +5033,7 @@ force_active:
   - __ct__13GuildCardListFv
   - __ct__13GuildCardTagsFv
   - __ct__18TObjCityAirCar_CarFP7TObjectllf
-  - __ct__21TObjCityVerticalModelFP7TObjectP13ObjectSetData
+  - __ct__16TObjCityElevatorFP7TObjectP13ObjectSetData
   - __ct__17TItemWeaponDaggerFP7TObjectP9TItemData
   - __ct__22ChoiceSearchResultListFv
   - __ct__12TPlyJoinGameFv
@@ -5372,7 +5372,7 @@ force_active:
   - destroy_and_mark_done__11TAdSEGAlogoFP7TObject
   - __dt__18TPlyDispConfigSmthFv
   - destroy_children__15TBoss3VoloptP02Fv
-  - __dt__21TObjCityVerticalModelFv
+  - __dt__16TObjCityElevatorFv
   - destroy_download_server__FP7TObject
   - destroy_effects__12TBoss4ThanksFv
   - destroy_effects__12TBoss6ThanksFv
@@ -5615,7 +5615,7 @@ force_active:
   - draw_selected_part_cursor__28TWindowSubSymbolChatPartsSetFP17WindowDrawContext
   - draw_serial_plates__22TAdEnterSerialAccessGCFv
   - draw_serial_separators__22TAdEnterSerialAccessGCFv
-  - draw_shadow_on_ground__12TObjGoGoBallFv
+  - draw_shadow_on_ground__10TObjSoccerFv
   - draw_shadowed_node_tree__FP10NJS_OBJECT
   - draw_slot__14TWindowSubItemFP11TWindowMenul
   - draw_slot_icons__15TAdChrSelSlotGCFv
@@ -13187,7 +13187,7 @@ force_active:
   - recv_vm_download_head__9TProtocolFR6packet
   - ref_counted_load_buffer
   - refill_gstream_buffer__FP10AdxfHandle
-  - reflect_velocity_off_collision__12TObjGoGoBallFP3VecP3Vec
+  - reflect_velocity_off_collision__10TObjSoccerFP3VecP3Vec
   - refresh__18TWindowSubItemListFv
   - refresh_display__12TAdDialingGCFv
   - refresh_invincibility__8TItemMagFv
@@ -13336,8 +13336,8 @@ force_active:
   - render__23TItemShootDrillLauncherFv
   - render__21TItemShootRocketPunchFv
   - render__13TWeaponCasingFv
-  - render__21TObjCityVerticalModelFv
-  - render__15TNpcTalkTriggerFv
+  - render__16TObjCityElevatorFv
+  - render__13TObjEvtPlayerFv
   - render__17TTecGrantsEffRingFv
   - render__14TFireExplosionFv
   - render__22TWindowComCardFollowerFv
@@ -14007,9 +14007,9 @@ force_active:
   - run_task__20TItemFollowStarLightFv
   - run_task__17TItemFollowEffectFv
   - run_task__13TWeaponCasingFv
-  - run_task__21TObjCityVerticalModelFv
+  - run_task__16TObjCityElevatorFv
   - run_task__17TNpcPlayerSpawnerFv
-  - run_task__15TNpcTalkTriggerFv
+  - run_task__13TObjEvtPlayerFv
   - run_task__13TQuestManagerFv
   - run_task__11TTecAntiEffFv
   - run_task__8TTecBombFv
@@ -15322,7 +15322,7 @@ force_active:
   - update_spawning__19TContainerAncient01Fv
   - open_container__19TContainerAncient01Fv
   - wait_for_switch__15TObjLazerFence4Fv
-  - start_throw__12TObjGoGoBallFl
+  - start_throw__10TObjSoccerFl
   - delay_before_fade_in__14TObjWarpStringFv
   - is_warp_cancelled__12TObjWarpBossFv
   - draw_debug_range__14TObjWarpBoss03Fv
@@ -15763,7 +15763,7 @@ force_active:
   - update_battle_cleanup_flag__10TChallengeFv
   - update_battle_control_on_unlock__FP10TObjPlayerP8TObjBaseP3Vecl
   - update_battle_phase__19TPlayerBattleCtrl4PFv
-  - update_best_time__12TObjGoGoBallFv
+  - update_best_time__10TObjSoccerFv
   - update_blink_state__16TOCakeshopCave01Fl
   - update_block_jump_list__6TLobbyFv
   - update_parts_spread__13TOCtrlDubchikFv
@@ -15971,7 +15971,7 @@ force_active:
   - update_giveup__20TObjChallenge4PRetryFv
   - update_go_down__11TBoss4Type3Fv
   - update_go_up__11TBoss4Type3Fv
-  - update_goal_checks__12TObjGoGoBallFUs
+  - update_goal_checks__10TObjSoccerFUs
   - update_ground_check__15TObjEneDelDepthFv
   - update_hit_reaction__11TObjEneMojaFv
   - update_ground_effects__13TBoss5GryphonFv
@@ -16444,7 +16444,7 @@ force_active:
   - update_state__12TQuestListVMFv
   - update_state__17TQuestListOfflineFv
   - draw_ginja_chips__8TObjChipFv
-  - start_rising__21TObjCityVerticalModelFl
+  - start_rising__16TObjCityElevatorFl
   - init_params__22TObjFogCollisionPoisonFv
   - init_params__22TObjFogCollisionSwitchFv
   - update_idle__12TObjComputerFv

@@ -60,7 +60,7 @@ const char *obj_container_ido_class_name = "TObjContainerIdo";
 BmlResource *container_ido_model_archive;
 NJS_TEXLIST *container_ido_textures;
 
-TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TObjContainerIdoBase(parent) {
+TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TCustomObjBase(parent) {
     s32 i;
     m_name = obj_container_ido_class_name;
     apply_object_set_data(set);

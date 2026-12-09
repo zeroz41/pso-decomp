@@ -4,10 +4,10 @@
 #include "pso/object/base/TObjAction.h"
 
 // The gogo ball in play, spawned by TGoGoBallGame::run_task on the beat.
-class TObjGoGoBall : public TObjAction {
+class TObjSoccer : public TObjAction {
 public:
-    TObjGoGoBall(TObject *parent);
-    virtual ~TObjGoGoBall();
+    TObjSoccer(TObject *parent);
+    virtual ~TObjSoccer();
     virtual void run_task();
     virtual void render();
     s32 reflect_velocity_off_collision(Vec *pos, Vec *vel);
@@ -34,6 +34,6 @@ public:
     f32 throw_speed; // length of the launch velocity
 };
 
-LAYOUT_ASSERT(TObjGoGoBall_size, sizeof(TObjGoGoBall) == 0x3A4);
+LAYOUT_ASSERT(TObjSoccer_size, sizeof(TObjSoccer) == 0x3A4);
 
 #endif

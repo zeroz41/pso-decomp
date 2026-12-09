@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-class TObjContainerIdoBase : public TObjColli {
+class TCustomObjBase : public TObjColli {
 public:
-    TObjContainerIdoBase(TObject *parent);
-    virtual ~TObjContainerIdoBase();
+    TCustomObjBase(TObject *parent);
+    virtual ~TCustomObjBase();
     virtual void update_state();
     virtual void draw_model();
     virtual void render();
