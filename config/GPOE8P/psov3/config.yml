@@ -3606,7 +3606,7 @@ force_active:
   - advance_air_turn__12TBoss1DragonFv
   - advance_anim_frame__16TObjEneBm5GibonUFP10NJS_OBJECT
   - advance_anim_frame__18TObjEneRe4SorcererFv
-  - advance_anim_time__18TObjCitySeasonBaseFlf
+  - advance_anim_time__20TObjCity_Season_BaseFlf
   - advance_animation_state__10TEndingPicFv
   - advance_appear__11TBoss4Type3Fv
   - advance_bone_rotation__19TObjEZBoneRotPlayerFv
@@ -6251,7 +6251,7 @@ force_active:
   - get_actor_attack_params__FP10TObjAction
   - get_actor_param_block__FP10TObjAction
   - get_angle__23MagNodeOscillationStateFv
-  - get_anim_frame__18TObjCitySeasonBaseFv
+  - get_anim_frame__20TObjCity_Season_BaseFv
   - get_area_event_data__Fl
   - get_area_sound__14TOTrapChainSawFl
   - get_armor_set_multiplier__9TItemDataFP10TObjPlayer

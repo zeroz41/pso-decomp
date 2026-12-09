@@ -6,7 +6,7 @@
 
 class TParticleCtrl;
 
-struct TObjCity_Season_21_21 : public TObjCitySeasonBase {
+struct TObjCity_Season_21_21 : public TObjCity_Season_Base {
     static const char *class_name;
     TObjCity_Season_21_21(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_21_21();

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/city/TObjCitySeasonBase.h"
 
-struct TObjCity_Season_SonicAdv2 : public TObjCitySeasonBase {
+struct TObjCity_Season_SonicAdv2 : public TObjCity_Season_Base {
     static const char *class_name;
     TObjCity_Season_SonicAdv2(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_SonicAdv2();
