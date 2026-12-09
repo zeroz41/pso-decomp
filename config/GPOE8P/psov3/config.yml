@@ -561,7 +561,7 @@ force_active:
   - remove_slow_immunity__Fi
   - remove_shock_immunity__Fi
   - remove_paralysis_immunity__Fi
-  - __ct__15TItemDropSearchFP7TObjectP13ItemDropQueueP8TObjBasePC3Vecl
+  - __ct__17TSearchItemPutPosFP7TObjectP12TPutItemCtrlP8TObjBasePC3Vecl
   - set_failed__13PlacementSlotFv
   - remove_status_cleanse__Fi
   - add_freeze_immunity__Fi
@@ -1612,7 +1612,7 @@ force_active:
   - __ct__9TTecLukerFP8TObjBaseP3VecP3Vecl
   - show__16TEffIndFramePolyFv
   - hide__16TEffIndFramePolyFv
-  - is_first_slot_placed__14PlacementQueueFv
+  - is_first_slot_placed__8TPutCtrlFv
   - __ct__9TTecMegidFP8TObjBaseP3VecP3Vecl
   - __ct__11TTecRaBartaFP8TObjBaseP3VecP3Vecl
   - TTecRaBarta_class_name
@@ -5266,7 +5266,7 @@ force_active:
   - creation_stick_range
   - creation_stick_zero
   - cri_copyright_string
-  - __ct__15TPositionSearchFP7TObjectP22PositionPlacementQueueP8TObjBasePC3Vecl
+  - __ct__13TSearchPutPosFP7TObjectP11TPutPosCtrlP8TObjBasePC3Vecl
   - __ct__23TItemShootDrillLauncherFP11TItemWeaponPC3VecPC3Vecf
   - __ct__21TItemWeaponRabbitWandFP7TObjectP9TItemData
   - cull_sections__6TSceneFv

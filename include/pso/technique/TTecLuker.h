@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/technique/TTecBomb.h"
 
-class PositionPlacementQueue;
+class TPutPosCtrl;
 class TTelepipeSelectField;
 class TTelepipeEffect;
 
@@ -30,10 +30,10 @@ struct TTecLuker : public TTecBomb {
     virtual ~TTecLuker();
     virtual void apply_to_target(TObjAction *);
     virtual void run_task();
-    PositionPlacementQueue *placement; // the placement search a local caster starts for the pipe
-    TTelepipeSelectField *field;       // the selectable field at pipe_pos
-    s16 floor;                         // get_current_floor() when cast
-    u16 traveller;                     // the client the pipe belongs to (local_client_id or the caster)
+    TPutPosCtrl *placement;      // the placement search a local caster starts for the pipe
+    TTelepipeSelectField *field; // the selectable field at pipe_pos
+    s16 floor;                   // get_current_floor() when cast
+    u16 traveller;               // the client the pipe belongs to (local_client_id or the caster)
     TTelepipeEffect *visual;
     Vec pipe_pos;
     phase_id phase;

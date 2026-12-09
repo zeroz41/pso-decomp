@@ -97,7 +97,7 @@ s32 PlacementSlot::is_placed() {
     return (u8)(state == 2);
 }
 
-s32 PlacementQueue::is_first_slot_placed() {
+s32 TPutCtrl::is_first_slot_placed() {
     return slots[0].is_placed();
 }
 
@@ -186,7 +186,7 @@ TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecB
         if (level == LEVEL_PLACED) {
             VecCopy(&pipe_pos, target);
         } else {
-            placement = new PositionPlacementQueue;
+            placement = new TPutPosCtrl;
             if (placement != NULL) {
                 Vec v = luker_placement_offset;
                 TObjBase *owner;
@@ -232,7 +232,7 @@ void TTecLuker::run_task() {
     TObjPlayer *traveller_player;
     TObjPlayer *player;
     TObjBase *owner;
-    PositionPlacementQueue *queue;
+    TPutPosCtrl *queue;
     source = find_entity_by_id(sourceId);
     owner = source;
     if (owner == NULL) {
