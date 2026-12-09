@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLMATERIAL_H
-#define PSO_ITEM_TITEMTOOLMATERIAL_H
+#ifndef PSO_ITEM_TITEMOBJSTATUSUP_H
+#define PSO_ITEM_TITEMOBJSTATUSUP_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

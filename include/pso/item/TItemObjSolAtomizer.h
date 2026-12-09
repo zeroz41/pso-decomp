@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLSOLATOMIZER_H
-#define PSO_ITEM_TITEMTOOLSOLATOMIZER_H
+#ifndef PSO_ITEM_TITEMOBJSOLATOMIZER_H
+#define PSO_ITEM_TITEMOBJSOLATOMIZER_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

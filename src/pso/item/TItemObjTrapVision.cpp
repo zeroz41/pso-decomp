@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolTrapVision.h"
+#include "pso/item/TItemObjTrapVision.h"
 #include "pso/item/TItemTrapVisionTask.h"
 #include "pso/item/TItemTimerEvent.h"
 #include "pso/player/TObjPlayer.h"

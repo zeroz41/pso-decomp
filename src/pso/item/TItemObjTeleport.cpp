@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolTelepipe.h"
+#include "pso/item/TItemObjTeleport.h"
 #include "pso/technique/TTecCtrl.h"
 
 TItem *TItemObjTeleport::create(TItemData *item) {

@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLMATE_H
-#define PSO_ITEM_TITEMTOOLMATE_H
+#ifndef PSO_ITEM_TITEMOBJHPRECOVER_H
+#define PSO_ITEM_TITEMOBJHPRECOVER_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

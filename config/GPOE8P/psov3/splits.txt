@@ -2049,51 +2049,51 @@ pso/item/TItemObject.cpp:
 	.data       start:0x8049F698 end:0x8049F770
 	.sdata      start:0x805D2C28 end:0x805D2C30
 
-pso/item/TItemToolMate.cpp:
+pso/item/TItemObjHpRecover.cpp:
 	.text       start:0x80116634 end:0x8011679C
 	.data       start:0x8049F770 end:0x8049F824
 
-pso/item/TItemToolMagCell.cpp:
+pso/item/TItemObjMagChanger.cpp:
 	.text       start:0x8011679C end:0x801168D4
 	.data       start:0x8049F828 end:0x8049F8DC
 
-pso/item/TItemToolMoonAtomizer.cpp:
+pso/item/TItemObjMoonAtomizer.cpp:
 	.text       start:0x801168D4 end:0x80116A5C
 	.data       start:0x8049F8E0 end:0x8049F994
 
-pso/item/TItemToolStatusCure.cpp:
+pso/item/TItemObjRecovery.cpp:
 	.text       start:0x80116A5C end:0x80116BBC
 	.data       start:0x8049F998 end:0x8049FA4C
 
-pso/item/TItemToolSolAtomizer.cpp:
+pso/item/TItemObjSolAtomizer.cpp:
 	.text       start:0x80116BBC end:0x80116CD8
 	.data       start:0x8049FA50 end:0x8049FB04
 
-pso/item/TItemToolStarAtomizer.cpp:
+pso/item/TItemObjStarAtomizer.cpp:
 	.text       start:0x80116CD8 end:0x80116DE8
 	.data       start:0x8049FB08 end:0x8049FBBC
 
-pso/item/TItemToolMaterial.cpp:
+pso/item/TItemObjStatusUp.cpp:
 	.text       start:0x80116DE8 end:0x80116FFC
 	.data       start:0x8049FBC0 end:0x8049FC90
 
-pso/item/TItemToolTechniqueDisk.cpp:
+pso/item/TItemObjTecBook.cpp:
 	.text       start:0x80116FFC end:0x80117130
 	.data       start:0x8049FC90 end:0x8049FD44
 
-pso/item/TItemToolTelepipe.cpp:
+pso/item/TItemObjTeleport.cpp:
 	.text       start:0x80117130 end:0x8011724C
 	.data       start:0x8049FD48 end:0x8049FDFC
 
-pso/item/TItemToolFluid.cpp:
+pso/item/TItemObjTpRecover.cpp:
 	.text       start:0x8011724C end:0x80117454
 	.data       start:0x8049FE00 end:0x8049FEB4
 
-pso/item/TItemToolTrapVision.cpp:
+pso/item/TItemObjTrapVision.cpp:
 	.text       start:0x80117454 end:0x801176E4
 	.data       start:0x8049FEB8 end:0x8049FF84
 
-pso/item/TItemToolGrinder.cpp:
+pso/item/TItemObjWpnPowerUp.cpp:
 	.text       start:0x801176E4 end:0x8011781C
 	.data       start:0x8049FF88 end:0x804A003C
 

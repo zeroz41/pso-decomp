@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolGrinder.h"
+#include "pso/item/TItemObjWpnPowerUp.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/weapon/TItemWeapon.h"

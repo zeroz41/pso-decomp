@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolStatusCure.h"
+#include "pso/item/TItemObjRecovery.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 

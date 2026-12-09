@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLADDSLOT_H
-#define PSO_ITEM_TITEMTOOLADDSLOT_H
+#ifndef PSO_ITEM_TITEMOBJADDSLOT_H
+#define PSO_ITEM_TITEMOBJADDSLOT_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

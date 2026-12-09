@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLTECHNIQUEDISK_H
-#define PSO_ITEM_TITEMTOOLTECHNIQUEDISK_H
+#ifndef PSO_ITEM_TITEMOBJTECBOOK_H
+#define PSO_ITEM_TITEMOBJTECBOOK_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

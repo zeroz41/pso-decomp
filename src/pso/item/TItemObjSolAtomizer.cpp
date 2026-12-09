@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolSolAtomizer.h"
+#include "pso/item/TItemObjSolAtomizer.h"
 #include "pso/player/TObjPlayer.h"
 
 TItem *TItemObjSolAtomizer::create(TItemData *item) {

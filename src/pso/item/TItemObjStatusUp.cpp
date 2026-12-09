@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolMaterial.h"
+#include "pso/item/TItemObjStatusUp.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/item_create.h"
 #include "pso/object/base/TObjAction.h"

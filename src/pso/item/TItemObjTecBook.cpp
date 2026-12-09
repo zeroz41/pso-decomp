@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolTechniqueDisk.h"
+#include "pso/item/TItemObjTecBook.h"
 #include "pso/item/TItem.h"
 
 TItem *TItemObjTecBook::create(TItemData *item) {

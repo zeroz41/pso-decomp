@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLGRINDER_H
-#define PSO_ITEM_TITEMTOOLGRINDER_H
+#ifndef PSO_ITEM_TITEMOBJWPNPOWERUP_H
+#define PSO_ITEM_TITEMOBJWPNPOWERUP_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

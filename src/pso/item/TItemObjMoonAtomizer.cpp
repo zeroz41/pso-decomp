@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolMoonAtomizer.h"
+#include "pso/item/TItemObjMoonAtomizer.h"
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/TObjPlayerActions.h"

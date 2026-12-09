@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLMAGCELL_H
-#define PSO_ITEM_TITEMTOOLMAGCELL_H
+#ifndef PSO_ITEM_TITEMOBJMAGCHANGER_H
+#define PSO_ITEM_TITEMOBJMAGCHANGER_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/item/TItemObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolStarAtomizer.h"
+#include "pso/item/TItemObjStarAtomizer.h"
 #include "pso/player/TObjPlayer.h"
 
 TItem *TItemObjStarAtomizer::create(TItemData *item) {

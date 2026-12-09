@@ -1,7 +1,7 @@
 #include "pso/item/mag/TItemMag.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolMagCell.h"
+#include "pso/item/TItemObjMagChanger.h"
 #include "pso/player/TObjPlayer.h"
 
 TItem *TItemObjMagChanger::create(TItemData *item) {

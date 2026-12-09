@@ -2,7 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemData.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/item/TItemToolAddSlot.h"
+#include "pso/item/TItemObjAddSlot.h"
 
 TItem *TItemObjAddSlot::create(TItemData *item) {
     if (item != NULL) {

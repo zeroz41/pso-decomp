@@ -1,5 +1,5 @@
-#ifndef PSO_ITEM_TITEMTOOLTRAPVISION_H
-#define PSO_ITEM_TITEMTOOLTRAPVISION_H
+#ifndef PSO_ITEM_TITEMOBJTRAPVISION_H
+#define PSO_ITEM_TITEMOBJTRAPVISION_H
 #include "types.h"
 #include "pso/item/TItemObject.h"
 

@@ -1,7 +1,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemToolFluid.h"
+#include "pso/item/TItemObjTpRecover.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/ui/TLevelSelect.h"
