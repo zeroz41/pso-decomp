@@ -16,11 +16,11 @@
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
@@ -266,9 +266,9 @@ void TBoss6Mag::run_death_reaction() {
     }
 }
 
-f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TBoss6Mag::receive_physical_attack(TObjAction *attacker, f32 scale) {
     if (attackable != 0) {
-        return TObjChara::receive_physical_attack(attacker, scale);
+        return TObjAction::receive_physical_attack(attacker, scale);
     }
     return 0.0f;
 }
@@ -281,7 +281,7 @@ f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload pay
         }
         break;
     }
-    return TObjChara::receive_direct_attack(attacker, payload, collision, tech, flags);
+    return TObjAction::receive_direct_attack(attacker, payload, collision, tech, flags);
 }
 
 void TBoss6Mag::set_action(s32 action) {

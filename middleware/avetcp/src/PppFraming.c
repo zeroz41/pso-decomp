@@ -338,11 +338,11 @@ s32 ppp_poll_input(void)
   u16 st;
   u16 n;
   PppBuffers *base;
-  if (lobby_modem_connect_state == 10)
+  if (lobby_modem_connect_state == PPP_LINK_LISTEN)
   {
     if (WaitStringConnect(S16_MAX) == 0)
     {
-      lobby_modem_connect_state = 1;
+      lobby_modem_connect_state = PPP_LINK_OPEN_STANDBY;
     }
     return 0;
   }
@@ -373,9 +373,9 @@ s32 ppp_poll_input(void)
       }
     }
 
-    if ((lobby_modem_connect_state == 4) && (is_transport_connected() == 0))
+    if ((lobby_modem_connect_state == PPP_LINK_ESTABLISHED) && (is_transport_connected() == 0))
     {
-      lobby_modem_connect_state = 5;
+      lobby_modem_connect_state = PPP_LINK_DISCONNECTED;
     }
     return 0;
   }
@@ -441,15 +441,15 @@ s32 ppp_poll_input(void)
   }
 
   tail:
-  if ((((u16) (lobby_modem_connect_state - 3)) <= 1) && (is_transport_connected() == 0))
+  if ((((u16) (lobby_modem_connect_state - PPP_LINK_AUTH)) <= 1) && (is_transport_connected() == 0))
   {
-    if (lobby_modem_callback != NULL && lobby_modem_connect_state == 4)
+    if (lobby_modem_callback != NULL && lobby_modem_connect_state == PPP_LINK_ESTABLISHED)
     {
       unlock_mutex(net_thread_state.mutex);
       lobby_modem_callback(-1, 0);
       lock_mutex(net_thread_state.mutex);
     }
-    lobby_modem_connect_state = 5;
+    lobby_modem_connect_state = PPP_LINK_DISCONNECTED;
   }
 
   return 0;
@@ -519,21 +519,21 @@ void ppp_input_packet(PppFrame *frame) {
     }
     switch (code) {
     case 0x21:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
         ppp_link_input(frame->data, frame->len, 0x800);
         return;
     case 0x57:
-        if (G->ipv6cp.state != 5) {
+        if (G->ipv6cp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
         ppp_link_input(frame->data, frame->len, -0x7923);
         return;
     case 0x2D:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
@@ -549,7 +549,7 @@ void ppp_input_packet(PppFrame *frame) {
         ppp_link_input(frame->data, frame->len, 0x800);
         return;
     case 0x2F:
-        if (G->ipcp.state != 5) {
+        if (G->ipcp.state != PPP_FSM_OPENED) {
             G->rx_err_drops++;
             return;
         }
@@ -708,7 +708,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
     u8 pad[0x30];
     if (ty == -0x7923) {
         G = &ppp_proto_blocks;
-        if (G->ipv6cp.state != 5) {
+        if (G->ipv6cp.state != PPP_FSM_OPENED) {
             G->tx_drops++;
             return -1;
         }
@@ -728,7 +728,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
         return ppp_output_frame(t);
     }
     G = &ppp_proto_blocks;
-    if (G->ipcp.state != 5) {
+    if (G->ipcp.state != PPP_FSM_OPENED) {
         G->tx_drops++;
         return -1;
     }
@@ -949,7 +949,7 @@ s16 ppp_output_frame(PppFrame *p) {
         frame->len = out - frame->data;
     }
     state = lobby_modem_connect_state;
-    if (state == 7 || state == 0) {
+    if (state == PPP_LINK_HANG_UP || state == PPP_LINK_UNUSED) {
         return 0;
     }
     get_time_ms(&ppp_last_io_ms);

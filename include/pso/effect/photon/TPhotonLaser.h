@@ -2,7 +2,7 @@
 #define PSO_EFFECT_PHOTON_TPHOTONLASER_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 class TParticleCtrl;
 
@@ -18,7 +18,7 @@ struct PhotonLaserParams {
 
 // A laser that falls from the sky, spinning, with a particle emitter; it
 // bursts when it drops below its owner's height.
-class TPhotonLaser : public TObjChara {
+class TPhotonLaser : public TObjAction {
 public:
     static const char *class_name;
     TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner_id);

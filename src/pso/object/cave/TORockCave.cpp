@@ -38,7 +38,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "ArrayCount.h"
 
 extern const char *bm_o_rock_cave01_motion_names[1];
@@ -107,7 +107,7 @@ void TORockCave::post_draw() {}
 
 void TORockCave::pre_draw() {}
 
-TORockCave::TORockCave() : TObjCollidable(tl_05) {
+TORockCave::TORockCave() : TObjColli(tl_05) {
     m_name = rock_cave_class_name;
     view_far_depth = 500.0f;
     view_radius = 0.0f;

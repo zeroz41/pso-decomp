@@ -4,11 +4,11 @@
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 
-class TObjChara;
+class TObjAction;
 class TObjBase;
 
 // Runs the special of the weapon `attacker` holds: phase 0 on the attacker, phase 1 at the hit position.
 // Only the player characters (entity ids below 0xC) hold weapons; for anyone else it does nothing.
-void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *pos, s32 phase);
+void dispatch_weapon_special_effect(TObjAction *attacker, TObjBase *target, Vec *pos, s32 phase);
 
 #endif

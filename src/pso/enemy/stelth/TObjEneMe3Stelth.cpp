@@ -23,7 +23,7 @@
 #include "pso/enemy/stelth/StelthData.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/stelth/TObjEneMe3StelthReal.h"
@@ -76,7 +76,7 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/technique/TTecDeband.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/TDeferredRenderQueue.h"
 #include "pso/object/base/TObjBase.h"
@@ -162,11 +162,11 @@ void TObjEneMe3Stelth::draw_model() {
     this->draw_ginja_motion_model();
 }
 
-void TObjChara::add_immunity_flags(s32 mask) {
+void TObjAction::add_immunity_flags(s32 mask) {
     this->immunity_flags = (s16)(this->immunity_flags | mask);
 }
 
-void TObjChara::remove_immunity_flags(s32 mask) {
+void TObjAction::remove_immunity_flags(s32 mask) {
     this->immunity_flags = (s16)(this->immunity_flags & ~mask);
 }
 
@@ -2101,7 +2101,7 @@ f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayloa
     } else if (mode == MODE_CHASE) {
         transition_enemy_state(MODE_CHASE_TARGET);
     }
-    return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
+    return TObjAction::receive_direct_attack(source, payload, collider, -1, -1);
 }
 
 TObjEnemy *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {

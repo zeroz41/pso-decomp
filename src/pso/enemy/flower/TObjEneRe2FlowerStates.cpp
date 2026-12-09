@@ -15,8 +15,8 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_EffCurse3.h"
-#include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
@@ -161,7 +161,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
             t = find_target_in_range();
             if (t != NULL) {
                 new TObjEneRe2Flower_EffCurse3(this, (TObjBase *)t);
-                current_target = (TObjChara *)t;
+                current_target = (TObjAction *)t;
                 state_timer = 1;
                 play_sound_effect(remap_sound_for_variant(0x4003A50F), &position, 0, 0);
                 play_effect_if_v2(-0x200);

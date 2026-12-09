@@ -14,7 +14,7 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"
@@ -24,13 +24,13 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
 TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
-    : TObjCollidable(tl_06) {
+    : TObjColli(tl_06) {
     Angle3 angle;
     f32 s;
     this->trail = trail;
@@ -71,7 +71,7 @@ TObjNanoDragoSingleBeam::~TObjNanoDragoSingleBeam() {
 }
 
 void TObjNanoDragoSingleBeam::run_task() {
-    TObjCollidable *shooter;
+    TObjColli *shooter;
     s32 i;
     TObjPlayer *player;
     Vec old = pos;
@@ -119,7 +119,7 @@ s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
     return 1;
 }
 
-void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollidable *shooter) {
+void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjAction *target, TObjColli *shooter) {
     if (target == NULL) {
         return;
     }

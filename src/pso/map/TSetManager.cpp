@@ -39,7 +39,7 @@
 #include <string.h>
 #include "pso/system/THeap.h"
 #include "pso/network/protocol/protocol.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/switch/TSwitch.h"
@@ -1435,7 +1435,7 @@ void mark_floor_enemies_dead(void) {
     p = get_active_floor_enemy_rows(get_current_floor());
     n = get_object_type(get_current_floor());
     for (i = 0; i < n; i++, p++) {
-        TObjCollidable *r = find_entity_by_id(p->placement.id);
+        TObjColli *r = find_entity_by_id(p->placement.id);
         if (r != NULL) {
             r->set_actor_flags(ACTOR_FLAG_DEAD);
         }
@@ -1721,7 +1721,7 @@ s32 TObjEnemy::send_entity_set_flags() {
     return 0;
 }
 
-s32 TObjCollidable::set_flag8() {
+s32 TObjColli::set_flag8() {
     FloorObjectSetRow *set_entry;
 
     set_entry = (FloorObjectSetRow *)this->set_entry;

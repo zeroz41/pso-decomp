@@ -10,7 +10,7 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/item/mag/TItemMagGrowEff.h"
 #include <ginja/AngleLookup.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PrsTextureLoad.h"

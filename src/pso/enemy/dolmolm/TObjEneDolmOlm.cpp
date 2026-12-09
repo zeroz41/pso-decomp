@@ -18,8 +18,8 @@
 
 #include "types.h"
 #include "pso/system/AreaSound.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/enemy/beast/TObjEneZako.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
@@ -58,7 +58,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
@@ -160,7 +160,7 @@ void TObjEneDolmOlm::load_params_from_table(s32 i) {
     texlist = dolm_olm_resource_bundle->models[i].texlist;
 }
 
-TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     u32 col;
     m_name = obj_ene_dolm_olm_class_name;
     apply_set_data(set_data);
@@ -518,7 +518,7 @@ void TObjEneDolmOlm::select_post_attack_mode() {
 }
 
 // TObjEneDolmOlm::MODE_RETREAT: backs away from the target (heading turned 180 degrees) at four times its speed until it has
-// gone 50 units or is out of the target's reach, then goes back to TObjEneBeastBase::MODE_APPROACH.
+// gone 50 units or is out of the target's reach, then goes back to TObjEneZako::MODE_APPROACH.
 void TObjEneDolmOlm::update_retreat() {
     Vec v;
     f32 f;
@@ -671,7 +671,7 @@ void TObjEneDolmOlm::update_special_attack() {
             t = dolm_olm_battle_movement_params[variant];
             if (a < t->special_angle && d < t->special_range * t->special_range) {
                 u16 id = target->get_entity_id();
-                if (!((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
+                if (!((TObjColli *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
                         !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {

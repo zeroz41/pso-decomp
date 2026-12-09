@@ -9,14 +9,14 @@
 #include "pso/system/task/TObject.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"
 
 const char *mes_base_class_name = "TObjMesBase";
 
-TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjColli(parent) {
     m_name = mes_base_class_name;
     apply_object_set_data(placement);
     messageLabel = set_params[0];

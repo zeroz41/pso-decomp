@@ -20,7 +20,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/olgaflow/TBoss6Type1Actions.h"
 #include "pso/boss/olgaflow/TBoss6Type1.h"
@@ -47,7 +47,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/BoxCollision.h>
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/player/PlayerCommands.h"
@@ -1286,7 +1286,7 @@ void TBoss6Type1::check_laser_hits() {
             m.z *= -1.0f;
         }
         vec3_add_to(&m, &pl->position);
-        if (project_actor_to_ground((TObjChara *)this, &m, 0) == 0) {
+        if (project_actor_to_ground((TObjAction *)this, &m, 0) == 0) {
             m.y = 0.0f;
             if (vector_length(&m) <= 0.00001f) {
                 continue;

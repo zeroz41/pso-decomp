@@ -11,7 +11,7 @@
 #include "pso/object/TActorLight.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleOrbit.h"
 #include "pso/effect/particle/TParticleRadial.h"
@@ -415,7 +415,7 @@ void TParticleBallistic::run_task() {
         }
     }
     if (flags & 0x10) {
-        TObjCollidable *target_obj = find_entity_by_id(target_id);
+        TObjColli *target_obj = find_entity_by_id(target_id);
         if (target_obj == NULL) {
             queue_destruction();
             return;

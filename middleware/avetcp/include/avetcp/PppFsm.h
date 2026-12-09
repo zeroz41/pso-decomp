@@ -63,10 +63,21 @@ typedef struct PapOptions {
     u8 *message;
 } PapOptions;
 
+/* PppFsm.state. The names are the ones the library's debug build prints ("FSM(%s:%s): state ==> %s"). */
+enum ppp_fsm_state {
+    PPP_FSM_CLOSED = 0,
+    PPP_FSM_LISTEN = 1,
+    PPP_FSM_REQ_SENT = 2,
+    PPP_FSM_ACK_RCVD = 3,
+    PPP_FSM_ACK_SENT = 4,
+    PPP_FSM_OPENED = 5,
+    PPP_FSM_TERM_SENT = 6
+};
+
 struct PppFsm {
-    u8 state;
+    u8 state;                   /* ppp_fsm_state */
     u8 id;                      /* 0x01: the identifier of the last request sent */
-    u8 flags;                   /* 0x02: 0x80 restart and 0x40 passive pick Stopped over Initial; 0x10 and 0x20 auth pending */
+    u8 flags;                   /* 0x02: 0x80 restart and 0x40 passive pick LISTEN over CLOSED; 0x10 and 0x20 auth pending */
     u8 retries;
     u8 max_request_attempts;    /* 0x04: PppFsmProtocol.max_request_attempts; reloads retries */
     u8 max_terminate_attempts;  /* 0x05: PppFsmProtocol.max_terminate_attempts */

@@ -27,7 +27,7 @@
 #include "pso/boss/barbaray/Boss7CommonResource.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
@@ -482,7 +482,7 @@ void TObjBoss7TunnelSegment::update_collision() {
     rotate_matrix_yxz(matrix, rotation_x, rotation_y, rotation_z);
 }
 
-TObjBoss7TunnelCol::TObjBoss7TunnelCol(TObject *parent) : TObjCollidable(parent) {
+TObjBoss7TunnelCol::TObjBoss7TunnelCol(TObject *parent) : TObjColli(parent) {
     m_name = name;
     copy_collision_body(&collision_body, &TObjBoss7TunnelCol::col_desc);
     position.x = 85.0f;

@@ -2,15 +2,15 @@
 #define PSO_TECHNIQUE_TTECRABARTA_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 class TParticleCtrl;
 
-struct TTecRaBarta : public TTecCircle {
+struct TTecRaBarta : public TTecBomb {
     TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level);
     TTecRaBarta(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecRaBarta();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void play_cast_sound();
     virtual void spawn_effects(Vec *pos);
     void calc_parameters();

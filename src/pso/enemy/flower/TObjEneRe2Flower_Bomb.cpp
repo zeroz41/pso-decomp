@@ -4,9 +4,9 @@
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_EffCurse3.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_Bomb.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/task/TObject.h"
@@ -17,7 +17,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/TObjBase.h"
@@ -30,7 +30,7 @@ extern const DragonAttackParams flower_bomb_attack = { 0xF, 2.0f, 2.0f, { 0.0f, 
 const char *TObjEneRe2Flower_Bomb::class_name = "TObjEneRe2Flower_Bomb";
 
 TObjEneRe2Flower_Bomb::TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading)
-    : TAttackCollider(owner, owner) {
+    : TObjEneDD_Damage(owner, owner) {
     f32 s;
     f32 c;
     m_name = class_name;
@@ -147,7 +147,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
                                                       AreaAttackHistory *history, f32 range) {
     s32 result = 0;
     s32 flags = 0;
-    TObjChara *p;
+    TObjAction *p;
     s32 i;
     s32 ok;
     if (this->owner == 0) {

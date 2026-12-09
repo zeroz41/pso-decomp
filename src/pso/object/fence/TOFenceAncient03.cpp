@@ -93,7 +93,7 @@ TOFenceAncient03::~TOFenceAncient03() {
     free_collision_body_parts(this);
 }
 
-TOFenceAncient03::TOFenceAncient03(TObject *parent, ObjectSetData *set_data) : TOFenceBase(parent) {
+TOFenceAncient03::TOFenceAncient03(TObject *parent, ObjectSetData *set_data) : TOFence(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = model_resource->models[0].model;

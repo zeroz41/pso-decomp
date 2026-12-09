@@ -6,7 +6,7 @@
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/boss/goldragon/TBoss8DragonEffTail.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
@@ -18,7 +18,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 #include "pso/enemy/AttackTargetHistory.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/dragon/TBoss1DragonEffTail.h"
 #include "pso/render/GinjaTexture.h"
@@ -52,7 +52,7 @@ void TBoss8DragonEffTail::free_statics() {
 }
 
 TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
+    : TObjEneDD_Damage(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
     CollisionBody *data;
     s32 i;
     data = boss8_dragon_eff_tail_init_data;
@@ -88,11 +88,11 @@ void TBoss8DragonEffTail::enable() {
     clear_attack_history();
 }
 
-void TBoss8DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
-    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
+void TBoss8DragonEffTail::apply_hit_if_active(TObjAction *target, const f32 *) {
+    target->receive_physical_attack((TObjAction *)this->owner, 1.0f);
 }
 
-void TBoss8DragonEffTail::area_attack_apply_recoil(TObjChara *target, f32) {
+void TBoss8DragonEffTail::area_attack_apply_recoil(TObjAction *target, f32) {
     vec3_add_to(&target->velocity, &sweep_vector);
 }
 

@@ -2,13 +2,13 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/fence/TOBarrierEnergy01.h"
 #include "pso/render/RenderFadeState.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/fence/TOVS2Wall01.h"
 #include "pso/object/fence/TOVS2WallResources.h"
 
@@ -32,7 +32,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/map/TObjMapCsn.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/ActorCollision.h"
@@ -131,7 +131,7 @@ void TOVS2Wall01::set_remaining_hits(s32 count) {
 
 void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) {
+f32 TOVS2Wall01::receive_weapon_special_attack(TObjAction *attacker, CollisionBody *) {
     return take_hit(attacker);
 }
 
@@ -139,27 +139,27 @@ f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, 
     return take_hit(attacker);
 }
 
-f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) {
+f32 TOVS2Wall01::receive_physical_attack(TObjAction *attacker, f32) {
     return take_hit(attacker);
 }
 
-int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TOVS2Wall01::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) {
+s32 TOVS2Wall01::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TOVS2Wall01::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) {
+s32 TOVS2Wall01::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
-TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject(tl_05) {
+TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TOBase(tl_05) {
     m_name = vs2_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(vs2_wall01_bml_resource, index);
@@ -266,7 +266,7 @@ TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
-TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara(tl_05) {
+TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjAction(tl_05) {
     s32 initial_hits;
     m_name = vs2_wall01_class_name;
     apply_object_set_data(set_data);

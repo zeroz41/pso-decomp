@@ -6,7 +6,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/ambient/TObjMistCtrl.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"

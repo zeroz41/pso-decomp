@@ -22,7 +22,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
@@ -71,7 +71,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/audio/MusicControl.h"
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
@@ -782,7 +782,7 @@ TForceOperate::TForceOperate(TObject *parent, u16 id) : TObject(parent) {
 
 void TForceOperate::run_task() {
     TObjPlayer *player;
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     if (player_ref.resolve() != 0) {
         player = player_ref.get_player();

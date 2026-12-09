@@ -27,7 +27,7 @@ CollisionBody cakeshop_cave01_collision_body_part[] = {
 const char *TOCakeshopCave01_class_name = "TOCakeshopCave01";
 BmlResource *cakeshop_cave01_model_resource;
 
-TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TOBase(tl_05) {
     s32 i;
     m_name = TOCakeshopCave01_class_name;
     apply_object_set_data(set_data);

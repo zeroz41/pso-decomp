@@ -2,9 +2,9 @@
 #define PSO_OBJECT_CAVE_TOAIRCONCAVE02_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
-struct TOAirconCave02 : public TObjMapObject {
+struct TOAirconCave02 : public TOBase {
     TOAirconCave02(TObject *parent, ObjectSetData *set_data);
     virtual ~TOAirconCave02();
     virtual void render();

@@ -1,11 +1,11 @@
 #include "pso/map/CsnGroundCandidates.h"
 #include "types.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/technique/TTecCtrl.h"
 #include <stddef.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/AngleLookup.h>
@@ -17,11 +17,11 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TTecShot::apply_to_target(TObjChara *) {}
+void TTecShoot::apply_to_target(TObjAction *) {}
 
 // The facing form: the technique starts at `pos` and flies along the y angle
 // `angle` instead of towards a target point.
-TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect() {
+TTecShoot::TTecShoot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     this->position.x = pos->x;
     this->position.y = pos->y;
@@ -77,13 +77,13 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }
 }
 
-TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
+TTecShoot::TTecShoot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
     f32 dx;
     f32 dz;
     f32 dy;
@@ -149,25 +149,25 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }
 }
 
-TTecShot::~TTecShot() {
+TTecShoot::~TTecShoot() {
     if (collidable != NULL) {
         free_collision_body_parts(collidable);
         collidable = 0;
     }
 }
 
-void TTecShot::run_task() {
+void TTecShoot::run_task() {
     move_technique_projectile();
     this->advance_lifetime_or_destroy();
 }
 
-void TTecShot::move_technique_projectile() {
+void TTecShoot::move_technique_projectile() {
     VecCopy(&previous, &position);
     position.x = __fmadds(direction.x, speed, position.x);
     position.y = __fmadds(direction.y, speed, position.y);
@@ -175,11 +175,11 @@ void TTecShot::move_technique_projectile() {
     check_technique_projectile_wall_hit();
 }
 
-void TTecShot::move_ground_technique_projectile() {
+void TTecShoot::move_ground_technique_projectile() {
     step_ground_technique_projectile();
 }
 
-void TTecShot::step_ground_technique_projectile() {
+void TTecShoot::step_ground_technique_projectile() {
     Vec to;
     Vec from;
     Vec probe;
@@ -224,7 +224,7 @@ void TTecShot::step_ground_technique_projectile() {
     }
 }
 
-void TTecShot::advance_lifetime_or_destroy() {
+void TTecShoot::advance_lifetime_or_destroy() {
     f32 distance;
 
     distance = this->traveled;
@@ -235,9 +235,9 @@ void TTecShot::advance_lifetime_or_destroy() {
     this->traveled = distance + this->speed;
 }
 
-void TTecShot::render() {}
+void TTecShoot::render() {}
 
-void TTecShot::check_technique_projectile_wall_hit() {
+void TTecShoot::check_technique_projectile_wall_hit() {
     Vec to;
     Vec from;
     CsnHit *wall;

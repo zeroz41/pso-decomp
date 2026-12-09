@@ -5,7 +5,7 @@
 #include "pso/enemy/recon/TObjEneReconBomb.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/render_util.h"
 #include <ginja/MatrixTransforms.h>
@@ -14,7 +14,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/recon/TObjEneRecobox.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -50,7 +50,7 @@ TObjEneReconBomb *TObjEneReconBomb::create(TObject *parent, TObjEneRecon *recon,
 
 void TObjEneReconBomb::release_resources() {}
 
-TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjChara(parent) {
+TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjAction(parent) {
     f32 s;
     f32 c;
 

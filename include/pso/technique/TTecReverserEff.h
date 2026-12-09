@@ -4,14 +4,14 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 
-class TObjChara;
+class TObjAction;
 class TParticleCtrl;
 
 // Revival effect around a character: three timed particle emitters, a
 // burst after 10 frames, gone after 200.
 class TTecReverserEff : public TObject {
 public:
-    TTecReverserEff(TObjChara *chara, TObject *parent);
+    TTecReverserEff(TObjAction *chara, TObject *parent);
     virtual ~TTecReverserEff();
     virtual void run_task();
 

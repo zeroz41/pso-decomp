@@ -2,9 +2,9 @@
 #define PSO_OBJECT_MINE_TOHANGERMACHINE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
-struct TOHangerMachine01 : public TObjMapObject {
+struct TOHangerMachine01 : public TOBase {
     TOHangerMachine01(ObjectSetData *set_data);
     virtual ~TOHangerMachine01();
     virtual void run_task();

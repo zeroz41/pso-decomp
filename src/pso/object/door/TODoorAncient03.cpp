@@ -40,7 +40,7 @@ const char *TODoorAncient03_name = "TODoorAncient03";
 static BmlResource *door_ancient03_archive;
 static NJS_TEXLIST **door_ancient03_texlists;
 
-TODoorAncient03::TODoorAncient03(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorAncient03::TODoorAncient03(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = TODoorAncient03_name;
     apply_object_set_data(set_data);
     model = door_ancient03_archive->models[0].model;

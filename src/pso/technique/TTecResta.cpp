@@ -1,6 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecResta.h"
 #include "pso/technique/TTecRestaEff.h"
@@ -34,7 +34,7 @@ RecoveryEffectRow resta_self_recovery_effect_table[3] = {
 };
 }
 
-void TTecReverser::apply_to_target(TObjChara *target) {
+void TTecReverser::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_REVIVE;
     hit.power = params.power;
@@ -43,7 +43,7 @@ void TTecReverser::apply_to_target(TObjChara *target) {
 }
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 0;
     init_parameters();
@@ -62,7 +62,7 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
@@ -83,7 +83,7 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
 TTecResta::~TTecResta() {}
 
 void TTecResta::run_task() {
-    TObjCollidable *member;
+    TObjColli *member;
     s32 i;
     source = find_entity_by_id(sourceId);
     if (!is_parents_unqueued(source)) {

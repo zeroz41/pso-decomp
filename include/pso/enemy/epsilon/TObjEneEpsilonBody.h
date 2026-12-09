@@ -115,7 +115,7 @@ public:
 
     TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneEpsilonBody();
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     void init_params();
     void update_guard_flag();
     void handle_wait_state(s32);
@@ -127,7 +127,7 @@ public:
     s16 get_immune_special_kind(); // per colour; a weapon special of this kind does no damage
     virtual void run_task();
     virtual void render();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual void refresh_target();
     virtual void run_death_reaction();
     virtual void run_hit_reaction();

@@ -29,7 +29,7 @@
 #include "pso/object/city/TObjCityDoor_Med.h"
 #include "pso/object/lobby/TObjCityDoor_Lobby.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
@@ -150,7 +150,7 @@ s32 get_challenge_state() {
 }
 
 TObjCityDoorBase::TObjCityDoorBase(TObject *parent, ObjectSetData *set, const CityDoorParams *params)
-    : TObjCollidable(parent) {
+    : TObjColli(parent) {
     apply_object_set_data(set);
     phase = PHASE_CLOSED;
     end_frame = 0.0f;

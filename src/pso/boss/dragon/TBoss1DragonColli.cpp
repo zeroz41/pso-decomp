@@ -54,7 +54,7 @@ void copy_collision_body(CollisionBody *dst, const CollisionBody *src) {
 
 #pragma pop
 
-TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjCollidable(parent) {
+TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjColli(parent) {
     CollisionBody *e;
     s32 i;
     f32 zero;

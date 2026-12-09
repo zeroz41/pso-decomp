@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJSTENDGLASSLOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct BmlResource;
 
 // A lobby stained-glass window frame: shown while the event theme its set
 // data picks (0 or 1) runs, fading in and out on the xz axes.
-struct TObjStendGlassLobby : public TObjMapObject {
+struct TObjStendGlassLobby : public TOBase {
     TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjStendGlassLobby();
     s32 fade_state;  // lobby_theme_fade_state

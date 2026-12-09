@@ -28,7 +28,7 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 
@@ -40,7 +40,7 @@
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 
@@ -201,7 +201,7 @@ NJS_TEXLIST *TOTrapChainSaw::get_texlist(s32 index) {
     return NULL;
 }
 
-TOTrapChainSaw::TOTrapChainSaw(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOTrapChainSaw::TOTrapChainSaw(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = trap_chain_saw_name;
     apply_object_set_data(set_data);
     clear_hit_cooldowns();

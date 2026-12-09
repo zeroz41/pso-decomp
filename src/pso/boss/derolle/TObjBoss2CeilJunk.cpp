@@ -20,7 +20,7 @@
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
@@ -130,7 +130,7 @@ void TObjBoss2CeilJunk::run_task() {
                         subtract_vector(&d, &position);
                         if (normalize_vector_xz(&d) < rad) {
                             hit = 1;
-                            TBoss2DeRolLe::forward_ceil_junk_hit((TObjChara *)pl);
+                            TBoss2DeRolLe::forward_ceil_junk_hit((TObjAction *)pl);
                         }
                     }
                 }

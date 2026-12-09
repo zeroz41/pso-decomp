@@ -5,7 +5,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 class TParticleCtrl;
-class TObjChara;
+class TObjAction;
 
 // What the spawner fills in for one concentrating photon.
 struct PhotonConcentrateParams {
@@ -15,13 +15,13 @@ struct PhotonConcentrateParams {
     f32 range;     // destroyed once this far from the origin
     f32 speed;
     f32 pad_2C;
-    TObjChara *target_object; // the enemy the spawner aimed at
-    u32 angle;                // roll of its spiral around the path, in degrees
+    TObjAction *target_object; // the enemy the spawner aimed at
+    u32 angle;                 // roll of its spiral around the path, in degrees
 };
 
 // A photon that flies from origin to target on a spiral, carrying a particle
 // emitter; it bursts when it reaches the target.
-class TPhotonConcentrate : public TObjCollidable {
+class TPhotonConcentrate : public TObjColli {
 public:
     static const char *class_name;
     TPhotonConcentrate(PhotonConcentrateParams *params, TObject *parent, u16 owner_id);
@@ -37,10 +37,10 @@ public:
     f32 range;
     f32 pad_E8;
     u32 angle;
-    TObjChara *target_object;
+    TObjAction *target_object;
     u8 pad_F4[0x4];
     TParticleCtrl *emitter;
-    TObjCollidable *owner; // its spiral turns with the owner's y rotation
+    TObjColli *owner; // its spiral turns with the owner's y rotation
     u8 pad_100[0xC];
 };
 

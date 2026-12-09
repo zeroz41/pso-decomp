@@ -2,7 +2,7 @@
 #define PSO_EFFECT_PHOTON_TPHOTONLINE_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <stddef.h>
 
 // What a photon blast passes to the line it fires.
@@ -15,7 +15,7 @@ struct PhotonLineParams {
 
 // A wave that sweeps along the ground and hits each player it crosses once
 // (at most nine); it ends when a wall blocks its path.
-class TPhotonLine : public TObjChara {
+class TPhotonLine : public TObjAction {
 public:
     static const char *class_name;
     TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id);
@@ -26,7 +26,7 @@ public:
     u8 pad_340[0x4];
     f32 power;
     u8 pad_348[0x8];
-    TObjCollidable *owner;
+    TObjColli *owner;
     u16 hit_ids[10]; // entity ids already hit
     u16 hit_count;
     u8 pad_36A[0xE];

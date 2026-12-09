@@ -3,16 +3,16 @@
 
 #include "types.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 struct TechniqueParams;
 
-struct TTecReverser : public TTecCircle {
+struct TTecReverser : public TTecBomb {
     TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level);
     virtual ~TTecReverser();
     // Takes speed and lifetime from the parameters and adds the level to their power.
     void apply_params(TechniqueParams *params, s32 level);
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     TargetCursorList targets;
     virtual void render();

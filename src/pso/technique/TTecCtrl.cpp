@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TTecZonde.h"
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"
@@ -12,7 +12,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/technique/TechniqueBoost.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/TActorLight.h"
@@ -461,7 +461,7 @@ void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
     s32 n;
     PhotonBlastTarget *targets;
     s32 i;
-    TObjCollidable *ent;
+    TObjColli *ent;
     ofs.x = 0.0f;
     ofs.y = 0.0f;
     ofs.z = 100.0f;
@@ -692,7 +692,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         NJS_ARGB c = { A, R, G, B };                                                                                   \
         Vec v = { 0.0f, -1.0f, 0.0f };                                                                                 \
         new TActorLight(0.1f, 0.35f, scene_light_state.intensity, &c, &v, base, (TObjBase *)owner, tl_07);             \
-        if (((TObjChara *)owner)->is_locally_controlled()) {                                                           \
+        if (((TObjAction *)owner)->is_locally_controlled()) {                                                          \
             new INIT((TObjPlayer *)owner, tl_07);                                                                      \
         }                                                                                                              \
     }
@@ -832,8 +832,8 @@ s32 TTecCtrl::classify_distance_band(s32 technique, s32 level, u16 slot) {
     return 3;
 }
 
-void TTecCircle::play_cast_sound() {}
+void TTecBomb::play_cast_sound() {}
 
-void TTecCircle::spawn_effects(Vec *) {}
+void TTecBomb::spawn_effects(Vec *) {}
 
-void TTecCircle::apply_to_target(TObjChara *) {}
+void TTecBomb::apply_to_target(TObjAction *) {}

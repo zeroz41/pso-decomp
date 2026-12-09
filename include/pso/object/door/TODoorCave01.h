@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORCAVE01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/system/NinjaTypes.h"
 
 struct QuestObjectEntry;
@@ -13,7 +13,7 @@ struct BmlResource;
 // The cave door with four lights: set_params[1] of them are lit from the
 // start, the floor switches from switch_id on light the rest; it unlocks when
 // all four are lit. The unlit lights pulse red.
-struct TODoorCave01 : public TODoorBase {
+struct TODoorCave01 : public TODoor {
     // door_flags bits above DOOR_FLAG_UNLOCKED.
     enum {
         LIGHT_LIT_SHIFT = 16, // bits 16-19: light i is lit

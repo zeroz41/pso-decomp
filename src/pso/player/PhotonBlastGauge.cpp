@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
@@ -12,7 +12,7 @@
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -27,7 +27,7 @@ f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 k = (f32)amount;
 
     v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+    if (static_cast<TObjColli *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         v = slot->bonus_weight;
     }
     return k * v;
@@ -297,7 +297,7 @@ s32 PhotonBlastGauge::subtract_photon_blast_charge(f32 amount) {
     return 1;
 }
 
-void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
+void PhotonBlastGauge::donate_to_photon_blast(TObjAction *donor, u16 target_id) {
     G_DonateToPhotonBlast_6x38 pkt;
 
     set_donated();
@@ -374,7 +374,7 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand) {
 
 void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
-    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
+    TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
     if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
         pkt.header.client_id = client_id;

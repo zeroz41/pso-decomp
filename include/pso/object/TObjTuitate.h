@@ -8,7 +8,7 @@
 struct TObjMapCsn;
 struct BmlResource;
 
-struct TObjTuitate : public TObjCollidable {
+struct TObjTuitate : public TObjColli {
     TObjTuitate(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjTuitate();
     void render();

@@ -2,14 +2,14 @@
 #define PSO_OBJECT_RUINS_TOMONUMENTANCIENT02_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/system/NinjaTypes.h"
 
 struct QuestObjectEntry;
 
 class TParticleCtrl;
 
-struct TOMonumentAncient02 : public TObjMapObject {
+struct TOMonumentAncient02 : public TOBase {
     // TOMonumentAncient02's object_state, also kept in its saved object state's flags.
     enum state_id {
         STATE_START = 0,     // run_task enables the effect and moves on

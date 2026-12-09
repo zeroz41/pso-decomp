@@ -10,7 +10,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/RenderFadeState.h"
 #include "pso/system/task/TObject.h"
@@ -52,7 +52,7 @@
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/render/MaterialShadeFade.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -112,7 +112,7 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/render/render_util.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TMainTask.h"
@@ -287,7 +287,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->hit_count = 0;
     this->combo_count = 0;
     this->rush_count = 0;
-    this->collider = new TAttackCollider(this, this, &bringer_collision_bodies[1], 2);
+    this->collider = new TObjEneDD_Damage(this, this, &bringer_collision_bodies[1], 2);
     this->attack_history = new AreaAttackHistory(8);
     this->shot_launcher = new TObjEneDf2Bringer_Eff_TpAbsorb1(this, this, this->attack_history);
     this->attack_trail = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);

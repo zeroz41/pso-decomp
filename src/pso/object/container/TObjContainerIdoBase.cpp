@@ -4,7 +4,7 @@
 
 #include "pso/object/container/TObjContainerIdo.h"
 
-TObjContainerIdoBase::TObjContainerIdoBase(TObject *parent) : TObjCollidable(parent) {
+TObjContainerIdoBase::TObjContainerIdoBase(TObject *parent) : TObjColli(parent) {
     view_far_depth = 400.0f;
     view_radius = 10.0f;
 }

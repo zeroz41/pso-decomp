@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/PhotonBlast.h"
@@ -72,7 +72,7 @@ void destroy_pilla_photon_blast_model(void) {
     pilla_photon_blast_model = NULL;
 }
 
-TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBase() {
     m_name = class_name;
     blast_kind = PHOTON_BLAST_PILLA;
     VecCopy(&position, &params->position);
@@ -143,7 +143,7 @@ TPhotonPilla::~TPhotonPilla() {
 
 void TPhotonPilla::run_task() {
     Vec at;
-    TObjCollidable *summoner;
+    TObjColli *summoner;
     s32 frame;
 
     timer++;
@@ -232,7 +232,7 @@ void TPhotonPilla::apply_photon_blast_effects() {
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         index = 0;
         do {
-            TObjChara *player = TObjPlayer::get_hit_actor(index);
+            TObjAction *player = TObjPlayer::get_hit_actor(index);
             if (player != NULL) {
                 queue_photon_blast_hit(player->get_entity_id(), 2, 0, power);
             }

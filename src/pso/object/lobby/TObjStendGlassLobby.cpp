@@ -24,7 +24,7 @@ const char *obj_stendglass_lobby_class_name = "TObjStendGlassLobby";
 BmlResource *TObjStendGlassLobby::static_model_resource;
 NJS_TEXLIST *TObjStendGlassLobby::lobby_texlist;
 
-TObjStendGlassLobby::TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjStendGlassLobby::TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = obj_stendglass_lobby_class_name;
     apply_object_set_data(set_data);
     update_state();

@@ -24,13 +24,13 @@ pso/ui/keyboard/SystemBootInit.cpp:
 	.sdata2     start:0x805D7D00 end:0x805D7D14
 	.sbss2      start:0x805E1200 end:0x805E1204
 
-pso/object/base/TObjChara.cpp:
+pso/object/base/TObjAction.cpp:
 	.text       start:0x8000FE54 end:0x80019848
 	.rodata     start:0x80434040 end:0x80434090
 	.data       start:0x804806E8 end:0x804808EC
 	.sdata2     start:0x805D7D18 end:0x805D7DCC
 
-pso/object/base/TObjCharaData.cpp:
+pso/object/base/TObjActionData.cpp:
 	.rodata     start:0x80434090 end:0x804340C0
 
 pso/ui/frontend/TAdADXlogo.cpp:
@@ -1398,7 +1398,7 @@ pso/enemy/dd/TObjEneDD.cpp:
 	.sbss       start:0x805D5138 end:0x805D5140
 	.sdata2     start:0x805D9E80 end:0x805D9EB0
 
-pso/object/base/TAttackCollider.cpp:
+pso/enemy/dd/TObjEneDD_Damage.cpp:
 	.text       start:0x800BBE90 end:0x800BC53C
 	.data       start:0x804928A0 end:0x80492928
 	.sdata2     start:0x805D9EB0 end:0x805D9EB8
@@ -1455,7 +1455,7 @@ pso/enemy/flower/TObjEneRe2Flower_EffCurse3.cpp:
 	.sbss       start:0x805D5188 end:0x805D5190
 	.sdata2     start:0x805DA020 end:0x805DA028
 
-pso/enemy/beast/TObjEneBeastBase.cpp:
+pso/enemy/beast/TObjEneZako.cpp:
 	.text       start:0x800C4E08 end:0x800C6A18
 	.rodata     start:0x8043BC68 end:0x8043BC90
 	.data       start:0x80493450 end:0x80493614
@@ -3237,7 +3237,7 @@ pso/object/collision/TObjFogCollision.cpp:
 pso/ui/hud/CollisionBodyFlags.cpp:
 	.text       start:0x80154090 end:0x801542CC
 
-pso/object/base/TObjCollidable.cpp:
+pso/object/base/TObjColli.cpp:
 	.text       start:0x801542CC end:0x80156B18
 	.rodata     start:0x804400F0 end:0x804400F8
 	.data       start:0x804AF8A0 end:0x804AF8D8
@@ -3284,7 +3284,7 @@ pso/object/fence/TOBarrierEnergy01.cpp:
 	.sbss       start:0x805D5890 end:0x805D589C
 	.sdata2     start:0x805DB2D8 end:0x805DB2E8
 
-pso/object/base/TObjMapObject.cpp:
+pso/object/base/TOBase.cpp:
 	.text       start:0x80158298 end:0x80158608
 	.data       start:0x804AFBF8 end:0x804AFC30
 	.sdata2     start:0x805DB2E8 end:0x805DB300
@@ -3362,7 +3362,7 @@ pso/enemy/dubchik/TOCtrlDubchik.cpp:
 	.sbss       start:0x805D58F0 end:0x805D58F8
 	.sdata2     start:0x805DB3A8 end:0x805DB3D0
 
-pso/object/door/TODoorBase.cpp:
+pso/object/door/TODoor.cpp:
 	.text       start:0x8015D5D4 end:0x8015DDE4
 	.data       start:0x804B0BB8 end:0x804B0D48
 	.sbss       start:0x805D58F8 end:0x805D58FC
@@ -3522,7 +3522,7 @@ pso/object/trap/TOExplosiveMachine.cpp:
 	.sbss       start:0x805D59A8 end:0x805D59AC
 	.sdata2     start:0x805DB5F0 end:0x805DB5FC
 
-pso/object/fence/TOFenceBase.cpp:
+pso/object/fence/TOFence.cpp:
 	.text       start:0x80166778 end:0x80166B00
 	.data       start:0x804B1B80 end:0x804B1BC4
 	.sdata2     start:0x805DB600 end:0x805DB60C
@@ -3583,7 +3583,7 @@ pso/object/TOHealGeneral.cpp:
 	.sbss       start:0x805D59F0 end:0x805D59F8
 	.sdata2     start:0x805DB6B8 end:0x805DB6D4
 
-pso/quest/TOQuestTalkBase.cpp:
+pso/quest/TOInfo.cpp:
 	.text       start:0x801699F4 end:0x80169FBC
 	.data       start:0x804B27D8 end:0x804B2820
 	.sdata2     start:0x805DB6D8 end:0x805DB6E0
@@ -3954,7 +3954,7 @@ pso/object/city/CityVerticalModel.cpp:
 	.data       start:0x804B5C08 end:0x804B5C40
 	.sdata2     start:0x805DBC00 end:0x805DBC18
 
-pso/object/city/TObjCitySeasonBase.cpp:
+pso/object/city/TObjCity_Season_Base.cpp:
 	.text       start:0x80183134 end:0x80184C2C
 	.rodata     start:0x804440B0 end:0x80444268
 	.data       start:0x804B5C40 end:0x804B5E80
@@ -5213,7 +5213,7 @@ pso/technique/TTecBarta.cpp:
 	.sdata      start:0x805D3798 end:0x805D379C
 	.sdata2     start:0x805DC7A0 end:0x805DC7B0
 
-pso/technique/TTecCircle.cpp:
+pso/technique/TTecBomb.cpp:
 	.text       start:0x8022BE64 end:0x8022C444
 	.rodata     start:0x8044CDE0 end:0x8044CDF8
 	.data       start:0x804CC148 end:0x804CC170
@@ -5369,7 +5369,7 @@ pso/technique/TTecReverser.cpp:
 	.sdata      start:0x805D3818 end:0x805D3820
 	.sdata2     start:0x805DC910 end:0x805DC918
 
-pso/technique/TTecShot.cpp:
+pso/technique/TTecShoot.cpp:
 	.text       start:0x8023A434 end:0x8023AC88
 	.rodata     start:0x8044DC00 end:0x8044DC08
 	.data       start:0x804CCC68 end:0x804CCC8C

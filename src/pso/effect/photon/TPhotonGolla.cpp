@@ -11,7 +11,7 @@
 #include "pso/map/FloorArea.h"
 
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
@@ -60,9 +60,9 @@ void destroy_golla_photon_blast_model(void) {
     golla_photon_blast_buffer_pair = NULL;
 }
 
-TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBase() {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = 2;
     VecCopy(&position, &params->position);
@@ -143,7 +143,7 @@ TPhotonGolla::~TPhotonGolla() {
 void TPhotonGolla::run_task() {
     Vec pos;
     s32 now;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
@@ -212,7 +212,7 @@ void TPhotonGolla::render() {
 
 void TPhotonGolla::collect_hit_targets() {
     s32 i;
-    TObjChara *candidate;
+    TObjAction *candidate;
     clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
@@ -221,7 +221,7 @@ void TPhotonGolla::collect_hit_targets() {
             if (candidate != NULL) {
                 if (target != NULL) {
                     Vec selected_delta = target->body_center;
-                    TObjCollidable *owner_object;
+                    TObjColli *owner_object;
                     f32 selected_distance;
                     subtract_vector(&selected_delta, &position);
                     Vec candidate_delta = candidate->body_center;
@@ -277,7 +277,7 @@ void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
     Vec local;
     Vec rotated;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     u32 angle;
     TPhotonConcentrate *beam;
     if (hit_target == NULL) {

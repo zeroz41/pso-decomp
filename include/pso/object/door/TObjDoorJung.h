@@ -2,9 +2,9 @@
 #define PSO_OBJECT_DOOR_TOBJDOORJUNG_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
-struct TObjDoorJung : public TODoorBase {
+struct TObjDoorJung : public TODoor {
     TObjDoorJung(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjDoorJung();
     void clamp_state();

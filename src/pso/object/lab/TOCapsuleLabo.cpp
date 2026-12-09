@@ -5,7 +5,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/system/GameModeQueries.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
@@ -33,7 +33,7 @@ BmlResource *TOCapsuleLabo::model_resource;
 NJS_OBJECT *TOCapsuleLabo::light_node;
 
 // Episode II's online mode and split screen do without the capsule.
-TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
+TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOInfo(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(model_resource, 0);

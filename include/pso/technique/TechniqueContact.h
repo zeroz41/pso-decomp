@@ -3,11 +3,11 @@
 #include "types.h"
 
 struct TechniqueContactActor;
-class TObjCollidable;
+class TObjColli;
 struct CollisionBody;
 
 struct TechniqueContactList {
-    TObjCollidable *actors[16];
+    TObjColli *actors[16];
     CollisionBody *bodies[16];
     s32 count;
     u32 reserved84;

@@ -27,7 +27,7 @@ CollisionBody hanger_machine01_collision_body_parts[] = {
 const char *hanger_machine01_class_name = "TOHangerMachine01";
 BmlResource *hanger_machine01_bml_resource;
 
-TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TOBase(tl_05) {
     m_name = hanger_machine01_class_name;
     apply_object_set_data(set_data);
     model = hanger_machine01_bml_resource->models[0].model;

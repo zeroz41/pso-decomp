@@ -24,8 +24,8 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/render/model_render_state.h"
@@ -46,7 +46,7 @@ const char *gyaranzo_missile_class_name = "TObjGyaranzoMissile";
 static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { ATTACK_KIND_PHYSICAL, 0.0f } };
 
 TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target)
-    : TObjCollidable(tl_04) {
+    : TObjColli(tl_04) {
     m_name = gyaranzo_missile_class_name;
     init_collision_body_parts(this, &gyaranzo_missile_collision_body, 1);
     bodies->radius = 4.0f;
@@ -75,7 +75,7 @@ TObjGyaranzoMissile::~TObjGyaranzoMissile() {
 }
 
 void TObjGyaranzoMissile::run_task() {
-    TObjChara *chased = (TObjChara *)find_active_entity_by_id(target_id);
+    TObjAction *chased = (TObjAction *)find_active_entity_by_id(target_id);
     f32 dist;
     if (chased != NULL) {
         Vec d = chased->body_center;
@@ -132,9 +132,9 @@ void TObjGyaranzoMissile::render() {
 }
 
 void TObjGyaranzoMissile::explode() {
-    TObjCollidable *owner = find_entity_by_id(owner_id);
+    TObjColli *owner = find_entity_by_id(owner_id);
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     bodies->radius = 6.0f;
     clear_hit_actors();
     check_player_collisions();

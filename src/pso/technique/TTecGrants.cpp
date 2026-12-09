@@ -34,7 +34,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include <stddef.h>
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TargetCursorList.h"
@@ -79,7 +79,7 @@ const GrantsEffectSet technique_effect_entry_table[TECHNIQUE_LEVEL_TIER_COUNT] =
 const char *tec_grants_class_name = "TTecGrants";
 
 TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_list, s32 level)
-    : TTecCircle(owner, origin, level) {
+    : TTecBomb(owner, origin, level) {
     m_name = tec_grants_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);
@@ -92,7 +92,7 @@ TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_li
 TTecGrants::~TTecGrants() {}
 
 void TTecGrants::run_task() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -103,13 +103,13 @@ void TTecGrants::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
+    if (is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity) && (frames == 0)) {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames += 1;
     if (frames > 30) {
-        if ((entity != NULL) && is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
-            apply_to_target((TObjChara *)entity);
+        if ((entity != NULL) && is_parents_unqueued(entity) && TObjColli::is_valid_and_active(entity)) {
+            apply_to_target((TObjAction *)entity);
         }
         queue_destruction();
     }
@@ -119,7 +119,7 @@ void TTecGrants::create(TObjBase *source, Vec *origin, TargetCursorList *targets
     new TTecGrants(source, origin, targets, level);
 }
 
-void TTecGrants::apply_to_target(TObjChara *target) {
+void TTecGrants::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_LIGHT;
     hit.power = this->params.power;
@@ -194,7 +194,7 @@ TTecGrantsEffect::~TTecGrantsEffect() {
 void TTecGrantsEffect::run_task() {
     u32 i;
     s32 dir;
-    TObjCollidable *obj;
+    TObjColli *obj;
     TParticleCtrl *r;
     timer++;
     if (timer % 5 == 0) {
@@ -264,7 +264,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
 TTecGrantsFlash::~TTecGrantsFlash() {}
 
 void TTecGrantsFlash::run_task() {
-    TObjCollidable *entity = find_entity_by_id(owner_id);
+    TObjColli *entity = find_entity_by_id(owner_id);
     if (entity != NULL) {
         VecCopy(&position, &entity->position);
     }

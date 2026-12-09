@@ -7,7 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include <string.h>
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/player/TObjPlayer.h"
@@ -15,7 +15,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/prs.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -32,7 +32,7 @@ const char *symbolchat_colli_name = "TOSymbolchatColli";
 u8 *symbolchat_colli_param_table[4];
 SymbolChatPreset *symbol_chat_colli_entries;
 
-TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
+TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {
     s32 i;
     m_name = symbolchat_colli_name;
     apply_object_set_data(set_data);
@@ -77,10 +77,10 @@ TObjBase *TOSymbolchatColli::create(ObjectSetData *set_data) {
 
 void TOSymbolchatColli::run_task() {
     u16 i;
-    TObjCollidable *player;
+    TObjColli *player;
     for (i = 0; i != ARRAY_COUNT(player_inside); i++) {
         player = find_entity_by_id(i);
-        if (player != NULL && ((TObjChara *)player)->is_locally_controlled()) {
+        if (player != NULL && ((TObjAction *)player)->is_locally_controlled()) {
             if (horizontal_distance_squared(&player->position, &position) < radius_sq) {
                 if (player_inside[i] == 0) {
                     player_inside[i] = 1;

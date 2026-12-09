@@ -64,7 +64,7 @@ TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
         set_movie_finished_flag(NULL);
         return;
     }
-    if (opening_movie_purpose == 0) {
+    if (opening_movie_purpose == OPENING_MOVIE_PURPOSE_ATTRACT) {
         new TMovie(tl_00, opening_movie_path_table[current_language + (opening_movie_selector * 5)],
                    set_movie_finished_flag, 1, 1, 0);
         opening_movie_selector = 1 - opening_movie_selector;
@@ -88,11 +88,11 @@ void init_movie_phase(void) {
     reset_controller_input_state();
     set_fallback_main_phase(MAIN_PHASE_TITLE);
     switch (opening_movie_purpose) {
-    case 0:
+    case OPENING_MOVIE_PURPOSE_ATTRACT:
         set_queued_main_phase(MAIN_PHASE_LOGO);
         set_fallback_main_phase(MAIN_PHASE_TIME_SET);
         break;
-    case 1:
+    case OPENING_MOVIE_PURPOSE_NEW_CHARACTER:
         update_keyboard_menu();
         init_fresh_character_card();
         free_keyboard_soft_resources();
@@ -131,8 +131,8 @@ void exit_movie_phase(void) {
     render_tick();
 }
 
-void set_opening_movie_purpose(int a0) {
-    opening_movie_purpose = a0;
+void set_opening_movie_purpose(opening_movie_purpose_id purpose) {
+    opening_movie_purpose = purpose;
 }
 
 s8 get_opening_movie_purpose(void) {

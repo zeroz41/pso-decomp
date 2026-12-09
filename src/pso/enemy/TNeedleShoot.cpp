@@ -10,7 +10,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/CsnQuery.h"
 #include "AngleUnits.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
@@ -33,7 +33,7 @@ void TNeedleShoot::clear_technique_contacts() {
     technique_contact_list.count = 0;
 }
 
-s32 TNeedleShoot::is_hit_receivable_target(TObjCollidable *target) {
+s32 TNeedleShoot::is_hit_receivable_target(TObjColli *target) {
     if (target == NULL) {
         return FALSE;
     }
@@ -44,7 +44,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
     Vec a;
     Vec d;
     Vec *sd;
-    TObjCollidable *p;
+    TObjColli *p;
     s32 i;
     CollisionBody *r;
     VecCopy(&a, &pos);
@@ -90,7 +90,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
     Vec d;
     s32 i;
     Vec *sd;
-    TObjCollidable *p;
+    TObjColli *p;
     CollisionBody *r;
     VecCopy(&a, &pos);
     clear_technique_contacts();
@@ -134,7 +134,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
     Vec a;
     Vec d;
     Vec *sd;
-    TObjCollidable *p;
+    TObjColli *p;
     s32 i;
     s32 n;
     CollisionBody *r;
@@ -222,10 +222,10 @@ void TNeedleShoot::check_target_hit(s32) {
     if (list == NULL) {
         this->on_wall_hit();
     } else if (is_hit_receivable_target(list->actors[0])) {
-        TObjCollidable *target = list->actors[0];
+        TObjColli *target = list->actors[0];
         if (target != NULL) {
             CollisionBody *body = list->bodies[0];
-            this->on_target_hit((this->contact_body = body, static_cast<TObjCollidable *>(target)));
+            this->on_target_hit((this->contact_body = body, static_cast<TObjColli *>(target)));
         }
     }
 }
@@ -333,7 +333,7 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     collision_body.half_width = 1.0f;
     collision_body.shape = COLLISION_SHAPE_BOX;
     collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
-    collider = new TObjCollidable(this);
+    collider = new TObjColli(this);
     if (collider != NULL) {
         init_collision_body_parts(collider, &collision_body, 1);
     }
@@ -347,7 +347,7 @@ void TNeedleShoot::queue_destruction() {
     TObject::queue_destruction();
 }
 
-void TNeedleShoot::on_target_hit(TObjCollidable *) {}
+void TNeedleShoot::on_target_hit(TObjColli *) {}
 
 Vec *TNeedleShoot::get_shoot_data() {
     return &prev_pos;

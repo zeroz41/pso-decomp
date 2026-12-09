@@ -16,7 +16,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/effect/TBreakUpMdl.h"
@@ -55,7 +55,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>
@@ -473,7 +473,7 @@ s32 TObjEneMe1Canadin::find_attack_target(f32 *out, f32 squared_range) {
     TargetCandidate list[5];
     s32 found;
     s32 count;
-    TObjChara *player;
+    TObjAction *player;
     s32 i;
     found = 0;
     *out = -1.0f;
@@ -654,7 +654,7 @@ s32 TObjEneMe1Canadin::has_status_flag(s32 mask) {
     return (status_flags & mask) != 0;
 }
 
-TObjChara *TObjEneMe1Canadin::get_attacking_target() {
+TObjAction *TObjEneMe1Canadin::get_attacking_target() {
     if (status_flags & 0x40000) {
         return current_target;
     }
@@ -663,7 +663,7 @@ TObjChara *TObjEneMe1Canadin::get_attacking_target() {
 
 void TObjEneMe1Canadin::remove_member(TObjEneMe1Canadin *) {}
 
-int TObjEneMe1Canadin::can_member_attack_target(TObjChara *) {
+int TObjEneMe1Canadin::can_member_attack_target(TObjAction *) {
     return 1;
 }
 
@@ -672,7 +672,7 @@ void TObjEneMe1Canadin::order_activation_now() {
     status_flags |= 1;
 }
 
-void TObjEneMe1Canadin::order_activation(TObjChara *target, s32 delay) {
+void TObjEneMe1Canadin::order_activation(TObjAction *target, s32 delay) {
     set_target_player(target);
     attack_delay = delay;
     status_flags |= 1;
@@ -2017,7 +2017,7 @@ void TObjEneMe1CanadinLeader::remove_member(TObjEneMe1Canadin *member) {
     }
 }
 
-int TObjEneMe1CanadinLeader::can_member_attack_target(TObjChara *) {
+int TObjEneMe1CanadinLeader::can_member_attack_target(TObjAction *) {
     s32 n = 0;
     s32 i;
     for (i = 0; i < member_count; i++) {

@@ -2,7 +2,7 @@
 #define PSO_WEAPON_TITEMWEAPONPANZERFAUST_H
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 
 class TItemWeaponPanzerFaust : public TItemWeapon {
 public:

@@ -21,12 +21,12 @@
 #include <stddef.h>
 
 #include "pso/item/TItemData.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/ItemType.h"
 

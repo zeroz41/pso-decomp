@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LAB_TOCAPSULELABO_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 
 // The Lab's info capsule: its lid spins and its light node (node 3) shows
 // only while it is active.
-struct TOCapsuleLabo : public TOQuestTalkBase {
+struct TOCapsuleLabo : public TOInfo {
     TOCapsuleLabo(TObject *parent, ObjectSetData *set_data);
     virtual ~TOCapsuleLabo();
     virtual void animate();

@@ -2,7 +2,7 @@
 #define PSO_ENEMY_TOBJENEMY_H
 #include "types.h"
 #include "pso/enemy/EnemyStateRecord.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct player_stats;
 struct EnemyPlacement;
@@ -16,7 +16,7 @@ struct EnemyMoveParams {
     s32 pad_0C[4];
 };
 
-struct TObjEnemy : public TObjChara {
+struct TObjEnemy : public TObjAction {
     TObjEnemy(TObject *parent);
     void refresh_and_send_entity_flags();
     void submit_default_cursor_candidate();

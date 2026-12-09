@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecDeband.h"
 #include "pso/technique/TTecLuker.h"
@@ -21,7 +21,7 @@
 const char *TTecDeband::class_name = "TTecDeband";
 
 TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 0;
     update_effect_params();
@@ -38,7 +38,7 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluen
 
 TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
@@ -57,7 +57,7 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list,
 }
 
 void TTecDeband::run_task() {
-    TObjCollidable *member;
+    TObjColli *member;
     s32 i;
     if (target == 0) {
         queue_destruction();
@@ -77,7 +77,7 @@ void TTecDeband::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
+                    if (is_parents_unqueued(member) && TObjColli::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

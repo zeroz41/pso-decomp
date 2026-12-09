@@ -1,9 +1,9 @@
 #include "types.h"
 #include "pso/item/ItemUseEffects.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItemObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 

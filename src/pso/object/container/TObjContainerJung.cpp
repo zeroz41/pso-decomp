@@ -8,7 +8,7 @@
 #include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/container/TObjContainerJungEnemy.h"
 #include "pso/object/container/TObjContainerIdo.h"
 #include "pso/object/container/TObjContainerIdoBase.h"
@@ -31,7 +31,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/DebugFont.h>
 #include <ginja/GinjaMaterial.h>
@@ -39,7 +39,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/network/client_id.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/item/item_create.h"
@@ -443,7 +443,7 @@ void TObjContainerJungEnemy::debug_print_item_box_info() {
     set_debug_text_color(0xF0F0F0FF);
 }
 
-f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
+f32 TObjContainerJungEnemy::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry saved_state;
     G_FloorEvent_6x67 pkt;
     if ((this->entity_id >= 0x1000U) && (set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {

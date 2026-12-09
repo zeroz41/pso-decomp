@@ -2,15 +2,15 @@
 #define PSO_TECHNIQUE_TTECRAZONDE_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 class TParticleCtrl;
 
-struct TTecRaZonde : public TTecCircle {
+struct TTecRaZonde : public TTecBomb {
     TTecRaZonde(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecRaZonde();
     virtual void spawn_effects(Vec *pos);
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     TParticleCtrl **emitters; // one per razonde_band_emitter_table[band] entry
     void calc_damage();

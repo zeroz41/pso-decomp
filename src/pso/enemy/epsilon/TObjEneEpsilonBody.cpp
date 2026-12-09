@@ -42,7 +42,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixTransforms.h>
 #include "pso/render/model_render_state.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
@@ -178,7 +178,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (guard_ids[i] != 0) {
-            TObjCollidable *guard = find_entity_by_id(guard_ids[i]);
+            TObjColli *guard = find_entity_by_id(guard_ids[i]);
             if (guard != NULL) {
                 guard->queue_destruction();
             }
@@ -1255,7 +1255,7 @@ s32 TObjEneEpsilonBody::all_guards_active() {
 
 void TObjEneEpsilonBody::update_flag_20() {
     s32 i;
-    TObjCollidable *guard;
+    TObjColli *guard;
     flags &= ~0x20;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0 && ((TObjEneEpsilonGuard *)guard)->test_flag_80() == 1) {
@@ -1282,7 +1282,7 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
 
 void TObjEneEpsilonBody::set_guards_flag_2() {
     s32 i;
-    TObjCollidable *guard;
+    TObjColli *guard;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0) {
             ((TObjEneEpsilonGuard *)guard)->set_flag_2_and_clear_status();
@@ -1357,24 +1357,24 @@ f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPa
     s32 flags = this->flags;
     if (!(flags & 2) && !(flags & 0x40)) {
         if (payload.kind != get_table_value_by_index()) {
-            return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
+            return TObjAction::receive_direct_attack(attacker, payload, source, tech, attack_flags);
         }
     } else if (payload.kind == ATTACK_KIND_ACTION_HOLD) {
-        return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
+        return TObjAction::receive_direct_attack(attacker, payload, source, tech, attack_flags);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonBody::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TObjEneEpsilonBody::receive_physical_attack(TObjAction *attacker, f32 scale) {
     if (!(flags & 2) && !(flags & 0x40)) {
-        return TObjChara::receive_physical_attack(attacker, scale);
+        return TObjAction::receive_physical_attack(attacker, scale);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionBody *hit) {
+f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjAction *src, CollisionBody *hit) {
     if (!(flags & 2) && !(flags & 0x40)) {
         s16 kind = src->get_special_kind();
         s32 strong;
@@ -1415,7 +1415,7 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
             return 0.0f;
         }
         if (src->get_special_kind() != get_immune_special_kind()) {
-            return TObjChara::receive_weapon_special_attack(src, hit);
+            return TObjAction::receive_weapon_special_attack(src, hit);
         }
     }
     try_apply_damage(&body_center, 0);

@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include <stddef.h>
 #include "pso/weapon/TItemWeaponDarkBridge.h"
@@ -8,7 +8,7 @@
 #include "pso/item/TItemTimerEventFreezeCurse.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 

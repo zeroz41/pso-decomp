@@ -63,7 +63,7 @@ TObjBase *TObjTuitate::create(ObjectSetData *set_data) {
     return new TObjTuitate(tl_05, set_data);
 }
 
-TObjTuitate::TObjTuitate(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjTuitate::TObjTuitate(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     init_collision_body_parts(this, collision_parts, 1);
@@ -139,7 +139,7 @@ TObjBase *TObjBigTuitate::create(ObjectSetData *set_data) {
     return new TObjBigTuitate(tl_05, set_data);
 }
 
-TObjBigTuitate::TObjBigTuitate(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjBigTuitate::TObjBigTuitate(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     init_collision_body_parts(this, collision_parts, 1);

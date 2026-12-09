@@ -7,7 +7,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/NinjaUtil.h"
 
@@ -18,7 +18,7 @@ TObjBase *TObjTradeCollision::create(ObjectSetData *set_data) {
     return o;
 }
 
-TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = trade_collision_name;
     apply_object_set_data(set_data);
     trade_radius = this->scale.x;

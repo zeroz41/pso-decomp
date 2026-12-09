@@ -5,8 +5,8 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
-class TObjCollidable;
-class TObjChara;
+class TObjColli;
+class TObjAction;
 class TItem;
 
 // The enemy type the lock-on window shows beside the enemy's name: the index of update_for_enemy's name and
@@ -37,12 +37,12 @@ struct TWindowLockOn : public TWindowBase {
     static TWindowLockOn *create_for_target(s32 player, u16 id);
     virtual void run_task();
     void refresh_enemy_statuses();
-    static s32 is_lockable_target(TObjCollidable *actor);
+    static s32 is_lockable_target(TObjColli *actor);
     void bind_target(u16 id);
-    void update_for_target(TObjCollidable *actor);
-    void update_for_other_player(TObjCollidable *player);
+    void update_for_target(TObjColli *actor);
+    void update_for_other_player(TObjColli *player);
     void update_for_item(TItem *item);
-    void update_for_enemy(TObjChara *enemy);
+    void update_for_enemy(TObjAction *enemy);
 };
 
 LAYOUT_ASSERT(TWindowLockOn_size, sizeof(TWindowLockOn) == 0x7C);

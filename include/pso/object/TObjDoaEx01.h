@@ -2,9 +2,9 @@
 #define PSO_OBJECT_TOBJDOAEX01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
-struct TObjDoaEx01 : public TODoorBase {
+struct TObjDoaEx01 : public TODoor {
     TObjDoaEx01(TObject *parent, ObjectSetData *placement);
     virtual ~TObjDoaEx01();
     virtual void update_closing();

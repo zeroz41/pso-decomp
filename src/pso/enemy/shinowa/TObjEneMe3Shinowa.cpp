@@ -22,7 +22,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixOps.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/effect/TBreakUpMdl.h"
@@ -40,7 +40,7 @@
 #include "pso/technique/TTecSifta.h"
 #include <ginja/TextureState.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "AngleUnits.h"
 #include "pso/render/render_util.h"
@@ -1956,7 +1956,7 @@ TObjEneMe3ShinowaMirage::TObjEneMe3ShinowaMirage(TObject *parent, TObjEneMe3Shin
 TObjEneMe3ShinowaMirage::~TObjEneMe3ShinowaMirage() {}
 
 void TObjEneMe3ShinowaMirage::run_task() {
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     if ((owner = find_entity_by_id(owner_id)) == NULL || !owner->all_parents_unqueued_for_destruction()) {
         queue_destruction();

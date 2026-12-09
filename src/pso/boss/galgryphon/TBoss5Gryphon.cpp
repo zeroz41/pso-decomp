@@ -25,7 +25,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -96,7 +96,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
@@ -3755,7 +3755,7 @@ s32 TBoss5Gryphon::blocks_camera_view() {
     Vec cam;
     Vec dir;
     f32 len;
-    TObjCollidable *pl;
+    TObjColli *pl;
     s32 i;
     if (camera_ctrl_instance == 0) {
         return 0;

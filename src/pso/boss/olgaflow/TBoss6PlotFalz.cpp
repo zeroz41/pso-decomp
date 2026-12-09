@@ -10,7 +10,7 @@
 #include "pso/boss/Boss6ScrollStrips.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalzState.h"
@@ -71,7 +71,7 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

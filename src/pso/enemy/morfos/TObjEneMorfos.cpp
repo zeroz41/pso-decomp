@@ -24,7 +24,7 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/reflection.h"
 #include <ginja/AngleLookup.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/morfos/TObjEneMorfosGroundShot.h"
@@ -54,7 +54,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/TObjBase.h"
@@ -275,7 +275,7 @@ void TObjEneMorfos::run_death_reaction() {
     }
 }
 
-f32 TObjEneMorfos::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TObjEneMorfos::receive_physical_attack(TObjAction *attacker, f32 scale) {
     Vec v;
     f32 ret = 0.0f;
     s32 d;
@@ -293,10 +293,10 @@ f32 TObjEneMorfos::receive_physical_attack(TObjChara *attacker, f32 scale) {
         } else {
             morfos_flags &= ~0x10;
             morfos_flags |= 0x20;
-            ret = TObjChara::receive_physical_attack(attacker, scale);
+            ret = TObjAction::receive_physical_attack(attacker, scale);
         }
     } else {
-        ret = TObjChara::receive_physical_attack(attacker, scale);
+        ret = TObjAction::receive_physical_attack(attacker, scale);
     }
     return ret;
 }

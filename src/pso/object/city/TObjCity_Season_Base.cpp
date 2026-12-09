@@ -18,7 +18,7 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/city/TObjCitySeasonBase.h"
+#include "pso/object/city/TObjCity_Season_Base.h"
 #include "pso/object/city/TObjCity_Season_XmasWreath.h"
 #include "pso/object/city/TObjCity_Season_EasterEgg.h"
 #include "pso/object/city/TObjCity_Season_ValentineHeart.h"
@@ -63,8 +63,8 @@ const char *TObjCity_Season_FireWork::class_name = "TObjCity_Season_FireWork";
 // The firework area's debug box colour.
 const NJS_ARGB firework_area_box_color = { 0.8f, 0.2f, 1.0f, 0.9f };
 
-TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius)
-    : TObjCollidable(parent) {
+TObjCity_Season_Base::TObjCity_Season_Base(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius)
+    : TObjColli(parent) {
     apply_object_set_data(set_data);
     model_index = kind;
     if (get_anim_frame() != NULL) {
@@ -78,18 +78,18 @@ TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data,
     anim_time = 0.0f;
 }
 
-TObjCitySeasonBase::~TObjCitySeasonBase() {
+TObjCity_Season_Base::~TObjCity_Season_Base() {
     if (bodies != NULL) {
         unregister_object_by_id();
         free_collision_body_parts(this);
     }
 }
 
-BmlResource *TObjCitySeasonBase::get_anim_frame() {
+BmlResource *TObjCity_Season_Base::get_anim_frame() {
     return city_season_resources[model_index];
 }
 
-s32 TObjCitySeasonBase::advance_anim_time(s32 motion, f32 step) {
+s32 TObjCity_Season_Base::advance_anim_time(s32 motion, f32 step) {
     BmlResource *resource = get_anim_frame();
     f32 last_frame;
     if (resource != NULL) {
@@ -104,7 +104,7 @@ s32 TObjCitySeasonBase::advance_anim_time(s32 motion, f32 step) {
 }
 
 TObjCity_Season_EasterEgg::TObjCity_Season_EasterEgg(TObject *parent, ObjectSetData *set_data)
-    : TObjCitySeasonBase(parent, set_data, 0, 13.0f) {
+    : TObjCity_Season_Base(parent, set_data, 0, 13.0f) {
     Vec pos;
     m_name = class_name;
     uv_scroll = 0;
@@ -159,7 +159,7 @@ void TObjCity_Season_EasterEgg::render() {
 }
 
 TObjCity_Season_ValentineHeart::TObjCity_Season_ValentineHeart(TObject *parent, ObjectSetData *set_data)
-    : TObjCitySeasonBase(parent, set_data, 1, 13.0f) {
+    : TObjCity_Season_Base(parent, set_data, 1, 13.0f) {
     Vec pos;
     m_name = class_name;
     if (get_anim_frame() != NULL) {
@@ -199,7 +199,7 @@ void TObjCity_Season_ValentineHeart::render() {
 }
 
 TObjCity_Season_XmasTree::TObjCity_Season_XmasTree(TObject *parent, ObjectSetData *set_data)
-    : TObjCitySeasonBase(parent, set_data, 2, 22.5f) {
+    : TObjCity_Season_Base(parent, set_data, 2, 22.5f) {
     Vec pos;
     m_name = class_name;
     if (get_anim_frame() != NULL) {
@@ -295,7 +295,7 @@ void TObjCity_Season_HalloweenPumpkin::render() {
 }
 
 TObjCity_Season_21_21::TObjCity_Season_21_21(TObject *parent, ObjectSetData *set_data)
-    : TObjCitySeasonBase(parent, set_data, 4, 23.0f) {
+    : TObjCity_Season_Base(parent, set_data, 4, 23.0f) {
     Vec pos;
     m_name = class_name;
     uv_scroll = 0;
@@ -345,7 +345,7 @@ void TObjCity_Season_21_21::render() {
 }
 
 TObjCity_Season_SonicAdv2::TObjCity_Season_SonicAdv2(TObject *parent, ObjectSetData *set_data)
-    : TObjCitySeasonBase(parent, set_data, 5, 3.0f) {
+    : TObjCity_Season_Base(parent, set_data, 5, 3.0f) {
     m_name = class_name;
 }
 

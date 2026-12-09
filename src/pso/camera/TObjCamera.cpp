@@ -9,7 +9,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/client_id.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <ginja/MatrixOps.h>
@@ -64,7 +64,7 @@ TObjBase *TObjCamera::create(ObjectSetData *set_data) {
     return new TObjCamera(tl_05, set_data);
 }
 
-TObjCamera::TObjCamera(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TObjCamera::TObjCamera(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     s32 i;
     m_name = obj_camera_class_name;
     StarLightParameters params = camera_lamp_params;

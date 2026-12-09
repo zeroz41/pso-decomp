@@ -10,7 +10,7 @@
 #include "pso/item/TItemTimerEventTpRegen.h"
 #include "pso/item/TItemTimerEventHpRegen.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"

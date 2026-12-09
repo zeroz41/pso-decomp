@@ -1,14 +1,14 @@
 #ifndef PSO_OBJECT_SEABED_TOBJSEABEDSUISO_CH_H
 #define PSO_OBJECT_SEABED_TOBJSEABEDSUISO_CH_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TParticleCtrl;
 struct NJS_OBJECT;
 
 // The seabed tank set object (object 0x223): four kinds, each with its own
 // model, motion and particle effect.
-class TObjSeabedSuiso_CH : public TObjMapObject {
+class TObjSeabedSuiso_CH : public TOBase {
 public:
     // kind, named after the model each kind draws.
     enum kind_id {

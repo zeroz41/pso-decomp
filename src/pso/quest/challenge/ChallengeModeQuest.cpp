@@ -15,7 +15,7 @@
 #include "pso/object/TObjTombstone.h"
 #include "pso/object/TObjChallengeRetry.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/PlayerSlots.h"
 #include "libc/ctype.h"

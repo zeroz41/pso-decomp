@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -50,7 +50,7 @@ void PlayerFollowParticles::set_owner_id(u16 id) {
     owner_id = id;
 }
 
-TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjCollidable(tl_06) {
+TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjColli(tl_06) {
     m_name = class_name;
     set_collision_body(&ply_follow_collision_body);
     register_object_by_id();
@@ -109,7 +109,7 @@ TParticleCtrl *emit_player_particle(void *owner, const Vec *position, s32 id) {
 }
 
 TParticleCtrl *PlayerHandParticles::emit_effect_on_entity(u16 target_id, s32 id) {
-    TObjCollidable *target = find_entity_by_id(target_id);
+    TObjColli *target = find_entity_by_id(target_id);
     if (target == NULL) {
         return NULL;
     }
@@ -122,7 +122,7 @@ TParticleCtrl *PlayerHandParticles::emit_effect_on_entity(u16 target_id, s32 id)
 
 TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 id) {
     Angle3 direction;
-    TObjCollidable *target = find_entity_by_id(target_id);
+    TObjColli *target = find_entity_by_id(target_id);
     if (target == NULL) {
         return NULL;
     }

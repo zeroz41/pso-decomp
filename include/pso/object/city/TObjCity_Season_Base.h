@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_CITY_TOBJCITYSEASONBASE_H
-#define PSO_OBJECT_CITY_TOBJCITYSEASONBASE_H
+#ifndef PSO_OBJECT_CITY_TOBJCITY_SEASON_BASE_H
+#define PSO_OBJECT_CITY_TOBJCITY_SEASON_BASE_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
@@ -7,10 +7,10 @@ struct BmlResource;
 
 // Common base of the seasonal city decorations (EasterEgg, ValentineHeart,
 // XmasTree, 21_21, SonicAdv2); its vtable follows theirs in CitySeason's .data.
-class TObjCitySeasonBase : public TObjCollidable {
+class TObjCity_Season_Base : public TObjColli {
 public:
-    TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius);
-    virtual ~TObjCitySeasonBase();
+    TObjCity_Season_Base(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius);
+    virtual ~TObjCity_Season_Base();
     // The decoration's model resource (city_season_resources[model_index]).
     BmlResource *get_anim_frame();
     s32 advance_anim_time(s32 motion, f32 step);

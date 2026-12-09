@@ -41,7 +41,7 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/item/TItemData.h"
 #include "pso/item/TObjItemOKWindow.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
@@ -152,7 +152,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/warp/TObjLaboMapWarp.h"
@@ -162,7 +162,7 @@
 #include "pso/ui/city/THunterGuildWarning.h"
 #include "pso/boss/BossPhaseQuery.h"
 #include "pso/map/MapSetData.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -1968,7 +1968,7 @@ void qst_op_message(void) {
     s32 speaker = qst_args[0].i;
     const char *text = qst_args[1].str;
     s32 first;
-    TObjChara *actor;
+    TObjAction *actor;
     s32 end;
     s32 i;
     close_window_if_active(local_client_id);
@@ -2106,7 +2106,7 @@ void qst_op_add_msg(void) {
 
 void qst_op_mesend(void) {
     s32 id;
-    TObjChara *p;
+    TObjAction *p;
     s32 start;
     s32 end;
     s32 i;
@@ -2500,7 +2500,7 @@ void qst_op_particle_id(u8 first) {
     s32 lifetime = qst_registers[i++].i;
     u16 id = (u16)qst_registers[i++].i;
     f32 height = (f32)qst_registers[i].i;
-    TObjCollidable *actor = find_entity_by_id(id);
+    TObjColli *actor = find_entity_by_id(id);
     if (actor != NULL) {
         VecCopy(&point, &actor->position);
         point.y += height;
@@ -2530,7 +2530,7 @@ void qst_op_player_effect_nc(u8 regs) {
     s16 kind;
     s32 extra;
     f32 dy;
-    TObjCollidable *actor;
+    TObjColli *actor;
     TParticleCtrl *r;
     s32 i;
 
@@ -2572,7 +2572,7 @@ void qst_op_p_hpstat(void) {
     s32 reg;
     f32 pct;
     f32 limit;
-    TObjChara *obj;
+    TObjAction *obj;
     f32 hp;
     s32 player;
     QuestValue *args = qst_args;
@@ -6011,7 +6011,7 @@ void qst_op_chat_box() {
 void qst_op_chat_bubble(void) {
     s32 id = qst_args[0].i;
     const char *text = qst_args[1].str;
-    TObjChara *player;
+    TObjAction *player;
     s32 start;
     s32 end;
     s32 i;

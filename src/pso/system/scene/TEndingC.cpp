@@ -28,7 +28,7 @@ const char *ending_c_class_name = ending_c_class_name_text;
 NJS_TEXLIST *ending_c_wall_texture_list;
 
 s32 TObjEneBalClaw::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -36,7 +36,7 @@ s32 TObjEneBalClaw::update_action_hold_status() {
 }
 
 s32 TObjEneBalClaw::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -106,10 +106,10 @@ TEndingC::TEndingC(TObject *parent) : TObject(parent) {
     render_geometry[2][6] = 1.0f;
     render_geometry[2][7] = 1.0f;
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         timing_rate = 30;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         timing_rate = 25;
         break;
     }

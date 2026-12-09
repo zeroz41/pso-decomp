@@ -9,7 +9,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
@@ -56,7 +56,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
@@ -616,7 +616,7 @@ void TBoss6Type2::run_death_reaction() {
     }
 }
 
-f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
+f32 TBoss6Type2::receive_physical_attack(TObjAction *att, f32 scale) {
     s32 hurt;
     s32 attributes;
     s32 i;
@@ -648,7 +648,7 @@ f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
         }
     }
     if (hurt != 0) {
-        return TObjChara::receive_physical_attack(att, scale);
+        return TObjAction::receive_physical_attack(att, scale);
     }
     damage_possessed_player();
     spawn_hit_effects();
@@ -671,7 +671,7 @@ f32 TBoss6Type2::receive_direct_attack(TObjBase *attacker, DirectAttackPayload m
         spawn_hit_effects();
         return 0.0f;
     }
-    return TObjChara::receive_direct_attack(attacker, msg, collision, tech, flags);
+    return TObjAction::receive_direct_attack(attacker, msg, collision, tech, flags);
 }
 
 void TBoss6Type2::get_phase_values(u16 *a, u16 *b, u16 *out) {
@@ -1383,7 +1383,7 @@ void TBoss6Type2::apply_rock_hits_to_players() {
     s32 j;
     Vec *rock;
     s32 hit;
-    TObjChara *p;
+    TObjAction *p;
     s32 v;
     range = 10.0f;
     for (i = 0; i < ARRAY_COUNT(player_hit_rock_indices); i++) {

@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
@@ -14,9 +14,9 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TObjMapObject::run_task_stub() {}
+void TOBase::run_task_stub() {}
 
-TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
+TOBase::TOBase(TObject *parent) : TObjColli(parent) {
     object_state = 0;
     animation_frame = 0.0f;
     animation_end_frame = 0.0f;
@@ -27,9 +27,9 @@ TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
     model_radius = 30.0f;
 }
 
-TObjMapObject::~TObjMapObject() {}
+TOBase::~TOBase() {}
 
-void TObjMapObject::render() {
+void TOBase::render() {
     f32 range = view_range;
     s32 detail = classify_actor_view_detail(0.5f * range, range, model_radius);
     if (detail != 0 && is_in_view_depth(30.0f)) {
@@ -52,7 +52,7 @@ void TObjMapObject::render() {
     }
 }
 
-void TObjMapObject::run_task() {
+void TOBase::run_task() {
     if (check_demo_mode() == 1) {
         run_task_stub();
         return;
@@ -62,7 +62,7 @@ void TObjMapObject::run_task() {
     }
 }
 
-s32 TObjMapObject::is_any_player_within_radius_xz(f32 radius_sq) {
+s32 TOBase::is_any_player_within_radius_xz(f32 radius_sq) {
     u16 slot;
     TObjPlayer *player;
     for (slot = 0; (s32)slot < registered_player_count; slot++) {
@@ -77,7 +77,7 @@ s32 TObjMapObject::is_any_player_within_radius_xz(f32 radius_sq) {
     return 0;
 }
 
-s32 TObjMapObject::is_in_view_depth(f32 min_radius) {
+s32 TOBase::is_in_view_depth(f32 min_radius) {
     Vec view;
     if (bodies != NULL) {
         f32 radius = get_collision_body_radius(0);
@@ -92,7 +92,7 @@ s32 TObjMapObject::is_in_view_depth(f32 min_radius) {
     return 1;
 }
 
-void TObjMapObject::update_anim_phase() {
+void TOBase::update_anim_phase() {
     f32 frame;
     f32 end;
     animation_frame += animation_step;

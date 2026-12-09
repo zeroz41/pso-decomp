@@ -37,7 +37,7 @@ struct NJS_TEXLIST;
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/ModelDrawContext.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/model_render_state.h"

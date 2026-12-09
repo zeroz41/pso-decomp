@@ -5,10 +5,10 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/MatrixOps.h>
@@ -24,7 +24,7 @@ CollisionBody photon_line_collision_body_part[1] = {
 };
 // clang-format on
 
-TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjChara(parent) {
+TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjAction(parent) {
     s32 i;
 
     m_name = class_name;

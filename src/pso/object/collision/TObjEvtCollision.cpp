@@ -6,7 +6,7 @@
 
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
@@ -16,7 +16,7 @@ extern "C" {
 const char *evt_collision_class_name = "TObjEvtCollision";
 }
 
-TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = evt_collision_class_name;
     apply_object_set_data(set_data);
     trigger_radius = scale.x;

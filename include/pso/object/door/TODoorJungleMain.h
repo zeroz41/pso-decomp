@@ -2,14 +2,14 @@
 #define PSO_OBJECT_DOOR_TODOORJUNGLEMAIN_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct QuestObjectEntry;
 
 struct TObjMapCsn;
 struct BmlResource;
 
-struct TODoorJungleMain : public TODoorBase {
+struct TODoorJungleMain : public TODoor {
     TODoorJungleMain(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorJungleMain();
     virtual s32 update_object_view_visibility(f32, f32);

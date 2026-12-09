@@ -10,7 +10,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/BlobShadow.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
@@ -24,7 +24,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "AngleUnits.h"
 #include "fused.h"
 #include "pso/object/base/AttackKind.h"
@@ -44,7 +44,7 @@ static CollisionBody volopt_pillar_collision_body[1] = {
 };
 // clang-format on
 
-TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
+TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjColli(tl_04) {
     f32 dist;
     m_name = TObjVoloptPillar_name;
     init_collision_body_parts(this, volopt_pillar_collision_body, 1);
@@ -74,7 +74,7 @@ void TObjVoloptPillar::cache_target_values() {
 
 void TObjVoloptPillar::run_task() {
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     s32 angle;
     switch (state) {
     case STATE_START:

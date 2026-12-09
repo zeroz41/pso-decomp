@@ -21,7 +21,7 @@ void handle_select_confirm();
 
 s32 is_valid_drop_floor(s32 floor);
 s32 is_valid_area_id(s32 index);
-class TObjChara;
+class TObjAction;
 struct TObjPlayer;
 struct TObjEnemy;
 struct TItem;
@@ -60,7 +60,7 @@ void normalize_drop_area(s32 *p);
 // Sends the 6x60 standard drop request for a killed enemy.
 void send_6x60_standard_drop_item_request(TObjEnemy *enemy);
 // Sends the 6xA2 drop request for an opened box.
-void send_6xA2_box_drop_request(TObjChara *box, const Vec *position, s32 random_item);
+void send_6xA2_box_drop_request(TObjAction *box, const Vec *position, s32 random_item);
 
 ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData *item);
 
@@ -72,7 +72,7 @@ TItem *find_unique_combination_target(TObjPlayer *player, TItemData *item);
 u8 roll_weapon_special_channel15(u8 stars);
 // Whether the character meets the item's requirements; *requirement gets the
 // stat it falls short on.
-s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *requirement);
+s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *requirement);
 
 // Builds the item object for `data` with its type's create function.
 TItem *construct_item(TItemData *data);

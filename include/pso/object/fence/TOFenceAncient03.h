@@ -2,14 +2,14 @@
 #define PSO_OBJECT_FENCE_TOFENCEANCIENT03_H
 
 #include "types.h"
-#include "pso/object/fence/TOFenceBase.h"
+#include "pso/object/fence/TOFence.h"
 
 struct NJS_TEXLIST;
 
 struct BmlResource;
 
 // The Ruins' 4x4 fence (fd_obj_n_saku_4x4).
-struct TOFenceAncient03 : public TOFenceBase {
+struct TOFenceAncient03 : public TOFence {
     TOFenceAncient03(TObject *parent, ObjectSetData *set_data);
     virtual ~TOFenceAncient03();
     virtual void open();

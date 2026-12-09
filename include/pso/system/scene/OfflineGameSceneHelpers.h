@@ -7,7 +7,7 @@
 
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/object/door/TObjDoor.h"
 #include "pso/object/warp/ForestWarpResources.h"
 

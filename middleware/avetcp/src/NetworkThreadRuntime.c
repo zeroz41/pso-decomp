@@ -250,7 +250,7 @@ s16 check_connection_status(PppFsm *fsm) {
     if (fsm->abort != 0) {
         return -2;
     }
-    if (fsm->state != 5) {
+    if (fsm->state != PPP_FSM_OPENED) {
         return 1;
     }
     return 0;
@@ -349,7 +349,7 @@ void ipv6cp_opening(PppFsm *entry) {
     PppFsm *fsm = entry;
     u8 *state = &fsm->state;
     lobby_timer_stop(&entry->timer);
-    *state = 5;
+    *state = PPP_FSM_OPENED;
 }
 
 void ipv6cp_link_closed(PppFsm *fsm) {

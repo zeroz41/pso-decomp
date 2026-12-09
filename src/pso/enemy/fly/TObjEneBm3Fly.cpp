@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
@@ -703,7 +703,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
 }
 
 void TObjEneBm3Fly::execute_action(s32 msg) {
-    TObjChara *target;
+    TObjAction *target;
 
     switch (msg) {
     case ENEMY_STATE_ENTER:

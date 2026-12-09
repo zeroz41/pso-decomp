@@ -20,7 +20,7 @@ struct NJS_MOTION;
 
 #include "pso/object/base/TObjMotion.h"
 
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 #include "pso/object/key/TOKeyJungleMain.h"
 
@@ -38,7 +38,7 @@ struct NJS_MOTION;
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/MatrixStack.h>
 
@@ -87,7 +87,7 @@ BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;
 
-TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     motion = get_bml_motion(bml_resource, 0);

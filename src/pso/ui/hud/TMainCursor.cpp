@@ -4,7 +4,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/system/BmlResource.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/ui/hud/LockOnTask.h"
 #include "pso/ui/hud/TLOC_ListClear.h"
@@ -47,7 +47,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
@@ -195,7 +195,7 @@ void TLockOnCursor::render() {
     s32 n;
     LockOnTargetRecord *p;
     CollisionBody *body;
-    TObjCollidable *o;
+    TObjColli *o;
     if (is_split_screen()) {
         if (TCameraCtrl::get_camera_no() != TCameraCtrl::get_split_screen_view_index(get_target_id())) {
             return;
@@ -262,7 +262,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
     LockOnActionSlot *sub = &action_slots[slot];
     TargetCursorRecord *item;
     s32 n;
-    TObjCollidable *ent;
+    TObjColli *ent;
     CollisionBody *part;
     publish_mode_id mode;
     LockOnTargetRecord *cur;
@@ -370,7 +370,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     set_cursor_slot(cur, tag_slot);
     switch (mode) {
     case ACTION_PALETTE_MODE_INTERACT:
-        if (!((TObjChara *)player)->is_local_npc()) {
+        if (!((TObjAction *)player)->is_local_npc()) {
             activate_action_channel(cur);
             cur->set_body_include_mask(COLLISION_BODY_INTERACT);
             cur->set_body_exclude_mask(COLLISION_BODY_ENEMY);
@@ -732,7 +732,7 @@ void LockOnActionSlot::reset_target_list() {
     } while (i < 10);
 }
 
-s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
+s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjColli *candidate, TObjPlayer *owner,
                                           LockOnNearestTarget *best) {
     f32 dist;
     s32 slot = 0;
@@ -970,7 +970,7 @@ void TMainCursor::refresh_target_marker() {
 }
 
 void TMainCursor::update_position() {
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     entity = find_entity_by_id(target.get_entity_id());
     if (entity != NULL) {
@@ -1144,7 +1144,7 @@ void TMainCursor::validate_target() {
 }
 
 s32 TMainCursor::is_unpickable_item_target() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());

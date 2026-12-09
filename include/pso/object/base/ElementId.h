@@ -1,7 +1,7 @@
 #ifndef PSO_OBJECT_BASE_ELEMENTID_H
 #define PSO_OBJECT_BASE_ELEMENTID_H
 
-// An index into TObjChara::element_attack / element_resist: the resistances the item help
+// An index into TObjAction::element_attack / element_resist: the resistances the item help
 // window shows as EFR, ETH, EIC, EDK and ELT (get_efr .. get_elt).
 enum element_id {
     ELEMENT_FIRE = 0,

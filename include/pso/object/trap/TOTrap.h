@@ -2,11 +2,11 @@
 #define PSO_OBJECT_TRAP_TOTRAP_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct QuestObjectEntry;
 
-struct TOTrap : public TObjChara {
+struct TOTrap : public TObjAction {
     // mode values, named after the handler run_task calls in each. SPOTTED: a player in the trap's room can see
     // traps (is_any_player_matching_stat); DESTROYED is the saved state receive_physical_attack sends.
     enum mode_id {
@@ -31,25 +31,25 @@ struct TOTrap : public TObjChara {
     virtual f32 scale_by_table_value(f32 table_value);
     virtual void run_demo();
     virtual void vfunc_89();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     virtual void run_task();
     virtual void render();
 
     // Attacks from anyone but the held player count as a plain physical hit.
-    virtual s32 try_start_action(TObjChara *attacker, s32, f32) {
+    virtual s32 try_start_action(TObjAction *attacker, s32, f32) {
         return (u8)(attacker != target);
     }
 
-    virtual s32 roll_physical_accuracy(TObjChara *attacker, s32, f32) {
+    virtual s32 roll_physical_accuracy(TObjAction *attacker, s32, f32) {
         return (u8)(attacker != target);
     }
 
-    virtual s32 select_melee_contact_body(TObjChara *attacker, f32) {
+    virtual s32 select_melee_contact_body(TObjAction *attacker, f32) {
         return (u8)(attacker != target);
     }
 
-    virtual int calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *, const Vec *, float) {
+    virtual int calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBody *, const Vec *, float) {
         return (u8)(attacker != target);
     }
 
@@ -60,7 +60,7 @@ struct TOTrap : public TObjChara {
         return 0.0f;
     }
 
-    virtual f32 receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) {
+    virtual f32 receive_weapon_special_attack(TObjAction *attacker, CollisionBody *) {
         if (attacker != target) {
             receive_physical_attack(NULL, 1.0f);
         }

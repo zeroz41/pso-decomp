@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-struct TObjEvtCollision : public TObjCollidable {
+struct TObjEvtCollision : public TObjColli {
     TObjEvtCollision(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjEvtCollision();
     f32 trigger_radius;

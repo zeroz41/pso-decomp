@@ -2,7 +2,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 #include "pso/system/vector.h"
 #include "pso/technique/TTecReverser.h"
@@ -11,12 +11,12 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
+TTecBomb::TTecBomb(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     VecCopy(&this->target, target);
@@ -58,13 +58,13 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }
 }
 
-TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
+TTecBomb::TTecBomb(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     this->target.x = 0.0f;
@@ -108,19 +108,19 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
         this->collisionBody.flags =
             COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
-    this->collidable = new TObjCollidable(this);
+    this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
         init_collision_body_parts(this->collidable, &this->collisionBody, 1);
     }
 }
 
-TTecCircle::~TTecCircle() {
+TTecBomb::~TTecBomb() {
     if (this->collidable != NULL) {
         free_collision_body_parts(this->collidable);
     }
 }
 
-void TTecCircle::run_task() {
+void TTecBomb::run_task() {
     switch (this->state) {
     case STATE_TRAVELLING:
         move_toward_target();
@@ -132,11 +132,11 @@ void TTecCircle::run_task() {
     }
 }
 
-void TTecCircle::move_toward_target() {
+void TTecBomb::move_toward_target() {
     approach_vector_fixed_distance(&this->position, &this->target, &this->position, this->speed);
 }
 
-void TTecCircle::count_if_within_range() {
+void TTecBomb::count_if_within_range() {
     Vec diff;
     diff.x = this->position.x - this->target.x;
     diff.y = this->position.y - this->target.y;
@@ -146,7 +146,7 @@ void TTecCircle::count_if_within_range() {
     }
 }
 
-void TTecCircle::tick_lifetime() {
+void TTecBomb::tick_lifetime() {
     this->state = STATE_SPREAD;
     this->age = (this->age + 1);
     if ((f32)this->age > this->lifetime) {
@@ -154,7 +154,7 @@ void TTecCircle::tick_lifetime() {
     }
 }
 
-void TTecCircle::render() {
+void TTecBomb::render() {
     Vec full_scale = { 50.0f, 50.0f, 50.0f }; // the scale it grows to once it has arrived
     switch (this->state) {
     case STATE_TRAVELLING:

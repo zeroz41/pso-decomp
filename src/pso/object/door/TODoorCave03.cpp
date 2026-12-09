@@ -43,7 +43,7 @@ static CollisionBody door_cave03_collision_body[1] = {
 
 BmlResource *TODoorCave03::bml_resource;
 
-TODoorCave03::TODoorCave03(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorCave03::TODoorCave03(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = door_cave03_class_name;
     apply_object_set_data(set_data);
     model = bml_resource->models[0].model;

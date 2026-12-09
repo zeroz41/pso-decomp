@@ -149,7 +149,7 @@ public:
     virtual ~TBoss3VoloptP02();
     virtual void run_task();
     virtual void render();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
                                       s32 technique, s32 flags);
     virtual void apply_enemy_state(EnemyStateRecord *);

@@ -22,7 +22,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/network/TLobby.h"
 #include <ginja/MatrixReflect.h>
@@ -166,7 +166,7 @@ void TObjEneBalClawClaw::run_task() {
         mode = next_action;
         state = STATE_ENTER;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     release_destroyed_target();
     update_state();
     flags = behavior_flags;
@@ -232,7 +232,7 @@ void TObjEneBalClawClaw::update_attack_distance_state() {
     f32 dist;
     s32 next;
     s32 prev;
-    TObjChara *chased;
+    TObjAction *chased;
 
     if (is_actor_cadence_frame(30)) {
         find_target_in_range(250.0f);
@@ -313,7 +313,7 @@ void TObjEneBalClawClaw::update_chase() {
         } else {
             reset_active_state();
         }
-        target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
+        target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
         }

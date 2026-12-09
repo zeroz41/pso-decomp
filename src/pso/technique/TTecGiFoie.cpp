@@ -9,7 +9,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecBarta.h"
 #include <ginja/DebugFont.h>
 
@@ -22,7 +22,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -54,7 +54,7 @@ static const u8 orbit_counts[TECHNIQUE_LEVEL_TIER_COUNT] = { 1, 1, 1, 2, 2, 3 };
 
 void TTecGiFoie::render() {}
 
-TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 i;
     s32 j;
     s32 k;
@@ -156,7 +156,7 @@ TTecGiFoie::~TTecGiFoie() {
     }
 }
 
-void TTecGiFoie::apply_to_target(TObjChara *target) {
+void TTecGiFoie::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJTREELOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct BmlResource;
 
 // The lobby potted snow-branch tree: shown while a lobby event runs, it
 // fades in when the lobby connects and out when a lobby object takes over.
-struct TObjTreeLobby : public TObjMapObject {
+struct TObjTreeLobby : public TOBase {
     TObjTreeLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjTreeLobby();
     s32 fade_state; // lobby_theme_fade_state

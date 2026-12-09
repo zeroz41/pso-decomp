@@ -9,7 +9,7 @@
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerCommands.h"
@@ -21,7 +21,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
@@ -45,7 +45,7 @@ f32 TObjVoloptCage::get_float_param(s32 index) {
     return volopt_cage_movement_params->float_params[index];
 }
 
-TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjCollidable(owner) {
+TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjColli(owner) {
     init_collision_body_parts(this, volopt_shot_collision_body, 1);
     entity_id = owner->get_entity_id();
     VecCopy(&position, pos);
@@ -116,7 +116,7 @@ void TBoss3VoloptCageShot::render() {}
 
 s32 TBoss3VoloptCageShot::try_capture_target() {
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     TObject *owner;
     clear_hit_actors();
     this->check_player_collisions();

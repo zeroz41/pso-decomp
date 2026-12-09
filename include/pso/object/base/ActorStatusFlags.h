@@ -1,7 +1,7 @@
 #ifndef PSO_OBJECT_BASE_ACTORSTATUSFLAGS_H
 #define PSO_OBJECT_BASE_ACTORSTATUSFLAGS_H
 
-// The ailment bits of a character's actorFlags (set by TObjChara::apply_poison_status ..
+// The ailment bits of a character's actorFlags (set by TObjAction::apply_poison_status ..
 // apply_movement_ailment), also used as its immunity_flags.
 enum actor_status_flag {
     ACTOR_STATUS_POISON = 0x01,

@@ -22,7 +22,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
@@ -30,7 +30,7 @@
 
 #include "pso/system/BmlResourceDescriptor.h"
 
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/render/MaterialShadeFade.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter_Eff_Rush.h"
 #include <stddef.h>
@@ -71,7 +71,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
@@ -247,9 +247,9 @@ void TObjEneDellBiter::init_params() {
     combo_count = 0;
     rush_count = 0;
     effect_timer = 0;
-    attack_bodies[0] = new TAttackCollider(this, this, &dell_biter_collision_bodies[1], 1);
-    attack_bodies[1] = new TAttackCollider(this, this, &dell_biter_collision_bodies[2], 1);
-    rush_body = new TObjCollidable(NULL);
+    attack_bodies[0] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[1], 1);
+    attack_bodies[1] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[2], 1);
+    rush_body = new TObjColli(NULL);
     init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);
     saver = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);
@@ -435,7 +435,7 @@ void TObjEneDellBiter::update_contact_attacks() {
 
 s32 TObjEneDellBiter::check_rush_collisions() {
     s32 hit;
-    TObjChara *target;
+    TObjAction *target;
     s32 i;
     DirectAttackPayload attack;
     hit = 0;
@@ -567,7 +567,7 @@ s32 TObjEneDellBiter::validate_or_update_target() {
 
 s32 TObjEneDellBiter::select_farthest_visible_player() {
     s32 count;
-    TObjChara *player;
+    TObjAction *player;
     u16 id;
     s32 i;
     f32 distance;
@@ -595,7 +595,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
 
 void TObjEneDellBiter::confuse_nearby_players() {
     s32 count;
-    TObjChara *player;
+    TObjAction *player;
     s32 i;
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {

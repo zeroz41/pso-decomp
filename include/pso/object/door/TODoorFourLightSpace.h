@@ -3,11 +3,11 @@
 
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct QuestObjectEntry;
 
-struct TODoorFourLightSpace : public TODoorBase {
+struct TODoorFourLightSpace : public TODoor {
     TODoorFourLightSpace(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorFourLightSpace();
     virtual s32 init_door_switch_binding();

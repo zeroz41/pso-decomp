@@ -6,7 +6,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/AreaSound.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/balclaw/TObjEneBalClawBody.h"
 #include "pso/enemy/balclaw/TObjEneBalClawClaw.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -19,7 +19,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/TObjControl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -497,7 +497,7 @@ void TObjEneBalClawBody::update_attack() {
         }
         if (this->attacker_id < FIRST_ENEMY_ID) {
             this->targetId = this->attacker_id;
-            this->target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
+            this->target = static_cast<TObjAction *>(find_active_entity_by_id(this->targetId));
             if (this->target != NULL && (this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
                 this->targetId = NO_ENTITY_ID;
                 this->target = NULL;
@@ -760,7 +760,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
     s32 id2;
     s32 n;
     s32 k;
-    TObjChara *ent;
+    TObjAction *ent;
     s32 j;
     if (form == 1) {
         this->behavior_flags |= 0x01000000;
@@ -933,7 +933,7 @@ void TObjEneBalClawBody::update_combine() {
                 TObjEneBalClawClaw *claw2 = (TObjEneBalClawClaw *)find_entity_by_id(this->child_ids[i]);
                 if (claw2 != NULL) {
                     claw2->attach();
-                    this->hp += ((TObjChara *)claw2)->get_actor_hp();
+                    this->hp += ((TObjAction *)claw2)->get_actor_hp();
                 }
             }
             this->effects[1] = create_particle_emitter(&this->body_center, 298);

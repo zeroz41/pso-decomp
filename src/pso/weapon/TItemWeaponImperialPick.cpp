@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponImperialPick.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
@@ -31,7 +31,7 @@ void TItemWeaponImperialPick::update_attack() {
     f32 flo;
     f32 fhi;
     if (this->owner != NULL) {
-        speed = ((TObjChara *)(this->owner))->get_frame();
+        speed = ((TObjAction *)(this->owner))->get_frame();
         flag = (this->owner)->test_motion_blending();
         ok = 1;
         if (this->owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {

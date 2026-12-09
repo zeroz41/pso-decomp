@@ -10,7 +10,7 @@
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/TLobby.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>
@@ -103,7 +103,7 @@ ModelNodePositionCapture::ModelNodePositionCapture(const ModelNodePositionEntry 
 void TObjEnePanarmsAtkColli::hit_enemy_near(Vec *point) {
     Vec saved = position;
     s32 id;
-    TObjChara *enemy;
+    TObjAction *enemy;
     VecCopy(&position, point);
     if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != NO_ENTITY_ID) {
         if ((enemy = get_enemy_entity(id)) != NULL && enemy != m_up) {
@@ -113,7 +113,7 @@ void TObjEnePanarmsAtkColli::hit_enemy_near(Vec *point) {
     VecCopy(&position, &saved);
 }
 
-void TObjEnePanarmsAtkColli::hit_enemy(TObjChara *enemy) {
+void TObjEnePanarmsAtkColli::hit_enemy(TObjAction *enemy) {
     DirectAttackPayload attack = panarms_atk_colli_enemy_attack[0];
     attack.power = attack_power;
     if (last_hit_enemy != enemy) {
@@ -125,7 +125,7 @@ void TObjEnePanarmsAtkColli::hit_enemy(TObjChara *enemy) {
     }
 }
 
-void TObjEnePanarmsAtkColli::hit_player(TObjChara *player) {
+void TObjEnePanarmsAtkColli::hit_player(TObjAction *player) {
     DirectAttackPayload attack = panarms_atk_colli_player_attack[0];
     attack.power = attack_power;
     if (last_hit_player != player) {

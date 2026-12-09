@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECLUKER_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 class PositionPlacementQueue;
 class TTelepipeSelectField;
@@ -10,7 +10,7 @@ class TTelepipeEffect;
 
 // The telepipe technique: places a pipe (field + visual) near its caster and, once a player
 // selects it, warps everyone back to the city. Field names below follow their use.
-struct TTecLuker : public TTecCircle {
+struct TTecLuker : public TTecBomb {
     // phase: run_task's steps from placing the pipe to the warp.
     enum phase_id {
         PHASE_PLACING = 0, // setup_telepipe_field once a spot is found
@@ -28,7 +28,7 @@ struct TTecLuker : public TTecCircle {
     static u8 visit_counts[4];
     TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecLuker();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     PositionPlacementQueue *placement; // the placement search a local caster starts for the pipe
     TTelepipeSelectField *field;       // the selectable field at pipe_pos

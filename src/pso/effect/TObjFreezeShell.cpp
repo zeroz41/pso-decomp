@@ -14,7 +14,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/vector.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"
@@ -53,7 +53,7 @@ s32 TObjPlayer::test_action_mask(s32 bits) {
     return (u8)((mode_mask & bits) != 0);
 }
 
-f32 TObjChara::get_frame() {
+f32 TObjAction::get_frame() {
     return this->frame;
 }
 
@@ -64,7 +64,7 @@ void TParticleCtrl::set_scale(f32 a, f32 b) {
 
 void TObjFreezeShell::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TObjFreezeShell::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TObjFreezeShell::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     return 0.0f;
 }
 
@@ -72,15 +72,15 @@ f32 TObjFreezeShell::receive_direct_attack(TObjBase *, DirectAttackPayload, Coll
     return 0.0f;
 }
 
-int TObjFreezeShell::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TObjFreezeShell::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TObjFreezeShell::select_melee_contact_body(TObjChara *, f32) {
+s32 TObjFreezeShell::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : TObjChara(tl_05) {
+TObjFreezeShell::TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32) : TObjAction(tl_05) {
     player_stats *stats;
     this->model = get_bml_model(freeze_shell_bml_resource, 1);
     if (chara != NULL) {
@@ -137,7 +137,7 @@ void TObjFreezeShell::free_freeze_ice_resource() {
     }
 }
 
-void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration) {
+void TObjFreezeShell::create(TObjAction *chara, CollisionBody *body, s32 duration) {
     u16 entity_id;
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
@@ -150,7 +150,7 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
 void TObjFreezeShell::render() {
     s32 visible = 1;
-    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
+    TObjColli *owner = find_active_entity_by_id(this->owner_id);
     if (owner != NULL && owner->all_parents_unqueued_for_destruction()) {
         visible = owner->update_object_view_visibility(400.0f, 20.0f);
     }
@@ -240,7 +240,7 @@ void TObjFreezeShell::freeze_shell_grow() {
 }
 
 void TObjFreezeShell::freeze_shell_hold() {
-    TObjCollidable *owner = find_active_entity_by_id(this->owner_id);
+    TObjColli *owner = find_active_entity_by_id(this->owner_id);
     TParticleCtrl *effect;
     if (owner == NULL) {
         return;
@@ -278,7 +278,7 @@ void TObjFreezeShell::freeze_shell_done() {
     queue_destruction();
 }
 
-f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {
+f32 TObjFreezeShell::receive_physical_attack(TObjAction *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
         if (this->hit_count >= 3) {

@@ -5,7 +5,7 @@
 #include "pso/effect/photon/PhotonBlastSummon.h"
 
 // Mylla, the photon blast summon that comes with Youlla and strikes the area around its owner.
-class TPhotonMylla : public TPhotonBlastSummon {
+class TPhotonMylla : public TPhotonBase {
 public:
     static const char *class_name;
 
@@ -19,7 +19,7 @@ public:
     u8 pad_158[0x24];
     u16 owner_id;
     u8 pad_17E[2];
-    TObjCollidable *owner;
+    TObjColli *owner;
     NJS_ARGB material_color; // run_task fades its alpha out at the end
     s16 last_action;
     u8 pad_196[2];

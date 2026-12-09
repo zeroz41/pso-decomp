@@ -22,8 +22,8 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
@@ -44,7 +44,7 @@ CollisionBody gyaranzo_mine_collision_body = { { 0.0f, 0.0f, 0.0f },
                                                { 0.0f, 0.0f, 0.0f },
                                                0.0f };
 
-TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjCollidable(tl_04) {
+TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjColli(tl_04) {
     VecCopy(&position, pos);
     VecCopy(&probe_position, &position);
     probe_position.y += 5.0f;
@@ -152,9 +152,9 @@ void TObjEneGyaranzoMine::render() {
 }
 
 void TObjEneGyaranzoMine::explode() {
-    TObjCollidable *owner = find_entity_by_id(owner_id);
+    TObjColli *owner = find_entity_by_id(owner_id);
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     bodies->radius = 5.0f;
     clear_hit_actors();
     check_player_collisions();

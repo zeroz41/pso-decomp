@@ -9,7 +9,7 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/math/FloatRounding.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/network/TLobby.h"
@@ -67,7 +67,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/render/ScreenSpriteDraw.h"

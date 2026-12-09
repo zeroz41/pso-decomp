@@ -9,7 +9,7 @@ class TParticleCtrl;
 
 // An invisible collidable pinned to one animation node of a player; its
 // position follows the node every frame and it answers get_center with it.
-class TItemEffEquipAnchor : public TObjCollidable {
+class TItemEffEquipAnchor : public TObjColli {
 public:
     TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node);
     virtual ~TItemEffEquipAnchor();

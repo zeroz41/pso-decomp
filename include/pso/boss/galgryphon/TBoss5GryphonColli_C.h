@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-class TBoss5GryphonColli_C : public TObjCollidable {
+class TBoss5GryphonColli_C : public TObjColli {
 public:
     TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len);
     virtual ~TBoss5GryphonColli_C();

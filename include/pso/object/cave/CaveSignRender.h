@@ -1,6 +1,6 @@
 #ifndef PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
 #define PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixTransforms.h>
@@ -10,7 +10,7 @@
 #include <ginja/MatrixReflect.h>
 
 // Both sign models use this branch order and the same nested effect passes.
-inline void render_cave_sign(TObjMapObject *sign) {
+inline void render_cave_sign(TOBase *sign) {
     NJS_OBJECT *node;
     if (sign->update_object_view_visibility(sign->view_range, sign->model_radius) != 0) {
         set_texture_list(sign->texlist);

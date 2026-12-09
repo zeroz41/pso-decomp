@@ -3,7 +3,7 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/SoundEffect.h"
 #include <stdlib.h>
@@ -40,7 +40,7 @@ void TItemEffFlame::run_task() {
     if (emitter == NULL) {
         return;
     }
-    TObjCollidable *target = find_entity_by_id(target_id);
+    TObjColli *target = find_entity_by_id(target_id);
     if (target == NULL) {
         return;
     }

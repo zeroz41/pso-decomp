@@ -31,10 +31,10 @@ TEndingPic::TEndingPic(TObject *parent) : TObject(parent) {
     ending_pic_wall_texture_list = get_ending_ab_wall_texture_list();
     init_positions();
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         timing_rate = 30;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         timing_rate = 25;
         break;
     }

@@ -8,7 +8,7 @@
 struct BmlResource;
 
 // The cave rocks (TORockCaveS01 .. TORockCaveBL03, one TU).
-struct TORockCave : public TObjCollidable {
+struct TORockCave : public TObjColli {
     TORockCave();
     virtual ~TORockCave();
     virtual void render();

@@ -9,7 +9,7 @@
 
 struct NJS_OBJECT;
 class LockOnActionSlot;
-class TObjCollidable;
+class TObjColli;
 struct TObjPlayer;
 class TPlyDispConfigSmth;
 class LockOnNearestTarget;
@@ -100,7 +100,7 @@ struct TMainCursor : public TObject {
     void set_target_id(u8 target_id);
     void set_entity_id(u16 id);
     s32 is_unpickable_item_target();
-    static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
+    static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjColli *candidate, TObjPlayer *owner,
                                         LockOnNearestTarget *best);
 };
 

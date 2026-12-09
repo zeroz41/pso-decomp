@@ -38,7 +38,7 @@ CollisionBody bind_collision_body_parts[2] = {
 BmlResource *TOBind::static_model_resource;
 const char *TOBind::class_name = "TOBind";
 
-TOBind::TOBind(ObjectSetData *set_data) : TObjCollidable(tl_05) {
+TOBind::TOBind(ObjectSetData *set_data) : TObjColli(tl_05) {
     m_name = class_name;
     apply_object_set_data(set_data);
     triggered = 0;

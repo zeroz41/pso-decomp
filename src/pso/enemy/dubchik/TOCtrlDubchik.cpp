@@ -22,7 +22,7 @@
 #include "pso/render/BlobShadow.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
 
@@ -52,16 +52,16 @@ BmlResource *ctrl_dubchik_shared_resource;
 
 void TOCtrlDubchik::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-s32 TOCtrlDubchik::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 accuracy) {
+s32 TOCtrlDubchik::roll_physical_accuracy(TObjAction *attacker, s32 collider, f32 accuracy) {
     if (mode != MODE_WAITING) {
-        return TObjChara::roll_physical_accuracy(attacker, collider, accuracy);
+        return TObjAction::roll_physical_accuracy(attacker, collider, accuracy);
     }
     return 0;
 }
 
-s32 TOCtrlDubchik::try_start_action(TObjChara *attacker, s32 collider, f32 accuracy) {
+s32 TOCtrlDubchik::try_start_action(TObjAction *attacker, s32 collider, f32 accuracy) {
     if (mode != MODE_WAITING) {
-        return TObjChara::try_start_action(attacker, collider, accuracy);
+        return TObjAction::try_start_action(attacker, collider, accuracy);
     }
     return 0;
 }
@@ -69,14 +69,14 @@ s32 TOCtrlDubchik::try_start_action(TObjChara *attacker, s32 collider, f32 accur
 f32 TOCtrlDubchik::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *hit, s32,
                                          s32) {
     if (mode != MODE_WAITING) {
-        return TObjChara::receive_direct_attack(attacker, payload, hit, -1, -1);
+        return TObjAction::receive_direct_attack(attacker, payload, hit, -1, -1);
     }
     return 0.0f;
 }
 
-s32 TOCtrlDubchik::select_melee_contact_body(TObjChara *source, f32 factor) {
+s32 TOCtrlDubchik::select_melee_contact_body(TObjAction *source, f32 factor) {
     if (mode != MODE_WAITING) {
-        return TObjChara::select_melee_contact_body(source, factor);
+        return TObjAction::select_melee_contact_body(source, factor);
     }
     return 0;
 }
@@ -316,11 +316,11 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     }
 }
 
-f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *hit) {
+f32 TOCtrlDubchik::receive_weapon_special_attack(TObjAction *attacker, CollisionBody *hit) {
     Vec pos;
     if (mode != MODE_WAITING) {
-        if (TObjChara::select_melee_contact_body(attacker, 1.0f) != 0) {
-            return TObjChara::receive_physical_attack(attacker, 1.0f);
+        if (TObjAction::select_melee_contact_body(attacker, 1.0f) != 0) {
+            return TObjAction::receive_physical_attack(attacker, 1.0f);
         }
         if (hit != NULL) {
             VecCopy(&pos, &hit->center);

@@ -31,7 +31,7 @@ BmlResource *TODoorAncient06::bml_resource;
 NJS_TEXLIST **TODoorAncient06::texture_lists;
 NJS_OBJECT *TODoorAncient06::model_nodes;
 
-TODoorAncient06::TODoorAncient06(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorAncient06::TODoorAncient06(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = door_ancient06_class_name;
     apply_object_set_data(set_data);
     model = bml_resource->models[0].model;

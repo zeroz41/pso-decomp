@@ -2,15 +2,15 @@
 #define PSO_TECHNIQUE_TTECRAFOIE_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecRaFoie : public TTecCircle {
+struct TTecRaFoie : public TTecBomb {
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void run_task();
     virtual void play_cast_sound();
     virtual void spawn_effects(Vec *pos);
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual ~TTecRaFoie();
     TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level);
     TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level);

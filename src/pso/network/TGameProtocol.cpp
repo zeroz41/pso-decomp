@@ -27,7 +27,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/door/TObjDoorKey.h"
 #include "pso/object/fence/WallHitPacket.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdio.h>
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/network/client_id.h"
@@ -51,7 +51,7 @@
 #include "pso/player/PlayerSubcommandHandlers.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/object/key/TOKey.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/item/TItemObject.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"

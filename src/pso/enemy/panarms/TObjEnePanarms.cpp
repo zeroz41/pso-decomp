@@ -10,7 +10,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/system/ModelNodePositionCapture.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
@@ -44,7 +44,7 @@
 #include "pso/render/RenderFadeState.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/BlobShadow.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/render_util.h"

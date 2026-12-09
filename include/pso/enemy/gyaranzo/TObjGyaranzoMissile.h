@@ -17,7 +17,7 @@ struct GyaranzoMissileLaunch {
     f32 pad_14;
 };
 
-struct TObjGyaranzoMissile : public TObjCollidable {
+struct TObjGyaranzoMissile : public TObjColli {
     TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target);
     virtual ~TObjGyaranzoMissile();
     virtual void run_task();

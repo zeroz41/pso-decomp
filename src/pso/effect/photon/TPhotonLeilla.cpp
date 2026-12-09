@@ -36,7 +36,7 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/model_render_state.h"
 
 StripBufferPair *leilla_photon_buffer_pair;
@@ -59,7 +59,7 @@ void destroy_leilla_photon_blast_model(void) {
 
 TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_LEILLA;
     VecCopy(&position, &params->position);
@@ -126,7 +126,7 @@ TPhotonLeilla::~TPhotonLeilla() {
 void TPhotonLeilla::run_task() {
     Vec square_pos;
     f32 alpha;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;

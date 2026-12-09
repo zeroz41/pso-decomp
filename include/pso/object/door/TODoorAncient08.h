@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT08_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct NJS_TEXLIST;
 
@@ -12,7 +12,7 @@ struct BmlResource;
 // The ancient-area door locked by four floor switches (switch_id and the
 // three after it): one light pair per switch on its frame turns green as the
 // switch is set.
-struct TODoorAncient08 : public TODoorBase {
+struct TODoorAncient08 : public TODoor {
     TODoorAncient08(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient08();
     void door_ancient08_sync_state(QuestObjectEntry *source);

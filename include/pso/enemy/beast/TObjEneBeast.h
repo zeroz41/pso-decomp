@@ -2,13 +2,13 @@
 #define PSO_ENEMY_BEAST_TOBJENEBEAST_H
 
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/render/RenderFadeState.h"
 
 class TObject;
 class TAttackTraceStrip;
 
-struct TObjEneBeast : public TObjEneBeastBase {
+struct TObjEneBeast : public TObjEneZako {
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {
         APPEAR_PHASE_START = 0,  // plays the appear motion only when appearing is set

@@ -14,7 +14,7 @@ struct GiGueParameters {
     s32 ints[5];
 };
 
-class TObjChara;
+class TObjAction;
 
 struct TObjEneMe1GiGue : public TObjEnemyCustom {
     // The Gi Gue's modes (TObjEnemyCustom::mode, next_action and resume_action); the comments name the dispatch_state
@@ -92,9 +92,9 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
     virtual s32 update_action_hold_status();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void run_miss_reaction();
     virtual void run_move_action();
     virtual void run_attack_action();
@@ -137,13 +137,13 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     static void load_resources();
     void load_params_from_table(s32 i);
     static BmlResource *get_resource();
-    void apply_hit_shake(TObjChara *player);
+    void apply_hit_shake(TObjAction *player);
     s32 check_vector_bit(Vec *pos);
     s32 remap_sound_id(s32 id);
     void break_apart();
     void update_hit_reaction();
     void update_rush_attack();
-    void add_target_in_cone(TObjChara *target);
+    void add_target_in_cone(TObjAction *target);
     void find_open_direction(Vec *dir);
     void capture_shot_origins();
     s32 collect_shot_targets();

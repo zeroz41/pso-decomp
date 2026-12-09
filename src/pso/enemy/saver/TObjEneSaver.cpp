@@ -19,7 +19,7 @@
 #include "pso/effect/enemy/TeneFakeTecThunderEff.h"
 #include "pso/system/AreaSound.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
@@ -52,7 +52,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
@@ -71,11 +71,11 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
+void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 speed);
 extern "C" {
-s32 select_enemy_destination(TObjChara *chara, Vec dest, s32 flags);
+s32 select_enemy_destination(TObjAction *chara, Vec dest, s32 flags);
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 *params, f32 speed);
-s32 copy_position_if_valid(TObjChara *chara, Vec pos);
+s32 copy_position_if_valid(TObjAction *chara, Vec pos);
 
 extern const char *bm_ene_df1_saver_model_names[2];
 extern const char *bm_ene_df1_saver_motion_names[12];
@@ -469,7 +469,7 @@ void TObjEneSaver::refresh_target() {
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p != NULL && p != (TObjChara *)this) {
+            if (p != NULL && p != (TObjAction *)this) {
                 id = p->get_entity_id();
                 if (id < FIRST_OBJECT_ID && id != entity_id &&
                     !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -565,7 +565,7 @@ void TObjEneSaver::refresh_target() {
 }
 
 s32 TObjEneSaver::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (mode) {
         case MODE_HIDDEN:
         case MODE_WAIT_FOR_TARGET:
@@ -587,7 +587,7 @@ s32 TObjEneSaver::update_action_hold_status() {
 }
 
 s32 TObjEneSaver::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (mode) {
         case MODE_HIDDEN:
         case MODE_WAIT_FOR_TARGET:
@@ -787,7 +787,7 @@ void TObjEneSaver::state_appear() {
 void TObjEneSaver::update_move_toward_target() {
     f32 reach;
     f32 dist;
-    TObjChara *t;
+    TObjAction *t;
     bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= 0xF9DBFFFF;
     t = target;
@@ -838,7 +838,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
     f32 dist;
     s32 ang;
     s32 flags;
-    TObjChara *tgt;
+    TObjAction *tgt;
     CollisionBody *body;
     if (mode >= MODE_MOVE_TOWARD_TARGET) {
         tgt = target;
@@ -919,7 +919,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     s32 n;
     s32 limit;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         limit = FIRST_OBJECT_ID;
         n = registered_player_count + registered_enemy_count;
@@ -1323,10 +1323,10 @@ void TObjEneSaver::state_defence() {
 
 void TObjEneSaver::run_hit_reaction() {
     Vec v;
-    TObjChara *attacker;
+    TObjAction *attacker;
     s32 d;
     if (mode >= MODE_COLLAPSE || mode < MODE_KNOCKBACK) {
-        attacker = (TObjChara *)get_player_by_client_id(attacker_id);
+        attacker = (TObjAction *)get_player_by_client_id(attacker_id);
         if (attacker != NULL) {
             VecCopy(&v, &attacker->body_center);
             subtract_vector(&v, &body_center);

@@ -6,7 +6,7 @@
 #include "pso/effect/item/TItemEffHeaven.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"

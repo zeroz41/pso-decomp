@@ -79,7 +79,7 @@ s16 ppp_link_send_packet(s16 ch, s16 mode, u8 *addr, NetPacket *packet) {
         return -0x112;
     }
     lock_mutex(net_thread_state.mutex);
-    if ((s16) lobby_modem_connect_state == 4) {
+    if ((s16) lobby_modem_connect_state == PPP_LINK_ESTABLISHED) {
         pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & ~0x3);
         pkt->len = len;
         link_packet_copy(pkt->data, packet);
@@ -104,7 +104,7 @@ s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
         return -0x112;
     }
     lock_mutex(net_thread_state.mutex);
-    if ((s16) lobby_modem_connect_state == 4) {
+    if ((s16) lobby_modem_connect_state == PPP_LINK_ESTABLISHED) {
         pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & ~0x3);
         pkt->len = len;
         link_packet_copy(pkt->data, packet);
@@ -220,7 +220,7 @@ s16 ppp_link_get_interface_id(s16 ch, u8 *dst) {
     }
     fsm = &ppp_proto_blocks.ipv6cp;
     e = fsm->ipv6cp_config;
-    if (fsm->state != 5) {
+    if (fsm->state != PPP_FSM_OPENED) {
         return -0x112;
     }
     a = e->local.current.words[0];

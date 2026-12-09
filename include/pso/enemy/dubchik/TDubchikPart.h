@@ -7,7 +7,7 @@ class TObjEneDubchik;
 class TeneFakeTecThunderEff;
 
 // One of the parts a TObjEneDubchik falls apart into (TObjEneDubchik::update_fall_apart news one per part).
-class TDubchikPart : public TObjCollidable {
+class TDubchikPart : public TObjColli {
 public:
     // Values of state.
     enum state_id {

@@ -6,7 +6,7 @@
 #include "pso/object/TObjControl.h"
 #include "types.h"
 #include "pso/quest/TQuestListChallenge.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"

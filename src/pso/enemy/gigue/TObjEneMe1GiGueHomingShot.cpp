@@ -9,14 +9,14 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixOps.h>
@@ -29,7 +29,7 @@
 
 TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay,
                                                      s32 double_hit, u16 src_id)
-    : TObjCollidable(tl_04) {
+    : TObjColli(tl_04) {
     Vec *target;
     this->target_id = target_id;
     this->src_id = src_id;
@@ -45,7 +45,7 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     }
     pop_matrix();
     timer = delay;
-    target = (Vec *)&((TObjChara *)find_entity_by_id(target_id))->body_center.x;
+    target = (Vec *)&((TObjAction *)find_entity_by_id(target_id))->body_center.x;
     {
         Angle3 ang;
         ang.x = 0;
@@ -75,14 +75,14 @@ TObjEneMe1GiGueHomingShot::~TObjEneMe1GiGueHomingShot() {
 
 void TObjEneMe1GiGueHomingShot::run_task() {
     TObjEneMe1GiGue *src;
-    TObjChara *tgt;
+    TObjAction *tgt;
     Vec v;
     src = (TObjEneMe1GiGue *)find_entity_by_id(src_id);
     if (src == NULL) {
         queue_destruction();
         return;
     }
-    tgt = (TObjChara *)find_active_entity_by_id(target_id);
+    tgt = (TObjAction *)find_active_entity_by_id(target_id);
     switch (state) {
     case STATE_WAIT:
         timer--;

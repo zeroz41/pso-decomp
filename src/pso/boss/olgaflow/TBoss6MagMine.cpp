@@ -12,7 +12,7 @@
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/network/TLobby.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"

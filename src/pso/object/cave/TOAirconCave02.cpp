@@ -16,7 +16,7 @@ BmlResourceDescriptor aircon_cave02_shared_resource_desc = {
 const char *TOAirconCave02_class_name = "TOAirconCave02";
 BmlResource *aircon_cave02_bml_resource;
 
-TOAirconCave02::TOAirconCave02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOAirconCave02::TOAirconCave02(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = TOAirconCave02_class_name;
     apply_object_set_data(set_data);
     model = aircon_cave02_bml_resource->models[0].model;

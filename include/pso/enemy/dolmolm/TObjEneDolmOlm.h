@@ -4,13 +4,13 @@
 #include "types.h"
 
 struct NJS_OBJECT;
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
 class TAttackTraceStrip;
 
-struct TObjEneDolmOlm : public TObjEneBeastBase {
-    // The modes the Dolmolm adds to TObjEneBeastBase::mode_id, named after their handlers in run_task.
+struct TObjEneDolmOlm : public TObjEneZako {
+    // The modes the Dolmolm adds to TObjEneZako::mode_id, named after their handlers in run_task.
     enum mode_id { MODE_RETREAT = 10, MODE_SPECIAL_ATTACK = 11 };
 
     // The phases (phase) of the handlers that run in several phases.

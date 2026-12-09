@@ -40,7 +40,7 @@
 #include "pso/network/TLobby.h"
 #include <ginja/DebugFont.h>
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
@@ -49,7 +49,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
@@ -76,10 +76,10 @@
 extern "C" {
 // The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
 f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
-s32 select_enemy_destination(TObjChara *chara, Vec dest, s32 flags);
-s32 copy_position_if_valid(TObjChara *chara, Vec pos);
+s32 select_enemy_destination(TObjAction *chara, Vec dest, s32 flags);
+s32 copy_position_if_valid(TObjAction *chara, Vec pos);
 }
-void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
+void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 speed);
 
 // The Moja's models and motions, and the archive that holds them; the second
 // set is the one Ultimate loads.
@@ -276,7 +276,7 @@ TObjEnemy *TObjEneMoja::create(EnemyPlacement *setData) {
 void TObjEneMoja::run_task() {
     u16 id;
     TObjPlayer *player;
-    TObjChara *t;
+    TObjAction *t;
     if (check_demo_mode() == 1) {
         moja_run_task_stub(this);
         return;
@@ -417,7 +417,7 @@ void TObjEneMoja::render() {
     }
 }
 
-// TObjChara's slot 28. Picks the nearest player or enemy it can reach as the
+// TObjAction's slot 28. Picks the nearest player or enemy it can reach as the
 // target (inferred purpose; the slot has no evidenced name).
 void TObjEneMoja::refresh_target() {
     u16 best_id;
@@ -482,7 +482,7 @@ void TObjEneMoja::refresh_target() {
 }
 
 s32 TObjEneMoja::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (this->mode) {
         case MODE_IDLE:
         case MODE_APPEARANCE_JUMP:
@@ -503,7 +503,7 @@ s32 TObjEneMoja::update_action_hold_status() {
 }
 
 s32 TObjEneMoja::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (this->mode) {
         case MODE_IDLE:
         case MODE_APPEARANCE_JUMP:
@@ -760,7 +760,7 @@ void TObjEneMoja::run_move_action() {
 }
 
 void TObjEneMoja::update_approach_state() {
-    TObjChara *t;
+    TObjAction *t;
     switch (phase) {
     case APPROACH_PHASE_START:
         apply_actor_gravity(this, 0, 0.0f);
@@ -813,7 +813,7 @@ s32 TObjEneMoja::is_target_in_attack_range() {
     f32 sq;
     f32 dist;
     f32 radius;
-    TObjChara *t;
+    TObjAction *t;
     CollisionBody *c;
     Vec d;
     if (this->mode > MODE_APPEARANCE_JUMP && (t = this->target) != NULL && this->attack_params != NULL &&
@@ -894,7 +894,7 @@ void TObjEneMoja::update_punch_attack() {
     s32 t;
     s32 n;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     TAttackTraceStrip *trace;
     Vec *e;
     switch (phase) {

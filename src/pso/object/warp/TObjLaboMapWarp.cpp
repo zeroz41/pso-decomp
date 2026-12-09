@@ -59,7 +59,7 @@
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/DebugFont.h>
 
@@ -211,7 +211,7 @@ void update_main_warp_visible_mask(s32 select_type) {
     s32 i;
     city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     if (get_episode() == EPISODE_1) {
-        city_main_warp_visible_destination_mask |= 1;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_FOREST1;
         if (is_online() || is_split_screen()) {
             a = 23;
             b = 32;
@@ -222,15 +222,15 @@ void update_main_warp_visible_mask(s32 select_type) {
             c = 48;
         }
         if (get_story_flag(a) != 0) {
-            city_main_warp_visible_destination_mask |= 4;
+            city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_CAVE1;
         }
         if (get_story_flag(b) != 0) {
-            city_main_warp_visible_destination_mask |= 0x20;
+            city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_MINE1;
         }
         if (get_story_flag(c) != 0) {
-            city_main_warp_visible_destination_mask |= 0x80;
+            city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_RUINS1;
         }
-        for (i = 10; i < 17; i++) {
+        for (i = CITY_MAIN_WARP_ENTRY_DRAGON; i < CITY_MAIN_WARP_ENTRY_COUNT; i++) {
             city_main_warp_visible_destination_mask &= ~(1 << i);
         }
         return;
@@ -246,7 +246,7 @@ void update_main_warp_visible_mask(s32 select_type) {
         TObjCityMainWarp::update_warp_flags_from_story();
         break;
     }
-    for (i = 11; i < 15; i++) {
+    for (i = CITY_MAIN_WARP_ENTRY_GAL_GRYPHON; i < CITY_MAIN_WARP_ENTRY_SEASIDE_NIGHT; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
 }
@@ -256,7 +256,7 @@ void TObjCityMainWarp::update_unlock_flags() {
     s32 flag3;
     s32 flag;
 
-    city_main_warp_visible_destination_mask |= 1;
+    city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_VR_TEMPLE_ALPHA;
     if (is_online() || is_split_screen()) {
         flag = 0x4C;
         flag2 = 0x4F;
@@ -267,32 +267,32 @@ void TObjCityMainWarp::update_unlock_flags() {
         flag3 = 0x53;
     }
     if (get_story_flag(flag) != 0) {
-        city_main_warp_visible_destination_mask |= 4;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_VR_SPACESHIP_ALPHA;
     }
     if (get_story_flag(flag2) != 0) {
-        city_main_warp_visible_destination_mask |= 0x10;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_CENTRAL_CONTROL_AREA;
     }
     if (get_story_flag(flag3) != 0) {
-        city_main_warp_visible_destination_mask |= 0x200;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_SEABED_UPPER;
     }
 }
 
 void TObjCityMainWarp::init_visible_mask() {
     s32 flag;
     s32 i;
-    city_main_warp_visible_destination_mask |= 1;
+    city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_VR_TEMPLE_ALPHA;
     if (is_online() || is_split_screen()) {
         flag = 0x4C;
     } else {
         flag = 0x4D;
     }
     if (get_story_flag(flag) != 0) {
-        city_main_warp_visible_destination_mask |= 4;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_VR_SPACESHIP_ALPHA;
     }
-    for (i = 4; i < 11; i++) {
+    for (i = CITY_MAIN_WARP_ENTRY_CENTRAL_CONTROL_AREA; i < CITY_MAIN_WARP_ENTRY_GAL_GRYPHON; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
-    for (i = 15; i < 17; i++) {
+    for (i = CITY_MAIN_WARP_ENTRY_SEASIDE_NIGHT; i < CITY_MAIN_WARP_ENTRY_COUNT; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
 }
@@ -309,15 +309,15 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
         flag2 = 0x53;
     }
     if (get_story_flag(flag) != 0) {
-        city_main_warp_visible_destination_mask |= 0x10;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_CENTRAL_CONTROL_AREA;
     }
     if (get_story_flag(flag2) != 0) {
-        city_main_warp_visible_destination_mask |= 0x200;
+        city_main_warp_visible_destination_mask |= 1 << CITY_MAIN_WARP_ENTRY_SEABED_UPPER;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = CITY_MAIN_WARP_ENTRY_VR_TEMPLE_ALPHA; i < CITY_MAIN_WARP_ENTRY_CENTRAL_CONTROL_AREA; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
-    for (i = 15; i < 17; i++) {
+    for (i = CITY_MAIN_WARP_ENTRY_SEASIDE_NIGHT; i < CITY_MAIN_WARP_ENTRY_COUNT; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
 }
@@ -433,7 +433,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
         menu_window = create_window_menu(get_window_layout_position(50), n, client_id);
         if (menu_window != NULL) {
             if (get_episode() == EPISODE_1) {
-                for (j = 0, k = 0; j < 17; j++) {
+                for (j = 0, k = 0; j < CITY_MAIN_WARP_ENTRY_COUNT; j++) {
                     if (city_main_warp_visible_destination_mask & (1 << j)) {
                         if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k);

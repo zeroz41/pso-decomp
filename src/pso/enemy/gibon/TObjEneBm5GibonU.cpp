@@ -36,7 +36,7 @@ struct NJS_OBJECT;
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
@@ -69,7 +69,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -322,7 +322,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->desired_speed = 0.0f;
     this->current_speed = 0.0f;
     this->status_flags = 0;
-    this->attack_collider = new TObjCollidable(NULL);
+    this->attack_collider = new TObjColli(NULL);
     init_collision_body_parts(this->attack_collider, &gibon_collision_body_templates[2], 1);
     this->reaction_delay = 0;
     this->reaction_attacker_id = NO_ENTITY_ID;
@@ -639,7 +639,7 @@ void TObjEneBm5GibonU::schedule_pack_reaction(s32 timer, u16 id) {
 }
 
 void TObjEneBm5GibonU::damage_linked_entity_type10() {
-    TObjCollidable *r = find_entity_by_id(leader_id);
+    TObjColli *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
         d.kind = ATTACK_KIND_DEBAND;
@@ -649,7 +649,7 @@ void TObjEneBm5GibonU::damage_linked_entity_type10() {
 }
 
 void TObjEneBm5GibonU::damage_linked_entity() {
-    TObjCollidable *r = find_entity_by_id(leader_id);
+    TObjColli *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
         d.kind = ATTACK_KIND_SHIFTA;
@@ -993,7 +993,7 @@ void TObjEneBm5GibonU::empty_state(s32) {}
 void TObjEneBm5GibonU::roaming_state(s32 msg) {
     s32 angle;
     f32 radius;
-    TObjChara *target;
+    TObjAction *target;
     f32 dx;
     f32 dz;
 
@@ -1506,7 +1506,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
     Vec diff;
     Vec *home = &this->work_vector;
     f32 range = this->stopping_distance;
-    TObjChara *tgt;
+    TObjAction *tgt;
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;

@@ -2,14 +2,14 @@
 #define PSO_BOSS_DARKFALZ_TOBJDFHORMING_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <dolphin/mtx.h>
 #include <stddef.h>
 
 class TParticleCtrl;
 
 // Dark Falz's homing shot (TBoss4Type3::create_horming): it dives, steers onto the player it chases and hits it.
-struct TObjDFHorming : public TObjChara {
+struct TObjDFHorming : public TObjAction {
     // TObjDFHorming's states: it levels out with its target (approach_target_height), steers at it
     // (steer_homing_direction), then flies on locked (check_attack_trigger).
     enum state_id {

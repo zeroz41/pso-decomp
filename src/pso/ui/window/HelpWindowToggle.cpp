@@ -4,7 +4,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/TWindowCtrl.h"
 
 void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {

@@ -13,12 +13,12 @@
 #include "pso/math/FloatRounding.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
@@ -34,7 +34,7 @@ extern const DirectAttackPayload bringer_tp_absorb_attack = { ATTACK_KIND_PHYSIC
 Vec bringer_effect_vec_table[6];
 u32 bringer_effect_color_table[12];
 
-TObjEneDf2Bringer_Eff_Rush::TObjEneDf2Bringer_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient,
+TObjEneDf2Bringer_Eff_Rush::TObjEneDf2Bringer_Eff_Rush(TObject *parent, TObjBase *source, TObjAction *recipient,
                                                        f32 speed)
     : TObject(parent) {
     Vec displacement;
@@ -238,7 +238,7 @@ void TObjEneDf2BringerTpDrainPoint::render() {}
 
 TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent, TObjBase *owner,
                                                                  AreaAttackHistory *history)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = bringer_tp_absorb_effect_name;
     active = 0;
     power = 0.0f;

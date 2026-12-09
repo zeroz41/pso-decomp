@@ -4,16 +4,16 @@
 #include "types.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/technique/TechniqueEmitterTable.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 struct TechniqueParticleEmitter;
 
-struct TTecBarta : public TTecShot {
+struct TTecBarta : public TTecShoot {
     static const char *class_name;
     TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecBarta();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     TechniqueParticleEmitter **emitters;
     u16 hitIds[32];
     s32 hitCursor;

@@ -10,7 +10,7 @@
 // contact, on the floor or when its time runs out, damaging what it hits.
 class TParticleCtrl;
 
-class TBoss3VoloptMissile : public TObjCollidable {
+class TBoss3VoloptMissile : public TObjColli {
 public:
     NJS_OBJECT *model;
     NJS_TEXLIST *textures;

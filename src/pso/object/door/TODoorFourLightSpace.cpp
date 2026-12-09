@@ -1,13 +1,13 @@
 #include "pso/object/switch/TSwitch.h"
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/door/TODoorFourLightRuins.h"
 #include "pso/object/door/TODoorFourLightSpace.h"
 #include "pso/object/door/TODoorFourLightBase.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include <ginja/TextureState.h>
 
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -52,7 +52,7 @@ const FourLightNodeTable door_four_light_ruins_index_table = { 3, 4, 6, 8, 2, 5,
 const char *door_four_light_space_class_name = "TODoorFourLightSpace";
 const FourLightNodeTable door_four_light_space_index_table = { 4, 6, 8, 10, 5, 7, 9, 11 };
 
-TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     s32 i;
     m_name = door_four_light_ruins_class_name;
     apply_object_set_data(set_data);
@@ -252,7 +252,7 @@ s32 TODoorFourLightRuins::init_door_switch_binding() {
     return this->switch_id;
 }
 
-TODoorFourLightSpace::TODoorFourLightSpace(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorFourLightSpace::TODoorFourLightSpace(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     s32 i;
     m_name = door_four_light_space_class_name;
     apply_object_set_data(set_data);

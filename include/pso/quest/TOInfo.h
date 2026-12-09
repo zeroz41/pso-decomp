@@ -1,7 +1,7 @@
-#ifndef PSO_QUEST_TOQUESTTALKBASE_H
-#define PSO_QUEST_TOQUESTTALKBASE_H
+#ifndef PSO_QUEST_TOINFO_H
+#define PSO_QUEST_TOINFO_H
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct QuestObjectEntry;
 
@@ -11,9 +11,9 @@ class TQuestThread;
 // (TOCapsuleAncient01, TOCapsuleLabo, TOComputerMachine01,
 // TOMonumentAncient01). No class name string survives for it; it is named
 // for that role.
-class TOQuestTalkBase : public TObjMapObject {
+class TOInfo : public TOBase {
 public:
-    // TOQuestTalkBase's object_state: waits for an active state and a player nearby, then is offered as a cursor
+    // TOInfo's object_state: waits for an active state and a player nearby, then is offered as a cursor
     // target until interact() holds the player, then runs the quest label's conversation.
     enum state_id {
         STATE_WAIT = 0,
@@ -22,8 +22,8 @@ public:
         STATE_CONVERSATION = 3,
     };
 
-    TOQuestTalkBase(TObject *parent);
-    virtual ~TOQuestTalkBase();
+    TOInfo(TObject *parent);
+    virtual ~TOInfo();
     virtual void run_task();
     virtual void render();
     virtual void apply_saved_state(QuestObjectEntry *state, s32);

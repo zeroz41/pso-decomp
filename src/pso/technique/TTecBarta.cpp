@@ -8,8 +8,8 @@
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlResource.h"
 #include "pso/technique/TTecBarta.h"
-#include "pso/technique/TTecCircle.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecBomb.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 
@@ -69,10 +69,10 @@ static const TechniqueEmitterSourceTable barta_emitter_bands[TECHNIQUE_LEVEL_TIE
 const char *TTecBarta::class_name = "TTecBarta";
 struct TechniqueParticleEmitter;
 
-void TTecCircle::apply_technique_to_area_targets() {
+void TTecBomb::apply_technique_to_area_targets() {
     TechniqueContactList *list;
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     if (collidable == 0) {
         queue_destruction();
         return;
@@ -87,18 +87,18 @@ void TTecCircle::apply_technique_to_area_targets() {
         list = collect_body_contacts_for_target(source);
     }
     for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
-            target = (TObjChara *)list->actors[i];
+        if (TObjColli::is_valid_and_active(list->actors[i])) {
+            target = (TObjAction *)list->actors[i];
             contact = list->bodies[i];
             apply_to_target(target);
         }
     }
 }
 
-void TTecShot::spawn_miss_effect() {}
+void TTecShoot::spawn_miss_effect() {}
 
 // The facing form starts 5 units higher.
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     s32 i;
     m_name = class_name;
     init_parameters();
@@ -115,7 +115,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
     }
 }
 
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     s32 i;
     m_name = class_name;
     init_parameters();
@@ -175,7 +175,7 @@ TTecBarta::~TTecBarta() {
     delete[] emitters;
 }
 
-void TTecBarta::apply_to_target(TObjChara *target) {
+void TTecBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

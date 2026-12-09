@@ -35,7 +35,7 @@ public:
     s8 state;
     u8 pad_1d;
     s16 timer;
-    // The short list choice; 4 until one is made (name inferred).
+    // The short list choice (TWindowOptionCtrl::dial_selection_id); DIAL_SELECTION_NONE until one is made.
     s32 selection;
     TWindowOptionCtrl *option_window;
     TWindowMessage *window;

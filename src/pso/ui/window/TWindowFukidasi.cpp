@@ -1,7 +1,7 @@
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "types.h"
@@ -25,7 +25,7 @@
 #include "pso/ui/window/WindowTextDraw.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/AngleLookup.h>
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -596,7 +596,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
-    TObjChara *chara;
+    TObjAction *chara;
     if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->is_local_npc()) {
         this->balloon_color = (s32)balloon_color_table[(u16)color];
     }
@@ -749,7 +749,7 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
 #pragma fp_contract reset
 
 s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
-    TObjCollidable *e;
+    TObjColli *e;
     Vec tmp;
 
     if (speaker_id == NO_ENTITY_ID) {

@@ -76,7 +76,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     CapturedTargetList *lockon_targets;
     Vec *pos;
     CapturedTarget *e;
-    TObjChara *t;
+    TObjAction *t;
     s32 found;
     DelayedWeaponHit atk;
     s32 i;

@@ -1,7 +1,7 @@
 #ifndef PSO_PLAYER_PLAYERACTIONSTATE_H
 #define PSO_PLAYER_PLAYERACTIONSTATE_H
 
-// A player's action state (TObjChara::mode): set_action_state enters one and
+// A player's action state (TObjAction::mode): set_action_state enters one and
 // run_action_state_phase dispatches its phases to the state's handler. States 3
 // and 11 have handlers with no known meaning; 0 and 17 have none.
 enum player_action_state {
@@ -28,7 +28,7 @@ enum player_action_state {
     PLAYER_ACTION_LOBBY_CHAIR = 24,
 };
 
-// Bits of TObjChara::mode_mask (1 << the action state), as test_action_mask
+// Bits of TObjAction::mode_mask (1 << the action state), as test_action_mask
 // takes them.
 enum player_action_mask {
     PLAYER_ACTION_MASK_IDLE = 0x2,

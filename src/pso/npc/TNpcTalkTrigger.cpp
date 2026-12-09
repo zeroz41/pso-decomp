@@ -54,7 +54,7 @@ TObjBase *create_npc(ObjectSetData *set_data) {
     return new TNpcTalkTrigger(tl_05, set_data);
 }
 
-TNpcTalkTrigger::TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TNpcTalkTrigger::TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     apply_object_set_data(set_data);
     npc_slot = 3;
     record = set_params[0];

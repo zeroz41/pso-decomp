@@ -16,7 +16,7 @@
 #include "pso/system/TLanguage.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/container/TOContainerAncientItem.h"
 #include "pso/object/container/TOContainerAncientEnemy.h"
@@ -36,7 +36,7 @@
 #include "pso/object/TObjChip.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
@@ -174,22 +174,22 @@ void TObjContainerBase::apply_saved_state(QuestObjectEntry *, s32) {}
 
 TObjContainerBase::~TObjContainerBase() {}
 
-s32 TObjContainerBase::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TObjContainerBase::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TObjContainerBase::try_start_action(TObjChara *, s32, f32) {
+s32 TObjContainerBase::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
 void TObjContainerBase::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TObjContainerBase::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TObjContainerBase::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     receive_physical_attack(NULL, ancient_container_one);
     return ancient_container_zero;
 }
 
-int TObjContainerBase::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+int TObjContainerBase::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
@@ -472,7 +472,7 @@ void TOContainerAncientEnemy::debug_print_item_box_info() {
     debug_draw_sphere(&this->position, &debug_color_blue_alpha30, ancient_container_debug_radius);
 }
 
-f32 TOContainerAncientEnemy::receive_physical_attack(TObjChara *, f32) {
+f32 TOContainerAncientEnemy::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry saved_state;
     G_FloorEvent_6x67 pk;
     if (this->entity_id >= 0x1000U && this->set_entry != NULL && access_object_saved_state(&saved_state, 1) != 0) {

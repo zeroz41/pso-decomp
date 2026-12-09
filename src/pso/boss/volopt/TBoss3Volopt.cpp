@@ -6,7 +6,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/task/TObject.h"
@@ -48,7 +48,7 @@
 #include "pso/object/ruins/TOCapsuleAncient01.h"
 #include "pso/object/base/ActorCollision.h"
 #include <stdlib.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/SoundEffect.h"
@@ -1390,7 +1390,7 @@ void TBoss3Volopt::send_position(TObjPlayer *player, Vec *pos, s32 rotation_y) {
 
 void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
     TBoss3VoloptPositionPacket *packet = static_cast<TBoss3VoloptPositionPacket *>(subcommand);
-    TObjCollidable *actor;
+    TObjColli *actor;
 
     packet->swap();
     actor = find_entity_by_id(packet->header.entity_id);
@@ -1503,7 +1503,7 @@ u16 TBoss3Volopt::find_strongest_player() {
     for (i = 0; i < volopt_candidate_count; i++) {
         player = candidate_players[i];
         if (player != NULL) {
-            s16 hp = ((TObjChara *)player)->get_actor_hp();
+            s16 hp = ((TObjAction *)player)->get_actor_hp();
             if (hp > best_hp) {
                 best_hp = hp;
                 best = player;

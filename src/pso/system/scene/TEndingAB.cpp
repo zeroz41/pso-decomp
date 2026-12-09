@@ -323,10 +323,10 @@ TEndingAB::TEndingAB(TObject *parent) : TObject(parent) {
     picture_index = 0;
     init_float_table();
     switch (get_video_standard()) {
-    case 0:
+    case VIDEO_STANDARD_NTSC:
         timing_rate = 30;
         break;
-    case 1:
+    case VIDEO_STANDARD_PAL:
         timing_rate = 25;
         break;
     }

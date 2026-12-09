@@ -27,7 +27,7 @@ s32 monitor_machine01_last_update_tick;
 // The two screen meshes whose UVs scroll once per frame.
 GinjaModel *monitor_machine01_scroll_meshes[2];
 
-TOMonitorMachine01::TOMonitorMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOMonitorMachine01::TOMonitorMachine01(ObjectSetData *set_data) : TOBase(tl_05) {
     m_name = monitor_machine01_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(monitor_machine01_bml_resource, 0);

@@ -122,12 +122,12 @@ static inline s16 modem_read_line(u8 **src, u8 *dst) {
 
 static inline s16 modem_wait_connect(void) {
     s16 ret = 0;
-    lobby_modem_connect_state = 9;
+    lobby_modem_connect_state = PPP_LINK_TERMINAL_MODE;
     for (;;) {
-        if (lobby_modem_connect_state == 2) {
+        if (lobby_modem_connect_state == PPP_LINK_DIALING) {
             break;
         }
-        if (lobby_modem_abort_flag != 0 || lobby_modem_connect_state != 9) {
+        if (lobby_modem_abort_flag != 0 || lobby_modem_connect_state != PPP_LINK_TERMINAL_MODE) {
             ret = 4;
             break;
         }

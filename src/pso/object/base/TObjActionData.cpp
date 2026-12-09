@@ -1,8 +1,8 @@
 #include "types.h"
-#include "pso/object/base/TObjCharaData.h"
+#include "pso/object/base/TObjActionData.h"
 #include "AngleUnits.h"
 
-// TObjChara's constants (doubles, MESETA/MISS, angle scale).
+// TObjAction's constants (doubles, MESETA/MISS, angle scale).
 
 __declspec(section ".rodata") const f64 accuracy_distance_penalty_scale = 0.01;
 

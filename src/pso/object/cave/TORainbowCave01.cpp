@@ -28,7 +28,7 @@ BmlResourceDescriptor abeniji_fe_obj001_niji_resource_descriptor = {
 const char *rainbow_cave01_class_name = "TORainbowCave01";
 BmlResource *rainbow_cave01_bml_resource;
 
-TORainbowCave01::TORainbowCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TORainbowCave01::TORainbowCave01(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = rainbow_cave01_class_name;
     apply_object_set_data(set_data);
     model = rainbow_cave01_bml_resource->models[0].model;
@@ -73,7 +73,7 @@ void TORainbowCave01::run_task() {
         }
         break;
     }
-    TObjMapObject::run_task();
+    TOBase::run_task();
 }
 
 void TORainbowCave01::render() {
@@ -115,7 +115,7 @@ void TORainbowCave01::init_light_params() {
 #pragma fp_contract reset
 
 s32 TORainbowCave01::is_player_in_range(f32 range_sq) {
-    TObjCollidable *player = find_entity_by_id((u16)local_client_id);
+    TObjColli *player = find_entity_by_id((u16)local_client_id);
     if (player != NULL && horizontal_distance_squared(&position, &player->position) < range_sq) {
         return 1;
     }

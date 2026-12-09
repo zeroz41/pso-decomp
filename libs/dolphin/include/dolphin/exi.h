@@ -30,6 +30,10 @@ typedef enum {
     EXI_MAX_TYPE
 } EXIType;
 
+/* Device IDs EXIGetID reports. */
+#define EXI_MODEM 0x02020000
+#define EXI_ETHER 0x04020200
+
 typedef void (*EXICallback)(s32 chan, OSContext *context);
 
 EXICallback EXISetExiCallback(s32 channel, EXICallback callback);

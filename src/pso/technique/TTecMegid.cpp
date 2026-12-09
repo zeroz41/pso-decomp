@@ -7,13 +7,13 @@
 #include "pso/technique/TechniqueParams.h"
 #include "types.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/technique/TTecMegid.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/technique/TTecAnti.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TTecBarta.h"
 #include <ginja/MatrixStack.h>
@@ -67,7 +67,7 @@ const char *TTecMegid::class_name = "TTecMegid";
 static const Vec tec_megid_offset_vec = { 0.0f, 0.0f, -5.0f };
 
 // The facing form: the technique starts at `pos` and flies along the y angle `angle`.
-TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     s32 i;
     m_name = class_name;
     init_parameters();
@@ -84,7 +84,7 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
 }
 
 // The aimed form: the technique flies from `pos` towards `target`.
-TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     s32 i;
     m_name = class_name;
     init_parameters();
@@ -147,7 +147,7 @@ void TTecMegid::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecMegid(source, pos, target, level);
 }
 
-void TTecMegid::apply_to_target(TObjChara *target) {
+void TTecMegid::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

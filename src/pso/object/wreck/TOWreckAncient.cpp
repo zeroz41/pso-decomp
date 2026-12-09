@@ -106,7 +106,7 @@ BmlResource *wreck_ancient_brakable_bml_resource;
 
 // --- TOWreckAncient ---
 
-TOWreckAncient::TOWreckAncient(s32 model_index) : TObjCollidable(tl_05) {
+TOWreckAncient::TOWreckAncient(s32 model_index) : TObjColli(tl_05) {
     m_name = wreck_ancient_name;
     model = get_bml_model(wreck_ancient_bml_resource, model_index);
     texlist = get_bml_texlist(wreck_ancient_bml_resource, model_index);

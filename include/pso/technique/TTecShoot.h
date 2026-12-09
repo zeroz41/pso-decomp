@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECSHOT_H
-#define PSO_TECHNIQUE_TTECSHOT_H
+#ifndef PSO_TECHNIQUE_TTECSHOOT_H
+#define PSO_TECHNIQUE_TTECSHOOT_H
 #include <stddef.h>
 #include "types.h"
 #include "pso/effect/TEffect.h"
@@ -7,17 +7,17 @@
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/technique/TechniqueParams.h"
 
-class TObjChara;
+class TObjAction;
 struct CsnGroup;
 struct CollisionBody;
 struct TechniqueContactList;
 
-class TTecShot : public TEffect {
+class TTecShoot : public TEffect {
 public:
     // Flies from `pos` towards the point `target`.
-    TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level);
-    TTecShot(TObjBase *source, Vec *pos, int angle, s32 level);
-    virtual ~TTecShot();
+    TTecShoot(TObjBase *source, Vec *pos, Vec *target, s32 level);
+    TTecShoot(TObjBase *source, Vec *pos, int angle, s32 level);
+    virtual ~TTecShoot();
     void check_technique_projectile_wall_hit();
     // Slides along the floor (Barta) instead of flying straight.
     void step_ground_technique_projectile();
@@ -28,7 +28,7 @@ public:
     // Runs when the shot ends on a wall or without a character to hit.
     virtual void spawn_miss_effect();
     virtual void debug_print_tech_params();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     void advance_lifetime_or_destroy();
     void dispatch_all_technique_contacts();
     void dispatch_technique_contact(s32);
@@ -46,10 +46,10 @@ public:
     TechniqueParams params; // calc_technique_parameters for the cast's level
     CollisionBody *contact;
     CollisionBody collisionBody;
-    TObjCollidable *collidable;
+    TObjColli *collidable;
     f32 halfWidth;
 };
 
-LAYOUT_ASSERT(TechniqueGroundCandidatesOffset, offsetof(TTecShot, ground_candidates) == 0x84);
+LAYOUT_ASSERT(TechniqueGroundCandidatesOffset, offsetof(TTecShoot, ground_candidates) == 0x84);
 
 #endif

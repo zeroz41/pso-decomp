@@ -8,10 +8,10 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
@@ -23,8 +23,7 @@
 
 #pragma inline_depth(1)
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner)
-    : TObjCollidable(tl_06) {
+TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner) : TObjColli(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);
     distance = 0.0f;
@@ -48,7 +47,7 @@ TObjEneMorfosGroundShot::~TObjEneMorfosGroundShot() {
 }
 
 void TObjEneMorfosGroundShot::run_task() {
-    TObjCollidable *owner;
+    TObjColli *owner;
     s32 i;
     TObjPlayer *p;
     Vec v = pos;
@@ -78,7 +77,7 @@ void TObjEneMorfosGroundShot::run_task() {
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (is_valid_and_active(p) && fabs_float(pos.y - p->body_center.y) < 20.0f) {
-                hit_target_in_range((TObjChara *)p, owner);
+                hit_target_in_range((TObjAction *)p, owner);
             }
         }
     }
@@ -93,7 +92,7 @@ s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
     return 1;
 }
 
-void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollidable *owner) {
+void TObjEneMorfosGroundShot::hit_target_in_range(TObjAction *target, TObjColli *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
     if (target != 0 && target != owner &&

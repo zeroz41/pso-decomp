@@ -11,7 +11,7 @@
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/vector.h"
@@ -35,11 +35,11 @@ void AttackParams::add_ata(s16 amount) {
     ata += amount;
 }
 
-AttackParams *get_actor_attack_params(TObjChara *actor) {
+AttackParams *get_actor_attack_params(TObjAction *actor) {
     return actor->attack_params;
 }
 
-ActorParamBlock *get_actor_param_block(TObjChara *actor) {
+ActorParamBlock *get_actor_param_block(TObjAction *actor) {
     return actor->param_block;
 }
 
@@ -446,7 +446,7 @@ EquipHpTpBonus *TItemEquipBase::get_stat_bonus_ptr() {
 
 void play_target_impact_effect(TObject *layer, TItemEquipBase *weapon, u16 actor_id, s32 collider) {
     Vec pos;
-    TObjChara *target = resolve_hittable_target(actor_id, collider);
+    TObjAction *target = resolve_hittable_target(actor_id, collider);
     if (target != NULL) {
         VecCopy(&pos, &target->position);
         pos.y = target->body_center.y;

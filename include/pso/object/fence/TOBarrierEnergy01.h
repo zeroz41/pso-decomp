@@ -2,12 +2,12 @@
 #define PSO_OBJECT_FENCE_TOBARRIERENERGY01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 // The laser guard (bm_fs_obj_lazerguard.bml): a switch-locked energy barrier
 // that hums while it stands and swaps to its "open" texture list when its lock
 // releases. It has no open/close motion of its own: the motion just loops.
-class TOBarrierEnergy01 : public TODoorBase {
+class TOBarrierEnergy01 : public TODoor {
 public:
     TOBarrierEnergy01(TObject *parent, ObjectSetData *set_data);
     virtual ~TOBarrierEnergy01();

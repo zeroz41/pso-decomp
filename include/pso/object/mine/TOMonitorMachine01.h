@@ -2,9 +2,9 @@
 #define PSO_OBJECT_MINE_TOMONITORMACHINE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
-struct TOMonitorMachine01 : public TObjMapObject {
+struct TOMonitorMachine01 : public TOBase {
     // TOMonitorMachine01's object_state.
     enum state_id {
         STATE_CLOSED = 0,  // halves shut; set_params[0] steps to the next screen

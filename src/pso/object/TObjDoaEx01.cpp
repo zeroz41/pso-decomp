@@ -1,11 +1,11 @@
 #include "pso/system/BmlResource.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "types.h"
 #include "pso/object/TObjDoaEx01.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/TextureState.h>
 
@@ -17,12 +17,12 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/door/TODoorAncient01.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
@@ -67,7 +67,7 @@ TObjBase *TObjDoaEx01::create(ObjectSetData *set_data) {
     return new TObjDoaEx01(tl_05, set_data);
 }
 
-TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoorBase(parent) {
+TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoor(parent) {
     m_name = doa_ex01_name;
     apply_object_set_data(placement);
     init_door_switch_binding();

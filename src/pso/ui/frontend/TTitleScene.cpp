@@ -194,7 +194,7 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     TObjEneDolmOlm::reset_count();
     clear_multi_chr_select_slot_chosen();
     lobby_game_mode_state = 0;
-    if (get_video_standard() == 0) {
+    if (get_video_standard() == VIDEO_STANDARD_NTSC) {
         attract_timeout = 1200;
     } else {
         attract_timeout = 800;
@@ -271,7 +271,7 @@ void TTitleScene::run_task() {
     }
     if (attract_timeout < attract_tick && start_offline_seq() != 0) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
-        set_opening_movie_purpose(0);
+        set_opening_movie_purpose(OPENING_MOVIE_PURPOSE_ATTRACT);
         request_main_phase(MAIN_PHASE_OPENING_MOVIE);
     }
     attract_tick++;

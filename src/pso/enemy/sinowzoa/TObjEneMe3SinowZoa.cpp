@@ -38,7 +38,7 @@
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include <ginja/MotionContext.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <stddef.h>
@@ -61,7 +61,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
 #include "AngleUnits.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/GinjaView.h>
 
 #include "pso/player/PlayerAttackParams.h"
@@ -2122,7 +2122,7 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
 
 f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
                                               s32, s32) {
-    f32 damage = TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
+    f32 damage = TObjAction::receive_direct_attack(source, payload, collider, -1, -1);
     if (this->stealthed == 1 && random_ratio() <= this->stealth_off_chance) {
         transition_enemy_state(MODE_STEALTH_OFF);
     } else if (mode == MODE_CHASE) {

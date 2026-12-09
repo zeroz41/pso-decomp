@@ -9,7 +9,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/city/TShopItemTecSequence.h"
 #include "pso/ui/window/TWindowShop.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
@@ -456,7 +456,7 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
                 this->timer = 3;
                 this->yes_no_menu->close();
                 this->yes_no_menu = NULL;
-                reinterpret_cast<TObjChara *>(this->player)->try_spend_actor_meseta(100);
+                reinterpret_cast<TObjAction *>(this->player)->try_spend_actor_meseta(100);
                 send_message(TEKKER_TEXT_PAID_ANYWAY, 1);
                 this->set_state(JUDGMENT_ITEM_WINDOW_PAID_ANYWAY_ACK);
                 return;

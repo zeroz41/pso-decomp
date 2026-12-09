@@ -113,7 +113,7 @@ s32 TMovie::check_skip_input() {
         }
     } else {
         switch (get_opening_movie_purpose()) {
-        case 0:
+        case OPENING_MOVIE_PURPOSE_ATTRACT:
             if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_X) ||
@@ -132,7 +132,7 @@ s32 TMovie::check_skip_input() {
                 return 1;
             }
             break;
-        case 1: {
+        case OPENING_MOVIE_PURPOSE_NEW_CHARACTER: {
             s32 reset_pressed = 0;
             if (check_reset_button() != 0) {
                 reset_pressed = 1;
@@ -336,7 +336,7 @@ MovieState::MovieState(const char *filename, s32 movie_mode, s32 is_ending, s32 
     init_sfd_player(is_ending, is_normal_ending);
     if (is_ending != 0) {
         play_area_music("CUBE_ENDING.adx");
-    } else if ((get_opening_movie_purpose() == 0) && (get_opening_movie_selector() == 1)) {
+    } else if ((get_opening_movie_purpose() == OPENING_MOVIE_PURPOSE_ATTRACT) && (get_opening_movie_selector() == 1)) {
         play_area_music("CUBE_OPENING.adx");
     } else {
         play_area_music("OPENING.ADX");

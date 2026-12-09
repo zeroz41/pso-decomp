@@ -33,20 +33,20 @@ struct TObjGrass : public TObjEnemy {
         ATTACK_CHARGE = 2,
     };
 
-    // TObjChara::phase in MODE_IDLE (update_ai).
+    // TObjAction::phase in MODE_IDLE (update_ai).
     enum idle_phase_id {
         IDLE_PHASE_START_FADE_IN = 0,
         IDLE_PHASE_FADE_IN = 1,     // until the colour fade reaches its maximum
         IDLE_PHASE_PICK_ACTION = 2, // runs the move_mode behaviour
     };
 
-    // TObjChara::phase in MODE_CHASE_TARGET (update_chase_target).
+    // TObjAction::phase in MODE_CHASE_TARGET (update_chase_target).
     enum chase_phase_id {
         CHASE_PHASE_TURN = 0,   // moves toward the target until it faces it within the attack angle
         CHASE_PHASE_PURSUE = 1, // pursues the target until it is within reach
     };
 
-    // TObjChara::phase in the attack modes (update_swing_attack, update_charge_attack, update_web_attack).
+    // TObjAction::phase in the attack modes (update_swing_attack, update_charge_attack, update_web_attack).
     enum attack_phase_id {
         ATTACK_PHASE_AIM = 0,          // turns toward the target until it is within the attack angle
         ATTACK_PHASE_STRIKE = 1,       // the swing, the charge or the web shot
@@ -54,7 +54,7 @@ struct TObjGrass : public TObjEnemy {
         ATTACK_PHASE_CHARGE_START = 3, // update_charge_attack: invulnerable until motion 7 ends, then STRIKE
     };
 
-    // TObjChara::phase in MODE_DYING (update_dying).
+    // TObjAction::phase in MODE_DYING (update_dying).
     enum dying_phase_id {
         DYING_PHASE_START = 0, // until the first motion frame, with the death sound
         DYING_PHASE_SLIDE = 1, // slides to a halt until motion frame 23
@@ -103,7 +103,7 @@ struct TObjGrass : public TObjEnemy {
     static void load_resources();
     void init_from_table_entry(s32 i);
     void clear_hit_targets();
-    TObjChara *hit_targets[CLIENT_SLOT_COUNT]; // players this charge has already hit
+    TObjAction *hit_targets[CLIENT_SLOT_COUNT]; // players this charge has already hit
 };
 
 LAYOUT_ASSERT(TObjGrassFadeOffset, offsetof(TObjGrass, fade) == 0x3B0);

@@ -24,7 +24,7 @@
 #include "pso/render/render_util.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -78,8 +78,8 @@ void TObjEnemyCustom::update_if_active(s32 action) {
     }
 }
 
-TObjChara *TObjPlayer::get_hit_actor(int index) {
-    return (TObjChara *)hit_actor_table[index];
+TObjAction *TObjPlayer::get_hit_actor(int index) {
+    return (TObjAction *)hit_actor_table[index];
 }
 
 void TBoss3VoloptCore::load_entry_params_volopt(s32 index) {
@@ -392,7 +392,7 @@ void TBoss3VoloptCore::run_freeze_state() {
 s32 TBoss3VoloptCore::check_target_collision() {
     s32 found;
     s32 i;
-    TObjChara *object;
+    TObjAction *object;
     if (target == NULL) {
         return 0;
     }
@@ -625,7 +625,7 @@ s32 TBoss3VoloptCore::alloc_boss_target_slot() {
 void TBoss3VoloptCore::link_photon(u16 id, s32) {
     TBoss3VoloptCore *core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id);
     if (core != NULL && core->hit_cooldown <= 0) {
-        TObjChara *source = (TObjChara *)find_entity_by_id(id);
+        TObjAction *source = (TObjAction *)find_entity_by_id(id);
         if (source != NULL) {
             core->bodies->flags |= COLLISION_BODY_HIT;
             core->receive_physical_attack(source, 1.0f);

@@ -19,8 +19,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlResource.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
@@ -92,7 +92,7 @@ void TObjEneMe1GiGueMissile::create(TObjBase *owner, Vec *from, Vec *to, f32 spe
     new TObjEneMe1GiGueMissile(owner, from, to, speed, power);
 }
 
-void TObjEneMe1GiGueMissile::on_target_hit(TObjCollidable *target) {
+void TObjEneMe1GiGueMissile::on_target_hit(TObjColli *target) {
     explode(&target->position);
     TObject::queue_destruction();
 }

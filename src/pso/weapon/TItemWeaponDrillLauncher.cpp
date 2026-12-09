@@ -16,7 +16,7 @@
 #include "pso/item/TItem.h"
 #include "pso/player/PrsTextureLoad.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>

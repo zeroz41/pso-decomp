@@ -761,7 +761,7 @@ struct G_UpdateEnemyState_6x0A : game_subcommand {
 LAYOUT_ASSERT(G_UpdateEnemyState_6x0ASize, sizeof(G_UpdateEnemyState_6x0A) == 0xC);
 
 // 6x0B: An object's state flags. Sent by send_object_state,
-// TObjCollidable::send_object_state_update, TODoorAncient08::door_ancient08_sync_state,
+// TObjColli::send_object_state_update, TODoorAncient08::door_ancient08_sync_state,
 // TODoorAncient09::door_ancient09_sync_state and 1 more; received by
 // handle_6x0B_update_object_state. Size checked: G_UpdateObjectState_6x0B::init sets the header
 // size to 3 words.
@@ -1843,7 +1843,7 @@ struct G_UpdateAttackableColState_6x91 : G_UpdateObjectState_6x0B {
 LAYOUT_ASSERT(G_UpdateAttackableColState_6x91Size, sizeof(G_UpdateAttackableColState_6x91) == 0x14);
 
 // 6x9A: a player's HP, TP or meseta changes; the header carries the player's client id.
-// Sent by TObjChara::send_update_entity_stat; received by handle_6x9A_update_entity_stat. Size
+// Sent by TObjAction::send_update_entity_stat; received by handle_6x9A_update_entity_stat. Size
 // checked: G_UpdateEntityStat_6x9A::init sets the header size to 2 words.
 struct G_UpdateEntityStat_6x9A : game_subcommand {
     struct G_ClientIDHeader header;

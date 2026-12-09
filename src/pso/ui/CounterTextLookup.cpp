@@ -4,7 +4,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/Language.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/player/SectionId.h"
 

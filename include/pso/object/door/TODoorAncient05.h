@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT05_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct NJS_TEXLIST;
 
@@ -13,7 +13,7 @@ struct NJS_OBJECT;
 // locked it keeps the bml's own textures, unlocked it switches to
 // fs_obj_door07_m_01_g.gvm. Like TODoorAncient06/07 it draws its first three
 // model nodes detached while it is not moving.
-struct TODoorAncient05 : public TODoorBase {
+struct TODoorAncient05 : public TODoor {
     TODoorAncient05(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient05();
     virtual void update_open();

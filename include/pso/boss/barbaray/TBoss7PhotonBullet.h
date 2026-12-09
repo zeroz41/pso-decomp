@@ -2,11 +2,11 @@
 #define PSO_BOSS_BARBARAY_TBOSS7PHOTONBULLET_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class TParticleCtrl;
 
-struct TBoss7PhotonBullet : public TAttackCollider {
+struct TBoss7PhotonBullet : public TObjEneDD_Damage {
     TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const Vec *origin, const Vec *aim, f32 scale);
     virtual ~TBoss7PhotonBullet();
     virtual void render();

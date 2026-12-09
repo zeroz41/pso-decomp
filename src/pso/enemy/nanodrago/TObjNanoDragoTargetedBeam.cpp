@@ -12,7 +12,7 @@
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
@@ -20,7 +20,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "AngleUnits.h"
@@ -30,7 +30,7 @@ extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 
 TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay,
                                                      u16 shooter_id)
-    : TObjCollidable(tl_04) {
+    : TObjColli(tl_04) {
     Vec *target_pos;
     this->target_id = target_id;
     this->shooter_id = shooter_id;
@@ -46,7 +46,7 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
         matrix_mult_vec(0, &forward, &velocity);
         pop_matrix();
         timer = delay;
-        target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
+        target_pos = &static_cast<TObjAction *>(find_entity_by_id(target_id))->body_center;
         angle.x = 0;
         angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) +
                   ANGLE_DEGREES(90);
@@ -70,13 +70,13 @@ TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
 
 void TObjNanoDragoTargetedBeam::run_task() {
     Vec dir;
-    TObjCollidable *shooter = find_entity_by_id(shooter_id);
-    TObjChara *target;
+    TObjColli *shooter = find_entity_by_id(shooter_id);
+    TObjAction *target;
     if (shooter == NULL) {
         queue_destruction();
         return;
     }
-    target = static_cast<TObjChara *>(find_active_entity_by_id(target_id));
+    target = static_cast<TObjAction *>(find_active_entity_by_id(target_id));
     switch (state) {
     case STATE_WAIT:
         timer--;

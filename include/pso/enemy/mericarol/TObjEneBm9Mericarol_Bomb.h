@@ -3,12 +3,12 @@
 #include <stddef.h>
 #include "types.h"
 #include "pso/enemy/AreaAttackContact.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
 class TObjEneBm9Mericarol;
 
-class TObjEneBm9Mericarol_Bomb : public TAttackCollider {
+class TObjEneBm9Mericarol_Bomb : public TObjEneDD_Damage {
 public:
     static const char *class_name;
     TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power, f32 speed,

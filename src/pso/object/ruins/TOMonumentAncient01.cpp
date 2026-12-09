@@ -27,7 +27,7 @@ CollisionBody monument_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f },
 const char *TOMonumentAncient01::class_name = "TOMonumentAncient01";
 BmlResource *TOMonumentAncient01::model_resource;
 
-TOMonumentAncient01::TOMonumentAncient01(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
+TOMonumentAncient01::TOMonumentAncient01(TObject *parent, ObjectSetData *set_data) : TOInfo(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(model_resource, 2);

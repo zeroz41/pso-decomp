@@ -9,7 +9,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>

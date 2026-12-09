@@ -22,7 +22,7 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "AngleUnits.h"
 
 NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
@@ -164,7 +164,7 @@ void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec 
 }
 
 void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 target, s32 extra) {
-    TObjCollidable *o;
+    TObjColli *o;
     rocket_punch_return_timer(weapon);
     o = find_entity_by_id(target);
     if (o && o->bodies && extra < o->body_count) {

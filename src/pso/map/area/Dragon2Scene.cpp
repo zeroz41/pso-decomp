@@ -4,7 +4,7 @@
 #include "pso/boss/olgaflow/TBoss6EmptyWarp.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/FloorReflection.h"
 #include "pso/boss/goldragon/Boss8DemoObjects.h"

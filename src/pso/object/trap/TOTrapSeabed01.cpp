@@ -9,7 +9,7 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/trap/TOTrap.h"
 #include "pso/object/trap/TOTrapSeabed01.h"
 #include "pso/object/TObjChip.h"
@@ -18,7 +18,7 @@
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
@@ -368,7 +368,7 @@ void TOTrapSeabed01::check_hold_player() {
 
 int TOTrapSeabed01::deliver_attack_hits(f32) {
     s32 i;
-    TObjChara *chara;
+    TObjAction *chara;
     for (i = 0; i < 16; i++) {
         chara = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(chara) && chara->has_name(TObjPlayer_name)) {
@@ -408,7 +408,7 @@ void TOTrapSeabed01::play_sounds() {
     play_floor_sound(1);
 }
 
-f32 TOTrapSeabed01::receive_physical_attack(TObjChara *attacker, f32 damage) {
+f32 TOTrapSeabed01::receive_physical_attack(TObjAction *attacker, f32 damage) {
     release_trapped_player();
     return TOTrap::receive_physical_attack(attacker, damage);
 }

@@ -7,9 +7,9 @@
 #include "AngleUnits.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixOps.h>
@@ -25,8 +25,7 @@ CollisionBody dark_gunner_shot_collision_body[] = {
 };
 // clang-format on
 
-TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target)
-    : TObjCollidable(tl_04) {
+TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target) : TObjColli(tl_04) {
     CsnHit *wall;
     init_collision_body_parts(this, dark_gunner_shot_collision_body, 1);
     bodies->radius = 0.75f * dark_gunner_shot_speed;
@@ -78,10 +77,10 @@ void TObjEneDarkGunnerShot::run_task() {
 }
 
 s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
-    TObjCollidable *owner;
+    TObjColli *owner;
     s32 result = 0;
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     owner = find_entity_by_id(id);
     if (owner == NULL) {
         return 0;

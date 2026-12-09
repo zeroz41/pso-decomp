@@ -13,7 +13,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/player/TObjPlayer.h"
 
@@ -32,7 +32,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"

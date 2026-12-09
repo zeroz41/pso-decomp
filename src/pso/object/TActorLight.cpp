@@ -10,8 +10,8 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/technique/TTecShot.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecShoot.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecPlayerInfluence.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/player/TObjPlayer.h"
@@ -26,7 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "ArrayCount.h"
 
 static const f32 actor_light_one[1] = { 1.0f };
@@ -136,7 +136,7 @@ extern "C" {
 const f64 actor_light_half[1] = { 0.5 };
 }
 
-s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
+s32 TObjColli::is_valid_and_active(const TObjColli *actor) {
     if (actor == NULL) {
         return 0;
     }
@@ -150,7 +150,7 @@ TechniqueContactList technique_contact_query_results;
 
 void resetTechniqueContactQuery();
 
-TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCollidable *target, CollisionBody *body,
+TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjColli *target, CollisionBody *body,
                                                                           TObjBase *player) {
     Vec pos;
     f32 range;
@@ -185,7 +185,7 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable *target, CollisionBody *body,
+TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjColli *target, CollisionBody *body,
                                                                   void *player) {
     Vec pos;
     TObjPlayer *pl;
@@ -214,8 +214,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *target, CollisionBody *body,
-                                                              TObjBase *player) {
+TechniqueContactList *TTecBomb::find_area_technique_contact(TObjColli *target, CollisionBody *body, TObjBase *player) {
     Vec pos;
     f32 range;
     TObjPlayer *pd;
@@ -249,9 +248,9 @@ TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *ta
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, CollisionBody *body, TObjBase *player) {
+TechniqueContactList *TTecBomb::collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player) {
     Vec pos;
-    TObjCollidable *e;
+    TObjColli *e;
     TObjPlayer *pd;
     s32 i;
     s32 n;
@@ -309,11 +308,11 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, 
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_contact(TObjBase *player) {
+TechniqueContactList *TTecBomb::find_area_contact(TObjBase *player) {
     return find_area_technique_contact(collidable, &collisionBody, player);
 }
 
-TechniqueContactList *TTecCircle::collect_body_contacts_for_target(TObjBase *player) {
+TechniqueContactList *TTecBomb::collect_body_contacts_for_target(TObjBase *player) {
     return collect_body_contacts(collidable, &collisionBody, player);
 }
 
@@ -325,7 +324,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_contacts_for_self(TObjBase *pl
     return gather_player_contacts(target, &collisionBody, player);
 }
 
-TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source) {
+TechniqueContactList *TTecShoot::query_technique_enemy_contacts(TObjBase *source) {
     Vec pos;
     Vec d;
     f32 range;
@@ -382,12 +381,12 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source) {
+TechniqueContactList *TTecShoot::query_technique_player_contacts(TObjBase *source) {
     Vec pos;
     Vec d;
     f32 range;
     Vec *prev;
-    TObjCollidable *e;
+    TObjColli *e;
     TObjPlayer *pd;
     s32 i;
     s32 n;
@@ -465,6 +464,6 @@ void resetTechniqueContactQuery() {
     technique_contact_query_results.count = 0;
 }
 
-Vec *TTecShot::get_pos_ptr() {
+Vec *TTecShoot::get_pos_ptr() {
     return &previous;
 }

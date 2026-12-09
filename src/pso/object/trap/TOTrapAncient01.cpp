@@ -5,7 +5,7 @@
 #include "types.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/trap/TOTrap.h"
 #include "pso/object/trap/TOTrapAncient01.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -28,7 +28,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -70,7 +70,7 @@ static CollisionBody trap_ancient01_collision_body[1] = {
 // clang-format on
 const char *trap_ancient01_class_name = "TOTrapAncient01";
 
-f32 TObjCollidable::get_body_radius(s32 body) {
+f32 TObjColli::get_body_radius(s32 body) {
     return bodies[body].radius;
 }
 
@@ -264,7 +264,7 @@ void TOTrapAncient01::update_springing() {
 
 void TOTrapAncient01::update_holding() {
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     calc_attach_pos();
     damage_timer -= 1.0f;
     if (damage_timer < 0.0f) {
@@ -342,7 +342,7 @@ void TOTrapAncient01::update_holding() {
 
 void TOTrapAncient01::update_effects() {}
 
-f32 TOTrapAncient01::receive_physical_attack(TObjChara *attacker, f32 scale) {
+f32 TOTrapAncient01::receive_physical_attack(TObjAction *attacker, f32 scale) {
     release_trapped_player();
     return TOTrap::receive_physical_attack(attacker, scale);
 }

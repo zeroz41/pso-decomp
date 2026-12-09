@@ -7,7 +7,7 @@
 #include "pso/render/render_util.h"
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <stddef.h>
 #include "pso/player/TObjPlayer.h"

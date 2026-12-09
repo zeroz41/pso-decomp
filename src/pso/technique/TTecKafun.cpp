@@ -3,18 +3,18 @@
 #include "pso/technique/TTecKafun.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/AttackKind.h"
 
 const char *tec_kafun_class_name_ptr = "TTecKafun";
 
 TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect, s32 level, f32 value, f32 radius)
-    : TTecCircle(source, pos, pos, level) {
+    : TTecBomb(source, pos, pos, level) {
     this->m_name = tec_kafun_class_name_ptr;
     this->hit_value = value;
     this->hit_kind = kind;
@@ -31,7 +31,7 @@ TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect
 
 TTecKafun::TTecKafun(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effect, s32 second_effect, s32 level,
                      f32 value, f32 radius)
-    : TTecCircle(source, pos, pos, level) {
+    : TTecBomb(source, pos, pos, level) {
     this->m_name = tec_kafun_class_name_ptr;
     this->hit_value = value;
     this->hit_kind = kind;
@@ -78,7 +78,7 @@ void TTecKafun::create(TObjBase *source, Vec *pos, attack_kind_id kind, s32 effe
     new TTecKafun(source, pos, kind, effect, second_effect, level, value, radius);
 }
 
-void TTecKafun::apply_to_target(TObjChara *target) {
+void TTecKafun::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.power = this->hit_value;
     switch (this->hit_kind) {

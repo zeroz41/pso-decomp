@@ -5,7 +5,7 @@
 #include "types.h"
 #include "pso/macros.h"
 #include "pso/network/protocol/protocol_types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/InventoryItemList.h"
 #include "pso/player/MovementHold.h"
 #include "pso/player/PlayerGuildCardTag.h"

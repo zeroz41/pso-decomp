@@ -18,7 +18,7 @@
 #include "pso/system/vector.h"
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TFireExplosion.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/AttackKind.h"
 
@@ -126,32 +126,32 @@ void TTecRaBarta::play_cast_sound() {
 
     switch (this->band) {
     case 0:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, 0x100, 0);
         }
         return;
     case 1:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         return;
     case 2:
     case 3:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x180, 0);
         }
         break;
     case 4:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x250, 0);
         }
         break;
     case 5:
-        this->sound = play_sound_effect(0x4002A706, &((TObjChara *)this->source)->body_center, 0, 0);
+        this->sound = play_sound_effect(0x4002A706, &((TObjAction *)this->source)->body_center, 0, 0);
         handle = this->sound;
         if (handle >= 0) {
             set_sound_pitch_request(handle, -0x100, 0);
@@ -174,7 +174,7 @@ void TTecRaBarta::calc_parameters() {
     }
 }
 
-void TTecRaBarta::apply_to_target(TObjChara *target) {
+void TTecRaBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
@@ -235,7 +235,7 @@ void TTecRaBarta::run_task() {
     }
 }
 
-TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
+TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecBomb(source, origin, pos, level) {
     s32 i;
     m_name = TTecRaBarta_class_name;
     calc_parameters();
@@ -255,7 +255,7 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : T
     }
 }
 
-TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 i;
     m_name = TTecRaBarta_class_name;
     has_point = 0;

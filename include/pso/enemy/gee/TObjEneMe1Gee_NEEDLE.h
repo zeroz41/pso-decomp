@@ -9,7 +9,7 @@ public:
     static const char *name;
     TObjEneMe1Gee_NEEDLE(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power);
     virtual ~TObjEneMe1Gee_NEEDLE();
-    virtual void on_target_hit(TObjCollidable *target);
+    virtual void on_target_hit(TObjColli *target);
     virtual void queue_destruction();
     virtual void on_wall_hit();
     virtual void render();

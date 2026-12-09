@@ -121,7 +121,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     f32 current_speed;
     u32 status_flags;
     f32 jump_height; // lunge hop above position (body centre, render translation)
-    TObjCollidable *attack_collider;
+    TObjColli *attack_collider;
     s32 reaction_delay;
     u16 reaction_attacker_id; // attacker of a fallen pack member (schedule_pack_reaction)
     u8 pad_41a[0x2];
@@ -224,6 +224,6 @@ LAYOUT_ASSERT(WolfOffset_nearTarget, offsetof(TObjEneBm5Wolf, near_target) == 0x
 
 LAYOUT_ASSERT(TObjEneBm5Wolf_size, sizeof(TObjEneBm5Wolf) == 0x46C);
 
-s32 actor_rand_int(TObjChara *actor, s32 range);
+s32 actor_rand_int(TObjAction *actor, s32 range);
 
 #endif

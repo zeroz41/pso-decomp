@@ -2,7 +2,7 @@
 #define PSO_OBJECT_LOBBY_TOBJLOBBYMAIN_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TParticleCtrl;
 struct BmlResource;
@@ -13,7 +13,7 @@ struct NJS_CNK_MODEL;
 // one shown with no event), faded out and back in when the theme changes,
 // with two bubble emitters for the fish tank and the computer screens'
 // scrolling UVs.
-struct TObjLobbyMain : public TObjMapObject {
+struct TObjLobbyMain : public TOBase {
     // The fade states, named after the handlers run_task calls for them.
     enum fade_state_id {
         FADE_STATE_FADE_OUT = 0, // update_fade

@@ -1,7 +1,7 @@
 #ifndef PSO_OBJECT_BASE_ATTACKKIND_H
 #define PSO_OBJECT_BASE_ATTACKKIND_H
 
-// What a hit does to its target (DirectAttackPayload::kind, as TObjChara::receive_direct_attack
+// What a hit does to its target (DirectAttackPayload::kind, as TObjAction::receive_direct_attack
 // handles it). The status-effect values are also the StatusEffect::type of the effect they add.
 enum attack_kind_id {
     ATTACK_KIND_PHYSICAL = 0, // plain damage, no element

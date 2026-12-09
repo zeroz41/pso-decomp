@@ -20,7 +20,7 @@ const char *info_col_class_name = "TObjInfoCol";
 
 TObjInfoCol::~TObjInfoCol() {}
 
-TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     this->m_name = info_col_class_name;
     apply_object_set_data(set_data);
     this->interaction_radius = this->scale.x;

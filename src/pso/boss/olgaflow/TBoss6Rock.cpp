@@ -113,7 +113,7 @@ TBoss6Rock *TBoss6Rock::create(s32 index) {
     return new TBoss6Rock(tl_02, index);
 }
 
-TBoss6Rock::TBoss6Rock(TObject *parent, s32 index) : TObjCollidable(parent) {
+TBoss6Rock::TBoss6Rock(TObject *parent, s32 index) : TObjColli(parent) {
     m_name = class_name;
     rock_index = index;
     VecCopy(&rock_point, &TBoss6Rock::rock_point_table[rock_index]);

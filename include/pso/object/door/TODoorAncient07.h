@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT07_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct NJS_TEXLIST;
 
@@ -15,7 +15,7 @@ extern BmlResourceDescriptor door_ancient_567_resource_descriptor;
 
 // The ancient-area door with the red/green switch lights, drawing its first
 // three model nodes detached while it is not moving.
-struct TODoorAncient07 : public TODoorBase {
+struct TODoorAncient07 : public TODoor {
     TODoorAncient07(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient07();
     virtual void update_open();

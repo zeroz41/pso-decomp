@@ -2,12 +2,12 @@
 #define PSO_OBJECT_COLLISION_TOATTACKABLECOL_H
 
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 struct QuestObjectEntry;
 
-struct TOAttackableCol : public TObjChara {
-    // TOAttackableCol's TObjChara::mode (also its saved QuestObjectEntry::flags): run_task calls check_door_trigger
+struct TOAttackableCol : public TObjAction {
+    // TOAttackableCol's TObjAction::mode (also its saved QuestObjectEntry::flags): run_task calls check_door_trigger
     // while it is intact and release once it is broken.
     enum mode_id {
         MODE_INTACT = 0,
@@ -17,14 +17,14 @@ struct TOAttackableCol : public TObjChara {
     TOAttackableCol(ObjectSetData *set_data);
     virtual ~TOAttackableCol();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
     // The view range and model radius other map objects hand update_object_view_visibility; set by the
     // constructor, never read here (render is empty). Inferred names, as TObjContainerBase.
     f32 view_range;
@@ -33,7 +33,7 @@ struct TOAttackableCol : public TObjChara {
     void init_params();
     void send_state_change(u16 state);
     void handle_6x91_update_state();
-    f32 apply_hit(TObjChara *player);
+    f32 apply_hit(TObjAction *player);
     void release();
     void check_door_trigger();
     void run_task_stub();

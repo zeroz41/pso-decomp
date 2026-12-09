@@ -41,7 +41,7 @@
 
 #include <ginja/MatrixReflect.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include <ginja/MatrixOps.h>
 
@@ -62,7 +62,7 @@
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/map/FloorArea.h"
 
@@ -724,7 +724,7 @@ void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
     }
 }
 
-void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
+void TObjEneRecobox::remove_child_entity(TObjColli *child) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {

@@ -94,7 +94,7 @@ alignment. Many are still provisional and move as units are folded together or s
   for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`; `TMainCursor.cpp` has four). Only that unit
   includes it, at the point the header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header
   stops with `#error` otherwise.
-  `TObjCharaHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
+  `TObjActionHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
 - `middleware/<library>/` holds the prebuilt middleware, one folder per library in configure.py's `MIDDLEWARE`
   (MusyX's two entries share `musyx`): `musyx` (Factor 5 MusyX), `cri` (CRI ADX, LSC, SJ, MFCI and GCRNA), `ginja`
   (Sega's Ginja model library), `ask` (ACCESS's kana-kanji conversion), `keyboard` (the keyboard driver), `mcfs`

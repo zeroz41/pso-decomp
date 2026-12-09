@@ -22,7 +22,7 @@ BmlResourceDescriptor bm_fs_obj_yukakaiten01_resource_descriptor = {
 const char *revlight_cave01_class_name = "TORevlightCave01";
 BmlResource *revlight_cave01_bml_resource;
 
-TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = revlight_cave01_class_name;
     apply_object_set_data(set_data);
     model = revlight_cave01_bml_resource->models[0].model;

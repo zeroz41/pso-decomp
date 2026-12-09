@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemToolFluid.h"

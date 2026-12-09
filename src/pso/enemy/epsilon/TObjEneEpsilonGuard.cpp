@@ -12,7 +12,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
@@ -37,7 +37,7 @@ struct NJS_OBJECT;
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
@@ -131,7 +131,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     orbit_angle_step = 0;
     mode = STATE_FOLLOW_BODY;
     dispatch_action(mode, ENEMY_STATE_ENTER);
-    collider = new TObjCollidable(NULL);
+    collider = new TObjColli(NULL);
     init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
     emitter = NULL;
     add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
@@ -158,7 +158,7 @@ TObjEneEpsilonGuard *TObjEneEpsilonGuard::create(TObjEneEpsilonBody *body, s32 e
 }
 
 void TObjEneEpsilonGuard::run_task() {
-    TObjCollidable *body;
+    TObjColli *body;
     if (update_status_effects() != 4) {
         update_guard_state();
         update_action_state();
@@ -247,7 +247,7 @@ void TObjEneEpsilonGuard::check_collisions() {
 
 void TObjEneEpsilonGuard::update_guard_state() {
     s16 state;
-    TObjCollidable *body;
+    TObjColli *body;
 
     if (!(flags & 0x40)) {
         body = find_entity_by_id(body_id);
@@ -258,7 +258,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
                 transition_enemy_state(STATE_BREAK);
             }
         } else {
-            current_target = (TObjChara *)body;
+            current_target = (TObjAction *)body;
             target_id = current_target->get_entity_id();
             enemy_copy_target_destination();
             update_effect_attack();
@@ -277,7 +277,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
 void TObjEneEpsilonGuard::update_effect_attack() {
     f32 lim;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     TObjEneEpsilonBody *body;
     if (flags & 0x20) {
         switch (effect_step) {
@@ -753,18 +753,18 @@ s32 TObjEneEpsilonGuard::test_flag_80() {
 f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body,
                                                s32 tech, s32 flags) {
     if (msg.kind == ATTACK_KIND_ACTION_HOLD) {
-        return TObjChara::receive_direct_attack(attacker, msg, body, tech, flags);
+        return TObjAction::receive_direct_attack(attacker, msg, body, tech, flags);
     }
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonGuard::receive_physical_attack(TObjChara *, f32) {
+f32 TObjEneEpsilonGuard::receive_physical_attack(TObjAction *, f32) {
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
 
-f32 TObjEneEpsilonGuard::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
+f32 TObjEneEpsilonGuard::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }

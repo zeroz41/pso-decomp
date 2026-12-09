@@ -1,11 +1,11 @@
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/object/collision/TObjCollision.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
@@ -13,7 +13,7 @@
 
 const char *TObjCollision::class_name = "TObjCollision";
 
-TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     VecCopy(&position, &set_data->position);
     copy_xyz(&rotation, set_data->rotation);

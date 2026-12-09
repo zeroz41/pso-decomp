@@ -2,14 +2,14 @@
 #define PSO_TECHNIQUE_TTECJELIN_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecJelin : public TTecCircle {
+struct TTecJelin : public TTecBomb {
     TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level);
     TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecJelin();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     void init_tech_params();
     static void create(TObjBase *source, Vec *pos, Vec *target, s32 level);

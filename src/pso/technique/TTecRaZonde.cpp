@@ -8,7 +8,7 @@
 #include "pso/system/vector.h"
 #include "pso/technique/TTecZondeEff.h"
 #include "pso/technique/TFireExplosion.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TechniqueId.h"
@@ -70,7 +70,7 @@ void TTecResta::play_launch_sound() {
     }
 }
 
-TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 ang;
     s32 i;
     s32 j;
@@ -168,10 +168,10 @@ void TTecRaZonde::run_task() {
     for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
         if (this->sourceId < CLIENT_SLOT_COUNT) {
             if (i == 1) {
-                create_timed_particle_emitter(&((TObjChara *)this->source)->body_center,
+                create_timed_particle_emitter(&((TObjAction *)this->source)->body_center,
                                               razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
             } else {
-                spawn_particle_effect(&((TObjChara *)this->source)->body_center,
+                spawn_particle_effect(&((TObjAction *)this->source)->body_center,
                                       razonde_band_emitter_table[this->band].emitters[i].entry);
             }
         }
@@ -197,7 +197,7 @@ void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {
     new TTecRaZonde(source, origin, level);
 }
 
-void TTecRaZonde::apply_to_target(TObjChara *target) {
+void TTecRaZonde::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;

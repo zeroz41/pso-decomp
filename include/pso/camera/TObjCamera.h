@@ -2,7 +2,7 @@
 #define PSO_CAMERA_TOBJCAMERA_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/effect/TEffStarLight2D.h"
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -20,7 +20,7 @@ LAYOUT_ASSERT(CameraSoundEventSize, sizeof(CameraSoundEvent) == 0x18);
 
 // The security camera map object (set id 0x190): a model with eight star
 // lights on its lamps, shown while the local player is near.
-struct TObjCamera : public TObjMapObject {
+struct TObjCamera : public TOBase {
     TObjCamera(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCamera();
     virtual s32 update_object_view_visibility(f32 radius, f32 depth);

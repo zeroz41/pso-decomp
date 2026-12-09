@@ -39,7 +39,7 @@ void TAdExNetConfirmGC::on_close() {
 }
 
 const char *TAdExNetConfirmGC::get_message_text() {
-    if (is_confirmed() != 0) {
+    if (is_network_adapter_unrecognized() != 0) {
         return get_localized_text_entry(TEXT_GROUP_NETWORK_ADAPTER_CHECK,
                                         TEXT_NETWORK_ADAPTER_CHECK_DEVICE_NOT_RECOGNIZED);
     }

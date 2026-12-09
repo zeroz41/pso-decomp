@@ -13,7 +13,7 @@
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/technique/TTecBarta.h"
 #include "pso/technique/TTecAnti.h"
@@ -86,7 +86,7 @@ const Vec giBarta_emitter_offset = { 0.0f, 0.0f, 3.0f };
 
 void TTecGiBarta::render() {}
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     s32 i;
     m_name = class_name;
     calc_params();
@@ -101,7 +101,7 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTe
     update_technique_by_phase();
 }
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     s32 i;
     m_name = class_name;
     calc_params();
@@ -145,7 +145,7 @@ void TTecGiBarta::create(TObjBase *owner, Vec *position, Vec *target, s32 level)
     new TTecGiBarta(owner, position, target, level);
 }
 
-void TTecGiBarta::apply_to_target(TObjChara *target) {
+void TTecGiBarta::apply_to_target(TObjAction *target) {
     s32 found = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -189,7 +189,7 @@ void TTecGiBarta::create_particles() {
     Vec v;
     u32 i;
     TParticleCtrl *emitter;
-    TObjCollidable *src;
+    TObjColli *src;
 
     angles.x = this->angles[0];
     angles.y = 0;

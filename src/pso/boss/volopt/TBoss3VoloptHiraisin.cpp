@@ -19,7 +19,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
@@ -62,7 +62,7 @@ void TBoss3VoloptHiraisin::load_params_from_table(s32 index) {
     texlist = volopt_hiraisin_resources->models[index].texlist;
 }
 
-void TObjChara::copy_position() {
+void TObjAction::copy_position() {
     VecCopy(&center, &body_center);
 }
 

@@ -1,6 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/TOHealGeneral.h"
 #include "pso/system/task/TMainTask.h"
@@ -53,7 +53,7 @@ Vec *TOHealGeneral::get_center() {
     return &effect_pos[1];
 }
 
-TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TOBase(tl_05) {
     s32 i;
     m_name = class_name;
     apply_object_set_data(set_data);
@@ -191,7 +191,7 @@ void TOHealGeneral::find_heal_target() {
         if (id >= FIRST_ENEMY_ID) {
             continue;
         }
-        r = 10.0f - ((TObjCollidable *)player)->get_collision_body_radius(0);
+        r = 10.0f - ((TObjColli *)player)->get_collision_body_radius(0);
         if (!(horizontal_distance_squared(&player->position, &position) < r * r)) {
             continue;
         }
@@ -258,7 +258,7 @@ void TOHealGeneral::update_closing() {
         if (is_local_player(heal_target)) {
             player = get_player_by_client_id(heal_target);
             if (player != NULL) {
-                hp = ((TObjChara *)player)->get_actor_hp();
+                hp = ((TObjAction *)player)->get_actor_hp();
                 if (hp > 0) {
                     send_6x2F_change_player_hp(NO_ENTITY_ID, heal_target, hp);
                 }

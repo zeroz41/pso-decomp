@@ -2,9 +2,9 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemToolMate.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/TLevelSelect.h"
 
 TItem *TItemToolMate::create(TItemData *item) {
@@ -27,8 +27,8 @@ void TItemToolMate::apply_use_effect() {
         t = get_pmt_amount();
         heal = game_difficulty_selection;
         heal = t + (heal * (t / 2));
-        add_actor_hp((TObjChara *)this->owner, heal);
+        add_actor_hp((TObjAction *)this->owner, heal);
     } else {
-        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)this->owner)->get_hpmax());
+        add_actor_hp((TObjAction *)this->owner, ((TObjAction *)this->owner)->get_hpmax());
     }
 }

@@ -9,7 +9,7 @@ class TParticleCtrl;
 
 // The NanoDrago's homing beam (TObjEneNanoDrago::spawn_targeted_beam): it waits at the
 // firing origin for `delay` frames, then steers toward the target for up to 90 frames.
-class TObjNanoDragoTargetedBeam : public TObjCollidable {
+class TObjNanoDragoTargetedBeam : public TObjColli {
 public:
     // The beam's states (state): WAIT at the origin for `delay` frames, then FLIGHT toward the target.
     enum state_id {

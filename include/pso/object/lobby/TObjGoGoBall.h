@@ -1,10 +1,10 @@
 #ifndef PSO_OBJECT_LOBBY_TOBJGOGOBALL_H
 #define PSO_OBJECT_LOBBY_TOBJGOGOBALL_H
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 // The gogo ball in play, spawned by TGoGoBallGame::run_task on the beat.
-class TObjGoGoBall : public TObjChara {
+class TObjGoGoBall : public TObjAction {
 public:
     TObjGoGoBall(TObject *parent);
     virtual ~TObjGoGoBall();

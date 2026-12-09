@@ -25,7 +25,7 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerStats.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/RenderMaterialState.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/PlayerGuildCardTag.h"
@@ -150,7 +150,52 @@ enum player_return_destination {
     PLAYER_RETURN_HUNTERS_GUILD = 1,
 };
 
-struct TObjPlayer : public TObjChara {
+struct TObjPlayer : public TObjAction {
+    // TObjAction::phase while the action state is PLAYER_ACTION_WARP (entered at FADE_OUT) or
+    // PLAYER_ACTION_SET_POSITION (entered at WAIT_INACTIVE): update_warp_relocation's steps.
+    enum warp_phase_id {
+        WARP_PHASE_FADE_OUT = 0,      // fades out, then moves to the destination
+        WARP_PHASE_WAIT_INACTIVE = 1, // until is_inactive
+        WARP_PHASE_APPEAR_DELAY = 2,  // 4 frames hidden, then the appearance effect
+        WARP_PHASE_FADE_IN = 3,
+        WARP_PHASE_DONE = 4,
+    };
+
+    // TObjAction::phase during PLAYER_ACTION_PHOTON_BLAST.
+    enum photon_blast_phase_id {
+        PHOTON_BLAST_PHASE_WIND_UP = 0,     // the motion runs to its hold frame
+        PHOTON_BLAST_PHASE_HOLD = 1,        // sways about the hold frame for the blast's countdown
+        PHOTON_BLAST_PHASE_RELEASE = 2,     // the motion runs to the release frame
+        PHOTON_BLAST_PHASE_WAIT_LAUNCH = 3, // paused until the blast is launched
+        PHOTON_BLAST_PHASE_LAUNCHED = 4,
+    };
+
+    // TObjAction::phase during PLAYER_ACTION_TECHNIQUE.
+    enum technique_cast_phase_id {
+        TECHNIQUE_CAST_PHASE_START = 0,
+        TECHNIQUE_CAST_PHASE_CHARGE = 1,      // for the technique's charge time
+        TECHNIQUE_CAST_PHASE_RELEASE = 2,     // the motion runs to the cast motion's release frame
+        TECHNIQUE_CAST_PHASE_WAIT_LAUNCH = 3, // paused until the cast is paid for and launched
+        TECHNIQUE_CAST_PHASE_LAUNCHED = 4,    // for the technique's duration
+        TECHNIQUE_CAST_PHASE_DONE = 5,        // back to the idle motion
+    };
+
+    // TObjAction::phase during the three attack stages (PLAYER_ACTION_ATTACK1..3).
+    enum attack_phase_id {
+        ATTACK_PHASE_START = 0,
+        ATTACK_PHASE_CHARGE = 1,      // heavy and special attacks: the charge motion
+        ATTACK_PHASE_CHARGE_HOLD = 2, // paused until recovery_timer (6 from begin) drops below 0: 7 frames
+        ATTACK_PHASE_SWING = 3,       // normal attacks start here
+        ATTACK_PHASE_FINISH = 4,      // back to the idle motion
+    };
+
+    // TObjAction::phase during PLAYER_ACTION_KNOCKED_DOWN.
+    enum knockdown_phase_id {
+        KNOCKDOWN_PHASE_FALL = 0,
+        KNOCKDOWN_PHASE_DOWN = 1, // on the ground until frame_timer (30) drops below 0: 31 frames
+        KNOCKDOWN_PHASE_GET_UP = 2,
+    };
+
     TObjPlayer(TObject *parent, PlayerSyncRecord *record);
     TObjPlayer(TObject *parent, EndingPlayerRecord *src);
     TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record);
@@ -187,7 +232,7 @@ struct TObjPlayer : public TObjChara {
     virtual void enemy_spawn_jellen_effect();
     virtual void trigger_switch_attack();
     virtual void enemy_spawn_zalure_effect();
-    virtual f32 receive_physical_attack(TObjChara *attacker, f32 scale);
+    virtual f32 receive_physical_attack(TObjAction *attacker, f32 scale);
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
     virtual s32 update_flag30_timer();
@@ -365,7 +410,7 @@ struct TObjPlayer : public TObjChara {
     void apply_velocity();
     void damp_planar_velocity();
     s16 clamp_tp();
-    static void clear_s16_arrays(TObjChara *p);
+    static void clear_s16_arrays(TObjAction *p);
     s32 add_capped_counter_999(s32 amount);
     int get_tp_materials_clamped();
     int get_hp_material_points();
@@ -377,7 +422,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_on_current_floor();
     s32 get_area();
     static s32 get_player_count();
-    static TObjChara *get_hit_actor(int index);
+    static TObjAction *get_hit_actor(int index);
     s32 check_player_flag1();
     s32 check_flag(s32 flag);
     // Set while a menu window holds the player's input, with the action buttons masked.
@@ -519,16 +564,16 @@ struct TObjPlayer : public TObjChara {
     void do_action();
     void update_if_flagged();
     int try_lobby_animation_change_action();
-    void start_action_21();
+    void enter_set_position_action();
     void send_position_update();
-    void init_flags_vec4();
-    void set_dead_state();
+    void restore_after_warp();
+    void enter_warp_action();
     void send_warp_position();
     u16 get_npc_controller();
     void set_npc_controller(u16 client);
     s32 get_npc_type();
     void set_npc_type(s32 npc_type);
-    void check_state_dead();
+    void send_position_when_warp_done();
     void reset_lobby_state();
     void try_use_mag();
     void enter_freeze_action();
@@ -593,7 +638,7 @@ struct TObjPlayer : public TObjChara {
     void run_service_hold_state_phase(s16 phase);
     void run_freeze_state_phase(s16 phase);
     void run_warp_action_phase(s16 phase);
-    void handle_warp_phase(s16 phase);
+    void run_set_position_action_phase(s16 phase);
     void run_off_floor_state_phase(s16 phase);
     void run_lobby_animation_state_phase(s16 phase);
     void run_lobby_chair_state_phase(s16 phase);
@@ -617,15 +662,15 @@ struct TObjPlayer : public TObjChara {
     s32 check_conditions(s16 blast);
     void exit_photon_blast_action();
     void update_photon_blast_action();
-    void update_band_state();
-    void update_target_approach();
+    void pause_at_photon_blast_release();
+    void send_photon_blast_at_release();
     int try_apply_status_action_default();
     void update_cursor(s32 parameter);
     void pay_tp_and_send_6x48_cast();
     void exit_technique_cast();
     void update_technique_cast();
-    void check_anim_done();
-    void update_state5_action();
+    void finish_technique_cast_remote();
+    void finish_technique_cast();
     int apply_status_action_a();
     void reset_linked_obj();
     void send_attack_stage3_request();
@@ -817,7 +862,7 @@ struct TObjPlayer : public TObjChara {
     s32 can_use_item(TItem *item);
     s32 dispatch_palette_action(u32 act);
     s32 handle_palette_button_input();
-    s32 execute_palette_action(s32 slot, TObjCollidable *target);
+    s32 execute_palette_action(s32 slot, TObjColli *target);
     void hold_battle_music();
     void release_battle_music();
     void start_battle_music();
@@ -957,7 +1002,7 @@ struct TObjPlayer : public TObjChara {
     void set_action_flag_2();
     int check_flag_48();
     int is_status_locked();
-    int has_hit_flag(); // the non-virtual twin of TObjChara::was_hit (ACTOR_FLAG_HIT)
+    int has_hit_flag(); // the non-virtual twin of TObjAction::was_hit (ACTOR_FLAG_HIT)
     void set_floor_index(s32 v);
     GC_Mtx *item_node_matrices;
     void revive_or_spawn_marker();
@@ -996,7 +1041,7 @@ struct TObjPlayer : public TObjChara {
     static void foreach_player(void (*callback)(TObjPlayer *));
     s32 calc_scaled_value(s32 value);
     void prepare_guild_return(s32);
-    void apply_camera_shake(TObjCollidable *target, s32 damage);
+    void apply_camera_shake(TObjColli *target, s32 damage);
     static s32 begin_action_state(TPlyCharData *character);
     // Calls callback with each occupied entry of the player table.
     static void for_each_player_slot(void (*callback)(TObjPlayer *));
@@ -1093,7 +1138,7 @@ struct TObjPlayer : public TObjChara {
     void enter_attack_stage1();
     void enter_attack_stage2();
     void enter_attack_stage3();
-    void start_action_0e();
+    void enter_fall_reaction();
     void start_hurt_reaction();
     void start_guard_reaction();
     s32 try_equip_item(s16 tech);
@@ -1231,7 +1276,7 @@ void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s
 void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color);
 
 // Whether any of mask is set in the flags of collision body `body` (name inferred).
-s32 has_collision_body_flags(TObjCollidable *obj, s32 body, u32 mask);
+s32 has_collision_body_flags(TObjColli *obj, s32 body, u32 mask);
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 
 void emit_water_footstep_effect(PlayerFollowParticles *particles);

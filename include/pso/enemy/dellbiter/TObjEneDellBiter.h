@@ -11,7 +11,7 @@ struct NJS_OBJECT;
 class TNowLoading;
 class TParticleCtrl;
 class AreaAttackHistory;
-class TAttackCollider;
+class TObjEneDD_Damage;
 class TAttackTraceStrip;
 
 struct DelbiterMovementParameters {
@@ -137,8 +137,8 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     s32 combo_count;
     s32 rush_count;
     s32 effect_timer;
-    TAttackCollider *attack_bodies[2];
-    TObjCollidable *rush_body;
+    TObjEneDD_Damage *attack_bodies[2];
+    TObjColli *rush_body;
     AreaAttackHistory *attack_history;
     TAttackTraceStrip *saver;
     f32 howl_chance;

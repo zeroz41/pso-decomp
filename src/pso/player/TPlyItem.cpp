@@ -30,7 +30,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TPlyDispData.h"
 
 #include "pso/technique/TTecCtrl.h"

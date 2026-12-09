@@ -2,15 +2,15 @@
 #define PSO_TECHNIQUE_TTECMEGID_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
-struct TTecMegid : public TTecShot {
+struct TTecMegid : public TTecShoot {
     static const char *class_name;
     TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecMegid();
     void run_task();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     void **emitters; // one particle per row of the band's megid_emitter_bands entry
     u16 hitIds[32];  // entities already hit, NO_ENTITY_ID when free
     s32 hitCursor;   // next free hitIds slot, capped at 31

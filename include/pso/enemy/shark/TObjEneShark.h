@@ -2,13 +2,13 @@
 #define PSO_ENEMY_SHARK_TOBJENESHARK_H
 
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include "pso/render/RenderFadeState.h"
 
 class TAttackTraceStrip;
 
-class TObjEneShark : public TObjEneBeastBase {
+class TObjEneShark : public TObjEneZako {
 public:
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {

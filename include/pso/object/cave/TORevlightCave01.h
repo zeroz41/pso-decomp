@@ -2,9 +2,9 @@
 #define PSO_OBJECT_CAVE_TOREVLIGHTCAVE01_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
-class TORevlightCave01 : public TObjMapObject {
+class TORevlightCave01 : public TOBase {
 public:
     TORevlightCave01(TObject *parent, ObjectSetData *set_data);
     virtual ~TORevlightCave01();

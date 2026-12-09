@@ -2,7 +2,7 @@
 #define PSO_OBJECT_KEY_TOKEY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/network/protocol/protocol_types.h"
 
 // What pressing a key does (TOKey::mode).
@@ -15,7 +15,7 @@ enum {
 // A map object that sets or toggles one floor switch (set param 4) when a
 // player presses the action button on it, then waits press_delay frames
 // before it sends the 6x05 switch command.
-class TOKey : public TObjMapObject {
+class TOKey : public TOBase {
 public:
     TOKey(TObject *parent);
     virtual ~TOKey();

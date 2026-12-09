@@ -8,7 +8,7 @@
 struct TBoss6Type1;
 class TParticleCtrl;
 
-struct TBoss6GravBall : public TObjCollidable {
+struct TBoss6GravBall : public TObjColli {
     // state: the index of run_task's handler.
     enum state_id {
         STATE_PULL = 0,   // update_state: settles on the ground and pulls the players (pull_players)

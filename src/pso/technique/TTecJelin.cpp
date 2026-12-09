@@ -3,7 +3,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecJelin.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 #include <stddef.h>
 
@@ -21,7 +21,7 @@
 
 const char *tec_jelin_class_name_ptr = "TTecJelin";
 
-TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     s32 r;
     m_name = tec_jelin_class_name_ptr;
     has_targets = 0;
@@ -55,7 +55,7 @@ TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
     }
 }
 
-TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
+TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecBomb(source, pos, level) {
     s32 r;
     m_name = tec_jelin_class_name_ptr;
     has_targets = 1;
@@ -94,7 +94,7 @@ TTecJelin::~TTecJelin() {}
 
 void TTecJelin::run_task() {
     s32 i;
-    TObjCollidable *target;
+    TObjColli *target;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -104,7 +104,7 @@ void TTecJelin::run_task() {
         for (i = 0; i < targets.count; i++) {
             target = find_entity_by_id(targets.records[i].id);
             if (is_parents_unqueued(target)) {
-                apply_to_target((TObjChara *)target);
+                apply_to_target((TObjAction *)target);
             }
         }
     } else {
@@ -119,7 +119,7 @@ void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecJelin(source, pos, target, level);
 }
 
-void TTecJelin::apply_to_target(TObjChara *target) {
+void TTecJelin::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_JELLEN;
     hit.power = this->params.power;

@@ -80,6 +80,16 @@ extern MagFollowParameters *item_mag_motions;
 // A mag: it follows its owner, is fed items, gains stats and photon blasts,
 // and acts on the owner's support events.
 struct TItemMag : public TItemEquipBase {
+    // trigger_modes: how roll_trigger works out a trigger's chance from the mag's activation rate and its
+    // synchro rate (the synchro band's 0/15/25/30/35).
+    enum trigger_mode_id {
+        TRIGGER_MODE_ACTIVATION = 0,
+        TRIGGER_MODE_ACTIVATION_PLUS_SYNCHRO = 1,
+        TRIGGER_MODE_SYNCHRO = 2,
+        TRIGGER_MODE_ACTIVATION_MINUS_10 = 3,
+        TRIGGER_MODE_SYNCHRO_MINUS_10 = 4,
+    };
+
     TItemMag(TObject *parent, TItemData *item);
     virtual ~TItemMag();
     // Sends the owner's stats again when the mag's are out of range.
@@ -171,7 +181,7 @@ struct TItemMag : public TItemEquipBase {
     s32 feed_table;      // the feed table its parameter record names
     u8 activation_rate;
     u8 trigger_actions[4]; // PB full, low HP, death, boss area
-    u8 trigger_modes[4];   // how each trigger's chance is worked out
+    u8 trigger_modes[4];   // trigger_mode_id: how each trigger's chance is worked out
     u8 pad_1c5[3];
     f32 action_cooldown;
     s32 action_frames; // frames into the support action

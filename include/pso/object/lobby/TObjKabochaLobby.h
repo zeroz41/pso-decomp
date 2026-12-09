@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJKABOCHALOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct BmlResource;
 
 // The lobby pumpkin: grows in while the LOBBY_EVENT_HALLOWEEN theme runs and
 // shrinks away when it ends.
-struct TObjKabochaLobby : public TObjMapObject {
+struct TObjKabochaLobby : public TOBase {
     TObjKabochaLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjKabochaLobby();
     s32 state; // lobby_theme_fade_state

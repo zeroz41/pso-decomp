@@ -24,14 +24,14 @@
 #include "pso/render/MaterialColorFade.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/object/key/TOKey.h"
 #include "pso/object/key/TOKeyAncient01.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
@@ -60,7 +60,7 @@ CollisionBody monument_ancient02_collision_parts[] = {
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;
 
-TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     floor_area area;
     m_name = monument_ancient02_class_name;
     apply_object_set_data(set_data);

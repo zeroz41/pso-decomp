@@ -4,8 +4,8 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
@@ -20,7 +20,8 @@ const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_T
 extern const AreaAttackContact dell_biter_tp_absorb_hit_params = { 3.0f, 3 };
 extern const DirectAttackPayload dell_biter_tp_absorb_attack = { ATTACK_KIND_PHYSICAL, 20.0f };
 
-TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
+TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjAction *recipient,
+                                                     f32 speed)
     : TObject(parent) {
     Vec displacement;
     m_name = class_name;
@@ -69,7 +70,7 @@ void TObjEneDellBiter_Eff_Rush::render() {}
 
 TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, const Vec *origin,
                                                                s32 angle, AreaAttackHistory *history, f32 attack_power)
-    : TAttackCollider(parent, owner) {
+    : TObjEneDD_Damage(parent, owner) {
     m_name = class_name;
     power = attack_power;
     distance = 0.0f;

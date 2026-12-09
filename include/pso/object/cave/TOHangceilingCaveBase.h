@@ -1,13 +1,13 @@
 #ifndef PSO_OBJECT_CAVE_TOHANGCEILINGCAVEBASE_H
 #define PSO_OBJECT_CAVE_TOHANGCEILINGCAVEBASE_H
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/Difficulty.h"
 
 // Base of the TOHangceilingCave01 hanging-ceiling objects.
 class TObjPlayer;
 
-class TOHangceilingCaveBase : public TObjChara {
+class TOHangceilingCaveBase : public TObjAction {
 public:
     // set_params[2]: which TOHangceilingCave01 subclass create builds.
     enum kind_id {
@@ -29,11 +29,11 @@ public:
     virtual ~TOHangceilingCaveBase();
     virtual void run_task();
     virtual void render();
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual void begin_wait();
     virtual void update_state();

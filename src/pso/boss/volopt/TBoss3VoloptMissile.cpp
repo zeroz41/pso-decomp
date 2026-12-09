@@ -10,7 +10,7 @@
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/system/vector.h"
@@ -27,7 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
@@ -40,7 +40,7 @@ static CollisionBody volopt_missile_collision_body[1] = {
 
 static s32 volopt_missile_expire_tick;
 
-TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjCollidable(parent) {
+TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjColli(parent) {
     init_collision_body_parts(this, volopt_missile_collision_body, 1);
     bodies->radius = 5.0f;
     VecCopy(&position, pos);
@@ -132,7 +132,7 @@ void TBoss3VoloptMissile::render() {
 void TBoss3VoloptMissile::explode_and_destroy() {
     DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     s32 i;
-    TObjChara *target;
+    TObjAction *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);
     if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
         attack.kind = ATTACK_KIND_SLOW;

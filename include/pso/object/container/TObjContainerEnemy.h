@@ -14,7 +14,7 @@ struct TObjContainerEnemy : public TObjContainerBase {
     virtual void update_state();
     virtual void spawn_break_effects() const;
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     static TObjBase *create(ObjectSetData *set_data);
 };
 

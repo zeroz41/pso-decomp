@@ -18,7 +18,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/area/Dragon2Scene.h"

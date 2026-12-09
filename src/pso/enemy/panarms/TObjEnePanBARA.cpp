@@ -40,7 +40,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/render_util.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
@@ -48,7 +48,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -559,7 +559,7 @@ s32 TObjEnePanBARA::find_target_in_front() {
 }
 
 void TObjEnePanBARA::attack_target_player(s32 id) {
-    TObjChara *player = get_player_by_client_id(id);
+    TObjAction *player = get_player_by_client_id(id);
     f32 roll;
     s32 level;
     if (player != NULL) {
@@ -653,7 +653,7 @@ void TObjEnePanBARA::update_wait() {
     s32 angle;
     s32 ok;
     TObjPlayer *p;
-    TObjCollidable *e;
+    TObjColli *e;
 
     if (--this->action_timer > 0) {
         return;
@@ -918,7 +918,7 @@ void TObjEnePanBARA::enter_chase_target() {
 
 void TObjEnePanBARA::update_chase_target() {
     Vec step;
-    TObjCollidable *p;
+    TObjColli *p;
 
     p = find_entity_by_id((u16)this->target_id);
     if (p == NULL || (p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -1018,7 +1018,7 @@ void TObjEnePanBARA::enter_attack() {
 }
 
 void TObjEnePanBARA::update_attack() {
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     entity = find_entity_by_id((u16)this->target_id);
     if (entity == NULL || (entity->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {

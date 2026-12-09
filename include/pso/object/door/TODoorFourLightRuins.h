@@ -2,12 +2,12 @@
 #define PSO_OBJECT_DOOR_TODOORFOURLIGHTRUINS_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/system/NinjaTypes.h"
 
 struct QuestObjectEntry;
 
-struct TODoorFourLightRuins : public TODoorBase {
+struct TODoorFourLightRuins : public TODoor {
     TODoorFourLightRuins(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorFourLightRuins();
     virtual s32 init_door_switch_binding();

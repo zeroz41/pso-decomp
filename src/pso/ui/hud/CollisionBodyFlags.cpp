@@ -1,10 +1,10 @@
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/hud/CollisionBodyFlags.h"
 #include "pso/object/base/EntityId.h"
 
-s32 TObjCollidable::is_body_flag_valid(s32 index, u16 client) {
+s32 TObjColli::is_body_flag_valid(s32 index, u16 client) {
     if (body_flags == NULL) {
         return 0;
     }
@@ -14,19 +14,19 @@ s32 TObjCollidable::is_body_flag_valid(s32 index, u16 client) {
     return index < body_count;
 }
 
-void TObjCollidable::set_body_flag(s32 index, u16 client) {
+void TObjColli::set_body_flag(s32 index, u16 client) {
     if (is_body_flag_valid(index, client)) {
         body_flags[index].set(1 << client);
     }
 }
 
-void TObjCollidable::clear_body_flag(s32 index, u16 client) {
+void TObjColli::clear_body_flag(s32 index, u16 client) {
     if (is_body_flag_valid(index, client)) {
         body_flags[index].clear(1 << client);
     }
 }
 
-s32 TObjCollidable::test_body_flag(s32 index, u16 client) {
+s32 TObjColli::test_body_flag(s32 index, u16 client) {
     if (is_body_flag_valid(index, client)) {
         return body_flags[index].test_flags_any(1 << client);
     }
@@ -35,13 +35,13 @@ s32 TObjCollidable::test_body_flag(s32 index, u16 client) {
 
 void set_bodies_collision_flag(CollisionBody *arr, s32 n);
 
-void TObjCollidable::enable_all_bodies() {
+void TObjColli::enable_all_bodies() {
     set_bodies_collision_flag(bodies, body_count);
 }
 
 void clear_bodies_collision_flag(CollisionBody *arr, s32 n);
 
-void TObjCollidable::disable_all_bodies() {
+void TObjColli::disable_all_bodies() {
     clear_bodies_collision_flag(bodies, body_count);
 }
 
@@ -61,13 +61,13 @@ void clear_bodies_collision_flag(CollisionBody *arr, s32 n) {
     }
 }
 
-void set_collision_body_team1(TObjCollidable *actor, CollisionBody *bodies, s32 index) {
+void set_collision_body_team1(TObjColli *actor, CollisionBody *bodies, s32 index) {
     if (bodies != NULL) {
         bodies[index].flags |= COLLISION_BODY_TEAM1;
     }
 }
 
-void set_collision_body_team0(TObjCollidable *actor, CollisionBody *bodies, s32 index) {
+void set_collision_body_team0(TObjColli *actor, CollisionBody *bodies, s32 index) {
     if (bodies != NULL) {
         bodies[index].flags |= COLLISION_BODY_TEAM0;
     }

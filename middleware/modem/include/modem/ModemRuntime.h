@@ -16,6 +16,18 @@ typedef struct ModemConnectionInfo {
 } ModemConnectionInfo;
 LAYOUT_ASSERT(ModemConnectionInfoSize, sizeof(ModemConnectionInfo) == 0x1C);
 
+/* Result handed to MDMDial's callback: the modem's final reply to the dial command. */
+enum mdm_dial_result {
+    MDM_DIAL_NO_DIALTONE = 0,
+    MDM_DIAL_NO_CARRIER = 1,
+    MDM_DIAL_BUSY = 2,
+    MDM_DIAL_CONNECT = 3,
+    MDM_DIAL_RING = 4,
+    MDM_DIAL_NO_ANSWER = 5,
+    MDM_DIAL_DELAYED = 6,
+    MDM_DIAL_BLACKLISTED = 7
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

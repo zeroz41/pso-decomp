@@ -5,10 +5,10 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "types.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 
 struct Vec;
-class TObjChara;
+class TObjAction;
 struct CollisionBox;
 struct CollisionSphere;
 struct G_UpdateObjectState_6x0B;
@@ -17,7 +17,7 @@ struct G_UpdateObjectState_6x0B;
 extern ActorBodyHit player_unique_pair_entries[16];
 extern int player_unique_pair_entry_count;
 // The actors the last body contact checks hit (add_hit_actor), 0 for a free slot.
-extern TObjCollidable *hit_actor_table[16];
+extern TObjColli *hit_actor_table[16];
 
 // Places the set's bodies at its position and adds every registered actor body
 // they touch to player_unique_pair_entries: the players', the enemies' or the
@@ -27,7 +27,7 @@ void collect_enemy_body_contacts(CollisionBodySet *set);
 void collect_object_body_contacts(CollisionBodySet *set);
 void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count);
 // Enters (target, body) in the hit pair table unless it is already there.
-void add_unique_pair_entry(TObjCollidable *target, s32 body);
+void add_unique_pair_entry(TObjColli *target, s32 body);
 // 1 if two bodies with these flags can touch / hit each other.
 s32 check_body_flag_pair(s32 flags, s32 other_flags);
 s32 check_body_flags(s32 flags, s32 other_flags);
@@ -36,17 +36,17 @@ void clear_entity_table();
 // Frees every hit actor slot.
 void clear_hit_actors();
 // The slot the actor has, else a free one given to it; -1 when all are taken.
-s32 add_hit_actor(TObjCollidable *actor);
-int set_hit_actor_slot(int slot, TObjCollidable *actor);
+s32 add_hit_actor(TObjColli *actor);
+int set_hit_actor_slot(int slot, TObjColli *actor);
 CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src);
 void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src);
 // The sphere of a body on the ground plane (y 0); 1 when written to *out.
 s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSphere *out);
 // Pushes the actor out of the other actor's body it ran into (a sphere or a
 // box); 1 when it moved.
-s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
-s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
-s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact);
+s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
+s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
+s32 respond_to_body_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
 // Empties the entity table and the hit actor slots; init_entity_tables also
 // zeroes the registered actor counts.
 void init_entity_tables();
@@ -54,14 +54,14 @@ void clear_entity_tables(void);
 
 // Gives the actor a copy of `count` collision bodies (once) and its contact
 // list; returns the actor's bodies.
-CollisionBody *init_collision_body_parts(TObjCollidable *actor, const CollisionBody *bodies, s32 count);
-void check_enemy_body_collisions(TObjCollidable *actor);
+CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *bodies, s32 count);
+void check_enemy_body_collisions(TObjColli *actor);
 // Enters the actor in the id-sorted entity table; returns its entity id.
-u16 register_entity_by_id(TObjCollidable *actor);
+u16 register_entity_by_id(TObjColli *actor);
 extern "C" {
 // The actor with this entity id if it can be hit on that collision body now,
 // else NULL.
-TObjChara *resolve_hittable_target(u16 actor_id, s16 collider);
+TObjAction *resolve_hittable_target(u16 actor_id, s16 collider);
 }
 // The eight world corners of a box body of an actor at origin turned by
 // facing; 1 when written to *out.

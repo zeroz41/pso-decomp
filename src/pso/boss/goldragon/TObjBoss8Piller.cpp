@@ -6,7 +6,7 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/vector.h"
 #include <stdlib.h>
 #include "pso/system/BmlResourceDescriptor.h"

@@ -8,7 +8,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/system/vector.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/reflection.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/memory.h"

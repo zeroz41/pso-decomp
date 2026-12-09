@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/object/fence/TOFenceBase.h"
+#include "pso/object/fence/TOFence.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/TextureState.h>
@@ -14,13 +14,13 @@
 // TSwitch.h declares is_current_floor_switch_set(u32); these callers saw a
 // u16 id (clrlwi before the call), hence the (u16) below.
 
-void TOFenceBase::update_demo() {}
+void TOFence::update_demo() {}
 
-void TOFenceBase::close() {}
+void TOFence::close() {}
 
-void TOFenceBase::open() {}
+void TOFence::open() {}
 
-TOFenceBase::TOFenceBase(TObject *parent) : TObjMapObject(parent) {
+TOFence::TOFence(TObject *parent) : TOBase(parent) {
     object_state = STATE_CLOSED;
     switch_id = -1;
     trigger_mode = TRIGGER_NEVER;
@@ -28,11 +28,11 @@ TOFenceBase::TOFenceBase(TObject *parent) : TObjMapObject(parent) {
     texture_variant = 0;
 }
 
-TOFenceBase::~TOFenceBase() {}
+TOFence::~TOFence() {}
 
 // Closed, the fence loops its motion; open, it draws its root model in the
 // root node's own pose.
-void TOFenceBase::render() {
+void TOFence::render() {
     NJS_OBJECT *node;
 
     if (update_object_view_visibility(view_range, model_radius) != 0) {
@@ -57,7 +57,7 @@ void TOFenceBase::render() {
     }
 }
 
-void TOFenceBase::run_task() {
+void TOFence::run_task() {
     f32 frame;
     f32 end_frame;
 
@@ -82,7 +82,7 @@ void TOFenceBase::run_task() {
 }
 
 // Open: closes once no player is within 100 or the switch is cleared.
-void TOFenceBase::update_trigger() {
+void TOFence::update_trigger() {
     switch (trigger_mode) {
     case TRIGGER_NEVER:
         break;
@@ -100,9 +100,9 @@ void TOFenceBase::update_trigger() {
     play_persistent_sound(0x4004C10F, this, &position, 0, 0);
 }
 
-// Closed: opens once a player is within 70 (TOFenceBase::TRIGGER_PLAYER_NEAR) or the
-// switch is set (TOFenceBase::TRIGGER_SWITCH).
-void TOFenceBase::check_trigger() {
+// Closed: opens once a player is within 70 (TOFence::TRIGGER_PLAYER_NEAR) or the
+// switch is set (TOFence::TRIGGER_SWITCH).
+void TOFence::check_trigger() {
     switch (trigger_mode) {
     case TRIGGER_NEVER:
         break;

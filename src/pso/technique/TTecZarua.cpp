@@ -3,7 +3,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecZarua.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 
 #include <stddef.h>
 
@@ -21,7 +21,7 @@
 
 const char *TTecZarua::name = "TTecZarua";
 
-TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     s32 r;
     m_name = name;
     has_targets = 0;
@@ -55,7 +55,7 @@ TTecZarua::TTecZarua(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
     }
 }
 
-TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
+TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecBomb(source, pos, level) {
     s32 r;
     m_name = name;
     has_targets = 1;
@@ -94,7 +94,7 @@ TTecZarua::~TTecZarua() {}
 
 void TTecZarua::run_task() {
     s32 i;
-    TObjCollidable *target;
+    TObjColli *target;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -104,7 +104,7 @@ void TTecZarua::run_task() {
         for (i = 0; i < targets.count; i++) {
             target = find_entity_by_id(targets.records[i].id);
             if (is_parents_unqueued(target)) {
-                apply_to_target((TObjChara *)target);
+                apply_to_target((TObjAction *)target);
             }
         }
     } else {
@@ -119,7 +119,7 @@ void TTecZarua::create_instance(TObjBase *source, Vec *pos, Vec *target, s32 lev
     new TTecZarua(source, pos, target, level);
 }
 
-void TTecZarua::apply_to_target(TObjChara *target) {
+void TTecZarua::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_ZALURE;
     hit.power = this->params.power;

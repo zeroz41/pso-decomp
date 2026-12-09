@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecLuker.h"
@@ -63,7 +63,7 @@ void TechniqueParams::copy(TechniqueParams *src) {
 
 TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
@@ -83,7 +83,7 @@ TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32
 }
 
 void TTecAnti::run_task() {
-    TObjCollidable *member;
+    TObjColli *member;
     s32 i;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
@@ -99,7 +99,7 @@ void TTecAnti::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
+                    if (is_parents_unqueued(member) && TObjColli::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

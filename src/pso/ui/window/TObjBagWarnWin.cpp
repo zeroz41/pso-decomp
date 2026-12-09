@@ -1,5 +1,5 @@
 #include "pso/system/TLanguage.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
 #include "pso/system/CharacterSaveRecordLookup.h"

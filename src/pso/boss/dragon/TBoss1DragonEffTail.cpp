@@ -2,7 +2,7 @@
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/boss/dragon/TBoss1DragonEffTail.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -15,7 +15,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/DebugFont.h>
 
 const char *TBoss1DragonEffTail::name = "TBoss1DragonEffTail";
@@ -24,7 +24,7 @@ CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {
 };
 
 TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
+    : TObjEneDD_Damage(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
     CollisionBody *data = collision_body_templates;
     s32 i;
     m_name = name;
@@ -59,16 +59,16 @@ void TBoss1DragonEffTail::enable() {
     clear_attack_history();
 }
 
-void TBoss1DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
-    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
+void TBoss1DragonEffTail::apply_hit_if_active(TObjAction *target, const f32 *) {
+    target->receive_physical_attack((TObjAction *)this->owner, 1.0f);
     if (TObjEneDD::check_v2_mode()) {
         apply_dragon_hit_ailment(target);
     }
 }
 
 // Pushes the hit object along this tail's sweep vector (its velocity, which the base
-// TAttackCollider::area_attack_apply_recoil also moves).
-void TBoss1DragonEffTail::area_attack_apply_recoil(TObjChara *target, f32) {
+// TObjEneDD_Damage::area_attack_apply_recoil also moves).
+void TBoss1DragonEffTail::area_attack_apply_recoil(TObjAction *target, f32) {
     vec3_add_to(&target->velocity, &sweep_vector);
 }
 

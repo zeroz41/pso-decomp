@@ -18,7 +18,7 @@
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/TextureState.h>
 #include "pso/render/RenderFadeState.h"
 #include "pso/render/render_util.h"
@@ -42,7 +42,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
@@ -263,7 +263,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     hit_cooldown = 0;
     blink_level = 0;
     appear_fade.reset_obstruction_fade();
-    attack_body = new TObjCollidable(0);
+    attack_body = new TObjColli(0);
     init_collision_body_parts(attack_body, &mericarol_collision_bodies[1], 1);
     attack_history = new AreaAttackHistory(8);
     state_step = 0;
@@ -667,7 +667,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
     s32 i;
     Vec *points1;
     Vec *points0;
-    TObjChara *p;
+    TObjAction *p;
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
@@ -865,7 +865,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
 s32 TObjEneBm9Mericarol::check_attack_hits() {
     s32 ret;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     ret = 0;
     clear_hit_actors();
     check_player_collisions();

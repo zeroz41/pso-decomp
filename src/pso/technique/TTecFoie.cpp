@@ -11,7 +11,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"
@@ -44,7 +44,7 @@ const TechniqueEmitterSourceTable TTecFoie::emitter_bands[TECHNIQUE_LEVEL_TIER_C
 const char *TTecFoie::name = "TTecFoie";
 
 // The facing form (create): flies along the y angle `angle`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     m_name = name;
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
@@ -55,7 +55,7 @@ TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(
 }
 
 // The aimed form (create_ex): flies from `pos` towards `target`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
     }
@@ -98,7 +98,7 @@ void TTecFoie::create_ex(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
     new TTecFoie(source, origin, aim, level);
 }
 
-void TTecFoie::apply_to_target(TObjChara *target) {
+void TTecFoie::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_FIRE;
     hit.power = this->params.power;

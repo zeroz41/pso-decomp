@@ -42,15 +42,15 @@ s16 PP_chap_monitor(PppFsm *c, s32 timeout) {
     }
     g = &net_thread_state;
     c->abort = 0;
-    while (c->state != 5) {
+    while (c->state != PPP_FSM_OPENED) {
         if (is_timed_out() != 0 || c->abort != 0 || blocks->phase == 4) {
             c->abort = 0;
             if (ppp_auth_failed != 0) {
-                lobby_modem_error = 6;
+                lobby_modem_error = PPP_ERROR_AUTH;
             } else {
-                lobby_modem_error = 5;
+                lobby_modem_error = PPP_ERROR_LCP;
             }
-            lobby_modem_connect_state = 8;
+            lobby_modem_connect_state = PPP_LINK_FAIL;
             return -1;
         }
         if (get_remaining(timeout) != 0) {
@@ -102,7 +102,7 @@ void PP_chap_init(PppProtoBlocks *connection) {
         fsm->max_request_attempts = fsm->proto->max_request_attempts;
         fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
         fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
-        fsm->state = 0;
+        fsm->state = PPP_FSM_CLOSED;
         fsm->retries = fsm->max_request_attempts;
         fsm->peer_attempts_left = fsm->max_peer_attempts;
         timer->callback = chap_request_timeout;
@@ -112,7 +112,7 @@ void PP_chap_init(PppProtoBlocks *connection) {
 }
 
 s32 PP_chap_remote(PppProtoBlocks *blocks) {
-    blocks->chap.state = 2;
+    blocks->chap.state = PPP_FSM_REQ_SENT;
     blocks->chap.flags = (u8) (blocks->chap.flags | 0x20);
     blocks->auth_pending = (u8) (blocks->auth_pending | 0x20);
     return 0;
@@ -120,7 +120,7 @@ s32 PP_chap_remote(PppProtoBlocks *blocks) {
 
 s32 PP_chap_local(PppProtoBlocks *blocks) {
     PppFsm *s = &blocks->chap;
-    s->state = 1;
+    s->state = PPP_FSM_LISTEN;
     s->flags |= 0x10;
     blocks->auth_pending |= 0x10;
     s->retries = s->max_request_attempts;
@@ -152,7 +152,7 @@ void chap_input(PppFsm *self, PppFrame *source) {
                     flags = self->flags & ~0x10;
                     self->flags = flags;
                     if (!(flags & 0x10)) {
-                        self->state = 5;
+                        self->state = PPP_FSM_OPENED;
                     }
                     blocks->auth_pending &= ~0x10;
                     blocks->auth_pending &= ~0x20;
@@ -164,7 +164,7 @@ void chap_input(PppFsm *self, PppFrame *source) {
                 flags = self->flags & ~0x20;
                 self->flags = flags;
                 if (!(flags & 0x10)) {
-                    self->state = 5;
+                    self->state = PPP_FSM_OPENED;
                 }
                 blocks->auth_pending &= ~0x20;
                 start_ipcp_after_auth(blocks);
@@ -178,7 +178,7 @@ void chap_input(PppFsm *self, PppFrame *source) {
             flags = self->flags & ~0x10;
             self->flags = flags;
             if (!(flags & 0x10)) {
-                self->state = 5;
+                self->state = PPP_FSM_OPENED;
             }
             blocks->auth_pending &= ~0x10;
             blocks->auth_pending &= ~0x20;

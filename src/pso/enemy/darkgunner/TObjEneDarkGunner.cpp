@@ -24,7 +24,7 @@
 
 #include "pso/render/NinjaUtil.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/enemy/darkgunner/TObjEneDarkGunCenter.h"
 
@@ -92,7 +92,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>
@@ -1106,7 +1106,7 @@ void TObjEneDarkGunner::step_along_ground() {
 }
 
 s32 TObjEneDarkGunner::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         cancel_appearance();
         return 1;
     }
@@ -1114,7 +1114,7 @@ s32 TObjEneDarkGunner::update_action_hold_status() {
 }
 
 s32 TObjEneDarkGunner::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         cancel_appearance();
         return 1;
     }

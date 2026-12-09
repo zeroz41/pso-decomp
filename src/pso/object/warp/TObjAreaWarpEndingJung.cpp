@@ -71,7 +71,7 @@
 #include <ginja/ModelDrawContext.h>
 #include <ginja/GinjaMaterial.h>
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/psoLoadTexture.h"
@@ -82,7 +82,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/render/NinjaUtil.h"
@@ -216,7 +216,7 @@ void TObjWarpBase::free_globals() {
 s32 quest_warp_enabled = 1;
 const char *TObjWarpBase::class_name = "TObjWarpBase";
 
-TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     warp_range = 10.0f;

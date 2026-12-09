@@ -11,8 +11,8 @@ struct TechniqueParams {
     f32 range; // a shot's range, an area's radius; raised by range_step
     f32 pad_0C;
     s16 tp_cost;      // the TP the cast takes (callers subtract it from the player's TP)
-    s16 charge_speed; // "CH_SPD" in TTecShot's readout; lowered per level above 4, at least 0
-    s16 mental;       // "MENTAL" in TTecShot's readout; raised by mental_per_level per level
+    s16 charge_speed; // "CH_SPD" in TTecShoot's readout; lowered per level above 4, at least 0
+    s16 mental;       // "MENTAL" in TTecShoot's readout; raised by mental_per_level per level
     // an attack_kind_id: the technique's kind, except ATTACK_KIND_ICE for Barta (its hit is ICE_NO_FREEZE) and
     // ATTACK_KIND_THUNDER for Grants (its hit is LIGHT)
     s16 effect_kind;

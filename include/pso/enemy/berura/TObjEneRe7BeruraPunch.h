@@ -2,13 +2,13 @@
 #define PSO_ENEMY_BERURA_TOBJENERE7BERURAPUNCH_H
 
 #include "types.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/render/MaterialShadeFade.h"
 
 class TParticleCtrl;
 class AreaAttackHistory;
 
-struct TObjEneRe7BeruraPunch : public TAttackCollider {
+struct TObjEneRe7BeruraPunch : public TObjEneDD_Damage {
     // Values of state.
     enum state_id {
         STATE_IDLE = 0,
@@ -18,7 +18,7 @@ struct TObjEneRe7BeruraPunch : public TAttackCollider {
 
     TObjEneRe7BeruraPunch(TObject *parent, TObjBase *owner);
     virtual ~TObjEneRe7BeruraPunch();
-    virtual void apply_hit_if_active(TObjChara *target, const f32 *recoil);
+    virtual void apply_hit_if_active(TObjAction *target, const f32 *recoil);
     s32 update_attack_collision();
     void update_flight();
     void snap_to_ground();

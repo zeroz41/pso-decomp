@@ -27,15 +27,15 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/render/RenderFadeState.h"
 #include <ginja/TextureState.h>
-#include "pso/enemy/beast/TObjEneBeastBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/enemy/beast/TObjEneZako.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/MaterialShadeFade.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/beast/TObjEneBeast.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/map/FloorArea.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/effect/TAttackTrace.h"
@@ -491,7 +491,7 @@ void TObjEneDimedian::load_dimedian_param_entry(s32 i) {
     texlist = dimedian_resource_ptr->models[i].texlist;
 }
 
-TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 color;
     s32 i;
     m_name = TObjEneDimedian_name_ref;

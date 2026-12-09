@@ -2,7 +2,7 @@
 #define PSO_ENEMY_DIMEDIAN_TOBJENEDIMEDIAN_H
 
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/render/RenderFadeState.h"
 #include "pso/render/MaterialShadeFade.h"
 #include <dolphin/mtx.h>
@@ -10,7 +10,7 @@
 class TObject;
 class TAttackTraceStrip;
 
-struct TObjEneDimedian : public TObjEneBeastBase {
+struct TObjEneDimedian : public TObjEneZako {
     // The phases (phase) of beast_update_appear.
     enum appear_phase_id {
         APPEAR_PHASE_START = 0,   // fades in only when appearing is set

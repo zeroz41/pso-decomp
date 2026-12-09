@@ -22,7 +22,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/ui/window/TWindowBase.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
 #include "pso/ui/window/TWindowDD.h"
@@ -32,7 +32,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
@@ -360,10 +360,10 @@ s32 TBoss7Crawfish::is_small_variant() {
 
 void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
     DirectAttackPayload attack;
-    TObjChara *target;
+    TObjAction *target;
 
     if (hit != NULL) {
-        target = (TObjChara *)hit->target;
+        target = (TObjAction *)hit->target;
         if (is_small_variant()) {
             if (target->select_melee_contact_body(this, 1.0f) != 0) {
                 target->receive_physical_attack(this, 1.0f);

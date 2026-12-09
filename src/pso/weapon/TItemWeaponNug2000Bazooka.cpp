@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponNug2000Bazooka.h"
 #include "pso/item/TItem.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TFireExplosion.h"

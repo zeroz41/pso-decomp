@@ -1,7 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/trap/TOMine.h"
 #include "pso/object/trap/TOMineIcon01.h"

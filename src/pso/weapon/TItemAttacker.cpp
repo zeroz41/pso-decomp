@@ -87,7 +87,7 @@ void DelayedWeaponHit::copy_from(DelayedWeaponHit *source_record) {
 
 TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record)
     : TObject(parent) {
-    TObjCollidable *entity;
+    TObjColli *entity;
     m_name = name;
     this->hit.copy_from(attack_record);
     done = 0;
@@ -109,7 +109,7 @@ void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, Delay
 }
 
 void TItemAttacker::deliver_delayed_weapon_hit() {
-    TObjChara *target;
+    TObjAction *target;
     Vec *target_body;
     TObjPlayer *player;
     TItem *item;

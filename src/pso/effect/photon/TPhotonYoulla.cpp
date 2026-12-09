@@ -41,7 +41,7 @@ void destroy_youlla_photon_blast_model(void) {
 }
 
 TPhotonYoulla::TPhotonYoulla(PhotonSummonParams *params) {
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_MYLLA_YOULLA;
     VecCopy(&position, &params->position);

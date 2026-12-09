@@ -64,9 +64,9 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     void render_guard_effect();
     virtual void update_body_colliders();
     virtual void check_collisions();
-    virtual f32 receive_physical_attack(TObjChara *, f32);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual void run_death_reaction();
     virtual void run_hit_reaction();
     virtual void run_miss_reaction();
@@ -86,7 +86,7 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     s32 effect_timer;           // frames the effect is held (update_effect_attack)
     f32 effect_frame;           // motion frame of effect_motion
     f32 effect_scale;           // 0..1 scale of the effect model and of model_desc[1]
-    TObjCollidable *collider;   // the second collision body (model_desc[1]), built in init_model_and_state
+    TObjColli *collider;        // the second collision body (model_desc[1]), built in init_model_and_state
     Vec effect_anchor;          // filled by the camera-ctrl callback; the effects spawn there
     s32 flags;                  // state bits; bit 4 while it follows the body
     u16 body_id;                // entity id of the TObjEneEpsilonBody that spawned it

@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJPARTICLELOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 class TParticleCtrl;
 
 // A lobby set object that runs one particle effect while the lobby's event
 // theme is the one its set data names, fading the effect in and out.
-struct TObjParticleLobby : public TObjMapObject {
+struct TObjParticleLobby : public TOBase {
     TObjParticleLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjParticleLobby();
     virtual void render();

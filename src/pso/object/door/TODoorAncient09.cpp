@@ -16,7 +16,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -44,7 +44,7 @@ static CollisionBody door_ancient09_collision_body[1] = {
 BmlResource *TODoorAncient09::bml_resource;
 NJS_TEXLIST **TODoorAncient09::texture_lists;
 
-TODoorAncient09::TODoorAncient09(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+TODoorAncient09::TODoorAncient09(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     m_name = door_ancient09_class_name;
     apply_object_set_data(set_data);
     texlist = texture_lists[0];

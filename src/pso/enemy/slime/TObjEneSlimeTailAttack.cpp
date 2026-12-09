@@ -19,7 +19,7 @@ struct NJS_OBJECT;
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/enemy/slime/SlimeAnimationState.h"
 #include <ginja/ChunkModelNodeCallback.h>
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -48,7 +48,7 @@ struct NJS_OBJECT;
 #include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/CsnQuery.h"
@@ -659,7 +659,7 @@ f32 TObjEneSlimeOne::receive_direct_attack(TObjBase *attacker, DirectAttackPaylo
     if (payload.kind == ATTACK_KIND_ICE && parent_slime != 0 && parent_slime->all_parents_unqueued_for_destruction()) {
         parent_slime->try_spawn_child(&position);
     }
-    TObjChara::receive_direct_attack(attacker, payload, source, -1, -1);
+    TObjAction::receive_direct_attack(attacker, payload, source, -1, -1);
     return 0.0f;
 }
 
@@ -1405,8 +1405,8 @@ void TObjEneSlimeWaterBomb::render() {
 
 s32 TObjEneSlimeWaterBomb::check_hits() {
     s32 hit;
-    TObjChara *player;
-    TObjChara *enemy;
+    TObjAction *player;
+    TObjAction *enemy;
     DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     u16 player_id;
     s32 enemy_id;
@@ -1501,8 +1501,8 @@ void TObjEneSlimeTailAttack::run_task() {
 s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     DirectAttackPayload hit;
     s32 result;
-    TObjChara *e;
-    TObjChara *e2;
+    TObjAction *e;
+    TObjAction *e2;
     u16 id;
     s32 id2;
     f32 t = this->frame;

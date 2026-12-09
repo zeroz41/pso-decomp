@@ -26,7 +26,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 extern const char *bm_o_rock_jungle_motion_names[1];

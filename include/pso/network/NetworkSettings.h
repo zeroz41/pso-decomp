@@ -56,8 +56,9 @@ extern u16 network_config_open;
 extern int network_lease_time; /* the DHCP lease time NetworkConnect keeps */
 BOOL read_dial_prefix(char *dst);
 
-// The adapter has_network_adapter(mode) asks for: 1 when a modem (adapter type 2) or, for any other mode, a
-// broadband adapter (types 4 and 5) is connected.
+// The adapter has_network_adapter(mode) asks for: 1 when a modem (NETWORK_ADAPTER_MODEM) or, for any other mode, a
+// broadband adapter (NETWORK_ADAPTER_BROADBAND; NETWORK_ADAPTER_BROADBAND_CONFIG too, though it is never reported)
+// is connected.
 enum network_adapter_mode {
     NETWORK_ADAPTER_MODE_MODEM = 1,
     NETWORK_ADAPTER_MODE_BROADBAND = 4,
@@ -74,7 +75,7 @@ int is_network_info_loaded(void);
 s32 is_pppoe_selected();
 s32 is_dhcp_selected(void);
 
-s32 is_confirmed();
+s32 is_network_adapter_unrecognized();
 s32 has_broadband_adapter(void);
 
 struct LoadNetworkInfoIds {

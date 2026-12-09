@@ -41,9 +41,9 @@
 #include "pso/item/FloorItemSync.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/item/TItemDisconnectCtrl.h"
 #include "pso/item/TItemLoad.h"
@@ -575,7 +575,7 @@ TItem *spawn_dropped_item_from_msg(FloorItem *drop, s32 quiet) {
     return item;
 }
 
-void send_6xA2_box_drop_request(TObjChara *box, const Vec *, s32 random_item) {
+void send_6xA2_box_drop_request(TObjAction *box, const Vec *, s32 random_item) {
     TObjPlayer *p1;
     TObjPlayer *p2;
     if (box != NULL) {
@@ -717,7 +717,7 @@ int check_class_equip_permission(TObjPlayer *player, s32 perm) {
     return 1;
 }
 
-s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
+s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
     TObjPlayer *player;
     s32 flags;
     PlayerRequirementStats st;

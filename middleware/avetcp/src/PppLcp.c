@@ -32,7 +32,7 @@ s16 wait_for_connection(PppFsm *c) {
     blocks = c->blocks;
     g = &net_thread_state;
     c->abort = 0;
-    while (c->state != 5) {
+    while (c->state != PPP_FSM_OPENED) {
         if (is_timed_out() != 0 || c->abort != 0 || blocks->phase == 4) {
             update_connection_state(c);
             c->abort = 0;

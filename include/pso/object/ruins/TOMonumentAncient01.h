@@ -2,12 +2,12 @@
 #define PSO_OBJECT_RUINS_TOMONUMENTANCIENT01_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 
 // The Ruins' stone tablet: the stone, then its crystal and its letters drawn
 // as effects.
-struct TOMonumentAncient01 : public TOQuestTalkBase {
+struct TOMonumentAncient01 : public TOInfo {
     TOMonumentAncient01(TObject *parent, ObjectSetData *set_data);
     virtual ~TOMonumentAncient01();
     virtual void update_demo();

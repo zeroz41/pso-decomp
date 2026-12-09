@@ -1,12 +1,12 @@
 #include "pso/technique/TTecZonde.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/math/ClampedStep.h"
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 #include <stdlib.h>
 #include "pso/weapon/TItemWeaponPsychoWand.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TTecBarta.h"
 #include "pso/technique/TTecFoie.h"
 #include "pso/map/FloorArea.h"
@@ -102,7 +102,7 @@ void TItemWeaponPsychoWand::update_weapon() {
         }
         if (spent > 0) {
             subtract_actor_hp(owner, spent);
-            add_actor_tp((TObjChara *)owner, spent / 2);
+            add_actor_tp((TObjAction *)owner, spent / 2);
         }
     }
 }

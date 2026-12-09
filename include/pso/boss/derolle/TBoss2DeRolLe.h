@@ -16,7 +16,7 @@ struct BmlResource;
 struct TBoss2Joint;
 class TBoss2Tentacle;
 class TBoss2Fin;
-class TObjChara;
+class TObjAction;
 class TParticleCtrl;
 struct TBoss2LaserLight;
 class TBoss2FloorMine;
@@ -375,12 +375,12 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void handle_death_state(u32 reason);
     void handle_intro_camera_state(u32 reason);
     void handle_laser_attack_state(u32 reason);
-    static void forward_ceil_junk_hit(TObjChara *victim);
+    static void forward_ceil_junk_hit(TObjAction *victim);
     // The parameter block's attack powers and shell hp, for the parts the boss spawns.
     static f32 get_bullet_power();
     static f32 get_mine_power();
     static s32 get_shell_max_hp();
-    void hit_with_ceil_junk_stats(TObjChara *victim);
+    void hit_with_ceil_junk_stats(TObjAction *victim);
     void emit_tentacle_hit_effect(Vec *pos);
     // 6x13/6x14 senders and receivers (the TBoss7DeRolLeC twin's are G_BarbaRayBossActions_6xA9/6xAA members)
     static void init_6x14(DeRolLeActionTargetPacket *packet);

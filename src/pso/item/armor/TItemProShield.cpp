@@ -1,5 +1,5 @@
 #include "pso/player/TEquippedWeaponDrawTask.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "types.h"
 #include "pso/item/armor/TItemProShield.h"

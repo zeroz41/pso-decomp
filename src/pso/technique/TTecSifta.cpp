@@ -1,8 +1,8 @@
 #include "types.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecSifta.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TTecLuker.h"
@@ -24,7 +24,7 @@ const char *TTecSifta::class_name = "TTecSifta";
 void TTecSifta::render() {}
 
 TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 0;
     update_effect_params();
@@ -41,7 +41,7 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
 
 TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
+    TObjColli *t;
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
@@ -60,7 +60,7 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
 }
 
 void TTecSifta::run_task() {
-    TObjCollidable *member;
+    TObjColli *member;
     s32 i;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {

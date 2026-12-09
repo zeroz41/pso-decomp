@@ -2,11 +2,11 @@
 #define PSO_OBJECT_CITY_TOBJCITY_SEASON_21_21_H
 
 #include "types.h"
-#include "pso/object/city/TObjCitySeasonBase.h"
+#include "pso/object/city/TObjCity_Season_Base.h"
 
 class TParticleCtrl;
 
-struct TObjCity_Season_21_21 : public TObjCitySeasonBase {
+struct TObjCity_Season_21_21 : public TObjCity_Season_Base {
     static const char *class_name;
     TObjCity_Season_21_21(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_21_21();

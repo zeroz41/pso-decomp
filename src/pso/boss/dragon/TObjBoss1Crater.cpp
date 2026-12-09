@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/enemy/AreaAttackContact.h"
 #include "pso/boss/DragonAttackParams.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -16,12 +16,12 @@
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
@@ -104,7 +104,7 @@ s32 TObjBoss1Crater::is_count_below_limit() {
     return instance_count < 20;
 }
 
-TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TAttackCollider(parent, owner) {
+TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TObjEneDD_Damage(parent, owner) {
     f32 r = boss1_crater_attack_params.radius;
     s32 i;
     m_name = name;
@@ -140,7 +140,7 @@ TObjBoss1Crater::~TObjBoss1Crater() {
     }
 }
 
-void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, DirectAttackPayload *attack) {
+void TObjBoss1Crater::area_attack_receive_direct(TObjAction *chara, const f32 *, DirectAttackPayload *attack) {
     s32 off = 0;
     s32 i;
     CollisionBody *body;

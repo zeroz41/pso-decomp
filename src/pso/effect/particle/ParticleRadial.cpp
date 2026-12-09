@@ -21,7 +21,7 @@
 #include "pso/effect/TEffIndirectSampler.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #pragma inline_depth(1)
 
@@ -286,7 +286,7 @@ void TParticleRadial::run_task() {
         }
     }
     if (flags & 0x10) {
-        TObjCollidable *target_obj = find_entity_by_id(target_id);
+        TObjColli *target_obj = find_entity_by_id(target_id);
         if (target_obj == NULL) {
             queue_destruction();
             return;

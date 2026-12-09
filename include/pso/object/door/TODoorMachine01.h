@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORMACHINE01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 #include "pso/system/NinjaTypes.h"
 
 struct NJS_TEXLIST;
@@ -12,7 +12,7 @@ struct BmlResource;
 // The machine-area door with four lights: set_params[1] of them are lit from
 // the start, the floor switches from switch_id on light the rest; it unlocks
 // when all four are lit. The unlit lights pulse red.
-struct TODoorMachine01 : public TODoorBase {
+struct TODoorMachine01 : public TODoor {
     // door_flags bits above DOOR_FLAG_UNLOCKED.
     enum {
         LIGHT_LIT_SHIFT = 16, // bits 16-19: light i is lit

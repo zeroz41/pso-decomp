@@ -45,7 +45,7 @@ struct NJS_OBJECT;
 #include <ginja/DebugFont.h>
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
@@ -79,7 +79,7 @@ struct NJS_OBJECT;
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
 #include <ginja/MatrixOps.h>
@@ -276,7 +276,7 @@ static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/camera/TCameraScripted.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
 extern "C" {
@@ -479,17 +479,17 @@ NJS_OBJECT *TBoss1Dragon::cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *ou
 }
 
 TBoss1DragonAttackCollider::TBoss1DragonAttackCollider(TObject *parent, TObjBase *owner)
-    : TAttackCollider(parent, owner) {}
+    : TObjEneDD_Damage(parent, owner) {}
 
 TBoss1DragonAttackCollider::~TBoss1DragonAttackCollider() {}
 
-void apply_dragon_hit_ailment(TObjChara *target) {
+void apply_dragon_hit_ailment(TObjAction *target) {
     if (!target->is_remotely_controlled()) {
         target->apply_movement_ailment(0);
     }
 }
 
-void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjChara *chara, const f32 *,
+void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjAction *chara, const f32 *,
                                                             DirectAttackPayload *payload) {
     s32 i;
     CollisionBody *e;
@@ -505,8 +505,8 @@ void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjChara *chara, co
     }
 }
 
-void TBoss1DragonAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *) {
-    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
+void TBoss1DragonAttackCollider::apply_hit_if_active(TObjAction *target, const f32 *) {
+    target->receive_physical_attack((TObjAction *)this->owner, 1.0f);
     apply_dragon_hit_ailment(target);
 }
 
@@ -1183,15 +1183,15 @@ void TBoss1Dragon::update_damage_threshold() {
 }
 
 s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
-    TObjChara *p;
-    TObjChara *list[12];
+    TObjAction *p;
+    TObjAction *list[12];
     s32 top;
     s32 count;
     s32 i;
     s32 best;
     Vec *apos;
-    TObjChara *a;
-    TObjChara *b;
+    TObjAction *a;
+    TObjAction *b;
     s32 found;
     s32 i2;
     s32 j;
@@ -1913,7 +1913,7 @@ f32 TBoss1Dragon::get_crater_attack_power() {
 
 void TBoss1Dragon::emit_v2_enemy_effect(const Vec *position, const DragonAttackParams *params,
                                         AreaAttackHistory *history) {
-    ((TAttackCollider *)this->attack_collider)->set_position_from(position);
+    ((TObjEneDD_Damage *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
     this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
@@ -1927,7 +1927,7 @@ void TBoss1Dragon::emit_v2_effect_at_position(const DragonAttackParams *params) 
 }
 
 void TBoss1Dragon::setup_v2_instance(const Vec *position, DragonAttackParams *params, AreaAttackHistory *history) {
-    ((TAttackCollider *)this->attack_collider)->set_position_from(position);
+    ((TObjEneDD_Damage *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
     this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
@@ -5033,7 +5033,7 @@ s32 TBoss1Dragon::is_sphere_visible(Vec *center, f32 radius) {
     return 0;
 }
 
-s32 TBoss1Dragon::check_parts_visible(TObjCollidable *parts) {
+s32 TBoss1Dragon::check_parts_visible(TObjColli *parts) {
     s32 n;
     s32 i;
     n = parts->body_count;
@@ -5098,7 +5098,7 @@ void TBoss1Dragon::render() {
     RenderFadeState *ch;
     s32 visible;
     s16 state;
-    TObjCollidable *ent;
+    TObjColli *ent;
     s32 hit;
     f32 dist;
     view = 0;

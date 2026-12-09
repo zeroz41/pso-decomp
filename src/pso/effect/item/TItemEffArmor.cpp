@@ -8,7 +8,7 @@
 #include "pso/technique/TechniqueContact.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/player/PrsTextureLoad.h"
 #include <ginja/GinjaDrawUtil.h>

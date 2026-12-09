@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
 
 struct QuestObjectEntry;
@@ -11,7 +11,7 @@ struct QuestObjectEntry;
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
-struct TOMine : public TObjChara {
+struct TOMine : public TObjAction {
     // mode values, shared by TOMineTrap. WAIT and ARMED both look for a target; set_armed sets ARMED,
     // update_trigger/set_triggered TRIGGERED, run_task detonates in DETONATE, detonate() ends in DETONATED; DESTROYED is
     // the saved state receive_physical_attack sends (the mine is removed).
@@ -34,7 +34,7 @@ struct TOMine : public TObjChara {
 
     TOMine(TObject *parent);
     virtual ~TOMine();
-    virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     void detonate();
     void update_float_height();
     void sync_position();
@@ -57,14 +57,14 @@ struct TOMine : public TObjChara {
     virtual void set_armed();
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual f32 receive_physical_attack(TObjChara *, f32);
-    virtual s32 select_melee_contact_body(TObjChara *, f32);
-    virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
+    virtual f32 receive_physical_attack(TObjAction *, f32);
+    virtual s32 select_melee_contact_body(TObjAction *, f32);
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
     virtual const char *get_name();
     virtual void apply_object_set_data(ObjectSetData *set_data);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual s32 try_start_action(TObjChara *, s32, f32);
-    virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
+    virtual s32 try_start_action(TObjAction *, s32, f32);
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
     Vec float_position;         // copied from position on spawn; y bobs in update_float_height
     u32 float_flags;            // bit 2: it has reached its float height
     s32 behavior;               // a behavior_id (from scale.z)

@@ -9,7 +9,7 @@ struct NJS_TEXLIST;
 
 struct BmlResource;
 
-struct TOBind : public TObjCollidable {
+struct TOBind : public TObjColli {
     TOBind(ObjectSetData *set_data);
     virtual ~TOBind();
     void run_task_stub();

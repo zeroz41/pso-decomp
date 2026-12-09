@@ -19,7 +19,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 

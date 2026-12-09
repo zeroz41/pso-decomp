@@ -15,7 +15,7 @@
 
 extern "C" {
 
-TObjChara *resolve_hittable_target(s32, s32);
+TObjAction *resolve_hittable_target(s32, s32);
 }
 
 TItem *TItemWeaponSRank::create(TItemData *item) {
@@ -119,7 +119,7 @@ void TItemWeaponSRank::emit_marker_effects() {
     }
 }
 
-void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjAction *target, player_attack_kind attack_kind, f32 scale,
                                    s32 body) {
     TObjPlayer *player;
     if (get_mode() == ITEM_MODE_EQUIPPED) {
@@ -142,8 +142,8 @@ void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, play
     }
 }
 
-void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
-    TObjChara *obj = target;
+void TItemWeaponSRank::send_srank_stat_extra(TObjAction *target, s32 body) {
+    TObjAction *obj = target;
     TObjPlayer *sender;
     DirectAttackPayload t1;
     DirectAttackPayload t2;
@@ -172,7 +172,7 @@ void TItemWeaponSRank::send_srank_stat_extra_to_locks() {
     s32 i;
     CapturedTarget *e;
     u16 uid;
-    TObjChara *r;
+    TObjAction *r;
     s32 v;
     if (lockon_targets != 0) {
         for (i = 0; i != lockon_targets->get_captured_target_count(); i++) {

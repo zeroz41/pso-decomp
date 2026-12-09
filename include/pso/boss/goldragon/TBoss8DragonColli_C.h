@@ -4,7 +4,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 // One of the Gol Dragon's blocking sphere chains, as TBoss1DragonColli_C.
-class TBoss8DragonColli_C : public TObjCollidable {
+class TBoss8DragonColli_C : public TObjColli {
 public:
     TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset, f32 scale);
     virtual ~TBoss8DragonColli_C();

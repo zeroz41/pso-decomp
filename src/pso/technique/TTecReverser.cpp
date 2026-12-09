@@ -5,8 +5,8 @@
 #include "pso/technique/TTecReverserEff.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
-#include "pso/technique/TTecCircle.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecBomb.h"
+#include "pso/technique/TTecShoot.h"
 
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 
@@ -29,7 +29,7 @@ RevivalEmitter revival_particle_table[3] = {
     { 0x2D, 1, 0x37, 0 },
 };
 
-void TTecShot::debug_print_tech_params() {
+void TTecShoot::debug_print_tech_params() {
     debug_printf_at(0x1E0014, "POWER  : %f", params.power);
     debug_printf_at(0x1E0015, "USE_TP : %d", params.tp_cost);
     debug_printf_at(0x1E0016, "CH_SPD : %d", params.charge_speed);
@@ -38,7 +38,7 @@ void TTecShot::debug_print_tech_params() {
     debug_printf_at(0x1E0019, "MENTAL  : %f", params.mental);
 }
 
-void TTecShot::dispatch_all_technique_contacts() {
+void TTecShoot::dispatch_all_technique_contacts() {
     TechniqueContactList *list;
     s32 i;
     if (collidable == NULL) {
@@ -60,8 +60,8 @@ void TTecShot::dispatch_all_technique_contacts() {
         return;
     }
     for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
-            TObjChara *p = (TObjChara *)list->actors[i];
+        if (TObjColli::is_valid_and_active(list->actors[i])) {
+            TObjAction *p = (TObjAction *)list->actors[i];
             if (p != NULL) {
                 contact = list->bodies[i];
                 this->apply_to_target(p);
@@ -70,7 +70,7 @@ void TTecShot::dispatch_all_technique_contacts() {
     }
 }
 
-void TTecShot::dispatch_technique_contact(s32) {
+void TTecShoot::dispatch_technique_contact(s32) {
     TechniqueContactList *list;
     if (collidable == NULL) {
         queue_destruction();
@@ -90,8 +90,8 @@ void TTecShot::dispatch_technique_contact(s32) {
         queue_destruction();
         return;
     }
-    if (TObjCollidable::is_valid_and_active(list->actors[0])) {
-        TObjChara *p = (TObjChara *)list->actors[0];
+    if (TObjColli::is_valid_and_active(list->actors[0])) {
+        TObjAction *p = (TObjAction *)list->actors[0];
         if (p != NULL) {
             contact = list->bodies[0];
             this->apply_to_target(p);
@@ -100,7 +100,7 @@ void TTecShot::dispatch_technique_contact(s32) {
 }
 
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level)
-    : TTecCircle(owner, origin, level) {
+    : TTecBomb(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
     this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
     this->apply_params(&this->params, level);
@@ -118,7 +118,7 @@ void TTecReverser::create(TObjBase *source, Vec *origin, TargetCursorList *targe
 }
 
 void TTecReverser::run_task() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     source = find_entity_by_id(sourceId);
     if (source == NULL) {
         queue_destruction();
@@ -129,15 +129,15 @@ void TTecReverser::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (!entity->is_active() && TObjCollidable::is_valid_and_active(entity)) {
-        apply_to_target((TObjChara *)entity);
+    if (!entity->is_active() && TObjColli::is_valid_and_active(entity)) {
+        apply_to_target((TObjAction *)entity);
     }
     queue_destruction();
 }
 
 void TTecReverser::render() {}
 
-TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(parent) {
+TTecReverserEff::TTecReverserEff(TObjAction *chara, TObject *parent) : TObject(parent) {
     s32 i;
     m_timer = 0;
     VecCopy(&m_pos, &chara->body_center);

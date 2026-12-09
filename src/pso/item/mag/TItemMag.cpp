@@ -32,9 +32,9 @@
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/PlayerScaleState.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
 #include <ginja/MatrixStack.h>
@@ -354,7 +354,7 @@ void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
     blast_levels[blast] = level;
 }
 
-s32 TObjChara::is_in_fixed_pose() {
+s32 TObjAction::is_in_fixed_pose() {
     return control_state == CONTROL_STATE_FIXED_POSE;
 }
 
@@ -560,7 +560,7 @@ void TItemMag::on_equip() {
     if (owner_watch.area == -1) {
         owner_watch.area = get_current_floor_area();
     }
-    owner_watch.hp = ((TObjChara *)owner)->get_actor_hp();
+    owner_watch.hp = ((TObjAction *)owner)->get_actor_hp();
     owner_watch.tp = owner->get_actor_tp();
     if (effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
         state &= ~MAG_INACTIVE;
@@ -744,7 +744,7 @@ void TItemMag::update_resta_action() {
 
     frames = action_frames;
     if (frames == 90) {
-        if (((TObjChara *)owner)->get_actor_hp() > 0) {
+        if (((TObjAction *)owner)->get_actor_hp() > 0) {
             cast_support_technique(15);
         }
     } else if (frames > 90) {
@@ -1735,16 +1735,16 @@ s32 TItemMag::roll_trigger(s32 trigger) {
     rate = 0;
     if (trigger_actions[trigger] != 0) {
         switch (trigger_modes[trigger]) {
-        case 0:
+        case TRIGGER_MODE_ACTIVATION:
             rate = activation_rate;
             break;
-        case 1:
+        case TRIGGER_MODE_ACTIVATION_PLUS_SYNCHRO:
             rate = activation_rate + synchro_rate;
             break;
-        case 2:
+        case TRIGGER_MODE_SYNCHRO:
             rate = synchro_rate;
             break;
-        case 3:
+        case TRIGGER_MODE_ACTIVATION_MINUS_10:
             base = activation_rate;
             if (base > 10) {
                 rate = base - 10;
@@ -1752,7 +1752,7 @@ s32 TItemMag::roll_trigger(s32 trigger) {
                 rate = 0;
             }
             break;
-        case 4:
+        case TRIGGER_MODE_SYNCHRO_MINUS_10:
             if (synchro_rate > 10) {
                 rate = synchro_rate - 10;
             } else {
@@ -1820,7 +1820,7 @@ void TItemMag::load_param_record() {
 s32 TItemMag::can_perform_action(s32 action) {
     s16 hp;
 
-    hp = ((TObjChara *)owner)->get_actor_hp();
+    hp = ((TObjAction *)owner)->get_actor_hp();
     if (action == MAG_ACTION_REVERSER) {
         if (hp != 0) {
             return 0;

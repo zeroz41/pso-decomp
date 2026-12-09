@@ -40,6 +40,7 @@ u8 keyboard_accent_composed_chars[7][7] = {
 
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/KeyboardKey.h"
 
 int TWindowKeyBoardHard::is_key_active() {
     return this->input_flags & 0x200;
@@ -199,7 +200,8 @@ void TWindowKeyBoardHard::set_digits_only() {
 
 void TWindowKeyBoardHard::update_modifier_flags() {
     if (hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
-        if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
+        if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_CONTROL) ||
+            hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_MENU)) {
             input_flags |= 2;
         } else {
             input_flags &= ~0x2;
@@ -226,7 +228,8 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     } else {
         input_flags &= ~0x1;
     }
-    if (hardware_keyboard_state.is_key_pressed(0x54) || hardware_keyboard_state.is_key_pressed(0x55)) {
+    if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_SHIFT) ||
+        hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_RIGHT_SHIFT)) {
         input_flags |= 0x80;
     } else {
         input_flags &= ~0x80;
@@ -405,7 +408,7 @@ s32 TWindowKeyBoardHard::handle_dead_key(u8 key, u8 ch) {
     u32 i;
 
     layout = get_accent_layout();
-    if (layout == 0 && key == 0x32) {
+    if (layout == 0 && key == KEYBOARD_KEY_9) {
         return 0;
     }
     for (i = 0; i < 7; i++) {
@@ -620,30 +623,31 @@ s32 TWindowKeyBoardHard::has_non_modifier_key() {
     n = hardware_keyboard_state.get_pending_count();
     for (i = 0; i < n; i++) {
         c = hardware_keyboard_state.get_pending_key(i);
-        if (c != 0x61 && c != 0x4C && c != 0x50 && c != 0x5E && c != 0x5D && c != 0x5C && c != 0x5F) {
+        if (c != KEYBOARD_KEY_ENTER && c != KEYBOARD_KEY_ESC && c != KEYBOARD_KEY_BACKSPACE && c != KEYBOARD_KEY_UP &&
+            c != KEYBOARD_KEY_DOWN && c != KEYBOARD_KEY_LEFT && c != KEYBOARD_KEY_RIGHT) {
             return 1;
         }
     }
-    if (hardware_keyboard_state.is_key_pressed(0x55)) {
+    if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_RIGHT_SHIFT)) {
         return 1;
     }
-    if (hardware_keyboard_state.is_key_pressed(0x54)) {
+    if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_SHIFT)) {
         return 1;
     }
-    if (hardware_keyboard_state.is_key_pressed(0x56)) {
+    if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_CONTROL)) {
         return 1;
     }
-    return hardware_keyboard_state.is_key_pressed(0x57) ? 1 : 0;
+    return hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_ALT) ? 1 : 0;
 }
 
 s32 TWindowKeyBoardHard::is_printable_key(u8 key) {
-    if (key == 0x52) {
+    if (key == KEYBOARD_KEY_UNDERSCORE) {
         return 1;
     }
-    if (key < 0x10U) {
+    if (key < (u32)KEYBOARD_KEY_A) {
         return 0;
     }
-    return key <= 0x29U ? 1 : 0;
+    return key <= (u32)KEYBOARD_KEY_Z ? 1 : 0;
 }
 
 void TWindowKeyBoardHard::reset_status_text() {

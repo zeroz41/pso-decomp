@@ -22,8 +22,8 @@
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjChara.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/DebugFont.h>
 
@@ -64,7 +64,7 @@
 #include "pso/network/client_id.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/ActorCollision.h"
@@ -253,7 +253,7 @@ void TObjGrass::run_task() {
     s16 mode;
     u16 client;
     TObjPlayer *player;
-    TObjChara *target;
+    TObjAction *target;
     if (check_demo_mode() == 1) {
         update_demo();
         return;
@@ -453,7 +453,7 @@ void TObjGrass::refresh_target() {
 }
 
 s32 TObjGrass::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (this->mode) {
         case MODE_IDLE:
             this->fading_in = 0;
@@ -467,7 +467,7 @@ s32 TObjGrass::update_action_hold_status() {
 }
 
 s32 TObjGrass::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (this->mode) {
         case MODE_IDLE:
             this->fading_in = 0;
@@ -737,10 +737,10 @@ void TObjGrass::update_chase_target() {
 
 s32 TObjGrass::is_target_in_attack_range() {
     f32 dist;
-    TObjChara *t;
+    TObjAction *t;
     s32 ang;
     f32 r;
-    TObjChara *tgt;
+    TObjAction *tgt;
     s32 i;
     u16 target_id;
     Vec v;
@@ -1011,7 +1011,7 @@ void TObjGrass::update_charge_attack() {
         this->advance_animation();
         for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             if (this->hit_targets[i] == NULL) {
-                TObjChara *p = TObjPlayer::get_player_data(i);
+                TObjAction *p = TObjPlayer::get_player_data(i);
                 if (p == NULL) {
                     break;
                 }
@@ -1368,7 +1368,7 @@ void TObjGrass::update_dying() {
 
 void TObjGrass::update_demo() {}
 
-TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjCollidable *target) : TObjBase(parent) {
+TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjColli *target) : TObjBase(parent) {
     if (target != NULL) {
         m_name = grass_web_class_name;
         VecCopy(&position, &target->position);

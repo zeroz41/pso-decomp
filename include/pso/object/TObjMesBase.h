@@ -6,7 +6,7 @@
 
 class TQuestThread;
 
-struct TObjMesBase : public TObjCollidable {
+struct TObjMesBase : public TObjColli {
     // messagePhase: interact starts the quest thread when idle and ignores input while it runs.
     enum phase_id {
         PHASE_IDLE = 0,

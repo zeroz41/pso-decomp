@@ -29,7 +29,7 @@ const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 #include "ArrayCount.h"
 
 TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level)
-    : TTecShot(source, origin, 0, level) {
+    : TTecShoot(source, origin, 0, level) {
     m_name = TTecZonde_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);
@@ -46,7 +46,7 @@ void TTecZonde::run_task() {
     s32 j;
     s32 k;
     s32 l;
-    TObjChara *t;
+    TObjAction *t;
     f32 scale;
 
     source = find_entity_by_id(sourceId);
@@ -58,7 +58,7 @@ void TTecZonde::run_task() {
         queue_destruction();
         return;
     }
-    t = static_cast<TObjChara *>(find_entity_by_id(targets.records[0].id));
+    t = static_cast<TObjAction *>(find_entity_by_id(targets.records[0].id));
     if (is_parents_unqueued(t)) {
         for (i = 0; i < ARRAY_COUNT(segs); i++) {
             s = &segs[i];
@@ -148,7 +148,7 @@ void TTecZonde::run_task() {
             }
         }
     }
-    if (t != NULL && is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
+    if (t != NULL && is_parents_unqueued(t) && TObjColli::is_valid_and_active(t)) {
         apply_to_target(t);
     }
     queue_destruction();
@@ -158,7 +158,7 @@ void TTecZonde::render() {}
 
 TTecZonde::~TTecZonde() {}
 
-void TTecZonde::apply_to_target(TObjChara *target) {
+void TTecZonde::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;

@@ -496,7 +496,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
     exi_receive_alloc_callback = NULL;
     exi_receive_callback = NULL;
     cid = bba_cmd_in32(0x00);
-    if (cid != 0x04020200) {
+    if (cid != EXI_ETHER) {
         EXIUnlock(0);
         OSReport("cid = %08x\n", cid);
         return -1;

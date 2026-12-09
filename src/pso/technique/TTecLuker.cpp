@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/Episode.h"
 #include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
@@ -16,7 +16,7 @@
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TTecLuker.h"
@@ -26,7 +26,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/item/TItemList.h"
 #include "pso/player/TPlyItem.h"
@@ -169,7 +169,7 @@ void TTecLuker::reset_visit_counts_on_floor_free() {
     }
 }
 
-TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecBomb(source, pos, target, level) {
     m_name = name;
     phase = PHASE_PLACING;
     warp_frames = 0;
@@ -382,7 +382,7 @@ void TTecLuker::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecLuker(source, pos, target, level);
 }
 
-void TTecLuker::apply_to_target(TObjChara *target) {
+void TTecLuker::apply_to_target(TObjAction *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_RYUKER;
     hit.power = 10.0f;
@@ -679,7 +679,7 @@ void TTecLuker::apply_all_players() {
     } while (i < 4);
 }
 
-TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjCollidable(parent) {
+TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjColli(parent) {
     VecCopy(&position, pos);
     init_collision_body_parts(this, &telepipe_field_collision_body_template, 1);
     set_actor_flags(ACTOR_FLAG_OBJECT);

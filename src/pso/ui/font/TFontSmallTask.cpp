@@ -1,7 +1,7 @@
 #include "types.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/ui/font/TFontSmallTask.h"
 #include "pso/ui/window/WindowDrawContext.h"

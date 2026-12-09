@@ -5,7 +5,7 @@
 
 struct Vec;
 
-class TBoss1DragonColli_C : public TObjCollidable {
+class TBoss1DragonColli_C : public TObjColli {
 public:
     TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale);
     virtual ~TBoss1DragonColli_C();

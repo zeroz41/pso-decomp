@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/object/base/TObjCollidable.h"
+#include "pso/object/base/TObjColli.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
@@ -61,7 +61,7 @@ TObjBase *TObjTank::create(ObjectSetData *set_data) {
     return new TObjTank(tl_05, set_data);
 }
 
-TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjColli(parent) {
     m_name = tank_class_name;
     VecCopy(&position, &placement->position);
     copy_xyz(&rotation, placement->rotation);

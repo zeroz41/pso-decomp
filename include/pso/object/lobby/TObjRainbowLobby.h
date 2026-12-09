@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJRAINBOWLOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct BmlResource;
 
 // The lobby rainbow: shown while a lobby event runs, it grows in when the
 // lobby connects and shrinks away when a lobby object takes over.
-struct TObjRainbowLobby : public TObjMapObject {
+struct TObjRainbowLobby : public TOBase {
     TObjRainbowLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRainbowLobby();
     s32 state; // lobby_theme_fade_state

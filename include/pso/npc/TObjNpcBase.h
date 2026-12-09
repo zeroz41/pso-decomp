@@ -9,7 +9,7 @@ struct BmlMotionEntry;
 class TQuestThread;
 
 struct TObjNpcBase : public TObjEnemy {
-    // TObjNpcBase's mode (TObjChara::mode), named after the handlers run_task calls for it. run_move_action picks
+    // TObjNpcBase's mode (TObjAction::mode), named after the handlers run_task calls for it. run_move_action picks
     // MODE_STANDING or MODE_WANDERING by variant, interact starts MODE_CONVERSATION with the local player and
     // run_idle_action returns to MODE_IDLE.
     enum mode_id {
@@ -42,6 +42,17 @@ struct TObjNpcBase : public TObjEnemy {
         CONVERSATION_BEGIN = 1,
         CONVERSATION_WAIT_QUEST_THREAD = 2,
         CONVERSATION_END = 3,
+    };
+
+    // object_number (set data param 4) of the story NPCs that talk through their own conversation camera. Numbers
+    // 100-999 run a label of the quest script, numbers from 1000 one of the area's free-play script.
+    enum object_number_id {
+        OBJECT_NUMBER_PRINCIPAL_TYRELL = 1001,
+        OBJECT_NUMBER_IRENE = 1002,
+        OBJECT_NUMBER_PIONEER_HISTORY = 1003, // Principal's office: tells how Pioneer 1 and 2 came to Ragol
+        OBJECT_NUMBER_NATASHA = 1050,
+        OBJECT_NUMBER_DAN = 1051,
+        OBJECT_NUMBER_ELLY = 1055,
     };
 
     // The town NPCs' motion rows (request_action, requested_action): standing, and walking (also while turning to the

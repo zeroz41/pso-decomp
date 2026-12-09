@@ -16,7 +16,7 @@
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/object/base/TObjMotion.h"
 
@@ -44,7 +44,7 @@
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 
 #include "types.h"
 #include "pso/system/SoundEffect.h"
@@ -277,7 +277,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
 
 TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
     s32 i;
-    TObjCollidable *p;
+    TObjColli *p;
     for (i = 0; i < 2; i++) {
         if ((p = find_entity_by_id(bit_ids[i])) != NULL) {
             p->queue_destruction();
@@ -289,7 +289,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
 
 void TObjEneRe4Sorcerer::run_task() {
     s32 i;
-    TObjCollidable *p;
+    TObjColli *p;
     if (check_demo_mode()) {
         run_demo_task();
         return;
@@ -376,7 +376,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     f32 best;
     s32 first;
     u16 id;
-    TObjChara *p;
+    TObjAction *p;
     s32 n;
     int i;
     void *o1;
@@ -389,7 +389,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         first = TLobby::get_registered_player_count();
         n = first + get_enemy_count();
         for (i = first; i < n; i++) {
-            p = (TObjChara *)TObjPlayer::get_player_data(i);
+            p = (TObjAction *)TObjPlayer::get_player_data(i);
             if (p != this && p != o1 && p != o2 && ((TObjBase *)p)->is_alive()) {
                 d = horizontal_distance_squared(&this->body_center, &p->position);
                 if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
@@ -403,7 +403,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         }
     }
     {
-        TObjChara *q;
+        TObjAction *q;
         u16 tA;
         u16 tB;
         s32 j;
@@ -413,7 +413,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         tB = tA;
         m = TLobby::get_registered_player_count();
         for (j = 0; j < m; j++) {
-            q = (TObjChara *)TObjPlayer::get_player_data(j);
+            q = (TObjAction *)TObjPlayer::get_player_data(j);
             if (((TObjBase *)q)->is_alive()) {
                 e = horizontal_distance_squared(&this->body_center, &q->body_center);
                 if (is_target_ranger(q)) {
@@ -534,14 +534,14 @@ void TObjEneRe4Sorcerer::enable_hits() {
     }
 }
 
-s32 TObjEneRe4Sorcerer::check_shield(TObjChara *target) {
+s32 TObjEneRe4Sorcerer::check_shield(TObjAction *target) {
     if (check_v2_mode()) {
         return target->hp < target->get_hpmax();
     }
     return target->hp < (target->get_hpmax() / 4);
 }
 
-s32 TObjEneRe4Sorcerer::update_farthest_target(TObjChara *player, f32 *farthest) {
+s32 TObjEneRe4Sorcerer::update_farthest_target(TObjAction *player, f32 *farthest) {
     f32 distance;
     if (player->is_alive() && check_shield(player)) {
         distance = horizontal_distance_squared(&position, &player->position);
@@ -1002,7 +1002,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
     s32 mask;
     s32 n;
     s32 i;
-    TObjChara *p;
+    TObjAction *p;
     s32 j;
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -1033,7 +1033,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
             n = TLobby::get_registered_player_count();
             *t = 0.0f;
             for (i = 0; i < n; i++) {
-                p = (TObjChara *)TObjPlayer::get_player_data(i);
+                p = (TObjAction *)TObjPlayer::get_player_data(i);
                 mask |= update_farthest_target(p, t);
             }
             if (mask != 0) {
@@ -1055,7 +1055,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
             n = j + get_enemy_count();
             *t = 0.0f;
             for (; j < n; j++) {
-                p = (TObjChara *)TObjPlayer::get_player_data(j);
+                p = (TObjAction *)TObjPlayer::get_player_data(j);
                 if (p == this) {
                     continue;
                 }

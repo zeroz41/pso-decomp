@@ -71,13 +71,13 @@ struct PhotonBlastEffectSet {
     s32 opening_effect_count;
 };
 
-// TPhotonBlastSummon::summon_flags.
+// TPhotonBase::summon_flags.
 enum photon_summon_flag {
     // Another summon follows: update_if_active leaves the scene state alone.
     PHOTON_SUMMON_ANOTHER_FOLLOWS = 1,
 };
 
-// TPhotonBlastSummon::camera_state.
+// TPhotonBase::camera_state.
 enum photon_blast_summon_camera_state {
     // update_camera_pose eases the camera in.
     PHOTON_BLAST_SUMMON_CAMERA_EASE_IN,
@@ -87,10 +87,10 @@ enum photon_blast_summon_camera_state {
 
 // Base of the creatures a photon blast summons (TPhotonFarlla, TPhotonGolla, ...):
 // the summon camera, the attachment effects and the scene state while it plays.
-class TPhotonBlastSummon : public TObjMotion {
+class TPhotonBase : public TObjMotion {
 public:
-    TPhotonBlastSummon();
-    virtual ~TPhotonBlastSummon();
+    TPhotonBase();
+    virtual ~TPhotonBase();
     virtual void enter_scene();
     virtual void update_if_active();
     void begin_photon_summon_camera(s8 script);
@@ -127,11 +127,11 @@ public:
     u32 summon_flags; // photon_summon_flag
 };
 
-LAYOUT_ASSERT(TPhotonBlastSummon_camera_state, offsetof(TPhotonBlastSummon, camera_state) == 0xFC);
-LAYOUT_ASSERT(TPhotonBlastSummon_camera_target, offsetof(TPhotonBlastSummon, camera_target) == 0x104);
-LAYOUT_ASSERT(TPhotonBlastSummon_camera_position_goal, offsetof(TPhotonBlastSummon, camera_position_goal) == 0x128);
-LAYOUT_ASSERT(TPhotonBlastSummon_attachments, offsetof(TPhotonBlastSummon, attachments) == 0x148);
-LAYOUT_ASSERT(TPhotonBlastSummon_size, sizeof(TPhotonBlastSummon) == 0x158);
+LAYOUT_ASSERT(TPhotonBase_camera_state, offsetof(TPhotonBase, camera_state) == 0xFC);
+LAYOUT_ASSERT(TPhotonBase_camera_target, offsetof(TPhotonBase, camera_target) == 0x104);
+LAYOUT_ASSERT(TPhotonBase_camera_position_goal, offsetof(TPhotonBase, camera_position_goal) == 0x128);
+LAYOUT_ASSERT(TPhotonBase_attachments, offsetof(TPhotonBase, attachments) == 0x148);
+LAYOUT_ASSERT(TPhotonBase_size, sizeof(TPhotonBase) == 0x158);
 
 extern PhotonBlastHit photon_blast_hit_queue[32];
 extern s32 photon_blast_hit_count;

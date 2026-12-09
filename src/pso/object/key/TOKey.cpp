@@ -8,7 +8,7 @@
 #include "pso/network/client_id.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -57,7 +57,7 @@ void TOKey::update_switch_off() {}
 
 void TOKey::update_switch_on() {}
 
-TOKey::TOKey(TObject *parent) : TObjMapObject(parent) {
+TOKey::TOKey(TObject *parent) : TOBase(parent) {
     m_name = key_class_name;
     switch_id = -1;
     activate_range = 20.0f;
@@ -385,7 +385,7 @@ void TOKey::interact(u16 client) {
 
 void handle_6x05_write_switch_flag(game_subcommand *subcommand) {
     G_SwitchStateChanged_6x05 *cmd = static_cast<G_SwitchStateChanged_6x05 *>(subcommand);
-    TObjCollidable *entity;
+    TObjColli *entity;
 
     cmd->bswap();
     entity = find_entity_by_id(cmd->header.client_id);
@@ -425,7 +425,7 @@ void TOKey::handle_switch_trigger(G_SwitchStateChanged_6x05 *cmd) {
 }
 
 s32 TOKey::update_object_view_visibility(f32 near, f32 far) {
-    if (TObjMapObject::update_object_view_visibility(near, far) == 1) {
+    if (TOBase::update_object_view_visibility(near, far) == 1) {
         in_view = 1;
         return 1;
     }

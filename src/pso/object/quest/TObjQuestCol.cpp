@@ -7,7 +7,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/quest/TObjQuestColBase.h"
 #include "pso/object/quest/TObjQuestCol.h"
 #include "pso/object/quest/TObjQuestColA.h"
@@ -27,7 +27,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/NpcPartnerControl.h"
@@ -68,7 +68,7 @@ TObjQuestCol2::~TObjQuestCol2() {}
 
 const char *quest_col_base_class_name = "TObjQuestColBase";
 
-TObjQuestColBase::TObjQuestColBase(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjQuestColBase::TObjQuestColBase(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = quest_col_base_class_name;
     apply_object_set_data(set_data);
     if (entity_id == NO_ENTITY_ID) {
@@ -316,7 +316,7 @@ int TObjQuestColApc::is_triggered() {
     TObjPlayer *p;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && ((TObjChara *)p)->is_local_npc() == 1) {
+        if (p != NULL && ((TObjAction *)p)->is_local_npc() == 1) {
             if (xyz_distance_squared(&p->position, &position) < radius * radius) {
                 return 1;
             }

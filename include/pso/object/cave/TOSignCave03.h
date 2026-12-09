@@ -2,11 +2,11 @@
 #define PSO_OBJECT_CAVE_TOSIGNCAVE03_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 // A cave signboard: its model tree drawn node by node, each branch below the
 // root node drawn in the effect pass.
-class TOSignCave03 : public TObjMapObject {
+class TOSignCave03 : public TOBase {
 public:
     TOSignCave03(TObject *parent, ObjectSetData *set_data);
     virtual ~TOSignCave03();

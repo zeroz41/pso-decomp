@@ -24,7 +24,7 @@ struct NJS_OBJECT;
 #include "pso/boss/darkfalz/TObjDFRecover.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/AngleLookup.h>
@@ -54,7 +54,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/render_util.h"
 #include <ginja/DebugFont.h>
@@ -634,7 +634,7 @@ TObjDFHorming *TBoss4Type3::create_horming(TObject *parent, const Vec *position,
 
 #pragma fp_contract on
 
-TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjChara(parent) {
+TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjAction(parent) {
     f32 scale;
     s32 ang;
     TObjPlayer *p;

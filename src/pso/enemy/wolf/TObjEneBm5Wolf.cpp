@@ -14,7 +14,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include "pso/enemy/wolf/TObjEneBm5WolfHelpers.h"
@@ -40,7 +40,7 @@
 #include <ginja/TextureState.h>
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjCGrass.h"
 #include "pso/render/BlobShadow.h"
 #include "pso/render/render_util.h"
@@ -214,7 +214,7 @@ void TObjEneBm5Wolf::load_resources() {
 }
 
 // A random float below range. Dead-stripped from the game: only its literal remains.
-static f32 actor_rand_float(TObjChara *actor, s32 range) {
+static f32 actor_rand_float(TObjAction *actor, s32 range) {
     return (f32)range * actor->random_ratio();
 }
 
@@ -297,7 +297,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     current_speed = 0.0f;
     status_flags = 0;
     jump_height = 0.0f;
-    attack_collider = new TObjCollidable(NULL);
+    attack_collider = new TObjColli(NULL);
     init_collision_body_parts(attack_collider, &bm5_wolf_collider_params[1], 1);
     reaction_delay = 0;
     reaction_attacker_id = NO_ENTITY_ID;
@@ -980,7 +980,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
     f32 dx;
     f32 square;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
@@ -1495,7 +1495,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         if (this->enemy_has_live_target() != 0) {
             Vec a;
             Vec d;
-            TObjChara *t;
+            TObjAction *t;
             a.x = sin_table_lookup(this->rotation.y);
             a.z = cos_table_lookup(this->rotation.y);
             t = this->current_target;

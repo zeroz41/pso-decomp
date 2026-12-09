@@ -9,12 +9,12 @@
 #include <string.h>
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/system/data/FlagWord.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/BoxCollision.h>
-#include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
@@ -48,7 +48,7 @@ s32 registered_enemy_count;
 s32 registered_object_count;
 int player_unique_pair_entry_count;
 
-s32 TObjCollidable::access_object_saved_state(QuestObjectEntry *saved_state, s16 load) {
+s32 TObjColli::access_object_saved_state(QuestObjectEntry *saved_state, s16 load) {
     s16 index;
     FloorObjectSetRow *entry = (FloorObjectSetRow *)set_entry;
     if (entry == NULL) {
@@ -71,11 +71,11 @@ CursorAction::CursorAction() {
     kind = CURSOR_ACTION_NONE;
 }
 
-void TObjCollidable::clear_hit_receive_state() {
+void TObjColli::clear_hit_receive_state() {
     hit_receive_state = 0;
 }
 
-TObjCollidable::TObjCollidable(TObject *parent) : TObjBase(parent) {
+TObjColli::TObjColli(TObject *parent) : TObjBase(parent) {
     ground_cache = NULL;
     body_count = 0;
     bodies = NULL;
@@ -84,7 +84,7 @@ TObjCollidable::TObjCollidable(TObject *parent) : TObjBase(parent) {
     clear_hit_receive_state();
 }
 
-TObjCollidable::~TObjCollidable() {
+TObjColli::~TObjColli() {
     body_count = 0;
     bodies = NULL;
 }
@@ -103,13 +103,13 @@ void clear_entity_tables(void) {
     clear_hit_actors();
 }
 
-void TObjCollidable::reset_motion_fields() {
+void TObjColli::reset_motion_fields() {
     if (ground_cache != NULL) {
         ground_cache->clear();
     }
 }
 
-s32 project_actor_to_ground(TObjCollidable *actor, Vec *pos, Vec *normal) {
+s32 project_actor_to_ground(TObjColli *actor, Vec *pos, Vec *normal) {
     Vec origin;
     CsnHit *hit;
     u16 id_kind;
@@ -138,7 +138,7 @@ s32 project_actor_to_ground(TObjCollidable *actor, Vec *pos, Vec *normal) {
     return 1;
 }
 
-CollisionBody *init_collision_body_parts(TObjCollidable *actor, const CollisionBody *bodies, s32 count) {
+CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *bodies, s32 count) {
     s32 n;
     s32 i;
     if (actor->bodies == NULL) {
@@ -156,7 +156,7 @@ CollisionBody *init_collision_body_parts(TObjCollidable *actor, const CollisionB
     return actor->bodies;
 }
 
-void free_collision_body_parts(TObjCollidable *actor) {
+void free_collision_body_parts(TObjColli *actor) {
     if (actor->body_flags != NULL) {
         delete[] actor->body_flags;
         actor->body_flags = NULL;
@@ -167,7 +167,7 @@ void free_collision_body_parts(TObjCollidable *actor) {
     }
 }
 
-void *TObjCollidable::set_collision_body(CollisionBody *body) {
+void *TObjColli::set_collision_body(CollisionBody *body) {
     body_count = 1;
     bodies = body;
     body_flags = &own_body_flags;
@@ -175,17 +175,17 @@ void *TObjCollidable::set_collision_body(CollisionBody *body) {
     return bodies;
 }
 
-void TObjCollidable::clear_collision_bodies() {
+void TObjColli::clear_collision_bodies() {
     body_flags = NULL;
     bodies = NULL;
 }
 
-void TObjCollidable::update_collisions() {
+void TObjColli::update_collisions() {
     check_player_collisions();
     check_enemy_body_collisions(this);
 }
 
-void TObjCollidable::check_player_collisions() {
+void TObjColli::check_player_collisions() {
     TObjPlayer *player;
     s32 j;
     CollisionBody *contact;
@@ -211,7 +211,7 @@ void TObjCollidable::check_player_collisions() {
     }
 }
 
-void check_enemy_body_collisions(TObjCollidable *actor) {
+void check_enemy_body_collisions(TObjColli *actor) {
     TObjPlayer *other;
     s32 i;
     CollisionBody *contact;
@@ -235,7 +235,7 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
     }
 }
 
-void TObjCollidable::update_object_contact_flags() {
+void TObjColli::update_object_contact_flags() {
     TObjPlayer *object;
     s32 j;
     CollisionBody *contact;
@@ -255,7 +255,7 @@ void TObjCollidable::update_object_contact_flags() {
     }
 }
 
-CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, f32 range) {
+CollisionBody *TObjColli::check_actor_body_contact(TObjColli *target, f32 range) {
     CollisionBodySet a;
     CollisionBodySet b;
     CollisionBody *hit;
@@ -285,12 +285,12 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
     return NULL;
 }
 
-void TAttackCollider::update_body_contact_flag(f32 range) {
+void TObjEneDD_Damage::update_body_contact_flag(f32 range) {
     CollisionBody *body = bodies;
     if (body) {
         body->flags &= ~COLLISION_BODY_TOUCHES_PLAYER;
         for (s32 i = 0; i < registered_player_count; i++) {
-            TObjCollidable *actor = entity_table[i];
+            TObjColli *actor = entity_table[i];
             if (actor && check_actor_body_contact(actor, range)) {
                 bodies->flags |= COLLISION_BODY_TOUCHES_PLAYER;
             }
@@ -298,8 +298,8 @@ void TAttackCollider::update_body_contact_flag(f32 range) {
     }
 }
 
-void TObjCollidable::mark_enemy_body_contacts() {
-    TObjCollidable *actor;
+void TObjColli::mark_enemy_body_contacts() {
+    TObjColli *actor;
     s32 i;
     CollisionBody *body = bodies;
     if (body != NULL) {
@@ -318,7 +318,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
     }
 }
 
-CollisionBody *TObjCollidable::find_actor_body_contact(TObjCollidable *target, f32 limit) {
+CollisionBody *TObjColli::find_actor_body_contact(TObjColli *target, f32 limit) {
     CollisionBodySet source, destination;
     CollisionBody *result;
     if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) &&
@@ -426,11 +426,11 @@ CollisionBody *refresh_actor_body_spheres(CollisionBodySet source_set, Collision
     return NULL;
 }
 
-s32 test_player_body_overlap_at(TObjMapWarp *, TObjCollidable *player, const Vec *pos) {
+s32 test_player_body_overlap_at(TObjMapWarp *, TObjColli *player, const Vec *pos) {
     CollisionBodySet source;
     CollisionBodySet destination;
     s32 i;
-    TObjCollidable *other;
+    TObjColli *other;
     CollisionBody *body;
 
     if (player != NULL && (body = player->bodies) != NULL) {
@@ -454,11 +454,11 @@ s32 test_player_body_overlap_at(TObjMapWarp *, TObjCollidable *player, const Vec
     return 0;
 }
 
-s32 test_player_overlap_with_players(TObjCollidable *, TObjCollidable *source, Vec *pos, CollisionBody *out) {
+s32 test_player_overlap_with_players(TObjColli *, TObjColli *source, Vec *pos, CollisionBody *out) {
     CollisionBodySet a;
     CollisionBodySet b;
     s32 i;
-    TObjCollidable *other;
+    TObjColli *other;
     CollisionBody *hit;
 
     if (source != NULL && source->bodies != NULL) {
@@ -544,7 +544,7 @@ s32 check_body_flag_pair(s32 flags, s32 other_flags) {
     return 0;
 }
 
-s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact) {
+s32 respond_to_body_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact) {
     if (other != NULL && contact != NULL) {
         switch (contact->shape) {
         case COLLISION_SHAPE_SPHERE:
@@ -569,7 +569,7 @@ s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, Collis
         moved = 1;                                                                                                     \
     }
 
-s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact) {
+s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact) {
     Vec radial;
     Vec v;
     s32 moved;
@@ -661,7 +661,7 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
 
 #undef TRY_STEP
 
-s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, CollisionBody *contact) {
+s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *, CollisionBody *contact) {
     Vec displacement;
     f32 tangent_scale;
     s32 turn;
@@ -778,7 +778,7 @@ s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, Col
     return 0;
 }
 
-void TObjCollidable::refresh_collision_body_centers() {
+void TObjColli::refresh_collision_body_centers() {
     Vec center;
     s32 n;
     s32 i;
@@ -796,14 +796,14 @@ void TObjCollidable::refresh_collision_body_centers() {
     }
 }
 
-int set_hit_actor_slot(int slot, TObjCollidable *actor) {
+int set_hit_actor_slot(int slot, TObjColli *actor) {
     hit_actor_table[slot] = actor;
     return slot;
 }
 
-s32 add_hit_actor(TObjCollidable *actor) {
+s32 add_hit_actor(TObjColli *actor) {
     s32 slot;
-    TObjCollidable *hit_actor;
+    TObjColli *hit_actor;
 
     for (slot = 0;;) {
         hit_actor = TObjPlayer::get_hit_actor(slot);
@@ -827,13 +827,13 @@ void clear_hit_actors() {
     }
 }
 
-void TObjCollidable::collision_update_stub() {}
+void TObjColli::collision_update_stub() {}
 
-TObjCollidable *find_entity_by_id(u16 id) {
+TObjColli *find_entity_by_id(u16 id) {
     s32 lo;
     s32 mid;
     s32 hi;
-    TObjCollidable *entity;
+    TObjColli *entity;
     if (id == NO_ENTITY_ID) {
         return NULL;
     }
@@ -857,7 +857,7 @@ TObjCollidable *find_entity_by_id(u16 id) {
     return NULL;
 }
 
-u16 register_entity_by_id(TObjCollidable *actor) {
+u16 register_entity_by_id(TObjColli *actor) {
     u16 id;
     s32 lo;
     s32 mid;
@@ -899,12 +899,12 @@ u16 register_entity_by_id(TObjCollidable *actor) {
     return id;
 }
 
-void TObjCollidable::register_object_by_id() {
+void TObjColli::register_object_by_id() {
     get_or_assign_entity_id(0);
     register_entity_by_id(this);
 }
 
-s32 TObjCollidable::unregister_object_by_id() {
+s32 TObjColli::unregister_object_by_id() {
     s32 mid;
     s32 lo = 0;
     s32 hi;
@@ -945,7 +945,7 @@ void clear_entity_table() {
     entity_table_count = 0;
 }
 
-void TObjCollidable::send_object_state_update(QuestObjectEntry *source) {
+void TObjColli::send_object_state_update(QuestObjectEntry *source) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (source != NULL) {
@@ -967,7 +967,7 @@ void TObjCollidable::send_object_state_update(QuestObjectEntry *source) {
 void handle_6x0B_update_object_state(game_subcommand *subcommand) {
     G_UpdateObjectState_6x0B *packet = static_cast<G_UpdateObjectState_6x0B *>(subcommand);
     QuestObjectEntry state;
-    TObjCollidable *object;
+    TObjColli *object;
     bswap_object_state(packet);
     object = find_entity_by_id(packet->header.entity_id);
     if (object != NULL) {
@@ -982,8 +982,8 @@ void handle_6x0B_update_object_state(game_subcommand *subcommand) {
     }
 }
 
-TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
-    TObjCollidable *target = find_entity_by_id(actor_id);
+TObjAction *resolve_hittable_target(u16 actor_id, s16 collider) {
+    TObjColli *target = find_entity_by_id(actor_id);
     if (target == NULL) {
         return NULL;
     }
@@ -997,17 +997,17 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
     if (obj_is_hit_receivable(target) == 0) {
         return NULL;
     }
-    return static_cast<TObjChara *>(target);
+    return static_cast<TObjAction *>(target);
 }
 
-f32 TObjCollidable::get_collision_body_radius(s32 body) {
+f32 TObjColli::get_collision_body_radius(s32 body) {
     if (bodies != NULL) {
         return bodies[body].radius;
     }
     return 0.0f;
 }
 
-s32 TObjCollidable::test_collision_body_flags(s32 body, s32 flags) {
+s32 TObjColli::test_collision_body_flags(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         return (u8)((flags & list[body].flags) != 0);
@@ -1015,14 +1015,14 @@ s32 TObjCollidable::test_collision_body_flags(s32 body, s32 flags) {
     return 0;
 }
 
-void TObjCollidable::set_collision_body_flags(s32 body, s32 flags) {
+void TObjColli::set_collision_body_flags(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         list[body].flags |= flags;
     }
 }
 
-void TObjCollidable::clear_collision_body_flags(s32 body, u32 flags) {
+void TObjColli::clear_collision_body_flags(s32 body, u32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         list[body].flags &= ~flags;
@@ -1034,7 +1034,7 @@ void reset_global_table(void) {
     player_unique_pair_entry_count = 0;
 }
 
-void add_unique_pair_entry(TObjCollidable *target, s32 body) {
+void add_unique_pair_entry(TObjColli *target, s32 body) {
     ActorBodyHit *p;
     s32 i;
     if ((u32)player_unique_pair_entry_count < 16) {
@@ -1061,9 +1061,9 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
     f32 c;
     int flags;
     s32 shape;
-    TObjCollidable **entry;
+    TObjColli **entry;
     s32 i;
-    TObjCollidable *actor;
+    TObjColli *actor;
     CollisionBody *other_body;
     int other_facing;
     s32 other_count;
@@ -1161,6 +1161,6 @@ void collect_player_body_contacts(CollisionBodySet *set) {
     collect_body_contacts(set, 0, registered_player_count);
 }
 
-TObjCollidable *entity_table[396];
-TObjCollidable *hit_actor_table[16];
+TObjColli *entity_table[396];
+TObjColli *hit_actor_table[16];
 ActorBodyHit player_unique_pair_entries[16];

@@ -7,7 +7,7 @@
 
 // The Estlla photon blast summon: it fires a photon line along its
 // summoner's facing.
-class TPhotonEstlla : public TPhotonBlastSummon {
+class TPhotonEstlla : public TPhotonBase {
 public:
     static const char *class_name;
 

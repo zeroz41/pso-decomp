@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
@@ -34,11 +34,11 @@ BmlResource *TOComputerMachine01::model_resource;
 s32 TOComputerMachine01::last_scroll_frame;
 GinjaModel *TOComputerMachine01::screen_meshes[4];
 
-// The base's empty animation step (see TOQuestTalkBase.h): this TU is the
+// The base's empty animation step (see TOInfo.h): this TU is the
 // first in link order whose vtable uses it.
-void TOQuestTalkBase::animate() {}
+void TOInfo::animate() {}
 
-TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOQuestTalkBase(tl_05) {
+TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOInfo(tl_05) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = model_resource->models->model;
@@ -121,5 +121,5 @@ s32 TOComputerMachine01::update_object_view_visibility(f32 range, f32 radius) {
         visibility = 1;
         return visibility;
     }
-    return TObjMapObject::update_object_view_visibility(range, radius);
+    return TOBase::update_object_view_visibility(range, radius);
 }

@@ -2,13 +2,13 @@
 #define PSO_TECHNIQUE_TTECGIZONDE_H
 
 #include "types.h"
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecGiZonde : public TTecShot {
+struct TTecGiZonde : public TTecShoot {
     TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level);
     virtual ~TTecGiZonde();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     s32 find_chain_targets();
     static void create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level);
     void run_task();

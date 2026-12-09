@@ -1,10 +1,10 @@
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlAccessors.h"
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/technique/TTecRaFoie.h"
@@ -58,7 +58,7 @@ extern const NJS_ARGB rafoie_fade_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 #include <ginja/GinjaMaterial.h>
 
 TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level)
-    : TTecCircle(source, origin, origin, level) {
+    : TTecBomb(source, origin, origin, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     bursts_in_place = 0;
@@ -73,7 +73,7 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s3
     play_cast_sound();
 }
 
-TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
+TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecBomb(source, origin, pos, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     clear_target_cursor_list(&m_targets);
@@ -142,7 +142,7 @@ void TTecRaFoie::update_detonation(Vec *pos) {
 }
 
 void TTecRaFoie::run_task() {
-    TObjChara *chara;
+    TObjAction *chara;
     if (collidable == 0) {
         queue_destruction();
         return;
@@ -160,15 +160,15 @@ void TTecRaFoie::run_task() {
         queue_destruction();
         return;
     }
-    chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-    if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+    chara = (TObjAction *)find_entity_by_id(m_targets.records[0].id);
+    if (is_parents_unqueued(chara) && TObjColli::is_valid_and_active(chara)) {
         update_detonation(&chara->body_center);
     }
 }
 
 void TTecRaFoie::render() {}
 
-void TTecRaFoie::apply_to_target(TObjChara *target) {
+void TTecRaFoie::apply_to_target(TObjAction *target) {
     DirectAttackPayload attack;
     attack.kind = ATTACK_KIND_FIRE;
     attack.power = params.power;
@@ -317,7 +317,7 @@ void TTecRaFoie::calc_area_parameters() {
 
 void TTecRaFoie::spawn_effects(Vec *) {
     TParticleCtrl *emitter;
-    TObjChara *chara;
+    TObjAction *chara;
     if (bursts_in_place == 1) {
         if (is_split_screen()) {
             spawn_particle_effect(&target, 57);
@@ -333,8 +333,8 @@ void TTecRaFoie::spawn_effects(Vec *) {
         return;
     }
     if (m_targets.count != 0) {
-        chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-        if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+        chara = (TObjAction *)find_entity_by_id(m_targets.records[0].id);
+        if (is_parents_unqueued(chara) && TObjColli::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
             spawn_particle_effect(&point, 57);
             emitter = spawn_particle_effect(&point, 26);

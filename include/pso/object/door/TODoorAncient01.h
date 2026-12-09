@@ -2,12 +2,12 @@
 #define PSO_OBJECT_DOOR_TODOORANCIENT01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 // The ruins door (bm_fe_obj_o_door01l.bml). Closed, it draws its frame and
 // three glowing panels by hand; opening and closing play its motion. The
 // texture list follows the lock: [0] locked, [1] unlocked.
-class TODoorAncient01 : public TODoorBase {
+class TODoorAncient01 : public TODoor {
 public:
     TODoorAncient01(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorAncient01();

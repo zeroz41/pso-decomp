@@ -2,7 +2,7 @@
 #define PSO_OBJECT_DOOR_TODOORVS2DOOR01_H
 
 #include "types.h"
-#include "pso/object/door/TODoorBase.h"
+#include "pso/object/door/TODoor.h"
 
 struct NJS_TEXLIST;
 
@@ -10,7 +10,7 @@ struct BmlResource;
 
 // The VS-mode sliding door: its six panels slide apart along x by
 // slide_offset instead of playing a motion.
-struct TODoorVS2Door01 : public TODoorBase {
+struct TODoorVS2Door01 : public TODoor {
     enum { SLIDE_DISTANCE = 19 }; // slide_offset when fully open
 
     TODoorVS2Door01(TObject *parent, ObjectSetData *set_data);

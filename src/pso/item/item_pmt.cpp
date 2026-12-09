@@ -270,7 +270,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
     s32 key[2];
     s32 pitch[2];
     u8 group = request->group;
-    TObjChara *target;
+    TObjAction *target;
     u32 mode;
     const Vec *pos;
     u16 target_id;

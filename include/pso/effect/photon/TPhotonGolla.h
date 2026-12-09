@@ -5,7 +5,7 @@
 #include "pso/effect/photon/TPhotonConcentrate.h"
 
 // Golla, the photon blast summon that fires concentrated beams at the nearest enemy in front of its owner.
-class TPhotonGolla : public TPhotonBlastSummon {
+class TPhotonGolla : public TPhotonBase {
 public:
     static const char *class_name;
 
@@ -22,11 +22,11 @@ public:
     u8 pad_15A[2];
     NJS_ARGB material_color;
     u8 pad_16C[0x30];
-    TObjChara *hit_target; // the target collect_hit_targets queued a hit on
+    TObjAction *hit_target; // the target collect_hit_targets queued a hit on
     u8 pad_1A0[4];
-    TObjCollidable *owner;
-    TObjChara *target; // the nearest enemy inside the owner's front arc
-    Vec beam_origin;   // the muzzle the beams leave from (attachment 2)
+    TObjColli *owner;
+    TObjAction *target; // the nearest enemy inside the owner's front arc
+    Vec beam_origin;    // the muzzle the beams leave from (attachment 2)
     s16 last_action;
     u8 pad_1BA[2];
     s32 is_first;

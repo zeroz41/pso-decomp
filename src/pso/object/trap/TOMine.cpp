@@ -32,7 +32,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
@@ -40,7 +40,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/trap/TOMineIcon02.h"
 #include "pso/object/trap/TOMineIcon03.h"
 #include "pso/object/trap/TOMineIcon04.h"
@@ -64,7 +64,7 @@
 #include "pso/map/area/AreaScene.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "fused.h"
 
@@ -127,14 +127,14 @@ void G_TriggerTrap_6x80::bswap() {
     bswap_16(&what);
 }
 
-int TOMineTrap::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *, const Vec *, float) {
+int TOMineTrap::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBody *, const Vec *, float) {
     if (attacker != target) {
         return 1;
     }
     return 0;
 }
 
-s32 TOMineTrap::select_melee_contact_body(TObjChara *attacker, f32) {
+s32 TOMineTrap::select_melee_contact_body(TObjAction *attacker, f32) {
     if (attacker != target) {
         return 1;
     }
@@ -185,7 +185,7 @@ s32 can_see_traps(TObjPlayer *player) {
     return player->check_flag(0x10000);
 }
 
-TOMine::TOMine(TObject *parent) : TObjChara(parent) {
+TOMine::TOMine(TObject *parent) : TObjAction(parent) {
     m_name = mine_name;
     phase = 0;
     trigger_radius = 0.0f;
@@ -304,7 +304,7 @@ void TOMine::submit_cursor_target(s32 client) {
 
 void TOMine::detonate() {
     s32 i;
-    TObjChara *obj;
+    TObjAction *obj;
     set_collision_body_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
     clear_hit_actors();
@@ -427,7 +427,7 @@ f32 TOMine::receive_direct_attack(TObjBase *player, DirectAttackPayload payload,
         return 0.0f;
     }
     locally_controlled = 0;
-    if ((player->get_entity_id() < 4U) && ((TObjChara *)player)->is_locally_controlled()) {
+    if ((player->get_entity_id() < 4U) && ((TObjAction *)player)->is_locally_controlled()) {
         locally_controlled = 1;
     }
     if (locally_controlled != 0) {
@@ -446,7 +446,7 @@ f32 TOMine::receive_direct_attack(TObjBase *player, DirectAttackPayload payload,
     return 0.0f;
 }
 
-f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
+f32 TOMine::receive_weapon_special_attack(TObjAction *player, CollisionBody *) {
     if (is_target_in_list(player) == 1) {
         return 0.0f;
     }
@@ -456,7 +456,7 @@ f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
     return 0.0f;
 }
 
-f32 TOMine::receive_physical_attack(TObjChara *, f32) {
+f32 TOMine::receive_physical_attack(TObjAction *, f32) {
     QuestObjectEntry saved;
     if ((this->entity_id >= FIRST_OBJECT_ID) && (this->set_entry != NULL) &&
         (access_object_saved_state(&saved, 1) != 0)) {
@@ -574,7 +574,7 @@ void TOMine::spawn_disp_objects() {
     }
 }
 
-s32 TOMine::select_melee_contact_body(TObjChara *attacker, f32) {
+s32 TOMine::select_melee_contact_body(TObjAction *attacker, f32) {
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
@@ -587,7 +587,7 @@ s32 TOMine::select_melee_contact_body(TObjChara *attacker, f32) {
     return 0;
 }
 
-int TOMine::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *, const Vec *, float) {
+int TOMine::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBody *, const Vec *, float) {
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
@@ -604,11 +604,11 @@ void TOMine::vfunc_79() {}
 
 void TOMine::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-s32 TOMine::try_start_action(TObjChara *, s32, f32) {
+s32 TOMine::try_start_action(TObjAction *, s32, f32) {
     return 1;
 }
 
-s32 TOMine::roll_physical_accuracy(TObjChara *, s32, f32) {
+s32 TOMine::roll_physical_accuracy(TObjAction *, s32, f32) {
     return 1;
 }
 
@@ -769,7 +769,7 @@ void TOMineTrap::destroy_matching_traps() {
 }
 
 void TOMineTrap::run_task() {
-    TObjChara *attacker;
+    TObjAction *attacker;
     TObjPlayer *p;
     s32 i;
     u16 id;
@@ -799,7 +799,8 @@ void TOMineTrap::run_task() {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
+            if (p == NULL || p == (TObjAction *)this ||
+                p->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
                 continue;
             }
             if (p->alt_room != alt_room && p->room != room && p->room != alt_room) {
@@ -813,7 +814,7 @@ void TOMineTrap::run_task() {
                 continue;
             }
             if (id < FIRST_ENEMY_ID) {
-                TObjChara *chara = p;
+                TObjAction *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
                     if (!chara->is_remotely_controlled()) {
@@ -874,7 +875,7 @@ void TOMineTrap::set_triggered() {
 }
 
 s32 TOMineTrap::find_target_in_range() {
-    TObjChara *actor;
+    TObjAction *actor;
     s32 i;
     u16 id;
 
@@ -944,7 +945,7 @@ void TOMineTrap::spawn_blast_particle() {
     }
 }
 
-f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
+f32 TOMineTrap::receive_physical_attack(TObjAction *attacker, f32) {
     switch (mode) {
     case MODE_WAIT:
     case MODE_UNUSED:
@@ -1039,7 +1040,7 @@ const char *TOMineTrap::get_name() {
     return name;
 }
 
-s32 TOMineTrap::show_owner_message(TObjChara *player) {
+s32 TOMineTrap::show_owner_message(TObjAction *player) {
     const char *name;
     TObjPlayer *p;
     if (player != NULL && is_technique_ready()) {

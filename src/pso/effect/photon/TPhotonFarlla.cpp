@@ -22,7 +22,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/TObjBase.h"
@@ -53,9 +53,9 @@ void destroy_farlla_photon_blast_model(void) {
     farlla_photon_blast_model_buffers = NULL;
 }
 
-TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
+TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBase() {
     Vec pos;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     m_name = class_name;
     blast_kind = PHOTON_BLAST_FARLLA;
     VecCopy(&position, &params->position);
@@ -134,7 +134,7 @@ void TPhotonFarlla::run_task() {
     Vec flash_pos;
     f32 alpha;
     s32 now;
-    TObjCollidable *owner_object;
+    TObjColli *owner_object;
     frame += 1;
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
@@ -221,7 +221,7 @@ void TPhotonFarlla::render() {
 
 void TPhotonFarlla::collect_hit_targets() {
     s32 i;
-    TObjChara *candidate;
+    TObjAction *candidate;
     clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {

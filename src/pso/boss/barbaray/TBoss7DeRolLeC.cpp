@@ -113,7 +113,7 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/ChunkModelDraw.h>
 
@@ -133,7 +133,7 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 #include "pso/camera/TCameraScripted.h"
 #include "pso/object/TObjControl.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/model_render_state.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/boss/barbaray/TBoss7BodyBreakUp.h"

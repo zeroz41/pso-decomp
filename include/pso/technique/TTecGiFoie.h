@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TTECGIFOIE_H
 
 #include "types.h"
-#include "pso/technique/TTecCircle.h"
+#include "pso/technique/TTecBomb.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>
@@ -29,11 +29,11 @@ public:
 
 LAYOUT_ASSERT(TTecGiFoieFlame_size, sizeof(TTecGiFoieFlame) == 0x4C);
 
-struct TTecGiFoie : public TTecCircle {
+struct TTecGiFoie : public TTecBomb {
     static const char *name;
     TTecGiFoie(TObjBase *source, Vec *origin, s32 level);
     virtual ~TTecGiFoie();
-    virtual void apply_to_target(TObjChara *);
+    virtual void apply_to_target(TObjAction *);
     virtual void run_task();
     TTecGiFoieFlame *orbits[3]; // one flame per orbit, orbit_counts[band] of them
     u16 hitIds[32];             // entity ids apply_to_target has already hit

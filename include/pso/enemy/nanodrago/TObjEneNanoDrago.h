@@ -78,9 +78,9 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
     void capture_beam_origins();
-    void add_target_in_front_arc(TObjChara *candidate);
+    void add_target_in_front_arc(TObjAction *candidate);
     void update_fade_in_state();
-    void trigger_hit_camera_shake(TObjChara *victim);
+    void trigger_hit_camera_shake(TObjAction *victim);
     void request_growth();
     void spawn_beam_particle(s32 index);
     void find_open_direction(Vec *direction);

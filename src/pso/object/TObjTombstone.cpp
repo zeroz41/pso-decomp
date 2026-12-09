@@ -33,7 +33,7 @@
 #include "pso/render/GinjaUvScroll.h"
 #include <ginja/DebugFont.h>
 #include "pso/quest/challenge/TChallenge4P.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
@@ -104,7 +104,7 @@ void TObjTombstone::destroy() {
     }
 }
 
-TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRecord *src) : TObjCollidable(parent) {
+TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRecord *src) : TObjColli(parent) {
     this->m_name = tombstone_class_name;
     if (tombstone_shared_resource_object == NULL) {
         return;
@@ -118,7 +118,7 @@ TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRec
 }
 
 // Spawns the tombstone from a short spot record (TObjTombstone::create_tombstone).
-TObjTombstone::TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) : TObjCollidable(parent) {
+TObjTombstone::TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) : TObjColli(parent) {
     TObjTombstoneRecord record;
     this->m_name = tombstone_class_name;
     if (tombstone_shared_resource_object == NULL) {

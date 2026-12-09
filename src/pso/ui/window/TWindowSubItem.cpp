@@ -33,7 +33,7 @@
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/ui/city/TShopArmorListWindow.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/window/ItemListRow.h"
 #include "pso/ui/window/TWindowMainMenu.h"

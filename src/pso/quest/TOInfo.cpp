@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraFollow.h"
@@ -25,7 +25,7 @@ void CursorAction::set_talk() {
     kind = CURSOR_ACTION_TALK;
 }
 
-TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
+TOInfo::TOInfo(TObject *parent) : TOBase(parent) {
     switch_id = -1;
     activation = 0;
     object_state = STATE_WAIT;
@@ -37,9 +37,9 @@ TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
     visible = 1;
 }
 
-TOQuestTalkBase::~TOQuestTalkBase() {}
+TOInfo::~TOInfo() {}
 
-void TOQuestTalkBase::render() {
+void TOInfo::render() {
     visible = update_object_view_visibility(view_range, model_radius);
     if (visible == 1) {
         push_matrix();
@@ -59,7 +59,7 @@ void TOQuestTalkBase::render() {
     }
 }
 
-void TOQuestTalkBase::run_task() {
+void TOInfo::run_task() {
     TObjPlayer *player;
     f32 frame;
     f32 end;
@@ -122,7 +122,7 @@ void TOQuestTalkBase::run_task() {
 
 // Set entry params: 4 the switch (-1 a nearby player, above 0xFF never), 5 the
 // script id, 6 the quest label.
-s32 TOQuestTalkBase::read_set_params() {
+s32 TOInfo::read_set_params() {
     switch_id = set_params[0];
     if (switch_id > 0xFF) {
         activation = 0;
@@ -136,21 +136,21 @@ s32 TOQuestTalkBase::read_set_params() {
     return switch_id;
 }
 
-void TOQuestTalkBase::set_script_id(s32 id) {
+void TOInfo::set_script_id(s32 id) {
     if (id < 0) {
         id = 0;
     }
     script_id = id;
 }
 
-void TOQuestTalkBase::set_quest_label(s32 label) {
+void TOInfo::set_quest_label(s32 label) {
     if (label < 0) {
         label = 0;
     }
     quest_label = label;
 }
 
-s32 TOQuestTalkBase::update_active_state() {
+s32 TOInfo::update_active_state() {
     switch (activation) {
     case 1:
         if (is_any_player_within_radius_xz(4900.0f)) {
@@ -170,7 +170,7 @@ s32 TOQuestTalkBase::update_active_state() {
     return active;
 }
 
-void TOQuestTalkBase::interact(u16 client) {
+void TOInfo::interact(u16 client) {
     TObjPlayer *player;
     if (quest_label > 0) {
         if (client == local_client_id) {
@@ -187,8 +187,8 @@ void TOQuestTalkBase::interact(u16 client) {
     }
 }
 
-void TOQuestTalkBase::apply_saved_state(QuestObjectEntry *state, s32) {
+void TOInfo::apply_saved_state(QuestObjectEntry *state, s32) {
     object_state = state->flags;
 }
 
-void TOQuestTalkBase::update_demo() {}
+void TOInfo::update_demo() {}

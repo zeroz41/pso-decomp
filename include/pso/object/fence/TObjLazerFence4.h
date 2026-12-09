@@ -9,7 +9,7 @@
 struct NJS_OBJECT;
 struct GinjaModel;
 
-struct TObjLazerFence4 : public TObjCollidable {
+struct TObjLazerFence4 : public TObjColli {
     TObjLazerFence4(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLazerFence4();
     void wait_for_switch();

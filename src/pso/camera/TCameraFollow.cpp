@@ -22,7 +22,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"

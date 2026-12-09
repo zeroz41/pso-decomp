@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
-class TObjContainerIdoBase : public TObjCollidable {
+class TObjContainerIdoBase : public TObjColli {
 public:
     TObjContainerIdoBase(TObject *parent);
     virtual ~TObjContainerIdoBase();

@@ -33,7 +33,7 @@ BmlResourceDescriptor bm_fs_obj_kurage_resource_descriptor = {
 const char *kurage_class_name = "TOKurage";
 BmlResource *kurage_bml_resource;
 
-TOKurage::TOKurage(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+TOKurage::TOKurage(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = kurage_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(kurage_bml_resource, 0);

@@ -28,7 +28,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/technique/TTecReverserEff.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerActionPaletteState.h"
@@ -65,7 +65,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/weapon/TItemWeaponHeavenPunisher.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/trap/TOMineTrap.h"
@@ -85,6 +85,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
+#include "pso/system/KeyboardKey.h"
 
 extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);
@@ -226,8 +227,8 @@ void TObjPlayer::update_lobby_chair_controls() {
     f32 amount;
     if (!this->is_controls_locked() && this->phase != 0 &&
         (this->pad_binding.is_button_pressed(BUTTON_B) ||
-         (!this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
-         (this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x18)))) {
+         (!this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_U)) ||
+         (this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_I)))) {
         this->run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
         return;
     }
@@ -298,153 +299,153 @@ s16 TObjPlayer::select_idle_action() {
         return -1;
     }
     if ((get_player_action_provider_selector() == 0) && TFontSmallLobby::is_current_area_lobby()) {
-        if ((is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
+        if ((is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_U)) ||
             (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
              pad_binding.is_button_pressed(BUTTON_A))) {
             return action_provider->get_chair_sit_action();
         }
-        if ((is_keyboard_control_held() && keyboard_is_key_down(0x18)) ||
+        if ((is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_I)) ||
             (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
              pad_binding.is_button_pressed(BUTTON_B))) {
             return action_provider->get_alt_chair_sit_action();
         }
         if (is_keyboard_control_held()) {
-            if (keyboard_is_key_down(0x40)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F1)) {
                 return action_provider->get_knockdown_action();
             }
-            if (keyboard_is_key_down(0x41)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F2)) {
                 return action_provider->get_hurt_action();
             }
-            if (keyboard_is_key_down(0x42)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F3)) {
                 return action_provider->get_interact_action();
             }
-            if (keyboard_is_key_down(0x43)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F4)) {
                 return action_provider->get_use_item_action();
             }
-            if (keyboard_is_key_down(0x44)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F5)) {
                 return action_provider->get_key_f5_action();
             }
-            if (keyboard_is_key_down(0x45)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F6)) {
                 return action_provider->get_key_f6_action();
             }
-            if (keyboard_is_key_down(0x46)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F7)) {
                 return action_provider->get_key_f7_action();
             }
-            if (keyboard_is_key_down(0x47)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F8)) {
                 return action_provider->get_key_f8_action();
             }
-            if (keyboard_is_key_down(0x48)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F9)) {
                 return action_provider->get_key_f9_action();
             }
-            if (keyboard_is_key_down(0x49)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F10)) {
                 return action_provider->get_key_f10_action();
             }
-            if (keyboard_is_key_down(0x4A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F11)) {
                 return action_provider->get_key_f11_action();
             }
-            if (keyboard_is_key_down(0x4B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F12)) {
                 return action_provider->get_key_f12_action();
             }
-            if (keyboard_is_key_down(0x1C)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_M)) {
                 return action_provider->get_death_action();
             }
-            if (keyboard_is_key_down(0x2E)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_5)) {
                 return action_provider->get_lock_on_idle_action();
             }
-            if (keyboard_is_key_down(0x2F)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_6)) {
                 return action_provider->get_key_6_action();
             }
-            if (keyboard_is_key_down(0x30)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_7)) {
                 return action_provider->get_key_7_action();
             }
-            if (keyboard_is_key_down(0x31)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_8)) {
                 return action_provider->get_key_8_action();
             }
-            if (keyboard_is_key_down(0x32)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_9)) {
                 return action_provider->get_key_9_action();
             }
-            if (keyboard_is_key_down(0x33)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_0)) {
                 return action_provider->get_key_0_action();
             }
-            if (keyboard_is_key_down(0x17)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_H)) {
                 return action_provider->get_key_h_action();
             }
-            if (keyboard_is_key_down(0x11)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_B)) {
                 return action_provider->get_key_b_action();
             }
-            if (keyboard_is_key_down(0x1E)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_O)) {
                 return action_provider->get_key_o_action();
             }
-            if (keyboard_is_key_down(0x1D)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_N)) {
                 return action_provider->get_key_n_action();
             }
-            if (keyboard_is_key_down(0x20)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Q)) {
                 return action_provider->get_key_q_action();
             }
-            if (keyboard_is_key_down(0x19)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_J)) {
                 return action_provider->get_key_j_action();
             }
-            if (keyboard_is_key_down(0x21)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_R)) {
                 return action_provider->get_key_r_action();
             }
-            if (keyboard_is_key_down(0x1A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_K)) {
                 return action_provider->get_key_k_action();
             }
-            if (keyboard_is_key_down(0x26)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_W)) {
                 return action_provider->get_key_w_action();
             }
-            if (keyboard_is_key_down(0x22)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_S)) {
                 return action_provider->get_key_s_action();
             }
-            if (keyboard_is_key_down(0x23)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_T)) {
                 return action_provider->get_key_t_action();
             }
-            if (keyboard_is_key_down(0x12)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_C)) {
                 return action_provider->get_key_c_action();
             }
-            if (keyboard_is_key_down(0x13)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_D)) {
                 return action_provider->get_key_d_action();
             }
-            if (keyboard_is_key_down(0x15)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_F)) {
                 return action_provider->get_key_f_action();
             }
-            if (keyboard_is_key_down(0x16)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_G)) {
                 return action_provider->get_key_g_action();
             }
-            if (keyboard_is_key_down(0x28)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Y)) {
                 return action_provider->get_key_y_action();
             }
-            if (keyboard_is_key_down(0x1F)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_P)) {
                 return action_provider->get_key_p_action();
             }
-            if (keyboard_is_key_down(0x10)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_A)) {
                 return action_provider->get_key_a_action();
             }
-            if (keyboard_is_key_down(0x14)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_E)) {
                 return action_provider->get_key_e_action();
             }
-            if (keyboard_is_key_down(0x29)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_Z)) {
                 return action_provider->get_key_z_action();
             }
-            if (keyboard_is_key_down(0x27)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_X)) {
                 return action_provider->get_key_x_action();
             }
-            if (keyboard_is_key_down(0x25)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_V)) {
                 return action_provider->get_key_v_action();
             }
-            if (keyboard_is_key_down(0x1B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_L)) {
                 return action_provider->get_key_l_action();
             }
-            if (keyboard_is_key_down(0x2A)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_1)) {
                 return action_provider->get_key_1_action();
             }
-            if (keyboard_is_key_down(0x2B)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_2)) {
                 return action_provider->get_key_2_action();
             }
-            if (keyboard_is_key_down(0x2C)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_3)) {
                 return action_provider->get_key_3_action();
             }
-            if (keyboard_is_key_down(0x2D)) {
+            if (keyboard_is_key_down(KEYBOARD_KEY_4)) {
                 return action_provider->get_key_4_action();
             }
         }
@@ -686,7 +687,7 @@ void TObjPlayer::run_off_floor_state_phase(s16 phase) {
 #define CAT2(a, b) a##b
 #define CAT(a, b)  CAT2(a, b)
 
-void TObjPlayer::start_action_21() {
+void TObjPlayer::enter_set_position_action() {
     this->action_state = PLAYER_ACTION_SET_POSITION;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     cleanup_idle_entry();
@@ -697,7 +698,7 @@ void TObjPlayer::start_action_21() {
     if (this->is_locally_controlled()) {
         this->play_sound_if_on_floor(0x40003206);
     }
-    this->phase = 1;
+    this->phase = WARP_PHASE_WAIT_INACTIVE;
     this->set_action_state(PLAYER_ACTION_SET_POSITION, this->get_idle_animation());
 }
 
@@ -733,7 +734,7 @@ void TObjPlayer::send_position_update() {
     }
 }
 
-void TObjPlayer::handle_warp_phase(s16 phase) {
+void TObjPlayer::run_set_position_action_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
         warp_phase7_nop();
@@ -742,7 +743,7 @@ void TObjPlayer::handle_warp_phase(s16 phase) {
         warp_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->check_state_dead();
+        this->send_position_when_warp_done();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
         warp_phase8_nop();
@@ -751,13 +752,13 @@ void TObjPlayer::handle_warp_phase(s16 phase) {
         this->send_position_update();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->start_action_21();
+        this->enter_set_position_action();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         this->update_warp_relocation();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        this->init_flags_vec4();
+        this->restore_after_warp();
         break;
     }
 }
@@ -775,7 +776,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
     }
 }
 
-void TObjPlayer::init_flags_vec4() {
+void TObjPlayer::restore_after_warp() {
     set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_fade_color();
 }
@@ -787,12 +788,12 @@ void TObjPlayer::update_warp_relocation() {
     s32 temp;
 
     switch (this->phase) {
-    case 0:
+    case WARP_PHASE_FADE_OUT:
         fade_out_alpha = this->render_material_state.fade_color.a;
         fade_out_alpha -= 0.1f;
         if (fade_out_alpha < 0.0f) {
             fade_out_alpha = 0.0f;
-            this->phase = 3;
+            this->phase = WARP_PHASE_FADE_IN;
             this->rotation.y = intra_map_warp.yaw;
             this->set_position_from(&intra_map_warp.destination);
             refresh_equipment_slot();
@@ -809,44 +810,44 @@ void TObjPlayer::update_warp_relocation() {
         }
         this->render_material_state.fade_color.a = fade_out_alpha;
         break;
-    case 1:
+    case WARP_PHASE_WAIT_INACTIVE:
         if (this->is_inactive()) {
-            this->phase = 2;
+            this->phase = WARP_PHASE_APPEAR_DELAY;
             intra_map_warp.timer = 4;
         }
         break;
-    case 4:
+    case WARP_PHASE_DONE:
         break;
-    case 2:
+    case WARP_PHASE_APPEAR_DELAY:
         temp = intra_map_warp.timer - 1;
         intra_map_warp.timer = temp;
         if (temp <= 0) {
-            this->phase = 3;
+            this->phase = WARP_PHASE_FADE_IN;
             clear_hidden();
             if (is_on_current_floor()) {
                 spawn_appearance_effect(get_entity_id());
             }
         }
         break;
-    case 3:
+    case WARP_PHASE_FADE_IN:
         this->clear_flag_4000();
         fade_in_alpha = this->render_material_state.fade_color.a;
         fade_in_alpha += 0.1f;
         if (fade_in_alpha >= 1.0f) {
             fade_in_alpha = 1.0f;
-            this->phase = 4;
+            this->phase = WARP_PHASE_DONE;
         }
         this->render_material_state.fade_color.a = fade_in_alpha;
         break;
     }
 }
 
-void TObjPlayer::set_dead_state() {
+void TObjPlayer::enter_warp_action() {
     this->action_state = PLAYER_ACTION_WARP;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     clear_velocity();
     clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-    this->phase = 0;
+    this->phase = WARP_PHASE_FADE_OUT;
     this->play_sound_if_on_floor(0x40003205);
     this->set_action_state(PLAYER_ACTION_WARP, this->get_idle_animation());
 }
@@ -882,8 +883,8 @@ void TObjPlayer::send_warp_position() {
 
 void TObjPlayer::warp_phase8_nop() {}
 
-void TObjPlayer::check_state_dead() {
-    if (this->phase == 4) {
+void TObjPlayer::send_position_when_warp_done() {
+    if (this->phase == WARP_PHASE_DONE) {
         send_current_position();
     }
 }
@@ -901,7 +902,7 @@ void TObjPlayer::run_warp_action_phase(s16 phase) {
         warp_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        check_state_dead();
+        send_position_when_warp_done();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
         warp_phase8_nop();
@@ -910,13 +911,13 @@ void TObjPlayer::run_warp_action_phase(s16 phase) {
         send_warp_position();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->set_dead_state();
+        this->enter_warp_action();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         update_warp_relocation();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        this->init_flags_vec4();
+        this->restore_after_warp();
         break;
     }
 }
@@ -1484,11 +1485,11 @@ void TObjPlayer::update_death_pose() {
 }
 
 void TObjPlayer::enter_death_state() {
-    TObjCollidable *entity;
+    TObjColli *entity;
     u32 entity_id;
     u32 other;
     u16 killer;
-    TObjCollidable *culprit;
+    TObjColli *culprit;
     CharacterSaveRecord *character_save_record;
     CharacterSaveRecord *save_record;
     this->action_state = PLAYER_ACTION_DEATH;
@@ -1654,7 +1655,7 @@ void TObjPlayer::exit_fall_reaction() {
 void TObjPlayer::update_fall_reaction() {
     f32 frame_timer;
     switch (this->phase) {
-    case 0:
+    case KNOCKDOWN_PHASE_FALL:
         if (is_passing_frame(10.0f)) {
             if (classify_action_state() == 2) {
                 this->play_sound_if_on_floor(0x40002320);
@@ -1663,19 +1664,19 @@ void TObjPlayer::update_fall_reaction() {
             }
         }
         if (this->motion_flags & MOTION_HELD) {
-            this->phase = 1;
+            this->phase = KNOCKDOWN_PHASE_DOWN;
             this->frame_timer = 30.0f;
         }
         break;
-    case 1:
+    case KNOCKDOWN_PHASE_DOWN:
         frame_timer = this->frame_timer - 1.0f;
         this->frame_timer = frame_timer;
         if (frame_timer < 0.0f) {
-            this->phase = 2;
+            this->phase = KNOCKDOWN_PHASE_GET_UP;
             this->requested_action = get_stand_up_action();
         }
         break;
-    case 2:
+    case KNOCKDOWN_PHASE_GET_UP:
         break;
     }
     this->damp_planar_velocity();
@@ -1687,7 +1688,7 @@ void TObjPlayer::update_fall_reaction() {
     }
 }
 
-void TObjPlayer::start_action_0e() {
+void TObjPlayer::enter_fall_reaction() {
     Vec saved_velocity;
 
     VecCopy(&saved_velocity, &this->velocity);
@@ -1698,9 +1699,9 @@ void TObjPlayer::start_action_0e() {
     this->clear_actor_flags(0x10000);
     this->play_sound_if_on_floor(0x4000AD13);
     if (this->is_remotely_controlled()) {
-        this->TObjChara::trigger_switch_attack(this->get_center());
+        this->TObjAction::trigger_switch_attack(this->get_center());
     }
-    this->phase = 0;
+    this->phase = KNOCKDOWN_PHASE_FALL;
     this->set_action_state(PLAYER_ACTION_KNOCKED_DOWN, this->get_action_animation());
 }
 
@@ -1754,14 +1755,14 @@ void TObjPlayer::fall_reaction_phase8_nop() {}
 
 void TObjPlayer::complete_fall_reaction() {
     switch (this->phase) {
-    case 1:
+    case KNOCKDOWN_PHASE_DOWN:
         if (((s16)this->requested_action == this->get_action_animation()) && (this->motion_flags & MOTION_HELD) &&
             this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             death_flags.set(1);
             run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_REQUEST);
         }
         break;
-    case 2:
+    case KNOCKDOWN_PHASE_GET_UP:
         if (this->motion_flags & MOTION_HELD) {
             this->protection.set_frames(get_getup_protection_ticks());
             send_current_position();
@@ -1796,7 +1797,7 @@ void TObjPlayer::run_fall_reaction_phase(s16 phase) {
         begin_fall_reaction();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        start_action_0e();
+        enter_fall_reaction();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
         update_fall_reaction();
@@ -1836,7 +1837,7 @@ void TObjPlayer::start_hurt_reaction() {
     }
     this->play_sound_if_on_floor(0x4000AD12);
     if (this->is_remotely_controlled()) {
-        this->TObjChara::trigger_switch_attack(this->get_center());
+        this->TObjAction::trigger_switch_attack(this->get_center());
     }
     this->clear_actor_flags(0x10000);
     this->set_action_state(PLAYER_ACTION_HURT, this->call_model_m24());
@@ -2386,12 +2387,12 @@ void TObjPlayer::exit_photon_blast_action() {
 void TObjPlayer::update_photon_blast_action() {
     this->rotation.y = lerp_angle_half((int)(this->rotation.y), (int)(this->target_heading));
     switch (this->phase) {
-    case 2:
-    case 4:
+    case PHOTON_BLAST_PHASE_RELEASE:
+    case PHOTON_BLAST_PHASE_LAUNCHED:
         break;
-    case 0:
+    case PHOTON_BLAST_PHASE_WIND_UP:
         if (is_passing_frame(get_photon_blast_hold_frame())) {
-            this->phase = 1;
+            this->phase = PHOTON_BLAST_PHASE_HOLD;
             this->motion_flags = (s32)((this->motion_flags) | MOTION_PAUSED);
             this->photon_blast_gauge.set_countdown(
                 (int)(*((s16 *)(((s8 *)get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())) + 0x12))));
@@ -2399,7 +2400,7 @@ void TObjPlayer::update_photon_blast_action() {
         }
         play_persistent_sound(0x4002A823, this, NULL, 0, 0);
         break;
-    case 1:
+    case PHOTON_BLAST_PHASE_HOLD:
         this->frame = (f32)((this->frame) + this->photon_blast_gauge.get_frame_step());
         if (this->photon_blast_gauge.get_frame_step() > 0.0f) {
             if ((this->frame) >= this->get_photon_blast_upper_bound()) {
@@ -2410,15 +2411,15 @@ void TObjPlayer::update_photon_blast_action() {
         }
         this->photon_blast_gauge.decrement_countdown();
         if (this->photon_blast_gauge.get_countdown() < 0) {
-            this->phase = 2;
+            this->phase = PHOTON_BLAST_PHASE_RELEASE;
             this->motion_flags = (s32)((this->motion_flags) & ~MOTION_PAUSED);
             this->photon_blast_gauge.set_complete_threshold(this->get_photon_blast_complete_threshold());
         }
         play_persistent_sound(0x4002A823, this, NULL, 0, 0);
         break;
-    case 3:
+    case PHOTON_BLAST_PHASE_WAIT_LAUNCH:
         if (this->photon_blast_gauge.is_blast_launched()) {
-            this->phase = 4;
+            this->phase = PHOTON_BLAST_PHASE_LAUNCHED;
             this->clear_state_flags(0x80);
             this->resume_motion();
             this->update_active_instance(this->photon_blast_gauge.get_valid_index());
@@ -2433,7 +2434,7 @@ void TObjPlayer::update_photon_blast_action() {
 void TObjPlayer::enter_photon_blast_action() {
     PhotonBlastTarget *slot;
     u16 id;
-    TObjCollidable *actor;
+    TObjColli *actor;
     this->action_state = PLAYER_ACTION_PHOTON_BLAST;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     slot = this->photon_blast_gauge.get_target(0);
@@ -2458,7 +2459,7 @@ void TObjPlayer::enter_photon_blast_action() {
     } else {
         this->play_sound_if_on_floor(0x22322);
     }
-    this->phase = 0;
+    this->phase = PHOTON_BLAST_PHASE_WIND_UP;
     this->set_action_state(PLAYER_ACTION_PHOTON_BLAST, this->query_equip());
     this->set_state_flags(0x80);
     start_photon_blast(this->photon_blast_gauge.get_valid_index(), (u16)this->get_entity_id());
@@ -2528,23 +2529,23 @@ void TObjPlayer::prepare_photon_blast_action() {
     }
 }
 
-void TObjPlayer::update_band_state() {
-    if ((s16)this->phase == 2) {
+void TObjPlayer::pause_at_photon_blast_release() {
+    if ((s16)this->phase == PHOTON_BLAST_PHASE_RELEASE) {
         if (is_passing_frame(this->photon_blast_gauge.get_dist())) {
-            this->phase = 3;
+            this->phase = PHOTON_BLAST_PHASE_WAIT_LAUNCH;
             pause_motion();
         }
     }
 }
 
-void TObjPlayer::update_target_approach() {
+void TObjPlayer::send_photon_blast_at_release() {
     if (this->motion_flags & MOTION_HELD) {
         send_current_position();
         return;
     }
-    if ((s16)this->phase == 2) {
+    if ((s16)this->phase == PHOTON_BLAST_PHASE_RELEASE) {
         if (is_passing_frame(this->photon_blast_gauge.get_dist())) {
-            this->phase = 3;
+            this->phase = PHOTON_BLAST_PHASE_WAIT_LAUNCH;
             pause_motion();
             send_6x37_photon_blast();
         }
@@ -2566,10 +2567,10 @@ void TObjPlayer::dispatch_photon_blast_action(s16 phase) {
         photon_blast_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->update_target_approach();
+        this->send_photon_blast_at_release();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        this->update_band_state();
+        this->pause_at_photon_blast_release();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->prepare_photon_blast_action();
@@ -2612,7 +2613,7 @@ void handle_6x33_revive_player(game_subcommand *subcommand) {
 
 void send_6x33_revive_player(u16 client_id, u16 target_id) {
     G_RevivePlayer_6x33 pkt;
-    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
+    TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
     if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
         pkt.header.client_id = client_id;
@@ -2662,13 +2663,13 @@ inline void start_technique_cast_from_packet(TObjPlayer *p, s32 t, s8 lvl) {
     case TECHNIQUE_RESTA:
     case TECHNIQUE_ANTI:
         p->technique_state.set_technique_state(calc_technique_parameters(t, lvl, p->get_entity_id())->duration);
-        p->phase = 4;
+        p->phase = TObjPlayer::TECHNIQUE_CAST_PHASE_LAUNCHED;
         launch_technique(t, lvl, p);
         return;
     }
     if (!p->check_flag_4() && p->m_up == tl_03) {
         p->technique_state.set_technique_state(calc_technique_parameters(t, lvl, p->get_entity_id())->duration);
-        p->phase = 4;
+        p->phase = TObjPlayer::TECHNIQUE_CAST_PHASE_LAUNCHED;
         launch_technique(t, lvl, p);
     }
 }
@@ -2715,7 +2716,7 @@ void TObjPlayer::pay_tp_and_send_6x48_cast() {
     if (this->is_item_area_enabled_here()) {
         if (this == 0 || !this->is_remotely_controlled()) {
             G_CastTechniqueComplete_6x48 pkt;
-            this->phase = 4;
+            this->phase = TECHNIQUE_CAST_PHASE_LAUNCHED;
             tech = this->technique_state.get_technique_id();
             this->tp -=
                 calc_technique_parameters(tech, this->technique_state.get_castable_technique_level(), get_entity_id())
@@ -2780,11 +2781,11 @@ void TObjPlayer::update_technique_cast() {
     cast_record = get_cast_motion_record();
     phase = this->phase;
     switch (phase) {
-    case 3:
-    case 5:
+    case TECHNIQUE_CAST_PHASE_WAIT_LAUNCH:
+    case TECHNIQUE_CAST_PHASE_DONE:
         break;
-    case 0:
-        this->phase = 1;
+    case TECHNIQUE_CAST_PHASE_START:
+        this->phase = TECHNIQUE_CAST_PHASE_CHARGE;
         this->set_state_flags(0x80);
         create_technique_charge_light((s16)(technique_state.get_technique_id()), this);
         technique_state.set_technique_state(calc_technique_parameters(technique_state.get_technique_id(),
@@ -2793,7 +2794,7 @@ void TObjPlayer::update_technique_cast() {
                                                 ->charge_speed);
         technique_state.set_charge_step(0.05f);
         break;
-    case 1:
+    case TECHNIQUE_CAST_PHASE_CHARGE:
         if (!this->test_motion_blending()) {
             this->motion_flags = (s32)(this->motion_flags | MOTION_PAUSED);
             this->frame = (f32)(this->frame + technique_state.get_charge_step());
@@ -2807,13 +2808,13 @@ void TObjPlayer::update_technique_cast() {
         }
         technique_state.decrement_state();
         if (technique_state.get_state() < 0) {
-            this->phase = 2;
+            this->phase = TECHNIQUE_CAST_PHASE_RELEASE;
             this->motion_flags = (s32)(this->motion_flags & ~MOTION_PAUSED);
         }
         break;
-    case 2:
+    case TECHNIQUE_CAST_PHASE_RELEASE:
         if (this->is_passing_frame(cast_record->release_frame)) {
-            this->phase = 3;
+            this->phase = TECHNIQUE_CAST_PHASE_WAIT_LAUNCH;
             this->clear_state_flags(0x80);
             pause_motion();
             if (!this->is_remotely_controlled()) {
@@ -2821,10 +2822,10 @@ void TObjPlayer::update_technique_cast() {
             }
         }
         break;
-    case 4:
+    case TECHNIQUE_CAST_PHASE_LAUNCHED:
         technique_state.decrement_state();
         if (technique_state.get_state() < 0) {
-            this->phase = 5;
+            this->phase = TECHNIQUE_CAST_PHASE_DONE;
             this->requested_action = this->get_idle_animation();
             this->resume_motion();
         }
@@ -2838,7 +2839,7 @@ void TObjPlayer::update_technique_cast() {
 void TObjPlayer::enter_technique_cast() {
     PhotonBlastTarget *td;
     u16 target;
-    TObjCollidable *actor;
+    TObjColli *actor;
     action_state = PLAYER_ACTION_TECHNIQUE;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     td = technique_state.get_technique_data();
@@ -2856,7 +2857,7 @@ void TObjPlayer::enter_technique_cast() {
     }
     set_actor_flags(0x400000);
     clear_velocity();
-    phase = 0;
+    phase = TECHNIQUE_CAST_PHASE_START;
     if (is_remotely_controlled()) {
         current_action = (s16)get_no_action();
     }
@@ -2968,14 +2969,15 @@ void TObjPlayer::request_technique_cast() {
     }
 }
 
-void TObjPlayer::check_anim_done() {
-    if (((s16)this->phase == 5) && this->is_anim_finished()) {
+// The remote phase slot runs the same check as finish_technique_cast.
+void TObjPlayer::finish_technique_cast_remote() {
+    if (((s16)this->phase == TECHNIQUE_CAST_PHASE_DONE) && this->is_anim_finished()) {
         run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
 }
 
-void TObjPlayer::update_state5_action() {
-    if (((s16)this->phase == 5) && this->is_anim_finished()) {
+void TObjPlayer::finish_technique_cast() {
+    if (((s16)this->phase == TECHNIQUE_CAST_PHASE_DONE) && this->is_anim_finished()) {
         run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
 }
@@ -2995,10 +2997,10 @@ void TObjPlayer::dispatch_technique_cast_state(s16 phase) {
         technique_cast_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->update_state5_action();
+        this->finish_technique_cast();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        this->check_anim_done();
+        this->finish_technique_cast_remote();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->request_technique_cast();
@@ -3070,7 +3072,7 @@ void TObjPlayer::send_attack_stage3_request() {
     s32 heading;
     Vec *position;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
@@ -3094,13 +3096,13 @@ void TObjPlayer::send_attack_stage3_request() {
 void TObjPlayer::attack_stage3_phase8_nop() {}
 
 void TObjPlayer::finish_attack_stage3() {
-    if ((s16)this->phase == 4) {
+    if ((s16)this->phase == ATTACK_PHASE_FINISH) {
         if (this->is_anim_finished()) {
             run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
         }
     } else if (this->motion_flags & MOTION_HELD) {
         if (this->attack_state.get_flags()->test_flags_any(1)) {
-            this->phase = 4;
+            this->phase = ATTACK_PHASE_FINISH;
             this->requested_action = this->get_idle_animation();
             this->resume_motion();
         }
@@ -3199,7 +3201,7 @@ void TObjPlayer::send_attack_stage2_request() {
     s32 heading;
     Vec *position;
     s32 angle;
-    TObjChara *target;
+    TObjAction *target;
     TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
@@ -3223,7 +3225,7 @@ void TObjPlayer::send_attack_stage2_request() {
 void TObjPlayer::attack_stage2_phase8_nop() {}
 
 void TObjPlayer::finish_attack_stage2() {
-    if (this->phase == 4) {
+    if (this->phase == ATTACK_PHASE_FINISH) {
         if (is_anim_finished()) {
             run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
         }
@@ -3231,7 +3233,7 @@ void TObjPlayer::finish_attack_stage2() {
         switch (attack_state.get_validated_attack_stage()) {
         case 0:
         case 1:
-            this->phase = 4;
+            this->phase = ATTACK_PHASE_FINISH;
             resume_motion();
             this->requested_action = get_idle_animation();
             break;
@@ -3287,10 +3289,10 @@ void TObjPlayer::run_attack_stage2_phase(s16 phase) {
 void TObjPlayer::start_attack_preparation() {
     switch (this->attack_state.get_validated_attack_kind()) {
     case PLAYER_ATTACK_KIND_NORMAL:
-        this->phase = 3;
+        this->phase = ATTACK_PHASE_SWING;
         break;
     case PLAYER_ATTACK_KIND_HEAVY:
-        this->phase = 1;
+        this->phase = ATTACK_PHASE_CHARGE;
         this->set_state_flags(0x80);
         this->follow_particles.request_heavy_attack_particles();
         scratch_vec.y = scratch_vec.x = 0.0f;
@@ -3302,7 +3304,7 @@ void TObjPlayer::start_attack_preparation() {
         this->play_sound_if_on_floor(0x1AD1C);
         break;
     case PLAYER_ATTACK_KIND_SPECIAL:
-        this->phase = 1;
+        this->phase = ATTACK_PHASE_CHARGE;
         this->set_state_flags(0x80);
         dispatch_weapon_special_effect(this, NULL, NULL, 0);
         scratch_vec.y = scratch_vec.x = 0.0f;
@@ -3317,7 +3319,7 @@ void TObjPlayer::start_attack_preparation() {
 }
 
 void TObjPlayer::setup_attack_stage() {
-    this->phase = 0;
+    this->phase = ATTACK_PHASE_START;
     switch (this->attack_state.get_validated_attack_kind()) {
     case PLAYER_ATTACK_KIND_NORMAL:
         if (attack_state.get_validated_attack_stage() == 0) {
@@ -3343,7 +3345,7 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
     for (i = 0; i < count; i++) {
         u16 uid = entry->get_uid();
         s16 collider = entry->get_captured_target_collider_index();
-        TObjChara *target = resolve_hittable_target(uid, collider);
+        TObjAction *target = resolve_hittable_target(uid, collider);
         if (target == NULL) {
             continue;
         }
@@ -3585,24 +3587,24 @@ void TObjPlayer::update_attack_stage() {
 
     this->rotation.y = lerp_angle_half(this->rotation.y, this->target_heading);
     switch (this->phase) {
-    case 0:
+    case ATTACK_PHASE_START:
         this->start_attack_preparation();
-    case 1:
+    case ATTACK_PHASE_CHARGE:
         if (this->is_anim_finished()) {
-            this->phase = 2;
+            this->phase = ATTACK_PHASE_CHARGE_HOLD;
             this->pause_motion();
         }
-    case 4:
+    case ATTACK_PHASE_FINISH:
         return;
-    case 2:
+    case ATTACK_PHASE_CHARGE_HOLD:
         timer = this->attack_state.get_recovery_timer() - 1;
         if (timer < 0) {
-            this->phase = 3;
+            this->phase = ATTACK_PHASE_SWING;
             this->resume_motion();
         }
         this->attack_state.set_recovery_timer(timer);
         return;
-    case 3:
+    case ATTACK_PHASE_SWING:
         this->update_anim_action();
         this->apply_movement_if_ready();
         this->update_by_state();
@@ -3683,14 +3685,14 @@ void TObjPlayer::request_normal_attack_stage1() {
 void TObjPlayer::attack_stage1_phase8_nop() {}
 
 void TObjPlayer::finish_attack_stage1() {
-    if (this->phase == 4) {
+    if (this->phase == ATTACK_PHASE_FINISH) {
         if (is_anim_finished()) {
             run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
         }
     } else if ((this->motion_flags & MOTION_HELD) && this->attack_state.get_flags()->test_flags_any(1)) {
         switch (attack_state.get_validated_attack_stage()) {
         case 0:
-            this->phase = 4;
+            this->phase = ATTACK_PHASE_FINISH;
             resume_motion();
             this->requested_action = get_idle_animation();
             break;
@@ -4276,8 +4278,8 @@ void handle_6x3E_stop_at_position(game_subcommand *subcommand) {
     }
     p->rotation.y = m.angle;
     if (!p->is_in_tl03_state() || p->test_action_mask(PLAYER_ACTION_MASK_TECHNIQUE | PLAYER_ACTION_MASK_DEATH) ||
-        (p->test_action_mask(PLAYER_ACTION_MASK_PHOTON_BLAST) && p->phase <= 2) ||
-        (p->test_action_mask(PLAYER_ACTION_MASK_KNOCKED_DOWN) && p->phase == 0)) {
+        (p->test_action_mask(PLAYER_ACTION_MASK_PHOTON_BLAST) && p->phase <= TObjPlayer::PHOTON_BLAST_PHASE_RELEASE) ||
+        (p->test_action_mask(PLAYER_ACTION_MASK_KNOCKED_DOWN) && p->phase == TObjPlayer::KNOCKDOWN_PHASE_FALL)) {
         return;
     }
     if (m.room >= 0) {
@@ -4452,7 +4454,7 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
         run_warp_action_phase(phase);
         break;
     case PLAYER_ACTION_SET_POSITION:
-        handle_warp_phase(phase);
+        run_set_position_action_phase(phase);
         break;
     case PLAYER_ACTION_OFF_FLOOR:
         run_off_floor_state_phase(phase);

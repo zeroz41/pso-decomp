@@ -2,13 +2,13 @@
 #define PSO_OBJECT_LOBBY_TOBJWEDDINGLOBBY_H
 
 #include "types.h"
-#include "pso/object/base/TObjMapObject.h"
+#include "pso/object/base/TOBase.h"
 
 struct BmlResource;
 
 // The lobby wedding bell: shown while the LOBBY_EVENT_WEDDING theme runs,
 // its roof drawn still and the bell swinging on a looped motion.
-struct TObjWeddingLobby : public TObjMapObject {
+struct TObjWeddingLobby : public TOBase {
     TObjWeddingLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjWeddingLobby();
     s32 fade_state; // lobby_theme_fade_state

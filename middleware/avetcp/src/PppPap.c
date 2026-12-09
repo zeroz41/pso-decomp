@@ -33,17 +33,17 @@ s16 PP_pap_monitor(PppFsm *fsm, u32 timeout) {
     blocks = c->blocks;
     g = &net_thread_state;
     c->abort = 0;
-    while (c->state != 5) {
+    while (c->state != PPP_FSM_OPENED) {
         if (is_timed_out() != 0 || c->abort != 0 || blocks->phase == 4) {
             update_connection_state(c);
             update_connection_state(&c->blocks->lcp);
             c->abort = 0;
             if (ppp_auth_failed != 0) {
-                lobby_modem_error = 6;
+                lobby_modem_error = PPP_ERROR_AUTH;
             } else {
-                lobby_modem_error = 5;
+                lobby_modem_error = PPP_ERROR_LCP;
             }
-            lobby_modem_connect_state = 8;
+            lobby_modem_connect_state = PPP_LINK_FAIL;
             return -1;
         }
         if (get_remaining(timeout) != 0) {
@@ -98,7 +98,7 @@ void PP_pap_init(PppProtoBlocks *blocks) {
         fsm->max_request_attempts = fsm->proto->max_request_attempts;
         fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
         fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
-        fsm->state = 0;
+        fsm->state = PPP_FSM_CLOSED;
         fsm->retries = fsm->max_request_attempts;
         fsm->peer_attempts_left = fsm->max_peer_attempts;
         timer->callback = handle_request_timeout;
@@ -109,7 +109,7 @@ void PP_pap_init(PppProtoBlocks *blocks) {
 
 s32 PP_pap_remote(PppProtoBlocks *blocks) {
     PppFsm *fsm = &blocks->pap;
-    fsm->state = 2;
+    fsm->state = PPP_FSM_REQ_SENT;
     fsm->flags |= 0x20;
     blocks->auth_pending |= 0x20;
     return 0;
@@ -117,7 +117,7 @@ s32 PP_pap_remote(PppProtoBlocks *blocks) {
 
 void PP_pap_local(PppProtoBlocks *blocks) {
     PppFsm *fsm = &blocks->pap;
-    fsm->state = 1;
+    fsm->state = PPP_FSM_LISTEN;
     fsm->flags |= 0x10;
     blocks->auth_pending |= 0x10;
     fsm->retries = fsm->max_request_attempts;
@@ -161,7 +161,7 @@ static inline void pap_auth_done(PppFsm *self, u32 pending_bit) {
     PppProtoBlocks *link = self->blocks;
     self->flags &= ~pending_bit;
     if (!(self->flags & 0x30)) {
-        self->state = 5;
+        self->state = PPP_FSM_OPENED;
     }
     lobby_timer_stop(&self->timer);
     link->auth_pending &= ~pending_bit;
@@ -198,7 +198,7 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
         options->peer_id = NULL;
         options->password = NULL;
         connection->abort = 1;
-        self->state = 0;
+        self->state = PPP_FSM_CLOSED;
         ppp_auth_failed = 1;
         return;
     }
@@ -233,14 +233,14 @@ void PP_pap_down(PppFsm *fsm) {
     if (fsm->opts != NULL) {
         fsm->flags = 0;
         switch (fsm->state) {
-        case 0:
+        case PPP_FSM_CLOSED:
             break;
-        case 2:
+        case PPP_FSM_REQ_SENT:
             lobby_timer_stop(&fsm->timer);
-        case 1:
-        case 5:
-        case 6:
-            fsm->state = 0;
+        case PPP_FSM_LISTEN:
+        case PPP_FSM_OPENED:
+        case PPP_FSM_TERM_SENT:
+            fsm->state = PPP_FSM_CLOSED;
             break;
         }
     }

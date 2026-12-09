@@ -35,7 +35,7 @@
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/lobby/TObjGoGoBall.h"
 #include "pso/object/lobby/TGoGoBallGame.h"
 #include <stddef.h>
@@ -57,7 +57,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaDrawUtil.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
@@ -139,7 +139,7 @@ void G_GoGoBall_6x79::send() {
     send_subcommand(this);
 }
 
-TObjGoGoBall::TObjGoGoBall(TObject *parent) : TObjChara(parent) {
+TObjGoGoBall::TObjGoGoBall(TObject *parent) : TObjAction(parent) {
     throw_forward_speed = 0.0f;
     throw_up_speed = 0.0f;
     pad_398[0] = 0.0f;

@@ -9,11 +9,11 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/balclaw/TObjEneBalClaw.h"
 #include "pso/enemy/balclaw/TObjEneBalClawClaw.h"
 #include "pso/enemy/beast/TObjEneBeast.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/TObjControl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -26,7 +26,7 @@
 
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
@@ -414,21 +414,21 @@ void TObjEneBeast::select_model_record(s32 i) {
     texlist = ene_beast_bml_resource->models[i].texlist;
 }
 
-void TObjChara::init_position_vectors() {
+void TObjAction::init_position_vectors() {
     VecCopy(&prev_position, VecCopy(&move_origin, VecCopy(&move_destination, &position)));
 }
 
-void TObjEneBeastBase::request_stand_action() {
+void TObjEneZako::request_stand_action() {
     this->requested_action = 0;
 }
 
-int TObjEneBeastBase::should_run_miss_reaction() {
+int TObjEneZako::should_run_miss_reaction() {
     return 0;
 }
 
-void TObjEneBeastBase::select_post_attack_mode() {}
+void TObjEneZako::select_post_attack_mode() {}
 
-TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
+TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 i;
 
     m_name = beast_class_name;

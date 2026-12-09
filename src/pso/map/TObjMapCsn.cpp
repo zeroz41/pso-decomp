@@ -28,7 +28,7 @@ Vec map_csn_box_face_normals[8] = {
 // Collision flags by the set data's collision kind (1..5).
 s32 map_csn_collision_flag_table[5] = { 0, 0x8000, 0x8900, 0x800, 0x2000 };
 
-TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     f32 half_width;
     f32 half_depth;
     m_name = class_name;

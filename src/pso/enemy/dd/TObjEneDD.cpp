@@ -52,11 +52,11 @@ extern const f32 view_detail_near_depth = 155.0f;
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/model_render_state.h"
 
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 #include <stddef.h>
 extern "C" {
-TAttackCollider *obj_ene_dd_instance;
+TObjEneDD_Damage *obj_ene_dd_instance;
 }
 
 #include <ginja/ChunkModelDraw.h>
@@ -80,7 +80,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/network/TProtocol.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "ArrayCount.h"
@@ -102,7 +102,7 @@ int TObjEneDD::get_enemy_count() {
 }
 
 void TObjEneDD::create_instance() {
-    obj_ene_dd_instance = new TAttackCollider(NULL, NULL);
+    obj_ene_dd_instance = new TObjEneDD_Damage(NULL, NULL);
 }
 
 void TObjEneDD::release_resource() {
@@ -289,14 +289,14 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     f32 d;
     f32 best;
     s32 n;
-    TObjChara *p;
+    TObjAction *p;
     u16 result;
     s32 i;
     best = range;
     result = NO_ENTITY_ID;
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
-        p = (TObjChara *)TObjPlayer::get_player_data(i);
+        p = (TObjAction *)TObjPlayer::get_player_data(i);
         if (p->is_alive()) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
@@ -380,7 +380,7 @@ s32 TObjEneDD::collect_target_candidates(TObjEneDD *actor, f32 range) {
 u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     s32 count;
     s32 base;
-    TObjChara *p;
+    TObjAction *p;
     u16 best;
     s32 i;
     f32 d;
@@ -389,7 +389,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     base = TLobby::get_registered_player_count();
     count = get_enemy_count();
     for (i = 0; i < count; i++) {
-        p = (TObjChara *)TObjPlayer::get_player_data(base + i);
+        p = (TObjAction *)TObjPlayer::get_player_data(base + i);
         if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive()) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < range && csnLookAt(&this->body_center, &p->body_center) == 0) {
@@ -633,7 +633,7 @@ void TObjEneDD::update_local_colliders_from_world(Vec *world_points) {
     pop_matrix();
 }
 
-void TObjEneDD::set_part_position(TObjCollidable *actor, Vec *v, int i) {
+void TObjEneDD::set_part_position(TObjColli *actor, Vec *v, int i) {
     Vec *p;
     VecCopy(&actor->bodies[i].offset, v);
     p = &actor->bodies[i].center;
@@ -713,14 +713,14 @@ s32 TObjBase::is_valid_target() {
     return (u8)valid;
 }
 
-s32 TObjChara::is_target_unobstructed(const Vec *from) {
+s32 TObjAction::is_target_unobstructed(const Vec *from) {
     if (is_alive() && (csnLookAt(from, &body_center) == NULL)) {
         return 1;
     }
     return 0;
 }
 
-s32 TObjEneDD::is_target_unobstructed_from(TObjChara *target) {
+s32 TObjEneDD::is_target_unobstructed_from(TObjAction *target) {
     return target->is_target_unobstructed(&this->body_center);
 }
 
@@ -735,11 +735,11 @@ s32 TObjBase::is_alive() {
     return (u8)alive;
 }
 
-int is_target_ranger(TObjChara *target) {
+int is_target_ranger(TObjAction *target) {
     return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_RANGER) != 0;
 }
 
-int is_target_android(TObjChara *target) {
+int is_target_android(TObjAction *target) {
     return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
 }
 
@@ -789,22 +789,22 @@ void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
     emit_enemy_effect(&position, const_cast<DragonAttackParams *>(params), NULL);
 }
 
-void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
+void TObjEneDD::inflict_confusion(TObjAction *attacker, TObjAction *target) {
     DirectAttackPayload attack = { ATTACK_KIND_CONFUSE, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::inflict_poison(TObjChara *attacker, TObjChara *target) {
+void TObjEneDD::inflict_poison(TObjAction *attacker, TObjAction *target) {
     DirectAttackPayload attack = { ATTACK_KIND_POISON, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::inflict_paralysis(TObjChara *attacker, TObjChara *target) {
+void TObjEneDD::inflict_paralysis(TObjAction *attacker, TObjAction *target) {
     DirectAttackPayload attack = { ATTACK_KIND_PARALYSIS, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
+void TObjEneDD::inflict_slow(TObjAction *attacker, TObjAction *target) {
     DirectAttackPayload attack = { ATTACK_KIND_SLOW, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
@@ -1065,14 +1065,14 @@ void TObjEneDD_ST::init_float_params() {
 void TObjEneDD_ST::enemy_set_target_id(u16 id) {
     this->target_id = id;
     if (id != NO_ENTITY_ID) {
-        this->current_target = (TObjChara *)find_active_entity_by_id(this->target_id);
+        this->current_target = (TObjAction *)find_active_entity_by_id(this->target_id);
     } else {
         this->target_id = NO_ENTITY_ID;
         this->current_target = 0;
     }
 }
 
-void TObjEneDD_ST::set_target_player(TObjChara *player) {
+void TObjEneDD_ST::set_target_player(TObjAction *player) {
     s32 n;
     s32 i;
     target_id = NO_ENTITY_ID;
@@ -1149,7 +1149,7 @@ s32 TObjEneDD_ST::update_target_acquisition(f32 range) {
 }
 
 void TObjEneDD_ST::enemy_copy_target_destination() {
-    TObjChara *target = current_target;
+    TObjAction *target = current_target;
     if (target != NULL) {
         set_target_destination(&target->position);
     }

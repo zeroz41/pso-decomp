@@ -23,7 +23,7 @@ struct NJS_OBJECT;
 #include <ginja/ChunkModelDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
@@ -51,7 +51,7 @@ struct NJS_OBJECT;
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/render/render_util.h"
@@ -204,9 +204,9 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     armor_state = 0x101;
     reported_armor_state = 0x101;
-    attack_colliders[0] = new TObjCollidable(NULL);
+    attack_colliders[0] = new TObjColli(NULL);
     init_collision_body_parts(attack_colliders[0], &gibbles_collision_bodies[1], 1);
-    attack_colliders[1] = new TObjCollidable(NULL);
+    attack_colliders[1] = new TObjColli(NULL);
     init_collision_body_parts(attack_colliders[1], &gibbles_collision_bodies[2], 1);
     fade.reset_obstruction_fade();
     for (i = 0; i < ARRAY_COUNT(fades); i++) {
@@ -289,7 +289,7 @@ void TObjEneGibbles::init_params() {
 }
 
 void TObjEneGibbles::run_task() {
-    TObjChara *chased;
+    TObjAction *chased;
     if (check_demo_mode() == 1) {
         run_task_stub();
         return;
@@ -484,7 +484,7 @@ void TObjEneGibbles::refresh_target() {
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (is_valid_and_active(p) && p != (TObjChara *)this) {
+            if (is_valid_and_active(p) && p != (TObjAction *)this) {
                 id = p->get_entity_id();
                 if (id < FIRST_OBJECT_ID && id != entity_id &&
                     !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
@@ -580,7 +580,7 @@ void TObjEneGibbles::refresh_target() {
 }
 
 s32 TObjEneGibbles::update_action_hold_status() {
-    if (TObjChara::update_action_hold_status() != 0) {
+    if (TObjAction::update_action_hold_status() != 0) {
         switch (this->mode) {
         case MODE_INIT:
         case MODE_WAIT_HIDDEN:
@@ -602,7 +602,7 @@ s32 TObjEneGibbles::update_action_hold_status() {
 }
 
 s32 TObjEneGibbles::update_movement_status() {
-    if (TObjChara::update_movement_status() != 0) {
+    if (TObjAction::update_movement_status() != 0) {
         switch (this->mode) {
         case MODE_INIT:
         case MODE_WAIT_HIDDEN:
@@ -915,7 +915,7 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
     f32 rad;
     f32 dist;
     s32 ang;
-    TObjChara *obj;
+    TObjAction *obj;
     CollisionBody *body;
     if (this->mode >= MODE_CHASE_TARGET) {
         obj = this->target;
@@ -1050,7 +1050,7 @@ s32 TObjEneGibbles::landing_damage_players() {
 bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
-    TObjCollidable *candidate;
+    TObjColli *candidate;
     DirectAttackPayload attack;
     if (actor_frame_tick % 5 != 0) {
         return false;
@@ -1067,7 +1067,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
             if (!obj_is_hit_receivable(candidate)) {
                 continue;
             }
-            TObjChara *target = (TObjChara *)candidate;
+            TObjAction *target = (TObjAction *)candidate;
             if (!target->select_melee_contact_body(this, 1.0f)) {
                 continue;
             }
@@ -1093,7 +1093,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
 bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
-    TObjCollidable *candidate;
+    TObjColli *candidate;
     DirectAttackPayload attack;
     if (actor_frame_tick % 5 != 0) {
         return false;
@@ -1110,7 +1110,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
             if (!obj_is_hit_receivable(candidate)) {
                 continue;
             }
-            TObjChara *target = (TObjChara *)candidate;
+            TObjAction *target = (TObjAction *)candidate;
             if (!target->select_melee_contact_body(this, 1.0f)) {
                 continue;
             }

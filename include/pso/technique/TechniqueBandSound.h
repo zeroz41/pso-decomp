@@ -1,12 +1,12 @@
 #ifndef PSO_TECHNIQUE_BAND_SOUND_H
 #define PSO_TECHNIQUE_BAND_SOUND_H
-#include "pso/technique/TTecShot.h"
+#include "pso/technique/TTecShoot.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundRequests.h"
 
 // Barta, GiBarta and Megid share the same band-dependent pitch schedule.
 // An unsupported band plays nothing; failed handles never receive a pitch update.
-inline void play_technique_band_sound(TTecShot *technique, u32 sound_id) {
+inline void play_technique_band_sound(TTecShoot *technique, u32 sound_id) {
     s32 handle;
 
     switch (technique->band) {

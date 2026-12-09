@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_BASE_TOBJMAPOBJECT_H
-#define PSO_OBJECT_BASE_TOBJMAPOBJECT_H
+#ifndef PSO_OBJECT_BASE_TOBASE_H
+#define PSO_OBJECT_BASE_TOBASE_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
@@ -7,10 +7,10 @@
 // The base of the map objects (TOKey, TODoor*, TOSign*, TOAircon* and the
 // other TO* set objects): a collidable that loops one model motion and draws
 // itself when it is in view.
-class TObjMapObject : public TObjCollidable {
+class TOBase : public TObjColli {
 public:
-    TObjMapObject(TObject *parent);
-    virtual ~TObjMapObject();
+    TOBase(TObject *parent);
+    virtual ~TOBase();
     void update_anim_phase();
     // 1 unless its first collision body (at least min_radius) lies wholly in
     // front of the camera's near plane.
@@ -22,7 +22,7 @@ public:
     virtual void render();
     // run_task's demo-mode step, empty in this build.
     void run_task_stub();
-    s32 object_state;        // the object's state (TODoorBase: DOOR_CLOSED..DOOR_CLOSING); compared signed
+    s32 object_state;        // the object's state (TODoor: DOOR_CLOSED..DOOR_CLOSING); compared signed
     f32 animation_frame;     // the motion frame update_anim_phase advances
     f32 animation_end_frame; // where animation_frame wraps
     f32 animation_step;      // frames per update
@@ -31,6 +31,6 @@ public:
     f32 model_radius;
 };
 
-LAYOUT_ASSERT(TObjMapObjectSize, sizeof(TObjMapObject) == 0xC8);
+LAYOUT_ASSERT(TOBaseSize, sizeof(TOBase) == 0xC8);
 
 #endif

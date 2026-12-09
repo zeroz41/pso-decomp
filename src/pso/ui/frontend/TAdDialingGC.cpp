@@ -56,8 +56,8 @@ TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
     this->dial_step = DIAL_STEP_START;
     this->frame = 0;
     this->m_28 = 0;
-    this->link_status.state = 0;
-    this->prev_selection = 0;
+    this->link_status.state = PPP_LINK_UNUSED;
+    this->prev_link_state = PPP_LINK_UNUSED;
     this->wait_frames = 0;
     this->dial_flags = 0;
 }
@@ -78,7 +78,7 @@ void TAdDialingGC::run_task() {
         update_dial_state();
         break;
     }
-    update_selection();
+    poll_link_state();
     this->frame = (this->frame + 1);
 }
 
@@ -315,61 +315,61 @@ void TAdDialingGC::show_guide_button() {
 void TAdDialingGC::update_state_display() {
     if (this->dial_step == DIAL_STEP_RESULT) {
         switch (this->link_status.state) {
-        case 0:
+        case PPP_LINK_UNUSED:
             this->update_status_display();
             break;
-        case 4:
+        case PPP_LINK_ESTABLISHED:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
-        case 6:
+        case PPP_LINK_CLOSE_STANDBY:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_ATTEMPT_FAILED);
             break;
-        case 8:
+        case PPP_LINK_FAIL:
             this->update_status_display();
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-        case 7:
+        case PPP_LINK_OPEN_STANDBY:
+        case PPP_LINK_DIALING:
+        case PPP_LINK_AUTH:
+        case PPP_LINK_DISCONNECTED:
+        case PPP_LINK_HANG_UP:
             break;
         }
     }
     if (this->dial_step == DIAL_STEP_CONNECTING) {
         switch (this->link_status.state) {
-        case 0:
+        case PPP_LINK_UNUSED:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
-        case 2:
+        case PPP_LINK_DIALING:
             init_dialog();
             draw_dialing_status();
             break;
-        case 3:
+        case PPP_LINK_AUTH:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_SENDING_USER_NAME);
             break;
-        case 4:
+        case PPP_LINK_ESTABLISHED:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
-        case 6:
-        case 8:
+        case PPP_LINK_CLOSE_STANDBY:
+        case PPP_LINK_FAIL:
             update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
-        case 1:
-        case 5:
-        case 7:
+        case PPP_LINK_OPEN_STANDBY:
+        case PPP_LINK_DISCONNECTED:
+        case PPP_LINK_HANG_UP:
             break;
         }
     }
 }
 
-void TAdDialingGC::update_selection() {
-    this->prev_selection = this->link_status.state;
+void TAdDialingGC::poll_link_state() {
+    this->prev_link_state = this->link_status.state;
     if (net_session_mode != NET_SESSION_MODEM) {
-        this->link_status.state = 0;
+        this->link_status.state = PPP_LINK_UNUSED;
         return;
     }
     ppp_stat(&this->link_status);
-    if (this->prev_selection != this->link_status.state) {
+    if (this->prev_link_state != this->link_status.state) {
         this->frame = 0;
     }
 }

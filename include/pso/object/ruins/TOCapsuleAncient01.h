@@ -2,11 +2,11 @@
 #define PSO_OBJECT_RUINS_TOCAPSULEANCIENT01_H
 
 #include "types.h"
-#include "pso/quest/TOQuestTalkBase.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/system/BmlResource.h"
 
 // The Ruins' message capsule: its lid spins while it is active.
-struct TOCapsuleAncient01 : public TOQuestTalkBase {
+struct TOCapsuleAncient01 : public TOInfo {
     TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data);
     virtual ~TOCapsuleAncient01();
     virtual void animate();

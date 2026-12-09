@@ -27,7 +27,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/client_id.h"
@@ -292,7 +292,7 @@ void TObjFish::run_task() {
             }
         }
         if ((k & 7) == 0 && f->timer == 0) {
-            TObjCollidable *pl;
+            TObjColli *pl;
             TLobby::get_registered_player_count();
             pl = find_entity_by_id(local_client_id);
             best = 900.0f;

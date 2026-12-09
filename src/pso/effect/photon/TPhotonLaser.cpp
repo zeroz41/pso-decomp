@@ -4,7 +4,7 @@
 #include "pso/effect/photon/TPhotonLaser.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/photon/TPhotonLeilla.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -20,7 +20,7 @@
 
 const char *TPhotonLaser::class_name = "TPhotonLaser";
 
-TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjChara(parent) {
+TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjAction(parent) {
     m_name = class_name;
     VecCopy(&origin, VecCopy(&pos, &params->pos));
     owner_id = owner;
@@ -46,7 +46,7 @@ TPhotonLaser::~TPhotonLaser() {
 void TPhotonLaser::run_task() {
     Vec step;
     Vec turned;
-    TObjCollidable *owner;
+    TObjColli *owner;
 
     timer += 1.0f;
     step.y = step.x = 0.0f;

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TAttackCollider.h"
+#include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol_Bomb.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/system/vector.h"
@@ -15,7 +15,7 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
@@ -24,7 +24,7 @@ const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
 TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power,
                                                    f32 speed, s32 final_blast)
-    : TAttackCollider(owner, owner) {
+    : TObjEneDD_Damage(owner, owner) {
     Vec d;
     f32 k;
     m_name = class_name;
@@ -190,7 +190,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
                                                          AreaAttackHistory *history, f32 range) {
     s32 hit = 0;
     u32 mask = 0;
-    TObjChara *obj;
+    TObjAction *obj;
     s32 i;
     s32 ok;
     if (this->owner == 0) {

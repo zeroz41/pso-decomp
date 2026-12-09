@@ -24,25 +24,25 @@ s32 has_broadband_adapter(void) {
 
     get_network_adapter_type(&status);
     switch (status) {
-    case 0:
-    case 1:
-    case 2:
+    case NETWORK_ADAPTER_NONE:
+    case NETWORK_ADAPTER_UNRECOGNIZED:
+    case NETWORK_ADAPTER_MODEM:
         return 0;
-    case 4:
-    case 5:
+    case NETWORK_ADAPTER_BROADBAND_CONFIG:
+    case NETWORK_ADAPTER_BROADBAND:
         return 1;
     default:
         return 0;
     }
 }
 
-// Nonzero when the network adapter reports type 1; TAdExNetConfirmGC::vfunc_7 picks its
+// Nonzero when serial port 1 holds a device the game does not recognize; TAdExNetConfirmGC picks its
 // message text by it.
-s32 is_confirmed() {
+s32 is_network_adapter_unrecognized() {
     s32 adapter_type;
 
     get_network_adapter_type(&adapter_type);
-    return adapter_type == 1 ? 1 : 0;
+    return adapter_type == NETWORK_ADAPTER_UNRECOGNIZED ? 1 : 0;
 }
 
 s32 init_work(s32 unused, AccountConfigRecord *info) {
@@ -140,21 +140,21 @@ s32 has_network_adapter(s32 mode) {
     s32 adapter_type;
     get_network_adapter_type(&adapter_type);
     switch (adapter_type) {
-    case 0:
-    case 1:
+    case NETWORK_ADAPTER_NONE:
+    case NETWORK_ADAPTER_UNRECOGNIZED:
         return 0;
-    case 2:
+    case NETWORK_ADAPTER_MODEM:
         if (mode == NETWORK_ADAPTER_MODE_MODEM) {
             return 1;
         }
         break;
-    case 4:
-    case 5:
+    case NETWORK_ADAPTER_BROADBAND_CONFIG:
+    case NETWORK_ADAPTER_BROADBAND:
         if (mode != NETWORK_ADAPTER_MODE_MODEM) {
             return 1;
         }
         break;
-    case 3:
+    case 3: // no adapter type has this value
         break;
     }
     return 0;
@@ -177,8 +177,8 @@ s32 load_network_info(void) {
     s32 start;
     network_info_flags = 0;
     get_network_adapter_type((s32 *)&status);
-    if (status == 5) {
-        status = 4;
+    if (status == NETWORK_ADAPTER_BROADBAND) {
+        status = NETWORK_ADAPTER_BROADBAND_CONFIG;
     }
     if (network_config_open != 0) {
         close_network_config();

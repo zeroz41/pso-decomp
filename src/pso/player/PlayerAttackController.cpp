@@ -7,7 +7,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/PlayerActionProvider.h"
-#include "pso/object/base/TObjChara.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TObjPlayerActions.h"
@@ -124,7 +124,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
 s32 PlayerAttackController::get_first_target_position(Vec *out) {
     CapturedTarget *target = get_first_target();
     u16 uid = target->get_uid();
-    TObjCollidable *actor;
+    TObjColli *actor;
     if (uid == NO_ENTITY_ID) {
         return 0;
     }

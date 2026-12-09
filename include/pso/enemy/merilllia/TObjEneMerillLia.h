@@ -2,7 +2,7 @@
 #define PSO_ENEMY_MERILLLIA_TOBJENEMERILLLIA_H
 
 #include "types.h"
-#include "pso/enemy/beast/TObjEneBeastBase.h"
+#include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
 // The row of merill_lia_battle_movement_params a Merill Lia's subtype picks (what
@@ -17,8 +17,8 @@ struct MerillLiaBehaviorParams {
     s32 react_hp_percent; // a hit at or below this share of its hp picks a reaction
 };
 
-struct TObjEneMerillLia : public TObjEneBeastBase {
-    // The modes the Merill Lia adds to TObjEneBeastBase::mode_id, named after their handlers in run_task.
+struct TObjEneMerillLia : public TObjEneZako {
+    // The modes the Merill Lia adds to TObjEneZako::mode_id, named after their handlers in run_task.
     enum mode_id {
         MODE_KAFUN_ATTACK = 10,
         MODE_BURROW = 11,
