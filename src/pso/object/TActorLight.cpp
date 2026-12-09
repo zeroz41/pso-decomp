@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/TEffect.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/vector.h"
 #include "pso/object/ambient/TObjLight.h"

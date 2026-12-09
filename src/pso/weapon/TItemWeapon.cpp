@@ -1,7 +1,7 @@
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/item/item_pmt.h"
 #include "pso/item/ItemType.h"
 #include "ArrayCount.h"

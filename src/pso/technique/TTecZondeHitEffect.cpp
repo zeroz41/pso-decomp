@@ -1,4 +1,4 @@
-#include "pso/technique/TTecZondeHitEffect.h"
+#include "pso/technique/TTecZondeEffSub.h"
 #include "pso/effect/particle/ParticleFactory.h"
 
 TTecZondeEffSub::TTecZondeEffSub(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id) : TObject(parent) {

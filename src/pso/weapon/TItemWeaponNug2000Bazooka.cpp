@@ -4,7 +4,7 @@
 #include "pso/object/base/TObjColli.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include "pso/weapon/TExplosionCollider.h"
 #include "AngleUnits.h"
 

@@ -1,7 +1,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/technique/TTecSupportCharge.h"
+#include "pso/technique/TTecOtherStoreEff.h"
 
 #include "pso/system/vector.h"
 

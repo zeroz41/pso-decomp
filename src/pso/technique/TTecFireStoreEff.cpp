@@ -1,6 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/technique/TTecFireCharge.h"
+#include "pso/technique/TTecFireStoreEff.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"

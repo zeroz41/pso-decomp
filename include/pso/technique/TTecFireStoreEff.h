@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECFIRECHARGE_H
-#define PSO_TECHNIQUE_TTECFIRECHARGE_H
+#ifndef PSO_TECHNIQUE_TTECFIRESTOREEFF_H
+#define PSO_TECHNIQUE_TTECFIRESTOREEFF_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

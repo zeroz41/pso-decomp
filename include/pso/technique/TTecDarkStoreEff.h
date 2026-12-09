@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECMEGIDCHARGE_H
-#define PSO_TECHNIQUE_TTECMEGIDCHARGE_H
+#ifndef PSO_TECHNIQUE_TTECDARKSTOREEFF_H
+#define PSO_TECHNIQUE_TTECDARKSTOREEFF_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx/GeoTypes.h>

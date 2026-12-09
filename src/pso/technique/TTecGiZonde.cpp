@@ -13,7 +13,7 @@
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TTecZondeHitEffect.h"
+#include "pso/technique/TTecZondeEffSub.h"
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"

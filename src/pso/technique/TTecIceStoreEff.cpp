@@ -1,6 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/technique/TTecIceCharge.h"
+#include "pso/technique/TTecIceStoreEff.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"

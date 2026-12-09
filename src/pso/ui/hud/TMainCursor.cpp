@@ -18,7 +18,7 @@
 #include "pso/render/render_util.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/player/TPlyPhotonChair.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECSUPPORTCHARGE_H
-#define PSO_TECHNIQUE_TTECSUPPORTCHARGE_H
+#ifndef PSO_TECHNIQUE_TTECOTHERSTOREEFF_H
+#define PSO_TECHNIQUE_TTECOTHERSTOREEFF_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

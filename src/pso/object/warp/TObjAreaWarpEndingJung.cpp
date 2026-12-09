@@ -21,7 +21,7 @@
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TTelepipeSelectField.h"
+#include "pso/technique/TTecLukerCol.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/object/warp/TObjWarpString.h"
 #include "pso/object/warp/TObjMapWarpForest.h"

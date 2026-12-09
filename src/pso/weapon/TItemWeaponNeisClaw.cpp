@@ -1,5 +1,5 @@
 #include "pso/math/ClampedStep.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/object/base/TObjColli.h"

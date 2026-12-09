@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTELEPIPEEFFECT_H
-#define PSO_TECHNIQUE_TTELEPIPEEFFECT_H
+#ifndef PSO_TECHNIQUE_TTECLUKEREFF_H
+#define PSO_TECHNIQUE_TTECLUKEREFF_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

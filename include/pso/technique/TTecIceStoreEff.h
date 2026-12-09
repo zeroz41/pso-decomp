@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECICECHARGE_H
-#define PSO_TECHNIQUE_TTECICECHARGE_H
+#ifndef PSO_TECHNIQUE_TTECICESTOREEFF_H
+#define PSO_TECHNIQUE_TTECICESTOREEFF_H
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/system/task/TObject.h"

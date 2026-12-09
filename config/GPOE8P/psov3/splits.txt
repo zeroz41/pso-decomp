@@ -5229,7 +5229,7 @@ pso/technique/TTecCtrl.cpp:
 	.sbss       start:0x805D63A8 end:0x805D63B4
 	.sdata2     start:0x805DC7D0 end:0x805DC7EC
 
-pso/technique/TTecMegidCharge.cpp:
+pso/technique/TTecDarkStoreEff.cpp:
 	.text       start:0x8022F1C0 end:0x8022F42C
 	.data       start:0x804CC740 end:0x804CC764
 
@@ -5240,7 +5240,7 @@ pso/technique/TTecDeband.cpp:
 	.sdata      start:0x805D37A8 end:0x805D37B0
 	.sdata2     start:0x805DC7F0 end:0x805DC7F8
 
-pso/technique/TTecFireCharge.cpp:
+pso/technique/TTecFireStoreEff.cpp:
 	.text       start:0x8022F9E8 end:0x8022FB70
 	.data       start:0x804CC788 end:0x804CC7B0
 
@@ -5284,7 +5284,7 @@ pso/technique/TechniqueRingwaveList.cpp:
 	.rodata     start:0x8044D5D0 end:0x8044D644
 	.data       start:0x804CC8C8 end:0x804CC940
 
-pso/technique/TTecIceCharge.cpp:
+pso/technique/TTecIceStoreEff.cpp:
 	.text       start:0x802333D4 end:0x8023355C
 	.data       start:0x804CC940 end:0x804CC960
 
@@ -5294,7 +5294,7 @@ pso/technique/TTecJelin.cpp:
 	.data       start:0x804CC960 end:0x804CC988
 	.sdata      start:0x805D37D8 end:0x805D37E0
 
-pso/technique/TTecLightCharge.cpp:
+pso/technique/TTecLightStoreEff.cpp:
 	.text       start:0x80233A90 end:0x80233C18
 	.data       start:0x804CC988 end:0x804CC9A8
 
@@ -5389,7 +5389,7 @@ pso/technique/TTecSlicer.cpp:
 	.sdata      start:0x805D3828 end:0x805D3830
 	.sdata2     start:0x805DC948 end:0x805DC968
 
-pso/technique/TTecThunderCharge.cpp:
+pso/technique/TTecThunderStoreEff.cpp:
 	.text       start:0x8023BE9C end:0x8023C024
 	.data       start:0x804CCD00 end:0x804CCD28
 

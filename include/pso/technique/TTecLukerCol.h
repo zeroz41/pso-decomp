@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTELEPIPESELECTFIELD_H
-#define PSO_TECHNIQUE_TTELEPIPESELECTFIELD_H
+#ifndef PSO_TECHNIQUE_TTECLUKERCOL_H
+#define PSO_TECHNIQUE_TTECLUKERCOL_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 

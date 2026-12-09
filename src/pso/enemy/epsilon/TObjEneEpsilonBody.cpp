@@ -7,7 +7,7 @@
 #include "pso/weapon/WeaponSpecialKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"

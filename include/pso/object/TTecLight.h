@@ -1,5 +1,5 @@
-#ifndef PSO_OBJECT_TACTORLIGHT_H
-#define PSO_OBJECT_TACTORLIGHT_H
+#ifndef PSO_OBJECT_TTECLIGHT_H
+#define PSO_OBJECT_TTECLIGHT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"

@@ -15,7 +15,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "pso/ui/window/TWindowReturnCity.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/player/TPlyOnCountOver.h"

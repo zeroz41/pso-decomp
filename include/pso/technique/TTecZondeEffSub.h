@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECZONDEHITEFFECT_H
-#define PSO_TECHNIQUE_TTECZONDEHITEFFECT_H
+#ifndef PSO_TECHNIQUE_TTECZONDEEFFSUB_H
+#define PSO_TECHNIQUE_TTECZONDEEFFSUB_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

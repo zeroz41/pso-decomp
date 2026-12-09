@@ -1,5 +1,5 @@
 #include "pso/system/BmlAccessors.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include "types.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/gigue/TObjEneMe1GiGueMissile.h"

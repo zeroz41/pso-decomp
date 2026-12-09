@@ -3,7 +3,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/player/PlayerSlots.h"

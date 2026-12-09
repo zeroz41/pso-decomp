@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TTECLIGHTCHARGE_H
-#define PSO_TECHNIQUE_TTECLIGHTCHARGE_H
+#ifndef PSO_TECHNIQUE_TTECLIGHTSTOREEFF_H
+#define PSO_TECHNIQUE_TTECLIGHTSTOREEFF_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

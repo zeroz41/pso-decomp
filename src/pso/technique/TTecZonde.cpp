@@ -20,7 +20,7 @@ const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 
 #include "pso/technique/TTecLuker.h"
 #include <ginja/MatrixStack.h>
-#include "pso/technique/TTecZondeHitEffect.h"
+#include "pso/technique/TTecZondeEffSub.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/CollisionActorLookup.h"

@@ -1,5 +1,5 @@
-#ifndef PSO_TECHNIQUE_TFIREEXPLOSION_H
-#define PSO_TECHNIQUE_TFIREEXPLOSION_H
+#ifndef PSO_TECHNIQUE_TTECRAFOIEEFF_H
+#define PSO_TECHNIQUE_TTECRAFOIEEFF_H
 #include "types.h"
 #include <stddef.h>
 #include <dolphin/mtx.h>

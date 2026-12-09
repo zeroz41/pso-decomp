@@ -1,6 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include "types.h"
 #include <stdlib.h>
 #include "pso/system/vector.h"

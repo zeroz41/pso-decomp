@@ -10,7 +10,7 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TechniqueEmitter.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
 #include "pso/effect/TEffClitical.h"
