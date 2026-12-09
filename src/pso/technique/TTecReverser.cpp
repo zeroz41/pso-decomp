@@ -29,7 +29,7 @@ RevivalEmitter revival_particle_table[3] = {
     { 0x2D, 1, 0x37, 0 },
 };
 
-void TTecShot::debug_print_tech_params() {
+void TTecShoot::debug_print_tech_params() {
     debug_printf_at(0x1E0014, "POWER  : %f", params.power);
     debug_printf_at(0x1E0015, "USE_TP : %d", params.tp_cost);
     debug_printf_at(0x1E0016, "CH_SPD : %d", params.charge_speed);
@@ -38,7 +38,7 @@ void TTecShot::debug_print_tech_params() {
     debug_printf_at(0x1E0019, "MENTAL  : %f", params.mental);
 }
 
-void TTecShot::dispatch_all_technique_contacts() {
+void TTecShoot::dispatch_all_technique_contacts() {
     TechniqueContactList *list;
     s32 i;
     if (collidable == NULL) {
@@ -70,7 +70,7 @@ void TTecShot::dispatch_all_technique_contacts() {
     }
 }
 
-void TTecShot::dispatch_technique_contact(s32) {
+void TTecShoot::dispatch_technique_contact(s32) {
     TechniqueContactList *list;
     if (collidable == NULL) {
         queue_destruction();

@@ -5,7 +5,7 @@
 #include "pso/technique/TTecShot.h"
 #include "pso/player/TargetCursorList.h"
 
-struct TTecGiZonde : public TTecShot {
+struct TTecGiZonde : public TTecShoot {
     TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level);
     virtual ~TTecGiZonde();
     virtual void apply_to_target(TObjAction *);

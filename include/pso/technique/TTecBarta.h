@@ -8,7 +8,7 @@
 
 struct TechniqueParticleEmitter;
 
-struct TTecBarta : public TTecShot {
+struct TTecBarta : public TTecShoot {
     static const char *class_name;
     TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);

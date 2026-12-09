@@ -6363,7 +6363,7 @@ force_active:
   - is_restart_requested__Fv
   - get_player_motion_filename__Fv
   - get_player_pos_in_arc__13TBoss5GryphonFllP3VecP3Vec
-  - get_pos_ptr__8TTecShotFv
+  - get_pos_ptr__9TTecShootFv
   - get_quest_data__16TQuestListOnlineFv
   - get_quest_size__12TQuestListVMFv
   - get_quest_size__16TQuestListOnlineFv
@@ -15182,7 +15182,7 @@ force_active:
   - step_effect_sequence__18TObjEneRe4SorcererFP10NJS_OBJECT
   - step_fade_opacity_decrease__21TScreenFadeControllerFv
   - step_fade_opacity_increase__21TScreenFadeControllerFv
-  - step_ground_technique_projectile__8TTecShotFv
+  - step_ground_technique_projectile__9TTecShootFv
   - step_line__23TObjOnlineEndingHexLineFv
   - step_placement_search__16TPlacementSearchFv
   - stop__12TMotionModelFv

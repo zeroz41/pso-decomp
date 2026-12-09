@@ -95,10 +95,10 @@ void TTecCircle::apply_technique_to_area_targets() {
     }
 }
 
-void TTecShot::spawn_miss_effect() {}
+void TTecShoot::spawn_miss_effect() {}
 
 // The facing form starts 5 units higher.
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     s32 i;
     m_name = class_name;
     init_parameters();
@@ -115,7 +115,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
     }
 }
 
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     s32 i;
     m_name = class_name;
     init_parameters();

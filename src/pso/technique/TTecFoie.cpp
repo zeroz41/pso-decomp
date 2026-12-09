@@ -44,7 +44,7 @@ const TechniqueEmitterSourceTable TTecFoie::emitter_bands[TECHNIQUE_LEVEL_TIER_C
 const char *TTecFoie::name = "TTecFoie";
 
 // The facing form (create): flies along the y angle `angle`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     m_name = name;
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
@@ -55,7 +55,7 @@ TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(
 }
 
 // The aimed form (create_ex): flies from `pos` towards `target`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
     }

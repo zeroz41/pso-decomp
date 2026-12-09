@@ -6,7 +6,7 @@
 #include "pso/technique/TechniqueEmitterTable.h"
 #include "pso/technique/TechniqueLevelTier.h"
 
-struct TTecFoie : public TTecShot {
+struct TTecFoie : public TTecShoot {
     static const char *name;
     static const TechniqueEmitterSourceTable emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT];
     TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level);

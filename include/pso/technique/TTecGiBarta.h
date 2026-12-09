@@ -6,7 +6,7 @@
 
 class TParticleCtrl;
 
-struct TTecGiBarta : public TTecShot {
+struct TTecGiBarta : public TTecShoot {
     static const char *class_name;
     TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);

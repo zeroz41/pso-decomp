@@ -26,7 +26,7 @@ const char *TTecGiZonde_name_ref = "TTecGiZonde";
 
 // The chain starts at `pos` with no facing (angle 0).
 TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level)
-    : TTecShot(source, pos, 0, level) {
+    : TTecShoot(source, pos, 0, level) {
     s32 h;
     m_name = TTecGiZonde_name_ref;
     init_parameters();

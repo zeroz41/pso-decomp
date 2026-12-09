@@ -29,7 +29,7 @@ const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 #include "ArrayCount.h"
 
 TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level)
-    : TTecShot(source, origin, 0, level) {
+    : TTecShoot(source, origin, 0, level) {
     m_name = TTecZonde_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);

@@ -12,12 +12,12 @@ struct CsnGroup;
 struct CollisionBody;
 struct TechniqueContactList;
 
-class TTecShot : public TEffect {
+class TTecShoot : public TEffect {
 public:
     // Flies from `pos` towards the point `target`.
-    TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level);
-    TTecShot(TObjBase *source, Vec *pos, int angle, s32 level);
-    virtual ~TTecShot();
+    TTecShoot(TObjBase *source, Vec *pos, Vec *target, s32 level);
+    TTecShoot(TObjBase *source, Vec *pos, int angle, s32 level);
+    virtual ~TTecShoot();
     void check_technique_projectile_wall_hit();
     // Slides along the floor (Barta) instead of flying straight.
     void step_ground_technique_projectile();
@@ -50,6 +50,6 @@ public:
     f32 halfWidth;
 };
 
-LAYOUT_ASSERT(TechniqueGroundCandidatesOffset, offsetof(TTecShot, ground_candidates) == 0x84);
+LAYOUT_ASSERT(TechniqueGroundCandidatesOffset, offsetof(TTecShoot, ground_candidates) == 0x84);
 
 #endif

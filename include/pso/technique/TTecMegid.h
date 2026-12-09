@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/technique/TTecShot.h"
 
-struct TTecMegid : public TTecShot {
+struct TTecMegid : public TTecShoot {
     static const char *class_name;
     TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level);

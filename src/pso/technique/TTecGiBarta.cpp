@@ -86,7 +86,7 @@ const Vec giBarta_emitter_offset = { 0.0f, 0.0f, 3.0f };
 
 void TTecGiBarta::render() {}
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShoot(source, pos, angle, level) {
     s32 i;
     m_name = class_name;
     calc_params();
@@ -101,7 +101,7 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTe
     update_technique_by_phase();
 }
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShoot(source, pos, target, level) {
     s32 i;
     m_name = class_name;
     calc_params();
