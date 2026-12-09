@@ -3,13 +3,13 @@
 #include "types.h"
 #include "pso/object/TDeadSpotEmitter.h"
 
-class TDeadSpotGroundEmitter : public TDeadSpotEmitter {
+class TDeadPtcl : public TRadPtcl {
 public:
-    TDeadSpotGroundEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius);
-    virtual ~TDeadSpotGroundEmitter();
+    TDeadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius);
+    virtual ~TDeadPtcl();
     virtual void place_emitter();
 };
 
-LAYOUT_ASSERT(TDeadSpotGroundEmitter_size, sizeof(TDeadSpotGroundEmitter) == 0x38);
+LAYOUT_ASSERT(TDeadPtcl_size, sizeof(TDeadPtcl) == 0x38);
 
 #endif

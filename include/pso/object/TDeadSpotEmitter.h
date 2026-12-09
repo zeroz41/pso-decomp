@@ -6,19 +6,19 @@
 
 class TParticleCtrl;
 
-class TDeadSpotEmitter : public TObject {
+class TRadPtcl : public TObject {
 public:
-    TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius);
-    virtual ~TDeadSpotEmitter();
+    TRadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius);
+    virtual ~TRadPtcl();
     virtual void run_task();
     virtual void place_emitter();
     Vec position;
     f32 radius;
     s32 timer;    // frames since the last emitter move (name inferred)
-    s32 interval; // frames between moves: 2, TDeadSpotGroundEmitter 8 (name inferred)
+    s32 interval; // frames between moves: 2, TDeadPtcl 8 (name inferred)
     TParticleCtrl *emitter;
 };
 
-LAYOUT_ASSERT(TDeadSpotEmitter_size, sizeof(TDeadSpotEmitter) == 0x38);
+LAYOUT_ASSERT(TRadPtcl_size, sizeof(TRadPtcl) == 0x38);
 
 #endif
