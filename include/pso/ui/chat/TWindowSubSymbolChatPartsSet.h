@@ -59,19 +59,19 @@ struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     f32 scale;
     // Reads symbol_chat_parts_color_table.
     static int get_parts_color(int index);
-    static void set_pos(WindowSpritePart *sprite, s16 x, s16 y);
-    static void set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v);
-    WindowSpritePart *get_entry_offset_d(s32 sel);
-    WindowSpritePart *get_parts_entry(s32 index);
+    static void set_pos(TWindowItemTexture *sprite, s16 x, s16 y);
+    static void set_part_sprite(TWindowItemTexture *sprite, s16 id, s32 flip_u, s32 flip_v);
+    TWindowItemTexture *get_entry_offset_d(s32 sel);
+    TWindowItemTexture *get_parts_entry(s32 index);
     // The slot's part sprite: setup_part_sprites gives it the part's texture, colour and UV cell.
-    WindowSpritePart *get_part_sprite(int index);
-    static void setup_part_sprites(WindowSpritePart *part_sprite, WindowSpritePart *alternate,
-                                   WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v,
+    TWindowItemTexture *get_part_sprite(int index);
+    static void setup_part_sprites(TWindowItemTexture *part_sprite, TWindowItemTexture *alternate,
+                                   TWindowItemTexture *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v,
                                    s32 uv_index);
 };
 
 class TWindowBase;
-WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 index);
+TWindowItemTexture *get_shortcut_icon_entry(TWindowBase *window, s32 index);
 
 LAYOUT_ASSERT(TWindowSubSymbolChatPartsSet_size, sizeof(TWindowSubSymbolChatPartsSet) == 0x98);
 #endif

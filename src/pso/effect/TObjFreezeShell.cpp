@@ -5,7 +5,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>

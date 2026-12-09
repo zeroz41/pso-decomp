@@ -6,13 +6,13 @@
 struct Vec;
 class TParticleCtrl;
 
-// Bits of TParticleCtrl::emit_flags that also go into its particles' TParticle::flags. Only the bits
+// Bits of TParticleCtrl::emit_flags that also go into its particles' TParticleBehaiv::flags. Only the bits
 // named so far; the others are described at TParticleCtrl::emit_flags.
 enum particle_flag {
     // The emitter emits at any distance: without it TParticleCtrl::run_task emits nothing while the
     // camera (in split screen: every player) is far away.
     PARTICLE_FLAG_ANY_DISTANCE = 0x40,
-    // The particles are drawn as refraction quads (TParticle::enable_refraction,
+    // The particles are drawn as refraction quads (TParticleBehaiv::enable_refraction,
     // draw_particle_refraction_quad) and request indirect effect 0x1F.
     PARTICLE_FLAG_REFRACTION = 0x2000,
 };

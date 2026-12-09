@@ -100,6 +100,7 @@
 #include "pso/object/TObjBigTuitate.h"
 #include "pso/object/lobby/TObjButterflyLobby.h"
 #include "pso/camera/TObjCamera.h"
+#include "pso/object/city/TObjCityCommon.h"
 #include "pso/object/TObjComputer.h"
 #include "pso/object/lobby/TObjCurtainLobby.h"
 #include "pso/object/TObjDoaEx01.h"
@@ -139,7 +140,6 @@
 #include "pso/object/jungle/TOJungleDesign.h"
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/object/switch/TOSwitchAttack.h"
-#include "pso/object/city/CityDoors.h"
 #include "pso/ui/hud/CollisionBodyFlags.h"
 
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_00[12] = {
@@ -148,7 +148,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_00[12] = {
     { load_boss_warp_resources, release_boss_warp_resources },
     { TShopGenerator::run_fn_table_forward, TShopGenerator::run_fn_table_reverse },
     { load_main_cursor_resources, free_main_cursor_resources },
-    { load_city_common_resources, free_city_common_resources },
+    { TObjCityCommon::load_resources, TObjCityCommon::free_resources },
     { TOSwitchItem::load_assets, TOSwitchItem::free_assets },
     { TOSymbolchatColli::load_symbol_chat_data, TOSymbolchatColli::free_rock },
     { TOSwitchTimer::load_resources, TOSwitchTimer::free_resources },
@@ -624,7 +624,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_18[16] = {
     { load_boss_warp_resources, release_boss_warp_resources },
     { TShopGenerator::run_fn_table_forward, TShopGenerator::run_fn_table_reverse },
     { load_main_cursor_resources, free_main_cursor_resources },
-    { load_city_common_resources, free_city_common_resources },
+    { TObjCityCommon::load_resources, TObjCityCommon::free_resources },
     { TOSwitchItem::load_assets, TOSwitchItem::free_assets },
     { TOSymbolchatColli::load_symbol_chat_data, TOSymbolchatColli::free_rock },
     { TOSwitchTimer::load_resources, TOSwitchTimer::free_resources },

@@ -15,7 +15,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/effect/TEffIndirectSampler.h"
+#include "pso/effect/TEffIndirectFrameSet.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/TextureState.h>

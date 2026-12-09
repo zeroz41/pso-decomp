@@ -12,7 +12,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/system/TGStream.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TTextureWave.h"
+#include "pso/render/TPvrWave.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
@@ -39,7 +39,7 @@
 
 u8 *gvm_read_cursor;
 
-TTextureWave::TTextureWave(NJS_TEXLIST *list) {
+TPvrWave::TPvrWave(NJS_TEXLIST *list) {
     phase = 0;
     image_data = 0;
     output = NULL;
@@ -49,7 +49,7 @@ TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     texture_list = list;
 }
 
-void TTextureWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
+void TPvrWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
     GvrTexture *header;
 
     this->image_data = image;
@@ -67,12 +67,12 @@ void TTextureWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
     psoLoadTexture(this->texture_list);
 }
 
-TTextureWave::~TTextureWave() {
+TPvrWave::~TPvrWave() {
     release_texture_list(this->texture_list);
     safe_free(this->output);
 }
 
-void TTextureWave::advance_wrapped_cursor() {
+void TPvrWave::advance_wrapped_cursor() {
     s32 cursor;
     s32 width;
 
@@ -84,7 +84,7 @@ void TTextureWave::advance_wrapped_cursor() {
     }
 }
 
-void TTextureWave::distort_image() {
+void TPvrWave::distort_image() {
     s32 y;
     u8 *dx;
     u8 *dy;
@@ -126,7 +126,7 @@ void TTextureWave::distort_image() {
     reload_texture_num(0, output->texels, NJD_TEXATTR_TYPE_MEMORY, 0);
 }
 
-void TTextureWave::update_texture_wave_image() {
+void TPvrWave::update_texture_wave_image() {
     if (!is_split_screen() || (TCameraCtrl::get_camera_no() == 0)) {
         set_texture_list(texture_list);
         advance_wrapped_cursor();

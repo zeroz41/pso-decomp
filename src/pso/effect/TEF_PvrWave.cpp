@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/effect/TEF_PvrWave.h"
-#include "pso/render/TTextureWave.h"
+#include "pso/render/TPvrWave.h"
 #include "pso/system/scene/TSceneMaterial.h"
 
 const char *TEF_PvrWave::class_name = "TEF_PvrWave";
@@ -13,7 +13,7 @@ TEF_PvrWave::TEF_PvrWave(TObject *parent, GvrTexture *image, u8 *displacement_ma
     NJS_TEXLIST *list;
     m_name = class_name;
     texture_index = index;
-    wave = new TTextureWave(&texture_list);
+    wave = new TPvrWave(&texture_list);
     wave->init_image_buffer(image, displacement_map);
     list = get_scene_material_root()->texlist;
     saved_entry.texture = list->textures[index].texture;

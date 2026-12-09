@@ -4,11 +4,11 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowMeseta.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/TPlyDispData.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"
@@ -32,13 +32,13 @@ WindowDescriptor TWindowMeseta::window_descriptor = {
 
 TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char *str)
     : TWindowBase(&TWindowMeseta::window_descriptor, (s16)client, position) {
-    WindowTextEntry *a;
-    TWindowLayoutCountingNumber *b;
+    TWindowItemString *a;
+    TWindowItemNumberAdjust *b;
     m_name = class_name;
     this->client = client;
     meseta = this->get_meseta_value();
-    a = (WindowTextEntry *)get_array_entry(0);
-    b = static_cast<TWindowLayoutCountingNumber *>(get_array_entry(1));
+    a = (TWindowItemString *)get_array_entry(0);
+    b = static_cast<TWindowItemNumberAdjust *>(get_array_entry(1));
     set_text_entry_string(a, str, 0);
     b->set_all_values(meseta);
     target_size[0] = 10.0f + b->x;
@@ -61,7 +61,7 @@ void TWindowMeseta::run_task() {
     meseta_value = this->get_meseta_value();
     if (meseta_value != (s32)this->meseta) {
         this->meseta = meseta_value;
-        static_cast<TWindowLayoutCountingNumber *>(this->get_array_entry(1))->set_animated_target(this->meseta, 9.0f);
+        static_cast<TWindowItemNumberAdjust *>(this->get_array_entry(1))->set_animated_target(this->meseta, 9.0f);
     }
     update_window();
     update_window_entry_list(&entry_list);
@@ -93,5 +93,5 @@ s32 TWindowMeseta::get_meseta_value() {
 
 void TWindowMeseta::set_value(s32 value) {
     meseta = value;
-    static_cast<TWindowLayoutCountingNumber *>(get_array_entry(1))->set_all_values((int)meseta);
+    static_cast<TWindowItemNumberAdjust *>(get_array_entry(1))->set_all_values((int)meseta);
 }

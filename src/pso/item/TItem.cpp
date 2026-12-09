@@ -34,7 +34,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/client_id.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/byteswap.h"
@@ -71,7 +71,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/player/PrsTextureLoad.h"
 
-#include "pso/effect/TEffIndirectSampler.h"
+#include "pso/effect/TEffIndirectFrameSet.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/technique/TechniqueId.h"

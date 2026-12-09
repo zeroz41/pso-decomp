@@ -36,7 +36,7 @@ struct NJS_OBJECT;
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 #include "pso/enemy/EnemyTargetCandidate.h"
 #include <ginja/TextureState.h>
-#include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
+#include "pso/boss/volopt/TEffVoloptCageLaser.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>

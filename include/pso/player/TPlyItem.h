@@ -44,7 +44,7 @@ struct PendingItemDrop {
     void copy_item_data(TItemData *source);
 };
 
-// Slots handed to placement searches (TPlacementSearch) and the number still searching.
+// Slots handed to placement searches (TSearchPos) and the number still searching.
 class PlacementQueue {
 public:
     s32 count;

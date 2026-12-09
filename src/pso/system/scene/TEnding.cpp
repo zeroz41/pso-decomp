@@ -30,17 +30,17 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/scene/TEndingPicStage.h"
-#include "pso/effect/particle/ParticleRadial.h"
+#include "pso/system/scene/TAdEndPlayer.h"
+#include "pso/effect/particle/TParticleVacuum.h"
 #include "pso/system/scene/TEndingPic.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/item/item_create.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/map/FloorResourceCallbacks.h"
 
 const char TEnding::class_name_string[] = "TEnding";
@@ -109,7 +109,7 @@ void TEnding::run_task() {
         ending_frame_counter = ticks;
         s32 rate = timing_rate;
         if (ticks > (u32)(rate * 140)) {
-            new TEndingPicStage(this);
+            new TAdEndPlayer(this);
             phase = PHASE_WAIT_END_TEXT;
             return;
         }
@@ -125,7 +125,7 @@ void TEnding::run_task() {
             s32 ticks = elapsed_ticks + 1;
             elapsed_ticks = ticks;
             if (ticks > timing_rate * 10) {
-                new TScreenFadeOut(tl_fade, destroy_keyboard_objects);
+                new TFadeOut(tl_fade, destroy_keyboard_objects);
                 phase = PHASE_FADE_OUT;
             }
         }

@@ -14,7 +14,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TTimedSoundEffect.h"
+#include "pso/technique/TTecSEStop.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
@@ -26,7 +26,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/lobby/TGoGoBallRocket.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/TLanguage.h"
 #include "pso/network/TLobby.h"
@@ -36,7 +36,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/lobby/TObjGoGoBall.h"
+#include "pso/object/lobby/TObjSoccer.h"
 #include "pso/object/lobby/TGoGoBallGame.h"
 #include <stddef.h>
 #include "pso/render/render_util.h"
@@ -139,7 +139,7 @@ void G_GoGoBall_6x79::send() {
     send_subcommand(this);
 }
 
-TObjGoGoBall::TObjGoGoBall(TObject *parent) : TObjAction(parent) {
+TObjSoccer::TObjSoccer(TObject *parent) : TObjAction(parent) {
     throw_forward_speed = 0.0f;
     throw_up_speed = 0.0f;
     pad_398[0] = 0.0f;
@@ -173,12 +173,12 @@ TObjGoGoBall::TObjGoGoBall(TObject *parent) : TObjAction(parent) {
     scored = 0;
 }
 
-TObjGoGoBall::~TObjGoGoBall() {
+TObjSoccer::~TObjSoccer() {
     unregister_object_by_id();
     clear_collision_bodies();
 }
 
-void TObjGoGoBall::start_throw(s32 angle) {
+void TObjSoccer::start_throw(s32 angle) {
     throw_forward_speed = gogo_ball_configuration.throw_forward_speed;
     throw_up_speed = gogo_ball_configuration.throw_up_speed;
     if ((s32)gogo_ball_sync_state.mode == GOGO_BALL_THROW_ALT) {
@@ -197,7 +197,7 @@ void TObjGoGoBall::start_throw(s32 angle) {
     home_position.y = 0.0f;
 }
 
-void TObjGoGoBall::update_goal_checks(u16 id) {
+void TObjSoccer::update_goal_checks(u16 id) {
     TObjPlayer *p = get_player_by_client_id(id);
     f32 len;
     s32 ang;
@@ -272,7 +272,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     }
 }
 
-void TObjGoGoBall::send_local_player_walk() {
+void TObjSoccer::send_local_player_walk() {
     G_WalkToPosition_6x40 pkt;
     f32 x;
     f32 z;
@@ -289,7 +289,7 @@ void TObjGoGoBall::send_local_player_walk() {
     }
 }
 
-void TObjGoGoBall::run_task() {
+void TObjSoccer::run_task() {
     s32 i;
     Vec q;
     Vec p;
@@ -323,7 +323,7 @@ void TObjGoGoBall::run_task() {
     }
 }
 
-void TObjGoGoBall::update_best_time() {
+void TObjSoccer::update_best_time() {
     if (gogo_ball_sync_state.applied == 0 && sequence <= gogo_ball_sync_state.sequence) {
         sequence = gogo_ball_sync_state.sequence;
         position.x = gogo_ball_sync_state.position.x;
@@ -334,7 +334,7 @@ void TObjGoGoBall::update_best_time() {
     gogo_ball_sync_state.applied = 1;
 }
 
-void TObjGoGoBall::render() {
+void TObjSoccer::render() {
     Vec dir;
     NJS_ARGB color = fish_draw_color[0];
     Vec pos;
@@ -436,7 +436,7 @@ void TObjGoGoBall::render() {
     draw_shadow_on_ground();
 }
 
-s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
+s32 TObjSoccer::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     Vec end;
     Vec dir;
     Vec a;
@@ -505,7 +505,7 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
 
 #pragma fp_contract on
 
-void TObjGoGoBall::draw_shadow_on_ground() {
+void TObjSoccer::draw_shadow_on_ground() {
     CsnHit *hit;
     f32 t;
     f32 k;
@@ -539,7 +539,7 @@ void TObjGoGoBall::draw_shadow_on_ground() {
 
 #pragma fp_contract reset
 
-void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, f32 alpha) {
+void TObjSoccer::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, f32 alpha) {
     Angle3 rot;
     NJS_ARGB col;
     NJS_SPRITE sprite;
@@ -640,7 +640,7 @@ void TGoGoBallGame::run_task() {
             idx = 0;
         }
         gogo_ball_configuration.copy_state(&gogo_ball_configs[idx]);
-        new TObjGoGoBall(tl_03);
+        new TObjSoccer(tl_03);
         new TGoGoBallGoal(&gogo_ball_configuration.team0_goal, 1, gogo_ball_configuration.lifetime, tl_04);
         new TGoGoBallGoal(&gogo_ball_configuration.team1_goal, 0, gogo_ball_configuration.lifetime, tl_04);
         new TGoGoBallGoal(&three_point_goal_team0, 1, 1, gogo_ball_configuration.lifetime, tl_04);
@@ -888,14 +888,14 @@ void TGoGoBallGoal::update_effects() {
                 VecCopy(&vda, &this->pos);
                 vda.y += 7.0f;
                 spawn_particle_effect_with_flags(&vda, 526, PARTICLE_FLAG_ANY_DISTANCE);
-                new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
+                new TTecSEStop(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         } else {
             if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vdb, &this->pos);
                 vdb.y += 7.0f;
                 spawn_particle_effect_with_flags(&vdb, 527, PARTICLE_FLAG_ANY_DISTANCE);
-                new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
+                new TTecSEStop(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         }
     }

@@ -11,7 +11,7 @@
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>

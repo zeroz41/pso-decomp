@@ -1,4 +1,4 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "types.h"
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/LocalClientId.h"
@@ -96,7 +96,7 @@ void TWindowReturnCity::run_task() {
                 selected_value = yes_no_window->get_selected_value();
                 if (selected_value == 0) {
                     client_scan_index = client;
-                    new TScreenFadeOut(tl_00, return_to_city_after_defeat);
+                    new TFadeOut(tl_00, return_to_city_after_defeat);
                     state = STATE_DONE;
                 }
                 if (selected_value == 1) {

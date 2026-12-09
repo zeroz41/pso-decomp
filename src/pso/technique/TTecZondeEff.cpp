@@ -2,7 +2,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/technique/TTecZondeEff.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include "pso/technique/TTecCtrl.h"

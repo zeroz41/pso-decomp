@@ -136,17 +136,17 @@ TObjRaderIcon::TObjRaderIcon(TObject *parent, ObjectSetData *set_data) : TObjBas
 TObjRaderIcon::~TObjRaderIcon() {}
 
 void TObjRaderIcon::initialize_from_placement() {
-    color_mode = 0;
+    icon_type = ICON_TYPE_KEY;
     switch_count = 1;
     first_switch = 0;
     size = 1.0f;
     color = 0;
-    color_mode = this->set_params[0];
-    if (color_mode < 0) {
-        color_mode = 0;
+    icon_type = this->set_params[0];
+    if (icon_type < ICON_TYPE_KEY) {
+        icon_type = ICON_TYPE_KEY;
     }
-    if (color_mode > 1) {
-        color_mode = 1;
+    if (icon_type > ICON_TYPE_FREE) {
+        icon_type = ICON_TYPE_FREE;
     }
     size = this->scale.x;
     if (size < 0.0f) {
@@ -172,8 +172,8 @@ void TObjRaderIcon::initialize_from_placement() {
 void TObjRaderIcon::run_task() {
     s32 all;
     s32 i;
-    switch (color_mode) {
-    case 0:
+    switch (icon_type) {
+    case ICON_TYPE_KEY:
         all = 1;
         for (i = 0; i < switch_count; i++) {
             if (!is_current_floor_switch_set((u16)(first_switch + i))) {
@@ -186,7 +186,7 @@ void TObjRaderIcon::run_task() {
             add_radar_scaled_gate(&position, 0xFFFF0000, rotation.y, 0, 0, size);
         }
         break;
-    case 1:
+    case ICON_TYPE_FREE:
         add_radar_scaled_gate(&position, color, rotation.y, 0, 0, size);
         break;
     }

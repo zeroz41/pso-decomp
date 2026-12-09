@@ -7,7 +7,7 @@
 
 struct TWindowMenu;
 
-class TQuestManager;
+class TQuestTask;
 struct TKeyBoardControl;
 struct TWindowMenu;
 struct game_subcommand;
@@ -17,7 +17,7 @@ public:
     QuestVmContext ctx;
     quest_suspend_reason state;
 
-    TQuestThread(TQuestManager *root, s32 label);
+    TQuestThread(TQuestTask *root, s32 label);
     virtual ~TQuestThread();
     virtual void run_task();
 
@@ -27,13 +27,13 @@ public:
     static void set_floor_handler(s32 floor, s32 label);
     static void clear_floor_handler(s32 floor);
     static void clear_all_floor_handlers();
-    static TQuestManager *create_by_mode();
+    static TQuestTask *create_by_mode();
     static void destroy_quest_obj();
     static void destroy_all_in(TObject *parent);
-    static void clear_buffer(TQuestManager *root);
+    static void clear_buffer(TQuestTask *root);
     static void clear_thread_state();
     static const char *get_quest_name();
-    static s32 get_register(const TQuestManager *root, int index);
+    static s32 get_register(const TQuestTask *root, int index);
     static void queue_destruction(TObject *obj);
 };
 
@@ -42,7 +42,7 @@ public:
     QuestVmContext ctx;
     quest_suspend_reason state;
 
-    TQuestThreadBoard(TQuestManager *root, s32 label);
+    TQuestThreadBoard(TQuestTask *root, s32 label);
     virtual ~TQuestThreadBoard();
     virtual void run_task();
 

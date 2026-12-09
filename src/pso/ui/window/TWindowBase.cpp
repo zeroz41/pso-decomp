@@ -6,15 +6,15 @@
 #include <stdlib.h>
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/TWindowLockOn.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/HeadingEntry.h"
-#include "pso/ui/window/TWindowLayoutRect.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/ui/window/TWindowLayoutEntry.h"
+#include "pso/ui/window/TWindowItem.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowFukidasi.h"
@@ -36,10 +36,10 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/BmlResource.h"
-#include "pso/ui/window/TWindowLayoutRect.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "fused.h"
 
 const char *TWindowBase::class_name = "TWindowBase";
@@ -51,7 +51,7 @@ int get_area_total(void) {
     return area_total;
 }
 
-char *WindowTextEntry::get_text() {
+char *TWindowItemString::get_text() {
     return text;
 }
 
@@ -296,7 +296,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
     }
 }
 
-void draw_selection_bar(WindowDrawContext *context, TWindowLayoutRect *entry, s32 active) {
+void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active) {
     SelectionBarCoordinates uv = selection_bar_texture_coordinates;
     NJS_POINT2 *p;
     TexturedQuad q;

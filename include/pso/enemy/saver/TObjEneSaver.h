@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 struct TObjPlayer;
 struct TEneParticleCtrl;
@@ -155,7 +155,7 @@ struct TObjEneSaver : public TObjEnemy {
     Vec particle_position;
     s32 facing_angle;
     TEneParticleCtrl *particle_ctrl;
-    MaterialShadeFade body_fade;
+    TDarkAlpha body_fade;
     TAttackTraceStrip *attack_traces[3];
 };
 

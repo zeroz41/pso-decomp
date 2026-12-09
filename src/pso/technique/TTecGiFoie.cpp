@@ -84,7 +84,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecBomb(sour
         p.x = this->position.x + v.x;
         p.y = this->position.y + v.y;
         p.z = this->position.z + v.z;
-        this->orbits[k] = new TTecGiFoieFlame(&p, angle, this->band, this->level, tl_07, 0);
+        this->orbits[k] = new TTecGiFoieEff(&p, angle, this->band, this->level, tl_07, 0);
     }
     switch (this->band) {
     case 0:
@@ -181,8 +181,7 @@ void TTecGiFoie::create(TObjBase *source, Vec *origin, s32 level) {
     new TTecGiFoie(source, origin, level);
 }
 
-TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single)
-    : TObject(parent) {
+TTecGiFoieEff::TTecGiFoieEff(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single) : TObject(parent) {
     this->planar = 0;
     this->center.x = pos->x;
     this->center.y = pos->y;
@@ -230,7 +229,7 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
     }
 }
 
-TTecGiFoieFlame::~TTecGiFoieFlame() {
+TTecGiFoieEff::~TTecGiFoieEff() {
     u32 i;
     if (this->single != 0) {
         this->particles[0]->queue_destruction();
@@ -245,7 +244,7 @@ TTecGiFoieFlame::~TTecGiFoieFlame() {
 // Flame bob height per orbit slot, scaled by the sine of the bob phase.
 static const f32 flame_bob_heights[3] = { 0.0f, 3.5f, 7.0f };
 
-void TTecGiFoieFlame::run_task() {
+void TTecGiFoieEff::run_task() {
     Angle3 rot;
     s32 bob;
     switch (band) {

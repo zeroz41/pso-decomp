@@ -8,10 +8,10 @@
 #include <dolphin/mtx.h>
 
 // One flame of Gifoie, a task TTecGiFoie creates per orbit.
-class TTecGiFoieFlame : public TObject {
+class TTecGiFoieEff : public TObject {
 public:
-    TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single);
-    virtual ~TTecGiFoieFlame();
+    TTecGiFoieEff(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single);
+    virtual ~TTecGiFoieEff();
     virtual void run_task();
 
     TParticleCtrl **particles; // one particle per entry of the band's profile, or a single one
@@ -27,7 +27,7 @@ public:
     s32 yaw;                   // yaw
 };
 
-LAYOUT_ASSERT(TTecGiFoieFlame_size, sizeof(TTecGiFoieFlame) == 0x4C);
+LAYOUT_ASSERT(TTecGiFoieEff_size, sizeof(TTecGiFoieEff) == 0x4C);
 
 struct TTecGiFoie : public TTecBomb {
     static const char *name;
@@ -35,8 +35,8 @@ struct TTecGiFoie : public TTecBomb {
     virtual ~TTecGiFoie();
     virtual void apply_to_target(TObjAction *);
     virtual void run_task();
-    TTecGiFoieFlame *orbits[3]; // one flame per orbit, orbit_counts[band] of them
-    u16 hitIds[32];             // entity ids apply_to_target has already hit
+    TTecGiFoieEff *orbits[3]; // one flame per orbit, orbit_counts[band] of them
+    u16 hitIds[32];           // entity ids apply_to_target has already hit
     s32 hitCursor;
     void calc_params();
     static void create(TObjBase *source, Vec *origin, s32 level);

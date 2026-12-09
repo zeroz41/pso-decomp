@@ -10,7 +10,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
 #include <ginja/TextureState.h>
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/ui/charcreate/CharacterPreview.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/npc/TNpcPlayer.h"

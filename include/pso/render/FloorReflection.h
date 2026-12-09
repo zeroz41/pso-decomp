@@ -6,7 +6,7 @@
 #include <ginja/MatrixReflect.h>
 
 struct GinjaRenderTarget;
-class TEffIndirectSampler;
+class TEffIndirectFrameSet;
 
 // Renders the scene mirrored in the reflective floor under the player into a
 // texture each frame (the Sora reflection pass). Defined in
@@ -18,11 +18,11 @@ public:
     virtual void run_task();
     virtual void render();
     virtual void render_shadows();
-    TEffIndirectSampler *get_indirect_effect();
+    TEffIndirectFrameSet *get_indirect_effect();
     // scene_sora_recon_object when the task was made (name inferred).
     GinjaRenderTarget *recon_object;
-    // The TEffIndirectSampler(0x28, 1, tl_05) indirect effect task (name inferred).
-    TEffIndirectSampler *indirect_effect;
+    // The TEffIndirectFrameSet(0x28, 1, tl_05) indirect effect task (name inferred).
+    TEffIndirectFrameSet *indirect_effect;
     // The floor plane under the player that find_reflective_floor last found.
     ReflectionPlane reflect_plane;
 };

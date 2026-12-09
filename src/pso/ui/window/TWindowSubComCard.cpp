@@ -56,7 +56,7 @@ class TChCrTagPlBack;
 #include "pso/network/client_id.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 
 const char *TWindowSubComCard::class_name = "TWindowSubComCard";
 
@@ -1685,7 +1685,7 @@ void TWindowSubComCard::set_choice_search_option(ChoiceSearchSelection *selectio
         this->dirty_flags |= 1;
         set_value_by_key(selections, key, val);
         this->entry_list_window->set_entry_string_by_id(
-            static_cast<WindowTextEntry *>(this->com_card_menu->get_selected_entry())->get_text(), key);
+            static_cast<TWindowItemString *>(this->com_card_menu->get_selected_entry())->get_text(), key);
     }
 }
 

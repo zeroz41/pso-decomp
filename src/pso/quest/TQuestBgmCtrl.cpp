@@ -1,4 +1,4 @@
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/quest/TQuestThread.h"

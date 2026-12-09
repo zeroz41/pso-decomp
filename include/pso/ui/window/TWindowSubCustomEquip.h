@@ -10,11 +10,11 @@ class WindowHeading;
 #include "pso/ui/window/TWindowSubCustomSelect.h"
 
 class TWindowSubStatusDisp;
-class WindowSpritePart;
+class TWindowItemTexture;
 struct NJS_POINT2;
 struct PaletteAction;
 
-void set_relative_pos(NJS_POINT2 *position, WindowSpritePart *entry);
+void set_relative_pos(NJS_POINT2 *position, TWindowItemTexture *entry);
 
 struct TWindowSubCustomEquip : public TWindowBase {
     static u8 bank_ring_init_done;

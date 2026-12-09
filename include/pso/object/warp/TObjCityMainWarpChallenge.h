@@ -3,13 +3,14 @@
 
 #include "types.h"
 #include "pso/object/warp/TObjAreaWarp.h"
+#include "pso/object/city/TObjCityCommon.h"
 
 struct NJS_MOTION;
 struct NJS_OBJECT;
 class TWindowCheckBox;
 struct TWindowMessageYesNo;
 
-struct TObjCityMainWarpChallenge : public TObjAreaWarp {
+struct TObjCityMainWarpChallenge : public TObjAreaWarp, public TObjCityCommon {
     static const char *class_name;
     TObjCityMainWarpChallenge(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCityMainWarpChallenge();

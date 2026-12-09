@@ -17,7 +17,7 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 #include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/vector.h"
 
 #include "pso/object/base/TObjMotion.h"

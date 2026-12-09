@@ -7,7 +7,14 @@
 struct TObjRaderIcon : public TObjBase {
     TObjRaderIcon(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRaderIcon();
-    s32 color_mode;   // set_params[0]: 0 green when all its switches are set, else red; 1 the fixed color
+
+    // Values of icon_type (the set data editor's "SELECT A TYPE" names).
+    enum icon_type_id {
+        ICON_TYPE_KEY = 0,  // green when all its switches are set, else red
+        ICON_TYPE_FREE = 1, // the fixed color
+    };
+
+    s32 icon_type;    // set_params[0], an icon_type_id (s32: the clamp reads raw values)
     s32 switch_count; // set_params[1] high half: how many switches (0-12)
     s32 first_switch; // set_params[1] low half: the first switch id
     f32 size;         // scale.x: the gate's size on the radar

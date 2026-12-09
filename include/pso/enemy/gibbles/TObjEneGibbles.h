@@ -7,7 +7,7 @@ struct TObjPlayer;
 #include <stddef.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // gibbles_battle_movement_params, get_battle_movement_params(61) (names inferred)
 struct GibblesAiParams {
@@ -168,7 +168,7 @@ struct TObjEneGibbles : public TObjEnemy {
     // attack states move [0] to a joint and hit with it.
     TObjColli *attack_colliders[2];
     s32 head_angle; // x turn of node 0x18, eased toward clamp_angle's target
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     RenderFadeState fades[4];
     // sets gibbles_action_table[action].speed, at least 0.1 (this is unused)
     void set_min_clamped_entry_value(s32 action, f32 speed);

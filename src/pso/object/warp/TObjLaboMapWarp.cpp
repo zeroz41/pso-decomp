@@ -6,7 +6,6 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/GinjaMaterial.h>
 #include <ginja/ModelDrawContext.h>
-#include "pso/object/city/CityTraffic.h"
 #include "types.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/quest/challenge/ChallengeMode.h"
@@ -181,7 +180,7 @@ void TObjCityMainWarp::reset() {
     update_main_warp_visible_mask(CITY_MAIN_WARP_SELECT_NORMAL);
 }
 
-void TObjCityMainWarp::free_resources() {}
+void TObjCityMainWarp::unload() {}
 
 s32 TObjCityMainWarp::get_floor_warp_bit(s32 floor) {
     s32 bit = -1;
@@ -508,7 +507,7 @@ s32 TObjCityMainWarp::is_warp_enabled() {
 }
 
 void TObjCityMainWarp::run_task() {
-    f32 lim = (f32)(city_common_model_archive->motions[7].motion->nbFrame - 1);
+    f32 lim = (f32)(model_archive->motions[7].motion->nbFrame - 1);
 
     frame += 4.0f;
     if (frame >= lim) {
@@ -519,14 +518,13 @@ void TObjCityMainWarp::run_task() {
 
 void TObjCityMainWarp::render() {
     if (update_object_view_visibility(400.0f, 35.0f) != 0) {
-        set_texture_list(city_common_texture_list);
+        set_texture_list(texture_list);
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        draw_ginja_object(city_common_model_archive->models[12].model);
+        draw_ginja_object(model_archive->models[12].model);
         begin_effect_render();
-        draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
-                                     city_common_model_archive->motions[5].motion, this->frame);
+        draw_ginja_model_with_motion(model_archive->models[0].model, model_archive->motions[5].motion, this->frame);
         end_effect_render();
         pop_matrix();
     }
@@ -576,7 +574,7 @@ void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
 void TObjCityAreaWarp::run_task() {
     f32 lim;
     if (is_online()) {
-        lim = (f32)(city_common_model_archive->motions[7].motion->nbFrame - 1);
+        lim = (f32)(model_archive->motions[7].motion->nbFrame - 1);
         frame += 4.0f;
         if (frame >= lim) {
             frame -= lim;
@@ -587,13 +585,12 @@ void TObjCityAreaWarp::run_task() {
 
 void TObjCityAreaWarp::do_warp() {
     if (this->update_object_view_visibility(400.0f, 32.0f) != 0) {
-        set_texture_list(city_common_texture_list);
+        set_texture_list(texture_list);
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
         begin_effect_render();
-        draw_ginja_model_with_motion(city_common_model_archive->models[1].model,
-                                     city_common_model_archive->motions[6].motion, this->frame);
+        draw_ginja_model_with_motion(model_archive->models[1].model, model_archive->motions[6].motion, this->frame);
         end_effect_render();
         pop_matrix();
     }
@@ -655,7 +652,7 @@ int TObjCityMapWarp::is_field88_zero() {
 }
 
 void TObjCityMapWarp::run_task() {
-    u32 n = city_common_model_archive->motions[7].motion->nbFrame;
+    u32 n = model_archive->motions[7].motion->nbFrame;
     f32 lim = (n - 1);
     animation_frame += 4.0f;
     if (animation_frame >= lim) {
@@ -670,20 +667,20 @@ void TObjCityMapWarp::run_task() {
 
 void TObjCityMapWarp::render() {
     if (this->update_object_view_visibility(400.0f, 32.0f) != 0) {
-        set_texture_list(city_common_texture_list);
+        set_texture_list(texture_list);
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
         if (is_field88_zero()) {
-            draw_ginja_object(city_common_model_archive->models[13].model);
+            draw_ginja_object(model_archive->models[13].model);
             begin_effect_render();
-            draw_ginja_model_with_motion(city_common_model_archive->models[3].model,
-                                         city_common_model_archive->motions[7].motion, this->animation_frame);
+            draw_ginja_model_with_motion(model_archive->models[3].model, model_archive->motions[7].motion,
+                                         this->animation_frame);
             end_effect_render();
         } else {
             begin_effect_render();
-            draw_ginja_model_with_motion(city_common_model_archive->models[1].model,
-                                         city_common_model_archive->motions[6].motion, this->animation_frame);
+            draw_ginja_model_with_motion(model_archive->models[1].model, model_archive->motions[6].motion,
+                                         this->animation_frame);
             end_effect_render();
         }
         pop_matrix();

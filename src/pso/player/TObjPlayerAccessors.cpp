@@ -6,7 +6,7 @@
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"
 #include "pso/item/TItem.h"
-#include "pso/system/TDeathTintFade.h"
+#include "pso/system/TFadeRed.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/network/client_id.h"
@@ -2103,7 +2103,7 @@ u16 LockOnNearestTarget::get_published_target_id() {
     return published_target_id;
 }
 
-s32 TDeathTintFade::get_viewport_index() {
+s32 TFadeRed::get_viewport_index() {
     return viewport_index;
 }
 

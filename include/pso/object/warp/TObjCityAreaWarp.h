@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include "pso/object/warp/TObjAreaWarp.h"
+#include "pso/object/city/TObjCityCommon.h"
 
-struct TObjCityAreaWarp : public TObjAreaWarp {
+struct TObjCityAreaWarp : public TObjAreaWarp, public TObjCityCommon {
     static const char *class_name;
     TObjCityAreaWarp(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCityAreaWarp();

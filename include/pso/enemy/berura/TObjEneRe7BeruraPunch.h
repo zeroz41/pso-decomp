@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 class TParticleCtrl;
 class AreaAttackHistory;
@@ -43,7 +43,7 @@ struct TObjEneRe7BeruraPunch : public TObjEneDD_Damage {
     Vec travel_position; // the fist; position is the ground point under it
     Vec ground_normal;   // CsnContact::normal of the ground under travel_position
     f32 scale;           // grows by 0.15 a frame to 2 while flying
-    MaterialShadeFade fade;
+    TDarkAlpha fade;
     f32 distance; // travelled, 10 a frame
     s32 pad_118;
 };

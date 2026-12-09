@@ -2,12 +2,12 @@
 #define PSO_ENEMY_DUBCHIK_TOBJENEDUBCHIK_H
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 class TParticleCtrl;
 class TAttackTraceStrip;
 
-class TDubchikPart;
+class TObjDubParts;
 
 struct BmlResource;
 
@@ -108,13 +108,13 @@ public:
     s16 shot_count;         // 0x38E: shots left in the volley update_shoot fires (parameters[0], default 2)
     s16 attack_count;       // 0x390: attacks since the last retarget; past 3 it retargets the nearest player (inferred)
     s16 collapsed;          // 0x392: set while the parts lie apart; render then draws with the base texlist (inferred)
-    TDubchikPart *parts[3]; // the pieces it falls apart into
+    TObjDubParts *parts[3]; // the pieces it falls apart into
     s8 part_hit[3];
     u8 pad_3A3[0x1];
     f32 chase_distance;    // 0x3A4: distance walked while chasing; past a threshold it may switch target (inferred)
     TParticleCtrl *effect; // 0x3A8: particle 0x119 while it falls apart (inferred)
     TAttackTraceStrip *saver;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     s32 knockback_timer; // 0x3CC: frames update_knockback waits before set_invuln_flags
     f32 search_range;    // 0x3D0: passed to find_target_in_range (inferred)
     Vec part_offsets[3];

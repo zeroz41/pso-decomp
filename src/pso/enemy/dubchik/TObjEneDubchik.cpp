@@ -9,7 +9,7 @@
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/animation/SampledMotionPoints.h"
@@ -34,8 +34,8 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>
-#include "pso/enemy/dubchik/TDubchikPart.h"
-#include "pso/enemy/dubchik/TDubchikShot.h"
+#include "pso/enemy/dubchik/TObjDubParts.h"
+#include "pso/enemy/dubchik/TObjEneDubLaser.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/ActorCollision.h"
@@ -667,7 +667,7 @@ void TObjEneDubchik::update_fall_apart() {
         render_model_and_set_attach_points();
         for (i = 0; i < ARRAY_COUNT(part_offsets); i++) {
             if (parts[i] == NULL && random_ratio() >= 0.5f) {
-                parts[i] = new TDubchikPart(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
+                parts[i] = new TObjDubParts(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
                                             &part_offsets[i]);
                 behavior_flags |= 0x20000 << i;
             }
@@ -919,7 +919,7 @@ void TObjEneDubchik::update_shoot() {
         }
         if (--timer <= 0) {
             shot_count--;
-            new TDubchikShot(&muzzle_position, rotation.y, this, get_int_parameter(3));
+            new TObjEneDubLaser(&muzzle_position, rotation.y, this, get_int_parameter(3));
             state = SHOOT_STEP_RECOIL;
             if (effect != NULL) {
                 effect->queue_destruction();

@@ -21,7 +21,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TOBase.h"

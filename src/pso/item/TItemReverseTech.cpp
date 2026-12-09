@@ -28,7 +28,7 @@
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/prs.h"
 #include <ginja/GinjaView.h>
@@ -37,8 +37,8 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/frontend/TTitleBackground.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/frontend/TTitleBack.h"
+#include "pso/ui/TVMSave.h"
 #include "ArrayCount.h"
 
 NJS_TEXLIST *TItemReverseTech::texture_list;
@@ -226,7 +226,7 @@ TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texli
     fade_out_time = 150;
     ring = NULL;
     instance = this;
-    new TScreenFadeIn(tl_00, TItemReverseTechPart2::destroy_and_flag);
+    new TFadeIn(tl_00, TItemReverseTechPart2::destroy_and_flag);
 }
 
 TItemReverseTechPart1::~TItemReverseTechPart1() {}

@@ -1,5 +1,5 @@
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
@@ -169,7 +169,7 @@ void TObjNpcBase::free_static() {
 void TObjNpcBase::run_task() {
     s32 on_flag;
     s32 off_flag;
-    TQuestManager *root;
+    TQuestTask *root;
     if (disp_on_flag <= 0 && disp_off_flag <= 0) {
         visible = 1;
         set_collision_body_flags(0, COLLISION_BODY_ENABLED);

@@ -31,7 +31,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter_Eff_Rush.h"
 #include <stddef.h>
 #include "pso/enemy/dellbiter/TObjEneDellBiter_Eff_TpAbsorb1.h"

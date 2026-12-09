@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stdlib.h>
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include <ginja/GinjaView.h>
 #include <ginja/ChunkMaterialState.h>

@@ -1,0 +1,35 @@
+#ifndef PSO_RENDER_TPVRWAVE_H
+#define PSO_RENDER_TPVRWAVE_H
+#include "types.h"
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/GinjaTextureInput.h>
+
+struct NJS_TEXLIST;
+struct GvrTexture;
+
+// A texture image that update_texture_wave_image redraws distorted every frame (TEF_PvrWave).
+class TPvrWave {
+public:
+    s32 height;
+    s32 width;
+    s32 texture_id;
+    NJS_TEXNAME texture_name;
+    GinjaTextureInput texture_input;
+    NJS_TEXLIST *texture_list;
+    GvrTexture *image_data;
+    GvrTexture *output;
+    u8 *displacement_map;
+    s32 phase;
+
+    TPvrWave(NJS_TEXLIST *list);
+    virtual void advance_wrapped_cursor();
+    virtual void update_texture_wave_image();
+    // Redraws output from image_data, shifting each texel by the displacement map at the current phase.
+    void distort_image();
+    ~TPvrWave();
+    void init_image_buffer(GvrTexture *image, u8 *displacement_map);
+};
+
+LAYOUT_ASSERT(TPvrWave_size, sizeof(TPvrWave) == 0x54);
+
+#endif

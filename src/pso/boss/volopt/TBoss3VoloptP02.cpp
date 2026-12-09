@@ -12,10 +12,10 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
-#include "pso/boss/volopt/TBoss3VoloptCageShot.h"
+#include "pso/boss/volopt/TObjVoloptBeam.h"
 #include "pso/boss/volopt/TBoss3VoloptMissile.h"
-#include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
-#include "pso/boss/volopt/TBoss3VoloptLine.h"
+#include "pso/boss/volopt/TEffVoloptCageLaser.h"
+#include "pso/boss/volopt/TEffVoloptLaser.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include <ginja/AngleLookup.h>
@@ -46,7 +46,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/ui/font/TFontSmallTask.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/PlayerSlots.h"
@@ -724,7 +724,7 @@ void TBoss3VoloptP02::update_front_attack() {
                 emitter->queue_destruction();
                 emitter = NULL;
             }
-            new TBoss3VoloptCageShot(this, &v, targetId);
+            new TObjVoloptBeam(this, &v, targetId);
             behavior_flags |= BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT;
             this->requested_action = 6;
             state = FRONT_ATTACK_STEP_WAIT_SHOT;
@@ -800,7 +800,7 @@ void TBoss3VoloptP02::update_front_attack() {
                 for (i = 0; i < ARRAY_COUNT(chain_node_ids); i++) {
                     s32 dir = i < 5 ? 1 : -1;
                     get_anim_node_position(chain_node_ids[i], &chain_positions[i]);
-                    new TBoss3VoloptSweepLine(&chain_positions[i], &cage->body_center, dir, timer);
+                    new TEffVoloptCageLaser(&chain_positions[i], &cage->body_center, dir, timer);
                 }
                 play_sound_effect(0x4003B20D, &position, -10, 0);
             } else {
@@ -1394,7 +1394,7 @@ void TBoss3VoloptP02::rebuild_parts() {
         if (arc_lines[i] != 0) {
             arc_lines[i]->queue_destruction();
         }
-        arc_lines[i] = new TBoss3VoloptLine(&line_origin, &arc_target_positions[i]);
+        arc_lines[i] = new TEffVoloptLaser(&line_origin, &arc_target_positions[i]);
     }
     for (; i < ARRAY_COUNT(arc_lines); i++) {
         if (arc_lines[i] != 0) {
@@ -1669,7 +1669,7 @@ void TBoss3VoloptP02::spawn_sub_objects() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(ring_lines); i++) {
         if (ring_lines[i] == 0) {
-            ring_lines[i] = new TBoss3VoloptLine(&line_origin, &ring_positions[i]);
+            ring_lines[i] = new TEffVoloptLaser(&line_origin, &ring_positions[i]);
         }
     }
 }

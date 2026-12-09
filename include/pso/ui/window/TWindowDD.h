@@ -9,7 +9,7 @@
 s32 is_verb_word(s16 value);
 
 struct game_subcommand;
-class WindowTextEntry;
+class TWindowItemString;
 class TWindowDD_WS_Word;
 class TWindowDD_WS_String;
 class TWindowDD_WS_ScrollBar;
@@ -310,7 +310,7 @@ LAYOUT_ASSERT(WindowListSize, sizeof(TWindowDDValueList) == 8);
 LAYOUT_ASSERT(WindowListCountOffset, offsetof(TWindowDDValueList, count) == 4);
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask);
-void measure_message_text_width_default(WindowTextEntry *entry);
+void measure_message_text_width_default(TWindowItemString *entry);
 s32 get_entry_value_by_language(TWindowDD *window, u32 state, s32 entry_id, s32 value_index);
 void load_word_select_data(void);
 void clear_window_dd_nodes(void);

@@ -56,7 +56,7 @@ TQuestVmDownLoadServer *quest_vm_download_server_instance;
 #include "pso/object/TObjLuker.h"
 #include "pso/ui/frontend/TAdMcSelectGC.h"
 #include "pso/ui/frontend/TAdWarningBaseGC.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include <ginja/MemoryMove.h>
 #include "pso/ui/window/TWindowMessagePage.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -1094,7 +1094,7 @@ void TQuestVmDownLoadServer::show_status_message(const char *text, s32 flags) {
 
 void TQuestVmDownLoadServer::close_message() {
     if (this->message_window != 0) {
-        TMessageWindowController::close();
+        TShopMessage::close();
         this->message_window = 0;
     }
 }

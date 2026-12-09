@@ -1,5 +1,5 @@
-#include "pso/system/TScreenFadeOut.h"
-#include "pso/system/TScreenFadeIn.h"
+#include "pso/system/TFadeOut.h"
+#include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdADXlogo.h"
 #include "pso/ui/frontend/TAdSoniclogo.h"
 
@@ -12,7 +12,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 
 NJS_TEXLIST *sonic_logo_object;
 int TAdSoniclogo::state;
@@ -31,7 +31,7 @@ TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
     state = LOGO_STATE_FADE_IN;
     TLogo::exit_requested_flag = 0;
     init_logo_state(1);
-    new TScreenFadeIn(tl_00, request_destroy);
+    new TFadeIn(tl_00, request_destroy);
 }
 
 TAdSoniclogo::~TAdSoniclogo() {}
@@ -43,7 +43,7 @@ void TAdSoniclogo::run_task() {
     case LOGO_STATE_SHOW:
         if (++m_wait_frames > 60) {
             state = LOGO_STATE_FADE_OUT;
-            new TScreenFadeOut(tl_00, TLogo::request_exit);
+            new TFadeOut(tl_00, TLogo::request_exit);
         }
         break;
     case LOGO_STATE_FADE_OUT:

@@ -46,7 +46,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
@@ -273,7 +273,7 @@ static Vec boss1_dragon_held_camera_eye_offsets[4] = {
 static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/TObjActionHelpers.h"
@@ -405,7 +405,7 @@ void TObjMotion::enable_motion_blend() {
     this->motion_flags &= ~MOTION_NO_BLEND;
 }
 
-void MaterialColorFade::set_speed(f32 v) {
+void TFadeBase::set_speed(f32 v) {
     rate = v;
 }
 

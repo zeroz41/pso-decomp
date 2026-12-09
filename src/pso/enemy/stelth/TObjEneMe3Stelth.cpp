@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <ginja/TextureState.h>
 #include "types.h"
-#include "pso/render/TDeferredRenderQueue.h"
+#include "pso/render/TEffParticleModelListCtrl.h"
 #include "pso/item/TItem.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/map/CsnQuery.h"
@@ -43,14 +43,14 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/gee/TObjEneMe1Gee.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/trap/TOTrapAncient02.h"
 #include "pso/system/scene/TScene.h"
@@ -78,7 +78,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/render/TDeferredRenderQueue.h"
+#include "pso/render/TEffParticleModelListCtrl.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/frontend/TAdEnterPasswordGC.h"
 #include "pso/enemy/BattleParamTables.h"
@@ -1626,7 +1626,7 @@ void TObjEneMe3Stelth::render() {
     } else {
         detail = 0;
     }
-    if (stealthed != 0 && !is_split_screen() && TDeferredRenderQueue::enqueue_in_instance(this) != 0) {
+    if (stealthed != 0 && !is_split_screen() && TEffParticleModelListCtrl::enqueue_in_instance(this) != 0) {
         return;
     }
     if (detail != 0) {

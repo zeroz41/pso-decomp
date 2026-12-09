@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include <ginja/ChunkMaterialState.h>
 #include "pso/system/task/TObject.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 #include <stdlib.h>

@@ -10,7 +10,7 @@ struct NJS_POINT2;
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
-class TWindowLayoutNumber;
+class TWindowItemNumber;
 
 struct TWindowInputNumber : public TWindowBase {
     static const char *class_name;
@@ -24,7 +24,7 @@ struct TWindowInputNumber : public TWindowBase {
     void enable_input();
     void refresh_digit_entries();
     void align_digits();
-    void draw_arrows(WindowDrawContext *context, TWindowLayoutNumber *digit, int confirmed);
+    void draw_arrows(WindowDrawContext *context, TWindowItemNumber *digit, int confirmed);
     virtual void render();
     u16 inputFlags;
     s8 digitCount;

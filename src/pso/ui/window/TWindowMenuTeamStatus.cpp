@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowMenuTeamStatus.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/ui/window/TGameListRow.h"
+#include "pso/ui/window/TWindowItemTeamStatus.h"
 #include "pso/ui/window/WindowLayout.h"
 
 // The class-name string TWindowMenuTeamStatus::init stores to m_name.
@@ -31,7 +31,7 @@ TWindowMenuTeamStatus *TWindowMenuTeamStatus::create(const char *tbl) {
 
 void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     s32 i;
-    TGameListRow *row;
+    TWindowItemTeamStatus *row;
 
     m_name = class_name;
     client_index = id;
@@ -44,7 +44,7 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     status_display = 0;
     scroll_bar = 0;
     for (i = 0; i < (s32)count; i++) {
-        row = (TGameListRow *)get_array_entry(i);
+        row = (TWindowItemTeamStatus *)get_array_entry(i);
         row->y = i * 20;
     }
 }
@@ -52,7 +52,7 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
 void TWindowMenuTeamStatus::add_entry(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty,
                                       s8 mode, s8 episode, s32 index) {
     if (entry_count < entry_capacity) {
-        static_cast<TGameListRow *>(get_array_entry(entry_count))
+        static_cast<TWindowItemTeamStatus *>(get_array_entry(entry_count))
             ->fill(locked, name, player_count, max_players, difficulty, mode, episode, index);
         entry_count++;
     }

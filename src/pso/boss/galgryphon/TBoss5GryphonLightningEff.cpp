@@ -3,7 +3,7 @@
 #include "pso/system/memory.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningEff.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/technique/TTecZondeEff.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"

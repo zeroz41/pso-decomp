@@ -26,13 +26,13 @@
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
 #include "pso/network/TLobbyHelperDecls.h"
-#include "pso/network/TLobbyIdleTimer.h"
+#include "pso/network/TDialCut.h"
 #include "pso/system/TextGroup.h"
 
 // Helpers of the lobby code: packet byte swaps, record copies and small accessors, defined here and compiled only
 // by TLobby.cpp, which includes this before its last two functions.
 
-void TLobbyIdleTimer::render() {}
+void TDialCut::render() {}
 
 inline void GameStateSyncScratch::bswap() {
     bswap_16(&total_size);

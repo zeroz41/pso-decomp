@@ -130,7 +130,7 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/barbaray/TBoss7JointBreakUp.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/object/TObjControl.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjActionHelpers.h"

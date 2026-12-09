@@ -2,7 +2,7 @@
 #define PSO_QUEST_TQUESTVMDOWNLOADSERVER_H
 
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "types.h"
 
 class TMCFormatSequence;
@@ -11,7 +11,7 @@ class TRecvDownloadHead;
 
 class TWindowBase;
 
-class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {
+class TQuestVmDownLoadServer : public TObject, public TShopMessage {
 public:
     // state, named after the function run_task calls in each state. STATE_HANDLE_CONFIRM_INPUT suspends the windows
     // while the lobby connection is lost.

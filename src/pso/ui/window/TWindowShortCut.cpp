@@ -9,8 +9,8 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/ui/window/WindowTextEntry.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/chat/TWindowChat.h"
 #include "pso/ui/window/HeadingEntry.h"
 
@@ -25,7 +25,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/network/client_id.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 
 #pragma opt_propagation off
 
@@ -102,14 +102,14 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     s32 kind;
     NJS_POINT2 size;
 
-    WindowTextEntry *shortcut_label = (WindowTextEntry *)get_array_entry(0);
-    WindowSpritePart *shortcut_icon = static_cast<WindowSpritePart *>(get_array_entry(2));
-    WindowSpritePart *detail_icon = static_cast<WindowSpritePart *>(get_array_entry(3));
-    WindowTextEntry *kind_label = (WindowTextEntry *)get_array_entry(4);
-    WindowSpritePart *kind_icon = static_cast<WindowSpritePart *>(get_array_entry(6));
-    WindowTextEntry *kind_name = (WindowTextEntry *)get_array_entry(7);
-    WindowTextEntry *preview_label = (WindowTextEntry *)get_array_entry(8);
-    WindowTextEntry *preview = (WindowTextEntry *)get_array_entry(10);
+    TWindowItemString *shortcut_label = (TWindowItemString *)get_array_entry(0);
+    TWindowItemTexture *shortcut_icon = static_cast<TWindowItemTexture *>(get_array_entry(2));
+    TWindowItemTexture *detail_icon = static_cast<TWindowItemTexture *>(get_array_entry(3));
+    TWindowItemString *kind_label = (TWindowItemString *)get_array_entry(4);
+    TWindowItemTexture *kind_icon = static_cast<TWindowItemTexture *>(get_array_entry(6));
+    TWindowItemString *kind_name = (TWindowItemString *)get_array_entry(7);
+    TWindowItemString *preview_label = (TWindowItemString *)get_array_entry(8);
+    TWindowItemString *preview = (TWindowItemString *)get_array_entry(10);
 
     kind = shortcut[0];
     set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_KEY), 0);

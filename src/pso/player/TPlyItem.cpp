@@ -23,7 +23,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemData.h"
-#include "pso/item/TPlacementSearch.h"
+#include "pso/item/TSearchPos.h"
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -769,7 +769,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
     return 1;
 }
 
-TPlacementSearch::TPlacementSearch(TObject *parent, TObjBase *source, const Vec *pos, s32 slot) : TObject(parent) {
+TSearchPos::TSearchPos(TObject *parent, TObjBase *source, const Vec *pos, s32 slot) : TObject(parent) {
     if (source == NULL) {
         this->client_id = NO_ENTITY_ID;
         this->room = 0;
@@ -787,9 +787,9 @@ TPlacementSearch::TPlacementSearch(TObject *parent, TObjBase *source, const Vec 
     this->online = 0;
 }
 
-TPlacementSearch::~TPlacementSearch() {}
+TSearchPos::~TSearchPos() {}
 
-void TPlacementSearch::reset_placement_search_ring() {
+void TSearchPos::reset_placement_search_ring() {
     this->sample = 0;
     if (this->ring == 0) {
         this->count = 1;
@@ -801,7 +801,7 @@ void TPlacementSearch::reset_placement_search_ring() {
     this->radius = 6.0f * this->ring;
 }
 
-void *TPlacementSearch::find_obstruction(CollisionBodySet *probe) {
+void *TSearchPos::find_obstruction(CollisionBodySet *probe) {
     s32 end = TLobby::get_lobby_flag();
     s32 i;
     for (i = TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
@@ -824,7 +824,7 @@ void *TPlacementSearch::find_obstruction(CollisionBodySet *probe) {
     return 0;
 }
 
-s32 TPlacementSearch::step_placement_search() {
+s32 TSearchPos::step_placement_search() {
     CsnHit *g;
     if (check_player_action_allowed() != 0 && this->online != 0 &&
         TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 1) {
@@ -872,7 +872,7 @@ s32 TPlacementSearch::step_placement_search() {
 
 TPositionSearch::TPositionSearch(TObject *parent, PositionPlacementQueue *queue, TObjBase *source, const Vec *pos,
                                  s32 slot)
-    : TPlacementSearch(parent, source, pos, slot) {
+    : TSearchPos(parent, source, pos, slot) {
     this->queue = queue;
     set_ring(0);
     reset_placement_search_ring();
@@ -903,7 +903,7 @@ void TPositionSearch::run_task() {
 }
 
 TItemDropSearch::TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot)
-    : TPlacementSearch(parent, source, pos, slot) {
+    : TSearchPos(parent, source, pos, slot) {
     PendingItemDrop *entry;
     this->queue = queue;
     set_ring(1);
@@ -1040,15 +1040,15 @@ PlacementSlot *PlacementQueue::get_slot(s32 index) {
     return &slots[index];
 }
 
-Vec *TPlacementSearch::get_candidate() {
+Vec *TSearchPos::get_candidate() {
     return &candidate;
 }
 
-void TPlacementSearch::set_ring(u8 index) {
+void TSearchPos::set_ring(u8 index) {
     ring = index;
 }
 
-void TPlacementSearch::set_slot_failed(PlacementQueue *queue) {
+void TSearchPos::set_slot_failed(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->set_failed();
 }
 
@@ -1056,7 +1056,7 @@ void PlacementSlot::set_failed() {
     state = 3;
 }
 
-u8 TPlacementSearch::get_slot() {
+u8 TSearchPos::get_slot() {
     return slot;
 }
 
@@ -1080,7 +1080,7 @@ PlacementPosition *PositionPlacementQueue::get_position(s32 index) {
     return &positions[index];
 }
 
-void TPlacementSearch::set_slot_placed(PlacementQueue *queue) {
+void TSearchPos::set_slot_placed(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->set_placed();
 }
 
@@ -1088,7 +1088,7 @@ void PlacementSlot::set_placed() {
     state = 2;
 }
 
-void TPlacementSearch::finish(PlacementQueue *queue) {
+void TSearchPos::finish(PlacementQueue *queue) {
     queue->decrement_count();
 }
 
@@ -1100,7 +1100,7 @@ void PlacementQueue::decrement_count() {
     }
 }
 
-void TPlacementSearch::clear_slot(PlacementQueue *queue) {
+void TSearchPos::clear_slot(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->clear();
 }
 

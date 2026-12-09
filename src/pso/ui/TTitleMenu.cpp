@@ -12,7 +12,7 @@
 #include "pso/ui/frontend/TAdAgreementBaseGC.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/ui/TitleTextureResources.h"
 #include <ginja/ChunkMaterialState.h>
@@ -23,7 +23,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/ui/TTitleLogo.h"
+#include "pso/ui/TTitleFront.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/render/render_util.h"

@@ -24,14 +24,14 @@
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
 
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
-#include "pso/enemy/nanodrago/TObjNanoDragoTargetedBeam.h"
+#include "pso/enemy/nanodrago/TObjEneNanoDragoLaser.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
@@ -995,8 +995,8 @@ void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
         }
         beam_rotation.y = rotation.y + spreadAngle;
         beam_rotation.z = 0;
-        new TObjNanoDragoTargetedBeam(&beamOrigins[originIndex], beamTargetIds[targetIndex], &beam_rotation,
-                                      targetIndex * 3, entity_id);
+        new TObjEneNanoDragoLaser(&beamOrigins[originIndex], beamTargetIds[targetIndex], &beam_rotation,
+                                  targetIndex * 3, entity_id);
     }
 }
 

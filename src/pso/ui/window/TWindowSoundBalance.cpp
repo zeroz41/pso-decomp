@@ -3,7 +3,7 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/ui/window/TWindowStatusGauge.h"
+#include "pso/ui/window/TWindowItemBar.h"
 #include "types.h"
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
@@ -20,7 +20,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "fused.h"
 
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {
@@ -44,7 +44,7 @@ const char *TWindowSoundBalance::class_name = "TWindowSoundBalance";
 
 TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     : TWindowBase(&window_sound_balance_settings, 4, position) {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     SystemSaveData *st;
 
     this->m_name = class_name;
@@ -52,11 +52,11 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     this->selection = 0;
     this->music_gain = 1;
     this->sound_effect_gain = 1;
-    e = static_cast<WindowTextEntry *>(get_array_entry(0));
+    e = static_cast<TWindowItemString *>(get_array_entry(0));
     char *label = e->get_text();
     e->x = FUSED_SUB_MUL(231.0f, 0.5f, calc_text_width(label));
     measure_message_text_width_default(e);
-    e = static_cast<WindowTextEntry *>(get_array_entry(1));
+    e = static_cast<TWindowItemString *>(get_array_entry(1));
     label = e->get_text();
     e->x = __fnmsubs(0.5f, calc_text_width(label), 231.0f);
     measure_message_text_width_default(e);
@@ -173,7 +173,7 @@ void TWindowSoundBalance::handle_cancel() {
 }
 
 void TWindowSoundBalance::apply_balance(WindowDrawContext *context) {
-    TWindowLayoutRect *entry = static_cast<TWindowLayoutRect *>(get_array_entry(selection));
+    TWindowItemCursor *entry = static_cast<TWindowItemCursor *>(get_array_entry(selection));
     draw_selection_bar(context, entry, is_active());
 }
 
@@ -181,7 +181,7 @@ void TWindowSoundBalance::set_music_gain(s16 gain) {
     if (music_gain != gain) {
         music_gain = gain;
         update_music_stream_gain(gain);
-        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(2);
+        TWindowItemBar *gauge = (TWindowItemBar *)get_array_entry(2);
         gauge->target = gain + 250;
         gauge->calc_bar_width();
     }
@@ -191,7 +191,7 @@ void TWindowSoundBalance::set_sound_effect_gain(s16 gain) {
     if (sound_effect_gain != gain) {
         sound_effect_gain = gain;
         set_cue_stream_user_gain(gain);
-        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(3);
+        TWindowItemBar *gauge = (TWindowItemBar *)get_array_entry(3);
         gauge->target = gain + 100;
         gauge->calc_bar_width();
     }

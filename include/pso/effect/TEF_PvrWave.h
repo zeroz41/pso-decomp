@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/GinjaMaterialState.h>
 
-class TTextureWave;
+class TPvrWave;
 struct GvrTexture;
 struct SceneMaterialRoot;
 
@@ -18,7 +18,7 @@ public:
     virtual void render();
     virtual void run_task();
 
-    TTextureWave *wave;
+    TPvrWave *wave;
     s32 texture_index;
     NJS_TEXLIST texture_list; // the wave's one-entry texture list
     NJS_TEXNAME saved_entry;  // the scene entry it replaced, put back on destruction

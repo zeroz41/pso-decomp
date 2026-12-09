@@ -42,23 +42,12 @@ BmlResource *city_air_car_model_resource;
 NJS_TEXLIST *city_air_car_model_handle;
 }
 
-BmlResource *city_common_model_archive;
-NJS_TEXLIST *city_common_texture_list;
-
 const char *TObjCityAirCar_Ctrl::class_name = "TObjCityAirCar_Ctrl";
 const char *TObjCityAirCar_Car::class_name = "TObjCityAirCar_Car";
 
 f32 air_car_lane_spacing_table[5];
 f32 air_car_lane_speed_scale_table[5];
 StripBufferPair *air_car_buffer_pair_table[6];
-
-NJS_OBJECT *get_city_common_model(s32 i) {
-    return city_common_model_archive->models[i].model;
-}
-
-NJS_MOTION *get_city_common_motion(s32 i) {
-    return city_common_model_archive->motions[i].motion;
-}
 
 void measure_traffic_path_lengths(void) {
     Vec prev;
@@ -73,17 +62,18 @@ void measure_traffic_path_lengths(void) {
     s32 i;
     s32 j;
     for (i = 0; i < ARRAY_COUNT(city_traffic_path_motion_index_table); i++) {
-        m = get_city_common_motion(city_traffic_path_motion_index_table[i]);
+        m = TObjCityCommon::get_motion(city_traffic_path_motion_index_table[i]);
         f32 frame;
         f32 end = (m->nbFrame - 1);
         frame = 0.0f;
         f32 total = frame;
         bind_motion_context(m, frame);
-        sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &prev.x, (s32 *)&a, &b.x, q);
+        sample_motion_node_transform(TObjCityCommon::get_model(city_aircar_model_indices[i]), &prev.x, (s32 *)&a, &b.x,
+                                     q);
         for (frame += 0.5f; frame < end; frame += 0.5f) {
             bind_motion_context(m, frame);
-            sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &cur.x, (s32 *)&a2, &b2.x,
-                                         q2);
+            sample_motion_node_transform(TObjCityCommon::get_model(city_aircar_model_indices[i]), &cur.x, (s32 *)&a2,
+                                         &b2.x, q2);
             subtract_vector(&prev, &cur);
             total += normalize_vector_safe(&prev);
             VecCopy(&prev, &cur);
@@ -122,7 +112,7 @@ s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame) {
     f32 quat[4];
     f32 lim;
     s32 r;
-    NJS_MOTION *m = get_city_common_motion(city_traffic_path_motion_index_table[lane]);
+    NJS_MOTION *m = TObjCityCommon::get_motion(city_traffic_path_motion_index_table[lane]);
     u32 n = m->nbFrame;
     r = 1;
     lim = (n - 1);
@@ -131,7 +121,7 @@ s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame) {
         r = 0;
     }
     bind_motion_context(m, frame);
-    NJS_OBJECT *t = get_city_common_model(city_aircar_model_indices[lane]);
+    NJS_OBJECT *t = TObjCityCommon::get_model(city_aircar_model_indices[lane]);
     sample_motion_node_transform(t, &pos->x, (s32 *)&ang, &scale.x, quat);
     return r;
 }
@@ -353,10 +343,10 @@ void TObjCityAirCar_Car::render() {
         if (model_type != 0) {
             rotate_matrix_z(0, this->rotation.z);
         }
-        set_texture_list(city_common_texture_list);
-        draw_chunk_object(get_city_common_model(city_aircar_model_indices[model_type]));
+        set_texture_list(texture_list);
+        draw_chunk_object(get_model(city_aircar_model_indices[model_type]));
         begin_effect_render();
-        draw_ginja_object(get_city_common_model(city_air_car_model_index_table[model_type]));
+        draw_ginja_object(get_model(city_air_car_model_index_table[model_type]));
         if (city_air_car_model_resource != NULL) {
             texture_entries = city_air_car_model_handle->textures;
             texture_index = texture_entries[2].global_index;

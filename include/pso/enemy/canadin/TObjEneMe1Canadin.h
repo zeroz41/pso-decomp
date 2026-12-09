@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/enemy/canadin/TObjEneMe1Canadin_EffLight.h"
 #include "pso/system/NinjaTypes.h"
 
@@ -135,7 +135,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     TObjEneMe1Canadin *leader;
     s32 kind;
     u32 status_flags;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     f32 upper_hover_height;
     f32 hover_height;
     f32 random_hover_height;

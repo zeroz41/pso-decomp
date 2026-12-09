@@ -7,7 +7,7 @@
 #include "pso/object/door/TObjDoor.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/vector.h"
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/object/base/TObjMotion.h"
@@ -144,7 +144,7 @@ void TObjDoor::run_task() {
 }
 
 void TObjDoor::update_state() {
-    Vec target, position;
+    Vec target, camera_position;
     switch (this->state) {
     case STATE_LOCKED:
         if (is_current_floor_switch_set((u16)this->switchId) == 1) {
@@ -160,8 +160,9 @@ void TObjDoor::update_state() {
     case STATE_UNLOCK_CAMERA:
         if (this->cameraMode == CAMERA_PENDING && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
             VecCopy(&target, &this->position);
-            VecCopy(&position, (const Vec *)((f32 *)&this->scale));
-            set_active_camera_pose(&position, &target);
+            // The set entry's scale holds the unlock camera's position.
+            VecCopy(&camera_position, &this->scale);
+            set_active_camera_pose(&camera_position, &target);
             this->cameraMode = CAMERA_ACTIVE;
         }
         if (this->cameraMode == CAMERA_ACTIVE) {

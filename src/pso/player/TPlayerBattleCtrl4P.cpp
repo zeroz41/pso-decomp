@@ -1,6 +1,6 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "pso/effect/TDuelEffectCtrl.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TWindowDuelResult.h"
 #include "pso/map/TSetEvtDestroy.h"
@@ -19,7 +19,7 @@
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/quest/BattleRules.h"
 #include "pso/network/TLobby.h"
-#include "pso/player/TDelayedAreaMusic.h"
+#include "pso/player/TPlayBgmDelay.h"
 #include "pso/object/trap/TOMineTrap.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/TObjPlayer.h"
@@ -544,7 +544,7 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, end_quest_and_reset_rules);
+    new TFadeOut(tl_00, end_quest_and_reset_rules);
     queue_destruction();
 }
 
@@ -606,7 +606,7 @@ void TPlayerBattleCtrl4P::start_duel() {
     }
     this->reset_score_counters();
     name = get_current_floor_area() == AREA_BATTLE1 ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 45);
+    new TPlayBgmDelay(this, name, 45);
     for (j = 0; j < ARRAY_COUNT(timed_event_flags); j++) {
         timed_event_flags[j] = 1;
         if (battle_event_second_table[j] == 0) {

@@ -1,8 +1,8 @@
-// The Vol Opt camera (CAMERA_MODE_VOL_OPT), and the TCameraController virtuals that do
+// The Vol Opt camera (CAMERA_MODE_VOL_OPT), and the TCamera virtuals that do
 // nothing.
 #include "types.h"
 #include "pso/camera/TCameraVolOpt.h"
-#include "pso/camera/TCameraController.h"
+#include "pso/camera/TCamera.h"
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/player/PlayerSlots.h"
@@ -10,7 +10,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 
-TCameraVolOpt::TCameraVolOpt() : TCameraController() {
+TCameraVolOpt::TCameraVolOpt() : TCamera() {
     this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
     this->set_target(get_player_by_client_id(0));
 }
@@ -38,16 +38,16 @@ void TCameraVolOpt::run_task() {
     }
 }
 
-TCameraController *TCameraVolOpt::create() {
+TCamera *TCameraVolOpt::create() {
     return new TCameraVolOpt();
 }
 
-void TCameraController::init_pose() {}
+void TCamera::init_pose() {}
 
-void TCameraController::reset_to_actor(TObjPlayer *) {}
+void TCamera::reset_to_actor(TObjPlayer *) {}
 
-void TCameraController::reset_to_actor_offset(TObjPlayer *, Vec *) {}
+void TCamera::reset_to_actor_offset(TObjPlayer *, Vec *) {}
 
-void TCameraController::reset_state() {}
+void TCamera::reset_state() {}
 
-void TCameraController::apply_camera_params(s32) {}
+void TCamera::apply_camera_params(s32) {}

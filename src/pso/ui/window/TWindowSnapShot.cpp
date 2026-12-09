@@ -43,13 +43,13 @@ WindowDescriptor window_snapshot_layout = {
 };
 
 TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase(&window_snapshot_layout, 4, position) {
-    WindowTextEntry *entry_1;
+    TWindowItemString *entry_1;
     m_name = class_name;
     this->result_flags = 0;
     if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
         this->result_flags |= 2;
     }
-    entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
+    entry_1 = static_cast<TWindowItemString *>(this->get_array_entry(1));
     TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_CANCEL));
 }
 

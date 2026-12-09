@@ -140,7 +140,7 @@ public:
 };
 
 #ifdef __MWERKS__
-// TObject's destructor and render_shadows by symbol, for CodeWarrior's hand-built TLobbyIdleTimer vtable and
+// TObject's destructor and render_shadows by symbol, for CodeWarrior's hand-built TDialCut vtable and
 // destructor (C++ cannot take a destructor's address or put a member function in a void * table).
 extern "C" {
 void __dt__7TObjectFv(void *object, s16 flags);

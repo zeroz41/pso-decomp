@@ -1,7 +1,7 @@
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowRoom.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -28,9 +28,9 @@ WindowDescriptor room_window_base_parameters = {
 const char *TWindowRoom::class_name = "TWindowRoom";
 
 TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters, 4, get_window_layout_position(175)) {
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     m_name = class_name;
-    entry = (WindowTextEntry *)this->get_array_entry(0);
+    entry = (TWindowItemString *)this->get_array_entry(0);
     set_text_entry_string(entry, title, 0x60);
     measure_message_text_width_default(entry);
     target_size[0] = 10.0f + (entry->x + entry->width);
@@ -57,7 +57,7 @@ void TWindowRoom::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowRoom::set_entry_display_value(const char *str) {
-    set_text_entry_string((WindowTextEntry *)(get_array_entry(0)), str, 0x60);
+    set_text_entry_string((TWindowItemString *)(get_array_entry(0)), str, 0x60);
 }
 
 void *TWindowRoom::get_title_entry() {

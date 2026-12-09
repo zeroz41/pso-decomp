@@ -12,7 +12,7 @@ struct NJS_OBJECT;
 struct NJS_TEXLIST;
 struct BmlResource;
 class THeap;
-class TParticle;
+class TParticleBehaiv;
 
 // Spawns child particles from an entry of particleentry.dat at a position.
 class TParticleCtrl : public TObject {
@@ -63,7 +63,7 @@ public:
     s32 emit_phase;               // 0x20, angle stepped by the entry's emission frequency
     f32 emit_rate;                // 0x24, scales the entry's emission rate
     ParticleParam *emitter_entry; // 0x28
-    // 0x2C, particle_flag bits and: 1 skips the next run, 0x10/0x80 spawn orbit and radial children in those
+    // 0x2C, particle_flag bits and: 1 skips the next run, 0x10/0x80 spawn orbit and vacuum children in those
     // modes, 0x100 tints the children, 0x200 (0x400) attaches the model (looped), 0x800/0x4000 parent them
     // under tl_clipout.
     u16 emit_flags;
@@ -102,7 +102,7 @@ LAYOUT_ASSERT(TParticleCtrl_size, sizeof(TParticleCtrl) == 0x78);
 // particle_ctrl_generator_table[kind].create(param, &pos, parent).
 struct ParticleGenerator {
     const char *name;
-    TParticle *(*create)(ParticleParam *param, Vec *pos, TObject *parent);
+    TParticleBehaiv *(*create)(ParticleParam *param, Vec *pos, TObject *parent);
 };
 
 extern ParticleGenerator particle_ctrl_generator_table[];

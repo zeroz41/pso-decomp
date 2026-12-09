@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/beast/TObjEneZako.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // The row of merill_lia_battle_movement_params a Merill Lia's subtype picks (what
 // get_battle_movement_params(74 + subtype) returns).
@@ -89,7 +89,7 @@ struct TObjEneMerillLia : public TObjEneZako {
     virtual void run_attack_action();
     virtual void run_move_action();
     virtual void run_idle_action();
-    TObjEnemyColorFade fade; // the fade-in of its first appearance (MODE_FADE_IN)
+    TAppearAlpha fade; // the fade-in of its first appearance (MODE_FADE_IN)
     s32 get_clamped_level();
     void select_subtype();
     void start_burrow();

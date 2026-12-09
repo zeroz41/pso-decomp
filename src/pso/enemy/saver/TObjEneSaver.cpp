@@ -33,7 +33,7 @@
 #include "pso/system/vector.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"

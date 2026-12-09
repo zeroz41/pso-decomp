@@ -7,7 +7,7 @@
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/effect/TAttackTrace.h"
 
 struct NJS_OBJECT;
@@ -88,7 +88,7 @@ struct TObjGrass : public TObjEnemy {
     s32 lost_target_frames; // frames moved without a target; the move ends past 150
     s32 view_detail;
     s32 fading_in;
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     TAttackTraceStrip *savers[2]; // attack traces; same type and role as TObjEneDubchik::saver (inferred name)
     void update_dying();
     static void update_camera_vec_by_stage(NJS_OBJECT *);

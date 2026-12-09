@@ -71,13 +71,13 @@
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/ui/frontend/TTitleScene.h"
+#include "pso/ui/frontend/TTitle.h"
 #include "pso/map/area/AreaScene.h"
 #include <ginja/GinjaView.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "AngleUnits.h"
 
@@ -321,7 +321,7 @@ void TAdMultiChgGameModeGC::create_mode_scene() {
     }
     switch (current_game_mode_scene) {
     case GAME_MODE_SCENE_TITLE:
-        game_mode_scene_instance = new TTitleScene(tl_01);
+        game_mode_scene_instance = new TTitle(tl_01);
         break;
     case GAME_MODE_SCENE_STORY_SELECT:
         game_mode_scene_instance = new TAdStorySelectGC(tl_01);

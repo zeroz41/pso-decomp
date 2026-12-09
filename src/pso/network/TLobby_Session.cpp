@@ -4,7 +4,7 @@
 #include "pso/network/TLobby_Session.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
-#include "pso/system/TScreenFadeController.h"
+#include "pso/system/TFadeCtrl.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/system/TLanguage.h"
 #include "pso/object/lobby/LobbyGoGoBall.h"
@@ -19,14 +19,14 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/system/scene/TSceneSora.h"
 #include "pso/object/switch/TSwitch.h"
-#include "pso/player/TCameraCapturePass.h"
+#include "pso/player/TEffFrameBufTask.h"
 #include "pso/map/FloorArea.h"
 
 #include "types.h"
 #include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/npc/NpcEnemyAnimReset.h"
 #include "pso/render/reflection.h"
 #include "pso/player/TObjPlayer.h"
@@ -35,11 +35,11 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/render/TFogCtrl.h"
 #include "pso/npc/NpcPartnerControl.h"
-#include "pso/npc/TNpcTalkTrigger.h"
+#include "pso/npc/TObjEvtPlayer.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/effect/TEffIndirectCtrl.h"
 #include "pso/network/TradeProposalCmd.h"
-#include "pso/render/TDeferredRenderQueue.h"
+#include "pso/render/TEffParticleModelListCtrl.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/ui/keyboard/KeyboardKeyState.h"
@@ -96,7 +96,7 @@ FloorResourceCallbacks session_resource_callbacks[29] = {
     { init_shadow_map_texture, release_shadow_map_texture },
     { load_indirect_dat, TEffIndirectCtrl::free_all },
     { close_trade_request_on_floor_load, close_trade_request_on_floor_unload },
-    { clear_deferred_render_queue_on_floor_load, clear_deferred_render_queue_on_floor_free },
+    { clear_particle_model_list_on_floor_load, clear_particle_model_list_on_floor_free },
     { KeyboardKeyState::reset_global_keys_b, KeyboardKeyState::reset_global_keys_a },
     { clear_game_end_window_on_floor_load, clear_game_end_window_on_floor_free },
     { TIndirectEffectDrawTask::clear_instance_on_floor_load, TIndirectEffectDrawTask::clear_instance_on_floor_free },
@@ -286,9 +286,9 @@ void TLobby::clear_session_buffers() {
 void TLobby::create_tasks() {
     create_area_fog_ctrl();
     if (!is_split_screen()) {
-        new TCameraCapturePass(tl_particlemodel, 1);
-        new TCameraCapturePass(tl_particlemodel, 0);
-        new TDeferredRenderQueue(tl_particlemodel);
+        new TEffFrameBufTask(tl_particlemodel, 1);
+        new TEffFrameBufTask(tl_particlemodel, 0);
+        new TEffParticleModelListCtrl(tl_particlemodel);
         new TIndirectEffectDrawTask(tl_particlemodel);
     }
     cleanup_game_objects();
@@ -298,7 +298,7 @@ void TLobby::create_tasks() {
     activate_triggered_floor_events();
     new TWindowCtrlMain();
     new TWindowCtrl(tl_00);
-    new TScreenFadeController(tl_fade);
+    new TFadeCtrl(tl_fade);
     set_fade_params(0);
     new TCineCtrl(tl_00);
     TRaderMapCore::create();

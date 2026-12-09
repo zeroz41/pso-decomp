@@ -17,7 +17,7 @@ struct ParticleOrbitRates {
 enum particle_generator_kind {
     PARTICLE_GENERATOR_BALLISTIC,
     PARTICLE_GENERATOR_ORBIT,
-    PARTICLE_GENERATOR_RADIAL,
+    PARTICLE_GENERATOR_VACUUM,
 };
 
 // One 0x98-byte record in particleentry.dat or a floor particle-entry file.
@@ -59,13 +59,13 @@ struct ParticleParam {
 
     union {
         f32 bounce;           // 0x60, ballistic: rise factor when it falls below its origin, spin when it does not move
-        f32 streak_width;     // 0x60, radial particles: width per unit of the step's length
+        f32 streak_width;     // 0x60, vacuum particles: width per unit of the step's length
         f32 orbit_radius_min; // 0x60, orbit particles
     };
 
     union {
         f32 tilt;               // 0x64, ballistic: roll per unit of the step
-        f32 streak_height;      // 0x64, radial particles
+        f32 streak_height;      // 0x64, vacuum particles
         f32 orbit_radius_range; // 0x64, orbit particles
     };
 

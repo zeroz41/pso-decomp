@@ -126,7 +126,7 @@
 #include "pso/player/TObjPlayerSet.h"
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/effect/TBGLightningCtrl.h"
-#include "pso/effect/particle/LightGlare.h"
+#include "pso/effect/particle/TEffSunShine.h"
 
 #include "pso/object/warp/TObjMapWarpForest.h"
 #include "pso/object/warp/TObjMapForceWarp.h"
@@ -247,7 +247,7 @@
 #include "pso/object/TObjJungleEbi.h"
 #include "pso/object/TObjLobbyPigeon.h"
 #include "pso/object/warp/Boss7TunnelAreaWarp.h"
-#include "pso/object/city/CityVerticalModel.h"
+#include "pso/object/city/TObjCityElevator.h"
 ObjectFactoryEntry object_factories_floor_00[50] = {
     { OBJECT_TYPE_PLAYER_SET, TObjPlayerSet::create, 250000.0f, 0 },
     { OBJECT_TYPE_PARTICLE, TObjParticle::create, 160000.0f, 0 },
@@ -279,7 +279,7 @@ ObjectFactoryEntry object_factories_floor_00[50] = {
     { OBJECT_TYPE_CITY_DOOR_GUILD, TObjCityDoor_Guild::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_DOOR_WARP, TObjCityDoor_Warp::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_DOOR_MED, TObjCityDoor_Med::create, 250000.0f, 0 },
-    { OBJECT_TYPE_CITY_VERTICAL_MODEL, create_city_vertical_model, 250000.0f, 0 },
+    { OBJECT_TYPE_CITY_VERTICAL_MODEL, TObjCityElevator::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_EASTER_EGG, TObjCity_Season_EasterEgg::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_VALENTINE_HEART, TObjCity_Season_ValentineHeart::create, 250000.0f, 0 },
     { OBJECT_TYPE_CITY_SEASON_XMAS_TREE, TObjCity_Season_XmasTree::create, 250000.0f, 0 },
@@ -326,7 +326,7 @@ ObjectFactoryEntry object_factories_floor_01[63] = {
     { OBJECT_TYPE_RADER_COL, TObjRaderCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_FOG_COLLISION_SWITCH, TObjFogCollisionSwitch::create, 250000.0f, 0 },
     { OBJECT_TYPE_EFF_STAR_LIGHT_2D_BASE, TEffStarLight2D_Base::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
     { OBJECT_TYPE_DOOR, TObjDoor::create, 250000.0f, 0 },
     { OBJECT_TYPE_DOOR_KEY, TObjDoorKey::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_NORM, TObjLazerFenceNorm::create, 250000.0f, 0 },
@@ -391,7 +391,7 @@ ObjectFactoryEntry object_factories_floor_02[64] = {
     { OBJECT_TYPE_ITEM_LIGHT, TObjItemLight::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_COL, TObjRaderCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_FOG_COLLISION_SWITCH, TObjFogCollisionSwitch::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
     { OBJECT_TYPE_DOOR, TObjDoor::create, 250000.0f, 0 },
     { OBJECT_TYPE_DOOR_KEY, TObjDoorKey::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_NORM, TObjLazerFenceNorm::create, 250000.0f, 0 },
@@ -1153,8 +1153,8 @@ ObjectFactoryEntry object_factories_floor_17[50] = {
     { OBJECT_TYPE_ENV_SOUND_EX, TObjEnvSoundEx::create, 250000.0f, 0 },
     { OBJECT_TYPE_ENV_SOUND_GLOBAL, TObjEnvSoundGlobal::create, 1.0e12f, 0 },
     { OBJECT_TYPE_FOG_COLLISION, TObjFogCollision::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TLightGlareSwitch::create, 250000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TEffSunShineCollision::create, 250000.0f, 0 },
     { OBJECT_TYPE_PARTICLE, TObjParticle::create, 160000.0f, 0 },
     { OBJECT_TYPE_DOOR_VS2_DOOR_01, TODoorVS2Door01::create, 250000.0f, 0 },
     { OBJECT_TYPE_VS2_WRECK_01, TOVS2Wreck01::create, 250000.0f, 0 },
@@ -1366,8 +1366,8 @@ ObjectFactoryEntry object_factories_floors_19_20[66] = {
     { OBJECT_TYPE_CONTAINER_ANCIENT_ENEMY_COMMON, TOContainerAncientEnemyCommon::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_ENEMY_RARE, TOContainerAncientEnemyRare::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_ITEM_NONE, TOContainerAncientItemNone::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TLightGlareSwitch::create, 250000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TEffSunShineCollision::create, 250000.0f, 0 },
     { OBJECT_TYPE_VS2_WRECK_01, TOVS2Wreck01::create, 250000.0f, 0 },
     { OBJECT_TYPE_VS2_WRECK_02, TOVS2Wreck02::create, 250000.0f, 0 },
     { OBJECT_TYPE_VS2_WRECK_03, TOVS2Wreck03::create, 250000.0f, 0 },
@@ -2062,12 +2062,12 @@ ObjectFactoryEntry object_factories_floor_32[24] = {
     { OBJECT_TYPE_CONTAINER_ANCIENT_ITEM_COMMON, TOContainerAncientItemCommon::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_ITEM_RARE, TOContainerAncientItemRare::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TLightGlareSwitch::create, 250000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TEffSunShineCollision::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_SWITCH_ATTACK, TOSwitchAttack::create, 250000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE, TLightGlare::create, 100000000.0f, 0 },
-    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TLightGlareSwitch::create, 250000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE, TEffSunShine::create, 100000000.0f, 0 },
+    { OBJECT_TYPE_LIGHT_GLARE_SWITCH, TEffSunShineCollision::create, 250000.0f, 0 },
     { OBJECT_TYPE_AREA_WARP_BOSS7_TUNNEL, TObjAreaWarpBoss7Tunnel::create, 250000.0f, 0 },
     { -1, 0, 250000.0f, 0 },
 };

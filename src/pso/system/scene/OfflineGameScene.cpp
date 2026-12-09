@@ -1,6 +1,6 @@
 #define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "types.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/player/LocalClientId.h"
@@ -102,7 +102,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
@@ -145,7 +145,7 @@ FloorResourceCallbacks offline_game_scene_callbacks[48] = {
     { reset_shop_stock_and_params, clear_all_shop_stock },
     { THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks },
     { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },
-    { TObjCityMainWarp::reset, TObjCityMainWarp::free_resources },
+    { TObjCityMainWarp::reset, TObjCityMainWarp::unload },
     { clear_short_mail_on_load, clear_short_mail_on_unload },
     { reset_auto_reply_flags_callback, clear_auto_reply_flags },
     { reset_info_board_on_load, reset_info_board_on_unload },

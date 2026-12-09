@@ -26,7 +26,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/item/TRelDataFile.h"
+#include "pso/item/TLoadInfo.h"
 #include "pso/quest/TQuestListVM.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/TGStream.h"
@@ -51,9 +51,9 @@
 
 const char *empty_string = "";
 
-// The parent of every loaded resource file (TRelDataFile): __sinit constructs it and
+// The parent of every loaded resource file (TLoadInfo): __sinit constructs it and
 // registers its destructor, then gives disc_read_filename its empty name.
-TRelDataFile resource_load_task_root;
+TLoadInfo resource_load_task_root;
 char player_name_copy_buffer[16];
 
 extern "C" {
@@ -423,17 +423,17 @@ s32 run_disk_error_check() {
 
 #undef pending_file_read_flush_requested
 
-// The GSL archive close hook, the resource load tasks (TRelDataFile children of
+// The GSL archive close hook, the resource load tasks (TLoadInfo children of
 // resource_load_task_root, one per relocatable data file), the quest and text archive
 // decryption, the disc-file wrappers and run_frame.
 void on_gsl_archive_close(char *filename, GslArchiveEntry *entries, s32 count) {
     gsl_archive_close_stub(gsl_archive_owner_stub(), entries, count);
 }
 
-TRelDataFile::~TRelDataFile() {}
+TLoadInfo::~TLoadInfo() {}
 
 void *relocate_rel_data(void *data, s32 size) {
-    TRelDataFile file;
+    TLoadInfo file;
 
     if (size > 0) {
         file.data = (u8 *)data;
@@ -444,7 +444,7 @@ void *relocate_rel_data(void *data, s32 size) {
 }
 
 void *load_relocatable_file(const char *name, void *buffer) {
-    TRelDataFile file;
+    TLoadInfo file;
     s32 size = read_disc_file(name, buffer);
 
     if (size > 0) {
@@ -464,14 +464,14 @@ void *load_data_file(const char *path) {
 }
 
 void TLobby::free_nodes_with_id(const void *root) {
-    TRelDataFile *file = (TRelDataFile *)resource_load_task_root.m_down;
+    TLoadInfo *file = (TLoadInfo *)resource_load_task_root.m_down;
 
     while (file != NULL) {
         if (file->root == root) {
             safe_free(file->data);
             delete file;
         }
-        file = (TRelDataFile *)file->m_next;
+        file = (TLoadInfo *)file->m_next;
     }
 }
 
@@ -589,7 +589,7 @@ void *load_encrypted_archive_data(const char *name) {
 }
 
 void *alloc_named_object(const char *name, u8 *data, s32 size, RelFileTrailer *relocs) {
-    TRelDataFile *file = new TRelDataFile(&resource_load_task_root);
+    TLoadInfo *file = new TLoadInfo(&resource_load_task_root);
 
     memset(file->name, 0, sizeof(file->name));
     strncpy(file->name, name, sizeof(file->name) - 1);
@@ -600,7 +600,7 @@ void *alloc_named_object(const char *name, u8 *data, s32 size, RelFileTrailer *r
 }
 
 void *load_rel_data_file(const char *name, u8 *data, s32 size) {
-    TRelDataFile *file = new TRelDataFile(&resource_load_task_root);
+    TLoadInfo *file = new TLoadInfo(&resource_load_task_root);
 
     memset(file->name, 0, sizeof(file->name));
     strncpy(file->name, name, sizeof(file->name) - 1);
@@ -612,10 +612,10 @@ void *load_rel_data_file(const char *name, u8 *data, s32 size) {
 
 void *create_named_object(const char *name) {
     s32 size = get_resource_file_size(name);
-    TRelDataFile *file;
+    TLoadInfo *file;
 
     if (size > 0) {
-        file = new TRelDataFile(&resource_load_task_root);
+        file = new TLoadInfo(&resource_load_task_root);
         memset(file->name, 0, sizeof(file->name));
         strncpy(file->name, name, sizeof(file->name) - 1);
         file->m_name = file->name;
@@ -630,7 +630,7 @@ void clear_resource_load_tasks(void) {
     resource_load_task_root.delete_children();
 }
 
-void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs) {
+void *apply_pointer_relocations(TLoadInfo *file, RelFileTrailer *relocs) {
     u32 i;
     u32 n = relocs->reloc_count;
     u16 *offsets = (u16 *)(relocs + 1);
@@ -644,7 +644,7 @@ void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs) {
     return file->root;
 }
 
-void *apply_rel_relocations(TRelDataFile *file) {
+void *apply_rel_relocations(TLoadInfo *file) {
     u16 *offsets;
     u8 *cur;
     RelFileTrailer *trailer;
@@ -664,9 +664,9 @@ void *apply_rel_relocations(TRelDataFile *file) {
     return file->root;
 }
 
-TRelDataFile::TRelDataFile(TObject *parent) : TObject(parent) {}
+TLoadInfo::TLoadInfo(TObject *parent) : TObject(parent) {}
 
-TRelDataFile::TRelDataFile() : TObject(NULL) {}
+TLoadInfo::TLoadInfo() : TObject(NULL) {}
 
 s32 is_ready() {
     wait_ready_loop();

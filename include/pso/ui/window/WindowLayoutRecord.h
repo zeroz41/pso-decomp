@@ -11,19 +11,19 @@ struct NJS_TEXLIST;
 // class and the record size. Each record follows the one before it with no gap, at 4-byte steps.
 // The record type: the entry class init_window_layout_entries constructs for it (and the record it reads).
 enum window_layout_record_type {
-    LAYOUT_RECORD_RECT = 0,                        // TWindowLayoutRect
-    LAYOUT_RECORD_STATUS_GAUGE = 1,                // TWindowStatusGauge (StatusGaugeLayout)
-    LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK = 2,       // TWindowStatusGaugeFeedback (LayoutEntryCopyRecord)
-    LAYOUT_RECORD_TEXT = 3,                        // WindowTextEntry (TextLayoutRecord)
-    LAYOUT_RECORD_NUMBER = 4,                      // TWindowLayoutNumber (ValueLayoutRecord)
-    LAYOUT_RECORD_COUNTING_NUMBER = 5,             // TWindowLayoutCountingNumber (ValueLayoutRecord)
-    LAYOUT_RECORD_SPRITE_PART = 6,                 // WindowSpritePart (SpritePartLayoutRecord)
-    LAYOUT_RECORD_DIRECT_SPRITE_PART = 7,          // WindowSpritePart (DirectSpritePartLayoutRecord)
-    LAYOUT_RECORD_ITEM_LIST_ROW = 8,               // ItemListRow
-    LAYOUT_RECORD_LABEL_VALUE_ROW = 9,             // LabelValueRow
-    LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW = 10,  // HelpItemRarityStarRow (PointLayoutRecord)
-    LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW = 11, // HelpItemStatCompareRow (PointLayoutRecord)
-    LAYOUT_RECORD_GAME_LIST_ROW = 12,              // TGameListRow
+    LAYOUT_RECORD_RECT = 0,                        // TWindowItemCursor
+    LAYOUT_RECORD_STATUS_GAUGE = 1,                // TWindowItemBar (StatusGaugeLayout)
+    LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK = 2,       // TWindowItemBarDouble (LayoutEntryCopyRecord)
+    LAYOUT_RECORD_TEXT = 3,                        // TWindowItemString (TextLayoutRecord)
+    LAYOUT_RECORD_NUMBER = 4,                      // TWindowItemNumber (ValueLayoutRecord)
+    LAYOUT_RECORD_COUNTING_NUMBER = 5,             // TWindowItemNumberAdjust (ValueLayoutRecord)
+    LAYOUT_RECORD_SPRITE_PART = 6,                 // TWindowItemTexture (SpritePartLayoutRecord)
+    LAYOUT_RECORD_DIRECT_SPRITE_PART = 7,          // TWindowItemTexture (DirectSpritePartLayoutRecord)
+    LAYOUT_RECORD_ITEM_LIST_ROW = 8,               // TWindowItemIconLine
+    LAYOUT_RECORD_LABEL_VALUE_ROW = 9,             // TWindowItemWriteMessage
+    LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW = 10,  // TWindowItemRare (PointLayoutRecord)
+    LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW = 11, // TWindowItemParamItem (PointLayoutRecord)
+    LAYOUT_RECORD_GAME_LIST_ROW = 12,              // TWindowItemTeamStatus
 };
 
 #pragma pack(push, 4)
@@ -42,7 +42,7 @@ struct StatusGaugeLayout {
 
 LAYOUT_ASSERT(StatusGaugeLayout_size, sizeof(StatusGaugeLayout) == 0x24);
 
-// LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK (0x2C bytes), read by TWindowStatusGaugeFeedback::init_layout_entry_copy.
+// LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK (0x2C bytes), read by TWindowItemBarDouble::init_layout_entry_copy.
 struct LayoutEntryCopyRecord {
     StatusGaugeLayout gauge;
     u32 color_rising;
@@ -61,8 +61,8 @@ struct TextLayoutRecord {
     const char *text;
 };
 
-// LAYOUT_RECORD_NUMBER and _COUNTING_NUMBER (0x1C bytes), read by the TWindowLayoutNumber and
-// TWindowLayoutCountingNumber constructors.
+// LAYOUT_RECORD_NUMBER and _COUNTING_NUMBER (0x1C bytes), read by the TWindowItemNumber and
+// TWindowItemNumberAdjust constructors.
 struct ValueLayoutRecord {
     s32 type;
     f32 pos[2];
@@ -72,7 +72,7 @@ struct ValueLayoutRecord {
     s32 value;
 };
 
-// LAYOUT_RECORD_SPRITE_PART (0x30 bytes), read by WindowSpritePart::init_part_scaled: u and v are texel
+// LAYOUT_RECORD_SPRITE_PART (0x30 bytes), read by TWindowItemTexture::init_part_scaled: u and v are texel
 // coordinates (divided by 256).
 struct SpritePartLayoutRecord {
     s32 type;
@@ -111,8 +111,8 @@ struct TypeLayoutRecord {
     s32 type;
 };
 
-// LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW and _STAT_COMPARE_ROW (0xC bytes), read by the HelpItemRarityStarRow and
-// HelpItemStatCompareRow constructors.
+// LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW and _STAT_COMPARE_ROW (0xC bytes), read by the TWindowItemRare and
+// TWindowItemParamItem constructors.
 struct PointLayoutRecord {
     s32 type;
     f32 pos[2];

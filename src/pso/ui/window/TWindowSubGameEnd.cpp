@@ -1,4 +1,4 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "types.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowSubGameEnd.h"
@@ -75,7 +75,7 @@ void TWindowSubGameEnd::run_task() {
             slot = yes_no_window->get_selected_value();
             if (slot == 0) {
                 if (window_sub_game_end_active_flag != 1) {
-                    new TScreenFadeOut(tl_00, init_char_select);
+                    new TFadeOut(tl_00, init_char_select);
                     TWindowCtrl::lock_client_main_menu(client);
                     TLobby::send_logout();
                     window_sub_game_end_active_flag = 1;

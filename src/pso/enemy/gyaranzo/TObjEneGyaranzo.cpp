@@ -17,7 +17,7 @@
 #include "pso/render/RenderFadeState.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/model_render_state.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
@@ -39,7 +39,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/vector.h"
-#include "pso/enemy/gyaranzo/TObjEneGyaranzoMine.h"
+#include "pso/enemy/gyaranzo/TObjGyaranzoMine.h"
 #include "pso/object/TObjChip.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -661,7 +661,7 @@ void TObjEneGyaranzo::spawn_missile() {
     render_anim_model_at_pos();
     this->get_anim_node_position(24, &launch_position);
     spin = (s32)(DEGREES_TO_ANGLE * __fmsubs(240.0f, random_ratio(), 120.0f));
-    new TObjEneGyaranzoMine(this, &launch_position, rotation.y, spin);
+    new TObjGyaranzoMine(this, &launch_position, rotation.y, spin);
     spawn_particle_effect(&launch_position, 243);
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
 }

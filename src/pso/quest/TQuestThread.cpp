@@ -26,7 +26,7 @@
 #include "pso/quest/TQuestListVM.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -54,7 +54,7 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFlagCommand.h"
-#include "pso/system/TScreenFadeController.h"
+#include "pso/system/TFadeCtrl.h"
 #include "pso/map/Episode.h"
 
 extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";
@@ -333,8 +333,8 @@ ItemNameEntry item_name_table_b[] = {
     { 0x1C8, 0xA6 }, { 0x1C9, 0xA7 }, { 0x1CA, 0xA8 }, { 0x1CB, 0xA9 }, { -1, -1 },
 };
 
-TQuestManager *quest_mission_manager;
-TQuestManager *quest_area_manager;
+TQuestTask *quest_mission_manager;
+TQuestTask *quest_area_manager;
 TQuestThreadBoard *quest_thread_board;
 int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
@@ -381,7 +381,7 @@ void TWindowMenu::set_status_flag_80() {
     menu_flags |= 0x80;
 }
 
-TQuestManager::TQuestManager(TObject *parent, const char *filename) : TObject(parent) {
+TQuestTask::TQuestTask(TObject *parent, const char *filename) : TObject(parent) {
     s32 size;
     copy_name("QUEST");
     size = get_resource_file_size(filename);
@@ -398,7 +398,7 @@ TQuestManager::TQuestManager(TObject *parent, const char *filename) : TObject(pa
     TQuestThread::clear_thread_state();
 }
 
-TQuestManager::TQuestManager(TObject *parent, const char *filename, quest_manager_kind kind) : TObject(parent) {
+TQuestTask::TQuestTask(TObject *parent, const char *filename, quest_manager_kind kind) : TObject(parent) {
     s32 size;
     this->kind = kind;
     script = NULL;
@@ -435,7 +435,7 @@ TQuestManager::TQuestManager(TObject *parent, const char *filename, quest_manage
     }
 }
 
-TQuestManager::TQuestManager(TObject *parent, void *data, s32 size) : TObject(parent) {
+TQuestTask::TQuestTask(TObject *parent, void *data, s32 size) : TObject(parent) {
     s32 alloc_size;
     if (size < 0) {
         queue_destruction();
@@ -450,21 +450,21 @@ TQuestManager::TQuestManager(TObject *parent, void *data, s32 size) : TObject(pa
     TQuestThread::clear_thread_state();
 }
 
-TQuestManager *TQuestThread::create_by_mode() {
+TQuestTask *TQuestThread::create_by_mode() {
     switch (quest_source) {
     case QUEST_SOURCE_OFFLINE_FILE:
-        return new TQuestManager(tl_su, get_offline_quest_filename());
+        return new TQuestTask(tl_su, get_offline_quest_filename());
     case QUEST_SOURCE_ONLINE:
-        return new TQuestManager(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
+        return new TQuestTask(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
     case QUEST_SOURCE_MEMCARD_DOWNLOAD: {
-        TQuestManager *root = new TQuestManager(tl_su, TQuestListVM::get_quest_bin(), TQuestListVM::get_quest_size());
+        TQuestTask *root = new TQuestTask(tl_su, TQuestListVM::get_quest_bin(), TQuestListVM::get_quest_size());
         TQuestListVM::reset();
         return root;
     }
     case QUEST_SOURCE_ONLINE_CHALLENGE:
-        return new TQuestManager(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
+        return new TQuestTask(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
     case QUEST_SOURCE_OFFLINE_FILE_REFRESH:
-        return new TQuestManager(tl_su, get_offline_quest_filename());
+        return new TQuestTask(tl_su, get_offline_quest_filename());
     default:
         return NULL;
     }
@@ -534,9 +534,9 @@ void load_area_dialogue_script() {
         return;
     }
     if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-        new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], QUEST_MANAGER_AREA);
+        new TQuestTask(tl_04, area_dialogue_ultimate_script_files[current_language][bank], QUEST_MANAGER_AREA);
     } else {
-        new TQuestManager(tl_04, area_dialogue_script_files[current_language][bank], QUEST_MANAGER_AREA);
+        new TQuestTask(tl_04, area_dialogue_script_files[current_language][bank], QUEST_MANAGER_AREA);
     }
 }
 
@@ -547,7 +547,7 @@ void TQuestThread::destroy_quest_obj() {
     }
 }
 
-TQuestManager::~TQuestManager() {
+TQuestTask::~TQuestTask() {
     if (kind == QUEST_MANAGER_MISSION) {
         quest_mission_manager = NULL;
         TQuestThread::clear_thread_state();
@@ -557,9 +557,9 @@ TQuestManager::~TQuestManager() {
     safe_free(script);
 }
 
-void TQuestManager::run_task() {}
+void TQuestTask::run_task() {}
 
-s32 TQuestThread::get_register(const TQuestManager *root, int index) {
+s32 TQuestThread::get_register(const TQuestTask *root, int index) {
     if (root != NULL) {
         return root->ctx.registers[index].i;
     }
@@ -588,7 +588,7 @@ const char *TQuestThread::get_quest_name() {
 
 void handle_6x77_sync_quest_register(game_subcommand *subcommand) {
     G_SyncQuestRegister_6x77 *cmd = static_cast<G_SyncQuestRegister_6x77 *>(subcommand);
-    TQuestManager *root;
+    TQuestTask *root;
     QuestValue *registers;
     u16 index;
     cmd->bswap();
@@ -602,7 +602,7 @@ void handle_6x77_sync_quest_register(game_subcommand *subcommand) {
     }
 }
 
-void TQuestThread::clear_buffer(TQuestManager *root) {
+void TQuestThread::clear_buffer(TQuestTask *root) {
     if (root->ctx.registers != NULL) {
         memset(root->ctx.registers, 0, QUEST_REGISTER_COUNT * sizeof(QuestValue));
     }
@@ -633,7 +633,7 @@ void TQuestThread::clear_floor_handler(s32 floor) {
     quest_thread_floor_handler_ids[floor] = -1;
 }
 
-TQuestThread::TQuestThread(TQuestManager *root, s32 label) : TObject(root) {
+TQuestThread::TQuestThread(TQuestTask *root, s32 label) : TObject(root) {
     m_name = quest_thread_class_name;
     ctx.copy(&root->ctx);
     ctx.pc = ctx.function_table[label];
@@ -725,7 +725,7 @@ void TQuestThread::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
+        if (get_fade_ctrl_mode() == TFadeCtrl::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;
@@ -797,7 +797,7 @@ QuestVmContext *QuestVmContext::copy(QuestVmContext *src) {
     return this;
 }
 
-TQuestThreadBoard::TQuestThreadBoard(TQuestManager *root, s32 label) : TObject(NULL) {
+TQuestThreadBoard::TQuestThreadBoard(TQuestTask *root, s32 label) : TObject(NULL) {
     m_name = quest_thread_board_class_name;
     ctx.copy(&root->ctx);
     ctx.pc = ctx.function_table[label];
@@ -887,7 +887,7 @@ void TQuestThreadBoard::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
+        if (get_fade_ctrl_mode() == TFadeCtrl::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;

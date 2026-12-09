@@ -40,7 +40,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
@@ -66,7 +66,7 @@ WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
 WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
-int WindowTextEntry::is_fully_shown() {
+int TWindowItemString::is_fully_shown() {
     return flags & 0x10;
 }
 
@@ -489,13 +489,13 @@ void TWindowFukidasi::init_flags(s32 flags) {
 // pooled between set_text's 200 and init_flags's 60000). It measures a text entry
 // the way set_text does but without its 200 wrap width, using the
 // 1e6 "no limit" width draw_name_plate clips names with.
-void TWindowFukidasi::measure_text_unbounded(WindowTextEntry *entry) {
+void TWindowFukidasi::measure_text_unbounded(TWindowItemString *entry) {
     entry->measure_text(1000000.0f);
 }
 
 void TWindowFukidasi::set_text(const char *str, s32 flags) {
     u32 length;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     init_flags(flags);
     clear_flag();
     if (content_kind != CONTENT_TEXT) {
@@ -503,7 +503,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
         entry_list.destroy_all_items();
         init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
     }
-    entry = (WindowTextEntry *)get_array_entry(0);
+    entry = (TWindowItemString *)get_array_entry(0);
     if (flags & 1) {
         set_text_entry_string(entry, str, 0x20);
     } else {
@@ -1058,10 +1058,10 @@ void TWindowFukidasi::sync_display_pos() {
 }
 
 void TWindowFukidasi::calc_text_size(f32 *out) {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     switch (content_kind) {
     case CONTENT_TEXT:
-        e = (WindowTextEntry *)get_array_entry(0);
+        e = (TWindowItemString *)get_array_entry(0);
         out[0] = 0.1f + (8.0f + e->width);
         out[1] = 0.1f + (20.0f + e->height);
         break;
@@ -1092,7 +1092,7 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
     if (content_kind != CONTENT_TEXT) {
         return 0;
     }
-    return strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text) == 0 ? 1 : 0;
+    return strcmp(static_cast<TWindowItemString *>(get_array_entry(0))->get_text(), text) == 0 ? 1 : 0;
 }
 
 #pragma fp_contract on
@@ -1106,7 +1106,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     init_flags(flags);
     switch (content_kind) {
     case CONTENT_TEXT:
-        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), 256);
+        n = bounded_strlen(static_cast<TWindowItemString *>(get_array_entry(0))->get_text(), 256);
         hide_ticks = (s16)FUSED_MUL_ADD(3.3f, (f32)n, 55.5f);
         break;
     case CONTENT_SYMBOL_CHAT:
@@ -1123,7 +1123,7 @@ s32 TWindowFukidasi::is_speech_balloon_ready() {
     s32 t = content_kind;
     switch (t) {
     case CONTENT_TEXT:
-        return static_cast<WindowTextEntry *>(get_array_entry(0))->is_fully_shown();
+        return static_cast<TWindowItemString *>(get_array_entry(0))->is_fully_shown();
     case CONTENT_SYMBOL_CHAT:
     case CONTENT_NONE:
         break;
@@ -1146,7 +1146,7 @@ void TWindowFukidasi::show_immediately() {
     t = content_kind;
     switch (t) {
     case CONTENT_TEXT:
-        ((WindowTextEntry *)get_array_entry(0))->reveal_all();
+        ((TWindowItemString *)get_array_entry(0))->reveal_all();
         break;
     case CONTENT_SYMBOL_CHAT:
     case CONTENT_NONE:

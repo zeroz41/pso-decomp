@@ -7,7 +7,7 @@ struct NJS_OBJECT;
 struct TObjEneRecobox;
 class TParticleCtrl;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 // The Recon parameter block get_battle_movement_params(66) hands out (recon_movement_params).
 struct ReconParams {
@@ -154,7 +154,7 @@ struct TObjEneRecon : public TObjEneDD_ST {
     s32 attacking;          // set while a strike or bomb state runs; get_attack_target_id reports the target then
     TParticleCtrl *emitter; // particle emitter 0x217 trailing the body
     s32 emitter_side;       // flips each frame: the emitter swings 3 units to either side
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     u8 pad_49C[0x48];
 };
 

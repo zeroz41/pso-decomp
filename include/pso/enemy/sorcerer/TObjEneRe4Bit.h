@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include <stddef.h>
 
 struct TObjEneRe4Sorcerer;
@@ -82,7 +82,7 @@ struct TObjEneRe4Bit : public TObjEneDD_ST {
     s32 texture_index;
     s32 technique_texture;
     f32 lift_height;
-    MaterialShadeFade fade;
+    TDarkAlpha fade;
     Vec homing_velocity;
     s32 cast_state;
     s32 state_step;

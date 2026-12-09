@@ -7,7 +7,7 @@
 struct TQuestVmDownLoadServer;
 struct CameraParams;
 
-// The demo cameras, picked by demo_camera_index; TCameraDebugView orbits the
+// The demo cameras, picked by demo_camera_index; TCamSetEditor orbits the
 // eye of the current one.
 extern CameraParams *demo_camera_params_table[16];
 

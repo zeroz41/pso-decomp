@@ -2,7 +2,7 @@
 #define PSO_ENEMY_DARKGUNNER_TOBJENEDARKGUNNER_H
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 struct BmlResource;
 
@@ -13,7 +13,7 @@ class TeneFakeTecThunderEff;
 // The record get_battle_movement_params(30) returns (dark_gunner_battle_movement_params).
 struct TObjEneDarkGunnerBehaviorParams {
     f32 float_params[6]; // get_float_parameter: 0 move speed, 1 move distance, 2 damage limit, 3 dark_gunner_shot_speed
-    // get_int_parameter: 0 attack timer, 1 hide timer, 2 bodies->defense while behavior_flags bit 22, 3 TObjEneDarkGunnerShot t.b
+    // get_int_parameter: 0 attack timer, 1 hide timer, 2 bodies->defense while behavior_flags bit 22, 3 TObjEneDarkGunnerBeam t.b
     s32 int_params[4];
 };
 
@@ -111,7 +111,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     TeneFakeTecThunderEff *children[4]; // the beams update_attack spawns at child_offsets
     TParticleCtrl *trail_emitter;       // particle 0xD9/0xD4 at shadow_pos while behavior_flags & 0x200000
     TParticleCtrl *glow_emitter;        // particle 0xDB at body_center while behavior_flags & 0x800000
-    MaterialShadeFade render_control;
+    TDarkAlpha render_control;
     s32 material_phase;
     // bm_ene_darkgunner.bml, loaded with the Dark Gunner's resources.
     static BmlResource *bml_resource;
@@ -122,7 +122,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
 extern "C" const char *dark_gunner_class_name;
 
 LAYOUT_ASSERT(DarkGunnerSize, sizeof(TObjEneDarkGunner) == 0x42C);
-// The shot speed per frame (float param 3, set by load_params); the shot (TObjEneDarkGunnerShot) moves by it.
+// The shot speed per frame (float param 3, set by load_params); the shot (TObjEneDarkGunnerBeam) moves by it.
 extern f32 dark_gunner_shot_speed;
 
 #endif

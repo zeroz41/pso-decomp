@@ -1,4 +1,4 @@
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "types.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/frontend/TAdBackGC.h"
@@ -160,7 +160,7 @@ void TAdMultiSaveGC::run_task() {
         }
         break;
     case STATE_FADE_OUT: {
-        new TScreenFadeOut(tl_fade, queue_destruction);
+        new TFadeOut(tl_fade, queue_destruction);
     } break;
     case 9:
         break;
@@ -203,7 +203,7 @@ TWindowSubComCardList *TAdMultiSaveGC::create_save_or_exit_menu() {
     return menu;
 }
 
-// Fade callback (TScreenFadeOut): the fade passes itself, so this retires
+// Fade callback (TFadeOut): the fade passes itself, so this retires
 // the fade before switching game mode.
 void TAdMultiSaveGC::queue_destruction(TObject *fade) {
     fade->queue_destruction();

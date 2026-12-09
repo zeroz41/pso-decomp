@@ -20,7 +20,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/player/LocalClientId.h"
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -78,7 +78,7 @@
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/object/trap/TOMineTrap.h"
-#include "pso/camera/CreationCamera.h"
+#include "pso/camera/TCamCharaMake.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/date.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -92,7 +92,7 @@
 #include "pso/ui/city/TCheckRoomSequence.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/npc/TNpcPlayer.h"
-#include "pso/npc/TNpcTalkTrigger.h"
+#include "pso/npc/TObjEvtPlayer.h"
 #include "pso/camera/TCineCtrl.h"
 #include "pso/object/switch/TOChatSensor.h"
 #include "pso/object/collision/TOSymbolchatColli.h"
@@ -127,9 +127,9 @@
 #include "pso/player/TPlyItem.h"
 #include "pso/item/TItemList.h"
 #include "pso/camera/TCameraFollow.h"
-#include "pso/camera/TCameraPan.h"
+#include "pso/camera/TCamFixModeEvt.h"
 #include "pso/system/TTokenList.h"
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/player/PlayerCommands.h"
@@ -2368,7 +2368,7 @@ void qst_op_cam_pan(u8 reg) {
     {
         s32 frames = qst_registers[r++].i;
         s32 hold_frames = qst_registers[r].i;
-        TCameraPan::create(&pos, frames, hold_frames);
+        TCamFixModeEvt::create(&pos, frames, hold_frames);
     }
 }
 
@@ -5139,7 +5139,7 @@ static void end_quest(TObject *fade);
 
 void qst_op_qexit() {
     if (is_quest_active() == 1) {
-        new TScreenFadeOut(tl_00, end_quest);
+        new TFadeOut(tl_00, end_quest);
     }
 }
 

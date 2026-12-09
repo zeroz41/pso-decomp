@@ -6,7 +6,7 @@
 #include "pso/ui/window/ActionPaletteTag.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
-class WindowSpritePart;
+class TWindowItemTexture;
 
 struct TWindowActionPalette : public TWindowBase {
     static const char *class_name;
@@ -38,7 +38,7 @@ struct TWindowActionPalette : public TWindowBase {
     void draw_frame(WindowDrawContext *ctx);
 };
 
-class TWindowLayoutNumber;
+class TWindowItemNumber;
 
 // An action a palette slot can hold: its mode (action_palette_mode) and its slot within that mode.
 struct PaletteAction {
@@ -46,8 +46,8 @@ struct PaletteAction {
     u16 slot;
 };
 
-void draw_action_palette_icon(WindowSpritePart *icon, u16 mode, u16 slot);
-void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 mode, u16 slot,
+void draw_action_palette_icon(TWindowItemTexture *icon, u16 mode, u16 slot);
+void update_palette_item_count_label(TWindowItemNumber *label, TWindowItemTexture *icon, u16 mode, u16 slot,
                                      s32 client_id);
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot);
 s32 get_palette_consumable_count(u16 slot, s32 client_id);
@@ -77,6 +77,6 @@ struct ActionPaletteWindowLayout {
 
 s32 get_palette_item_amount(u16 slot, s32 client_id);
 
-void set_help_icon_uv(WindowSpritePart *help, s32 client_id);
+void set_help_icon_uv(TWindowItemTexture *help, s32 client_id);
 
 #endif

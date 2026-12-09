@@ -7,7 +7,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/enemy/gyaranzo/TObjEneGyaranzoMine.h"
+#include "pso/enemy/gyaranzo/TObjGyaranzoMine.h"
 #include <ginja/TextureState.h>
 
 #include "pso/player/TObjPlayer.h"

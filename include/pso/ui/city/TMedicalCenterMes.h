@@ -2,7 +2,7 @@
 #define PSO_UI_CITY_TMEDICALCENTERMES_H
 
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "types.h"
 
 struct TObjPlayer;
@@ -14,7 +14,7 @@ enum medical_center_mes_state_id {
     MEDICAL_CENTER_MES_CLOSE = 2,
 };
 
-class TMedicalCenterMes : public TObject, public TMessageWindowController {
+class TMedicalCenterMes : public TObject, public TShopMessage {
 public:
     static s32 slot_flags[4];
     TObjPlayer *player;

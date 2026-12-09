@@ -30,7 +30,7 @@
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaMirage.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -46,7 +46,7 @@
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"

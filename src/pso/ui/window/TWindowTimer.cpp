@@ -5,7 +5,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TextBuilder.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/object/lobby/LobbyGoGoBall.h"
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -77,7 +77,7 @@ void TWindowTimer::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowTimer::set_time(u32 secs) {
-    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
+    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
     u32 hours;
     u32 mins;
     text_builder_reset();
@@ -99,9 +99,9 @@ void TWindowTimer::set_time(u32 secs) {
 }
 
 void TWindowTimer::draw(s32 minutes, s32 seconds) {
-    WindowTextEntry *array_entry;
+    TWindowItemString *array_entry;
 
-    array_entry = (WindowTextEntry *)get_array_entry(0);
+    array_entry = (TWindowItemString *)get_array_entry(0);
     text_builder_reset();
     text_builder_append("\tC8");
     append_padded_number(minutes, 3);
@@ -136,10 +136,10 @@ void TWindowTimer::ease_window_timer_position() {
 
 void TWindowTimer::init_timer_window_layout_alt() {
     f32 width;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     this->flags &= ~1;
     width = (f32)calc_text_width("0'00\"00");
-    entry = (WindowTextEntry *)this->get_array_entry(0);
+    entry = (TWindowItemString *)this->get_array_entry(0);
     entry->x = __fnmsubs(0.5f, width, 48.0f);
 }
 
@@ -148,10 +148,10 @@ void TWindowTimer::init_timer_window_layout_alt() {
 
 void TWindowTimer::init_timer_window_layout() {
     f32 width;
-    WindowTextEntry *entry;
+    TWindowItemString *entry;
     this->flags |= 1;
     width = (f32)calc_text_width("000:000");
-    entry = (WindowTextEntry *)this->get_array_entry(0);
+    entry = (TWindowItemString *)this->get_array_entry(0);
     entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
 }
 

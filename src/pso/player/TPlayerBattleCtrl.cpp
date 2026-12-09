@@ -6,7 +6,7 @@
 #include "pso/ui/window/TWindowDuelResult.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include "pso/quest/TQuestManager.h"
+#include "pso/quest/TQuestTask.h"
 #include "pso/map/TSetEvtDestroy.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowMessage.h"
@@ -14,7 +14,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TObject.h"
-#include "pso/player/TDelayedAreaMusic.h"
+#include "pso/player/TPlayBgmDelay.h"
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/protocol/subcmd_6x.h"
@@ -1025,14 +1025,14 @@ s32 TLobby::calc_local_battle_score(void *) {
     return score;
 }
 
-TDelayedAreaMusic::TDelayedAreaMusic(TObject *parent, const char *name, s32 delay) : TObject(parent) {
+TPlayBgmDelay::TPlayBgmDelay(TObject *parent, const char *name, s32 delay) : TObject(parent) {
     delay_frames = delay;
     strncpy(music_name, name, sizeof(music_name));
 }
 
-TDelayedAreaMusic::~TDelayedAreaMusic() {}
+TPlayBgmDelay::~TPlayBgmDelay() {}
 
-void TDelayedAreaMusic::run_task() {
+void TPlayBgmDelay::run_task() {
     if (--delay_frames <= 0) {
         play_area_music(music_name);
         queue_destruction();
@@ -1090,7 +1090,7 @@ void TPlayerBattleCtrl::start_duel_battle() {
     reset_score_counters();
     area = get_current_floor_area();
     name = (area == AREA_BATTLE1) ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 45);
+    new TPlayBgmDelay(this, name, 45);
     for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
         timed_event_flags[i] = 1;
         if (battle_event_second_table[i] == 0) {

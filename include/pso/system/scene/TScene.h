@@ -37,7 +37,7 @@ struct SceneMaterialInfoFile {
 };
 
 // One record of the area's texture wave table, ended by a negative texture_index.
-struct TextureWaveEntry {
+struct PvrWaveEntry {
     s16 texture_index;
     u8 pad_02[2];
     GvrTexture *image;

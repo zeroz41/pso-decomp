@@ -5,7 +5,7 @@
 
 struct NJS_OBJECT;
 #include "pso/enemy/beast/TObjEneZako.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 
 class TAttackTraceStrip;
 
@@ -57,7 +57,7 @@ struct TObjEneDolmOlm : public TObjEneZako {
     virtual void play_alert_sound();
     virtual void spawn_death_effect();
     virtual void update_attack_trail();
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     TAttackTraceStrip *attack_traces[2]; // driven by update_attack_trail
     f32 retreat_chance;                  // 0.3 + parameters[2]: select_post_attack_mode's odds of MODE_RETREAT
     f32 special_attack_chance;           // 0.3 + parameters[3]: run_attack_action's odds of MODE_SPECIAL_ATTACK

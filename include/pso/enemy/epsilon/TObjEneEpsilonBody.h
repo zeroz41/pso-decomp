@@ -2,7 +2,7 @@
 #define PSO_ENEMY_EPSILON_TOBJENEEPSILONBODY_H
 #include "types.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 
@@ -187,7 +187,7 @@ public:
     Vec guard_position[4];
     NJS_ARGB color;      // copied from epsilon_body_colors[color_index], written into the guard parts
     NJS_ARGB color_step; // per-frame step from color toward epsilon_body_colors[color_index] (handle_warp_state)
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     u16 guard_ids[4]; // entity ids of the four TObjEneEpsilonGuard it spawns
     s32 action_step;  // sub-step of the current action
     // frame counter in most actions; a fire_shot_step_id in the fire state (fire_timer counts there)

@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/chat/TWindowSubShortMail.h"
-#include "pso/ui/window/TWindowLayoutEntry.h"
+#include "pso/ui/window/TWindowItem.h"
 
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
@@ -69,14 +69,14 @@ void TWindowBreakIn::render() {
 }
 
 void TWindowBreakIn::update_entry_visibility() {
-    TWindowLayoutEntry *entry7 = (TWindowLayoutEntry *)this->get_array_entry(7);
-    TWindowLayoutEntry *entry6 = (TWindowLayoutEntry *)this->get_array_entry(6);
-    TWindowLayoutEntry *entry5 = (TWindowLayoutEntry *)this->get_array_entry(5);
-    TWindowLayoutEntry *entry4 = (TWindowLayoutEntry *)this->get_array_entry(4);
-    TWindowLayoutEntry *entry3 = (TWindowLayoutEntry *)this->get_array_entry(3);
-    TWindowLayoutEntry *entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
-    TWindowLayoutEntry *entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
-    TWindowLayoutEntry *entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
+    TWindowItem *entry7 = (TWindowItem *)this->get_array_entry(7);
+    TWindowItem *entry6 = (TWindowItem *)this->get_array_entry(6);
+    TWindowItem *entry5 = (TWindowItem *)this->get_array_entry(5);
+    TWindowItem *entry4 = (TWindowItem *)this->get_array_entry(4);
+    TWindowItem *entry3 = (TWindowItem *)this->get_array_entry(3);
+    TWindowItem *entry2 = (TWindowItem *)this->get_array_entry(2);
+    TWindowItem *entry1 = (TWindowItem *)this->get_array_entry(1);
+    TWindowItem *entry0 = (TWindowItem *)this->get_array_entry(0);
     if (is_guild_card_receive_active()) {
         if (entry7 != NULL) {
             entry7->show();

@@ -1,6 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -183,13 +183,13 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
 }
 
 void TWindowSubSymbolChatPartsSet::update_part_sprites() {
-    WindowSpritePart *e2;
-    WindowSpritePart *b3;
-    WindowSpritePart *a1;
-    WindowSpritePart *a3;
-    WindowSpritePart *b1;
-    WindowSpritePart *e;
-    WindowSpritePart *c;
+    TWindowItemTexture *e2;
+    TWindowItemTexture *b3;
+    TWindowItemTexture *a1;
+    TWindowItemTexture *a3;
+    TWindowItemTexture *b1;
+    TWindowItemTexture *e;
+    TWindowItemTexture *c;
     switch (selection_mode) {
     case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
@@ -234,7 +234,7 @@ void TWindowSubSymbolChatPartsSet::handle_cancel() {
 
 void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *ctx) {
     NJS_POINT2 corner;
-    WindowSpritePart *e;
+    TWindowItemTexture *e;
     switch (selection_mode) {
     case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
@@ -251,9 +251,9 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
 
 void TWindowSubSymbolChatPartsSet::start_face_part_placement(s32 *mirror_mode) {
     s32 sel;
-    WindowSpritePart *parts_entry;
-    WindowSpritePart *second_entry;
-    WindowSpritePart *third_entry;
+    TWindowItemTexture *parts_entry;
+    TWindowItemTexture *second_entry;
+    TWindowItemTexture *third_entry;
     SymbolChatPreset *instance;
     mirror_mode_out = mirror_mode;
     scale = 2.0f;
@@ -294,9 +294,9 @@ s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
     s16 part_index;
     s32 face_part_count;
     s32 skip;
-    WindowSpritePart *part_flags;
-    WindowSpritePart *second_entry;
-    WindowSpritePart *third_entry;
+    TWindowItemTexture *part_flags;
+    TWindowItemTexture *second_entry;
+    TWindowItemTexture *third_entry;
     u16 object_part;
     u32 sign;
     const SymbolChatPart *part;

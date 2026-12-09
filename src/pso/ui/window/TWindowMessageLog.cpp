@@ -1,5 +1,5 @@
 #include "pso/ui/window/TextBuilder.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/MessageWindowSettingsAbi.h"
 #include "pso/system/memory.h"
 #include "types.h"
@@ -292,15 +292,15 @@ void TWindowMessageLog::update_fade_offset() {
 
 void TWindowMessageLog::update_scroll_position() {
     NJS_POINT2 extent;
-    WindowTextEntry *first_entry;
-    WindowTextEntry *last_entry;
+    TWindowItemString *first_entry;
+    TWindowItemString *last_entry;
     s32 first_line = this->next_line;
     s32 last_line = first_line - 1;
     if (last_line < 0) {
         last_line = this->line_count - 1;
     }
-    first_entry = static_cast<WindowTextEntry *>(this->get_array_entry(first_line));
-    last_entry = static_cast<WindowTextEntry *>(this->get_array_entry(last_line));
+    first_entry = static_cast<TWindowItemString *>(this->get_array_entry(first_line));
+    last_entry = static_cast<TWindowItemString *>(this->get_array_entry(last_line));
     extent.x = (this->frame_size[0] - 4.0f) - 9.0f;
     extent.y = (last_entry->y + last_entry->height) - first_entry->y;
     scroll_bar->set_extent(&extent);

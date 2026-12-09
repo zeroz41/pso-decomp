@@ -9,7 +9,7 @@
 #include <string.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdEndText.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/render/render_util.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/ui/charcreate/CharacterAppearance.h"
@@ -26,7 +26,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
-#include "pso/camera/CreationCamera.h"
+#include "pso/camera/TCamCharaMake.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/system/save/TSaveChCr.h"
 #include <ginja/AngleLookup.h>

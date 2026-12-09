@@ -8,8 +8,8 @@
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/TWindowLayoutEntry.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItem.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 #include "pso/item/TItem.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -326,9 +326,9 @@ void TWindowMenuIconLine::refresh_trade_item_list(TradeItemEntry *entries) {
 
 void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
     s32 i;
-    ItemListRow *row;
+    TWindowItemIconLine *row;
     for (i = 0; i < window->entry_capacity; i++) {
-        row = static_cast<ItemListRow *>(window->get_array_entry(i));
+        row = static_cast<TWindowItemIconLine *>(window->get_array_entry(i));
         if (row->is_flag_4_set() && item == row->get_item()) {
             row->category_style = 0xFFAAAAAA;
             row->style = 0xFF909090;
@@ -342,11 +342,11 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
     u8 equip_buf[8];
     s16 i;
     u8 *item = (u8 *)get_player_by_client_id(window->client_index);
-    ItemListRow *e;
+    TWindowItemIconLine *e;
     TItem *t;
     if (item != NULL) {
         for (i = 0; i < window->entry_capacity; i++) {
-            e = static_cast<ItemListRow *>(window->get_array_entry(i));
+            e = static_cast<TWindowItemIconLine *>(window->get_array_entry(i));
             if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
                 if ((t = find_item_by_id(e->get_item())) != NULL &&
                     t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {

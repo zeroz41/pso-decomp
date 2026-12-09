@@ -1,7 +1,7 @@
 #include "types.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 #include "pso/ui/window/TWindowCheckBox.h"
-#include "pso/ui/window/TWindowLayoutEntry.h"
+#include "pso/ui/window/TWindowItem.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/system/ControllerInputState.h"
@@ -26,11 +26,11 @@ int TWindowMenuIconLine::is_input_disabled() {
     return (this->state_flags & 0x40) != 0;
 }
 
-int TWindowLayoutEntry::is_flag_4_set() const {
+int TWindowItem::is_flag_4_set() const {
     return flags & 0x4;
 }
 
-s32 ItemListRow::get_item() {
+s32 TWindowItemIconLine::get_item() {
     return item;
 }
 
@@ -154,9 +154,9 @@ void TWindowCheckBox::add_menu_item(const char *text, s32 item) {
 
 void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
     s32 i;
-    ItemListRow *e;
+    TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = static_cast<ItemListRow *>(get_array_entry(i));
+        e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
         if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
             if (finalize != 0) {
                 e->finalize_state();
@@ -169,9 +169,9 @@ void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
 
 void TWindowCheckBox::set_item_color(u32 color, s32 item) {
     s32 i;
-    ItemListRow *e;
+    TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = static_cast<ItemListRow *>(get_array_entry(i));
+        e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
         if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
             e->category_style = color;
             e->style = color;
@@ -186,5 +186,5 @@ void TWindowCheckBox::set_selected_index(s16 selected_index) {
 }
 
 s32 TWindowCheckBox::update_selected_item() {
-    return static_cast<ItemListRow *>(get_array_entry(selected_index))->get_item();
+    return static_cast<TWindowItemIconLine *>(get_array_entry(selected_index))->get_item();
 }

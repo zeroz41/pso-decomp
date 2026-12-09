@@ -33,7 +33,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 #include <stddef.h>

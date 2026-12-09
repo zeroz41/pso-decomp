@@ -1,14 +1,14 @@
 #include "pso/system/TextGroup.h"
-#include "pso/ui/window/WindowSpritePart.h"
-#include "pso/ui/window/TWindowStatusGauge.h"
+#include "pso/ui/window/TWindowItemTexture.h"
+#include "pso/ui/window/TWindowItemBar.h"
 #include "pso/object/base/TObjActionHelpers.h"
 #include "types.h"
-#include "pso/ui/window/ItemListRow.h"
+#include "pso/ui/window/TWindowItemIconLine.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/item/TItem.h"
-#include "pso/ui/window/HelpItemRarityStarRow.h"
-#include "pso/ui/window/WindowTextEntry.h"
-#include "pso/ui/window/TWindowStatusGaugeFeedback.h"
+#include "pso/ui/window/TWindowItemRare.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/TWindowItemBarDouble.h"
 #include "pso/ui/window/TWindowSimpleStatus.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -32,7 +32,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/DisplayNames.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
@@ -181,12 +181,12 @@ void TWindowLockOn::update_for_target(TObjColli *actor) {
 }
 
 void TWindowLockOn::update_for_other_player(TObjColli *player) {
-    WindowTextEntry *name;
+    TWindowItemString *name;
     u16 id;
     init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_params,
                                client_index);
     refresh = &TWindowLockOn::update_photon_blast_marker;
-    name = (WindowTextEntry *)get_array_entry(1);
+    name = (TWindowItemString *)get_array_entry(1);
     id = player->get_entity_id();
     name->show_player_name(id);
     name->reveal_all();
@@ -199,13 +199,13 @@ void TWindowLockOn::update_for_other_player(TObjColli *player) {
 }
 
 void TWindowLockOn::update_for_item(TItem *item) {
-    ItemListRow *e;
-    HelpItemRarityStarRow *e2;
+    TWindowItemIconLine *e;
+    TWindowItemRare *e2;
     f32 r;
     init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lockon_window_layout_entries,
                                client_index);
     refresh = &TWindowLockOn::refresh_ground_item;
-    e = (ItemListRow *)get_array_entry(0);
+    e = (TWindowItemIconLine *)get_array_entry(0);
     e->init_item_row(item, 0);
     e->calc_row_width();
     e->x = -8.0f;
@@ -214,7 +214,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     }
     target_size[0] = e->width;
     target_size[1] = 38.0f;
-    e2 = (HelpItemRarityStarRow *)get_array_entry(1);
+    e2 = (TWindowItemRare *)get_array_entry(1);
     if (item->get_item_type() == ITEM_TYPE_WEAPON || item->get_item_type() == ITEM_TYPE_ARMOR) {
         e2->stars = (u8)item->calc_display_grade();
         target_size[1] += 20.0f;
@@ -235,19 +235,19 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     static const char *type_names[LOCK_ON_ENEMY_TYPE_COUNT] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
     static u32 type_colors[LOCK_ON_ENEMY_TYPE_COUNT] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
     u32 width;
-    WindowTextEntry *e;
+    TWindowItemString *e;
     lock_on_enemy_type_id kind;
-    TWindowStatusGaugeFeedback *p;
+    TWindowItemBarDouble *p;
     u32 w2;
 
     init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_layout_entries,
                                client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
-    e = (WindowTextEntry *)get_array_entry(1);
+    e = (TWindowItemString *)get_array_entry(1);
     TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATTRIBUTE));
     e->reveal_all();
     width = calc_text_width(e->get_text());
-    e = (WindowTextEntry *)get_array_entry(0);
+    e = (TWindowItemString *)get_array_entry(0);
     TWindowDuelResult::set_default_status(e, enemy_name_for_rt_index(((TObjEnemy *)enemy)->get_rt_index()));
     e->reveal_all();
     target_size[0] = (f32)calc_text_width(e->get_text());
@@ -268,7 +268,7 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     } else {
         kind = LOCK_ON_ENEMY_TYPE_HIDDEN;
     }
-    e = (WindowTextEntry *)get_array_entry(2);
+    e = (TWindowItemString *)get_array_entry(2);
     TWindowDuelResult::set_default_status(e, type_names[kind]);
     e->reveal_all();
     e->x = 10.0f + (f32)width;
@@ -281,18 +281,18 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     target_size[0] += 28.0f;
     target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
     tween_ticks = 0;
-    p = (TWindowStatusGaugeFeedback *)get_array_entry(7);
+    p = (TWindowItemBarDouble *)get_array_entry(7);
     p->length = target_size[0] - 28.0f;
     p->maximum = (f32)enemy->get_hpmax();
     p->target = (f32)enemy->hp;
-    p = (TWindowStatusGaugeFeedback *)get_array_entry(8);
+    p = (TWindowItemBarDouble *)get_array_entry(8);
     p->length = target_size[0] - 28.0f;
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
 }
 
 void TWindowLockOn::update_photon_blast_marker() {
-    update_photon_blast_player_marker(static_cast<WindowSpritePart *>(get_array_entry(0)), target_id);
+    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(get_array_entry(0)), target_id);
 }
 
 void TWindowLockOn::refresh_ground_item() {}
@@ -301,7 +301,7 @@ void TWindowLockOn::refresh_enemy_statuses() {
     s32 i;
     TObjAction *enemy;
     s32 mode;
-    TWindowStatusGaugeFeedback *g;
+    TWindowItemBarDouble *g;
     if (target_id == NO_ENTITY_ID) {
         return;
     }
@@ -312,17 +312,17 @@ void TWindowLockOn::refresh_enemy_statuses() {
     i = 0;
     do {
         mode = get_status_effect_icon_index(enemy->get_status_effect_type(i));
-        static_cast<WindowSpritePart *>(get_array_entry(i + 3))->set_help_mode(mode);
+        static_cast<TWindowItemTexture *>(get_array_entry(i + 3))->set_help_mode(mode);
         i++;
     } while (i < 4);
     {
-        g = (TWindowStatusGaugeFeedback *)get_array_entry(7);
+        g = (TWindowItemBarDouble *)get_array_entry(7);
         g->maximum = enemy->get_hpmax();
         g->target = enemy->hp;
         g->hide();
     }
     {
-        g = (TWindowStatusGaugeFeedback *)get_array_entry(8);
+        g = (TWindowItemBarDouble *)get_array_entry(8);
         g->maximum = enemy->get_tpmax();
         g->target = enemy->tp;
         g->hide();

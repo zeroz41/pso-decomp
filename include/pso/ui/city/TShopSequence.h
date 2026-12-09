@@ -8,7 +8,7 @@ struct NJS_POINT2;
 #include "pso/camera/TCameraConversation.h"
 
 struct TObjPlayer;
-class TMessageWindowController;
+class TShopMessage;
 struct TWindowMessagePage;
 
 // Base of the city counter sequences (shops, bank, guild, medical centre, tekker).
@@ -26,7 +26,7 @@ struct TShopSequence : public TShopWindowBase {
     virtual int is_message_ready();
     void close_if_single_screen(); // every caller passes this in r3
 
-    TMessageWindowController *message_window; // 0x28: created by the ctor, deleted by the dtor
+    TShopMessage *message_window; // 0x28: created by the ctor, deleted by the dtor
 };
 
 LAYOUT_ASSERT(TShopSequence_size, sizeof(TShopSequence) == 0x2C);

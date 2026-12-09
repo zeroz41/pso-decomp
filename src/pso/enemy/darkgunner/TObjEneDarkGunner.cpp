@@ -20,7 +20,7 @@
 
 #include "types.h"
 
-#include "pso/enemy/darkgunner/TObjEneDarkGunnerShot.h"
+#include "pso/enemy/darkgunner/TObjEneDarkGunnerBeam.h"
 
 #include "pso/render/NinjaUtil.h"
 
@@ -60,7 +60,7 @@
 
 #include "pso/system/vector.h"
 
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 
 #include "pso/boss/volopt/TBoss3Volopt.h"
 
@@ -82,7 +82,7 @@
 
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/enemy/TeneFakeTecThunderEff.h"
@@ -650,7 +650,7 @@ void TObjEneDarkGunner::update_attack() {
         find_target_in_range(200.0f);
         if (targetId == NO_ENTITY_ID)
             break;
-        new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
+        new TObjEneDarkGunnerBeam(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;
     case ATTACK_STEP_RECOIL:

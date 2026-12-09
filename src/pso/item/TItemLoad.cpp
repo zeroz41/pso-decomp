@@ -5,7 +5,7 @@
 #include "pso/system/NinjaChunk.h"
 #include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
-#include "pso/item/TRelDataFile.h"
+#include "pso/item/TLoadInfo.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -311,7 +311,7 @@ RelocatedFile::RelocatedFile(const char *path, s32 size) {
         item_buff = create_item_buff(size);
         if ((item_buff != NULL) && (buffer != NULL) && (read_disc_file(path, item_buff) > 0)) {
             decompressed_size = prs_decompress_alloc(item_buff, buffer, size);
-            TRelDataFile file;
+            TLoadInfo file;
             file.data = (u8 *)buffer;
             file.size = decompressed_size;
             root = apply_rel_relocations(&file);

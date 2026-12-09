@@ -1,5 +1,5 @@
 #include "pso/system/TextGroup.h"
-#include "pso/ui/window/WindowSpritePart.h"
+#include "pso/ui/window/TWindowItemTexture.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -21,7 +21,7 @@
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/TWindowActionPalette.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/player/PlayerSlots.h"
@@ -170,9 +170,9 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     u8 cursor_now;
     u8 cursor_wrapped;
     u8 timer;
-    WindowSpritePart *entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
+    TWindowItemTexture *entry_16 = static_cast<TWindowItemTexture *>(get_array_entry(16));
     ControllerInputContext *window_choice_setting;
-    WindowSpritePart *array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
+    TWindowItemTexture *array_entry = static_cast<TWindowItemTexture *>(get_array_entry(7));
     timer = this->bank_swap_timer;
     if ((s8)timer > 0) {
         this->bank_swap_timer = (timer - 1);
@@ -270,7 +270,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     f32 sin_value;
     f32 cos_value;
     s32 brightness;
-    WindowSpritePart *part;
+    TWindowItemTexture *part;
     if ((s8)bank_ring_init_done == 0) {
         bank_ring_init_done = 1;
         ring_scale = 75.0f;
@@ -281,7 +281,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     }
     sin_value = sin_table_lookup(angle);
     cos_value = cos_table_lookup(angle);
-    part = static_cast<WindowSpritePart *>(this->get_array_entry(index));
+    part = static_cast<TWindowItemTexture *>(this->get_array_entry(index));
     part->x = __fmadds(ring_scale, cos_value, 27.0f);
     part->y = __fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
@@ -325,16 +325,16 @@ void TWindowSubCustomEquip::reset_selection() {
 }
 
 void TWindowSubCustomEquip::layout_entry_group(s32 index) {
-    WindowSpritePart *base = static_cast<WindowSpritePart *>(get_array_entry(index));
-    WindowSpritePart *e1;
-    TWindowLayoutNumber *e2;
+    TWindowItemTexture *base = static_cast<TWindowItemTexture *>(get_array_entry(index));
+    TWindowItemTexture *e1;
+    TWindowItemNumber *e2;
     u32 i;
     s32 idx;
     s32 v;
     for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++) {
         idx = index + i;
-        e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));
-        e2 = static_cast<TWindowLayoutNumber *>(get_array_entry(idx + 4));
+        e1 = static_cast<TWindowItemTexture *>(get_array_entry(idx + 1));
+        e2 = static_cast<TWindowItemNumber *>(get_array_entry(idx + 4));
         e1->x = base->x + custom_equip_entry_offset_table[i].x;
         e1->y = base->y + custom_equip_entry_offset_table[i].y;
         e1->depth = 0.1f + base->depth;
@@ -347,23 +347,23 @@ void TWindowSubCustomEquip::layout_entry_group(s32 index) {
 
 void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
     NJS_POINT2 pos;
-    WindowSpritePart *p;
-    WindowSpritePart *a;
-    WindowSpritePart *b;
-    WindowSpritePart *c;
-    WindowSpritePart *d;
+    TWindowItemTexture *p;
+    TWindowItemTexture *a;
+    TWindowItemTexture *b;
+    TWindowItemTexture *c;
+    TWindowItemTexture *d;
     if (this->front_bank == 0) {
-        a = static_cast<WindowSpritePart *>(get_array_entry(17));
-        b = static_cast<WindowSpritePart *>(get_array_entry(16));
-        c = static_cast<WindowSpritePart *>(get_array_entry(8));
-        d = static_cast<WindowSpritePart *>(get_array_entry(7));
-        p = static_cast<WindowSpritePart *>(get_array_entry(9));
+        a = static_cast<TWindowItemTexture *>(get_array_entry(17));
+        b = static_cast<TWindowItemTexture *>(get_array_entry(16));
+        c = static_cast<TWindowItemTexture *>(get_array_entry(8));
+        d = static_cast<TWindowItemTexture *>(get_array_entry(7));
+        p = static_cast<TWindowItemTexture *>(get_array_entry(9));
     } else {
-        a = static_cast<WindowSpritePart *>(get_array_entry(8));
-        b = static_cast<WindowSpritePart *>(get_array_entry(7));
-        c = static_cast<WindowSpritePart *>(get_array_entry(17));
-        d = static_cast<WindowSpritePart *>(get_array_entry(16));
-        p = static_cast<WindowSpritePart *>(get_array_entry(0));
+        a = static_cast<TWindowItemTexture *>(get_array_entry(8));
+        b = static_cast<TWindowItemTexture *>(get_array_entry(7));
+        c = static_cast<TWindowItemTexture *>(get_array_entry(17));
+        d = static_cast<TWindowItemTexture *>(get_array_entry(16));
+        p = static_cast<TWindowItemTexture *>(get_array_entry(0));
     }
     pos.x = 45.0f + p->x;
     pos.y = 53.0f + p->y;
@@ -379,7 +379,7 @@ void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
     d->flags |= 2;
 }
 
-void set_relative_pos(NJS_POINT2 *position, WindowSpritePart *entry) {
+void set_relative_pos(NJS_POINT2 *position, TWindowItemTexture *entry) {
     position->x = entry->x - 11.0f;
     position->y = entry->y - 15.0f;
 }
@@ -479,11 +479,11 @@ s32 TWindowSubCustomEquip::get_bank_row(u8 unused_bank) {
 
 void TWindowSubCustomEquip::update_palette_slot(s32 slot, u16 mode, u16 tag_slot) {
     TObjPlayer *pl = get_player_by_client_id(this->client_index);
-    WindowSpritePart *icon;
-    TWindowLayoutNumber *label;
+    TWindowItemTexture *icon;
+    TWindowItemNumber *label;
     if (pl != NULL) {
-        icon = static_cast<WindowSpritePart *>(get_array_entry(custom_equip_slot_icon_entries[slot]));
-        label = static_cast<TWindowLayoutNumber *>(get_array_entry(custom_equip_slot_number_entries[slot]));
+        icon = static_cast<TWindowItemTexture *>(get_array_entry(custom_equip_slot_icon_entries[slot]));
+        label = static_cast<TWindowItemNumber *>(get_array_entry(custom_equip_slot_number_entries[slot]));
         if (pl->can_use_palette_action(mode, tag_slot) != 0) {
             icon->color = -1;
         } else {
@@ -507,7 +507,7 @@ void TWindowSubCustomEquip::get_cursor_origin(NJS_POINT2 *position) {
     } else {
         idx = cursor_pos + (1 - bank) * 3;
     }
-    WindowSpritePart *entry = static_cast<WindowSpritePart *>(get_array_entry(custom_equip_slot_icon_entries[idx]));
+    TWindowItemTexture *entry = static_cast<TWindowItemTexture *>(get_array_entry(custom_equip_slot_icon_entries[idx]));
     set_relative_pos(position, entry);
 }
 

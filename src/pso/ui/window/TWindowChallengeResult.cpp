@@ -1,11 +1,11 @@
 #include "types.h"
 #include "pso/ui/window/TWindowChallengeResult.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"
@@ -44,26 +44,26 @@ const char *challenge_result_labels[3] = {
 // The capped clear time.
 __declspec(section ".rodata") const char challenge_time_limit_text[] = "99:59:59";
 
-void measure_message_text_width_default(WindowTextEntry *entry) {
+void measure_message_text_width_default(TWindowItemString *entry) {
     entry->measure_text(1000000.0f);
 }
 
 TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_seconds, s32 death_count)
     : TWindowBase(&challenge_result_window_descriptor, 4, get_window_layout_position(63)) {
     s32 i;
-    WindowTextEntry *e;
-    TWindowLayoutNumber *count;
+    TWindowItemString *e;
+    TWindowItemNumber *count;
     s32 hours;
 
     m_name = class_name;
     for (i = 0; i < ARRAY_COUNT(challenge_result_labels); i++) {
-        e = (WindowTextEntry *)get_array_entry(i * 2);
+        e = (TWindowItemString *)get_array_entry(i * 2);
         set_text_entry_string(e, challenge_result_labels[i], 0);
         measure_message_text_width_default(e);
         e->x = 233.0f - e->width;
     }
-    set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), team_name, 0x20);
-    e = (WindowTextEntry *)get_array_entry(3);
+    set_text_entry_string((TWindowItemString *)(get_array_entry(1)), team_name, 0x20);
+    e = (TWindowItemString *)get_array_entry(3);
     text_builder_reset();
     hours = clear_seconds / 3600;
     clear_seconds %= 3600;
@@ -79,7 +79,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
         append_padded_number(clear_seconds, 2);
     }
     set_text_entry_string(e, get_shared_text_buffer(), 0x20);
-    count = static_cast<TWindowLayoutNumber *>(get_array_entry(5));
+    count = static_cast<TWindowItemNumber *>(get_array_entry(5));
     count->value = death_count;
     count->calc_size();
     count->x = 233.0f + count->width;

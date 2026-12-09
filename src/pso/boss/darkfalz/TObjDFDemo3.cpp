@@ -4,7 +4,7 @@
 #include "pso/system/ModelNodePositionCapture.h"
 #include "types.h"
 #include "pso/camera/CameraPlayback.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/ChunkModelDraw.h>

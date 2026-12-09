@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/camera/TCameraWatchPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 
@@ -96,6 +96,6 @@ void TCameraWatchPlayer::apply_camera_params(s32) {
     }
 }
 
-TCameraController *TCameraWatchPlayer::create() {
+TCamera *TCameraWatchPlayer::create() {
     return new TCameraWatchPlayer();
 }

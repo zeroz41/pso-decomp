@@ -27,7 +27,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/TMessageWindowController.h"
+#include "pso/ui/window/TShopMessage.h"
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"

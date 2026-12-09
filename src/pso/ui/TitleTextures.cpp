@@ -3,8 +3,8 @@
 #include "pso/ui/TitleTextures.h"
 #include "pso/ui/TitleTextureResources.h"
 #include "pso/ui/window/WindowDrawContext.h"
-#include "pso/ui/TTitleLogo.h"
-#include "pso/ui/frontend/TTitleScene.h"
+#include "pso/ui/TTitleFront.h"
+#include "pso/ui/frontend/TTitle.h"
 
 #include "pso/ui/TTitleMenu.h"
 #include <ginja/ScreenQuadDraw.h>
@@ -18,7 +18,7 @@
 #include "pso/ui/frontend/TitleSceneTables.h"
 #include "pso/ui/window/WindowDrawContext.h"
 
-int get_transition_cursor(TTitleScene *scene) {
+int get_transition_cursor(TTitle *scene) {
     return scene->transition_controller->get_cursor();
 }
 
@@ -38,15 +38,15 @@ void load_title_texture_resources() {}
 
 void free_title_texture_resources() {}
 
-TTitleLogo::TTitleLogo(TObject *parent) : TObject(parent) {
+TTitleFront::TTitleFront(TObject *parent) : TObject(parent) {
     owner = parent;
 }
 
-TTitleLogo::~TTitleLogo() {}
+TTitleFront::~TTitleFront() {}
 
-void TTitleLogo::run_task() {}
+void TTitleFront::run_task() {}
 
-void TTitleLogo::render() {
+void TTitleFront::render() {
     TexturedQuad quad;
     begin_effect_render();
     TCameraCtrl::restore_full_screen_view();

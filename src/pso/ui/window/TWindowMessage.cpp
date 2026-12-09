@@ -8,7 +8,7 @@
 #include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/ui/window/TWindowDuelResult.h"
 #include "pso/ui/window/TWindowMessage.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -119,14 +119,14 @@ int TWindowMessage::append_line(const char *text, int flags) {
 }
 
 s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     TWindowMessageLine *rec;
     f32 y;
     f32 lim;
     if (text == 0) {
         return 0;
     }
-    e = (WindowTextEntry *)get_array_entry(next_line);
+    e = (TWindowItemString *)get_array_entry(next_line);
     rec = &lines[next_line];
     if (e->get_text() != 0U) {
         scroll_up_line(e);
@@ -200,14 +200,14 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     const char *sep;
     f32 x;
     s32 r;
-    WindowTextEntry *e;
+    TWindowItemString *e;
 
     sep = " : ";
     text_builder_reset();
     text_builder_append(label);
     text_builder_append(sep);
     text_builder_append(value);
-    e = (WindowTextEntry *)get_array_entry(next_line);
+    e = (TWindowItemString *)get_array_entry(next_line);
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
         x = 0.5f * (target_size[0] - 8.0f);
@@ -237,7 +237,7 @@ void TWindowMessage::update_scroll() {
 }
 
 void TWindowMessage::retire_scrolled_lines() {
-    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
+    TWindowItemString *e = static_cast<TWindowItemString *>(get_array_entry(oldest_line));
     TWindowMessageLine *m = &lines[oldest_line];
     while (e->get_text() != 0 && e->y + e->height < scroll_offset[1]) {
         scroll_up_line(e);
@@ -251,7 +251,7 @@ void TWindowMessage::retire_scrolled_lines() {
         if (++oldest_line >= line_count) {
             oldest_line = 0;
         }
-        e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
+        e = static_cast<TWindowItemString *>(get_array_entry(oldest_line));
         m = &lines[oldest_line];
         if (m->flags & 8) {
             m->flags &= ~8;
@@ -261,20 +261,20 @@ void TWindowMessage::retire_scrolled_lines() {
 }
 
 void TWindowMessage::update_line_timers() {
-    WindowTextEntry *e;
+    TWindowItemString *e;
     u32 i;
     TWindowMessageLine *m;
     s32 idx;
     f32 h;
     for (i = 0; i < (u32)line_count; i++) {
-        if (static_cast<WindowTextEntry *>(get_array_entry(i))->get_text() != 0) {
+        if (static_cast<TWindowItemString *>(get_array_entry(i))->get_text() != 0) {
             if ((lines[i].flags & 4) && lines[i].timer > 0) {
                 lines[i].timer--;
             }
         }
     }
     idx = oldest_line;
-    e = static_cast<WindowTextEntry *>(get_array_entry(idx));
+    e = static_cast<TWindowItemString *>(get_array_entry(idx));
     m = &lines[idx];
     while (e->get_text() != 0 && m->timer <= 0 && (m->flags & 4)) {
         m->flags &= ~4;
@@ -289,13 +289,13 @@ void TWindowMessage::update_line_timers() {
         if (idx == oldest_line) {
             break;
         }
-        e = static_cast<WindowTextEntry *>(get_array_entry(idx));
+        e = static_cast<TWindowItemString *>(get_array_entry(idx));
         m = &lines[idx];
     }
 }
 
 void TWindowMessage::advance_reveal_cursor() {
-    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
+    TWindowItemString *e = static_cast<TWindowItemString *>(get_array_entry(reveal_line));
     s32 t;
     while (e->get_text() != 0 && (e->flags & 0x10)) {
         t = reveal_line + 1;
@@ -306,7 +306,7 @@ void TWindowMessage::advance_reveal_cursor() {
         if (reveal_line == oldest_line) {
             break;
         }
-        e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
+        e = static_cast<TWindowItemString *>(get_array_entry(reveal_line));
         if (lines[reveal_line].flags & 8) {
             lines[reveal_line].flags &= ~8;
             e->flags &= ~8;
@@ -314,16 +314,16 @@ void TWindowMessage::advance_reveal_cursor() {
     }
 }
 
-void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
+void TWindowMessage::scroll_up_line(TWindowItemString *entry) {
     f32 d;
     s32 i = 0;
-    WindowTextEntry *line;
+    TWindowItemString *line;
     d = 2.0f + entry->height;
     this->target_scroll_y -= d;
     this->scroll_offset[1] -= d;
     next_line_y -= d;
     for (; i < this->line_count; i++) {
-        line = static_cast<WindowTextEntry *>(get_array_entry(i));
+        line = static_cast<TWindowItemString *>(get_array_entry(i));
         line->y -= d;
     }
     entry->y = 0.0f;

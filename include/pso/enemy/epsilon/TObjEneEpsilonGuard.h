@@ -5,7 +5,7 @@
 
 struct NJS_OBJECT;
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/system/NinjaTypes.h"
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -91,7 +91,7 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     s32 flags;                  // state bits; bit 4 while it follows the body
     u16 body_id;                // entity id of the TObjEneEpsilonBody that spawned it
     u8 pad_472[0x4A];
-    TObjEnemyColorFade fade;
+    TAppearAlpha fade;
     static TObjEneEpsilonGuard *create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
                                        s32 angle);
     void init_model_and_state();

@@ -1,9 +1,9 @@
 #ifndef PSO_RENDER_RENDERFADESTATE_H
 #define PSO_RENDER_RENDERFADESTATE_H
 
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 
-class RenderFadeState : public MaterialColorFade {
+class RenderFadeState : public TFadeBase {
 public:
     RenderFadeState();
     virtual ~RenderFadeState();

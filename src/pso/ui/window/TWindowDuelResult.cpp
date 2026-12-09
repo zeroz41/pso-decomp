@@ -17,8 +17,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/ui/window/WindowTextEntry.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
@@ -137,14 +137,14 @@ void TWindowDuelResult::build_ranking_page() {
     s32 none;
     BattleRanking *e;
     TObjPlayer *player;
-    WindowTextEntry *a;
-    WindowTextEntry *b;
-    WindowTextEntry *c;
-    WindowTextEntry *d;
+    TWindowItemString *a;
+    TWindowItemString *b;
+    TWindowItemString *c;
+    TWindowItemString *d;
     init_window_layout_entries(&entry_list, &TWindowDuelResult::layout_entries, client_index);
-    a = (WindowTextEntry *)get_array_entry(0);
+    a = (TWindowItemString *)get_array_entry(0);
     set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_BATTLE_RESULT));
-    b = (WindowTextEntry *)get_array_entry(18);
+    b = (TWindowItemString *)get_array_entry(18);
     set_default_status(b, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_CANCEL));
     none = 1;
     e = get_battle_rankings();
@@ -156,10 +156,10 @@ void TWindowDuelResult::build_ranking_page() {
     }
     e = get_battle_rankings();
     for (i = 0; i < 4; i++, e++) {
-        a = (WindowTextEntry *)get_array_entry(i * 4 + 1);
-        b = (WindowTextEntry *)get_array_entry(i * 4 + 2);
-        c = (WindowTextEntry *)get_array_entry(i * 4 + 3);
-        d = (WindowTextEntry *)get_array_entry(i * 4 + 4);
+        a = (TWindowItemString *)get_array_entry(i * 4 + 1);
+        b = (TWindowItemString *)get_array_entry(i * 4 + 2);
+        c = (TWindowItemString *)get_array_entry(i * 4 + 3);
+        d = (TWindowItemString *)get_array_entry(i * 4 + 4);
         player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player == NULL) {
             a->flags |= 2;
@@ -196,24 +196,24 @@ void TWindowDuelResult::build_stats_page() {
     s32 vals[4];
     TObjPlayer *pl;
     s32 i;
-    WindowTextEntry *a;
-    TWindowLayoutNumber *b;
-    WindowTextEntry *c;
+    TWindowItemString *a;
+    TWindowItemNumber *b;
+    TWindowItemString *c;
     init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
-    a = (WindowTextEntry *)get_array_entry(0);
+    a = (TWindowItemString *)get_array_entry(0);
     set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_BATTLE_RESULT));
-    c = (WindowTextEntry *)get_array_entry(15);
+    c = (TWindowItemString *)get_array_entry(15);
     set_default_status(c, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_CANCEL));
     pl = get_player_by_client_id(client_index);
     if (pl != 0) {
-        set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), pl->appearance.name, 0x20);
+        set_text_entry_string((TWindowItemString *)(get_array_entry(1)), pl->appearance.name, 0x20);
         vals[0] = pl->battle_score.kills.get_total();
         vals[1] = pl->battle_score.deaths.get_total();
         vals[2] = pl->battle_score.damage_given.get_total();
         vals[3] = pl->battle_score.damage_taken.get_total();
         for (i = 0; i < ARRAY_COUNT(vals); i++) {
-            a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
-            b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
+            a = (TWindowItemString *)get_array_entry(i * 3 + 2);
+            b = static_cast<TWindowItemNumber *>(get_array_entry(i * 3 + 4));
             set_default_status(
                 a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, i + TEXT_BATTLE_MODE_GIVE_DAMAGE_POINT));
             b->value = vals[i];

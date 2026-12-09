@@ -39,7 +39,7 @@
 #include "pso/player/PlayerAttackController.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/TDeathTintFade.h"
+#include "pso/system/TFadeRed.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/enemy/TObjEneHoldEffect.h"
@@ -1451,7 +1451,7 @@ void TObjPlayer::restart_death_pose() {
     death_sink.reset();
     death_sink.calc_height(this);
     if (this->is_locally_controlled()) {
-        this->death_fade = new TDeathTintFade(tl_particlemodel, complete_deferred_player_death, get_entity_id());
+        this->death_fade = new TFadeRed(tl_particlemodel, complete_deferred_player_death, get_entity_id());
     }
 }
 

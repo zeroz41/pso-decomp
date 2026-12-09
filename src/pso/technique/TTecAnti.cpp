@@ -6,7 +6,7 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/technique/TTecAntiEff.h"
-#include "pso/technique/TDelayedSoundEffect.h"
+#include "pso/technique/TTecSE.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/vector.h"
 
@@ -146,7 +146,7 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 15, 0x4002AD11, tl_07);
+        new TTecSE(&player->body_center, 15, 0x4002AD11, tl_07);
     }
 }
 

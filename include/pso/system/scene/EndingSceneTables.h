@@ -7,7 +7,7 @@ struct EndingPlayerAngle {
     s32 x, y, z;
 };
 
-// Alpha first, as TEndingPicStage::publish_light hands it on as an NJS_ARGB (every entry's alpha is 255).
+// Alpha first, as TAdEndPlayer::publish_light hands it on as an NJS_ARGB (every entry's alpha is 255).
 struct EndingLightColor {
     u8 a, r, g, b;
 };

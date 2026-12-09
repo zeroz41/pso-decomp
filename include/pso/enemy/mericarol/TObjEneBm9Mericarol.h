@@ -7,7 +7,7 @@
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/enemy/TObjEnemyColorFade.h"
+#include "pso/enemy/TAppearAlpha.h"
 #include "pso/effect/TAttackTrace.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -148,7 +148,7 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     s32 blink_level;      // only zeroed here; the Re2 Flower twin's blink level
     species_id species;   // param table and texture set
     Vec shot_origin;      // node 0x43, where the bomb starts
-    TObjEnemyColorFade appear_fade;
+    TAppearAlpha appear_fade;
     AreaAttackHistory *attack_history;
     TObjColli *attack_body; // the swipe's 50-radius hit body
     s32 state_step;         // step inside the current state

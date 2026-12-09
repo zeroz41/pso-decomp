@@ -20,7 +20,7 @@ struct TAdMultiSaveGC : public TObject {
         STATE_WAIT_WRITE_SAVE = 5,     // waits for the card sequence
         STATE_SAVE_CHARACTER = 6,      // begin_character_card_save
         STATE_WAIT_SAVE_CHARACTER = 7, // waits for the card sequence, closes saving_window
-        STATE_FADE_OUT = 8,            // TScreenFadeOut, then queue_destruction
+        STATE_FADE_OUT = 8,            // TFadeOut, then queue_destruction
     };
 
     static const char *class_name;

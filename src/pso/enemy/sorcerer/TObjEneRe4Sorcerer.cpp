@@ -64,7 +64,7 @@
 
 #include <ginja/TextureState.h>
 
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 
@@ -168,7 +168,7 @@ Vec *re4_sorcerer_render_node_ptr;
 
 StripBufferPair *re4_sorcerer_uv_scroll_buffer;
 
-NJS_ARGB *MaterialColorFade::get_color() {
+NJS_ARGB *TFadeBase::get_color() {
     return &color;
 }
 

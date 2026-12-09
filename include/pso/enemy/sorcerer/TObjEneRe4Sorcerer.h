@@ -7,7 +7,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include <stddef.h>
 
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
@@ -114,7 +114,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     s32 warp_angle;
     s32 initial_evp; // evp when it was set up
     f32 effect_scale;
-    MaterialShadeFade fade;
+    TDarkAlpha fade;
     TargetCursorList targets;
     RenderFadeState fades[4];
     s32 state_timer;

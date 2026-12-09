@@ -13,7 +13,7 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/ui/charcreate/CreationResourceFree.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/ui/TCharSaveSequence.h"
+#include "pso/ui/TVMSave.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
 void run_char_create_frame(void) {

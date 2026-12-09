@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include <ginja/ChunkMaterialState.h>
 #include "types.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/system/vector.h"
 #include "pso/object/TObjEZRopeBase.h"
 #include "pso/object/TObjHMS_EZRope_Player.h"

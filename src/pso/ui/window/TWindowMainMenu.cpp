@@ -21,7 +21,7 @@ struct TWindowSubItem;
 
 #include "pso/ui/window/TWindowSubMag.h"
 
-#include "pso/ui/window/TCustomizeMenuCtrl.h"
+#include "pso/ui/window/TWindowSubCustom.h"
 #include "pso/ui/window/TWindowSubGameEnd.h"
 #include "pso/ui/window/TWindowSubQuestBoard.h"
 #include "pso/ui/window/TWindowSubOption.h"
@@ -237,7 +237,7 @@ void TWindowMainMenu::create_submenu(u32 id) {
         return;
     case MAIN_MENU_ITEM_ACTION_PALETTE:
     case MAIN_MENU_ITEM_ACTION_PALETTE_DISABLED:
-        this->submenu = new TCustomizeMenuCtrl(this, this->client_index);
+        this->submenu = new TWindowSubCustom(this, this->client_index);
         return;
     case MAIN_MENU_ITEM_EQUIP:
     case MAIN_MENU_ITEM_EQUIP_DISABLED:

@@ -90,7 +90,7 @@
 #include "pso/weapon/TItemWeaponDelsabersBuster.h"
 #include "pso/weapon/TItemWeaponFlameVisit.h"
 #include "pso/weapon/TItemWeaponFrozenShooter.h"
-#include "pso/weapon/TItemWeaponHandgun.h"
+#include "pso/weapon/TItemWpnHandGun.h"
 #include "pso/weapon/TItemWeaponAgito.h"
 #include "pso/weapon/TItemWeaponLavisBlade.h"
 #include "pso/weapon/TItemWeaponMagicalPiece.h"
@@ -227,7 +227,7 @@ ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     TItemWeaponDagger::create,
     TItemWeaponPartisan::create,
     TItemWeaponSlicer::create,
-    TItemWeaponHandgun::create,
+    TItemWpnHandGun::create,
     TItemWeaponRifle::create,
     TItemWeaponMechgun::create,
     TItemWeaponShot::create,
@@ -289,7 +289,7 @@ ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     TItemWeaponSlicer::create,
     TItemWeaponSpecialGun::create,
     TItemWeaponSpecialGun::create,
-    TItemWeaponHandgun::create,
+    TItemWpnHandGun::create,
     TItemWeaponFrozenShooter::create,
     TItemWeaponSpecialGun::create,
     TItemWeaponRocketPunch::create,

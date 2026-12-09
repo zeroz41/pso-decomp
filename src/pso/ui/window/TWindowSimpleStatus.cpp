@@ -17,8 +17,8 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/ui/window/TWindowStatusGaugeFeedback.h"
-#include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/ui/window/TWindowItemBarDouble.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/player/PlayerSlots.h"
 #include <string.h>
 #include "pso/map/FloorArea.h"
@@ -34,8 +34,8 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/item/PhotonBlast.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/ui/window/WindowSpritePart.h"
-#include "pso/ui/window/WindowTextEntry.h"
+#include "pso/ui/window/TWindowItemTexture.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "ArrayCount.h"
 
@@ -180,10 +180,10 @@ void update_status_help_item(TWindowSimpleStatus *window) {
     if (get_current_floor_area() == AREA_LOBBY) {
         client_id = 0;
     }
-    update_photon_blast_player_marker(static_cast<WindowSpritePart *>(window->get_array_entry(0)), client_id);
+    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(window->get_array_entry(0)), client_id);
 }
 
-void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
+void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) {
     PhotonBlastChainCopy chain;
     s32 type;
     u32 key = client_id;
@@ -232,11 +232,11 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
 }
 
 void update_lockon_window(TWindowSimpleStatus *window) {
-    WindowTextEntry *name = (WindowTextEntry *)window->get_array_entry(1);
+    TWindowItemString *name = (TWindowItemString *)window->get_array_entry(1);
     name->show_player_name(window->get_width());
 }
 
-void WindowTextEntry::show_player_name(s32 client_id) {
+void TWindowItemString::show_player_name(s32 client_id) {
     const char *str;
     TObjPlayer *player;
     CharacterAppearanceFields *appearance;
@@ -272,10 +272,10 @@ void WindowTextEntry::show_player_name(s32 client_id) {
 }
 
 void TWindowSimpleStatus::update_hp_tp_level() {
-    WindowSpritePart *hp_label = (WindowSpritePart *)this->get_array_entry(6);
-    WindowSpritePart *tp_label;
+    TWindowItemTexture *hp_label = (TWindowItemTexture *)this->get_array_entry(6);
+    TWindowItemTexture *tp_label;
     hp_label->color = this->update_hp_entry();
-    tp_label = (WindowSpritePart *)this->get_array_entry(7);
+    tp_label = (TWindowItemTexture *)this->get_array_entry(7);
     tp_label->color = this->update_hp_gauge();
     update_status_entry();
 }
@@ -398,13 +398,13 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
 s32 TWindowSimpleStatus::update_hp_entry() {
     s32 color;
     s32 rgb;
-    TWindowStatusGaugeFeedback *gauge;
+    TWindowItemBarDouble *gauge;
     TObjPlayer *player = get_player_by_client_id(get_width());
     if (player == NULL) {
         this->init_gauge_entry();
         return 0xFF00FF15;
     }
-    gauge = (TWindowStatusGaugeFeedback *)get_array_entry(3);
+    gauge = (TWindowItemBarDouble *)get_array_entry(3);
     gauge->maximum = (f32)player->get_hpmax();
     if (gauge->target > (f32)player->hp) {
         this->shake_ticks = 4;
@@ -424,7 +424,7 @@ s32 TWindowSimpleStatus::update_hp_entry() {
 s32 TWindowSimpleStatus::update_hp_gauge() {
     s32 rgb;
     s32 color;
-    TWindowStatusGaugeFeedback *gauge;
+    TWindowItemBarDouble *gauge;
     TObjPlayer *player;
 
     player = get_player_by_client_id(get_width());
@@ -432,7 +432,7 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
         start_hp_text_color_transition();
         return 0xFF008CFC;
     }
-    gauge = (TWindowStatusGaugeFeedback *)get_array_entry(4);
+    gauge = (TWindowItemBarDouble *)get_array_entry(4);
     gauge->maximum = (f32)player->get_tpmax();
     gauge->target = (f32)player->tp;
     if (gauge->target > (0.2f * gauge->maximum)) {
@@ -449,13 +449,13 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
 void TWindowSimpleStatus::update_status_entry() {
     TObjPlayer *player = get_player_by_client_id(get_width());
     if (player != NULL) {
-        TWindowLayoutNumber *level = (TWindowLayoutNumber *)get_array_entry(2);
+        TWindowItemNumber *level = (TWindowItemNumber *)get_array_entry(2);
         level->value = player->get_actor_level_index() + 1;
     }
 }
 
 void TWindowSimpleStatus::init_gauge_entry() {
-    TWindowStatusGaugeFeedback *gauge = (TWindowStatusGaugeFeedback *)get_array_entry(3);
+    TWindowItemBarDouble *gauge = (TWindowItemBarDouble *)get_array_entry(3);
     gauge->maximum = 0.0f;
     gauge->target = 0.0f;
     gauge->calc_bar_width();
@@ -463,7 +463,7 @@ void TWindowSimpleStatus::init_gauge_entry() {
 }
 
 void TWindowSimpleStatus::start_hp_text_color_transition() {
-    TWindowStatusGaugeFeedback *gauge = (TWindowStatusGaugeFeedback *)get_array_entry(4);
+    TWindowItemBarDouble *gauge = (TWindowItemBarDouble *)get_array_entry(4);
     gauge->maximum = 0.0f;
     gauge->target = 0.0f;
     gauge->start_text_color_transition(0xFF008CFC, 1.0f);

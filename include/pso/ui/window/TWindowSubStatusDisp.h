@@ -16,7 +16,7 @@ struct RecordSummaryLayout;
 struct ResistanceLayout;
 struct StatPageLayout;
 struct SummaryPageLayout;
-class ItemListRow;
+class TWindowItemIconLine;
 
 struct TWindowSubStatusDisp : public TWindowBase {
     // The pages of the status window, as the category menu lists them.

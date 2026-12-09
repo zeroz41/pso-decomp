@@ -7,7 +7,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/boss/olgaflow/TBoss6Demo11_TYPE1_DEAD.h"

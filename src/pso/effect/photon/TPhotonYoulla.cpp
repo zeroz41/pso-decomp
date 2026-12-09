@@ -4,7 +4,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "types.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/render/MaterialColorFade.h"
+#include "pso/render/TFadeBase.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
 #include <ginja/ChunkMaterialState.h>

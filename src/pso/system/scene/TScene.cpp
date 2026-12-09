@@ -92,7 +92,7 @@ floor_area current_floor_area_type;
 s32 scene_resource_index;
 SceneMaterialRoot *scene_material_root;
 // The forest t.rel module: its first word points to the texture-wave table.
-TextureWaveEntry **texture_wave_resource;
+PvrWaveEntry **pvr_wave_resource;
 s8 floor_scene_ready_flag;
 s32 current_lobby_id;
 s32 ult_map_flag;
@@ -261,7 +261,7 @@ void TScene::load_scene_rel_file(const char *name) {
 void TScene::load_supplementary_t_rel(const char *name) {
     char id[32];
     s32 n;
-    texture_wave_resource = NULL;
+    pvr_wave_resource = NULL;
     supplementary_rel_buffer = NULL;
     loaded_floor_rel_file_index = 0;
     replace_file_extension(id, (char *)name, "t.rel");
@@ -269,7 +269,7 @@ void TScene::load_supplementary_t_rel(const char *name) {
     if (n > 0) {
         supplementary_rel_buffer = alloc(n);
         if (supplementary_rel_buffer != NULL) {
-            texture_wave_resource = (TextureWaveEntry **)load_relocatable_file(id, supplementary_rel_buffer);
+            pvr_wave_resource = (PvrWaveEntry **)load_relocatable_file(id, supplementary_rel_buffer);
             loaded_floor_rel_file_index = n;
         }
     }
@@ -512,9 +512,9 @@ void TScene::load_floor_rel_file(const char *name) {
     replace_file_extension(id, (char *)name, "t.rel");
     if (get_resource_file_size(id) <= loaded_floor_rel_file_index) {
         if (supplementary_rel_buffer != NULL) {
-            texture_wave_resource = (TextureWaveEntry **)load_relocatable_file(id, supplementary_rel_buffer);
+            pvr_wave_resource = (PvrWaveEntry **)load_relocatable_file(id, supplementary_rel_buffer);
         } else {
-            texture_wave_resource = NULL;
+            pvr_wave_resource = NULL;
         }
     }
 }
@@ -535,8 +535,8 @@ TScene::TScene(TObject *parent) : TObject(parent) {
     pad_38 = 0x32;
     pad_3C = 0;
     initialize_materials();
-    if ((get_current_floor_area() == AREA_FOREST1) && (texture_wave_resource != NULL) &&
-        (scene_material_root != NULL) && (scene_material_root->texlist != NULL)) {
+    if ((get_current_floor_area() == AREA_FOREST1) && (pvr_wave_resource != NULL) && (scene_material_root != NULL) &&
+        (scene_material_root->texlist != NULL)) {
         create_texture_wave_tasks();
     }
     init_material_nodes();
@@ -755,7 +755,7 @@ s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
 }
 
 void TScene::create_texture_wave_tasks() {
-    TextureWaveEntry *e = *texture_wave_resource;
+    PvrWaveEntry *e = *pvr_wave_resource;
     do {
         new TEF_PvrWave(this, e->image, e->displacement_map, e->texture_index);
         e++;

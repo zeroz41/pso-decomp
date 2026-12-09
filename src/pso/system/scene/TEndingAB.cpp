@@ -3,7 +3,7 @@
 #include "pso/system/scene/TEndingAB.h"
 #include "pso/system/scene/EndingWallTextures.h"
 #include "pso/ui/frontend/TAdEndText.h"
-#include "pso/system/scene/TEndingPicStage.h"
+#include "pso/system/scene/TAdEndPlayer.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -159,7 +159,7 @@ void TEndingAB::advance_fade_sequence() {
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
             fade_sequence_state = ENDING_PICTURE_STATE_SHOW_FIRST;
-            TEndingPicStage::set_picture(picture_index);
+            TAdEndPlayer::set_picture(picture_index);
             ++picture_index;
             return;
         }
@@ -176,7 +176,7 @@ void TEndingAB::advance_fade_sequence() {
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
             fade_sequence_state = ENDING_PICTURE_STATE_SHOW_SECOND;
-            TEndingPicStage::set_picture(picture_index);
+            TAdEndPlayer::set_picture(picture_index);
             ++picture_index;
             return;
         }

@@ -2,7 +2,7 @@
 #include <dolphin/ar.h>
 #include <dolphin/os/OSCache.h>
 #include "pso/system/GbaAramCache.h"
-#include "pso/system/TGbaAramUploadTask.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/ui/frontend/TAdWarningBaseGC.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/task/TMainTask.h"
@@ -118,14 +118,14 @@ void reset_aram_state(void) {
 }
 
 void TAdWarningBaseGC::create() {
-    new TGbaAramUploadTask(tl_00);
+    new TJoyBootCache(tl_00);
 }
 
-TGbaAramUploadTask::TGbaAramUploadTask(TObject *parent) : TObject(parent) {
-    state = GBA_ARAM_UPLOAD_STATE_START;
+TJoyBootCache::TJoyBootCache(TObject *parent) : TObject(parent) {
+    state = JOY_BOOT_CACHE_STATE_START;
 }
 
-TGbaAramUploadTask::~TGbaAramUploadTask() {}
+TJoyBootCache::~TJoyBootCache() {}
 
 s32 TAdWarningBaseGC::post_aram_request(void *buf, int size) {
     u32 aligned = (size + 0x1F) & ~0x1F;
@@ -168,43 +168,43 @@ s32 TAdWarningBaseGC::load_from_aram_sync(void *buf) {
     return 1;
 }
 
-void TGbaAramUploadTask::run_task() {
-    static void (TGbaAramUploadTask::*tbl[4])() = {
-        &TGbaAramUploadTask::enter_request_state,
-        &TGbaAramUploadTask::request_aram_load_state,
-        &TGbaAramUploadTask::wait_aram_request,
-        &TGbaAramUploadTask::destroy,
+void TJoyBootCache::run_task() {
+    static void (TJoyBootCache::*tbl[4])() = {
+        &TJoyBootCache::enter_request_state,
+        &TJoyBootCache::request_aram_load_state,
+        &TJoyBootCache::wait_aram_request,
+        &TJoyBootCache::destroy,
     };
     (this->*tbl[state])();
 }
 
-void TGbaAramUploadTask::enter_request_state() {
-    state = GBA_ARAM_UPLOAD_STATE_REQUEST;
+void TJoyBootCache::enter_request_state() {
+    state = JOY_BOOT_CACHE_STATE_REQUEST;
 }
 
-void TGbaAramUploadTask::request_aram_load_state() {
+void TJoyBootCache::request_aram_load_state() {
     QuestDownloadRecord *file = get_quest_download_file_header();
     if (file != NULL) {
         s32 size = file->size;
         if (size > 0) {
             u8 *data = file->data;
             if (data != NULL && TAdWarningBaseGC::post_aram_request(data, size) != 0) {
-                state = GBA_ARAM_UPLOAD_STATE_WAIT;
+                state = JOY_BOOT_CACHE_STATE_WAIT;
                 return;
             }
         }
     }
-    state = GBA_ARAM_UPLOAD_STATE_DESTROY;
+    state = JOY_BOOT_CACHE_STATE_DESTROY;
 }
 
-void TGbaAramUploadTask::wait_aram_request() {
+void TJoyBootCache::wait_aram_request() {
     if (aram_request_busy_flag == 0) {
-        state = GBA_ARAM_UPLOAD_STATE_DESTROY;
+        state = JOY_BOOT_CACHE_STATE_DESTROY;
         warning_aram_load_done_flag = 1;
     }
 }
 
-void TGbaAramUploadTask::destroy() {
+void TJoyBootCache::destroy() {
     queue_destruction();
 }
 

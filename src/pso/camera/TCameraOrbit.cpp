@@ -1,4 +1,4 @@
-// The player 0 orbit camera (CAMERA_MODE_ORBIT), and TCameraController::set_target_pos.
+// The player 0 orbit camera (CAMERA_MODE_ORBIT), and TCamera::set_target_pos.
 #include "types.h"
 #include "pso/camera/TCameraOrbit.h"
 #include <ginja/AngleLookup.h>
@@ -10,7 +10,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 
-void TCameraController::set_target_pos(Vec *pos) {
+void TCamera::set_target_pos(Vec *pos) {
     target.x = pos->x;
     target.y = pos->y;
     target.z = pos->z;
@@ -95,6 +95,6 @@ void TCameraOrbit::update_orbit_camera() {
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
 
-TCameraController *TCameraOrbit::create() {
+TCamera *TCameraOrbit::create() {
     return new TCameraOrbit();
 }

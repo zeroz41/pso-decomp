@@ -2,7 +2,7 @@
 #define PSO_SYSTEM_SCENE_ENDINGPICTURESEQUENCE_H
 
 // TEndingPic::animation_state and TEndingAB::fade_sequence_state: each cycle shows a pair of pictures
-// (TEndingPicStage::set_picture), the first drawn in the SHOW_FIRST state and the second in SHOW_SECOND, with
+// (TAdEndPlayer::set_picture), the first drawn in the SHOW_FIRST state and the second in SHOW_SECOND, with
 // nothing drawn before each; after the sixth pair the second picture stays (LAST).
 enum ending_picture_state {
     ENDING_PICTURE_STATE_OFF = 0,

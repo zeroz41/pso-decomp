@@ -1,6 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
-#include "pso/system/TScreenFadeOut.h"
+#include "pso/system/TFadeOut.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -349,7 +349,7 @@ void close_windows_and_reset() {
 }
 
 void handle_6x73_exit_quest(game_subcommand *) {
-    new TScreenFadeOut(tl_00, end_online_quest);
+    new TFadeOut(tl_00, end_online_quest);
 }
 
 THunterGuildSeqOnlineTask::THunterGuildSeqOnlineTask(TObject *parent) : TObject(parent) {

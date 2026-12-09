@@ -2,8 +2,8 @@
 // quest cam_pan camera.
 #include "types.h"
 #include "pso/camera/TCameraConversation.h"
-#include "pso/camera/TCameraFixed.h"
-#include "pso/camera/TCameraPan.h"
+#include "pso/camera/TCamFix.h"
+#include "pso/camera/TCamFixModeEvt.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCameraFollow.h"
@@ -47,18 +47,18 @@ Vec *TCameraCtrl::get_split_tgt(s32 view) {
     return &split_tgt[view];
 }
 
-TCameraFixed::TCameraFixed() : TCameraController() {
+TCamFix::TCamFix() : TCamera() {
     flags = FLAG_SMOOTH_POSE;
     fixed_npc_camera_active = 0;
 }
 
-TCameraFixed::~TCameraFixed() {
+TCamFix::~TCamFix() {
     fixed_npc_camera_active = 0;
 }
 
-void TCameraFixed::run_task() {}
+void TCamFix::run_task() {}
 
-void TCameraFixed::apply_camera_params(s32) {
+void TCamFix::apply_camera_params(s32) {
     CameraParams *params;
 
     if (camera_ctrl_instance != NULL) {
@@ -74,11 +74,11 @@ void TCameraFixed::apply_camera_params(s32) {
     }
 }
 
-TCameraController *TCameraFixed::create() {
-    return new TCameraFixed();
+TCamera *TCamFix::create() {
+    return new TCamFix();
 }
 
-TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
+TCamFixModeEvt::TCamFixModeEvt(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
     f32 dist = xyz_distance(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
     VecCopy(&look_goal, goal);
@@ -103,11 +103,11 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     set_fixed_camera_override(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
 }
 
-TCameraPan::~TCameraPan() {
+TCamFixModeEvt::~TCamFixModeEvt() {
     reset_camera_to_local_player();
 }
 
-void TCameraPan::run_task() {
+void TCamFixModeEvt::run_task() {
     approach_vector_fixed_distance(&look_at, &look_goal, &look_at, step);
     if (get_camera_override_flags() == CAMERA_OVERRIDE_FIXED) {
         set_fixed_camera_override(&camera_ctrl_instance->pos, &look_at);
@@ -118,8 +118,8 @@ void TCameraPan::run_task() {
     }
 }
 
-void TCameraPan::create(Vec *goal, s32 frames, s32 hold_frames) {
-    new TCameraPan(goal, frames, hold_frames, tl_07);
+void TCamFixModeEvt::create(Vec *goal, s32 frames, s32 hold_frames) {
+    new TCamFixModeEvt(goal, frames, hold_frames, tl_07);
 }
 
 TCameraConversation::TCameraConversation(s32 view, s32 destination, TObject *parent) : TObject(parent) {

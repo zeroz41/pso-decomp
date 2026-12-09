@@ -21,11 +21,11 @@
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/boss/TBoss3VoloptMusicTrigger.h"
-#include "pso/boss/volopt/TBoss3VoloptFadeIn.h"
+#include "pso/boss/TBoss3VoloptBgmChange.h"
+#include "pso/boss/volopt/TFadeWhiteIn.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/AngleLookup.h>
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TFogCtrl.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -1027,7 +1027,7 @@ void TBoss3Volopt::update_phase1() {
         play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
         break;
     case PHASE1_STEP_START_FADE_OUT:
-        new TBoss3VoloptFadeOut(this, NULL);
+        new TFadeWhiteOut(this, NULL);
         stop_rumble();
         state = PHASE1_STEP_WAIT_FADE_OUT;
         break;
@@ -1037,7 +1037,7 @@ void TBoss3Volopt::update_phase1() {
         }
         break;
     case STATE_LEAVE:
-        new TBoss3VoloptFadeIn(this, NULL);
+        new TFadeWhiteIn(this, NULL);
         break;
     }
 }
@@ -1119,7 +1119,7 @@ void TBoss3Volopt::update_phase2() {
             set_actor_flags(ACTOR_FLAG_DEAD);
             sync_enemy_state(0);
             next_action = MODE_DEAD;
-            new TBoss3VoloptMusicTrigger;
+            new TBoss3VoloptBgmChange;
         }
         play_persistent_sound(0x4003C601, this, NULL, 0, 0);
         break;
@@ -1239,7 +1239,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
 void TBoss3Volopt::set_primary_p01s(s32 count) {
     s32 i;
     TBoss3VoloptP01 *p01;
-    s16 id; // held signed, like TBoss3VoloptCageShot::entity_id
+    s16 id; // held signed, like TObjVoloptBeam::entity_id
     if (count == 0) {
         return;
     }

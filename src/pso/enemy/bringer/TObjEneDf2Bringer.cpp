@@ -53,7 +53,7 @@
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
-#include "pso/render/MaterialShadeFade.h"
+#include "pso/render/TDarkAlpha.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"

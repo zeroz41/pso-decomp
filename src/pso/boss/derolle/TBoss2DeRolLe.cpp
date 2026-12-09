@@ -76,7 +76,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TBoss2PhotonPad.h"
 #include "pso/boss/derolle/TBoss2LaserLight.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/boss/TBoss2DeRolLeLaserTrail.h"
+#include "pso/boss/TBoss2LaserTracePtcl.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
@@ -98,7 +98,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
-#include "pso/camera/TCameraScripted.h"
+#include "pso/camera/TCamPath.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/CsnQuery.h"
@@ -3351,12 +3351,12 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 if (col != NULL) {
                     VecCopy(hit, &col->contact->point);
                     if (hit_trail == NULL) {
-                        hit_trail = new TBoss2DeRolLeLaserTrail(this, 6, 292);
+                        hit_trail = new TBoss2LaserTracePtcl(this, 6, 292);
                     } else {
                         hit_trail->push_ring_point(hit);
                     }
                     if (hit_trail_long == NULL) {
-                        hit_trail_long = new TBoss2DeRolLeLaserTrail(this, 15, 293);
+                        hit_trail_long = new TBoss2LaserTracePtcl(this, 15, 293);
                     } else {
                         hit_trail_long->push_ring_point(hit);
                     }
