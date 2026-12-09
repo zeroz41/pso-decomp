@@ -40,7 +40,7 @@
 #include "pso/audio/MusicControl.h"
 #include "AngleUnits.h"
 
-static const Angle3 radial_particle_zero_angles = { 0, 0, 0 };
+static const Angle3 vacuum_particle_zero_angles = { 0, 0, 0 };
 
 // Queues object's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the audio streams stopped.
 void destroy_keyboard_objects(TObject *fade) {
@@ -51,7 +51,8 @@ void destroy_keyboard_objects(TObject *fade) {
     stop_cue_stream();
 }
 
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent) : TParticle(entry, parent) {
+TParticleVacuum::TParticleVacuum(ParticleParam *entry, Vec *position, TObject *parent)
+    : TParticleBehaiv(entry, parent) {
     ParticleParam *src = entry;
     Vec *at = position;
     s32 life;
@@ -78,8 +79,8 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     }
 }
 
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags, u16 target)
-    : TParticle(entry, parent) {
+TParticleVacuum::TParticleVacuum(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags, u16 target)
+    : TParticleBehaiv(entry, parent) {
     s32 life;
     sprite.pos.x = __fmadds(entry->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->x);
     sprite.pos.y = __fmadds(entry->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->y);
@@ -109,9 +110,9 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     }
 }
 
-TParticleRadial::~TParticleRadial() {}
+TParticleVacuum::~TParticleVacuum() {}
 
-void TParticleRadial::render() {
+void TParticleVacuum::render() {
     NJS_POINT2 start_screen;
     NJS_POINT2 end_screen;
     Vec end;
@@ -152,7 +153,7 @@ void TParticleRadial::render() {
     draw_flags = flags;
     if (draw_flags & 0x200) {
         if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
-            Angle3 angles = radial_particle_zero_angles;
+            Angle3 angles = vacuum_particle_zero_angles;
             Vec at;
             direction_to_rotation_xz(&step, &angles.x, &angles.z);
             if (param->flags & 4) {
@@ -218,7 +219,7 @@ void TParticleRadial::render() {
     }
 }
 
-void TParticleRadial::run_task() {
+void TParticleVacuum::run_task() {
     NJS_COLOR col;
     Vec target;
     f32 t[2]; // [0] age this sprite.uv_index, [1] fade alpha; kept in memory
@@ -303,19 +304,20 @@ void TParticleRadial::run_task() {
             motion_frame = last;
         }
     }
-    check_radial_particle_retire();
+    check_vacuum_particle_retire();
 }
 
-void TParticleRadial::check_radial_particle_retire() {
+void TParticleVacuum::check_vacuum_particle_retire() {
     if ((age >= 1.0f) || (vec_squared_length(&step) == 0.0f)) {
         queue_destruction();
     }
 }
 
-TParticle *create_random_particle(ParticleParam *param, Vec *pos, TObject *parent) {
-    return new TParticleRadial(param, pos, parent);
+TParticleBehaiv *create_random_particle(ParticleParam *param, Vec *pos, TObject *parent) {
+    return new TParticleVacuum(param, pos, parent);
 }
 
-TParticle *create_radial_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags, u16 target_id) {
-    return new TParticleRadial(entry, position, parent, flags, target_id);
+TParticleBehaiv *create_vacuum_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags,
+                                        u16 target_id) {
+    return new TParticleVacuum(entry, position, parent, flags, target_id);
 }

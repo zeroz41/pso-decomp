@@ -17,16 +17,16 @@ void TObjBoss2Tunnel::create_parent_object() {
 }
 
 void TObjBoss2Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
-    TParticle *child;
-    while ((child = (TParticle *)particle->m_down) != NULL) {
+    TParticleBehaiv *child;
+    while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
         child->step.z += speed;
         child->set_parent(particle_parent);
     }
 }
 
 void TObjBoss2Tunnel::detach_children(TParticleCtrl *particle, const Vec *offset) {
-    TParticle *child;
-    while ((child = (TParticle *)particle->m_down) != NULL) {
+    TParticleBehaiv *child;
+    while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
         vec3_add_to(&child->step, offset);
         child->set_parent(particle_parent);
     }

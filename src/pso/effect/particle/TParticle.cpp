@@ -38,7 +38,7 @@
 
 THeap *TParticleCtrl::heap;
 
-TParticle *generate_child_default(ParticleParam *param, Vec *pos, TObject *parent) {
+TParticleBehaiv *generate_child_default(ParticleParam *param, Vec *pos, TObject *parent) {
     Angle3 dir = { 0, 0, 0 };
     return alloc_child_particle(param, pos, &dir, parent);
 }
@@ -62,11 +62,11 @@ void TParticleCtrl::free_heap() {
     }
 }
 
-void *TParticle::operator new(size_t size) {
-    TParticle *p = (TParticle *)alt_heap->heap_alloc(size);
+void *TParticleBehaiv::operator new(size_t size) {
+    TParticleBehaiv *p = (TParticleBehaiv *)alt_heap->heap_alloc(size);
     if (p == NULL) {
         if (TParticleCtrl::heap != NULL) {
-            p = (TParticle *)TParticleCtrl::heap->heap_alloc(size);
+            p = (TParticleBehaiv *)TParticleCtrl::heap->heap_alloc(size);
             if (p != NULL) {
                 p->from_particle_heap = 1;
             }
@@ -77,9 +77,9 @@ void *TParticle::operator new(size_t size) {
     return p;
 }
 
-void TParticle::operator delete(void *p) {
+void TParticleBehaiv::operator delete(void *p) {
     if (p != NULL) {
-        if (((TParticle *)p)->from_particle_heap != 0) {
+        if (((TParticleBehaiv *)p)->from_particle_heap != 0) {
             TParticleCtrl::heap->heap_free(p);
             return;
         }
@@ -87,7 +87,7 @@ void TParticle::operator delete(void *p) {
     }
 }
 
-TParticle::TParticle(ParticleParam *src, TObject *parent) : TObject(parent) {
+TParticleBehaiv::TParticleBehaiv(ParticleParam *src, TObject *parent) : TObject(parent) {
     f32 v;
     model = NULL;
     texlist = NULL;
@@ -138,11 +138,11 @@ TParticle::TParticle(ParticleParam *src, TObject *parent) : TObject(parent) {
     target_id = NO_ENTITY_ID;
 }
 
-TParticle::~TParticle() {
+TParticleBehaiv::~TParticleBehaiv() {
     param = NULL;
 }
 
-void TParticle::apply_particle_model_fade_color(s32 mode) {
+void TParticleBehaiv::apply_particle_model_fade_color(s32 mode) {
     NJS_ARGB f;
     if (mode != 0) {
         set_color_blend_mode(1, 4, 1, 0);
@@ -164,7 +164,7 @@ void TParticle::apply_particle_model_fade_color(s32 mode) {
     set_constant_material(&f);
 }
 
-void TParticle::draw_particle_refraction_quad() {
+void TParticleBehaiv::draw_particle_refraction_quad() {
     Vec p;
     ParticleStripVertex v[4];
     s32 cell = sprite.uv_index;
@@ -222,16 +222,16 @@ void TParticle::draw_particle_refraction_quad() {
     end_effect_render();
 }
 
-void TParticle::enable_refraction() {
+void TParticleBehaiv::enable_refraction() {
     flags |= PARTICLE_FLAG_REFRACTION;
     request_indirect_effect(0x1F);
 }
 
-s32 TParticle::is_particle_sprite_additive(s32) {
+s32 TParticleBehaiv::is_particle_sprite_additive(s32) {
     return particle_sprites[sprite_index]->definition->flags & 1;
 }
 
-void TParticleBallistic::draw_sprite_quad(s32 kind) {
+void TParticleEmit::draw_sprite_quad(s32 kind) {
     Vec view;
     Vec world;
     RotatedQuadSpriteRect quad;

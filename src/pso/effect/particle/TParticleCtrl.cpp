@@ -24,17 +24,17 @@ NJS_TEXLIST *TParticleCtrl::texture_list;
 
 const char *TParticleCtrl::class_name = "TParticleCtrl";
 
-void TParticle::set_draw_scale(f32 x, f32 y) {
+void TParticleBehaiv::set_draw_scale(f32 x, f32 y) {
     scale_x = x;
     scale_y = y;
 }
 
-void TParticle::set_tint_color(NJS_ARGB *rgba) {
+void TParticleBehaiv::set_tint_color(NJS_ARGB *rgba) {
     flags |= 0x100;
     copy_argb(&tint, rgba);
 }
 
-void TParticle::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion, s32 loop, f32 speed) {
+void TParticleBehaiv::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion, s32 loop, f32 speed) {
     this->model = model;
     this->texlist = texlist;
     this->motion = motion;
@@ -45,7 +45,7 @@ void TParticle::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION
     flags |= 0x200;
 }
 
-void TParticle::set_rotation(Angle3 *rotation) {
+void TParticleBehaiv::set_rotation(Angle3 *rotation) {
     copy_xyz(&rot_x, rotation);
 }
 
@@ -208,7 +208,7 @@ void TParticleCtrl::cancel_skip_next_run() {
 
 void TParticleCtrl::run_task() {
     s32 kind;
-    TParticle *p;
+    TParticleBehaiv *p;
     f32 step;
     if (!all_parents_unqueued_for_destruction()) {
         return;
@@ -263,7 +263,7 @@ void TParticleCtrl::run_task() {
         emit_count -= step;
         kind = emitter_entry->generator_kind;
         if (kind == PARTICLE_GENERATOR_BALLISTIC) {
-            TParticle *q =
+            TParticleBehaiv *q =
                 create_ballistic_particle(emitter_entry, &position, &direction, particle_parent, emit_flags, owner_id);
             if (q != NULL) {
                 q->set_draw_scale(scale_x, scale_y);
@@ -306,8 +306,8 @@ void TParticleCtrl::run_task() {
                         }
                     }
                 }
-            } else if (kind == PARTICLE_GENERATOR_RADIAL) {
-                p = create_radial_particle(emitter_entry, &position, particle_parent, 0x10, owner_id);
+            } else if (kind == PARTICLE_GENERATOR_VACUUM) {
+                p = create_vacuum_particle(emitter_entry, &position, particle_parent, 0x10, owner_id);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -350,8 +350,8 @@ void TParticleCtrl::run_task() {
                         }
                     }
                 }
-            } else if (kind == PARTICLE_GENERATOR_RADIAL) {
-                p = create_radial_particle(emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
+            } else if (kind == PARTICLE_GENERATOR_VACUUM) {
+                p = create_vacuum_particle(emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {

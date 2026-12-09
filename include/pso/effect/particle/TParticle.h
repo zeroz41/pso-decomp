@@ -11,10 +11,10 @@ struct NJS_TEXLIST;
 struct Angle3;
 class TParticleCtrl;
 
-class TParticle : public TObject {
+class TParticleBehaiv : public TObject {
 public:
-    TParticle(ParticleParam *src, TObject *parent);
-    virtual ~TParticle();
+    TParticleBehaiv(ParticleParam *src, TObject *parent);
+    virtual ~TParticleBehaiv();
     static void *operator new(size_t size);
     static void operator delete(void *p);
     void apply_particle_model_fade_color(s32);
@@ -62,6 +62,6 @@ public:
     f32 motion_speed;     // 0xC0, motion frames per frame
 };
 
-TParticle *generate_child_default(ParticleParam *param, Vec *pos, TObject *parent);
+TParticleBehaiv *generate_child_default(ParticleParam *param, Vec *pos, TObject *parent);
 
 #endif

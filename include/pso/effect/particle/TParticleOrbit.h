@@ -3,13 +3,13 @@
 #include "types.h"
 #include "pso/effect/particle/TParticle.h"
 
-class TParticleOrbit : public TParticle {
+class TParticleSpairal : public TParticleBehaiv {
 public:
-    virtual ~TParticleOrbit();
+    virtual ~TParticleSpairal();
     virtual void run_task();
-    TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 particle_flags,
-                   u16 target);
-    TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent);
+    TParticleSpairal(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 particle_flags,
+                     u16 target);
+    TParticleSpairal(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent);
     void retire_orbit_particle();
     virtual void render();
     f32 orbit_center_x; // 0xC4

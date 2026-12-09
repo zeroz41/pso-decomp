@@ -1523,7 +1523,7 @@ force_active:
   - delay_before_fade_out__14TObjWarpStringFv
   - TObject_name
   - particle_entry_path
-  - set_rotation__9TParticleFP6Angle3
+  - set_rotation__15TParticleBehaivFP6Angle3
   - draw_node_callback__17TOTrapChainSawKeyFP10NJS_OBJECT
   - color_palette__18TPhotonMagicSquare
   - photon_magic_square_class_name
@@ -3932,7 +3932,7 @@ force_active:
   - assign_item_id__5TItemFv
   - at_end__24TMessageWindowControllerFv
   - attach_mine_trap__10TObjActionFP8TObjBase
-  - attach_model__9TParticleFP10NJS_OBJECTP11NJS_TEXLISTP10NJS_MOTIONlf
+  - attach_model__15TParticleBehaivFP10NJS_OBJECTP11NJS_TEXLISTP10NJS_MOTIONlf
   - attack_default__13TBoss5GryphonFv
   - attack_target__15TObjIllGillKageFv
   - attack_target_history_contains__FP17AreaAttackHistoryPv
@@ -14639,8 +14639,8 @@ force_active:
   - set_marked_row__11TWindowMenuFs
   - set_params__12TBoss1DragonFP29G_DragonBossActions_6x10_6x11
   - set_particle__11TPlayerSoulFP13TParticleCtrl
-  - set_draw_scale__9TParticleFff
-  - set_tint_color__9TParticleFP8NJS_ARGB
+  - set_draw_scale__15TParticleBehaivFff
+  - set_tint_color__15TParticleBehaivFP8NJS_ARGB
   - set_password__17TAdEnterPPPPassGCFPCc
   - set_password__18TAdEnterPasswordGCFPCc
   - set_mine_targets__9TBoss6MagFP3Vecl

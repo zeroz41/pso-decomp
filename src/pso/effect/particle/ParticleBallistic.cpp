@@ -47,8 +47,7 @@ static const Vec ballistic_camera_pitch_axis = { 0.0f, 0.0f, -1.0f };
 static const Vec ballistic_facing_axis = { 0.0f, 0.0f, 1.0f };
 static const Angle3 ballistic_zero_angles = { 0, 0, 0 };
 
-TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObject *parent)
-    : TParticle(entry, parent) {
+TParticleEmit::TParticleEmit(ParticleParam *entry, Vec *position, TObject *parent) : TParticleBehaiv(entry, parent) {
     ParticleParam *src = entry;
     Vec *at = position;
     s32 life;
@@ -93,9 +92,9 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
     }
 }
 
-TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
-                                       u16 particle_flags, u16 target)
-    : TParticle(entry, parent) {
+TParticleEmit::TParticleEmit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
+                             u16 particle_flags, u16 target)
+    : TParticleBehaiv(entry, parent) {
     s32 life;
     velocity.x = 0.0f;
     velocity.y = 0.0f;
@@ -146,9 +145,9 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
     }
 }
 
-TParticleBallistic::~TParticleBallistic() {}
+TParticleEmit::~TParticleEmit() {}
 
-void TParticleBallistic::render() {
+void TParticleEmit::render() {
     u16 draw_flags;
     int id;
     if (!all_parents_unqueued_for_destruction()) {
@@ -301,7 +300,7 @@ void TParticleBallistic::render() {
     }
 }
 
-void TParticleBallistic::run_task() {
+void TParticleEmit::run_task() {
     NJS_COLOR col;
     Vec toward_camera;
     ParticleParam *p;
@@ -441,7 +440,7 @@ void TParticleBallistic::run_task() {
     retire_ballistic_particle_if_done();
 }
 
-void TParticleBallistic::retire_ballistic_particle_if_done() {
+void TParticleEmit::retire_ballistic_particle_if_done() {
     Vec offset;
     if (param->flags & 8) {
         offset.x = sprite.pos.x - origin.x;
@@ -457,11 +456,11 @@ void TParticleBallistic::retire_ballistic_particle_if_done() {
     }
 }
 
-TParticle *create_random_spread(ParticleParam *param, Vec *pos, TObject *parent) {
-    return new TParticleBallistic(param, pos, parent);
+TParticleBehaiv *create_random_spread(ParticleParam *param, Vec *pos, TObject *parent) {
+    return new TParticleEmit(param, pos, parent);
 }
 
-TParticle *create_ballistic_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 flags,
-                                     u16 target_id) {
-    return new TParticleBallistic(entry, position, direction, parent, flags, target_id);
+TParticleBehaiv *create_ballistic_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
+                                           u16 flags, u16 target_id) {
+    return new TParticleEmit(entry, position, direction, parent, flags, target_id);
 }

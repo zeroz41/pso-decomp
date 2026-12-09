@@ -38,8 +38,8 @@
 #include "pso/render/model_render_state.h"
 #include "AngleUnits.h"
 
-TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent)
-    : TParticle(entry, parent) {
+TParticleSpairal::TParticleSpairal(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent)
+    : TParticleBehaiv(entry, parent) {
     ParticleParam *src = entry;
     Vec *at = position;
     Angle3 *dir = direction;
@@ -74,9 +74,9 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     }
 }
 
-TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
-                               u16 particle_flags, u16 target)
-    : TParticle(entry, parent) {
+TParticleSpairal::TParticleSpairal(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
+                                   u16 particle_flags, u16 target)
+    : TParticleBehaiv(entry, parent) {
     s32 life;
     rot_x = direction->x;
     rot_y = direction->y;
@@ -113,9 +113,9 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     }
 }
 
-TParticleOrbit::~TParticleOrbit() {}
+TParticleSpairal::~TParticleSpairal() {}
 
-void TParticleOrbit::render() {
+void TParticleSpairal::render() {
     Vec at;
     f32 pulse;
     f32 size;
@@ -190,7 +190,7 @@ void TParticleOrbit::render() {
     }
 }
 
-void TParticleOrbit::run_task() {
+void TParticleSpairal::run_task() {
     NJS_COLOR col;
     Vec follow_lift;
     Vec ring;
@@ -336,17 +336,17 @@ void TParticleOrbit::run_task() {
     retire_orbit_particle();
 }
 
-void TParticleOrbit::retire_orbit_particle() {
+void TParticleSpairal::retire_orbit_particle() {
     if (age >= 1.0f) {
         queue_destruction();
     }
 }
 
-TParticle *alloc_child_particle(ParticleParam *param, Vec *pos, Angle3 *dir, TObject *parent) {
-    return new TParticleOrbit(param, pos, dir, parent);
+TParticleBehaiv *alloc_child_particle(ParticleParam *param, Vec *pos, Angle3 *dir, TObject *parent) {
+    return new TParticleSpairal(param, pos, dir, parent);
 }
 
-TParticle *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 flags,
-                                 u16 target_id) {
-    return new TParticleOrbit(entry, position, direction, parent, flags, target_id);
+TParticleBehaiv *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
+                                       u16 flags, u16 target_id) {
+    return new TParticleSpairal(entry, position, direction, parent, flags, target_id);
 }
