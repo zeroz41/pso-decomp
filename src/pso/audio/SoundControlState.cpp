@@ -446,7 +446,7 @@ u16 calculate_crc16_ccitt(const u8 *bytes, s32 count) {
     return crc;
 }
 
-SoundControlState::SoundControlState() {
+TSeSound::TSeSound() {
     stack[0] = 0;
     depth = 0;
     f294 = 0;
@@ -461,13 +461,13 @@ SoundControlState::SoundControlState() {
     rng_seed = 123456;
 }
 
-SoundControlState::~SoundControlState() {
+TSeSound::~TSeSound() {
     f294 = 0;
     f290 = 0;
     group_state = -1;
 }
 
-s32 SoundControlState::validate_and_set_selection(s32 route_id) {
+s32 TSeSound::validate_and_set_selection(s32 route_id) {
     if ((route_id < 0) || (route_id >= SOUND_ROUTE_COUNT)) {
         return 4;
     }
@@ -487,7 +487,7 @@ s32 SoundControlState::validate_and_set_selection(s32 route_id) {
     return 0;
 }
 
-s32 SoundControlState::pop_sound_groups(s32 pop_all) {
+s32 TSeSound::pop_sound_groups(s32 pop_all) {
     s32 idx;
     s32 n;
     fade_voice_channels(0);
@@ -548,7 +548,7 @@ s32 SoundControlState::pop_sound_groups(s32 pop_all) {
     return 0;
 }
 
-s32 SoundControlState::init_sound_aux_effects() {
+s32 TSeSound::init_sound_aux_effects() {
     s32 i;
     s32 result;
     u32 size;
@@ -611,13 +611,13 @@ s32 SoundControlState::init_sound_aux_effects() {
     return result;
 }
 
-s32 SoundControlState::reset_sound_state() {
+s32 TSeSound::reset_sound_state() {
     pop_sound_groups(1);
     load_state = SOUND_LOAD_RESET;
     return 0;
 }
 
-s32 SoundControlState::update_sound_frame() {
+s32 TSeSound::update_sound_frame() {
     s32 t = OSGetTick();
     s32 i;
     s32 j;
@@ -648,11 +648,11 @@ s32 SoundControlState::update_sound_frame() {
     return 0;
 }
 
-int SoundControlState::sound_retrace_stub() {
+int TSeSound::sound_retrace_stub() {
     return 0;
 }
 
-s32 SoundControlState::start_sound_bank_load(int id) {
+s32 TSeSound::start_sound_bank_load(int id) {
     s32 i;
     s32 ret;
     if (ents[id].file_data[3] != 0) {
@@ -725,7 +725,7 @@ void reset_sound_group_fade() {
     }
 }
 
-void SoundControlState::update_sound_bank_load() {
+void TSeSound::update_sound_bank_load() {
     s32 i;
     s32 j;
     s32 pos;
@@ -807,11 +807,11 @@ void SoundControlState::update_sound_bank_load() {
     }
 }
 
-s32 SoundControlState::is_ready() {
+s32 TSeSound::is_ready() {
     return (u8)(load_state == SOUND_LOAD_READY);
 }
 
-s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
+s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index) {
     s32 result = -1;
     SoundEffectRange *r = NULL;
     switch (kind) {
@@ -928,7 +928,7 @@ s32 get_sound_voice_state(s32 voice) {
     return -9;
 }
 
-void SoundControlState::set_reverb_level(f32 level) {
+void TSeSound::set_reverb_level(f32 level) {
     f32 clamped;
 
     clamped = level;
@@ -941,7 +941,7 @@ void SoundControlState::set_reverb_level(f32 level) {
     reverb_level = clamped;
 }
 
-void SoundControlState::set_output_mode(s32 mode) {
+void TSeSound::set_output_mode(s32 mode) {
     switch (mode) {
     case SOUND_OUTPUT_MONO:
         sndOutputMode(SOUND_OUTPUT_MONO);
@@ -958,15 +958,15 @@ void SoundControlState::set_output_mode(s32 mode) {
     }
 }
 
-void SoundControlState::set_voice_volume_adjustment(s32 adjustment) {
+void TSeSound::set_voice_volume_adjustment(s32 adjustment) {
     voice_volume_adjustment = adjustment;
 }
 
-s32 SoundControlState::get_voice_volume_adjustment() {
+s32 TSeSound::get_voice_volume_adjustment() {
     return voice_volume_adjustment;
 }
 
-f32 SoundControlState::get_surround_scale() {
+f32 TSeSound::get_surround_scale() {
     return surround_scale;
 }
 
@@ -983,12 +983,12 @@ void set_sound_voice_position(s32 slot, const Vec *position) {
     sound_request_voices[slot].position = position;
 }
 
-s32 SoundControlState::advance_rng() {
+s32 TSeSound::advance_rng() {
     rng_seed = rng_seed * 0x10DCD + 1;
     return rng_seed;
 }
 
-void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol) {
+void TSeSound::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol) {
     if (span < 0) {
         span = 0;
     }

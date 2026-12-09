@@ -4,7 +4,7 @@
 
 struct Vec;
 
-class SoundControlState;
+class TSeSound;
 
 // SoundRequestVoice::state, as tick_sound_voice steps it (get_sound_voice_state).
 enum sound_voice_state {
@@ -18,14 +18,14 @@ struct SoundRequestVoice {
     SoundRequestVoice();
     ~SoundRequestVoice();
 
-    void set_owner(SoundControlState *owner);
+    void set_owner(TSeSound *owner);
     void clamp_reverb(f32 scale);
     void clamp_params();
     void update();
     void update_random_flip_flag();
     s32 init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags);
 
-    SoundControlState *owner;
+    TSeSound *owner;
     sound_voice_state state;
     u32 flags;
     s32 kind, bank, index, effect;

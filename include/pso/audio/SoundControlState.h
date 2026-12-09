@@ -18,7 +18,7 @@ enum sound_output_mode {
     SOUND_OUTPUT_SURROUND,
 };
 
-// SoundControlState::load_state.
+// TSeSound::load_state.
 enum sound_load_state {
     SOUND_LOAD_NONE = 0,
     // init_sound_aux_effects or the last bank load finished (is_ready).
@@ -37,11 +37,11 @@ struct SoundBankGroup {
 };
 
 // The sound control object (sound_control_state, set up by init_sound_aux_effects).
-// SoundControlState: name inferred from the global sound_control_state; no symbol or string names it.
-class SoundControlState {
+// The Trial Edition's debug messages name the class (TSeSound::LoadTask, TSeSound:LoadBankAFS).
+class TSeSound {
 public:
-    SoundControlState();
-    ~SoundControlState();
+    TSeSound();
+    ~TSeSound();
     void set_output_mode(s32 mode);
     // Clamps the mix to 0..0x7F and sets the stream mix; surround only in SOUND_OUTPUT_SURROUND.
     void set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol);
@@ -99,13 +99,12 @@ public:
     u8 pad_C34[0xC3C - 0xC34];
 };
 
-LAYOUT_ASSERT(SoundControlState_reverb_level_offset, offsetof(SoundControlState, reverb_level) == 0x27C);
-LAYOUT_ASSERT(SoundControlState_voice_volume_adjustment_offset,
-              offsetof(SoundControlState, voice_volume_adjustment) == 0x280);
+LAYOUT_ASSERT(TSeSound_reverb_level_offset, offsetof(TSeSound, reverb_level) == 0x27C);
+LAYOUT_ASSERT(TSeSound_voice_volume_adjustment_offset, offsetof(TSeSound, voice_volume_adjustment) == 0x280);
 
-LAYOUT_ASSERT(SoundControlState_ms_offset, offsetof(SoundControlState, ms) == 0x308);
+LAYOUT_ASSERT(TSeSound_ms_offset, offsetof(TSeSound, ms) == 0x308);
 
-extern SoundControlState sound_control_state;
+extern TSeSound sound_control_state;
 
 void set_sound_voice_position(s32 slot, const Vec *position);
 s32 get_sound_voice_state(s32 voice);
@@ -114,7 +113,7 @@ void sound_request_voice_set_refresh(struct SoundRequestVoice *voice);
 // Sends the voice's pitch to the sound driver when it changed.
 void sound_request_voice_update_pitch(struct SoundRequestVoice *v);
 void reset_com_card_list_callback(void);
-s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index);
+s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index);
 s32 start_voice_fade(SoundRequestVoice *v, s32 step);
 void fade_out_sound_slot(s32 slot, s32 step);
 s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32 base, s32 flags);

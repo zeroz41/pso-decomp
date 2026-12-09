@@ -38,7 +38,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound);
 void calc_sound_spatial_params(SoundRequestVoice *);
 void send_voice_controller_updates(SoundRequestVoice *voice);
 
-s32 SoundControlState::get_ms() {
+s32 TSeSound::get_ms() {
     return ms;
 }
 
@@ -941,6 +941,6 @@ void SoundRequestVoice::clamp_reverb(f32 scale) {
     reverb = reverb_value;
 }
 
-void SoundRequestVoice::set_owner(SoundControlState *owner) {
+void SoundRequestVoice::set_owner(TSeSound *owner) {
     this->owner = owner;
 }

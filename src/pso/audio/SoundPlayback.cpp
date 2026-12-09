@@ -262,4 +262,4 @@ int get_music_base_gain(void) {
     return music_stream_base_gain;
 }
 
-SoundControlState sound_control_state;
+TSeSound sound_control_state;
