@@ -19,12 +19,8 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerFollowParticles.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/player/PlayerScaleState.h"
-#include "pso/player/PlayerMoveSpeed.h"
-#include "pso/player/PlayerAnimationState.h"
-#include "pso/player/PlayerDeathSink.h"
 #include "pso/player/PlayerStats.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/player/RenderMaterialState.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/player/PlayerTelepipe.h"
@@ -32,22 +28,237 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/player/PlayerTrapCounts.h"
-#include "pso/player/PlayerAppearFade.h"
-#include "pso/player/BattleMusicState.h"
-#include "pso/player/ContactSurfaceState.h"
 #include "pso/player/MovementHold.h"
 #include "pso/player/MovementHistory.h"
-#include "pso/player/PlayerAppearFade.h"
 #include "pso/player/PlayerPkState.h"
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/player/PlayerActionState.h"
-#include "pso/player/PlayerIntraMapWarp.h"
-#include "pso/player/PhotonBlastAim.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
+#include "pso/system/NinjaTypes.h"
+
+struct TObjPlayer;
+
+// (name inferred) A player's walk/run speed, at TObjPlayer+0x5E0: update_run_movement and
+// update_walk_movement scale the heading by speed.
+struct PlayerMoveSpeed {
+    PlayerMoveSpeed();
+    void reset();
+    f32 get_speed();
+    void set_speed(f32 v);
+    f32 get_unscaled_speed();
+    void set_unscaled_speed(f32 v);
+    s32 get_run_counter();
+    void set_run_counter(s32 v);
+    void increment_run_counter();
+    f32 calc_speed(TObjPlayer *player, f32 speed);
+    f32 calc_speed(TObjPlayer *player);
+    void update(TObjPlayer *player, f32 speed);
+    void update(TObjPlayer *player);
+
+    f32 speed;
+    s32 run_counter;
+    f32 unscaled_speed; // (name inferred) speed before the player's scale_state scalar
+    FlagWord flags;     // 4: move target reached or blocked; 8: slowed to 0.75
+};
+
+LAYOUT_ASSERT(PlayerMoveSpeed_size, sizeof(PlayerMoveSpeed) == 0x10);
+
+// (name inferred) The action/animation a player is playing, at TObjPlayer+0x5F0;
+// handle_6x52_set_animation_state and send_6x52_animation_state copy it to and from
+// the 6x52 packet.
+struct PlayerAnimationState {
+    PlayerAnimationState();
+    void reset();
+    void set_state(s16 v);
+    void set_action_id(s16 v);
+    s16 get_action_id();
+    void set_angle(s32 v);
+    s32 get_angle();
+    void set_animation(s16 v);
+    s16 get_animation();
+    s16 get_state();
+
+    s16 state;
+    s16 action_id;
+    s32 angle;     // (name inferred) set from rotation_y
+    s16 animation; // (name inferred) idle animation or requested_action
+};
+
+LAYOUT_ASSERT(PlayerAnimationState_size, sizeof(PlayerAnimationState) == 0xC);
+
+// (name inferred) How far a dead player's body sinks, at TObjPlayer+0x5FC; update_death_pose
+// advances progress and draw_body adds offset to the drawn height.
+struct PlayerDeathSink {
+    PlayerDeathSink();
+    void reset();
+    void set_progress(f32 v);
+    void add_progress(f32 step);
+    void update_offset();
+    void calc_height(TObjPlayer *player);
+
+    f32 offset;   // height * progress
+    f32 height;   // (name inferred) clamped to -4..3 by calc_height
+    f32 progress; // (name inferred) 0..1
+};
+
+LAYOUT_ASSERT(PlayerDeathSink_size, sizeof(PlayerDeathSink) == 0xC);
+
+// A player's model draw state, saved around the body draw (save fills the
+// first four fields, restore puts them back), and the constant colour the body
+// is drawn with while it is translucent.
+struct RenderMaterialState {
+    s32 render_flags;     // model_render_flags
+    s32 polygon_and_mask; // chunk_polygon_flags_and_mask
+    s32 polygon_or_mask;  // chunk_polygon_flags_or_mask
+    NJS_ARGB color;       // model_material_color
+    NJS_ARGB fade_color;  // fade_color.a is the opacity, 1.0 opaque
+
+    RenderMaterialState();
+    f32 get_alpha();
+    void save();
+    void restore();
+    void reset_fade_color();
+    void reset_opacity();
+};
+
+// TObjPlayer + 0x634: the fade-in of a player who appears. update counts delay down in
+// WAITING and starts the fade, raises the alpha by 0.1 a frame in FADING_IN and ends in
+// SHOWN. The body stays hidden and without collision until the fade starts.
+struct PlayerAppearFade {
+    enum State {
+        WAITING = 0,
+        FADING_IN = 1,
+        SHOWN = 2,
+    };
+
+    u16 client_id;
+    s16 delay;
+    s32 state;
+
+    PlayerAppearFade();
+    void reset();
+    void set_client_id(u16 id);
+    s32 is_shown();
+    void begin();
+    void update();
+    BOOL is_fading();
+};
+
+LAYOUT_ASSERT(PlayerAppearFade_size, sizeof(PlayerAppearFade) == 0x8);
+
+// qst_op_start_battlebgm and qst_op_end_battlebgm drive it; for the local player
+// update_music runs it each frame and requests the battle music while the
+// player's room has active enemies. Flag 1: battle music requested; flag 2: a
+// quest holds the music (update_music leaves it alone).
+struct BattleMusicState {
+    FlagWord flags;
+    // countdown to stop_music (see update_music); stop_music sets -1, which is
+    // not ticked
+    s32 timer;
+
+    BattleMusicState();
+    void reset();
+    void clear_quest_held();
+    void set_quest_held();
+    void stop_music();
+    void start_music();
+    s32 tick_battle_music_timer();
+    void update_music(TObjPlayer *player);
+    int is_quest_held();
+    void set_stop_timer(s32 v);
+    void clear_battle_music_request();
+    int is_battle_music_requested();
+};
+
+// The surface bits of the ground under the player, cleared when built.
+struct ContactSurfaceFlags {
+    FlagWord word;
+
+    ContactSurfaceFlags();
+    ~ContactSurfaceFlags();
+    void reset();
+};
+
+// The flags of a ContactSurfaceState (set_grass, set_water, set_sand, set_foot_stamp).
+enum contact_surface_flag {
+    CONTACT_SURFACE_GRASS = 0x2,
+    CONTACT_SURFACE_WATER = 0x4,
+    CONTACT_SURFACE_SAND = 0x8,
+    CONTACT_SURFACE_FOOT_STAMP = 0x10,
+};
+
+// What get_contact_surface_type returns: the first flag set, in this order.
+enum contact_surface_type {
+    CONTACT_SURFACE_TYPE_NONE = 0,
+    CONTACT_SURFACE_TYPE_GRASS = 1,
+    CONTACT_SURFACE_TYPE_WATER = 2,
+    CONTACT_SURFACE_TYPE_SAND = 3,
+    CONTACT_SURFACE_TYPE_FOOT_STAMP = 4,
+};
+
+// TObjPlayer + 0x360: get_contact_surface_type reads it for the footstep effects. update_actor_ground_y_at sets one
+// flag per surface bit of the ground polygon under the player.
+// check_surface_exit starts the timer (150 frames) when the player leaves water or sand, and emit_footstep_effect
+// keeps leaving foot stamps while it runs.
+struct ContactSurfaceState : ContactSurfaceFlags {
+    s32 timer;      // -1 when stopped
+    s32 prev_flags; // the flags of the previous frame, stored by save_prev_flags
+
+    ContactSurfaceState();
+    ~ContactSurfaceState();
+    void init_timer();
+    int has_water_ground_flag();
+    s32 is_timer_running();
+    s32 check_surface_exit();
+    void set_timer(s32 v);
+    s32 has_water_or_sand(s32 v);
+    s32 get_changed_flags();
+    int get_flags();
+    s32 update_timer();
+    void stop_timer();
+    void save_prev_flags();
+    void set_foot_stamp();
+    void set_sand();
+    void set_water();
+    void set_grass();
+    void clear_surface();
+    void reset_flags();
+    s32 get_contact_surface_type(); // contact_surface_type
+    int has_foot_stamp_flag();
+    int has_sand_ground_flag();
+    int has_grass_ground_flag();
+};
+
+// TObjPlayer + 0x658: where a 6x55 intra-map warp puts the player.
+// handle_6x55_intra_map_warp fills yaw and destination; the warp action
+// counts timer down before it moves the player there.
+struct PlayerIntraMapWarp {
+    s32 timer;
+    s32 yaw;
+    Vec destination;
+
+    PlayerIntraMapWarp();
+};
+
+LAYOUT_ASSERT(PlayerIntraMapWarp_size, sizeof(PlayerIntraMapWarp) == 0x14);
+
+// TObjPlayer + 0x744: the entity a photon blast is aimed at and the point
+// enter_photon_blast_action turns the player towards.
+struct PhotonBlastAim {
+    u16 target_id;
+    u16 pad_2;
+    Vec position;
+
+    PhotonBlastAim();
+    Vec *get_position();
+    Vec *set_position(const Vec *src);
+};
+
+LAYOUT_ASSERT(PhotonBlastAim_size, sizeof(PhotonBlastAim) == 0x10);
 
 struct TItemData;
 struct PhotonBlastRequest;
