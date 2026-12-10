@@ -49,7 +49,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/DebugFont.h>
-#include "pso/enemy/saver/SaverLifecycle.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/base/TObjActionHelpers.h"
