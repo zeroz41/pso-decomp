@@ -29,7 +29,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjBase.h"

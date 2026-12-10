@@ -29,7 +29,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/item/TItemData.h"

@@ -54,7 +54,6 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/render_util.h"
 #include <ginja/DebugFont.h>

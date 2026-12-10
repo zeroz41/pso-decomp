@@ -22,7 +22,6 @@
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/object/base/TObjColli.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
 

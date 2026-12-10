@@ -22,7 +22,7 @@
 #include "pso/render/BlobShadow.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
 

@@ -15,7 +15,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"

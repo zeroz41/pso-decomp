@@ -8,7 +8,7 @@
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <math.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/ProjectedStripDraw.h>

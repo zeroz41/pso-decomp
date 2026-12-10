@@ -44,7 +44,6 @@
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
 
 #include "types.h"
 #include "pso/system/SoundEffect.h"

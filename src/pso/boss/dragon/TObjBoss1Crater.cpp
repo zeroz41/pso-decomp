@@ -16,7 +16,6 @@
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>

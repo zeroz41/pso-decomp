@@ -27,7 +27,6 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/NpcPartnerControl.h"

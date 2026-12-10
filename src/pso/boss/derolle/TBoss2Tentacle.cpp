@@ -11,7 +11,7 @@
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>

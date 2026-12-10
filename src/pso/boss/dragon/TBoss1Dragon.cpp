@@ -276,7 +276,6 @@ static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/camera/TCamPath.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
 extern "C" {

@@ -25,7 +25,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
 
 static const f32 actor_light_one[1] = { 1.0f };

@@ -15,7 +15,7 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

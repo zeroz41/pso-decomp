@@ -51,7 +51,6 @@
 #include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>

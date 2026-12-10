@@ -2,7 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemToolGrinder.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/weapon/TItemWeapon.h"
 
 TItem *TItemToolGrinder::create(TItemData *item) {

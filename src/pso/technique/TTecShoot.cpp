@@ -5,7 +5,7 @@
 #include "pso/technique/TTecCtrl.h"
 #include <stddef.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/AngleLookup.h>

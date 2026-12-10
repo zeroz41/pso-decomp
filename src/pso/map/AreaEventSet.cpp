@@ -18,7 +18,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/map/TSetEvtDestroy.h"

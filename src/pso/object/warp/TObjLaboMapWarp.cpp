@@ -58,7 +58,7 @@
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/DebugFont.h>
 

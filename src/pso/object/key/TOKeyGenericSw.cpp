@@ -16,7 +16,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *fs_obj_hanyousu_body1_model_names[] = { "fs_obj_hanyousu_body1.gj", NULL };
 const char *fs_obj_hanyousu_body1_motion_names[] = { NULL };

@@ -44,7 +44,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/network/client_id.h"
 #include "pso/camera/CameraHelpers.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/audio/SoundRequests.h"

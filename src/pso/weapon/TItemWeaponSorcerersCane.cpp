@@ -5,7 +5,6 @@
 #include "pso/weapon/TItemWeaponSorcerersCane.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 
 const CaneScaleTable cane_node1_scale_steps = {

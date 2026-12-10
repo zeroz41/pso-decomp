@@ -22,7 +22,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/CollisionActorLookup.h"

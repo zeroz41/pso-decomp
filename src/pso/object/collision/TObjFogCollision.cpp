@@ -32,7 +32,6 @@
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"

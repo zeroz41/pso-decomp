@@ -10,7 +10,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/GinjaDrawUtil.h>

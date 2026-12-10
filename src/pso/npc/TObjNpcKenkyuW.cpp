@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/HitEligibility.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/TObjControl.h"

@@ -17,7 +17,7 @@
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/door/TObjDoor.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"

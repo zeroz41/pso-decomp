@@ -11,7 +11,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>

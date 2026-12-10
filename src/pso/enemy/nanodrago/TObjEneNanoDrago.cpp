@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"

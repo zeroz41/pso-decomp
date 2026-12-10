@@ -57,7 +57,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaDrawUtil.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"

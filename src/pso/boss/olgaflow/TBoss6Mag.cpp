@@ -20,7 +20,6 @@
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>

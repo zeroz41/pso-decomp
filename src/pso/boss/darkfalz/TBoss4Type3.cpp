@@ -86,7 +86,6 @@ const char *TBoss4Type3_name = TBoss4Type3_type_name;
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/model_render_state.h"

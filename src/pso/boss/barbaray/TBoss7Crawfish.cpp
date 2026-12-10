@@ -32,7 +32,6 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "pso/system/BmlResourceDescriptor.h"
 

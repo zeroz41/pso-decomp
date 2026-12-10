@@ -47,7 +47,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/BlobShadow.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>

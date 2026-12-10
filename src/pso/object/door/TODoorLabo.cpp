@@ -24,7 +24,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include <ginja/TextureState.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/render/GinjaTexture.h"

@@ -19,7 +19,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"

@@ -19,7 +19,6 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
 #include <stdlib.h>

@@ -42,7 +42,6 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/TRaderMapCore.h"

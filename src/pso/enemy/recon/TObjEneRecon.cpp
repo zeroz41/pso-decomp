@@ -14,7 +14,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/enemy/recon/TObjEneRecon.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"

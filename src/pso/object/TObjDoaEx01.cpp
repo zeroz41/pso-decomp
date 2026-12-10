@@ -22,7 +22,7 @@
 #include "pso/object/door/TODoorAncient01.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>

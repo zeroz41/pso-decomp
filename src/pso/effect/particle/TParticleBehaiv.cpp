@@ -23,7 +23,7 @@
 #include "pso/effect/TEffIndirectFrameSet.h"
 #include <ginja/ParticleStrip.h>
 #include "pso/render/CameraCapture.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/GinjaMaterial.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixReflect.h>

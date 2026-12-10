@@ -15,7 +15,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/item/TItem.h"

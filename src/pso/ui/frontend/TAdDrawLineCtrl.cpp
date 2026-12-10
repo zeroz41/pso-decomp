@@ -6,7 +6,7 @@
 #include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
 
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";

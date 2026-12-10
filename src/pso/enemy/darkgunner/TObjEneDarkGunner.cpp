@@ -89,7 +89,6 @@
 #include <ginja/MatrixOps.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>

@@ -21,7 +21,7 @@
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/TObjBagWarnWin.h"

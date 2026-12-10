@@ -62,7 +62,6 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/weapon/TItemWeaponHeavenPunisher.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/trap/TOMineTrap.h"

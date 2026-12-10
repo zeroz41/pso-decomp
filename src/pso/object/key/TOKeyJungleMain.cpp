@@ -18,7 +18,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
 

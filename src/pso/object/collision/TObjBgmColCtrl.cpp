@@ -14,7 +14,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/collision/TObjBgmCol.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "pso/quest/TQuestBgmCtrl.h"

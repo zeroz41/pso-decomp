@@ -25,7 +25,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/hud/TRaderMapCore.h"

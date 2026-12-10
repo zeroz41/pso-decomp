@@ -30,7 +30,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/network/TGameProtocol.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <stdlib.h>
 #include <string.h>

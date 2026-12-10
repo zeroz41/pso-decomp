@@ -22,7 +22,6 @@
 
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/MallocLoadFilePrc.h"

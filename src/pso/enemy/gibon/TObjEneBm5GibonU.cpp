@@ -69,7 +69,6 @@ struct NJS_OBJECT;
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/TObjEnemyCustom.h"

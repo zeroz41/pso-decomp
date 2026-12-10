@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/ui/window/TWindowKeyBoardSoft.h"

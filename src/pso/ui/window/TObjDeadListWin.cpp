@@ -7,7 +7,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <string.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/WindowLayout.h"

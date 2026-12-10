@@ -33,7 +33,7 @@
 #include "pso/render/GinjaUvScroll.h"
 #include <ginja/DebugFont.h>
 #include "pso/quest/challenge/TChallenge4P.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"

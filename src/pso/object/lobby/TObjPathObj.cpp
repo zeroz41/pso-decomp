@@ -29,7 +29,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <stdlib.h>
 #include "pso/render/GinjaTexture.h"
 #include <ginja/MatrixStack.h>

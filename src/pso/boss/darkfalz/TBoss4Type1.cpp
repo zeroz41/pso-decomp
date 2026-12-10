@@ -44,7 +44,6 @@
 #include <ginja/GinjaDrawUtil.h>
 
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include <ginja/DebugFont.h>

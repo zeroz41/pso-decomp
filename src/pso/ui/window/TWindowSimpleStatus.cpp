@@ -26,7 +26,6 @@
 
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "pso/ui/window/WindowLayout.h"
 #include <stdlib.h>

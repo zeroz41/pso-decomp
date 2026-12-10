@@ -49,7 +49,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"

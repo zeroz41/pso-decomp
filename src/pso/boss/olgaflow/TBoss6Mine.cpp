@@ -30,7 +30,6 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"

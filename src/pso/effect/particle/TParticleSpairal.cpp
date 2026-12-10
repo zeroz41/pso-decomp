@@ -11,7 +11,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleEmit.h"
 #include "pso/effect/particle/TParticleVacuum.h"

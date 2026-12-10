@@ -11,7 +11,6 @@
 #include "pso/item/TItemTimerEventHpRegen.h"
 #include "pso/item/TItemTimerEventTpDrain.h"
 #include "pso/item/TItemTimerEventHpDrain.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/TItemLockCountCtrl.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"

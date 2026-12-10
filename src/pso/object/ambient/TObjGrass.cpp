@@ -23,7 +23,6 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/DebugFont.h>
 

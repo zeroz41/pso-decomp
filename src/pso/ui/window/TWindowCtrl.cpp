@@ -41,7 +41,6 @@
 #include "pso/system/ControllerInput.h"
 #include <ginja/AngleLookup.h>
 #include "pso/boss/dragon/TBoss1Dragon.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/window/TWindowPartyStatus.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TWindowMessageLog.h"

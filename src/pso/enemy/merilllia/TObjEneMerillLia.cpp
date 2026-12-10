@@ -47,7 +47,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/math/ScratchVectors.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"

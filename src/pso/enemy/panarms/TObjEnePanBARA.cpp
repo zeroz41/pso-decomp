@@ -48,7 +48,6 @@
 #include <ginja/MatrixVector.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"

@@ -6,7 +6,6 @@
 #include <stdlib.h>
 #include "pso/weapon/TItemWeaponPsychoWand.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/technique/TTecBarta.h"
 #include "pso/technique/TTecFoie.h"
 #include "pso/map/FloorArea.h"

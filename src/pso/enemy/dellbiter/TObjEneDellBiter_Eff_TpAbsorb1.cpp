@@ -5,7 +5,6 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"

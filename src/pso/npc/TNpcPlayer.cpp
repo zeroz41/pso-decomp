@@ -47,7 +47,6 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"

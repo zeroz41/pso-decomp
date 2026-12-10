@@ -21,7 +21,7 @@
 #include "pso/ui/window/TWindowSubShortCutList.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/PadRumble.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
 #include "pso/object/warp/TObjCityMainWarp.h"

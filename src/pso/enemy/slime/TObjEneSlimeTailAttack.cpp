@@ -48,7 +48,6 @@ struct NJS_OBJECT;
 #include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjActionHelpers.h"
 
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/CsnQuery.h"

@@ -34,7 +34,6 @@
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/map/FloorArea.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/effect/TAttackTrace.h"

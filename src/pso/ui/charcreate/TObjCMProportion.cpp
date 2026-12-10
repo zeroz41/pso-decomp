@@ -8,7 +8,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"

@@ -13,7 +13,7 @@
 #include "pso/map/FloorMapSelection.h"
 #include "pso/audio/SoundControlState.h"
 #include "pso/audio/SoundBankTables.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <stddef.h>
 #include "pso/system/scene/TScene.h"

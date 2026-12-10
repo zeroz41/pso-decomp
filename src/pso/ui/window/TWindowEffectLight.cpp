@@ -14,7 +14,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include <ginja/ScreenQuadDraw.h>

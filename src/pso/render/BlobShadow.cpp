@@ -11,7 +11,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/ScreenSpriteDraw.h"
 
 NJS_TEXANIM blob_shadow_rect_desc = { 5, 5, 0, 0, 5, 5, 253, 253, 0, 0 };

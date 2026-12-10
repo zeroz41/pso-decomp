@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleVacuum.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleBehaiv.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleEmit.h"

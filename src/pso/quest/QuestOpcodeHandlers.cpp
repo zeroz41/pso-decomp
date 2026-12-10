@@ -151,7 +151,6 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/warp/TObjLaboMapWarp.h"

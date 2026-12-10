@@ -42,7 +42,7 @@
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/quest/GlobalNewDelete.h"
 #include <ginja/MatrixStack.h>

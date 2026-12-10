@@ -16,7 +16,7 @@
 #include "pso/item/TItem.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/npc/TNpcPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 #include "pso/system/date.h"

@@ -8,7 +8,6 @@
 #include "pso/item/TItemTimerEventFreezeCurse.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 

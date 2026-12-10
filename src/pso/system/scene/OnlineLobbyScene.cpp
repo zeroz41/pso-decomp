@@ -44,7 +44,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/TObjPlayerCreate.h"

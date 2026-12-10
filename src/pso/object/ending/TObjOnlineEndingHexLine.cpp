@@ -6,7 +6,7 @@
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"

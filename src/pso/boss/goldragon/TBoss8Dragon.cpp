@@ -91,7 +91,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"

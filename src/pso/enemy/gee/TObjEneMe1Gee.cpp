@@ -53,7 +53,6 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/AltModel.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"

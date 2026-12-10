@@ -25,7 +25,7 @@
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"

@@ -21,7 +21,7 @@
 #include "types.h"
 #include "pso/map/FloorMapNames.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/byteswap.h"
 #include <string.h>

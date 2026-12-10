@@ -18,7 +18,6 @@
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/TextureState.h>
 #include "pso/render/RenderFadeState.h"
 #include "pso/render/render_util.h"

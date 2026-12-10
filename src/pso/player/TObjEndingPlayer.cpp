@@ -25,7 +25,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/ItemType.h"
 

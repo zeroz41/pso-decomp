@@ -14,7 +14,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/item/TItemMenuCtrl.h"

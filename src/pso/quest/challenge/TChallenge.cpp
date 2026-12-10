@@ -23,7 +23,7 @@
 #include "pso/ui/window/TObjNewFloorWin.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/object/TObjTombstone.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"

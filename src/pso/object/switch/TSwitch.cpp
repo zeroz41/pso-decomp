@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include <string.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 u8 TSwitch::floor_switch_table[FLOOR_COUNT][32];
 

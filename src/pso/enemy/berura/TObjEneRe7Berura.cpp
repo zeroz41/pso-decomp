@@ -37,7 +37,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixVector.h>

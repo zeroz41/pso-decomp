@@ -122,7 +122,6 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/DebugFont.h>
 #include "pso/player/TPlayerBattleCtrl.h"

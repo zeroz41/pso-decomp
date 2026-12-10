@@ -21,7 +21,7 @@
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/os/OSRtc.h>
 #include <dolphin/vi.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerCommands.h"

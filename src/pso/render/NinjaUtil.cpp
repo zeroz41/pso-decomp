@@ -2,7 +2,7 @@
 #include <ginja/GinjaMaterialState.h>
 #include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 static char texlist_null_name[32];
 

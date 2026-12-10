@@ -33,7 +33,6 @@
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
 #include <ginja/MatrixStack.h>

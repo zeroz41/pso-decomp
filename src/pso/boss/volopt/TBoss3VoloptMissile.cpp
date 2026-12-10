@@ -27,7 +27,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

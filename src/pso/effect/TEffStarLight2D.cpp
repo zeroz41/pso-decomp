@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>

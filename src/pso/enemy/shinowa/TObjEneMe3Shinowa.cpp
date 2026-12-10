@@ -40,7 +40,6 @@
 #include "pso/technique/TTecSifta.h"
 #include <ginja/TextureState.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include "AngleUnits.h"
 #include "pso/render/render_util.h"

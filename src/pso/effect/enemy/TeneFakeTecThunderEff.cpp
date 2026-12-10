@@ -4,7 +4,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/ChunkMaterialColor.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterialState.h>

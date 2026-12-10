@@ -60,7 +60,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/vector.h"

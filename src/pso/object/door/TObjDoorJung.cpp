@@ -22,7 +22,7 @@ struct NJS_TEXLIST;
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
 #include "pso/object/switch/TSwitch.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include <dolphin/base/PPCArch.h>
 #include <ginja/MatrixStack.h>

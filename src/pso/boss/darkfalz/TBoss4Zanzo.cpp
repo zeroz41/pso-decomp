@@ -66,7 +66,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/render/ScreenSpriteDraw.h"

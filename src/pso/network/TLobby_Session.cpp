@@ -23,7 +23,7 @@
 #include "pso/map/FloorArea.h"
 
 #include "types.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCamPath.h"

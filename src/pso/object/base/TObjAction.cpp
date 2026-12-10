@@ -46,7 +46,6 @@
 
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
 #include "pso/ui/keyboard/SystemBootInit.h"

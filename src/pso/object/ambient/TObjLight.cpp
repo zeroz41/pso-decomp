@@ -28,7 +28,7 @@
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "fused.h"
 

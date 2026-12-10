@@ -5,7 +5,6 @@
 #include "pso/object/trap/TOTrap.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/trap/TOMineTrap.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"

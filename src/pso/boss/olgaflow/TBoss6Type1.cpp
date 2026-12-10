@@ -47,7 +47,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/BoxCollision.h>
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/player/PlayerCommands.h"

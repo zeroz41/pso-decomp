@@ -13,7 +13,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/BoxCollision.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>

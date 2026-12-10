@@ -31,7 +31,7 @@ const char *chat_sensor_capture_class_name = "TOChatSensorCapture";
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include "pso/network/TLobby.h"
 

@@ -23,7 +23,6 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TFogCtrl.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"

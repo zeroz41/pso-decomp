@@ -12,7 +12,7 @@
 #include "types.h"
 
 #include <stddef.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>

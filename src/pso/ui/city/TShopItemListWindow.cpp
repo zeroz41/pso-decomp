@@ -33,7 +33,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/city/TShopItemTecSequence.h"
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/ui/window/WindowLayout.h"

@@ -19,7 +19,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/TObjControl.h"
 #include "pso/effect/particle/TParticleCtrl.h"

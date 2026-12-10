@@ -55,7 +55,6 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>

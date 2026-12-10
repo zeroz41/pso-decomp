@@ -37,7 +37,7 @@
 #include <string.h>
 #include "pso/system/THeap.h"
 #include "pso/network/protocol/protocol.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/switch/TSwitch.h"

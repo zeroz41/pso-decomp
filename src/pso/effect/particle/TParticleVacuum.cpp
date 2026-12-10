@@ -20,7 +20,7 @@
 #include "pso/effect/TEffIndirectFrameSet.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/camera/TCameraCtrl.h"
 
 #include "pso/network/TLobby.h"

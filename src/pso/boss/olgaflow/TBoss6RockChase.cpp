@@ -10,7 +10,7 @@
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"

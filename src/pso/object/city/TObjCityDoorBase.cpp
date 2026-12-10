@@ -22,7 +22,7 @@
 #include "pso/object/city/TObjCityDoor_Med.h"
 #include "pso/object/lobby/TObjCityDoor_Lobby.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>

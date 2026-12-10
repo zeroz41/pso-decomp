@@ -12,7 +12,7 @@
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjBase.h"
 #include "FourCC.h"
 #include "ArrayCount.h"

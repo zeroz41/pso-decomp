@@ -44,7 +44,6 @@
 #include "pso/render/RenderFadeState.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/BlobShadow.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/render_util.h"

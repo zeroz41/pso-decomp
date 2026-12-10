@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecZonde.h"
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"

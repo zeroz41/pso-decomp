@@ -46,7 +46,6 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/font/TFontSmallTask.h"

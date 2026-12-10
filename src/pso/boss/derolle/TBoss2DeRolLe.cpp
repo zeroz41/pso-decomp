@@ -63,7 +63,6 @@ struct NJS_OBJECT;
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 #include "pso/effect/TBreakUpMdl.h"

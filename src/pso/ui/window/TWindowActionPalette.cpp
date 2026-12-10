@@ -20,7 +20,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/ScreenQuadDraw.h>
 #include <stddef.h>

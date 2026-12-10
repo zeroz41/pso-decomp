@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 

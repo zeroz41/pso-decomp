@@ -18,7 +18,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"

@@ -28,7 +28,7 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 

@@ -6,7 +6,6 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/task/TObject.h"

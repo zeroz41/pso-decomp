@@ -48,7 +48,6 @@
 
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaTexture.h"

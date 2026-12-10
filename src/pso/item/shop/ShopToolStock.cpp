@@ -6,7 +6,7 @@
 #include "pso/item/shop/ShopPool.h"
 #include "pso/item/TItemData.h"
 #include "pso/network/TLobby.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/memory.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/technique/TechniqueId.h"

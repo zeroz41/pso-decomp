@@ -9,7 +9,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"

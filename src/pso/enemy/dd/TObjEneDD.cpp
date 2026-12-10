@@ -80,7 +80,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/network/TProtocol.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "ArrayCount.h"

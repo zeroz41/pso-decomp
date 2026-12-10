@@ -47,7 +47,6 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"

@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/PhotonBlast.h"

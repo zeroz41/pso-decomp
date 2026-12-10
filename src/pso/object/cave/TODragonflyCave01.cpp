@@ -19,7 +19,7 @@
 #include "pso/map/FloorArea.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
 #include "AngleUnits.h"

@@ -25,7 +25,6 @@
 #include "pso/ui/window/WindowTextDraw.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/AngleLookup.h>
 #include "pso/ui/window/TWindowSubComCard.h"

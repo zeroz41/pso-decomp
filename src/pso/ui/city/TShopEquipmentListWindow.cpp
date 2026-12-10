@@ -25,7 +25,7 @@
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/shop/ShopWeaponStock.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/item/item_create.h"
 #include "pso/item/TItemIdCounters.h"

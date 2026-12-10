@@ -69,7 +69,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/audio/MusicControl.h"
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
