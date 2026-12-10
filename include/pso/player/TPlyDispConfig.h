@@ -12,6 +12,7 @@ class TObjPlayer;
 class ActionPalette {
 public:
     ActionPalette();
+    ~ActionPalette();
     // Shows bank 0 and clears every tag.
     void init();
     void bswap();
