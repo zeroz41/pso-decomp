@@ -1,5 +1,4 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#include "pso/system/data/pso_date.h"
 #include "pso/system/save/CardFileInfo.h"
 #include <stdio.h>
 #include <string.h>
