@@ -13,7 +13,6 @@
 #include "pso/boss/darkfalz/TBoss4Uro.h"
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TBoss4ZakoDraw.h"
-#include "pso/boss/darkfalz/TBoss4ZakoDrawBuffer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjActionHelpers.h"
