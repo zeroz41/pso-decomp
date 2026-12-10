@@ -8,8 +8,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include "pso/system/ControllerInputState.h"
-#include "pso/quest/challenge/TChallenge4PResult.h"
-#include "pso/player/TObjPlayer.h"
 #include "AngleUnits.h"
 
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";
@@ -82,15 +80,3 @@ void TAdFloorLoadCamGC::run_task() {
 }
 
 void TAdFloorLoadCamGC::render() {}
-
-void set_player_hold_flag(TObjPlayer *player) {
-    player->state_flags |= 0x40000000;
-}
-
-void clear_player_hold_flag(TObjPlayer *player) {
-    player->state_flags &= ~0x40000000;
-}
-
-s32 TChallenge4PResult::get_slot_index() {
-    return slot_index;
-}

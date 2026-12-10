@@ -5,8 +5,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 
-struct TObjPlayer;
-
 struct TAdFloorLoadCamGC : public TObject {
     TAdFloorLoadCamGC(TObject *parent, s32 mode);
     virtual ~TAdFloorLoadCamGC();
@@ -21,8 +19,5 @@ struct TAdFloorLoadCamGC : public TObject {
 };
 
 LAYOUT_ASSERT(TAdFloorLoadCamGC_size, sizeof(TAdFloorLoadCamGC) == 0x4C);
-
-void clear_player_hold_flag(TObjPlayer *player);
-void set_player_hold_flag(TObjPlayer *player);
 
 #endif
