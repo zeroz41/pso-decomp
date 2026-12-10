@@ -119,7 +119,6 @@ void set_cursor_palette_mode(gc_tag *tag, u8 mode);
 void load_target_cursor_models(void);
 void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
-s32 is_active_channel_matching(LockOnActionSlot *slot, u8 mode, u8 tag_slot);
 s32 is_channel_active(const gc_tag *tag);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
 void set_action_channel_inactive(gc_tag *tag);

@@ -910,9 +910,9 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist) {
     return 1;
 }
 
-s32 is_active_channel_matching(LockOnActionSlot *slot, u8 mode, u8 tag_slot) {
-    if (is_channel_active(&slot->palette_tag)) {
-        return matches_action_palette_tag(&slot->palette_tag, mode, tag_slot);
+s32 LockOnActionSlot::is_active_channel_matching(u8 mode, u8 tag_slot) {
+    if (is_channel_active(&palette_tag)) {
+        return matches_action_palette_tag(&palette_tag, mode, tag_slot);
     }
     return 0;
 }

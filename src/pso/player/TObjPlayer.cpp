@@ -3572,7 +3572,7 @@ LockOnActionSlot *TObjPlayer::find_palette_lockon_slot() {
     }
     cursor = lock_on_cursor->action_slots;
     for (i = 0; i < ARRAY_COUNT(lock_on_cursor->action_slots); i++) {
-        if (is_active_channel_matching(cursor, action_palette_state.get_mode(), action_palette_state.get_slot())) {
+        if (cursor->is_active_channel_matching(action_palette_state.get_mode(), action_palette_state.get_slot())) {
             return cursor;
         }
         cursor++;

@@ -138,6 +138,8 @@ public:
     s32 quick_sort_partition(TargetCursorRecord *a, s32 lo, s32 hi);
     void store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst);
     s32 get_body_exclude_mask();
+    // Whether the slot's action channel is on and its palette tag is mode/tag_slot.
+    s32 is_active_channel_matching(u8 mode, u8 tag_slot);
     int is_active();
     u8 get_palette_slot();
     u8 get_cursor_palette_mode();
