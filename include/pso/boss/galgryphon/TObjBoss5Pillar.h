@@ -41,7 +41,7 @@ struct TObjBoss5Pillar : public TObject {
 
 LAYOUT_ASSERT(TObjBoss5Pillar_size, sizeof(TObjBoss5Pillar) == 0x4C);
 
-void pillar_update_stub();
-void pillar_forward_stub();
+void free_pillar_stub();
+void load_pillar_stub();
 
 #endif

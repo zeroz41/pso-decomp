@@ -13,7 +13,7 @@ void load_gryphon_area_objects() {
     load_boss5_common_assets();
     TObjBoss5PillarDemo::update_active_pillar();
     load_gryphon_area_objects_stub();
-    TObjBoss5PillarCtrl::forward_pillar_2B710();
+    TObjBoss5PillarCtrl::load_resources();
     load_pillar_demo_stub();
     boss5_ctrl_instance = NULL;
 }
@@ -24,7 +24,7 @@ void free_gryphon_area_objects() {
         boss5_ctrl_instance = NULL;
     }
     free_pillar_demo_stub();
-    TObjBoss5PillarCtrl::update_pillar();
+    TObjBoss5PillarCtrl::free_resources();
     free_gryphon_area_objects_stub();
     clear_pillar_target_refs();
     free_boss5_common_assets();

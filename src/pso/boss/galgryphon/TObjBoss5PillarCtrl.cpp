@@ -18,12 +18,12 @@ void TObjBoss5Pillar::play_sound_once() {
     }
 }
 
-void TObjBoss5PillarCtrl::forward_pillar_2B710() {
-    pillar_forward_stub();
+void TObjBoss5PillarCtrl::load_resources() {
+    load_pillar_stub();
 }
 
-void TObjBoss5PillarCtrl::update_pillar() {
-    pillar_update_stub();
+void TObjBoss5PillarCtrl::free_resources() {
+    free_pillar_stub();
 }
 
 TObjBoss5PillarCtrl *TObjBoss5PillarCtrl::create(TObject *parent) {
