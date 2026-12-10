@@ -3493,7 +3493,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/collision/TOSymbolchatColli.cpp": "149",
             "src/pso/player/TObjPlayer.cpp": "6246",
             "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
-            "src/pso/ui/charcreate/TCharaMaking.cpp": "117",
+            "src/pso/ui/charcreate/TCharaMaking.cpp": "116",
             "src/pso/ui/city/TCheckRoomSequence.cpp": "886",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 612 1260 1286",
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",

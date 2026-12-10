@@ -4,7 +4,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/ui/charcreate/CreationInput.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
-#include "pso/ui/charcreate/CharacterCreationModels.h"
+#include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"

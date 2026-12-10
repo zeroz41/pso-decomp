@@ -15,7 +15,6 @@
 #include "pso/camera/TCamCharaMake.h"
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/ui/charcreate/TObjCMAutoMkData.h"
-#include "pso/ui/charcreate/CharacterCreationModels.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/ui/charcreate/TChCrEffCtrlPl.h"

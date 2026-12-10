@@ -1,6 +1,6 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CreationMotion.h"
-#include "pso/ui/charcreate/CharacterCreationModels.h"
+#include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/player/PlayerClassFlags.h"
 
 s32 creation_motion_group(CharacterAppearanceFields *character) {
