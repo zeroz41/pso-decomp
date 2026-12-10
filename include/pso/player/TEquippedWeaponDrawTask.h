@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
+#include <stddef.h>
 
 // Draws the equipped weapons TItemWeapon::render_equipped queues (WEAPON_FLAG_DEFERRED_DRAW) in two
 // draw-list passes, and scrolls the texture of drop model 5 each frame.
@@ -27,5 +28,26 @@ public:
 };
 
 LAYOUT_ASSERT(TEquippedWeaponDrawTask_size, sizeof(TEquippedWeaponDrawTask) == 0x1C);
+
+// The item ids queued for a deferred draw (equipped_weapon_draw_queue, player_item_id_list) and the render state
+// saved around a faded draw; create_queue and destroy_queue own the weapon queue.
+struct EquippedItemDrawQueue {
+    u32 saved_model_render_flags;
+    u32 saved_chunk_polygon_flags_and_mask;
+    u32 saved_chunk_polygon_flags_or_mask;
+    NJS_ARGB saved_model_material_color;
+    NJS_ARGB saved_fade_color;
+    f32 fade_alpha;
+    u32 item_ids[32];
+    s32 count;
+
+    EquippedItemDrawQueue();
+    void reset();
+    void push(s32 id);
+};
+
+LAYOUT_ASSERT(EquippedDrawIdsOffset, offsetof(EquippedItemDrawQueue, item_ids) == 0x30);
+LAYOUT_ASSERT(EquippedDrawCountOffset, offsetof(EquippedItemDrawQueue, count) == 0xB0);
+LAYOUT_ASSERT(EquippedDrawQueueSize, sizeof(EquippedItemDrawQueue) == 0xB4);
 
 #endif
