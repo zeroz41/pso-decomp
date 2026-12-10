@@ -915,7 +915,6 @@ pso/effect/particle/TParticleVacuum.cpp
 pso/effect/particle/TEffSunShine.cpp
 pso/effect/particle/TParticleCtrl.cpp
 pso/effect/particle/TParticleBehaiv.cpp
-pso/effect/particle/ParticleCtrlHandle.cpp
 pso/effect/particle/EffectRender.cpp
 pso/effect/particle/ParticleDefinition.cpp
 pso/effect/particle/TEffIndFramePoly.cpp
@@ -1348,7 +1347,6 @@ pso/player/TObjPlayer.cpp
 pso/player/PlayerTrapCounts.cpp
 pso/player/TObjPlayerActions.cpp
 pso/player/PlayerAttackController.cpp
-pso/player/CountdownTimer.cpp
 pso/player/DamageStatSlot.cpp
 pso/player/TObjEndingPlayer.cpp
 pso/player/PlayerClassParams.cpp
