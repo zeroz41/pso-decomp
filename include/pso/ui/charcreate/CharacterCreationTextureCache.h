@@ -2,7 +2,6 @@
 #define PSO_UI_CHARCREATE_CHARACTERCREATIONTEXTURECACHE_H
 #include "types.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/ui/charcreate/CharacterShape.h"
 #include <stddef.h>
 
 struct CharacterAppearanceFields;
@@ -59,11 +58,6 @@ LAYOUT_ASSERT(CreationTextureCacheEntry_head, offsetof(CreationTextureCacheEntry
 LAYOUT_ASSERT(CreationTextureCacheEntry_body, offsetof(CreationTextureCacheEntry, body_textures) == 0x2F8);
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,
                                    CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance);
-extern CreationHeadModelStates creation_head_shape_destination;
-extern CreationHeadModelStates creation_head_shape_samples[7];
-extern CreationBodyModelStates creation_body_shape_destination;
-extern CreationBodyModelStates creation_body_shape_samples[7];
-extern CreationShapeBlend creation_shape_blend;
 extern CreationTextureCacheEntry creation_texture_cache[CREATION_TEXTURE_CACHE_CAPACITY];
 s32 count_remaining_slots();
 s32 has_matching_entry(CharacterAppearanceFields *character);

@@ -63,6 +63,41 @@ LAYOUT_ASSERT(CharacterPreviewModels_body_samples_offset, offsetof(CharacterPrev
 void bind_character_preview_models(const CharacterPreviewModels *models);
 void get_sorted_character_proportion_samples(f32 *point, s32 *samples);
 
+// The model node tables make_node_flag_table fills for the shown model and for each shape sample.
+struct CreationHeadModelStates {
+    NodeFlagEntry nodes[5];
+};
+
+struct CreationBodyModelStates {
+    NodeFlagEntry nodes[65];
+};
+
+LAYOUT_ASSERT(CreationHeadModelStates_size, sizeof(CreationHeadModelStates) == 0x28);
+LAYOUT_ASSERT(CreationBodyModelStates_size, sizeof(CreationBodyModelStates) == 0x208);
+
+struct CreationShapePoint {
+    f32 width, height;
+};
+
+struct CreationShapeTriangle {
+    s32 sample[3];
+};
+
+struct CreationShapeBlend {
+    s32 region;
+    f32 weights[3];
+    NodeFlagEntry *destination, *sources[3];
+};
+
+void reset_creation_body_shapes();
+void reset_creation_head_shapes();
+
+extern CreationHeadModelStates creation_head_shape_destination;
+extern CreationHeadModelStates creation_head_shape_samples[7];
+extern CreationBodyModelStates creation_body_shape_destination;
+extern CreationBodyModelStates creation_body_shape_samples[7];
+extern CreationShapeBlend creation_shape_blend;
+
 s32 is_char_select_active();
 
 #endif

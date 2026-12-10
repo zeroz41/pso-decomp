@@ -12,7 +12,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
-#include "pso/ui/charcreate/CharacterShape.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/effect/particle/TParticleCtrl.h"
