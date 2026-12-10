@@ -2666,7 +2666,7 @@ s32 TObjPlayer::find_inventory_item_id(s8 kind, s8 group) {
 }
 
 s32 TWindowSubItem::is_usable(TObjPlayer *player) {
-    if ((player->is_action_active() != 0U) || !player->test_action_mask(0x43001E) ||
+    if ((player->is_action_active() != 0) || !player->test_action_mask(0x43001E) ||
         player->test_actor_flags(ACTOR_STATUS_FREEZE) || player->check_player_flag1()) {
         return 0;
     }
@@ -3908,7 +3908,7 @@ void TObjPlayer::apply_material_color_override() {
 }
 
 void TObjPlayer::clear_action_flag() {
-    if (!is_count_positive(&this->inventory_objects->list.count) && (this->is_action_active() != 0U)) {
+    if (!is_count_positive(&this->inventory_objects->list.count) && (this->is_action_active() != 0)) {
         this->clear_action_active_flag();
         send_release_hold(this);
     }
@@ -5872,6 +5872,7 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
     TObjPlayer *player;
     u16 owner;
     TObjBase *source;
+    TObjPlayer *victim_player = static_cast<TObjPlayer *>(victim);
     if (is_technique_ready()) {
         source = attacker;
         if (source->has_name(TOMineTrap::class_name) &&
@@ -5880,10 +5881,10 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
         }
         if (!static_cast<TObjColli *>(source)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
             if (victim->is_locally_controlled()) {
-                accumulate_damage_stats(&static_cast<TObjPlayer *>(victim)->battle_score.damage_taken, source, damage);
+                accumulate_damage_stats(&victim_player->battle_score.damage_taken, source, damage);
             }
         } else if (victim->is_locally_controlled() && (victim == NULL || !victim->is_remotely_controlled())) {
-            accumulate_damage_stats(&static_cast<TObjPlayer *>(victim)->battle_score.damage_taken, source, damage);
+            accumulate_damage_stats(&victim_player->battle_score.damage_taken, source, damage);
             if (source->get_entity_id() != victim->get_entity_id()) {
                 player = get_player_by_client_id(source->get_entity_id());
                 if (player != NULL) {

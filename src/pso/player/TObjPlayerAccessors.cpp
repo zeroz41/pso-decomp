@@ -224,7 +224,7 @@ void TObjPlayer::clear_action_active_flag() {
     this->state_flags &= ~0x2;
 }
 
-int TObjPlayer::is_action_active() {
+u32 TObjPlayer::is_action_active() {
     return (this->state_flags & 0x2) != 0;
 }
 

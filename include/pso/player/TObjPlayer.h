@@ -1288,7 +1288,7 @@ struct TObjPlayer : public TObjAction {
     s32 can_use_camera_field();
     void init_parts();
     u16 get_action_palette_entry(s32 index);
-    int is_action_active();
+    u32 is_action_active();
     u8 get_battle_mode();
     u8 get_class_flag_1();
     u8 get_def_materials_used();
