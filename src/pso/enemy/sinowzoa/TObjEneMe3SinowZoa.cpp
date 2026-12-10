@@ -715,9 +715,9 @@ void TObjEneMe3SinowZoa::state_reset(s32 mode) {
         }
         set_intangible();
         this->behavior_flags |= 2;
-        this->behavior_flags &= 0xFFEFFFFA;
+        this->behavior_flags &= ~0x100005;
         if (check_v2_mode()) {
-            this->behavior_flags &= 0xFFFEFFFF;
+            this->behavior_flags &= ~0x10000;
         }
         this->state_step = 0;
         VecCopy(&position, &home_position);
@@ -798,7 +798,7 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
         this->requested_action = 9;
         this->set_next_mode(MODE_WAIT);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->state_step = 0;
         this->state_timer = 0;
         this->state_values[0] = 0.0f;
@@ -877,7 +877,7 @@ void TObjEneMe3SinowZoa::state_reveal(s32 mode) {
         this->requested_action = 0;
         set_next_mode(MODE_APPEAR);
         this->set_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->state_step = 0;
         this->state_timer = 0;
         break;
@@ -1000,7 +1000,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         this->requested_action = 10;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->destination_distance = 300.0f;
         this->move_speed = sinow_zoa_movement_params[this->kind_index]->walk_speed;
         this->state_values[0] = 0.0f;
@@ -1046,7 +1046,7 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
         this->requested_action = 6;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->behavior_flags |= 0x10000;
         this->state_step = F_ATTACK_STEP_BLEND_IN;
         this->move_speed = 0.0f;
@@ -1191,7 +1191,7 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
         this->requested_action = 7;
         this->set_next_mode(MODE_WARP);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->behavior_flags |= 0x10000;
         this->behavior_flags |= 0x40000;
         this->clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
@@ -1282,7 +1282,7 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         zero = 0;
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->attack_count = zero;
         this->state_step = BACKSTEP_STEP_DONE;
         if (this->acquire_target(200.0f) != 0) {
@@ -1444,7 +1444,7 @@ void TObjEneMe3SinowZoa::state_wait(s32 mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
         set_next_mode(MODE_WAIT);
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->set_intangible();
         this->attack_count = 0;
         this->state_step = 0;
@@ -1515,7 +1515,7 @@ void TObjEneMe3SinowZoa::state_knockback(s32 mode) {
         this->advance_animation();
         this->set_active();
         play_sound_effect(0x4003A82D, &this->position, 0, 0);
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
@@ -1554,7 +1554,7 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
         this->requested_action = 5;
         this->refresh_and_send_entity_flags();
         this->disable_body_collision();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->state_step = DEATH_STEP_FALL_DOWN;
         break;
     case ENEMY_STATE_UPDATE:
@@ -1981,7 +1981,7 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
         this->requested_action = 10;
         this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF8;
+        this->behavior_flags &= ~0x100007;
         this->behavior_flags |= 0x10000;
         this->enemy_copy_target_destination();
         this->state_step = CAST_BARTA_STEP_AIM;

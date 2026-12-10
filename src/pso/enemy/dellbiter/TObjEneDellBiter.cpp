@@ -750,7 +750,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(STATE_WALK);
-        flags &= 0xFFFFFFFE;
+        flags &= ~1;
         flags |= 2;
         this->set_intangible();
         fade.reset_obstruction_fade();
@@ -883,7 +883,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(STATE_WAIT);
-        flags &= 0xFFFFFFF8;
+        flags &= ~7;
         this->set_intangible();
         state_timer = WAIT_STEP_WAIT_FOR_TARGET;
         step = 0;
@@ -933,7 +933,7 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
         this->requested_action = 1;
         this->set_next_mode(STATE_WALK);
         this->clear_intangible();
-        flags &= 0xFFFFFFF8;
+        flags &= ~7;
         state_timer = WALK_STEP_WALK;
         return;
     case ENEMY_STATE_DECIDE:
@@ -1101,7 +1101,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->set_next_mode(STATE_WALK);
-        flags &= 0xFFFFFFFC;
+        flags &= ~3;
         flags |= 4;
         clear_pointer_buffer(attack_history);
         saver->clear_segments();
@@ -1164,7 +1164,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
         this->set_next_mode(STATE_WALK);
-        flags &= 0xFFFFFFFC;
+        flags &= ~3;
         flags |= 4;
         state_timer = HOWL_STEP_HOWL;
         return;
@@ -1218,7 +1218,7 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
         this->set_next_mode(STATE_WALK);
-        flags &= 0xFFFFFFFC;
+        flags &= ~3;
         flags |= 4;
         state_timer = CHANGE_STEP_CHANGE;
         return;
@@ -1263,7 +1263,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(STATE_WALK);
-        flags &= 0xFFFFFFFC;
+        flags &= ~3;
         flags |= 4;
         state_timer = LASER_STEP_PICK_TARGET;
         step = 0;
@@ -1379,7 +1379,7 @@ void TObjEneDellBiter::update_death_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
-        flags &= 0xFFFFFFFC;
+        flags &= ~3;
         flags |= 2;
         this->disable_body_collision();
         refresh_and_send_entity_flags();

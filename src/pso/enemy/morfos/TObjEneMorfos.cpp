@@ -532,7 +532,7 @@ void TObjEneMorfos::state_appear(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         set_next_mode(STATE_WALK);
         texture_scroll = 0;
         step = APPEAR_STEP_WAIT_FOR_TARGET;
@@ -605,7 +605,7 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->set_next_mode(STATE_FADE_OUT);
         step = FADE_OUT_STEP_WAIT_FOR_TARGET;
         counter = 0;
@@ -660,7 +660,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->set_next_mode(STATE_WALK);
         step = 0;
         target_angle = 0;
@@ -753,7 +753,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
     switch (ev) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->set_next_mode(STATE_BEAM);
         if (this->enemy_has_live_target() != 0) {
             this->target_angle =
@@ -978,7 +978,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->set_next_mode(STATE_ATTACK);
         step = ATTACK_STEP_TURN;
         this->counter = 0;
@@ -1049,7 +1049,7 @@ void TObjEneMorfos::state_patrol(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         set_next_mode(STATE_PATROL);
         step = 0;
         this->target_angle = (this->rotation.y + 0x3800);
@@ -1079,7 +1079,7 @@ void TObjEneMorfos::state_damage(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 3;
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->advance_animation();
         this->set_active();
         return;
@@ -1118,7 +1118,7 @@ void TObjEneMorfos::state_death(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->clear_intangible();
-        morfos_flags &= 0xFFFFFFF8;
+        morfos_flags &= ~7;
         this->advance_animation();
         this->refresh_and_send_entity_flags();
         this->accum = (f32)texture_scroll;

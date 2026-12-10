@@ -548,7 +548,7 @@ void TObjEneMe1Gee::spawn_members() {}
 
 s32 TObjEneMe1Gee::check_retreat_trigger() {
     if (this->status_flags & 0x40) {
-        this->status_flags &= 0xFFFFFFBF;
+        this->status_flags &= ~0x40;
         this->transition_enemy_state(STATE_VANISH);
         return 1;
     }
@@ -836,7 +836,7 @@ void TObjEneMe1Gee::state_appear(s32 msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         set_next_mode(STATE_HOVER);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->set_intangible();
         this->actorFlags = (this->actorFlags & 0xFEFFFFFF);
         this->fade_mode = FADE_OUT;
@@ -867,8 +867,8 @@ void TObjEneMe1Gee::state_high_appear(s32 mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(STATE_HOVER);
-        this->status_flags &= 0xFFBFFFFF;
-        this->status_flags &= 0xFFF7FFFF;
+        this->status_flags &= ~0x400000;
+        this->status_flags &= ~0x80000;
         this->actorFlags |= 0x01000000;
         this->set_intangible();
         this->fade_mode = FADE_OUT;
@@ -913,7 +913,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         set_next_mode(STATE_HOVER);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags &= 0xFEFFFFFF;
         this->fade_mode = FADE_OUT;
@@ -921,7 +921,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (this->status_flags & 1) {
-                this->status_flags &= 0xFFFFFFFE;
+                this->status_flags &= ~1;
                 this->transition_enemy_state(STATE_ACTIVATE);
             } else if (this->enemy_has_live_target() != 0) {
                 this->transition_enemy_state(STATE_ACTIVATE);
@@ -953,7 +953,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(STATE_ACTIVATE);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags &= 0xFEFFFFFF;
         this->core_color.r = gee_formation_reset_vec4.r;
@@ -1020,7 +1020,7 @@ void TObjEneMe1Gee::state_rise(s32 msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         set_next_mode(STATE_RISE);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags |= 0x01000000;
         return;
@@ -1047,7 +1047,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         set_next_mode(STATE_FORMATION);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags |= 0x01000000;
         this->stage = FORMATION_STAGE_WAIT;
@@ -1425,7 +1425,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(STATE_ORBIT);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->attack_count = 0;
         this->stage = ORBIT_STAGE_CIRCLE;
@@ -1516,7 +1516,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(STATE_REGROUP);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->set_intangible();
         if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
@@ -1623,7 +1623,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
         this->requested_action = 0;
         this->set_next_mode(STATE_VANISH);
         this->set_intangible();
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->actorFlags |= ACTOR_FLAG_DEAD;
         if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
@@ -1648,7 +1648,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         set_next_mode(STATE_RETURN_HOME);
-        this->status_flags &= 0xFFBFFFFF;
+        this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->stage = RETURN_HOME_STAGE_WAIT;
         return;

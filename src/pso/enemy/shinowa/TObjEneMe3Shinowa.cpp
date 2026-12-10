@@ -678,9 +678,9 @@ void TObjEneMe3Shinowa::action(s32 mode) {
         set_next_mode(MODE_FADE_APPEAR);
         set_intangible();
         behavior_flags |= 2;
-        behavior_flags &= 0xFFFFFFFE;
+        behavior_flags &= ~1;
         if (check_v2_mode()) {
-            behavior_flags &= 0xFFFCFFFF;
+            behavior_flags &= ~0x30000;
         }
         state_step = 0;
         VecCopy(&position, &home_position);

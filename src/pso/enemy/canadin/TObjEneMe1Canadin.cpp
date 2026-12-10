@@ -531,13 +531,13 @@ void TObjEneMe1Canadin::spawn_members() {}
 
 s32 TObjEneMe1Canadin::check_retreat_trigger() {
     if (status_flags & 0x20) {
-        status_flags &= 0xFFFFFFDF;
+        status_flags &= ~0x20;
         transition_enemy_state(STATE_SELF_DESTRUCT);
         pad_40c = 0;
         return 1;
     }
     if (status_flags & 0x40) {
-        status_flags &= 0xFFFFFFBF;
+        status_flags &= ~0x40;
         transition_enemy_state(STATE_VANISH);
         return 1;
     }
@@ -846,7 +846,7 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (status_flags & 1) {
-                status_flags &= 0xFFFFFFFE;
+                status_flags &= ~1;
                 transition_enemy_state(STATE_ACTIVATE);
             } else if (enemy_has_live_target() != 0) {
                 transition_enemy_state(STATE_ACTIVATE);
