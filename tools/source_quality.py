@@ -3455,7 +3455,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/render/AltModel.cpp": "22",
             "src/pso/system/MallocLoadFilePrc.cpp": "126 678",
             "src/pso/system/save/TSaveChCr.cpp": "139",
-            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "332",
+            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "331",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "210",
             "src/pso/ui/chat/TWindowChat.cpp": "469",
             "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "1055",

@@ -5,7 +5,6 @@
 #include "pso/ui/charcreate/TChCrLoadGmNjReq.h"
 #include "pso/ui/charcreate/TChCrLoadAfs.h"
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"
-#include "pso/ui/charcreate/CharacterPreviewModels.h"
 #include "pso/system/NinjaChunk.h"
 #include "pso/system/memory.h"
 #include "pso/player/TObjPlayer.h"

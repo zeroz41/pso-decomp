@@ -1,7 +1,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/memory.h"
-#include "pso/ui/charcreate/CharacterPreviewModels.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
