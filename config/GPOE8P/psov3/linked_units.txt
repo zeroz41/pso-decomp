@@ -1507,7 +1507,6 @@ pso/ui/TTitleMenu.cpp
 pso/ui/frontend/TAdTrialModemChkGC.cpp
 ntUtl.cpp
 pso/ui/frontend/TAdVIConfigGC.cpp
-pso/ui/frontend/TAdVIConfigGC_DefaultChoice.cpp
 pso/ui/frontend/TAdWarningBaseGC.cpp
 pso/ui/frontend/TAdYesNoBaseGC.cpp
 pso/quest/challenge/TChallenge4PItemSelect.cpp
