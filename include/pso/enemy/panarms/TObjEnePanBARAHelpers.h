@@ -35,11 +35,7 @@ void TObjEnePanBARA::set_random_action_timer(int minimum, int range) {
 }
 
 s32 TObjEnePanBARA::is_below_half_hp() {
-    u8 result = 0;
-    if (half_index == 0 && !partner->is_dying() && heal_called == 0 && hp <= split_hp / 2) {
-        result = 1;
-    }
-    return result;
+    return half_index == 0 && !partner->is_dying() && heal_called == 0 && hp <= split_hp / 2;
 }
 
 s32 TObjEnePanBARA::has_reached_partner() {
@@ -51,11 +47,7 @@ s32 TObjEnePanBARA::is_moving_to_partner() {
 }
 
 s32 TObjEnePanBARA::is_partner_newly_dead() {
-    u8 result = 0;
-    if (partner_death_seen == 0 && partner->is_dying()) {
-        result = 1;
-    }
-    return result;
+    return partner_death_seen == 0 && partner->is_dying();
 }
 
 s32 TObjEnePanBARA::is_calling_partner() {

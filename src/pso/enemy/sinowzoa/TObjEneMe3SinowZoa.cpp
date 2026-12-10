@@ -593,10 +593,7 @@ s32 TObjEneMe3SinowZoa::starts_stealthed() {
 }
 
 s32 TObjEneMe3SinowZoa::is_outside_visible_range() {
-    u8 r = 0;
-    if (parameters[0] < 1.0f || (parameters[0] >= 2.0f && parameters[0] < 3.0f))
-        r = 1;
-    return r;
+    return parameters[0] < 1.0f || (parameters[0] >= 2.0f && parameters[0] < 3.0f);
 }
 
 s32 TObjEneMe3SinowZoa::acquire_target(f32 range) {

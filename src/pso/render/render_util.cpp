@@ -498,11 +498,7 @@ s32 is_near_zero(f32 value) {
 }
 
 s32 vec_has_nonfinite(Vec *v) {
-    bool result = false;
-    if (is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z)) {
-        result = true;
-    }
-    return result;
+    return is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z);
 }
 
 void begin_constant_color_draw_argb(void *owner, f32 a, f32 r, f32 g, f32 b) {

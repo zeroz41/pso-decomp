@@ -46,11 +46,7 @@ s16 vj_remember_uncompressed(PppVjCompressionState *state, PppFrame **spp) {
 }
 
 static inline s32 vj_buffer_valid(PppFrame **src) {
-    s32 valid = 0;
-    if (src != NULL && *src != NULL) {
-        valid = 1;
-    }
-    return valid;
+    return src != NULL && *src != NULL;
 }
 static inline s32 vj_read_byte(PppFrame **src) {
     if (ppp_buffer_read(src, vj_byte_buffer, 1) != 1) {

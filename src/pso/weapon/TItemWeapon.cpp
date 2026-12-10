@@ -546,11 +546,7 @@ s32 TItemWeapon::get_attack_stage() {
 }
 
 s32 TItemWeapon::is_active_in_game() {
-    u8 active = 0;
-    if (owner != NULL && get_mode() == ITEM_MODE_EQUIPPED) {
-        active = 1;
-    }
-    return active;
+    return owner != NULL && get_mode() == ITEM_MODE_EQUIPPED;
 }
 
 s32 add_weapon_grind(TItemWeapon *weapon, u8 amount) {

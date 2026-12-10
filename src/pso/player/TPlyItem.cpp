@@ -1141,9 +1141,5 @@ int TAdSinglePlyChrSelectGC::get_game_mode() {
 }
 
 s32 TItemData::is_frame() {
-    bool result = false;
-    if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_FRAME) {
-        result = true;
-    }
-    return result;
+    return data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_FRAME;
 }

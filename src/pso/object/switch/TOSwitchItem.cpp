@@ -13,11 +13,7 @@
 const char *switch_item_class_name = "TOSwitchItem";
 
 s32 TItem::is_unit() {
-    u8 result = 0;
-    if (item_type == ITEM_TYPE_ARMOR && item_group == ARMOR_GROUP_UNIT) {
-        result = 1;
-    }
-    return result;
+    return item_type == ITEM_TYPE_ARMOR && item_group == ARMOR_GROUP_UNIT;
 }
 
 TOSwitchItem::TOSwitchItem(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {

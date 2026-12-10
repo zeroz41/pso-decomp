@@ -2129,25 +2129,11 @@ f32 TBoss1Dragon::clamp_step_in_radius(f32 dir_x, f32 dir_z, f32 step) {
 }
 
 s32 TBoss1Dragon::check_attack_ready() {
-    u8 ready;
-
-    ready = 0;
-    if ((this->controlTimer >= 150) &&
-        (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
-        ready = 1;
-    }
-    return ready;
+    return controlTimer >= 150 && filter_input_flags(controller_input->pressed_buttons, BUTTON_X) != 0;
 }
 
 s32 TBoss1Dragon::check_can_attack() {
-    u8 can_attack;
-
-    can_attack = 0;
-    if ((this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) &&
-        this->is_secondary_sequence()) {
-        can_attack = 1;
-    }
-    return can_attack;
+    return filter_input_flags(controller_input->pressed_buttons, BUTTON_X) != 0 && is_secondary_sequence();
 }
 
 void TBoss1Dragon::updateFacingPosition() {
