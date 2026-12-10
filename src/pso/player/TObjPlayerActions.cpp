@@ -29,7 +29,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/technique/TechniqueParams.h"

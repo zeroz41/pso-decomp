@@ -57,7 +57,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/ui/font/TFontSmallHelp.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TMainTask.h"

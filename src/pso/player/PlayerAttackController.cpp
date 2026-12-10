@@ -9,7 +9,6 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/system/task/TObject.h"

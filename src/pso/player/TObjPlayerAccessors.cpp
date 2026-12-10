@@ -32,7 +32,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/player/TPlayerReadyCallback.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TPlayerLobbyMarker.h"
 #include "pso/ui/frontend/TAdRicoRing.h"
 #include "pso/ui/window/TWindowActionPalette.h"
