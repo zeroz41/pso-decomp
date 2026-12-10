@@ -301,7 +301,7 @@ void TObjEneRe4Bit::call_vt_90_91() {
     enable_body_collision();
 }
 
-void TObjEneRe4Bit::set_flag3cc_bit2000() {
+void TObjEneRe4Bit::skip_next_action_update() {
     behavior_flags |= 0x2000;
 }
 

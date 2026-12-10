@@ -322,7 +322,7 @@ struct TBoss6Type2 : public TObjEnemy {
     // Node 11: where create_flow_soul spawns the flow souls and where they drift back to without a player.
     void get_flow_soul_origin(Vec *out);
     void get_push_points(Vec *first, Vec *second);
-    void copy_pos_59c(Vec *out);
+    void get_first_node_position(Vec *out);
     void apply_damage(s32 diff);
     s32 get_rotation_timer();
     s32 count_matching_values(s32 action, s32 depth);

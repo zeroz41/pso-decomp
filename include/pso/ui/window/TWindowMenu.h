@@ -89,7 +89,8 @@ struct TWindowMenu : public TWindowAddition {
     void ensure_scroll_bar();
     void set_scroll_target(f32 width, f32 max_height);
     void update_scroll_target_position();
-    void set_flag70_bit100();
+    // Flag 0x100: add_text_entry shows each entry added afterwards whole at once (reveal_all).
+    void set_reveal_all_entries();
     void set_silent_cancel();
     void clear_cancelled();
     void align_menu_entry_positions();

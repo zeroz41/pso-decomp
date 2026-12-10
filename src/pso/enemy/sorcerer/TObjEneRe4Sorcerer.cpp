@@ -309,7 +309,7 @@ void TObjEneRe4Sorcerer::run_task() {
     } else {
         for (i = 0; i < 2; i++) {
             if ((p = find_entity_by_id(bit_ids[i])) != NULL) {
-                ((TObjEneRe4Bit *)p)->set_flag3cc_bit2000();
+                ((TObjEneRe4Bit *)p)->skip_next_action_update();
             }
         }
     }

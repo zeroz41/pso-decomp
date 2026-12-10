@@ -698,7 +698,7 @@ void TBoss6Type2::apply_damage(s32 diff) {
 
 void TBoss6Type2::on_mag_dead() {}
 
-void TBoss6Type2::copy_pos_59c(Vec *out) {
+void TBoss6Type2::get_first_node_position(Vec *out) {
     VecCopy(out, &node_positions[0]);
 }
 

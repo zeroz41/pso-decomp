@@ -45,7 +45,7 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, GuildCa
     card_slots = NULL;
     this->card_count = card_count;
     this->empty_message = empty_message;
-    set_flag70_bit100();
+    set_reveal_all_entries();
     set_selected_index(0);
     refresh_page();
     set_flag70_bit10();
@@ -64,7 +64,7 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position) : TWind
     card_slots = TWindowSubComCard::get_card_entry(0);
     card_count = GUILD_CARD_SLOT_COUNT;
     empty_message = 0;
-    set_flag70_bit100();
+    set_reveal_all_entries();
     set_selected_index(0);
     refresh_page();
     set_flag70_bit10();

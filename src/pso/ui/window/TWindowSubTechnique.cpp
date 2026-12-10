@@ -143,7 +143,7 @@ TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
         create_titled_window_menu(get_window_layout_position(19), 5,
                                   TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUES_TITLE), playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 1));
-    titled_window_menu->set_flag70_bit100();
+    titled_window_menu->set_reveal_all_entries();
     titled_window_menu->set_flag70_bit10();
     return titled_window_menu;
 }
@@ -155,7 +155,7 @@ TWindowMenu *TWindowSubTechnique::open_menu() {
         create_titled_window_menu(get_window_layout_position(18), 5,
                                   TWindowSubStatusDisp::get_message_10(TEXT_MENU_TYPE_TITLE), this->playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 0));
-    titled_window_menu->set_flag70_bit100();
+    titled_window_menu->set_reveal_all_entries();
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_SIMPLE_ATTACK), 6,
                                        0);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_NORMAL_ATTACK), 6,

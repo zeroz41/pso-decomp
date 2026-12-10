@@ -806,7 +806,7 @@ void TBoss6Mag::push_out_from_target() {
     if (owner == NULL) {
         return;
     }
-    owner->copy_pos_59c(&a);
+    owner->get_first_node_position(&a);
     VecCopy(&b, &position);
     subtract_vector(&b, &a);
     len = vector_length(&b);

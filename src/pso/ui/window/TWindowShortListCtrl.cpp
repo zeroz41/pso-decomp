@@ -336,7 +336,7 @@ TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, con
     window_menu = create_window_menu(position, 0x13, client_id);
     window_menu->set_flag70_bit10();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
-    window_menu->set_flag70_bit100();
+    window_menu->set_reveal_all_entries();
     refresh_technique_rows(window_menu, list_position);
     return window_menu;
 }
