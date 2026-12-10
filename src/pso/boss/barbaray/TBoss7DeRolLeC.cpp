@@ -1515,13 +1515,14 @@ s32 TBoss7DeRolLeC::should_start_death() {
 }
 
 void TBoss7DeRolLeC::start_death_sequence() {
-    if (mode == MODE_DEATH || mode == MODE_DESPAWN) {
-    } else if (mode == MODE_TENTACLE_ATTACK_AT_0 || mode == MODE_TENTACLE_ATTACK_AT_2) {
-        advance_action_sequence();
-    } else if (mode == MODE_ROLL_DIVE_AT_0 || mode == MODE_ROLL_DIVE_AT_2) {
-        set_state_and_send(MODE_DEATH);
-    } else {
-        set_state_and_send(MODE_DEEP_SINK);
+    if (mode != MODE_DEATH && mode != MODE_DESPAWN) {
+        if (mode == MODE_TENTACLE_ATTACK_AT_0 || mode == MODE_TENTACLE_ATTACK_AT_2) {
+            advance_action_sequence();
+        } else if (mode == MODE_ROLL_DIVE_AT_0 || mode == MODE_ROLL_DIVE_AT_2) {
+            set_state_and_send(MODE_DEATH);
+        } else {
+            set_state_and_send(MODE_DEEP_SINK);
+        }
     }
 }
 

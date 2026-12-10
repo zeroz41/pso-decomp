@@ -337,7 +337,9 @@ u16 map_char_to_font_code(u16 c) {
         c--;
     }
     if (c < 0x9F) {
-    } else if (c < 0x8140) {
+        return c;
+    }
+    if (c < 0x8140) {
         c -= 0x1F;
     } else if (c < 0x824F) {
         c += 0x5EC0;
@@ -478,7 +480,9 @@ u32 calc_single_line_text_width(const char *s) {
         c = *s++;
         hi = c;
         if (c == '\n') {
-        } else if (c == ' ') {
+            continue;
+        }
+        if (c == ' ') {
             w += 9;
         } else {
             if ((c & 0xE0) == 0x80) {
