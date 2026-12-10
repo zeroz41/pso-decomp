@@ -410,7 +410,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[word_form_slot(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -466,7 +466,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[inflected_word_slot(k)]], buf,
                                                     &pos);
             }
         }
@@ -620,7 +620,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             } else if (id == WORD_SELECT_WORD_SHE) {
                 kind = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(id)]) {
+                switch (ws_word_form_index[word_form_slot(id)]) {
                 case 0:
                 default:
                     kind = 0;
@@ -691,7 +691,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     pp = &ws_word_form_lists[3];
                 }
-                append_word_select_word_with_number(src, id, ws_word_strings[pp->values[clamp_range_5FA_682(id)]], buf,
+                append_word_select_word_with_number(src, id, ws_word_strings[pp->values[inflected_word_slot(id)]], buf,
                                                     &pos);
             }
         } else if (src->ids[0] == WORD_SELECT_WORD_EVERYBODY) {
@@ -844,7 +844,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[word_form_slot(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -864,7 +864,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             s32 found;
             show_message_by_count(buf, &pos);
             k = src->ids[1];
-            switch (ws_spanish_prefix_categories[clamp_range_5FA_682(k)]) {
+            switch (ws_spanish_prefix_categories[inflected_word_slot(k)]) {
             case 0:
                 found = 1;
                 switch (mode) {
@@ -919,7 +919,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[inflected_word_slot(k)]], buf,
                                                     &pos);
             }
         }
@@ -1009,7 +1009,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         }
         if (n > 2) {
             show_message_by_count(buf, &pos);
-            switch (ws_word_form_index[clamp_range_2C9_552(src->ids[2])]) {
+            switch (ws_word_form_index[word_form_slot(src->ids[2])]) {
             case 1:
                 append_string(ws_word_strings[(0x19E4 / 4)], buf, &pos);
                 append_char(' ', buf, &pos);
@@ -2329,14 +2329,14 @@ void TWindowDD::append_prompt_newline(char *buf, s32 *pos) {
     *pos = p;
 }
 
-s32 TWindowDD::clamp_range_5FA_682(s16 id) {
+s32 TWindowDD::inflected_word_slot(s16 id) {
     if ((id >= 0x5FA) && (id <= 0x682)) {
         return id - 0x5FA;
     }
     return 0;
 }
 
-s32 TWindowDD::clamp_range_2C9_552(s16 id) {
+s32 TWindowDD::word_form_slot(s16 id) {
     if ((id >= 0x2C9) && (id <= 0x552)) {
         return id - 0x2C9;
     }

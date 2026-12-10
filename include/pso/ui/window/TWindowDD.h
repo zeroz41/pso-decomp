@@ -265,8 +265,10 @@ struct TWindowDD : public TObject {
     static s32 format_english_message(WordSelectMessage *words, char *text, u16 player);
     static s32 format_entry_text(WordSelectMessage *words, char *text);
     static void append_prompt_newline(char *buf, s32 *pos);
-    static s32 clamp_range_5FA_682(s16 id);
-    static s32 clamp_range_2C9_552(s16 id);
+    // The index of word id in the inflected-form lists (ids 0x5FA-0x682, 0 outside them).
+    static s32 inflected_word_slot(s16 id);
+    // The index of word id in ws_word_form_index (ids 0x2C9-0x552, 0 outside them).
+    static s32 word_form_slot(s16 id);
     static void show_message_by_count(char *buf, s32 *pos);
     static void maybe_scroll(char *buf, s32 *pos);
     static s32 count_chars_since_newline(const char *buf, s32 *pos);
