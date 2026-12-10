@@ -7786,18 +7786,9 @@ pso/ui/frontend/TAdScrollWinGC.cpp:
 	.sbss       start:0x805D6C68 end:0x805D6C70
 	.sdata2     start:0x805DF698 end:0x805DF6C4
 
-pso/render/MatchingModelVisit.cpp:
-	.text       start:0x80327844 end:0x803278B0
-
-pso/object/mine/ScrollUvEntries.cpp:
-	.text       start:0x803278B0 end:0x803279CC
-	.sbss       start:0x805D6C70 end:0x805D6C78
-
-pso/render/ScrolledStripCount.cpp:
-	.text       start:0x803279CC end:0x80327B00
-
 pso/system/scene/UvScrollBuffer.cpp:
-	.text       start:0x80327B00 end:0x80327D30
+	.text       start:0x80327844 end:0x80327D30
+	.sbss       start:0x805D6C70 end:0x805D6C78
 
 pso/effect/particle/TEffIndFramePoly.cpp:
 	.text       start:0x80327D30 end:0x80328210

@@ -1594,9 +1594,6 @@ pso/boss/goldragon/Boss8DemoObjects.cpp
 pso/ui/charcreate/CharCreationTagSelect.cpp
 pso/ui/charcreate/CharCreationTagClear.cpp
 pso/system/RelModule.cpp
-pso/render/MatchingModelVisit.cpp
-pso/object/mine/ScrollUvEntries.cpp
-pso/render/ScrolledStripCount.cpp
 pso/ui/window/WindowLayoutCamera2Data.cpp
 pso/math/CurvePathPoint.cpp
 pso/item/ItemUseEffects.cpp
