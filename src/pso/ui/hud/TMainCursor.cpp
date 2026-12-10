@@ -166,7 +166,7 @@ void TLockOnCursor::reset_and_spawn_cursors() {
         action_slots[i].reset_state();
     }
     selection.reset_state();
-    reset_target_part_entry(&target_part);
+    target_part.reset_target_part_entry();
     nearest_target.reset();
     if (get_start_task() == NULL) {
         set_start_task(new TLOC_Start(tl_loc_start, get_target_id()));
@@ -308,7 +308,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
             if (mode == PUBLISH_SECONDARY) {
                 continue;
             }
-            set_cursor_slot(sub, (u8)ent->get_cursor_action());
+            sub->set_cursor_slot((u8)ent->get_cursor_action());
         }
         cur = sub->target_records.get_record(count);
         cur->set_id(item->id);
@@ -366,12 +366,12 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
         clear_target_cursor_list(&cur->target_list);
         cur->target_records.clear();
     }
-    set_cursor_mode(cur, mode);
-    set_cursor_slot(cur, tag_slot);
+    cur->set_cursor_mode(mode);
+    cur->set_cursor_slot(tag_slot);
     switch (mode) {
     case ACTION_PALETTE_MODE_INTERACT:
         if (!((TObjAction *)player)->is_local_npc()) {
-            activate_action_channel(cur);
+            cur->activate_action_channel();
             cur->set_body_include_mask(COLLISION_BODY_INTERACT);
             cur->set_body_exclude_mask(COLLISION_BODY_ENEMY);
             cur->set_actor_include_mask(ACTOR_FLAG_OBJECT | ACTOR_FLAG_ITEM);
@@ -391,7 +391,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
         switch (tag_slot) {
         case ACTION_PALETTE_ITEM_STAR_ATOMIZER:
             tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_RESTA, 14, player->get_entity_id());
-            activate_action_channel(cur);
+            cur->activate_action_channel();
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);
             VecCopy(&cur->origin, &player->body_center);
@@ -399,7 +399,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
             break;
         case ACTION_PALETTE_ITEM_MOON_ATOMIZER:
             tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_REVERSER, 14, player->get_entity_id());
-            activate_action_channel(cur);
+            cur->activate_action_channel();
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);
             VecCopy(&cur->origin, &player->body_center);
@@ -409,7 +409,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
         break;
     case ACTION_PALETTE_MODE_ATTACK:
         wpn = get_weapon_range_record(player->get_equipped_weapon(), tag_slot);
-        activate_action_channel(cur);
+        cur->activate_action_channel();
         set_cursor_color(player, cur);
         cur->set_body_exclude_mask(0);
         cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE);
@@ -427,7 +427,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
         s32 lvl = player->technique_state.get_cast_technique_level(tag_slot);
         s32 technique = tag_slot;
         tech = (TechniqueCursorParams *)calc_technique_parameters(technique, lvl, client);
-        activate_action_channel(cur);
+        cur->activate_action_channel();
         APPLY_TECH_RANGE(tech)
         cur->set_max_targets(tech->cursor_type);
         switch (technique) {
@@ -488,7 +488,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     case ACTION_PALETTE_MODE_PHOTON_BLAST: {
         s32 blast = tag_slot;
         tech = (TechniqueCursorParams *)get_photon_blast_entry(blast);
-        activate_action_channel(cur);
+        cur->activate_action_channel();
         if (!player->pk_state.is_enabled()) {
             cur->set_body_include_mask(COLLISION_BODY_ENEMY);
             cur->set_actor_include_mask(ACTOR_FLAG_ENEMY);
@@ -585,7 +585,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
 
 void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
     u32 eq = selection.target.get_entity_id() == part ? 1 : 0;
-    set_target_part(&target_part, part, index, eq + 1);
+    target_part.set_target_part(part, index, eq + 1);
 }
 
 void TLockOnCursor::bind_action_channels() {
@@ -930,7 +930,7 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
     set_entity_id(entity_id);
     set_target_id(target_id);
     set_size(size);
-    set_cursor_action_palette_mode(this, action_palette);
+    set_cursor_action_palette_mode(action_palette);
     set_palette_slot(palette_slot);
     set_client_id(client_id);
 }

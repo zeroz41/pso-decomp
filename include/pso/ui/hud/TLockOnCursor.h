@@ -148,6 +148,10 @@ public:
     void set_body_exclude_mask(s32 v);
     void set_actor_include_mask(s32 v);
     void set_actor_exclude_mask(s32 v);
+    void activate_action_channel();
+    void deactivate_action_channel();
+    void set_cursor_slot(u8 v);
+    void set_cursor_mode(u8 v);
 };
 
 // TLockOnCursor::selection. When the player confirms a lock-on candidate, its
@@ -178,6 +182,8 @@ public:
     u16 unk_4;
 
     LockOnTargetPart();
+    void set_target_part(u16 part, s32 index, s32 flag);
+    void reset_target_part_entry();
 };
 
 // TLockOnCursor +0x510. TMainCursor::try_add_target_candidate keeps the closest
