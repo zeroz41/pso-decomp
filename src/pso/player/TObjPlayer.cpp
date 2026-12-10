@@ -2168,7 +2168,7 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
             if (n == 0) {
                 n = 1;
             }
-            owner = (TItem *)id->get_owner_if_alive();
+            owner = id->get_owner_if_alive();
             if (owner != NULL) {
                 owner->add_amount(n);
             }
@@ -2467,7 +2467,7 @@ void handle_6x2B_create_inventory_item(game_subcommand *subcommand) {
             pkt.item_data.decode_from_network();
             item = create_item(&pkt.item_data);
             if ((item != NULL) && (player->pickup_item(item) != NULL) && (kind == 2) && (pkt.equip_item != 0) &&
-                (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
+                (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == NULL)) {
                 set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
                 player->hide_items();
                 item->equip();
@@ -2511,7 +2511,7 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
     if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
-        get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U) {
+        get_slot_value(player->equipped_items.items, item->get_attach_slot()) == NULL) {
         set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
         player->hide_items();
         item->equip();
@@ -2583,7 +2583,7 @@ void handle_6x27_use_item(game_subcommand *subcommand) {
     pkt.bswap();
     if (validate_6x27_use_item(&pkt.header)) {
         player = get_player_by_client_id((u16)pkt.header.client_id);
-        if ((player != NULL) && ((node = player->inventory_objects->start_inventory_update(pkt.item_id)) != 0U)) {
+        if ((player != NULL) && ((node = player->inventory_objects->start_inventory_update(pkt.item_id)) != NULL)) {
             owner_if_alive = node->get_owner_if_alive();
             if (owner_if_alive != NULL) {
                 owner_if_alive->use();
@@ -2620,11 +2620,11 @@ void handle_6x28_feed_mag(game_subcommand *subcommand) {
     cmd.bswap();
     if (validate_6x28_feed_mag(&cmd.header)) {
         p = get_player_by_client_id(cmd.header.client_id);
-        if (p != NULL && (node = p->inventory_objects->start_inventory_update(cmd.mag_item_id)) != 0U) {
+        if (p != NULL && (node = p->inventory_objects->start_inventory_update(cmd.mag_item_id)) != NULL) {
             a = node->get_owner_if_alive();
-            if (a != 0 && (node = p->inventory_objects->start_inventory_update(cmd.fed_item_id)) != 0U) {
+            if (a != NULL && (node = p->inventory_objects->start_inventory_update(cmd.fed_item_id)) != NULL) {
                 b = node->get_owner_if_alive();
-                if (b != 0) {
+                if (b != NULL) {
                     feed_item_to_mag(a, b);
                 }
             }
@@ -2638,11 +2638,11 @@ s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 ind
     item.data1.data_u8[0] = kind;
     item.data1.data_u8[1] = group;
     item.data1.data_u8[2] = index;
-    TItemList *node_4144 = player->inventory_objects->set_mode_and_refresh_object(&item);
-    if (node_4144 == 0U) {
+    TItemList *list = player->inventory_objects->set_mode_and_refresh_object(&item);
+    if (list == NULL) {
         return -1;
     }
-    TItem *owner = (TItem *)node_4144->get_owner_if_alive();
+    TItem *owner = list->get_owner_if_alive();
     if (owner == NULL) {
         return -1;
     }
@@ -2655,7 +2655,7 @@ s32 TObjPlayer::find_inventory_item_id(s8 kind, s8 group) {
     item.data1.data_u8[0] = kind;
     item.data1.data_u8[1] = group;
     TItemList *node = inventory_objects->find_first_inventory_entry(&item);
-    if (node == 0U) {
+    if (node == NULL) {
         return -1;
     }
     TItem *owner = node->get_owner_if_alive();
@@ -3382,11 +3382,11 @@ u32 TObjPlayer::resolve_move_collision() {
     p.x = position.x + velocity.x;
     p.y = position.y + velocity.y;
     p.z = position.z + velocity.z;
-    if (this->update_actor_ground_y_at(&p) == 0U) {
+    if (this->update_actor_ground_y_at(&p) == NULL) {
         clear_velocity();
         return 1;
     }
-    if (apply_wall_response() != 0U) {
+    if (apply_wall_response() != NULL) {
         clear_velocity();
         return 2;
     }
@@ -4467,22 +4467,22 @@ s32 TObjPlayer::check_can_add_item(s8 kind, s8 group) {
     item_data.init();
     item_data.data1.data_u8[0] = kind;
     item_data.data1.data_u8[1] = group;
-    TItemList *node_5996 = this->inventory_objects->set_mode_and_refresh_object(&item_data);
-    if (node_5996 == 0U) {
+    TItemList *list = this->inventory_objects->set_mode_and_refresh_object(&item_data);
+    if (list == NULL) {
         return 0;
     }
-    TItem *owner = (TItem *)node_5996->get_owner_if_alive();
+    TItem *owner = list->get_owner_if_alive();
     if (owner == NULL) {
         return 0;
     }
     if (try_send_6x27_use_item(this, owner->get_item_id()) == 0) {
         return 0;
     }
-    TItemList *node_6006 = this->inventory_objects->set_mode_and_refresh_object(&item_data);
-    if (node_6006 == 0U) {
+    TItemList *remaining = this->inventory_objects->set_mode_and_refresh_object(&item_data);
+    if (remaining == NULL) {
         return 0;
     }
-    TObject *obj = (TObject *)node_6006->get_owner_if_alive();
+    TObject *obj = remaining->get_owner_if_alive();
     if (obj == NULL) {
         return 0;
     }
@@ -4495,22 +4495,22 @@ int TObjPlayer::try_use_item_by_type(int kind, int group, int subgroup) {
     item_data.data1.data_u8[0] = kind;
     item_data.data1.data_u8[1] = group;
     item_data.data1.data_u8[2] = subgroup;
-    TItemList *node_6022 = this->inventory_objects->set_mode_and_refresh_object(&item_data);
-    if (node_6022 == 0U) {
+    TItemList *list = this->inventory_objects->set_mode_and_refresh_object(&item_data);
+    if (list == NULL) {
         return 0;
     }
-    TItem *owner = (TItem *)node_6022->get_owner_if_alive();
+    TItem *owner = list->get_owner_if_alive();
     if (owner == NULL) {
         return 0;
     }
     if (try_send_6x27_use_item(this, owner->get_item_id()) == 0) {
         return 0;
     }
-    TItemList *node_6032 = this->inventory_objects->set_mode_and_refresh_object(&item_data);
-    if (node_6032 == 0U) {
+    TItemList *remaining = this->inventory_objects->set_mode_and_refresh_object(&item_data);
+    if (remaining == NULL) {
         return 0;
     }
-    TObject *obj = (TObject *)node_6032->get_owner_if_alive();
+    TObject *obj = remaining->get_owner_if_alive();
     if (obj == NULL) {
         return 0;
     }
