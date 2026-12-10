@@ -44,7 +44,6 @@
 
 #include <ginja/MatrixStack.h>
 
-
 #include "types.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/AreaSound.h"

@@ -41,7 +41,6 @@
 
 #include <ginja/MatrixReflect.h>
 
-
 #include <ginja/MatrixOps.h>
 
 #include <ginja/DebugFont.h>
