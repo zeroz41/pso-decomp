@@ -367,7 +367,7 @@ void TWindowChat::open_input() {
         consume_input_active_flag(this);
         flags &= 0xFFFE;
         flags |= 2;
-        hardKeyboard->clear_flag60_bit200();
+        hardKeyboard->resume_input();
         open_next_input_window();
     }
 }
@@ -387,7 +387,7 @@ void TWindowChat::update() {
         }
         composer->reset_input();
         this->close_all_children();
-        hardKeyboard->set_flag60_bit200();
+        hardKeyboard->pause_input();
     }
 }
 

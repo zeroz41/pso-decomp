@@ -329,11 +329,11 @@ int TWindowKeyBoardHard::is_key_held() {
     return (input_flags & 0x100) != 0;
 }
 
-void TWindowKeyBoardHard::clear_flag60_bit200() {
+void TWindowKeyBoardHard::resume_input() {
     input_flags &= ~0x200;
 }
 
-void TWindowKeyBoardHard::set_flag60_bit200() {
+void TWindowKeyBoardHard::pause_input() {
     input_flags |= 0x200;
 }
 

@@ -666,7 +666,8 @@ struct TObjPlayer : public TObjAction {
     void damp_planar_velocity();
     s16 clamp_tp();
     static void clear_s16_arrays(TObjAction *p);
-    s32 add_capped_counter_999(s32 amount);
+    // Adds amount to kill_count (TObjControl adds 1 per enemy the player kills); 0 once it is capped at 999.
+    s32 add_kill_count(s32 amount);
     int get_tp_materials_clamped();
     int get_hp_material_points();
     void spawn_recovery_effect();

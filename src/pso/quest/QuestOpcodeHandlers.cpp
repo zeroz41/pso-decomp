@@ -1274,7 +1274,7 @@ s32 TObjPlayer::is_in_death_state() {
     return test_action_mask(PLAYER_ACTION_MASK_DEATH);
 }
 
-int test_player_action_10000(TObjPlayer *p) {
+int is_player_in_service_hold(TObjPlayer *p) {
     return p->test_action_mask(PLAYER_ACTION_MASK_SERVICE_HOLD);
 }
 
@@ -4533,7 +4533,7 @@ void qst_op_get_player_state(u8 slot_reg, u8 dst) {
             qst_registers[dst].i = 9;
             return;
         }
-        if (test_player_action_10000(player)) {
+        if (is_player_in_service_hold(player)) {
             qst_registers[dst].i = 10;
             return;
         }

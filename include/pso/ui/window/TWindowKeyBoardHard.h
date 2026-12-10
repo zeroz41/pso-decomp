@@ -36,7 +36,9 @@ struct TWindowKeyBoardHard : public TWindowBase {
     static void update_card_window_page_flags(s32 client_id, s32 value);
     static void clear_card_window_flag(s32 client_id, s32 value);
     static void set_card_window_flag(s32 client_id, s32 value);
-    int is_key_active();
+    // Input flag 0x200: pause_input sets it when the chat submits or hides the keyboard, resume_input clears it
+    // when the keyboard opens again; while it is set run_task reads no keys and render shows no mode label.
+    int is_input_paused();
     // Stops the input-mode status text and sets input flag 0x100 until the next key.
     void reset_status_text();
     // mode_label_timer counts the frames the input-mode status text stays up.
@@ -49,8 +51,8 @@ struct TWindowKeyBoardHard : public TWindowBase {
     void set_uppercase_only();
     void set_alnum_only();
     void set_digits_only();
-    void set_flag60_bit200();
-    void clear_flag60_bit200();
+    void pause_input();
+    void resume_input();
     int is_key_held();
 };
 

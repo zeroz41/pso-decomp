@@ -3128,7 +3128,7 @@ s32 TObjAction::consume_timer_field(s32 amount) {
     return 1;
 }
 
-s32 TObjPlayer::add_capped_counter_999(s32 amount) {
+s32 TObjPlayer::add_kill_count(s32 amount) {
     this->kill_count += amount;
     if (this->kill_count > 999) {
         this->kill_count = 999;

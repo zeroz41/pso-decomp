@@ -499,7 +499,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
             draw_player_status(p, p, "\tC1");
             draw_player_status(p, this, "\tC4");
         }
-        p->add_capped_counter_999(1);
+        p->add_kill_count(1);
     } else {
         val *= 0.8f;
     }

@@ -68,7 +68,7 @@ void TKeyBoardControl::show() {
     if (cur_flags & 4) {
         flags = cur_flags & ~0x4;
         if (m_hard != NULL) {
-            m_hard->clear_flag60_bit200();
+            m_hard->resume_input();
         }
         if (!(flags & 1) && (m_soft != NULL)) {
             m_soft->request_show();
@@ -83,7 +83,7 @@ void TKeyBoardControl::hide() {
     if (!(cur_flags & 4)) {
         flags = cur_flags | 4;
         if (m_hard != NULL) {
-            m_hard->set_flag60_bit200();
+            m_hard->pause_input();
         }
         if (m_soft != NULL) {
             m_soft->request_close();
