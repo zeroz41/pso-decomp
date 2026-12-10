@@ -35,7 +35,6 @@ class TFontPlayerStatusHelp;
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/player/EquipSlot.h"
 #include <stddef.h>
 
 // The player's action palette selection (TObjPlayer::action_palette_state):
@@ -127,6 +126,20 @@ enum player_action_phase {
     PLAYER_ACTION_PHASE_EXIT = 6,
     PLAYER_ACTION_PHASE_STATUS_ACTION = 7,
     PLAYER_ACTION_PHASE_REMOTE = 8, // run instead of the others while control_state is REMOTE
+};
+
+// The slots of TObjPlayer::equipped_items; an equippable item names its slot with
+// TItem::get_attach_slot. No item class attaches to the slots without a name here.
+enum equip_slot {
+    EQUIP_SLOT_MAG = 1,
+    EQUIP_SLOT_ARMOR = 2,
+    EQUIP_SLOT_SHIELD = 3,
+    EQUIP_SLOT_WEAPON = 6,
+    EQUIP_SLOT_UNIT_1 = 9,
+    EQUIP_SLOT_UNIT_2 = 10,
+    EQUIP_SLOT_UNIT_3 = 11,
+    EQUIP_SLOT_UNIT_4 = 12,
+    EQUIP_SLOT_COUNT = 13,
 };
 
 struct TItem;
