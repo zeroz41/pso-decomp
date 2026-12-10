@@ -527,7 +527,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TObjBgmColCtrl.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/object/collision/TObjBgmColCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # GC/1.3.2: copy_header, copy_model_node and copy_dragon_attack_params copy member by member unscheduled.
-    "pso/boss/dragon/TBoss1Dragon.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline auto,deferred")},
+    "pso/boss/dragon/TBoss1Dragon.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     # consume_telepipe_arrival reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/technique/TTecLuker.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},

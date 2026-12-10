@@ -94,7 +94,6 @@ struct NJS_OBJECT;
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjBase.h"
-#pragma auto_inline off
 #include <dolphin/mtx.h>
 #include <math.h>
 #include <stddef.h>
