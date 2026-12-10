@@ -39,60 +39,6 @@
 #include "fused.h"
 #include "pso/system/TextGroup.h"
 
-// The CharacterPreview/TAdPlyStatusGC accessors come first in .text, ahead of the deferred rest of the file.
-#pragma push
-#pragma defer_codegen off
-
-NJS_OBJECT *CharacterPreview::get_hair_model() {
-    return part_models[0];
-}
-
-NJS_TEXLIST *CharacterPreview::get_chara_making_data() {
-    return &head_textures.list;
-}
-
-NJS_OBJECT *CharacterPreview::get_head_model() {
-    return part_models[1];
-}
-
-NJS_OBJECT *CharacterPreview::get_attachment_model() {
-    return part_models[2];
-}
-
-NJS_TEXLIST *CharacterPreview::get_status_data() {
-    return &other_textures.list;
-}
-
-NJS_OBJECT *CharacterPreview::get_body_model() {
-    return body_model;
-}
-
-NJS_TEXLIST *CharacterPreview::get_status_sub() {
-    return &body_textures.list;
-}
-
-void TAdPlyStatusGC::set_status_param(CharacterPreview *preview) {
-    ply_status_preview = preview;
-}
-
-TAdPlyStatusGC *TAdPlyStatusGC::get_index() {
-    return ply_status_gc_instance;
-}
-
-void TAdPlyStatusGC::set_status_index(int index) {
-    ply_status_index = index;
-}
-
-void TAdPlyStatusGC::close_window(s32 index) {
-    window_offset_index = index;
-    if (window != NULL) {
-        window->close();
-        window = NULL;
-    }
-}
-
-#pragma pop
-
 LAYOUT_ASSERT(TAdTimeSetGCState_size, sizeof(TAdTimeSetGCState) == 24);
 LAYOUT_ASSERT(TAdTimeSetGCState_run_offset, offsetof(TAdTimeSetGCState, run) == 12);
 
@@ -1118,6 +1064,56 @@ void T_ATS_DrawCalendar::enable_calendar_draw() {
 
 void T_ATS_DrawCalendar::disable_calendar_draw() {
     visible = 0;
+}
+
+// The CharacterPreview/TAdPlyStatusGC accessors. Deferred code generation emits the functions of the unit
+// last-to-first, so these come first in .text.
+void TAdPlyStatusGC::close_window(s32 index) {
+    window_offset_index = index;
+    if (window != NULL) {
+        window->close();
+        window = NULL;
+    }
+}
+
+void TAdPlyStatusGC::set_status_index(int index) {
+    ply_status_index = index;
+}
+
+TAdPlyStatusGC *TAdPlyStatusGC::get_index() {
+    return ply_status_gc_instance;
+}
+
+void TAdPlyStatusGC::set_status_param(CharacterPreview *preview) {
+    ply_status_preview = preview;
+}
+
+NJS_TEXLIST *CharacterPreview::get_status_sub() {
+    return &body_textures.list;
+}
+
+NJS_OBJECT *CharacterPreview::get_body_model() {
+    return body_model;
+}
+
+NJS_TEXLIST *CharacterPreview::get_status_data() {
+    return &other_textures.list;
+}
+
+NJS_OBJECT *CharacterPreview::get_attachment_model() {
+    return part_models[2];
+}
+
+NJS_OBJECT *CharacterPreview::get_head_model() {
+    return part_models[1];
+}
+
+NJS_TEXLIST *CharacterPreview::get_chara_making_data() {
+    return &head_textures.list;
+}
+
+NJS_OBJECT *CharacterPreview::get_hair_model() {
+    return part_models[0];
 }
 
 // The static initialisers are compiled here, at the end of the file.
