@@ -9,17 +9,21 @@ struct TechniqueParams {
     f32 power;
     f32 speed; // a shot's speed per frame (more above level 4 for Foie)
     f32 range; // a shot's range, an area's radius; raised by range_step
-    f32 pad_0C;
+    // How far the lock-on cone's apex sits from the caster; TMainCursor::setup_action_channel
+    // adds it to range for the cursor's lock range.
+    f32 cone_apex_offset;
     s16 tp_cost;      // the TP the cast takes (callers subtract it from the player's TP)
     s16 charge_speed; // "CH_SPD" in TTecShoot's readout; lowered per level above 4, at least 0
     s16 mental;       // "MENTAL" in TTecShoot's readout; raised by mental_per_level per level
     // an attack_kind_id: the technique's kind, except ATTACK_KIND_ICE for Barta (its hit is ICE_NO_FREEZE) and
     // ATTACK_KIND_THUNDER for Grants (its hit is LIGHT)
     s16 effect_kind;
-    s32 angle; // angle units in the table; Foie, Rafoie, Barta, Gibarta and Megid still multiply it by DEGREES_TO_ANGLE
-    s32 pad_1C;   // angle-unit values in the table (40 or 90 degrees); only copied
-    s16 duration; // frames an area lasts (RaBarta); lowered every 5 or 10 levels, at least 10
-    u8 pad_22;
+    // The lock-on cone's horizontal angle (TMainCursor::setup_action_channel). Angle units in the
+    // table; Foie, Rafoie, Barta, Gibarta and Megid still multiply it by DEGREES_TO_ANGLE.
+    s32 angle;
+    s32 vertical_angle; // the lock-on cone's vertical angle (40 or 90 degrees in the table)
+    s16 duration;       // frames an area lasts (RaBarta); lowered every 5 or 10 levels, at least 10
+    u8 max_targets; // TMainCursor::setup_action_channel's set_max_targets; 0 below level 2 for the support techniques
     u8 tp_cost_percent;  // percent of a level added to tp_cost
     s16 power_per_level; // added to power once per level
     s16 range_step;      // added to range per level above 4 or per 5 levels
