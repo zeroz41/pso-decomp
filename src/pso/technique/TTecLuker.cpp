@@ -1,6 +1,5 @@
 #include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/Episode.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"

@@ -1,7 +1,6 @@
 #pragma defer_codegen off
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/PhotonBlastRequests.h"
-#include "pso/player/PlayerState.h"
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"

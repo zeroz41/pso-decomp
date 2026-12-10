@@ -6,7 +6,6 @@
 
 struct game_subcommand;
 struct Vec;
-struct TItem;
 class TObject;
 class TObjColli;
 
@@ -36,13 +35,5 @@ void handle_6x34(game_subcommand *subcommand);
 void handle_6x8E(game_subcommand *subcommand);
 void handle_6x98(game_subcommand *subcommand);
 void handle_6x99(game_subcommand *subcommand);
-
-// An equipped item and the slot it sits in, kept while apply_battle_level_reset rebuilds the stats.
-struct EquippedItemSlot {
-    EquippedItemSlot();
-
-    s16 slot;
-    TItem *item;
-};
 
 #endif

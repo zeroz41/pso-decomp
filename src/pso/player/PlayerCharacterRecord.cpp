@@ -8,7 +8,6 @@
 #include "pso/player/TPlyInventory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TLobby.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/PlayerSlots.h"

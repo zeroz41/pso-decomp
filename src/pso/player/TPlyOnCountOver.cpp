@@ -41,8 +41,6 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/player/TForceOperate.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/player/MovementHistory.h"
-#include "pso/player/PlayerState.h"
 #include <ginja/MatrixVector.h>
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/ui/hud/TLockOnCursor.h"

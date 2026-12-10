@@ -24,11 +24,9 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerAttackController.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/PlayerGuildCardTag.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/player/MovementHold.h"
-#include "pso/player/MovementHistory.h"
 #include "pso/player/PlayerPkState.h"
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/player/PlayerActionPaletteState.h"
@@ -38,7 +36,56 @@ class TFontPlayerStatusHelp;
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/player/EquipSlot.h"
 #include <stddef.h>
+
+struct TItem;
+
+// TObjPlayer::marker_position: the point above the head (calc_marker_position) where the
+// lobby marker is drawn; starts at the origin.
+struct PlayerMarkerPosition : Vec {
+    PlayerMarkerPosition();
+};
+
+// TObjPlayer::equipped_items: the item held in each equip slot (equip_slot).
+struct EquippedItems {
+    TItem *items[EQUIP_SLOT_COUNT];
+
+    EquippedItems();
+    // Empties the equip slots.
+    void clear();
+};
+
+// An equipped item and the slot it sits in, kept while apply_battle_level_reset rebuilds the stats.
+struct EquippedItemSlot {
+    EquippedItemSlot();
+
+    s16 slot;
+    TItem *item;
+};
+
+void set_equip_slot_entry(TItem **slots, s32 slot, TItem *item);
+
+Vec *get_marker_position(Vec *position);
+s32 is_count_positive(s32 *count);
+
+// TObjPlayer + 0x6AC: a ring of the player's last 16 ground positions. update_position_history
+// steps index and stores position.x and position.z through set_position_history_entry.
+struct MovementHistoryEntry {
+    f32 x;
+    f32 z;
+};
+
+struct MovementHistory {
+    s32 index;
+    MovementHistoryEntry entries[16];
+
+    MovementHistory();
+};
+
+void clear_movement_history(MovementHistory *history);
+
+LAYOUT_ASSERT(MovementHistory_size, sizeof(MovementHistory) == 0x84);
 
 // One of the follow-camera offsets a shrunken player's camera uses.
 struct PlayerCameraOffset : Vec {
@@ -308,7 +355,6 @@ struct TItemData;
 struct PhotonBlastRequest;
 struct Angle3;
 
-struct TItem;
 class TPlyItem;
 struct TItemWeapon;
 struct TItemEquipBase;

@@ -13,7 +13,6 @@
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
-#include "pso/player/PlayerState.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

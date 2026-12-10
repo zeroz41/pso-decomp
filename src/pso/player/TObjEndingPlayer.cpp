@@ -1,5 +1,4 @@
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/player/PlayerState.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"
 #include "pso/player/TPlyItem.h"
