@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import collections
+import contextlib
 import dataclasses
 import itertools
 import json
@@ -334,6 +335,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("yoda_float_cmp", "Float literals on the left of an equality", "0.0f == get_health()", _NEVER, "decompiler",
        fix="the value first, `get_health() == 0.0f`; CW compares the same either way for == and !=, while an "
            "ordered compare keeps the order written (fcmpo), so `0.0f < x` is left as it is"),
+    _p("stale_kept", "Kept-form lines holding no finding", 'KEPT_FORMS "ternary_bool" naming a line with no ?:',
+       _NEVER, "decompiler",
+       fix="point the entry at the kept form's line (edits above it shift it: re-key KEPT_FORMS when you edit a "
+           "file it lists), or drop the entry when the form is gone"),
     _p("ternary_bool", "Truth values chosen with ?:", "return x == 4 ? 1 : 0;", _NEVER, "decompiler",
        fix="the test itself, `return x == 4;`, `!c` for `c ? 0 : 1`; where bytes change (CW branches over a ?: "
            "and sets a plain test) the ?: is the original's: list the line in KEPT_FORMS with the reason"),
@@ -3411,13 +3416,13 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "173",
             "src/pso/boss/goldragon/TObjBoss8DemoRoom.cpp": "27",
             "src/pso/boss/olgaflow/TBoss6CrushRock.cpp": "122",
-            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "88",
+            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "87",
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1609 1629",
             "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1128 1888 1913",
             "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "166",
-            "src/pso/camera/TCameraCtrl.cpp": "1300",
+            "src/pso/camera/TCameraCtrl.cpp": "1302",
             "src/pso/camera/TCameraFollow.cpp": "578",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "183",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "185",
             "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "299",
             "src/pso/enemy/lappy/TObjEneLappy.cpp": "1140",
             "src/pso/enemy/morfos/TObjEneMorfos.cpp": "445",
@@ -3438,7 +3443,6 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TObjControl.cpp": "213",
             "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "504",
             "src/pso/object/cave/TORainbowCave01.cpp": "61",
-            "src/pso/object/collision/TObjCollision.cpp": "27",
             "src/pso/object/door/TODoorCave01.cpp": "132",
             "src/pso/object/warp/TObjWarpBossMulti.cpp": "739",
             "src/pso/player/PhotonBlastResults.cpp": "430 431",
@@ -3449,7 +3453,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
             "src/pso/player/TPlayerBattleCtrl4P.cpp": "258 853",
             "src/pso/player/TPlyDispConfigSmth.cpp": "208",
-            "src/pso/player/TPlyOnCountOver.cpp": "664",
+            "src/pso/player/TPlyOnCountOver.cpp": "666",
             "src/pso/quest/TQuestListVM.cpp": "771",
             "src/pso/quest/challenge/TChallenge4P.cpp": "813",
             "src/pso/render/AltModel.cpp": "22",
@@ -3465,7 +3469,6 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "862",
             "src/pso/ui/frontend/TAdChrSelBSlotGC.cpp": "873",
             "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "255",
-            "src/pso/ui/frontend/TAdEnterSerialAccessGC.cpp": "480",
             "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "74 79",
             "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "719",
@@ -3478,9 +3481,9 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TWindowCtrl.cpp": "100 1160 1191",
             "src/pso/ui/window/TWindowCtrlMain.cpp": "409 688",
             "src/pso/ui/window/TWindowFukidasi.cpp": "745 935 980 995 1094",
-            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "636 646",
+            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "638 648",
             "src/pso/ui/window/TWindowMessagePage.cpp": "74",
-            "src/pso/ui/window/TWindowSubItem.cpp": "676",
+            "src/pso/ui/window/TWindowSubItem.cpp": "678",
             "src/pso/weapon/shoot/TItemShoot.cpp": "144",
         },
         "int-valued ?: in an int function: CW emits cntlzw; srwi 5 for it, a returned test goes through bool (rlwinm)": {
@@ -3491,15 +3494,15 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/npc/TNpcPlayer.cpp": "2060",
             "src/pso/object/TOHealGeneral.cpp": "277",
             "src/pso/object/collision/TOSymbolchatColli.cpp": "148",
-            "src/pso/player/TObjPlayer.cpp": "6240",
+            "src/pso/player/TObjPlayer.cpp": "6242",
             "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
             "src/pso/ui/charcreate/TCharaMaking.cpp": "116",
-            "src/pso/ui/city/TCheckRoomSequence.cpp": "886",
+            "src/pso/ui/city/TCheckRoomSequence.cpp": "888",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 612 1260 1286",
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
             "src/pso/ui/hud/TMainCursor.cpp": "586",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1906",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1294",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1296",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
         },
@@ -3512,7 +3515,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "shift_mask_test": {
         "the mask test compiles to other bytes (another rlwinm sequence or size)": {
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1868 1869",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1134",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1136",
             "src/pso/ui/window/TWindowItemNumber.cpp": "45",
             "src/pso/ui/window/TWindowItemString.cpp": "158",
         },
@@ -3555,12 +3558,12 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/enemy/berura/TObjEneRe7Berura.cpp": "688 745 763",
             "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "274",
             "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "110",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1133",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1135",
             "src/pso/enemy/epsilon/TObjEneEpsilonBody.cpp": "118",
             "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "120",
             "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "284",
             "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "496",
-            "src/pso/enemy/recon/TObjEneRecobox.cpp": "275",
+            "src/pso/enemy/recon/TObjEneRecobox.cpp": "277",
             "src/pso/enemy/saver/TObjEneSaver.cpp": "161",
             "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "890",
             "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "252",
@@ -3572,21 +3575,21 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TObjLiveMonitor.cpp": "387 392",
             "src/pso/object/switch/TOChatSensor.cpp": "119",
             "src/pso/player/PlayerActionProvider.cpp": "39",
-            "src/pso/player/TObjPlayerActions.cpp": "829",
+            "src/pso/player/TObjPlayerActions.cpp": "830",
             "src/pso/player/TPlayerBattleCtrl.cpp": "1051",
-            "src/pso/player/TPlyOnCountOver.cpp": "743",
-            "src/pso/quest/QuestOpcodeHandlers.cpp": "5505 5514",
+            "src/pso/player/TPlyOnCountOver.cpp": "745",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5506 5515",
             "src/pso/render/psoLoadTexture.cpp": "60",
             "src/pso/system/movie/MovieFramePack.cpp": "161 205",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "205",
             "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "127",
-            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "169 213",
+            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "171 215",
             "src/pso/ui/font/TFontSmallHelp.cpp": "115",
             "src/pso/ui/font/TNECFontEORFunction.cpp": "193 327 329 418 456 492",
             "src/pso/ui/window/DeferredPackets.cpp": "41",
             "src/pso/ui/window/TWindowBase.cpp": "771",
             "src/pso/ui/window/TWindowFukidasi.cpp": "381",
-            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1134",
+            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1139",
             "src/pso/ui/window/TWindowLockOn.cpp": "275",
             "src/pso/ui/window/WindowLayoutEntries.cpp": "139",
             "src/pso/weapon/TItemWeaponFist.cpp": "56",
@@ -3595,9 +3598,50 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
 }
 
 
+_KEPT_SIDE: list[dict] = []   # the KEPT_FORMS of the revision being scanned (see judged_by)
+
+
 def _kept_lines(key: str, rel: str) -> set[int]:
     """The lines of rel that KEPT_FORMS lists for a check."""
-    return {int(n) for files in KEPT_FORMS.get(key, {}).values() for n in files.get(rel, "").split()}
+    kept = _KEPT_SIDE[-1] if _KEPT_SIDE else KEPT_FORMS
+    return {int(n) for files in kept.get(key, {}).values() for n in files.get(rel, "").split()}
+
+
+def revision_kept_forms(repo: "Repo", rev: str) -> dict:
+    """KEPT_FORMS as tools/source_quality.py lists it at rev. Its entries are line numbers of that revision's tree,
+    so a base tree is judged by the base's own list (falling back to this file's when rev has none)."""
+    import ast
+    text = repo.read(rev, ["tools/source_quality.py"]).get("tools/source_quality.py", "")
+    try:
+        for node in ast.parse(text).body:
+            target = node.target if isinstance(node, ast.AnnAssign) else \
+                node.targets[0] if isinstance(node, ast.Assign) else None
+            if isinstance(target, ast.Name) and target.id == "KEPT_FORMS":
+                return ast.literal_eval(node.value)
+    except (SyntaxError, ValueError):
+        pass
+    return KEPT_FORMS
+
+
+def kept_files(kept: dict) -> dict[str, set[tuple[str, int]]]:
+    """{file: {(check, line)}} of a KEPT_FORMS."""
+    out: dict[str, set[tuple[str, int]]] = collections.defaultdict(set)
+    for key, reasons in kept.items():
+        for files in reasons.values():
+            for rel, lines in files.items():
+                out[rel] |= {(key, int(n)) for n in lines.split()}
+    return out
+
+
+@contextlib.contextmanager
+def judged_by(repo: "Repo", rev: str):
+    """Scan rev's files against rev's own KEPT_FORMS: its line numbers are that tree's, so another revision's list
+    would miss its kept forms (counted as debt) and keep other lines. The working tree uses this file's list."""
+    _KEPT_SIDE.append(KEPT_FORMS if rev == WORKTREE else revision_kept_forms(repo, rev))
+    try:
+        yield
+    finally:
+        _KEPT_SIDE.pop()
 
 
 PARSED = {
@@ -4410,8 +4454,10 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
             continue
         if pattern.key in PARSED:
             kept_lines = _kept_lines(pattern.key, rel)
-            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)
-                    if where not in kept_lines]
+            parsed = PARSED[pattern.key](rel, text, blanked)
+            out += [Finding(pattern.key, found, where) for where, found in parsed if where not in kept_lines]
+            out += [Finding("stale_kept", f"KEPT_FORMS {pattern.key} line {where}", where)
+                    for where in sorted(kept_lines - {where for where, _ in parsed})]
             continue
         if pattern.key in TREE_CHECKS:
             continue
@@ -5655,7 +5701,8 @@ def counted(rel: str) -> bool:
 
 def tree_report(repo: Repo, rev: str, top: int) -> dict:
     texts = dict(repo.files(rev, (*SOURCE_ROOTS, *LIBRARY_ROOTS), keep=source_file))
-    scans = {rel: scan_file(rel, text) for rel, text in texts.items() if counted(rel)}
+    with judged_by(repo, rev):
+        scans = {rel: scan_file(rel, text) for rel, text in texts.items() if counted(rel)}
     config = read_config(repo, rev)
     related = relations(scans, config, library((rel, t) for rel, t in texts.items() if not counted(rel)),
                         text_relations(texts, config.pairs, scans))
@@ -5694,16 +5741,23 @@ def compare(repo: Repo, base: str, head: str) -> dict:
     config_changed, _ = repo.diff(base, head, ["config"])
     head_config = read_config(repo, head)
     changed = {p for p in changed if source_file(p)}
+    # A file whose KEPT_FORMS entries changed is judged again on both sides even if its text did not change.
+    base_kept = kept_files(revision_kept_forms(repo, base))
+    head_kept = kept_files(KEPT_FORMS if head == WORKTREE else revision_kept_forms(repo, head))
+    changed |= {rel for rel in base_kept.keys() | head_kept.keys()
+                if base_kept.get(rel) != head_kept.get(rel) and source_file(rel)}
     base_text = repo.read(base, sorted(changed))
     head_files = dict(repo.files(head, (*SOURCE_ROOTS, *LIBRARY_ROOTS), keep=source_file))
     head_text, head_scans = {}, {}   # the whole head tree, for totals and the class map
-    for rel, text in head_files.items():
-        if not counted(rel):
-            continue
-        head_scans[rel] = scan_file(rel, text, keep=rel in changed)
-        if rel in changed:
-            head_text[rel] = text
-    base_changed = {rel: scan_file(rel, text, keep=True) for rel, text in base_text.items()}
+    with judged_by(repo, head):
+        for rel, text in head_files.items():
+            if not counted(rel):
+                continue
+            head_scans[rel] = scan_file(rel, text, keep=rel in changed)
+            if rel in changed:
+                head_text[rel] = text
+    with judged_by(repo, base):
+        base_changed = {rel: scan_file(rel, text, keep=True) for rel, text in base_text.items()}
     base_scans = {rel: s for rel, s in head_scans.items() if rel not in head_text}
     base_scans.update(base_changed)
     library_changed = set(repo.diff(base, head, LIBRARY_ROOTS)[0])
