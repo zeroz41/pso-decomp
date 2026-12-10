@@ -1610,7 +1610,7 @@ s32 TObjPlayer::start_freeze() {
                      PLAYER_ACTION_MASK_SERVICE_HOLD)) {
         return 0;
     }
-    this->actorFlags = (s32)(this->actorFlags | 0x10000);
+    this->actorFlags |= 0x10000;
     anim_state.set_action_id(PLAYER_ACTION_SERVICE_HOLD);
     anim_state.set_animation(this->get_idle_animation());
     anim_state.set_state(0);
@@ -1623,7 +1623,7 @@ s32 TObjPlayer::init_photon_blast(s16 anim) {
                      PLAYER_ACTION_MASK_SERVICE_HOLD)) {
         return 0;
     }
-    this->actorFlags = (s32)(this->actorFlags | 0x10000);
+    this->actorFlags |= 0x10000;
     anim_state.set_action_id(PLAYER_ACTION_SERVICE_HOLD);
     anim_state.set_animation(anim);
     anim_state.set_state(0);
@@ -1639,7 +1639,7 @@ s32 TObjPlayer::start_camera_pan(s16 action, s32 angle) {
     if ((s16)this->mode == action) {
         return 0;
     }
-    this->actorFlags = (s32)(this->actorFlags | 0x10000);
+    this->actorFlags |= 0x10000;
     anim_state.set_action_id(action);
     anim_state.set_animation(this->requested_action);
     anim_state.set_state(0);
@@ -2026,7 +2026,7 @@ s32 TObjPlayer::update_target_lock() {
             return 0;
         }
         if (lock_target_distance_sq < player_lock_range_sq && is_target_in_facing_cone(target->get_position_ptr())) {
-            this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_TARGET_NEAR);
+            this->actorFlags |= ACTOR_FLAG_TARGET_NEAR;
             return 1;
         }
     } else {
@@ -2523,7 +2523,7 @@ void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s
     s32 i;
     u16 client;
     if (records != NULL) {
-        client = ((TObjBase *)(player))->get_entity_id();
+        client = player->get_entity_id();
         for (i = 0; i < count; i++) {
             records->m_data.id = advance_item_id_counter(client);
             ++records;
@@ -2658,7 +2658,7 @@ s32 TObjPlayer::find_inventory_item_id(s8 kind, s8 group) {
     if (node == 0U) {
         return -1;
     }
-    TItem *owner = (TItem *)(node)->get_owner_if_alive();
+    TItem *owner = node->get_owner_if_alive();
     if (owner == NULL) {
         return -1;
     }
@@ -2925,7 +2925,7 @@ void TObjPlayer::get_hand_joint_position(Vec *out_pos) {
 }
 
 void TObjPlayer::init_effect_5f0() {
-    this->actorFlags = (s32)(this->actorFlags | 0x10000);
+    this->actorFlags |= 0x10000;
     anim_state.set_action_id(PLAYER_ACTION_SERVICE_HOLD);
     anim_state.set_animation(this->get_idle_animation());
     anim_state.set_state(0);
@@ -4850,12 +4850,12 @@ void TObjPlayer::remove_status_effect(DirectAttackPayload effect) {
 void TObjPlayer::cancel_status_effects() {
     f32 amount;
     f32 base;
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_SLOT0_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
     amount = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A);
     base = this->get_base_evp();
     this->adjust_evp((s32)(base * amount));
     this->status_effects[STATUS_SLOT_AILMENT_A].clear();
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_SLOT1_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
     amount = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
     base = this->get_base_evp();
     this->adjust_evp((s32)(base * amount));

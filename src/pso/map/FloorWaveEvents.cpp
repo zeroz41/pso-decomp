@@ -402,7 +402,7 @@ void wave_event_link_objects(s16 room, s16 wave) {
 
 void send_6x05_wave_set_switch(u16 switch_id) {
     Send6x05WaveSetSwitchPacket pkt;
-    ((G_SwitchStateChanged_6x05 *)(&pkt))->init();
+    ((G_SwitchStateChanged_6x05 *)&pkt)->init();
     pkt.a = 0xFFFF;
     pkt.b = 0;
     pkt.c = switch_id;
@@ -413,18 +413,18 @@ void send_6x05_wave_set_switch(u16 switch_id) {
     } else {
         pkt.e = 1;
     }
-    ((G_SwitchStateChanged_6x05 *)(&pkt))->send();
+    ((G_SwitchStateChanged_6x05 *)&pkt)->send();
 }
 
 void send_6x05_wave_clear_switch(u16 switch_id) {
     Send6x05WaveClearSwitchPacket pkt;
-    ((G_SwitchStateChanged_6x05 *)(&pkt))->init();
+    ((G_SwitchStateChanged_6x05 *)&pkt)->init();
     pkt.a = 0xFFFF;
     pkt.b = 0;
     pkt.c = switch_id;
     pkt.d = get_current_floor();
     pkt.e = 0;
-    ((G_SwitchStateChanged_6x05 *)(&pkt))->send();
+    ((G_SwitchStateChanged_6x05 *)&pkt)->send();
 }
 
 void send_6x67_wave_trigger_event(s32 event_id) {

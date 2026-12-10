@@ -2065,11 +2065,7 @@ LobbyRuleSettings::LobbyRuleSettings() {
 }
 
 s32 TItem::is_equipped() {
-    u8 equipped = 0;
-    if (test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
-        equipped = 1;
-    }
-    return equipped;
+    return test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0;
 }
 
 s32 TItem::is_stackable() {

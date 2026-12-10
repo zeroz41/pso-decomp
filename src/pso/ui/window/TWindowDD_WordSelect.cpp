@@ -1629,11 +1629,7 @@ void WordSelectMessage::remember_selected_id() {
 }
 
 s32 TWindowDD::is_rememberable_word(s16 id) {
-    u8 in_range = 0;
-    if ((id >= WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE) && (id <= WORD_SELECT_WORD_LAST_ANSWERABLE_PHRASE)) {
-        in_range = 1;
-    }
-    return in_range;
+    return (id >= WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE) && (id <= WORD_SELECT_WORD_LAST_ANSWERABLE_PHRASE);
 }
 
 void TWindowDD::build_player_word_lists() {
@@ -1698,20 +1694,12 @@ void TWindowDD::open(WordSelectMessage *message, u16 speaker) {
 
 // RYUKER and REVERSER have no level.
 s32 TWindowDD::is_levelled_technique_word(s16 id) {
-    u8 r = 0;
-    if (id >= WORD_SELECT_WORD_FIRST_TECHNIQUE && id <= WORD_SELECT_WORD_LAST_TECHNIQUE &&
-        id != WORD_SELECT_WORD_RYUKER && id != WORD_SELECT_WORD_REVERSER) {
-        r = 1;
-    }
-    return r;
+    return id >= WORD_SELECT_WORD_FIRST_TECHNIQUE && id <= WORD_SELECT_WORD_LAST_TECHNIQUE &&
+           id != WORD_SELECT_WORD_RYUKER && id != WORD_SELECT_WORD_REVERSER;
 }
 
 s32 TWindowDD::is_weapon_word(s16 id) {
-    u8 in_range = 0;
-    if ((id >= WORD_SELECT_WORD_FIRST_WEAPON) && (id <= WORD_SELECT_WORD_LAST_WEAPON)) {
-        in_range = 1;
-    }
-    return in_range;
+    return (id >= WORD_SELECT_WORD_FIRST_WEAPON) && (id <= WORD_SELECT_WORD_LAST_WEAPON);
 }
 
 word_select_number_kind TWindowDD::classify_id(s16 id) {
@@ -1909,11 +1897,7 @@ void TWindowDD::convert_japanese_conversation(WordSelectMessage *src, WordSelect
 }
 
 s32 TWindowDD::is_topic_word(s16 id) {
-    u8 r = 0;
-    if (id >= WORD_SELECT_WORD_FIRST_TOPIC && id <= WORD_SELECT_WORD_LAST_TOPIC) {
-        r = 1;
-    }
-    return r;
+    return id >= WORD_SELECT_WORD_FIRST_TOPIC && id <= WORD_SELECT_WORD_LAST_TOPIC;
 }
 
 s32 TWindowDD::is_non_topic_word(s16 id) {
@@ -1924,11 +1908,7 @@ s32 TWindowDD::is_non_topic_word(s16 id) {
 }
 
 s32 is_verb_word(s16 value) {
-    u8 in_range = 0;
-    if (value >= WORD_SELECT_WORD_FIRST_VERB && value <= WORD_SELECT_WORD_LAST_VERB) {
-        in_range = 1;
-    }
-    return in_range;
+    return value >= WORD_SELECT_WORD_FIRST_VERB && value <= WORD_SELECT_WORD_LAST_VERB;
 }
 
 void TWindowDD::destroy_menu_entry(s32 offset) {
@@ -2218,11 +2198,7 @@ void TWindowDD::play_sound() {
 }
 
 s32 TWindowDD::is_word_select_cancel_input() {
-    u8 cancel = 0;
-    if (TWindowDD_check_input_mask(&menu_index, 2) || (result_flags & 2)) {
-        cancel = 1;
-    }
-    return cancel;
+    return TWindowDD_check_input_mask(&menu_index, 2) || (result_flags & 2);
 }
 
 int TWindowDD::test_input_flag_4() {
