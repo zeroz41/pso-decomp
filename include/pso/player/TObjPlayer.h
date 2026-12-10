@@ -18,7 +18,6 @@ class TFontPlayerStatusHelp;
 #include "pso/player/MaterialUsage.h"
 #include "pso/player/PlayerFollowParticles.h"
 #include "pso/player/PlayerClassFlags.h"
-#include "pso/player/PlayerScaleState.h"
 #include "pso/player/PlayerStats.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/object/base/TObjAction.h"
@@ -39,6 +38,51 @@ class TFontPlayerStatusHelp;
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
 #include "pso/system/NinjaTypes.h"
+#include <stddef.h>
+
+// One of the follow-camera offsets a shrunken player's camera uses.
+struct PlayerCameraOffset : Vec {
+    PlayerCameraOffset();
+    void set(f32 x, f32 y, f32 z);
+    Vec *get();
+};
+
+struct PlayerCameraOffsets {
+    PlayerCameraOffsets();
+
+    PlayerCameraOffset position;
+    PlayerCameraOffset target;
+};
+
+// TObjPlayer + 0x5B0: the shrink state (quest opcodes shrink/unshrink, packets 6x87/6x88).
+struct PlayerScaleState {
+    PlayerScaleState();
+    void init();
+    void set_scalar(f32 scalar);
+    void set_scale(f32 scale);
+    Vec *get_scale();
+    void set_actor_id(u16 id);
+    u16 get_actor_id();
+    // Bit 0: the player is drawn at scalar times its size.
+    int is_scaled();
+    f32 get_scalar();
+    void shrink(f32 scalar);
+    void clear_shrink_flag();
+    void request_shrink();
+    void request_size_restore();
+    void update_camera();
+
+    u16 actor_id;
+    u16 padding;
+    FlagWord flags;
+    f32 scalar;
+    Vec scale;
+    PlayerCameraOffsets camera;
+};
+
+LAYOUT_ASSERT(PlayerScaleState_size, sizeof(PlayerScaleState) == 0x30);
+LAYOUT_ASSERT(PlayerScaleFlagsOffset, offsetof(PlayerScaleState, flags) == 4);
+LAYOUT_ASSERT(PlayerScaleCameraOffset, offsetof(PlayerScaleState, camera) == 0x18);
 
 struct TObjPlayer;
 
@@ -1414,7 +1458,6 @@ void start_freeze_self(TObjPlayer *player);
 
 void clear_flag_4000_callback(TObjPlayer *player);
 
-#include <stddef.h>
 LAYOUT_ASSERT(PlayerPaletteModifierOffset, offsetof(TObjPlayer, photon_blast_gauge) == 0x4AC);
 LAYOUT_ASSERT(PlayerActionPalettesOffset, offsetof(TObjPlayer, action_palettes) == 0x500);
 LAYOUT_ASSERT(PlayerStateAfterPalettes, offsetof(TObjPlayer, pad_binding) == 0x550);

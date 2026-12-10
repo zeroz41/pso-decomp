@@ -10,7 +10,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/player/PlayerScaleState.h"
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/map/Episode.h"
 

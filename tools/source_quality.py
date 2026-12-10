@@ -3431,7 +3431,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/network/protocol/subcommand_validation_actions.cpp": "8 36 40 44 48 52 67 77 84 88 114 118 122 126",
             "src/pso/network/protocol/subcommand_validation_movement.cpp": "29 33 37 44 60 64 68 72 98",
             "src/pso/network/protocol/subcommand_validation_photon_blast.cpp": "11 18 38",
-            "src/pso/network/protocol/subcommand_validation_player.cpp": "37 41 48 76 80 84 112 116 133 137 189 193 218 222 226 254 270 286",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "36 40 47 75 79 83 111 115 132 136 188 192 217 221 225 253 269 285",
             "src/pso/network/protocol/subcommand_validation_technique.cpp": "10 14",
             "src/pso/npc/TNpcPlayer.cpp": "2010",
             "src/pso/npc/TObjNpcEnemy.cpp": "182",
@@ -3487,7 +3487,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/network/NetworkSettings.cpp": "45 123",
             "src/pso/network/protocol/subcommand_validation_actions.cpp": "20 32",
             "src/pso/network/protocol/subcommand_validation_movement.cpp": "22",
-            "src/pso/network/protocol/subcommand_validation_player.cpp": "152 200 214 293 300",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "151 199 213 292 299",
             "src/pso/npc/TNpcPlayer.cpp": "2061",
             "src/pso/object/TOHealGeneral.cpp": "277",
             "src/pso/object/collision/TOSymbolchatColli.cpp": "149",
@@ -3506,7 +3506,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     },
     "flag_var_bool": {
         "int function: returning the test adds a clrlwi to the int local": {
-            "src/pso/item/mag/TItemMag.cpp": "1773",
+            "src/pso/item/mag/TItemMag.cpp": "1772",
         },
     },
     "shift_mask_test": {
@@ -3566,7 +3566,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "891",
             "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "254",
             "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "866",
-            "src/pso/item/mag/TItemMag.cpp": "1570",
+            "src/pso/item/mag/TItemMag.cpp": "1569",
             "src/pso/network/GuildCardRecord.cpp": "202",
             "src/pso/network/TLobby_Session.cpp": "207",
             "src/pso/object/TObjControl.cpp": "678",

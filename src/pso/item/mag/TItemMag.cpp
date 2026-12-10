@@ -31,7 +31,6 @@
 #include "pso/technique/TTecSifta.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/player/PhotonBlastGauge.h"
-#include "pso/player/PlayerScaleState.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjActionHelpers.h"
