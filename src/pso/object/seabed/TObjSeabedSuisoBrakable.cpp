@@ -30,8 +30,6 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-#pragma opt_propagation off
-
 s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model13_nodes[3];

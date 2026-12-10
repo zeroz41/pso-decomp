@@ -540,17 +540,18 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
     # (TOBJECT_OUT_OF_LINE_HELPERS). So do TBoss5Gryphon, TBoss6Zanzo, TObjChip, TParticleEmit, TODoorLabo,
     # LobbyGoGoBall, TAdPlayerLoadGC_MemCard, TCameraCtrl, TObjEneGyaranzo and TObjEneRecobox, listed with their other
-    # switches. TSetManager, TQuestListChallenge, TObjPlayerActions, TUdpSocket, ChatShortcuts, TObjResultWin and
-    # TAdPlayerLoadGC_MemCard are not deferred (see the files built without deferred code generation below).
+    # switches. TSetManager, TQuestListChallenge, TUdpSocket, ChatShortcuts, TObjResultWin and TAdPlayerLoadGC_MemCard
+    # are not deferred (see the files built without deferred code generation below).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TBoss4Zanzo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/object/TObjHMS_EZRope_Player.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/frontend/TAdPlyStatusGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/ui/window/TWindowSubItem.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # GC/1.3.2, like TBoss1Dragon: copy_collision_body copies member by member unscheduled.
     "pso/boss/dragon/TBoss1DragonColli.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/olgaflow/TBoss6Mag.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -762,6 +763,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/effect/particle/ParticleResources.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/beast/TObjEneBeast.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/dimedian/TObjEneDimedian.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/lappy/TObjEneLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/shark/TObjEneShark.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
@@ -817,6 +819,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/chat/TWindowSubSymbolChatPartsSet.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # -opt nopropagation: spawn_hit_particle_trio.
     "pso/effect/item/TItemEffLandHit.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
+    # -opt nopropagation: TObjSeabedSuisoBrakable::load_resources.
+    "pso/object/seabed/TObjSeabedSuisoBrakable.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: TEF_LensFlare::render.
     "pso/effect/TEF_LensFlare.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: draw_part_choices and draw_part_icons.

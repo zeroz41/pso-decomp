@@ -43,8 +43,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/TextGroup.h"
 
-#pragma inline_depth(1)
-
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
