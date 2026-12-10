@@ -18,7 +18,7 @@
 #include "pso/system/GbaDownloadRuntime.h"
 #include "pso/system/GbaAramCache.h"
 #include "pso/system/MainPhaseState.h"
-#include "pso/system/MainPhaseTable.h"
+#include "pso/system/MainPhase.h"
 #include "pso/system/memory.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"

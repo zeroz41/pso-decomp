@@ -10,7 +10,7 @@
 
 #include "pso/map/CsnQuery.h"
 #include "pso/system/MainPhaseState.h"
-#include "pso/system/MainPhaseTable.h"
+#include "pso/system/MainPhase.h"
 #include "pso/render/BlobShadow.h"
 
 #include <ginja/MatrixReflect.h>
