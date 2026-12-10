@@ -1395,7 +1395,7 @@ void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
     if (actor != NULL) {
         VecCopy(&actor->position, &packet->pos);
         actor->rotation.y = packet->rotation_y;
-        actor->refresh_collision_body_centers();
+        refresh_collision_body_centers(actor);
         if ((s32)packet->header.entity_id == local_client_id) {
             reset_cameras_to_actor(static_cast<TObjPlayer *>(actor), 0);
         }

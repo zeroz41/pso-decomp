@@ -51,7 +51,7 @@ TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset
         e->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT;
         e++;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_entity_by_id(this);
     clear_segment_flags();
 }
@@ -82,7 +82,7 @@ void TBoss8DragonColli_C::enable_at(Vec *pos, s32 angle) {
     matrix_mult_vec(NULL, &local_position, &position);
     pop_matrix();
     rotation.y = angle;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     set_segment_flags();
 }
 

@@ -420,10 +420,10 @@ void TObjEneDellBiter::update_contact_attacks() {
     if (frame >= 10.8f && frame <= 13.0f) {
         attack_bodies[0]->rotation.y = rotation.y;
         VecCopy(&attack_bodies[0]->position, &part_positions[1]);
-        attack_bodies[0]->refresh_collision_body_centers();
+        refresh_collision_body_centers(attack_bodies[0]);
         attack_bodies[1]->rotation.y = rotation.y;
         VecCopy(&attack_bodies[1]->position, &part_positions[1]);
-        attack_bodies[1]->refresh_collision_body_centers();
+        refresh_collision_body_centers(attack_bodies[1]);
         AreaAttackContact attack = { dell_biter_attack_params->get_atp_min(), 1 };
         if (is_confused()) {
             attack.contact_flags |= 2;

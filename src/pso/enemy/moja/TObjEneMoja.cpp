@@ -567,7 +567,7 @@ void TObjEneMoja::update_idle_state() {
         enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
         break;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     clear_actor_flags(0x200000);
 }
 

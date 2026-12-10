@@ -392,7 +392,7 @@ void TObjEneDf2Bringer::update_attack_child() {
         collider->rotation.y = rotation.y;
         VecCopy(&collider->bodies[0].offset, &points[1]);
         VecCopy(&collider->bodies[1].offset, &points[3]);
-        collider->refresh_collision_body_centers();
+        refresh_collision_body_centers(collider);
         AreaAttackContact contact = { 3.0f, 1 };
         if (is_confused()) {
             contact.contact_flags |= 2;

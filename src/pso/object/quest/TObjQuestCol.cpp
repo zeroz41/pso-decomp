@@ -239,7 +239,7 @@ TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) :
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
                                     COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
@@ -517,7 +517,7 @@ TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data)
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
                                     COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     manager_kind = set_params[1];

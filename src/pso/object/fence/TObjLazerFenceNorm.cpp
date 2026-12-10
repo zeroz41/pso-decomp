@@ -137,7 +137,7 @@ TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data)
     init_collision_body_parts(this, laser_fence_collision_body_parts[set_params[2] % 2], 3);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 TObjLazerFenceNorm::~TObjLazerFenceNorm() {
@@ -270,7 +270,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
     bodies->half_width = scale.y;
     bodies->radius = scale.z;
     register_object_by_id();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (size_valid == 0) {
         for (i = 1; i < body_count; i++) {
             clear_collision_body_flags(i, COLLISION_BODY_ENABLED);

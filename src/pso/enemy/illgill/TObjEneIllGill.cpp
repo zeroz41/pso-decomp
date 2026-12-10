@@ -529,7 +529,7 @@ void TObjEneIllGill::update_idle() {
             movement = movementParameters;
             this->enemy_wander_home(0.25f * movement->move_speed, 100.0f, 50.0f, movement->turn_speed);
         }
-        this->refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
         break;
     default:
         this->requested_action = 0;
@@ -1379,7 +1379,7 @@ void TObjEneIllGill::update_charge_attack() {
         }
         break;
     }
-    this->refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 

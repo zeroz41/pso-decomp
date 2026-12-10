@@ -158,7 +158,7 @@ void TBoss2Mine::run_task() {
         submit_default_cursor_candidate();
         render_minimap_dot();
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TBoss2Mine::refresh_target() {}

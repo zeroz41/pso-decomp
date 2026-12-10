@@ -327,7 +327,7 @@ void TOMine::detonate() {
 
 void TOMine::sync_position() {
     VecCopy(&position, &float_position);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TOMine::update_float_height() {
@@ -395,7 +395,7 @@ void TOMine::follow_target() {
     position.y = __fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
     calc_attach_pos();
     this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)stack.x, (f64)stack.z));
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TOMine::set_armed() {
@@ -403,7 +403,7 @@ void TOMine::set_armed() {
     set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     calc_attach_pos();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     play_effect_sound();
 }
 
@@ -483,7 +483,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
         set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         this->calc_attach_pos();
-        refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
         this->play_effect_sound();
         access_object_saved_state(state, 0);
         this->queue_destruction_for_each_node();

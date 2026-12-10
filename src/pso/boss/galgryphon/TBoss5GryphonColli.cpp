@@ -54,7 +54,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
         body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT;
         body++;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_entity_by_id(this);
     clear_segment_flags();
 }
@@ -87,7 +87,7 @@ void TBoss5GryphonColli_C::enable_at(Vec *pos, s32 angle) {
     matrix_mult_vec(NULL, &this->local_position, &this->position);
     pop_matrix();
     this->rotation.y = angle;
-    this->refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     this->set_segment_flags();
 }
 

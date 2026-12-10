@@ -112,7 +112,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     dist = 15.0f;
     player = NO_ENTITY_ID;
     init_collision_body_parts(this, trap_ancient01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     get_or_assign_entity_id(0);
     this->register_object_by_id();

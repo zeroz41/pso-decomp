@@ -103,7 +103,7 @@ TOTrapSeabed01::TOTrapSeabed01(TObject *parent, ObjectSetData *set_data) : TOTra
     frame = 0.0f;
     clamp_params_and_init();
     init_collision_body_parts(this, &seabed_trap_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     this->register_object_by_id();
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     pad_344 = 0;

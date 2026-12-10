@@ -606,7 +606,7 @@ void TObjGrass::update_ai() {
                 enemy_wander_home(0.25f * movementParameters->move_speed, 100.0f, 50.0f,
                                   movementParameters->turn_speed);
             }
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             break;
         default:
             requested_action = 0;
@@ -1094,7 +1094,7 @@ void TObjGrass::update_charge_attack() {
         }
         break;
     }
-    this->refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 

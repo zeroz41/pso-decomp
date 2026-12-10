@@ -805,7 +805,7 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
             v.y = 7.5f;
             vec3_add_to(&v, landing);
             VecCopy(&player->position, &v);
-            player->refresh_collision_body_centers();
+            refresh_collision_body_centers(player);
         }
     }
 }

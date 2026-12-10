@@ -92,7 +92,7 @@ TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : T
     animation_step = 1.0f;
     animation_end_frame = 0.0f;
     init_collision_body_parts(this, TODoorJungleMain_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 800.0f;
     model_radius = 120.0f;

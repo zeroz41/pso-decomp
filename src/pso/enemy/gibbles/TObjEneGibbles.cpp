@@ -655,7 +655,7 @@ void TObjEneGibbles::run_idle_action() {
 
 void TObjEneGibbles::state_init() {
     set_position_from(&home_position);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     this->actorFlags &= ~0x200000;
     this->actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     this->bodies->flags &= ~COLLISION_BODY_ENABLED;
@@ -674,7 +674,7 @@ void TObjEneGibbles::state_wander() {
         status_flags &= ~0x4;
     }
     enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     check_player_collisions();
     check_enemy_body_collisions(this);
     update_object_contact_flags();

@@ -342,7 +342,7 @@ TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set
     s32 i;
     m_name = door_four_light_seabed_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     model = get_bml_model(door_labo_bml_resource, 0);
     motion = get_bml_motion(door_labo_bml_resource, 0);
@@ -411,7 +411,7 @@ TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *s
     s32 i;
     m_name = odoor_four_light_seabed_u_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     model = get_bml_model(seabed_four_light_door_bml_resource, 0);
     motion = get_bml_motion(seabed_four_light_door_bml_resource, 0);
@@ -472,7 +472,7 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
 
     m_name = odoor_labo_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_model_by_type();
     motion = get_bml_motion(labo_door_bml_resource, 0);
@@ -542,7 +542,7 @@ TODoorLaboNormal::TODoorLaboNormal(TObject *parent, ObjectSetData *set_data) : T
     s32 i;
     m_name = door_labo_normal_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     load_model();
     motion = get_bml_motion(door_labo_model_archive, 0);

@@ -61,7 +61,7 @@ TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey
     animation_step = 2.0f;
     texlist = key_generic_sw_texture_lists[1];
     init_collision_body_parts(this, key_generic_sw_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
     model_radius = 40.0f;

@@ -641,7 +641,7 @@ void TObjEneSaver::run_idle_action() {
 
 void TObjEneSaver::state_hidden() {
     set_position_from(&home_position);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     actorFlags &= ~0x200000;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;

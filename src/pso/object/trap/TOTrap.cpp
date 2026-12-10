@@ -175,7 +175,7 @@ void TOTrap::update_holding() {
     TObjPlayer *pl;
 
     calc_attach_pos();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (this->set_params[0] < 0) {
         TObjAction *p;
         this->receive_physical_attack(this->target, 1.0f);

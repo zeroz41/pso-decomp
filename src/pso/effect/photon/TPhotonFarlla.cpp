@@ -61,7 +61,7 @@ TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBase() {
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     init_collision_body_parts(this, farlla_collision_bodies, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     owner = find_entity_by_id(owner_id);
     if (owner != NULL) {

@@ -67,7 +67,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
     model = monument_ancient02_bml_resource->models[0].model;
     texlist = monument_ancient02_bml_resource->models[0].texlist;
     init_collision_body_parts(this, monument_ancient02_collision_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     area = get_current_floor_area();
     switch (area) {

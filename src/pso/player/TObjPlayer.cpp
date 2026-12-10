@@ -1227,20 +1227,20 @@ void TObjPlayer::run_task() {
     copy_position();
     calc_marker_position(&marker_position, this);
     if (test_actor_flags(ACTOR_FLAG_DEAD)) {
-        refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
     } else if (!pk_state.is_enabled()) {
         switch (control_state) {
         case CONTROL_STATE_LOCAL:
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             check_enemy_body_collisions(this);
             update_object_contact_flags();
             break;
         case CONTROL_STATE_SCRIPT:
         case CONTROL_STATE_REMOTE:
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             break;
         case CONTROL_STATE_LOCAL_NPC:
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             check_enemy_body_collisions(this);
             update_object_contact_flags();
             break;
@@ -1255,13 +1255,13 @@ void TObjPlayer::run_task() {
             break;
         case CONTROL_STATE_REMOTE:
             if (check_flag(4)) {
-                refresh_collision_body_centers();
+                refresh_collision_body_centers(this);
             } else {
                 check_player_collisions();
             }
             break;
         case CONTROL_STATE_SCRIPT:
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             break;
         }
     }

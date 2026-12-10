@@ -752,7 +752,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 spawn_particle_effect(&position, 240);
                 play_sound_effect(0x4003AD20, &position, 0, 0);
             }
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
         }
         if (flightHeight > 15.0f) {
             turn_toward_direction(movementParameters->turn_speed * 2, &velocity);
@@ -1047,7 +1047,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     actorFlags |= 0x01000000;
     this->update_if_active(MODE_FLIGHT);
     resume_action = MODE_CIRCLING;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TObjEneNanoDrago::trigger_hit_camera_shake(TObjAction *victim) {

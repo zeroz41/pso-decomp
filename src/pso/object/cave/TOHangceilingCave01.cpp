@@ -95,7 +95,7 @@ TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set
     model = get_bml_model(hangceiling_cave01_model_archive, turiten_singo_key_model_index);
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, hanging_ceiling_motion_index);
     init_collision_body_parts(this, &hangceiling_cave01_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     clear_hit_players();
     bodies->flags |= COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_ATTACK;

@@ -90,7 +90,7 @@ TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TOBase(
     model_radius = 120.0f;
     animation_frame = 0.0f;
     init_collision_body_parts(this, &lobby_main_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
 }
 

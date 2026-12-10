@@ -766,7 +766,7 @@ void TBoss6PlotFalz::warp_nearby_players() {
             vec3_add_to(&v, &boss6_plot_falz_arena_center);
             v.y = 7.5f;
             VecCopy(&p->position, &v);
-            p->refresh_collision_body_centers();
+            refresh_collision_body_centers(p);
         }
     }
 }

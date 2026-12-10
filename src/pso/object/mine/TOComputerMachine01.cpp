@@ -47,7 +47,7 @@ TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOInfo(tl_05
     model_radius = 50.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, &computer_machine01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
 }

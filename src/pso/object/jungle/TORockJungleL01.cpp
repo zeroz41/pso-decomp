@@ -122,7 +122,7 @@ TORockJungleS01::TORockJungleS01(ObjectSetData *set_data) {
     texlist = get_jungle_rock_texture_resource(0);
     view_radius = 50.0f + model->chunk_model->r;
     init_collision_body_parts(this, &rock_jungle_collision_body_parts[0], 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     switch_id = set_params[0];
     if (switch_id < 0 || switch_id >= 256) {
@@ -215,7 +215,7 @@ TORockJungleM01::TORockJungleM01(ObjectSetData *set_data) {
     texlist = get_jungle_rock_texture_resource(2);
     view_radius = 50.0f + model->chunk_model->r;
     init_collision_body_parts(this, &rock_jungle_collision_body_parts[1], 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     switch_id = set_params[0];
     if (switch_id < 0 || switch_id >= 256) {
@@ -286,7 +286,7 @@ TORockJungleL01::TORockJungleL01(ObjectSetData *set_data) {
     texlist = get_jungle_rock_texture_resource(4);
     view_radius = 50.0f + model->chunk_model->r;
     init_collision_body_parts(this, &rock_jungle_collision_body_parts[2], 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     ObjectSetData csn_data = *set_data;
     VecCopy(&csn_data.scale, &rock_jungle_vec3_table[0]);

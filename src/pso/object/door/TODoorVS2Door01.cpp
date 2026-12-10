@@ -42,7 +42,7 @@ TODoorVS2Door01::TODoorVS2Door01(TObject *parent, ObjectSetData *set_data) : TOD
     animation_step = SLIDE_DISTANCE / animation_end_frame;
     slide_offset = 0.0f;
     init_collision_body_parts(this, door_vs2door01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
 }
