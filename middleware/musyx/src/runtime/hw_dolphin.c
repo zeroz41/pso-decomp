@@ -48,7 +48,7 @@ void dspResumeCallback(void *task) {
     }
 }
 
-u32 salInitAi(void (*callback)(void), u32 unk, u32 *outFreq) {
+u32 salInitAi(void (*callback)(void), u32 flags, u32 *outFreq) {
     if ((salAIBufferBase = (u8 *)salMalloc(0x280 * 4)) != 0) {
         memset(salAIBufferBase, 0, 0x280 * 4);
         DCFlushRange(salAIBufferBase, 0x280 * 4);
