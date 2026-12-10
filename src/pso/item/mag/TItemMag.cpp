@@ -585,7 +585,7 @@ void TItemMag::on_unequip() {
             }
             slot += 1;
         } while (slot != 3);
-        if (!owner->is_flag_20000_set()) {
+        if (!owner->are_items_hidden()) {
             owner->photon_blast_gauge.clear_charge();
             owner->photon_blast_gauge.send_6x3A_clear_photon_blast_ready_flag();
         }

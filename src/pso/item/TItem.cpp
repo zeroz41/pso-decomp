@@ -946,7 +946,7 @@ void TItem::load_projection_tex(s32 rotation_y) {
 // Hides the item while its owner is hidden or out of the local view.
 void TItem::update_owner_visibility() {
     if (owner != NULL) {
-        if (!owner->is_hidden() && is_current_area_item_enabled() == 1 && !owner->is_flag_20000_set()) {
+        if (!owner->is_hidden() && is_current_area_item_enabled() == 1 && !owner->are_items_hidden()) {
             show();
             return;
         }

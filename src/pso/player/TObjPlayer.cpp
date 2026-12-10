@@ -527,10 +527,10 @@ void TObjPlayer::destroy_child() {
 
 void TObjPlayer::update_recobox() {
     if (is_current_area_item_enabled()) {
-        clear_flag_20000();
+        show_items();
         return;
     }
-    set_flag_20000();
+    hide_items();
 }
 
 void TObjPlayer::init_from_source(PlayerSyncRecord *record) {
@@ -2469,9 +2469,9 @@ void handle_6x2B_create_inventory_item(game_subcommand *subcommand) {
             if ((item != NULL) && (player->pickup_item(item) != NULL) && (kind == 2) && (pkt.equip_item != 0) &&
                 (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
                 set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
-                player->set_flag_20000();
+                player->hide_items();
                 item->equip();
-                player->clear_flag_20000();
+                player->show_items();
             }
         }
     }
@@ -2513,9 +2513,9 @@ void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventor
     if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
         get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U) {
         set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
-        player->set_flag_20000();
+        player->hide_items();
         item->equip();
-        player->clear_flag_20000();
+        player->show_items();
     }
 }
 
@@ -3234,7 +3234,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
     recalc_combat_stats(NULL, NULL, NULL, get_class_hp_factor(), tp_factor);
     hp = hpmax;
     tp = tpmax;
-    set_flag_20000();
+    hide_items();
     EquippedItemSlot *p = saved;
     for (s32 i = 0; i < ARRAY_COUNT(saved); i++, p++) {
         TItem *item = p->item;
@@ -3255,7 +3255,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
             equip_item_to_slot(item, q->slot);
         }
     }
-    clear_flag_20000();
+    show_items();
 }
 
 void TObjPlayer::update_aim_angle(s32 aim) {

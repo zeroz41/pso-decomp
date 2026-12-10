@@ -555,7 +555,7 @@ void TObjPlayer::run_lobby_animation_state_phase(s16 phase) {
 }
 
 void TObjPlayer::exit_off_floor_state() {
-    clear_flag_20000();
+    show_items();
     clear_state_flags(5);
     clear_hidden();
     set_collision_body_flags(0, COLLISION_BODY_ENABLED);
@@ -572,7 +572,7 @@ void TObjPlayer::enter_off_floor_state() {
     this->protection.reset();
     this->set_state_flags(4);
     this->set_hidden();
-    this->set_flag_20000();
+    this->hide_items();
     this->phase = 0;
     this->set_action_state(PLAYER_ACTION_OFF_FLOOR, (s16)get_no_action());
 }

@@ -333,11 +333,11 @@ s32 TObjPlayer::clamp_nested_index() {
     return clamp_index_to_max(this->stat_block->level);
 }
 
-void TObjPlayer::clear_flag_20000() {
+void TObjPlayer::show_items() {
     clear_state_flags(0x20000);
 }
 
-void TObjPlayer::set_flag_20000() {
+void TObjPlayer::hide_items() {
     set_state_flags(0x20000);
 }
 

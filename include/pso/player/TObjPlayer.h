@@ -752,7 +752,10 @@ struct TObjPlayer : public TObjAction {
     s32 get_tp_bonus();
     s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
-    s32 is_flag_20000_set();
+    // State flag 0x20000. While it is set the player's items stay hidden: TItem::update_owner_visibility
+    // hides them, TItemTimerEventArmorParticle spawns no particle and TItemMag::on_unequip keeps the
+    // photon blast charge (set off-floor, where items are disabled, and around silent re-equips).
+    s32 are_items_hidden();
     s32 is_hidden();
     static TItem *get_slot_value(TItem **slots, int slot);
     void play_sound_if_on_floor(s32 sound_id);
@@ -1296,8 +1299,9 @@ struct TObjPlayer : public TObjAction {
     void set_luck_materials_used(u8 v);
     static s32 clamp_index_to_max(s32 level);
     s32 clamp_nested_index();
-    void clear_flag_20000();
-    void set_flag_20000();
+    // Clear / set state flag 0x20000 (see are_items_hidden).
+    void show_items();
+    void hide_items();
     void clear_flag_2000000();
     int check_flag_02000000();
     void set_position_history_entry(s32 index, f32 x, f32 z);

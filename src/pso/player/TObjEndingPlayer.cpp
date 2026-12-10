@@ -149,9 +149,9 @@ void TObjPlayer::process_trade_target(TItemData *item_data) {
             set_equip_slot_entry(equipped_items.items, slot, 0);
         }
         if (pickup_item(item) != NULL) {
-            set_flag_20000();
+            hide_items();
             equip_item_to_slot(item, 0);
-            clear_flag_20000();
+            show_items();
         }
     }
 }
