@@ -63,7 +63,7 @@ s32 find_floor_object_factory(s32 area, s16 *object_type);
 s32 count_quest_enemies_flag8();
 s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members);
 
-enum {
+enum challenge_buffer_size {
     ChallengeEnemyBufferSize = 0x9000,
     ChallengeEventBufferSize = 0x1400,
     ChallengeCommandBufferSize = 0x1000,
@@ -95,7 +95,7 @@ struct ChallengeRandomEvent {
 };
 
 struct ChallengeEventCommand {
-    enum {
+    enum Opcode {
         Stop = 0x01,
         TriggerEvent = 0x0C,
     };
