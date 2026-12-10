@@ -479,8 +479,7 @@ void handle_6x71_unblock_game_join(game_subcommand *) {
             if (pend[i] != 0) {
                 TLobby::send_6x70_player_data(i);
                 if (get_player_by_client_id(i) == NULL) {
-                    e = lobby_join_entries;
-                    e += i;
+                    e = &lobby_join_entries[i];
                     p = create_player_object(i, PLAYER_CONTROL_ROLE_REMOTE, &e->char_data);
                     p->guild_card_tag.copy_from((PlayerGuildCardTag *)&e->tag);
                     p->reset_motion_fields();
