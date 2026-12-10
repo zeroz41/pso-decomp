@@ -3584,7 +3584,6 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "173 217",
             "src/pso/ui/font/TFontSmallHelp.cpp": "115",
             "src/pso/ui/font/TNECFontEORFunction.cpp": "195 329 331 420 458 494",
-            "src/pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": "388",
             "src/pso/ui/window/DeferredPackets.cpp": "41",
             "src/pso/ui/window/TWindowBase.cpp": "772",
             "src/pso/ui/window/TWindowFukidasi.cpp": "382",

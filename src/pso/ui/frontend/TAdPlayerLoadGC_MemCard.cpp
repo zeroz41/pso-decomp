@@ -379,14 +379,13 @@ s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardW
         CARDSetAttributes(chan, memcard_file_info.fileNo, CARD_ATTR_PUBLIC | CARD_ATTR_NO_COPY | CARD_ATTR_NO_MOVE);
     }
     CARDGetStatus(chan, memcard_file_info.fileNo, &memcard_file_status);
-    memcard_file_status.commentAddr = 0;
-    memcard_file_status.iconAddr = 0x40;
-    memcard_file_status.bannerFormat =
-        (memcard_file_status.bannerFormat & ~CARD_STAT_BANNER_MASK) | CARD_STAT_BANNER_RGB5A3;
-    memcard_file_status.bannerFormat &= ~CARD_STAT_ANIM_MASK;
-    memcard_file_status.iconFormat = (memcard_file_status.iconFormat & ~CARD_STAT_ICON_MASK) | CARD_STAT_ICON_RGB5A3;
-    memcard_file_status.iconSpeed = (memcard_file_status.iconSpeed & ~CARD_STAT_SPEED_MASK) | CARD_STAT_SPEED_SLOW;
-    memcard_file_status.iconSpeed &= ~0xC;
+    CARDSetCommentAddress(&memcard_file_status, 0);
+    CARDSetIconAddress(&memcard_file_status, 0x40);
+    CARDSetBannerFormat(&memcard_file_status, CARD_STAT_BANNER_RGB5A3);
+    CARDSetIconAnim(&memcard_file_status, CARD_STAT_ANIM_LOOP);
+    CARDSetIconFormat(&memcard_file_status, 0, CARD_STAT_ICON_RGB5A3);
+    CARDSetIconSpeed(&memcard_file_status, 0, CARD_STAT_SPEED_SLOW);
+    CARDSetIconSpeed(&memcard_file_status, 1, CARD_STAT_SPEED_END);
     switch (CARDWriteAsync(&memcard_file_info, buf, memcard_file_size, 0, NULL)) {
     case CARD_RESULT_FATAL_ERROR:
     case CARD_RESULT_CANCELED:
