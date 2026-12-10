@@ -63,6 +63,8 @@ class TObjAction : public TObjMotion {
 public:
     TObjAction(TObject *parent);
     f32 random_ratio();
+    // A random integer from 0 up to `range` (random_ratio scaled).
+    s32 actor_rand_int(s32 range);
     virtual ~TObjAction();
     f32 get_frame();
     s16 get_actor_hp();

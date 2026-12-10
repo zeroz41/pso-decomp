@@ -1004,7 +1004,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->clear_intangible();
         this->state_timer = 0;
         this->substate = ROAMING_SUBSTATE_WALK;
-        this->random_phase = actor_rand_int(this, 20);
+        this->random_phase = actor_rand_int(20);
         this->near_target = 0;
         angle = (s32)(65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();
