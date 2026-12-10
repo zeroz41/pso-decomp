@@ -211,7 +211,7 @@ void adxt_stat_decinfo(AdxtPlayer *adxt) {
         }
         if (audio_stream_get_format(input_state) == 2) {
             u8 *header = input_state->get_header();
-            run_step_4430(adxt->rna_handle, header);
+            gcrna_bridge_set_header(adxt->rna_handle, header);
         }
         gcrna_bridge_set_trans_sw(adxt->rna_handle, 1);
         adxt->stat = 2;

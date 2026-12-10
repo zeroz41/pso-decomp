@@ -6,7 +6,8 @@
 struct GcrnaStream;
 
 extern "C" {
-s32 run_step_4430(GcrnaStream *stream, u8 *header);
+// AdxtServer passes the input stream header here when its format is 2; the GameCube bridge only polls its status.
+s32 gcrna_bridge_set_header(GcrnaStream *stream, u8 *header);
 }
 
 #endif
