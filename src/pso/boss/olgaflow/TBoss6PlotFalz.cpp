@@ -12,7 +12,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
-#include "pso/boss/olgaflow/TBoss6PlotFalzState.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
