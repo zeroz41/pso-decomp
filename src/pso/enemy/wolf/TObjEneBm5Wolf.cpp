@@ -451,12 +451,13 @@ void TObjEneBm5Wolf::advance_pose_turn(s32 target) {
 void TObjEneBm5Wolf::turn_pose_to_target() {
     f32 x;
     f32 z;
+    f32 angle;
     x = this->position.x + 0.0f * sin_table_lookup(this->rotation.y);
     z = this->position.z + 0.0f * cos_table_lookup(this->rotation.y);
-    f32 dx = this->current_target->position.x - x;
-    f32 dz = this->current_target->position.z - z;
-    z = atan2_float((0, dx), dz);
-    advance_pose_turn((s32)(RADIANS_TO_ANGLE * z));
+    x = this->current_target->position.x - x;
+    z = this->current_target->position.z - z;
+    angle = atan2_float(x, z);
+    advance_pose_turn((s32)(RADIANS_TO_ANGLE * angle));
 }
 
 void TObjEneBm5Wolf::choose_roaming_destination() {
