@@ -3548,7 +3548,6 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/boss/derolle/TBoss2LaserLight.cpp": "70",
             "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "109",
             "src/pso/boss/galgryphon/TBoss5GryphonSnarl.cpp": "90",
-            "src/pso/boss/goldragon/TBoss8Dragon.cpp": "2768 2857 2897 3166 3985 4034 4097 4146",
             "src/pso/boss/olgaflow/TBoss6Rock.cpp": "337",
             "src/pso/effect/TEffIndirectCtrl.cpp": "278 344",
             "src/pso/enemy/AreaSoundRemap.cpp": "93",

@@ -221,13 +221,8 @@ void TObjEneRe4Bit::update_homing_velocity() {
 
 s32 TObjEneRe4Bit::can_cast() {
     s16 m;
-    u8 result;
     m = mode;
-    result = 0;
-    if ((m != MODE_DAMAGE) && (m != MODE_DEATH)) {
-        result = 1;
-    }
-    return result;
+    return (m != MODE_DAMAGE) && (m != MODE_DEATH);
 }
 
 s32 TObjEneRe4Bit::get_state() {

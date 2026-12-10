@@ -554,12 +554,12 @@ void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, Act
     if ((owner != 0) || (owner = get_player_by_client_id(local_client_id)) != 0) {
         get_set_bonus_multiplier(owner);
         calc_clock_bonus(owner);
-        switch ((s32)(this->data1.data_u8[0])) {
+        switch (this->data1.data_u8[0]) {
         case ITEM_TYPE_WEAPON:
             add_weapon_stat_bonuses(owner, attack, params, stats, hp_tp);
             break;
         case ITEM_TYPE_ARMOR:
-            switch ((s32)(this->data1.data_u8[1])) {
+            switch (this->data1.data_u8[1]) {
             case ARMOR_GROUP_FRAME:
                 add_armor_stat_contribution(owner, attack, params, stats, hp_tp);
                 break;
@@ -609,7 +609,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     multiplier = 1.0f;
     switch ((s32)weapon_type) {
     case WEAPON_GROUP_SABER:
-        if (((u8)(this->data1.data_u8[2])) == 5) {
+        if (this->data1.data_u8[2] == 5) {
             first = player->get_equipped_shield();
             second = player->get_equipped_armor();
             if (((first != NULL) && (second != NULL)) && (first->get_item_index() == 38) &&
@@ -619,7 +619,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
         }
         break;
     case WEAPON_GROUP_SWORD:
-        if (((u8)(this->data1.data_u8[2])) == 5) {
+        if (this->data1.data_u8[2] == 5) {
             first_2 = player->get_equipped_shield();
             second_2 = player->get_equipped_armor();
             if (((first_2 != NULL) && (second_2 != NULL)) && (first_2->get_item_index() == 36) &&
@@ -629,7 +629,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
         }
         break;
     case WEAPON_GROUP_HANDGUN:
-        if (((u8)(this->data1.data_u8[2])) == 6) {
+        if (this->data1.data_u8[2] == 6) {
             first_3 = player->get_equipped_shield();
             second_3 = player->get_equipped_armor();
             if (((first_3 != NULL) && (second_3 != NULL)) && (first_3->get_item_index() == 37) &&
@@ -1000,7 +1000,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             break;
         }
         case TOOL_GROUP_MAG_CELL:
-            if (!TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2]))) {
+            if (!TItemMag::check_evolution_cond(player, data1.data_u8[2])) {
                 result |= 1;
             }
             break;
@@ -1278,7 +1278,7 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
             this->data1.data_u8[1] = (u8)(this->data1.data_u8[1] + 1);
         }
         this->data1.data_u8[2] = (u8)((u32)set->set_params[0] >> 8U);
-        switch ((s32)(this->data1.data_u8[0])) {
+        switch (this->data1.data_u8[0]) {
         case ITEM_TYPE_WEAPON:
             this->data1.data_u8[6] = (u8)((u32)set->set_params[1] >> 8U);
             this->data1.data_u8[7] = (u8)set->set_params[1];
