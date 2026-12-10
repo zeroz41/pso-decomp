@@ -69,7 +69,7 @@ TItemShoot *create_shoot_model_with_particles(TItemWeapon *owner, const Vec *pos
     TItemShoot *model = TItemShootModel::create_shoot_model(owner, pos, dir, life);
     TItemShootParticle *particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (model != NULL && particle != NULL) {
-        ((TItemShootModel *)model)->ang = ANGLE_DEGREES(90);
+        ((TItemShootModel *)model)->model_rot.x = ANGLE_DEGREES(90);
         particle->spawn_slot_emitter(443, 0);
         particle->spawn_slot_emitter(444, 1);
         particle->set_parent(model);
@@ -165,9 +165,9 @@ TItemShootModel::TItemShootModel(TItemWeapon *weapon, const Vec *pos, const Vec 
         rot.z = 0;
         rot.x = 0;
     }
-    pad_68 = 0;
-    pad_64 = 0;
-    ang = 0;
+    model_rot.z = 0;
+    model_rot.y = 0;
+    model_rot.x = 0;
 }
 
 void TItemShootModel::render() {
@@ -178,7 +178,7 @@ void TItemShootModel::render() {
             push_matrix();
             post_translate_matrix(&m_pos.x);
             rotate_matrix_by_node_angles(&rot.x, 1);
-            rotate_matrix_by_node_angles(&ang, 1);
+            rotate_matrix_by_node_angles(&model_rot.x, 1);
             draw_ginja_object(model);
             pop_matrix();
             end_effect_render();
