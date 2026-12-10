@@ -158,7 +158,6 @@
 #include "pso/player/TObjPlayerCreate.h"
 #include "pso/object/TObjWaitEntryHairMoveSim.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/player/CountdownTimer.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"

@@ -76,5 +76,7 @@ class TObject;
 // Adds amount to the slot's raw sum and its weight-scaled amount (damage_weight) to its total.
 s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount);
 f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount);
+// Counts *timer down by one; returns 0 once it has run out (clamped at 0), else 1.
+s32 decrement_timer(s32 *timer);
 
 #endif

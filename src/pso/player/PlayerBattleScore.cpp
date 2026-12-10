@@ -6,7 +6,6 @@
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/memory.h"
-#include "pso/player/CountdownTimer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
 PlayerBattleScore::PlayerBattleScore() {
