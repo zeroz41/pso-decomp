@@ -135,7 +135,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     void apply_parameters();
 };
 
-LAYOUT_ASSERT(TObjEneRe4Sorcerer_m_3c0_offset, offsetof(TObjEneRe4Sorcerer, strip_scroll) == 0x3C0);
+LAYOUT_ASSERT(TObjEneRe4Sorcerer_strip_scroll_offset, offsetof(TObjEneRe4Sorcerer, strip_scroll) == 0x3C0);
 LAYOUT_ASSERT(TObjEneRe4Sorcerer_bit_ids_offset, offsetof(TObjEneRe4Sorcerer, bit_ids) == 0x3E4);
 LAYOUT_ASSERT(TObjEneRe4Sorcerer_fade_offset, offsetof(TObjEneRe4Sorcerer, fade) == 0x3FC);
 LAYOUT_ASSERT(TObjEneRe4Sorcerer_fades_offset, offsetof(TObjEneRe4Sorcerer, fades) == 0x474);

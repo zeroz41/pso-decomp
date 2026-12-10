@@ -59,7 +59,7 @@ struct TObjCityMainWarpChallenge : public TObjAreaWarp, public TObjCityCommon {
 };
 
 LAYOUT_ASSERT(TObjCityMainWarpChallenge_size, sizeof(TObjCityMainWarpChallenge) == 0x180);
-LAYOUT_ASSERT(TObjCityMainWarpChallenge_m_d0, offsetof(TObjCityMainWarpChallenge, model) == 0xD0);
+LAYOUT_ASSERT(TObjCityMainWarpChallenge_model_offset, offsetof(TObjCityMainWarpChallenge, model) == 0xD0);
 LAYOUT_ASSERT(TObjCityMainWarpChallenge_warp_effect_timer,
               offsetof(TObjCityMainWarpChallenge, warp_effect_timer) == 0x174);
 

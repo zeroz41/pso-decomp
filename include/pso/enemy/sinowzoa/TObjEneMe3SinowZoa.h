@@ -242,7 +242,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     void cast_technique();
 };
 
-LAYOUT_ASSERT(TObjEneMe3SinowZoa_m_3c0_offset, offsetof(TObjEneMe3SinowZoa, stealthed) == 0x3C0);
+LAYOUT_ASSERT(TObjEneMe3SinowZoa_stealthed_offset, offsetof(TObjEneMe3SinowZoa, stealthed) == 0x3C0);
 LAYOUT_ASSERT(TObjEneMe3SinowZoa_fade_offset, offsetof(TObjEneMe3SinowZoa, fade) == 0x414);
 LAYOUT_ASSERT(TObjEneMe3SinowZoa_size, sizeof(TObjEneMe3SinowZoa) == 0x45C);
 

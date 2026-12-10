@@ -35,8 +35,9 @@ struct TWindowSubSymbolChatHelp : public TWindowBase {
 
 LAYOUT_ASSERT(TWindowSubSymbolChatHelp_size, sizeof(TWindowSubSymbolChatHelp) == 0x74);
 
-LAYOUT_ASSERT(TWindowSubSymbolChatHelp_m64, offsetof(TWindowSubSymbolChatHelp, color_selection) == 0x64);
-LAYOUT_ASSERT(TWindowSubSymbolChatHelp_m70, offsetof(TWindowSubSymbolChatHelp, flip_v) == 0x70);
+LAYOUT_ASSERT(TWindowSubSymbolChatHelp_color_selection_offset,
+              offsetof(TWindowSubSymbolChatHelp, color_selection) == 0x64);
+LAYOUT_ASSERT(TWindowSubSymbolChatHelp_flip_v_offset, offsetof(TWindowSubSymbolChatHelp, flip_v) == 0x70);
 
 struct HelpEntryUv {
     f32 u, v;
