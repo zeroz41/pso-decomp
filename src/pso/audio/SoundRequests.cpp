@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundControlState.h"
 #include "pso/audio/SoundRequestVoice.h"

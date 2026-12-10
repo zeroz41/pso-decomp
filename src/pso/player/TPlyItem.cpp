@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/save/CardFileInfo.h"
 #include "pso/item/item_create.h"
 #include "pso/item/InventoryEntryCopy.h"

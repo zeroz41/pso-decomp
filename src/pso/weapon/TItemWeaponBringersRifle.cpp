@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/weapon/TItemWeaponBringersRifle.h"
 #include "pso/player/TObjPlayer.h"

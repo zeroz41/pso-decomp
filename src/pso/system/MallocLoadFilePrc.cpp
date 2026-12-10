@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include <ginja/GvmTextureArchive.h>
 #include <cri/adx/Adxf.h>

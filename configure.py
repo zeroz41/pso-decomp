@@ -324,8 +324,8 @@ cflags_pso = [
     # (TMainTask), 5->13 (TObject) with zero regressions (2026-06-12).
     # Code generation is deferred: a file's functions are generated at its end,
     # last to first, so each file lists them from the highest address down.
-    # Files built without it start with `#pragma defer_codegen off` (a few switch
-    # it off or on for a stretch only); TLobby.cpp turns it off in GAME_EXCEPTIONS.
+    # Files built without it are GAME_EXCEPTIONS (-inline off or on, no deferred);
+    # a few switch it with `#pragma defer_codegen` for a stretch only.
     "-inline off,deferred",
     # Target game code loads f64 constant-pool literals (int->float magic
     # 0x4330000080000000 etc.) from .rodata via lis/@l, never @sda21 — the
@@ -510,8 +510,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/TObjMesBase.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TAdTitleTexGC (+ former TLobby_802A5120): GC/1.3.2 for TLobby__sub_802A5154.
     "pso/ui/frontend/TAdTitleTexGC.cpp": {"mw_version": "GC/1.3.2"},
-    # TItemDrop::load_drop_tables loads each string with its own lis/addi: -pool off.
-    "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # GC/2.0: sub_8031F1A8 schedules only under 2.0.
     "pso/enemy/recon/TObjEneRecobox.cpp": {"mw_version": "GC/2.0"},
     # psoLoadTexturePvmFile reaches each .rodata object with its own lis/addi (no shared base): -pool off.
@@ -538,9 +536,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -inline on: copy_set_entry inlines the compiler-made EnemyPlacement operator=.
     "pso/boss/darkfalz/TBoss4DarkFalz.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: these units inline their own small helpers and the compiler-made copies; TObject's flag
-    # helpers stay calls, since they are defined out of line (TOBJECT_OUT_OF_LINE_HELPERS).
-    "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    # helpers stay calls, since they are defined out of line (TOBJECT_OUT_OF_LINE_HELPERS). TSetManager and
+    # TQuestListChallenge are not deferred either (see the files built without deferred code generation below).
+    "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -592,7 +591,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/TObjTombstone.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/base/TObjAction.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/ending/TObjOnlineEndingHexLine.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/quest/challenge/TChallenge4P.cpp": {"mw_version": "GC/1.3.2"},
+    # Not deferred, like the files built without deferred code generation below.
+    "pso/quest/challenge/TChallenge4P.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/charcreate/TChCrLoadReq.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/hud/TRaderMapCore.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/window/TWindowMenu.cpp": {"mw_version": "GC/1.3.2"},
@@ -683,9 +683,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/render/TFogCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: copy_ginja_texture_entry inlines the compiler-made NJS_TEXNAME operator=.
     "pso/render/GinjaTextureEntryCopy.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    # The render helpers (0x801412D0-0x80142770): GC/1.3.2, one .sdata2 pool. Only
-    # 1.3.2 keeps approach_vector_fixed_distance's early-out copy unscheduled.
-    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/QuestOpcodeHandlers.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/quest/TQuestThread.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # The quest list's titles and window sizes are addressed one by one (no shared .rodata base): -pool off.
@@ -715,6 +712,56 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/effect/particle/ParticleDefinition.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    # Not deferred (-inline off): the original lays out these files' functions in the order the files define
+    # them, first to last (deferred, the same source comes out last to first). TObjEneBeast, TObjEneDimedian,
+    # TObjEneLappy, TPlyItem, TChallenge and TChallenge4P turn deferral on (`#pragma defer_codegen on`) for the
+    # functions they define last.
+    "pso/audio/SoundRequests.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/boss/darkfalz/DarkFalzUtil.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/boss/darkfalz/TBoss4ZakoDraw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/boss/olgaflow/TBoss6PlotFalz.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/beast/TObjEneBeast.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/dimedian/TObjEneDimedian.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/lappy/TObjEneLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/TNeedleShoot.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    # TItemDrop::load_drop_tables loads each string with its own lis/addi: -pool off.
+    "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-pool off")},
+    "pso/network/PSOV3Encryption.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/network/TradeItemList.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/fence/TOFenceAncient01.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/fence/TOFenceAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/fence/TOFenceAncient04.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/object/TActorLight.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/quest/challenge/TChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/render/reflection.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    # The render helpers (0x801412D0-0x80142770): GC/1.3.2, one .sdata2 pool. Only
+    # 1.3.2 keeps approach_vector_fixed_distance's early-out copy unscheduled.
+    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off")},
+    "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/system/scene/TEndingAB.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/system/TLanguage.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/charcreate/TCharaMaking.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/charcreate/TChCrTagName.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/charcreate/TChCrTagPlBack.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/charcreate/TObjCMProportion.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/frontend/TAdMultiSelGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/window/TWindowBase.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/window/TWindowSubTechnique.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/SpecialProjectileWeapons.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWeaponBringersRifle.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWeaponChainSawd.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWeapon.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
 }
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/effect/TEffStarLight2D.h"

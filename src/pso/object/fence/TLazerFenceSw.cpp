@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"

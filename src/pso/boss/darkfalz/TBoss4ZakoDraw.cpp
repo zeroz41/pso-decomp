@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/boss/darkfalz/TBoss4ZakoTexture.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"

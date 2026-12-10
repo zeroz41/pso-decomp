@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/player/TObjPlayerActions.h"

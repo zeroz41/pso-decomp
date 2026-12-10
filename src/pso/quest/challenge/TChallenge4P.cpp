@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/quest/challenge/ChallengeStageLoadouts.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/object/quest/TObjTagChallenge.h"

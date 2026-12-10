@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/scene/TEndingAB.h"
 #include "pso/system/scene/EndingWallTextures.h"

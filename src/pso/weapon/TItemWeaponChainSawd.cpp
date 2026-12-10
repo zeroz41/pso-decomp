@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/weapon/TItemWeaponChainSawd.h"

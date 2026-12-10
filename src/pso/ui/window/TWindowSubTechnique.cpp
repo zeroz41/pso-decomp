@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/TLanguage.h"
 #include "types.h"
 #include "pso/ui/window/TWindowMenu.h"

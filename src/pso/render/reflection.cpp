@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 // Sora (sky) reflection: the reflected-scene task (TFloorReflection), its
 // floor-ray helpers and the recon render hooks. One TU: one .sdata2 pool
 // in first-use order from the floor ray's 35.0 through push_reflection_matrix's

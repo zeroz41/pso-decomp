@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/map/Episode.h"

@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/npc/TObjNpcKenkyu.h"
 #include "pso/map/Episode.h"
 #include "pso/ui/window/WindowMenuFactory.h"

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"

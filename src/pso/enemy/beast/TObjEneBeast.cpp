@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/TPlyDispData.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/system/memory.h"

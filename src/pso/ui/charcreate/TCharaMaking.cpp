@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/model_render_state.h"
 #include "types.h"
