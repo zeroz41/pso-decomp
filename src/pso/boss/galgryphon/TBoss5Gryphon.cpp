@@ -708,9 +708,9 @@ void TBoss5Gryphon::run_task() {
     update_defense_stat_status();
     if (teammate_state == 0) {
         if (has_dead_flag() != 0) {
-            this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_DEAD);
+            this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
-            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->run_mode != BOSS_RUN_MODE_FOLLOWER) {
             if (was_hit()) {

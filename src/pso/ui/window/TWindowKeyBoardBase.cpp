@@ -1000,16 +1000,16 @@ void TWindowKeyBoardBase::load_input_mode_options() {
     case LANGUAGE_JAPANESE:
         composition_flags = 0;
         if (test_keyboard_card_flag_16(client_index)) {
-            composition_flags = (s32)(composition_flags | 1);
+            composition_flags |= 1;
         }
         if (test_keyboard_card_flag_32(client_index)) {
-            composition_flags = (s32)(composition_flags | 2);
+            composition_flags |= 2;
         }
         if (test_keyboard_card_flag_64(client_index)) {
-            composition_flags = (s32)(composition_flags | 4);
+            composition_flags |= 4;
         }
         if (test_keyboard_card_flag_128(client_index)) {
-            composition_flags = (s32)(composition_flags | 8);
+            composition_flags |= 8;
         }
         break;
     case LANGUAGE_ENGLISH:
