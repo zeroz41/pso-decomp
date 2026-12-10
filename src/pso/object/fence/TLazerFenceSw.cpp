@@ -43,8 +43,6 @@ struct NJS_TEXLIST;
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
 
-#pragma opt_propagation off
-
 extern const char *fe_obj_switch_laz_model_names[4];
 extern const char *fe_obj_switch_laz_motion_names[3];
 extern BmlResourceDescriptor laser_fence_switch_resource_descriptor;

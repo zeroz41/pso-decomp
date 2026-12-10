@@ -17,8 +17,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma opt_common_subs off
-
 u16 next_player_id;
 u16 next_enemy_id;
 u16 next_object_id;

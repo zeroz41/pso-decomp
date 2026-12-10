@@ -3,8 +3,6 @@
 #include "ArrayCount.h"
 #include "pso/ui/Language.h"
 
-#pragma pool_data off
-
 // Indexed [category][column] by get_word_select_type_state.
 static const s32 word_select_type_state_table[WORD_SELECT_FORM_CATEGORY_COUNT][WORD_SELECT_FORM_COLUMN_COUNT] = {
     { WORD_SELECT_MESSAGE_QUESTION, WORD_SELECT_STATE_QUESTION_WORD },

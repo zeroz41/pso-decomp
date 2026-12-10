@@ -8,8 +8,6 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "types.h"
 
-#pragma opt_propagation off
-
 const char *TItemEffLandHit::class_name = "TItemEffLandHit";
 
 TItemEffLandHit::TItemEffLandHit(TObject *parent, TItem *item, Vec *start, Vec *end) : TObject(parent) {

@@ -130,8 +130,6 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
 
-#pragma opt_loop_invariants off
-
 class TObjPlayer;
 
 s32 calc_freeze_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);

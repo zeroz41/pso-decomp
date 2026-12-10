@@ -43,7 +43,6 @@ extern "C" const EmitterSchedule boss6_type2_death_emitter_ranges[4] = {
 };
 extern "C" const u32 boss6_type2_dead_trail_colors[3] = { 0xffff4000, 0xffffff60, 0xffff4000 };
 const char *TBoss6Demo21_TYPE2_DEAD::name = TBoss6Demo21_TYPE2_DEAD::class_name_string;
-#pragma pool_data off
 
 TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, const Vec *target) {
     return new TBoss6Demo21_TYPE2_DEAD(plot, target);

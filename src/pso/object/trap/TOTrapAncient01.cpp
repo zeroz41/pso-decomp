@@ -47,8 +47,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma opt_lifetimes off
-
 BmlResource *trap_ancient01_bml_resource;
 
 const char *bm_o_trap_ancient01_model_names[] = {

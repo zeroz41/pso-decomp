@@ -36,8 +36,6 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/system/BmlResource.h"
 
-#pragma optimization_level 2
-
 // Owner token for tmp_buf_use_req/tmp_buf_release_if_owner, like TQuestListVM's tmp_buf_owner_name
 static const char online_tmp_buf_owner_name[] = "quest_online";
 const char *quest_list_online_class_name = "TQuestListOnline";

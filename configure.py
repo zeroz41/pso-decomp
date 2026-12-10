@@ -546,7 +546,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/boss/dragon/TBoss1DragonColli.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    # GC/1.3.2, like TBoss1Dragon: copy_collision_body copies member by member unscheduled.
+    "pso/boss/dragon/TBoss1DragonColli.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/olgaflow/TBoss6Mag.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/effect/particle/TParticleSpairal.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/effect/particle/TParticleVacuum.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -588,7 +589,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # spawner, and the rest of the pillar's TU builds identically with 2.0. -pool off: run_task reaches
     # the TU's own .rodata (the attack and push templates, the two doubles) each with its own lis/addi.
     "pso/boss/volopt/TObjVoloptPillar.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/trap/TOTrapAncient01.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-pool off")},
+    # -opt nolifetimes: TOTrapAncient01::render.
+    "pso/object/trap/TOTrapAncient01.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
     "pso/enemy/slime/TObjEneSlimeTailAttack.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/goldragon/TBoss8Dragon.cpp": {"mw_version": "GC/2.0"},
     # TBoss2DeRolLe__sub_8002FE60: its expanded instance-data struct copy hoists the next load above the
@@ -615,7 +617,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/map/CsnQuery.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/TObjChip.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/object/TObjTombstone.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/object/base/TObjAction.cpp": {"mw_version": "GC/1.3.2"},
+    # -opt noloop: receive_physical_attack.
+    "pso/object/base/TObjAction.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-opt noloop")},
     "pso/object/ending/TObjOnlineEndingHexLine.cpp": {"mw_version": "GC/1.3.2"},
     # Not deferred, like the files built without deferred code generation below.
     "pso/quest/challenge/TChallenge4P.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off")},
@@ -759,7 +762,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TradeItemList.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    # -opt nopropagation: load_resources matches only without copy propagation.
+    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-opt nopropagation")},
     "pso/object/fence/TOFenceAncient01.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
@@ -788,6 +792,53 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/weapon/TItemWeaponChainSawd.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/TItemWeapon.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
+    # line, and the function named matches only with it.
+    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor.
+    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nolifetimes: run_task.
+    "pso/object/switch/TOSwitchAttack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nolifetimes: prs_decompress.
+    "pso/system/prs.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nolifetimes: the TObjCMHexTile ctor.
+    "pso/ui/charcreate/TObjCMHexTile.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nolifetimes: start_part_move.
+    "pso/ui/chat/TWindowSubSymbolChatPartsSet.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nopropagation: spawn_hit_particle_trio.
+    "pso/effect/item/TItemEffLandHit.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
+    # -opt nopropagation: TEF_LensFlare::render.
+    "pso/effect/TEF_LensFlare.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
+    # -opt nopropagation: draw_part_choices and draw_part_icons.
+    "pso/ui/chat/TWindowSubSymbolChatParts.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
+    # -opt nopropagation: show_shortcut.
+    "pso/ui/window/TWindowShortCut.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
+    # -opt nocse: classify_actor_view_detail and update_object_view_visibility.
+    "pso/object/base/TObjBase.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
+    # -opt nocse: TObjHashiBase::update_object_view_visibility.
+    "pso/object/TObjHashi.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
+    # -opt nocse: run_task.
+    "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
+    # -opt level=1: the shop weapon stock functions (generate_shop_weapon_stock and its helpers).
+    "pso/item/shop/ShopWeaponStock.cpp": {"cflags": _switch(cflags_pso, "-opt level=1")},
+    # -opt level=1: the TCheckRoomSequence ctor, dtor and states (get_room_table_entry, get_room_data and the
+    # TWindowInputNumber accessors after them stay at level 4 in the file).
+    "pso/ui/city/TCheckRoomSequence.cpp": {"cflags": _switch(cflags_pso, "-opt level=1")},
+    # -opt level=2: decompress_quest_list_buffers.
+    "pso/quest/TQuestListOnline.cpp": {"cflags": _switch(cflags_pso, "-opt level=2")},
+    # -bool off: is_alt_held, is_menu_key_held and is_control_held return their tests as int.
+    "pso/ui/keyboard/KeyboardKeyState.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
+    # -bool off: has_text returns its test as int.
+    "pso/ui/window/TWindowKeyBoardBase.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
+    # The TBoss6Demo21_TYPE2_DEAD ctor and run_task reach each .rodata object with its own lis/addi: -pool off.
+    "pso/boss/olgaflow/TBoss6Demo21_TYPE2_DEAD.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # init_disc_error_messages reaches each .rodata object with its own lis/addi: -pool off.
+    "pso/system/SwitcherLaunch.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # The TAdFloorLoadPrtGC ctor reaches each .rodata object with its own lis/addi: -pool off.
+    "pso/ui/frontend/TAdFloorLoadPrtGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # The TBoss8DragonEffBullet ctor reaches each .rodata object with its own lis/addi: -pool off.
+    "pso/boss/goldragon/TBoss8DragonEffBullet.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # load_bg_multi_textures reaches each .rodata object with its own lis/addi: -pool off.
+    "pso/ui/window/TBGMulti.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
 }
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf

@@ -23,8 +23,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma opt_lifetimes off
-
 extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 

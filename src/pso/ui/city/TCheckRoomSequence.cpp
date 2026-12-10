@@ -47,8 +47,6 @@ s32 TCheckRoomSequence::error_return_text_id;
 check_room_state_id TCheckRoomSequence::error_return_state;
 TCheckRoomSequence *TCheckRoomSequence::active_instance;
 
-#pragma optimization_level 1
-
 typedef void (TCheckRoomSequence::*StateHandler)();
 
 BankItemRecord *bank_item_records_by_slot[4];

@@ -25,8 +25,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/AttackKind.h"
 
-#pragma opt_lifetimes off
-
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
 

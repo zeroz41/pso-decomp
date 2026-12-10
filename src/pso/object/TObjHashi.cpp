@@ -22,8 +22,6 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-#pragma opt_common_subs off
-
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no
 // source arrangement found yet gives the original order 120, 400, 40, 0, 640,

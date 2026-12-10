@@ -11,8 +11,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
-#pragma opt_common_subs off
-
 TAdMultiPlyChrSelectTransitionGC *multi_chr_select_transition_instance;
 
 extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *);

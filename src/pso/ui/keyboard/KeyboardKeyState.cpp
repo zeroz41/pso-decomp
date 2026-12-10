@@ -213,9 +213,6 @@ s32 KeyboardKeyState::is_shift_held() {
     return 0;
 }
 
-#pragma push
-#pragma bool off
-
 s32 KeyboardKeyState::is_alt_held() {
     return is_key_pressed(KEYBOARD_KEY_ALT) != 0;
 }
@@ -242,8 +239,6 @@ s32 KeyboardKeyState::is_control_held() {
     }
     return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
 }
-
-#pragma pop
 
 s32 KeyboardKeyState::check_input_ready() {
     if (is_shift_held()) {

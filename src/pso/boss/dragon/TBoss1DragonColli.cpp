@@ -42,15 +42,10 @@ CollisionBody TBoss1DragonColli_sphere_chain_desc = {
     COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
 
-#pragma push
-#pragma scheduling off
-
 // Copies one collision body.
 void copy_collision_body(CollisionBody *dst, const CollisionBody *src) {
     *dst = *src;
 }
-
-#pragma pop
 
 TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjColli(parent) {
     CollisionBody *e;

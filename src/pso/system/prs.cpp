@@ -3,8 +3,6 @@
 #include "pso/system/memory.h"
 #include "pso/system/prs.h"
 
-#pragma opt_lifetimes off
-
 PrsDecoder::PrsDecoder() {
     window = NULL;
     src_begin = NULL;

@@ -9,8 +9,6 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-#pragma opt_lifetimes off
-
 const char *cm_hex_tile_name = "TObjCMHexTile";
 
 void *create_TObjCMHexTile(void *pos) {

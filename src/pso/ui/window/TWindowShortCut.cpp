@@ -27,8 +27,6 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowItemIconLine.h"
 
-#pragma opt_propagation off
-
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
 ShortCutWindowLayout window_short_cut_layout_entries = {

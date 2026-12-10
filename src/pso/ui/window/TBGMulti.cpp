@@ -24,9 +24,6 @@ NJS_TEXLIST *bg_multi_textures;
 s32 split_screen_hud_animation_frame;
 extern s32 split_screen_hud_animation_frame;
 
-#pragma push
-#pragma pool_data off
-
 void load_bg_multi_textures() {
     GvplPalette palette;
     if (TCameraCtrl::get_camera_view_count() == 3) {
@@ -46,8 +43,6 @@ void release_bg_multi_textures() {
         bg_multi_textures = NULL;
     }
 }
-
-#pragma pop
 
 void draw_split_screen_hud() {
     s32 frame;

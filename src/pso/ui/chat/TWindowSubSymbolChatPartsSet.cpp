@@ -21,8 +21,6 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
-#pragma opt_lifetimes off
-
 const char *TWindowSubSymbolChatPartsSet::class_name = "TWindowSubSymbolChatPartsSet";
 static const NJS_POINT2 parts_set_window_size = { 178.0f, 188.0f };
 

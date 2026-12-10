@@ -18,8 +18,6 @@
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
 
-#pragma optimization_level 1
-
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;
 

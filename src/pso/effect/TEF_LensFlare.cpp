@@ -23,8 +23,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
 
-#pragma opt_propagation off
-
 __declspec(section ".rodata") extern const char lens_flare_class_name_string[] = "TEF_LensFlare";
 const char *TEF_LensFlare::class_name = lens_flare_class_name_string;
 
