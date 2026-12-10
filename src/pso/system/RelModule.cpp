@@ -58,9 +58,10 @@ void (*mwPlyFxSetZclip_hook)();
 void (*mwPlyFxGetZclip_hook)();
 void (*lbl_805D6BEC)(); // forwards its arguments to a leaf routine (rel s1+0x38F48)
 void (*mwPlyCnvFrm_hook)();
-void (*lbl_805D6BF4)(u32, s32, s32, MovieFramePlanes *); // fills a frame plane/size record from a frame
-void (*lbl_805D6BF8)(); // frame plane helper, then the leaf converter at rel s1+0x3899C
-void (*lbl_805D6BFC)(); // frame plane helper, then the leaf converter at rel s1+0x38708
+void (*get_frame_planes_hook)(u32, s32, s32,
+                              MovieFramePlanes *); // flip_frame_buffer passes it an unset record, then packs from it
+void (*lbl_805D6BF8)();                            // frame plane helper, then the leaf converter at rel s1+0x3899C
+void (*lbl_805D6BFC)();                            // frame plane helper, then the leaf converter at rel s1+0x38708
 void (*mwPlyGetAdxtHn_hook)();
 void (*mwPlyGetInputSj_hook)();
 void (*mwPlyGetSfdHn_hook)();

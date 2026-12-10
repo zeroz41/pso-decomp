@@ -59,7 +59,7 @@ void flip_frame_buffer() {
             VISetBlack(0);
             movie_first_frame_unblank = 0;
         }
-        lbl_805D6BF4(movie_pending_frame_addr, movie_pending_frame_width, movie_pending_frame_height, &planes);
+        get_frame_planes_hook(movie_pending_frame_addr, movie_pending_frame_width, movie_pending_frame_height, &planes);
         pack_movie_frame(&planes);
         VISetNextFrameBuffer(movie_current_frame_buffer);
         movie_pending_frame_addr = 0;

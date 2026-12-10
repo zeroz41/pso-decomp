@@ -11,7 +11,8 @@ struct MovieFramePlanes;
 struct MovieFrameInfo;
 
 // movie.rel install table: its prolog stores one CRI Sofdec MWSFD/GC function per hook, in this order.
-// Names follow each target body's own CRI error string; lbl_ entries have no name evidence yet.
+// Names follow each target body's own CRI error string; get_frame_planes_hook is named from its one
+// caller (flip_frame_buffer reads the plane record it fills); lbl_ entries have no name evidence yet.
 extern void (*mwPlyInitSfdFx_hook)(MovieFrameRate *);
 extern s32 (*mwPlyFinishSfdFx_hook)();
 extern s32 (*mwPlyCalcWorkCprmSfd_hook)(MwsfdCrePrm *);
@@ -63,7 +64,7 @@ extern void (*mwPlyFxSetZclip_hook)();
 extern void (*mwPlyFxGetZclip_hook)();
 extern void (*lbl_805D6BEC)();
 extern void (*mwPlyCnvFrm_hook)();
-extern void (*lbl_805D6BF4)(u32, s32, s32, MovieFramePlanes *);
+extern void (*get_frame_planes_hook)(u32, s32, s32, MovieFramePlanes *);
 extern void (*lbl_805D6BF8)();
 extern void (*lbl_805D6BFC)();
 extern void (*mwPlyGetAdxtHn_hook)();
