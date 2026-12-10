@@ -1,5 +1,5 @@
-#ifndef PSO_UNK_TEF_PVRWAVE_H
-#define PSO_UNK_TEF_PVRWAVE_H
+#ifndef PSO_EFFECT_TEF_PVRWAVE_H
+#define PSO_EFFECT_TEF_PVRWAVE_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/GinjaMaterialState.h>
