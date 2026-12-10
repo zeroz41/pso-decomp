@@ -14,11 +14,6 @@ class TItemEffectWeapon;
 class TObjAction;
 struct TObjPlayer;
 
-struct WeaponMotionRecord {
-    u32 unknown;
-    u32 frame_count;
-};
-
 struct TItemWeapon;
 
 // hit_callback: (task layer, weapon, target, extra).
