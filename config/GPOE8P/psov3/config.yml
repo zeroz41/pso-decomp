@@ -4799,7 +4799,7 @@ force_active:
   - check_team_balance__17TPlayerBattleCtrlFl
   - check_trigger__7TOFenceFv
   - check_sound_admission__FPC3Vecl
-  - action_palette_tag_matches__FPC6gc_tagUcUc
+  - action_palette_tag_matches__6gc_tagCFUcUc
   - get_gender__25LobbyPlayerActionProviderFv
   - check_vector_bit__15TObjEneMe1GiGueFP3Vec
   - choose_attack_heading_sector__11TBoss4Type3Fv

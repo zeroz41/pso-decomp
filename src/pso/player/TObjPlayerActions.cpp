@@ -2630,9 +2630,9 @@ void TObjPlayer::update_cursor(s32 parameter) {
     cursor = this->lock_on_cursor;
     if ((cursor != NULL) &&
         (canSetMenuCursorAction(&cursor->palette_override, this, ACTION_PALETTE_MODE_TECHNIQUE, (u8)parameter) != 0)) {
-        set_action_palette_tag_mode(&lock_on_cursor->palette_override, ACTION_PALETTE_MODE_TECHNIQUE);
-        set_action_palette_tag_slot(&lock_on_cursor->palette_override, static_cast<u8>(parameter));
-        set_action_channel_active(&this->lock_on_cursor->palette_override);
+        lock_on_cursor->palette_override.set_action_palette_tag_mode(ACTION_PALETTE_MODE_TECHNIQUE);
+        lock_on_cursor->palette_override.set_action_palette_tag_slot(static_cast<u8>(parameter));
+        this->lock_on_cursor->palette_override.set_action_channel_active();
     }
 }
 

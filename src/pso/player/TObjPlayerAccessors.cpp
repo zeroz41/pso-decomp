@@ -628,11 +628,11 @@ PlayerLevelStats::PlayerLevelStats() {
 }
 
 u8 PlayerActionPaletteState::get_mode() const {
-    return get_action_palette_tag_mode(&tag);
+    return tag.get_action_palette_tag_mode();
 }
 
 u8 PlayerActionPaletteState::get_slot() const {
-    return get_action_palette_tag_slot(&tag);
+    return tag.get_action_palette_tag_slot();
 }
 
 void MovementHold::set_effect_type(s16 v) {
@@ -720,11 +720,11 @@ void BattleMusicState::clear_quest_held() {
 }
 
 void PlayerActionPaletteState::set_mode(u8 mode) {
-    set_action_palette_tag_mode(&tag, mode);
+    tag.set_action_palette_tag_mode(mode);
 }
 
 void PlayerActionPaletteState::set_slot(u8 slot) {
-    set_action_palette_tag_slot(&tag, slot);
+    tag.set_action_palette_tag_slot(slot);
 }
 
 void PlayerActionPaletteState::disable_slot(s32 slot) {
@@ -2117,7 +2117,7 @@ int TPlyDispConfigSmth::is_first_bank() {
 }
 
 s32 TPlyDispConfigSmth::is_channel_active_at(s32 row, s32 index) {
-    return ::is_channel_active(get_row(row) + index);
+    return get_row(row)[index].is_channel_active();
 }
 
 gc_tag *TPlyDispConfigSmth::get_row(s32 row) {
@@ -2133,20 +2133,20 @@ s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
 
 void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     gc_tag *tag = get_row(row) + index;
-    set_action_palette_tag_mode(tag, static_cast<u8>(mode));
-    set_action_palette_tag_slot(tag, static_cast<u8>(slot));
+    tag->set_action_palette_tag_mode(static_cast<u8>(mode));
+    tag->set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
 void TPlyDispConfigSmth::set_tag_slot(s32 row, s32 index, u16 slot) {
-    set_action_palette_tag_slot(get_row(row) + index, static_cast<u8>(slot));
+    get_row(row)[index].set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
 void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
-    set_action_palette_tag_mode(get_row(row) + index, static_cast<u8>(mode));
+    get_row(row)[index].set_action_palette_tag_mode(static_cast<u8>(mode));
 }
 
 u16 TPlyDispConfigSmth::get_tag_slot(s32 row, s32 index) {
-    return get_action_palette_tag_slot(get_row(row) + index);
+    return get_row(row)[index].get_action_palette_tag_slot();
 }
 
 u16 TPlyDispConfigSmth::get_current_tag_slot(s32 index) {
@@ -2154,7 +2154,7 @@ u16 TPlyDispConfigSmth::get_current_tag_slot(s32 index) {
 }
 
 u16 TPlyDispConfigSmth::get_tag_mode(s32 row, s32 index) {
-    return get_action_palette_tag_mode(get_row(row) + index);
+    return get_row(row)[index].get_action_palette_tag_mode();
 }
 
 u16 TPlyDispConfigSmth::get_current_tag_mode(s32 index) {

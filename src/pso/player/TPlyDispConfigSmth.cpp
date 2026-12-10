@@ -322,11 +322,11 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
     do {
         tag = &palette->get_current_row()[i];
         if (!player->is_palette_slot_enabled(i)) {
-            set_action_channel_inactive(tag);
+            tag->set_action_channel_inactive();
         } else if (tag->can_use_palette_action_for_entry(player) != 0) {
-            set_action_channel_active(tag);
+            tag->set_action_channel_active();
         } else {
-            set_action_channel_inactive(tag);
+            tag->set_action_channel_inactive();
         }
         i += 1;
     } while (i < ACTION_PALETTE_SLOT_COUNT);
@@ -341,7 +341,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
         tag = m_tags1;
     }
     for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
-        if (get_action_palette_tag_mode(tag) != ACTION_PALETTE_MODE_NONE) {
+        if (tag->get_action_palette_tag_mode() != ACTION_PALETTE_MODE_NONE) {
             return 0;
         }
     }
@@ -356,11 +356,11 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     if (player != NULL && player->lock_on_cursor != NULL) {
         forced = &player->lock_on_cursor->palette_override;
         if (forced->is_active()) {
-            if (get_action_palette_tag_mode(forced) == ACTION_PALETTE_MODE_INTERACT) {
-                if (mode == get_action_palette_tag_mode(forced)) {
+            if (forced->get_action_palette_tag_mode() == ACTION_PALETTE_MODE_INTERACT) {
+                if (mode == forced->get_action_palette_tag_mode()) {
                     return ACTION_PALETTE_SLOT_TARGET;
                 }
-            } else if (matches_action_palette_tag(forced, mode, tag_slot)) {
+            } else if (forced->matches_action_palette_tag(mode, tag_slot)) {
                 return ACTION_PALETTE_SLOT_TARGET;
             }
         }
@@ -368,11 +368,11 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     tag = get_row(row);
     slot = 0;
     do {
-        if (get_action_palette_tag_mode(tag) == ACTION_PALETTE_MODE_INTERACT) {
-            if (mode == get_action_palette_tag_mode(tag)) {
+        if (tag->get_action_palette_tag_mode() == ACTION_PALETTE_MODE_INTERACT) {
+            if (mode == tag->get_action_palette_tag_mode()) {
                 return slot;
             }
-        } else if (matches_action_palette_tag(tag, mode, tag_slot)) {
+        } else if (tag->matches_action_palette_tag(mode, tag_slot)) {
             return slot;
         }
         slot++;

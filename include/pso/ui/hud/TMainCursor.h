@@ -114,18 +114,11 @@ extern const f32 lock_on_max_target_dist;
 s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
-void set_cursor_palette_slot(gc_tag *tag, u8 slot);
-void set_cursor_palette_mode(gc_tag *tag, u8 mode);
 void load_target_cursor_models(void);
 void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
-s32 is_channel_active(const gc_tag *tag);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
-void set_action_channel_inactive(gc_tag *tag);
-void set_action_channel_active(gc_tag *tag);
 NJS_OBJECT *get_lock_on_cursor_model(void);
-u8 get_target_palette_slot(gc_tag *p);
-u8 get_target_palette_mode(gc_tag *p);
 int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
 
