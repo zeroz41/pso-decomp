@@ -10548,11 +10548,11 @@ mdm.c:
 	.sbss       start:0x805D7C90 end:0x805D7CA8
 
 LaunchDol.cpp:
-	.text       start:0x8042E8C4 end:0x8042E9FC
+	.text       start:0x8042E8C4 end:0x8042EA10
 	.sbss       start:0x805D7CA8 end:0x805D7CB0
 
 ntUtl.cpp:
-	.text       start:0x8042E9FC end:0x8042F13C
+	.text       start:0x8042EA10 end:0x8042F13C
 	.rodata     start:0x80480240 end:0x804805C8
 	.sbss       start:0x805D7CB0 end:0x805D7CCC
 	.sdata2     start:0x805E11F0 end:0x805E11F4

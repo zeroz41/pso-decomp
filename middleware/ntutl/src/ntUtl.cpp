@@ -22,24 +22,6 @@ SharedMemory *shared_memory_block;
 SharedMemoryConnectParam *shared_memory_connect_param;
 
 extern "C" {
-// pad_03_8042E9FC_text: the frame restore of the reset relocator LaunchDol
-// (previous unit).  LaunchDol leaves through an asm jump into the reloaded
-// image (lwz r0,0xE0(r26); isync; mtlr r0; blr), and the compiler still
-// emitted its lmw/mtlr/addi/blr restore after that jump; nothing reaches
-// these 5 words, and the split boundary after LaunchDol puts them in this
-// unit.  They belong to LaunchDol once its body is C.  force_active: nothing
-// calls it, so the linker would strip it.  `static` so the symbol stays
-// local, as the original object declares it.  Only the CodeWarrior object
-// carries the words; no other build reaches them.
-#ifdef __MWERKS__
-#pragma push
-#pragma force_active on
-static asm void pad_03_8042E9FC_text(void) {
-#include "orig_asm/ntUtl/pad_03_8042E9FC_text.inc"
-}
-#pragma pop
-#endif
-
 s32 init_modem_check_params() {
     return reset_connect_param("Shared Memory Connect Parameter");
 }
