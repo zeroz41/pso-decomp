@@ -97,9 +97,9 @@ struct TLockOnCursor;
 
 extern "C" {
 #define APPLY_TECH_RANGE(t)                                                                                            \
-    cur->cone_apex_offset = (t)->apex_offset;                                                                          \
-    cur->lock_range = (t)->reach + cur->cone_apex_offset;                                                              \
-    cur->horizontal_cone_angle = (t)->horizontal_angle;                                                                \
+    cur->cone_apex_offset = (t)->cone_apex_offset;                                                                     \
+    cur->lock_range = (t)->range + cur->cone_apex_offset;                                                              \
+    cur->horizontal_cone_angle = (t)->angle;                                                                           \
     cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);                                           \
     cur->vertical_cone_angle = (t)->vertical_angle;                                                                    \
     cur->vertical_cone_cos = cos_table_lookup(cur->vertical_cone_angle);
@@ -356,7 +356,7 @@ void TLockOnCursor::sort_list(s32 index) {
 
 void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode, s16 tag_slot) {
     LockOnActionSlot *cur;
-    TechniqueCursorParams *tech;
+    TechniqueParams *tech;
     WeaponRangeRecord *wpn;
     if (player == NULL) {
         return;
@@ -390,18 +390,18 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     case ACTION_PALETTE_MODE_ITEM:
         switch (tag_slot) {
         case ACTION_PALETTE_ITEM_STAR_ATOMIZER:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_RESTA, 14, player->get_entity_id());
+            tech = calc_technique_parameters(TECHNIQUE_RESTA, 14, player->get_entity_id());
             cur->activate_action_channel();
             APPLY_TECH_RANGE(tech)
-            cur->set_max_targets(tech->cursor_type);
+            cur->set_max_targets(tech->max_targets);
             VecCopy(&cur->origin, &player->body_center);
             set_display_flags(player, cur);
             break;
         case ACTION_PALETTE_ITEM_MOON_ATOMIZER:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_REVERSER, 14, player->get_entity_id());
+            tech = calc_technique_parameters(TECHNIQUE_REVERSER, 14, player->get_entity_id());
             cur->activate_action_channel();
             APPLY_TECH_RANGE(tech)
-            cur->set_max_targets(tech->cursor_type);
+            cur->set_max_targets(tech->max_targets);
             VecCopy(&cur->origin, &player->body_center);
             setup_flags(player, cur);
             break;
@@ -426,10 +426,10 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
         u16 client = player->get_entity_id();
         s32 lvl = player->technique_state.get_cast_technique_level(tag_slot);
         s32 technique = tag_slot;
-        tech = (TechniqueCursorParams *)calc_technique_parameters(technique, lvl, client);
+        tech = calc_technique_parameters(technique, lvl, client);
         cur->activate_action_channel();
         APPLY_TECH_RANGE(tech)
-        cur->set_max_targets(tech->cursor_type);
+        cur->set_max_targets(tech->max_targets);
         switch (technique) {
         case TECHNIQUE_FOIE:
         case TECHNIQUE_GIFOIE:
@@ -487,7 +487,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     }
     case ACTION_PALETTE_MODE_PHOTON_BLAST: {
         s32 blast = tag_slot;
-        tech = (TechniqueCursorParams *)get_photon_blast_entry(blast);
+        tech = (TechniqueParams *)get_photon_blast_entry(blast);
         cur->activate_action_channel();
         if (!player->pk_state.is_enabled()) {
             cur->set_body_include_mask(COLLISION_BODY_ENEMY);

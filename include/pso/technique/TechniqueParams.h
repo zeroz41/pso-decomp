@@ -23,7 +23,9 @@ struct TechniqueParams {
     s32 angle;
     s32 vertical_angle; // the lock-on cone's vertical angle (40 or 90 degrees in the table)
     s16 duration;       // frames an area lasts (RaBarta); lowered every 5 or 10 levels, at least 10
-    u8 max_targets; // TMainCursor::setup_action_channel's set_max_targets; 0 below level 2 for the support techniques
+    // TMainCursor::setup_action_channel's set_max_targets; 0 below level 2 for the support techniques.
+    // Signed: setup_action_channel sign-extends it (extsb) before the call.
+    s8 max_targets;
     u8 tp_cost_percent;  // percent of a level added to tp_cost
     s16 power_per_level; // added to power once per level
     s16 range_step;      // added to range per level above 4 or per 5 levels
