@@ -1190,10 +1190,7 @@ LobbyFloorRows floor_enemy_group_table[FLOOR_COUNT];
 s32 floor_object_set_counts[FLOOR_COUNT];
 s32 floor_enemy_set_counts[FLOOR_COUNT];
 u32 TLobby__data_80513D10[9];
-#pragma push
-#pragma force_active on
 u8 lbl_80513D34[36];
-#pragma pop
 extern const char decoration_file_suffix_ult[7] = "ad.dat";
 extern const char decoration_file_suffix_normal[6] = "d.dat";
 

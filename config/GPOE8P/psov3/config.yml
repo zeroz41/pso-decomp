@@ -16850,6 +16850,53 @@ force_active:
   - is_target_in_list__6TOMineFP8TObjBase
   - play_trigger_effects__6TOMineFv
   - sync_position__6TOMineFv
+  - lbl_805D6B40
+  - mwPlySetAudioCh_hook
+  - mwPlySetAudioSw_hook
+  - mwPlyIsNextFrmReady_hook
+  - mwPlyGetSyncMode_hook
+  - mwPlyGetFrmSync_hook
+  - mwPlyIsPause_hook
+  - mwPlyGetPlyInf_hook
+  - mwPlyGetNumDropFrm_hook
+  - mwPlyGetNumSkipDec_hook
+  - mwPlyGetNumSkipDisp_hook
+  - mwPlyGetNumSkipEmptyB_hook
+  - mwPlyGetNumTotalDec_hook
+  - mwPlyGetNumDecPool_hook
+  - lbl_805D6B78
+  - mwPlySetSyncMode_hook
+  - mwPlySetFrmSync_hook
+  - mwPlySetBpicSkip_hook
+  - mwPlySetEmptyBpicSkip_hook
+  - mwPlySetLimitTime_hook
+  - mwPlyStartFnameLp_hook
+  - mwPlyReleaseLp_hook
+  - mwPlyStartAfsLp_hook
+  - mwPlyEntryAfs_hook
+  - mwPlyGetNumSlFiles_hook
+  - mwPlyGetSlFname_hook
+  - mwPlyStartAfs_hook
+  - mwPlyFxCnvFrmYUV422_hook
+  - mwPlyFxCnvFrmY84C44_hook
+  - mwPlyFxGetOutBufSize_hook
+  - mwPlyFxSetCompoMode_hook
+  - mwPlyFxGetCompoMode_hook
+  - lbl_805D6BD4
+  - lbl_805D6BD8
+  - mwPlyFxCnvFrmZ16_hook
+  - mwPlyFxCnvFrmZ32_hook
+  - mwPlyFxSetZclip_hook
+  - mwPlyFxGetZclip_hook
+  - lbl_805D6BEC
+  - mwPlyCnvFrm_hook
+  - lbl_805D6BF8
+  - lbl_805D6BFC
+  - mwPlyGetAdxtHn_hook
+  - mwPlyGetInputSj_hook
+  - mwPlyGetSfdHn_hook
+  - lbl_805005C0
+  - lbl_80513D34
 # --- force_active (END) ---
 # False pointers: packed data words whose values happen to land on code/data
 # addresses. dtk would emit a relocation and export the target symbol.

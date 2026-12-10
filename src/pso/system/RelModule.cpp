@@ -5,9 +5,8 @@
 #include "pso/system/RelModule.h"
 #include "pso/system/memory.h"
 
-// movie.rel hooks (see RelModule.h). Only movie.rel reads most of them, so the DOL link must keep them.
-#pragma push
-#pragma force_active on
+// movie.rel hooks (see RelModule.h). Only movie.rel reads most of them; config.yml's force_active list keeps
+// them in the DOL link.
 void (*mwPlyInitSfdFx_hook)(MovieFrameRate *);
 s32 (*mwPlyFinishSfdFx_hook)();
 s32 (*mwPlyCalcWorkCprmSfd_hook)(MwsfdCrePrm *);
@@ -65,7 +64,6 @@ void (*lbl_805D6BFC)(); // frame plane helper, then the leaf converter at rel s1
 void (*mwPlyGetAdxtHn_hook)();
 void (*mwPlyGetInputSj_hook)();
 void (*mwPlyGetSfdHn_hook)();
-#pragma pop
 
 OSModuleHeader *get_rel_module_image(RelModuleBuffer *module) {
     return module->image;
