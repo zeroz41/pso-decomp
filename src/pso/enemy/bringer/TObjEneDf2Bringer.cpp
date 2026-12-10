@@ -495,7 +495,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             dist = horizontal_distance_squared(&body_center, &player->position);
             if (dist < 90000.0f && dist > best && csnLookAt(&body_center, &player->body_center) == NULL) {
                 id = player->get_entity_id();
@@ -522,7 +522,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             horizontal_distance_squared(&body_center, &player->position);
             if (csnLookAt(&body_center, &player->body_center) == NULL) {
                 dmg = floor_to_float(0.25f * (f32)player->get_actor_tp());

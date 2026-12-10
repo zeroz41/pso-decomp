@@ -14,7 +14,7 @@ TObjEneBm9Mericarol_EffCurse3::TObjEneBm9Mericarol_EffCurse3(TObject *parent, TO
     m_name = class_name;
     age = 0;
     target = victim;
-    if (target->is_alive()) {
+    if (is_alive(target)) {
         effect = spawn_continuous_particle_effect_with_flags(&target->position, 525, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
@@ -34,7 +34,7 @@ void TObjEneBm9Mericarol_EffCurse3::run_task() {
         queue_destruction();
         return;
     }
-    if (target->is_alive()) {
+    if (is_alive(target)) {
         VecCopy(&a, &target->position);
         a.y += 14.0f;
         VecCopy(&b, (const Vec *)&camera_ctrl_instance->pos.x);

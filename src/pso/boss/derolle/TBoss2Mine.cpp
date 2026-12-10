@@ -555,7 +555,7 @@ void TBoss2TargetMine::update_body_colliders() {
 }
 
 void TBoss2TargetMine::move_mine() {
-    if (owner->is_alive()) {
+    if (is_alive(owner)) {
         VecCopy(&target_pos, &owner->position);
         vec3_add_to(&target_pos, &owner_offset);
         target_pos.y += 17.0f;

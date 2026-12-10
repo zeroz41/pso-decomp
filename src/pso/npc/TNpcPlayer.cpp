@@ -2139,7 +2139,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
         targets[j].distance_sq = 0.0f;
     }
     actor = find_entity_by_id(id);
-    if (((TObjBase *)actor)->is_alive()) {
+    if (is_alive((TObjBase *)actor)) {
         range *= range;
         for (i = 0; i < actor->body_count; i++) {
             if (actor->bodies == 0) {

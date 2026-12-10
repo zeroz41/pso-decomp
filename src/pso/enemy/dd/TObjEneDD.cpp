@@ -297,7 +297,7 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = (TObjAction *)TObjPlayer::get_player_data(i);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
                 result = p->get_entity_id();
@@ -332,7 +332,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     if (range > 0.0f) {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p->is_alive()) {
+            if (is_alive(p)) {
                 d = horizontal_distance_squared(&this->position, &p->position);
                 if (d < range) {
                     out[n].id = p->get_entity_id();
@@ -344,7 +344,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     } else {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p->is_alive()) {
+            if (is_alive(p)) {
                 d = horizontal_distance_squared(&this->position, &p->position);
                 out[n].id = p->get_entity_id();
                 out[n].dist = d;
@@ -390,7 +390,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     count = get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjAction *)TObjPlayer::get_player_data(base + i);
-        if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive()) {
+        if (p != this && !(p->actorFlags & 0x01000000) && is_alive(p)) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < range && csnLookAt(&this->body_center, &p->body_center) == 0) {
                 best = p->get_entity_id();
@@ -701,12 +701,12 @@ int is_enemy_entity_id(u16 id) {
     return (id >= 0x1000U) && (id < 0x4000U);
 }
 
-s32 TObjBase::is_valid_target() {
+s32 is_valid_target(TObjBase *obj) {
     int valid;
 
     valid = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
-        !(this->actorFlags &
+    if ((obj != NULL) && obj->all_parents_unqueued_for_destruction() &&
+        !(obj->actorFlags &
           (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE))) {
         valid = 1;
     }
@@ -714,7 +714,7 @@ s32 TObjBase::is_valid_target() {
 }
 
 s32 TObjAction::is_target_unobstructed(const Vec *from) {
-    if (is_alive() && (csnLookAt(from, &body_center) == NULL)) {
+    if (is_alive(this) && (csnLookAt(from, &body_center) == NULL)) {
         return 1;
     }
     return 0;
@@ -724,12 +724,12 @@ s32 TObjEneDD::is_target_unobstructed_from(TObjAction *target) {
     return target->is_target_unobstructed(&this->body_center);
 }
 
-s32 TObjBase::is_alive() {
+s32 is_alive(TObjBase *obj) {
     int alive;
 
     alive = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
-        !(this->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
+    if ((obj != NULL) && obj->all_parents_unqueued_for_destruction() &&
+        !(obj->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
         alive = 1;
     }
     return (u8)alive;
@@ -1256,7 +1256,7 @@ s32 TObjEneDD_ST::enemy_check_target_valid() {
         this->enemy_clear_target();
         return 0;
     }
-    return current_target->is_valid_target();
+    return is_valid_target(current_target);
 }
 
 s32 TObjEneDD_ST::enemy_has_live_target() {
@@ -1268,5 +1268,5 @@ s32 TObjEneDD_ST::enemy_has_live_target() {
         this->enemy_clear_target();
         return 0;
     }
-    return current_target->is_alive();
+    return is_alive(current_target);
 }

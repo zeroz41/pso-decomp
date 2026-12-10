@@ -360,12 +360,12 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_valid_target() && !p->is_remotely_controlled()) {
+        if (is_valid_target(p) && !p->is_remotely_controlled()) {
             result = p;
             break;
         }
     }
-    if (result->is_valid_target() && horizontal_distance_squared(&position, &result->position) < 10000.0f) {
+    if (is_valid_target(result) && horizontal_distance_squared(&position, &result->position) < 10000.0f) {
         return result;
     }
     return NULL;
@@ -693,7 +693,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
                 play_sound_effect(remap_sound_for_variant(0x4003A50F), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
-        } else if (state_step == 25 && state_timer != 0 && current_target->is_alive()) {
+        } else if (state_step == 25 && state_timer != 0 && is_alive(current_target)) {
             if (is_tower_variant()) {
                 if (is_player_entity_id(current_target->get_entity_id())) {
                     send_6x2F_change_player_hp(entity_id, current_target->get_entity_id(), 1);

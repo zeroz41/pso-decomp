@@ -390,7 +390,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         n = first + get_enemy_count();
         for (i = first; i < n; i++) {
             p = (TObjAction *)TObjPlayer::get_player_data(i);
-            if (p != this && p != o1 && p != o2 && ((TObjBase *)p)->is_alive()) {
+            if (p != this && p != o1 && p != o2 && is_alive((TObjBase *)p)) {
                 d = horizontal_distance_squared(&this->body_center, &p->position);
                 if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
                     id = p->get_entity_id();
@@ -414,7 +414,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         m = TLobby::get_registered_player_count();
         for (j = 0; j < m; j++) {
             q = (TObjAction *)TObjPlayer::get_player_data(j);
-            if (((TObjBase *)q)->is_alive()) {
+            if (is_alive((TObjBase *)q)) {
                 e = horizontal_distance_squared(&this->body_center, &q->body_center);
                 if (is_target_ranger(q)) {
                     if (e < ranger_range_sq && is_target_unobstructed_from(q) != 0) {
@@ -543,7 +543,7 @@ s32 TObjEneRe4Sorcerer::check_shield(TObjAction *target) {
 
 s32 TObjEneRe4Sorcerer::update_farthest_target(TObjAction *player, f32 *farthest) {
     f32 distance;
-    if (player->is_alive() && check_shield(player)) {
+    if (is_alive(player) && check_shield(player)) {
         distance = horizontal_distance_squared(&position, &player->position);
         if ((distance <= 40000.0f) && (distance > *farthest)) {
             *farthest = distance;
@@ -638,7 +638,7 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
 s32 TObjEneRe4Sorcerer::cast_resta() {
     Vec *spell_data;
 
-    if (current_target->is_alive()) {
+    if (is_alive(current_target)) {
         TObjEneRe4Bit *bit = (TObjEneRe4Bit *)find_entity_by_id(bit_ids[0]);
         if (bit != NULL) {
             spell_data = bit->get_spell_data();
@@ -1111,7 +1111,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         case CURE_STEP_WAIT_FOR_BIT:
             if ((bit != NULL) && bit->can_cast()) {
                 this->state_timer = 0;
-                if (this->current_target->is_alive()) {
+                if (is_alive(this->current_target)) {
                     if (this->current_target != this) {
                         this->enemy_copy_target_destination();
                         this->update_velocity();

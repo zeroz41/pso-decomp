@@ -416,7 +416,7 @@ s32 TObjEneMorfos::select_target_in_view() {
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (!p->is_alive()) {
+        if (!is_alive(p)) {
             continue;
         }
         VecCopy(&v, &p->position);
@@ -905,7 +905,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
             n = TLobby::get_registered_player_count();
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
-                if (pl->is_alive()) {
+                if (is_alive(pl)) {
                     if (get_room() == pl->get_room()) {
                         enemy_copy_target_destination();
                         update_velocity();

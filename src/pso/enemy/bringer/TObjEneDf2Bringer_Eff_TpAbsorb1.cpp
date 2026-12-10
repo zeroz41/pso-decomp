@@ -62,7 +62,7 @@ void TObjEneDf2Bringer_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (!target->is_alive()) {
+    if (!is_alive(target)) {
         queue_destruction();
         return;
     }

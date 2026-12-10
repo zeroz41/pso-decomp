@@ -1202,7 +1202,7 @@ s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
     count = 0;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p->is_valid_target() && horizontal_distance_squared(&p->position, &this->position) >= range) {
+        if (is_valid_target(p) && horizontal_distance_squared(&p->position, &this->position) >= range) {
             list[count++] = p;
         }
     }
@@ -1301,7 +1301,7 @@ s32 TBoss1Dragon::select_forward_target() {
     fwd.z = cos_table_lookup(this->rotation.y);
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             VecCopy(&delta, &p->position);
             subtract_vector(&delta, &this->position);
             normalize_vector_xz(&delta);
@@ -2995,7 +2995,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
                 found = 0;
                 if ((this->action_frames & 1) == 0) {
                     TObjPlayer *player = get_player_by_client_id((u16)((this->action_frames >> 1) % 4));
-                    if (((TObjBase *)player)->is_alive()) {
+                    if (is_alive((TObjBase *)player)) {
                         VecCopy(&position, &player->position);
                         position.x = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.x);
                         position.z = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.z);

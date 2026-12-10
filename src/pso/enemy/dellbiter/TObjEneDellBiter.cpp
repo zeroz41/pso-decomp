@@ -577,7 +577,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             distance = horizontal_distance_squared(&body_center, &player->position);
             if (distance < 90000.0f && distance > best && csnLookAt(&body_center, &player->body_center) == 0) {
                 id = player->get_entity_id();
@@ -600,7 +600,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             f32 distance = horizontal_distance_squared(&body_center, &player->position);
             if (csnLookAt(&body_center, &player->body_center) == 0 && distance <= confuse_distance * confuse_distance &&
                 random_ratio() <= confuse_chance) {

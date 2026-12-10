@@ -432,12 +432,12 @@ TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     s32 i;
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (pl->is_valid_target() && !pl->is_remotely_controlled()) {
+        if (is_valid_target(pl) && !pl->is_remotely_controlled()) {
             best = pl;
             break;
         }
     }
-    if (best->is_valid_target() && horizontal_distance_squared(&position, &best->position) < 10000.0f) {
+    if (is_valid_target(best) && horizontal_distance_squared(&position, &best->position) < 10000.0f) {
         return best;
     }
     return NULL;
@@ -920,7 +920,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
                 state_timer = 1;
                 play_sound_effect(remap_sound_for_area(0x3A808), &position, 0, 0);
             }
-        } else if (count == 25 && state_timer != 0 && current_target->is_alive()) {
+        } else if (count == 25 && state_timer != 0 && is_alive(current_target)) {
             ((TObjPlayer *)current_target)->set_tp(0);
         }
         state_step++;

@@ -1467,7 +1467,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     enemy_clear_target();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(idx);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             set_target_player(p);
             return;
         }

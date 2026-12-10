@@ -424,7 +424,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             VecCopy(&v, &p->position);
             subtract_vector(&v, &body_center);
             v.y = 0.0f;

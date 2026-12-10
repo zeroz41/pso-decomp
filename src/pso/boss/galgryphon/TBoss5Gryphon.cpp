@@ -2854,7 +2854,7 @@ void TBoss5Gryphon::update_offscreen_dive(s32 event) {
             r = this->rng.next_ratio();
             if (this->rng.next_ratio() > 0.5f) {
                 pl = get_player_by_client_id((u16)((s32)(gryphon_four * this->rng.next_ratio())));
-                if (pl->is_alive()) {
+                if (is_alive(pl)) {
                     CsnHit *hit;
                     r *= gryphon_fifty;
                     do {

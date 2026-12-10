@@ -123,7 +123,7 @@ void TObjBoss2CeilJunk::run_task() {
             rad = 10.0f + radius_table[kind];
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
-                if (pl->is_valid_target()) {
+                if (is_valid_target(pl)) {
                     h = pl->base_stats.proportions + pl->position.y;
                     if (top > h && bottom < h) {
                         VecCopy(&d, &pl->position);
