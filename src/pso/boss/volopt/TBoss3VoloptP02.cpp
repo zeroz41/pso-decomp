@@ -1023,8 +1023,8 @@ void TBoss3VoloptP02::update_fade_state() {
     case STATE_ENTER:
         actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         this->requested_action = 8;
-        state = 2;
-    case 2:
+        state = FADE_STEP_APPEAR;
+    case FADE_STEP_APPEAR:
         advance_animation();
         frame = this->frame;
         alpha = 0;
