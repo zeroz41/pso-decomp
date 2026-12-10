@@ -86,8 +86,6 @@ CameraControllerFactory camera_controller_factories[CAMERA_MODE_COUNT] = {
     &TCameraVolOptFollow::create,
 };
 
-#pragma inline_depth(1)
-
 void set_fixed_camera(const Vec *position, const Vec *target) {
     set_fixed_camera_override(position, target);
 }

@@ -81,8 +81,6 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-#pragma opt_lifetimes off
-
 s32 city_main_warp_enabled_destinations;
 
 s32 city_main_warp_visible_destination_mask;

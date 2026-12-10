@@ -478,7 +478,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
     "pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": {"mw_version": "GC/2.0"},
     "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
-    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # -opt nolifetimes: TObjCityMainWarp::open_confirm_window.
+    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
     # TLobby__sub_8034DAA0 addresses its four .rodata parameter records with a lis/addi each (no shared
     # .rodata base): built -pool off.
     "pso/npc/NpcPartnerControl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -511,11 +512,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TAdTitleTexGC (+ former TLobby_802A5120): GC/1.3.2 for TLobby__sub_802A5154.
     "pso/ui/frontend/TAdTitleTexGC.cpp": {"mw_version": "GC/1.3.2"},
     # GC/2.0: sub_8031F1A8 schedules only under 2.0.
-    "pso/enemy/recon/TObjEneRecobox.cpp": {"mw_version": "GC/2.0"},
+    "pso/enemy/recon/TObjEneRecobox.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     # psoLoadTexturePvmFile reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/render/psoLoadTexture.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task reaches each of its four .rodata initialiser templates with its own lis/addi: -pool off.
-    "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-pool off")},
     # prepare_offline_quest_filenames reaches each language suffix string with its own lis/addi: -pool off.
     "pso/quest/QuestFlagSync.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TTecGiFoie.cpp reaches each .rodata object with its own lis/addi: -pool off.
@@ -538,14 +539,18 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
     # (TOBJECT_OUT_OF_LINE_HELPERS). So do TBoss5Gryphon, TBoss6Zanzo, TObjChip, TParticleEmit, TODoorLabo,
-    # LobbyGoGoBall and TAdPlayerLoadGC_MemCard, listed with their other switches. TSetManager, TQuestListChallenge,
-    # TUdpSocket, ChatShortcuts, TObjResultWin and TAdPlayerLoadGC_MemCard are not deferred either (see the files
-    # built without deferred code generation below).
+    # LobbyGoGoBall, TAdPlayerLoadGC_MemCard, TCameraCtrl, TObjEneGyaranzo and TObjEneRecobox, listed with their other
+    # switches. TSetManager, TQuestListChallenge, TObjPlayerActions, TUdpSocket, ChatShortcuts, TObjResultWin and
+    # TAdPlayerLoadGC_MemCard are not deferred (see the files built without deferred code generation below).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/boss/darkfalz/TBoss4Zanzo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/object/TObjHMS_EZRope_Player.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/ui/frontend/TAdPlyStatusGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # GC/1.3.2, like TBoss1Dragon: copy_collision_body copies member by member unscheduled.
     "pso/boss/dragon/TBoss1DragonColli.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/olgaflow/TBoss6Mag.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -611,7 +616,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # aggregate compiles the same under 1.3.2 and 2.0). TObjEneGyaranzo: EnemyTargetCandidate::copy_from
     # (its expanded struct copies compile the same under 1.3.2 and 2.0).
     "pso/weapon/TItemAttackCol.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/enemy/gyaranzo/TObjEneGyaranzo.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/enemy/gyaranzo/TObjEneGyaranzo.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/olgaflow/TBoss6Zanzo.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/enemy/dd/TObjEneDD.cpp": {"mw_version": "GC/1.3.2"},
     "pso/map/CsnQuery.cpp": {"mw_version": "GC/1.3.2"},
@@ -644,11 +649,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/container/TContainerAncient01.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/TQuestVmDownLoadServer.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/camera/TCameraCtrl.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/camera/TCameraCtrl.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/window/TWindowKeyBoardHard.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/frontend/TAdMultiOkGC.cpp": {"mw_version": "GC/1.3.2"},
     # TLobby_80228154: its sprite draw keeps the frame size and flag tests only under 1.3.2.
-    "pso/map/FloorTransition.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/map/FloorTransition.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/barbaray/TBoss7DeRolLeC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # TBoss7Crawfish: one GC/1.3.2 TU (the five former parts compile identically under 1.3.2, not under 2.6).
     "pso/boss/barbaray/TBoss7Crawfish.cpp": {"mw_version": "GC/1.3.2"},
@@ -673,7 +678,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/item/ItemUseEffects.cpp": {"mw_version": "GC/2.0"},
     "pso/item/TItem.cpp": {"mw_version": "GC/2.0"},
     "pso/boss/volopt/TBoss3VoloptP02.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    # -opt nolifetimes: shuffle_p01_order.
+    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-opt nolifetimes")},
     "pso/boss/volopt/TBoss3VoloptMonitor.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # load_container_fragment_textures reaches each .rodata object with its own lis/addi: -pool off.
     # GC/1.3: the const vfunc_79 overrides load through const this in source
@@ -682,7 +688,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/darkfalz/TOBoss4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining stays on: copy_block's struct assignment and the two motion-track constant
     # references are inlined, and the constants come out at their first user inside the literal pool.
-    "pso/boss/olgaflow/TBoss6Type2.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    # -pool off: the TBoss6Type2 ctor reaches each table by its own symbol, not off the unit's pooled .rodata
+    # base; every other function of the unit compiles the same either way.
+    "pso/boss/olgaflow/TBoss6Type2.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-pool off")},
     # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
     # inlined at the use (the TBoss6Type2.cpp form), so this unit is built with inlining on.
     "pso/boss/olgaflow/Boss6SubordinateActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -743,18 +751,20 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
     # them, first to last (deferred, the same source comes out last to first). TObjEneBeast, TObjEneDimedian,
-    # TObjEneLappy, TPlyItem, TChallenge and TChallenge4P turn deferral on (`#pragma defer_codegen on`) for the
-    # functions they define last.
+    # TObjEneLappy, TObjEneShark, TPlyItem, TChallenge and TChallenge4P turn deferral on (`#pragma defer_codegen on`)
+    # for the functions they define last.
     "pso/audio/SoundRequests.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/darkfalz/DarkFalzUtil.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/darkfalz/TBoss4ZakoDraw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/olgaflow/TBoss6PlotFalz.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/effect/particle/ParticleResources.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/beast/TObjEneBeast.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/dimedian/TObjEneDimedian.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/lappy/TObjEneLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/shark/TObjEneShark.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/TNeedleShoot.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # TItemDrop::load_drop_tables loads each string with its own lis/addi: -pool off.
     "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-pool off")},
@@ -769,6 +779,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient04.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/TActorLight.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/player/PlayerClassParams.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/quest/challenge/TChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/reflection.cpp": {"cflags": _switch(cflags_pso, "-inline off")},

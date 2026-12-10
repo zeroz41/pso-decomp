@@ -68,8 +68,6 @@ LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x3
 
 LAYOUT_ASSERT(GyaranzoYawOffset, offsetof(TObjEneGyaranzo, rotation) == 0x5c);
 
-#pragma inline_depth(1)
-
 NJS_OBJECT *gyaranzo_model_resources[22];
 
 NJS_OBJECT *gyaranzo_resource_ptrs[13];

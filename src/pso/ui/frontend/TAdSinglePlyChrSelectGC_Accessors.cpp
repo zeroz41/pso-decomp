@@ -17,8 +17,6 @@
 #include <new>
 #endif
 
-#pragma inline_depth(1)
-
 s32 TItemData::is_unit() {
     return data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_UNIT;
 }

@@ -29,8 +29,6 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-#pragma inline_depth(1)
-
 TAdPlyStatusGC *ply_status_gc_instance;
 CharacterPreview *ply_status_preview;
 s32 TAdPlyStatusGC::window_offset_index;

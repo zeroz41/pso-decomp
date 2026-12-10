@@ -206,10 +206,6 @@ void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
     *dest = *src;
 }
 
-// The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
-#pragma push
-#pragma pool_data off
-
 TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEnemy(parent) {
     EnemyStateRecord record;
     s32 i;
@@ -301,8 +297,6 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     spawn_particle_slot(5);
     set_action_state(ACTION_WAIT);
 }
-
-#pragma pop
 
 TBoss6Type2::~TBoss6Type2() {
     s32 i;

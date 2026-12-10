@@ -175,8 +175,6 @@ BmlResource *recobox_static_instance;
 
 const NpcAnimationBinding recobox_resource_binding_desc = { NULL, recobox_animation_entries, 0, 0, 4 };
 
-#pragma inline_depth(4)
-
 Vec *TObjEneRecobox::get_position_ptr() {
     return &position;
 }

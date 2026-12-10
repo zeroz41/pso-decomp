@@ -62,8 +62,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma opt_lifetimes off
-
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",
     "fe_obj_vo_mo_dai_aka.gj",
