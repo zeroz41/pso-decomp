@@ -3483,7 +3483,7 @@ void TObjPlayer::select_contextual_pickup_action() {
     }
 }
 
-TPlyDispConfigSmth *TObjPlayer::refresh_effect() {
+ActionPalette *TObjPlayer::refresh_effect() {
     if (this->photon_blast_gauge.has_ready_flag()) {
         if (action_palettes.test_photon_blast_modifier()) {
             return action_palettes.ref_primary_palette();
@@ -3493,7 +3493,7 @@ TPlyDispConfigSmth *TObjPlayer::refresh_effect() {
     return action_palettes.ref_primary_palette();
 }
 
-TPlyDispConfigSmth *TObjPlayer::select_action_palette(int secondary) {
+ActionPalette *TObjPlayer::select_action_palette(int secondary) {
     if (secondary == 1) {
         return action_palettes.ref_secondary_palette();
     }

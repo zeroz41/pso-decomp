@@ -11,7 +11,7 @@ struct NJS_OBJECT;
 class LockOnActionSlot;
 class TObjColli;
 struct TObjPlayer;
-class TPlyDispConfigSmth;
+class ActionPalette;
 class LockOnNearestTarget;
 class LockOnPaletteOverride;
 
@@ -78,7 +78,7 @@ struct TMainCursor : public TObject {
     void update_photon_chair();
     virtual void render();
     virtual void run_task();
-    static s32 find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
+    static s32 find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
     static NJS_OBJECT *get_cursor_model();
     TObjPlayer *get_owner_player();
     void mark_target_invalid();

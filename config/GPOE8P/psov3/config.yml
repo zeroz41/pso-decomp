@@ -1431,7 +1431,7 @@ force_active:
   - __ct__21TItemWeaponPArmsBladeFP7TObjectP9TItemData
   - __ct__21TItemShootRocketPunchFP22TItemWeaponRocketPunchPC3VecPC3Vecf
   - __ct__23TItemWeaponSealedJSwordFP7TObjectP9TItemData
-  - __as__18TPlyDispConfigSmthFRC18TPlyDispConfigSmth
+  - __as__13ActionPaletteFRC13ActionPalette
   - collect_body_contacts__FP16CollisionBodySetll
   - set_hit_actor_slot__FiP9TObjColli
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
@@ -1629,7 +1629,7 @@ force_active:
   - spawn_sifta_range_effect__9TTecSiftaFv
   - __ct__9TTecSiftaFP8TObjBaseP3Vecl
   - __ct__9TTecZondeFP8TObjBaseP3VecP16TargetCursorListl
-  - is_first_bank__18TPlyDispConfigSmthFv
+  - is_first_bank__13ActionPaletteFv
   - is_status_text_shown__19TWindowKeyBoardHardFv
   - is_cancelled__21TWindowChatSymbolCtrlFv
   - class_name__14TWindowComCard
@@ -5075,7 +5075,7 @@ force_active:
   - copy_from__24CharacterPreviewLoadArgsFPC24CharacterPreviewLoadArgs
   - copy__14QuestVmContextFP14QuestVmContext
   - copy__15DepthAlphaStateFP15DepthAlphaState
-  - copy__18TPlyDispConfigSmthFP18TPlyDispConfigSmth
+  - copy__13ActionPaletteFP13ActionPalette
   - copy__14MovieFrameInfoFP14MovieFrameInfo
   - copy__23Boss5GryphonMotionEntryFP23Boss5GryphonMotionEntry
   - set_battle_param_stats__FlP12player_stats
@@ -5370,7 +5370,7 @@ force_active:
   - destroy_all_objects__6TLobbyFv
   - __dt__21TObjEneRe2Flower_BombFv
   - destroy_and_mark_done__11TAdSEGAlogoFP7TObject
-  - __dt__18TPlyDispConfigSmthFv
+  - __dt__13ActionPaletteFv
   - destroy_children__15TBoss3VoloptP02Fv
   - __dt__16TObjCityElevatorFv
   - destroy_download_server__FP7TObject
@@ -6059,8 +6059,8 @@ force_active:
   - is_within_camera_distance_sq__12TObjEnvSoundFf
   - get_screen_position__14TObjWarpStringFUs
   - alloc_player_ids__Fl
-  - clear_bank__18TPlyDispConfigSmthFv
-  - set_bank__18TPlyDispConfigSmthFv
+  - clear_bank__13ActionPaletteFv
+  - set_bank__13ActionPaletteFv
   - decrement_state__19PhotonBlastDonationFv
   - initialize_battle__17TPlayerBattleCtrlFv
   - __ct__16TArrowColorEntryFRC16TArrowColorEntry
@@ -6897,7 +6897,7 @@ force_active:
   - is_card_file_missing_a__12TAdTimeSetGCFv
   - is_card_file_missing_b__12TAdTimeSetGCFv
   - is_designated_client__18TObjChallengeRetryFv
-  - is_channel_active_at__18TPlyDispConfigSmthFll
+  - is_channel_active_at__13ActionPaletteFll
   - is_confirm_pressed__11TOKeyCave01Fv
   - is_confirm_pressed__14TOKeyAncient03Fv
   - is_confirm_pressed__14TOKeyMachine01Fv

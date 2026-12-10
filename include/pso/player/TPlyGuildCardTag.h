@@ -23,7 +23,7 @@ struct gc_tag {
         bswap_16((u16 *)&tag2);
     };
 
-    // Out-of-line copy for the action palette tags (TPlyDispConfigSmth rows).
+    // Out-of-line copy for the action palette tags (ActionPalette rows).
     void bswap_disp_config_field();
     // As an action palette tag: whether player can use the action of kind tag0, index tag1.
     s32 can_use_palette_action_for_entry(TObjPlayer *player);

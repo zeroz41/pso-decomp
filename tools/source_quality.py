@@ -3452,7 +3452,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/player/TObjPlayerTechniqueLevels.cpp": "124",
             "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
             "src/pso/player/TPlayerBattleCtrl4P.cpp": "258 853",
-            "src/pso/player/TPlyDispConfigSmth.cpp": "208",
+            "src/pso/player/ActionPalette.cpp": "208",
             "src/pso/player/TPlyOnCountOver.cpp": "666",
             "src/pso/quest/TQuestListVM.cpp": "771",
             "src/pso/quest/challenge/TChallenge4P.cpp": "813",

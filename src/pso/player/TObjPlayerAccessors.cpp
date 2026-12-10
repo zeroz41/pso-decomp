@@ -2112,60 +2112,60 @@ int TPlyDispConfig::is_primary_first_bank() {
     return m_primary_palette.is_first_bank();
 }
 
-int TPlyDispConfigSmth::is_first_bank() {
+int ActionPalette::is_first_bank() {
     return bank == 0;
 }
 
-s32 TPlyDispConfigSmth::is_channel_active_at(s32 row, s32 index) {
+s32 ActionPalette::is_channel_active_at(s32 row, s32 index) {
     return get_row(row)[index].is_channel_active();
 }
 
-gc_tag *TPlyDispConfigSmth::get_row(s32 row) {
+gc_tag *ActionPalette::get_row(s32 row) {
     if (row == 0) {
         return m_tags;
     }
     return m_tags1;
 }
 
-s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
+s32 ActionPalette::is_channel_active(s32 index) {
     return is_channel_active_at(bank, index);
 }
 
-void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
+void ActionPalette::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     gc_tag *tag = get_row(row) + index;
     tag->set_action_palette_tag_mode(static_cast<u8>(mode));
     tag->set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_slot(s32 row, s32 index, u16 slot) {
+void ActionPalette::set_tag_slot(s32 row, s32 index, u16 slot) {
     get_row(row)[index].set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
+void ActionPalette::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
     get_row(row)[index].set_action_palette_tag_mode(static_cast<u8>(mode));
 }
 
-u16 TPlyDispConfigSmth::get_tag_slot(s32 row, s32 index) {
+u16 ActionPalette::get_tag_slot(s32 row, s32 index) {
     return get_row(row)[index].get_action_palette_tag_slot();
 }
 
-u16 TPlyDispConfigSmth::get_current_tag_slot(s32 index) {
+u16 ActionPalette::get_current_tag_slot(s32 index) {
     return get_tag_slot(bank, index);
 }
 
-u16 TPlyDispConfigSmth::get_tag_mode(s32 row, s32 index) {
+u16 ActionPalette::get_tag_mode(s32 row, s32 index) {
     return get_row(row)[index].get_action_palette_tag_mode();
 }
 
-u16 TPlyDispConfigSmth::get_current_tag_mode(s32 index) {
+u16 ActionPalette::get_current_tag_mode(s32 index) {
     return get_tag_mode(bank, index);
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() {
+ActionPalette *TPlyDispConfig::ref_primary_palette() {
     return &m_primary_palette;
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() {
+ActionPalette *TPlyDispConfig::ref_secondary_palette() {
     return &m_secondary_palette;
 }
 
@@ -2177,7 +2177,7 @@ void TPlyDispConfig::clear_secondary_bank() {
     m_secondary_palette.clear_bank();
 }
 
-void TPlyDispConfigSmth::clear_bank() {
+void ActionPalette::clear_bank() {
     bank = 0;
 }
 
@@ -2189,7 +2189,7 @@ void TPlyDispConfig::set_secondary_bank() {
     m_secondary_palette.set_bank();
 }
 
-void TPlyDispConfigSmth::set_bank() {
+void ActionPalette::set_bank() {
     bank = 1;
 }
 

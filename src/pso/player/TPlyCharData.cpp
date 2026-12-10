@@ -17,7 +17,7 @@ gc_tag::~gc_tag() {}
 
 TPlyDispConfig::TPlyDispConfig() {}
 
-TPlyDispConfigSmth::TPlyDispConfigSmth() {
+ActionPalette::ActionPalette() {
     bank = 0;
 }
 

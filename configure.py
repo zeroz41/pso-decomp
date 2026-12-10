@@ -682,7 +682,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TBoss7Crawfish: one GC/1.3.2 TU (the five former parts compile identically under 1.3.2, not under 2.6).
     "pso/boss/barbaray/TBoss7Crawfish.cpp": {"mw_version": "GC/1.3.2"},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
-    # default on, the compiler-made gc_tag::operator= would be inlined into TPlyDispConfigSmth::operator= even
+    # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
     # inside the file's `#pragma defer_codegen off` stretch.
     "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # fill_date_from_seconds stores the month between the days[m - 1] load and the subtraction only

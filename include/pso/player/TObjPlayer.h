@@ -695,7 +695,7 @@ struct TObjPlayer : public TObjAction {
     void run_task();
     TItemList *find_revival_item();
     void request_inventory_item(TItemData *item);
-    TPlyDispConfigSmth *select_action_palette(int secondary);
+    ActionPalette *select_action_palette(int secondary);
     s32 add_meseta(s32 amount);
     void request_normal_attack_stage1();
     u32 state_flags;
@@ -1165,7 +1165,7 @@ struct TObjPlayer : public TObjAction {
     static void split_capped_value(u8 level, u8 *capped, u8 *overflow);
     static s32 validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech);
     static s32 is_invalid_slot(u8 level);
-    static void setup_effect_slots(s32 v1_flags, TPlyDispConfigSmth *palette);
+    static void setup_effect_slots(s32 v1_flags, ActionPalette *palette);
     void export_character_data(TPlyCharData *character);
     void export_state_to_record(TPlyCharData *record);
     void copy_battle_mode(TPlyCharData *record);
@@ -1306,7 +1306,7 @@ struct TObjPlayer : public TObjAction {
     void refresh_party_cursors();
     void set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot);
     u16 get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index);
-    TPlyDispConfigSmth *refresh_effect();
+    ActionPalette *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
     u32 resolve_move_collision();
@@ -1379,7 +1379,7 @@ struct TObjPlayer : public TObjAction {
     void swap_inventory_items(s32 first_id, s32 second_id);
     void update_warp_relocation();
     s32 try_camera_action(s32 tech);
-    static void update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player);
+    static void update_party_cursors(ActionPalette *palette, TObjPlayer *player);
     s32 is_palette_entry_displayable(u8 kind, u8 sub);
     s32 can_use_palette_action(u8 kind, u8 arg);
     void process_trade_target(TItemData *item_data);

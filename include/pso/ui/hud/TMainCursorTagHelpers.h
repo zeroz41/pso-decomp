@@ -55,7 +55,7 @@ u8 gc_tag::get_action_palette_tag_slot() const {
     return tag1;
 }
 
-s32 TMainCursor::find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
+s32 TMainCursor::find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
     return palette->find_action_slot_for_target(player, mode, tag_slot);
 }
 

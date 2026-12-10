@@ -933,7 +933,7 @@ pso/effect/photon/TPhotonYoulla.cpp
 pso/player/TPlayerBattleCtrl4P.cpp
 pso/player/TPlayerFootStamp.cpp
 pso/player/TPlyCharData.cpp
-pso/player/TPlyDispConfigSmth.cpp
+pso/player/ActionPalette.cpp
 pso/effect/particle/TPlyFollowParticleCtrl.cpp
 pso/player/TPlyGuildCardTag.cpp
 pso/player/TPlyPhotonChair.cpp

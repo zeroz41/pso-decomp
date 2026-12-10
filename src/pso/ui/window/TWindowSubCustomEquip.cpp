@@ -300,7 +300,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
 
 void TWindowSubCustomEquip::refresh_palette_slots() {
     TObjPlayer *player = get_player_by_client_id(this->client_index);
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
     if (player == NULL || (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
@@ -386,7 +386,7 @@ void set_relative_pos(NJS_POINT2 *position, TWindowItemTexture *entry) {
 
 void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
     TObjPlayer *player;
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
     s32 row;
     s32 action_slot;
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
@@ -405,7 +405,7 @@ void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
 
 void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) {
     TObjPlayer *player;
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
         (palette = player->select_action_palette(0)) == NULL) {
         return;
@@ -441,7 +441,7 @@ void TWindowSubCustomEquip::get_cursor_slot_action(PaletteAction *tag) {
     s32 i;
     TObjPlayer *player;
     s32 action_slot;
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
 
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
         (palette = player->select_action_palette(0)) == NULL) {

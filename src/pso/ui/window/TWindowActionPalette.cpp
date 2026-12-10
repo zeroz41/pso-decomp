@@ -148,7 +148,7 @@ TWindowActionPalette::~TWindowActionPalette() {}
 
 void TWindowActionPalette::run_task() {
     TObjPlayer *player = get_player_by_client_id(client_index);
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
     s32 slot;
     u16 v;
     u16 target;

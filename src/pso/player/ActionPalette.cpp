@@ -34,14 +34,14 @@ void gc_tag::bswap_disp_config_field() {
     bswap_16((u16 *)&tag2);
 }
 
-gc_tag *TPlyDispConfigSmth::get_current_row() {
+gc_tag *ActionPalette::get_current_row() {
     if (bank == 0) {
         return m_tags;
     }
     return m_tags1;
 }
 
-s32 TPlyDispConfigSmth::get_bank() {
+s32 ActionPalette::get_bank() {
     return bank;
 }
 
@@ -294,7 +294,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
     return 0;
 }
 
-void TPlyDispConfigSmth::init() {
+void ActionPalette::init() {
     s32 i = 0;
     bank = 0;
     do {
@@ -304,7 +304,7 @@ void TPlyDispConfigSmth::init() {
     } while (i < ARRAY_COUNT(m_tags));
 }
 
-void TPlyDispConfigSmth::bswap() {
+void ActionPalette::bswap() {
     s32 i;
 
     bswap_32((u32 *)&bank);
@@ -314,7 +314,7 @@ void TPlyDispConfigSmth::bswap() {
     }
 }
 
-void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
+void TObjPlayer::update_party_cursors(ActionPalette *palette, TObjPlayer *player) {
     s32 i;
     gc_tag *tag;
 
@@ -332,7 +332,7 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
     } while (i < ACTION_PALETTE_SLOT_COUNT);
 }
 
-int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
+int ActionPalette::is_bank_empty(s32 bank) {
     s32 i;
     gc_tag *tag;
     if (bank == 0) {
@@ -348,7 +348,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
     return 1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row) {
+s32 ActionPalette::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row) {
     LockOnPaletteOverride *forced;
     s32 slot;
     gc_tag *tag;
@@ -381,6 +381,6 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     return -1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
+s32 ActionPalette::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
     return find_action_slot(player, mode, tag_slot, get_bank());
 }
