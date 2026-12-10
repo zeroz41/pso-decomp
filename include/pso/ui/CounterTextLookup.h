@@ -112,7 +112,7 @@ enum guild_text_id {
 enum tekker_text_id {
     TEKKER_TEXT_TITLE = 0,
     TEKKER_TEXT_WELCOME = 1,
-    TEKKER_TEXT_NO_UNKNOWN_ITEMS = 2,
+    TEKKER_TEXT_NO_UNIDENTIFIED_ITEMS = 2, // no carried item fails is_identified (TShopJudgmentItemWindow)
     TEKKER_TEXT_FEE_CONFIRM = 3,
     TEKKER_TEXT_CHANGE_ITEM = 4,
     TEKKER_TEXT_NOT_ENOUGH_MESETA = 5,
