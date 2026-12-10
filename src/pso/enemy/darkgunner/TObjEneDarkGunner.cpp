@@ -1,6 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"

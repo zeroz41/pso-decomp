@@ -119,6 +119,17 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     u8 pad_42a[2];
 };
 
+void load_darkgunner_effect_resources(void);
+
+// The four ripple offsets spawn_hamon_effects puts around the gunner.
+struct HamonOffset {
+    f32 x, z;
+};
+
+struct HamonOffsets {
+    HamonOffset v[4];
+};
+
 extern "C" const char *dark_gunner_class_name;
 
 LAYOUT_ASSERT(DarkGunnerSize, sizeof(TObjEneDarkGunner) == 0x42C);
