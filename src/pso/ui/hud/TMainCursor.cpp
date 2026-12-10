@@ -242,12 +242,12 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
                 begin_effect_render();
                 push_matrix();
                 translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-                save_model_draw_state(&marker);
-                begin_constant_color_draw(&marker, &target_cursor_color_table[5]);
+                marker.save_model_draw_state();
+                marker.begin_constant_color_draw(&target_cursor_color_table[5]);
                 draw_chunk_object(TMainCursor::get_cursor_model());
-                begin_constant_color_draw(&marker, &target_cursor_color_table[color_index]);
+                marker.begin_constant_color_draw(&target_cursor_color_table[color_index]);
                 draw_chunk_object(get_target_cursor_model());
-                restore_model_draw_state(&marker);
+                marker.restore_model_draw_state();
                 pop_matrix();
                 end_effect_render();
                 pop_matrix();
@@ -1188,18 +1188,18 @@ void render_marker(TMainCursor *main_cursor) {
 }
 
 void TMainCursor::update_chair() {
-    save_model_draw_state(&marker);
-    begin_constant_color_draw_self(&marker.color);
+    marker.save_model_draw_state();
+    marker.begin_constant_color_draw_self();
     draw_chunk_object(get_lock_on_cursor_model());
-    restore_model_draw_state(&marker);
+    marker.restore_model_draw_state();
 }
 
 void TMainCursor::update_photon_chair() {
     if (marker.get_alpha() > 0.99999f) {
-        save_model_draw_state(&marker);
-        begin_constant_color_draw_argb(&marker, 1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
+        marker.save_model_draw_state();
+        marker.begin_constant_color_draw_argb(1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
         draw_chunk_object(get_cursor_model());
-        restore_model_draw_state(&marker);
+        marker.restore_model_draw_state();
     }
 }
 

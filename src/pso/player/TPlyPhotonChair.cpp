@@ -198,21 +198,21 @@ void TPlyPhotonChair::render() {
         position.z = node_pos.z;
         copy_xyz(&rotation, &player->rotation);
         if (player->is_inactive()) {
-            save_model_draw_state(&marker);
+            marker.save_model_draw_state();
             set_texture_list(texlist);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
             scale_current_matrix(&scale.x);
             if (TMainTask::get_render_pass() != 0) {
-                begin_constant_color_draw(&marker, &color);
+                marker.begin_constant_color_draw(&color);
                 lobby_seat.draw_model();
             } else {
-                begin_constant_color_draw(&marker, &half_color);
+                marker.begin_constant_color_draw(&half_color);
                 meka_seat.draw_model();
             }
             pop_matrix();
-            restore_model_draw_state(&marker);
+            marker.restore_model_draw_state();
         }
     }
 }
