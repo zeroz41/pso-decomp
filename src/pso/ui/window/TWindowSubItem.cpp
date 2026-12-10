@@ -438,7 +438,7 @@ void TWindowSubItem::run_task() {
             }
             break;
         case STATE_WAIT_FOR_ACTION:
-            if ((u32)p->is_action_active() == 0) {
+            if (p->is_action_active() == 0) {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             break;

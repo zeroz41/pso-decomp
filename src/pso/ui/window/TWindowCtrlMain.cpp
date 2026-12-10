@@ -264,7 +264,7 @@ void TWindowCtrlPlayer::update_main_menu_request() {
         TWindowCtrl::update_focused();
         return;
     }
-    if ((u32)player->is_action_active() != 0) {
+    if (player->is_action_active() != 0) {
         return;
     }
     if (key == 0x1F) {
