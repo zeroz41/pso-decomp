@@ -19,7 +19,7 @@ const char *TWindowSubLog::class_name = "TWindowSubLog";
 const NJS_POINT2 message_log_window_position = { 17.0f, 36.0f };
 const f32 message_log_window_extent[2] = { 303.0f, 408.0f };
 
-void TWindowChat::set_flag1e_bit200() {
+void TWindowChat::set_close_after_send() {
     flags |= 0x200;
 }
 
@@ -48,7 +48,7 @@ TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
     parent_menu->set_log_active();
     log_window = create_message_log_window(&message_log_window_position, message_log_window_extent, this->client);
     chat = new TWindowChat((TObject *)this, &submission);
-    chat->set_flag1e_bit200();
+    chat->set_close_after_send();
 }
 
 TWindowSubLog::~TWindowSubLog() {

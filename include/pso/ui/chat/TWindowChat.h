@@ -40,7 +40,9 @@ public:
     void set_flag1e_bit40();
     void set_flag1e_bit8();
     void clear_flag1e_bit8();
-    void set_flag1e_bit200();
+    // Flag 0x200: the chat closes once a message is sent (closes_after_send), without the field chat's player hold
+    // (flag 0x40).
+    void set_close_after_send();
     void open_next_input_window();
 
     u8 inputMode;

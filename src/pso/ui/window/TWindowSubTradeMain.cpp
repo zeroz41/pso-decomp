@@ -82,7 +82,7 @@ TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : 
     snapshot_trade_inventories();
     parent_menu->hide_for_subwindow();
     chat = new TWindowChat(this, &submission);
-    chat->set_flag1e_bit200();
+    chat->set_close_after_send();
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
         player->start_freeze();
