@@ -57,7 +57,9 @@ struct TWindowKeyBoardHard : public TWindowBase {
 };
 
 // The keyboard option bits of a player's character save record (the argument is the player index).
-int test_keyboard_card_flag_128(s32 client);
+// Option bit 0x80: load_input_mode_options turns it into composition flag 8, which makes the Japanese keyboard
+// convert romaji to katakana instead of hiragana.
+int test_keyboard_katakana_flag(s32 client);
 int test_keyboard_card_flag_64(s32 client);
 int test_keyboard_card_flag_32(s32 client);
 int test_keyboard_card_flag_16(s32 client);

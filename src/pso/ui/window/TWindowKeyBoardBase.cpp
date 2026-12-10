@@ -64,7 +64,7 @@ int test_keyboard_card_flag_64(s32 client) {
     return test_card_flag(client, 64);
 }
 
-int test_keyboard_card_flag_128(s32 client) {
+int test_keyboard_katakana_flag(s32 client) {
     return test_card_flag(client, 128);
 }
 
@@ -1008,7 +1008,7 @@ void TWindowKeyBoardBase::load_input_mode_options() {
         if (test_keyboard_card_flag_64(client_index)) {
             composition_flags |= 4;
         }
-        if (test_keyboard_card_flag_128(client_index)) {
+        if (test_keyboard_katakana_flag(client_index)) {
             composition_flags |= 8;
         }
         break;
