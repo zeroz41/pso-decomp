@@ -852,7 +852,7 @@ void TRaderMapCore::gather_player_markers() {
                     copy_argb(&me->color, (NJS_ARGB *)&radar_player_slot_color_table[2]);
                 }
             } else {
-                copy_argb(&me->color, (NJS_ARGB *)(&radar_player_slot_color_table[p->get_entity_id()]));
+                copy_argb(&me->color, (NJS_ARGB *)&radar_player_slot_color_table[p->get_entity_id()]);
             }
         } else {
             me->reset();
@@ -872,7 +872,7 @@ void TRaderMapCore::gather_player_markers() {
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;
                 e->id = i;
-                copy_argb(&e->color, (NJS_ARGB *)(&radar_player_slot_color_table[p->get_entity_id()]));
+                copy_argb(&e->color, (NJS_ARGB *)&radar_player_slot_color_table[p->get_entity_id()]);
             } else {
                 e->reset();
             }

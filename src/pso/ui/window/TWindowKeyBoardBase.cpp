@@ -85,7 +85,7 @@ void load_ask_dictionary() {
 }
 
 TWindowKeyBoardBase::TWindowKeyBoardBase()
-    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, (s16)(4), get_window_layout_position(183)) {
+    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, 4, get_window_layout_position(183)) {
     s32 language;
 
     this->m_name = class_name;
@@ -631,7 +631,7 @@ void TWindowKeyBoardBase::process_input() {
             cand = current_candidate;
             current_candidate = cand - (static_cast<s8>(cand[0]) + 3);
             candidate_index = (s32)current_candidate[2];
-            this->skip_ime_candidates((int)(candidate_index));
+            this->skip_ime_candidates(candidate_index);
         }
     }
 }

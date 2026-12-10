@@ -244,7 +244,7 @@ void TObjEneZako::link_into_group_chain() {
             if (p == NULL || p == this) {
                 continue;
             }
-            id = ((TObjBase *)(p))->get_entity_id();
+            id = p->get_entity_id();
             if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
                 continue;
             }

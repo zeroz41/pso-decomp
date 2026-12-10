@@ -23,6 +23,7 @@ struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TObject.h"
+#include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
 #include "pso/boss/TBoss1DragonAttackCollider.h"
 #include "pso/math/FloatRounding.h"
@@ -4012,7 +4013,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                     this->breath_particles[0]->set_direction(&rot);
                 }
             } else if (this->breath_particles[0] != 0) {
-                ((TObject *)(this->breath_particles[0]))->queue_destruction();
+                breath_particles[0]->queue_destruction();
                 this->breath_particles[0] = 0;
             }
             if (this->is_passing_frame(57.0f)) {
@@ -4076,7 +4077,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
         if (this->breath_particles[0] != 0) {
-            ((TObject *)(this->breath_particles[0]))->queue_destruction();
+            breath_particles[0]->queue_destruction();
             this->breath_particles[0] = 0;
         }
         if (this->player_controlled != 0) {

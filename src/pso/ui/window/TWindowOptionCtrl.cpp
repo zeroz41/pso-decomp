@@ -516,7 +516,7 @@ TWindowMessageYesNo *TWindowOptionCtrl::open_yes_no_window(s32 message_id, s32 i
 
 TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *pos, s32 kind) {
     TWindowMessage *w;
-    w = TWindowMessage::create(pos, (const f32 *)(&serial_info_window_size), 3);
+    w = TWindowMessage::create(pos, (const f32 *)&serial_info_window_size, 3);
     switch (kind) {
     case 0:
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),

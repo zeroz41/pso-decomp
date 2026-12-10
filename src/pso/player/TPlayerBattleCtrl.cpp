@@ -246,7 +246,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
     case INTRO_OPEN_WINDOW:
         if (window_4c == NULL) {
             BattleIntroWindowSize p = { 328.0f, 166.0f };
-            window_4c = TWindowMessage::create(get_window_layout_position(82), (const f32 *)(&p), 1);
+            window_4c = TWindowMessage::create(get_window_layout_position(82), (const f32 *)&p, 1);
         }
         lbl_805D5DA4 = 0;
         state_20 = INTRO_SHOW_TEXT;
@@ -460,7 +460,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             if (local_client_id == designated_client_id && !TWindowCtrl::has_player_active_menu(local_client_id)) {
                 if (window_4c == NULL) {
                     static const BattleIntroWindowSize size = { 216.0f, 84.0f };
-                    window_4c = TWindowMessage::create(get_window_layout_position(83), (const f32 *)(&size), 1);
+                    window_4c = TWindowMessage::create(get_window_layout_position(83), (const f32 *)&size, 1);
                     if (window_4c != NULL) {
                         window_4c->append_line(text[0], 0x80);
                     }
@@ -736,7 +736,7 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
             set_active_disconnect_count((u16)(s > 0 ? s : 0));
         }
         BattleIntroWindowSize p = { 238.0f, 188.0f };
-        window_4c = TWindowMessage::create(get_window_layout_position(179), (const f32 *)(&p), 1);
+        window_4c = TWindowMessage::create(get_window_layout_position(179), (const f32 *)&p, 1);
         if (window_4c != NULL) {
             window_4c->append_line(text[idx], 0x80);
         }

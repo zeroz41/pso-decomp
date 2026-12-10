@@ -2087,7 +2087,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     s32 c;
     s32 j;
     f32 d;
-    ((TObjBase *)(player))->get_room();
+    player->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
     for (j = 0; j < ARRAY_COUNT(targets); j++) {

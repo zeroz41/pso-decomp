@@ -357,7 +357,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         }
         help_mode = get_chain_help_mode(i);
-        window = (TWindowComCardFollower *)(this->w[j]);
+        window = (TWindowComCardFollower *)this->w[j];
         if (window == NULL) {
             window = new TWindowComCardFollower(this, ofs, 0, help_mode, this->client_index);
             this->w[j] = window;
@@ -381,7 +381,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         } else {
             help_mode = get_status_effect_icon_index(word);
-            window = (TWindowComCardFollower *)(this->w[j]);
+            window = (TWindowComCardFollower *)this->w[j];
             if (window == NULL) {
                 window = new TWindowComCardFollower(this, ofs, count, help_mode, this->client_index);
                 this->w[j] = window;

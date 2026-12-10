@@ -758,7 +758,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         } else {
             r = 10.0f;
         }
-        target_id = ((TObjBase *)(t))->get_entity_id();
+        target_id = t->get_entity_id();
         if (target_id < FIRST_ENEMY_ID) {
             t = this->target;
             if (((TObjPlayer *)t)->check_player_flag1() == 1 ||

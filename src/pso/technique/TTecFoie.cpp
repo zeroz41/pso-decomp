@@ -156,7 +156,7 @@ void TTecFoie::create_particle_emitters() {
                 attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]), TParticleCtrl::get_particle_model(0),
                                       technique_texture_list, 0, 1, 1.0f);
             }
-            ((TParticleCtrl *)(emitters[i]))
+            ((TParticleCtrl *)emitters[i])
                 ->set_scale(emitter_bands[band].rows[i].scale, emitter_bands[band].rows[i].scale);
         }
     }

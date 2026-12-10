@@ -1354,10 +1354,10 @@ void TObjEneIllGill::update_charge_attack() {
             }
         }
         play_persistent_sound(0x4003A34F, this, &this->position, 0, 0);
-        if (this->primaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
+        if (this->primaryEffect != 0 && this->primaryEffect->all_parents_unqueued_for_destruction()) {
             this->primaryEffect->set_position(&this->chargeEffectPosition1);
         }
-        if (this->secondaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
+        if (this->secondaryEffect != 0 && this->primaryEffect->all_parents_unqueued_for_destruction()) {
             this->secondaryEffect->set_position(&this->chargeEffectPosition2);
         }
         break;

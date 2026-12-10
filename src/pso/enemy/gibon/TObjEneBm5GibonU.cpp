@@ -1482,7 +1482,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
                 }
             }
             this->approach_target(0.1f);
-            this->rotation.y = approach_angle_limited((s32)(this->rotation.y), (s32)(this->target_heading), 0x1000);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
             this->rotation.y = (s16)this->rotation.y;
             this->turn_toward_angle(this->rotation.y);
             if (this->frame <= 28.0f) {

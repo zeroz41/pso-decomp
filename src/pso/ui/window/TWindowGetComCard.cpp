@@ -78,7 +78,7 @@ void TWindowGetComCard::run_task() {
     switch (state) {
     case STATE_START:
     case STATE_REVEAL_MESSAGE:
-        if (((TWindowMessagePage *)(message))->is_message_window_ready()) {
+        if (((TWindowMessagePage *)message)->is_message_window_ready()) {
             state = STATE_OPEN_CONFIRMATION;
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {

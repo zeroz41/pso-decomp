@@ -219,7 +219,7 @@ const char *TPlayerBattleCtrl4P_player_name_formats[4] = {
 void TPlayerBattleCtrl4P::open_intro_window() {
     if (this->intro_window == NULL) {
         BattleIntroWindowSize size = { 328.0f, 166.0f };
-        this->intro_window = TWindowMessage::create(get_window_layout_position(82), (const f32 *)(&size), 1);
+        this->intro_window = TWindowMessage::create(get_window_layout_position(82), (const f32 *)&size, 1);
     }
     lbl_805D6AB0 = 0;
     set_phase_state(SHOW_INTRO_TEXT);
@@ -402,7 +402,7 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
     static const BattleIntroWindowSize size = { 216.0f, 84.0f };
     if (!TWindowCtrl::has_player_active_menu(local_client_id)) {
         if (intro_window == NULL) {
-            intro_window = TWindowMessage::create(get_window_layout_position(83), (const f32 *)(&size), 1);
+            intro_window = TWindowMessage::create(get_window_layout_position(83), (const f32 *)&size, 1);
             if (intro_window != NULL) {
                 intro_window->append_line(message_table[0], 0x80);
             }

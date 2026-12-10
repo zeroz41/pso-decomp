@@ -3406,7 +3406,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
             "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
             "src/pso/boss/BossPhaseQuery.cpp": "16 18",
-            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5298",
+            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5299",
             "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2705",
             "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "173",
             "src/pso/boss/goldragon/TObjBoss8DemoRoom.cpp": "27",

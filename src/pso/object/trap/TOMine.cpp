@@ -381,7 +381,7 @@ void TOMine::follow_target() {
         return;
     }
     VecCopy(&prev_position, &position);
-    VecCopy((Vec *)(&stack.x), &this->target->position);
+    VecCopy(&stack, &this->target->position);
     stack.y = position.y;
     subtract_vector(&stack, &this->position);
     if (2.0f < vec_squared_length(&stack)) {

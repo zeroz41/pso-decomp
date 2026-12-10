@@ -368,7 +368,7 @@ void TObjMapWarp::process_player_warps() {
         for (i = 0; i < ARRAY_COUNT(playerPopups); i++) {
             if (!can_warp(i)) {
                 if (playerPopups[i] != NULL) {
-                    ((TWindowBase *)(playerPopups[i]))->close();
+                    playerPopups[i]->close();
                     playerPopups[i] = NULL;
                 }
             } else {

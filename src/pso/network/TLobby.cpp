@@ -416,7 +416,7 @@ void TDialCut::run_task() {
                 sprintf(lobby_idle_timeout_text_buffer,
                         TLobby::get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN), limit - elapsed);
                 lobby_idle_timeout_window =
-                    TWindowMessage::create(get_window_layout_position(202), (const f32 *)(&tmp), 1);
+                    TWindowMessage::create(get_window_layout_position(202), (const f32 *)&tmp, 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, 0x80);
                 lobby_idle_timeout_window->set_depth(30000.0f);
                 lobby_idle_timeout_window->complete_reveal();
@@ -803,7 +803,7 @@ void show_card_list_message(TPlyText<288> &info) {
     }
     if (TLobby::lobby_state == LOBBY_STATE_CARD_LIST) {
         NJS_POINT2 p = card_list_message_window_size[0];
-        TLobby::card_list_window = TWindowMessage::create(get_window_layout_position(201), (const f32 *)(&p), 1);
+        TLobby::card_list_window = TWindowMessage::create(get_window_layout_position(201), (const f32 *)&p, 1);
         TLobby::card_list_window->append_line(info.text, 3);
         TLobby::card_list_window->set_depth(37000.0f);
     }
@@ -2564,7 +2564,7 @@ void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 
     {
         NJS_POINT2 p = { 224.0f, 188.0f };
         w = get_window_layout_position(199);
-        download_list_window = TWindowMessage::create(w, (const f32 *)(&p), 1);
+        download_list_window = TWindowMessage::create(w, (const f32 *)&p, 1);
         download_list_window->append_line(list.entries[0].short_description, 3);
     }
     card_list_selected_index = 0;

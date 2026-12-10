@@ -252,7 +252,7 @@ void TTecBarta::create_particle_emitters() {
                                       get_bml_model(technique_effect_bml, 0), technique_texture_list,
                                       get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
             } else {
-                ((TParticleCtrl *)(this->emitters[i]))->set_scale(row->scale, row->scale);
+                ((TParticleCtrl *)this->emitters[i])->set_scale(row->scale, row->scale);
             }
         }
     }
