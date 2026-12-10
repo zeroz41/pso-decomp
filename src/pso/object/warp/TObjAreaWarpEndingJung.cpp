@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "pso/render/GinjaTexture.h"
@@ -82,7 +82,6 @@
 #include "pso/system/byteswap.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/render/NinjaUtil.h"
@@ -368,7 +367,7 @@ void TObjMapWarp::process_player_warps() {
         for (i = 0; i < ARRAY_COUNT(playerPopups); i++) {
             if (!can_warp(i)) {
                 if (playerPopups[i] != NULL) {
-                    ((TWindowBase *)(playerPopups[i]))->close();
+                    playerPopups[i]->close();
                     playerPopups[i] = NULL;
                 }
             } else {

@@ -15,7 +15,6 @@
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/boss/olgaflow/OlgaFlowActions.h"
-#include "pso/boss/olgaflow/TBoss6Type2BattleAction.h"
 #include <stddef.h>
 #include "pso/boss/olgaflow/TBoss6EffHyoui.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -31,7 +30,6 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
-#include "pso/boss/olgaflow/Boss6Type2Data.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6SwordWave.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -56,7 +54,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
@@ -208,10 +205,6 @@ void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
     *dest = *src;
 }
 
-// The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
-#pragma push
-#pragma pool_data off
-
 TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEnemy(parent) {
     EnemyStateRecord record;
     s32 i;
@@ -303,8 +296,6 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     spawn_particle_slot(5);
     set_action_state(ACTION_WAIT);
 }
-
-#pragma pop
 
 TBoss6Type2::~TBoss6Type2() {
     s32 i;
@@ -700,7 +691,7 @@ void TBoss6Type2::apply_damage(s32 diff) {
 
 void TBoss6Type2::on_mag_dead() {}
 
-void TBoss6Type2::copy_pos_59c(Vec *out) {
+void TBoss6Type2::get_first_node_position(Vec *out) {
     VecCopy(out, &node_positions[0]);
 }
 

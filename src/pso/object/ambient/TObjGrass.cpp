@@ -23,7 +23,6 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/DebugFont.h>
 
@@ -606,7 +605,7 @@ void TObjGrass::update_ai() {
                 enemy_wander_home(0.25f * movementParameters->move_speed, 100.0f, 50.0f,
                                   movementParameters->turn_speed);
             }
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             break;
         default:
             requested_action = 0;
@@ -758,7 +757,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         } else {
             r = 10.0f;
         }
-        target_id = ((TObjBase *)(t))->get_entity_id();
+        target_id = t->get_entity_id();
         if (target_id < FIRST_ENEMY_ID) {
             t = this->target;
             if (((TObjPlayer *)t)->check_player_flag1() == 1 ||
@@ -1094,7 +1093,7 @@ void TObjGrass::update_charge_attack() {
         }
         break;
     }
-    this->refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 

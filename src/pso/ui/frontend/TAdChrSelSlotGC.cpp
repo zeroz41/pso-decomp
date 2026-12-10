@@ -33,10 +33,10 @@ const ChrSelSlotTexlists chr_sel_slot_texlist_table = { { &chr_sel_slot_texlist,
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/ui/Language.h"
 
 NJS_TEXLIST *chr_sel_slot_texlist_current;
 f32 char_select_slot_quad_width, char_select_slot_quad_height;
-extern const s32 current_language;
 
 void load_chr_sel_slot_texture() {
     update_menu_cursor();

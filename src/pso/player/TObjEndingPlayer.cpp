@@ -1,5 +1,4 @@
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/player/PlayerState.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"
 #include "pso/player/TPlyItem.h"
@@ -26,7 +25,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/ItemType.h"
 
@@ -150,9 +148,9 @@ void TObjPlayer::process_trade_target(TItemData *item_data) {
             set_equip_slot_entry(equipped_items.items, slot, 0);
         }
         if (pickup_item(item) != NULL) {
-            set_flag_20000();
+            hide_items();
             equip_item_to_slot(item, 0);
-            clear_flag_20000();
+            show_items();
         }
     }
 }

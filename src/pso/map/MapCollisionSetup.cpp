@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/map/MapCollisionSetup.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/TMapCsnCtrl.h"

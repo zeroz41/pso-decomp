@@ -5,7 +5,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"

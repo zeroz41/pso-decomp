@@ -16,7 +16,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *fs_obj_hanyousu_body1_model_names[] = { "fs_obj_hanyousu_body1.gj", NULL };
 const char *fs_obj_hanyousu_body1_motion_names[] = { NULL };
@@ -61,7 +61,7 @@ TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey
     animation_step = 2.0f;
     texlist = key_generic_sw_texture_lists[1];
     init_collision_body_parts(this, key_generic_sw_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
     model_radius = 40.0f;

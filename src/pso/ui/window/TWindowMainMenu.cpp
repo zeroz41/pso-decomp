@@ -12,7 +12,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowMainMenu.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"

@@ -52,7 +52,7 @@ TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     target_id = NO_ENTITY_ID;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, mine_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
 }
 

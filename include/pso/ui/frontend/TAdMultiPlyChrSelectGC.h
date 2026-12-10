@@ -271,8 +271,8 @@ struct TAdMultiPlyChrSelectGC : public TObject {
 
 LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_size, sizeof(TAdMultiPlyChrSelectGC) == 0xA0);
 LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_player_preview_offset, offsetof(TAdMultiPlyChrSelectGC, player_preview) == 0x60);
-LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_unk_68_offset, offsetof(TAdMultiPlyChrSelectGC, a_slot) == 0x68);
-LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_m_6c_offset, offsetof(TAdMultiPlyChrSelectGC, b_slot) == 0x6C);
+LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_a_slot_offset, offsetof(TAdMultiPlyChrSelectGC, a_slot) == 0x68);
+LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_b_slot_offset, offsetof(TAdMultiPlyChrSelectGC, b_slot) == 0x6C);
 
 // Set when a player picks a slot in the multi-player character select; the story select goes back
 // to that scene while it is set (names inferred from those uses).

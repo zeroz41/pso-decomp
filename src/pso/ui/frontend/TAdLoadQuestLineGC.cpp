@@ -82,9 +82,6 @@ void TAdLoadQuestLineGC::render_by_state() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TAdLoadQuestLineGC::draw_frame_lines() {
     QuestLineRects6 rects = load_quest_line_rectangle_groups;
     draw_rects(rects.items, 6);
@@ -157,7 +154,5 @@ void TAdLoadQuestLineGC::draw_color_quad(f32 *coords, s32 color) {
     quad.col[3].color = color;
     draw_polygon_2d(poly, 4, 3, -1.0f);
 }
-
-#pragma pop
 
 __declspec(section ".data") TAdLoadQuestLineGC *ad_load_quest_line_instances[2] = { NULL, NULL };

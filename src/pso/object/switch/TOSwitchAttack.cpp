@@ -20,16 +20,13 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/AttackKind.h"
 
-#pragma opt_lifetimes off
-
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
-#pragma inline_depth(1)
 
 TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = switch_attack_name;

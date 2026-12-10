@@ -17,7 +17,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/TObjBase.h"

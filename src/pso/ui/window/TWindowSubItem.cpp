@@ -33,7 +33,7 @@
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/ui/city/TShopArmorListWindow.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/window/TWindowItemIconLine.h"
 #include "pso/ui/window/TWindowMainMenu.h"
@@ -42,8 +42,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/TextGroup.h"
-
-#pragma inline_depth(1)
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
 
@@ -440,7 +438,7 @@ void TWindowSubItem::run_task() {
             }
             break;
         case STATE_WAIT_FOR_ACTION:
-            if ((u32)p->is_action_active() == 0) {
+            if (p->is_action_active() == 0) {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             break;

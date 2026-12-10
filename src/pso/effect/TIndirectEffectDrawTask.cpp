@@ -54,8 +54,6 @@ const char *player_battle_ctrl_text_english[7] = {
     "Team battle ok.\nA-TEAM\n  %s\n  %s\nB-TEAM\n  %s\n  %s\n",
 };
 
-#pragma inline_depth(1)
-
 static TIndirectEffectDrawTask *indirect_draw_task;
 
 // The SDK's GXSetTexCoordGen out of line: no normalisation, identity post-transform.

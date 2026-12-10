@@ -8,7 +8,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/render_util.h"
 #include <ginja/MatrixOps.h>

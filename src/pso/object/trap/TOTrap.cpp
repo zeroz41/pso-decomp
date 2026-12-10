@@ -5,7 +5,6 @@
 #include "pso/object/trap/TOTrap.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/trap/TOMineTrap.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
@@ -175,7 +174,7 @@ void TOTrap::update_holding() {
     TObjPlayer *pl;
 
     calc_attach_pos();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (this->set_params[0] < 0) {
         TObjAction *p;
         this->receive_physical_attack(this->target, 1.0f);

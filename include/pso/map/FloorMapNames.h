@@ -1,5 +1,5 @@
-#ifndef PSO_UNK_FLOOR_MAP_NAMES_H
-#define PSO_UNK_FLOOR_MAP_NAMES_H
+#ifndef PSO_MAP_FLOORMAPNAMES_H
+#define PSO_MAP_FLOORMAPNAMES_H
 
 // The map file names of each floor, defined in FloorMapSelection.cpp.
 extern const char floor_map_name_acity00[];

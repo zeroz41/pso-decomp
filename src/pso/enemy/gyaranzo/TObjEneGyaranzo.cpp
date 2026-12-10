@@ -22,7 +22,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjAction.h"
@@ -67,8 +66,6 @@
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
 
 LAYOUT_ASSERT(GyaranzoYawOffset, offsetof(TObjEneGyaranzo, rotation) == 0x5c);
-
-#pragma inline_depth(1)
 
 NJS_OBJECT *gyaranzo_model_resources[22];
 

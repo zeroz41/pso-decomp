@@ -28,7 +28,7 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 
@@ -429,7 +429,7 @@ TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_d
     decode_params();
     select_model();
     init_collision_body_parts(this, chain_saw_damage_collision_body_parts[variant], 2);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     position.y += 5.0f;
     {
@@ -538,7 +538,7 @@ TOTrapChainSawKey::TOTrapChainSawKey(TObject *parent, ObjectSetData *set_data) :
     decode_params();
     select_model();
     init_collision_body_parts(this, chain_saw_collision_body_part_table[variant], 2);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
 }
 

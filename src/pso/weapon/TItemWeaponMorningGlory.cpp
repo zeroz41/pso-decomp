@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include <stddef.h>
 #include "pso/weapon/TItemWeaponMorningGlory.h"

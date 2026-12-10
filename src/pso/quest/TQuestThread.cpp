@@ -44,7 +44,7 @@
 #include "stdio.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/item/MaterialStats.h"
 #include "pso/player/PlayerCommands.h"

@@ -40,15 +40,6 @@ s32 default_clock_offset_frames(void);
 char *get_shared_text_buffer(void);
 void load_battle_param_entry(void);
 
-struct CopyDataBlk {
-    s32 w[6];
-};
-
-struct CopyDataObject {
-    CopyDataBlk a;
-    CopyDataBlk b;
-};
-
 // The one-argument getters read the current difficulty's tables (get_battle_param_* with battle_parameter_difficulty).
 BattleMovementParams *get_battle_movement_params(s32 index);
 ActorParamBlock *get_battle_resistance_params(s32 index);

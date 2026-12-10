@@ -1,11 +1,9 @@
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/Episode.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/MatrixStack.h>
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/network/protocol/protocol_types.h"
 
 #include "pso/player/TObjPlayer.h"

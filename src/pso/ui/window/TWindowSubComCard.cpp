@@ -18,7 +18,6 @@
 
 #include "types.h"
 #include "pso/ui/window/TWindowMainMenu.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"

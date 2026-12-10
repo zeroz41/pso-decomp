@@ -14,7 +14,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
 #include <stdio.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"

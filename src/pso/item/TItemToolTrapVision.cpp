@@ -4,7 +4,7 @@
 #include "pso/item/TItemTrapVisionTask.h"
 #include "pso/item/TItemTimerEvent.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"

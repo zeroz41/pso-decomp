@@ -4,7 +4,7 @@
 #include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>

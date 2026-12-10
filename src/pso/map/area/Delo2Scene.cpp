@@ -4,7 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/FloorReflection.h"
 #include "pso/boss/barbaray/TObjBoss7Dust.h"

@@ -14,7 +14,6 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjBase.h"
-#pragma inline_depth(1)
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
@@ -67,7 +66,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/render/ScreenSpriteDraw.h"

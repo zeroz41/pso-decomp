@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/ModelNodePositionCapture.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "pso/camera/TCameraCtrl.h"
@@ -10,7 +9,7 @@
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/TLobby.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>

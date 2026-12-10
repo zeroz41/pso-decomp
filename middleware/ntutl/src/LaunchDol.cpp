@@ -14,11 +14,12 @@ s32 shared_memory_ready;
 // arg->0x104), then tail-jumps into the reloaded image at base+0xE0.
 //
 // The tail jumps into the reloaded image (lwz r0,0xE0(r26); isync; mtlr r0;
-// blr) and never returns.  The compiler still emits the frame restore after
-// that jump; those 5 words sit in ntUtl.cpp as pad_03_8042E9FC_text.  The
-// body stays function-level asm until its two section loops are written as
-// C: they compare each offset against a register holding 0 and index the
-// address and size arrays with lwzx.
+// blr) and never returns.  The compiler still emitted the frame restore after
+// that jump (lmw r26, mtlr, addi r1, blr); nothing reaches it, but those
+// are the last 5 words of this function.  The body stays
+// function-level asm until its two section loops are written as C: they
+// compare each offset against a register holding 0 and index the address
+// and size arrays with lwzx.
 
 extern "C" {
 

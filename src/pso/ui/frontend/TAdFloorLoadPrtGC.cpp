@@ -6,8 +6,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma pool_data off
-
 const Vec floor_load_particle_positions[12] = {
     { 0.0f, 0.0f, 100.0f },   { 0.0f, 49.0f, 86.2f },  { 0.0f, 86.2f, 49.8f },  { 0.0f, 100.0f, 0.0f },
     { 0.0f, 86.2f, -49.8f },  { 0.0f, 49.8f, -86.2f }, { 0.0f, 0.0f, -100.0f }, { 0.0f, -49.0f, -86.2f },

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/player/TObjPlayerActions.h"
@@ -13,7 +12,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
-#include "pso/boss/olgaflow/TBoss6PlotFalzState.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
@@ -71,7 +69,6 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -768,7 +765,7 @@ void TBoss6PlotFalz::warp_nearby_players() {
             vec3_add_to(&v, &boss6_plot_falz_arena_center);
             v.y = 7.5f;
             VecCopy(&p->position, &v);
-            p->refresh_collision_body_centers();
+            refresh_collision_body_centers(p);
         }
     }
 }

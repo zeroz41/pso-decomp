@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/object/fence/TOFenceAncient04.h"
 #include "pso/system/task/TMainTask.h"
@@ -100,7 +99,7 @@ TOFenceAncient04::TOFenceAncient04(TObject *parent, ObjectSetData *set_data) : T
     motion = model_resource->motions[0].motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     init_collision_body_parts(this, fence_ancient04_collision_bodies, 8);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     read_trigger_params();
     view_range = 400.0f;

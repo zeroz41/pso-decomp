@@ -16,11 +16,10 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
 #include "pso/quest/challenge/TChallenge4PResult.h"
-#include "pso/ui/frontend/TAdFloorLoadCamGC.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowMessagePage.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/map/FloorArea.h"
@@ -48,6 +47,18 @@ TChallenge4PResult *challenge4p_result_slot_entries[4];
 
 void resume_challenge_result_processing(TChallenge4PResult *result);
 const char *challenge_4p_result_class_name = "TChallenge4PResult";
+
+void set_player_hold_flag(TObjPlayer *player) {
+    player->state_flags |= 0x40000000;
+}
+
+void clear_player_hold_flag(TObjPlayer *player) {
+    player->state_flags &= ~0x40000000;
+}
+
+s32 TChallenge4PResult::get_slot_index() {
+    return slot_index;
+}
 
 TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode) : TObject(parent) {
     m_name = challenge_4p_result_class_name;

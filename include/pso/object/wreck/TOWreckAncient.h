@@ -3,7 +3,25 @@
 
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/wreck/TOWreckAncientResources.h"
+#include "pso/object/TObjChip.h"
+
+struct BmlResource;
+struct BmlResourceDescriptor;
+
+struct AncientWreckDebrisOffsets {
+    Vec offsets[9];
+};
+
+LAYOUT_ASSERT(AncientWreckDebrisOffsets_size, sizeof(AncientWreckDebrisOffsets) == 0x6C);
+
+extern "C" {
+extern BmlResourceDescriptor bm_o_wreck_ancient_resource_descriptor;
+extern BmlResourceDescriptor wreck_ancient_resource_descriptor;
+extern BmlResource *wreck_ancient_bml_resource;
+extern BmlResource *wreck_ancient_brakable_bml_resource;
+extern const AncientWreckDebrisOffsets wreck_ancient_brakable_debris_table;
+extern const TObjChipParams wreck_ancient_brakable_debris_param_table;
+}
 
 struct TOWreckAncient : public TObjColli {
     static const CollisionBody collision_body_templates[7];

@@ -2,8 +2,9 @@
 #define PSO_PLAYER_PLAYERBATTLESCORE_H
 
 #include "types.h"
-#include "pso/effect/particle/ParticleCtrlHandle.h"
 #include <stddef.h>
+
+class TParticleCtrl;
 
 // One damage accumulation slot of a battle score: the weighted running total,
 // the raw amount, and the two weight factors damage_weight picks between.
@@ -35,6 +36,18 @@ struct PlayerSubObjectSlots {
     void set_score(s32 v);
 };
 
+// A timer and the particle emitter it holds; the emitter is dropped once the object at its address is no longer a
+// TParticleCtrl.
+struct ParticleCtrlHandle {
+    s32 timer;
+    TParticleCtrl *ctrl;
+
+    // The emitter, or NULL (and cleared) when it is gone.
+    TParticleCtrl *validate_ctrl();
+    // Queues the emitter's destruction while it is still alive.
+    void destroy_particle();
+};
+
 // TObjPlayer + 0x754, the battle-rule score. The duel result window shows the
 // kill, death, damage-given and damage-taken slots; meseta adds to the score
 // by its own weight. The timer counts the lives left under respawn mode 2.
@@ -63,5 +76,7 @@ class TObject;
 // Adds amount to the slot's raw sum and its weight-scaled amount (damage_weight) to its total.
 s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount);
 f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount);
+// Counts *timer down by one; returns 0 once it has run out (clamped at 0), else 1.
+s32 decrement_timer(s32 *timer);
 
 #endif

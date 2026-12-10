@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/UdpRuntime.h>
 #include <avetcp/NetApi.h>
@@ -13,8 +12,6 @@
 #include "pso/network/TTcpSocket.h"
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
-
-#pragma inline_depth(1)
 
 // The socket class names: TTcpSocket's and TUdpSocket's constructors store them in m_name. Both strings open this
 // file's .rodata and both pointers sit in its .sdata; the TCP socket table and the status names are in its .data

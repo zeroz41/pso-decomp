@@ -10,7 +10,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"

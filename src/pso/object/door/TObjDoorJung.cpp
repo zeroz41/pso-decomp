@@ -22,7 +22,7 @@ struct NJS_TEXLIST;
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
 #include "pso/object/switch/TSwitch.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include <dolphin/base/PPCArch.h>
 #include <ginja/MatrixStack.h>
@@ -59,7 +59,7 @@ TObjDoorJung::TObjDoorJung(TObject *parent, ObjectSetData *set_data) : TODoor(pa
     this->m_name = door_jung_class_name;
     apply_object_set_data(set_data);
     init_collision_body_parts(this, &door_jung_collision_desc, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
     clamp_state();

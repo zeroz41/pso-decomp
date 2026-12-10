@@ -7,7 +7,7 @@
 #include "pso/item/shop/ShopPool.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubComCard.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <stdlib.h>
 #include "pso/item/TItemData.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -17,10 +17,6 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
-
-#pragma optimization_level 1
-
-#pragma inline_depth(1)
 
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;

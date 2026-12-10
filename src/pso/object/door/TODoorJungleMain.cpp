@@ -38,7 +38,7 @@ struct NJS_MOTION;
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/MatrixStack.h>
 
@@ -81,8 +81,6 @@ const char *TODoorJungleMain::class_name = "TODoorJungleMain";
 
 s32 is_any_player_near(TObjBase *door);
 
-#pragma inline_depth(1)
-
 BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;
@@ -94,7 +92,7 @@ TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : T
     animation_step = 1.0f;
     animation_end_frame = 0.0f;
     init_collision_body_parts(this, TODoorJungleMain_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 800.0f;
     model_radius = 120.0f;

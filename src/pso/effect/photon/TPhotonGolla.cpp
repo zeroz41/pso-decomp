@@ -11,7 +11,7 @@
 #include "pso/map/FloorArea.h"
 
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
@@ -68,7 +68,7 @@ TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBase() {
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     init_collision_body_parts(this, golla_collision_bodies, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     target = NULL;
     owner = find_entity_by_id(owner_id);

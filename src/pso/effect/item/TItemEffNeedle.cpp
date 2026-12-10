@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/item/TItemEquipBase.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/model_render_state.h"

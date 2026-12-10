@@ -25,7 +25,7 @@
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/shop/ShopWeaponStock.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/item/item_create.h"
 #include "pso/item/TItemIdCounters.h"
@@ -34,14 +34,9 @@
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/GameModeQueries.h"
-
-#pragma inline_depth(1)
+#include "pso/network/client_id.h"
 
 const char *shop_equipment_list_window_class_name = "TShopEquipmentListWindow";
-
-extern "C" {
-extern const s32 local_client_id;
-}
 
 int get_shop_weapon_stock_count(int slot) {
     return shop_weapon_stock_counts[slot];

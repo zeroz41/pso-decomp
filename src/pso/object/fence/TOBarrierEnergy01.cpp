@@ -19,7 +19,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *bm_fs_obj_lazerguard_model_names[3] = {
     "fe_obj_laz_guard_moto.gj",
@@ -57,7 +57,7 @@ TOBarrierEnergy01::TOBarrierEnergy01(TObject *parent, ObjectSetData *set_data) :
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 2.0f;
     init_collision_body_parts(this, barrier_energy01_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
     view_range = 400.0f;

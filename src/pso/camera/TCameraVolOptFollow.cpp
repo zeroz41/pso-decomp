@@ -7,7 +7,7 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>

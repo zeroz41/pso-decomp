@@ -1,10 +1,13 @@
 #include "types.h"
 #include <dolphin/os/OSCache.h>
-#include "pso/render/MatchingModelVisit.h"
-#include "pso/render/ScrolledStripCount.h"
-#include "pso/system/memory.h"
 #include <ginja/GinjaModel.h>
+#include "pso/render/GinjaUvScroll.h"
+#include "pso/system/NinjaTypes.h"
+#include "pso/system/memory.h"
 #include "pso/system/scene/UvScrollBuffer.h"
+
+UvScrollEntry *scroll_uv_entry_write_cursor;
+s16 *scroll_uv_coordinate_write_cursor;
 
 UvScrollBuffer::UvScrollBuffer(NJS_OBJECT *root, s32 texture_id) {
     this->totals.count = 0;
@@ -57,4 +60,82 @@ void UvScrollBuffer::offset_position(s32 du, s32 dv) {
     this->u += du;
     this->v += dv;
     apply_uv_offset(this->u, this->v);
+}
+
+void count_scrolled_texture_strips(ScrolledStripTotals *acc, GinjaModel *model, s32 id) {
+    s32 hit = 0;
+    GinjaVertexArray *p;
+    if (model->primary != 0 && has_texture_scroll_entry(model->primary, id) == 1) {
+        hit = 1;
+    }
+    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, id) == 1) {
+        hit = 1;
+    }
+    if (hit != 0) {
+        for (p = model->vertices; p != 0 && p->attribute != 0xFF; p++) {
+            if (p->attribute == 5 || p->attribute == 6) {
+                u16 v = p->count;
+                acc->count++;
+                acc->sum += v;
+            }
+        }
+    }
+}
+
+void visit_model_tree_recursive(ScrolledStripTotals *acc, NJS_OBJECT *node, s32 id) {
+    do {
+        if (node->model != NULL) {
+            count_scrolled_texture_strips(acc, node->ginja_model, id);
+        }
+        if (node->child != NULL) {
+            visit_model_tree_recursive(acc, node->child, id);
+        }
+        node = node->sibling;
+    } while (node != NULL);
+}
+
+void collect_scroll_uv_entries(UvScrollBuffer *, GinjaModel *model, s32 id) {
+    s32 hit = 0;
+    GinjaVertexArray *e;
+    s16 *q;
+    s32 i;
+    u16 n;
+    if (model->primary != 0 && has_texture_scroll_entry(model->primary, (u16)id) == 1) {
+        set_ginja_texture_wrap_repeat(model->primary);
+        hit = 1;
+    }
+    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, (u16)id) == 1) {
+        set_ginja_texture_wrap_repeat(model->secondary);
+        hit = 1;
+    }
+    if (hit != 0) {
+        for (e = model->vertices; e != 0 && e->attribute != 0xFF; e++) {
+            if (e->attribute == 5 || e->attribute == 6) {
+                scroll_uv_entry_write_cursor->array = e;
+                scroll_uv_entry_write_cursor->source = scroll_uv_coordinate_write_cursor;
+                scroll_uv_entry_write_cursor++;
+                n = e->count;
+                q = static_cast<s16 *>(e->data);
+                for (i = 0; i < n; i++) {
+                    *scroll_uv_coordinate_write_cursor++ = q[0];
+                    *scroll_uv_coordinate_write_cursor++ = q[1];
+                    q += 2;
+                }
+            }
+        }
+    }
+}
+
+void visit_matching_models(UvScrollBuffer *buffer, NJS_OBJECT *node, s32 texture_id) {
+    u32 id;
+    do {
+        id = texture_id;
+        if (node->model != NULL) {
+            collect_scroll_uv_entries(buffer, node->ginja_model, id);
+        }
+        if (node->child != NULL) {
+            visit_matching_models(buffer, node->child, id);
+        }
+        node = node->sibling;
+    } while (node != NULL);
 }

@@ -49,7 +49,7 @@ TODoorCave03::TODoorCave03(TObject *parent, ObjectSetData *set_data) : TODoor(pa
     model = bml_resource->models[0].model;
     texlist = bml_resource->models[0].texlist;
     init_collision_body_parts(this, door_cave03_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
     light_color.a = 1.0f;

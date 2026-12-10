@@ -19,7 +19,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/ChatBalloonOverlap.h"
-#include "pso/ui/window/WindowControlState.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
@@ -42,7 +41,7 @@
 #include "pso/ui/window/TWindowStatus.h"
 
 #include "pso/ui/window/TWindowDD.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
@@ -265,7 +264,7 @@ void TWindowCtrlPlayer::update_main_menu_request() {
         TWindowCtrl::update_focused();
         return;
     }
-    if ((u32)player->is_action_active() != 0) {
+    if (player->is_action_active() != 0) {
         return;
     }
     if (key == 0x1F) {

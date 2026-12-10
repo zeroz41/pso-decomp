@@ -129,7 +129,7 @@ void TTecReverser::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (!entity->is_active() && TObjColli::is_valid_and_active(entity)) {
+    if (!is_active(entity) && TObjColli::is_valid_and_active(entity)) {
         apply_to_target((TObjAction *)entity);
     }
     queue_destruction();

@@ -6,7 +6,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/math/Vec2Constants.h"
 #include <ginja/ScreenQuadDraw.h>

@@ -47,7 +47,6 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"
@@ -2087,7 +2086,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     s32 c;
     s32 j;
     f32 d;
-    ((TObjBase *)(player))->get_room();
+    player->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
     for (j = 0; j < ARRAY_COUNT(targets); j++) {
@@ -2098,7 +2097,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     range *= range;
     for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
-        if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
+        if (!is_active(actor) || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
         }
         for (c = 0; c < actor->body_count; c++) {
@@ -2139,7 +2138,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
         targets[j].distance_sq = 0.0f;
     }
     actor = find_entity_by_id(id);
-    if (((TObjBase *)actor)->is_alive()) {
+    if (is_alive((TObjBase *)actor)) {
         range *= range;
         for (i = 0; i < actor->body_count; i++) {
             if (actor->bodies == 0) {

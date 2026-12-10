@@ -64,7 +64,7 @@ int test_keyboard_card_flag_64(s32 client) {
     return test_card_flag(client, 64);
 }
 
-int test_keyboard_card_flag_128(s32 client) {
+int test_keyboard_katakana_flag(s32 client) {
     return test_card_flag(client, 128);
 }
 
@@ -85,7 +85,7 @@ void load_ask_dictionary() {
 }
 
 TWindowKeyBoardBase::TWindowKeyBoardBase()
-    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, (s16)(4), get_window_layout_position(183)) {
+    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, 4, get_window_layout_position(183)) {
     s32 language;
 
     this->m_name = class_name;
@@ -631,7 +631,7 @@ void TWindowKeyBoardBase::process_input() {
             cand = current_candidate;
             current_candidate = cand - (static_cast<s8>(cand[0]) + 3);
             candidate_index = (s32)current_candidate[2];
-            this->skip_ime_candidates((int)(candidate_index));
+            this->skip_ime_candidates(candidate_index);
         }
     }
 }
@@ -1000,16 +1000,16 @@ void TWindowKeyBoardBase::load_input_mode_options() {
     case LANGUAGE_JAPANESE:
         composition_flags = 0;
         if (test_keyboard_card_flag_16(client_index)) {
-            composition_flags = (s32)(composition_flags | 1);
+            composition_flags |= 1;
         }
         if (test_keyboard_card_flag_32(client_index)) {
-            composition_flags = (s32)(composition_flags | 2);
+            composition_flags |= 2;
         }
         if (test_keyboard_card_flag_64(client_index)) {
-            composition_flags = (s32)(composition_flags | 4);
+            composition_flags |= 4;
         }
-        if (test_keyboard_card_flag_128(client_index)) {
-            composition_flags = (s32)(composition_flags | 8);
+        if (test_keyboard_katakana_flag(client_index)) {
+            composition_flags |= 8;
         }
         break;
     case LANGUAGE_ENGLISH:
@@ -1054,17 +1054,12 @@ void TWindowKeyBoardBase::flush_if_flagged() {
     }
 }
 
-#pragma push
-#pragma bool off
-
 s32 TWindowKeyBoardBase::has_text() {
     if ((u32)this->m_text.length != 0U) {
         return 1;
     }
     return this->m_text2.length != 0;
 }
-
-#pragma pop
 
 int TWindowKeyBoardBase::is_key_state_2() {
     return (state_flags & 0x4) != 0;

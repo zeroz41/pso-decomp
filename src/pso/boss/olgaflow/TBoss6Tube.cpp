@@ -11,7 +11,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
 #include <ginja/MatrixStack.h>

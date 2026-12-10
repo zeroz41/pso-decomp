@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TObjResultWin.h"
@@ -22,7 +21,6 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
-#pragma inline_depth(1)
 
 __declspec(section ".rodata") extern const char TObjResultWin_class_name[];
 __declspec(section ".rodata") extern const char challenge_result_time_format[];

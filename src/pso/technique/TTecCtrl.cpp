@@ -1,4 +1,4 @@
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecZonde.h"
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"
@@ -361,7 +361,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
-            calculated_technique_params.pad_22 = 0;
+            calculated_technique_params.max_targets = 0;
         }
         break;
     case TECHNIQUE_JELLEN:
@@ -395,7 +395,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
-            calculated_technique_params.pad_22 = 0;
+            calculated_technique_params.max_targets = 0;
         }
         break;
     case TECHNIQUE_RESTA:
@@ -409,7 +409,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
-            calculated_technique_params.pad_22 = 0;
+            calculated_technique_params.max_targets = 0;
         }
         break;
     case TECHNIQUE_ANTI:
@@ -423,7 +423,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level < 1) {
-            calculated_technique_params.pad_22 = 0;
+            calculated_technique_params.max_targets = 0;
         }
         break;
     case TECHNIQUE_MEGID:

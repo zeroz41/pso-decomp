@@ -11,7 +11,7 @@ struct NJS_OBJECT;
 class LockOnActionSlot;
 class TObjColli;
 struct TObjPlayer;
-class TPlyDispConfigSmth;
+class ActionPalette;
 class LockOnNearestTarget;
 class LockOnPaletteOverride;
 
@@ -78,7 +78,7 @@ struct TMainCursor : public TObject {
     void update_photon_chair();
     virtual void render();
     virtual void run_task();
-    static s32 find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
+    static s32 find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
     static NJS_OBJECT *get_cursor_model();
     TObjPlayer *get_owner_player();
     void mark_target_invalid();
@@ -92,6 +92,7 @@ struct TMainCursor : public TObject {
     void set_unpickable_target();
     u8 get_palette_slot();
     u8 get_palette_mode();
+    void set_cursor_action_palette_mode(u8 mode);
     void set_client_id(u16 id);
     void set_palette_slot(u8 slot);
     void refresh_target_marker();
@@ -113,39 +114,12 @@ extern const f32 lock_on_max_target_dist;
 s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
-void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode);
-void set_cursor_palette_slot(gc_tag *tag, u8 slot);
-void set_cursor_palette_mode(gc_tag *tag, u8 mode);
-u8 get_cursor_palette_mode(LockOnActionSlot *slot);
-void set_target_part(class LockOnTargetPart *target, u16 part, s32 index, s32 flag);
-void set_cursor_slot(LockOnActionSlot *slot, u8 v);
-void set_cursor_mode(LockOnActionSlot *slot, u8 v);
 void load_target_cursor_models(void);
 void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
-s32 is_active_channel_matching(LockOnActionSlot *slot, u8 mode, u8 tag_slot);
-s32 is_channel_active(const gc_tag *tag);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
-void set_action_channel_inactive(gc_tag *tag);
-void set_action_channel_active(gc_tag *tag);
 NJS_OBJECT *get_lock_on_cursor_model(void);
-u8 get_target_palette_slot(gc_tag *p);
-u8 get_target_palette_mode(gc_tag *p);
-void deactivate_action_channel(LockOnActionSlot *slot);
-void activate_action_channel(LockOnActionSlot *slot);
-void clear_marker_color(MarkerColor *marker);
 int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
-
-struct TechniqueCursorParams {
-    u8 pad0[8];
-    f32 reach;
-    f32 apex_offset;
-    u8 pad10[0x18 - 0x10];
-    s32 horizontal_angle;
-    s32 vertical_angle;
-    u8 pad20[2];
-    s8 cursor_type;
-};
 
 #endif

@@ -9,7 +9,6 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/system/task/TObject.h"
@@ -102,7 +101,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
     slot = player->find_palette_lockon_slot();
     if (slot == 0)
         return 0;
-    if (get_cursor_palette_mode(slot) != ACTION_PALETTE_MODE_ATTACK)
+    if (slot->get_cursor_palette_mode() != ACTION_PALETTE_MODE_ATTACK)
         return 0;
     lock_range = slot->lock_range;
     horizontal_cone_cos = slot->horizontal_cone_cos;

@@ -11,7 +11,7 @@ struct TItemData;
 struct TObjPlayer;
 struct TObjNpcBase;
 
-int test_player_action_10000(TObjPlayer *p);
+int is_player_in_service_hold(TObjPlayer *p);
 int is_player_guarding(TObjPlayer *p);
 int is_player_using_photon_blast(TObjPlayer *p);
 int is_player_casting_technique(TObjPlayer *p);

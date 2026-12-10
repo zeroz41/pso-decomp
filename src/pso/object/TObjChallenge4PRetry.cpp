@@ -28,7 +28,7 @@
 
 #include "pso/audio/MusicControl.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/warp/TObjCityMainWarp.h"

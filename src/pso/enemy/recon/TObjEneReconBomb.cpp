@@ -5,7 +5,6 @@
 #include "pso/enemy/recon/TObjEneReconBomb.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/render_util.h"
 #include <ginja/MatrixTransforms.h>

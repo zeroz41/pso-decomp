@@ -55,7 +55,7 @@ TODoorCave02::TODoorCave02(TObject *parent, ObjectSetData *set_data) : TODoor(pa
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
     init_collision_body_parts(this, door_cave02_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
     light_color.a = 1.0f;

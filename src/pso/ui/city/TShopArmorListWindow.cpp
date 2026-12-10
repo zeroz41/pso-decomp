@@ -22,7 +22,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowShop.h"
@@ -34,13 +34,9 @@
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/ItemType.h"
+#include "pso/network/client_id.h"
 
-#pragma inline_depth(1)
-extern "C" {
 const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
-// This unit sees the local client id as const: its load is scheduled across the item copies.
-extern const s32 local_client_id;
-}
 
 TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
     : TShopWindowBase(parent) {

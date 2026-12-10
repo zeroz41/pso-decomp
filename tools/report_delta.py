@@ -13,6 +13,13 @@ linked before (a hand-written table that spelled the pad out as a zero entry).
 The same rule runs the other way: alignment padding that joins coverage (a TU
 merge whose object now emits the pad between two of its own parts) offsets
 total_data. Any other new coverage still has to be reconciled explicitly.
+
+A function the splitter made up for bytes no symbol claimed (pad_NN_<address>_<section>)
+may leave coverage when the function before it is found to own those bytes (code after a
+call that never returns) and grows over them. It passes when its whole range now lies
+inside one exact, linked function of the same module; it then leaves total_functions,
+matched_functions and the linked set without failing the check. Any other function that
+leaves coverage still fails.
 """
 from __future__ import annotations
 
@@ -177,6 +184,29 @@ def is_alignment_padding(row: dict, read, starts: dict) -> bool:
     return data is not None and not any(data)
 
 
+GAP_FUNCTION = re.compile(r"pad_\d+_[0-9A-F]{8}_\w+")
+
+
+def absorbed_gaps(old: dict, new: dict, new_exact: set, new_linked: dict) -> dict:
+    """Splitter gap functions gone from coverage whose bytes one exact, linked function now holds.
+
+    Returns {old key: owner key}.
+    """
+    owners = sorted(key for key in new_exact if key in new_linked)
+    absorbed = {}
+    for key in old.keys() - new.keys():
+        if not GAP_FUNCTION.fullmatch(old[key]["name"]):
+            continue
+        start, end = key[1], key[1] + int(old[key].get("size", 0))
+        index = bisect.bisect_right(owners, key) - 1
+        if index < 0:
+            continue
+        owner = owners[index]
+        if owner[0] == key[0] and owner[1] <= start and end <= owner[1] + int(new[owner].get("size", 0)):
+            absorbed[key] = owner
+    return absorbed
+
+
 def compare(before: dict, after: dict, read=None, starts=None) -> dict:
     old = functions_by_address(before)
     new = functions_by_address(after)
@@ -187,6 +217,8 @@ def compare(before: dict, after: dict, read=None, starts=None) -> dict:
     old_exact, new_exact = exact(old), exact(new)
     old_linked = functions_by_address(before, complete_only=True)
     new_linked = functions_by_address(after, complete_only=True)
+    absorbed = absorbed_gaps(old, new, new_exact, new_linked)
+    gone = (old.keys() - new.keys()) - absorbed.keys()
 
     def rows(keys, functions):
         return [{"module": key[0], "address": f"0x{key[1]:08X}",
@@ -224,11 +256,11 @@ def compare(before: dict, after: dict, read=None, starts=None) -> dict:
         failures.append('Previously exact data ranges regressed or disappeared')
     if data_coverage_lost:
         failures.append('Original data addresses disappeared from coverage')
-    if old_exact - new_exact:
+    if old_exact - new_exact - absorbed.keys():
         failures.append("Previously exact functions regressed or disappeared")
-    if old.keys() - new.keys():
+    if gone:
         failures.append("Original function addresses disappeared from coverage")
-    if old_linked.keys() - new_linked.keys():
+    if old_linked.keys() - new_linked.keys() - absorbed.keys():
         failures.append("Previously linked functions are no longer selected from source")
     if linked_data_lost:
         failures.append("Previously linked data ranges are no longer selected from source")
@@ -238,6 +270,9 @@ def compare(before: dict, after: dict, read=None, starts=None) -> dict:
                       - sum(row["size"] for row in padding_gained),
         'matched_data': sum(row["size"] for row in exact_padding),
         'complete_data': sum(row["size"] for row in linked_padding),
+        # Absorbed gap functions leave the function counts they were counted in.
+        'total_functions': len(absorbed),
+        'matched_functions': len(absorbed.keys() & old_exact),
     }
     for key, values in metrics.items():
         delta = values['delta'] + padding_bytes.get(key, 0)
@@ -253,13 +288,13 @@ def compare(before: dict, after: dict, read=None, starts=None) -> dict:
     return {
         "metrics": metrics,
         "new_matches": rows(new_exact - old_exact, new),
-        "regressions": rows(old_exact - new_exact, old),
+        "regressions": rows(old_exact - new_exact - absorbed.keys(), old),
         "data_regressions": data_regressions,
         "data_coverage_lost": data_coverage_lost,
         "padding_coverage_lost": padding_lost,
         "data_coverage_gained": data_coverage_gained,
         "padding_coverage_gained": padding_gained,
-        "linked_functions_lost": rows(old_linked.keys() - new_linked.keys(), old_linked),
+        "linked_functions_lost": rows(old_linked.keys() - new_linked.keys() - absorbed.keys(), old_linked),
         "linked_functions_gained": rows(new_linked.keys() - old_linked.keys(), new_linked),
         "linked_data_lost": linked_data_lost,
         "linked_data_gained": linked_data_gained,
@@ -271,7 +306,11 @@ def compare(before: dict, after: dict, read=None, starts=None) -> dict:
              "before": old[key]["name"], "after": new[key]["name"]}
             for key in sorted(old.keys() & new.keys()) if old[key]["name"] != new[key]["name"]
         ],
-        "missing_functions": rows(old.keys() - new.keys(), old),
+        "missing_functions": rows(gone, old),
+        "absorbed_gap_functions": [
+            {"module": key[0], "address": f"0x{key[1]:08X}", "name": old[key]["name"],
+             "owner": new[owner]["name"], "owner_address": f"0x{owner[1]:08X}"}
+            for key, owner in sorted(absorbed.items())],
         "failures": failures,
     }
 
@@ -298,6 +337,8 @@ def main() -> int:
         print(f"Renamed functions: {len(delta['renamed_functions'])}. {delta['structure_note']}")
         for row in delta["new_matches"]:
             print(f"  + {row['address']} {row['name']}")
+        for row in delta["absorbed_gap_functions"]:
+            print(f"  absorbed: {row['address']} {row['name']} into {row['owner_address']} {row['owner']}")
         for failure in delta["failures"]:
             print(f"FAIL: {failure}")
         for row in delta['linked_functions_lost']:

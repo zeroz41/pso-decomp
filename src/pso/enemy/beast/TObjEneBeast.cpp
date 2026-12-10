@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/TPlyDispData.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/system/memory.h"
@@ -26,7 +25,6 @@
 
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"

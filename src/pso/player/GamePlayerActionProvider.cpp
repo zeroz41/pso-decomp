@@ -2718,9 +2718,5 @@ int is_valid_motion_type(u32 motion_type) {
 }
 
 int PlayerMotionKey::matches(s32 body_type, s32 motion_type) {
-    bool match = false;
-    if (body_type == this->body_type && motion_type == this->motion_type) {
-        match = true;
-    }
-    return match;
+    return body_type == this->body_type && motion_type == this->motion_type;
 }

@@ -198,7 +198,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     this->bodies[1].offset.y = this->height;
     bodies = this->bodies;
     bodies[1].offset.z = 1.8f * (3.0f * this->scale);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     this->update_object_contact_flags();
     bodies = this->bodies;
     if ((bodies[0].flags | bodies[1].flags) & COLLISION_BODY_TOUCHES_OBJECT) {

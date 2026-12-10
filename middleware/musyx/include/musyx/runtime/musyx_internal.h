@@ -480,7 +480,7 @@ extern volatile s32 oldState;
 void salCallback(void);
 void dspInitCallback(void *task);
 void dspResumeCallback(void *task);
-u32 salInitAi(void (*callback)(void), u32 unk, u32 *outFreq);
+u32 salInitAi(void (*callback)(void), u32 flags, u32 *outFreq);
 void salStartAi(void);
 void *salAiGetDest(void);
 u32 salInitDsp(u32 flags);

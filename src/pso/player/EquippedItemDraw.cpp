@@ -11,7 +11,6 @@
 #include "pso/system/memory.h"
 
 #include "pso/item/TItemLoad.h"
-#include "pso/item/EquippedItemDrawQueue.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"

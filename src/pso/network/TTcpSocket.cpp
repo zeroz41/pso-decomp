@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/ControllerInput.h"
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/NetApi.h>

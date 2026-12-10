@@ -3,8 +3,6 @@
 #include "pso/boss/olgaflow/TBoss6EffHyoui.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
-#include "pso/boss/olgaflow/Boss6Type2Data.h"
-#include "pso/boss/olgaflow/TBoss6Type2BattleAction.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"

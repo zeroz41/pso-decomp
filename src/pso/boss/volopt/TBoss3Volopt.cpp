@@ -6,7 +6,6 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/task/TObject.h"
@@ -61,8 +60,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
-
-#pragma opt_lifetimes off
 
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",
@@ -1397,7 +1394,7 @@ void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
     if (actor != NULL) {
         VecCopy(&actor->position, &packet->pos);
         actor->rotation.y = packet->rotation_y;
-        actor->refresh_collision_body_centers();
+        refresh_collision_body_centers(actor);
         if ((s32)packet->header.entity_id == local_client_id) {
             reset_cameras_to_actor(static_cast<TObjPlayer *>(actor), 0);
         }

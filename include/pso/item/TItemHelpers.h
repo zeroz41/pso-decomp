@@ -172,7 +172,7 @@ f32 RenderMaterialState::get_alpha() {
     return fade_color.a;
 }
 
-s32 TObjPlayer::is_flag_20000_set() {
+s32 TObjPlayer::are_items_hidden() {
     return check_flag(0x20000);
 }
 

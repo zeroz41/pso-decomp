@@ -32,7 +32,6 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/CollisionBodySet.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
@@ -193,7 +192,7 @@ void TBoss7Crawfish::run_task() {
         update_destroy();
         break;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (!(bodies->flags & COLLISION_BODY_INVULNERABLE)) {
         submit_cursor_candidate(this, -1);
     }

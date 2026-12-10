@@ -8,7 +8,7 @@
 #include "pso/math/ClampedStep.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/item/TItemEffectWeapon.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/TEffStarLight2D.h"
 
 TItemMenuCtrl *TItemMenuCtrl::instance;

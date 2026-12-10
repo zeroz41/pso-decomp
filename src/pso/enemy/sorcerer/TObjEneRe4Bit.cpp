@@ -9,7 +9,7 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/system/BmlResource.h"
@@ -221,13 +221,8 @@ void TObjEneRe4Bit::update_homing_velocity() {
 
 s32 TObjEneRe4Bit::can_cast() {
     s16 m;
-    u8 result;
     m = mode;
-    result = 0;
-    if ((m != MODE_DAMAGE) && (m != MODE_DEATH)) {
-        result = 1;
-    }
-    return result;
+    return (m != MODE_DAMAGE) && (m != MODE_DEATH);
 }
 
 s32 TObjEneRe4Bit::get_state() {
@@ -301,7 +296,7 @@ void TObjEneRe4Bit::call_vt_90_91() {
     enable_body_collision();
 }
 
-void TObjEneRe4Bit::set_flag3cc_bit2000() {
+void TObjEneRe4Bit::skip_next_action_update() {
     behavior_flags |= 0x2000;
 }
 

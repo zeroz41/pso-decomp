@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/map/Episode.h"
@@ -8,7 +7,6 @@
 #include "pso/map/FloorMapSelection.h"
 #include <stddef.h>
 #include "pso/system/scene/TScene.h"
-#include "pso/player/LocalClientId.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/ScreenQuadDraw.h>
@@ -18,7 +16,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/area/Dragon2Scene.h"

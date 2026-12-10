@@ -21,7 +21,6 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"

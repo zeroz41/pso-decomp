@@ -1,11 +1,11 @@
-#pragma defer_codegen off
 #define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
+#include "pso/ui/hud/MarkerColor.h"
 #include <dolphin/gx.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/GinjaMaterial.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/ChunkMaterialState.h>
@@ -498,46 +498,42 @@ s32 is_near_zero(f32 value) {
 }
 
 s32 vec_has_nonfinite(Vec *v) {
-    bool result = false;
-    if (is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z)) {
-        result = true;
-    }
-    return result;
+    return is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z);
 }
 
-void begin_constant_color_draw_argb(void *owner, f32 a, f32 r, f32 g, f32 b) {
-    NJS_ARGB color;
-    color.a = a;
-    color.r = r;
-    color.g = g;
-    color.b = b;
-    set_global_draw_flag_bits(owner, 0x810);
+void MarkerColor::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
+    NJS_ARGB draw_color;
+    draw_color.a = a;
+    draw_color.r = r;
+    draw_color.g = g;
+    draw_color.b = b;
+    set_global_draw_flag_bits(0x810);
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
+    set_constant_material(&draw_color);
+}
+
+void MarkerColor::begin_constant_color_draw(const NJS_ARGB *draw_color) {
+    set_global_draw_flag_bits(0x810);
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
+    set_constant_material(draw_color);
+}
+
+void MarkerColor::begin_constant_color_draw_self() {
+    set_global_draw_flag_bits(0x810);
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(&color);
 }
 
-void begin_constant_color_draw(void *owner, const NJS_ARGB *color) {
-    set_global_draw_flag_bits(owner, 0x810);
-    set_chunk_material_override_pair(-1, NJD_FST_UA);
-    set_constant_material(color);
+void MarkerColor::restore_model_draw_state() {
+    restore_chunk_polygon_masks();
+    restore_model_material_color();
+    restore_model_render_flags();
 }
 
-void begin_constant_color_draw_self(NJS_ARGB *color) {
-    set_global_draw_flag_bits(color, 0x810);
-    set_chunk_material_override_pair(-1, NJD_FST_UA);
-    set_constant_material(color);
-}
-
-void restore_model_draw_state(void *owner) {
-    restore_chunk_polygon_masks(owner);
-    restore_model_material_color(owner);
-    restore_model_render_flags(owner);
-}
-
-void save_model_draw_state(void *owner) {
-    save_model_render_flags(owner);
-    save_model_material_color(owner);
-    save_chunk_polygon_masks(owner);
+void MarkerColor::save_model_draw_state() {
+    save_model_render_flags();
+    save_model_material_color();
+    save_chunk_polygon_masks();
 }
 
 __declspec(section ".sdata2") extern const f32 near_zero_epsilon = 1e-05f;

@@ -3,7 +3,7 @@
 #include "pso/object/switch/TOSwitchItem.h"
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
@@ -13,11 +13,7 @@
 const char *switch_item_class_name = "TOSwitchItem";
 
 s32 TItem::is_unit() {
-    u8 result = 0;
-    if (item_type == ITEM_TYPE_ARMOR && item_group == ARMOR_GROUP_UNIT) {
-        result = 1;
-    }
-    return result;
+    return item_type == ITEM_TYPE_ARMOR && item_group == ARMOR_GROUP_UNIT;
 }
 
 TOSwitchItem::TOSwitchItem(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {

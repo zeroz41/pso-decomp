@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/effect/TEffStarLight2D.h"
@@ -21,7 +20,7 @@
 #include "pso/item/TItem.h"
 #include "pso/player/PrsTextureLoad.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>

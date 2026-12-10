@@ -84,7 +84,6 @@
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningHorn.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningWing.h"
-#pragma inline_depth(1)
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/ActorCollision.h"
@@ -96,7 +95,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
@@ -708,9 +706,9 @@ void TBoss5Gryphon::run_task() {
     update_defense_stat_status();
     if (teammate_state == 0) {
         if (has_dead_flag() != 0) {
-            this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_DEAD);
+            this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
-            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->run_mode != BOSS_RUN_MODE_FOLLOWER) {
             if (was_hit()) {
@@ -2854,7 +2852,7 @@ void TBoss5Gryphon::update_offscreen_dive(s32 event) {
             r = this->rng.next_ratio();
             if (this->rng.next_ratio() > 0.5f) {
                 pl = get_player_by_client_id((u16)((s32)(gryphon_four * this->rng.next_ratio())));
-                if (pl->is_alive()) {
+                if (is_alive(pl)) {
                     CsnHit *hit;
                     r *= gryphon_fifty;
                     do {

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 // Character record: TPlyCharData with its inventory and display config, and the
 // small record copies the lobby and player code share.
 #include "types.h"
@@ -13,11 +12,13 @@ TPlyCharData::~TPlyCharData() {}
 
 TPlyDispConfig::~TPlyDispConfig() {}
 
+ActionPalette::~ActionPalette() {}
+
 gc_tag::~gc_tag() {}
 
 TPlyDispConfig::TPlyDispConfig() {}
 
-TPlyDispConfigSmth::TPlyDispConfigSmth() {
+ActionPalette::ActionPalette() {
     bank = 0;
 }
 
@@ -37,8 +38,6 @@ void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
     tag2 = src->tag2;
     guildcard_number = src->guildcard_number;
 }
-
-#pragma inline_depth(1)
 
 disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src) {
     *dst = *src;

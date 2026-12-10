@@ -9,10 +9,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-
-// The original reads current_language as const here (the load is scheduled
-// above the stores of the copied tables); the same view as six other units.
-extern "C" const s32 current_language;
+#include "pso/ui/Language.h"
 
 NJS_TEXNAME player_ad_texture_entry = { "f128_player_ad", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST player_ad_texture_list = { &player_ad_texture_entry, 1 };

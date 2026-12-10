@@ -458,7 +458,7 @@ void TVMSave::queue_destruction() {
 
 void TVMSave::report_missing_file() {
     state = CHAR_SAVE_RETRY_MISSING_FILE;
-    char_save_message_flags &= 0xFFFFFFFE;
+    char_save_message_flags &= ~1;
     set_char_slots(TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_ONLINE, chr_select_state + TEXT_GAME_MESSAGES_SLOT_A);
     init_warps();
 }

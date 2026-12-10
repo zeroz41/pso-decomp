@@ -10,7 +10,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/GinjaDrawUtil.h>
@@ -26,7 +26,6 @@
 
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
-#pragma inline_depth(1)
 
 // The colour the debug spheres of the colliders are drawn with.
 NJS_ARGB ezrope_chunk_material_color_table = { 0.5f, 1.0f, 1.0f, 0.5f };

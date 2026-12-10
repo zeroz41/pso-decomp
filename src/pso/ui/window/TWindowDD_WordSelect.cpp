@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/ui/window/WordSelectMessage.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "types.h"
@@ -26,7 +25,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/task/TObject.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
@@ -411,7 +410,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[word_form_slot(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -467,7 +466,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[inflected_word_slot(k)]], buf,
                                                     &pos);
             }
         }
@@ -621,7 +620,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             } else if (id == WORD_SELECT_WORD_SHE) {
                 kind = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(id)]) {
+                switch (ws_word_form_index[word_form_slot(id)]) {
                 case 0:
                 default:
                     kind = 0;
@@ -692,7 +691,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     pp = &ws_word_form_lists[3];
                 }
-                append_word_select_word_with_number(src, id, ws_word_strings[pp->values[clamp_range_5FA_682(id)]], buf,
+                append_word_select_word_with_number(src, id, ws_word_strings[pp->values[inflected_word_slot(id)]], buf,
                                                     &pos);
             }
         } else if (src->ids[0] == WORD_SELECT_WORD_EVERYBODY) {
@@ -845,7 +844,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[word_form_slot(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -865,7 +864,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             s32 found;
             show_message_by_count(buf, &pos);
             k = src->ids[1];
-            switch (ws_spanish_prefix_categories[clamp_range_5FA_682(k)]) {
+            switch (ws_spanish_prefix_categories[inflected_word_slot(k)]) {
             case 0:
                 found = 1;
                 switch (mode) {
@@ -920,7 +919,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[inflected_word_slot(k)]], buf,
                                                     &pos);
             }
         }
@@ -1010,7 +1009,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         }
         if (n > 2) {
             show_message_by_count(buf, &pos);
-            switch (ws_word_form_index[clamp_range_2C9_552(src->ids[2])]) {
+            switch (ws_word_form_index[word_form_slot(src->ids[2])]) {
             case 1:
                 append_string(ws_word_strings[(0x19E4 / 4)], buf, &pos);
                 append_char(' ', buf, &pos);
@@ -1629,11 +1628,7 @@ void WordSelectMessage::remember_selected_id() {
 }
 
 s32 TWindowDD::is_rememberable_word(s16 id) {
-    u8 in_range = 0;
-    if ((id >= WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE) && (id <= WORD_SELECT_WORD_LAST_ANSWERABLE_PHRASE)) {
-        in_range = 1;
-    }
-    return in_range;
+    return (id >= WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE) && (id <= WORD_SELECT_WORD_LAST_ANSWERABLE_PHRASE);
 }
 
 void TWindowDD::build_player_word_lists() {
@@ -1698,20 +1693,12 @@ void TWindowDD::open(WordSelectMessage *message, u16 speaker) {
 
 // RYUKER and REVERSER have no level.
 s32 TWindowDD::is_levelled_technique_word(s16 id) {
-    u8 r = 0;
-    if (id >= WORD_SELECT_WORD_FIRST_TECHNIQUE && id <= WORD_SELECT_WORD_LAST_TECHNIQUE &&
-        id != WORD_SELECT_WORD_RYUKER && id != WORD_SELECT_WORD_REVERSER) {
-        r = 1;
-    }
-    return r;
+    return id >= WORD_SELECT_WORD_FIRST_TECHNIQUE && id <= WORD_SELECT_WORD_LAST_TECHNIQUE &&
+           id != WORD_SELECT_WORD_RYUKER && id != WORD_SELECT_WORD_REVERSER;
 }
 
 s32 TWindowDD::is_weapon_word(s16 id) {
-    u8 in_range = 0;
-    if ((id >= WORD_SELECT_WORD_FIRST_WEAPON) && (id <= WORD_SELECT_WORD_LAST_WEAPON)) {
-        in_range = 1;
-    }
-    return in_range;
+    return (id >= WORD_SELECT_WORD_FIRST_WEAPON) && (id <= WORD_SELECT_WORD_LAST_WEAPON);
 }
 
 word_select_number_kind TWindowDD::classify_id(s16 id) {
@@ -1909,11 +1896,7 @@ void TWindowDD::convert_japanese_conversation(WordSelectMessage *src, WordSelect
 }
 
 s32 TWindowDD::is_topic_word(s16 id) {
-    u8 r = 0;
-    if (id >= WORD_SELECT_WORD_FIRST_TOPIC && id <= WORD_SELECT_WORD_LAST_TOPIC) {
-        r = 1;
-    }
-    return r;
+    return id >= WORD_SELECT_WORD_FIRST_TOPIC && id <= WORD_SELECT_WORD_LAST_TOPIC;
 }
 
 s32 TWindowDD::is_non_topic_word(s16 id) {
@@ -1924,11 +1907,7 @@ s32 TWindowDD::is_non_topic_word(s16 id) {
 }
 
 s32 is_verb_word(s16 value) {
-    u8 in_range = 0;
-    if (value >= WORD_SELECT_WORD_FIRST_VERB && value <= WORD_SELECT_WORD_LAST_VERB) {
-        in_range = 1;
-    }
-    return in_range;
+    return value >= WORD_SELECT_WORD_FIRST_VERB && value <= WORD_SELECT_WORD_LAST_VERB;
 }
 
 void TWindowDD::destroy_menu_entry(s32 offset) {
@@ -2218,11 +2197,7 @@ void TWindowDD::play_sound() {
 }
 
 s32 TWindowDD::is_word_select_cancel_input() {
-    u8 cancel = 0;
-    if (TWindowDD_check_input_mask(&menu_index, 2) || (result_flags & 2)) {
-        cancel = 1;
-    }
-    return cancel;
+    return TWindowDD_check_input_mask(&menu_index, 2) || (result_flags & 2);
 }
 
 int TWindowDD::test_input_flag_4() {
@@ -2354,14 +2329,14 @@ void TWindowDD::append_prompt_newline(char *buf, s32 *pos) {
     *pos = p;
 }
 
-s32 TWindowDD::clamp_range_5FA_682(s16 id) {
+s32 TWindowDD::inflected_word_slot(s16 id) {
     if ((id >= 0x5FA) && (id <= 0x682)) {
         return id - 0x5FA;
     }
     return 0;
 }
 
-s32 TWindowDD::clamp_range_2C9_552(s16 id) {
+s32 TWindowDD::word_form_slot(s16 id) {
     if ((id >= 0x2C9) && (id <= 0x552)) {
         return id - 0x2C9;
     }

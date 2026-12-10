@@ -5,7 +5,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/FloorReflection.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

@@ -4,7 +4,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixVector.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include "AngleUnits.h"

@@ -43,7 +43,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/item/TItemDisconnectCtrl.h"
 #include "pso/item/TItemLoad.h"

@@ -22,6 +22,13 @@ struct TObjEneBalClawClaw : public TObjEneBalClaw {
         DROP_STEP_HIDDEN = 2,   // stays hidden
     };
 
+    // The steps (state) of update_attack; motions 1 and 2 play with the first two.
+    enum attack_step_id {
+        ATTACK_STEP_APPROACH = 1, // until the target is in attack range
+        ATTACK_STEP_STRIKE = 2,   // hits at frame 8, then MODE_RETREAT with a 90-frame timer
+        ATTACK_STEP_WAIT = 3,     // counts timer down, then idles; nothing in the claw sets this step
+    };
+
     TObjEneBalClawClaw(TObject *parent, TObjEneBalClawBody *body, u16 id, s32 index, const Vec *pos, s32 rot_y, s32);
     TObjEneBalClawClaw(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBalClawClaw();

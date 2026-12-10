@@ -4,7 +4,7 @@
 #include "pso/system/TTokenList.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include <ginja/DebugFont.h>
 
 void trim_whitespace(char *text) {

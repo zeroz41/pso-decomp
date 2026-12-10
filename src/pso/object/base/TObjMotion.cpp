@@ -16,7 +16,7 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/system/data/pso_date.h"
+#include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/render/GinjaMotionDraw.h"
 
 Mtx34 *anim_model_matrix_array;

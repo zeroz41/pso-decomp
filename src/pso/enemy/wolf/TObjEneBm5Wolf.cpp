@@ -40,7 +40,6 @@
 #include <ginja/TextureState.h>
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjCGrass.h"
 #include "pso/render/BlobShadow.h"
 #include "pso/render/render_util.h"
@@ -451,12 +450,13 @@ void TObjEneBm5Wolf::advance_pose_turn(s32 target) {
 void TObjEneBm5Wolf::turn_pose_to_target() {
     f32 x;
     f32 z;
+    f32 angle;
     x = this->position.x + 0.0f * sin_table_lookup(this->rotation.y);
     z = this->position.z + 0.0f * cos_table_lookup(this->rotation.y);
-    f32 dx = this->current_target->position.x - x;
-    f32 dz = this->current_target->position.z - z;
-    z = atan2_float((0, dx), dz);
-    advance_pose_turn((s32)(RADIANS_TO_ANGLE * z));
+    x = this->current_target->position.x - x;
+    z = this->current_target->position.z - z;
+    angle = atan2_float(x, z);
+    advance_pose_turn((s32)(RADIANS_TO_ANGLE * angle));
 }
 
 void TObjEneBm5Wolf::choose_roaming_destination() {
@@ -988,7 +988,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->clear_intangible();
         this->state_timer = 0;
         this->substate = ROAMING_SUBSTATE_WALK;
-        this->random_phase = actor_rand_int(this, 20);
+        this->random_phase = actor_rand_int(20);
         this->near_target = 0;
         angle = (s32)(65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();

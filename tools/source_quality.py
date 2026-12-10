@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import collections
+import contextlib
 import dataclasses
 import itertools
 import json
@@ -334,6 +335,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("yoda_float_cmp", "Float literals on the left of an equality", "0.0f == get_health()", _NEVER, "decompiler",
        fix="the value first, `get_health() == 0.0f`; CW compares the same either way for == and !=, while an "
            "ordered compare keeps the order written (fcmpo), so `0.0f < x` is left as it is"),
+    _p("stale_kept", "Kept-form lines holding no finding", 'KEPT_FORMS "ternary_bool" naming a line with no ?:',
+       _NEVER, "decompiler",
+       fix="point the entry at the kept form's line (edits above it shift it: re-key KEPT_FORMS when you edit a "
+           "file it lists), or drop the entry when the form is gone"),
     _p("ternary_bool", "Truth values chosen with ?:", "return x == 4 ? 1 : 0;", _NEVER, "decompiler",
        fix="the test itself, `return x == 4;`, `!c` for `c ? 0 : 1`; where bytes change (CW branches over a ?: "
            "and sets a plain test) the ?: is the original's: list the line in KEPT_FORMS with the reason"),
@@ -3400,62 +3405,61 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "ternary_bool": {
         "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
             "middleware/avetcp/src/NetDhcp.c": "1016",
-            "middleware/avetcp/src/PppVj.c": "112",
+            "middleware/avetcp/src/PppVj.c": "108",
             "middleware/ginja/src/MotionContext.c": "300 311 325 350",
             "middleware/musyx/src/runtime/hw_aramdma.c": "44",
             "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
             "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
             "src/pso/boss/BossPhaseQuery.cpp": "16 18",
-            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5312",
-            "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2705",
+            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5297",
+            "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2703",
             "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "173",
             "src/pso/boss/goldragon/TObjBoss8DemoRoom.cpp": "27",
             "src/pso/boss/olgaflow/TBoss6CrushRock.cpp": "122",
-            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "90",
-            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1610 1630",
-            "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1137 1897 1922",
+            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "87",
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1609 1629",
+            "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1128 1888 1913",
             "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "166",
-            "src/pso/camera/TCameraCtrl.cpp": "1304",
+            "src/pso/camera/TCameraCtrl.cpp": "1302",
             "src/pso/camera/TCameraFollow.cpp": "578",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "189",
-            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "300",
-            "src/pso/enemy/lappy/TObjEneLappy.cpp": "1142",
-            "src/pso/enemy/morfos/TObjEneMorfos.cpp": "446",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "185",
+            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "299",
+            "src/pso/enemy/lappy/TObjEneLappy.cpp": "1140",
+            "src/pso/enemy/morfos/TObjEneMorfos.cpp": "445",
             "src/pso/enemy/sorcerer/TObjEneRe4Bit.cpp": "115",
             "src/pso/item/TItemData.cpp": "159 549",
-            "src/pso/item/item_create.cpp": "1141",
-            "src/pso/item/shop/ShopWeaponStock.cpp": "360",
-            "src/pso/network/TLobby.cpp": "365 2034",
+            "src/pso/item/item_create.cpp": "1140",
+            "src/pso/item/shop/ShopWeaponStock.cpp": "356",
+            "src/pso/network/TLobby.cpp": "361 2029",
             "src/pso/network/TLobbyAutoReply.cpp": "25",
-            "src/pso/network/TradeItemList.cpp": "435 1091",
+            "src/pso/network/TradeItemList.cpp": "434 1090",
             "src/pso/network/protocol/subcommand_validation_actions.cpp": "8 36 40 44 48 52 67 77 84 88 114 118 122 126",
             "src/pso/network/protocol/subcommand_validation_movement.cpp": "29 33 37 44 60 64 68 72 98",
             "src/pso/network/protocol/subcommand_validation_photon_blast.cpp": "11 18 38",
-            "src/pso/network/protocol/subcommand_validation_player.cpp": "37 41 48 76 80 84 112 116 133 137 189 193 218 222 226 254 270 286",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "36 40 47 75 79 83 111 115 132 136 188 192 217 221 225 253 269 285",
             "src/pso/network/protocol/subcommand_validation_technique.cpp": "10 14",
-            "src/pso/npc/TNpcPlayer.cpp": "2010",
+            "src/pso/npc/TNpcPlayer.cpp": "2009",
             "src/pso/npc/TObjNpcEnemy.cpp": "182",
-            "src/pso/object/TObjControl.cpp": "214",
+            "src/pso/object/TObjControl.cpp": "213",
             "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "504",
             "src/pso/object/cave/TORainbowCave01.cpp": "61",
-            "src/pso/object/collision/TObjCollision.cpp": "27",
             "src/pso/object/door/TODoorCave01.cpp": "132",
             "src/pso/object/warp/TObjWarpBossMulti.cpp": "739",
-            "src/pso/player/PhotonBlastResults.cpp": "431 432",
+            "src/pso/player/PhotonBlastResults.cpp": "430 431",
             "src/pso/player/PlayerTrapCounts.cpp": "140",
-            "src/pso/player/TObjPlayer.cpp": "1214 1597 2124 4041 4491 4519 6238 6248",
-            "src/pso/player/TObjPlayerActions.cpp": "4307 4323",
+            "src/pso/player/TObjPlayer.cpp": "1209 1592 2119 4036 4486 4514 6234 6244",
+            "src/pso/player/TObjPlayerActions.cpp": "4299 4315",
             "src/pso/player/TObjPlayerTechniqueLevels.cpp": "124",
             "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
             "src/pso/player/TPlayerBattleCtrl4P.cpp": "258 853",
-            "src/pso/player/TPlyDispConfigSmth.cpp": "208",
-            "src/pso/player/TPlyOnCountOver.cpp": "669",
+            "src/pso/player/ActionPalette.cpp": "208",
+            "src/pso/player/TPlyOnCountOver.cpp": "666",
             "src/pso/quest/TQuestListVM.cpp": "771",
-            "src/pso/quest/challenge/TChallenge4P.cpp": "814",
+            "src/pso/quest/challenge/TChallenge4P.cpp": "813",
             "src/pso/render/AltModel.cpp": "22",
-            "src/pso/system/MallocLoadFilePrc.cpp": "127 679",
+            "src/pso/system/MallocLoadFilePrc.cpp": "126 678",
             "src/pso/system/save/TSaveChCr.cpp": "139",
-            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "332",
+            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "331",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "210",
             "src/pso/ui/chat/TWindowChat.cpp": "469",
             "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "1055",
@@ -3465,54 +3469,53 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "862",
             "src/pso/ui/frontend/TAdChrSelBSlotGC.cpp": "873",
             "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "255",
-            "src/pso/ui/frontend/TAdEnterSerialAccessGC.cpp": "480",
-            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "75 80",
+            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "74 79",
             "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "719",
-            "src/pso/ui/hud/TRaderMapCore.cpp": "507",
+            "src/pso/ui/hud/TRaderMapCore.cpp": "506",
             "src/pso/ui/keyboard/KeyboardKeyState.cpp": "185",
             "src/pso/ui/window/DeferredPackets.cpp": "116",
             "src/pso/ui/window/KeyboardTextBuffer.cpp": "143 335",
             "src/pso/ui/window/TObjBagWarnWin.cpp": "228",
             "src/pso/ui/window/TObjSoloPlayWin.cpp": "101",
-            "src/pso/ui/window/TWindowCtrl.cpp": "101 1161 1192",
-            "src/pso/ui/window/TWindowCtrlMain.cpp": "410 689",
-            "src/pso/ui/window/TWindowFukidasi.cpp": "746 936 981 996 1095",
-            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "640 650",
+            "src/pso/ui/window/TWindowCtrl.cpp": "100 1160 1191",
+            "src/pso/ui/window/TWindowCtrlMain.cpp": "409 688",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "745 935 980 995 1094",
+            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "638 648",
             "src/pso/ui/window/TWindowMessagePage.cpp": "74",
-            "src/pso/ui/window/TWindowSubItem.cpp": "680",
-            "src/pso/weapon/shoot/TItemShoot.cpp": "149",
+            "src/pso/ui/window/TWindowSubItem.cpp": "678",
+            "src/pso/weapon/shoot/TItemShoot.cpp": "144",
         },
         "int-valued ?: in an int function: CW emits cntlzw; srwi 5 for it, a returned test goes through bool (rlwinm)": {
             "src/pso/network/NetworkSettings.cpp": "45 123",
             "src/pso/network/protocol/subcommand_validation_actions.cpp": "20 32",
             "src/pso/network/protocol/subcommand_validation_movement.cpp": "22",
-            "src/pso/network/protocol/subcommand_validation_player.cpp": "152 200 214 293 300",
-            "src/pso/npc/TNpcPlayer.cpp": "2061",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "151 199 213 292 299",
+            "src/pso/npc/TNpcPlayer.cpp": "2060",
             "src/pso/object/TOHealGeneral.cpp": "277",
-            "src/pso/object/collision/TOSymbolchatColli.cpp": "149",
-            "src/pso/player/TObjPlayer.cpp": "6246",
+            "src/pso/object/collision/TOSymbolchatColli.cpp": "148",
+            "src/pso/player/TObjPlayer.cpp": "6242",
             "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
-            "src/pso/ui/charcreate/TCharaMaking.cpp": "118",
-            "src/pso/ui/city/TCheckRoomSequence.cpp": "890",
+            "src/pso/ui/charcreate/TCharaMaking.cpp": "116",
+            "src/pso/ui/city/TCheckRoomSequence.cpp": "888",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 612 1260 1286",
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
-            "src/pso/ui/hud/TMainCursor.cpp": "587",
-            "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1923",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1298",
+            "src/pso/ui/hud/TMainCursor.cpp": "586",
+            "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1906",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1296",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
         },
     },
     "flag_var_bool": {
         "int function: returning the test adds a clrlwi to the int local": {
-            "src/pso/item/mag/TItemMag.cpp": "1773",
+            "src/pso/item/mag/TItemMag.cpp": "1771",
         },
     },
     "shift_mask_test": {
         "the mask test compiles to other bytes (another rlwinm sequence or size)": {
-            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1869 1870",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1138",
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1868 1869",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1136",
             "src/pso/ui/window/TWindowItemNumber.cpp": "45",
             "src/pso/ui/window/TWindowItemString.cpp": "158",
         },
@@ -3531,7 +3534,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/avetcp/src/NetIpv6Route.c": "224 525 686 1144 1168 1214 1270 1336 1404 1574",
             "middleware/avetcp/src/NetTcp.c": "85 775 1710 1948 1988 2029 2123 2197 2221 2246 2332 2426",
             "middleware/avetcp/src/NetUdp.c": "132 263",
-            "middleware/avetcp/src/PppFraming.c": "1222 1249 1303 1330",
+            "middleware/avetcp/src/PppFraming.c": "1218 1245 1299 1326",
             "middleware/eth/src/eth.c": "513 517 561 585 691",
             "middleware/ginja/src/BoxSphereContact.c": "106 108",
             "middleware/ginja/src/ChunkModelDraw.c": "597 603",
@@ -3541,55 +3544,53 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/musyx/src/runtime/synth.c": "182 251",
             "middleware/musyx/src/runtime/synthmacros.c": "509 516 1088 1149 1168",
             "src/pso/audio/SoundRequestVoice.cpp": "905",
-            "src/pso/boss/barbaray/TBoss7DeRolLeC.cpp": "1042",
+            "src/pso/boss/barbaray/TBoss7DeRolLeC.cpp": "1041",
             "src/pso/boss/barbaray/TBoss7LaserLight.cpp": "77",
-            "src/pso/boss/darkfalz/TBoss4Type3.cpp": "165 169",
-            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "849 1629 1633 1648",
+            "src/pso/boss/darkfalz/TBoss4Type3.cpp": "164 168",
+            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "848 1628 1632 1647",
             "src/pso/boss/derolle/TBoss2LaserLight.cpp": "70",
-            "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "109",
+            "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "108",
             "src/pso/boss/galgryphon/TBoss5GryphonSnarl.cpp": "90",
-            "src/pso/boss/goldragon/TBoss8Dragon.cpp": "2768 2857 2897 3166 3985 4034 4097 4146",
-            "src/pso/boss/olgaflow/TBoss6Rock.cpp": "338",
+            "src/pso/boss/olgaflow/TBoss6Rock.cpp": "337",
             "src/pso/effect/TEffIndirectCtrl.cpp": "278 344",
             "src/pso/enemy/AreaSoundRemap.cpp": "93",
             "src/pso/enemy/BattleParamTables.cpp": "232",
             "src/pso/enemy/berura/TObjEneRe7Berura.cpp": "688 745 763",
-            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "275",
-            "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "111",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1139",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "274",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "110",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1135",
             "src/pso/enemy/epsilon/TObjEneEpsilonBody.cpp": "118",
-            "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "121",
-            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "285",
-            "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "497",
-            "src/pso/enemy/recon/TObjEneRecobox.cpp": "281",
-            "src/pso/enemy/saver/TObjEneSaver.cpp": "163",
-            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "894",
-            "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "254",
-            "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "866",
-            "src/pso/item/mag/TItemMag.cpp": "1570",
+            "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "120",
+            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "284",
+            "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "496",
+            "src/pso/enemy/recon/TObjEneRecobox.cpp": "277",
+            "src/pso/enemy/saver/TObjEneSaver.cpp": "161",
+            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "890",
+            "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "252",
+            "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "865",
+            "src/pso/item/mag/TItemMag.cpp": "1568",
             "src/pso/network/GuildCardRecord.cpp": "202",
             "src/pso/network/TLobby_Session.cpp": "207",
-            "src/pso/object/TObjControl.cpp": "678",
+            "src/pso/object/TObjControl.cpp": "677",
             "src/pso/object/TObjLiveMonitor.cpp": "387 392",
             "src/pso/object/switch/TOChatSensor.cpp": "119",
             "src/pso/player/PlayerActionProvider.cpp": "39",
-            "src/pso/player/TObjPlayerActions.cpp": "834",
+            "src/pso/player/TObjPlayerActions.cpp": "830",
             "src/pso/player/TPlayerBattleCtrl.cpp": "1051",
-            "src/pso/player/TPlyOnCountOver.cpp": "748",
-            "src/pso/quest/QuestOpcodeHandlers.cpp": "5508 5517",
+            "src/pso/player/TPlyOnCountOver.cpp": "745",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5506 5515",
             "src/pso/render/psoLoadTexture.cpp": "60",
             "src/pso/system/movie/MovieFramePack.cpp": "161 205",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "205",
             "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "127",
-            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "173 217",
+            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "171 215",
             "src/pso/ui/font/TFontSmallHelp.cpp": "115",
-            "src/pso/ui/font/TNECFontEORFunction.cpp": "195 329 331 418 456 490",
-            "src/pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": "388",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "193 327 329 418 456 492",
             "src/pso/ui/window/DeferredPackets.cpp": "41",
-            "src/pso/ui/window/TWindowBase.cpp": "772",
-            "src/pso/ui/window/TWindowFukidasi.cpp": "382",
-            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1144",
-            "src/pso/ui/window/TWindowLockOn.cpp": "276",
+            "src/pso/ui/window/TWindowBase.cpp": "771",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "381",
+            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1139",
+            "src/pso/ui/window/TWindowLockOn.cpp": "275",
             "src/pso/ui/window/WindowLayoutEntries.cpp": "139",
             "src/pso/weapon/TItemWeaponFist.cpp": "56",
         },
@@ -3597,9 +3598,50 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
 }
 
 
+_KEPT_SIDE: list[dict] = []   # the KEPT_FORMS of the revision being scanned (see judged_by)
+
+
 def _kept_lines(key: str, rel: str) -> set[int]:
     """The lines of rel that KEPT_FORMS lists for a check."""
-    return {int(n) for files in KEPT_FORMS.get(key, {}).values() for n in files.get(rel, "").split()}
+    kept = _KEPT_SIDE[-1] if _KEPT_SIDE else KEPT_FORMS
+    return {int(n) for files in kept.get(key, {}).values() for n in files.get(rel, "").split()}
+
+
+def revision_kept_forms(repo: "Repo", rev: str) -> dict:
+    """KEPT_FORMS as tools/source_quality.py lists it at rev. Its entries are line numbers of that revision's tree,
+    so a base tree is judged by the base's own list (falling back to this file's when rev has none)."""
+    import ast
+    text = repo.read(rev, ["tools/source_quality.py"]).get("tools/source_quality.py", "")
+    try:
+        for node in ast.parse(text).body:
+            target = node.target if isinstance(node, ast.AnnAssign) else \
+                node.targets[0] if isinstance(node, ast.Assign) else None
+            if isinstance(target, ast.Name) and target.id == "KEPT_FORMS":
+                return ast.literal_eval(node.value)
+    except (SyntaxError, ValueError):
+        pass
+    return KEPT_FORMS
+
+
+def kept_files(kept: dict) -> dict[str, set[tuple[str, int]]]:
+    """{file: {(check, line)}} of a KEPT_FORMS."""
+    out: dict[str, set[tuple[str, int]]] = collections.defaultdict(set)
+    for key, reasons in kept.items():
+        for files in reasons.values():
+            for rel, lines in files.items():
+                out[rel] |= {(key, int(n)) for n in lines.split()}
+    return out
+
+
+@contextlib.contextmanager
+def judged_by(repo: "Repo", rev: str):
+    """Scan rev's files against rev's own KEPT_FORMS: its line numbers are that tree's, so another revision's list
+    would miss its kept forms (counted as debt) and keep other lines. The working tree uses this file's list."""
+    _KEPT_SIDE.append(KEPT_FORMS if rev == WORKTREE else revision_kept_forms(repo, rev))
+    try:
+        yield
+    finally:
+        _KEPT_SIDE.pop()
 
 
 PARSED = {
@@ -4412,8 +4454,10 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
             continue
         if pattern.key in PARSED:
             kept_lines = _kept_lines(pattern.key, rel)
-            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)
-                    if where not in kept_lines]
+            parsed = PARSED[pattern.key](rel, text, blanked)
+            out += [Finding(pattern.key, found, where) for where, found in parsed if where not in kept_lines]
+            out += [Finding("stale_kept", f"KEPT_FORMS {pattern.key} line {where}", where)
+                    for where in sorted(kept_lines - {where for where, _ in parsed})]
             continue
         if pattern.key in TREE_CHECKS:
             continue
@@ -5657,7 +5701,8 @@ def counted(rel: str) -> bool:
 
 def tree_report(repo: Repo, rev: str, top: int) -> dict:
     texts = dict(repo.files(rev, (*SOURCE_ROOTS, *LIBRARY_ROOTS), keep=source_file))
-    scans = {rel: scan_file(rel, text) for rel, text in texts.items() if counted(rel)}
+    with judged_by(repo, rev):
+        scans = {rel: scan_file(rel, text) for rel, text in texts.items() if counted(rel)}
     config = read_config(repo, rev)
     related = relations(scans, config, library((rel, t) for rel, t in texts.items() if not counted(rel)),
                         text_relations(texts, config.pairs, scans))
@@ -5696,16 +5741,23 @@ def compare(repo: Repo, base: str, head: str) -> dict:
     config_changed, _ = repo.diff(base, head, ["config"])
     head_config = read_config(repo, head)
     changed = {p for p in changed if source_file(p)}
+    # A file whose KEPT_FORMS entries changed is judged again on both sides even if its text did not change.
+    base_kept = kept_files(revision_kept_forms(repo, base))
+    head_kept = kept_files(KEPT_FORMS if head == WORKTREE else revision_kept_forms(repo, head))
+    changed |= {rel for rel in base_kept.keys() | head_kept.keys()
+                if base_kept.get(rel) != head_kept.get(rel) and source_file(rel)}
     base_text = repo.read(base, sorted(changed))
     head_files = dict(repo.files(head, (*SOURCE_ROOTS, *LIBRARY_ROOTS), keep=source_file))
     head_text, head_scans = {}, {}   # the whole head tree, for totals and the class map
-    for rel, text in head_files.items():
-        if not counted(rel):
-            continue
-        head_scans[rel] = scan_file(rel, text, keep=rel in changed)
-        if rel in changed:
-            head_text[rel] = text
-    base_changed = {rel: scan_file(rel, text, keep=True) for rel, text in base_text.items()}
+    with judged_by(repo, head):
+        for rel, text in head_files.items():
+            if not counted(rel):
+                continue
+            head_scans[rel] = scan_file(rel, text, keep=rel in changed)
+            if rel in changed:
+                head_text[rel] = text
+    with judged_by(repo, base):
+        base_changed = {rel: scan_file(rel, text, keep=True) for rel, text in base_text.items()}
     base_scans = {rel: s for rel, s in head_scans.items() if rel not in head_text}
     base_scans.update(base_changed)
     library_changed = set(repo.diff(base, head, LIBRARY_ROOTS)[0])

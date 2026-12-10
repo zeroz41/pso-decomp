@@ -20,11 +20,11 @@ int get_empty_action_entry(void) {
     return -1;
 }
 
-void clear_marker_color(MarkerColor *marker) {
-    marker->color.b = cursor_float_zero;
-    marker->color.g = cursor_float_zero;
-    marker->color.r = cursor_float_zero;
-    marker->color.a = cursor_float_zero;
+void MarkerColor::clear_marker_color() {
+    color.b = cursor_float_zero;
+    color.g = cursor_float_zero;
+    color.r = cursor_float_zero;
+    color.a = cursor_float_zero;
 }
 
 #endif

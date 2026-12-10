@@ -63,7 +63,6 @@ struct NJS_OBJECT;
 
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 #include "pso/effect/TBreakUpMdl.h"
@@ -1289,7 +1288,7 @@ void TBoss2DeRolLe::pick_random_target() {
     enemy_clear_target();
     for (i = 0; i < n; i++) {
         player = TObjPlayer::get_player_data(j);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             set_target_player(player);
             return;
         }
@@ -1973,15 +1972,16 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             b = debug_pad->pressed_buttons;
             if (b & BUTTON_LEFT) {
                 set_state_and_send(MODE_TRAVEL_1_TO_2);
-            } else if (b & BUTTON_DOWN) {
-            } else if (b & BUTTON_RIGHT) {
-                set_state_and_send(MODE_TRAVEL_1_TO_0);
-            } else if (b & BUTTON_X) {
-                set_state_and_send(MODE_LAUNCH_FLOOR_MINES);
-            } else if (b & BUTTON_A) {
-                set_state_and_send(MODE_LAUNCH_TARGET_MINES);
-            } else if (b & BUTTON_B) {
-                set_state_and_send(MODE_DEEP_SINK);
+            } else if (!(b & BUTTON_DOWN)) {
+                if (b & BUTTON_RIGHT) {
+                    set_state_and_send(MODE_TRAVEL_1_TO_0);
+                } else if (b & BUTTON_X) {
+                    set_state_and_send(MODE_LAUNCH_FLOOR_MINES);
+                } else if (b & BUTTON_A) {
+                    set_state_and_send(MODE_LAUNCH_TARGET_MINES);
+                } else if (b & BUTTON_B) {
+                    set_state_and_send(MODE_DEEP_SINK);
+                }
             }
             break;
         case 2:

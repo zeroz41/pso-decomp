@@ -6,7 +6,7 @@
 #include "pso/item/shop/ShopPool.h"
 #include "pso/item/TItemData.h"
 #include "pso/network/TLobby.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/memory.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/technique/TechniqueId.h"
@@ -21,8 +21,6 @@ s32 shop_tool_stock_counts[4];
 s32 shop_tool_stock_table[4];
 s32 shop_tool_flags[4];
 TItemData *shop_tool_stock_buffers[4];
-
-#pragma inline_depth(1)
 
 const ShopToolCode shop_tool_group_subtype_table[16] = {
     { 0, 0 }, { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 1 }, { 1, 2 }, { 6, 0 },  { 6, 1 },

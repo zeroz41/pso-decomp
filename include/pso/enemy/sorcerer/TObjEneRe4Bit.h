@@ -33,7 +33,9 @@ struct TObjEneRe4Bit : public TObjEneDD_ST {
     virtual void run_demo_task();
     virtual void render_demo();
     virtual void dispatch_action(u32 state, s32 reason);
-    void set_flag3cc_bit2000();
+    // Flag 0x2000: run_task skips one action update and clears it. The sorcerer sets it on its bits every frame it is
+    // immobilized, so they stop with it.
+    void skip_next_action_update();
     void call_vt_90_91();
     void invoke_state_callbacks();
     void set_state_flags();

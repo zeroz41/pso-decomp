@@ -41,7 +41,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <stdlib.h>
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
@@ -1023,8 +1023,8 @@ void TBoss3VoloptP02::update_fade_state() {
     case STATE_ENTER:
         actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         this->requested_action = 8;
-        state = 2;
-    case 2:
+        state = FADE_STEP_APPEAR;
+    case FADE_STEP_APPEAR:
         advance_animation();
         frame = this->frame;
         alpha = 0;

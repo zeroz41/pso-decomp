@@ -44,7 +44,6 @@
 #include <ginja/GinjaDrawUtil.h>
 
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include <ginja/DebugFont.h>
@@ -805,7 +804,7 @@ void TBoss4Type1::update_radar_markers() {
     dist = 37;
     do {
         VecCopy(&pos, &position);
-        pos.x += (f32)(-dist) * c;
+        pos.x += (f32)-dist * c;
         pos.z += (f32)dist * s;
         add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         VecCopy(&pos, &position);
@@ -814,12 +813,12 @@ void TBoss4Type1::update_radar_markers() {
         add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         VecCopy(&pos, &position);
         pos.x += (f32)dist * c;
-        pos.z += (f32)(-dist) * s;
+        pos.z += (f32)-dist * s;
         add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         if (i < 2) {
             VecCopy(&pos, &position);
-            pos.x += (f32)(-dist) * s;
-            pos.z += (f32)(-dist) * c;
+            pos.x += (f32)-dist * s;
+            pos.z += (f32)-dist * c;
             add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         }
         i += 1;

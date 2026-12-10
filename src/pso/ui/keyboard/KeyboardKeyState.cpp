@@ -213,9 +213,6 @@ s32 KeyboardKeyState::is_shift_held() {
     return 0;
 }
 
-#pragma push
-#pragma bool off
-
 s32 KeyboardKeyState::is_alt_held() {
     return is_key_pressed(KEYBOARD_KEY_ALT) != 0;
 }
@@ -242,8 +239,6 @@ s32 KeyboardKeyState::is_control_held() {
     }
     return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
 }
-
-#pragma pop
 
 s32 KeyboardKeyState::check_input_ready() {
     if (is_shift_held()) {
@@ -329,11 +324,11 @@ int TWindowKeyBoardHard::is_key_held() {
     return (input_flags & 0x100) != 0;
 }
 
-void TWindowKeyBoardHard::clear_flag60_bit200() {
+void TWindowKeyBoardHard::resume_input() {
     input_flags &= ~0x200;
 }
 
-void TWindowKeyBoardHard::set_flag60_bit200() {
+void TWindowKeyBoardHard::pause_input() {
     input_flags |= 0x200;
 }
 

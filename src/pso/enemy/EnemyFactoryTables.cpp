@@ -18,7 +18,7 @@
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/volopt/TBoss3VoloptCore.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
-#include "pso/enemy/saver/SaverLifecycle.h"
+#include "pso/enemy/saver/TObjEneSaver.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
 #include "pso/enemy/dolmolm/TObjEneDolmOlm.h"
 #include "pso/enemy/merilllia/TObjEneMerillLia.h"

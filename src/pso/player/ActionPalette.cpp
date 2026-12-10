@@ -34,14 +34,14 @@ void gc_tag::bswap_disp_config_field() {
     bswap_16((u16 *)&tag2);
 }
 
-gc_tag *TPlyDispConfigSmth::get_current_row() {
+gc_tag *ActionPalette::get_current_row() {
     if (bank == 0) {
         return m_tags;
     }
     return m_tags1;
 }
 
-s32 TPlyDispConfigSmth::get_bank() {
+s32 ActionPalette::get_bank() {
     return bank;
 }
 
@@ -294,7 +294,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
     return 0;
 }
 
-void TPlyDispConfigSmth::init() {
+void ActionPalette::init() {
     s32 i = 0;
     bank = 0;
     do {
@@ -304,7 +304,7 @@ void TPlyDispConfigSmth::init() {
     } while (i < ARRAY_COUNT(m_tags));
 }
 
-void TPlyDispConfigSmth::bswap() {
+void ActionPalette::bswap() {
     s32 i;
 
     bswap_32((u32 *)&bank);
@@ -314,7 +314,7 @@ void TPlyDispConfigSmth::bswap() {
     }
 }
 
-void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
+void TObjPlayer::update_party_cursors(ActionPalette *palette, TObjPlayer *player) {
     s32 i;
     gc_tag *tag;
 
@@ -322,17 +322,17 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
     do {
         tag = &palette->get_current_row()[i];
         if (!player->is_palette_slot_enabled(i)) {
-            set_action_channel_inactive(tag);
+            tag->set_action_channel_inactive();
         } else if (tag->can_use_palette_action_for_entry(player) != 0) {
-            set_action_channel_active(tag);
+            tag->set_action_channel_active();
         } else {
-            set_action_channel_inactive(tag);
+            tag->set_action_channel_inactive();
         }
         i += 1;
     } while (i < ACTION_PALETTE_SLOT_COUNT);
 }
 
-int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
+int ActionPalette::is_bank_empty(s32 bank) {
     s32 i;
     gc_tag *tag;
     if (bank == 0) {
@@ -341,14 +341,14 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
         tag = m_tags1;
     }
     for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
-        if (get_action_palette_tag_mode(tag) != ACTION_PALETTE_MODE_NONE) {
+        if (tag->get_action_palette_tag_mode() != ACTION_PALETTE_MODE_NONE) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row) {
+s32 ActionPalette::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, s32 row) {
     LockOnPaletteOverride *forced;
     s32 slot;
     gc_tag *tag;
@@ -356,11 +356,11 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     if (player != NULL && player->lock_on_cursor != NULL) {
         forced = &player->lock_on_cursor->palette_override;
         if (forced->is_active()) {
-            if (get_action_palette_tag_mode(forced) == ACTION_PALETTE_MODE_INTERACT) {
-                if (mode == get_action_palette_tag_mode(forced)) {
+            if (forced->get_action_palette_tag_mode() == ACTION_PALETTE_MODE_INTERACT) {
+                if (mode == forced->get_action_palette_tag_mode()) {
                     return ACTION_PALETTE_SLOT_TARGET;
                 }
-            } else if (matches_action_palette_tag(forced, mode, tag_slot)) {
+            } else if (forced->matches_action_palette_tag(mode, tag_slot)) {
                 return ACTION_PALETTE_SLOT_TARGET;
             }
         }
@@ -368,11 +368,11 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     tag = get_row(row);
     slot = 0;
     do {
-        if (get_action_palette_tag_mode(tag) == ACTION_PALETTE_MODE_INTERACT) {
-            if (mode == get_action_palette_tag_mode(tag)) {
+        if (tag->get_action_palette_tag_mode() == ACTION_PALETTE_MODE_INTERACT) {
+            if (mode == tag->get_action_palette_tag_mode()) {
                 return slot;
             }
-        } else if (matches_action_palette_tag(tag, mode, tag_slot)) {
+        } else if (tag->matches_action_palette_tag(mode, tag_slot)) {
             return slot;
         }
         slot++;
@@ -381,6 +381,6 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_s
     return -1;
 }
 
-s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
+s32 ActionPalette::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
     return find_action_slot(player, mode, tag_slot, get_bank());
 }

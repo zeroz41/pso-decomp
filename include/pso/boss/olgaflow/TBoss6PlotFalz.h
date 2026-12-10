@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/EnemyPlacement.h"
+#include <stddef.h>
 struct TObjPlayer;
 
 // Nonzero when the game runs on Normal difficulty (game_difficulty_selection == DIFFICULTY_NORMAL).
@@ -167,6 +168,26 @@ struct TBoss6PlotFalz : public TObjEnemy {
     static f32 fade_amount;
     static TBoss6PlotFalz *instance;
 };
+
+typedef void (TBoss6PlotFalz::*TBoss6PlotFalzAction)();
+
+struct TBoss6PlotFalzScriptState {
+    const char *name;
+    TBoss6PlotFalzAction enter;
+    TBoss6PlotFalzAction leave;
+    TBoss6PlotFalzAction tick;
+    TBoss6PlotFalzAction update;
+};
+
+LAYOUT_ASSERT(TBoss6PlotFalzAction_size, sizeof(TBoss6PlotFalzAction) == 12);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_size, sizeof(TBoss6PlotFalzScriptState) == 0x34);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_name_offset, offsetof(TBoss6PlotFalzScriptState, name) == 0);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_enter_offset, offsetof(TBoss6PlotFalzScriptState, enter) == 4);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_leave_offset, offsetof(TBoss6PlotFalzScriptState, leave) == 0x10);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_tick_offset, offsetof(TBoss6PlotFalzScriptState, tick) == 0x1C);
+LAYOUT_ASSERT(TBoss6PlotFalzScriptState_update_offset, offsetof(TBoss6PlotFalzScriptState, update) == 0x28);
+
+extern TBoss6PlotFalzScriptState boss6_plot_falz_script_states[TBoss6PlotFalz::STATE_COUNT];
 
 // The two Olga Flow bodies of the running fight, NULL when there is none.
 // The running TBoss6PlotFalz (set by its constructor, cleared by its destructor).

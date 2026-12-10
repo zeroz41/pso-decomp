@@ -22,8 +22,6 @@
 
 #include "pso/system/SoundEffect.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
-
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"

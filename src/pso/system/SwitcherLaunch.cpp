@@ -10,7 +10,6 @@
 #include "pso/ui/frontend/TAdDialingGC.h"
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
 #include "pso/ui/keyboard/SystemBootInitInternal.h"
-#pragma pool_data off
 
 // The switcher.dol pages: the modem check and the dial screen
 // (select_dial_image) pick one by index. Defined first: they open the unit's .rodata and

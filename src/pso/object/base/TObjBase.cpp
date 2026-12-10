@@ -11,13 +11,10 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include <stddef.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixStack.h>
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma opt_common_subs off
 
 u16 next_player_id;
 u16 next_enemy_id;

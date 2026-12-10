@@ -12,7 +12,7 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 #include "pso/npc/TObjNpcEnemy.h"

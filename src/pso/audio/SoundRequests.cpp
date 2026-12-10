@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundControlState.h"
 #include "pso/audio/SoundRequestVoice.h"
@@ -14,7 +13,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/network/client_id.h"
 #include "pso/object/trap/TOTrapAncient01.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSRtc.h>

@@ -25,6 +25,7 @@ each finding an `ident` that does not contain a line number.
 
 | Rule | Checks |
 |---|---|
+| `config_duplicate_keys` | a key repeated in one `configure.py` dict literal: Python keeps only the last, so a unit listed twice in `GAME_EXCEPTIONS` silently loses its first setting (merge both into one dict) |
 | `force_active` | names in a module's `force_active:` list that its `symbols.txt` no longer has (left behind by renames); also list lines it cannot read and a symbols file it cannot read. A stale address name gets a hint: the symbol at that address in that version (check it: a name can carry another version's address) |
 
 `tools/sym_sync.py` (step 4 of `tools/check_pr.py`) reports unused `force_active` entries against the global symbols

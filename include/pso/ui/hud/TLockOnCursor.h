@@ -138,8 +138,11 @@ public:
     s32 quick_sort_partition(TargetCursorRecord *a, s32 lo, s32 hi);
     void store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst);
     s32 get_body_exclude_mask();
+    // Whether the slot's action channel is on and its palette tag is mode/tag_slot.
+    s32 is_active_channel_matching(u8 mode, u8 tag_slot);
     int is_active();
     u8 get_palette_slot();
+    u8 get_cursor_palette_mode();
     s32 get_body_include_mask();
     s32 get_actor_exclude_mask();
     s32 get_actor_include_mask();
@@ -148,6 +151,10 @@ public:
     void set_body_exclude_mask(s32 v);
     void set_actor_include_mask(s32 v);
     void set_actor_exclude_mask(s32 v);
+    void activate_action_channel();
+    void deactivate_action_channel();
+    void set_cursor_slot(u8 v);
+    void set_cursor_mode(u8 v);
 };
 
 // TLockOnCursor::selection. When the player confirms a lock-on candidate, its
@@ -178,6 +185,8 @@ public:
     u16 unk_4;
 
     LockOnTargetPart();
+    void set_target_part(u16 part, s32 index, s32 flag);
+    void reset_target_part_entry();
 };
 
 // TLockOnCursor +0x510. TMainCursor::try_add_target_candidate keeps the closest

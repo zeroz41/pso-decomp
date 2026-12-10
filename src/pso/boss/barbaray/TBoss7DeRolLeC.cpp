@@ -133,7 +133,6 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 #include "pso/camera/TCamPath.h"
 #include "pso/object/TObjControl.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/model_render_state.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/boss/barbaray/TBoss7BodyBreakUp.h"
@@ -1467,7 +1466,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     enemy_clear_target();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(idx);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             set_target_player(p);
             return;
         }
@@ -1515,13 +1514,14 @@ s32 TBoss7DeRolLeC::should_start_death() {
 }
 
 void TBoss7DeRolLeC::start_death_sequence() {
-    if (mode == MODE_DEATH || mode == MODE_DESPAWN) {
-    } else if (mode == MODE_TENTACLE_ATTACK_AT_0 || mode == MODE_TENTACLE_ATTACK_AT_2) {
-        advance_action_sequence();
-    } else if (mode == MODE_ROLL_DIVE_AT_0 || mode == MODE_ROLL_DIVE_AT_2) {
-        set_state_and_send(MODE_DEATH);
-    } else {
-        set_state_and_send(MODE_DEEP_SINK);
+    if (mode != MODE_DEATH && mode != MODE_DESPAWN) {
+        if (mode == MODE_TENTACLE_ATTACK_AT_0 || mode == MODE_TENTACLE_ATTACK_AT_2) {
+            advance_action_sequence();
+        } else if (mode == MODE_ROLL_DIVE_AT_0 || mode == MODE_ROLL_DIVE_AT_2) {
+            set_state_and_send(MODE_DEATH);
+        } else {
+            set_state_and_send(MODE_DEEP_SINK);
+        }
     }
 }
 

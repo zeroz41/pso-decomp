@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowScrollBar.h"

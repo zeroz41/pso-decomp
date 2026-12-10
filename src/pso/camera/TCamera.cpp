@@ -10,7 +10,7 @@
 #include <ginja/GinjaView.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixVector.h>

@@ -8,7 +8,7 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 TItem *create_photon_field_weapon(TItemData *item) {
     if (item != NULL) {

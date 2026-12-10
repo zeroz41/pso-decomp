@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/PhotonBlast.h"
@@ -78,7 +78,7 @@ TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBase() {
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     init_collision_body_parts(this, &photon_pilla_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     owner = find_entity_by_id(owner_id);
     if (owner != NULL) {

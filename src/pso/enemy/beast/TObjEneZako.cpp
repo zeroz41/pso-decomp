@@ -25,7 +25,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -349,7 +348,7 @@ void TObjEneZako::beast_idle_update() {
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);

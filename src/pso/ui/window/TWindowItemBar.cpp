@@ -13,7 +13,7 @@
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 TWindowItemBar::TWindowItemBar(StatusGaugeLayout *source, s32 client) : TWindowItem(client) {
     width = 0.0f;

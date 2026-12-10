@@ -23,7 +23,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/system/vector.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 #include "pso/effect/photon/TPhotonLine.h"
@@ -36,8 +36,6 @@
 #include "pso/player/PhotonBlastResults.h"
 #include <ginja/MatrixOps.h>
 #include "pso/item/PhotonBlast.h"
-
-#pragma inline_depth(1)
 
 const char *TPhotonEstlla::class_name = "TPhotonEstlla";
 extern const PhotonLineParams photon_estlla_line_packet_init = {

@@ -11,7 +11,6 @@
 #include "pso/item/TItemTimerEventHpRegen.h"
 #include "pso/item/TItemTimerEventTpDrain.h"
 #include "pso/item/TItemTimerEventHpDrain.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/TItemLockCountCtrl.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"
@@ -193,7 +192,7 @@ void TItemTimerEventFreezeCurse::apply_effect() {
 void TItemTimerEventArmorParticle::apply_effect() {
     TParticleCtrl *particle;
 
-    if (!this->player->is_hidden() && !this->player->is_flag_20000_set()) {
+    if (!this->player->is_hidden() && !this->player->are_items_hidden()) {
         if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
             particle = spawn_particle_effect_with_flags(&this->player->body_center, this->particle_id, 0x10);
             if (particle != 0) {

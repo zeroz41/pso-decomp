@@ -19,7 +19,12 @@ struct TAdVIConfigGC : public TAdYesNoBaseGC {
     void enable_progressive_mode();
     static void disable_progressive_mode();
     virtual void run_task();
-    void set_default_choice(s32 v);
+
+    // Inline: its one kept copy follows the other inline copies at the end of TAdVIConfigGC.cpp.
+    void set_default_choice(s32 v) {
+        default_selection = v;
+    }
+
     virtual void on_accept();
     virtual void on_cancel();
     virtual const char *get_message_text();

@@ -29,8 +29,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma opt_propagation off
-
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
 // clang-format off

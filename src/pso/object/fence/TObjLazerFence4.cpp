@@ -74,7 +74,7 @@ TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TOb
     init_collision_body_parts(this, laser_fence4_collision_body_sets[set_params[2] % 2], 5);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 TObjLazerFence4::~TObjLazerFence4() {

@@ -17,7 +17,7 @@
 #include "pso/system/task/TMainTask.h"
 
 #include "pso/object/base/TObjMotion.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 TItem *TItemWeaponTwinBlaze::create(TItemData *item) {
     if (item != NULL) {

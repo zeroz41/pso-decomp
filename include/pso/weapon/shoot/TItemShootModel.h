@@ -11,9 +11,9 @@ public:
     static const char *class_name;
     NJS_OBJECT *model;
     NJS_TEXLIST *texture_list;
-    s32 ang;
-    s32 pad_64;
-    s32 pad_68;
+    // The model's own turn, applied after rot in render (create_shoot_model_with_particles
+    // tilts the model 90 degrees about x).
+    Angle3 model_rot;
 
 public:
     TItemShootModel(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);

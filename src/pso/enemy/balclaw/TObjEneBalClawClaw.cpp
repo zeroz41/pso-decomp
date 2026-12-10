@@ -22,7 +22,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/network/TLobby.h"
 #include <ginja/MatrixReflect.h>
@@ -403,9 +403,10 @@ void TObjEneBalClawClaw::update_attack() {
         }
         clear_attack_flag();
         behavior_flags &= ~8;
-        state = requested_action = 1;
+        requested_action = 1;
+        state = ATTACK_STEP_APPROACH;
         break;
-    case STATE_RUN: {
+    case ATTACK_STEP_APPROACH: {
         if (target == NULL) {
             reset_active_state();
             return;
@@ -413,11 +414,12 @@ void TObjEneBalClawClaw::update_attack() {
         update_enemy_wander_move(this, target->body_center, 1, 0.7f);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         if (target_distance_sq <= attack_params->get_attack_range() * attack_params->get_attack_range()) {
-            state = requested_action = 2;
+            requested_action = 2;
+            state = ATTACK_STEP_STRIKE;
         }
         break;
     }
-    case 2: {
+    case ATTACK_STEP_STRIKE: {
         if (target == NULL) {
             reset_active_state();
             return;
@@ -438,7 +440,7 @@ void TObjEneBalClawClaw::update_attack() {
         }
         break;
     }
-    case 3:
+    case ATTACK_STEP_WAIT:
         timer -= 1;
         if (timer <= 0) {
             reset_active_state();

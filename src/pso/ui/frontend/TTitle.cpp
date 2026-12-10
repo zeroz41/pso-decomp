@@ -2,7 +2,6 @@
 #include "pso/system/TFadeIn.h"
 #include "types.h"
 #include "pso/network/TLobby.h"
-#include "pso/ui/frontend/TitleSceneTables.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/camera/CameraViewParams.h"
@@ -35,6 +34,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/ui/Language.h"
 
 extern int lobby_game_mode_state;
 
@@ -156,9 +156,6 @@ const TitleTextureFilenameTable title_texture_filename_table = {
 TTitle *title_instance;
 int lobby_game_mode_state;
 NJS_TEXLIST *lobby_title_texture_list;
-
-// Read as const here: Language.h's non-const declaration changes the load scheduling.
-extern const s32 current_language;
 
 void clear_multi_chr_select_slot_chosen() {
     multi_chr_select_slot_chosen = 0;

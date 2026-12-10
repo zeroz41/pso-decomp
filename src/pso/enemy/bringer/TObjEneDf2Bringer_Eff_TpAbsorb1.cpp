@@ -18,7 +18,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
@@ -62,7 +61,7 @@ void TObjEneDf2Bringer_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (!target->is_alive()) {
+    if (!is_alive(target)) {
         queue_destruction();
         return;
     }

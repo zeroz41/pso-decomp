@@ -50,10 +50,4 @@ void gba_calc_joyboot_checksum();
 s32 gba_start_joyboot();
 void gba_joyboot_set_send_buffer(u8 *buffer, s32 length);
 
-struct JoybootStampRecord {
-    u32 a;
-    u32 b;
-    u32 c;
-};
-
 #endif

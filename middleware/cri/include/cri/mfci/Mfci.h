@@ -19,7 +19,7 @@ struct MfciFileEntry {
 };
 struct MfciFilePool {
     MfciFileEntry entries[40];
-    u8 unknown_tail[4];
+    u8 pad_8C0[4];
 };
 LAYOUT_ASSERT(MfciFileEntrySize, sizeof(MfciFileEntry) == 0x38);
 LAYOUT_ASSERT(MfciFilePoolSize, sizeof(MfciFilePool) == 0x8C4);

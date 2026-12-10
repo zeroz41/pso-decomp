@@ -54,7 +54,6 @@ struct NJS_OBJECT;
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/render_util.h"
 #include <ginja/DebugFont.h>
@@ -89,8 +88,6 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
-
-#pragma inline_depth(1)
 
 TObjDFUsoTower *TObjDFUsoTower::create(TObject *parent) {
     return new TObjDFUsoTower(parent);

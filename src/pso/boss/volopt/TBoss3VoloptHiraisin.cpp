@@ -19,7 +19,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
@@ -245,7 +245,7 @@ void TBoss3VoloptHiraisin::update_hit() {
         }
         break;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TBoss3VoloptHiraisin::update_drop() {
@@ -292,7 +292,7 @@ void TBoss3VoloptHiraisin::update_hover() {
     case STATE_LEAVE:
         break;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     hover_angle += 0x800;
 }
 
@@ -336,7 +336,7 @@ void TBoss3VoloptHiraisin::update_descend() {
         }
         break;
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 s32 TBoss3VoloptHiraisin::is_grounded() {

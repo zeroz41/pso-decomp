@@ -41,8 +41,6 @@
 
 #include <ginja/MatrixReflect.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
-
 #include <ginja/MatrixOps.h>
 
 #include <ginja/DebugFont.h>
@@ -174,8 +172,6 @@ BattleMovementParams *recobox_movement_params;
 BmlResource *recobox_static_instance;
 
 const NpcAnimationBinding recobox_resource_binding_desc = { NULL, recobox_animation_entries, 0, 0, 4 };
-
-#pragma inline_depth(4)
 
 Vec *TObjEneRecobox::get_position_ptr() {
     return &position;

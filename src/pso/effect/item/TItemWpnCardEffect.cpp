@@ -24,7 +24,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/item/TItemEquipBase.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/object/base/EntityId.h"

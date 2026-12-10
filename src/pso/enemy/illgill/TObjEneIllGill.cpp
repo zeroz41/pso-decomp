@@ -42,7 +42,6 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -529,7 +528,7 @@ void TObjEneIllGill::update_idle() {
             movement = movementParameters;
             this->enemy_wander_home(0.25f * movement->move_speed, 100.0f, 50.0f, movement->turn_speed);
         }
-        this->refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
         break;
     default:
         this->requested_action = 0;
@@ -1354,10 +1353,10 @@ void TObjEneIllGill::update_charge_attack() {
             }
         }
         play_persistent_sound(0x4003A34F, this, &this->position, 0, 0);
-        if (this->primaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
+        if (this->primaryEffect != 0 && this->primaryEffect->all_parents_unqueued_for_destruction()) {
             this->primaryEffect->set_position(&this->chargeEffectPosition1);
         }
-        if (this->secondaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
+        if (this->secondaryEffect != 0 && this->primaryEffect->all_parents_unqueued_for_destruction()) {
             this->secondaryEffect->set_position(&this->chargeEffectPosition2);
         }
         break;
@@ -1379,7 +1378,7 @@ void TObjEneIllGill::update_charge_attack() {
         }
         break;
     }
-    this->refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 

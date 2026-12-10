@@ -46,7 +46,6 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/font/TFontSmallTask.h"
@@ -244,7 +243,7 @@ void TObjEneZako::link_into_group_chain() {
             if (p == NULL || p == this) {
                 continue;
             }
-            id = ((TObjBase *)(p))->get_entity_id();
+            id = p->get_entity_id();
             if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
                 continue;
             }
@@ -499,7 +498,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
             draw_player_status(p, p, "\tC1");
             draw_player_status(p, this, "\tC4");
         }
-        p->add_capped_counter_999(1);
+        p->add_kill_count(1);
     } else {
         val *= 0.8f;
     }

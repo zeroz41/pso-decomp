@@ -5,7 +5,7 @@
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/network/TradeSession.h"
 #include "pso/network/GuildCardRecord.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"
@@ -86,7 +86,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/network/NetworkConnect.h"
 #include "pso/map/Episode.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/frontend/TTitle.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/player/TObjPlayerCreate.h"
@@ -113,7 +113,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/network/TLobbyHelperDecls.h"
 
 // Entry values of the lobby menus (TLobby_warp_menu_window, then the team and transport menus it opens),
 // named after the entry texts (TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM, _TRANSPORT and _CHANGE_MARKER, _JOIN_A_TEAM and
@@ -268,10 +267,7 @@ void TLobby::open_scroll_text_window(const char *text) {
 }
 
 void TLobby::render() {
-    {
-        (void)(get_card_load_sequence_state());
-        return;
-    }
+    get_card_load_sequence_state();
 }
 
 // C5: the server's player records for the lobby.
@@ -416,7 +412,7 @@ void TDialCut::run_task() {
                 sprintf(lobby_idle_timeout_text_buffer,
                         TLobby::get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN), limit - elapsed);
                 lobby_idle_timeout_window =
-                    TWindowMessage::create(get_window_layout_position(202), (const f32 *)(&tmp), 1);
+                    TWindowMessage::create(get_window_layout_position(202), (const f32 *)&tmp, 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, 0x80);
                 lobby_idle_timeout_window->set_depth(30000.0f);
                 lobby_idle_timeout_window->complete_reveal();
@@ -479,8 +475,7 @@ void handle_6x71_unblock_game_join(game_subcommand *) {
             if (pend[i] != 0) {
                 TLobby::send_6x70_player_data(i);
                 if (get_player_by_client_id(i) == NULL) {
-                    e = lobby_join_entries;
-                    e += i;
+                    e = &lobby_join_entries[i];
                     p = create_player_object(i, PLAYER_CONTROL_ROLE_REMOTE, &e->char_data);
                     p->guild_card_tag.copy_from((PlayerGuildCardTag *)&e->tag);
                     p->reset_motion_fields();
@@ -804,7 +799,7 @@ void show_card_list_message(TPlyText<288> &info) {
     }
     if (TLobby::lobby_state == LOBBY_STATE_CARD_LIST) {
         NJS_POINT2 p = card_list_message_window_size[0];
-        TLobby::card_list_window = TWindowMessage::create(get_window_layout_position(201), (const f32 *)(&p), 1);
+        TLobby::card_list_window = TWindowMessage::create(get_window_layout_position(201), (const f32 *)&p, 1);
         TLobby::card_list_window->append_line(info.text, 3);
         TLobby::card_list_window->set_depth(37000.0f);
     }
@@ -2565,7 +2560,7 @@ void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 
     {
         NJS_POINT2 p = { 224.0f, 188.0f };
         w = get_window_layout_position(199);
-        download_list_window = TWindowMessage::create(w, (const f32 *)(&p), 1);
+        download_list_window = TWindowMessage::create(w, (const f32 *)&p, 1);
         download_list_window->append_line(list.entries[0].short_description, 3);
     }
     card_list_selected_index = 0;

@@ -12,6 +12,8 @@ extern const char *charamakingmot_model_names[1];
 extern const char *charamakingmot_motion_names[50];
 extern BmlResourceDescriptor creation_menu_resource_descriptor;
 extern const s32 player_class_texture_archive_length[19];
+// The character being made.
+extern CharacterAppearanceFields *creation_player_character;
 
 // Resets out-of-range appearance fields (name, section, class, parts); returns 0 if any were bad.
 s32 validate_player_visual_record(void *record);

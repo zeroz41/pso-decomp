@@ -45,7 +45,7 @@ TODoorAncient07::TODoorAncient07(TObject *parent, ObjectSetData *set_data) : TOD
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = animation_end_frame / 30.0f;
     init_collision_body_parts(this, door_ancient07_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
 }

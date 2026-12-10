@@ -18,42 +18,446 @@ class TFontPlayerStatusHelp;
 #include "pso/player/MaterialUsage.h"
 #include "pso/player/PlayerFollowParticles.h"
 #include "pso/player/PlayerClassFlags.h"
-#include "pso/player/PlayerScaleState.h"
-#include "pso/player/PlayerMoveSpeed.h"
-#include "pso/player/PlayerAnimationState.h"
-#include "pso/player/PlayerDeathSink.h"
 #include "pso/player/PlayerStats.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/player/RenderMaterialState.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/PlayerGuildCardTag.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/player/PlayerTrapCounts.h"
-#include "pso/player/PlayerAppearFade.h"
-#include "pso/player/BattleMusicState.h"
-#include "pso/player/ContactSurfaceState.h"
 #include "pso/player/MovementHold.h"
-#include "pso/player/MovementHistory.h"
-#include "pso/player/PlayerAppearFade.h"
 #include "pso/player/PlayerPkState.h"
 #include "pso/player/PhotonChairSeat.h"
-#include "pso/player/PlayerActionPaletteState.h"
+#include "pso/ui/window/ActionPaletteTag.h"
 #include "pso/player/PlayerActionProvider.h"
-#include "pso/player/PlayerActionState.h"
-#include "pso/player/PlayerIntraMapWarp.h"
-#include "pso/player/PhotonBlastAim.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
+#include "pso/system/NinjaTypes.h"
+#include <stddef.h>
+
+// The player's action palette selection (TObjPlayer::action_palette_state):
+// the tag's mode/slot pick the palette entry the player last used.
+struct PlayerActionPaletteState {
+    u32 disabled_slots; // bit n blocks palette slot n
+    gc_tag tag;
+
+    PlayerActionPaletteState();
+    virtual ~PlayerActionPaletteState();
+    void init_tag();
+    u8 get_mode() const;
+    u8 get_slot() const;
+    void set_mode(u8 mode);
+    void set_slot(u8 slot);
+    s32 is_slot_enabled(s32 slot);
+    void enable_all_slots();
+    void enable_slot(s32 slot);
+    void disable_slot(s32 slot);
+};
+
+LAYOUT_ASSERT(PlayerActionPaletteTagOffset, offsetof(PlayerActionPaletteState, tag) == 4);
+
+// A player's action state (TObjAction::mode): set_action_state enters one and
+// run_action_state_phase dispatches its phases to the state's handler. States 3
+// and 11 have handlers with no known meaning; 0 and 17 have none.
+enum player_action_state {
+    PLAYER_ACTION_IDLE = 1,
+    PLAYER_ACTION_WALK = 2,
+    PLAYER_ACTION_RUN = 4,
+    PLAYER_ACTION_ATTACK1 = 5,
+    PLAYER_ACTION_ATTACK2 = 6,
+    PLAYER_ACTION_ATTACK3 = 7,
+    PLAYER_ACTION_TECHNIQUE = 8,
+    PLAYER_ACTION_PHOTON_BLAST = 9,
+    PLAYER_ACTION_GUARD = 10,
+    PLAYER_ACTION_SWITCH_INTERACTION = 12,
+    PLAYER_ACTION_HURT = 13,
+    PLAYER_ACTION_KNOCKED_DOWN = 14,
+    PLAYER_ACTION_DEATH = 15,
+    PLAYER_ACTION_SERVICE_HOLD = 16,
+    PLAYER_ACTION_REVIVAL = 18,
+    PLAYER_ACTION_FREEZE = 19,
+    PLAYER_ACTION_WARP = 20,         // 6x55 intra-map warp
+    PLAYER_ACTION_SET_POSITION = 21, // 6x56 set position and angle
+    PLAYER_ACTION_OFF_FLOOR = 22,
+    PLAYER_ACTION_LOBBY_ANIMATION = 23,
+    PLAYER_ACTION_LOBBY_CHAIR = 24,
+};
+
+// Bits of TObjAction::mode_mask (1 << the action state), as test_action_mask
+// takes them.
+enum player_action_mask {
+    PLAYER_ACTION_MASK_IDLE = 0x2,
+    PLAYER_ACTION_MASK_WALK = 0x4,
+    PLAYER_ACTION_MASK_RUN = 0x10,
+    PLAYER_ACTION_MASK_ATTACK1 = 0x20,
+    PLAYER_ACTION_MASK_ATTACK2 = 0x40,
+    PLAYER_ACTION_MASK_ATTACK3 = 0x80,
+    PLAYER_ACTION_MASK_ATTACK = 0xE0, // any of the three attack stages
+    PLAYER_ACTION_MASK_TECHNIQUE = 0x100,
+    PLAYER_ACTION_MASK_PHOTON_BLAST = 0x200,
+    PLAYER_ACTION_MASK_GUARD = 0x400,
+    PLAYER_ACTION_MASK_SWITCH_INTERACTION = 0x1000,
+    PLAYER_ACTION_MASK_HURT = 0x2000,
+    PLAYER_ACTION_MASK_KNOCKED_DOWN = 0x4000,
+    PLAYER_ACTION_MASK_DEATH = 0x8000,
+    PLAYER_ACTION_MASK_SERVICE_HOLD = 0x10000,
+    PLAYER_ACTION_MASK_REVIVAL = 0x40000,
+    PLAYER_ACTION_MASK_FREEZE = 0x80000,
+    PLAYER_ACTION_MASK_WARP = 0x100000,
+    PLAYER_ACTION_MASK_SET_POSITION = 0x200000,
+    PLAYER_ACTION_MASK_OFF_FLOOR = 0x400000,
+    PLAYER_ACTION_MASK_LOBBY_ANIMATION = 0x800000,
+    PLAYER_ACTION_MASK_LOBBY_CHAIR = 0x1000000,
+};
+
+// The phase run_action_state_phase runs on an action state, named after the
+// handlers each state has for it. LOCAL and REMOTE are named for who runs them
+// (run_control_state_phases): their handlers have no common meaning.
+enum player_action_phase {
+    PLAYER_ACTION_PHASE_ENTER = 0,
+    PLAYER_ACTION_PHASE_UPDATE = 1, // every frame, from run_task
+    PLAYER_ACTION_PHASE_INPUT = 2,
+    // run last on a player this machine controls: after STATUS_ACTION and INPUT
+    // while control_state is LOCAL, after STATUS_ACTION while it is LOCAL_NPC or SCRIPT
+    PLAYER_ACTION_PHASE_LOCAL = 3,
+    PLAYER_ACTION_PHASE_REQUEST = 5, // sends the packet that enters the state
+    PLAYER_ACTION_PHASE_EXIT = 6,
+    PLAYER_ACTION_PHASE_STATUS_ACTION = 7,
+    PLAYER_ACTION_PHASE_REMOTE = 8, // run instead of the others while control_state is REMOTE
+};
+
+// The slots of TObjPlayer::equipped_items; an equippable item names its slot with
+// TItem::get_attach_slot. No item class attaches to the slots without a name here.
+enum equip_slot {
+    EQUIP_SLOT_MAG = 1,
+    EQUIP_SLOT_ARMOR = 2,
+    EQUIP_SLOT_SHIELD = 3,
+    EQUIP_SLOT_WEAPON = 6,
+    EQUIP_SLOT_UNIT_1 = 9,
+    EQUIP_SLOT_UNIT_2 = 10,
+    EQUIP_SLOT_UNIT_3 = 11,
+    EQUIP_SLOT_UNIT_4 = 12,
+    EQUIP_SLOT_COUNT = 13,
+};
+
+struct TItem;
+
+// TObjPlayer::marker_position: the point above the head (calc_marker_position) where the
+// lobby marker is drawn; starts at the origin.
+struct PlayerMarkerPosition : Vec {
+    PlayerMarkerPosition();
+};
+
+// TObjPlayer::equipped_items: the item held in each equip slot (equip_slot).
+struct EquippedItems {
+    TItem *items[EQUIP_SLOT_COUNT];
+
+    EquippedItems();
+    // Empties the equip slots.
+    void clear();
+};
+
+// An equipped item and the slot it sits in, kept while apply_battle_level_reset rebuilds the stats.
+struct EquippedItemSlot {
+    EquippedItemSlot();
+
+    s16 slot;
+    TItem *item;
+};
+
+void set_equip_slot_entry(TItem **slots, s32 slot, TItem *item);
+
+Vec *get_marker_position(Vec *position);
+s32 is_count_positive(s32 *count);
+
+// TObjPlayer + 0x6AC: a ring of the player's last 16 ground positions. update_position_history
+// steps index and stores position.x and position.z through set_position_history_entry.
+struct MovementHistoryEntry {
+    f32 x;
+    f32 z;
+};
+
+struct MovementHistory {
+    s32 index;
+    MovementHistoryEntry entries[16];
+
+    MovementHistory();
+};
+
+void clear_movement_history(MovementHistory *history);
+
+LAYOUT_ASSERT(MovementHistory_size, sizeof(MovementHistory) == 0x84);
+
+// One of the follow-camera offsets a shrunken player's camera uses.
+struct PlayerCameraOffset : Vec {
+    PlayerCameraOffset();
+    void set(f32 x, f32 y, f32 z);
+    Vec *get();
+};
+
+struct PlayerCameraOffsets {
+    PlayerCameraOffsets();
+
+    PlayerCameraOffset position;
+    PlayerCameraOffset target;
+};
+
+// TObjPlayer + 0x5B0: the shrink state (quest opcodes shrink/unshrink, packets 6x87/6x88).
+struct PlayerScaleState {
+    PlayerScaleState();
+    void init();
+    void set_scalar(f32 scalar);
+    void set_scale(f32 scale);
+    Vec *get_scale();
+    void set_actor_id(u16 id);
+    u16 get_actor_id();
+    // Bit 0: the player is drawn at scalar times its size.
+    int is_scaled();
+    f32 get_scalar();
+    void shrink(f32 scalar);
+    void clear_shrink_flag();
+    void request_shrink();
+    void request_size_restore();
+    void update_camera();
+
+    u16 actor_id;
+    u16 padding;
+    FlagWord flags;
+    f32 scalar;
+    Vec scale;
+    PlayerCameraOffsets camera;
+};
+
+LAYOUT_ASSERT(PlayerScaleState_size, sizeof(PlayerScaleState) == 0x30);
+LAYOUT_ASSERT(PlayerScaleFlagsOffset, offsetof(PlayerScaleState, flags) == 4);
+LAYOUT_ASSERT(PlayerScaleCameraOffset, offsetof(PlayerScaleState, camera) == 0x18);
+
+struct TObjPlayer;
+
+// (name inferred) A player's walk/run speed, at TObjPlayer+0x5E0: update_run_movement and
+// update_walk_movement scale the heading by speed.
+struct PlayerMoveSpeed {
+    PlayerMoveSpeed();
+    void reset();
+    f32 get_speed();
+    void set_speed(f32 v);
+    f32 get_unscaled_speed();
+    void set_unscaled_speed(f32 v);
+    s32 get_run_counter();
+    void set_run_counter(s32 v);
+    void increment_run_counter();
+    f32 calc_speed(TObjPlayer *player, f32 speed);
+    f32 calc_speed(TObjPlayer *player);
+    void update(TObjPlayer *player, f32 speed);
+    void update(TObjPlayer *player);
+
+    f32 speed;
+    s32 run_counter;
+    f32 unscaled_speed; // (name inferred) speed before the player's scale_state scalar
+    FlagWord flags;     // 4: move target reached or blocked; 8: slowed to 0.75
+};
+
+LAYOUT_ASSERT(PlayerMoveSpeed_size, sizeof(PlayerMoveSpeed) == 0x10);
+
+// (name inferred) The action/animation a player is playing, at TObjPlayer+0x5F0;
+// handle_6x52_set_animation_state and send_6x52_animation_state copy it to and from
+// the 6x52 packet.
+struct PlayerAnimationState {
+    PlayerAnimationState();
+    void reset();
+    void set_state(s16 v);
+    void set_action_id(s16 v);
+    s16 get_action_id();
+    void set_angle(s32 v);
+    s32 get_angle();
+    void set_animation(s16 v);
+    s16 get_animation();
+    s16 get_state();
+
+    s16 state;
+    s16 action_id;
+    s32 angle;     // (name inferred) set from rotation_y
+    s16 animation; // (name inferred) idle animation or requested_action
+};
+
+LAYOUT_ASSERT(PlayerAnimationState_size, sizeof(PlayerAnimationState) == 0xC);
+
+// (name inferred) How far a dead player's body sinks, at TObjPlayer+0x5FC; update_death_pose
+// advances progress and draw_body adds offset to the drawn height.
+struct PlayerDeathSink {
+    PlayerDeathSink();
+    void reset();
+    void set_progress(f32 v);
+    void add_progress(f32 step);
+    void update_offset();
+    void calc_height(TObjPlayer *player);
+
+    f32 offset;   // height * progress
+    f32 height;   // (name inferred) clamped to -4..3 by calc_height
+    f32 progress; // (name inferred) 0..1
+};
+
+LAYOUT_ASSERT(PlayerDeathSink_size, sizeof(PlayerDeathSink) == 0xC);
+
+// A player's model draw state, saved around the body draw (save fills the
+// first four fields, restore puts them back), and the constant colour the body
+// is drawn with while it is translucent.
+struct RenderMaterialState {
+    s32 render_flags;     // model_render_flags
+    s32 polygon_and_mask; // chunk_polygon_flags_and_mask
+    s32 polygon_or_mask;  // chunk_polygon_flags_or_mask
+    NJS_ARGB color;       // model_material_color
+    NJS_ARGB fade_color;  // fade_color.a is the opacity, 1.0 opaque
+
+    RenderMaterialState();
+    f32 get_alpha();
+    void save();
+    void restore();
+    void reset_fade_color();
+    void reset_opacity();
+};
+
+// TObjPlayer + 0x634: the fade-in of a player who appears. update counts delay down in
+// WAITING and starts the fade, raises the alpha by 0.1 a frame in FADING_IN and ends in
+// SHOWN. The body stays hidden and without collision until the fade starts.
+struct PlayerAppearFade {
+    enum State {
+        WAITING = 0,
+        FADING_IN = 1,
+        SHOWN = 2,
+    };
+
+    u16 client_id;
+    s16 delay;
+    s32 state;
+
+    PlayerAppearFade();
+    void reset();
+    void set_client_id(u16 id);
+    s32 is_shown();
+    void begin();
+    void update();
+    BOOL is_fading();
+};
+
+LAYOUT_ASSERT(PlayerAppearFade_size, sizeof(PlayerAppearFade) == 0x8);
+
+// qst_op_start_battlebgm and qst_op_end_battlebgm drive it; for the local player
+// update_music runs it each frame and requests the battle music while the
+// player's room has active enemies. Flag 1: battle music requested; flag 2: a
+// quest holds the music (update_music leaves it alone).
+struct BattleMusicState {
+    FlagWord flags;
+    // countdown to stop_music (see update_music); stop_music sets -1, which is
+    // not ticked
+    s32 timer;
+
+    BattleMusicState();
+    void reset();
+    void clear_quest_held();
+    void set_quest_held();
+    void stop_music();
+    void start_music();
+    s32 tick_battle_music_timer();
+    void update_music(TObjPlayer *player);
+    int is_quest_held();
+    void set_stop_timer(s32 v);
+    void clear_battle_music_request();
+    int is_battle_music_requested();
+};
+
+// The surface bits of the ground under the player, cleared when built.
+struct ContactSurfaceFlags {
+    FlagWord word;
+
+    ContactSurfaceFlags();
+    ~ContactSurfaceFlags();
+    void reset();
+};
+
+// The flags of a ContactSurfaceState (set_grass, set_water, set_sand, set_foot_stamp).
+enum contact_surface_flag {
+    CONTACT_SURFACE_GRASS = 0x2,
+    CONTACT_SURFACE_WATER = 0x4,
+    CONTACT_SURFACE_SAND = 0x8,
+    CONTACT_SURFACE_FOOT_STAMP = 0x10,
+};
+
+// What get_contact_surface_type returns: the first flag set, in this order.
+enum contact_surface_type {
+    CONTACT_SURFACE_TYPE_NONE = 0,
+    CONTACT_SURFACE_TYPE_GRASS = 1,
+    CONTACT_SURFACE_TYPE_WATER = 2,
+    CONTACT_SURFACE_TYPE_SAND = 3,
+    CONTACT_SURFACE_TYPE_FOOT_STAMP = 4,
+};
+
+// TObjPlayer + 0x360: get_contact_surface_type reads it for the footstep effects. update_actor_ground_y_at sets one
+// flag per surface bit of the ground polygon under the player.
+// check_surface_exit starts the timer (150 frames) when the player leaves water or sand, and emit_footstep_effect
+// keeps leaving foot stamps while it runs.
+struct ContactSurfaceState : ContactSurfaceFlags {
+    s32 timer;      // -1 when stopped
+    s32 prev_flags; // the flags of the previous frame, stored by save_prev_flags
+
+    ContactSurfaceState();
+    ~ContactSurfaceState();
+    void init_timer();
+    int has_water_ground_flag();
+    s32 is_timer_running();
+    s32 check_surface_exit();
+    void set_timer(s32 v);
+    s32 has_water_or_sand(s32 v);
+    s32 get_changed_flags();
+    int get_flags();
+    s32 update_timer();
+    void stop_timer();
+    void save_prev_flags();
+    void set_foot_stamp();
+    void set_sand();
+    void set_water();
+    void set_grass();
+    void clear_surface();
+    void reset_flags();
+    s32 get_contact_surface_type(); // contact_surface_type
+    int has_foot_stamp_flag();
+    int has_sand_ground_flag();
+    int has_grass_ground_flag();
+};
+
+// TObjPlayer + 0x658: where a 6x55 intra-map warp puts the player.
+// handle_6x55_intra_map_warp fills yaw and destination; the warp action
+// counts timer down before it moves the player there.
+struct PlayerIntraMapWarp {
+    s32 timer;
+    s32 yaw;
+    Vec destination;
+
+    PlayerIntraMapWarp();
+};
+
+LAYOUT_ASSERT(PlayerIntraMapWarp_size, sizeof(PlayerIntraMapWarp) == 0x14);
+
+// TObjPlayer + 0x744: the entity a photon blast is aimed at and the point
+// enter_photon_blast_action turns the player towards.
+struct PhotonBlastAim {
+    u16 target_id;
+    u16 pad_2;
+    Vec position;
+
+    PhotonBlastAim();
+    Vec *get_position();
+    Vec *set_position(const Vec *src);
+};
+
+LAYOUT_ASSERT(PhotonBlastAim_size, sizeof(PhotonBlastAim) == 0x10);
 
 struct TItemData;
 struct PhotonBlastRequest;
 struct Angle3;
 
-struct TItem;
 class TPlyItem;
 struct TItemWeapon;
 struct TItemEquipBase;
@@ -291,7 +695,7 @@ struct TObjPlayer : public TObjAction {
     void run_task();
     TItemList *find_revival_item();
     void request_inventory_item(TItemData *item);
-    TPlyDispConfigSmth *select_action_palette(int secondary);
+    ActionPalette *select_action_palette(int secondary);
     s32 add_meseta(s32 amount);
     void request_normal_attack_stage1();
     u32 state_flags;
@@ -411,7 +815,8 @@ struct TObjPlayer : public TObjAction {
     void damp_planar_velocity();
     s16 clamp_tp();
     static void clear_s16_arrays(TObjAction *p);
-    s32 add_capped_counter_999(s32 amount);
+    // Adds amount to kill_count (TObjControl adds 1 per enemy the player kills); 0 once it is capped at 999.
+    s32 add_kill_count(s32 amount);
     int get_tp_materials_clamped();
     int get_hp_material_points();
     void spawn_recovery_effect();
@@ -450,7 +855,10 @@ struct TObjPlayer : public TObjAction {
     s32 get_tp_bonus();
     s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
-    s32 is_flag_20000_set();
+    // State flag 0x20000. While it is set the player's items stay hidden: TItem::update_owner_visibility
+    // hides them, TItemTimerEventArmorParticle spawns no particle and TItemMag::on_unequip keeps the
+    // photon blast charge (set off-floor, where items are disabled, and around silent re-equips).
+    s32 are_items_hidden();
     s32 is_hidden();
     static TItem *get_slot_value(TItem **slots, int slot);
     void play_sound_if_on_floor(s32 sound_id);
@@ -757,7 +1165,7 @@ struct TObjPlayer : public TObjAction {
     static void split_capped_value(u8 level, u8 *capped, u8 *overflow);
     static s32 validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech);
     static s32 is_invalid_slot(u8 level);
-    static void setup_effect_slots(s32 v1_flags, TPlyDispConfigSmth *palette);
+    static void setup_effect_slots(s32 v1_flags, ActionPalette *palette);
     void export_character_data(TPlyCharData *character);
     void export_state_to_record(TPlyCharData *record);
     void copy_battle_mode(TPlyCharData *record);
@@ -898,7 +1306,7 @@ struct TObjPlayer : public TObjAction {
     void refresh_party_cursors();
     void set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot);
     u16 get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index);
-    TPlyDispConfigSmth *refresh_effect();
+    ActionPalette *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
     u32 resolve_move_collision();
@@ -971,7 +1379,7 @@ struct TObjPlayer : public TObjAction {
     void swap_inventory_items(s32 first_id, s32 second_id);
     void update_warp_relocation();
     s32 try_camera_action(s32 tech);
-    static void update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player);
+    static void update_party_cursors(ActionPalette *palette, TObjPlayer *player);
     s32 is_palette_entry_displayable(u8 kind, u8 sub);
     s32 can_use_palette_action(u8 kind, u8 arg);
     void process_trade_target(TItemData *item_data);
@@ -983,7 +1391,7 @@ struct TObjPlayer : public TObjAction {
     s32 can_use_camera_field();
     void init_parts();
     u16 get_action_palette_entry(s32 index);
-    int is_action_active();
+    u32 is_action_active();
     u8 get_battle_mode();
     u8 get_class_flag_1();
     u8 get_def_materials_used();
@@ -994,8 +1402,9 @@ struct TObjPlayer : public TObjAction {
     void set_luck_materials_used(u8 v);
     static s32 clamp_index_to_max(s32 level);
     s32 clamp_nested_index();
-    void clear_flag_20000();
-    void set_flag_20000();
+    // Clear / set state flag 0x20000 (see are_items_hidden).
+    void show_items();
+    void hide_items();
     void clear_flag_2000000();
     int check_flag_02000000();
     void set_position_history_entry(s32 index, f32 x, f32 z);
@@ -1203,7 +1612,6 @@ void start_freeze_self(TObjPlayer *player);
 
 void clear_flag_4000_callback(TObjPlayer *player);
 
-#include <stddef.h>
 LAYOUT_ASSERT(PlayerPaletteModifierOffset, offsetof(TObjPlayer, photon_blast_gauge) == 0x4AC);
 LAYOUT_ASSERT(PlayerActionPalettesOffset, offsetof(TObjPlayer, action_palettes) == 0x500);
 LAYOUT_ASSERT(PlayerStateAfterPalettes, offsetof(TObjPlayer, pad_binding) == 0x550);

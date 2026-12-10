@@ -1,11 +1,9 @@
-#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/map/Episode.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -442,7 +440,7 @@ void TObjEneLappy::update_dying() {
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, 0, 0.0f);
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (this->frame < (0.5f * (30.0f * this->play_speed))) {
         move_with_wall_slide(this);
         this->velocity.x *= 0.5f;
@@ -711,7 +709,7 @@ void TObjEneLappy::update_moving() {
                 play_persistent_sound(remap_sound_for_area(0x3AF12), this, &position, 0, 0);
             }
             apply_actor_gravity(this, NULL, 0.0f);
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
             return;
         }
     }
@@ -806,7 +804,7 @@ void TObjEneLappy::update_idle_state() {
         break;
     }
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }

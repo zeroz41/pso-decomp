@@ -315,7 +315,7 @@ void TWindowSubMag::run_task() {
         }
         break;
     case STATE_WAIT_FOR_ACTION_UNUSED:
-        if ((u32)player->is_action_active() == 0) {
+        if (player->is_action_active() == 0) {
             state = STATE_OPEN_MAG_LIST;
         }
         break;

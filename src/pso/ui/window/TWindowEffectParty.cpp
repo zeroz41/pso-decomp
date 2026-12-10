@@ -8,7 +8,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"

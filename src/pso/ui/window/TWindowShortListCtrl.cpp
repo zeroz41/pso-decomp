@@ -336,7 +336,7 @@ TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, con
     window_menu = create_window_menu(position, 0x13, client_id);
     window_menu->set_flag70_bit10();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
-    window_menu->set_flag70_bit100();
+    window_menu->set_reveal_all_entries();
     refresh_technique_rows(window_menu, list_position);
     return window_menu;
 }
@@ -416,9 +416,9 @@ void TWindowShortListCtrl::assign_item_to_palette(u32 item_id, u32 client_id) {
                 if (slot != -1) {
                     if (canSetMenuCursorAction(&cursor->palette_override, player, ACTION_PALETTE_MODE_ITEM, slot) !=
                         0) {
-                        set_action_palette_tag_mode(&cursor->palette_override, ACTION_PALETTE_MODE_ITEM);
-                        set_action_palette_tag_slot(&cursor->palette_override, slot);
-                        set_action_channel_active(&cursor->palette_override);
+                        cursor->palette_override.set_action_palette_tag_mode(ACTION_PALETTE_MODE_ITEM);
+                        cursor->palette_override.set_action_palette_tag_slot(slot);
+                        cursor->palette_override.set_action_channel_active();
                     }
                 }
             }

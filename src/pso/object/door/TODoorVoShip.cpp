@@ -46,7 +46,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TOBase(pa
     light_model = get_bml_model(bml_resource, 0);
     light_texlist = get_bml_texlist(bml_resource, 0);
     init_collision_body_parts(this, door_vo_ship_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
     model_radius = 200.0f;

@@ -8,7 +8,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/MatrixOps.h>
@@ -36,7 +35,7 @@ TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id
     power = params->power;
     owner = find_entity_by_id(owner_id);
     init_collision_body_parts(this, photon_line_collision_body_part, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
         hit_ids[i] = NO_ENTITY_ID;

@@ -48,7 +48,6 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

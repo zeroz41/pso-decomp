@@ -27,44 +27,44 @@ TObjPlayer *PlayerRef::get_player() {
     return player;
 }
 
-void set_action_channel_active(gc_tag *tag) {
-    tag->tag2 &= ~1;
+void gc_tag::set_action_channel_active() {
+    tag2 &= ~1;
 }
 
-int matches_action_palette_tag(const gc_tag *tag, u8 mode, u8 tag_slot) {
+int gc_tag::matches_action_palette_tag(u8 mode, u8 tag_slot) const {
     s32 matched = 0;
-    if ((mode == get_action_palette_tag_mode(tag)) && (tag_slot == get_action_palette_tag_slot(tag))) {
+    if ((mode == get_action_palette_tag_mode()) && (tag_slot == get_action_palette_tag_slot())) {
         matched = 1;
     }
     return (u8)matched;
 }
 
-void set_action_palette_tag_mode(gc_tag *tag, u8 mode) {
-    tag->tag0 = mode;
+void gc_tag::set_action_palette_tag_mode(u8 mode) {
+    tag0 = mode;
 }
 
-void set_action_palette_tag_slot(gc_tag *tag, u8 slot) {
-    tag->tag1 = slot;
+void gc_tag::set_action_palette_tag_slot(u8 slot) {
+    tag1 = slot;
 }
 
-u8 get_action_palette_tag_mode(const gc_tag *tag) {
-    return tag->tag0;
+u8 gc_tag::get_action_palette_tag_mode() const {
+    return tag0;
 }
 
-u8 get_action_palette_tag_slot(const gc_tag *tag) {
-    return tag->tag1;
+u8 gc_tag::get_action_palette_tag_slot() const {
+    return tag1;
 }
 
-s32 TMainCursor::find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
+s32 TMainCursor::find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
     return palette->find_action_slot_for_target(player, mode, tag_slot);
 }
 
-s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((tag->tag2 & 1) ^ 1);
+s32 gc_tag::is_channel_active() const {
+    return (u8)((tag2 & 1) ^ 1);
 }
 
-void set_action_channel_inactive(gc_tag *tag) {
-    tag->tag2 |= 1;
+void gc_tag::set_action_channel_inactive() {
+    tag2 |= 1;
 }
 
 #endif

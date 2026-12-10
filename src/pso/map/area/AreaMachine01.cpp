@@ -4,7 +4,7 @@
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SoundPlayback.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"

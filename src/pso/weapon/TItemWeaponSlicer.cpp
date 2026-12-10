@@ -8,7 +8,7 @@
 #include "pso/technique/TTecSlicer.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/weapon/SlicerLaunchState.h"

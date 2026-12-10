@@ -10,14 +10,12 @@
 #include "pso/ui/keyboard/KeyboardKeyState.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/system/data/pso_date.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/KeyboardKey.h"
-
-#pragma inline_depth(1)
 
 const u32 input_button_mask_table[14] = {
     BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,

@@ -47,7 +47,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/math/ScratchVectors.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
@@ -691,7 +690,7 @@ void TObjEneMerillLia::beast_idle_update() {
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);

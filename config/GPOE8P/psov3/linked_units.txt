@@ -915,7 +915,6 @@ pso/effect/particle/TParticleVacuum.cpp
 pso/effect/particle/TEffSunShine.cpp
 pso/effect/particle/TParticleCtrl.cpp
 pso/effect/particle/TParticleBehaiv.cpp
-pso/effect/particle/ParticleCtrlHandle.cpp
 pso/effect/particle/EffectRender.cpp
 pso/effect/particle/ParticleDefinition.cpp
 pso/effect/particle/TEffIndFramePoly.cpp
@@ -934,7 +933,7 @@ pso/effect/photon/TPhotonYoulla.cpp
 pso/player/TPlayerBattleCtrl4P.cpp
 pso/player/TPlayerFootStamp.cpp
 pso/player/TPlyCharData.cpp
-pso/player/TPlyDispConfigSmth.cpp
+pso/player/ActionPalette.cpp
 pso/effect/particle/TPlyFollowParticleCtrl.cpp
 pso/player/TPlyGuildCardTag.cpp
 pso/player/TPlyPhotonChair.cpp
@@ -1348,7 +1347,6 @@ pso/player/TObjPlayer.cpp
 pso/player/PlayerTrapCounts.cpp
 pso/player/TObjPlayerActions.cpp
 pso/player/PlayerAttackController.cpp
-pso/player/CountdownTimer.cpp
 pso/player/DamageStatSlot.cpp
 pso/player/TObjEndingPlayer.cpp
 pso/player/PlayerClassParams.cpp
@@ -1507,7 +1505,6 @@ pso/ui/TTitleMenu.cpp
 pso/ui/frontend/TAdTrialModemChkGC.cpp
 ntUtl.cpp
 pso/ui/frontend/TAdVIConfigGC.cpp
-pso/ui/frontend/TAdVIConfigGC_DefaultChoice.cpp
 pso/ui/frontend/TAdWarningBaseGC.cpp
 pso/ui/frontend/TAdYesNoBaseGC.cpp
 pso/quest/challenge/TChallenge4PItemSelect.cpp
@@ -1597,9 +1594,6 @@ pso/boss/goldragon/Boss8DemoObjects.cpp
 pso/ui/charcreate/CharCreationTagSelect.cpp
 pso/ui/charcreate/CharCreationTagClear.cpp
 pso/system/RelModule.cpp
-pso/render/MatchingModelVisit.cpp
-pso/object/mine/ScrollUvEntries.cpp
-pso/render/ScrolledStripCount.cpp
 pso/ui/window/WindowLayoutCamera2Data.cpp
 pso/math/CurvePathPoint.cpp
 pso/item/ItemUseEffects.cpp

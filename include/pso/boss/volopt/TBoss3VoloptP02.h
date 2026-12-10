@@ -145,6 +145,11 @@ public:
         RING_ATTACK_STEP_NEXT_WAVE = 8,     // 5 frames, then the next wave or idle
     };
 
+    // update_fade_state: STATE_ENTER plays motion 8 and goes straight to this step.
+    enum fade_step_id {
+        FADE_STEP_APPEAR = 2, // fades in from frame 20 while it comes down to y 0, idles at frame 38
+    };
+
     TBoss3VoloptP02(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss3VoloptP02();
     virtual void run_task();

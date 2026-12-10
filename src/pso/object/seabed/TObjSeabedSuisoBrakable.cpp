@@ -15,7 +15,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/object/switch/TSwitch.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -29,8 +29,6 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
-
-#pragma opt_propagation off
 
 s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];

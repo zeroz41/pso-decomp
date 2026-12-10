@@ -1,10 +1,8 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/map/MapSetArchive.h"
 #include <stddef.h>
 #include "pso/map/FloorPopulation.h"
 
-#include "pso/map/ChallengeEnemySet.h"
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include "pso/map/MapSetData.h"
@@ -39,7 +37,7 @@
 #include <string.h>
 #include "pso/system/THeap.h"
 #include "pso/network/protocol/protocol.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/switch/TSwitch.h"
@@ -1191,10 +1189,7 @@ LobbyFloorRows floor_enemy_group_table[FLOOR_COUNT];
 s32 floor_object_set_counts[FLOOR_COUNT];
 s32 floor_enemy_set_counts[FLOOR_COUNT];
 u32 TLobby__data_80513D10[9];
-#pragma push
-#pragma force_active on
 u8 lbl_80513D34[36];
-#pragma pop
 extern const char decoration_file_suffix_ult[7] = "ad.dat";
 extern const char decoration_file_suffix_normal[6] = "d.dat";
 

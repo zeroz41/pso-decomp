@@ -33,7 +33,7 @@ TOMonumentAncient01::TOMonumentAncient01(TObject *parent, ObjectSetData *set_dat
     model = get_bml_model(model_resource, 2);
     texlist = get_bml_texlist(model_resource, 2);
     init_collision_body_parts(this, &monument_ancient01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
     view_range = 500.0f;

@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/NinjaTypes.h"
+#include <ginja/GinjaMaterialState.h>
 
 class TTitleMenu;
 class TTitleFront;
@@ -51,5 +53,12 @@ s8 lobby_server_choice_stub(void);
 
 void title_choice_stub(TTitle *scene);
 void initialize_lobby_title_scene(void);
+
+struct TitleTextureFilenameTable {
+    const char *archive[5];
+};
+
+__declspec(section ".data") extern NJS_TEXLIST title_texture_list;
+extern NJS_SPRITE lobby_record_table[46];
 
 #endif

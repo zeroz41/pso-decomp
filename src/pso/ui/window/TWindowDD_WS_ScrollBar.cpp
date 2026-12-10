@@ -13,8 +13,6 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "fused.h"
 
-#pragma inline_depth(4)
-
 // Screen positions and scales of the word-select quad sets (word_select_quad_points), set up by
 // load_word_select_data. Names from that use.
 extern const NJS_POINT2 window_dd_quad_positions[7] = {

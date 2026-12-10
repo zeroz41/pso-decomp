@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/boss/darkfalz/TBoss4ZakoTexture.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
@@ -14,10 +13,9 @@
 #include "pso/boss/darkfalz/TBoss4Uro.h"
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TBoss4ZakoDraw.h"
-#include "pso/boss/darkfalz/TBoss4ZakoDrawBuffer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixStack.h>

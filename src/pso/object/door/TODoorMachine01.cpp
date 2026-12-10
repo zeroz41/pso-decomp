@@ -56,7 +56,7 @@ TODoorMachine01::TODoorMachine01(TObject *parent, ObjectSetData *set_data) : TOD
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
     init_collision_body_parts(this, door_machine01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
     if (set_params[1] < 0) {

@@ -22,7 +22,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixOps.h>
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 
 #include <stddef.h>

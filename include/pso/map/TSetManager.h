@@ -3,6 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include <stddef.h>
 
 class TEnemyTaskList;
 
@@ -61,5 +62,65 @@ s32 link_matching_objects(s16 room, s16 wave);
 s32 find_floor_object_factory(s32 area, s16 *object_type);
 s32 count_quest_enemies_flag8();
 s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members);
+
+enum challenge_buffer_size {
+    ChallengeEnemyBufferSize = 0x9000,
+    ChallengeEventBufferSize = 0x1400,
+    ChallengeCommandBufferSize = 0x1000,
+};
+
+struct ChallengeEventHeader {
+    s32 commandOffset;
+    s32 eventOffset;
+    s32 eventCount;
+    u32 format;
+
+    void swap_endian();
+};
+
+struct ChallengeRandomEvent {
+    s32 id;
+    s16 flags;
+    s16 eventType;
+    s16 room;
+    s16 wave;
+    s16 minDelay;
+    s16 maxDelay;
+    u8 minEnemies;
+    u8 maxEnemies;
+    s16 maxWaves;
+    s32 commandOffset;
+
+    void swap_endian();
+};
+
+struct ChallengeEventCommand {
+    enum Opcode {
+        Stop = 0x01,
+        TriggerEvent = 0x0C,
+    };
+
+    u8 opcode;
+
+    void append() const;
+};
+
+LAYOUT_ASSERT(ChallengeEventHeaderSize, sizeof(ChallengeEventHeader) == 0x10);
+LAYOUT_ASSERT(ChallengeRandomEventSize, sizeof(ChallengeRandomEvent) == 0x18);
+
+// The challenge floor's fixed events, built in the floor event set's record form (pso/map/TSetEvtDestroy.h).
+struct SetDestroyEventRecord;
+
+extern "C" {
+extern u8 *challenge_event_source;
+extern u8 *challenge_enemy_buffer;
+extern SetDestroyEventRecord *challenge_event_buffer;
+extern s32 challenge_event_count;
+extern u8 *challenge_action_buffer;
+extern s32 challenge_action_size;
+extern s32 challenge_event_source_size;
+}
+
+void build_challenge_enemy_set(s32 floor);
 
 #endif

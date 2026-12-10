@@ -5,7 +5,7 @@
 
 #include <ginja/MatrixReflect.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/MatrixOps.h>
 

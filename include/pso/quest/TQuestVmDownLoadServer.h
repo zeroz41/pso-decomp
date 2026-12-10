@@ -10,6 +10,8 @@ class TRecvDownload;
 class TRecvDownloadHead;
 
 class TWindowBase;
+class TWindowMenuIconLine;
+struct TWindowMenu;
 
 class TQuestVmDownLoadServer : public TObject, public TShopMessage {
 public:
@@ -48,15 +50,15 @@ public:
     s32 card_mask;    // bit per channel that probe_card_slot reports present
     s32 prev_card_mask;
     u8 _pad23C[0x20];
-    s32 memcard_slot;                   // the card picked to save to (poll_memcard_result, get_memcard_free_files)
-    void *save_image;                   // alloc(blocks << 13) image built by build_save_file_image
-    s32 slot_file_blocks;               // blocks of quest_download_file_slot
-    s32 state_file_blocks;              // blocks of quest_download_file_state
-    s32 info_file_blocks;               // blocks of quest_download_file_info
-    char slot_file_name[13];            // written with slot_file_blocks
-    char state_file_name[13];           // written with state_file_blocks
-    TWindowBase *icon_menu;             // TWindowMenuIconLine (clear_decided)
-    TWindowBase *status_window;         // init_shop_judgment_window
+    s32 memcard_slot;         // the card picked to save to (poll_memcard_result, get_memcard_free_files)
+    void *save_image;         // alloc(blocks << 13) image built by build_save_file_image
+    s32 slot_file_blocks;     // blocks of quest_download_file_slot
+    s32 state_file_blocks;    // blocks of quest_download_file_state
+    s32 info_file_blocks;     // blocks of quest_download_file_info
+    char slot_file_name[13];  // written with slot_file_blocks
+    char state_file_name[13]; // written with state_file_blocks
+    TWindowMenuIconLine *icon_menu;
+    TWindowMenu *status_window;         // init_shop_judgment_window
     TWindowMessagePage *message_window; // create_window's window, closed by close_message
     s32 file_count;                     // files to save, checked against get_memcard_free_files
     TObject *mc_select;                 // TAdMcSelectGC::create

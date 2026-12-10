@@ -4,7 +4,7 @@
 #include "pso/render/TDLGraph.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/AngleLookup.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

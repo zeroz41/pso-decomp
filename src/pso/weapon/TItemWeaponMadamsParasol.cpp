@@ -7,8 +7,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma inline_depth(1)
-
 TItem *TItemWeaponMadamsParasol::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMadamsParasol(tl_05, item);

@@ -53,7 +53,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/npc/TargetPlayerLookup.h"
@@ -883,7 +882,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         if (this->is_passing_frame(10.0f) && this->check_vector_bit(&this->position) != 0) {
             spawn_particle_effect(&this->position, 240);
         }
-        this->refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
         if (this->flightHeight > 15.0f) {
             this->turn_toward_direction(this->movementParameters->turn_speed * 2, &this->velocity);
         }
@@ -1071,7 +1070,7 @@ void TObjEneMe1GiGue::init_move() {
     actorFlags |= 0x01000000;
     update_if_active(MODE_LANDING);
     resume_action = MODE_CIRCLE;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TObjEneMe1GiGue::apply_hit_shake(TObjAction *player) {

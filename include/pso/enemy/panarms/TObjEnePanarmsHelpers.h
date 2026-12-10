@@ -25,11 +25,7 @@ s32 TObjEnePanBARA::is_attacking() {
 }
 
 int TObjEnePanBARA::is_slide_in_done() {
-    u8 result = 0;
-    if (state == STATE_SLIDE_IN && action_timer < 0) {
-        result = 1;
-    }
-    return result;
+    return state == STATE_SLIDE_IN && action_timer < 0;
 }
 
 int TObjEnePanBARA::get_state_flag() {

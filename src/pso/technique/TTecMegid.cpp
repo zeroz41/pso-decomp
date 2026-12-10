@@ -219,7 +219,7 @@ void TTecMegid::spawn_particle_emitters() {
         if (emitters[i] != 0) {
             row = &megid_emitter_bands[this->band].rows[i];
             if (row->flags & TECHNIQUE_EMITTER_SCALED) {
-                ((TParticleCtrl *)(emitters[i]))->set_scale(row->scale, row->scale);
+                ((TParticleCtrl *)emitters[i])->set_scale(row->scale, row->scale);
             }
             if (megid_emitter_bands[this->band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
                 model_index = megid_emitter_bands[this->band].rows[i].flags >> TECHNIQUE_EMITTER_MODEL_NUMBER_SHIFT;

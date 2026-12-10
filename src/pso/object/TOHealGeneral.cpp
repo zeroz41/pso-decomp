@@ -61,7 +61,7 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TOBase(tl_05) {
     texlist = model_resource->models->texlist;
     model_radius = 40.0f;
     init_collision_body_parts(this, &heal_general_collision_body_part, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     rotor_angle = 0;

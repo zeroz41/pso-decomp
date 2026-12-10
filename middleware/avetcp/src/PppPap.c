@@ -260,11 +260,7 @@ void handle_request_timeout(PppFsm *fsm) {
 }
 
 static inline s32 frame_valid(PppFrame **s) {
-    s32 r = 0;
-    if (s != NULL && *s != NULL) {
-        r = 1;
-    }
-    return r;
+    return s != NULL && *s != NULL;
 }
 static inline s32 frame_has_byte(PppFrame **s) {
     s32 r = 0;

@@ -22,7 +22,7 @@
 #include "pso/render/BlobShadow.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
 
@@ -88,7 +88,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     model = ctrl_dubchik_shared_resource->models[0].model;
     texlist = ctrl_dubchik_shared_resource->models[0].texlist;
     init_collision_body_parts(this, &ctrl_dubchik_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     mode = MODE_WAITING;
@@ -190,7 +190,7 @@ void TOCtrlDubchik::run_task() {
     if (test_actor_flags(ACTOR_FLAG_DEAD)) {
         mode = MODE_DESTROY;
     } else if (update_movement_status() != 0) {
-        refresh_collision_body_centers();
+        refresh_collision_body_centers(this);
         submit_cursor_candidate(this, -1);
         return;
     }
@@ -218,7 +218,7 @@ void TOCtrlDubchik::run_task() {
         break;
     }
     VecCopy(&body_center, &position);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     submit_cursor_candidate(this, -1);
 }
 

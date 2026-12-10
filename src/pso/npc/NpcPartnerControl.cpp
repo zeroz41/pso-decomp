@@ -20,7 +20,6 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -547,12 +546,12 @@ void enable_pk_mode_for_all_players() {
     } while (i < 4);
 }
 
-s32 TObjBase::is_active() {
+s32 is_active(TObjBase *obj) {
     int active;
 
     active = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
-        !(actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
+    if ((obj != NULL) && obj->all_parents_unqueued_for_destruction() &&
+        !(obj->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
         active = 1;
     }
     return (u8)active;

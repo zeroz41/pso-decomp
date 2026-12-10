@@ -1,6 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
@@ -78,8 +77,6 @@
 
 #include "pso/render/psoLoadTexture.h"
 
-#include "pso/enemy/saver/SaverLifecycle.h"
-
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
 #include "pso/render/TFadeBase.h"
@@ -92,7 +89,6 @@
 #include <ginja/MatrixOps.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixVector.h>

@@ -2,7 +2,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/ResourceFile.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "types.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/map/MapCollisionSetup.h"
@@ -24,7 +24,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

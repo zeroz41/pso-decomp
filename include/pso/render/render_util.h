@@ -97,23 +97,9 @@ f32 vec_distance_squared(Vec *a, Vec *b);
 s32 is_near_zero(f32 value);
 s32 vec_has_nonfinite(Vec *v);
 
-// A constant-colour draw: save the model render state, draw with a fixed
-// material colour, restore it. `owner` is the caller's draw object; the
-// state lives in this module.
-void begin_constant_color_draw_argb(void *owner, f32 a, f32 r, f32 g, f32 b);
-void begin_constant_color_draw(void *owner, const NJS_ARGB *color);
-void begin_constant_color_draw_self(NJS_ARGB *color);
-void restore_model_draw_state(void *owner);
-void save_model_draw_state(void *owner);
 f64 sqrt_double(f64 x);
-void restore_model_render_flags(void *owner);
-void restore_model_material_color(void *owner);
-void restore_chunk_polygon_masks(void *owner);
-void save_chunk_polygon_masks(void *owner);
-void save_model_material_color(void *owner);
-void save_model_render_flags(void *owner);
 
-// What a constant-colour draw saved (restored by restore_model_draw_state).
+// What a MarkerColor constant-colour draw saved (restored by MarkerColor::restore_model_draw_state).
 extern u32 color_draw_saved_render_flags;
 extern u32 color_draw_saved_and_mask;
 extern u32 color_draw_saved_or_mask;
@@ -151,6 +137,5 @@ s32 angle_diff_s16(s32 a, s32 b);
 f32 approach_vector_fixed_distance(const Vec *from, const Vec *to, Vec *out, f32 step);
 s32 approach_angle_adaptive(s32 from, s32 to);
 s32 approach_angle_limited(s32 from, s32 to, s32 max_step);
-void set_global_draw_flag_bits(void *owner, u32 bits);
 
 #endif

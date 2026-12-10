@@ -90,7 +90,7 @@ TObjFreezeShell::TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32) : 
             VecCopy(&this->position, &body->center);
             this->max_scale = 0.15f * body->radius;
         } else if (chara->bodies != NULL) {
-            chara->refresh_collision_body_centers();
+            refresh_collision_body_centers(chara);
             VecCopy(&this->position, &chara->bodies->center);
             this->max_scale = 0.15f * chara->bodies->radius;
         } else {

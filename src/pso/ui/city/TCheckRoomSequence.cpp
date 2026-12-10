@@ -29,7 +29,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/item/TItemData.h"
@@ -46,8 +46,6 @@ s32 lbl_805D6160;
 s32 TCheckRoomSequence::error_return_text_id;
 check_room_state_id TCheckRoomSequence::error_return_state;
 TCheckRoomSequence *TCheckRoomSequence::active_instance;
-
-#pragma optimization_level 1
 
 typedef void (TCheckRoomSequence::*StateHandler)();
 

@@ -18,7 +18,7 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
 
@@ -40,7 +40,7 @@ TOKeyJungleMain::TOKeyJungleMain(TObject *parent, ObjectSetData *set_data) : TOK
     apply_object_set_data(set_data);
     init_switch_id();
     init_collision_body_parts(this, TOKeyJungleMain_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     mode = KEY_MODE_ONCE;
     switch_id = set_params[0];

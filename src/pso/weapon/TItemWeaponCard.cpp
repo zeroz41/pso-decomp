@@ -20,7 +20,7 @@
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/object/trap/TOTrap.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include <ginja/MatrixStack.h>

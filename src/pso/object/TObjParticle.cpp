@@ -5,7 +5,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
 
 extern "C" {

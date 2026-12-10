@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/model_render_state.h"
 #include "types.h"
@@ -15,7 +14,6 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
-#include "pso/ui/charcreate/CharacterCreationModels.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include <cri/adx/Adxf.h>

@@ -91,7 +91,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
@@ -958,7 +957,7 @@ s32 TBoss8Dragon::select_air_fire_target(Vec *out) {
     n = 0;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p->is_valid_target() && horizontal_distance_squared(&p->position, &this->position) >= lim) {
+        if (is_valid_target(p) && horizontal_distance_squared(&p->position, &this->position) >= lim) {
             list[n] = p;
             n++;
         }
@@ -1062,7 +1061,7 @@ s32 TBoss8Dragon::select_target_in_front() {
     ref.z = cos_table_lookup(this->rotation.y);
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             VecCopy(&d, &player->position);
             subtract_vector(&d, &this->position);
             normalize_vector_xz(&d);
@@ -1729,14 +1728,8 @@ f32 TBoss8Dragon::clamp_step_in_radius(f32 a, f32 b, f32 s) {
 }
 
 s32 TBoss8Dragon::check_attack_ready() {
-    u8 ready;
-
-    ready = 0;
-    if (((s32)this->controlTimer >= 150) &&
-        (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
-        ready = 1;
-    }
-    return ready;
+    return ((s32)this->controlTimer >= 150) &&
+           (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0);
 }
 
 s32 TBoss8Dragon::check_can_attack() {
@@ -1885,7 +1878,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         this->clear_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags & ~0x36);
+        this->flags &= ~0x36;
         this->stateStep = 0;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
@@ -2249,7 +2242,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
         this->activate_attack();
         this->flags &= ~0x36;
         this->update_velocity();
-        this->curve0.init(0.1f, (f32)(-0.1f), (f32)this->destination_distance,
+        this->curve0.init(0.1f, -0.1f, (f32)this->destination_distance,
                           (f32)(2.0f + boss8_dragon_battle_movement_params[0]->values[5]));
         diff = angle_diff_s16(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
                                                                                      this->destination_direction.z)));
@@ -2259,7 +2252,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
             diff = -diff;
             this->airTurnDirection = -1;
         }
-        this->curve1.init(16.0f, (f32)(-16.0f), (f32)((f32)diff),
+        this->curve1.init(16.0f, -16.0f, (f32)diff,
                           (f32)(s32)(256.0f * (2.0f + boss8_dragon_battle_movement_params[0]->values[5])));
         this->action_angle = this->rotation.y;
         this->stateStep = TURN_AND_CHARGE_STEP_TURN;
@@ -2545,7 +2538,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
                 found = 0;
                 if ((this->action_frames & 1) == 0) {
                     player = get_player_by_client_id((u16)((this->action_frames >> 1) % 4));
-                    if (player->is_alive()) {
+                    if (is_alive(player)) {
                         VecCopy(&pos, &player->position);
                         pos.x = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, pos.x);
                         pos.z = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, pos.z);
@@ -2629,7 +2622,7 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.008f);
         }
-        this->flags = (s32)(this->flags | 0x100);
+        this->flags |= 0x100;
         update_fall_state(event);
         this->play_se_at_origin(0x4003A814);
         return;
@@ -2765,7 +2758,7 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
         this->clear_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags | 0x16);
+        this->flags |= 0x16;
         this->flags &= ~0x20;
         this->stateStep = 0;
         this->impactAge = HEAD_DOWN_ATTACK_STEP_FALL;
@@ -2827,8 +2820,8 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
             break;
         case HEAD_DOWN_ATTACK_STEP_RISE:
             step_scale = 0.9f;
-            dir_x = sin_table_lookup((int)(this->rotation.y));
-            dir_z = cos_table_lookup((int)(this->rotation.y));
+            dir_x = sin_table_lookup(this->rotation.y);
+            dir_z = cos_table_lookup(this->rotation.y);
             if ((s32)this->player_controlled != 0) {
                 step_scale = this->clamp_step_in_radius(dir_x, dir_z, 0.9f);
             }
@@ -2854,7 +2847,7 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
         this->set_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x6;
         this->set_invulnerable();
         break;
@@ -2894,7 +2887,7 @@ void TBoss8Dragon::state_roar(s32 event) {
         this->clear_intangible();
         this->set_phase_air();
         this->activate_attack();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x6;
         play_cue_stream_file("draroar.adx");
         this->set_invulnerable();
@@ -3163,7 +3156,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         this->clear_intangible();
         this->set_phase_underground();
         this->reset_action();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x7;
         this->set_invulnerable();
         this->disable_body_collision();
@@ -3176,7 +3169,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         send_action_packet(MODE_CONTROLLED_BURROW);
         return;
     case ENEMY_STATE_AI_DECIDE:
-        VecCopy((Vec *)(&offset_from_origin), &this->position);
+        VecCopy((Vec *)&offset_from_origin, &this->position);
         if (normalize_vector_xz((Vec *)&offset_from_origin) > 350.0f) {
             this->pick_next_action();
         }
@@ -3189,8 +3182,8 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
             this->enemy_copy_target_destination();
             this->update_velocity();
         } else {
-            this->destination_direction.x = sin_table_lookup((int)(this->rotation.y));
-            this->destination_direction.z = cos_table_lookup((int)(this->rotation.y));
+            this->destination_direction.x = sin_table_lookup(this->rotation.y);
+            this->destination_direction.z = cos_table_lookup(this->rotation.y);
         }
         this->destination.x = (350.0f * this->destination_direction.x);
         this->destination.y = 0.0f;
@@ -3199,13 +3192,12 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         return;
     case ENEMY_STATE_UPDATE:
         this->update_velocity();
-        this->rotation.y =
-            approach_angle_limited((this->rotation.y),
-                                   ((s32)(RADIANS_TO_ANGLE * atan2_float((f32)(this->destination_direction.x),
-                                                                         (f32)(this->destination_direction.z)))),
-                                   0x600);
-        this->position.x = (f32)__fmadds(this->rootHeight, sin_table_lookup((int)(this->rotation.y)), this->position.x);
-        this->position.z = (f32)__fmadds(this->rootHeight, cos_table_lookup((int)(this->rotation.y)), this->position.z);
+        this->rotation.y = approach_angle_limited(
+            (this->rotation.y),
+            ((s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z))),
+            0x600);
+        this->position.x = (f32)__fmadds(this->rootHeight, sin_table_lookup(this->rotation.y), this->position.x);
+        this->position.z = (f32)__fmadds(this->rootHeight, cos_table_lookup(this->rotation.y), this->position.z);
         this->apply_trail_attack();
         this->impactAge = (s32)(this->impactAge + 1);
         if ((s32)this->impactAge > 10) {
@@ -3587,7 +3579,7 @@ void TBoss8Dragon::update_fade_state(s32 event) {
         this->set_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags | 0xB6);
+        this->flags |= 0xB6;
         this->stateStep = 0;
         break;
     case ENEMY_STATE_DEBUG_DECIDE:
@@ -3655,7 +3647,7 @@ void TBoss8Dragon::update_controlled_stand_state(s32 event) {
         this->clear_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags & ~0x36);
+        this->flags &= ~0x36;
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
         input = this->controller_input;
@@ -3830,7 +3822,7 @@ void TBoss8Dragon::update_controlled_hover_state(s32 event) {
         this->clear_intangible();
         this->set_phase_air();
         this->activate_attack();
-        this->flags = (s32)(this->flags & ~0x36);
+        this->flags &= ~0x36;
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
         if ((this->controlTimer > 450) || (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_B) != 0)) {
@@ -3982,7 +3974,7 @@ void TBoss8Dragon::update_controlled_burrow_state(s32 event) {
         this->clear_intangible();
         this->set_phase_underground();
         this->reset_action();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x7;
         this->set_invulnerable();
         this->disable_body_collision();
@@ -4031,7 +4023,7 @@ void TBoss8Dragon::handle_walk_state(s32 event) {
         this->clear_intangible();
         this->set_phase_underground();
         this->reset_action();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x7;
         this->set_invulnerable();
         this->disable_body_collision();
@@ -4094,7 +4086,7 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
         this->clear_intangible();
         this->set_phase_underground();
         this->reset_action();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x7;
         this->set_invulnerable();
         this->disable_body_collision();
@@ -4143,7 +4135,7 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
         this->clear_intangible();
         this->set_phase_underground();
         this->reset_action();
-        this->flags = (s32)(this->flags | 0x30);
+        this->flags |= 0x30;
         this->flags &= ~0x7;
         this->set_invulnerable();
         this->disable_body_collision();
@@ -4153,7 +4145,7 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
         this->destination_direction.z = (f32) - this->position.z;
         normalize_vector_xz(&this->destination_direction);
         this->rotation.y =
-            (s32)(RADIANS_TO_ANGLE * atan2_float((f32)(this->destination_direction.x), this->destination_direction.z));
+            (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -4192,7 +4184,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         this->clear_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags & ~0x36);
+        this->flags &= ~0x36;
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.02f);
         }
@@ -4260,12 +4252,12 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         this->clear_intangible();
         this->set_phase_ground();
         this->set_active_flag();
-        this->flags = (s32)(this->flags & ~0x36);
+        this->flags &= ~0x36;
         move_to_on_ground(&this->destination);
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.02f);
         }
-        this->flags = (s32)(this->flags | 0x100);
+        this->flags |= 0x100;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         this->play_se_at_origin(0x4003A315);

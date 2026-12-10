@@ -11,7 +11,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleEmit.h"
 #include "pso/effect/particle/TParticleVacuum.h"
@@ -24,7 +24,6 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
-#pragma inline_depth(1)
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"

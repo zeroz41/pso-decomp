@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
@@ -37,14 +36,12 @@ struct NJS_TEXLIST;
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/ModelDrawContext.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
-
-#pragma opt_propagation off
 
 extern const char *fe_obj_switch_laz_model_names[4];
 extern const char *fe_obj_switch_laz_motion_names[3];

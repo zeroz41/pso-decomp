@@ -12,7 +12,7 @@
 #include "pso/network/client_id.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/BmlResource.h"

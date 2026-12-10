@@ -38,7 +38,7 @@
 #include "pso/render/Draw2D.h"
 #include <ginja/GinjaView.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/quest/QuestOpcodeTables.h"
 #include "pso/object/base/TObjBase.h"
@@ -85,8 +85,6 @@ CameraControllerFactory camera_controller_factories[CAMERA_MODE_COUNT] = {
     &TCamCharaMake::create,       &TCamFix::create,       &TCameraWatchPlayer::create, &TCameraVolOpt::create,
     &TCameraVolOptFollow::create,
 };
-
-#pragma inline_depth(1)
 
 void set_fixed_camera(const Vec *position, const Vec *target) {
     set_fixed_camera_override(position, target);

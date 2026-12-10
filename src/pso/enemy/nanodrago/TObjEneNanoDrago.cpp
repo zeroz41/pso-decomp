@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
@@ -66,7 +65,7 @@ LAYOUT_ASSERT(NanoGrow_speed, offsetof(TObjEneNanoDrago, speed) == 0x3d8);
 LAYOUT_ASSERT(NanoDrago_flags30_offset, offsetof(TObjEneNanoDrago, actorFlags) == 0x30);
 LAYOUT_ASSERT(NanoDrago_pos_offset, offsetof(TObjEneNanoDrago, position) == 0x38);
 LAYOUT_ASSERT(NanoDrago_angle_offset, offsetof(TObjEneNanoDrago, rotation) == 0x5c);
-LAYOUT_ASSERT(NanoDrago_fb8_offset, offsetof(TObjEneNanoDrago, requested_action) == 0xb8);
+LAYOUT_ASSERT(TObjEneNanoDrago_requested_action_offset, offsetof(TObjEneNanoDrago, requested_action) == 0xb8);
 LAYOUT_ASSERT(NanoDrago_home_offset, offsetof(TObjEneNanoDrago, move_destination) == 0x29c);
 LAYOUT_ASSERT(NanoDrago_target_offset, offsetof(TObjEneNanoDrago, target) == 0x2a8);
 LAYOUT_ASSERT(NanoDrago_hpmax_offset, offsetof(TObjEneNanoDrago, hpmax) == 0x2b8);
@@ -197,8 +196,8 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     growth_count = 0;
     scale.x = 0.6f;
     speed = movementParameters->move_speed * scale.x;
-    VecCopy((Vec *)(&home_position), (const Vec *)(&position));
-    VecCopy((Vec *)(&moveDestination), (const Vec *)(&position));
+    VecCopy(&home_position, &position);
+    VecCopy(&moveDestination, &position);
     if ((s32)parameters[0] == 1) {
         behavior_flags |= 0x40000;
         if (parameters[1] < 1.0f) {
@@ -218,7 +217,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
         cameraFades[i].activate_and_dispatch();
     }
     set_actor_flags(0x1000000);
-    VecCopy((Vec *)(&prev_position), (const Vec *)(&position));
+    VecCopy(&prev_position, &position);
     clear_lobby_object_state();
 }
 
@@ -279,7 +278,7 @@ void TObjEneNanoDrago::run_task() {
         mode = (s16)next_action;
         state = STATE_ENTER;
     }
-    VecCopy((Vec *)(&body_center), (const Vec *)(&position));
+    VecCopy(&body_center, &position);
     body_center.y += 15.0f + flightHeight;
     bodies[0].offset.y = 15.0f + flightHeight;
     if (!(behavior_flags & 0x40000)) {
@@ -297,9 +296,9 @@ void TObjEneNanoDrago::run_task() {
         bodies[0].flags |= COLLISION_BODY_LOW;
     }
     if (xz_distance_squared(&position, &prev_position) > 2500.0f) {
-        VecCopy((Vec *)(&position), (const Vec *)(&prev_position));
+        VecCopy(&position, &prev_position);
     }
-    VecCopy((Vec *)(&prev_position), (const Vec *)(&position));
+    VecCopy(&prev_position, &position);
 }
 
 void TObjEneNanoDrago::dispatch_action_state() {
@@ -697,7 +696,7 @@ void TObjEneNanoDrago::update_flight_state() {
         state = FLIGHT_STEP_FLY;
         if (actorFlags & 0x01000000) {
             if (behavior_flags & 0x40000) {
-                VecCopy((Vec *)(&moveDestination), (const Vec *)(&home_position));
+                VecCopy(&moveDestination, &home_position);
                 calc_velocity_toward_destination(this, position, moveDestination, speed);
                 behavior_flags &= ~0x40000;
                 clear_untargetable_invulnerable();
@@ -718,7 +717,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 find_open_direction(&v);
                 calc_velocity_toward_destination(this, position, moveDestination, speed);
             } else {
-                VecCopy((Vec *)(&moveDestination), (const Vec *)(&home_position));
+                VecCopy(&moveDestination, &home_position);
                 calc_velocity_toward_destination(this, position, moveDestination, speed);
             }
         }
@@ -741,10 +740,9 @@ void TObjEneNanoDrago::update_flight_state() {
             }
         } else {
             velocity.y = 0.0f;
-            VecCopy((Vec *)(&prev_position), (const Vec *)(&position));
+            VecCopy(&prev_position, &position);
             vec3_add_to(&position, &velocity);
-            if (xz_distance_squared((Vec *)(&position), (Vec *)(&moveDestination)) <=
-                (10.0f + speed) * (10.0f + speed)) {
+            if (xz_distance_squared(&position, &moveDestination) <= (10.0f + speed) * (10.0f + speed)) {
                 state = FLIGHT_STEP_LAND;
                 velocity.z = 0.0f;
                 velocity.x = 0.0f;
@@ -753,7 +751,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 spawn_particle_effect(&position, 240);
                 play_sound_effect(0x4003AD20, &position, 0, 0);
             }
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
         }
         if (flightHeight > 15.0f) {
             turn_toward_direction(movementParameters->turn_speed * 2, &velocity);
@@ -1048,7 +1046,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     actorFlags |= 0x01000000;
     this->update_if_active(MODE_FLIGHT);
     resume_action = MODE_CIRCLING;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TObjEneNanoDrago::trigger_hit_camera_shake(TObjAction *victim) {

@@ -4,7 +4,6 @@
 #include <stddef.h>
 #include "pso/weapon/TItemWeaponDarkFlow.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"

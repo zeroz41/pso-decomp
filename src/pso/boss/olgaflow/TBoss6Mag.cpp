@@ -20,7 +20,6 @@
 #include "pso/enemy/TObjEnemy.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
@@ -53,7 +52,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
 #include "fused.h"
-#pragma inline_depth(1)
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { { 555, -1 }, { 556, -1 }, { 537, -1 }, { 542, 0 } };
@@ -806,7 +804,7 @@ void TBoss6Mag::push_out_from_target() {
     if (owner == NULL) {
         return;
     }
-    owner->copy_pos_59c(&a);
+    owner->get_first_node_position(&a);
     VecCopy(&b, &position);
     subtract_vector(&b, &a);
     len = vector_length(&b);

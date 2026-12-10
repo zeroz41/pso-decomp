@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/SubtractiveRng.h"
 #include "pso/player/SectionId.h"
 #include "pso/map/Episode.h"

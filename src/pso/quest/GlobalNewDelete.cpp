@@ -58,8 +58,5 @@ player_stats *TObjAction::get_stats() {
 
 // The unit's global TGlobalNewDeleteObject: __sinit constructs it and registers its destructor.
 TGlobalNewDeleteObject global_new_delete_object;
-#pragma push
-#pragma force_active on
 u8 lbl_805005C0[16];
 CameraParams *demo_camera_params_table[16];
-#pragma pop

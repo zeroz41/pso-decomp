@@ -69,7 +69,6 @@ struct NJS_OBJECT;
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -1004,7 +1003,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->clear_intangible();
         this->state_timer = 0;
         this->substate = ROAMING_SUBSTATE_WALK;
-        this->random_phase = actor_rand_int(this, 20);
+        this->random_phase = actor_rand_int(20);
         this->near_target = 0;
         angle = (s32)(65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();
@@ -1482,7 +1481,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
                 }
             }
             this->approach_target(0.1f);
-            this->rotation.y = approach_angle_limited((s32)(this->rotation.y), (s32)(this->target_heading), 0x1000);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
             this->rotation.y = (s16)this->rotation.y;
             this->turn_toward_angle(this->rotation.y);
             if (this->frame <= 28.0f) {

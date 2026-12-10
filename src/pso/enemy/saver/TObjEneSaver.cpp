@@ -5,7 +5,6 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
-#include "pso/enemy/saver/SaverLifecycle.h"
 #include "pso/effect/enemy/TEneParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/PlayerAttackParams.h"
@@ -52,7 +51,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
@@ -642,7 +640,7 @@ void TObjEneSaver::run_idle_action() {
 
 void TObjEneSaver::state_hidden() {
     set_position_from(&home_position);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     actorFlags &= ~0x200000;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;

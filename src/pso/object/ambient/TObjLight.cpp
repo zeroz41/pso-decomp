@@ -28,7 +28,7 @@
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "fused.h"
 
@@ -70,10 +70,7 @@ TObjLight::~TObjLight() {
     this->mask_object_set_row_flags(-3);
 }
 
-// The original reaches the forward vector's initialiser with its own lis/addi, not
-// from a pooled .rodata base: pool_data is off for this function.
 #pragma push
-#pragma pool_data off
 #pragma fp_contract on
 
 void TObjLight::run_task() {

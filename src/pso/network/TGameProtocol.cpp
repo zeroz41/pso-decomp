@@ -27,7 +27,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/door/TObjDoorKey.h"
 #include "pso/object/fence/WallHitPacket.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <stdio.h>
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/network/client_id.h"

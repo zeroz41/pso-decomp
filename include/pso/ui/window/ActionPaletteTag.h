@@ -56,12 +56,4 @@ LAYOUT_ASSERT(ActionPaletteTagSize, sizeof(gc_tag) == 4);
 LAYOUT_ASSERT(ActionPaletteTagModeOffset, offsetof(gc_tag, tag0) == 0);
 LAYOUT_ASSERT(ActionPaletteTagSlotOffset, offsetof(gc_tag, tag1) == 1);
 
-u8 get_action_palette_tag_slot(const gc_tag *tag);
-u8 get_action_palette_tag_mode(const gc_tag *tag);
-void set_action_palette_tag_slot(gc_tag *tag, u8 slot);
-void set_action_palette_tag_mode(gc_tag *tag, u8 mode);
-int matches_action_palette_tag(const gc_tag *tag, u8 mode, u8 tag_slot);
-// The same check: only calls matches_action_palette_tag.
-int action_palette_tag_matches(const gc_tag *tag, u8 mode, u8 tag_slot);
-
 #endif

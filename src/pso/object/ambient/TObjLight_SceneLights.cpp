@@ -23,15 +23,13 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjBase.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/TextureLoad.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma inline_depth(1)
 
 // The GX light id of each point light slot.
 int light_type_id_table[3] = { 2, 3, 4 };

@@ -1,12 +1,11 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/npc/TObjNpcKenkyu.h"
 #include "pso/map/Episode.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/object/TObjControl.h"
 #include "types.h"
 #include "pso/quest/TQuestListChallenge.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"

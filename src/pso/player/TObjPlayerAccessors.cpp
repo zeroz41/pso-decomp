@@ -1,7 +1,5 @@
-#pragma defer_codegen off
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/PhotonBlastRequests.h"
-#include "pso/player/PlayerState.h"
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"
@@ -34,7 +32,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/player/TPlayerReadyCallback.h"
-#include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/TPlayerLobbyMarker.h"
 #include "pso/ui/frontend/TAdRicoRing.h"
 #include "pso/ui/window/TWindowActionPalette.h"
@@ -69,8 +66,6 @@
 #include "pso/player/InventoryItemList.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma inline_depth(1)
 
 void TObjPlayer::get_pos(Vec *out) {
     this->get_anim_node_position(58, out);
@@ -225,7 +220,7 @@ void TObjPlayer::clear_action_active_flag() {
     this->state_flags &= ~0x2;
 }
 
-int TObjPlayer::is_action_active() {
+u32 TObjPlayer::is_action_active() {
     return (this->state_flags & 0x2) != 0;
 }
 
@@ -334,11 +329,11 @@ s32 TObjPlayer::clamp_nested_index() {
     return clamp_index_to_max(this->stat_block->level);
 }
 
-void TObjPlayer::clear_flag_20000() {
+void TObjPlayer::show_items() {
     clear_state_flags(0x20000);
 }
 
-void TObjPlayer::set_flag_20000() {
+void TObjPlayer::hide_items() {
     set_state_flags(0x20000);
 }
 
@@ -633,11 +628,11 @@ PlayerLevelStats::PlayerLevelStats() {
 }
 
 u8 PlayerActionPaletteState::get_mode() const {
-    return get_action_palette_tag_mode(&tag);
+    return tag.get_action_palette_tag_mode();
 }
 
 u8 PlayerActionPaletteState::get_slot() const {
-    return get_action_palette_tag_slot(&tag);
+    return tag.get_action_palette_tag_slot();
 }
 
 void MovementHold::set_effect_type(s16 v) {
@@ -725,11 +720,11 @@ void BattleMusicState::clear_quest_held() {
 }
 
 void PlayerActionPaletteState::set_mode(u8 mode) {
-    set_action_palette_tag_mode(&tag, mode);
+    tag.set_action_palette_tag_mode(mode);
 }
 
 void PlayerActionPaletteState::set_slot(u8 slot) {
-    set_action_palette_tag_slot(&tag, slot);
+    tag.set_action_palette_tag_slot(slot);
 }
 
 void PlayerActionPaletteState::disable_slot(s32 slot) {
@@ -2066,11 +2061,7 @@ LobbyRuleSettings::LobbyRuleSettings() {
 }
 
 s32 TItem::is_equipped() {
-    u8 equipped = 0;
-    if (test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
-        equipped = 1;
-    }
-    return equipped;
+    return test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0;
 }
 
 s32 TItem::is_stackable() {
@@ -2121,60 +2112,60 @@ int TPlyDispConfig::is_primary_first_bank() {
     return m_primary_palette.is_first_bank();
 }
 
-int TPlyDispConfigSmth::is_first_bank() {
+int ActionPalette::is_first_bank() {
     return bank == 0;
 }
 
-s32 TPlyDispConfigSmth::is_channel_active_at(s32 row, s32 index) {
-    return ::is_channel_active(get_row(row) + index);
+s32 ActionPalette::is_channel_active_at(s32 row, s32 index) {
+    return get_row(row)[index].is_channel_active();
 }
 
-gc_tag *TPlyDispConfigSmth::get_row(s32 row) {
+gc_tag *ActionPalette::get_row(s32 row) {
     if (row == 0) {
         return m_tags;
     }
     return m_tags1;
 }
 
-s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
+s32 ActionPalette::is_channel_active(s32 index) {
     return is_channel_active_at(bank, index);
 }
 
-void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
+void ActionPalette::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     gc_tag *tag = get_row(row) + index;
-    set_action_palette_tag_mode(tag, static_cast<u8>(mode));
-    set_action_palette_tag_slot(tag, static_cast<u8>(slot));
+    tag->set_action_palette_tag_mode(static_cast<u8>(mode));
+    tag->set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_slot(s32 row, s32 index, u16 slot) {
-    set_action_palette_tag_slot(get_row(row) + index, static_cast<u8>(slot));
+void ActionPalette::set_tag_slot(s32 row, s32 index, u16 slot) {
+    get_row(row)[index].set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
-    set_action_palette_tag_mode(get_row(row) + index, static_cast<u8>(mode));
+void ActionPalette::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
+    get_row(row)[index].set_action_palette_tag_mode(static_cast<u8>(mode));
 }
 
-u16 TPlyDispConfigSmth::get_tag_slot(s32 row, s32 index) {
-    return get_action_palette_tag_slot(get_row(row) + index);
+u16 ActionPalette::get_tag_slot(s32 row, s32 index) {
+    return get_row(row)[index].get_action_palette_tag_slot();
 }
 
-u16 TPlyDispConfigSmth::get_current_tag_slot(s32 index) {
+u16 ActionPalette::get_current_tag_slot(s32 index) {
     return get_tag_slot(bank, index);
 }
 
-u16 TPlyDispConfigSmth::get_tag_mode(s32 row, s32 index) {
-    return get_action_palette_tag_mode(get_row(row) + index);
+u16 ActionPalette::get_tag_mode(s32 row, s32 index) {
+    return get_row(row)[index].get_action_palette_tag_mode();
 }
 
-u16 TPlyDispConfigSmth::get_current_tag_mode(s32 index) {
+u16 ActionPalette::get_current_tag_mode(s32 index) {
     return get_tag_mode(bank, index);
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() {
+ActionPalette *TPlyDispConfig::ref_primary_palette() {
     return &m_primary_palette;
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() {
+ActionPalette *TPlyDispConfig::ref_secondary_palette() {
     return &m_secondary_palette;
 }
 
@@ -2186,7 +2177,7 @@ void TPlyDispConfig::clear_secondary_bank() {
     m_secondary_palette.clear_bank();
 }
 
-void TPlyDispConfigSmth::clear_bank() {
+void ActionPalette::clear_bank() {
     bank = 0;
 }
 
@@ -2198,7 +2189,7 @@ void TPlyDispConfig::set_secondary_bank() {
     m_secondary_palette.set_bank();
 }
 
-void TPlyDispConfigSmth::set_bank() {
+void ActionPalette::set_bank() {
     bank = 1;
 }
 

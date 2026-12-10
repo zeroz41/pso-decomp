@@ -10,7 +10,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
@@ -56,7 +55,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     target_id = NO_ENTITY_ID;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, mine_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
 }
 

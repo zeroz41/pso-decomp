@@ -9,14 +9,12 @@
 #include "pso/map/TMapCsnCtrl.h"
 #include "pso/object/lobby/TObjButterflyLobby.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixVector.h>
 #include "pso/math/ScratchVectors.h"
 #include <ginja/DebugFont.h>
 #include "fused.h"
-
-#pragma inline_depth(1)
 
 LAYOUT_ASSERT(WallPolygonSize, sizeof(WallPolygon) == 0x28);
 

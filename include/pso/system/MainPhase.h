@@ -32,4 +32,14 @@ enum main_phase_id {
     MAIN_PHASE_ITEM_REVERSE_TECH = 21,
 };
 
+typedef void (*MainPhaseCallback)();
+
+struct MainPhaseEntry {
+    MainPhaseCallback init;
+    MainPhaseCallback update;
+    MainPhaseCallback exit;
+};
+
+extern "C" MainPhaseEntry main_phase_table[];
+
 #endif

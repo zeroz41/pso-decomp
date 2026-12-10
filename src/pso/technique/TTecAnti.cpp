@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TTecLuker.h"
@@ -25,8 +25,6 @@
 
 const char *TTecAnti::class_name = "TTecAnti";
 
-#pragma inline_depth(1)
-
 AntiEmitterRow anti_self_effect_rows[4] = {
     { 0xF, 1, 0x30, 0 },
     { 0xF, 1, 0x32, 0 },
@@ -45,15 +43,15 @@ void TechniqueParams::copy(TechniqueParams *src) {
     power = src->power;
     speed = src->speed;
     range = src->range;
-    pad_0C = src->pad_0C;
+    cone_apex_offset = src->cone_apex_offset;
     tp_cost = src->tp_cost;
     charge_speed = src->charge_speed;
     mental = src->mental;
     effect_kind = src->effect_kind;
     angle = src->angle;
-    pad_1C = src->pad_1C;
+    vertical_angle = src->vertical_angle;
     duration = src->duration;
-    pad_22 = src->pad_22;
+    max_targets = src->max_targets;
     tp_cost_percent = src->tp_cost_percent;
     power_per_level = src->power_per_level;
     range_step = src->range_step;

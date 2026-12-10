@@ -4570,14 +4570,8 @@ pso/player/PhotonBlastGauge.cpp:
 	.rodata     start:0x80447170 end:0x80447178
 	.sdata2     start:0x805DC3D8 end:0x805DC3F0
 
-pso/effect/particle/ParticleCtrlHandle.cpp:
-	.text       start:0x801D6B3C end:0x801D6BC8
-
-pso/player/CountdownTimer.cpp:
-	.text       start:0x801D6BC8 end:0x801D6BF8
-
 pso/player/PlayerBattleScore.cpp:
-	.text       start:0x801D6BF8 end:0x801D6D28
+	.text       start:0x801D6B3C end:0x801D6D28
 
 pso/network/LobbyRuleSettings.cpp:
 	.text       start:0x801D6D28 end:0x801D7860
@@ -4590,7 +4584,7 @@ pso/system/data/pso_const_ids4.cpp:
 	.text       start:0x801D78E4 end:0x801D7A78
 	.rodata     start:0x80447178 end:0x80447190
 
-pso/player/TPlyDispConfigSmth.cpp:
+pso/player/ActionPalette.cpp:
 	.text       start:0x801D7A78 end:0x801D84F8
 	.data       start:0x804C44C8 end:0x804C453C
 
@@ -7456,13 +7450,10 @@ pso/ui/frontend/EndingSequence.cpp:
 	.sdata2     start:0x805DF0A8 end:0x805DF0B8
 
 pso/ui/frontend/TAdVIConfigGC.cpp:
-	.text       start:0x80307B70 end:0x80308200
+	.text       start:0x80307B70 end:0x80308208
 	.rodata     start:0x80475468 end:0x80475478
 	.data       start:0x804E71B8 end:0x804E71F8
 	.sdata      start:0x805D4090 end:0x805D4098
-
-pso/ui/frontend/TAdVIConfigGC_DefaultChoice.cpp:
-	.text       start:0x80308200 end:0x80308208
 
 pso/weapon/TItemWeaponNug2000Bazooka.cpp:
 	.text       start:0x80308208 end:0x803084A8
@@ -7795,18 +7786,9 @@ pso/ui/frontend/TAdScrollWinGC.cpp:
 	.sbss       start:0x805D6C68 end:0x805D6C70
 	.sdata2     start:0x805DF698 end:0x805DF6C4
 
-pso/render/MatchingModelVisit.cpp:
-	.text       start:0x80327844 end:0x803278B0
-
-pso/object/mine/ScrollUvEntries.cpp:
-	.text       start:0x803278B0 end:0x803279CC
-	.sbss       start:0x805D6C70 end:0x805D6C78
-
-pso/render/ScrolledStripCount.cpp:
-	.text       start:0x803279CC end:0x80327B00
-
 pso/system/scene/UvScrollBuffer.cpp:
-	.text       start:0x80327B00 end:0x80327D30
+	.text       start:0x80327844 end:0x80327D30
+	.sbss       start:0x805D6C70 end:0x805D6C78
 
 pso/effect/particle/TEffIndFramePoly.cpp:
 	.text       start:0x80327D30 end:0x80328210
@@ -8295,7 +8277,7 @@ pso/ui/window/WordSelectDataTables.cpp:
 	.sdata2     start:0x805DFD78 end:0x805DFD94
 
 pso/quest/challenge/TChallenge4PItemSelect.cpp:
-	.text       start:0x8034B110 end:0x8034BE30
+	.text       start:0x8034B110 end:0x8034BE58
 	.rodata     start:0x80478BB8 end:0x80478BF0
 	.data       start:0x804F00A8 end:0x804F018C
 	.bss        start:0x805436A8 end:0x805436B8
@@ -8303,7 +8285,7 @@ pso/quest/challenge/TChallenge4PItemSelect.cpp:
 	.sdata2     start:0x805DFD98 end:0x805DFDA8
 
 pso/ui/frontend/TAdFloorLoadCamGC.cpp:
-	.text       start:0x8034BE30 end:0x8034C18C
+	.text       start:0x8034BE58 end:0x8034C18C
 	.rodata     start:0x80478BF0 end:0x80478C10
 	.data       start:0x804F0190 end:0x804F01A8
 	.sdata      start:0x805D4340 end:0x805D4344
@@ -10557,11 +10539,11 @@ mdm.c:
 	.sbss       start:0x805D7C90 end:0x805D7CA8
 
 LaunchDol.cpp:
-	.text       start:0x8042E8C4 end:0x8042E9FC
+	.text       start:0x8042E8C4 end:0x8042EA10
 	.sbss       start:0x805D7CA8 end:0x805D7CB0
 
 ntUtl.cpp:
-	.text       start:0x8042E9FC end:0x8042F13C
+	.text       start:0x8042EA10 end:0x8042F13C
 	.rodata     start:0x80480240 end:0x804805C8
 	.sbss       start:0x805D7CB0 end:0x805D7CCC
 	.sdata2     start:0x805E11F0 end:0x805E11F4

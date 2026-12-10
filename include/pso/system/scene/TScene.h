@@ -158,7 +158,7 @@ public:
 
 #include <stddef.h>
 LAYOUT_ASSERT(TScene_size, sizeof(TScene) == 0x40);
-LAYOUT_ASSERT(TScene_field_1c_offset, offsetof(TScene, visible_section_count) == 0x1C);
+LAYOUT_ASSERT(TScene_visible_section_count_offset, offsetof(TScene, visible_section_count) == 0x1C);
 
 void load_scene_collision_file(const char *name);
 void load_scene_map_file(const char *name);

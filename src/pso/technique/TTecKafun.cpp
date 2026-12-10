@@ -5,7 +5,6 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/technique/TTecBomb.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjAction.h"

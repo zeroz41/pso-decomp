@@ -2,7 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/key/TOKeyCol.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
 
 const char *key_col_name = "TOKeyCol";

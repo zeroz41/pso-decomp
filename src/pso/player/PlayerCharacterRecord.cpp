@@ -8,7 +8,6 @@
 #include "pso/player/TPlyInventory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TLobby.h"
-#include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/PlayerSlots.h"
@@ -17,7 +16,7 @@
 #include "pso/item/TItem.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/npc/TNpcPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 #include "pso/system/date.h"
@@ -36,7 +35,7 @@ void TObjPlayer::clear_flag_80000() {
     clear_state_flags(0x80000);
 }
 
-void TPlyDispConfigSmth::init_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
+void ActionPalette::init_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     set_tag(row, index, mode, slot);
 }
 
@@ -432,7 +431,7 @@ void init_character_stats_for_level(s8 cls, TPlyCharData *c, s32 level) {
     c->set_luck_materials_used(0);
 }
 
-void TObjPlayer::setup_effect_slots(s32 v1_flags, TPlyDispConfigSmth *palette) {
+void TObjPlayer::setup_effect_slots(s32 v1_flags, ActionPalette *palette) {
     palette->init_tag(0, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
     palette->init_tag(1, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
     palette->init_tag(0, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_NORMAL);

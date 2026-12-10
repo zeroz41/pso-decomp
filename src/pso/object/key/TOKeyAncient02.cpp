@@ -44,7 +44,7 @@ TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey
     model = get_bml_model(key_ancient02_model_archive, 1);
     texlist = get_bml_texlist(key_ancient02_model_archive, 1);
     init_collision_body_parts(this, key_ancient02_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
     model_radius = 50.0f + model->chunk_model->r;

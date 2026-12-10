@@ -1095,8 +1095,17 @@ struct G_ReleaseHold_6x2D : game_subcommand {
 
 LAYOUT_ASSERT(G_ReleaseHold_6x2DSize, sizeof(G_ReleaseHold_6x2D) == 0x4);
 
-// 6x88: our code carries this as PlayerRestoreSizePacket (pso/player/PlayerScaleState.h), which
-// handle_6x88_restore_shrunken_player reads.
+// 6x88: restore a shrunken player (client_id) to its size. Received by
+// handle_6x88_restore_shrunken_player.
+struct PlayerRestoreSizePacket : game_subcommand {
+    void initialize();
+    PlayerRestoreSizePacket *copy_from(const PlayerRestoreSizePacket &source);
+    void send();
+
+    G_ClientIDHeader header;
+};
+
+LAYOUT_ASSERT(PlayerRestoreSizePacketSize, sizeof(PlayerRestoreSizePacket) == 4);
 
 // 6x33: Revives a player. Sent by send_6x33_revive_player; received by handle_6x33_revive_player.
 // Size checked: G_RevivePlayer_6x33::init sets the header size to 2 words.
@@ -1525,8 +1534,19 @@ struct G_ShowChallengeTimeRecordsWindow_6x8A : game_subcommand {
 
 LAYOUT_ASSERT(G_ShowChallengeTimeRecordsWindow_6x8ASize, sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) == 0x8);
 
-// 6x87: our code carries this as PlayerShrinkPacket (pso/player/PlayerScaleState.h), which
-// handle_6x87_shrink_player reads.
+// 6x87: shrink a player (client_id) to scalar times its size. Received by handle_6x87_shrink_player.
+struct PlayerShrinkPacket : game_subcommand {
+    void initialize();
+    PlayerShrinkPacket *copy_from(const PlayerShrinkPacket &source);
+    void byte_swap();
+    void send();
+
+    G_ClientIDHeader header;
+    f32 scalar;
+};
+
+LAYOUT_ASSERT(PlayerShrinkPacketSize, sizeof(PlayerShrinkPacket) == 8);
+LAYOUT_ASSERT(PlayerShrinkPacketScalarOffset, offsetof(PlayerShrinkPacket, scalar) == 4);
 
 // 6x60: The 0x14-byte form of 6x60; handle_6x60_standard_drop_item_request checks the header size
 // for it, and the full form adds effective_area. Sent by send_6x60_standard_drop_item_request and

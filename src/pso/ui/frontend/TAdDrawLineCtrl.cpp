@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#include "pso/ui/frontend/DrawLineResource.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"
@@ -7,7 +6,7 @@
 #include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
 
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";

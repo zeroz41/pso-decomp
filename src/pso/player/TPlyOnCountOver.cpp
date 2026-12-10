@@ -5,7 +5,7 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/player/PlayerScaleState.h"
+#include "pso/network/protocol/subcmd_6x.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/player/TPlyOnCountOver.h"
 #include "pso/system/data/FlagWord.h"
@@ -41,8 +41,6 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/player/TForceOperate.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/player/MovementHistory.h"
-#include "pso/player/PlayerState.h"
 #include <ginja/MatrixVector.h>
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/ui/hud/TLockOnCursor.h"
@@ -71,7 +69,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/audio/MusicControl.h"
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().

@@ -20,9 +20,8 @@
 #include "pso/effect/TEffIndirectFrameSet.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/camera/TCameraCtrl.h"
-#pragma inline_depth(1)
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"

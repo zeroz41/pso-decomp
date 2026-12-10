@@ -49,10 +49,8 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/DebugFont.h>
-#include "pso/enemy/saver/SaverLifecycle.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
@@ -70,8 +68,6 @@ NJS_TEXLIST *dubchik_variant_texlist;
 NJS_OBJECT *lbl_805D509C;
 NJS_OBJECT *lbl_805D50A0;
 TBreakUpMdlData *breakup_model_ptr;
-
-#pragma inline_depth(1)
 
 extern "C" {
 

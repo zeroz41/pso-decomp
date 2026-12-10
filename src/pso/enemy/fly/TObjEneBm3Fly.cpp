@@ -32,7 +32,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"

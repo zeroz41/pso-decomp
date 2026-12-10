@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include <ginja/GvmTextureArchive.h>
 #include <cri/adx/Adxf.h>
@@ -12,7 +11,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/system/data/pso_date.h"
+#include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/render/render_util.h"
 #include <ginja/gjSystem.h>

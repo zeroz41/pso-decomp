@@ -20,7 +20,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixOps.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/dd/TObjEneDD.h"

@@ -17,6 +17,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/ui/Language.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
@@ -26,11 +27,7 @@ NJS_TEXLIST title_midashi_texlist = { title_midashi_texnames, 2 };
 
 const char *ad_title_gc_class_name = "TAdTitleGC";
 
-extern "C" {
 NJS_TEXLIST *title_midashi_texlist_current;
-
-extern const s32 current_language;
-}
 
 int game_files_modified() {
     return game_files_modified_flag;

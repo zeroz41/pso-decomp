@@ -6,7 +6,7 @@
 #include "pso/boss/galgryphon/TObjBoss5FloorGrass.h"
 #include "pso/boss/galgryphon/TObjBoss5FloorStone.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/system/task/TMainTask.h"
 #include "fused.h"

@@ -14,7 +14,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/item/TItemMenuCtrl.h"
@@ -32,12 +32,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/MatrixStack.h>
-
-// The task layers (TMainTask.h), tl_07 read-only: the gun shot's constructor
-// loads tl_07 ahead of the last store of its star-light parameter copy, which
-// CodeWarrior only does for a const object.
-extern TObject *tl_05;
-extern TObject *const tl_07;
+#include "pso/system/task/TMainTask.h"
 
 const char *TItemShoot::class_name = "TItemShoot";
 const char *TItemShootModel::class_name = "TItemShootModel";
@@ -74,7 +69,7 @@ TItemShoot *create_shoot_model_with_particles(TItemWeapon *owner, const Vec *pos
     TItemShoot *model = TItemShootModel::create_shoot_model(owner, pos, dir, life);
     TItemShootParticle *particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (model != NULL && particle != NULL) {
-        ((TItemShootModel *)model)->ang = ANGLE_DEGREES(90);
+        ((TItemShootModel *)model)->model_rot.x = ANGLE_DEGREES(90);
         particle->spawn_slot_emitter(443, 0);
         particle->spawn_slot_emitter(444, 1);
         particle->set_parent(model);
@@ -170,9 +165,9 @@ TItemShootModel::TItemShootModel(TItemWeapon *weapon, const Vec *pos, const Vec 
         rot.z = 0;
         rot.x = 0;
     }
-    pad_68 = 0;
-    pad_64 = 0;
-    ang = 0;
+    model_rot.z = 0;
+    model_rot.y = 0;
+    model_rot.x = 0;
 }
 
 void TItemShootModel::render() {
@@ -183,7 +178,7 @@ void TItemShootModel::render() {
             push_matrix();
             post_translate_matrix(&m_pos.x);
             rotate_matrix_by_node_angles(&rot.x, 1);
-            rotate_matrix_by_node_angles(&ang, 1);
+            rotate_matrix_by_node_angles(&model_rot.x, 1);
             draw_ginja_object(model);
             pop_matrix();
             end_effect_render();

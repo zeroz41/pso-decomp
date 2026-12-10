@@ -36,7 +36,6 @@
 #include "pso/object/TObjChip.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>

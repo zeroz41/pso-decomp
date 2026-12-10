@@ -9,7 +9,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/city/TShopItemTecSequence.h"
 #include "pso/ui/window/TWindowShop.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
@@ -147,7 +147,7 @@ void TShopJudgmentItemWindow::build_item_list() {
     if (item_count != 0) {
         set_state(JUDGMENT_ITEM_WINDOW_SELECT_ITEM);
     } else {
-        send_message(TEKKER_TEXT_NO_UNKNOWN_ITEMS, 1);
+        send_message(TEKKER_TEXT_NO_UNIDENTIFIED_ITEMS, 1);
         set_state(JUDGMENT_ITEM_WINDOW_CLOSED);
         return;
     }

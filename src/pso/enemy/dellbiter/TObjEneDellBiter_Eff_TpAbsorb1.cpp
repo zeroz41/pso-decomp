@@ -5,7 +5,6 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
@@ -48,7 +47,7 @@ void TObjEneDellBiter_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (!target->is_alive()) {
+    if (!is_alive(target)) {
         queue_destruction();
         return;
     }

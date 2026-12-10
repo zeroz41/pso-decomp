@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/save/CardFileInfo.h"
 #include "pso/item/item_create.h"
 #include "pso/item/InventoryEntryCopy.h"
@@ -30,7 +29,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/player/TPlyDispData.h"
 
 #include "pso/technique/TTecCtrl.h"
@@ -1141,9 +1140,5 @@ int TAdSinglePlyChrSelectGC::get_game_mode() {
 }
 
 s32 TItemData::is_frame() {
-    bool result = false;
-    if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_FRAME) {
-        result = true;
-    }
-    return result;
+    return data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_FRAME;
 }

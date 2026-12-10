@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
@@ -47,7 +47,7 @@ TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOInfo(tl_05
     model_radius = 50.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, &computer_machine01_collision_body, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
 }

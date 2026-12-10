@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include <stdlib.h>

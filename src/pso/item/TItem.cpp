@@ -60,7 +60,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/vector.h"
@@ -289,7 +288,7 @@ void TItem::place_on_ground(s16 floor, f32 *pos, s32 quiet) {
     rotation.z = 0;
     rotation.y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     snap_to_ground();
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     if (item_ground_placement_enabled != 0) {
         spawn_particle_effect(&position, 155);
     }
@@ -946,7 +945,7 @@ void TItem::load_projection_tex(s32 rotation_y) {
 // Hides the item while its owner is hidden or out of the local view.
 void TItem::update_owner_visibility() {
     if (owner != NULL) {
-        if (!owner->is_hidden() && is_current_area_item_enabled() == 1 && !owner->is_flag_20000_set()) {
+        if (!owner->is_hidden() && is_current_area_item_enabled() == 1 && !owner->are_items_hidden()) {
             show();
             return;
         }

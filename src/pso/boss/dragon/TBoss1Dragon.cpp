@@ -23,6 +23,7 @@ struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TObject.h"
+#include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
 #include "pso/boss/TBoss1DragonAttackCollider.h"
 #include "pso/math/FloatRounding.h"
@@ -93,7 +94,6 @@ struct NJS_OBJECT;
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjBase.h"
-#pragma auto_inline off
 #include <dolphin/mtx.h>
 #include <math.h>
 #include <stddef.h>
@@ -276,7 +276,6 @@ static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/camera/TCamPath.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
 extern "C" {
@@ -1201,7 +1200,7 @@ s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
     count = 0;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
-        if (p->is_valid_target() && horizontal_distance_squared(&p->position, &this->position) >= range) {
+        if (is_valid_target(p) && horizontal_distance_squared(&p->position, &this->position) >= range) {
             list[count++] = p;
         }
     }
@@ -1300,7 +1299,7 @@ s32 TBoss1Dragon::select_forward_target() {
     fwd.z = cos_table_lookup(this->rotation.y);
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_alive()) {
+        if (is_alive(p)) {
             VecCopy(&delta, &p->position);
             subtract_vector(&delta, &this->position);
             normalize_vector_xz(&delta);
@@ -2129,25 +2128,11 @@ f32 TBoss1Dragon::clamp_step_in_radius(f32 dir_x, f32 dir_z, f32 step) {
 }
 
 s32 TBoss1Dragon::check_attack_ready() {
-    u8 ready;
-
-    ready = 0;
-    if ((this->controlTimer >= 150) &&
-        (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
-        ready = 1;
-    }
-    return ready;
+    return controlTimer >= 150 && filter_input_flags(controller_input->pressed_buttons, BUTTON_X) != 0;
 }
 
 s32 TBoss1Dragon::check_can_attack() {
-    u8 can_attack;
-
-    can_attack = 0;
-    if ((this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) &&
-        this->is_secondary_sequence()) {
-        can_attack = 1;
-    }
-    return can_attack;
+    return filter_input_flags(controller_input->pressed_buttons, BUTTON_X) != 0 && is_secondary_sequence();
 }
 
 void TBoss1Dragon::updateFacingPosition() {
@@ -3008,7 +2993,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
                 found = 0;
                 if ((this->action_frames & 1) == 0) {
                     TObjPlayer *player = get_player_by_client_id((u16)((this->action_frames >> 1) % 4));
-                    if (((TObjBase *)player)->is_alive()) {
+                    if (is_alive((TObjBase *)player)) {
                         VecCopy(&position, &player->position);
                         position.x = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.x);
                         position.z = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.z);
@@ -4026,7 +4011,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                     this->breath_particles[0]->set_direction(&rot);
                 }
             } else if (this->breath_particles[0] != 0) {
-                ((TObject *)(this->breath_particles[0]))->queue_destruction();
+                breath_particles[0]->queue_destruction();
                 this->breath_particles[0] = 0;
             }
             if (this->is_passing_frame(57.0f)) {
@@ -4090,7 +4075,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
         if (this->breath_particles[0] != 0) {
-            ((TObject *)(this->breath_particles[0]))->queue_destruction();
+            breath_particles[0]->queue_destruction();
             this->breath_particles[0] = 0;
         }
         if (this->player_controlled != 0) {

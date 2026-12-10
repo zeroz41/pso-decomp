@@ -8,7 +8,6 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/TObjChip.h"
 #include "pso/object/wreck/TOWreckAncient.h"
-#include "pso/object/wreck/TOWreckAncientResources.h"
 #include "pso/object/wreck/TOWreckAncient01.h"
 #include "pso/object/wreck/TOWreckAncient04.h"
 #include "pso/object/wreck/TOWreckAncient05.h"

@@ -115,7 +115,6 @@ public:
     // check_player_collisions, then the same against the enemies
     // (check_enemy_body_collisions); actors call it once per update.
     void update_collisions();
-    void refresh_collision_body_centers();
     // Gives it an entity id if it has none and enters it in the id-sorted
     // entity table (unregister_object_by_id takes it out).
     void register_object_by_id();
@@ -141,6 +140,10 @@ public:
 };
 
 LAYOUT_ASSERT(TObjColliHitReceiveStateOffset, offsetof(TObjColli, hit_receive_state) == 0x96);
+
+// Places obj's collision bodies in the world: each center is its offset turned by obj's y
+// rotation plus obj's position. Does nothing for NULL or an object queued for destruction.
+void refresh_collision_body_centers(TObjColli *obj);
 
 // The actor and collision body a weapon's hit reports.
 struct ActorBodyHit {

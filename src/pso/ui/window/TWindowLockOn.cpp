@@ -1,7 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowItemTexture.h"
 #include "pso/ui/window/TWindowItemBar.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "types.h"
 #include "pso/ui/window/TWindowItemIconLine.h"
 #include "pso/ui/window/WindowLayoutEntries.h"

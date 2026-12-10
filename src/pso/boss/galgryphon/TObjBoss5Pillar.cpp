@@ -18,9 +18,9 @@
 
 const char *TObjBoss5Pillar::class_name = "TObjBoss5Pillar";
 
-void pillar_forward_stub() {}
+void load_pillar_stub() {}
 
-void pillar_update_stub() {}
+void free_pillar_stub() {}
 
 TObjBoss5Pillar *TObjBoss5Pillar::create(Vec *pos) {
     return new TObjBoss5Pillar(tl_02, pos);

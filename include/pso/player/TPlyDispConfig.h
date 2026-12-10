@@ -9,13 +9,14 @@ class TObjPlayer;
 
 // One action palette: the bank it shows and the guild-card tags of its two
 // rows of slots.
-class TPlyDispConfigSmth {
+class ActionPalette {
 public:
-    TPlyDispConfigSmth();
+    ActionPalette();
+    ~ActionPalette();
     // Shows bank 0 and clears every tag.
     void init();
     void bswap();
-    TPlyDispConfigSmth *copy(TPlyDispConfigSmth *src);
+    ActionPalette *copy(ActionPalette *src);
     int is_first_bank();
     void clear_bank();
     void set_bank();
@@ -58,15 +59,15 @@ public:
     void bswap();
 
 public:
-    TPlyDispConfigSmth m_primary_palette;
-    TPlyDispConfigSmth m_secondary_palette;
+    ActionPalette m_primary_palette;
+    ActionPalette m_secondary_palette;
 
 public:
     TPlyDispConfig *copy_full(TPlyDispConfig *src);
     // Initialises both palettes.
     void init();
-    TPlyDispConfigSmth *ref_primary_palette();
-    TPlyDispConfigSmth *ref_secondary_palette();
+    ActionPalette *ref_primary_palette();
+    ActionPalette *ref_secondary_palette();
     int is_primary_first_bank();
     int test_photon_blast_modifier();
     void clear_primary_bank();

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/quest/challenge/ChallengeStageLoadouts.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/object/quest/TObjTagChallenge.h"
@@ -27,7 +26,7 @@
 #include "pso/object/TObjTombstone.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/FloorArea.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"

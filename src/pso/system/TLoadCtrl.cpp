@@ -1,5 +1,4 @@
 #include "types.h"
-#include "pso/player/LocalClientId.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"

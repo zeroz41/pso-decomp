@@ -58,7 +58,7 @@
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 
 #include <ginja/DebugFont.h>
 
@@ -80,8 +80,6 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
-
-#pragma opt_lifetimes off
 
 s32 city_main_warp_enabled_destinations;
 

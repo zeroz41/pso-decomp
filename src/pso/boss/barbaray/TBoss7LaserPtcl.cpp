@@ -13,7 +13,7 @@
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
 #include "pso/render/render_util.h"

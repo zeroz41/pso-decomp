@@ -20,7 +20,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/ScreenQuadDraw.h>
 #include <stddef.h>
@@ -139,8 +139,8 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
     this->help_highlight_frames = 0;
     this->client_index = slot;
     for (i = 0; i < 3; i++) {
-        set_action_palette_tag_mode(this->resources, ACTION_PALETTE_MODE_NONE);
-        set_action_palette_tag_slot(this->resources, 0);
+        this->resources->set_action_palette_tag_mode(ACTION_PALETTE_MODE_NONE);
+        this->resources->set_action_palette_tag_slot(0);
     }
 }
 
@@ -148,7 +148,7 @@ TWindowActionPalette::~TWindowActionPalette() {}
 
 void TWindowActionPalette::run_task() {
     TObjPlayer *player = get_player_by_client_id(client_index);
-    TPlyDispConfigSmth *palette;
+    ActionPalette *palette;
     s32 slot;
     u16 v;
     u16 target;
@@ -294,9 +294,9 @@ void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
             static_cast<TWindowItemNumber *>(get_array_entry(action_palette_slot_count_entries[idx])), help, mode, slot,
             client_index);
         cursor = &resources[idx];
-        if (mode != get_action_palette_tag_mode(cursor) || get_action_palette_tag_slot(cursor) != slot) {
-            set_action_palette_tag_mode(cursor, mode);
-            set_action_palette_tag_slot(cursor, slot);
+        if (mode != cursor->get_action_palette_tag_mode() || cursor->get_action_palette_tag_slot() != slot) {
+            cursor->set_action_palette_tag_mode(mode);
+            cursor->set_action_palette_tag_slot(slot);
             draw_action_palette_icon(help, mode, slot);
         }
     }
@@ -312,9 +312,9 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
         }
         static_cast<TWindowItemNumber *>(get_array_entry(5))->hide();
         gc_tag *cur = &resources[idx];
-        if (mode != get_action_palette_tag_mode(cur) || get_action_palette_tag_slot(cur) != slot) {
-            set_action_palette_tag_mode(cur, mode);
-            set_action_palette_tag_slot(cur, slot);
+        if (mode != cur->get_action_palette_tag_mode() || cur->get_action_palette_tag_slot() != slot) {
+            cur->set_action_palette_tag_mode(mode);
+            cur->set_action_palette_tag_slot(slot);
             draw_action_palette_icon(icon, mode, slot);
         }
     }

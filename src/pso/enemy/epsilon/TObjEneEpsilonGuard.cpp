@@ -37,7 +37,6 @@ struct NJS_OBJECT;
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"

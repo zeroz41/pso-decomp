@@ -16,9 +16,6 @@ extern const DragonBulletParticles dragon_bullet_particles_thunder = { 0x20A, 0x
 const char TBoss8DragonEffBullet::class_name_string[] = "TBoss8DragonEffBullet";
 const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_string;
 
-#pragma push
-#pragma pool_data off
-
 TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 kind,
                                              u16 entity_id)
     : TObject(parent) {
@@ -47,8 +44,6 @@ TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
         break;
     }
 }
-
-#pragma pop
 
 TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
     if (secondary_emitter != NULL) {

@@ -54,7 +54,7 @@ TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase
     m_name = class_name;
     timer = 0;
     this->target = target;
-    if (this->target->is_alive()) {
+    if (is_alive(this->target)) {
         effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
@@ -74,7 +74,7 @@ void TObjEneRe2Flower_EffCurse3::run_task() {
         queue_destruction();
         return;
     }
-    if (target->is_alive()) {
+    if (is_alive(target)) {
         VecCopy(&a, &target->position);
         a.y += 14.0f;
         VecCopy(&b, &camera_ctrl_instance->pos);

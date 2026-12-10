@@ -32,7 +32,6 @@
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/render/render_util.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"
@@ -320,7 +319,7 @@ void TObjFogCollisionPoison::record_poison_hit(u16 client) {
 void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
     TObjPlayer *p = get_player_by_client_id(client & 0xFFFF);
     s16 v;
-    if (p->is_valid_target()) {
+    if (is_valid_target(p)) {
         v = p->get_actor_hp() - this->poison_damage;
         if (v < 0) {
             v = 0;

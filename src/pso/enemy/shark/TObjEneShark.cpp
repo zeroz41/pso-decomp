@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/PlayerStats.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -30,7 +29,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include "pso/effect/particle/TParticleCtrl.h"

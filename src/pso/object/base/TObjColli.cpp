@@ -13,7 +13,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/BoxCollision.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/AngleLookup.h>
@@ -39,8 +38,6 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
-
-#pragma inline_depth(1)
 
 s32 entity_table_count;
 s32 registered_player_count;
@@ -147,7 +144,7 @@ CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *
         for (i = 0; i < actor->body_count; i++) {
             copy_collision_body(&actor->bodies[i], bodies++);
         }
-        actor->refresh_collision_body_centers();
+        refresh_collision_body_centers(actor);
     }
     if (actor->body_flags == NULL) {
         n = actor->body_count;
@@ -171,7 +168,7 @@ void *TObjColli::set_collision_body(CollisionBody *body) {
     body_count = 1;
     bodies = body;
     body_flags = &own_body_flags;
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     return bodies;
 }
 
@@ -206,7 +203,7 @@ void TObjColli::check_player_collisions() {
             }
         }
         if (!(bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_BLOCKED_BY_PLAYER))) {
-            refresh_collision_body_centers();
+            refresh_collision_body_centers(this);
         }
     }
 }
@@ -778,19 +775,19 @@ s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, Col
     return 0;
 }
 
-void TObjColli::refresh_collision_body_centers() {
+void refresh_collision_body_centers(TObjColli *obj) {
     Vec center;
     s32 n;
     s32 i;
-    if (this != NULL && bodies != NULL && all_parents_unqueued_for_destruction()) {
-        n = body_count;
+    if (obj != NULL && obj->bodies != NULL && obj->all_parents_unqueued_for_destruction()) {
+        n = obj->body_count;
         push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, rotation.y);
+        rotate_matrix_y(0, obj->rotation.y);
         for (i = 0; i < n; i++) {
-            VecCopy(&center, &bodies[i].offset);
+            VecCopy(&center, &obj->bodies[i].offset);
             rotate_vector_by_current_matrix(&center, &center);
-            vec3_add_to(&center, &position);
-            VecCopy(&bodies[i].center, &center);
+            vec3_add_to(&center, &obj->position);
+            VecCopy(&obj->bodies[i].center, &center);
         }
         pop_matrix();
     }

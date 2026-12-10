@@ -12,7 +12,6 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/BattleParameters.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"

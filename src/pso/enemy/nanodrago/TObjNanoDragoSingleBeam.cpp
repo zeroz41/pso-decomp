@@ -24,7 +24,6 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

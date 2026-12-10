@@ -19,14 +19,6 @@ extern NJS_POINT3COL creation_ruler_line_desc;
 
 void draw_creation_ruler_lines(f32 fade);
 
-// One corner of the sprite draw_compass_sprite draws.
-struct CompassSpriteVertex {
-    f32 x, y, z;
-    f32 u, v;
-    s32 color;
-};
-
-void draw_compass_sprite(const NJS_SPRITE *sprite, s32 index, s32 color, s32 flags, f32 depth);
 // The one caller (TChCrEffTagStr::render) passes three more floats in f3-f5 that the body never reads.
 void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha, f32,
                                  f32, f32);

@@ -112,7 +112,6 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/render/render_util.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TMainTask.h"
@@ -392,7 +391,7 @@ void TObjEneDf2Bringer::update_attack_child() {
         collider->rotation.y = rotation.y;
         VecCopy(&collider->bodies[0].offset, &points[1]);
         VecCopy(&collider->bodies[1].offset, &points[3]);
-        collider->refresh_collision_body_centers();
+        refresh_collision_body_centers(collider);
         AreaAttackContact contact = { 3.0f, 1 };
         if (is_confused()) {
             contact.contact_flags |= 2;
@@ -495,7 +494,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             dist = horizontal_distance_squared(&body_center, &player->position);
             if (dist < 90000.0f && dist > best && csnLookAt(&body_center, &player->body_center) == NULL) {
                 id = player->get_entity_id();
@@ -522,7 +521,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive()) {
+        if (is_alive(player)) {
             horizontal_distance_squared(&body_center, &player->position);
             if (csnLookAt(&body_center, &player->body_center) == NULL) {
                 dmg = floor_to_float(0.25f * (f32)player->get_actor_tp());

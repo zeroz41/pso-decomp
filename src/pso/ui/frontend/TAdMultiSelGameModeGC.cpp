@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/ui/frontend/TAdTitleTexGC.h"
 #include "pso/map/Episode.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
@@ -27,7 +26,7 @@
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/Difficulty.h"
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"

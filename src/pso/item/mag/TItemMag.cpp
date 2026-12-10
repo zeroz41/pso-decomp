@@ -31,10 +31,8 @@
 #include "pso/technique/TTecSifta.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/player/PhotonBlastGauge.h"
-#include "pso/player/PlayerScaleState.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
 #include <ginja/MatrixStack.h>
@@ -586,7 +584,7 @@ void TItemMag::on_unequip() {
             }
             slot += 1;
         } while (slot != 3);
-        if (!owner->is_flag_20000_set()) {
+        if (!owner->are_items_hidden()) {
             owner->photon_blast_gauge.clear_charge();
             owner->photon_blast_gauge.send_6x3A_clear_photon_blast_ready_flag();
         }

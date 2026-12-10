@@ -36,7 +36,7 @@ TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TOBase(tl_05) {
     model_radius = 50.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, hanger_machine01_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     fan_angle = 0;
 }

@@ -25,7 +25,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
-#include "pso/network/TLobbyHelperDecls.h"
+#include "pso/network/TLobby.h"
 #include "pso/network/TDialCut.h"
 #include "pso/system/TextGroup.h"
 
@@ -234,7 +234,7 @@ inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
     return this;
 }
 
-inline TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {
+inline ActionPalette *ActionPalette::copy(ActionPalette *src) {
     bank = src->bank;
     copy_guild_card_tag_triplet(&m_tags[0], &src->m_tags[0]);
     copy_guild_card_tag_triplet(&m_tags[1], &src->m_tags[1]);

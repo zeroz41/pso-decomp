@@ -57,7 +57,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaDrawUtil.h>
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
@@ -66,7 +65,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 BmlResource *gogo_ball_bml_resource;
-#pragma inline_depth(1)
 // The ten ball setups TGoGoBallGame picks from by the internet beat.
 // clang-format off
 GoGoBallConfig gogo_ball_configs[10] = {

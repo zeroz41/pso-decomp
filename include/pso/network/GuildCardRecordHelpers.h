@@ -37,7 +37,7 @@ void set_short_mail_flag_bit2(void) {
 }
 
 void TLobby::clear_flag_bit2() {
-    short_mail_flags &= 0xFFFFFFFB;
+    short_mail_flags &= ~4;
 }
 
 #endif

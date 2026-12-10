@@ -9,7 +9,7 @@
 // after TMainCursor's destructor.
 
 SHARED_INLINE MarkerColor::MarkerColor() {
-    clear_marker_color(this);
+    clear_marker_color();
 }
 
 inline MarkerColor::~MarkerColor() {}

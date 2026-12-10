@@ -43,9 +43,6 @@ public:
     void save_previous_position();
     Angle3 *get_rotation();
     NJS_TEXLIST *get_texlist();
-    s32 is_alive();
-    s32 is_active();
-    s32 is_valid_target();
     u16 entity_id;  // the object table id, NO_ENTITY_ID while unregistered
     s16 visibility; // update_object_view_visibility: 0 culled, 1 visible, 2 near
     s32 pad_20;
@@ -67,6 +64,15 @@ public:
     void *set_entry;   // its row of the floor's object or enemy set
     s32 set_params[3]; // the set entry's params 4-6
 };
+
+// Whether obj (NULL allowed) is in play: it and its parents are not queued for
+// destruction and it is not dead, untargetable or hidden.
+s32 is_alive(TObjBase *obj);
+// The same check compiled a second time in NpcPartnerControl.cpp (the original holds both copies);
+// TNpcPlayer and TTecReverser call this one.
+s32 is_active(TObjBase *obj);
+// is_alive, and also not invulnerable.
+s32 is_valid_target(TObjBase *obj);
 
 u16 alloc_player_ids(s32 count);
 u16 alloc_enemy_ids(s32 count);

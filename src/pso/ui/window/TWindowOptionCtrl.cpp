@@ -70,7 +70,7 @@ void TWindowMenu::clear_cancelled() {
     menu_flags &= ~4;
 }
 
-void TWindowMenu::set_flag70_bit100() {
+void TWindowMenu::set_reveal_all_entries() {
     this->menu_flags |= 0x100;
 }
 
@@ -429,7 +429,7 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
 
     unlock_music_flag(MUSIC_ADVR);
     list = create_window_menu_default(get_option_entry(207), MUSIC_TRACK_COUNT);
-    list->set_flag70_bit100();
+    list->set_reveal_all_entries();
     idx = 0;
     do {
         if (is_music_flag_unlocked_stub(idx)) {
@@ -516,7 +516,7 @@ TWindowMessageYesNo *TWindowOptionCtrl::open_yes_no_window(s32 message_id, s32 i
 
 TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *pos, s32 kind) {
     TWindowMessage *w;
-    w = TWindowMessage::create(pos, (const f32 *)(&serial_info_window_size), 3);
+    w = TWindowMessage::create(pos, (const f32 *)&serial_info_window_size, 3);
     switch (kind) {
     case 0:
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),

@@ -25,8 +25,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-#pragma inline_depth(4)
-
 /* Colours of the "\tC0".."\tC9" text control codes (parse_text_control_codes), ARGB. */
 const u32 text_control_color_palette[10] = {
     0xFF000000, 0xFF0000FF, 0xFF00FF00, 0xFF00FFFF, 0xFFFF0000,
@@ -337,7 +335,9 @@ u16 map_char_to_font_code(u16 c) {
         c--;
     }
     if (c < 0x9F) {
-    } else if (c < 0x8140) {
+        return c;
+    }
+    if (c < 0x8140) {
         c -= 0x1F;
     } else if (c < 0x824F) {
         c += 0x5EC0;
@@ -478,7 +478,9 @@ u32 calc_single_line_text_width(const char *s) {
         c = *s++;
         hi = c;
         if (c == '\n') {
-        } else if (c == ' ') {
+            continue;
+        }
+        if (c == ' ') {
             w += 9;
         } else {
             if ((c & 0xE0) == 0x80) {

@@ -15,7 +15,6 @@
 #include "pso/camera/TCamCharaMake.h"
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/ui/charcreate/TObjCMAutoMkData.h"
-#include "pso/ui/charcreate/CharacterCreationModels.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/ui/charcreate/TChCrEffCtrlPl.h"
@@ -31,7 +30,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/network/TGameProtocol.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <stdlib.h>
 #include <string.h>
@@ -446,7 +445,8 @@ const char *creation_class_names[CHAR_CLASS_COUNT + 1] = {
     "FOnewm", "FOnewearl", "HUcaseal", "FOmar", "RAmarl", "???",
 };
 s32 section_id_sprites[SECTION_ID_COUNT] = { 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 };
-char unknown_section_name[4] = "???";
+// Shown instead of the section ID name (and its icon left out) when the character's flags bit 0 hides it.
+char hidden_section_name[4] = "???";
 
 void TObjCMMainMenu::draw_confirmation() {
     f32 scale = get_scale();
@@ -499,7 +499,7 @@ void TObjCMMainMenu::draw_confirmation() {
     }
     const char *section_name = get_section_id_name(character->section);
     if (character->flags & 1) {
-        section_name = unknown_section_name;
+        section_name = hidden_section_name;
     }
     TCameraCtrl::restore_full_screen_view();
     draw_menu_text(263.0f, 247.0f * scale, section_name, ((u32)(255.0f * section_alpha) << 24) | 0xFFFFFF);

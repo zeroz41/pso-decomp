@@ -5,7 +5,7 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/GameModeQueries.h"
 #include <ginja/TextureState.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
@@ -44,7 +44,7 @@ TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data)
     init_collision_body_parts(this, &capsule_ancient01_collision_body, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK |
                                     COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ATTACK);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
     view_range = 500.0f;

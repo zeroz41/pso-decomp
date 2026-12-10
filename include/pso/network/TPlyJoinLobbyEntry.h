@@ -7,7 +7,7 @@
 
 class TPlyCharData;
 class TPlyDispConfig;
-class TPlyDispConfigSmth;
+class ActionPalette;
 class TProtocol;
 struct gc_tag;
 struct TAdScrollWinGC;

@@ -10,7 +10,7 @@
 
 #include "pso/map/CsnQuery.h"
 #include "pso/system/MainPhaseState.h"
-#include "pso/system/MainPhaseTable.h"
+#include "pso/system/MainPhase.h"
 #include "pso/render/BlobShadow.h"
 
 #include <ginja/MatrixReflect.h>
@@ -46,7 +46,6 @@
 
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -129,8 +128,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
-
-#pragma opt_loop_invariants off
 
 class TObjPlayer;
 
@@ -3128,7 +3125,7 @@ s32 TObjAction::consume_timer_field(s32 amount) {
     return 1;
 }
 
-s32 TObjPlayer::add_capped_counter_999(s32 amount) {
+s32 TObjPlayer::add_kill_count(s32 amount) {
     this->kill_count += amount;
     if (this->kill_count > 999) {
         this->kill_count = 999;

@@ -70,6 +70,6 @@ struct TWindowMakeTeam : public TObject {
 
 LAYOUT_ASSERT(TWindowMakeTeam_flags_offset, offsetof(TWindowMakeTeam, flags) == 0x1D);
 LAYOUT_ASSERT(TWindowMakeTeam_mode_offset, offsetof(TWindowMakeTeam, mode) == 0x1E);
-LAYOUT_ASSERT(TWindowMakeTeam_field_20_offset, offsetof(TWindowMakeTeam, kind) == 0x20);
+LAYOUT_ASSERT(TWindowMakeTeam_kind_offset, offsetof(TWindowMakeTeam, kind) == 0x20);
 LAYOUT_ASSERT(TWindowMakeTeam_size, sizeof(TWindowMakeTeam) == 0x38);
 #endif

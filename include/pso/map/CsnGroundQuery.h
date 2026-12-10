@@ -33,6 +33,7 @@ struct CsnHit {
     CsnContact *contact;
 
     CsnHit();
+    void init_csn_hit();
 };
 
 LAYOUT_ASSERT(CsnContactSize, sizeof(CsnContact) == 0x1C);

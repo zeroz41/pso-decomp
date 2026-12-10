@@ -23,8 +23,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma opt_lifetimes off
-
 extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 
@@ -49,9 +47,6 @@ __declspec(section ".sdata") extern AppearanceClassTag boss6_type2_appear_name_t
 TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plot) {
     return new TBoss6Demo20_TYPE2_APPEAR(plot);
 }
-
-#pragma push
-#pragma pool_data off
 
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     BmlResource *archive;
@@ -86,8 +81,6 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     secondary_frame = 0.0f;
     timer = 0;
 }
-
-#pragma pop
 
 TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
     s32 i;

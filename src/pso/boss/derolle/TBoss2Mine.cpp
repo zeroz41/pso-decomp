@@ -22,7 +22,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyStateEvent.h"
@@ -158,7 +158,7 @@ void TBoss2Mine::run_task() {
         submit_default_cursor_candidate();
         render_minimap_dot();
     }
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
 }
 
 void TBoss2Mine::refresh_target() {}
@@ -555,7 +555,7 @@ void TBoss2TargetMine::update_body_colliders() {
 }
 
 void TBoss2TargetMine::move_mine() {
-    if (owner->is_alive()) {
+    if (is_alive(owner)) {
         VecCopy(&target_pos, &owner->position);
         vec3_add_to(&target_pos, &owner_offset);
         target_pos.y += 17.0f;

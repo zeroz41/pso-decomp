@@ -2,10 +2,16 @@
 #define PSO_SYSTEM_SCENE_UVSCROLLBUFFER_H
 
 #include "types.h"
-#include "pso/render/ScrolledStripCount.h"
 
 struct NJS_OBJECT;
+struct GinjaModel;
 struct GinjaVertexArray;
+
+// The scrolling uv vertex arrays of a model tree: count of arrays, sum of uv pairs.
+struct ScrolledStripTotals {
+    s32 sum;
+    s32 count;
+};
 
 // One scrolled uv vertex array and the copy of its original uvs.
 struct UvScrollEntry {
@@ -32,6 +38,15 @@ public:
 // Write cursors collect_scroll_uv_entries appends entries and uvs at.
 extern UvScrollEntry *scroll_uv_entry_write_cursor;
 extern s16 *scroll_uv_coordinate_write_cursor;
+
+void count_scrolled_texture_strips(ScrolledStripTotals *acc, GinjaModel *model, s32 id);
+void visit_model_tree_recursive(ScrolledStripTotals *acc, NJS_OBJECT *node, s32 id);
+// When either draw record of model scrolls texture_id, makes them wrap and
+// appends the model's uv vertex arrays (attributes 5 and 6) to the scene's
+// scroll list at scroll_uv_entry_write_cursor, copying their uvs to
+// scroll_uv_coordinate_write_cursor.
+void collect_scroll_uv_entries(UvScrollBuffer *buffer, GinjaModel *model, s32 texture_id);
+void visit_matching_models(UvScrollBuffer *buffer, NJS_OBJECT *root, s32 texture_id);
 
 LAYOUT_ASSERT(UvScrollBuffer_size, sizeof(UvScrollBuffer) == 0x14);
 

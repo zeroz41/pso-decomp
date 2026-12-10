@@ -22,7 +22,7 @@
 #include "pso/object/door/TODoorAncient01.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
@@ -72,7 +72,7 @@ TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoor(par
     apply_object_set_data(placement);
     init_door_switch_binding();
     init_collision_body_parts(this, &doa_ex01_collision_body_parts, 1);
-    refresh_collision_body_centers();
+    refresh_collision_body_centers(this);
     register_object_by_id();
     this->animation_frame = 0.0f;
     this->animation_step = 0.5f;

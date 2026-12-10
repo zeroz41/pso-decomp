@@ -13,13 +13,12 @@
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
-#include "pso/player/PlayerState.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "pso/system/byteswap.h"
 #include "pso/network/FloorEventCommand.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/quest/TQuestTask.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -152,7 +151,6 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/warp/TObjLaboMapWarp.h"
@@ -1274,7 +1272,7 @@ s32 TObjPlayer::is_in_death_state() {
     return test_action_mask(PLAYER_ACTION_MASK_DEATH);
 }
 
-int test_player_action_10000(TObjPlayer *p) {
+int is_player_in_service_hold(TObjPlayer *p) {
     return p->test_action_mask(PLAYER_ACTION_MASK_SERVICE_HOLD);
 }
 
@@ -4533,7 +4531,7 @@ void qst_op_get_player_state(u8 slot_reg, u8 dst) {
             qst_registers[dst].i = 9;
             return;
         }
-        if (test_player_action_10000(player)) {
+        if (is_player_in_service_hold(player)) {
             qst_registers[dst].i = 10;
             return;
         }

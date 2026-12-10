@@ -2,7 +2,7 @@
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/object/TActorLight.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/data/FlagWord.h"
@@ -36,7 +36,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
@@ -76,7 +75,7 @@ TObjLuker::~TObjLuker() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
-            ((TWindowBase *)windows[i])->close();
+            windows[i]->close();
             windows[i] = 0;
         }
     }
@@ -331,17 +330,16 @@ void TObjLuker::open_destination_windows() {
     for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] == 0 && target > 0) {
             if (is_split_screen()) {
-                windows[i] = (TObject *)create_window_menu(get_window_layout_position(51), 1, i);
+                windows[i] = create_window_menu(get_window_layout_position(51), 1, i);
             } else {
-                windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(51), 1);
+                windows[i] = create_window_menu_default(get_window_layout_position(51), 1);
             }
             if (windows[i] != 0) {
                 this->current_floor = target;
-                ((TWindowMenu *)(windows[i]))
-                    ->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
-                ((TWindowMenu *)(windows[i]))->disable_input();
-                ((TWindowMenu *)(windows[i]))->calc_window_size();
-                (reinterpret_cast<TWindowMenu *>(windows[i]))->align_menu_entry_positions();
+                windows[i]->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
+                windows[i]->disable_input();
+                windows[i]->calc_window_size();
+                windows[i]->align_menu_entry_positions();
                 windows[i]->suspend_update();
                 windows[i]->disallow_rendering();
             }
@@ -370,13 +368,13 @@ void TObjLuker::update_floor_name_windows() {
             if (this->current_floor != target) {
                 s32 j;
                 for (j = 0; j < ARRAY_COUNT(windows); j++) {
-                    ((TWindowMenu *)(windows[j]))->reset_entries();
+                    windows[j]->reset_entries();
                 }
                 this->current_floor = target;
             }
-            ((TWindowMenu *)(windows[i]))->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
-            ((TWindowMenu *)(windows[i]))->calc_window_size();
-            (reinterpret_cast<TWindowMenu *>(windows[i]))->align_menu_entry_positions();
+            windows[i]->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
+            windows[i]->calc_window_size();
+            windows[i]->align_menu_entry_positions();
         }
     }
 }

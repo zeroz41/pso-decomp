@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/map/Episode.h"
 #include "pso/player/PlayerRequirementStats.h"
@@ -23,7 +22,6 @@
 
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/object/base/TObjActionHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/MallocLoadFilePrc.h"

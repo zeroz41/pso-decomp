@@ -8,11 +8,11 @@
 #include "dolphin/mtx.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixStack.h>
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/object/base/TObjActionHelpers.h"
+#include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 #include "AngleUnits.h"

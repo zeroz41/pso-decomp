@@ -36,13 +36,11 @@ u8 keyboard_accent_composed_chars[7][7] = {
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/system/NinjaTypes.h"
 
-#pragma inline_depth(1)
-
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/KeyboardKey.h"
 
-int TWindowKeyBoardHard::is_key_active() {
+int TWindowKeyBoardHard::is_input_paused() {
     return this->input_flags & 0x200;
 }
 
@@ -87,7 +85,7 @@ void TWindowKeyBoardHard::run_task() {
     s32 delay;
 
     if (m_control != NULL) {
-        if (!is_key_active() && !m_control->is_confirmed()) {
+        if (!is_input_paused() && !m_control->is_confirmed()) {
             if (has_non_modifier_key()) {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
@@ -111,7 +109,7 @@ void TWindowKeyBoardHard::run_task() {
 }
 
 void TWindowKeyBoardHard::render() {
-    if ((mode_label_timer > 0) && !is_key_active()) {
+    if ((mode_label_timer > 0) && !is_input_paused()) {
         WindowDrawContext *context = draw_default_entry();
         draw_status_text(context);
     }
