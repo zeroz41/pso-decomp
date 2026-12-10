@@ -8,7 +8,6 @@
 #include "pso/map/FloorMapSelection.h"
 #include <stddef.h>
 #include "pso/system/scene/TScene.h"
-#include "pso/player/LocalClientId.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/ScreenQuadDraw.h>

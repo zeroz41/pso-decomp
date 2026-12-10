@@ -18,10 +18,10 @@
 #include "pso/ui/window/TWindowReturnCity.h"
 #include "pso/object/TActorLight.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/player/TPlyOnCountOver.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/ChunkMaterialState.h>
-
 #include <ginja/ChunkModelDraw.h>
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"

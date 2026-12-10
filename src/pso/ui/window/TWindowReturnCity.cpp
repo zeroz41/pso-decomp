@@ -1,7 +1,7 @@
 #include "pso/system/TFadeOut.h"
 #include "types.h"
 #include "pso/npc/TNpcPlayer.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowReturnCity.h"

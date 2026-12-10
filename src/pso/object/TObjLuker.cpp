@@ -2,7 +2,7 @@
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/object/TActorLight.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/data/FlagWord.h"

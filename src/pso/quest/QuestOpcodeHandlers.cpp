@@ -19,7 +19,7 @@
 #include <string.h>
 #include "pso/system/byteswap.h"
 #include "pso/network/FloorEventCommand.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/quest/TQuestTask.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/WindowMenuFactory.h"

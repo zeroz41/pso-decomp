@@ -5,7 +5,7 @@
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/network/TradeSession.h"
 #include "pso/network/GuildCardRecord.h"
-#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"

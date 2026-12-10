@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
 #include "pso/network/client_id.h"
 #include "pso/effect/enemy/TObjEneHoldEffect.h"
 #include "pso/ui/window/TWindowCtrl.h"
