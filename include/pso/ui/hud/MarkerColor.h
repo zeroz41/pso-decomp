@@ -16,6 +16,7 @@ public:
     void set_color(NJS_ARGB *src);
     f32 get_alpha();
     void set_alpha(f32 alpha);
+    void clear_marker_color();
 };
 
 LAYOUT_ASSERT(MarkerColor_size, sizeof(MarkerColor) == 0x14);

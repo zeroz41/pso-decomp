@@ -725,7 +725,7 @@ force_active:
   - get_target_id__12CursorTargetFv
   - set_client_id__11CursorOwnerFUs
   - deactivate_action_channel__16LockOnActionSlotFv
-  - clear_marker_color__FP11MarkerColor
+  - clear_marker_color__11MarkerColorFv
   - clear_bodies_collision_flag__FP13CollisionBodyl
   - set_bodies_collision_flag__FP13CollisionBodyl
   - is_body_flag_valid__9TObjColliFlUs

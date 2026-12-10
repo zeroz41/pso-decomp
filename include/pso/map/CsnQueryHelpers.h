@@ -29,13 +29,13 @@ CsnContact::CsnContact() {
     reset();
 }
 
-void init_csn_hit(CsnHit *hit) {
-    hit->hit_mask = 0;
-    hit->contact = csn_query_contacts;
+void CsnHit::init_csn_hit() {
+    hit_mask = 0;
+    contact = csn_query_contacts;
 }
 
 CsnHit::CsnHit() {
-    init_csn_hit(this);
+    init_csn_hit();
 }
 
 WallRayResult::WallRayResult() {

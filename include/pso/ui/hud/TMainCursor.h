@@ -128,7 +128,6 @@ void set_action_channel_active(gc_tag *tag);
 NJS_OBJECT *get_lock_on_cursor_model(void);
 u8 get_target_palette_slot(gc_tag *p);
 u8 get_target_palette_mode(gc_tag *p);
-void clear_marker_color(MarkerColor *marker);
 int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
 

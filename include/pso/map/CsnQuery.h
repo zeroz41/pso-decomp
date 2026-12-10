@@ -80,8 +80,6 @@ s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit);
 struct CsnContact;
 struct CsnHit;
 
-void init_csn_hit(CsnHit *hit);
-
 // A wall polygon prepare_wall_query_polygons copies into the scene buffer,
 // with the vertex array of its model (name inferred).
 struct WallPolygon {
