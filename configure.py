@@ -466,6 +466,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/effect/photon/TPhotonMylla.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # the TAdStorySelectGC ctor reaches each of its .rodata initialisers with its own lis/addi (no shared base): -pool off.
     "pso/ui/frontend/TAdStorySelectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # TObjLight::run_task reaches the forward vector's initialiser with its own lis/addi (no shared base): -pool off.
+    "pso/object/ambient/TObjLight.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # draw_banner_lines reaches each .rodata rectangle group with its own lis/addi (no shared base): -pool off.
+    "pso/ui/frontend/TAdLoadQuestLineGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # place_model_for_mode reaches each .rodata object with its own lis/addi (no shared base): -pool off.
+    "pso/ui/frontend/TAdChrSelPlayerGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # Inline the generated row-position assignment to preserve its two word-pair copies.
     "pso/ui/window/TWindowMenuMainMenu.cpp": {"cflags": _switch(cflags_pso, "-inline noauto,level=1,deferred")},
@@ -807,8 +813,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
-    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor.
-    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor. -pool off: the ctor reaches each .rodata table with its
+    # own lis/addi (no shared base); the unit's other functions compile the same either way.
+    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes", "-pool off")},
     # -opt nolifetimes: run_task.
     "pso/object/switch/TOSwitchAttack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # -opt nolifetimes: prs_decompress.

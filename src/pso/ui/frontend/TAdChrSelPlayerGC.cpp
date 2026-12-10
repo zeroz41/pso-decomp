@@ -75,9 +75,6 @@ void TAdChrSelPlayerGC::init_selection_model(TAdChrSelPlayerGC_layout_mode mode)
     place_model_for_mode(layout_mode);
 }
 
-#pragma push
-#pragma pool_data off
-
 #pragma fp_contract on
 
 void TAdChrSelPlayerGC::place_model_for_mode(TAdChrSelPlayerGC_layout_mode) {
@@ -134,7 +131,6 @@ void TAdChrSelPlayerGC::place_model_for_mode(TAdChrSelPlayerGC_layout_mode) {
 }
 
 #pragma fp_contract reset
-#pragma pop
 
 void TAdChrSelPlayerGC::set_layout_mode(TAdChrSelPlayerGC_layout_mode mode) {
     layout_mode = mode;

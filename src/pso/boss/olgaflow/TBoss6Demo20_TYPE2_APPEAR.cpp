@@ -48,9 +48,6 @@ TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plo
     return new TBoss6Demo20_TYPE2_APPEAR(plot);
 }
 
-#pragma push
-#pragma pool_data off
-
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     BmlResource *archive;
     s32 i;
@@ -84,8 +81,6 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     secondary_frame = 0.0f;
     timer = 0;
 }
-
-#pragma pop
 
 TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
     s32 i;
