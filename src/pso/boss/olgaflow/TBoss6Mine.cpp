@@ -17,8 +17,6 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/player/TObjPlayer.h"
 
-#pragma inline_depth(1)
-
 #include <stddef.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"

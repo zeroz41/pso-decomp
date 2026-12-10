@@ -37,8 +37,6 @@
 #include <ginja/MatrixOps.h>
 #include "pso/item/PhotonBlast.h"
 
-#pragma inline_depth(1)
-
 const char *TPhotonEstlla::class_name = "TPhotonEstlla";
 extern const PhotonLineParams photon_estlla_line_packet_init = {
     { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f

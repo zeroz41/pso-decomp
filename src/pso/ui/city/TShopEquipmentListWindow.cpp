@@ -35,8 +35,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/GameModeQueries.h"
 
-#pragma inline_depth(1)
-
 const char *shop_equipment_list_window_class_name = "TShopEquipmentListWindow";
 
 extern "C" {

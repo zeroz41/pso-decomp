@@ -25,8 +25,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-#pragma inline_depth(1)
-
 const char *level_select_class_name = "TLevelSelect";
 
 s32 game_difficulty_selection;

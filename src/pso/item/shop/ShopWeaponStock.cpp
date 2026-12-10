@@ -20,8 +20,6 @@
 
 #pragma optimization_level 1
 
-#pragma inline_depth(1)
-
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;
 

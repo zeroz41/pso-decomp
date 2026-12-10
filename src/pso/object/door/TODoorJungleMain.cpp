@@ -81,8 +81,6 @@ const char *TODoorJungleMain::class_name = "TODoorJungleMain";
 
 s32 is_any_player_near(TObjBase *door);
 
-#pragma inline_depth(1)
-
 BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;

@@ -21,8 +21,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
-#pragma inline_depth(1)
-
 TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjAction *owner) : TObjColli(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);

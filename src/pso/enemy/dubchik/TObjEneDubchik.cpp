@@ -71,8 +71,6 @@ NJS_OBJECT *lbl_805D509C;
 NJS_OBJECT *lbl_805D50A0;
 TBreakUpMdlData *breakup_model_ptr;
 
-#pragma inline_depth(1)
-
 extern "C" {
 
 // What get_battle_stats_params / get_battle_attack_params / get_battle_resistance_params / get_battle_movement_params

@@ -84,7 +84,6 @@
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningHorn.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningWing.h"
-#pragma inline_depth(1)
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/ActorCollision.h"

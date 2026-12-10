@@ -40,8 +40,6 @@
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-
 s32 entity_table_count;
 s32 registered_player_count;
 s32 registered_enemy_count;

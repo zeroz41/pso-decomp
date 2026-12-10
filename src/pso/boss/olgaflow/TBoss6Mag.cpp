@@ -53,7 +53,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
 #include "fused.h"
-#pragma inline_depth(1)
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { { 555, -1 }, { 556, -1 }, { 537, -1 }, { 542, 0 } };

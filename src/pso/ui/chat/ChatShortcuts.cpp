@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "types.h"
 #include "pso/ui/chat/ChatShortcuts.h"
@@ -15,8 +14,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/chat/ChatShortcuts.h"
-
-#pragma inline_depth(1)
 
 char *get_chat_shortcut_text(s32 *text) {
     return (char *)text;

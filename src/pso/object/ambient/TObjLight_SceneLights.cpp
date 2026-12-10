@@ -31,8 +31,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-
 // The GX light id of each point light slot.
 int light_type_id_table[3] = { 2, 3, 4 };
 TObjLightSceneLightState scene_light_state;

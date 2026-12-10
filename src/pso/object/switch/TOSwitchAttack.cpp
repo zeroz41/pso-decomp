@@ -29,7 +29,6 @@
 
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
-#pragma inline_depth(1)
 
 TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = switch_attack_name;

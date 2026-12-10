@@ -10,7 +10,6 @@
 #include "pso/system/memory.h"
 #include "pso/boss/olgaflow/TBoss6Zanzo.h"
 
-#pragma inline_depth(1)
 const char *TBoss6Zanzo::name = "TBoss6Zanzo";
 
 TBoss6Zanzo *TBoss6Zanzo::create(TObject *parent, s32 points, s32 frames) {

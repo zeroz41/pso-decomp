@@ -51,8 +51,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/player/PlayerClassFlags.h"
 
-#pragma inline_depth(1)
-
 const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 
 HelpItemLayout TWindowHelpItem::item_layout_entries = {

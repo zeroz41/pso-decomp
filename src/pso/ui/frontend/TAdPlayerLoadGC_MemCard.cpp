@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/system/data/pso_date.h"
 #include "pso/system/save/CardFileInfo.h"
@@ -23,7 +22,6 @@
 #include "dolphin/os/OSReset.h"
 #include "dolphin/os/OSTime.h"
 #include <dolphin/vi.h>
-#pragma inline_depth(1)
 
 u32 card_slot_state_flags;
 s32 lbl_805D5E34;

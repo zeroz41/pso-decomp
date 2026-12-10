@@ -17,8 +17,6 @@
 #include "ArrayCount.h"
 #include "pso/system/KeyboardKey.h"
 
-#pragma inline_depth(1)
-
 const u32 input_button_mask_table[14] = {
     BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,
     BUTTON_STICK_DOWN,  BUTTON_STICK_LEFT,   BUTTON_STICK_RIGHT, BUTTON_CSTICK_UP, BUTTON_CSTICK_DOWN,

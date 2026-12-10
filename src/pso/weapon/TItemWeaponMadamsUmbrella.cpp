@@ -7,8 +7,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma inline_depth(1)
-
 TItem *TItemWeaponMadamsUmbrella::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMadamsUmbrella(tl_05, item);

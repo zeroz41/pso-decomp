@@ -34,8 +34,6 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-
 CollisionBody TBoss1DragonColli_sphere_chain_desc = {
     { 0.0f, 0.0f, 0.0f },
     25.0f,

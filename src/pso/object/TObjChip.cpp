@@ -21,7 +21,6 @@
 #include <ginja/DebugFont.h>
 #include "pso/object/TObjChip.h"
 
-#pragma inline_depth(1)
 extern "C" {
 
 const char *obj_chip_class_name_ptr = "TObjChip";

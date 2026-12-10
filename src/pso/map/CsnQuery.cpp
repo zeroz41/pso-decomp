@@ -16,8 +16,6 @@
 #include <ginja/DebugFont.h>
 #include "fused.h"
 
-#pragma inline_depth(1)
-
 LAYOUT_ASSERT(WallPolygonSize, sizeof(WallPolygon) == 0x28);
 
 CsnGroup **scene_collision_data;
