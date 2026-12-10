@@ -77,7 +77,6 @@
 
 #include "pso/render/psoLoadTexture.h"
 
-
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
 #include "pso/render/TFadeBase.h"
