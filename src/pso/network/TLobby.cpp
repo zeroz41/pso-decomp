@@ -113,7 +113,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/network/TLobbyHelperDecls.h"
 
 // Entry values of the lobby menus (TLobby_warp_menu_window, then the team and transport menus it opens),
 // named after the entry texts (TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM, _TRANSPORT and _CHANGE_MARKER, _JOIN_A_TEAM and

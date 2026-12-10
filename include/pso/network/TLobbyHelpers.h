@@ -25,7 +25,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
-#include "pso/network/TLobbyHelperDecls.h"
+#include "pso/network/TLobby.h"
 #include "pso/network/TDialCut.h"
 #include "pso/system/TextGroup.h"
 
