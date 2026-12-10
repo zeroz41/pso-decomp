@@ -622,7 +622,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/city/TShopArmorListWindow.cpp": {"mw_version": "GC/2.0"},
     "pso/ui/city/TShopEquipmentListWindow.cpp": {"mw_version": "GC/2.0"},
     "pso/weapon/shoot/TItemShoot.cpp": {"mw_version": "GC/2.0"},
-    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"mw_version": "GC/2.0"},
+    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
     # pooled.
@@ -783,7 +783,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/effect/particle/ParticleResources.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/beast/TObjEneBeast.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/dimedian/TObjEneDimedian.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/lappy/TObjEneLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/shark/TObjEneShark.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
