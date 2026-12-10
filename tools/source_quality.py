@@ -3444,7 +3444,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/player/PhotonBlastResults.cpp": "431 432",
             "src/pso/player/PlayerTrapCounts.cpp": "140",
             "src/pso/player/TObjPlayer.cpp": "1214 1597 2124 4041 4491 4519 6238 6248",
-            "src/pso/player/TObjPlayerActions.cpp": "4307 4323",
+            "src/pso/player/TObjPlayerActions.cpp": "4303 4319",
             "src/pso/player/TObjPlayerTechniqueLevels.cpp": "124",
             "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
             "src/pso/player/TPlayerBattleCtrl4P.cpp": "258 853",
