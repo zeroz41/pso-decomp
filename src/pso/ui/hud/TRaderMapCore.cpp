@@ -2,7 +2,6 @@
 #include <ginja/DebugFont.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/memory.h"
-#include "pso/camera/RadarMapViewState.h"
 #include "pso/system/BmlAccessors.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
