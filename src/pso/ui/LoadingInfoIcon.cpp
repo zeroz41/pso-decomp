@@ -2,7 +2,7 @@
 #include <ginja/ProjectedColorDraw.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/ui/UISprite.h"
+#include "pso/render/GinjaUvScroll.h"
 #include <ginja/GvmTextureArchive.h>
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/ResourceFile.h"

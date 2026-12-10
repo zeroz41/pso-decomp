@@ -1,5 +1,4 @@
 #include <dolphin/os/OSCache.h>
-#include "pso/ui/UISprite.h"
 #include "types.h"
 #include "pso/render/GinjaUvScroll.h"
 #include <ginja/GinjaModel.h>

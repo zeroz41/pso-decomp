@@ -18,7 +18,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/ui/UISprite.h"
+#include "pso/render/GinjaUvScroll.h"
 #include "pso/system/BmlResource.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorWaveEvents.h"
