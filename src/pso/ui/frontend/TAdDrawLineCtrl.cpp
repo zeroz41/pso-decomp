@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#include "pso/ui/frontend/DrawLineResource.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"

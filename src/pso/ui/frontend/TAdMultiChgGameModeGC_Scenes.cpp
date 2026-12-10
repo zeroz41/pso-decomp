@@ -34,7 +34,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
-#include "pso/ui/frontend/DrawLineResource.h"
+#include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/frontend/TAdChrSelSlotGC.h"

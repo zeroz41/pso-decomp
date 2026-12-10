@@ -5,7 +5,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/quest/TQuestTask.h"
-#include "pso/ui/frontend/DrawLineResource.h"
+#include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "types.h"
