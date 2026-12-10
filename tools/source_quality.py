@@ -3425,7 +3425,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/item/TItemData.cpp": "159 549",
             "src/pso/item/item_create.cpp": "1141",
             "src/pso/item/shop/ShopWeaponStock.cpp": "360",
-            "src/pso/network/TLobby.cpp": "365 2033",
+            "src/pso/network/TLobby.cpp": "362 2030",
             "src/pso/network/TLobbyAutoReply.cpp": "25",
             "src/pso/network/TradeItemList.cpp": "435 1091",
             "src/pso/network/protocol/subcommand_validation_actions.cpp": "8 36 40 44 48 52 67 77 84 88 114 118 122 126",

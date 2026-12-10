@@ -268,10 +268,7 @@ void TLobby::open_scroll_text_window(const char *text) {
 }
 
 void TLobby::render() {
-    {
-        (void)(get_card_load_sequence_state());
-        return;
-    }
+    get_card_load_sequence_state();
 }
 
 // C5: the server's player records for the lobby.
