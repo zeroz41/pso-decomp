@@ -3,7 +3,6 @@
 #include <stddef.h>
 #include "pso/map/FloorPopulation.h"
 
-#include "pso/map/ChallengeEnemySet.h"
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include "pso/map/MapSetData.h"
