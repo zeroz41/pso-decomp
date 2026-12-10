@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/player/PlayerClassStats.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/player/WeaponSpecialEffects.h"

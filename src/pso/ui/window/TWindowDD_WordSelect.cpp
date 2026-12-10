@@ -1,5 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma defer_codegen off
 #include "pso/ui/window/WordSelectMessage.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "types.h"

@@ -476,7 +476,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # Inline the generated row-position assignment to preserve its two word-pair copies.
     "pso/ui/window/TWindowMenuMainMenu.cpp": {"cflags": _switch(cflags_pso, "-inline noauto,level=1,deferred")},
     # ws_data_load reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on", "-pool off")},
     # get_viewport_offset reaches each of its three .rodata viewport tables with its own lis/addi
     # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
     "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -546,11 +546,14 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
     # (TOBJECT_OUT_OF_LINE_HELPERS). So do TBoss5Gryphon, TBoss6Zanzo, TObjChip, TParticleEmit, TODoorLabo,
     # LobbyGoGoBall, TAdPlayerLoadGC_MemCard, TCameraCtrl, TObjEneGyaranzo and TObjEneRecobox, listed with their other
-    # switches. TSetManager, TQuestListChallenge, TUdpSocket, ChatShortcuts, TObjResultWin and TAdPlayerLoadGC_MemCard
-    # are not deferred (see the files built without deferred code generation below).
+    # switches. TSetManager, TQuestListChallenge, TUdpSocket, ChatShortcuts, TObjResultWin, TAdPlayerLoadGC_MemCard,
+    # TObjPlayerActions, TObjPlayerAccessors and TWindowDD_WordSelect are not deferred (see the files built without
+    # deferred code generation below).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    # Not deferred, except for the stretch the file turns on with `#pragma defer_codegen on`.
+    "pso/player/TObjPlayerAccessors.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TBoss4Zanzo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},

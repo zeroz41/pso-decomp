@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/player/PlayerRequirementStats.h"
@@ -68,8 +67,6 @@
 #include "pso/player/InventoryItemList.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma inline_depth(1)
 
 void TObjPlayer::get_pos(Vec *out) {
     this->get_anim_node_position(58, out);
