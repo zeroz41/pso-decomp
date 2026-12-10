@@ -3481,7 +3481,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TWindowKeyBoardHard.cpp": "636 646",
             "src/pso/ui/window/TWindowMessagePage.cpp": "74",
             "src/pso/ui/window/TWindowSubItem.cpp": "676",
-            "src/pso/weapon/shoot/TItemShoot.cpp": "149",
+            "src/pso/weapon/shoot/TItemShoot.cpp": "144",
         },
         "int-valued ?: in an int function: CW emits cntlzw; srwi 5 for it, a returned test goes through bool (rlwinm)": {
             "src/pso/network/NetworkSettings.cpp": "45 123",

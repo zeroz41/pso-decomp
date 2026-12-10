@@ -14,6 +14,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
+#include "pso/ui/Language.h"
 
 // The select screen's text textures, English set then Japanese set. inferred: names from the f256_selectgamen_*
 // texture files they list; load_select_gamen_texture picks a set by current_language (0 = Japanese).
@@ -31,7 +32,6 @@ static NJS_TEXLIST select_gamen_texture_list = { select_gamen_texture_names, 2 }
 const char *TAdSelectTxtGC::class_name = "TAdSelectTxtGC";
 
 NJS_TEXLIST *ad_select_text_texture_handle;
-extern const s32 current_language;
 
 void load_select_gamen_texture() {
     update_menu_cursor();

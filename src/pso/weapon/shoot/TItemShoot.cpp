@@ -32,12 +32,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/MatrixStack.h>
-
-// The task layers (TMainTask.h), tl_07 read-only: the gun shot's constructor
-// loads tl_07 ahead of the last store of its star-light parameter copy, which
-// CodeWarrior only does for a const object.
-extern TObject *tl_05;
-extern TObject *const tl_07;
+#include "pso/system/task/TMainTask.h"
 
 const char *TItemShoot::class_name = "TItemShoot";
 const char *TItemShootModel::class_name = "TItemShootModel";

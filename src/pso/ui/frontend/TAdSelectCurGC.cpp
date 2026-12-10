@@ -19,6 +19,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
+#include "pso/ui/Language.h"
 
 static const f32 cursor_end_cap_width = 16.0f;
 static const f32 cursor_end_caps_width = 32.0f;
@@ -31,9 +32,6 @@ NJS_TEXNAME select_cursor_texture_entry = { "f256_ad", 0, NULL };
 NJS_TEXLIST select_cursor_texture_list = { &select_cursor_texture_entry, 1 };
 const char *TAdSelectCurGC::name = "TAdSelectCurGC";
 NJS_TEXLIST *menu_selection_cursor_texture_list;
-
-// Read once: the language cannot change while the texture loads.
-extern const s32 current_language;
 
 void TAdSelectCurGC::set_draw_depth(f32 depth) {
     draw_depth = depth;

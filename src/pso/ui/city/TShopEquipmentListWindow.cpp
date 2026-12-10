@@ -34,12 +34,9 @@
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/network/client_id.h"
 
 const char *shop_equipment_list_window_class_name = "TShopEquipmentListWindow";
-
-extern "C" {
-extern const s32 local_client_id;
-}
 
 int get_shop_weapon_stock_count(int slot) {
     return shop_weapon_stock_counts[slot];

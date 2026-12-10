@@ -34,8 +34,6 @@ struct NJS_OBJECT;
 extern const f32 re2_flower_node_point0_y;
 extern const f32 re2_flower_node_point1_y;
 extern const f32 re2_flower_draw_scale;
-// The flower's movement parameters (TObjEneRe2Flower.cpp); its draw functions never reassign the pointer.
-extern BattleMovementParams *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
     GinjaTextureState *save8;

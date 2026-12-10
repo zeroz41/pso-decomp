@@ -91,6 +91,7 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
 void load_re2_flower_resources(void);
 
 struct NpcAnimationBinding;
+union BattleMovementParams;
 struct TObjMotionAction;
 
 // The flower's shared tables and literals. FlowerRe2Data.cpp defines the names, the binding, the
@@ -114,6 +115,8 @@ extern const u32 re2_flower_stats_param_ids[3];
 extern const u32 re2_flower_attack_param_ids[3];
 extern const u32 re2_flower_resistance_param_ids[3];
 extern const u32 re2_flower_movement_param_ids[3];
+// The movement block of the current variant (set by the constructor).
+extern BattleMovementParams *re2_flower_movement_params;
 // The curse's hit on a target that is not a player.
 extern const DirectAttackPayload flower_curse_attack[1];
 

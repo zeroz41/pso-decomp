@@ -34,12 +34,9 @@
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/ItemType.h"
+#include "pso/network/client_id.h"
 
-extern "C" {
 const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
-// This unit sees the local client id as const: its load is scheduled across the item copies.
-extern const s32 local_client_id;
-}
 
 TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
     : TShopWindowBase(parent) {

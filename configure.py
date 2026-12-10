@@ -609,6 +609,20 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # last store only under 2.0; every other function of the unit compiles the same.
     "pso/boss/derolle/TBoss2DeRolLe.cpp": {"mw_version": "GC/2.0"},
     "pso/effect/TEffIndirectCtrl.cpp": {"mw_version": "GC/2.0"},
+    # GC/2.0: each of these loads a global (current_language, local_client_id, tl_07,
+    # re2_flower_movement_params) above the last store of an expanded struct copy; 2.6 does that only
+    # for a const object, 2.0 for the real non-const declaration. Every function of each unit
+    # compiles the same under 2.0.
+    "pso/ui/frontend/TAdSelectCurGC.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/frontend/TAdSelectTxtGC.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/frontend/TAdChrSelSlotGC.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/frontend/TAdTitleGC.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/frontend/TAdMultiPlayerNoGC.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/frontend/TTitle.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/city/TShopArmorListWindow.cpp": {"mw_version": "GC/2.0"},
+    "pso/ui/city/TShopEquipmentListWindow.cpp": {"mw_version": "GC/2.0"},
+    "pso/weapon/shoot/TItemShoot.cpp": {"mw_version": "GC/2.0"},
+    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"mw_version": "GC/2.0"},
     "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
     # pooled.
