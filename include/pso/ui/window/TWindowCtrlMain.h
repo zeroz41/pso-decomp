@@ -3,12 +3,27 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/WindowControlState.h"
+#include <stddef.h>
 
 extern f32 window_depth_order_cursor;
 
 struct TWindowCtrlScreen;
 class TWindowCtrlSub;
+
+struct WindowControlState {
+    void init();
+    TObject *window_root; // per-viewport parent of the window tasks (TWindowCtrlMain ct; rendered by TWindowCtrlScreen)
+    s32 fill_color;       // packed colour drawn over the whole screen (death tint, scene fades)
+    f32 backdrop_alpha;   // fades in while the view is smaller than the screen
+    f32 left;             // the view rectangle the windows are kept inside; the whole screen when unset
+    f32 top;
+    f32 right;
+    f32 bottom;
+};
+
+LAYOUT_ASSERT(WindowControlState_size, sizeof(WindowControlState) == 0x1C);
+LAYOUT_ASSERT(WindowControlState_left, offsetof(WindowControlState, left) == 0xC);
+LAYOUT_ASSERT(WindowControlState_bottom, offsetof(WindowControlState, bottom) == 0x18);
 
 struct TWindowCtrlMain : public TObject {
     static const char *class_name;
@@ -45,6 +60,7 @@ struct TWindowCtrlMain : public TObject {
 
 LAYOUT_ASSERT(TWindowCtrlMain_size, sizeof(TWindowCtrlMain) == 0x1C);
 
+WindowControlState *get_window_control_state(s32 viewport_index);
 s32 get_viewport_fill_color(s32 viewport_index);
 TObject *get_main_window_root(void);
 TObject *get_clip_out_window_root(void);

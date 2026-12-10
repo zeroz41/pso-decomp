@@ -19,7 +19,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/ChatBalloonOverlap.h"
-#include "pso/ui/window/WindowControlState.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
