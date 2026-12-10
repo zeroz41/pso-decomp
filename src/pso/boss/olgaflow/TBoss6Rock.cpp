@@ -6,7 +6,6 @@
 #include "types.h"
 #include <stdlib.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/boss/olgaflow/Boss6Type2Data.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"

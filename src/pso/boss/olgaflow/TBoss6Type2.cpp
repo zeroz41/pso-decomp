@@ -15,7 +15,6 @@
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/boss/olgaflow/OlgaFlowActions.h"
-#include "pso/boss/olgaflow/TBoss6Type2BattleAction.h"
 #include <stddef.h>
 #include "pso/boss/olgaflow/TBoss6EffHyoui.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -31,7 +30,6 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
-#include "pso/boss/olgaflow/Boss6Type2Data.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6SwordWave.h"
 #include "pso/enemy/dd/TObjEneDD.h"
