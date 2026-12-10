@@ -102,7 +102,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
     slot = player->find_palette_lockon_slot();
     if (slot == 0)
         return 0;
-    if (get_cursor_palette_mode(slot) != ACTION_PALETTE_MODE_ATTACK)
+    if (slot->get_cursor_palette_mode() != ACTION_PALETTE_MODE_ATTACK)
         return 0;
     lock_range = slot->lock_range;
     horizontal_cone_cos = slot->horizontal_cone_cos;

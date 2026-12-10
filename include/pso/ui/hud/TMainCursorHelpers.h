@@ -304,8 +304,8 @@ inline u8 LockOnActionSlot::get_palette_slot() {
     return get_action_palette_tag_slot(&palette_tag);
 }
 
-SHARED_INLINE u8 get_cursor_palette_mode(LockOnActionSlot *slot) {
-    return get_action_palette_tag_mode(&slot->palette_tag);
+SHARED_INLINE u8 LockOnActionSlot::get_cursor_palette_mode() {
+    return get_action_palette_tag_mode(&palette_tag);
 }
 
 inline s16 ActionPriorityEntry::get_index() {

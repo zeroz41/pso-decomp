@@ -140,6 +140,7 @@ public:
     s32 get_body_exclude_mask();
     int is_active();
     u8 get_palette_slot();
+    u8 get_cursor_palette_mode();
     s32 get_body_include_mask();
     s32 get_actor_exclude_mask();
     s32 get_actor_include_mask();

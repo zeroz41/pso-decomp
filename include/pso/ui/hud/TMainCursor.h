@@ -116,7 +116,6 @@ s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
 void set_cursor_palette_slot(gc_tag *tag, u8 slot);
 void set_cursor_palette_mode(gc_tag *tag, u8 mode);
-u8 get_cursor_palette_mode(LockOnActionSlot *slot);
 void load_target_cursor_models(void);
 void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);

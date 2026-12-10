@@ -213,7 +213,7 @@ void TLockOnCursor::render() {
                     if (o != NULL) {
                         body = &o->bodies[p->flag];
                         if (body != NULL) {
-                            renderSecondaryCursor(body, (s32)get_cursor_palette_mode(c), (s32)c->get_palette_slot());
+                            renderSecondaryCursor(body, (s32)c->get_cursor_palette_mode(), (s32)c->get_palette_slot());
                         }
                     }
                 }
@@ -304,7 +304,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
         if (mode == PUBLISH_SKIP) {
             continue;
         }
-        if (get_cursor_palette_mode(sub) == ACTION_PALETTE_MODE_INTERACT) {
+        if (sub->get_cursor_palette_mode() == ACTION_PALETTE_MODE_INTERACT) {
             if (mode == PUBLISH_SECONDARY) {
                 continue;
             }
@@ -326,12 +326,12 @@ void TLockOnCursor::publish_target_list(s32 slot) {
             if (!ent->test_body_flag(item->flag, get_target_id())) {
                 list = selection.get_target();
                 list->set_entity_id(item->id);
-                set_cursor_palette_mode(&list->palette_tag, get_cursor_palette_mode(sub));
+                set_cursor_palette_mode(&list->palette_tag, sub->get_cursor_palette_mode());
                 set_cursor_palette_slot(&list->palette_tag, sub->get_palette_slot());
                 list->set_target_id(item->flag);
                 if (!selection.is_cursor_on_target() && !cur->is_excluded()) {
                     TMainCursor *cursor = new TMainCursor(tl_loc_end, item->id, item->flag,
-                                                          (action_palette_mode)get_cursor_palette_mode(sub),
+                                                          (action_palette_mode)sub->get_cursor_palette_mode(),
                                                           (s32)sub->get_palette_slot(), get_target_id(), part->radius);
                     if (cursor != NULL) {
                         cursor->refresh_target_marker();
@@ -651,7 +651,7 @@ LockOnActionSlot *TLockOnCursor::find_by_palette_tag(s16 mode, s16 tag_slot) {
     i = 0;
     slot = action_slots;
     do {
-        if ((mode == (s32)get_cursor_palette_mode(slot)) && (tag_slot == (s32)slot->get_palette_slot()) &&
+        if ((mode == (s32)slot->get_cursor_palette_mode()) && (tag_slot == (s32)slot->get_palette_slot()) &&
             (slot->is_active() != 0)) {
             return slot;
         }
