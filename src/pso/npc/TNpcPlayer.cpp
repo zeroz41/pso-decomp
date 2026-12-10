@@ -2098,7 +2098,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     range *= range;
     for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
-        if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
+        if (!is_active(actor) || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
         }
         for (c = 0; c < actor->body_count; c++) {
