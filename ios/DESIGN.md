@@ -22,12 +22,18 @@ Instead, the iOS port uses **static recompilation via `gcn-recomp` guided by `ps
    - PSO uses Factor 5's **MusyX** DSP microcode (`dspSlave`, `0x19E0` bytes, `ucode_hash = 0x4E8A8B21`, init vector `0x10`, resume vector `0x30`), rather than Nintendo's AX or JAudio.
    - `dsp_hle.cpp` detects MusyX by ucode hash/geometry, answers the boot/resume handshake (`DSP_INIT` `0xDCD10000` / `DSP_RESUME` `0xDCD10001`), processes `0xBABE0000` command lists, and returns `DSP_YIELD` (`0xDCD10002`) interrupts so MusyX's AI DMA callback loop and `TLobby::wait_for_sound_init()` advance without stalling.
    - CoreAudio (`RemoteIO` 48 kHz stereo output) drives audio playback on iOS.
-5. **OpenGL ES 3.0 GX Renderer & Full-Screen Aspect Adaptation (`gx/render_gl.cpp`)**:
-   - iOS & iOS Simulator (`arm64-ios-simulator`) provide native `EAGLContext(api: .openGLES3)` backed by `CAEAGLLayer`, matching `gcn-recomp`'s existing `GCN_GL_ES` + `GCN_GL_ES30` shader/TEV pipeline.
+5. **Native Metal GX Renderer & Full-Screen Aspect Adaptation (`gx/render_metal.mm`, `gx/shadergen_metal.mm`, `PSOMetalView.swift`)**:
+   - Uses native `CAMetalLayer` and Metal Shading Language (MSL) TEV/vertex shader generation (`MTLDepthClipModeClamp` / `MTLDepthClipModeClip` per draw), running hardware-accelerated on iPhone/iPad and iOS Simulator without OpenGL ES.
    - `render_set_aspect_mode(int mode)` supports:
-     - `0` **Full-Screen Adaptive Widescreen (Default)**: fills 100% of the display (`glViewport(0, 0, g_win_w, g_win_h)`) with zero letterboxing, while dynamically scaling perspective `proj[0]` by `(4/3) / (win_w / win_h)` so 3D characters and environments render with true proportions on any aspect ratio.
+     - `0` **Full-Screen Adaptive Widescreen (Default)**: fills 100% of the drawable while scaling both perspective projections and non-fullscreen-fade orthographic projections + partial scissors cleanly (`4:3` reference proportions without stretching).
      - `1` **Full-Screen Stretch**: fills 100% of display without projection scaling.
      - `2` **Classic 4:3**: centered 4:3 letterboxed/pillarboxed output.
+6. **FMV Opening Movie Playback (`recomp/rel_symbols/movie.txt`, `hw/vi.cpp`)**:
+   - Recompiles `movie.rel` and supports direct CPU XFB YUYV-to-RGBA scanout (`CmdType::PresentXfb`) in 4:3 framing with per-XFB-address FNV-1a signature tracking so returning from movies back to GX never flashes stale frames.
+7. **Host RTC Time Base, Calendar Prompt Fix & App Lifecycle Hardening**:
+   - `boot.cpp` seeds the PowerPC Time Base from `exi.cpp`'s `rtc_now()` so `OSGetTime()` / `OSTicksToCalendarTime()` show local wall-clock time instead of `01/01/2000`.
+   - `recomp/patches.txt` keeps **YES** on PSO's Calendar confirmation prompt from triggering `OSResetSystem` mid-setup, while `PSOViewController` surfaces an interactive reset alert for intentional resets (e.g., License Declined / Quit Game).
+   - `PSOViewController` pauses and drains in-flight Metal command buffers (`pso_ios_set_paused` / `gx::render_wait_idle`) on `willResignActive` / `didEnterBackground`, and optional `PSO_BUNDLE_ISO=ON` embeds the user-provided disc image cleanly at build time.
 
 ---
 

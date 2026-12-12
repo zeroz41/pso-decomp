@@ -25,6 +25,8 @@ gcn_add_game(
 
 if(GCN_IOS AND GCN_HAVE_GAME_ISO)
   option(PSO_BUNDLE_ISO "Embed the disc image inside pso_ios.app for self-contained personal builds" ON)
+  set(PSO_BUNDLE_ID "com.psodecomp.psoios" CACHE STRING "iOS application bundle identifier")
+  set(PSO_DEVELOPMENT_TEAM "" CACHE STRING "Apple Developer Team ID for physical iOS device signing")
   set(IOS_APP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/app)
   set(IOS_SOURCES
     ${GCN_CORE_SOURCES}
@@ -92,7 +94,7 @@ if(GCN_IOS AND GCN_HAVE_GAME_ISO)
   set_target_properties(pso_ios PROPERTIES
     OUTPUT_NAME pso_ios
     XCODE_ATTRIBUTE_INFOPLIST_FILE "${CMAKE_CURRENT_BINARY_DIR}/ios/Info.plist"
-    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.psodecomp.psoios"
+    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${PSO_BUNDLE_ID}"
     XCODE_ATTRIBUTE_SWIFT_OBJC_BRIDGING_HEADER "${IOS_APP_DIR}/PSOBridge.h"
     XCODE_ATTRIBUTE_SWIFT_VERSION "5.0"
     XCODE_ATTRIBUTE_CLANG_ENABLE_OBJC_ARC "YES"
@@ -100,4 +102,10 @@ if(GCN_IOS AND GCN_HAVE_GAME_ISO)
     XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "16.0"
     XCODE_ATTRIBUTE_ENABLE_BITCODE "NO"
   )
+  if(PSO_DEVELOPMENT_TEAM)
+    set_target_properties(pso_ios PROPERTIES
+      XCODE_ATTRIBUTE_DEVELOPMENT_TEAM "${PSO_DEVELOPMENT_TEAM}"
+      XCODE_ATTRIBUTE_CODE_SIGN_STYLE "Automatic"
+    )
+  endif()
 endif()
