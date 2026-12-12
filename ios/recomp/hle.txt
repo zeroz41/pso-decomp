@@ -1,0 +1,6 @@
+# Functions replaced by gcn-recomp runtime implementations (hle_<name>)
+OSSaveContext
+OSLoadContext
+OSReport
+OSPanic
+OSResetSystem

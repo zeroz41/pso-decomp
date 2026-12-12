@@ -1,0 +1,4 @@
+# Backward branches where guest spins waiting for an interrupt
+8037536C SelectThread_inner   # while (RunQueueBits == 0) with interrupts enabled
+8037537C SelectThread_outer   # while (RunQueueBits == 0) recheck after OSDisableInterrupts
+803BE5F0 salInitDsp           # while (!salDspInitIsDone)
