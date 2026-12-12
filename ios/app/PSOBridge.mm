@@ -2,22 +2,21 @@
 
 #include "runtime.h"
 #include "platform.h"
+#include "input_script.h"
 #include "hw/pad.h"
 #include "gx/render.h"
 #include "gx/render_gl.h"
-#include "gx/gl.h"
 
 #import <Foundation/Foundation.h>
-#import <OpenGLES/EAGL.h>
-#import <OpenGLES/EAGLDrawable.h>
+#import <Metal/Metal.h>
 #import <QuartzCore/QuartzCore.h>
 #include <os/log.h>
 
 #include <atomic>
 #include <chrono>
+#include <csignal>
 #include <cstdio>
 #include <cstring>
-#include <dlfcn.h>
 #include <mutex>
 #include <pthread.h>
 #include <string>
@@ -73,111 +72,110 @@ void start_log(const std::string &dir) {
     pthread_detach(t);
 }
 
-void *ios_gl_proc(const char *name) {
-    return dlsym(RTLD_DEFAULT, name);
-}
-
 std::atomic<bool> g_started{false};
+std::atomic<bool> g_paused{false};
 std::atomic<bool> g_needs_resize{false};
 std::atomic<int> g_pending_w{0}, g_pending_h{0};
 std::atomic<uint32_t> g_frames_presented{0};
 std::atomic<float> g_current_fps{0.0f};
 
 std::mutex g_pad_mutex;
+std::mutex g_render_exec_mutex;
 PadState g_pad_state;
 
-CAEAGLLayer *g_layer = nil;
-EAGLContext *g_ctx = nil;
-GLuint g_display_fbo = 0;
-GLuint g_display_color_rb = 0;
+CAMetalLayer *g_layer = nil;
 std::string g_iso_path;
+PSOResetCallback g_reset_callback = nullptr;
+dispatch_semaphore_t g_reset_sem = nil;
 
-void allocate_drawable_storage(int fallbackW, int fallbackH) {
-    glBindFramebuffer(GL_FRAMEBUFFER, g_display_fbo);
-    glBindRenderbuffer(GL_RENDERBUFFER, g_display_color_rb);
-    [g_ctx renderbufferStorage:GL_RENDERBUFFER fromDrawable:g_layer];
-    GLint rw = 0, rh = 0;
-    glGetRenderbufferParameteriv(GL_RENDERBUFFER, GL_RENDERBUFFER_WIDTH, &rw);
-    glGetRenderbufferParameteriv(GL_RENDERBUFFER, GL_RENDERBUFFER_HEIGHT, &rh);
-    if (rw <= 0) rw = fallbackW;
-    if (rh <= 0) rh = fallbackH;
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, g_display_color_rb);
-    GLenum st = glCheckFramebufferStatus(GL_FRAMEBUFFER);
-    if (st != GL_FRAMEBUFFER_COMPLETE) {
-        fprintf(stderr, "[ios] display FBO incomplete: 0x%X (%dx%d)\n", st, rw, rh);
+void on_ios_fault(const void *addr, int sig) {
+    const uintptr_t uaddr = (uintptr_t)addr;
+    const uintptr_t ubase = (uintptr_t)g_mem;
+    if (g_mem && uaddr >= ubase && uaddr - ubase < 0x100000000ULL) {
+        fprintf(stderr, "[ios] FAULT sig=%d host=%p guest=0x%08llX\n",
+                sig, addr, (unsigned long long)(uaddr - ubase));
     } else {
-        fprintf(stderr, "[ios] display surface %dx%d\n", rw, rh);
+        fprintf(stderr, "[ios] FAULT sig=%d addr=%p\n", sig, addr);
     }
-    gx::render_set_window_size(rw, rh);
+    plat_backtrace_print();
+    fflush(stderr);
+    if (g_log_file) fflush(g_log_file);
+    signal(sig, SIG_DFL);
+    raise(sig);
 }
 
 void *render_thread_main(void *) {
     @autoreleasepool {
         plat_thread_role(ThreadRole::RenderMain, "PSO Render");
 
-        g_ctx = [[EAGLContext alloc] initWithAPI:kEAGLRenderingAPIOpenGLES3];
-        if (!g_ctx || ![EAGLContext setCurrentContext:g_ctx]) {
-            fprintf(stderr, "[ios] FATAL: failed to create EAGLContext OpenGL ES 3.0\n");
-            return nullptr;
-        }
+        if (const char *l = getenv("GCN_LOG")) log_enable_list(l);
+        input_script_init();
 
-        const int glver = gl_load_with(ios_gl_proc);
-        fprintf(stderr, "[ios] GL loaded version=%d (min=%d) %s / %s\n",
-                glver, GCN_GL_VERSION_MIN,
-                (const char *)glGetString(GL_VERSION),
-                (const char *)glGetString(GL_RENDERER));
-
-        glGenFramebuffers(1, &g_display_fbo);
-        glGenRenderbuffers(1, &g_display_color_rb);
-        allocate_drawable_storage(g_pending_w.load(), g_pending_h.load());
-
-        glBindFramebuffer(GL_FRAMEBUFFER, g_display_fbo);
-        glClearColor(0.02f, 0.04f, 0.08f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-        glBindRenderbuffer(GL_RENDERBUFFER, g_display_color_rb);
-        [g_ctx presentRenderbuffer:GL_RENDERBUFFER];
+        const int initW = g_pending_w.load();
+        const int initH = g_pending_h.load();
+        gx::render_set_metal_layer((__bridge void *)g_layer);
+        gx::render_set_window_size(initW, initH);
+        gx::render_set_aspect_mode(0);  // Full-Screen Adaptive Widescreen by default
 
         const std::string dir = docs_dir();
         static std::string save_dir = dir;
         g_save_dir = save_dir.c_str();
 
-        const char *glRenderer = (const char *)glGetString(GL_RENDERER);
-        const int internalScale = (glRenderer && strstr(glRenderer, "Software")) ? 1 : 2;
-        static std::string shader_cache = dir + "/shaders.bin";
-        gx::render_set_shader_cache(shader_cache.c_str());
-        gx::render_set_output_fbo(g_display_fbo);
-        gx::render_set_aspect_mode(0);  // Full-Screen Adaptive Widescreen by default
-        gx::render_init(internalScale);
+        gx::render_init(2);
 
         mem_init();
+        plat_install_crash_handlers(nullptr, on_ios_fault);
         timing_init();
         if (!audio_open()) {
             fprintf(stderr, "[ios] audio unavailable; continuing without sound\n");
         }
 
+        set_reset_handler([](uint32_t kind, uint32_t code) {
+            fprintf(stderr, "[ios] guest requested console reset (kind=%u, code=%u)\n", kind, code);
+            fflush(stderr);
+            if (g_log_file) fflush(g_log_file);
+            usleep(50000);
+            if (g_reset_callback && getenv("GCN_INPUT") == nullptr) {
+                g_reset_sem = dispatch_semaphore_create(0);
+                g_reset_callback(kind, code);
+                dispatch_semaphore_wait(g_reset_sem, DISPATCH_TIME_FOREVER);
+            }
+        });
+
         uint32_t entry = boot_load(g_iso_path.c_str());
         threads_start_boot(entry);
-        fprintf(stderr, "[ios] PSO guest started (entry=0x%08X)\n", entry);
+        fprintf(stderr, "[ios] PSO guest started on Metal (entry=0x%08X, window=%dx%d)\n", entry, initW, initH);
 
         auto fps_t0 = std::chrono::steady_clock::now();
         uint32_t fps_frames = 0;
 
         for (;;) {
+            if (g_paused.load(std::memory_order_acquire)) {
+                usleep(16000);
+                continue;
+            }
             if (g_needs_resize.exchange(false)) {
-                allocate_drawable_storage(g_pending_w.load(), g_pending_h.load());
+                gx::render_set_window_size(g_pending_w.load(), g_pending_h.load());
             }
 
             {
                 std::lock_guard<std::mutex> lk(g_pad_mutex);
-                pad_set_state(0, g_pad_state);
+                PadState pad = g_pad_state;
+                input_script_apply(pad);
+                pad_set_state(0, pad);
             }
 
             auto batch = gx::take_batch(16);
             if (!batch) continue;
 
-            if (gx::render_execute(*batch)) {
-                glBindRenderbuffer(GL_RENDERBUFFER, g_display_color_rb);
-                [g_ctx presentRenderbuffer:GL_RENDERBUFFER];
+            bool presented = false;
+            {
+                std::lock_guard<std::mutex> lk(g_render_exec_mutex);
+                if (!g_paused.load(std::memory_order_acquire)) {
+                    presented = gx::render_execute(*batch);
+                }
+            }
+            if (presented) {
                 uint32_t total = ++g_frames_presented;
                 fps_frames++;
                 auto now = std::chrono::steady_clock::now();
@@ -188,7 +186,7 @@ void *render_thread_main(void *) {
                     fps_t0 = now;
                 }
                 if (total == 1 || total % 120 == 0) {
-                    fprintf(stderr, "[ios] presented frame %u (%.1f fps)\n", total, g_current_fps.load());
+                    fprintf(stderr, "[ios] presented Metal frame %u (%.1f fps)\n", total, g_current_fps.load());
                 }
             }
         }
@@ -227,7 +225,7 @@ const char *pso_ios_find_iso(void) {
     return "";
 }
 
-bool pso_ios_start(const char *isoPath, CAEAGLLayer *layer, int pixelWidth, int pixelHeight) {
+bool pso_ios_start(const char *isoPath, CAMetalLayer *layer, int pixelWidth, int pixelHeight) {
     if (g_started.exchange(true)) return true;
     const std::string dir = docs_dir();
     start_log(dir);
@@ -291,6 +289,24 @@ void pso_ios_set_aspect_mode(int mode) {
 void pso_ios_get_stats(uint32_t *outFrames, float *outFps) {
     if (outFrames) *outFrames = g_frames_presented.load(std::memory_order_relaxed);
     if (outFps) *outFps = g_current_fps.load(std::memory_order_relaxed);
+}
+
+void pso_ios_set_reset_callback(PSOResetCallback callback) {
+    g_reset_callback = callback;
+}
+
+void pso_ios_confirm_exit(void) {
+    if (g_reset_sem) {
+        dispatch_semaphore_signal(g_reset_sem);
+    }
+}
+
+void pso_ios_set_paused(bool paused) {
+    const bool prev = g_paused.exchange(paused, std::memory_order_acq_rel);
+    if (paused && !prev && g_started.load(std::memory_order_acquire)) {
+        std::lock_guard<std::mutex> lk(g_render_exec_mutex);
+        gx::render_wait_idle();
+    }
 }
 
 }  // extern "C"

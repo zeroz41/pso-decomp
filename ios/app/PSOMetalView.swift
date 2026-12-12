@@ -1,14 +1,14 @@
-import OpenGLES
+import Metal
 import QuartzCore
 import UIKit
 
-final class PSOEAGLView: UIView {
+final class PSOMetalView: UIView {
     override class var layerClass: AnyClass {
-        CAEAGLLayer.self
+        CAMetalLayer.self
     }
 
-    var eaglLayer: CAEAGLLayer {
-        layer as! CAEAGLLayer
+    var metalLayer: CAMetalLayer {
+        layer as! CAMetalLayer
     }
 
     var onDrawableResize: ((Int, Int) -> Void)?
@@ -28,22 +28,22 @@ final class PSOEAGLView: UIView {
     private func configureLayer() {
         backgroundColor = .black
         isOpaque = true
-        eaglLayer.isOpaque = true
-        eaglLayer.contentsScale = UIScreen.main.scale
-        eaglLayer.drawableProperties = [
-            kEAGLDrawablePropertyRetainedBacking: false,
-            kEAGLDrawablePropertyColorFormat: kEAGLColorFormatRGBA8,
-        ]
+        metalLayer.isOpaque = true
+        metalLayer.device = MTLCreateSystemDefaultDevice()
+        metalLayer.pixelFormat = .bgra8Unorm
+        metalLayer.framebufferOnly = true
+        metalLayer.contentsScale = UIScreen.main.scale
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
         let scale = window?.screen.scale ?? UIScreen.main.scale
-        if eaglLayer.contentsScale != scale {
-            eaglLayer.contentsScale = scale
+        if metalLayer.contentsScale != scale {
+            metalLayer.contentsScale = scale
         }
         let pw = max(1, Int((bounds.width * scale).rounded()))
         let ph = max(1, Int((bounds.height * scale).rounded()))
+        metalLayer.drawableSize = CGSize(width: pw, height: ph)
         if (pw, ph) != lastPixelSize {
             lastPixelSize = (pw, ph)
             onDrawableResize?(pw, ph)

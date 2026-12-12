@@ -17,37 +17,59 @@ gcn_add_game(
   BOOT_DOL_FST PsoV3.dol
   SYMBOLS ${CMAKE_CURRENT_SOURCE_DIR}/../config/GPOE8P/psov3/symbols.txt
   TABLES ${CMAKE_CURRENT_SOURCE_DIR}/recomp
+  RELS movie.rel
+  REL_SYMBOLS ${CMAKE_CURRENT_SOURCE_DIR}/recomp/rel_symbols
   FPS 60
   IMAGE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../orig/GPOE8P
 )
 
 if(GCN_IOS AND GCN_HAVE_GAME_ISO)
+  option(PSO_BUNDLE_ISO "Embed the disc image inside pso_ios.app for self-contained personal builds" ON)
   set(IOS_APP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/app)
   set(IOS_SOURCES
     ${GCN_CORE_SOURCES}
     ${GCN_AUDIO_SOURCES}
-    ${GCN_RENDER_SOURCES}
-    ${GCN_GLAD_SOURCE}
+    ${GCN_RT}/gx/render_metal.mm
+    ${GCN_RT}/gx/shadergen_metal.mm
+    ${GCN_RT}/png.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/gcn-recomp/visionos/audio_coreaudio.mm
     ${IOS_APP_DIR}/PSOBridge.mm
-    ${IOS_APP_DIR}/PSOEAGLView.swift
+    ${IOS_APP_DIR}/PSOMetalView.swift
     ${IOS_APP_DIR}/PSOTouchOverlayView.swift
     ${IOS_APP_DIR}/PSOViewController.swift
     ${IOS_APP_DIR}/AppDelegate.swift
   )
   list(REMOVE_ITEM IOS_SOURCES ${GCN_RT}/audio_stub.cpp)
 
-  add_executable(pso_ios MACOSX_BUNDLE ${IOS_SOURCES})
+  set(IOS_BUNDLE_RESOURCES)
+  if(PSO_BUNDLE_ISO AND EXISTS "${GAME_ISO}")
+    get_filename_component(_pso_iso_ext "${GAME_ISO}" LAST_EXT)
+    set(_pso_bundled_iso "${CMAKE_CURRENT_BINARY_DIR}/bundle_assets/game${_pso_iso_ext}")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bundle_assets")
+    add_custom_command(
+      OUTPUT "${_pso_bundled_iso}"
+      COMMAND /bin/sh -c "rm -f \"$2\" && (/bin/cp -c \"$1\" \"$2\" 2>/dev/null || /bin/cp -f \"$1\" \"$2\")" -- "${GAME_ISO}" "${_pso_bundled_iso}"
+      DEPENDS "${GAME_ISO}"
+      COMMENT "Staging disc image into app bundle (${_pso_bundled_iso})"
+      VERBATIM
+    )
+    set_source_files_properties("${_pso_bundled_iso}" PROPERTIES MACOSX_PACKAGE_LOCATION ".")
+    list(APPEND IOS_BUNDLE_RESOURCES "${_pso_bundled_iso}")
+  endif()
+
+  add_executable(pso_ios MACOSX_BUNDLE ${IOS_SOURCES} ${IOS_BUNDLE_RESOURCES})
+  if(IOS_BUNDLE_RESOURCES)
+    set_property(TARGET pso_ios APPEND PROPERTY RESOURCE ${IOS_BUNDLE_RESOURCES})
+  endif()
   set_target_properties(pso_ios PROPERTIES C_STANDARD 11 CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
   target_include_directories(pso_ios PRIVATE
     ${IOS_APP_DIR}
     ${GCN_RT}
     ${GCN_GEN_DIR}
-    ${GCN_GLAD_INCLUDE_DIR}
   )
   target_link_libraries(pso_ios PRIVATE
     game_recomp
-    "-framework OpenGLES"
+    "-framework Metal"
     "-framework QuartzCore"
     "-framework UIKit"
     "-framework GameController"
@@ -56,7 +78,7 @@ if(GCN_IOS AND GCN_HAVE_GAME_ISO)
     "-framework Foundation"
   )
 
-  set(IOS_DEFS ${GCN_GAME_DEFS} ${GCN_GL_DEFS})
+  set(IOS_DEFS ${GCN_GAME_DEFS})
   list(FILTER IOS_DEFS EXCLUDE REGEX "^GCN_DEFAULT_ISO=")
   list(APPEND IOS_DEFS GCN_DEFAULT_ISO="")
   set(IOS_C_SOURCES ${IOS_SOURCES})

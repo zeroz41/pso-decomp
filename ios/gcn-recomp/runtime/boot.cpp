@@ -78,6 +78,9 @@ uint32_t boot_load(const char* iso_path) {
     vi_init();
     si_init();
     exi_init();
+    // Emulate the IPL initialising the PowerPC Time Base from the EXI RTC so
+    // OSGetTime() / OSTicksToCalendarTime() report local wall-clock time.
+    tb_set_offset((int64_t)((uint64_t)rtc_now() * TB_FREQ));
     ai_init();
     dsp_init();
     cp_init();

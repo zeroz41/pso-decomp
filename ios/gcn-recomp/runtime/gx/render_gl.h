@@ -57,8 +57,11 @@ void render_set_aspect_mode(int mode);
 // Redirect the finished frame somewhere other than the window framebuffer, e.g. a VR
 // swapchain image. 0 restores the default.
 void render_set_output_fbo(unsigned fbo);
+// Metal backend: CAMetalLayer* (passed as void* to keep C++ callers Objective-C free).
+void render_set_metal_layer(void* layer);
 
 bool render_execute(Batch& b);
+void render_wait_idle();
 
 // Frames presented so far, for tracing what a display frame is actually showing.
 uint32_t present_count();

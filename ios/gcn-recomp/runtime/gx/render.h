@@ -154,7 +154,7 @@ struct EyeDrawFacts {
 enum EyeVerdict : int { EyeKeep = 0, EyeHideDraw = 1, EyeHideObject = 2, EyeFlat = 3, EyeScreen = 4, EyeRestore = 5, EyeFacing = 6, EyeLateObject = 7, EyeTrueScale = 8, EyeHideEverywhere = 9, EyeFrameScreen = 10, EyePushOut = 11 };
 using EyeFilter = int (*)(const PixelState& st, const EyeDrawFacts& facts);
 
-enum class CmdType : uint8_t { Draw, EfbCopy, Present };
+enum class CmdType : uint8_t { Draw, EfbCopy, Present, PresentXfb };
 
 struct EfbCopyCmd {
     uint32_t src_x, src_y, src_w, src_h;   // EFB rect
@@ -233,6 +233,10 @@ struct Batch {
     // its own clock, one the game still referenced could go from the renderer while the
     // front end, believing it sent, never sent it again, and drew black from then on.
     std::vector<uint32_t> dead_textures;
+    // CPU-written XFB scanout (640x480 RGBA8, row 0 = top), used by CmdType::PresentXfb
+    // for FMVs / Sofdec players that write YUYV directly into XFB RAM without GXCopyDisp.
+    std::vector<uint32_t> xfb_rgba;
+    uint32_t xfb_w = 0, xfb_h = 0;
     // How far the game turned its camera for this frame beyond where the viewer stands, as
     // the last set_view_turn the command stream reached while the batch was built: a unit
     // quaternion (x, y, z, w)
@@ -255,7 +259,10 @@ struct Batch {
 
 // Submission queue (guest thread -> render thread)
 void submit_batch(std::unique_ptr<Batch> b);
+void submit_xfb_frame(std::vector<uint32_t>&& rgba, uint32_t w, uint32_t h);
 std::unique_ptr<Batch> take_batch(int timeout_ms);
+extern std::atomic<uint32_t> g_last_gx_present_retrace;
+extern std::atomic<uint32_t> g_xfb_frames_submitted;
 
 // A game that turns its own camera after the viewer's head -- so that what the head looks
 // at is on the game's screen, where its targeting and its 2D overlays work -- says by how

@@ -1,7 +1,10 @@
 // Video Interface: retrace interrupts and framebuffer registers.
 #include "../runtime.h"
+#include "../gx/render.h"
 #include <algorithm>
 #include <atomic>
+#include <unordered_map>
+#include <vector>
 
 static uint16_t g_vi[0x80];
 static uint64_t g_frame_start;
@@ -28,13 +31,95 @@ static void vi_retrace() {
     g_field = vi_progressive() ? 0 : g_field ^ 1;
     g_vi_retrace_count++;
     uint32_t tfbl = ((uint32_t)g_vi[0x1C >> 1] << 16) | g_vi[0x1E >> 1];
-    g_vi_xfb_addr = (tfbl & 0x10000000) ? ((tfbl & 0xFFFFFF) << 5) : (tfbl & 0xFFFFFF);
+    uint32_t xfb_addr = (tfbl & 0x10000000) ? ((tfbl & 0xFFFFFF) << 5) : (tfbl & 0xFFFFFF);
+    g_vi_xfb_addr = xfb_addr;
     // Raise display interrupts 0 and 1 if enabled.
     for (int i = 0; i < 2; i++) {
         uint16_t& hi = g_vi[(0x30 + 4 * i) >> 1];
         if (hi & 0x1000) hi |= 0x8000;
     }
     vi_update_irq();
+
+    // Direct CPU XFB scanout fallback (used by movie players that pack YUYV into XFB RAM
+    // via VISetNextFrameBuffer/VIFlush rather than GXCopyDisp).
+    const uint32_t retrace = g_vi_retrace_count.load(std::memory_order_relaxed);
+    const uint32_t last_gx = gx::g_last_gx_present_retrace.load(std::memory_order_relaxed);
+    static std::unordered_map<uint32_t, uint64_t> g_xfb_sigs;
+    static uint32_t g_last_xfb_gx_retrace = ~0u;
+    static bool g_xfb_movie_active = false;
+    constexpr uint32_t kW = 640, kH = 480;
+    auto compute_xfb_sig = [&](uint32_t addr, bool& non_zero) -> uint64_t {
+        non_zero = false;
+        const uint32_t phys = addr & 0x01FFFFFFu;
+        if (!addr || phys + kW * kH * 2u > RAM_SIZE) return 0;
+        const uint8_t* src = phys_ptr(phys);
+        uint64_t h = 14695981039346656037ULL;
+        for (uint32_t off = 0; off < kW * kH * 2u; off += 2048u) {
+            uint32_t w;
+            memcpy(&w, src + off, 4);
+            if (w != 0) non_zero = true;
+            h ^= w;
+            h *= 1099511628211ULL;
+        }
+        return h;
+    };
+    if (last_gx != g_last_xfb_gx_retrace) {
+        bool dummy = false;
+        if (g_xfb_movie_active) {
+            g_xfb_movie_active = false;
+            for (auto& kv : g_xfb_sigs) kv.second = compute_xfb_sig(kv.first, dummy);
+        }
+        if (xfb_addr != 0) g_xfb_sigs[xfb_addr] = compute_xfb_sig(xfb_addr, dummy);
+        g_last_xfb_gx_retrace = last_gx;
+    }
+    const uint32_t disp_h = vi_display_height();
+    const bool show_field = vi_progressive() || (g_field == 0);
+    if (show_field && (retrace - last_gx) >= 6 && disp_h >= 240 && xfb_addr != 0) {
+        const uint32_t phys = xfb_addr & 0x01FFFFFFu;
+        if (phys + kW * kH * 2u <= RAM_SIZE) {
+            bool non_zero = false;
+            const uint64_t sig = compute_xfb_sig(xfb_addr, non_zero);
+            auto it = g_xfb_sigs.find(xfb_addr);
+            if (it == g_xfb_sigs.end()) {
+                g_xfb_sigs[xfb_addr] = sig;
+            } else if (non_zero && (g_xfb_movie_active || sig != it->second)) {
+                g_xfb_movie_active = true;
+                it->second = sig;
+                const uint8_t* src = phys_ptr(phys);
+                std::vector<uint32_t> rgba((size_t)kW * kH);
+                uint32_t* dst = rgba.data();
+                const uint32_t n_pairs = (kW * kH) / 2;
+                for (uint32_t i = 0; i < n_pairs; i++) {
+                    const uint8_t y0 = src[0];
+                    const uint8_t u  = src[1];
+                    const uint8_t y1 = src[2];
+                    const uint8_t v  = src[3];
+                    src += 4;
+                    const int d = (int)u - 128;
+                    const int e = (int)v - 128;
+                    const int r_uv = 409 * e + 128;
+                    const int g_uv = -100 * d - 208 * e + 128;
+                    const int b_uv = 516 * d + 128;
+                    auto clamp8 = [](int val) -> uint32_t {
+                        return (uint32_t)(val < 0 ? 0 : (val > 255 ? 255 : val));
+                    };
+                    const int c0 = 298 * ((int)y0 - 16);
+                    dst[0] = clamp8((c0 + r_uv) >> 8) | (clamp8((c0 + g_uv) >> 8) << 8) |
+                             (clamp8((c0 + b_uv) >> 8) << 16) | 0xFF000000u;
+                    const int c1 = 298 * ((int)y1 - 16);
+                    dst[1] = clamp8((c1 + r_uv) >> 8) | (clamp8((c1 + g_uv) >> 8) << 8) |
+                             (clamp8((c1 + b_uv) >> 8) << 16) | 0xFF000000u;
+                    dst += 2;
+                }
+                const uint32_t xfb_cnt = gx::g_xfb_frames_submitted.load(std::memory_order_relaxed) + 1;
+                if (xfb_cnt == 1 || (xfb_cnt % 60) == 0) {
+                    fprintf(stderr, "[vi] XFB direct scanout frame #%u (addr=0x%08X)\n", xfb_cnt, xfb_addr);
+                }
+                gx::submit_xfb_frame(std::move(rgba), kW, kH);
+            }
+        }
+    }
+
     event_schedule(g_frame_start + FIELD_TICKS, vi_retrace);
 }
 

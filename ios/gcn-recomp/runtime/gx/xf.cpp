@@ -16,9 +16,13 @@
 #include <thread>
 #include <unordered_set>
 
+extern std::atomic<uint32_t> g_vi_retrace_count;
+
 namespace gx {
 
 std::atomic<uint32_t> g_frames_submitted{0};
+std::atomic<uint32_t> g_last_gx_present_retrace{0};
+std::atomic<uint32_t> g_xfb_frames_submitted{0};
 static std::unique_ptr<Batch> g_batch;
 static uint32_t g_tev_reg[4][2], g_tev_konst[4][2];
 
@@ -108,6 +112,8 @@ Batch::~Batch() {
     b.mtxs.swap(mtxs);
     b.new_textures.swap(new_textures);
     b.dead_textures.swap(dead_textures);
+    b.xfb_rgba.swap(xfb_rgba);
+    b.xfb_w = b.xfb_h = 0;
     // Emptied now, on the thread that is done with it: the decoded textures go with it.
     b.cmds.clear();
     b.verts.clear();
@@ -117,8 +123,41 @@ Batch::~Batch() {
     b.mtxs.clear();
     b.new_textures.clear();
     b.dead_textures.clear();
+    b.xfb_rgba.clear();
     std::lock_guard<std::mutex> lk(pool_mutex());
     if (pool().size() < kMaxPooled) pool().push_back(std::move(b));
+}
+
+void submit_xfb_frame(std::vector<uint32_t>&& rgba, uint32_t w, uint32_t h) {
+    if (rgba.empty() || !w || !h) return;
+    auto b = std::make_unique<Batch>();
+    {
+        std::lock_guard<std::mutex> lk(pool_mutex());
+        if (!pool().empty()) {
+            *b = std::move(pool().back());
+            pool().pop_back();
+            b->pooled = false;
+        }
+    }
+    b->xfb_rgba = std::move(rgba);
+    b->xfb_w = w;
+    b->xfb_h = h;
+    Cmd c{};
+    c.type = CmdType::PresentXfb;
+    b->cmds.push_back(c);
+    g_xfb_frames_submitted.fetch_add(1, std::memory_order_relaxed);
+    g_frames_submitted.fetch_add(1, std::memory_order_relaxed);
+    std::lock_guard<std::mutex> lk(g_q_mutex);
+    if (g_queue.size() >= kMaxQueuedBatches) {
+        if (!g_queue.empty() && !g_queue.back()->cmds.empty() &&
+            g_queue.back()->cmds.back().type == CmdType::PresentXfb) {
+            g_queue.pop_back();
+        } else {
+            return;
+        }
+    }
+    g_queue.push_back(std::move(b));
+    g_q_cv.notify_all();
 }
 
 // set_view_turn's latest, set and read on the guest thread.
@@ -134,6 +173,7 @@ static Batch& batch() {
             g_batch->pooled = false;
         }
         memcpy(g_batch->view_turn, g_view_turn, sizeof(g_view_turn));
+        g_batch->xfb_w = g_batch->xfb_h = 0;
     }
     return *g_batch;
 }
@@ -1834,6 +1874,7 @@ void renderer_efb_copy(uint32_t dest_addr, bool /*unused*/) {
                 cc.src_x, cc.src_y, cc.clear);
     // For display copies the presentation must see the EFB before the copy's clear.
     if (cc.to_xfb) {
+        g_last_gx_present_retrace.store(g_vi_retrace_count.load(std::memory_order_relaxed), std::memory_order_relaxed);
         Cmd pc{};
         pc.type = CmdType::Present;
         pc.copy = cc;

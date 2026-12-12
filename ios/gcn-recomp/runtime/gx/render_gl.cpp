@@ -2064,7 +2064,7 @@ static void apply_state(const PixelState& st, int prim) {
             const int aspect_mode = g_aspect_mode.load(std::memory_order_relaxed);
             const int ww = g_win_w.load(std::memory_order_relaxed);
             const int wh = g_win_h.load(std::memory_order_relaxed);
-            if (perspective && aspect_mode == 0 && ww > 0 && wh > 0 && st.viewport[0] >= 500.0f) {
+            if (perspective && aspect_mode == 0 && ww > 0 && wh > 0 && fabsf(st.viewport[0]) >= 250.0f) {
                 float win_aspect = (float)ww / (float)wh;
                 float scale = (4.0f / 3.0f) / win_aspect;
                 if (scale < 0.4f) scale = 0.4f;
@@ -4523,6 +4523,33 @@ static bool execute_batch(Batch& b, bool do_present, const std::vector<uint8_t>*
             cur_state = UINT32_MAX;
             gl_state_invalidate();
             break;
+        case CmdType::PresentXfb:
+            if (do_present && !b.xfb_rgba.empty() && b.xfb_w && b.xfb_h) {
+                static GLuint movie_tex = 0;
+                static uint32_t movie_w = 0, movie_h = 0;
+                if (!movie_tex || movie_w != b.xfb_w || movie_h != b.xfb_h) {
+                    if (!movie_tex) glGenTextures(1, &movie_tex);
+                    glBindTexture(GL_TEXTURE_2D, movie_tex);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+                    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei)b.xfb_w, (GLsizei)b.xfb_h,
+                                 0, GL_RGBA, GL_UNSIGNED_BYTE, b.xfb_rgba.data());
+                    movie_w = b.xfb_w;
+                    movie_h = b.xfb_h;
+                } else {
+                    glBindTexture(GL_TEXTURE_2D, movie_tex);
+                    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, (GLsizei)b.xfb_w, (GLsizei)b.xfb_h,
+                                    GL_RGBA, GL_UNSIGNED_BYTE, b.xfb_rgba.data());
+                }
+                g_present_count++;
+                blit_rect_to_output(movie_tex, b.xfb_w, b.xfb_h, 0, b.xfb_h, b.xfb_w, (uint32_t)-(int32_t)b.xfb_h);
+                presented = true;
+            }
+            cur_state = UINT32_MAX;
+            gl_state_invalidate();
+            break;
         }
     }
     if (frametime_on())
@@ -4553,6 +4580,8 @@ bool render_execute(Batch& b) {
     panel_hide(b);
     return execute_batch(b, true);
 }
+
+void render_wait_idle() {}
 
 void render_set_panel_band(float band) { g_panel_band = band; }
 

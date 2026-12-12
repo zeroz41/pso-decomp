@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "../runtime.h"
 #include "../platform.h"
+extern std::atomic<uint32_t> g_vi_retrace_count;
 #include "gx.h"
 #include "render.h"
 #include "render_gl.h"
@@ -378,6 +379,7 @@ static void skim_sync(gx::SkimSync kind, uint32_t value, std::vector<uint8_t>&) 
         else pe_signal_token((uint16_t)value, kind == gx::SkimSync::TokenInt);
         break;
     case gx::SkimSync::Frame:
+        gx::g_last_gx_present_retrace.store(g_vi_retrace_count.load(std::memory_order_relaxed), std::memory_order_relaxed);
         fe_submit();
         g_frame_ends.push_back(g_fe_handed);
         while (g_frame_ends.size() > kFeMaxFrames) {

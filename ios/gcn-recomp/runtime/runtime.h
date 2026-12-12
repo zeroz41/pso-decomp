@@ -65,6 +65,7 @@ uint32_t dma_fit(const char* engine, uint32_t pa, uint32_t len);
 // ---- timing ----
 constexpr uint64_t TB_FREQ = 40500000;  // timebase / decrementer ticks per second
 uint64_t now_ticks();                   // guest time, TB units (virtual clock by default)
+void tb_set_offset(int64_t ticks);      // initialise Time Base offset relative to now_ticks()
 void timing_init();
 // The clock. By default guest time is virtual: it advances with the guest's own execution
 // (loop back-edges, TICKS_PER_EDGE each) and the host sleeps to hold it to real time, so a
@@ -89,6 +90,7 @@ void clock_pace();           // sleep if virtual time is ahead of real time (vir
 void irq_request();          // make the running guest thread poll at its next back-edge
 uint64_t host_ns();          // wall clock since start, for diagnostics
 void rtc_set_base(time_t utc);  // what the RTC reads at guest time zero (hw/exi.cpp)
+uint32_t rtc_now();             // seconds since 2000-01-01 00:00:00 local time
 
 // Guest consistency checks (builds with GCN_GUEST_CHECKS). A game project may install a
 // function that inspects the guest's own data structures -- its heap, say -- and returns

@@ -3,7 +3,8 @@ import UIKit
 import UniformTypeIdentifiers
 
 final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
-    private let glView = PSOEAGLView()
+    private static weak var activeInstance: PSOViewController?
+    private let metalView = PSOMetalView()
     private let touchOverlay = PSOTouchOverlayView()
     private var emptyStateView: UIView?
 
@@ -20,14 +21,20 @@ final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        PSOViewController.activeInstance = self
+        pso_ios_set_reset_callback { kind, code in
+            DispatchQueue.main.async {
+                PSOViewController.activeInstance?.handleGuestReset(kind: kind, code: code)
+            }
+        }
         view.backgroundColor = .black
 
-        glView.frame = view.bounds
-        glView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        glView.onDrawableResize = { pw, ph in
+        metalView.frame = view.bounds
+        metalView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        metalView.onDrawableResize = { pw, ph in
             pso_ios_resize(Int32(pw), Int32(ph))
         }
-        view.addSubview(glView)
+        view.addSubview(metalView)
 
         touchOverlay.frame = view.bounds
         touchOverlay.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -41,6 +48,7 @@ final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
         view.addSubview(touchOverlay)
 
         setupGameControllers()
+        setupLifecycleObservers()
 
         statsTimer = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { [weak self] _ in
             guard let self else { return }
@@ -68,8 +76,8 @@ final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
         emptyStateView?.removeFromSuperview()
         emptyStateView = nil
 
-        let (pw, ph) = glView.currentPixelSize
-        bootStarted = pso_ios_start(isoPath, glView.eaglLayer, Int32(pw), Int32(ph))
+        let (pw, ph) = metalView.currentPixelSize
+        bootStarted = pso_ios_start(isoPath, metalView.metalLayer, Int32(pw), Int32(ph))
     }
 
     private func showMissingIsoPrompt() {
@@ -153,6 +161,24 @@ final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
         activeGamepad = GCController.controllers().first
     }
 
+    private func setupLifecycleObservers() {
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification, object: nil, queue: .main
+        ) { _ in
+            pso_ios_set_paused(true)
+        }
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main
+        ) { _ in
+            pso_ios_set_paused(true)
+        }
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { _ in
+            pso_ios_set_paused(false)
+        }
+    }
+
     private func pushCombinedPadState() {
         var buttons = touchPad.buttons
         var sx = touchPad.stickX
@@ -225,6 +251,18 @@ final class PSOViewController: UIViewController, UIDocumentPickerDelegate {
             pop.sourceView = view
             pop.sourceRect = CGRect(x: view.bounds.width - 40, y: 40, width: 1, height: 1)
         }
+        present(alert, animated: true)
+    }
+
+    private func handleGuestReset(kind: UInt32, code: UInt32) {
+        let alert = UIAlertController(
+            title: "GameCube Reset",
+            message: "Phantasy Star Online requested a console reset (for example, License Declined or Quit Game). Tap Exit App and reopen PSO iOS to restart.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Exit App", style: .destructive) { _ in
+            pso_ios_confirm_exit()
+        })
         present(alert, animated: true)
     }
 }

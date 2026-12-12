@@ -1,6 +1,6 @@
 #pragma once
 #import <Foundation/Foundation.h>
-#import <QuartzCore/CAEAGLLayer.h>
+#import <QuartzCore/CAMetalLayer.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -25,12 +25,17 @@ enum {
 
 const char *pso_ios_find_iso(void);
 const char *pso_ios_documents_dir(void);
-bool pso_ios_start(const char *isoPath, CAEAGLLayer *layer, int pixelWidth, int pixelHeight);
+bool pso_ios_start(const char *isoPath, CAMetalLayer *layer, int pixelWidth, int pixelHeight);
 void pso_ios_resize(int pixelWidth, int pixelHeight);
 void pso_ios_set_pad(uint16_t buttons, uint8_t stickX, uint8_t stickY,
                      uint8_t cstickX, uint8_t cstickY, uint8_t trigL, uint8_t trigR);
 void pso_ios_set_aspect_mode(int mode);
 void pso_ios_get_stats(uint32_t *outFrames, float *outFps);
+
+typedef void (*PSOResetCallback)(uint32_t kind, uint32_t code);
+void pso_ios_set_reset_callback(PSOResetCallback callback);
+void pso_ios_confirm_exit(void);
+void pso_ios_set_paused(bool paused);
 
 #ifdef __cplusplus
 }

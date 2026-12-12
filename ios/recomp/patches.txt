@@ -1,1 +1,6 @@
 # Instruction patches (addr <C statement>)
+# TAdTimeSetGC::update_calendar_prompt (0x802E2588): iOS has no GameCube BIOS calendar menu
+# and already provides live local time via EXI RTC. Make "Yes" proceed to STATE_CREATE_SYSTEM_FILE
+# (0x0C) like "No" instead of exiting via OSResetSystem.
+802E25E0 /* nop: keep skip_apply_options = 0 */
+802E25E4 c->r[4] = 0xCu; /* STATE_CREATE_SYSTEM_FILE */

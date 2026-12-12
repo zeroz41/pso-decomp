@@ -41,12 +41,12 @@ static void sram_init() {
 static time_t g_rtc_base;
 void rtc_set_base(time_t utc) { g_rtc_base = utc; }
 
-static uint32_t rtc_now() {
+uint32_t rtc_now() {
     // seconds since 2000-01-01 00:00:00 local time
     if (!g_rtc_base) g_rtc_base = time(nullptr);
     time_t t = g_rtc_base + (time_t)(now_ticks() / TB_FREQ);
     time_t local = t + plat_utc_offset_seconds();
-    return (uint32_t)(local - 946684800);
+    return local > 946684800 ? (uint32_t)(local - 946684800) : 0u;
 }
 
 static uint8_t ipl_transfer_byte(uint8_t in) {

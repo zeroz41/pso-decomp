@@ -205,6 +205,7 @@ enum { SPR_DEC = 22, SPR_SDR1 = 25, SPR_SRR0 = 26, SPR_SRR1 = 27, SPR_TBL_R = 26
        SPR_TBL_W = 284, SPR_TBU_W = 285, SPR_HID2 = 920, SPR_WPAR = 921, SPR_DMAU = 922, SPR_DMAL = 923 };
 
 static int64_t g_tb_offset;
+void tb_set_offset(int64_t ticks) { g_tb_offset = ticks; }
 
 // Registers that configure the processor itself rather than describe what a thread is doing:
 // the HIDs, the gather pipe's and the locked cache's, the BATs and SDR1, the L2 and the

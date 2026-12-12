@@ -15,5 +15,7 @@ void render_set_world_pitch_hook(WorldPitchHook) {}
 void render_set_shader_keys(const void*, size_t) {}
 void render_set_push_out(float) {}
 void render_set_aspect_mode(int) {}
+void render_set_metal_layer(void*) {}
 uint32_t present_count() { return 0; }
+void render_wait_idle() {}
 }  // namespace gx
