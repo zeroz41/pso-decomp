@@ -7238,7 +7238,7 @@ pso/boss/barbaray/TBoss7TentacleNeedle.cpp:
 	.sbss       start:0x805D6948 end:0x805D694C
 	.sdata2     start:0x805DEC00 end:0x805DEC64
 
-pso/boss/barbaray/Boss7CommonResource.cpp:
+pso/boss/barbaray/TObjBoss7Common.cpp:
 	.text       start:0x802F0E24 end:0x802F0F04
 	.rodata     start:0x804740E0 end:0x80474360
 	.data       start:0x804E4860 end:0x804E48D8

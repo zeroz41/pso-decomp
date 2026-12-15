@@ -1,5 +1,5 @@
 #include "pso/boss/barbaray/TObjBoss7RaftSplash.h"
-#include "pso/boss/barbaray/Boss7CommonResource.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/system/vector.h"
 

@@ -15,7 +15,7 @@ extern NJS_TEXLIST *boss2_common_texture_list;
 // scroll speed (f20) to it and the dust/splash objects drift by it each frame.
 extern const f32 boss2_tunnel_max_scroll_speed;
 
-// Twin of free_boss7_common_resources: clears boss2_dermt_slot_table and frees what
+// Twin of TObjBoss7Common::free_resources: clears boss2_dermt_slot_table and frees what
 // load_boss2_common_resource loaded; called by free_boss2_tunnel.
 void free_boss2_common_resource(void);
 void load_boss2_common_resource(void);

@@ -13,8 +13,8 @@ public:
     virtual void run_task();
     // Called for each of them by TObjBoss7Tunnel::render (TObjBoss7Tunnel_ParticleParent.cpp).
     void draw_particle_effect();
-    NJS_OBJECT *model;  // get_bml_model(boss7_common_bml_resource, kind + 0x11)
-    NJS_MOTION *motion; // get_bml_motion(boss7_common_bml_resource, kind)
+    NJS_OBJECT *model;  // get_bml_model(TObjBoss7Common::model_archive, kind + 0x11)
+    NJS_MOTION *motion; // get_bml_motion(TObjBoss7Common::model_archive, kind)
     f32 last_frame;     // motion->nbFrame - 1
     f32 frame;          // run_task advances it by 1 and wraps it at last_frame
 };

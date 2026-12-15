@@ -1587,7 +1587,7 @@ pso/ui/frontend/MultiChrSelectSlot.cpp
 pso/ui/frontend/TitleMenuText.cpp
 pso/ui/frontend/OpeningMovie.cpp
 pso/render/MericarolTexture.cpp
-pso/boss/barbaray/Boss7CommonResource.cpp
+pso/boss/barbaray/TObjBoss7Common.cpp
 pso/object/warp/Boss7TunnelAreaWarp.cpp
 pso/boss/barbaray/TObjBoss7Tunnel_ParticleParent.cpp
 pso/boss/goldragon/Boss8DemoObjects.cpp

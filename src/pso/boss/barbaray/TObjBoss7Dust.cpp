@@ -3,7 +3,7 @@
 #include "pso/boss/barbaray/TObjBoss7Dust.h"
 #include "pso/boss/barbaray/TObjBoss7DustCtrl.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
-#include "pso/boss/barbaray/Boss7CommonResource.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
@@ -150,7 +150,7 @@ void TObjBoss7Dust::render() {
 }
 
 void init_boss7_tunnel(void) {
-    load_boss7_common_resources();
+    TObjBoss7Common::load_resources();
     TObjBoss7Tunnel::clear_state_flags();
     TObjBoss7DustCtrl::init_strips();
 }
@@ -164,5 +164,5 @@ void create_boss7_tunnel(void) {
 void free_boss7_tunnel(void) {
     TObjBoss7DustCtrl::free_strips();
     TObjBoss7Tunnel::free_state();
-    free_boss7_common_resources();
+    TObjBoss7Common::free_resources();
 }

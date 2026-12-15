@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/BmlResource.h"
-#include "pso/boss/barbaray/Boss7CommonResource.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "pso/network/TLobby.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -46,29 +46,29 @@ BmlResourceDescriptor boss7_common_resource_descriptor = { "bm_obj_boss7_common.
                                                            ARRAY_COUNT(bm_obj_boss7_common_motion_names) - 1 };
 
 u32 boss7_dermt_slot_table[7];
-BmlResource *boss7_common_bml_resource;
-NJS_TEXLIST *boss7_common_texture_list;
+BmlResource *TObjBoss7Common::model_archive;
+NJS_TEXLIST *TObjBoss7Common::texture_list;
 __declspec(section ".sdata2") const f32 boss7_tunnel_max_scroll_speed = 9.259259f;
 
-void load_boss7_common_resources(void) {
+void TObjBoss7Common::load_resources() {
     BmlResource *resource = new BmlResource(5, &boss7_common_resource_descriptor, 0, 0, NULL);
-    boss7_common_bml_resource = resource;
-    boss7_common_texture_list = resource->models[0].texlist;
+    model_archive = resource;
+    texture_list = resource->models[0].texlist;
 
-    psoLoadTexturePvmFile("obj_boss7_common.gvm", boss7_common_texture_list);
+    psoLoadTexturePvmFile("obj_boss7_common.gvm", texture_list);
     TParticleCtrl::init_heap(0x50000);
 }
 
-void free_boss7_common_resources(void) {
+void TObjBoss7Common::free_resources() {
     s32 i;
     TParticleCtrl::free_heap();
     for (i = 0; i < ARRAY_COUNT(boss7_dermt_slot_table); i++) {
         boss7_dermt_slot_table[i] = 0;
     }
-    if (boss7_common_texture_list != 0) {
-        release_texture_list(boss7_common_texture_list);
-        boss7_common_texture_list = 0;
+    if (texture_list != 0) {
+        release_texture_list(texture_list);
+        texture_list = 0;
     }
-    delete boss7_common_bml_resource;
-    boss7_common_bml_resource = 0;
+    delete model_archive;
+    model_archive = 0;
 }
