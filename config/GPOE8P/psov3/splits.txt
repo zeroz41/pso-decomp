@@ -644,7 +644,7 @@ pso/boss/galgryphon/TBoss5GryphonSnarl.cpp:
 	.sbss       start:0x805D4DD0 end:0x805D4DD8
 	.sdata2     start:0x805D8EF8 end:0x805D8F10
 
-pso/boss/galgryphon/Boss5CommonResource.cpp:
+pso/boss/galgryphon/TObjBoss5Common.cpp:
 	.text       start:0x80066F10 end:0x80066F5C
 	.rodata     start:0x80437FA0 end:0x80438128
 	.data       start:0x80488730 end:0x80488778

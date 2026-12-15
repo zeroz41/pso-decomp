@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/boss/galgryphon/Boss5GryphonBehavior.h"
@@ -26,13 +26,13 @@ const char *TBoss5GryphonSnarl::name = "TBoss5GryphonSnarl";
 s32 *TBoss5GryphonSnarl::effect_table;
 
 void free_boss5_common_assets(void) {
-    if (boss5_common_texture_list != NULL) {
-        release_texture_list(boss5_common_texture_list);
-        safe_free(boss5_common_texture_list);
-        boss5_common_texture_list = NULL;
+    if (TObjBoss5Common::texture_list != NULL) {
+        release_texture_list(TObjBoss5Common::texture_list);
+        safe_free(TObjBoss5Common::texture_list);
+        TObjBoss5Common::texture_list = NULL;
     }
-    delete boss5_common_bml_resource;
-    boss5_common_bml_resource = 0;
+    delete TObjBoss5Common::model_archive;
+    TObjBoss5Common::model_archive = 0;
 }
 
 void TBoss5GryphonSnarl::select_effect_table() {

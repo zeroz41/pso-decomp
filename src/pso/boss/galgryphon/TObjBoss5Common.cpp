@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/boss/goldragon/BossAssetVariant.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
 const char *bm_obj_boss5_common_model_names[9] = {
@@ -26,14 +26,14 @@ const char *bm_obj_boss5_common_motion_names[5] = {
 BmlResourceDescriptor bm_obj_boss5_common_resource_descriptor = { "bm_obj_boss5_common.bml",
                                                                   bm_obj_boss5_common_model_names,
                                                                   bm_obj_boss5_common_motion_names, 8, 4 };
-BmlResource *boss5_common_bml_resource;
-NJS_TEXLIST *boss5_common_texture_list;
+BmlResource *TObjBoss5Common::model_archive;
+NJS_TEXLIST *TObjBoss5Common::texture_list;
 
-void load_boss5_common_assets(void) {
+void TObjBoss5Common::load_resources() {
     switch (get_boss_asset_variant()) {
     case 0:
-        boss5_common_bml_resource = load_enemy_bml_resource(&bm_obj_boss5_common_resource_descriptor);
-        boss5_common_texture_list = LoadPvmFileTls("obj_boss5_common.gvm");
+        model_archive = load_enemy_bml_resource(&bm_obj_boss5_common_resource_descriptor);
+        texture_list = LoadPvmFileTls("obj_boss5_common.gvm");
         break;
     }
 }

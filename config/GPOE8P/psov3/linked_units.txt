@@ -1527,7 +1527,7 @@ pso/system/MainPhaseCheck.cpp
 pso/ui/frontend/TAdDrawLineCtrl.cpp
 pso/ui/frontend/TitleBackground.cpp
 pso/boss/darkfalz/TObjDFDemo0.cpp
-pso/boss/galgryphon/Boss5CommonResource.cpp
+pso/boss/galgryphon/TObjBoss5Common.cpp
 pso/render/ShadowedObjectDraw.cpp
 pso/quest/challenge/ChallengeClearedStages.cpp
 pso/quest/challenge/ChallengeStagePlayers.cpp
