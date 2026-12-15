@@ -1,4 +1,4 @@
-#include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 
 const char *bm_obj_boss1_common_model_names[] = {
     "dokutu_hunkakou1.nj",

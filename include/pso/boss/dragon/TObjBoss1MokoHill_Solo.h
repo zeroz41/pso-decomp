@@ -1,12 +1,13 @@
 #ifndef PSO_BOSS_DRAGON_TOBJBOSS1MOKOHILL_SOLO_H
 #define PSO_BOSS_DRAGON_TOBJBOSS1MOKOHILL_SOLO_H
 #include "types.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
 
 // One mound of earth left behind on the Dragon's burrow path: it rises to peak_height, stays for
 // hold_time frames, then sinks and destroys itself (TObjBoss1MokoHill_SoloM spawns it).
-class TObjBoss1MokoHill_Solo : public TObject {
+class TObjBoss1MokoHill_Solo : public TObject, public TObjBoss1Common {
 public:
     // Values of state.
     enum state_id {

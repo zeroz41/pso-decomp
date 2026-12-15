@@ -49,7 +49,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/AngleLookup.h>
 #include "pso/boss/dragon/TObjBoss1Crater.h"
-#include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "ArrayCount.h"
 #include "fused.h"
 
@@ -246,7 +246,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     s32 entry_index;
     ChunkStripGrid *grid;
     s32 width = 11;
-    resource = dragon_ground_resource;
+    resource = TObjBoss1Common::model_archive;
     material = resource->models[4].model->chunk_model->polygon_list;
     grid = new ChunkStripGrid(width, 10, 8, material);
     dragon_trail_grid = grid;
@@ -320,7 +320,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     dragon_trail_strip = grid;
     {
         s16 *start;
-        trail = dragon_ground_resource->models[3].model->chunk_model;
+        trail = TObjBoss1Common::model_archive->models[3].model->chunk_model;
         vtx = (f32 *)trail->vertex_list;
         poly = trail->polygon_list;
         poly[6] = 0x408;
@@ -354,7 +354,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             }
         }
     }
-    vertex_count = ((u32 *)dragon_ground_resource->models[3].model->chunk_model->vertex_list)[1] >> 16;
+    vertex_count = ((u32 *)TObjBoss1Common::model_archive->models[3].model->chunk_model->vertex_list)[1] >> 16;
     dragon_trail_raised_count = 0;
     vstart = vtx;
     for (count_index = 0; count_index < vertex_count; count_index++, vtx += 6) {
@@ -553,7 +553,7 @@ void TObjBoss1MokoHill_SoloM::render() {
     TrailRaisedVertex *p;
     s32 i;
     if (active != 0) {
-        set_texture_list(dragon_common_texture_list);
+        set_texture_list(TObjBoss1Common::texture_list);
         update_dragon_trail_uvs(dragon_trail_position_source);
         for (p = dragon_trail_raised_vertices, i = 0; i < dragon_trail_raised_count; i++, p++) {
             *p->dst = p->base + p->ofs;
@@ -567,12 +567,12 @@ void TObjBoss1MokoHill_SoloM::render() {
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             model_render_flags |= 0x800;
             set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
-            draw_chunk_object(dragon_ground_resource->models[3].model);
+            draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;
         } else {
-            draw_chunk_object(dragon_ground_resource->models[3].model);
+            draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
         }
         pop_matrix();
         for (p = dragon_trail_raised_vertices, i = 0; i < dragon_trail_raised_count; i++, p++) {

@@ -2,13 +2,14 @@
 #define PSO_BOSS_DRAGON_TOBJBOSS1ROCK_H
 
 #include "types.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 
 // A rock thrown up by the Dragon (Boss 1): it flies on m_velocity, bounces off
 // the ground and fades out once it has lived 40 frames.
-struct TObjBoss1Rock : public TObject {
+struct TObjBoss1Rock : public TObject, public TObjBoss1Common {
     TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel, s32 kind);
     TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel);
     virtual ~TObjBoss1Rock();

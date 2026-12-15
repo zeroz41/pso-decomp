@@ -206,7 +206,7 @@ pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.cpp
 pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp
 pso/boss/olgaflow/TBoss6Demo21_TYPE2_DEAD.cpp
 pso/boss/dragon/ObjBoss1CommonJResource.cpp
-pso/boss/dragon/ObjBoss1CommonResource.cpp
+pso/boss/dragon/TObjBoss1Common.cpp
 pso/boss/dragon/TBoss1Dragon.cpp
 pso/boss/dragon/TBoss1DragonColli.cpp
 pso/boss/dragon/TBoss1DragonDemo.cpp
