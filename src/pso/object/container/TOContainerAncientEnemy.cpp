@@ -110,13 +110,6 @@ const char *container_ancient_enemy_name = "TOContainerAncientEnemy";
 const char *container_ancient_enemy_common_name = "TOContainerAncientEnemyCommon";
 const char *TOContainerAncientEnemyRare::class_name = "TOContainerAncientEnemyRare";
 
-// The three fragment texture lists of the current floor, loaded with the
-// archive (ancient_container_resource_bundle) by
-// load_ancient_container_resources. Both share one 8-aligned
-// .sbss block that stays unclaimed until the bundle can be
-// defined here (see spawn_break_effects).
-extern NJS_TEXLIST **ancient_container_fragment_texture_lists;
-
 static const TObjChipParams fish_break_debris_desc = {
     0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
     0,    0,     0x16,
@@ -192,58 +185,55 @@ int TObjContainerBase::calc_distance_accuracy_penalty(TObjAction *, CollisionBod
     return 1;
 }
 
-extern BmlResource *ancient_container_resource_bundle;
-
-void load_ancient_container_resources(void) {
+void load_ancient_container_resources() {
     AncientContainerBml *bmls = ancient_container_bmls;
     s32 area = get_current_floor_area();
     BmlResource *p;
     if (enable_v2_features == 1 && (area == AREA_BATTLE1 || area == AREA_VR_SPACESHIP_ALPHA ||
                                     area == AREA_VR_SPACESHIP_BETA || area == AREA_GOL_DRAGON)) {
         p = new BmlResource(1, &bmls[2].descriptor, 0, 0, NULL);
-        ancient_container_resource_bundle = p;
-        ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
-        ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
-        ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_ex_box2_hahen01_texture);
-        ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
+        TOContainerAncient::model_archive = p;
+        TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_ex_box2_hahen01_texture);
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
     } else if (enable_v2_features == 1 && (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA ||
                                            area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
         p = new BmlResource(1, &bmls[1].descriptor, 0, 0, NULL);
-        ancient_container_resource_bundle = p;
-        ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
-        ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_o_vs2container_r_texture);
-        ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen1_r_texture);
-        ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen2_r_texture);
+        TOContainerAncient::model_archive = p;
+        TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_o_vs2container_r_texture);
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen1_r_texture);
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen2_r_texture);
     } else {
         p = new BmlResource(1, &bmls[0].descriptor, 0, 0, NULL);
-        ancient_container_resource_bundle = p;
-        ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
-        ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fe_obj_o_container_r_texture);
-        ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_container_hahen01r_texture);
-        ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_container_hahen02r_texture);
+        TOContainerAncient::model_archive = p;
+        TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fe_obj_o_container_r_texture);
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_container_hahen01r_texture);
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_container_hahen02r_texture);
     }
 }
 
-void free_ancient_container_resources(void) {
-    extern BmlResource *ancient_container_resource_bundle;
+void TOContainerAncient::free_resources() {
     s32 i;
     void *p;
-    if (ancient_container_fragment_texture_lists != NULL) {
+    if (fragment_texture_lists != NULL) {
         i = 0;
         do {
-            free_if_valid(ancient_container_fragment_texture_lists[i]);
+            free_if_valid(fragment_texture_lists[i]);
             i += 1;
         } while (i < 3);
-        p = ancient_container_fragment_texture_lists;
+        p = fragment_texture_lists;
         if (p != NULL) {
             ::operator delete[](p);
-            ancient_container_fragment_texture_lists = NULL;
+            fragment_texture_lists = NULL;
         }
     }
-    BmlResource *resource = ancient_container_resource_bundle;
+    BmlResource *resource = model_archive;
     if (resource != NULL) {
         delete resource;
-        ancient_container_resource_bundle = NULL;
+        model_archive = NULL;
     }
 }
 
@@ -255,8 +245,8 @@ TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjCo
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
     center.y += container_ancient_enemy_collision_body_params.offset.y;
-    model = get_bml_model(ancient_container_resource_bundle, 0);
-    texlist = get_bml_texlist(ancient_container_resource_bundle, 0);
+    model = get_bml_model(TOContainerAncient::model_archive, 0);
+    texlist = get_bml_texlist(TOContainerAncient::model_archive, 0);
 }
 
 TOContainerAncientItem::~TOContainerAncientItem() {
@@ -278,7 +268,7 @@ void TOContainerAncientItem::draw_model() {
     NJS_OBJECT *obj;
     NJS_OBJECT *child;
     NJS_OBJECT *sibling;
-    if (ancient_container_resource_bundle != NULL) {
+    if (TOContainerAncient::model_archive != NULL) {
         switch (this->mode) {
         case MODE_INTACT:
             push_matrix();
@@ -317,18 +307,18 @@ void TOContainerAncientItem::spawn_break_effects() const {
     a.pos.y = this->position.y;
     a.pos.z = this->position.z;
     a.floor_y = a.pos.y;
-    a.model = get_bml_model(ancient_container_resource_bundle, 1);
-    a.textures = get_bml_texlist(ancient_container_resource_bundle, 1);
+    a.model = get_bml_model(TOContainerAncient::model_archive, 1);
+    a.textures = get_bml_texlist(TOContainerAncient::model_archive, 1);
     TObjChipParams b = fish_break_debris_desc_b;
     b.pos.x = this->position.x;
     b.pos.y = this->position.y;
     b.pos.z = this->position.z;
     b.floor_y = b.pos.y;
-    b.model = get_bml_model(ancient_container_resource_bundle, 2);
-    b.textures = get_bml_texlist(ancient_container_resource_bundle, 2);
+    b.model = get_bml_model(TOContainerAncient::model_archive, 2);
+    b.textures = get_bml_texlist(TOContainerAncient::model_archive, 2);
     if (has_name(container_ancient_item_rare_name)) {
-        a.textures = ancient_container_fragment_texture_lists[1];
-        b.textures = ancient_container_fragment_texture_lists[2];
+        a.textures = TOContainerAncient::fragment_texture_lists[1];
+        b.textures = TOContainerAncient::fragment_texture_lists[2];
     }
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
@@ -364,7 +354,7 @@ void TOContainerAncientItemCommon::apply_saved_state(QuestObjectEntry *state, s3
 
 TOContainerAncientItemRare::TOContainerAncientItemRare(ObjectSetData *set_data) : TOContainerAncientItem(set_data) {
     m_name = container_ancient_item_rare_name;
-    texlist = ancient_container_fragment_texture_lists[0];
+    texlist = TOContainerAncient::fragment_texture_lists[0];
 }
 
 TOContainerAncientItemRare::~TOContainerAncientItemRare() {}
@@ -411,8 +401,8 @@ TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObj
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
     center.y += container_ancient_enemy_collision_body_params.offset.y;
-    model = get_bml_model(ancient_container_resource_bundle, 0);
-    texlist = get_bml_texlist(ancient_container_resource_bundle, 0);
+    model = get_bml_model(TOContainerAncient::model_archive, 0);
+    texlist = get_bml_texlist(TOContainerAncient::model_archive, 0);
 }
 
 TOContainerAncientEnemy::~TOContainerAncientEnemy() {
@@ -434,7 +424,7 @@ void TOContainerAncientEnemy::draw_model() {
     NJS_OBJECT *obj;
     NJS_OBJECT *child;
     NJS_OBJECT *sibling;
-    if (ancient_container_resource_bundle != NULL) {
+    if (TOContainerAncient::model_archive != NULL) {
         switch (this->mode) {
         case MODE_INTACT:
             push_matrix();
@@ -495,18 +485,18 @@ void TOContainerAncientEnemy::spawn_break_effects() const {
         a.pos.y = this->position.y;
         a.pos.z = this->position.z;
         a.floor_y = this->position.y;
-        a.model = get_bml_model(ancient_container_resource_bundle, 1);
-        a.textures = get_bml_texlist(ancient_container_resource_bundle, 1);
+        a.model = get_bml_model(TOContainerAncient::model_archive, 1);
+        a.textures = get_bml_texlist(TOContainerAncient::model_archive, 1);
         TObjChipParams b = ancient_enemy_break_debris_desc_b;
         b.pos.x = this->position.x;
         b.pos.y = this->position.y;
         b.pos.z = this->position.z;
         b.floor_y = this->position.y;
-        b.model = get_bml_model(ancient_container_resource_bundle, 2);
-        b.textures = get_bml_texlist(ancient_container_resource_bundle, 2);
+        b.model = get_bml_model(TOContainerAncient::model_archive, 2);
+        b.textures = get_bml_texlist(TOContainerAncient::model_archive, 2);
         if (has_name(TOContainerAncientEnemyRare::class_name)) {
-            a.textures = ancient_container_fragment_texture_lists[1];
-            b.textures = ancient_container_fragment_texture_lists[2];
+            a.textures = TOContainerAncient::fragment_texture_lists[1];
+            b.textures = TOContainerAncient::fragment_texture_lists[2];
         }
         spawn_particle_effect(&this->position, 69);
         spawn_particle_effect(&this->position, 70);
@@ -543,13 +533,13 @@ TObjBase *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
 
 TOContainerAncientEnemyRare::TOContainerAncientEnemyRare(ObjectSetData *set_data) : TOContainerAncientEnemy(set_data) {
     m_name = class_name;
-    texlist = *ancient_container_fragment_texture_lists;
+    texlist = *TOContainerAncient::fragment_texture_lists;
 }
 
 TOContainerAncientEnemyRare::~TOContainerAncientEnemyRare() {}
 
-BmlResource *ancient_container_resource_bundle;
-NJS_TEXLIST **ancient_container_fragment_texture_lists;
+BmlResource *TOContainerAncient::model_archive;
+NJS_TEXLIST **TOContainerAncient::fragment_texture_lists;
 extern const f32 ancient_container_one = 1.0f;
 extern const f32 ancient_container_zero = 0.0f;
 extern const f32 ancient_container_debug_radius = 40.0f;

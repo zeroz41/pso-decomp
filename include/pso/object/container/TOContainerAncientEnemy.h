@@ -2,12 +2,13 @@
 #define PSO_OBJECT_CONTAINER_TOCONTAINERANCIENTENEMY_H
 
 #include "types.h"
+#include "pso/object/container/TOContainerAncient.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
 struct QuestObjectEntry;
 
-struct TOContainerAncientEnemy : public TObjContainerBase {
+struct TOContainerAncientEnemy : public TObjContainerBase, public TOContainerAncient {
     TOContainerAncientEnemy(ObjectSetData *set_data);
     virtual ~TOContainerAncientEnemy();
     virtual void debug_print_item_box_info();
@@ -19,8 +20,6 @@ struct TOContainerAncientEnemy : public TObjContainerBase {
 };
 
 LAYOUT_ASSERT(TOContainerAncientEnemy_size, sizeof(TOContainerAncientEnemy) == 0x368);
-void load_ancient_container_resources(void);
-void free_ancient_container_resources(void);
 
 struct AncientContainerBml {
     const char *model_filenames[4];

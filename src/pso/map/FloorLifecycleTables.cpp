@@ -1,3 +1,4 @@
+#include "pso/object/container/TOContainerAncient.h"
 #include "pso/object/container/TContainer.h"
 #include "pso/object/container/TContainerAbe.h"
 #include "pso/object/container/TOContainerAncientEnemy.h"
@@ -435,7 +436,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_08[34] = {
     { TOTrapAncient02::load_resources, TOTrapAncient02::destroy_instance },
     { TOMonumentAncient01::load_resources, TOMonumentAncient01::unload_resources },
     { TOWreckAncient::load_resources, TOWreckAncient::free_statics },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { load_main_cursor_resources, free_main_cursor_resources },
     { TOHealGeneral::load_resources, TOHealGeneral::unload_resources },
     { TOSwitchItem::load_assets, TOSwitchItem::free_assets },
@@ -472,7 +473,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_09[34] = {
     { TOTrapAncient02::load_resources, TOTrapAncient02::destroy_instance },
     { TOMonumentAncient01::load_resources, TOMonumentAncient01::unload_resources },
     { TOWreckAncient::load_resources, TOWreckAncient::free_statics },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TOHealGeneral::load_resources, TOHealGeneral::unload_resources },
     { load_main_cursor_resources, free_main_cursor_resources },
     { TOSwitchItem::load_assets, TOSwitchItem::free_assets },
@@ -510,7 +511,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_10[35] = {
     { TOMonumentAncient01::load_resources, TOMonumentAncient01::unload_resources },
     { TOWreckAncient::load_resources, TOWreckAncient::free_statics },
     { load_computer_resources, TObjComputer::free_resources },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TOHealGeneral::load_resources, TOHealGeneral::unload_resources },
     { load_main_cursor_resources, free_main_cursor_resources },
     { load_boss_warp_resources, release_boss_warp_resources },
@@ -578,7 +579,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_16[24] = {
     { TObjDoaEx01::load_resources, TObjDoaEx01::free_resource },
     { load_lazer_fence_norm_resources, TObjLazerFenceNorm::free_resources },
     { TLazerFenceSw::load_resources, free_lazer_fence_switch_resources },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { load_forest_warp_resources, TObjWarpBase::free_globals },
     { TOKeyGenericSw::load_resources, TOKeyGenericSw::free_shared_resources },
     { TOKeyCave01::load_resources, TOKeyCave01::free_objects },
@@ -602,7 +603,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_17[20] = {
     { TOVS2Wall01::load_resources, TOVS2Wall01::release_model },
     { load_lazer_fence_norm_resources, TObjLazerFenceNorm::free_resources },
     { TLazerFenceSw::load_resources, free_lazer_fence_switch_resources },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { load_forest_warp_resources, TObjWarpBase::free_globals },
     { TOKeyGenericSw::load_resources, TOKeyGenericSw::free_shared_resources },
     { TOKeyCave01::load_resources, TOKeyCave01::free_objects },
@@ -656,7 +657,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floors_21_22[29] = {
     { TOSwitchTimer::load_resources, TOSwitchTimer::free_resources },
     { load_chat_sensor, TOChatSensor::destroy_global },
     { TObjDoaEx01::load_resources, TObjDoaEx01::free_resource },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TOBoss4::load_static_resource, TOBoss4::free_instance },
     { TObjCamera::load_resources, TObjCamera::free_resources },
     { TObjTuitate::load_resources, TObjTuitate::free_resources },
@@ -688,7 +689,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floors_19_20[27] = {
     { TOSwitchTimer::load_resources, TOSwitchTimer::free_resources },
     { load_chat_sensor, TOChatSensor::destroy_global },
     { TODoorVS2Door01::load_resources, TODoorVS2Door01::destroy },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TOVS2Wall01::load_resources, TOVS2Wall01::release_model },
     { TObjHashiVersus1::load_shared_resource, TObjHashiVersus1::unload_static_data },
     { TObjHashiVersus2::load_shared_resource, TObjHashiVersus2::unload_static_data },
@@ -1010,7 +1011,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_31[7] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_32[5] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { load_forest_warp_resources, TObjWarpBase::free_globals },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TOCapsuleLabo::load_resources, TOCapsuleLabo::unload_resources },
     { 0, 0 },
 };
@@ -1018,7 +1019,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_32[5] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_33[6] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { load_forest_warp_resources, TObjWarpBase::free_globals },
-    { load_ancient_container_resources, free_ancient_container_resources },
+    { load_ancient_container_resources, TOContainerAncient::free_resources },
     { TObjLiveMonitor::load_resources, TObjLiveMonitor::free_resources },
     { TOCapsuleLabo::load_resources, TOCapsuleLabo::unload_resources },
     { 0, 0 },
