@@ -705,7 +705,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floors_19_20[27] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_23[29] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TKomorebi::load_resources, TKomorebi::free_static },
     { TOMine::load_static_resource, TOMine::free_instance },
@@ -737,7 +737,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_23[29] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_24[31] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TKomorebi::load_resources, TKomorebi::free_static },
     { TOMine::load_static_resource, TOMine::free_instance },
@@ -771,7 +771,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_24[31] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_25[30] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TKomorebi::load_resources, TKomorebi::free_static },
     { TOMine::load_static_resource, TOMine::free_instance },
@@ -804,7 +804,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_25[30] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_26[27] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TKomorebi::load_resources, TKomorebi::free_static },
     { TOMine::load_static_resource, TOMine::free_instance },
@@ -834,7 +834,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_26[27] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_27[30] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TKomorebi::load_resources, TKomorebi::free_static },
     { TOMine::load_static_resource, TOMine::free_instance },
@@ -867,7 +867,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_27[30] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_34[27] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TOMine::load_static_resource, TOMine::free_instance },
     { load_computer_resources, TObjComputer::free_resources },
@@ -897,7 +897,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_34[27] = {
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_35[33] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },
     { TObjContainerJung::load_resources, TObjContainerJung::release },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { load_door_jung_resources, TObjDoorJung::free_buffers },
     { TOMine::load_static_resource, TOMine::free_instance },
     { load_computer_resources, TObjComputer::free_resources },
@@ -937,7 +937,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_28[26] = {
     { TObjFish::load_area_resource, TObjFish::free_resource },
     { load_seabed_four_light_door_resources, free_seabed_four_light_door_resources },
     { load_seabed_u_four_light_door_resources, free_seabed_u_four_light_door_resources },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { TObjSeabedSuisoBrakable::load_resources, TObjSeabedSuisoBrakable::free_static_resources },
     { TOMekaFish00::load_shared_resource, TOMekaFish00::release_static_instance },
     { TOMekaFish01::load_shared_resource, TOMekaFish01::free_static_data },
@@ -966,7 +966,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_29[26] = {
     { TObjFish::load_area_resource, TObjFish::free_resource },
     { load_seabed_four_light_door_resources, free_seabed_four_light_door_resources },
     { load_seabed_u_four_light_door_resources, free_seabed_u_four_light_door_resources },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { TObjSeabedSuisoBrakable::load_resources, TObjSeabedSuisoBrakable::free_static_resources },
     { TOMekaFish00::load_shared_resource, TOMekaFish00::release_static_instance },
     { TOMekaFish01::load_shared_resource, TOMekaFish01::free_static_data },
@@ -995,7 +995,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_30[8] = {
     { TObjContainerJungEx::load_resource_instance, TObjContainerJungEx::free_data },
     { load_bg_lightning, TBGLightningCtrl::destroy_instance },
     { TOCapsuleLabo::load_resources, TOCapsuleLabo::unload_resources },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { 0, 0 },
 };
 
@@ -1005,7 +1005,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_31[7] = {
     { load_forest_box_resources, TContainer::free_resources },
     { TContainerAbe::load_resources, TContainerAbe::free_resources },
     { TOCapsuleLabo::load_resources, TOCapsuleLabo::unload_resources },
-    { load_warp_beam_resources, free_warp_jung_beam_resources },
+    { TObjWarpJungModel::load_resources, TObjWarpJungModel::free_resources },
     { 0, 0 },
 };
 

@@ -50,55 +50,55 @@ const char *warp_jung_main_name = "TObjWarpJungMain";
 s32 jungle_warp_destination_text_ids[3] = { 0x16, 0x18, 0x19 };
 s32 jungle_warp_destination_ids[3] = { 6, 8, 9 };
 
-// The beam archive and what load_warp_beam_resources picks out of it.
-BmlResource *warp_jung_beam_bml_resource;
-NJS_MOTION *warp_jung_beam_motion;
-NJS_TEXLIST *warp_jung_textures;
-s32 warp_jung_last_scroll_tick; // actor_frame_tick of the last UV scroll (inferred)
-GinjaModel *warp_jung_beam_uv_model;
-s32 warp_jung_beam_entry_index;    // texture entry "ts064_beam_aka"
-s32 warp_jung_beam_blue_tex_entry; // texture entry "ts064_beam_ao"
-s32 warp_jung_nakalight_tex_entry; // texture entry "ts032_warp_nakalight"
-GinjaModel *warp_jung_beam_models[6];
+// The beam archive and what load_resources picks out of it.
+BmlResource *TObjWarpJungModel::model_archive;
+NJS_MOTION *TObjWarpJungModel::beam_motion;
+NJS_TEXLIST *TObjWarpJungModel::texture_list;
+s32 TObjWarpJungModel::last_scroll_tick;
+GinjaModel *TObjWarpJungModel::beam_uv_model;
+s32 TObjWarpJungModel::beam_red_tex_entry;
+s32 TObjWarpJungModel::beam_blue_tex_entry;
+s32 TObjWarpJungModel::nakalight_tex_entry;
+GinjaModel *TObjWarpJungModel::beam_models[6];
 
 void TObjWarpJungMain::debug_print_area_num() {}
 
-void load_warp_beam_resources(void) {
+void TObjWarpJungModel::load_resources() {
     NJS_OBJECT *root;
     BmlResource *resource = new BmlResource(5, &jungle_warp_beam_resource_descriptor, 0, 0, NULL);
-    warp_jung_beam_bml_resource = resource;
-    warp_jung_beam_motion = get_bml_motion(resource, 0);
-    warp_jung_textures = get_bml_texlist(warp_jung_beam_bml_resource, 0);
-    root = (get_bml_model(warp_jung_beam_bml_resource, 1))->child;
-    warp_jung_beam_models[0] = root->child->ginja_model;
-    warp_jung_beam_models[1] = root->child->sibling->ginja_model;
-    warp_jung_beam_models[2] = root->child->sibling->sibling->ginja_model;
-    warp_jung_beam_models[3] = root->child->sibling->sibling->sibling->ginja_model;
-    warp_jung_beam_models[4] = root->child->sibling->sibling->sibling->sibling->ginja_model;
-    warp_jung_beam_models[5] = root->sibling->ginja_model;
-    warp_jung_beam_uv_model = root->sibling->sibling->sibling->ginja_model;
-    warp_jung_last_scroll_tick = 0;
-    warp_jung_beam_entry_index = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_aka");
-    warp_jung_beam_blue_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_ao");
-    warp_jung_nakalight_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts032_warp_nakalight");
+    model_archive = resource;
+    beam_motion = get_bml_motion(resource, 0);
+    texture_list = get_bml_texlist(model_archive, 0);
+    root = (get_bml_model(model_archive, 1))->child;
+    beam_models[0] = root->child->ginja_model;
+    beam_models[1] = root->child->sibling->ginja_model;
+    beam_models[2] = root->child->sibling->sibling->ginja_model;
+    beam_models[3] = root->child->sibling->sibling->sibling->ginja_model;
+    beam_models[4] = root->child->sibling->sibling->sibling->sibling->ginja_model;
+    beam_models[5] = root->sibling->ginja_model;
+    beam_uv_model = root->sibling->sibling->sibling->ginja_model;
+    last_scroll_tick = 0;
+    beam_red_tex_entry = find_texture_entry_by_name(texture_list, "ts064_beam_aka");
+    beam_blue_tex_entry = find_texture_entry_by_name(texture_list, "ts064_beam_ao");
+    nakalight_tex_entry = find_texture_entry_by_name(texture_list, "ts032_warp_nakalight");
 }
 
-void free_warp_jung_beam_resources(void) {
+void TObjWarpJungModel::free_resources() {
     s32 i;
-    delete warp_jung_beam_bml_resource;
-    warp_jung_beam_bml_resource = NULL;
-    warp_jung_beam_motion = NULL;
-    warp_jung_textures = NULL;
-    for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-        warp_jung_beam_models[i] = NULL;
+    delete model_archive;
+    model_archive = NULL;
+    beam_motion = NULL;
+    texture_list = NULL;
+    for (i = 0; i < ARRAY_COUNT(beam_models); i++) {
+        beam_models[i] = NULL;
     }
 }
 
 s32 TObjWarpJung::update_warp_display() {
-    if (actor_frame_tick != warp_jung_last_scroll_tick) {
-        warp_jung_last_scroll_tick = actor_frame_tick;
-        if (warp_jung_nakalight_tex_entry >= 0) {
-            scroll_ginja_mesh_uvs(warp_jung_beam_uv_model, 0, 5, warp_jung_nakalight_tex_entry, 1);
+    if (actor_frame_tick != TObjWarpJungModel::last_scroll_tick) {
+        TObjWarpJungModel::last_scroll_tick = actor_frame_tick;
+        if (TObjWarpJungModel::nakalight_tex_entry >= 0) {
+            scroll_ginja_mesh_uvs(TObjWarpJungModel::beam_uv_model, 0, 5, TObjWarpJungModel::nakalight_tex_entry, 1);
             return 1;
         }
     }
@@ -109,16 +109,18 @@ s32 TObjWarpJung::set_beam_texture(s32 color) {
     s32 i;
     switch (color) {
     case WARP_JUNG_BEAM_RED:
-        if (warp_jung_beam_entry_index >= 0) {
-            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
+        if (TObjWarpJungModel::beam_red_tex_entry >= 0) {
+            for (i = 0; i < ARRAY_COUNT(TObjWarpJungModel::beam_models); i++) {
+                set_ginja_model_texture_slot(TObjWarpJungModel::beam_models[i],
+                                             TObjWarpJungModel::beam_red_tex_entry & 0xFFFF);
             }
         }
         break;
     case WARP_JUNG_BEAM_BLUE:
-        if (warp_jung_beam_blue_tex_entry >= 0) {
-            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
+        if (TObjWarpJungModel::beam_blue_tex_entry >= 0) {
+            for (i = 0; i < ARRAY_COUNT(TObjWarpJungModel::beam_models); i++) {
+                set_ginja_model_texture_slot(TObjWarpJungModel::beam_models[i],
+                                             TObjWarpJungModel::beam_blue_tex_entry & 0xFFFF);
             }
         }
         break;
@@ -127,20 +129,20 @@ s32 TObjWarpJung::set_beam_texture(s32 color) {
 }
 
 void TObjWarpJung::render_warp(s32 model_index) {
-    draw_ginja_object(get_bml_model(warp_jung_beam_bml_resource, model_index));
+    draw_ginja_object(get_bml_model(TObjWarpJungModel::model_archive, model_index));
 }
 
 void TObjWarpJung::render_warp_effect(s32 model_index, s32 frame) {
-    draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, model_index), warp_jung_beam_motion,
-                                 (f32)frame);
+    draw_ginja_model_with_motion(get_bml_model(TObjWarpJungModel::model_archive, model_index),
+                                 TObjWarpJungModel::beam_motion, (f32)frame);
 }
 
 void TObjWarpJung::set_global_render_param() {
-    set_texture_list(warp_jung_textures);
+    set_texture_list(TObjWarpJungModel::texture_list);
 }
 
 f32 TObjWarpJung::get_static_field4_as_float() {
-    return (f32)warp_jung_beam_motion->nbFrame;
+    return (f32)TObjWarpJungModel::beam_motion->nbFrame;
 }
 
 TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
@@ -163,7 +165,7 @@ TObjWarpJung::~TObjWarpJung() {}
 
 void TObjWarpJung::run_task() {
     beam_frame += 4.0f;
-    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
+    if (beam_frame > (TObjWarpJungModel::beam_motion->nbFrame - 1)) {
         beam_frame = 0.0f;
     }
     handle_area_selection();
@@ -222,7 +224,7 @@ TObjWarpJungMain::~TObjWarpJungMain() {}
 
 void TObjWarpJungMain::run_task() {
     beam_frame += 4.0f;
-    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
+    if (beam_frame > (TObjWarpJungModel::beam_motion->nbFrame - 1)) {
         beam_frame = 0.0f;
     }
     handle_area_selection();
@@ -264,41 +266,45 @@ s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
     return 0;
 }
 
-// The texture entry names load_warp_beam_resources looks up.
+// The texture entry names TObjWarpJungModel::load_resources looks up.
 
 void TObjWarpJungMain::render() {
     s32 i;
     if (update_object_view_visibility(550.0f, 40.0f) != 0) {
-        if (actor_frame_tick != warp_jung_last_scroll_tick) {
-            warp_jung_last_scroll_tick = actor_frame_tick;
-            if (warp_jung_nakalight_tex_entry >= 0) {
-                scroll_ginja_mesh_uvs(warp_jung_beam_uv_model, 0, 5, warp_jung_nakalight_tex_entry, 1);
+        if (actor_frame_tick != TObjWarpJungModel::last_scroll_tick) {
+            TObjWarpJungModel::last_scroll_tick = actor_frame_tick;
+            if (TObjWarpJungModel::nakalight_tex_entry >= 0) {
+                scroll_ginja_mesh_uvs(TObjWarpJungModel::beam_uv_model, 0, 5, TObjWarpJungModel::nakalight_tex_entry,
+                                      1);
             }
             PPCSync();
         }
         switch (set_params[2]) {
         case WARP_JUNG_BEAM_RED:
-            if (warp_jung_beam_entry_index >= 0) {
-                for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
+            if (TObjWarpJungModel::beam_red_tex_entry >= 0) {
+                for (i = 0; i < ARRAY_COUNT(TObjWarpJungModel::beam_models); i++) {
+                    set_ginja_model_texture_slot(TObjWarpJungModel::beam_models[i],
+                                                 TObjWarpJungModel::beam_red_tex_entry & 0xFFFF);
                 }
             }
             break;
         case WARP_JUNG_BEAM_BLUE:
-            if (warp_jung_beam_blue_tex_entry >= 0) {
-                for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
+            if (TObjWarpJungModel::beam_blue_tex_entry >= 0) {
+                for (i = 0; i < ARRAY_COUNT(TObjWarpJungModel::beam_models); i++) {
+                    set_ginja_model_texture_slot(TObjWarpJungModel::beam_models[i],
+                                                 TObjWarpJungModel::beam_blue_tex_entry & 0xFFFF);
                 }
             }
             break;
         }
-        set_texture_list(warp_jung_textures);
+        set_texture_list(TObjWarpJungModel::texture_list);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_object(get_bml_model(warp_jung_beam_bml_resource, 0));
+        draw_ginja_object(get_bml_model(TObjWarpJungModel::model_archive, 0));
         begin_effect_render();
-        draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, 1), warp_jung_beam_motion, beam_frame);
+        draw_ginja_model_with_motion(get_bml_model(TObjWarpJungModel::model_archive, 1), TObjWarpJungModel::beam_motion,
+                                     beam_frame);
         end_effect_render();
         pop_matrix();
     }
