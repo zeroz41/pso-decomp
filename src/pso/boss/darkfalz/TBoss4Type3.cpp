@@ -1262,7 +1262,6 @@ void TBoss4Type3::update_dark_magic() {
     }
 }
 
-#pragma fp_contract reset
 #pragma pop
 
 void TBoss4Type3::enter_capture() {

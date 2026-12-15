@@ -2736,7 +2736,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
     }
 }
 
-#pragma fp_contract reset
+#pragma pop
 
 void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
     TParticleCtrl *p_;
@@ -2957,8 +2957,6 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index) {
     s32 ang;

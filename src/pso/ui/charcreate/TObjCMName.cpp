@@ -1494,8 +1494,6 @@ void TObjCMHairMenu::render() {
     }
 }
 
-#pragma fp_contract reset
-
 #pragma pop
 const char *TObjCMAutoMkData::name = "TObjCMAutoMkData";
 
