@@ -4,13 +4,14 @@
 #include <stddef.h>
 
 #include "types.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
 // A piece of the ceiling that drops during the De Rol Le fight: it falls onto the ground
 // adjust_to_ground_with_normal finds under it (hitting players on the way) and bounces and fades, or into
 // the water when there is none.
-struct TObjBoss2CeilJunk : public TObjBase {
+struct TObjBoss2CeilJunk : public TObjBase, public TObjBoss2Common {
     // Values of state.
     enum state_id {
         STATE_FALLING_INTO_WATER = 0,

@@ -2,6 +2,7 @@
 #define PSO_BOSS_DEROLLE_TOBJBOSS2TUNNEL_H
 
 #include "types.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
 
@@ -67,7 +68,7 @@ enum boss_tunnel_sway_state {
 // The De Rol Le tunnel the raft travels through: it scrolls the tunnel segments past the
 // camera (segment_queue, models of the bm_obj_boss2_common resource), sways and rolls them,
 // flickers the fog and drives the brake to the boss arena (TObjBoss2Tunnel::STATE_BRAKE).
-struct TObjBoss2Tunnel : public TObject {
+struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
     // state, the scroll.
     enum state_id {
         STATE_WAIT_START = 0,  // until FLAG_REQUEST_SCROLL_START
@@ -115,7 +116,7 @@ struct TObjBoss2Tunnel : public TObject {
     void shift_queue_push_next();
     void enable_fog();
     void restore_fog();
-    // 0, or texture_frame + 31: the texture render swaps into boss2_common_texture_list's first entry.
+    // 0, or texture_frame + 31: the texture render swaps into TObjBoss2Common::texture_list's first entry.
     s32 current_texture_index();
     s32 is_swaying();
     // FLAG_SWAY_NEGATIVE_X and FLAG_SWAY_POSITIVE_X; is_swaying is either.

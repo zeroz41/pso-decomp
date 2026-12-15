@@ -1,4 +1,4 @@
-#include "pso/boss/derolle/Boss2CommonResource.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -45,27 +45,27 @@ BmlResourceDescriptor bm_obj_boss2_common_resource_descriptor = {
 };
 
 void *boss2_dermt_slot_table[7];
-BmlResource *boss2_common_resource;
-NJS_TEXLIST *boss2_common_texture_list;
+BmlResource *TObjBoss2Common::model_archive;
+NJS_TEXLIST *TObjBoss2Common::texture_list;
 const f32 boss2_tunnel_max_scroll_speed = 9.259259f;
 
-void load_boss2_common_resource(void) {
+void TObjBoss2Common::load_resources() {
     BmlResource *resource = new BmlResource(5, &bm_obj_boss2_common_resource_descriptor, 0, 0, NULL);
-    boss2_common_resource = resource;
-    boss2_common_texture_list = resource->models[6].texlist;
+    model_archive = resource;
+    texture_list = resource->models[6].texlist;
     if (TObjEneDD::check_v2_mode()) {
-        psoLoadTexturePvmFile("obj_boss2_common_a.gvm", boss2_common_texture_list);
+        psoLoadTexturePvmFile("obj_boss2_common_a.gvm", texture_list);
     } else {
-        psoLoadTexturePvmFile("obj_boss2_common.gvm", boss2_common_texture_list);
+        psoLoadTexturePvmFile("obj_boss2_common.gvm", texture_list);
     }
 }
 
-void free_boss2_common_resource(void) {
+void TObjBoss2Common::free_resources() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(boss2_dermt_slot_table); i++) {
         boss2_dermt_slot_table[i] = 0;
     }
-    release_texture_list(boss2_common_texture_list);
-    delete boss2_common_resource;
-    boss2_common_resource = 0;
+    release_texture_list(texture_list);
+    delete model_archive;
+    model_archive = 0;
 }

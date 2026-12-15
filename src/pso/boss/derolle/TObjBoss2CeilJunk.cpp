@@ -1,7 +1,7 @@
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
-#include "pso/boss/derolle/Boss2CommonResource.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/system/BmlResource.h"
 #include "pso/render/TFadeBase.h"
@@ -191,11 +191,11 @@ void TObjBoss2CeilJunk::render() {
         set_chunk_blend(0x2500);
     }
     push_matrix();
-    set_texture_list(boss2_common_texture_list);
+    set_texture_list(TObjBoss2Common::texture_list);
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, this->rotation.y);
     rotate_matrix_x(0, this->rotation.x);
-    draw_ginja_object(boss2_common_resource->models[boss2_ceil_junk_model_index_table[kind]].model);
+    draw_ginja_object(TObjBoss2Common::model_archive->models[boss2_ceil_junk_model_index_table[kind]].model);
     pop_matrix();
     model_render_flags = saved_model_render_flags;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);

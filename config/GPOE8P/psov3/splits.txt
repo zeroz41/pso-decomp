@@ -319,7 +319,7 @@ pso/boss/derolle/TObjBoss2CeilJunk.cpp:
 	.sbss       start:0x805D4BE0 end:0x805D4BE4
 	.sdata2     start:0x805D8568 end:0x805D85AC
 
-pso/boss/derolle/Boss2CommonResource.cpp:
+pso/boss/derolle/TObjBoss2Common.cpp:
 	.text       start:0x8003A874 end:0x8003A95C
 	.rodata     start:0x80435C38 end:0x80435E40
 	.data       start:0x80483300 end:0x80483370

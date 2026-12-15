@@ -301,7 +301,7 @@ pso/network/NetworkWaitIcon.cpp
 pso/boss/dragon/TObjBoss1Crater.cpp
 pso/boss/dragon/TObjBoss1Floor.cpp
 pso/boss/derolle/TObjBoss2CeilJunk.cpp
-pso/boss/derolle/Boss2CommonResource.cpp
+pso/boss/derolle/TObjBoss2Common.cpp
 pso/boss/derolle/TObjBoss2DustCtrl.cpp
 pso/boss/derolle/TObjBoss2RaftSplash.cpp
 pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp

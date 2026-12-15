@@ -1,9 +1,10 @@
 #ifndef PSO_BOSS_TBOSS2TUNNEL_DOOR_H
 #define PSO_BOSS_TBOSS2TUNNEL_DOOR_H
 #include "types.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/system/task/TObject.h"
 
-class TBoss2Tunnel_Door : public TObject {
+class TBoss2Tunnel_Door : public TObject, public TObjBoss2Common {
 public:
     TBoss2Tunnel_Door(TObject *parent);
     virtual ~TBoss2Tunnel_Door();
