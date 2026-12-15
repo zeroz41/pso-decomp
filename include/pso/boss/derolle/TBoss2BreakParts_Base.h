@@ -5,6 +5,7 @@
 #include <dolphin/mtx.h>
 #include "dolphin/mtx/GeoTypes.h"
 #include "pso/system/task/TObject.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 class TBreakUpMdlInfo;
 
@@ -28,7 +29,7 @@ struct BreakupPiece {
     state_id state;
 };
 
-class TBoss2BreakParts_Base : public TObject {
+class TBoss2BreakParts_Base : public TObject, public TBoss2DeRolLe_Define {
 public:
     TBoss2BreakParts_Base(TObject *parent);
     virtual ~TBoss2BreakParts_Base();

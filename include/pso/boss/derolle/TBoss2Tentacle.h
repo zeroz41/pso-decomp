@@ -4,12 +4,13 @@
 #include "pso/system/vector.h"
 #include "types.h"
 #include <stddef.h>
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 // One of De Rol Le's four tentacles (twin of Barba Ray's TBoss7Tentacle). state is the running behaviour;
 // next_state is the one requested, entered at the top of run_task().
 struct NJS_MOTION;
 
-class TBoss2Tentacle : public TObject {
+class TBoss2Tentacle : public TObject, public TBoss2DeRolLe_Define {
 public:
     // state and next_state.
     enum state_id {

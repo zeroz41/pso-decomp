@@ -38,8 +38,8 @@ void TBoss2Fin::init_effect_table() {
         seg->step.x = 0.0f;
         seg->step.y = 0.0f;
         seg->step.z = -5.0f;
-        seg->body_model = boss2_derolle_resource->models[1].model;
-        seg->tip_model = boss2_derolle_resource->models[0].model;
+        seg->body_model = TBoss2DeRolLe_Define::model_archive->models[1].model;
+        seg->tip_model = TBoss2DeRolLe_Define::model_archive->models[0].model;
         seg++;
     }
     seg->count = -1;
@@ -93,7 +93,7 @@ void TBoss2Fin::render() {
     s32 j;
     s32 yaw;
     Vec v;
-    set_texture_list(boss2_derolle_resource->models[2].texlist);
+    set_texture_list(TBoss2DeRolLe_Define::model_archive->models[2].texlist);
     seg = segments;
     end = ends;
     pt = points;

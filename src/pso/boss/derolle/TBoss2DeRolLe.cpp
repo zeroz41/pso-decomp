@@ -354,7 +354,7 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 player_stats *TBoss2DeRolLe::battle_stats_params[1];
 ActorParamBlock *TBoss2DeRolLe::battle_resistance_params[1];
 TBoss2DeRolLeParams *de_rol_le_movement_params[1];
-BmlResource *boss2_derolle_resource;
+BmlResource *TBoss2DeRolLe_Define::model_archive;
 // derolle_capture_node_points's state while the body draws (derolle_begin_node_capture sets it up).
 s32 derolle_capture_node_index;
 s32 derolle_capture_position_index;
@@ -530,7 +530,7 @@ void TBoss2DeRolLe::load_resources() {
     } else {
         res = load_enemy_bml_resource(&boss2_derolle_bml_descriptor);
     }
-    boss2_derolle_resource = res;
+    TBoss2DeRolLe_Define::model_archive = res;
     derolle_capture_node_index = 0;
     derolle_capture_position_index = 0;
     derolle_capture_flags = 0;
@@ -565,7 +565,7 @@ void TBoss2DeRolLe::load_resources() {
         TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
-    res = boss2_derolle_resource;
+    res = TBoss2DeRolLe_Define::model_archive;
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
     for (i = 0; i < ARRAY_COUNT(derolle_segment_joint_node_offsets); i++) {
@@ -616,9 +616,9 @@ void TBoss2DeRolLe::reset_parts() {
     TBoss2Fin::release_effect_table();
     TBoss2Mine::free_resources();
     TBoss2Tentacle::release_shared_model();
-    if (boss2_derolle_resource != NULL) {
-        delete boss2_derolle_resource;
-        boss2_derolle_resource = NULL;
+    if (TBoss2DeRolLe_Define::model_archive != NULL) {
+        delete TBoss2DeRolLe_Define::model_archive;
+        TBoss2DeRolLe_Define::model_archive = NULL;
     }
 }
 
@@ -644,12 +644,12 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
         }
     }
     init_position_vectors();
-    model = boss2_derolle_resource->models[2].model;
-    texlist = boss2_derolle_resource->models[2].texlist;
+    model = TBoss2DeRolLe_Define::model_archive->models[2].model;
+    texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     init_model(boss2_derolle_collision_bodies, 3);
     motion_flags = 0;
     set_action_table(boss2_derolle_action_table);
-    set_motion_list(boss2_derolle_resource->motions);
+    set_motion_list(TBoss2DeRolLe_Define::model_archive->motions);
     requested_action = MOTION_ENTER;
     set_animation(requested_action);
     set_requested_action(requested_action);

@@ -4,10 +4,11 @@
 #include "pso/system/vector.h"
 #include "types.h"
 #include <stddef.h>
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 // A pair of De Rol Le's hanging fins: two ropes, each hung from one of the boss's anchor points and
 // kept out of a sphere just below it.
-class TBoss2Fin : public TObjEZRopeBase {
+class TBoss2Fin : public TObjEZRopeBase, public TBoss2DeRolLe_Define {
 public:
     TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor);
     virtual ~TBoss2Fin();

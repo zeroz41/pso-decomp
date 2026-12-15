@@ -99,8 +99,8 @@ TBoss2Mine::TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 varian
 
 void TBoss2Mine::init(s32 variant) {
     this->init_position_vectors();
-    this->model = boss2_derolle_resource->models[3].model;
-    this->texlist = boss2_derolle_resource->models[2].texlist;
+    this->model = TBoss2DeRolLe_Define::model_archive->models[3].model;
+    this->texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     this->init_model(&boss2_mine_collision_body, 1);
     this->reset_hp(get_battle_stats_params(boss2_mine_stats_param_ids[variant]),
                    get_battle_attack_params(boss2_mine_attack_param_ids[variant]),

@@ -5,8 +5,9 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/vector.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
-struct TBoss2Mine : public TObjEneDD {
+struct TBoss2Mine : public TObjEneDD, public TBoss2DeRolLe_Define {
     // The states (mode), named after their handlers in dispatch_action.
     enum state_id {
         STATE_HIDDEN = 0,

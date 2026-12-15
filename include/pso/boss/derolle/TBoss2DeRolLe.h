@@ -12,6 +12,7 @@ struct BmlResource;
 #include "pso/system/NinjaTypes.h"
 #include <dolphin/mtx.h>
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 struct TBoss2Joint;
 class TBoss2Tentacle;
@@ -25,7 +26,6 @@ class TBoss2LaserTracePtcl;
 class AreaAttackHistory;
 
 // The boss's models and motions, loaded from bm_boss2_de_rol_le(_a).bml by load_resources.
-extern BmlResource *boss2_derolle_resource;
 
 // The 6x13 subcommand: the boss's new action state (handle_6x13_de_rol_le_boss_actions).
 struct DeRolLeActionPacket : game_subcommand {
@@ -59,7 +59,7 @@ struct TBoss2DeRolLeParams {
 
 // The steps of the mode handlers, in state_step (each handler's ENTER event starts it). One enum per handler.
 
-struct TBoss2DeRolLe : public TObjEneDD_ST {
+struct TBoss2DeRolLe : public TObjEneDD_ST, public TBoss2DeRolLe_Define {
     // The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position_index values
     // (position_point_table); the 6x13/6x14 packets carry the mode as their state.
     enum mode_id {

@@ -125,7 +125,7 @@ TBoss2BreakParts_Base::TBoss2BreakParts_Base(TObject *parent) : TObject(parent) 
 TBoss2BreakParts_Base::~TBoss2BreakParts_Base() {}
 
 void TBoss2BreakParts_Shell::create_model() {
-    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[6].model);
+    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(TBoss2DeRolLe_Define::model_archive->models[6].model);
     joint_breakup_model = model;
     scale_piece_positions(model, 19);
     spread_piece_velocities(joint_breakup_model, 19);
@@ -181,7 +181,7 @@ void TBoss2BreakParts_Shell::run_task() {
 }
 
 void TBoss2BreakParts_Shell::render() {
-    BmlModelEntry *models = boss2_derolle_resource->models;
+    BmlModelEntry *models = TBoss2DeRolLe_Define::model_archive->models;
     NJS_OBJECT *mdl = models[6].model;
     NJS_ARGB color = { 1.0f, 1.0f, 1.0f, 1.0f };
     NJS_OBJECT *node = mdl->child;
@@ -223,7 +223,7 @@ void TBoss2BreakParts_Shell::render() {
 }
 
 void TBoss2BreakParts_Mask::create_model() {
-    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(boss2_derolle_resource->models[5].model);
+    TBreakUpMdlInfo *model = new TBreakUpMdlInfo(TBoss2DeRolLe_Define::model_archive->models[5].model);
     body_breakup_model = model;
     spread_piece_velocities(model, 28);
 }
@@ -288,7 +288,7 @@ void TBoss2BreakParts_Mask::render() {
     s32 i;
     BmlModelEntry *models;
     NJS_OBJECT *mesh;
-    models = boss2_derolle_resource->models;
+    models = TBoss2DeRolLe_Define::model_archive->models;
     mesh = models[5].model;
     {
         NJS_ARGB c = { 1.0f, 1.0f, 1.0f, 1.0f };

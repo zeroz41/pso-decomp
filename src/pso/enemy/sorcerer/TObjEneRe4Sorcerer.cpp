@@ -154,7 +154,7 @@ ActorParamBlock *re4_sorcerer_resistance_params;
 
 s32 *re4_sorcerer_movement_params;
 
-BmlResource *sorcerer_bml_resource;
+BmlResource *TObjEneRe4SorcererDefine::model_archive;
 
 s32 re4_sorcerer_render_node_index;
 
@@ -175,10 +175,10 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;
     if (check_v2_mode()) {
-        sorcerer_bml_resource =
+        TObjEneRe4SorcererDefine::model_archive =
             load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor, "bm_ene_re4_sorcerer_a.bml");
     } else {
-        sorcerer_bml_resource = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
+        TObjEneRe4SorcererDefine::model_archive = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
     re4_sorcerer_stats_params = get_battle_stats_params(10);
     re4_sorcerer_attack_params = get_battle_attack_params(10);
@@ -189,11 +189,11 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_effect_render_scale = 0.0f;
     re4_sorcerer_render_node_ptr = NULL;
     TObjEneRe4Bit::load_resources();
-    re4_sorcerer_uv_scroll_buffer = new StripBufferPair(sorcerer_bml_resource->models->model, 2);
+    re4_sorcerer_uv_scroll_buffer = new StripBufferPair(TObjEneRe4SorcererDefine::model_archive->models->model, 2);
     NpcAnimationBinding p = re4_sorcerer_spawn_descriptor;
-    p.motions = sorcerer_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk(0x2A, sorcerer_bml_resource->models->model,
-                                          sorcerer_bml_resource->models->texlist, &p,
+    p.motions = TObjEneRe4SorcererDefine::model_archive->motions;
+    TObjNpcEnemy::register_animated_chunk(0x2A, TObjEneRe4SorcererDefine::model_archive->models->model,
+                                          TObjEneRe4SorcererDefine::model_archive->models->texlist, &p,
                                           re4_sorcerer_collision_body_part_table[0].radius, 15.0f);
 }
 
@@ -207,9 +207,9 @@ void TObjEneRe4Sorcerer::free_bits() {
         re4_sorcerer_uv_scroll_buffer = NULL;
     }
     TObjEneRe4Bit::free_resources();
-    if (sorcerer_bml_resource != NULL) {
-        delete sorcerer_bml_resource;
-        sorcerer_bml_resource = NULL;
+    if (TObjEneRe4SorcererDefine::model_archive != NULL) {
+        delete TObjEneRe4SorcererDefine::model_archive;
+        TObjEneRe4SorcererDefine::model_archive = NULL;
     }
 }
 
@@ -228,12 +228,12 @@ void TObjEneRe4Sorcerer::init_enemy() {
     BmlModelEntry *models;
 
     init_position_vectors();
-    model = sorcerer_bml_resource->models->model;
-    models = sorcerer_bml_resource->models;
+    model = TObjEneRe4SorcererDefine::model_archive->models->model;
+    models = TObjEneRe4SorcererDefine::model_archive->models;
     texlist = models->texlist;
     this->init_model(re4_sorcerer_collision_body_part_table, 1);
     set_action_table(re4_sorcerer_action_params);
-    set_motion_list(sorcerer_bml_resource->motions);
+    set_motion_list(TObjEneRe4SorcererDefine::model_archive->motions);
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
