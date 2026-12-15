@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 
-struct TObjCity_Season_XmasWreath : public TObjBase {
+struct TObjCity_Season_XmasWreath : public TObjBase, public TObjCitySeasonEventCtrl {
     static const char *class_name;
     TObjCity_Season_XmasWreath(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_XmasWreath();

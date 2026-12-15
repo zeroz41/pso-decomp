@@ -2,9 +2,10 @@
 #define PSO_OBJECT_CITY_TOBJCITY_SEASON_FIREWORKCTRL_H
 
 #include "types.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 
-struct TObjCity_Season_FireWorkCtrl : public TObjBase {
+struct TObjCity_Season_FireWorkCtrl : public TObjBase, public TObjCitySeasonEventCtrl {
     static const char *class_name;
     TObjCity_Season_FireWorkCtrl(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_FireWorkCtrl();
