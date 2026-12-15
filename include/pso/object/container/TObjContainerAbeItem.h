@@ -2,6 +2,7 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERABEITEM_H
 
 #include "types.h"
+#include "pso/object/container/TContainerAbe.h"
 #include "pso/object/container/TObjContainerBase.h"
 
 struct QuestObjectEntry;
@@ -10,7 +11,7 @@ struct QuestObjectEntry;
 // (obj_seabed_con_rare on the seabed floors, fe_obj_con_hahen1/obj_abecon elsewhere); it breaks and drops
 // its set item as TObjContainerItem (0x88) does. Its constructor stores its base's name string
 // ("TObjContainerBase") in m_name, so the game gives it no name of its own.
-struct TObjContainerAbeItem : public TObjContainerBase {
+struct TObjContainerAbeItem : public TObjContainerBase, public TContainerAbe {
     TObjContainerAbeItem(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjContainerAbeItem();
     virtual void spawn_break_effects() const;

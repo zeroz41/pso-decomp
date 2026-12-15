@@ -2,11 +2,12 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERABEENEMY_H
 
 #include "types.h"
+#include "pso/object/container/TContainerAbe.h"
 #include "pso/object/container/TObjContainerBase.h"
 
 struct QuestObjectEntry;
 
-struct TObjContainerAbeEnemy : public TObjContainerBase {
+struct TObjContainerAbeEnemy : public TObjContainerBase, public TContainerAbe {
     TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjContainerAbeEnemy();
     virtual void spawn_break_effects() const;
