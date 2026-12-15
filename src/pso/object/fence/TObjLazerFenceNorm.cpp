@@ -72,15 +72,15 @@ CollisionBody laser_fence_collision_body_parts[2][3] = {
     },
 };
 
-NJS_TEXLIST *lazer_fence_norm_texture_list;
-BmlResource *lazer_fence_norm_bml_resource;
+NJS_TEXLIST *TObjLazerFence::texture_list;
+BmlResource *TObjLazerFence::model_archive;
 
 extern "C" {
 
 static const f32 lazer_fence_norm_zero[1] = { 0.0f };
 }
 
-void load_lazer_fence_norm_resources(void) {
+void TObjLazerFence::load_resources() {
     BmlResource *obj;
     switch (get_current_floor_area()) {
     case AREA_CENTRAL_CONTROL_AREA:
@@ -93,26 +93,26 @@ void load_lazer_fence_norm_resources(void) {
     case AREA_SEASIDE_NIGHT:
     case AREA_TOWER:
         obj = new BmlResource(5, &lazer_fence_norm_episode2_resource_descriptor, 0, 0, NULL);
-        lazer_fence_norm_bml_resource = obj;
-        lazer_fence_norm_texture_list = LoadPvmFileTls("fe_obj_lazer2_2.gvm");
+        model_archive = obj;
+        texture_list = LoadPvmFileTls("fe_obj_lazer2_2.gvm");
         break;
     default:
         obj = new BmlResource(5, &lazer_fence_norm_episode1_resource_descriptor, 0, 0, NULL);
-        lazer_fence_norm_bml_resource = obj;
-        lazer_fence_norm_texture_list = LoadPvmFileTls("fe_obj_lazer2.gvm");
+        model_archive = obj;
+        texture_list = LoadPvmFileTls("fe_obj_lazer2.gvm");
         break;
     }
 }
 
-void TObjLazerFenceNorm::free_resources() {
-    if (lazer_fence_norm_bml_resource != NULL) {
-        delete lazer_fence_norm_bml_resource;
-        lazer_fence_norm_bml_resource = NULL;
+void TObjLazerFence::free_resources() {
+    if (model_archive != NULL) {
+        delete model_archive;
+        model_archive = NULL;
     }
-    if (lazer_fence_norm_texture_list != NULL) {
-        release_texture_list(lazer_fence_norm_texture_list);
-        safe_free(lazer_fence_norm_texture_list);
-        lazer_fence_norm_texture_list = NULL;
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
     }
 }
 
@@ -188,7 +188,7 @@ void TObjLazerFenceNorm::render() {
 }
 
 void TObjLazerFenceNorm::draw_model() {
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(NULL, this->rotation.y);
@@ -201,7 +201,7 @@ void TObjLazerFenceNorm::draw_animated_beam() {
     for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         set_ginja_model_texture_slot(beam_part_models[i], lazer_fence_texture_slots[scale_level]);
     }
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, rotation.y);
@@ -217,13 +217,13 @@ void TObjLazerFenceNorm::select_models() {
     NJS_OBJECT *node;
     s32 j;
     if (this->set_params[2] % 2 == 0) {
-        this->base_model = get_bml_model(lazer_fence_norm_bml_resource, 1);
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 0);
-        this->beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 0);
+        this->base_model = get_bml_model(TObjLazerFence::model_archive, 1);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 0);
+        this->beam_motion = get_bml_motion(TObjLazerFence::model_archive, 0);
     } else {
-        this->base_model = get_bml_model(lazer_fence_norm_bml_resource, 3);
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 2);
-        this->beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 1);
+        this->base_model = get_bml_model(TObjLazerFence::model_archive, 3);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 2);
+        this->beam_motion = get_bml_motion(TObjLazerFence::model_archive, 1);
     }
     for (j = 0; j < ARRAY_COUNT(beam_part_models); j++) {
         beam_part_models[j] = 0;
@@ -326,7 +326,7 @@ void TObjLazerFenceExtra::render() {
 }
 
 void TObjLazerFenceExtra::render_lazer_fence_model() {
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(NULL, this->rotation.y);
@@ -339,7 +339,7 @@ void TObjLazerFenceExtra::draw_lazer_fence_extra_model() {
     for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         set_ginja_model_texture_slot(beam_part_models[i], lazer_fence_texture_slots[this->scale_level]);
     }
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, this->rotation.y);

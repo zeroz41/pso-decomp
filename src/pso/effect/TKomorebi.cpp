@@ -41,13 +41,13 @@ void TObjLazerFenceExtra::init_models() {
     NJS_OBJECT *node;
     s32 i;
     if (set_params[2] % 2 == 0) {
-        base_model = get_bml_model(lazer_fence_norm_bml_resource, 1);
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 0);
-        beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 0);
+        base_model = get_bml_model(TObjLazerFence::model_archive, 1);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 0);
+        beam_motion = get_bml_motion(TObjLazerFence::model_archive, 0);
     } else {
-        base_model = get_bml_model(lazer_fence_norm_bml_resource, 3);
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 2);
-        beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 1);
+        base_model = get_bml_model(TObjLazerFence::model_archive, 3);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 2);
+        beam_motion = get_bml_motion(TObjLazerFence::model_archive, 1);
     }
     for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         beam_part_models[i] = NULL;
