@@ -51,9 +51,9 @@ TWindowPartyStatus::TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor)
 TWindowPartyStatus::~TWindowPartyStatus() {}
 
 void TWindowPartyStatus::run_task() {
-    update_lockon_window(this);
+    update_lockon_window();
     draw();
-    update_status_help_item(this);
+    update_status_help_item();
     update_status_icons(get_window_layout_position(172));
     update_window();
     update_fade();

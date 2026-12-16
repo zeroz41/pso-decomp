@@ -27,6 +27,7 @@ public:
     void draw(WindowDrawContext *context);
     void advance_reveal();
     s32 is_enabled(); // flags bit 0 clear: drawn white in HEADING_STATE_INACTIVE, else grey
+    void draw_heading_text(WindowDrawContext *context);
 
     const char *text;
     f32 x;
@@ -57,7 +58,6 @@ void draw_window_tab(WindowDrawContext *context, f32 *position, f32 width, u8 st
 f32 get_base_y(f32 width);
 f32 calc_title_overflow_width(f32 text_width);
 f32 get_heading_frame_width(HeadingEntry *heading);
-void draw_heading_text(HeadingEntry *heading, WindowDrawContext *context);
 
 struct WindowTabUV {
     f32 u, v;

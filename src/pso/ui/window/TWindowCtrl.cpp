@@ -63,8 +63,6 @@ const char *TWindowCtrl::class_name = "TWindowCtrl";
 static const s16 split_open_times[6] = { 0, 4, 8, 12, 0, 0 };
 static const s16 open_times[4] = { 24, 30, 36, 0 };
 
-void prune_destroyed_balloons(TWindowCtrl *ctrl);
-
 LAYOUT_ASSERT(WindowCtrlFlagsOffset, offsetof(TWindowCtrl, flags) == 0x1C);
 LAYOUT_ASSERT(WindowCtrlChildOffset, offsetof(TWindowCtrl, com_card_window) == 0x3C);
 
@@ -375,10 +373,10 @@ void TWindowCtrl::update() {
     update_window_visibility();
     update_com_card_window();
     update_trade_request_window();
-    prune_destroyed_balloons(this);
+    prune_destroyed_balloons();
     handle_controller();
     update_trade_window();
-    update_timer_window(this);
+    update_timer_window();
     update_pulse_color();
 }
 
@@ -469,15 +467,15 @@ void TWindowCtrl::update_trade_request_window() {
     }
 }
 
-void prune_destroyed_balloons(TWindowCtrl *ctrl) {
+void TWindowCtrl::prune_destroyed_balloons() {
     u32 i;
-    for (i = 0; i < ARRAY_COUNT(ctrl->balloons); i++) {
-        TWindowFukidasi *child = ctrl->balloons[i];
+    for (i = 0; i < ARRAY_COUNT(balloons); i++) {
+        TWindowFukidasi *child = balloons[i];
         if (child != 0 && !child->all_parents_unqueued_for_destruction()) {
-            if (ctrl->window_id == child->get_speaker_id()) {
-                ctrl->window_id = 0xFFFF;
+            if (window_id == child->get_speaker_id()) {
+                window_id = 0xFFFF;
             }
-            ctrl->balloons[i] = 0;
+            balloons[i] = 0;
         }
     }
 }
@@ -501,13 +499,13 @@ void TWindowCtrl::update_trade_window() {
     }
 }
 
-void update_timer_window(TWindowCtrl *ctrl) {
-    if (ctrl->timer_window != NULL) {
-        if (TWindowCtrl::is_slot_suppressed(local_client_id)) {
-            ctrl->timer_window->request_close();
+void TWindowCtrl::update_timer_window() {
+    if (timer_window != NULL) {
+        if (is_slot_suppressed(local_client_id)) {
+            timer_window->request_close();
             return;
         }
-        ctrl->timer_window->request_show();
+        timer_window->request_show();
     }
 }
 

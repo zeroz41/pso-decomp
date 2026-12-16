@@ -52,6 +52,7 @@ public:
     void slide_to(NJS_POINT2 *pos);
     void set_size(f32 *size);
     void snap_to(NJS_POINT2 *pos);
+    void draw_window_scanlines(WindowDrawContext *context);
 
     static const char *class_name;
 
@@ -95,7 +96,6 @@ void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s3
 void begin_window_sweep_draw(s32 texture);
 void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context);
 void end_window_sweep_draw(s32 texture);
-void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context);
 s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size);
 void update_window_scanline(void);
 void update_com_card();

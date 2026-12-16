@@ -73,7 +73,7 @@ void TWindowLoadItemTexture::render() {
     if ((s32)load_state == 1) {
         texture_list = texture_loader->ready_texture_list();
         if (texture_list != NULL) {
-            bind_item_texture(this);
+            bind_item_texture();
             load_state = 1;
         }
     }
@@ -107,9 +107,9 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     return window;
 }
 
-void bind_item_texture(TWindowLoadItemTexture *window) {
-    TWindowItemTexture *sprite = static_cast<TWindowItemTexture *>(window->get_array_entry(0));
-    sprite->texture_list_slot = &window->texture_list;
+void TWindowLoadItemTexture::bind_item_texture() {
+    TWindowItemTexture *sprite = static_cast<TWindowItemTexture *>(get_array_entry(0));
+    sprite->texture_list_slot = &texture_list;
     sprite->flags &= ~2;
 }
 

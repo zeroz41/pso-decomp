@@ -72,8 +72,8 @@ TWindowStatus::~TWindowStatus() {}
 
 void TWindowStatus::run_task() {
     update_hp_tp_values();
-    update_lockon_window(this);
-    update_status_help_item(this);
+    update_lockon_window();
+    update_status_help_item();
     update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();

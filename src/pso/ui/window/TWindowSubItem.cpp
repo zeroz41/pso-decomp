@@ -43,8 +43,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/TextGroup.h"
 
-void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
-
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
 #define BACK_PRESSED(idx)                                                                                              \
@@ -462,7 +460,7 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
     } else if ((s32)(item_id & ~0xF) == -0x10) {
         this->draw_slot(titled_window_menu, item_id);
     } else {
-        add_item_purpose_actions(this, titled_window_menu, item_id);
+        add_item_purpose_actions(titled_window_menu, item_id);
     }
     titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 1));
     titled_window_menu->set_flag70_bit10();
@@ -520,7 +518,7 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
                                        id);
 }
 
-void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
+void TWindowSubItem::add_item_purpose_actions(TWindowMenu *list, s32 item_id) {
     s16 requirement;
     TItem *item = find_item_by_id(item_id);
     TObjPlayer *player;
@@ -543,10 +541,10 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
                                          ITEM_PURPOSE_REMOVE);
                 }
             } else {
-                player = get_player_by_client_id(window_sub_item->client_id);
+                player = get_player_by_client_id(client_id);
                 if (player != NULL) {
                     if (((item->check_equip_requirements(player, &requirement) != 0) &&
-                         has_armor_with_unit_slot(window_sub_item, item)) &&
+                         has_armor_with_unit_slot(this, item)) &&
                         (get_current_floor_area() != AREA_LOBBY)) {
                         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIP), 6,
                                              ITEM_PURPOSE_EQUIP);

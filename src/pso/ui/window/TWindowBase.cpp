@@ -601,7 +601,7 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     draw_color_lines(&lines, 3, 0x14, depth);
 }
 
-void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
+void TWindowBase::draw_window_scanlines(WindowDrawContext *context) {
     s32 n1;
     s32 i;
     s32 n2;
@@ -612,21 +612,20 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
-    n1 = trunc_float((12.0f + window->frame_position[1]) / 4.0f);
-    n2 = trunc_float((window->frame_size[1] - 24.0f) / 4.0f);
-    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) -
-        window->frame_position[0];
+    n1 = trunc_float((12.0f + frame_position[1]) / 4.0f);
+    n2 = trunc_float((frame_size[1] - 24.0f) / 4.0f);
+    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - frame_position[0];
     if (y <= 0.0f) {
         return;
     }
-    if (y - (f32)n2 >= window->frame_size[0] - 24.0f) {
+    if (y - (f32)n2 >= frame_size[0] - 24.0f) {
         return;
     }
     set_line_width(12.0f * context->scale[1]);
     set_additive_blend();
     step = 1.0f;
     for (i = 0; i < n2; i++) {
-        draw_window_scanline(window, i, context, y);
+        draw_window_scanline(this, i, context, y);
         y -= step;
     }
     set_default_alpha_blend();
@@ -725,7 +724,7 @@ void TWindowBase::draw_window_frame(WindowDrawContext *context) {
         q.y0 += dy;
     }
     end_screen_draw();
-    draw_window_scanlines(this, context);
+    draw_window_scanlines(context);
 }
 
 void TWindowBase::update_fade() {

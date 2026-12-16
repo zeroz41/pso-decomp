@@ -151,6 +151,8 @@ struct TWindowCtrl : public TObject {
     static void set_window_id(u16 id);
     static u16 get_window_id();
     void update_party_status_rows();
+    void prune_destroyed_balloons();
+    void update_timer_window();
 };
 
 LAYOUT_ASSERT(WindowCtrlTradeRequestOffset, offsetof(TWindowCtrl, trade_request) == 0x40);
@@ -162,7 +164,6 @@ extern u16 short_mail_flags;
 
 void close_window_if_active(s32 client);
 s32 is_com_card_window_open(void);
-void update_timer_window(TWindowCtrl *ctrl);
 void complete_actor_speech_balloons(u16 id);
 s32 is_actor_speech_balloon_done(u16 id);
 const char *get_party_member_name(s32 n);

@@ -99,8 +99,8 @@ TWindowSimpleStatus::~TWindowSimpleStatus() {
 
 void TWindowSimpleStatus::run_task() {
     update_hp_tp_level();
-    update_lockon_window(this);
-    update_status_help_item(this);
+    update_lockon_window();
+    update_status_help_item();
     update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();
@@ -172,14 +172,14 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
     }
 }
 
-void update_status_help_item(TWindowSimpleStatus *window) {
+void TWindowSimpleStatus::update_status_help_item() {
     s32 client_id;
 
-    client_id = window->get_width();
+    client_id = get_width();
     if (get_current_floor_area() == AREA_LOBBY) {
         client_id = 0;
     }
-    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(window->get_array_entry(0)), client_id);
+    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(get_array_entry(0)), client_id);
 }
 
 void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) {
@@ -230,9 +230,9 @@ void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) 
     }
 }
 
-void update_lockon_window(TWindowSimpleStatus *window) {
-    TWindowItemString *name = (TWindowItemString *)window->get_array_entry(1);
-    name->show_player_name(window->get_width());
+void TWindowSimpleStatus::update_lockon_window() {
+    TWindowItemString *name = (TWindowItemString *)get_array_entry(1);
+    name->show_player_name(get_width());
 }
 
 void TWindowItemString::show_player_name(s32 client_id) {

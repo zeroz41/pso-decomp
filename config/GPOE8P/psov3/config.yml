@@ -1699,13 +1699,13 @@ force_active:
   - draw_composition_background__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2PUsUl
   - layout_wrapped_glyphs__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2PUsUll
   - draw_zoom_button_hints__21TWindowSubAreaMapDispFP17WindowDrawContext
-  - draw_heading_text__FP12HeadingEntryP17WindowDrawContext
+  - draw_heading_text__12HeadingEntryFP17WindowDrawContext
   - is_enabled__12HeadingEntryFv
   - get_difficulty_name__21TWindowItemTeamStatusFSc
   - get_flag_4_bit__21TWindowItemTeamStatusFv
   - draw_scanline_sweep__Fv
   - window_layout__20TWindowSubStatusDisp
-  - draw_face_selection__FP28TWindowSubSymbolChatFaceTypeP17WindowDrawContext
+  - draw_face_selection__28TWindowSubSymbolChatFaceTypeFP17WindowDrawContext
   - class_name__24TWindowSubSymbolChatHelp
   - symbol_chat_parts_set_part_uv_table
   - create_new_parts_menu__20TWindowSubSymbolChatFv
@@ -3591,7 +3591,7 @@ force_active:
   - add_id_to_slots__10TObjActionFUs
   - add_instance__16TObjEneMe3StelthFP10NJS_OBJECT
   - add_iq__8MagStatsFl
-  - add_item_purpose_actions__FP14TWindowSubItemP11TWindowMenul
+  - add_item_purpose_actions__14TWindowSubItemFP11TWindowMenul
   - add_lobby_members__6TLobbyFP18TPlyJoinLobbyEntryiii
   - add_meseta_purpose_actions__14TWindowSubItemFP11TWindowMenu
   - add_mind__8MagStatsFs
@@ -5638,7 +5638,7 @@ force_active:
   - draw_title_rings__10TTitleBackFfl
   - draw_value__13TWindowMesetaFP17WindowDrawContext
   - draw_window_frame_strips__11TWindowBaseFP12TexturedQuadP17WindowDrawContext
-  - draw_window_scanlines__FP11TWindowBaseP17WindowDrawContext
+  - draw_window_scanlines__11TWindowBaseFP17WindowDrawContext
   - render__18TWindowItemTextureFP17WindowDrawContext
   - draw_with_fade__18TObjEneEpsilonBodyFl
   - draw_wrapped_text__19TWindowKeyBoardBaseFP17WindowDrawContextP10NJS_POINT2

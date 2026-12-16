@@ -87,6 +87,7 @@ struct TWindowSubItem : public TObject {
     virtual void run_task();
     TWindowMenu *open_purpose_window(s32 item_id);
     static s32 is_usable(TObjPlayer *player);
+    void add_item_purpose_actions(TWindowMenu *list, s32 item_id);
 };
 
 LAYOUT_ASSERT(TWindowSubItem_size, sizeof(TWindowSubItem) == 0x44);

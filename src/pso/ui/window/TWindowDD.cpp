@@ -553,13 +553,13 @@ void TWindowDD::begin_word_select_state() {
     entry_flags = next_entry->flags;
     if (!(entry_flags & 8)) {
         if (entry_flags & 1) {
-            list_ids[2] = get_entry_value_by_language(this, next_state, list_ids[1], 0);
+            list_ids[2] = get_entry_value_by_language(next_state, list_ids[1], 0);
             if ((word_window = get_or_create_word_select_child(2, list_ids[2])) != NULL) {
                 word_window->set_pos_and_data(wide_next_word_page_x);
             }
             move_next_label_after_wide_page();
         } else {
-            list_ids[2] = get_entry_value_by_language(this, next_state, list_ids[1], 0);
+            list_ids[2] = get_entry_value_by_language(next_state, list_ids[1], 0);
             if ((word_window = get_or_create_word_select_child(2, list_ids[2])) != NULL) {
                 word_window->set_pos_and_data(next_word_page_x);
             }
@@ -736,8 +736,8 @@ void TWindowDD::handle_form_state() {
     if (test_input_flag_4()) {
         play_sound();
         id = word_windows[depth]->get_selected_id();
-        message.type = get_word_message_type(this, id);
-        next_state = get_word_next_state(this, id);
+        message.type = get_word_message_type(id);
+        next_state = get_word_next_state(id);
         push_recent_id(id);
         pad_104 = 0;
         begin_word_select_state();
