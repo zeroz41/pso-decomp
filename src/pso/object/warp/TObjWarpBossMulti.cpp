@@ -96,7 +96,6 @@ const char *warp_boss_name = "TObjWarpBoss";
 const char *warp_boss_multi_name = "TObjWarpBossMulti";
 
 extern "C" {
-TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range);
 BmlResource *boss_warp_resource_bundle;
 NJS_OBJECT *boss_warp_base_model;
 NJS_OBJECT *boss_warp_confirmation_model;
@@ -441,7 +440,7 @@ void TObjWarpBoss::update_warp_confirmation() {
         motion = warp_boss_motion;
         break;
     case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER:
-        if (is_warp_cancelled() == 0 && find_local_boss_warp_player(this, warp_range) != NULL) {
+        if (is_warp_cancelled() == 0 && find_local_boss_warp_player(warp_range) != NULL) {
             update_warp_dialogs();
             warp_player(local_client_id);
             state_step = BOSS_WARP_CONFIRM_STEP_ASK;
@@ -490,7 +489,7 @@ void TObjWarpBoss::update_warp_confirmation() {
         state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE;
         break;
     case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE:
-        if (find_local_boss_warp_player(this, warp_range) == NULL) {
+        if (find_local_boss_warp_player(warp_range) == NULL) {
             state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
             break;
         }
@@ -522,7 +521,7 @@ void TObjWarpBoss::update_warp_state() {
         motion = warp_boss_bml_motion;
         return;
     case BOSS_WARP_ACTIVATED_STEP_COUNTDOWN:
-        if (find_local_boss_warp_player(this, warp_range) != NULL) {
+        if (find_local_boss_warp_player(warp_range) != NULL) {
             update_warp_dialogs();
             if (warp_triggered == 0) {
                 warp_player(local_client_id);
@@ -561,7 +560,7 @@ void TObjWarpBoss::update_state() {
         return;
     case BOSS_WARP_TRANSFER_STEP_WAIT:
         if (TObjWarpBossMulti::get_boss_warp_flag() == 0) {
-            player = find_local_boss_warp_player(this, warp_range);
+            player = find_local_boss_warp_player(warp_range);
             if (player != 0) {
                 release_player(local_client_id);
                 confirm_area_transfer(player);
@@ -588,7 +587,7 @@ void TObjWarpBoss::warp_boss_handle_window() {
         model = NULL;
         return;
     case BOSS_WARP_STEP_RUN:
-        if (find_local_boss_warp_player(this, warp_range) != NULL) {
+        if (find_local_boss_warp_player(warp_range) != NULL) {
             if (menu_window == NULL) {
                 menu_window = create_window_menu_default(get_window_layout_position(53), 7);
                 if (menu_window != NULL) {
@@ -701,15 +700,14 @@ void TObjWarpBoss::close_windows() {
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 
-TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
+TObjPlayer *TObjWarpBoss::find_local_boss_warp_player(f32 range) {
     s32 current_floor;
     s32 player_floor;
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
         current_floor = get_current_floor();
         player_floor = player->get_floor();
-        if ((player_floor == current_floor) &&
-            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+        if ((player_floor == current_floor) && (xz_distance_squared(&position, &player->position) < (range * range))) {
             return player;
         }
     }
@@ -744,7 +742,7 @@ s32 TObjWarpBoss::is_warp_cancelled() {
         return 0;
     }
     if ((controller_input_state.controllers[0].stick_magnitude > 0.25f) ||
-        (find_local_boss_warp_player(this, warp_range) == NULL)) {
+        (find_local_boss_warp_player(warp_range) == NULL)) {
         return 1;
     }
     return 0;

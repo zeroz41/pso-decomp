@@ -33,6 +33,7 @@ struct TObjWarpBoss : public TObjAreaWarp {
     void render();
     void run_task();
     static TObjBase *create(ObjectSetData *set_data);
+    TObjPlayer *find_local_boss_warp_player(f32 range);
     f32 frame; // motion frame: run_task steps it by 4 and wraps at the motion's frame count
     u8 pad_c8[0x8];
     NJS_OBJECT *model;  // optional animated warp model

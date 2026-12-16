@@ -73,6 +73,7 @@ struct G_SwitchStateChanged_6x05 : game_subcommand {
     G_SwitchStateChanged_6x05 *init();
     void send();
     void bswap();
+    void init_6x04_packet();
 };
 
 // The header of subcommands about an enemy or object instead of a client. Used by our code (the

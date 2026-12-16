@@ -79,8 +79,6 @@ const s32 TOKeyJungleMain::story_flags[3] = { 0x46, 0x47, 0x48 };
 
 const char *TODoorJungleMain::class_name = "TODoorJungleMain";
 
-s32 is_any_player_near(TObjBase *door);
-
 BmlResource *TODoorJungleMain::bml_resource;
 
 NJS_TEXLIST *door_jungle_main_gvm_texture;
@@ -179,7 +177,7 @@ void TODoorJungleMain::update_door_switch_state() {
         if (switch_count > 0 && switch_count != prev) {
             play_sound_effect(0x4C123, &position, 0, 0);
         }
-        if (switch_count == 3 && is_any_player_near(this)) {
+        if (switch_count == 3 && is_any_player_near()) {
             door_flags |= DOOR_FLAG_UNLOCKED;
         } else {
             door_flags &= ~DOOR_FLAG_UNLOCKED;
@@ -246,7 +244,7 @@ void unload_jungle_key_slots() {
     init_jungle_key_slots();
 }
 
-s32 is_any_player_near(TObjBase *door) {
+s32 TODoorJungleMain::is_any_player_near() {
     f32 max_dist_sq = 2500.0f;
     s32 player_floor;
     s32 client;
@@ -257,8 +255,7 @@ s32 is_any_player_near(TObjBase *door) {
         if (player != NULL) {
             player_floor = player->get_floor();
             current_floor = get_current_floor();
-            if (current_floor == player_floor &&
-                xz_distance_squared(&player->position, &door->position) < max_dist_sq) {
+            if (current_floor == player_floor && xz_distance_squared(&player->position, &position) < max_dist_sq) {
                 return 1;
             }
         }

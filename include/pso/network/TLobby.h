@@ -295,6 +295,7 @@ struct TLobby : public TObject {
     static void update_short_list();
     static void update_state();
     static void send_modify_trade_proposal(int);
+    void queue_join_entry_exit_on_input();
 
     // Lobby state shared by the lobby screens.
     static TProtocol *protocol_instance;
@@ -372,7 +373,6 @@ void handle_6x70_sync_player_disp_and_inventory(game_subcommand *subcommand);
 
 class TObject;
 
-void queue_join_entry_exit_on_input(TObject *task);
 // A5: the quest info text, shown in the card list window.
 void show_card_list_message(TPlyText<288> &info);
 void show_join_entry_message(s32 id);

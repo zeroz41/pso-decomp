@@ -27,6 +27,7 @@ public:
     void update_decoration_spawning();
     void apply_floor_set_rows();
     void post_step(); // empty; run_task calls it after every step
+    void spawn_decorations_in_range();
 
     s32 step; // which of run_task's steps (apply_floor_set_rows, update_decoration_spawning) runs
 };

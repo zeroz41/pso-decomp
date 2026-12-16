@@ -23,6 +23,7 @@ struct TODoorJungleMain : public TODoor {
     virtual void render();
     virtual void run_task();
     static TObjBase *create(ObjectSetData *set_data);
+    s32 is_any_player_near();
     static const char *class_name;
     static BmlResource *bml_resource;
 };
