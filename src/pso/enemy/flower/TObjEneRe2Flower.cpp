@@ -525,7 +525,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         idx = NO_ENTITY_ID;
-        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
+        if (tick_period_counter(&retarget_counter, 20) != 0) {
             if (destination_distance > 30.0f) {
                 if (is_confused()) {
                     idx = enemy_nearest_visible_enemy(destination_distance - 30.0f);

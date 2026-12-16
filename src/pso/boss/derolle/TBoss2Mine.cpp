@@ -333,7 +333,7 @@ void TBoss2Mine::state_explode(s32 reason) {
         if (step > 30) {
             __memcpy(&hit, &boss2_mine_collision_desc, sizeof(hit));
             hit.attack.power = TBoss2DeRolLe::get_mine_power();
-            setup_attack_at_owner(this, &hit);
+            setup_attack_at_owner(&hit);
             spawn_particle_effect_with_flags(&bodies->center, 363, PARTICLE_FLAG_ANY_DISTANCE);
             timer = 2;
             play_sound_effect(0x4003AD05, &body_center, 0, 0);
