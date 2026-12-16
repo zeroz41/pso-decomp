@@ -34,7 +34,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
@@ -978,7 +978,7 @@ void TObjEneBm3FlyNest::handle_attachment_sample(NJS_OBJECT *object) {
 }
 
 void TObjEneBm3FlyNest::render() {
-    RenderFadeState *cm;
+    TCloseUpAlpha *cm;
     s32 cam;
     s32 res;
     s32 visible;

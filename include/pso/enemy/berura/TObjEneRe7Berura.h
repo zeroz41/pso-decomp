@@ -3,12 +3,12 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/TDarkAlpha.h"
 #include "pso/system/NinjaTypes.h"
 
 class TParticleCtrl;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 struct TObjEneRe7BeruraPunch;
 
 // One of the Berura's two arms (re7_berura_detached_part_states): the node matrices sampled
@@ -166,8 +166,8 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
     u32 arm_flags[2];      // BERURA_ARM_*
     Vec hand_positions[2]; // the hand emitters follow these
     TParticleCtrl *hand_emitters[2];
-    TAttackTraceStrip *attack_trails[2];
-    RenderFadeState camera_fades[4];
+    TAttackTrace_Polygon *attack_trails[2];
+    TCloseUpAlpha camera_fades[4];
     s32 turn_limit; // turning this far in total makes it dizzy (STATE_DIZZY)
     s32 turn_total;
     s32 step; // state work variables

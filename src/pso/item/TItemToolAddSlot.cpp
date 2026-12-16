@@ -2,20 +2,20 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemData.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/item/TItemToolAddSlot.h"
+#include "pso/item/TItemObjAddSlot.h"
 
-TItem *TItemToolAddSlot::create(TItemData *item) {
+TItem *TItemObjAddSlot::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemToolAddSlot(tl_05, item);
+        return new TItemObjAddSlot(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolAddSlot::TItemToolAddSlot(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
+TItemObjAddSlot::TItemObjAddSlot(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
-TItemToolAddSlot::~TItemToolAddSlot() {}
+TItemObjAddSlot::~TItemObjAddSlot() {}
 
-void TItemToolAddSlot::apply_use_effect() {
+void TItemObjAddSlot::apply_use_effect() {
     TItem *armor = owner->get_equipped_armor();
     if (armor != NULL) {
         armor->add_slot();

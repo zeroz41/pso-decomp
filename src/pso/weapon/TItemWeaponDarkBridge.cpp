@@ -1,11 +1,11 @@
 #include "pso/object/base/TObjAction.h"
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponDarkBridge.h"
-#include "pso/weapon/TItemWeaponFrozenShooter.h"
+#include "pso/weapon/TItemWpnOrgaFlowRod.h"
+#include "pso/weapon/TItemWpnFreezeBeam.h"
 #include "pso/item/TItemTimerEventParalysisCurse.h"
-#include "pso/item/TItemTimerEventConfusionCurse.h"
-#include "pso/item/TItemTimerEventFreezeCurse.h"
+#include "pso/item/TItemRandomConfuse.h"
+#include "pso/item/TItemRandomFreeze.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/map/FloorArea.h"
 #include "pso/player/TObjPlayer.h"
@@ -18,37 +18,37 @@ TItemTimerEventParalysisCurse::TItemTimerEventParalysisCurse(TItemHeapObject *pa
     chance = rate;
 }
 
-TItem *TItemWeaponDarkBridge::create(TItemData *item) {
+TItem *TItemWpnOrgaFlowRod::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponDarkBridge(tl_05, item);
+        return new TItemWpnOrgaFlowRod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkBridge::TItemWeaponDarkBridge(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnOrgaFlowRod::TItemWpnOrgaFlowRod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     owner_tp = -1;
     update_count = 0;
 }
 
-TItemWeaponDarkBridge::~TItemWeaponDarkBridge() {}
+TItemWpnOrgaFlowRod::~TItemWpnOrgaFlowRod() {}
 
 // Starts the freeze, confusion and paralysis curse timers (was dark_bridge_start_timers).
-void TItemWeaponDarkBridge::on_equipped() {
+void TItemWpnOrgaFlowRod::on_equipped() {
     owner_tp = owner->get_actor_tp();
     update_count = 0;
     if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 9000, 0.5f);
-        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 9000, 0.5f);
+        new TItemRandomFreeze(effect_objects, get_owner_client(), 9000, 0.5f);
+        new TItemRandomConfuse(effect_objects, get_owner_client(), 9000, 0.5f);
         new TItemTimerEventParalysisCurse(effect_objects, get_owner_client(), 9000, 0.5f);
     }
 }
 
-void TItemWeaponDarkBridge::on_unequipped() {
+void TItemWpnOrgaFlowRod::on_unequipped() {
     owner_tp = -1;
     update_count = 0;
 }
 
-void TItemWeaponDarkBridge::update_weapon() {
+void TItemWpnOrgaFlowRod::update_weapon() {
     s16 lost;
     s16 tp;
     s32 half;

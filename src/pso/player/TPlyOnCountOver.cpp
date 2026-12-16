@@ -2,7 +2,7 @@
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/protocol/subcmd_6x.h"
@@ -60,7 +60,7 @@
 #include "pso/map/FloorPopulation.h"
 #include "pso/object/base/TObjMotion.h"
 
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "pso/render/model_render_state.h"
@@ -247,11 +247,11 @@ s32 ContactSurfaceState::get_contact_surface_type() {
     return has_foot_stamp_flag() ? (s32)CONTACT_SURFACE_TYPE_FOOT_STAMP : (s32)CONTACT_SURFACE_TYPE_NONE;
 }
 
-void *PlayerActionProvider::operator new(size_t size) {
+void *TPlyMotionCtrl::operator new(size_t size) {
     return obj_heap->heap_alloc(size);
 }
 
-void PlayerActionProvider::operator delete(void *p) {
+void TPlyMotionCtrl::operator delete(void *p) {
     obj_heap->heap_free(p);
 }
 

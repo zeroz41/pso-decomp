@@ -6,7 +6,7 @@
 struct BmlResource;
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/TDarkAlpha.h"
 #include "pso/enemy/TAppearAlpha.h"
 
@@ -124,7 +124,7 @@ struct TObjEneMorfos : public TObjEneDD_ST {
     s32 can_walk;          // variant <= 0
     TDarkAlpha body_fade;
     TAppearAlpha wall_fade; // draw_body fades the wall model with it
-    RenderFadeState part_fades[4];
+    TCloseUpAlpha part_fades[4];
     TParticleCtrl *burst_emitter; // the burst's charge particles
     Vec node_points[2];           // record_camera_path_point stores two model nodes here
     static BmlResource *get_instance();
@@ -147,7 +147,7 @@ struct TObjEneMorfos : public TObjEneDD_ST {
     // The state handlers dispatch_action picks (names from the motions they request).
     void state_damage(s32 ev);   // damage_kabe_body
     void state_attack(s32 ev);   // attack_kabe_body, spawns the arm
-    void state_beam(s32 ev);     // beam_kabe_body, fires TObjEneMorfosGroundShot shots
+    void state_beam(s32 ev);     // beam_kabe_body, fires TObjEneMorfosLaser shots
     void state_walk(s32 ev);     // turns toward the target and walks
     void state_fade_out(s32 ev); // no target for 60 frames, fades out
     void state_hidden(s32 ev);   // hidden at home until a target comes in range

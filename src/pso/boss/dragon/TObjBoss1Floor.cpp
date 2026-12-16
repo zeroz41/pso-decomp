@@ -23,7 +23,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/dragon/TObjBoss1MokoHill_Solo.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill_SoloM.h"
-#include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
@@ -35,7 +35,7 @@
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 
 void TObjBoss1MokoHill_Solo::render() {
-    set_texture_list(dragon_common_texture_list);
+    set_texture_list(TObjBoss1Common::texture_list);
     update_dragon_trail_uvs(&position);
     push_matrix();
     translate_matrix(0, position.x, height, position.z);
@@ -45,12 +45,12 @@ void TObjBoss1MokoHill_Solo::render() {
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x800;
         set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
-        draw_chunk_object(dragon_ground_resource->models[3].model);
+        draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;
     } else {
-        draw_chunk_object(dragon_ground_resource->models[3].model);
+        draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
     }
     pop_matrix();
 }
@@ -119,8 +119,8 @@ void TObjBoss1Floor::render() {
         model_render_flags = 1;
         set_draw_list_mask(3);
         bind_shadow_map_texture();
-        set_texture_list(dragon_common_texture_list);
-        floor = dragon_ground_resource->models[5].model;
+        set_texture_list(TObjBoss1Common::texture_list);
+        floor = TObjBoss1Common::model_archive->models[5].model;
         render_projected_shadow_receiver(floor->pos, floor->ang);
         draw_ginja_model(floor->model);
         TScene::apply_single_screen_state();
@@ -147,5 +147,5 @@ void free_dragon_area_objects() {
     TObjBoss1Rock::free_resources();
     TObjBoss1Crater::free_resources();
     TObjBoss1Floor::free_resources();
-    free_dragon_ground_assets();
+    TObjBoss1Common::free_resources();
 }

@@ -2,6 +2,7 @@
 #define PSO_BOSS_GALGRYPHON_TOBJBOSS5PILLAR_H
 
 #include "types.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -11,7 +12,7 @@ struct TObjBoss5PillarSmoke;
 
 // A pillar of the Gal Gryphon arena. play_sound_once starts it: models[0] then
 // plays its motion once with smoke on the model's nodes; models[1] is always drawn.
-struct TObjBoss5Pillar : public TObject {
+struct TObjBoss5Pillar : public TObject, public TObjBoss5Common {
     // Values of state.
     enum state_id {
         STATE_WAITING = 0,

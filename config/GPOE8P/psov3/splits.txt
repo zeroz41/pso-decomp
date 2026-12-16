@@ -204,7 +204,7 @@ pso/boss/dragon/TBoss1DragonEffTail.cpp:
 	.sdata      start:0x805D2678 end:0x805D2680
 	.sdata2     start:0x805D8148 end:0x805D815C
 
-pso/boss/dragon/ObjBoss1CommonResource.cpp:
+pso/boss/dragon/TObjBoss1Common.cpp:
 	.rodata     start:0x80435460 end:0x8043555F
 	.data       start:0x80481FA0 end:0x80481FCC
 	.sdata      start:0x805D2680 end:0x805D2684
@@ -319,7 +319,7 @@ pso/boss/derolle/TObjBoss2CeilJunk.cpp:
 	.sbss       start:0x805D4BE0 end:0x805D4BE4
 	.sdata2     start:0x805D8568 end:0x805D85AC
 
-pso/boss/derolle/Boss2CommonResource.cpp:
+pso/boss/derolle/TObjBoss2Common.cpp:
 	.text       start:0x8003A874 end:0x8003A95C
 	.rodata     start:0x80435C38 end:0x80435E40
 	.data       start:0x80483300 end:0x80483370
@@ -644,7 +644,7 @@ pso/boss/galgryphon/TBoss5GryphonSnarl.cpp:
 	.sbss       start:0x805D4DD0 end:0x805D4DD8
 	.sdata2     start:0x805D8EF8 end:0x805D8F10
 
-pso/boss/galgryphon/Boss5CommonResource.cpp:
+pso/boss/galgryphon/TObjBoss5Common.cpp:
 	.text       start:0x80066F10 end:0x80066F5C
 	.rodata     start:0x80437FA0 end:0x80438128
 	.data       start:0x80488730 end:0x80488778
@@ -674,18 +674,18 @@ pso/object/collision/TObjCollision.cpp:
 	.sdata      start:0x805D2830 end:0x805D2838
 	.sdata2     start:0x805D8F20 end:0x805D8F28
 
-pso/camera/TCameraVolOpt.cpp:
+pso/camera/TCamBoss03Volopt.cpp:
 	.text       start:0x80067654 end:0x8006782C
 	.data       start:0x804887C8 end:0x804887F8
 	.sdata2     start:0x805D8F28 end:0x805D8F38
 
-pso/camera/TCameraVolOptFollow.cpp:
+pso/camera/TCamBoss03VoloptZelda.cpp:
 	.text       start:0x8006782C end:0x80067CE8
 	.rodata     start:0x80438150 end:0x80438168
 	.data       start:0x804887F8 end:0x80488838
 	.sdata2     start:0x805D8F38 end:0x805D8F64
 
-pso/camera/TCameraOrbit.cpp:
+pso/camera/TCamChkPlayer.cpp:
 	.text       start:0x80067CE8 end:0x8006809C
 	.data       start:0x80488838 end:0x80488868
 	.sdata2     start:0x805D8F68 end:0x805D8F80
@@ -712,7 +712,7 @@ pso/camera/TCameraConversation.cpp:
 	.sbss       start:0x805D4E10 end:0x805D4E18
 	.sdata2     start:0x805D8FF8 end:0x805D9008
 
-pso/camera/TCameraDebugOrbit.cpp:
+pso/camera/TCamFree.cpp:
 	.text       start:0x8006BAE4 end:0x8006BCD8
 	.data       start:0x80488B38 end:0x80488B68
 	.sdata2     start:0x805D9008 end:0x805D9014
@@ -730,7 +730,7 @@ pso/camera/TCamPath.cpp:
 	.sbss       start:0x805D4E18 end:0x805D4E20
 	.sdata2     start:0x805D9028 end:0x805D9034
 
-pso/camera/TCameraWatchPlayer.cpp:
+pso/camera/TCamPointPlayer.cpp:
 	.text       start:0x8006C7C4 end:0x8006C92C
 	.rodata     start:0x804383F8 end:0x804384E8
 	.data       start:0x80488B98 end:0x80488DA0
@@ -742,7 +742,7 @@ pso/camera/TCamSetEditor.cpp:
 	.data       start:0x80488DA0 end:0x80488DD0
 	.sdata2     start:0x805D9040 end:0x805D904C
 
-pso/camera/TCameraFollow.cpp:
+pso/camera/TCamZelda.cpp:
 	.text       start:0x8006CCEC end:0x8006E8A0
 	.rodata     start:0x80438528 end:0x80438548
 	.data       start:0x80488DD0 end:0x80488E40
@@ -1593,7 +1593,7 @@ pso/enemy/nanodrago/TObjEneNanoDrago.cpp:
 	.sbss       start:0x805D5248 end:0x805D5278
 	.sdata2     start:0x805DA3F8 end:0x805DA478
 
-pso/enemy/nanodrago/TObjNanoDragoSingleBeam.cpp:
+pso/enemy/nanodrago/TObjEneNanoDragoBeam.cpp:
 	.text       start:0x800DC420 end:0x800DC9EC
 	.rodata     start:0x8043C908 end:0x8043C920
 	.data       start:0x80494E10 end:0x80494E48
@@ -2049,51 +2049,51 @@ pso/item/TItemObject.cpp:
 	.data       start:0x8049F698 end:0x8049F770
 	.sdata      start:0x805D2C28 end:0x805D2C30
 
-pso/item/TItemToolMate.cpp:
+pso/item/TItemObjHpRecover.cpp:
 	.text       start:0x80116634 end:0x8011679C
 	.data       start:0x8049F770 end:0x8049F824
 
-pso/item/TItemToolMagCell.cpp:
+pso/item/TItemObjMagChanger.cpp:
 	.text       start:0x8011679C end:0x801168D4
 	.data       start:0x8049F828 end:0x8049F8DC
 
-pso/item/TItemToolMoonAtomizer.cpp:
+pso/item/TItemObjMoonAtomizer.cpp:
 	.text       start:0x801168D4 end:0x80116A5C
 	.data       start:0x8049F8E0 end:0x8049F994
 
-pso/item/TItemToolStatusCure.cpp:
+pso/item/TItemObjRecovery.cpp:
 	.text       start:0x80116A5C end:0x80116BBC
 	.data       start:0x8049F998 end:0x8049FA4C
 
-pso/item/TItemToolSolAtomizer.cpp:
+pso/item/TItemObjSolAtomizer.cpp:
 	.text       start:0x80116BBC end:0x80116CD8
 	.data       start:0x8049FA50 end:0x8049FB04
 
-pso/item/TItemToolStarAtomizer.cpp:
+pso/item/TItemObjStarAtomizer.cpp:
 	.text       start:0x80116CD8 end:0x80116DE8
 	.data       start:0x8049FB08 end:0x8049FBBC
 
-pso/item/TItemToolMaterial.cpp:
+pso/item/TItemObjStatusUp.cpp:
 	.text       start:0x80116DE8 end:0x80116FFC
 	.data       start:0x8049FBC0 end:0x8049FC90
 
-pso/item/TItemToolTechniqueDisk.cpp:
+pso/item/TItemObjTecBook.cpp:
 	.text       start:0x80116FFC end:0x80117130
 	.data       start:0x8049FC90 end:0x8049FD44
 
-pso/item/TItemToolTelepipe.cpp:
+pso/item/TItemObjTeleport.cpp:
 	.text       start:0x80117130 end:0x8011724C
 	.data       start:0x8049FD48 end:0x8049FDFC
 
-pso/item/TItemToolFluid.cpp:
+pso/item/TItemObjTpRecover.cpp:
 	.text       start:0x8011724C end:0x80117454
 	.data       start:0x8049FE00 end:0x8049FEB4
 
-pso/item/TItemToolTrapVision.cpp:
+pso/item/TItemObjTrapVision.cpp:
 	.text       start:0x80117454 end:0x801176E4
 	.data       start:0x8049FEB8 end:0x8049FF84
 
-pso/item/TItemToolGrinder.cpp:
+pso/item/TItemObjWpnPowerUp.cpp:
 	.text       start:0x801176E4 end:0x8011781C
 	.data       start:0x8049FF88 end:0x804A003C
 
@@ -2190,117 +2190,117 @@ pso/weapon/TItemWeapon.cpp:
 	.sbss       start:0x805D5510 end:0x805D5518
 	.sdata2     start:0x805DAC88 end:0x805DACB4
 
-pso/weapon/TItemWeaponSpecialGun.cpp:
+pso/weapon/TItemWpnAnoRifle.cpp:
 	.text       start:0x80121278 end:0x80121370
 	.data       start:0x804A07C0 end:0x804A08B8
 
-pso/weapon/TItemWeaponMarinasBag.cpp:
+pso/weapon/TItemWpnBag.cpp:
 	.text       start:0x80121370 end:0x8012150C
 	.data       start:0x804A08B8 end:0x804A09B0
 
-pso/weapon/TItemWeaponPlantainFan.cpp:
+pso/weapon/TItemWpnBasyoSen.cpp:
 	.text       start:0x8012150C end:0x80121688
 	.data       start:0x804A09B0 end:0x804A0AA8
 	.sdata2     start:0x805DACB8 end:0x805DACBC
 
-pso/weapon/TItemWeaponPlantainHugeFan.cpp:
+pso/weapon/TItemWpnBasyoSen2.cpp:
 	.text       start:0x80121688 end:0x80121984
 	.data       start:0x804A0AA8 end:0x804A0BC0
 	.sdata2     start:0x805DACC0 end:0x805DACC8
 
-pso/weapon/TItemWeaponHildebearsCane.cpp:
+pso/weapon/TItemWpnBearCane.cpp:
 	.text       start:0x80121984 end:0x80121CB8
 	.rodata     start:0x8043E868 end:0x8043E870
 	.data       start:0x804A0BC0 end:0x804A0CB8
 	.sdata2     start:0x805DACC8 end:0x805DACD0
 
-pso/weapon/TItemWeaponBelraCannon.cpp:
+pso/weapon/TItemWpnBerlaCanon.cpp:
 	.text       start:0x80121CB8 end:0x80122014
 	.data       start:0x804A0CB8 end:0x804A0DB0
 	.sdata2     start:0x805DACD0 end:0x805DACD8
 
-pso/weapon/TItemWeaponHugeBattleFan.cpp:
+pso/weapon/TItemWpnBigHarisen.cpp:
 	.text       start:0x80122014 end:0x801221A0
 	.data       start:0x804A0DB0 end:0x804A0EA8
 	.sdata2     start:0x805DACD8 end:0x805DACE0
 
-pso/weapon/TItemWeaponGuldMilla.cpp:
+pso/weapon/TItemWpnBindMechGun.cpp:
 	.text       start:0x801221A0 end:0x801223E0
 	.data       start:0x804A0EA8 end:0x804A0FA0
 
-pso/weapon/TItemWeaponDagger.cpp:
+pso/weapon/TItemWpnBlade.cpp:
 	.text       start:0x801223E0 end:0x80122600
 	.data       start:0x804A0FA0 end:0x804A1098
 	.sdata2     start:0x805DACE0 end:0x805DACF0
 
-pso/weapon/TItemWeaponHildebluesCane.cpp:
+pso/weapon/TItemWpnBlueCane.cpp:
 	.text       start:0x80122600 end:0x80122924
 	.rodata     start:0x8043E870 end:0x8043E878
 	.data       start:0x804A1098 end:0x804A1190
 	.sdata2     start:0x805DACF0 end:0x805DACF8
 
-pso/weapon/TItemWeaponFlowerBouquet.cpp:
+pso/weapon/TItemWpnBouquet.cpp:
 	.text       start:0x80122924 end:0x80122A44
 	.data       start:0x804A1190 end:0x804A1288
 
-pso/weapon/TItemWeaponBroom.cpp:
+pso/weapon/TItemWpnBroom.cpp:
 	.text       start:0x80122A44 end:0x80122B74
 	.data       start:0x804A1288 end:0x804A1380
 
-pso/weapon/TItemWeaponCaduceus.cpp:
+pso/weapon/TItemWpnCaduseus.cpp:
 	.text       start:0x80122B74 end:0x80122CDC
 	.data       start:0x804A1380 end:0x804A1478
 
-pso/weapon/TItemWeaponWand.cpp:
+pso/weapon/TItemWpnCane.cpp:
 	.text       start:0x80122CDC end:0x80122E24
 	.data       start:0x804A1478 end:0x804A1570
 
-pso/weapon/TItemWeaponPanthersClaw.cpp:
+pso/weapon/TItemWpnCatHand.cpp:
 	.text       start:0x80122E24 end:0x80123044
 	.data       start:0x804A1570 end:0x804A1668
 	.sdata2     start:0x805DACF8 end:0x805DAD08
 
-pso/weapon/TItemWeaponBringersRifle.cpp:
+pso/weapon/TItemWpnCBringer.cpp:
 	.text       start:0x80123044 end:0x80123184
 	.data       start:0x804A1668 end:0x804A1760
 
-pso/weapon/TItemWeaponTwinChakram.cpp:
+pso/weapon/TItemWpnChacram.cpp:
 	.text       start:0x80123184 end:0x8012327C
 	.data       start:0x804A1760 end:0x804A1858
 
-pso/weapon/TItemWeaponChainSawd.cpp:
+pso/weapon/TItemWpnChainSaw.cpp:
 	.text       start:0x8012327C end:0x801233F4
 	.data       start:0x804A1858 end:0x804A1950
 	.sdata2     start:0x805DAD08 end:0x805DAD0C
 
-pso/weapon/TItemWeaponBranchOfPakupaku.cpp:
+pso/weapon/TItemWpnChaoBranch.cpp:
 	.text       start:0x801233F4 end:0x80123524
 	.data       start:0x804A1950 end:0x804A1A48
 
-pso/weapon/TItemWeaponStrikerOfChao.cpp:
+pso/weapon/TItemWpnChaoCane.cpp:
 	.text       start:0x80123524 end:0x80123864
 	.data       start:0x804A1A48 end:0x804A1B40
 
-pso/weapon/TItemWeaponWokOfAkikosShop.cpp:
+pso/weapon/TItemWpnChineseFlypan2.cpp:
 	.text       start:0x80123864 end:0x801239A8
 	.data       start:0x804A1B40 end:0x804A1C38
 
-pso/weapon/TItemWeaponClaw.cpp:
+pso/weapon/TItemWpnClaw.cpp:
 	.text       start:0x801239A8 end:0x80123AE8
 	.data       start:0x804A1C38 end:0x804A1D30
 
-pso/weapon/TItemWeaponMeteorCudgel.cpp:
+pso/weapon/TItemWpnClub.cpp:
 	.text       start:0x80123AE8 end:0x80123CA8
 	.data       start:0x804A1D30 end:0x804A1E28
 	.sdata2     start:0x805DAD10 end:0x805DAD1C
 
-pso/weapon/TItemWeaponSorcerersCane.cpp:
+pso/weapon/TItemWpnCSorcer.cpp:
 	.text       start:0x80123CA8 end:0x80123F88
 	.rodata     start:0x8043E878 end:0x8043E940
 	.data       start:0x804A1E28 end:0x804A1F20
 	.sdata2     start:0x805DAD20 end:0x805DAD24
 
-pso/weapon/TItemWeaponDelsabersBuster.cpp:
+pso/weapon/TItemWpnDelsabre.cpp:
 	.text       start:0x80123F88 end:0x801240C0
 	.data       start:0x804A1F20 end:0x804A2018
 
@@ -2313,26 +2313,26 @@ pso/weapon/SpecialProjectileWeapons.cpp:
 	.text       start:0x801242F0 end:0x80124760
 	.data       start:0x804A2030 end:0x804A2148
 
-pso/weapon/TItemWeaponDrillLauncher.cpp:
+pso/weapon/TItemWpnDorillArm.cpp:
 	.text       start:0x80124760 end:0x80124C90
 	.data       start:0x804A2148 end:0x804A2260
 	.sdata2     start:0x805DAD28 end:0x805DAD38
 
-pso/weapon/TItemWeaponDoubleCannon.cpp:
+pso/weapon/TItemWpnDoubleCanon.cpp:
 	.text       start:0x80124C90 end:0x801251B4
 	.data       start:0x804A2260 end:0x804A2358
 	.sdata2     start:0x805DAD38 end:0x805DAD48
 
-pso/weapon/TItemWeaponDragonsClaw.cpp:
+pso/weapon/TItemWpnDragonClaw.cpp:
 	.text       start:0x801251B4 end:0x801253D8
 	.data       start:0x804A2358 end:0x804A2450
 
-pso/weapon/TItemWeaponEggBlaster.cpp:
+pso/weapon/TItemWpnEggman.cpp:
 	.text       start:0x801253D8 end:0x801254D8
 	.data       start:0x804A2450 end:0x804A2548
 	.sdata2     start:0x805DAD48 end:0x805DAD4C
 
-pso/weapon/TItemWeaponPanzerFaust.cpp:
+pso/weapon/TItemWpnFast.cpp:
 	.text       start:0x801254D8 end:0x8012599C
 	.data       start:0x804A2548 end:0x804A265C
 	.sdata2     start:0x805DAD50 end:0x805DAD64
@@ -2341,30 +2341,30 @@ pso/weapon/TItemFollowEffect.cpp:
 	.text       start:0x8012599C end:0x80125BE4
 	.data       start:0x804A2660 end:0x804A2678
 
-pso/weapon/TItemWeaponTwinBlaze.cpp:
+pso/weapon/TItemWpnFireWand.cpp:
 	.text       start:0x80125BE4 end:0x80125E88
 	.data       start:0x804A2678 end:0x804A2770
 
-pso/weapon/TItemWeaponFlowerCane.cpp:
+pso/weapon/TItemWpnFlowerCane.cpp:
 	.text       start:0x80125E88 end:0x80125FB8
 	.data       start:0x804A2770 end:0x804A2868
 
-pso/weapon/TItemWeaponFlameVisit.cpp:
+pso/weapon/TItemWpnFrameVisit.cpp:
 	.text       start:0x80125FB8 end:0x80126104
 	.data       start:0x804A2868 end:0x804A2960
 	.sdata2     start:0x805DAD68 end:0x805DAD6C
 
-pso/weapon/TItemWeaponFrozenShooter.cpp:
+pso/weapon/TItemWpnFreezeBeam.cpp:
 	.text       start:0x80126104 end:0x80126460
 	.data       start:0x804A2960 end:0x804A2A58
 	.sdata2     start:0x805DAD70 end:0x805DAD78
 
-pso/weapon/TItemWeaponBaranzLauncher.cpp:
+pso/weapon/TItemWpnGyaranzo.cpp:
 	.text       start:0x80126460 end:0x80126798
 	.data       start:0x804A2A58 end:0x804A2B50
 	.sdata2     start:0x805DAD78 end:0x805DAD80
 
-pso/weapon/TItemWeaponFist.cpp:
+pso/weapon/TItemWpnHand.cpp:
 	.text       start:0x80126798 end:0x80126AE4
 	.data       start:0x804A2B50 end:0x804A2C90
 	.sbss       start:0x805D5518 end:0x805D5520
@@ -2374,12 +2374,12 @@ pso/weapon/TItemWpnHandGun.cpp:
 	.text       start:0x80126AE4 end:0x80126D30
 	.data       start:0x804A2C90 end:0x804A2E80
 
-pso/weapon/TItemWeaponHarisenBattleFan.cpp:
+pso/weapon/TItemWpnHarisen.cpp:
 	.text       start:0x80126D30 end:0x80126EA8
 	.data       start:0x804A2E80 end:0x804A2F78
 	.sdata2     start:0x805DAD98 end:0x805DADA0
 
-pso/weapon/TItemWeaponChameleonScythe.cpp:
+pso/weapon/TItemWpnIkedaSythe.cpp:
 	.text       start:0x80126EA8 end:0x8012703C
 	.data       start:0x804A2F78 end:0x804A3070
 	.sdata2     start:0x805DADA0 end:0x805DADB0
@@ -2389,296 +2389,296 @@ pso/weapon/TItemWeaponAgito.cpp:
 	.data       start:0x804A3070 end:0x804A3168
 	.sdata2     start:0x805DADB0 end:0x805DADBC
 
-pso/weapon/TItemWeaponLavisBlade.cpp:
+pso/weapon/TItemWpnLavisBlade.cpp:
 	.text       start:0x801271FC end:0x8012736C
 	.data       start:0x804A3168 end:0x804A3260
 	.sdata2     start:0x805DADC0 end:0x805DADCC
 
-pso/weapon/TItemWeaponMechgun.cpp:
+pso/weapon/TItemWpnMachineGun.cpp:
 	.text       start:0x8012736C end:0x80127694
 	.rodata     start:0x8043E958 end:0x8043E960
 	.data       start:0x804A3260 end:0x804A3358
 	.sdata2     start:0x805DADD0 end:0x805DADD8
 
-pso/weapon/TItemWeaponMagicalPiece.cpp:
+pso/weapon/TItemWpnMagicalPiece.cpp:
 	.text       start:0x80127694 end:0x8012789C
 	.data       start:0x804A3358 end:0x804A3450
 
-pso/weapon/TItemWeaponProphetsOfMotav.cpp:
+pso/weapon/TItemWpnMagicBook.cpp:
 	.text       start:0x8012789C end:0x80127A7C
 	.data       start:0x804A3450 end:0x804A3548
 
-pso/weapon/TItemWeaponElysion.cpp:
+pso/weapon/TItemWpnMagicSaber.cpp:
 	.text       start:0x80127A7C end:0x80127BE0
 	.data       start:0x804A3548 end:0x804A3640
 
-pso/weapon/TItemWeaponMaserBeam.cpp:
+pso/weapon/TItemWpnMaserBeam.cpp:
 	.text       start:0x80127BE0 end:0x80127DC4
 	.data       start:0x804A3640 end:0x804A3738
 
-pso/weapon/TItemWeaponYamigarasu.cpp:
+pso/weapon/TItemWpnMuramasa.cpp:
 	.text       start:0x80127DC4 end:0x80127F8C
 	.data       start:0x804A3738 end:0x804A3830
 	.sdata2     start:0x805DADD8 end:0x805DADDC
 
-pso/weapon/TItemWeaponHeartOfPoumn.cpp:
+pso/weapon/TItemWpnNaganoClaw.cpp:
 	.text       start:0x80127F8C end:0x80128128
 	.data       start:0x804A3830 end:0x804A3928
 
-pso/weapon/TItemWeaponMonkeyKingBar.cpp:
+pso/weapon/TItemWpnNyoibou.cpp:
 	.text       start:0x80128128 end:0x801282C0
 	.data       start:0x804A3928 end:0x804A3A20
 	.sdata2     start:0x805DADE0 end:0x805DADEC
 
-pso/weapon/TItemWeaponSRankBlade.cpp:
+pso/weapon/TItemWpnOnBlade.cpp:
 	.text       start:0x801282C0 end:0x801283BC
 	.data       start:0x804A3A20 end:0x804A3B20
 
-pso/weapon/TItemWeaponSRankWand.cpp:
+pso/weapon/TItemWpnOnCane.cpp:
 	.text       start:0x801283BC end:0x801284F0
 	.data       start:0x804A3B20 end:0x804A3C20
 
-pso/weapon/TItemWeaponSRankClaw.cpp:
+pso/weapon/TItemWpnOnClaw.cpp:
 	.text       start:0x801284F0 end:0x80128630
 	.data       start:0x804A3C20 end:0x804A3D20
 
-pso/weapon/TItemWeaponSRankGun.cpp:
+pso/weapon/TItemWpnOnHandGun.cpp:
 	.text       start:0x80128630 end:0x80128728
 	.data       start:0x804A3D20 end:0x804A3E20
 
-pso/weapon/TItemWeaponSRankHarisen.cpp:
+pso/weapon/TItemWpnOnHarisen.cpp:
 	.text       start:0x80128728 end:0x801288A0
 	.data       start:0x804A3E20 end:0x804A3F20
 	.sdata2     start:0x805DADF0 end:0x805DADF8
 
-pso/weapon/TItemWeaponSRankMechgun.cpp:
+pso/weapon/TItemWpnOnMachineGun.cpp:
 	.text       start:0x801288A0 end:0x80128A70
 	.data       start:0x804A3F20 end:0x804A4020
 
-pso/weapon/TItemWeaponSRankPunch.cpp:
+pso/weapon/TItemWpnOnRocketPunch.cpp:
 	.text       start:0x80128A70 end:0x80129124
 	.data       start:0x804A4020 end:0x804A4138
 	.sdata2     start:0x805DADF8 end:0x805DADFC
 
-pso/weapon/TItemWeaponSRankScythe.cpp:
+pso/weapon/TItemWpnOnScythe.cpp:
 	.text       start:0x80129124 end:0x801293FC
 	.rodata     start:0x8043E960 end:0x8043E968
 	.data       start:0x804A4138 end:0x804A4238
 	.sdata2     start:0x805DAE00 end:0x805DAE18
 
-pso/weapon/TItemWeaponSRankJCutter.cpp:
+pso/weapon/TItemWpnOnShuriken.cpp:
 	.text       start:0x801293FC end:0x80129648
 	.data       start:0x804A4238 end:0x804A4338
 	.sdata2     start:0x805DAE18 end:0x805DAE30
 
-pso/weapon/TItemWeaponSRankSlicer.cpp:
+pso/weapon/TItemWpnOnSlicer.cpp:
 	.text       start:0x80129648 end:0x8012981C
 	.data       start:0x804A4338 end:0x804A4438
 	.sdata2     start:0x805DAE30 end:0x805DAE40
 
-pso/weapon/TItemWeaponSRankShot.cpp:
+pso/weapon/TItemWpnOnSpreadGun.cpp:
 	.text       start:0x8012981C end:0x80129B60
 	.data       start:0x804A4438 end:0x804A4548
 	.sdata2     start:0x805DAE40 end:0x805DAE44
 
-pso/weapon/TItemWeaponSRankBazooka.cpp:
+pso/weapon/TItemWpnOnSpreadGunB.cpp:
 	.text       start:0x80129B60 end:0x80129DD4
 	.data       start:0x804A4548 end:0x804A4648
 	.sdata2     start:0x805DAE48 end:0x805DAE60
 
-pso/weapon/TItemWeaponSRankNeedle.cpp:
+pso/weapon/TItemWpnOnSpreadNeedle.cpp:
 	.text       start:0x80129DD4 end:0x8012A048
 	.rodata     start:0x8043E968 end:0x8043E980
 	.data       start:0x804A4648 end:0x804A4748
 
-pso/weapon/TItemWeaponSRankPsychogun.cpp:
+pso/weapon/TItemWpnOnTwinGun.cpp:
 	.text       start:0x8012A048 end:0x8012A224
 	.data       start:0x804A4748 end:0x804A4848
 
-pso/weapon/TItemWeaponSRankWindmill.cpp:
+pso/weapon/TItemWpnOnWindCane.cpp:
 	.text       start:0x8012A224 end:0x8012A470
 	.data       start:0x804A4848 end:0x804A4948
 
-pso/weapon/TItemWeaponSRank.cpp:
+pso/weapon/TItemWpnOriginalName.cpp:
 	.text       start:0x8012A470 end:0x8012AA0C
 	.data       start:0x804A4948 end:0x804A4A88
 	.sdata2     start:0x805DAE60 end:0x805DAE68
 
-pso/weapon/TItemWeaponLavisCannon.cpp:
+pso/weapon/TItemWpnOriginalSaber.cpp:
 	.text       start:0x8012AA0C end:0x8012ABCC
 	.data       start:0x804A4A88 end:0x804A4B80
 	.sdata2     start:0x805DAE68 end:0x805DAE74
 
-pso/weapon/TItemWeaponHeavenPunisher.cpp:
+pso/weapon/TItemWpnOriginalShot.cpp:
 	.text       start:0x8012ABCC end:0x8012AF98
 	.data       start:0x804A4B80 end:0x804A4C78
 
-pso/weapon/TItemWeaponPArmsBlade.cpp:
+pso/weapon/TItemWpnPArms.cpp:
 	.text       start:0x8012AF98 end:0x8012B200
 	.rodata     start:0x8043E980 end:0x8043E988
 	.data       start:0x804A4C78 end:0x804A4D70
 	.sdata2     start:0x805DAE78 end:0x805DAE80
 
-pso/weapon/TItemWeaponPartisan.cpp:
+pso/weapon/TItemWpnPartisan.cpp:
 	.text       start:0x8012B200 end:0x8012B618
 	.data       start:0x804A4D70 end:0x804A4E68
 	.sdata2     start:0x805DAE80 end:0x805DAEA8
 
-pso/weapon/TItemWeaponImperialPick.cpp:
+pso/weapon/TItemWpnPickel.cpp:
 	.text       start:0x8012B618 end:0x8012B8F0
 	.rodata     start:0x8043E988 end:0x8043E990
 	.data       start:0x804A4E68 end:0x804A4F60
 	.sdata2     start:0x805DAEA8 end:0x805DAEC0
 
-pso/weapon/TItemWeaponPsychoWand.cpp:
+pso/weapon/TItemWpnPsychowand.cpp:
 	.text       start:0x8012B8F0 end:0x8012BE18
 	.rodata     start:0x8043E990 end:0x8043E998
 	.data       start:0x804A4F60 end:0x804A5058
 	.sdata2     start:0x805DAEC0 end:0x805DAEDC
 
-pso/weapon/TItemWeaponRabbitWand.cpp:
+pso/weapon/TItemWpnRabbitCane.cpp:
 	.text       start:0x8012BE18 end:0x8012BF54
 	.data       start:0x804A5058 end:0x804A5150
 
-pso/weapon/TItemWeaponHolyRay.cpp:
+pso/weapon/TItemWpnRay.cpp:
 	.text       start:0x8012BF54 end:0x8012C180
 	.data       start:0x804A5150 end:0x804A5248
 
-pso/weapon/TItemWeaponRifle.cpp:
+pso/weapon/TItemWpnRifle.cpp:
 	.text       start:0x8012C180 end:0x8012C384
 	.data       start:0x804A5248 end:0x804A5340
 	.sdata2     start:0x805DAEE0 end:0x805DAEF0
 
-pso/weapon/TItemWeaponRocketPunch.cpp:
+pso/weapon/TItemWpnRocketPunch.cpp:
 	.text       start:0x8012C384 end:0x8012CA20
 	.data       start:0x804A5340 end:0x804A5454
 	.sdata2     start:0x805DAEF0 end:0x805DAEF4
 
-pso/weapon/TItemWeaponRod.cpp:
+pso/weapon/TItemWpnRod.cpp:
 	.text       start:0x8012CA20 end:0x8012CB84
 	.data       start:0x804A5458 end:0x804A5550
 
-pso/weapon/TItemWeaponSaber.cpp:
+pso/weapon/TItemWpnSaber.cpp:
 	.text       start:0x8012CB84 end:0x8012CCCC
 	.data       start:0x804A5550 end:0x804A5648
 
-pso/weapon/TItemWeaponSambaMaracas.cpp:
+pso/weapon/TItemWpnSamba.cpp:
 	.text       start:0x8012CCCC end:0x8012CE9C
 	.data       start:0x804A5648 end:0x804A5740
 	.sdata2     start:0x805DAEF8 end:0x805DAEFC
 
-pso/weapon/TItemWeaponSBeatsBlade.cpp:
+pso/weapon/TItemWpnSBeat.cpp:
 	.text       start:0x8012CE9C end:0x8012D034
 	.data       start:0x804A5740 end:0x804A5838
 
-pso/weapon/TItemWeaponSoulEater.cpp:
+pso/weapon/TItemWpnScythe.cpp:
 	.text       start:0x8012D034 end:0x8012D468
 	.rodata     start:0x8043E998 end:0x8043E9A0
 	.data       start:0x804A5838 end:0x804A5930
 	.sdata2     start:0x805DAF00 end:0x805DAF1C
 
-pso/weapon/TItemWeaponSealedJSword.cpp:
+pso/weapon/TItemWpnSealNodachi.cpp:
 	.text       start:0x8012D468 end:0x8012D708
 	.data       start:0x804A5930 end:0x804A5A28
 	.sdata2     start:0x805DAF20 end:0x805DAF24
 
-pso/weapon/TItemWeaponFlightCutter.cpp:
+pso/weapon/TItemWpnShuriken.cpp:
 	.text       start:0x8012D708 end:0x8012D900
 	.data       start:0x804A5A28 end:0x804A5B20
 	.sdata2     start:0x805DAF28 end:0x805DAF38
 
-pso/weapon/TItemWeaponSlicer.cpp:
+pso/weapon/TItemWpnSlicer.cpp:
 	.text       start:0x8012D900 end:0x8012DD44
 	.data       start:0x804A5B20 end:0x804A5C18
 	.sdata2     start:0x805DAF38 end:0x805DAF58
 
-pso/weapon/TItemWeaponShot.cpp:
+pso/weapon/TItemWpnSpreadGun.cpp:
 	.text       start:0x8012DD44 end:0x8012E1E8
 	.rodata     start:0x8043E9A0 end:0x8043E9B8
 	.data       start:0x804A5C18 end:0x804A5D10
 	.sdata2     start:0x805DAF58 end:0x805DAF6C
 
-pso/weapon/TItemWeaponInfernoBazooka.cpp:
+pso/weapon/TItemWpnSpreadGunB.cpp:
 	.text       start:0x8012E1E8 end:0x8012E83C
 	.rodata     start:0x8043E9B8 end:0x8043E9C0
 	.data       start:0x804A5D10 end:0x804A5E20
 	.sdata2     start:0x805DAF70 end:0x805DAF94
 
-pso/weapon/TItemWeaponSpreadNeedle.cpp:
+pso/weapon/TItemWpnSpreadNeedle.cpp:
 	.text       start:0x8012E83C end:0x8012EAA8
 	.rodata     start:0x8043E9C0 end:0x8043E9D8
 	.data       start:0x804A5E20 end:0x804A5F18
 
-pso/weapon/TItemWeaponSRedsBlade.cpp:
+pso/weapon/TItemWpnSRed.cpp:
 	.text       start:0x8012EAA8 end:0x8012ECFC
 	.data       start:0x804A5F18 end:0x804A6010
 
-pso/weapon/TItemWeaponTwinkleStar.cpp:
+pso/weapon/TItemWpnStarCane.cpp:
 	.text       start:0x8012ECFC end:0x8012EEC0
 	.data       start:0x804A6010 end:0x804A6108
 
-pso/weapon/TItemWeaponStingTip.cpp:
+pso/weapon/TItemWpnStingTip.cpp:
 	.text       start:0x8012EEC0 end:0x8012F05C
 	.data       start:0x804A6108 end:0x804A6200
 
-pso/weapon/TItemWeaponMadamsParasol.cpp:
+pso/weapon/TItemWpnSunShade.cpp:
 	.text       start:0x8012F05C end:0x8012F2F0
 	.data       start:0x804A6200 end:0x804A62F8
 	.sdata2     start:0x805DAF98 end:0x805DAFB4
 
-pso/weapon/TItemWeaponSword.cpp:
+pso/weapon/TItemWpnSword.cpp:
 	.text       start:0x8012F2F0 end:0x8012F4D0
 	.data       start:0x804A62F8 end:0x804A63F0
 
-pso/weapon/TItemWeaponTechnicalCrozier.cpp:
+pso/weapon/TItemWpnTechnicalCrozier.cpp:
 	.text       start:0x8012F4D0 end:0x8012F650
 	.data       start:0x804A63F0 end:0x804A64E8
 
-pso/weapon/TItemWeaponFlightFan.cpp:
+pso/weapon/TItemWpnTessen.cpp:
 	.text       start:0x8012F650 end:0x8012F8E8
 	.data       start:0x804A64E8 end:0x804A65E0
 	.sdata2     start:0x805DAFB8 end:0x805DAFC8
 
-pso/weapon/TItemWeaponTheSighOfAGod.cpp:
+pso/weapon/TItemWpnThunderCane.cpp:
 	.text       start:0x8012F8E8 end:0x8012FB08
 	.data       start:0x804A65E0 end:0x804A66D8
 
-pso/weapon/TItemWeaponTwinPsychogun.cpp:
+pso/weapon/TItemWpnTwinGun.cpp:
 	.text       start:0x8012FB08 end:0x8012FD50
 	.data       start:0x804A66D8 end:0x804A67D0
 	.sdata2     start:0x805DAFC8 end:0x805DAFCC
 
-pso/weapon/TItemWeaponMadamsUmbrella.cpp:
+pso/weapon/TItemWpnUmbrella.cpp:
 	.text       start:0x8012FD50 end:0x8012FFE4
 	.data       start:0x804A67D0 end:0x804A68C8
 	.sdata2     start:0x805DAFD0 end:0x805DAFEC
 
-pso/weapon/TItemWeaponCane.cpp:
+pso/weapon/TItemWpnWand.cpp:
 	.text       start:0x8012FFE4 end:0x80130290
 	.data       start:0x804A68C8 end:0x804A69C0
 	.sdata2     start:0x805DAFF0 end:0x805DB000
 
-pso/weapon/TItemWeaponWindmill.cpp:
+pso/weapon/TItemWpnWindCane.cpp:
 	.text       start:0x80130290 end:0x801307E4
 	.data       start:0x804A69C0 end:0x804A6AD8
 	.sdata2     start:0x805DB000 end:0x805DB004
 
-pso/weapon/TItemWeaponYasminkov9000M.cpp:
+pso/weapon/TItemWpnYasuMachineGun.cpp:
 	.text       start:0x801307E4 end:0x80130BF0
 	.data       start:0x804A6AD8 end:0x804A6BD0
 	.sdata2     start:0x805DB008 end:0x805DB01C
 
-pso/weapon/TItemWeaponYasminkov3000R.cpp:
+pso/weapon/TItemWpnYasumuraShiki.cpp:
 	.text       start:0x80130BF0 end:0x80130EA0
 	.data       start:0x804A6BD0 end:0x804A6CC8
 	.sdata2     start:0x805DB020 end:0x805DB034
 
-pso/weapon/TItemWeaponYasminkov2000H.cpp:
+pso/weapon/TItemWpnYasumuraShiki2.cpp:
 	.text       start:0x80130EA0 end:0x801311D8
 	.data       start:0x804A6CC8 end:0x804A6DC0
 	.sdata2     start:0x805DB038 end:0x805DB050
 
-pso/weapon/TItemWeaponYasminkov7000V.cpp:
+pso/weapon/TItemWpnYasuShotGun.cpp:
 	.text       start:0x801311D8 end:0x80131488
 	.data       start:0x804A6DC0 end:0x804A6EB8
 	.sdata2     start:0x805DB050 end:0x805DB064
@@ -3031,7 +3031,7 @@ pso/npc/TObjNpcFemaleTall.cpp:
 	.sdata      start:0x805D2DA0 end:0x805D2DA8
 	.sbss       start:0x805D5790 end:0x805D5798
 
-pso/npc/TObjNpcFomarl.cpp:
+pso/npc/TObjNpcForce.cpp:
 	.text       start:0x8014AA28 end:0x8014AB24
 	.rodata     start:0x8043F9C8 end:0x8043F9E8
 	.data       start:0x804A92A8 end:0x804A9420
@@ -4522,7 +4522,7 @@ pso/player/TPlayerBattleCtrl.cpp:
 	.sbss       start:0x805D5D98 end:0x805D5DCC
 	.sdata2     start:0x805DC2E8 end:0x805DC304
 
-pso/player/TBattleProximitySound.cpp:
+pso/player/TPlayerSonar.cpp:
 	.text       start:0x801C50A8 end:0x801C53D4
 	.data       start:0x804C3F48 end:0x804C3F60
 	.sbss       start:0x805D5DD0 end:0x805D5DD8
@@ -5229,7 +5229,7 @@ pso/technique/TTecCtrl.cpp:
 	.sbss       start:0x805D63A8 end:0x805D63B4
 	.sdata2     start:0x805DC7D0 end:0x805DC7EC
 
-pso/technique/TTecMegidCharge.cpp:
+pso/technique/TTecDarkStoreEff.cpp:
 	.text       start:0x8022F1C0 end:0x8022F42C
 	.data       start:0x804CC740 end:0x804CC764
 
@@ -5240,7 +5240,7 @@ pso/technique/TTecDeband.cpp:
 	.sdata      start:0x805D37A8 end:0x805D37B0
 	.sdata2     start:0x805DC7F0 end:0x805DC7F8
 
-pso/technique/TTecFireCharge.cpp:
+pso/technique/TTecFireStoreEff.cpp:
 	.text       start:0x8022F9E8 end:0x8022FB70
 	.data       start:0x804CC788 end:0x804CC7B0
 
@@ -5284,7 +5284,7 @@ pso/technique/TechniqueRingwaveList.cpp:
 	.rodata     start:0x8044D5D0 end:0x8044D644
 	.data       start:0x804CC8C8 end:0x804CC940
 
-pso/technique/TTecIceCharge.cpp:
+pso/technique/TTecIceStoreEff.cpp:
 	.text       start:0x802333D4 end:0x8023355C
 	.data       start:0x804CC940 end:0x804CC960
 
@@ -5294,7 +5294,7 @@ pso/technique/TTecJelin.cpp:
 	.data       start:0x804CC960 end:0x804CC988
 	.sdata      start:0x805D37D8 end:0x805D37E0
 
-pso/technique/TTecLightCharge.cpp:
+pso/technique/TTecLightStoreEff.cpp:
 	.text       start:0x80233A90 end:0x80233C18
 	.data       start:0x804CC988 end:0x804CC9A8
 
@@ -5389,7 +5389,7 @@ pso/technique/TTecSlicer.cpp:
 	.sdata      start:0x805D3828 end:0x805D3830
 	.sdata2     start:0x805DC948 end:0x805DC968
 
-pso/technique/TTecThunderCharge.cpp:
+pso/technique/TTecThunderStoreEff.cpp:
 	.text       start:0x8023BE9C end:0x8023C024
 	.data       start:0x804CCD00 end:0x804CCD28
 
@@ -5441,7 +5441,7 @@ pso/ui/frontend/TAdMultiChgGameModeGC_Scenes.cpp:
 	.sbss       start:0x805D63C8 end:0x805D63D4
 	.sdata2     start:0x805DC9B8 end:0x805DC9C0
 
-pso/audio/SoundControlState.cpp:
+pso/audio/TSeSound.cpp:
 	.text       start:0x8023F660 end:0x802409AC
 	.ctors      start:0x80433FB4 end:0x80433FB8
 	.rodata     start:0x8044DD28 end:0x8044E5C0
@@ -5564,7 +5564,7 @@ pso/ui/window/TWindowComCard.cpp:
 	.sdata      start:0x805D38C0 end:0x805D38C4
 	.sdata2     start:0x805DCBC8 end:0x805DCBD0
 
-pso/ui/window/TWindowComCardFollower.cpp:
+pso/ui/window/TWindowCondition.cpp:
 	.text       start:0x80249CBC end:0x8024A054
 	.rodata     start:0x8044EBC0 end:0x8044EBC8
 	.data       start:0x804CE918 end:0x804CE9C8
@@ -6114,7 +6114,7 @@ pso/ui/chat/TWindowSubShortMail.cpp:
 	.sdata      start:0x805D3A98 end:0x805D3AA0
 	.sdata2     start:0x805DD6C8 end:0x805DD6D8
 
-pso/ui/window/TWindowStatusCategoryMenu.cpp:
+pso/ui/window/TWindowSubStatus.cpp:
 	.text       start:0x8027FB00 end:0x8027FD88
 	.data       start:0x804D1AD0 end:0x804D1AE8
 	.sdata2     start:0x805DD6D8 end:0x805DD6E0
@@ -7238,7 +7238,7 @@ pso/boss/barbaray/TBoss7TentacleNeedle.cpp:
 	.sbss       start:0x805D6948 end:0x805D694C
 	.sdata2     start:0x805DEC00 end:0x805DEC64
 
-pso/boss/barbaray/Boss7CommonResource.cpp:
+pso/boss/barbaray/TObjBoss7Common.cpp:
 	.text       start:0x802F0E24 end:0x802F0F04
 	.rodata     start:0x804740E0 end:0x80474360
 	.data       start:0x804E4860 end:0x804E48D8
@@ -8160,7 +8160,7 @@ pso/ui/window/WordSelectLayout.cpp:
 	.text       start:0x803403F8 end:0x8034055C
 	.sdata2     start:0x805DFB18 end:0x805DFC40
 
-pso/ui/window/TWindowWordSelectMode.cpp:
+pso/ui/window/TWindowDD_WS_Func.cpp:
 	.text       start:0x8034055C end:0x80340A78
 	.ctors      start:0x80434000 end:0x80434004
 	.data       start:0x804EFB90 end:0x804EFBC8

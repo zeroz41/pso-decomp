@@ -113,7 +113,7 @@ extern EnemyMoveParams npc_movement_parameters;
 extern CollisionBody npc_base_collision_body_desc;
 // PlyMotionNpcTown.cpt, the walk/talk motions the town NPCs share.
 extern BmlMotionEntry **npc_town_motion_data;
-// The shared resource of the plain town NPCs (TObjNpcFemale, TObjNpcMale, TObjNpcFomarl); nothing assigns it.
+// The shared resource of the plain town NPCs (TObjNpcFemale, TObjNpcMale, TObjNpcForce); nothing assigns it.
 extern u32 town_npc_shared_resource;
 
 LAYOUT_ASSERT(NpcBaseHomeRotation, offsetof(TObjNpcBase, home_rotation_y) == 0x384);

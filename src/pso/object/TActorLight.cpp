@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/TEffect.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/vector.h"
 #include "pso/object/ambient/TObjLight.h"
@@ -31,7 +31,7 @@
 static const f32 actor_light_one[1] = { 1.0f };
 static const f32 actor_light_zero[1] = { 0.0f };
 
-void TActorLight::run_task() {
+void TTecLight::run_task() {
     Vec baseDir;
     NJS_ARGB baseColor;
     NJS_ARGB unused;
@@ -70,10 +70,10 @@ void TActorLight::run_task() {
     }
 }
 
-TActorLight::~TActorLight() {}
+TTecLight::~TTecLight() {}
 
-TActorLight::TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration,
-                         TObjBase *source, TObject *parent)
+TTecLight::TTecLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source,
+                     TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
     copy_argb(&this->color, color);
@@ -89,7 +89,7 @@ TActorLight::TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec
     TObjLight::find_light_params(&direction, &scene_color, actor);
 }
 
-TActorLight::TActorLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent)
+TTecLight::TTecLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
     copy_argb(&this->color, color);

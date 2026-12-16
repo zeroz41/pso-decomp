@@ -5,12 +5,12 @@
 #include <dolphin/mtx.h>
 
 struct Vec;
-class TBreakUpMdlData;
+class TBreakUpMdlInfo;
 struct BreakUpParamRow;
 struct NJS_TEXLIST;
 
 // A TBreakUpMdl of model at position: the pieces a destroyed enemy or part breaks into.
-void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
+void create_breakup_mdl(TBreakUpMdlInfo *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
                         const Vec *position, s32 rotation_y);
 
 // Particles 251, 252 and 227 at pos; the break-apart and death states call it.
@@ -32,13 +32,13 @@ void spawn_dead_spot_dark(const Vec *point, s32 selector, s32 delay, f32 maxScal
 
 void create_particle_emitter_pair(Vec *position);
 
-// Particle 0xF8 at pos for duration frames, with a TDeadSpotEmitter of radius on it.
+// Particle 0xF8 at pos for duration frames, with a TRadPtcl of radius on it.
 void create_dead_spot(Vec *pos, s32 duration, f32 radius);
 // Particle 0xF8 at pos for duration frames.
 void spawn_effect_f8(Vec *pos, s32 duration);
 // create_dead_spot with particle 0xE4.
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius);
-// Particle `particle` at pos for duration frames, with a TDeadSpotGroundEmitter of radius on it.
+// Particle `particle` at pos for duration frames, with a TDeadPtcl of radius on it.
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius);
 
 #endif

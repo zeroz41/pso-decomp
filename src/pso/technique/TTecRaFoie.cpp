@@ -10,7 +10,7 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TechniqueEmitter.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
 #include "pso/effect/TEffClitical.h"
@@ -106,7 +106,7 @@ void TTecRaFoie::update_detonation(Vec *pos) {
     if (age != 10) {
         return;
     }
-    new TFireExplosion(&target, band, 10, tl_particle, (f32)level);
+    new TTecRaFoieEff(&target, band, 10, tl_particle, (f32)level);
     switch (band) {
     case 0:
         h = play_sound_effect(0x4002A803, &target, 0, 0);
@@ -175,7 +175,7 @@ void TTecRaFoie::apply_to_target(TObjAction *target) {
     target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
 }
 
-TFireExplosion::TFireExplosion(f32 radius, const Vec *pos, s16 band, TObject *parent) : TObject(parent) {
+TTecRaFoieEff::TTecRaFoieEff(f32 radius, const Vec *pos, s16 band, TObject *parent) : TObject(parent) {
     Vec raised;
     this->band = band;
     level = 0;
@@ -195,11 +195,11 @@ TFireExplosion::TFireExplosion(f32 radius, const Vec *pos, s16 band, TObject *pa
     raised.y += 5.0f;
     VecCopy(&position, &raised);
     spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
+    indirect_effect = new TEffIndirectSet(0x11, this);
     target_scale = 1.9f;
 }
 
-TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f32 radius) : TObject(parent) {
+TTecRaFoieEff::TTecRaFoieEff(Vec *pos, s16 band, s16 level, TObject *parent, f32 radius) : TObject(parent) {
     Vec raised;
     this->band = band;
     this->level = level;
@@ -219,13 +219,13 @@ TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f
     raised.y += 5.0f;
     VecCopy(&position, &raised);
     spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
+    indirect_effect = new TEffIndirectSet(0x11, this);
     target_scale = 1.9f;
 }
 
-TFireExplosion::~TFireExplosion() {}
+TTecRaFoieEff::~TTecRaFoieEff() {}
 
-void TFireExplosion::run_task() {
+void TTecRaFoieEff::run_task() {
     Vec target;
     f32 s;
     age += 1;
@@ -252,7 +252,7 @@ void TFireExplosion::run_task() {
     approach_alpha_clamped(&color.a, &fade_color.a, 0.035f);
 }
 
-void TFireExplosion::render() {
+void TTecRaFoieEff::render() {
     f32 x;
     f32 y;
     f32 z;
@@ -381,7 +381,7 @@ void TTecRaFoie::play_cast_sound() {
     }
 }
 
-void TFireExplosion::spawn_rafoie_explosion_bursts() {
+void TTecRaFoieEff::spawn_rafoie_explosion_bursts() {
     Vec higher;
     u32 i;
     VecCopy(&higher, &position);

@@ -6,13 +6,13 @@
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/render/TDarkAlpha.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class TNowLoading;
 class TParticleCtrl;
 class AreaAttackHistory;
 class TObjEneDD_Damage;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 struct DelbiterMovementParameters {
     f32 rush_speed;
@@ -131,7 +131,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     u32 ground_flags; // collision flags of the ground below it; with 0x4000 it draws a reflection instead of a shadow
     Vec reflection_position;
     TDarkAlpha fade;
-    RenderFadeState camera_fades[4];
+    TCloseUpAlpha camera_fades[4];
     Vec part_positions[3];
     s32 part_rotation_x;
     s32 combo_count;
@@ -140,7 +140,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     TObjEneDD_Damage *attack_bodies[2];
     TObjColli *rush_body;
     AreaAttackHistory *attack_history;
-    TAttackTraceStrip *saver;
+    TAttackTrace_Polygon *saver;
     f32 howl_chance;
     f32 confuse_chance;
     f32 confuse_distance;

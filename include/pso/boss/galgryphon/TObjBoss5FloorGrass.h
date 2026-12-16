@@ -2,8 +2,9 @@
 #define PSO_BOSS_GALGRYPHON_TOBJBOSS5FLOORGRASS_H
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 
-class TObjBoss5FloorGrass : public TObject {
+class TObjBoss5FloorGrass : public TObject, public TObjBoss5Common {
 public:
     TObjBoss5FloorGrass(TObject *parent);
     virtual ~TObjBoss5FloorGrass();

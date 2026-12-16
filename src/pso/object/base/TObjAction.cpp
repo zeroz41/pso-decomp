@@ -3,7 +3,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -114,7 +114,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/system/task/TMainTask.h"
@@ -1290,8 +1290,8 @@ s32 TObjAction::update_attack_stat_status() {
                     }
                     break;
                 }
-                new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired,
-                                45, this, tl_07);
+                new TTecLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                              this, tl_07);
             }
             return 1;
         }
@@ -1331,8 +1331,8 @@ s32 TObjAction::update_defense_stat_status() {
                     }
                     break;
                 }
-                new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired,
-                                45, this, tl_07);
+                new TTecLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired,
+                              45, this, tl_07);
             }
             return 1;
         }
@@ -1753,8 +1753,8 @@ void TObjAction::apply_attack_stat_status(DirectAttackPayload *receipt) {
         this->adjust_atp_range((s32)(new_amount * (f32)this->get_base_atp_range()));
         this->set_status_effect_timer(STATUS_SLOT_ATTACK, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-            new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
-                            this, tl_07);
+            new TTecLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                          this, tl_07);
         }
     }
 }
@@ -1783,8 +1783,8 @@ void TObjAction::apply_defense_stat_status(DirectAttackPayload *receipt) {
         this->adjust_dfp((s32)(new_amount * (f32)this->get_base_dfp()));
         this->set_status_effect_timer(STATUS_SLOT_DEFENSE, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-            new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45,
-                            this, tl_07);
+            new TTecLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45,
+                          this, tl_07);
         }
     }
 }
@@ -3608,9 +3608,9 @@ void TObjAction::play_shock_feedback(s32 play_sound) {
 void TObjAction::spawn_freeze_shell_effect(CollisionBody *body, s32 play_sound) {
     if (!this->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         if (body != NULL) {
-            TObjFreezeShell::create(this, body, 150);
+            TEffFreeze::create(this, body, 150);
         } else if (this->bodies != NULL) {
-            TObjFreezeShell::create(this, this->bodies, 150);
+            TEffFreeze::create(this, this->bodies, 150);
         }
         if (play_sound != 0) {
             play_sound_effect(0xB20F, &position, 0, 0);

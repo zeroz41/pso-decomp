@@ -89,7 +89,7 @@ struct TObjGrass : public TObjEnemy {
     s32 view_detail;
     s32 fading_in;
     TAppearAlpha fade;
-    TAttackTraceStrip *savers[2]; // attack traces; same type and role as TObjEneDubchik::saver (inferred name)
+    TAttackTrace_Polygon *savers[2]; // attack traces; same type and role as TObjEneDubchik::saver (inferred name)
     void update_dying();
     static void update_camera_vec_by_stage(NJS_OBJECT *);
     void update();

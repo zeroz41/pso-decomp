@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/cave/TORockCaveBrakable.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct TObjMapCsn;
 
@@ -14,7 +14,7 @@ struct TORockJungleM01 : public TORockCaveBrakable {
     virtual void post_draw();
     virtual void pre_draw();
     virtual void play_break_sound();
-    RenderFadeState fade;
+    TCloseUpAlpha fade;
     s32 fade_active;     // fade.isFading() of the last pre_draw, 0 in split screen
     TObjMapCsn *map_csn; // the rock's map collision
     virtual void run_task();

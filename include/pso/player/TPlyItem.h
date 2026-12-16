@@ -45,12 +45,12 @@ struct PendingItemDrop {
 };
 
 // Slots handed to placement searches (TSearchPos) and the number still searching.
-class PlacementQueue {
+class TPutCtrl {
 public:
     s32 count;
     PlacementSlot slots[8];
-    PlacementQueue();
-    virtual ~PlacementQueue();
+    TPutCtrl();
+    virtual ~TPutCtrl();
     void increment_count();
     void decrement_count();
     PlacementSlot *get_slot(s32 index);
@@ -58,20 +58,20 @@ public:
 };
 
 // The queue the telepipe uses: each slot gets the position its search found.
-class PositionPlacementQueue : public PlacementQueue {
+class TPutPosCtrl : public TPutCtrl {
 public:
     PlacementPosition positions[8];
-    PositionPlacementQueue();
-    virtual ~PositionPlacementQueue();
+    TPutPosCtrl();
+    virtual ~TPutPosCtrl();
     PlacementPosition *get_position(s32 index);
 };
 
 // The queue a player's item drops wait in until a free spot on the ground is found.
-class ItemDropQueue : public PositionPlacementQueue {
+class TPutItemCtrl : public TPutPosCtrl {
 public:
     PendingItemDrop records[9];
-    ItemDropQueue();
-    virtual ~ItemDropQueue();
+    TPutItemCtrl();
+    virtual ~TPutItemCtrl();
     PendingItemDrop *get_record(s32 index);
     void add_drop(Vec *position, TObjPlayer *owner, TItemData *item, s32 id);
     void add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count);
@@ -81,7 +81,7 @@ class TPlyItem : public TObject {
 public:
     s16 item_count;
     u16 pad_1E;
-    ItemDropQueue list;
+    TPutItemCtrl list;
     TItemList *item_list;
     TObject *item_root;
     TPlyItem(TObject *parent);
@@ -113,9 +113,9 @@ public:
 
 LAYOUT_ASSERT(PlacementRecordSize, sizeof(PendingItemDrop) == 0x1C);
 LAYOUT_ASSERT(PlacementItemOffset, offsetof(PendingItemDrop, item) == 8);
-LAYOUT_ASSERT(PlacementSlotsOffset, offsetof(PlacementQueue, slots) == 4);
-LAYOUT_ASSERT(PlacementPositionsOffset, offsetof(PositionPlacementQueue, positions) == 0x28);
-LAYOUT_ASSERT(PlacementRecordsOffset, offsetof(ItemDropQueue, records) == 0xA8);
+LAYOUT_ASSERT(PlacementSlotsOffset, offsetof(TPutCtrl, slots) == 4);
+LAYOUT_ASSERT(PlacementPositionsOffset, offsetof(TPutPosCtrl, positions) == 0x28);
+LAYOUT_ASSERT(PlacementRecordsOffset, offsetof(TPutItemCtrl, records) == 0xA8);
 LAYOUT_ASSERT(PlayerInventoryListOffset, offsetof(TPlyItem, item_list) == 0x1C4);
 LAYOUT_ASSERT(PlayerPlacementPoolOffset, offsetof(TPlyItem, list) == 0x20);
 
@@ -125,7 +125,7 @@ s32 check_player_action_allowed();
 s32 selected_character_has_item(s32 item_id);
 void remove_list_entry_by_id(s32 id);
 void *reset(TPlyInventoryItem *item);
-void start_placement_search(PositionPlacementQueue *queue, Vec *pos, TObjBase *source);
+void start_placement_search(TPutPosCtrl *queue, Vec *pos, TObjBase *source);
 
 struct InventorySortEntry {
     u32 key;

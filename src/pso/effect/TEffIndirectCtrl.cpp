@@ -518,18 +518,18 @@ void register_indirect_effect_ctrl(s32 kind) {
     }
 }
 
-TEffIndirect::TEffIndirect(s32 kind, TObject *parent) : TObject(parent) {
+TEffIndirectSet::TEffIndirectSet(s32 kind, TObject *parent) : TObject(parent) {
     this->kind = kind;
     register_indirect_effect_ctrl(kind);
 }
 
-TEffIndirect::~TEffIndirect() {}
+TEffIndirectSet::~TEffIndirectSet() {}
 
-void enable_indirect_tev(TEffIndirect *effect, s32 sampler, s32 scale, s32 mode) {
+void enable_indirect_tev(TEffIndirectSet *effect, s32 sampler, s32 scale, s32 mode) {
     play_particle_at_active_slot(effect->kind, sampler, scale, 0, mode, 0);
 }
 
-void disable_indirect_tev(TEffIndirect *effect, s32 direct) {
+void disable_indirect_tev(TEffIndirectSet *effect, s32 direct) {
     if (direct != 0) {
         GXSetTevDirect(GX_TEVSTAGE1);
     } else {

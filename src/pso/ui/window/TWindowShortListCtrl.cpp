@@ -24,7 +24,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/technique/TTecCtrl.h"
@@ -261,7 +261,7 @@ void TWindowShortListCtrl::run_task() {
         }
         sel = list_window->get_cursor_value();
         if ((sel & 0xF) == 4) {
-            if (TBattleProximitySound::create() == 0) {
+            if (TPlayerSonar::create() == 0) {
                 break;
             }
             player->sonar_stock.consume(1);

@@ -7,7 +7,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/TAttackTrace.h"
@@ -101,7 +101,7 @@ void TObjEneShark::update_attack_trail() {
     Vec edge[2];
     Vec *e;
     s32 idx;
-    TAttackTraceStrip *trail;
+    TAttackTrace_Polygon *trail;
     if (!(frame < 12.0f)) {
         return;
     }
@@ -216,7 +216,7 @@ void TObjEneShark::render() {
     }
     fade = 0;
     if (TObjEneDD::check_v2_mode()) {
-        RenderFadeState *f = &camera_fades[camera];
+        TCloseUpAlpha *f = &camera_fades[camera];
         f->update();
         fade = f->updateFromCamera(&body_center);
     }
@@ -581,8 +581,8 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneZa
     }
     fade.reset_obstruction_fade();
     appearing = 1;
-    attack_trails[0] = TAttackTraceStrip::create((u32)0xA0303030, (u32)color);
-    attack_trails[1] = TAttackTraceStrip::create((u32)0xA0303030, (u32)color);
+    attack_trails[0] = TAttackTrace_Polygon::create((u32)0xA0303030, (u32)color);
+    attack_trails[1] = TAttackTrace_Polygon::create((u32)0xA0303030, (u32)color);
     far_move_speed = shark_battle_movement_params[subtype]->values.floats[0];
     far_anim_speed = shark_battle_movement_params[subtype]->values.floats[1];
     near_move_speed = shark_battle_movement_params[subtype]->values.floats[2];

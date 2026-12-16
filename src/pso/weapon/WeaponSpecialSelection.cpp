@@ -1,10 +1,10 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/WeaponSpecialSelection.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/WeaponSpecialId.h"
 
-void TItemWeaponSRank::set_special_selector(u8 value) {
+void TItemWpnOriginalName::set_special_selector(u8 value) {
     special_selector = value;
 }
 

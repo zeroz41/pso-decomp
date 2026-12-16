@@ -1,12 +1,13 @@
 #ifndef PSO_BOSS_DRAGON_TOBJBOSS1FLOOR_H
 #define PSO_BOSS_DRAGON_TOBJBOSS1FLOOR_H
 #include "types.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
 
 class TParticleCtrl;
 
-class TObjBoss1Floor : public TObject {
+class TObjBoss1Floor : public TObject, public TObjBoss1Common {
 public:
     TObjBoss1Floor(TObject *parent);
     virtual ~TObjBoss1Floor();

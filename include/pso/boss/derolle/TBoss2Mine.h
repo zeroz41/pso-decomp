@@ -5,8 +5,9 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/vector.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
-struct TBoss2Mine : public TObjEneDD {
+struct TBoss2Mine : public TObjEneDD, public TBoss2DeRolLe_Define {
     // The states (mode), named after their handlers in dispatch_action.
     enum state_id {
         STATE_HIDDEN = 0,
@@ -33,7 +34,7 @@ struct TBoss2Mine : public TObjEneDD {
     };
 
     // variant picks the row of the stat tables: 0 for the floor mines
-    // (TBoss2FloorMine), 1 for the launched ones (TBoss2TargetMine); inferred.
+    // (TBoss2Mine1), 1 for the launched ones (TBoss2Mine2); inferred.
     TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 variant);
     virtual ~TBoss2Mine();
     virtual void dispatch_action(u32 state, s32 reason);
@@ -92,8 +93,8 @@ struct TBoss2Mine : public TObjEneDD {
     s32 tilt;
 
     union {
-        f32 throw_distance; // the floor mine (TBoss2FloorMine)
-        f32 launch_speed;   // the launched mine (TBoss2TargetMine)
+        f32 throw_distance; // the floor mine (TBoss2Mine1)
+        f32 launch_speed;   // the launched mine (TBoss2Mine2)
     };
 
     union {

@@ -2,12 +2,13 @@
 #define PSO_BOSS_GALGRYPHON_TOBJBOSS5PILLARCTRL_H
 
 #include "types.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/task/TObject.h"
 
 struct TObjBoss5Pillar;
 
 // Creates one TObjBoss5Pillar at each child node of the boss's model 2.
-struct TObjBoss5PillarCtrl : public TObject {
+struct TObjBoss5PillarCtrl : public TObject, public TObjBoss5Common {
     TObjBoss5PillarCtrl(TObject *parent);
     virtual ~TObjBoss5PillarCtrl();
     virtual void render();

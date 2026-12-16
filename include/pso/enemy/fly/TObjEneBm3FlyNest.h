@@ -6,7 +6,7 @@
 struct NJS_OBJECT;
 #include <stddef.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct BmlResource;
 struct TObjEneBm3Fly;
@@ -107,7 +107,7 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     u16 next_child_id;        // entity id the next child gets
     Vec attachment_points[2]; // model nodes 36 and 45 in view space; [1] is where children come out
     Vec carry_origins[8];     // nodes sampled while it lands: where the CarryFly effects start
-    RenderFadeState fades[4]; // one per camera (render)
+    TCloseUpAlpha fades[4];   // one per camera (render)
     f32 height_offset;        // render draws the model this far above position
     u32 replenish_state;      // update_replenish's state
     s32 pending_spawns;       // flies left to send out (spawn_child decrements it)

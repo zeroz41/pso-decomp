@@ -12,7 +12,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
@@ -289,7 +289,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->collider = new TObjEneDD_Damage(this, this, &bringer_collision_bodies[1], 2);
     this->attack_history = new AreaAttackHistory(8);
     this->shot_launcher = new TObjEneDf2Bringer_Eff_TpAbsorb1(this, this, this->attack_history);
-    this->attack_trail = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);
+    this->attack_trail = TAttackTrace_Polygon::create(0xFF5050FF, 0x80000080);
     this->texture_scroll = 0;
     this->step = 0;
     this->counter = 0;
@@ -1260,7 +1260,7 @@ void bringer_render_node_callback(NJS_OBJECT *) {
 void TObjEneDf2Bringer::render() {
     s32 detail;
     s32 fading;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 show;
     GinjaTextureState *saved_texture;
     s32 view;

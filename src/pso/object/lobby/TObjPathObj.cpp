@@ -21,10 +21,10 @@
 #include "pso/object/lobby/TObjPathObj.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/object/TObjSeabedDolphin.h"
-#include "pso/object/TObjJungleEbi.h"
-#include "pso/object/TObjJungleBird.h"
-#include "pso/object/TObjJungleKamome.h"
+#include "pso/object/TObjPathDolphin.h"
+#include "pso/object/TObjPathEbi.h"
+#include "pso/object/TObjPathBird.h"
+#include "pso/object/TObjPathKamome.h"
 #include "pso/object/TObjLobbyPigeon.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/DebugFont.h>
@@ -190,7 +190,7 @@ void TObjPathObj::draw_line_strip(NJS_OBJECT *node, NJS_MOTION *motion, f32 step
     } while (more != 0);
 }
 
-TObjSeabedDolphin::TObjSeabedDolphin(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
+TObjPathDolphin::TObjPathDolphin(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
     s32 clamped_profile;
     s32 raw_profile;
     model = get_bml_model(seabed_dolphin_bml_archive, 0);
@@ -211,9 +211,9 @@ TObjSeabedDolphin::TObjSeabedDolphin(TObject *parent, ObjectSetData *set_data) :
     initialize_path();
 }
 
-TObjSeabedDolphin::~TObjSeabedDolphin() {}
+TObjPathDolphin::~TObjPathDolphin() {}
 
-void TObjSeabedDolphin::update() {
+void TObjPathDolphin::update() {
     const PathProfile *e = seabed_dolphin_path_profiles;
     f32 ox;
     e += this->profile;
@@ -228,7 +228,7 @@ void TObjSeabedDolphin::update() {
     }
 }
 
-void TObjSeabedDolphin::draw() {
+void TObjPathDolphin::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
         draw_line_strip(this->model, this->path, 1.0f);
     }
@@ -245,7 +245,7 @@ void TObjSeabedDolphin::draw() {
     pop_matrix();
 }
 
-s32 TObjSeabedDolphin::initialize_path() {
+s32 TObjPathDolphin::initialize_path() {
     Vec a;
     Vec b;
     Vec d;
@@ -266,7 +266,7 @@ s32 TObjSeabedDolphin::initialize_path() {
     return r;
 }
 
-s32 TObjSeabedDolphin::update_path_steering() {
+s32 TObjPathDolphin::update_path_steering() {
     Vec a;
     Vec b;
     Vec d;
@@ -325,7 +325,7 @@ s32 TObjSeabedDolphin::update_path_steering() {
     return r;
 }
 
-void TObjSeabedDolphin::load_static_resource() {
+void TObjPathDolphin::load_static_resource() {
     seabed_dolphin_bml_archive = new BmlResource(5, &bm_obj_seabed_dolphin_resource_descriptor, 0, 0, NULL);
     seabed_dolphin_texture_handle = LoadPvmFileTls("obj_seabed_dolphin.gvm");
     NpcAnimationBinding binding = seabed_dolphin_anim_binding;
@@ -334,7 +334,7 @@ void TObjSeabedDolphin::load_static_resource() {
                                           seabed_dolphin_texture_handle, &binding, 16.0f, 10.0f);
 }
 
-void TObjSeabedDolphin::destroy_instance() {
+void TObjPathDolphin::destroy_instance() {
     if (seabed_dolphin_texture_handle != NULL) {
         release_texture_list(seabed_dolphin_texture_handle);
         safe_free(seabed_dolphin_texture_handle);
@@ -346,11 +346,11 @@ void TObjSeabedDolphin::destroy_instance() {
     }
 }
 
-TObjBase *TObjSeabedDolphin::create(ObjectSetData *set_data) {
-    return new TObjSeabedDolphin(tl_05, set_data);
+TObjBase *TObjPathDolphin::create(ObjectSetData *set_data) {
+    return new TObjPathDolphin(tl_05, set_data);
 }
 
-TObjJungleEbi::TObjJungleEbi(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
+TObjPathEbi::TObjPathEbi(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
     s32 clamped_profile;
     s32 raw_profile;
     model = get_bml_model(jungle_ebi_model_resource, 0);
@@ -371,9 +371,9 @@ TObjJungleEbi::TObjJungleEbi(TObject *parent, ObjectSetData *set_data) : TObjPat
     initialize_path();
 }
 
-TObjJungleEbi::~TObjJungleEbi() {}
+TObjPathEbi::~TObjPathEbi() {}
 
-void TObjJungleEbi::update() {
+void TObjPathEbi::update() {
     const EbiPathProfile *e = jungle_ebi_path_profiles;
     e += this->profile;
     f32 ox = this->path_frame;
@@ -387,7 +387,7 @@ void TObjJungleEbi::update() {
     }
 }
 
-void TObjJungleEbi::draw() {
+void TObjPathEbi::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
         draw_line_strip(this->model, this->path, 1.0f);
     }
@@ -402,7 +402,7 @@ void TObjJungleEbi::draw() {
     pop_matrix();
 }
 
-s32 TObjJungleEbi::initialize_path() {
+s32 TObjPathEbi::initialize_path() {
     Vec a;
     Vec b;
     Vec d;
@@ -422,7 +422,7 @@ s32 TObjJungleEbi::initialize_path() {
     return r;
 }
 
-s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
+s32 TObjPathEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
     s32 r;
     const EbiPathProfile *e;
     s32 old;
@@ -500,12 +500,12 @@ s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
     return r;
 }
 
-void TObjJungleEbi::load_static_resource() {
+void TObjPathEbi::load_static_resource() {
     jungle_ebi_model_resource = new BmlResource(5, &bm_obj_jungle_ebi_resource_descriptor, 0, 0, NULL);
     jungle_ebi_texture_gvm_handle = LoadPvmFileTls("obj_jungle_ebi.gvm");
 }
 
-void TObjJungleEbi::destroy_instance() {
+void TObjPathEbi::destroy_instance() {
     if (jungle_ebi_texture_gvm_handle != NULL) {
         release_texture_list(jungle_ebi_texture_gvm_handle);
         safe_free(jungle_ebi_texture_gvm_handle);
@@ -517,11 +517,11 @@ void TObjJungleEbi::destroy_instance() {
     }
 }
 
-TObjBase *TObjJungleEbi::create(ObjectSetData *set_data) {
-    return new TObjJungleEbi(tl_05, set_data);
+TObjBase *TObjPathEbi::create(ObjectSetData *set_data) {
+    return new TObjPathEbi(tl_05, set_data);
 }
 
-TObjJungleBird::TObjJungleBird(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
+TObjPathBird::TObjPathBird(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
     s32 clamped_profile;
     s32 raw_profile;
     model = get_bml_model(jungle_bird_bml_resource, 0);
@@ -542,9 +542,9 @@ TObjJungleBird::TObjJungleBird(TObject *parent, ObjectSetData *set_data) : TObjP
     initialize_path();
 }
 
-TObjJungleBird::~TObjJungleBird() {}
+TObjPathBird::~TObjPathBird() {}
 
-void TObjJungleBird::update() {
+void TObjPathBird::update() {
     this->path_frame += lobby_pigeon_path_parameters[this->profile].path_speed;
     if (update_path_steering() == 0) {
         this->path_frame = 0.0f;
@@ -555,7 +555,7 @@ void TObjJungleBird::update() {
     }
 }
 
-void TObjJungleBird::draw() {
+void TObjPathBird::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
         draw_line_strip(this->model, this->path, 1.0f);
     }
@@ -570,7 +570,7 @@ void TObjJungleBird::draw() {
     pop_matrix();
 }
 
-s32 TObjJungleBird::initialize_path() {
+s32 TObjPathBird::initialize_path() {
     Vec a;
     Vec b;
     Vec d;
@@ -591,7 +591,7 @@ s32 TObjJungleBird::initialize_path() {
     return r;
 }
 
-s32 TObjJungleBird::update_path_steering() {
+s32 TObjPathBird::update_path_steering() {
     Vec a;
     Vec b;
     Vec d;
@@ -650,12 +650,12 @@ s32 TObjJungleBird::update_path_steering() {
     return r;
 }
 
-void TObjJungleBird::load_static_resource() {
+void TObjPathBird::load_static_resource() {
     jungle_bird_bml_resource = new BmlResource(5, &bm_obj_jungle_bird_resource_descriptor, 0, 0, NULL);
     lobby_pigeon_texture_gvm = LoadPvmFileTls("obj_jungle_bird.gvm");
 }
 
-void TObjJungleBird::destroy_instance() {
+void TObjPathBird::destroy_instance() {
     if (lobby_pigeon_texture_gvm != NULL) {
         release_texture_list(lobby_pigeon_texture_gvm);
         safe_free(lobby_pigeon_texture_gvm);
@@ -667,11 +667,11 @@ void TObjJungleBird::destroy_instance() {
     }
 }
 
-TObjBase *TObjJungleBird::create(ObjectSetData *set_data) {
-    return new TObjJungleBird(tl_05, set_data);
+TObjBase *TObjPathBird::create(ObjectSetData *set_data) {
+    return new TObjPathBird(tl_05, set_data);
 }
 
-TObjJungleKamome::TObjJungleKamome(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
+TObjPathKamome::TObjPathKamome(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
     s32 raw_profile;
     s32 clamped_profile;
 
@@ -688,9 +688,9 @@ TObjJungleKamome::TObjJungleKamome(TObject *parent, ObjectSetData *set_data) : T
     cry_delay = (s32)__fmadds(30.0f, 4.0f * ((1.0f / 32768.0f) * (f32)rand()), 150.0f);
 }
 
-TObjJungleKamome::~TObjJungleKamome() {}
+TObjPathKamome::~TObjPathKamome() {}
 
-void TObjJungleKamome::update() {
+void TObjPathKamome::update() {
     Mtx34 m;
     s32 cry_delay_left;
 
@@ -716,7 +716,7 @@ void TObjJungleKamome::update() {
     }
 }
 
-void TObjJungleKamome::draw() {
+void TObjPathKamome::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
         draw_line_strip(this->model, this->path, 1.0f);
     }
@@ -731,7 +731,7 @@ void TObjJungleKamome::draw() {
     pop_matrix();
 }
 
-s32 TObjJungleKamome::initialize_path() {
+s32 TObjPathKamome::initialize_path() {
     Vec a;
     Vec b;
     Vec d;
@@ -752,7 +752,7 @@ s32 TObjJungleKamome::initialize_path() {
     return r;
 }
 
-s32 TObjJungleKamome::update_path_steering() {
+s32 TObjPathKamome::update_path_steering() {
     Vec a;
     Vec b;
     Vec d;
@@ -811,12 +811,12 @@ s32 TObjJungleKamome::update_path_steering() {
     return r;
 }
 
-void TObjJungleKamome::load_static_resource() {
+void TObjPathKamome::load_static_resource() {
     lobby_kamome_model_resource = new BmlResource(5, &bm_obj_jungle_kamome_resource_descriptor, 0, 0, NULL);
     lobby_kamome_texture_gvm_handle = LoadPvmFileTls("obj_jungle_kamome.gvm");
 }
 
-void TObjJungleKamome::destroy_instance() {
+void TObjPathKamome::destroy_instance() {
     if (lobby_kamome_texture_gvm_handle != NULL) {
         release_texture_list(lobby_kamome_texture_gvm_handle);
         safe_free(lobby_kamome_texture_gvm_handle);
@@ -828,8 +828,8 @@ void TObjJungleKamome::destroy_instance() {
     }
 }
 
-TObjBase *TObjJungleKamome::create(ObjectSetData *set_data) {
-    return new TObjJungleKamome(tl_05, set_data);
+TObjBase *TObjPathKamome::create(ObjectSetData *set_data) {
+    return new TObjPathKamome(tl_05, set_data);
 }
 
 TObjLobbyPigeon::TObjLobbyPigeon(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {

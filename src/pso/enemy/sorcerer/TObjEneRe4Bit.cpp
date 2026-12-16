@@ -67,8 +67,8 @@ void TObjEneRe4Bit::apply_poison_status() {}
 
 void TObjEneRe4Bit::load_resources() {
     s32 i;
-    re4_bit_model = sorcerer_bml_resource->models[1].model;
-    re4_bit_texture_list = sorcerer_bml_resource->models[0].texlist;
+    re4_bit_model = TObjEneRe4SorcererDefine::model_archive->models[1].model;
+    re4_bit_texture_list = TObjEneRe4SorcererDefine::model_archive->models[0].texlist;
     for (i = 0; i < 2; i++) {
         re4_bit_stats_params[i] = get_battle_stats_params(re4_bit_stats_param_ids[i]);
         re4_bit_attack_params[i] = get_battle_attack_params(re4_bit_attack_param_ids[i]);

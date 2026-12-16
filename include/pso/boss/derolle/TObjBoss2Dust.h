@@ -3,9 +3,10 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include <dolphin/mtx.h>
 
-class TObjBoss2Dust : public TObject {
+class TObjBoss2Dust : public TObject, public TObjBoss2Common {
 public:
     TObjBoss2Dust(TObject *parent, const Vec *position);
     virtual ~TObjBoss2Dust();

@@ -9,10 +9,10 @@ class TParticleCtrl;
 
 // An invisible collidable pinned to one animation node of a player; its
 // position follows the node every frame and it answers get_center with it.
-class TItemEffEquipAnchor : public TObjColli {
+class TItemEffActionPart : public TObjColli {
 public:
-    TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node);
-    virtual ~TItemEffEquipAnchor();
+    TItemEffActionPart(TObject *parent, u16 client_id, s32 node);
+    virtual ~TItemEffActionPart();
     virtual Vec *get_center();
     virtual void run_task();
 
@@ -22,10 +22,10 @@ public:
     CollisionBody body;
 };
 
-LAYOUT_ASSERT(TItemEffEquipAnchor_size, sizeof(TItemEffEquipAnchor) == 0xE0);
+LAYOUT_ASSERT(TItemEffActionPart_size, sizeof(TItemEffActionPart) == 0xE0);
 
 // The effect TItemWeapon::on_equip starts at a player's node: a particle effect
-// on a TItemEffEquipAnchor at the node, swapped for a second effect after 10
+// on a TItemEffActionPart at the node, swapped for a second effect after 10
 // frames; the effect ends after 20 frames.
 class TItemEffEquip : public TObject {
 public:
@@ -42,7 +42,7 @@ public:
 
     static const char *class_name;
 
-    TItemEffEquipAnchor *anchor;
+    TItemEffActionPart *anchor;
     TParticleCtrl *particle;
     s32 next_particle_id; // spawned by release_effect, -1 for none
 };

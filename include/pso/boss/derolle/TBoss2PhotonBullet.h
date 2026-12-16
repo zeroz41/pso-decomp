@@ -3,10 +3,11 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 class TParticleCtrl;
 
-class TBoss2PhotonBullet : public TObjEneDD_Damage {
+class TBoss2PhotonBullet : public TObjEneDD_Damage, public TBoss2DeRolLe_Define {
 public:
     TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *pos, Vec *dir, f32 speed);
     virtual ~TBoss2PhotonBullet();

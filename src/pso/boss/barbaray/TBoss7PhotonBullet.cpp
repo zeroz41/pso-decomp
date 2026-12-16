@@ -1,6 +1,6 @@
 #include "pso/boss/barbaray/TBoss7PhotonBullet.h"
 #include "pso/boss/barbaray/TBoss7PhotonPad.h"
-#include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "pso/boss/barbaray/TBoss7DeRolLeC.h"
 #include "pso/boss/barbaray/TBoss7Joint.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"

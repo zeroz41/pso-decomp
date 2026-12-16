@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/ui/frontend/TOpeningMovie.h"
+#include "pso/ui/frontend/TPrologue.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/task/TMainTask.h"
@@ -58,7 +58,7 @@ int TAdSelectGameModeGC::get_mode_data() {
 
 // Plays the opening movie (or, from the lobby keyboard path, the movie of
 // opening_movie_purpose) and raises movie_finished_flag when it ends.
-TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
+TPrologue::TPrologue() : TObject(tl_01) {
     update_menu_cursor();
     if ((TAdSinglePlyChrSelectGC::get_data() == 1) && (TAdSelectGameModeGC::get_mode_data() == 1)) {
         set_movie_finished_flag(NULL);
@@ -73,15 +73,15 @@ TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
     }
 }
 
-TOpeningMovie::~TOpeningMovie() {}
+TPrologue::~TPrologue() {}
 
 void set_movie_finished_flag(TMovie *) {
     movie_finished_flag = 1;
 }
 
-void TOpeningMovie::run_task() {}
+void TPrologue::run_task() {}
 
-void TOpeningMovie::render() {}
+void TPrologue::render() {}
 
 void init_movie_phase(void) {
     set_copy_clear_color_argb(0, 0, 0);
@@ -100,7 +100,7 @@ void init_movie_phase(void) {
         break;
     }
     movie_finished_flag = 0;
-    new TOpeningMovie;
+    new TPrologue;
     render_tick();
 }
 

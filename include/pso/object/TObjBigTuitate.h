@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct TObjMapCsn;
 struct BmlResource;
@@ -14,8 +14,8 @@ struct TObjBigTuitate : public TObjColli {
     void render();
     void run_task();
     static void free_instance();
-    RenderFadeState fade; // fades the model out while the camera is close
-    TObjMapCsn *map_csn;  // the object's map collision
+    TCloseUpAlpha fade;  // fades the model out while the camera is close
+    TObjMapCsn *map_csn; // the object's map collision
     static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
     static CollisionBody collision_parts[1];

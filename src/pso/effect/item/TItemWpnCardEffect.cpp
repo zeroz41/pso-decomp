@@ -6,7 +6,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/TFadeBase.h"
-#include "pso/weapon/TItemWeaponGuardianna.h"
+#include "pso/weapon/TItemWpnGuardian.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/ui/hud/TNowLoading.h"
@@ -189,27 +189,27 @@ void TItemWpnCardEffect::anchor_card_effect() {
 
 void create_and_init_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
-        new TItemWpnCardModelEffect(tl_05, hit, velocity, 0, item_id);
+        new TItemWpnCardEffectModel(tl_05, hit, velocity, 0, item_id);
     }
 }
 
 void alloc_and_init(s32 item_id, const Vec *position, Vec *velocity) {
-    new TItemWpnCardModelEffect(tl_05, position, velocity, 0, item_id);
+    new TItemWpnCardEffectModel(tl_05, position, velocity, 0, item_id);
 }
 
-TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint,
+TItemWpnCardEffectModel::TItemWpnCardEffectModel(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint,
                                                  s32 item_id)
     : TItemWpnCardEffect(parent, hit, direction, tint, item_id) {
     init_offset_vectors();
 }
 
-TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint,
+TItemWpnCardEffectModel::TItemWpnCardEffectModel(TObject *parent, const Vec *position, Vec *direction, s32 tint,
                                                  s32 item_id)
     : TItemWpnCardEffect(parent, position, direction, tint, item_id) {
     init_offset_vectors();
 }
 
-void TItemWpnCardModelEffect::init_offset_vectors() {
+void TItemWpnCardEffectModel::init_offset_vectors() {
     card_flags = 0;
     scale.x = 4.0f;
     scale.y = 4.0f;
@@ -220,15 +220,15 @@ void TItemWpnCardModelEffect::init_offset_vectors() {
     color.b = 0.0f;
 }
 
-void TItemWpnCardModelEffect::start_card_effect_flash() {
+void TItemWpnCardEffectModel::start_card_effect_flash() {
     card_flags |= 1;
 }
 
-void TItemWpnCardModelEffect::start_card_effect_trail() {
+void TItemWpnCardEffectModel::start_card_effect_trail() {
     card_flags &= ~1;
 }
 
-void TItemWpnCardModelEffect::update_fade() {
+void TItemWpnCardEffectModel::update_fade() {
     if (card_flags & 1) {
         color.a += 0.25f;
         if (color.a > 0.0f) {
@@ -242,7 +242,7 @@ void TItemWpnCardModelEffect::update_fade() {
     }
 }
 
-void TItemWpnCardModelEffect::render() {
+void TItemWpnCardEffectModel::render() {
     TItem *equipped_item;
     NJS_OBJECT *model;
     if (!(color.a <= -1.0f) && all_parents_unqueued_for_destruction()) {
@@ -268,22 +268,22 @@ void TItemWpnCardModelEffect::render() {
     }
 }
 
-TItemWpnCardModelEffect::~TItemWpnCardModelEffect() {}
+TItemWpnCardEffectModel::~TItemWpnCardEffectModel() {}
 
-TItemWeaponGuardianna::~TItemWeaponGuardianna() {}
+TItemWpnGuardian::~TItemWpnGuardian() {}
 
 TItem *create_guardianna(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponGuardianna(tl_05, item);
+        return new TItemWpnGuardian(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnGuardian::TItemWpnGuardian(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-void TItemWeaponGuardianna::emit_marker_effects() {
+void TItemWpnGuardian::emit_marker_effects() {
     Vec origin;
 
     get_joint_position(4, &origin);
@@ -299,7 +299,7 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     }
 }
 
-void TItemWeaponGuardianna::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnGuardian::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->particle = 374;
     desc->hit_effect = start_guardianna_hit_card;
     desc->wall_effect = start_guardianna_wall_card;

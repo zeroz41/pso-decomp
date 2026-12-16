@@ -11,7 +11,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/audio/SoundBankTables.h"
 #include "pso/object/base/TObjAction.h"
 
@@ -262,4 +262,4 @@ int get_music_base_gain(void) {
     return music_stream_base_gain;
 }
 
-SoundControlState sound_control_state;
+TSeSound sound_control_state;

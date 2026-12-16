@@ -5,10 +5,11 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/render/TDarkAlpha.h"
 #include <stddef.h>
+#include "pso/enemy/sorcerer/TObjEneRe4SorcererDefine.h"
 
 struct TObjEneRe4Sorcerer;
 
-struct TObjEneRe4Bit : public TObjEneDD_ST {
+struct TObjEneRe4Bit : public TObjEneDD_ST, public TObjEneRe4SorcererDefine {
     // The mode numbers of Bee R and Bee L, named after their handlers in dispatch_action (INIT:
     // handle_state_message). MODE_WAIT moves to MODE_RAISE after set_state_flag_and_mode and to MODE_LOWER after
     // set_attack_flag.

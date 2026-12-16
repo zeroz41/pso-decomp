@@ -1,4 +1,4 @@
-#include "pso/system/RlcArchive.h"
+#include "pso/system/TRelChunk.h"
 #include "types.h"
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowSnapShot.h"
@@ -19,15 +19,15 @@ void PlayerMotionAramEntry::set_size(s32 v) {
     size = v;
 }
 
-s32 RlcArchive::has_resource_size() {
+s32 TRelChunk::has_resource_size() {
     return (u8)(file_size != 0);
 }
 
-s32 RlcArchive::get_buffer_size() {
+s32 TRelChunk::get_buffer_size() {
     return file_size;
 }
 
-void RlcArchive::set_error(error_id v) {
+void TRelChunk::set_error(error_id v) {
     error = v;
 }
 
@@ -35,7 +35,7 @@ int get_rlc_header_size() {
     return 32;
 }
 
-s32 RlcArchive::start_capture(const char *file) {
+s32 TRelChunk::start_capture(const char *file) {
     if (file == NULL) {
         set_error(ERROR_NO_FILE);
         return 0;
@@ -56,18 +56,18 @@ s32 RlcArchive::start_capture(const char *file) {
     return 1;
 }
 
-void RlcArchive::update_both() {
+void TRelChunk::update_both() {
     free_buffer();
     reset();
 }
 
-RlcArchive::RlcArchive() {
+TRelChunk::TRelChunk() {
     reset();
 }
 
-RlcArchive::~RlcArchive() {}
+TRelChunk::~TRelChunk() {}
 
-void RlcArchive::reset() {
+void TRelChunk::reset() {
     header = 0;
     directory = 0;
     memset(name, 0, sizeof(name));
@@ -77,7 +77,7 @@ void RlcArchive::reset() {
     error = ERROR_NONE;
 }
 
-s32 RlcArchive::init(const char *file) {
+s32 TRelChunk::init(const char *file) {
     file_size = TGStream::get_resource_file_size(file);
     if (!has_resource_size()) {
         set_error(ERROR_NO_SIZE);
@@ -86,7 +86,7 @@ s32 RlcArchive::init(const char *file) {
     return 1;
 }
 
-s32 RlcArchive::open_stream(const char *file) {
+s32 TRelChunk::open_stream(const char *file) {
     file_size = TGStream::read_whole_file(file, buffer);
     if (!has_resource_size()) {
         set_error(ERROR_READ_FAILED);
@@ -96,7 +96,7 @@ s32 RlcArchive::open_stream(const char *file) {
     return 1;
 }
 
-s32 RlcArchive::alloc_buffer() {
+s32 TRelChunk::alloc_buffer() {
     buffer = new u8[get_buffer_size()];
     if (buffer == 0) {
         set_error(ERROR_NO_MEMORY);
@@ -105,14 +105,14 @@ s32 RlcArchive::alloc_buffer() {
     return 1;
 }
 
-void RlcArchive::free_buffer() {
+void TRelChunk::free_buffer() {
     if (buffer != NULL) {
         delete[] buffer;
         buffer = 0;
     }
 }
 
-void RlcArchive::store_capture_filename(const char *file) {
+void TRelChunk::store_capture_filename(const char *file) {
     if ((s32)strlen(file) > (s32)(sizeof(name) - 1)) {
         strncpy(name, file, sizeof(name) - 1);
         name[sizeof(name) - 1] = 0;
@@ -121,15 +121,15 @@ void RlcArchive::store_capture_filename(const char *file) {
     strcpy(name, file);
 }
 
-void RlcArchive::set_header_pointer() {
+void TRelChunk::set_header_pointer() {
     header = (RlcHeader *)buffer;
 }
 
-void RlcArchive::set_directory_pointer() {
+void TRelChunk::set_directory_pointer() {
     directory = (RlcDirectoryEntry *)(buffer + header->get_directory_offset());
 }
 
-s32 RlcArchive::get_chunk_count() {
+s32 TRelChunk::get_chunk_count() {
     if (header == NULL) {
         set_error(ERROR_NO_HEADER);
         return -1;

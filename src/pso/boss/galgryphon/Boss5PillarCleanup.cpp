@@ -2,7 +2,7 @@
 #include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 #include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 #include "pso/boss/galgryphon/TBoss5GryphonSnarl.h"
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/network/TLobby.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarDemo.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
@@ -10,7 +10,7 @@
 #include "pso/object/door/TODoorFourLightSpace.h"
 
 void load_gryphon_area_objects() {
-    load_boss5_common_assets();
+    TObjBoss5Common::load_resources();
     TObjBoss5PillarDemo::update_active_pillar();
     load_gryphon_area_objects_stub();
     TObjBoss5PillarCtrl::load_resources();

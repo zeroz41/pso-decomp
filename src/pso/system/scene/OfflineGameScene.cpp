@@ -60,7 +60,7 @@
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TSnapshotFileSetup.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/network/protocol/choice_search.h"
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/object/key/TOKeyJungleMain.h"
@@ -92,8 +92,8 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 #include "pso/object/door/TODoor.h"
 #include "pso/npc/NpcPartnerControl.h"
-#include "pso/player/PlayerActionProvider.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/player/TPlyMotionCtrl.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/ui/window/SmallFontText.h"
@@ -139,7 +139,7 @@ FloorResourceCallbacks offline_game_scene_callbacks[48] = {
     { load_set_gsl_files, clear_map_set_data },
     { load_area_event_sets, (FloorResourceCallback)free_area_event_sets },
     { alloc_work_buffer, free_deferred_packet_buffer },
-    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { TEffFreeze::load_freeze_ice_resource, TEffFreeze::free_freeze_ice_resource },
     { load_word_select_data, TWindowDD::free_buffers },
     { init_switch_table, clear_switch_table },
     { reset_shop_stock_and_params, clear_all_shop_stock },

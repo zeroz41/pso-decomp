@@ -76,7 +76,7 @@ char *get_ppp_password(void);
 char *get_modem_login_password(void);
 char *get_account_login_password(s32 idx);
 void copy_ip_address(u32 *dst, const u32 *src);
-s32 disconnect_network(void);
+s32 TelephoneDisconnect(void);
 connect_result connect_with_any_phone_number(s32 id);
 // What follows the online character save: 0 asks the server for the time, 1 and 2 show
 // TEXT_ONLINE_MESSAGES_BEHAVIOR_CAUTION or _WARNING (No.109 / No.110) and close the lobby (LOBBY_STATE_MESSAGE).
@@ -88,7 +88,7 @@ void set_network_lease_time(s32 seconds);
 void clear_network_lease_time(void);
 AccountEntry *get_account_entry(int idx);
 void get_link_state(s16 *state, s16 *reason);
-int get_link_status();
+int CableConnectCheck();
 char *get_modem_phone_number(s32 idx);
 void init_keyboard_buffer();
 s32 poll_connect();
@@ -96,7 +96,7 @@ void remove_default_route();
 void set_default_gateway(s32 gateway);
 s32 query_task_active();
 int get_link_status_value();
-void cleanup();
+void NetworkDisconnect();
 void flush_pending_flags();
 connect_result run_connect_sequence();
 char *get_dialing_phone_number();
@@ -110,7 +110,7 @@ char *get_ppp_password_buffer(void);
 // --- end of C functions
 
 // net_session_mode: init_account_entries picks broadband when has_broadband_adapter finds one;
-// init_network_and_connect and cleanup run the PPP dial-up or the LAN sequence by it.
+// init_network_and_connect and NetworkDisconnect run the PPP dial-up or the LAN sequence by it.
 enum net_session_mode_id {
     NET_SESSION_MODEM = 0,
     NET_SESSION_BROADBAND = 1,
@@ -120,7 +120,7 @@ extern net_session_mode_id net_session_mode;
 
 // connect_pending_flags: what the connect sequence has started and the disconnect functions still have to undo
 // (remove_default_route, ppp_term, avetcp_term, DHCP_release, loopback_shutdown, dix_term, arp_term). LINK_UP is set
-// once poll_connect found the broadband link; get_link_status then keeps checking it.
+// once poll_connect found the broadband link; CableConnectCheck then keeps checking it.
 enum connect_pending_flag {
     CONNECT_PENDING_LINK_UP = 0x01,
     CONNECT_PENDING_DEFAULT_ROUTE = 0x02,

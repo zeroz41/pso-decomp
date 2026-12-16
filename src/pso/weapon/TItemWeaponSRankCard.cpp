@@ -22,7 +22,7 @@ TItem *TItemWeaponSRankCard::create(TItemData *item) {
     return NULL;
 }
 
-TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, TItemData *item) : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     fan_flags = 0;
 }

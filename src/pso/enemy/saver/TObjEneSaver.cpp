@@ -190,9 +190,9 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     particle_type = 0x101;
     particle_type_b = 0x101;
     particle_ctrl = new TEneParticleCtrl(this, particle_type);
-    attack_traces[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
-    attack_traces[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
-    attack_traces[2] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
+    attack_traces[0] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
+    attack_traces[1] = TAttackTrace_Polygon::create(0xA0303030, 0xFFFF0088);
+    attack_traces[2] = TAttackTrace_Polygon::create(0xA0303030, 0xFF303030);
     clear_lobby_object_state();
 }
 

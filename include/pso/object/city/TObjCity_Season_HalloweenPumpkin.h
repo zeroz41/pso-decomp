@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 
-struct TObjCity_Season_HalloweenPumpkin : public TObjBase {
+struct TObjCity_Season_HalloweenPumpkin : public TObjBase, public TObjCitySeasonEventCtrl {
     static const char *class_name;
     TObjCity_Season_HalloweenPumpkin(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_HalloweenPumpkin();

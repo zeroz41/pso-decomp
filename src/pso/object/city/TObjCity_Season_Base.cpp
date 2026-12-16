@@ -1,6 +1,6 @@
 #include "pso/system/BmlResource.h"
 #include "pso/render/StripBufferPair.h"
-#include "pso/object/city/CitySeasonResources.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -86,7 +86,7 @@ TObjCity_Season_Base::~TObjCity_Season_Base() {
 }
 
 BmlResource *TObjCity_Season_Base::get_anim_frame() {
-    return city_season_resources[model_index];
+    return TObjCitySeasonEventCtrl::resources[model_index];
 }
 
 s32 TObjCity_Season_Base::advance_anim_time(s32 motion, f32 step) {
@@ -148,7 +148,7 @@ void TObjCity_Season_EasterEgg::run_task() {
 void TObjCity_Season_EasterEgg::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 50.0f) != 0) {
-        set_texture_list(city_season_texlists[0]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[0]);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -189,7 +189,7 @@ void TObjCity_Season_ValentineHeart::run_task() {
 void TObjCity_Season_ValentineHeart::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 50.0f) != 0) {
-        set_texture_list(city_season_texlists[1]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[1]);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -229,7 +229,7 @@ void TObjCity_Season_XmasTree::run_task() {
 void TObjCity_Season_XmasTree::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 50.0f) != 0) {
-        set_texture_list(city_season_texlists[2]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[2]);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -253,9 +253,9 @@ TObjBase *TObjCity_Season_XmasWreath::create(ObjectSetData *set) {
 }
 
 void TObjCity_Season_XmasWreath::render() {
-    BmlResource *resource = city_season_resources[2];
+    BmlResource *resource = TObjCitySeasonEventCtrl::resources[2];
     if ((resource != NULL) && (update_object_view_visibility(400.0f, 20.0f) != 0)) {
-        set_texture_list(city_season_texlists[2]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[2]);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -277,15 +277,15 @@ TObjBase *TObjCity_Season_HalloweenPumpkin::create(ObjectSetData *set) {
 }
 
 void TObjCity_Season_HalloweenPumpkin::run_task() {
-    if (city_season_resources[3] != NULL) {
+    if (TObjCitySeasonEventCtrl::resources[3] != NULL) {
         this->rotation.y = (this->rotation.y + 0x40);
     }
 }
 
 void TObjCity_Season_HalloweenPumpkin::render() {
-    BmlResource *resource = city_season_resources[3];
+    BmlResource *resource = TObjCitySeasonEventCtrl::resources[3];
     if ((resource != NULL) && (update_object_view_visibility(800.0f, 80.0f) != 0)) {
-        set_texture_list(city_season_texlists[3]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[3]);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -332,8 +332,8 @@ void TObjCity_Season_21_21::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL) {
         if (update_object_view_visibility(800.0f, 60.0f) != 0) {
-            set_texture_list(city_season_texlists[4]);
-            city_season_strips->scroll_uvs(0, uv_scroll);
+            set_texture_list(TObjCitySeasonEventCtrl::texlists[4]);
+            TObjCitySeasonEventCtrl::strips->scroll_uvs(0, uv_scroll);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
@@ -377,7 +377,7 @@ void TObjCity_Season_SonicAdv2::render() {
     Vec scale;
     resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 20.0f) != 0) {
-        set_texture_list(city_season_texlists[5]);
+        set_texture_list(TObjCitySeasonEventCtrl::texlists[5]);
         model = get_model_variant();
         push_matrix();
         post_translate_matrix(&position.x);
@@ -423,14 +423,14 @@ void TObjCity_Season_Board::run_task() {
 }
 
 void TObjCity_Season_Board::render() {
-    if ((city_season_board_resource != NULL) && (update_object_view_visibility(800.0f, 200.0f) != 0)) {
-        set_texture_list(city_season_board_texlist);
-        city_season_board_strips->scroll_uvs(uv_scroll, 0);
+    if ((TObjCitySeasonEventCtrl::board_resource != NULL) && (update_object_view_visibility(800.0f, 200.0f) != 0)) {
+        set_texture_list(TObjCitySeasonEventCtrl::board_texlist);
+        TObjCitySeasonEventCtrl::board_strips->scroll_uvs(uv_scroll, 0);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        draw_chunk_object(city_season_board_model);
-        draw_chunk_object(city_season_board_pillar_model);
+        draw_chunk_object(TObjCitySeasonEventCtrl::board_model);
+        draw_chunk_object(TObjCitySeasonEventCtrl::board_pillar_model);
         pop_matrix();
     }
 }
@@ -454,7 +454,7 @@ void TObjCity_Season_FireWorkCtrl::run_task() {
     f32 dx;
     f32 dz;
     f32 rise;
-    if (is_city_season_active()) {
+    if (is_active()) {
         spawn_delay--;
         if (spawn_delay < 0) {
             VecCopy(&to_camera, &position);

@@ -15,7 +15,7 @@
 #include "pso/object/base/ActorStatusFlags.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"

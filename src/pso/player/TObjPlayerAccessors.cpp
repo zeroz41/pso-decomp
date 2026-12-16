@@ -38,7 +38,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/boss/barbaray/TBoss7Crawfish.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/TPlyPtclObjectLeftHand.h"
@@ -1158,75 +1158,75 @@ s16 TObjMotion::get_requested_action() {
     return requested_action;
 }
 
-BmlMotionEntry *PlayerActionProvider::get_motion_list(s32) {
+BmlMotionEntry *TPlyMotionCtrl::get_motion_list(s32) {
     return 0;
 }
 
-int PlayerActionProvider::is_male() {
+int TPlyMotionCtrl::is_male() {
     return 0;
 }
 
-int PlayerActionProvider::load_motions(s32) {
+int TPlyMotionCtrl::load_motions(s32) {
     return 0;
 }
 
-s32 PlayerActionProvider::get_motion_type() {
+s32 TPlyMotionCtrl::get_motion_type() {
     return key.get_motion_type();
 }
 
-s32 PlayerActionProvider::get_body_type() {
+s32 TPlyMotionCtrl::get_body_type() {
     return key.get_body_type();
 }
 
-int PlayerActionProvider::load_motion_set(s32, s32, s32) {
+int TPlyMotionCtrl::load_motion_set(s32, s32, s32) {
     return 0;
 }
 
-int PlayerActionProvider::get_death_action() {
+int TPlyMotionCtrl::get_death_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_knockdown_action() {
+int TPlyMotionCtrl::get_knockdown_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_hurt_action() {
+int TPlyMotionCtrl::get_hurt_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_interact_action() {
+int TPlyMotionCtrl::get_interact_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_use_item_action() {
+int TPlyMotionCtrl::get_use_item_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_photon_blast_action() {
+int TPlyMotionCtrl::get_photon_blast_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_technique_action() {
+int TPlyMotionCtrl::get_technique_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_attack3_action() {
+int TPlyMotionCtrl::get_attack3_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_attack2_action() {
+int TPlyMotionCtrl::get_attack2_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_attack1_action() {
+int TPlyMotionCtrl::get_attack1_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_run_action() {
+int TPlyMotionCtrl::get_run_action() {
     return -1;
 }
 
-void PlayerActionProvider::set_body_type(s32 body_type) {
+void TPlyMotionCtrl::set_body_type(s32 body_type) {
     key.set_body_type(body_type);
 }
 
@@ -1234,15 +1234,15 @@ s32 is_action_id_none(s32 animation_number) {
     return (u8)(animation_number == -1);
 }
 
-int get_player_action_provider_selector() {
-    return player_action_provider_selector;
+int get_ply_motion_ctrl_selector() {
+    return ply_motion_ctrl_selector;
 }
 
-const TObjMotionAction *PlayerActionProvider::get_motion_actions(s32, s32) {
+const TObjMotionAction *TPlyMotionCtrl::get_motion_actions(s32, s32) {
     return 0;
 }
 
-BmlMotionEntry *PlayerActionProvider::get_current_motion_list() {
+BmlMotionEntry *TPlyMotionCtrl::get_current_motion_list() {
     return NULL;
 }
 

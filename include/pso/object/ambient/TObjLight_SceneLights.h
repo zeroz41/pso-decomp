@@ -5,8 +5,8 @@
 #include "pso/system/NinjaTypes.h"
 
 class TObjBase;
-class TSceneAmbientLight;
-class TSceneDirectionalLight;
+class TLightCnkSimpleMulti;
+class TLightBasic;
 struct TObjLight;
 struct PointLight;
 struct LightEntry;
@@ -77,10 +77,10 @@ extern LightEntry *light_entry_data;
 extern s32 light_entry_file_size;
 extern const char light_entry_file_name[];
 
-extern TSceneDirectionalLight *directional_light_instance;
+extern TLightBasic *directional_light_instance;
 extern void *lbl_805D555C;
 extern TObjLight *current_scene_light;
-extern TSceneAmbientLight *ambient_light_instance;
+extern TLightCnkSimpleMulti *ambient_light_instance;
 
 struct AreaLightParams {
     f32 dir[3];

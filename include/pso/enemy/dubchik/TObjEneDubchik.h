@@ -5,7 +5,7 @@
 #include "pso/enemy/TAppearAlpha.h"
 
 class TParticleCtrl;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 class TObjDubParts;
 
@@ -113,7 +113,7 @@ public:
     u8 pad_3A3[0x1];
     f32 chase_distance;    // 0x3A4: distance walked while chasing; past a threshold it may switch target (inferred)
     TParticleCtrl *effect; // 0x3A8: particle 0x119 while it falls apart (inferred)
-    TAttackTraceStrip *saver;
+    TAttackTrace_Polygon *saver;
     TAppearAlpha fade;
     s32 knockback_timer; // 0x3CC: frames update_knockback waits before set_invuln_flags
     f32 search_range;    // 0x3D0: passed to find_target_in_range (inferred)

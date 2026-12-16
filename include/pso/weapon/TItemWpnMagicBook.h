@@ -1,0 +1,17 @@
+#ifndef PSO_WEAPON_TITEMWPNMAGICBOOK_H
+#define PSO_WEAPON_TITEMWPNMAGICBOOK_H
+#include "types.h"
+#include "pso/weapon/TItemWeapon.h"
+
+// The weapon class whose emit_marker_effects casts Jellen or, with TP,
+// Zalure. Made by TItemWpnMagicBook::create.
+class TItemWpnMagicBook : public TItemWeapon {
+public:
+    virtual void on_equipped();
+    virtual void emit_marker_effects();
+    virtual ~TItemWpnMagicBook();
+    TItemWpnMagicBook(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
+};
+
+#endif

@@ -561,7 +561,7 @@ force_active:
   - remove_slow_immunity__Fi
   - remove_shock_immunity__Fi
   - remove_paralysis_immunity__Fi
-  - __ct__15TItemDropSearchFP7TObjectP13ItemDropQueueP8TObjBasePC3Vecl
+  - __ct__17TSearchItemPutPosFP7TObjectP12TPutItemCtrlP8TObjBasePC3Vecl
   - set_failed__13PlacementSlotFv
   - remove_status_cleanse__Fi
   - add_freeze_immunity__Fi
@@ -574,7 +574,7 @@ force_active:
   - TItemTexLoad_class_name
   - TItemTexLoad_name
   - set__18TItemTimerCallbackFP7TObjectPFP7TObject_v
-  - __ct__19TItemWeaponPartisanFP7TObjectP9TItemData
+  - __ct__16TItemWpnPartisanFP7TObjectP9TItemData
   - name__5TItem
   - on_judgment_closed__17TJudgmentSequenceFP15TShopWindowBase
   - on_judgment_item_window_state_8__FP15TShopWindowBase
@@ -739,7 +739,7 @@ force_active:
   - set_target__13NpcPlayerViewFUll
   - clear__15PartnerCountersFv
   - __ct__26G_CastTechniqueParams_6x47Fv
-  - __ct__17TNpcPlayerSpawnerFPC3VecllllP7TObject
+  - __ct__11TGetNpcDataFPC3VecllllP7TObject
   - aircon_cave01_model_archive
   - aircon_cave01_shared_resource_desc
   - TOAirconCave01_class_name
@@ -1291,9 +1291,9 @@ force_active:
   - actor_light_table
   - light_table
   - TObjLight__data_80506A5C
-  - init_stub__18TSceneAmbientLightFv
-  - update_stub__22TSceneDirectionalLightFv
-  - __ct__22TSceneDirectionalLightFP7TObject
+  - init_stub__20TLightCnkSimpleMultiFv
+  - update_stub__11TLightBasicFv
+  - __ct__11TLightBasicFP7TObject
   - __ct__9TObjLukerFP7TObjectP13ObjectSetData
   - __ct__18TObjMapWarpAncientFP7TObjectP13ObjectSetData
   - class_name__11TObjMapWarp
@@ -1387,8 +1387,8 @@ force_active:
   - set_status_effect_type__10TObjActionFll
   - set_status_effect_amount__10TObjActionFlf
   - clear_immunity_flags__10TObjActionFv
-  - spread_piece_velocities__13TBoss2BreakUpFP15TBreakUpMdlDatal
-  - scale_piece_positions__13TBoss2BreakUpFP15TBreakUpMdlDatal
+  - spread_piece_velocities__21TBoss2BreakParts_BaseFP15TBreakUpMdlInfol
+  - scale_piece_positions__21TBoss2BreakParts_BaseFP15TBreakUpMdlInfol
   - draw_capture_caption_bar__Fv
   - is_shadow_pass_requested__Fv
   - request_shadow_pass__10TObjPlayerFv
@@ -1423,14 +1423,14 @@ force_active:
   - copy_ezrope_collider__FP18TObjEZRopeColliderP18TObjEZRopeCollider
   - copy_ezrope_end__FP13TObjEZRopeEndP13TObjEZRopeEnd
   - copy_ezrope_segment__FP17TObjEZRopeSegmentP17TObjEZRopeSegment
-  - __ct__26TItemWeaponWokOfAkikosShopFP7TObjectP9TItemData
-  - __dt__20TItemFollowStarLightFv
-  - __ct__20TItemWeaponEvilCurstFP7TObjectP9TItemData
-  - __ct__23TItemWeaponDoubleCannonFP7TObjectP9TItemData
-  - __ct__21TItemWeaponLavisBladeFP7TObjectP9TItemData
-  - __ct__21TItemWeaponPArmsBladeFP7TObjectP9TItemData
-  - __ct__21TItemShootRocketPunchFP22TItemWeaponRocketPunchPC3VecPC3Vecf
-  - __ct__23TItemWeaponSealedJSwordFP7TObjectP9TItemData
+  - __ct__22TItemWpnChineseFlypan2FP7TObjectP9TItemData
+  - __dt__17TItemEffDevilCaneFv
+  - __ct__17TItemWpnDevilCaneFP7TObjectP9TItemData
+  - __ct__19TItemWpnDoubleCanonFP7TObjectP9TItemData
+  - __ct__18TItemWpnLavisBladeFP7TObjectP9TItemData
+  - __ct__13TItemWpnPArmsFP7TObjectP9TItemData
+  - __ct__21TItemShootRocketPunchFP19TItemWpnRocketPunchPC3VecPC3Vecf
+  - __ct__19TItemWpnSealNodachiFP7TObjectP9TItemData
   - __as__13ActionPaletteFRC13ActionPalette
   - collect_body_contacts__FP16CollisionBodySetll
   - set_hit_actor_slot__FiP9TObjColli
@@ -1466,16 +1466,16 @@ force_active:
   - init__14TPlyDispConfigFv
   - clear_indirect_effect_ctrl_table__Fv
   - reset_indirect_effect_ctrl_table__Fv
-  - __ct__16TObjJungleKamomeFP7TObjectP13ObjectSetData
-  - __ct__14TObjJungleBirdFP7TObjectP13ObjectSetData
-  - __ct__13TObjJungleEbiFP7TObjectP13ObjectSetData
-  - __ct__17TObjSeabedDolphinFP7TObjectP13ObjectSetData
+  - __ct__14TObjPathKamomeFP7TObjectP13ObjectSetData
+  - __ct__12TObjPathBirdFP7TObjectP13ObjectSetData
+  - __ct__11TObjPathEbiFP7TObjectP13ObjectSetData
+  - __ct__15TObjPathDolphinFP7TObjectP13ObjectSetData
   - set_save_time__12TPlyCharDataFUl
   - draw_model_tinted__17TAdChrSelPlayerGCFP10NJS_OBJECTP25CharacterAppearanceFieldsf
   - draw_model_tinted_opaque__17TAdChrSelPlayerGCFP10NJS_OBJECTP25CharacterAppearanceFields
   - boss7_run_task_stub__Fv
   - draw_boss4_zako_entries
-  - __ct__21TItemWeaponDarkBridgeFP7TObjectP9TItemData
+  - __ct__19TItemWpnOrgaFlowRodFP7TObjectP9TItemData
   - is_button_enabled__16PlayerPadBindingFl
   - __dt__13PalettexStateFv
   - __ct__21TEquippedItemDrawTaskFP7TObject
@@ -1612,7 +1612,7 @@ force_active:
   - __ct__9TTecLukerFP8TObjBaseP3VecP3Vecl
   - show__16TEffIndFramePolyFv
   - hide__16TEffIndFramePolyFv
-  - is_first_slot_placed__14PlacementQueueFv
+  - is_first_slot_placed__8TPutCtrlFv
   - __ct__9TTecMegidFP8TObjBaseP3VecP3Vecl
   - __ct__11TTecRaBartaFP8TObjBaseP3VecP3Vecl
   - TTecRaBarta_class_name
@@ -1634,9 +1634,9 @@ force_active:
   - is_cancelled__21TWindowChatSymbolCtrlFv
   - class_name__14TWindowComCard
   - __ct__14TWindowComCardFPC10NJS_POINT2P14GuildCardEntry
-  - __dt__22TWindowComCardFollowerFv
+  - __dt__16TWindowConditionFv
   - com_card_window_descriptor
-  - com_card_follower_window_descriptor
+  - window_condition_window_descriptor
   - get_clip_out_window_root__Fv
   - draw_viewport_fill__Fl
   - class_name__14TWindowCtrlSub
@@ -1824,37 +1824,37 @@ force_active:
   - __ct__13TObjTombstoneFP7TObjectlPC19TObjTombstoneRecord
   - __ct__13TObjTreeLobbyFP7TObjectP13ObjectSetData
   - __ct__13TObjWarnChimeFP7TObject
-  - __ct__17TCameraDebugOrbitFv
+  - __ct__8TCamFreeFv
   - __ct__8TCamPathFv
-  - __ct__22TGlobalNewDeleteObjectFv
-  - __ct__19TItemEffEquipAnchorFP7TObjectUsl
-  - __ct__13TItemToolMateFP7TObjectP9TItemData
-  - __ct__16TItemToolMagCellFP7TObjectP9TItemData
-  - __ct__21TItemToolMoonAtomizerFP7TObjectP9TItemData
-  - __ct__19TItemToolStatusCureFP7TObjectP9TItemData
-  - __ct__20TItemToolSolAtomizerFP7TObjectP9TItemData
-  - __ct__21TItemToolStarAtomizerFP7TObjectP9TItemData
-  - __ct__17TItemToolMaterialFP7TObjectP9TItemData
-  - __ct__22TItemToolTechniqueDiskFP7TObjectP9TItemData
-  - __ct__17TItemToolTelepipeFP7TObjectP9TItemData
-  - __ct__14TItemToolFluidFP7TObjectP9TItemData
-  - __ct__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
-  - __ct__19TItemToolTrapVisionFP7TObjectP9TItemData
-  - __ct__16TItemToolGrinderFP7TObjectP9TItemData
-  - __ct__20TItemFollowStarLightFP7TObjectll
-  - __ct__18TItemWeaponMechgunFP7TObjectP9TItemData
-  - __ct__25TItemWeaponYasminkov7000VFP7TObjectP9TItemData
+  - __ct__11TMallocInfoFv
+  - __ct__18TItemEffActionPartFP7TObjectUsl
+  - __ct__17TItemObjHpRecoverFP7TObjectP9TItemData
+  - __ct__18TItemObjMagChangerFP7TObjectP9TItemData
+  - __ct__20TItemObjMoonAtomizerFP7TObjectP9TItemData
+  - __ct__16TItemObjRecoveryFP7TObjectP9TItemData
+  - __ct__19TItemObjSolAtomizerFP7TObjectP9TItemData
+  - __ct__20TItemObjStarAtomizerFP7TObjectP9TItemData
+  - __ct__16TItemObjStatusUpFP7TObjectP9TItemData
+  - __ct__15TItemObjTecBookFP7TObjectP9TItemData
+  - __ct__16TItemObjTeleportFP7TObjectP9TItemData
+  - __ct__17TItemObjTpRecoverFP7TObjectP9TItemData
+  - __ct__13TItemObjectTVFP7TObjectP10TObjPlayer
+  - __ct__18TItemObjTrapVisionFP7TObjectP9TItemData
+  - __ct__18TItemObjWpnPowerUpFP7TObjectP9TItemData
+  - __ct__17TItemEffDevilCaneFP7TObjectll
+  - __ct__18TItemWpnMachineGunFP7TObjectP9TItemData
+  - __ct__19TItemWpnYasuShotGunFP7TObjectP9TItemData
   - __ct__10TQuestTaskFP7TObjectPCc
   - __ct__10TQuestTaskFP7TObjectPCc18quest_manager_kind
   - __ct__10TQuestTaskFP7TObjectPvl
-  - __ct__13TOpeningMovieFv
+  - __ct__9TPrologueFv
   - __ct__22TBoss8DragonLeaderPartFP7TObjectP14EnemyPlacement
-  - __ct__16TItemToolAddSlotFP7TObjectP9TItemData
+  - __ct__15TItemObjAddSlotFP7TObjectP9TItemData
   - __ct__19TItemToolRandomItemFP7TObjectP9TItemData
   - __ct__17TItemQuestBgmTaskFP7TObjectUl
   - __ct__17TItemToolQuestBgmFP7TObjectP9TItemData
   - __ct__20TItemToolKillCounterFP7TObjectP9TItemData
-  - __ct__16TBoss6RockMarkerFP7TObject
+  - __ct__19TBoss6DrawTransRockFP7TObject
   - __ct__13TCamCharaMakeFv
   - __ct__14LobbyListEntryFv
   - __ct__14QuestListEntryFRC14QuestListEntry
@@ -2195,9 +2195,9 @@ force_active:
   - __dt__13TPlyOnCreatedFv
   - __dt__13TQuestBgmCtrlFv
   - __dt__13TQuestColCtrlFv
-  - __dt__26TBoss1DragonAttackColliderFv
+  - __dt__25TBoss1Dragon_FreezeDamageFv
   - __dt__20TBoss2LaserTracePtclFv
-  - __dt__20TObjBoss2TunnelSlideFv
+  - __dt__17TBoss2Tunnel_DoorFv
   - __dt__21TBoss3VoloptBgmChangeFv
   - __dt__19TEffVoloptCageLaserFv
   - __dt__15TEffVoloptLaserFv
@@ -2206,107 +2206,107 @@ force_active:
   - __dt__13TFadeWhiteOutFv
   - __dt__14TObjVoloptBeamFv
   - __dt__19TBoss3VoloptMissileFv
-  - __dt__13TCameraVolOptFv
-  - __dt__19TCameraConversationFv
-  - __dt__17TCameraDebugOrbitFv
+  - __dt__16TCamBoss03VoloptFv
+  - __dt__12TCamStoreEvtFv
+  - __dt__8TCamFreeFv
   - __dt__8TCamPathFv
-  - __dt__18TCameraWatchPlayerFv
+  - __dt__15TCamPointPlayerFv
   - __dt__13TCamSetEditorFv
-  - __dt__22TGlobalNewDeleteObjectFv
-  - __dt__15TObjFreezeShellFv
+  - __dt__11TMallocInfoFv
+  - __dt__10TEffFreezeFv
   - __dt__21TEffSunShineCollisionFv
   - __dt__12TEffSunShineFv
   - __dt__21TObjEneDarkGunnerBeamFv
   - __dt__19TObjEneMe1GeeLeaderFv
-  - __dt__17TAttackTraceStripFv
-  - __dt__23TObjNanoDragoSingleBeamFv
+  - __dt__20TAttackTrace_PolygonFv
+  - __dt__20TObjEneNanoDragoBeamFv
   - __dt__21TFontPlayerStatusHelpFv
   - __dt__18TItemEffArmorPulseFv
-  - __dt__19TItemEffEquipAnchorFv
+  - __dt__18TItemEffActionPartFv
   - __dt__19TItemEffShieldPulseFv
   - __dt__18TItemEffShieldAuraFv
-  - __dt__18TItemWeaponMechgunFv
-  - __dt__25TItemWeaponHeavenPunisherFv
-  - __dt__13TItemToolMateFv
-  - __dt__16TItemToolMagCellFv
-  - __dt__21TItemToolMoonAtomizerFv
-  - __dt__19TItemToolStatusCureFv
-  - __dt__20TItemToolSolAtomizerFv
-  - __dt__21TItemToolStarAtomizerFv
-  - __dt__17TItemToolMaterialFv
-  - __dt__22TItemToolTechniqueDiskFv
-  - __dt__17TItemToolTelepipeFv
-  - __dt__14TItemToolFluidFv
-  - __dt__19TItemTrapVisionTaskFv
-  - __dt__19TItemToolTrapVisionFv
-  - __dt__16TItemToolGrinderFv
-  - __dt__21TItemWeaponSpecialGunFv
-  - __dt__22TItemWeaponPlantainFanFv
-  - __dt__25TItemShootPlantainHugeFanFv
-  - __dt__25TItemWeaponHildebearsCaneFv
-  - __dt__22TItemWeaponBelraCannonFv
-  - __dt__24TItemWeaponHugeBattleFanFv
-  - __dt__20TItemWeaponGuldMillaFv
-  - __dt__17TItemWeaponDaggerFv
-  - __dt__25TItemWeaponHildebluesCaneFv
-  - __dt__24TItemWeaponFlowerBouquetFv
-  - __dt__16TItemWeaponBroomFv
-  - __dt__15TItemWeaponWandFv
-  - __dt__23TItemWeaponPanthersClawFv
-  - __dt__24TItemWeaponBringersRifleFv
-  - __dt__20TItemWeaponChainSawdFv
-  - __dt__27TItemWeaponBranchOfPakupakuFv
-  - __dt__24TItemWeaponStrikerOfChaoFv
-  - __dt__26TItemWeaponWokOfAkikosShopFv
-  - __dt__15TItemWeaponClawFv
-  - __dt__23TItemWeaponMeteorCudgelFv
-  - __dt__24TItemWeaponSorcerersCaneFv
-  - __dt__26TItemWeaponDelsabersBusterFv
-  - __dt__20TItemWeaponEvilCurstFv
-  - __dt__23TItemShootDrillLauncherFv
-  - __dt__24TItemWeaponDrillLauncherFv
-  - __dt__23TItemWeaponDoubleCannonFv
-  - __dt__22TItemWeaponDragonsClawFv
-  - __dt__21TItemWeaponEggBlasterFv
-  - __dt__20TItemWeaponTwinBlazeFv
-  - __dt__21TItemWeaponFlowerCaneFv
-  - __dt__25TItemWeaponBaranzLauncherFv
-  - __dt__15TItemWeaponFistFv
-  - __dt__26TItemWeaponChameleonScytheFv
+  - __dt__18TItemWpnMachineGunFv
+  - __dt__20TItemWpnOriginalShotFv
+  - __dt__17TItemObjHpRecoverFv
+  - __dt__18TItemObjMagChangerFv
+  - __dt__20TItemObjMoonAtomizerFv
+  - __dt__16TItemObjRecoveryFv
+  - __dt__19TItemObjSolAtomizerFv
+  - __dt__20TItemObjStarAtomizerFv
+  - __dt__16TItemObjStatusUpFv
+  - __dt__15TItemObjTecBookFv
+  - __dt__16TItemObjTeleportFv
+  - __dt__17TItemObjTpRecoverFv
+  - __dt__13TItemObjectTVFv
+  - __dt__18TItemObjTrapVisionFv
+  - __dt__18TItemObjWpnPowerUpFv
+  - __dt__16TItemWpnAnoRifleFv
+  - __dt__16TItemWpnBasyoSenFv
+  - __dt__19TItemShootBasyoSen2Fv
+  - __dt__16TItemWpnBearCaneFv
+  - __dt__18TItemWpnBerlaCanonFv
+  - __dt__18TItemWpnBigHarisenFv
+  - __dt__19TItemWpnBindMechGunFv
+  - __dt__13TItemWpnBladeFv
+  - __dt__16TItemWpnBlueCaneFv
+  - __dt__15TItemWpnBouquetFv
+  - __dt__13TItemWpnBroomFv
+  - __dt__12TItemWpnCaneFv
+  - __dt__15TItemWpnCatHandFv
+  - __dt__16TItemWpnCBringerFv
+  - __dt__16TItemWpnChainSawFv
+  - __dt__18TItemWpnChaoBranchFv
+  - __dt__16TItemWpnChaoCaneFv
+  - __dt__22TItemWpnChineseFlypan2Fv
+  - __dt__12TItemWpnClawFv
+  - __dt__12TItemWpnClubFv
+  - __dt__15TItemWpnCSorcerFv
+  - __dt__16TItemWpnDelsabreFv
+  - __dt__17TItemWpnDevilCaneFv
+  - __dt__19TItemShootDorillArmFv
+  - __dt__17TItemWpnDorillArmFv
+  - __dt__19TItemWpnDoubleCanonFv
+  - __dt__18TItemWpnDragonClawFv
+  - __dt__14TItemWpnEggmanFv
+  - __dt__16TItemWpnFireWandFv
+  - __dt__18TItemWpnFlowerCaneFv
+  - __dt__16TItemWpnGyaranzoFv
+  - __dt__12TItemWpnHandFv
+  - __dt__18TItemWpnIkedaSytheFv
   - __dt__16TItemWeaponAgitoFv
-  - __dt__21TItemWeaponLavisBladeFv
-  - __dt__23TItemWeaponMagicalPieceFv
-  - __dt__20TItemWeaponMaserBeamFv
-  - __dt__23TItemWeaponHeartOfPoumnFv
-  - __dt__24TItemWeaponMonkeyKingBarFv
-  - __dt__20TItemShootSRankPunchFv
-  - __dt__23TItemWeaponSRankJCutterFv
-  - __dt__22TItemWeaponSRankSlicerFv
-  - __dt__22TItemWeaponLavisCannonFv
-  - __dt__21TItemWeaponPArmsBladeFv
-  - __dt__23TItemWeaponImperialPickFv
-  - __dt__21TItemWeaponRabbitWandFv
-  - __dt__18TItemWeaponHolyRayFv
-  - __dt__16TItemWeaponRifleFv
+  - __dt__18TItemWpnLavisBladeFv
+  - __dt__20TItemWpnMagicalPieceFv
+  - __dt__17TItemWpnMaserBeamFv
+  - __dt__18TItemWpnNaganoClawFv
+  - __dt__15TItemWpnNyoibouFv
+  - __dt__23TItemShootRocketPunchONFv
+  - __dt__18TItemWpnOnShurikenFv
+  - __dt__16TItemWpnOnSlicerFv
+  - __dt__21TItemWpnOriginalSaberFv
+  - __dt__13TItemWpnPArmsFv
+  - __dt__14TItemWpnPickelFv
+  - __dt__18TItemWpnRabbitCaneFv
+  - __dt__11TItemWpnRayFv
+  - __dt__13TItemWpnRifleFv
   - __dt__21TItemShootRocketPunchFv
-  - __dt__22TItemWeaponRocketPunchFv
-  - __dt__16TItemWeaponSaberFv
-  - __dt__23TItemWeaponSambaMaracasFv
-  - __dt__22TItemWeaponSBeatsBladeFv
-  - __dt__23TItemWeaponFlightCutterFv
-  - __dt__13TWeaponCasingFv
-  - __dt__23TItemWeaponSpreadNeedleFv
-  - __dt__19TItemWeaponStingTipFv
-  - __dt__16TItemWeaponSwordFv
-  - __dt__27TItemWeaponTechnicalCrozierFv
-  - __dt__20TItemWeaponFlightFanFv
-  - __dt__24TItemWeaponTheSighOfAGodFv
-  - __dt__24TItemWeaponTwinPsychogunFv
-  - __dt__15TItemWeaponCaneFv
-  - __dt__18TItemShootWindmillFv
-  - __dt__25TItemWeaponYasminkov7000VFv
-  - __dt__29TObjFogCollisionPoison_TickerFv
-  - __dt__17TNpcPlayerSpawnerFv
+  - __dt__19TItemWpnRocketPunchFv
+  - __dt__13TItemWpnSaberFv
+  - __dt__13TItemWpnSambaFv
+  - __dt__13TItemWpnSBeatFv
+  - __dt__16TItemWpnShurikenFv
+  - __dt__17TItemEffCartridgeFv
+  - __dt__20TItemWpnSpreadNeedleFv
+  - __dt__16TItemWpnStingTipFv
+  - __dt__13TItemWpnSwordFv
+  - __dt__24TItemWpnTechnicalCrozierFv
+  - __dt__14TItemWpnTessenFv
+  - __dt__19TItemWpnThunderCaneFv
+  - __dt__15TItemWpnTwinGunFv
+  - __dt__12TItemWpnWandFv
+  - __dt__18TItemShootWindCaneFv
+  - __dt__19TItemWpnYasuShotGunFv
+  - __dt__25TObjFogCollisionPoisonSubFv
+  - __dt__11TGetNpcDataFv
   - __dt__13TObjEvtPlayerFv
   - __dt__10TSearchPosFv
   - __dt__10TQuestTaskFv
@@ -2314,19 +2314,19 @@ force_active:
   - __dt__17TTecGrantsEffRingFv
   - __dt__13TTecGrantsEffFv
   - __dt__6TTecSEFv
-  - __dt__11TActorLightFv
-  - __dt__14TFireExplosionFv
+  - __dt__9TTecLightFv
+  - __dt__13TTecRaFoieEffFv
   - __dt__12TTecRestaEffFv
   - __dt__15TTecReverserEffFv
-  - __dt__18TTecZondeHitEffectFv
-  - __dt__13TOpeningMovieFv
-  - __dt__12TEffIndirectFv
-  - __dt__13TBoss7BreakUpFv
+  - __dt__15TTecZondeEffSubFv
+  - __dt__9TPrologueFv
+  - __dt__15TEffIndirectSetFv
+  - __dt__21TBoss7BreakParts_BaseFv
   - __dt__24TBoss7DeRolLeCLaserTrailFv
   - __dt__22TBoss8DragonLeaderPartFv
-  - __dt__16TItemToolAddSlotFv
+  - __dt__15TItemObjAddSlotFv
   - __dt__12TEndingMovieFv
-  - __dt__23TItemWeaponRainbowBatonFv
+  - __dt__21TItemWpnRainbowBattonFv
   - __dt__16TEffIndFramePolyFv
   - __dt__20TEffIndirectFrameSetFv
   - __dt__13TJoyBootCacheFv
@@ -2338,7 +2338,7 @@ force_active:
   - __dt__17TItemQuestBgmTaskFv
   - __dt__17TItemToolQuestBgmFv
   - __dt__20TItemToolKillCounterFv
-  - __dt__16TBoss6RockMarkerFv
+  - __dt__19TBoss6DrawTransRockFv
   - __dt__20TItemWeaponTsumikiriFv
   - __dt__17TBoss7LaserImpactFv
   - __dt__21TEquippedItemDrawTaskFv
@@ -2998,9 +2998,9 @@ force_active:
   - __vt__13TParticleCtrl
   - __vt__13TQuestBgmCtrl
   - __vt__13TQuestColCtrl
-  - __vt__26TBoss1DragonAttackCollider
+  - __vt__25TBoss1Dragon_FreezeDamage
   - __vt__20TBoss2LaserTracePtcl
-  - __vt__20TObjBoss2TunnelSlide
+  - __vt__17TBoss2Tunnel_Door
   - __vt__21TBoss3VoloptBgmChange
   - __vt__19TEffVoloptCageLaser
   - __vt__15TEffVoloptLaser
@@ -3009,73 +3009,73 @@ force_active:
   - __vt__13TFadeWhiteOut
   - __vt__14TObjVoloptBeam
   - __vt__19TBoss3VoloptMissile
-  - __vt__13TCameraVolOpt
+  - __vt__16TCamBoss03Volopt
   - __vt__7TCamera
-  - __vt__19TCameraConversation
-  - __vt__17TCameraDebugOrbit
+  - __vt__12TCamStoreEvt
+  - __vt__8TCamFree
   - __vt__8TCamPath
   - __vt__13TCamSetEditor
-  - __vt__22TGlobalNewDeleteObject
-  - __vt__15TObjFreezeShell
+  - __vt__11TMallocInfo
+  - __vt__10TEffFreeze
   - __vt__21TEffSunShineCollision
   - __vt__12TEffSunShine
   - __vt__10TDarkAlpha
   - __vt__21TObjEneDarkGunnerBeam
   - __vt__11TObjEneZako
   - __vt__12TAppearAlpha
-  - __vt__23TObjNanoDragoSingleBeam
+  - __vt__20TObjEneNanoDragoBeam
   - __vt__18TItemEffArmorPulse
-  - __vt__19TItemEffEquipAnchor
+  - __vt__18TItemEffActionPart
   - __vt__19TItemEffShieldPulse
   - __vt__18TItemEffShieldAura
-  - __vt__13TItemToolMate
-  - __vt__16TItemToolMagCell
-  - __vt__21TItemToolMoonAtomizer
-  - __vt__19TItemToolStatusCure
-  - __vt__20TItemToolSolAtomizer
-  - __vt__21TItemToolStarAtomizer
-  - __vt__17TItemToolMaterial
-  - __vt__22TItemToolTechniqueDisk
-  - __vt__17TItemToolTelepipe
-  - __vt__14TItemToolFluid
-  - __vt__19TItemTrapVisionTask
-  - __vt__19TItemToolTrapVision
-  - __vt__16TItemToolGrinder
-  - __vt__24TItemWeaponHugeBattleFan
-  - __vt__23TItemWeaponPanthersClaw
-  - __vt__23TItemWeaponMeteorCudgel
-  - __vt__20TItemFollowStarLight
-  - __vt__25TItemWeaponHeavenPunisher
-  - __vt__20TItemWeaponEvilCurst
-  - __vt__23TItemShootDrillLauncher
-  - __vt__24TItemWeaponDrillLauncher
-  - __vt__26TItemWeaponChameleonScythe
-  - __vt__24TItemWeaponMonkeyKingBar
-  - __vt__22TItemWeaponLavisCannon
-  - __vt__21TItemWeaponPArmsBlade
-  - __vt__23TItemWeaponImperialPick
-  - __vt__21TItemWeaponRabbitWand
-  - __vt__18TItemWeaponHolyRay
-  - __vt__16TItemWeaponRifle
+  - __vt__17TItemObjHpRecover
+  - __vt__18TItemObjMagChanger
+  - __vt__20TItemObjMoonAtomizer
+  - __vt__16TItemObjRecovery
+  - __vt__19TItemObjSolAtomizer
+  - __vt__20TItemObjStarAtomizer
+  - __vt__16TItemObjStatusUp
+  - __vt__15TItemObjTecBook
+  - __vt__16TItemObjTeleport
+  - __vt__17TItemObjTpRecover
+  - __vt__13TItemObjectTV
+  - __vt__18TItemObjTrapVision
+  - __vt__18TItemObjWpnPowerUp
+  - __vt__18TItemWpnBigHarisen
+  - __vt__15TItemWpnCatHand
+  - __vt__12TItemWpnClub
+  - __vt__17TItemEffDevilCane
+  - __vt__20TItemWpnOriginalShot
+  - __vt__17TItemWpnDevilCane
+  - __vt__19TItemShootDorillArm
+  - __vt__17TItemWpnDorillArm
+  - __vt__18TItemWpnIkedaSythe
+  - __vt__15TItemWpnNyoibou
+  - __vt__21TItemWpnOriginalSaber
+  - __vt__13TItemWpnPArms
+  - __vt__14TItemWpnPickel
+  - __vt__18TItemWpnRabbitCane
+  - __vt__11TItemWpnRay
+  - __vt__13TItemWpnRifle
   - __vt__21TItemShootRocketPunch
-  - __vt__22TItemWeaponRocketPunch
-  - __vt__16TItemWeaponSaber
-  - __vt__23TItemWeaponSambaMaracas
-  - __vt__22TItemWeaponSBeatsBlade
-  - __vt__23TItemWeaponFlightCutter
-  - __vt__13TWeaponCasing
-  - __vt__23TItemWeaponSpreadNeedle
-  - __vt__19TItemWeaponStingTip
-  - __vt__16TItemWeaponSword
-  - __vt__27TItemWeaponTechnicalCrozier
-  - __vt__20TItemWeaponFlightFan
-  - __vt__24TItemWeaponTheSighOfAGod
-  - __vt__24TItemWeaponTwinPsychogun
-  - __vt__15TItemWeaponCane
-  - __vt__25TItemWeaponYasminkov7000V
+  - __vt__19TItemWpnRocketPunch
+  - __vt__13TItemWpnSaber
+  - __vt__13TItemWpnSamba
+  - __vt__13TItemWpnSBeat
+  - __vt__16TItemWpnShuriken
+  - __vt__17TItemEffCartridge
+  - __vt__20TItemWpnSpreadNeedle
+  - __vt__16TItemWpnStingTip
+  - __vt__13TItemWpnSword
+  - __vt__24TItemWpnTechnicalCrozier
+  - __vt__14TItemWpnTessen
+  - __vt__19TItemWpnThunderCane
+  - __vt__15TItemWpnTwinGun
+  - __vt__12TItemWpnWand
+  - __vt__19TItemWpnYasuShotGun
   - __vt__13TObjNpcFemale
-  - __vt__29TObjFogCollisionPoison_Ticker
-  - __vt__17TNpcPlayerSpawner
+  - __vt__25TObjFogCollisionPoisonSub
+  - __vt__11TGetNpcData
   - __vt__13TObjEvtPlayer
   - __vt__14TCustomObjBase
   - __vt__10TSearchPos
@@ -3084,17 +3084,17 @@ force_active:
   - __vt__11TTecAntiEff
   - __vt__8TTecBomb
   - __vt__17TTecGrantsEffRing
-  - __vt__11TActorLight
-  - __vt__14TFireExplosion
+  - __vt__9TTecLight
+  - __vt__13TTecRaFoieEff
   - __vt__12TTecRestaEff
   - __vt__15TTecReverserEff
-  - __vt__18TTecZondeHitEffect
-  - __vt__13TOpeningMovie
-  - __vt__12TEffIndirect
-  - __vt__13TBoss7BreakUp
+  - __vt__15TTecZondeEffSub
+  - __vt__9TPrologue
+  - __vt__15TEffIndirectSet
+  - __vt__21TBoss7BreakParts_Base
   - __vt__24TBoss7DeRolLeCLaserTrail
   - __vt__22TBoss8DragonLeaderPart
-  - __vt__16TItemToolAddSlot
+  - __vt__15TItemObjAddSlot
   - __vt__16TEffIndFramePoly
   - __vt__20TEffIndirectFrameSet
   - __vt__13TJoyBootCache
@@ -3105,7 +3105,7 @@ force_active:
   - __vt__17TItemQuestBgmTask
   - __vt__17TItemToolQuestBgm
   - __vt__20TItemToolKillCounter
-  - __vt__16TBoss6RockMarker
+  - __vt__19TBoss6DrawTransRock
   - __vt__20TItemWeaponTsumikiri
   - __vt__21TEquippedItemDrawTask
   - __vt__23TEquippedWeaponDrawTask
@@ -3176,7 +3176,7 @@ force_active:
   - __vt__14TSetEvtDestroy
   - __vt__14TWindowComCard
   - __vt__14TWindowCtrlSub
-  - __vt__15RenderFadeState
+  - __vt__13TCloseUpAlpha
   - __vt__15TAdChrSelSlotGC
   - __vt__15TAdDrawLineCtrl
   - __vt__15TAdDrawLineTask
@@ -3352,7 +3352,7 @@ force_active:
   - __vt__17TWindowSetLevelUp
   - __vt__17TWindowSubAreaMap
   - __vt__17TWindowSubGameEnd
-  - __vt__18CameraDistanceFade
+  - __vt__10TFadeInOut
   - __vt__18TAdAgreementBaseGC
   - __vt__18TAdChrMoveEffectGC
   - __vt__18TAdGameStartBackGC
@@ -3577,7 +3577,7 @@ force_active:
   - state_hover__17TObjEneMe1CanadinFl
   - update_appear__18TObjEneBalClawClawFv
   - action__18TObjEneEpsilonBodyFl
-  - activate_effect__25TItemWeaponHeavenPunisherFl
+  - activate_effect__20TItemWpnOriginalShotFl
   - activate_effect__20TItemWeaponTsumikiriFl
   - activate_effect__8TItemMagFl
   - activate_switch_attacks__10TObjActionFPC3Vec
@@ -3669,8 +3669,8 @@ force_active:
   - all_children_gone__18TObjEneEpsilonBodyFv
   - alloc_game_action_motion_buffer__Fv
   - alloc_boss_target_slot__16TBoss3VoloptCoreFv
-  - alloc_breakup_model__13TBoss7BreakUpFP10NJS_OBJECT
-  - alloc_breakup_piece_records__15TBreakUpMdlDataFP10NJS_OBJECT
+  - alloc_breakup_model__21TBoss7BreakParts_BaseFP10NJS_OBJECT
+  - alloc_breakup_piece_records__15TBreakUpMdlInfoFP10NJS_OBJECT
   - alloc_char_records__23TAdSinglePlyChrSelectGCFP20CharacterBufferTable
   - alloc_download_buffer__7TVMSaveFv
   - alloc_download_quest__17QuestDownloadFileFlPl
@@ -3730,7 +3730,7 @@ force_active:
   - apply_head_fall_attack__12TBoss1DragonFv
   - apply_heal_to_target__13TOHealGeneralFv
   - apply_hit__15TOAttackableColFP10TObjAction
-  - apply_hit_if_active__26TBoss1DragonAttackColliderFP10TObjActionPCf
+  - apply_hit_if_active__25TBoss1Dragon_FreezeDamageFP10TObjActionPCf
   - apply_hit_if_active__19TBoss1DragonEffTailFP10TObjActionPCf
   - apply_hit_if_active__21TObjEneRe7BeruraPunchFP10TObjActionPCf
   - apply_item_flags__5TItemFP9TItemData
@@ -3783,19 +3783,19 @@ force_active:
   - append__18TObjEneBm5WolfListFP18TObjEneBm5WolfNode
   - apply_unit_effect_flags__12TItemProUnitFv
   - apply_use_effect__11TItemObjectFv
-  - apply_use_effect__13TItemToolMateFv
-  - apply_use_effect__16TItemToolMagCellFv
-  - apply_use_effect__21TItemToolMoonAtomizerFv
-  - apply_use_effect__19TItemToolStatusCureFv
-  - apply_use_effect__20TItemToolSolAtomizerFv
-  - apply_use_effect__21TItemToolStarAtomizerFv
-  - apply_use_effect__17TItemToolMaterialFv
-  - apply_use_effect__22TItemToolTechniqueDiskFv
-  - apply_use_effect__17TItemToolTelepipeFv
-  - apply_use_effect__14TItemToolFluidFv
-  - apply_use_effect__19TItemToolTrapVisionFv
-  - apply_use_effect__16TItemToolGrinderFv
-  - apply_use_effect__16TItemToolAddSlotFv
+  - apply_use_effect__17TItemObjHpRecoverFv
+  - apply_use_effect__18TItemObjMagChangerFv
+  - apply_use_effect__20TItemObjMoonAtomizerFv
+  - apply_use_effect__16TItemObjRecoveryFv
+  - apply_use_effect__19TItemObjSolAtomizerFv
+  - apply_use_effect__20TItemObjStarAtomizerFv
+  - apply_use_effect__16TItemObjStatusUpFv
+  - apply_use_effect__15TItemObjTecBookFv
+  - apply_use_effect__16TItemObjTeleportFv
+  - apply_use_effect__17TItemObjTpRecoverFv
+  - apply_use_effect__18TItemObjTrapVisionFv
+  - apply_use_effect__18TItemObjWpnPowerUpFv
+  - apply_use_effect__15TItemObjAddSlotFv
   - apply_use_effect__19TItemToolRandomItemFv
   - apply_use_effect__17TItemToolQuestBgmFv
   - apply_use_effect__20TItemToolKillCounterFv
@@ -3813,7 +3813,7 @@ force_active:
   - are_p01s_idle__12TBoss3VoloptFv
   - area_allows_win_timer__15TObjSoloPlayWinFv
   - area_attack_apply_recoil__19TBoss1DragonEffTailFP10TObjActionf
-  - area_attack_receive_direct__26TBoss1DragonAttackColliderFP10TObjActionPCfP19DirectAttackPayload
+  - area_attack_receive_direct__25TBoss1Dragon_FreezeDamageFP10TObjActionPCfP19DirectAttackPayload
   - area_attack_receive_direct__15TObjBoss1CraterFP10TObjActionPCfP19DirectAttackPayload
   - area_dialogue_file_ancient_e
   - area_dialogue_file_ancient_e_u
@@ -4534,7 +4534,7 @@ force_active:
   - calc_scale_and_alpha__17TDuelEffectStringFPfPfl
   - calc_dir_angles__9TBoss6MagFPlPlP3Vec
   - calc_distance_accuracy_penalty__11TOVS2Wall01FP10TObjActionP13CollisionBodyPC3Vecf
-  - calc_distance_accuracy_penalty__15TObjFreezeShellFP10TObjActionP13CollisionBodyPC3Vecf
+  - calc_distance_accuracy_penalty__10TEffFreezeFP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__15TOAttackableColFP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__19TContainerAncient01FP10TObjActionP13CollisionBodyPC3Vecf
   - calc_distance_accuracy_penalty__20TContainerAncient01RFP10TObjActionP13CollisionBodyPC3Vecf
@@ -4552,7 +4552,7 @@ force_active:
   - calc_hit_zone_index__16TBoss3VoloptCoreFv
   - calc_i8_tiled_texel_offset__FUcUcUl
   - gba_calc_joyboot_checksum__Fv
-  - calc_large_tp__14TItemToolFluidFv
+  - calc_large_tp__17TItemObjTpRecoverFv
   - calc_lightning_scatter_direction__12TTecZondeEffFQ212TTecZondeEff7axis_idP3Vec
   - calc_loading_cursor_pos__FP11TLoadingCur
   - calc_move_state__12TObjEneSaverFv
@@ -4581,7 +4581,7 @@ force_active:
   - calc_shock_chance__FP10TObjActionP8TObjBaseP8TObjBasef
   - calc_slot_offset_position__18TObjEneBalClawBodyFlP3VecPl
   - calc_font_scale__14TFontSmallTaskFv
-  - calc_small_tp__14TItemToolFluidFv
+  - calc_small_tp__17TItemObjTpRecoverFv
   - calc_spherical_camera_position__13TCamCharaMakeFv
   - calc_spin_value__16TBoss3VoloptCoreFv
   - calc_text_pos__10TAdTitleGCFPfPCc
@@ -4800,7 +4800,7 @@ force_active:
   - check_trigger__7TOFenceFv
   - check_sound_admission__FPC3Vecl
   - action_palette_tag_matches__6gc_tagCFUcUc
-  - get_gender__25LobbyPlayerActionProviderFv
+  - get_gender__19TPlyMotionCtrlLobbyFv
   - check_vector_bit__15TObjEneMe1GiGueFP3Vec
   - choose_attack_heading_sector__11TBoss4Type3Fv
   - choose_attack_target__10TNpcPlayerFv
@@ -4907,7 +4907,7 @@ force_active:
   - clear_log_active__15TWindowMainMenuFv
   - enable_help_toggle__15TWindowHelpItemFv
   - show_selection_highlight__11TWindowMenuFv
-  - clear_flag_and_notify__18CameraDistanceFadeFv
+  - clear_flag_and_notify__10TFadeInOutFv
   - clear_confirmed__18TWindowInputNumberFv
   - cancel_appearance__15TObjEneGyaranzoFv
   - clear_return_city_open__11TWindowCtrlFv
@@ -4928,7 +4928,7 @@ force_active:
   - clear_part_flags__11TBoss6Type2Fv
   - clear_photon_blast_donations__Fv
   - clear_photon_blast_slots__10TObjPlayerFv
-  - clear_interacted__20TTelepipeSelectFieldFv
+  - clear_interacted__12TTecLukerColFv
   - clear_player_grav_flags__14TBoss6GravBallFv
   - clear_ref_if_destroyed__12TObjComputerFv
   - clear_render_deferred__7TObjectFv
@@ -5024,40 +5024,40 @@ force_active:
   - update_no_card__20TAdSystemFileCheckGCFv
   - constant_material_color
   - __ct__12T_OWEHMS_ExpFP10TObjPlayer
-  - __ct__24ItemTextureArchiveLoaderFPCcll
+  - __ct__22TItemLoadTexturePrsAfsFPCcll
   - __ct__7TVMSaveFv
   - __ct__9TTecJelinFP8TObjBaseP3VecP3Vecl
   - __ct__16TItemWeaponAgitoFP7TObjectP9TItemData
   - __ct__11TTecRaBartaFP8TObjBaseP3Vecl
-  - __ct__15TItemWeaponCaneFP7TObjectP9TItemData
+  - __ct__12TItemWpnWandFP7TObjectP9TItemData
   - __ct__13GuildCardListFv
   - __ct__13GuildCardTagsFv
   - __ct__18TObjCityAirCar_CarFP7TObjectllf
   - __ct__16TObjCityElevatorFP7TObjectP13ObjectSetData
-  - __ct__17TItemWeaponDaggerFP7TObjectP9TItemData
+  - __ct__13TItemWpnBladeFP7TObjectP9TItemData
   - __ct__22ChoiceSearchResultListFv
   - __ct__12TPlyJoinGameFv
   - __ct__11TTecGiBartaFP8TObjBaseP3Vecll
   - __ct__9TTecMegidFP8TObjBaseP3Vecll
   - __ct__17TTecGrantsEffRingFlP7TObjectP3Vecf
   - __ct__15TItemWpnHandGunFP7TObjectP9TItemData
-  - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
+  - __ct__16TItemEffFireWandFP7TObjectP11TItemWeaponll
   - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
   - __ct__21TEffSunShineCollisionFP13ObjectSetDataP7TObject
   - __ct__10TSearchPosFP7TObjectP8TObjBasePC3Vecl
-  - __ct__23TItemWeaponSRankJCutterFP7TObjectP9TItemData
-  - __ct__22TItemWeaponSRankSlicerFP7TObjectP9TItemData
+  - __ct__18TItemWpnOnShurikenFP7TObjectP9TItemData
+  - __ct__16TItemWpnOnSlicerFP7TObjectP9TItemData
   - __ct__11TTecAntiEffFP3VecP3VecUsP7TObject
   - __ct__12TTecRestaEffFP3VecP8TObjBaseP7TObject
-  - __ct__15TItemWeaponShotFP7TObjectP9TItemData
-  - __ct__17TItemWeaponSlicerFP7TObjectP9TItemData
-  - __ct__20TItemWeaponSoulEaterFP7TObjectP9TItemData
+  - __ct__17TItemWpnSpreadGunFP7TObjectP9TItemData
+  - __ct__14TItemWpnSlicerFP7TObjectP9TItemData
+  - __ct__14TItemWpnScytheFP7TObjectP9TItemData
   - __ct__10TTecRaFoieFP8TObjBaseP3VecP16TargetCursorListl
   - __ct__9TTecBartaFP8TObjBaseP3Vecll
   - __ct__22TWindowDD_WS_ScrollBarFv
-  - __ct__13TWeaponCasingFP7TObjectP5TItemP3VecP3VecPl
-  - __ct__14TItemWeaponRodFP7TObjectP9TItemData
-  - __ct__20ItemModelChunkLoaderFPCcll
+  - __ct__17TItemEffCartridgeFP7TObjectP5TItemP3VecP3VecPl
+  - __ct__11TItemWpnRodFP7TObjectP9TItemData
+  - __ct__20TItemLoadModelPrsAfsFPCcll
   - consume_counter__14TOTrapChainSawFP10TObjPlayer
   - container_break_particle_parameters
   - container_break_small_debris_parameters
@@ -5066,7 +5066,7 @@ force_active:
   - context_texture_obj
   - controller_default_pad_state
   - controller_device_id_table
-  - is_side_obstructed__13TCameraFollowFl
+  - is_side_obstructed__9TCamZeldaFl
   - convert_quest_object_rows__FP17FloorObjectSetRowUl
   - convert_serial_hex_to_decimal__22TAdEnterSerialAccessGCFPCc
   - copySavedX__12TBoss1DragonFPi
@@ -5172,7 +5172,7 @@ force_active:
   - create__13TObjBs4CutAtkFP7TObjectll
   - create__13TObjDFRecBallFP7TObjectPC3VecPC3Vec
   - create__13TObjEneMe1GeeFP13TObjEneMe1GeeP3VecUsl
-  - create__19TItemTrapVisionTaskFP7TObjectP10TObjPlayer
+  - create__13TItemObjectTVFP7TObjectP10TObjPlayer
   - create__13TWindowSubMagFv
   - create__14TChCrTagPlBackFl
   - create__15TObjEneSlimeOneFP12TObjEneSlimeP14EnemyPlacement
@@ -5241,7 +5241,7 @@ force_active:
   - create_player_select_window__17TWindowSubComCardFv
   - create_quest_bgm_object__FP7TObjectUl
   - create_quest_list_window__19TQuestListChallengeFv
-  - __ct__14TFireExplosionFP3VecssP7TObjectf
+  - __ct__13TTecRaFoieEffFP3VecssP7TObjectf
   - create_result_window__16TObjOnlineEndingFv
   - create_result_windows__23TShopJudgmentItemWindowFv
   - create_right_hand__19PlayerHandParticlesFP8TObjBase
@@ -5266,9 +5266,9 @@ force_active:
   - creation_stick_range
   - creation_stick_zero
   - cri_copyright_string
-  - __ct__15TPositionSearchFP7TObjectP22PositionPlacementQueueP8TObjBasePC3Vecl
-  - __ct__23TItemShootDrillLauncherFP11TItemWeaponPC3VecPC3Vecf
-  - __ct__21TItemWeaponRabbitWandFP7TObjectP9TItemData
+  - __ct__13TSearchPutPosFP7TObjectP11TPutPosCtrlP8TObjBasePC3Vecl
+  - __ct__19TItemShootDorillArmFP11TItemWeaponPC3VecPC3Vecf
+  - __ct__18TItemWpnRabbitCaneFP7TObjectP9TItemData
   - cull_sections__6TSceneFv
   - current_floor_area_type
   - cursor_action_priority_table
@@ -5378,7 +5378,7 @@ force_active:
   - destroy_effects__12TBoss6ThanksFv
   - __dt__23TWindowItemWriteMessageFv
   - update_close__9TSaveChCrFv
-  - __dt__17TItemFollowEffectFv
+  - __dt__16TItemEffFireWandFv
   - destroy_lobby_ui__6TLobbyFv
   - destroy_dead_spots__19TPlayerBattleCtrl4PFP7TObject
   - destroy_matching_children__6TLobbyFv
@@ -5430,7 +5430,7 @@ force_active:
   - dispatch_action_state__16TObjEneNanoDragoFv
   - ime_dispatch_request__FP10ImeRequest
   - dispatch_callback__Fv
-  - get_container_breakup_model__Fl
+  - get_model__13TContainerAbeFl
   - dispatch_lobby_action__18TObjCityDoor_LobbyFv
   - dispatch_lobby_callback__Fv
   - mark_thanks_shown__12TBoss4ThanksFv
@@ -5645,7 +5645,7 @@ force_active:
   - drawing__11TItemMagSub
   - drawn_node__11TItemMagSub
   - drill_launcher_create_shot__FP11TItemWeaponPC3VecPC3Vecf
-  - __ct__24TItemWeaponDrillLauncherFP7TObjectP9TItemData
+  - __ct__17TItemWpnDorillArmFP7TObjectP9TItemData
   - drill_launcher_return_timer__FP7TObject
   - dspInitCallback
   - dspResumeCallback
@@ -5667,23 +5667,23 @@ force_active:
   - emit_deband_support_effect__19PlayerHandParticlesFUs
   - emit_grass_footstep_particle__19PlayerHandParticlesFPC3Vec
   - emit_jellen_support_effect__19PlayerHandParticlesFv
-  - emit_marker_effects__25TItemWeaponHeavenPunisherFv
-  - emit_marker_effects__24TItemWeaponHugeBattleFanFv
-  - emit_marker_effects__20TItemWeaponEvilCurstFv
-  - emit_marker_effects__24TItemWeaponDrillLauncherFv
-  - emit_marker_effects__23TItemWeaponSRankJCutterFv
-  - emit_marker_effects__22TItemWeaponSRankSlicerFv
-  - emit_marker_effects__22TItemWeaponLavisCannonFv
-  - emit_marker_effects__22TItemWeaponRocketPunchFv
-  - emit_marker_effects__23TItemWeaponSambaMaracasFv
-  - emit_marker_effects__23TItemWeaponFlightCutterFv
-  - emit_marker_effects__23TItemWeaponSpreadNeedleFv
-  - emit_marker_effects__27TItemWeaponTechnicalCrozierFv
-  - emit_marker_effects__20TItemWeaponFlightFanFv
-  - emit_marker_effects__24TItemWeaponTheSighOfAGodFv
-  - emit_marker_effects__24TItemWeaponTwinPsychogunFv
-  - emit_marker_effects__25TItemWeaponYasminkov7000VFv
-  - emit_marker_effects__23TItemWeaponRainbowBatonFv
+  - emit_marker_effects__20TItemWpnOriginalShotFv
+  - emit_marker_effects__18TItemWpnBigHarisenFv
+  - emit_marker_effects__17TItemWpnDevilCaneFv
+  - emit_marker_effects__17TItemWpnDorillArmFv
+  - emit_marker_effects__18TItemWpnOnShurikenFv
+  - emit_marker_effects__16TItemWpnOnSlicerFv
+  - emit_marker_effects__21TItemWpnOriginalSaberFv
+  - emit_marker_effects__19TItemWpnRocketPunchFv
+  - emit_marker_effects__13TItemWpnSambaFv
+  - emit_marker_effects__16TItemWpnShurikenFv
+  - emit_marker_effects__20TItemWpnSpreadNeedleFv
+  - emit_marker_effects__24TItemWpnTechnicalCrozierFv
+  - emit_marker_effects__14TItemWpnTessenFv
+  - emit_marker_effects__19TItemWpnThunderCaneFv
+  - emit_marker_effects__15TItemWpnTwinGunFv
+  - emit_marker_effects__19TItemWpnYasuShotGunFv
+  - emit_marker_effects__21TItemWpnRainbowBattonFv
   - emit_marker_effects__20TItemWeaponTsumikiriFv
   - emit_part_attack_effect__13TBoss5GryphonFi
   - emit_photon_blast_feedback__19PlayerHandParticlesFUs
@@ -5774,7 +5774,7 @@ force_active:
   - enter_emerge__15TObjEneSlimeOneFv
   - enter_emerge__15TObjEneDelDepthFv
   - enter_state_3__11TBoss4BishiFv
-  - __ct__23TItemWeaponSambaMaracasFP7TObjectP9TItemData
+  - __ct__13TItemWpnSambaFP7TObjectP9TItemData
   - environment_sound_tables_by_area
   - ep2_area_gsl_filename_table
   - ep2_multi_area_gsl_filename_table
@@ -6162,8 +6162,8 @@ force_active:
   - free_resources__14TObjEneIllGillFv
   - free_lobby_action_motion_buffer__Fv
   - free_floor_event_sets__Fv
-  - freeze_shell_grow__15TObjFreezeShellFv
-  - freeze_shell_hold__15TObjFreezeShellFv
+  - freeze_shell_grow__10TEffFreezeFv
+  - freeze_shell_hold__10TEffFreezeFv
   - frozen_shooter_freeze_hit__FlP12ActorBodyHitP3Vec
   - fs_obj_do_doa01_a_model_names
   - fs_obj_do_doa01_a_motion_names
@@ -6268,7 +6268,7 @@ force_active:
   - get_boss_warp_motion__Fv
   - get_center__12TObjEneSaverFv
   - get_center__13TOHealGeneralFv
-  - get_center__19TItemEffEquipAnchorFv
+  - get_center__18TItemEffActionPartFv
   - get_center__22TPlyFollowParticleCtrlFv
   - get_center__22TPlyPtclObjectLeftHandFv
   - get_center__23TPlyPtclObjectRightHandFv
@@ -6281,7 +6281,7 @@ force_active:
   - get_class_type__10TObjPlayerFv
   - get_color__8MagStatsFv
   - get_condition__13NpcPlayerViewFv
-  - get_forest_box_model__Fl
+  - get_model__10TContainerFl
   - get_destroy_event_id__Fv
   - get_distance_to_local_player_xz__13TObjTombstoneFv
   - get_dominant_stats__8TItemMagFv
@@ -6312,7 +6312,7 @@ force_active:
   - get_gstream_buffered_bytes__Fv
   - get_handle_6x78_entry__FUs
   - get_hit_count__11TBoss6Type2Fv
-  - get_shot_model__22TItemWeaponRocketPunchFv
+  - get_shot_model__19TItemWpnRocketPunchFv
   - get_indirect_recipe__Fl
   - get_indirect_source_id__FUc
   - get_indirect_source_pixels__FUc
@@ -6332,7 +6332,7 @@ force_active:
   - get_material_index__18TPlayerLobbyMarkerFv
   - get_material_limit_for_class__FSc
   - get_max_difficulty_for_party_level__21TAdMultiSelGameModeGCFv
-  - get_max_tp__14TItemToolFluidFv
+  - get_max_tp__17TItemObjTpRecoverFv
   - get_message_10__17TWindowSubComCardFl
   - get_model__14TDrawableModelFv
   - get_model__15TORockJungleS01Fl
@@ -6356,7 +6356,7 @@ force_active:
   - get_part_group__12TBoss3VoloptFl
   - get_part_id__12TBoss3VoloptFl
   - get_particle__20TPlayerParticleOwnerFv
-  - get_interacted__20TTelepipeSelectFieldFv
+  - get_interacted__12TTecLukerColFv
   - is_mode_plate_faded_in__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - get_player__11TPlayerSoulFv
   - get_battle_param_movement__Fll
@@ -6590,16 +6590,16 @@ force_active:
   - hashi_versus1_collision_bodies
   - hashi_versus2_collision_bodies
   - heal_general_collision_body_part
-  - __ct__25TItemWeaponHeavenPunisherFP7TObjectP9TItemData
-  - heaven_punisher_strike_locks__25TItemWeaponHeavenPunisherFv
+  - __ct__20TItemWpnOriginalShotFP7TObjectP9TItemData
+  - heaven_punisher_strike_locks__20TItemWpnOriginalShotFv
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
   - hide_title_layers_and_release__FP6TTitle
-  - hit_object_in_radius__23TObjNanoDragoSingleBeamFP10TObjActionP9TObjColli
-  - hit_target_in_range__23TObjEneMorfosGroundShotFP10TObjActionP9TObjColli
+  - hit_object_in_radius__20TObjEneNanoDragoBeamFP10TObjActionP9TObjColli
+  - hit_target_in_range__18TObjEneMorfosLaserFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv
   - hook__13TItemEffLavisFv
-  - hook__23TItemShootDrillLauncherFv
+  - hook__19TItemShootDorillArmFv
   - hook__21TItemShootRocketPunchFv
   - hook__15TItemEffBringerFv
   - hospital_position_table_by_episode
@@ -6651,7 +6651,7 @@ force_active:
   - init__25TBoss3VoloptTargetsPacketFv
   - init__26TBoss3VoloptPositionPacketFv
   - init__8TOKurageFv
-  - __ct__16TActorLightTableFP7TObject
+  - __ct__10TLightCtrlFP7TObject
   - init_action_timer__11TBoss6Type1Fv
   - __ct__13NpcPlayerViewFl
   - init_air_turn__12TBoss1DragonFl
@@ -6661,7 +6661,7 @@ force_active:
   - start_retreat__16TObjEneMerillLiaFv
   - init_attack_timer__11TBoss6Type1Fv
   - init_attack_timers__11TBoss6Type1Fv
-  - __ct__26TBoss1DragonAttackColliderFP7TObjectP8TObjBase
+  - __ct__25TBoss1Dragon_FreezeDamageFP7TObjectP8TObjBase
   - init_battle_round__17TPlayerBattleCtrlFv
   - init_body_sub__14TObjEneDolmOlmFv
   - init_bolt_points__12TTecZondeEffFv
@@ -6685,7 +6685,7 @@ force_active:
   - init_collision_params__17TOSymbolchatColliFv
   - __ct__19TBoss8DragonColli_CFP7TObjectlP3Vecf
   - init_control_mode__12TBoss1DragonFv
-  - __ct__19TCameraConversationFllP7TObject
+  - __ct__12TCamStoreEvtFllP7TObject
   - reset_phase__19TPlayerBattleCtrl4PFv
   - init_cursor_record__18TargetCursorRecordFv
   - enter_spin_search__15TObjEneDelDepthFv
@@ -6702,16 +6702,16 @@ force_active:
   - init_drop_table__9TItemDropFv
   - update_loop__15TObjBoss7TunnelFv
   - init_effect_slot_1__11TBoss6Type1Fv
-  - __ct__19TItemWeaponStingTipFP7TObjectP9TItemData
+  - __ct__16TItemWpnStingTipFP7TObjectP9TItemData
   - init_enemy__16TObjEneRe7BeruraFv
   - init_enemy__17TObjEneDf2BringerFv
   - init_enemy__18TObjEneRe4SorcererFv
-  - __ct__25TItemWeaponMadamsUmbrellaFP7TObjectP9TItemData
+  - __ct__16TItemWpnUmbrellaFP7TObjectP9TItemData
   - init_floor_encounter_sections__6TLobbyFv
   - __ct__19PlayerHandParticlesFv
   - init_follow_target__10TNpcPlayerFv
   - init_fresh_character_slot__Fl
-  - __ct__16TItemWeaponSwordFP7TObjectP9TItemData
+  - __ct__13TItemWpnSwordFP7TObjectP9TItemData
   - init_from_table_entry__9TObjGrassFl
   - init_gauge_entry__19TWindowSimpleStatusFv
   - init_geometry__21TOHangceilingCaveBaseFv
@@ -6737,7 +6737,7 @@ force_active:
   - init_light_tables__9TObjLightFv
   - init_link_points__9TBoss2FinFv
   - init_tree__4LzssFv
-  - __ct__18TSceneAmbientLightFP7TObject
+  - __ct__20TLightCnkSimpleMultiFP7TObject
   - init_material_nodes__6TSceneFv
   - init_model__23TObjSeabedSuisoBrakableFv
   - init_model_and_state__19TObjEneEpsilonGuardFv
@@ -6751,8 +6751,8 @@ force_active:
   - init_network_config_defaults__Fv
   - __ct__12TFogCtrl_EORFv
   - __ct__18T_ATS_DrawCalendarFP7TObject
-  - __ct__11TSceneLightFP7TObject
-  - init_offset_vectors__23TItemWpnCardModelEffectFv
+  - __ct__6TLightFP7TObject
+  - init_offset_vectors__23TItemWpnCardEffectModelFv
   - init_override_params__Fv
   - init__23G_UpdateEntityStat_6x9AFv
   - init_parameters__9TTecBartaFv
@@ -6785,7 +6785,7 @@ force_active:
   - init_plate_rects__20TAdChrSelMovePlateGCFv
   - init__16PlayerScaleStateFv
   - init_player_window_effect__6TLobbyFv
-  - __ct__20TItemWeaponFlightFanFP7TObjectP9TItemData
+  - __ct__14TItemWpnTessenFP7TObjectP9TItemData
   - init_positions__10TEndingPicFv
   - init_proto1_adx__14TBoss6PlotFalzFv
   - init_queue_from_start__15TObjBoss2TunnelFv
@@ -6808,20 +6808,20 @@ force_active:
   - init_sound_params__14TObjEnvSoundExFv
   - init_spin_params__10TBoss6RockFv
   - enter_damage__15TObjEneSlimeOneFv
-  - __ct__27TItemWeaponGAssassinsSabersFP7TObjectP9TItemData
-  - __ct__22TItemWeaponSBeatsBladeFP7TObjectP9TItemData
-  - __ct__23TItemWeaponSpreadNeedleFP7TObjectP9TItemData
-  - __ct__18TItemWeaponMusashiFP7TObjectP9TItemData
+  - __ct__19TItemWpnTwinAssasinFP7TObjectP9TItemData
+  - __ct__13TItemWpnSBeatFP7TObjectP9TItemData
+  - __ct__20TItemWpnSpreadNeedleFP7TObjectP9TItemData
+  - __ct__15TItemWpnMusashiFP7TObjectP9TItemData
   - init_state_90__11TBoss6Type1Fv
   - init_state__10TNpcPlayerFv
-  - __ct__16TItemWeaponSaberFP7TObjectP9TItemData
-  - __ct__23TItemWeaponMeteorCudgelFP7TObjectP9TItemData
+  - __ct__13TItemWpnSaberFP7TObjectP9TItemData
+  - __ct__12TItemWpnClubFP7TObjectP9TItemData
   - init_state__11TBoss6Type1Fv
   - init_state__13TObjEneMe1GeeFv
   - enter_miss__15TObjEneDelDepthFv
   - enter_wait_search__15TObjEneSlimeOneFv
-  - __ct__22TItemWeaponLavisCannonFP7TObjectP9TItemData
-  - __ct__24TItemWeaponHugeBattleFanFP7TObjectP9TItemData
+  - __ct__21TItemWpnOriginalSaberFP7TObjectP9TItemData
+  - __ct__18TItemWpnBigHarisenFP7TObjectP9TItemData
   - init_state_vectors__19TContainerAncient01Fv
   - init_state_zero__13TBoss5GryphonFv
   - __ct__18LockOnTargetRecordFv
@@ -6834,16 +6834,16 @@ force_active:
   - init_texture_table__22TChCrLoadAfsTextureReqFv
   - init_timer__13TObjCHTimeWinFv
   - show_prize_error__18TChallenge4PResultFv
-  - __ct__22TItemWeaponRocketPunchFP7TObjectP9TItemData
-  - __ct__23TItemWeaponFlightCutterFP7TObjectP9TItemData
-  - __ct__21TItemWeaponSRedsBladeFP7TObjectP9TItemData
+  - __ct__19TItemWpnRocketPunchFP7TObjectP9TItemData
+  - __ct__16TItemWpnShurikenFP7TObjectP9TItemData
+  - __ct__12TItemWpnSRedFP7TObjectP9TItemData
   - init_vertex_table__17TObjEneBm3FlyNestFv
-  - __ct__30TItemWeaponPartisanOfLightningFP7TObjectP9TItemData
-  - __ct__27TItemWeaponTechnicalCrozierFP7TObjectP9TItemData
+  - __ct__20TItemWpnBeamNaginataFP7TObjectP9TItemData
+  - __ct__24TItemWpnTechnicalCrozierFP7TObjectP9TItemData
   - __ct__23TEquippedWeaponDrawTaskFP7TObject
-  - __ct__23TItemWeaponImperialPickFP7TObjectP9TItemData
-  - __ct__18TItemWeaponHolyRayFP7TObjectP9TItemData
-  - __ct__20TItemWeaponAngelHarpFP7TObjectP9TItemData
+  - __ct__14TItemWpnPickelFP7TObjectP9TItemData
+  - __ct__11TItemWpnRayFP7TObjectP9TItemData
+  - __ct__17TItemWpnAngelHarpFP7TObjectP9TItemData
   - init_warp__7TVMSaveFv
   - init_warp_params__17TObjWarpBossMultiFv
   - init_warps__7TVMSaveFv
@@ -6851,10 +6851,10 @@ force_active:
   - __ct__17GuildCardSaveDataFv
   - init_with_global_table__9TBoss6MagFv
   - init_work__11TBoss6Type1Fv
-  - __ct__13TBoss7BreakUpFP7TObject
-  - __ct__16TItemWeaponRifleFP7TObjectP9TItemData
+  - __ct__21TBoss7BreakParts_BaseFP7TObject
+  - __ct__13TItemWpnRifleFP7TObjectP9TItemData
   - initialize_battle__19TPlayerBattleCtrl4PFv
-  - __ct__24TItemWeaponTheSighOfAGodFP7TObjectP9TItemData
+  - __ct__19TItemWpnThunderCaneFP7TObjectP9TItemData
   - initialize_fmt1_materials__6TSceneFv
   - initialize_fmt2_materials__6TSceneFv
   - initialize_from_placement__13TObjRaderIconFv
@@ -6912,7 +6912,7 @@ force_active:
   - is_duplicate_shop_weapon__FP9TItemDatal
   - is_enabled__9TItemDropFv
   - is_end__12TCharaMakingFv
-  - is_manual_camera_held__13TCameraFollowFv
+  - is_manual_camera_held__9TCamZeldaFv
   - is_valid__24ModelNodePositionCaptureFPC22ModelNodePositionEntry
   - is_entry_valid__13CharacterFileFi
   - is_entry_valid__Fl
@@ -6962,7 +6962,7 @@ force_active:
   - is_primary_sequence__12TBoss1DragonFv
   - is_printable_key__19TWindowKeyBoardHardFUc
   - is_rader_map_active__17TObjCityDoor_WarpFv
-  - is_rand_below_threshold__21TItemWeaponPArmsBladeFv
+  - is_rand_below_threshold__13TItemWpnPArmsFv
   - is_remote__16G_ClientIDHeaderFv
   - is_render_deferred__7TObjectFv
   - is_rock_valid__10TBoss6RockFl
@@ -6984,10 +6984,10 @@ force_active:
   - is_target_line_clear__13NpcPlayerViewFUl
   - is_target_unobstructed__10TObjActionFPC3Vec
   - is_valid_battle_param_index__Fl
-  - get_gender__25LobbyPlayerActionProviderFl
+  - get_gender__19TPlyMotionCtrlLobbyFl
   - is_value_out_of_range__6TLobbyFl
   - is_visible__14TBoss7CrawfishFv
-  - is_visible__18CameraDistanceFadeFv
+  - is_visible__10TFadeInOutFv
   - clear_attack_history__19TBoss1DragonEffTailFv
   - is_visible__8TObjDoorFff
   - is_within_camera_distance__FPvP3Vecf
@@ -7000,7 +7000,7 @@ force_active:
   - item_eff_armor_particle_class_name
   - item_effect_object_table
   - item_equip_base_class_name
-  - __vt__17TItemFollowEffect
+  - __vt__16TItemEffFireWand
   - item_id_counters
   - item_kt_archive_filename
   - item_mag_class_name
@@ -7620,8 +7620,8 @@ force_active:
   - ar_stack_index
   - card_file_search_channels
   - com_card_layout_entries
-  - com_card_follower_layout_entries
-  - __vt__22TWindowComCardFollower
+  - window_condition_layout_entries
+  - __vt__16TWindowCondition
   - __vt__20TWindowItemParamItem
   - __vt__15TWindowItemRare
   - __vt__17TWindowItemString
@@ -8232,7 +8232,7 @@ force_active:
   - monument_ancient01_collision_body
   - monument_ancient02_collision_parts
   - morfos_resource_descriptor
-  - __ct__23TItemWeaponMorningGloryFP7TObjectP9TItemData
+  - __ct__14TItemWpnBarlogFP7TObjectP9TItemData
   - motorcycle_resource_descriptor
   - state_formation__17TObjEneMe1CanadinFl
   - move_along_angle__13TBoss5GryphonFfl
@@ -8240,7 +8240,7 @@ force_active:
   - move_cursor_prev__11TWindowMenuFv
   - move_enter__11TBoss4Type2Fv
   - move_idle__11TBoss4Type2Fv
-  - move_mine__16TBoss2TargetMineFv
+  - move_mine__11TBoss2Mine2Fv
   - move_to_motion_destination__13TBoss5GryphonFl
   - move_toward_dest_with_detour__14TObjEneIllGillFv
   - update_approach__15TObjEneDelDepthFv
@@ -13015,8 +13015,8 @@ force_active:
   - project_step_to_ground__14TObjEneIllGillFl
   - project_to_screen__13TObjTombstoneCFP10NJS_POINT2PC3Vec
   - prs_read_control_bit__9PrsReaderFv
-  - __ct__21TItemWeaponPsychoWandFP7TObjectP9TItemData
-  - psycho_wand_roll_extra__21TItemWeaponPsychoWandFv
+  - __ct__18TItemWpnPsychowandFP7TObjectP9TItemData
+  - psycho_wand_roll_extra__18TItemWpnPsychowandFv
   - publish_light__12TAdEndPlayerFv
   - push_actors_out__12TBoss3VoloptFl
   - push_attack_target_entry__FP13PointerBufferPv
@@ -13111,7 +13111,7 @@ force_active:
   - rebuild_parts__15TBoss3VoloptP02Fv
   - receive_direct_attack__15TObjEneMe1GiGueFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__11TOVS2Wall01FP8TObjBase19DirectAttackPayloadP13CollisionBodyll
-  - receive_direct_attack__15TObjFreezeShellFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
+  - receive_direct_attack__10TEffFreezeFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TBoss3VoloptP02FP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TOAttackableColFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
   - receive_direct_attack__15TObjEneSlimeOneFP8TObjBase19DirectAttackPayloadP13CollisionBodyll
@@ -13132,7 +13132,7 @@ force_active:
   - receive_physical_attack__9TBoss6MagFP10TObjActionf
   - receive_state_request__12TBoss1DragonFP24G_DragonBossActions_6x12
   - receive_weapon_special_attack__11TOVS2Wall01FP10TObjActionP13CollisionBody
-  - receive_weapon_special_attack__15TObjFreezeShellFP10TObjActionP13CollisionBody
+  - receive_weapon_special_attack__10TEffFreezeFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__15TOAttackableColFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__15TObjEneMe1GiGueFP10TObjActionP13CollisionBody
   - receive_weapon_special_attack__18TObjEneEpsilonBodyFP10TObjActionP13CollisionBody
@@ -13145,46 +13145,46 @@ force_active:
   - record_camera_path_point__13TObjEneMorfosFP10NJS_OBJECT
   - record_local_battle_placement__FPv
   - record_local_damage_if_enabled__FP10TObjActionP8TObjBasel
-  - recv_banner__9TProtocolFR6packet
-  - recv_banner_head__9TProtocolFR6packet
-  - recv_battle_data__9TProtocolFR6packet
-  - recv_burst_game__9TProtocolFR6packet
-  - recv_burst_lobby__9TProtocolFR6packet
-  - recv_chat__9TProtocolFR6packet
-  - recv_chat_message__9TProtocolFR6packet
-  - recv_dir_list__9TProtocolFR6packet
-  - recv_download__9TProtocolFR6packet
-  - recv_download_head__9TProtocolFR6packet
-  - recv_emergency_call__9TProtocolFR6packet
-  - recv_error__9TProtocolFR6packet
-  - recv_exit_game__9TProtocolFR6packet
-  - recv_exit_lobby__9TProtocolFR6packet
-  - recv_game_list__9TProtocolFR6packet
-  - recv_generate_id__9TProtocolFR6packet
-  - recv_login__9TProtocolFR6packet
-  - recv_logout__9TProtocolFR6packet
-  - recv_message__9TProtocolFR6packet
-  - recv_ping__9TProtocolFR6packet
-  - recv_port__9TProtocolFR6packet
-  - recv_pso_data__9TProtocolFR6packet
-  - recv_pso_data_long__9TProtocolFR6packet
-  - recv_pso_regist_connect__9TProtocolFR6packet
+  - RcvBaner__9TProtocolFR6packet
+  - RcvBanerHead__9TProtocolFR6packet
+  - RcvBattleData__9TProtocolFR6packet
+  - RcvBurstGame__9TProtocolFR6packet
+  - RcvBurstLobby__9TProtocolFR6packet
+  - RcvChat__9TProtocolFR6packet
+  - RcvChatMessage__9TProtocolFR6packet
+  - RcvDirList__9TProtocolFR6packet
+  - RcvDownLoad__9TProtocolFR6packet
+  - RcvDownLoadHead__9TProtocolFR6packet
+  - RcvEmergencyCall__9TProtocolFR6packet
+  - RcvError__9TProtocolFR6packet
+  - RcvExitGame__9TProtocolFR6packet
+  - RcvExitLobby__9TProtocolFR6packet
+  - RcvGameList__9TProtocolFR6packet
+  - RcvGenerateID__9TProtocolFR6packet
+  - RcvLogin__9TProtocolFR6packet
+  - RcvLogOut__9TProtocolFR6packet
+  - RcvMessage__9TProtocolFR6packet
+  - RcvPing__9TProtocolFR6packet
+  - RcvPort__9TProtocolFR6packet
+  - RcvPsoData__9TProtocolFR6packet
+  - RcvPsoDataLong__9TProtocolFR6packet
+  - RcvPsoRegistConnect__9TProtocolFR6packet
   - recv_quest_info__9TProtocolFR6packet
-  - recv_quest_list__9TProtocolFR6packet
+  - RcvQuestList__9TProtocolFR6packet
   - recv_quest_menu_info__9TProtocolFR6packet
   - recv_quest_menu_list__9TProtocolFR6packet
-  - recv_regist__9TProtocolFR6packet
-  - recv_room_info__9TProtocolFR6packet
-  - recv_start_game3__9TProtocolFR6packet
-  - recv_start_game__9TProtocolFR6packet
-  - recv_start_lobby2__9TProtocolFR6packet
-  - recv_system_file__9TProtocolFR6packet
-  - recv_text__9TProtocolFR6packet
-  - recv_text_list__9TProtocolFR6packet
-  - recv_upload__9TProtocolFR6packet
-  - recv_user_ans__9TProtocolFR6packet
-  - recv_vm_download__9TProtocolFR6packet
-  - recv_vm_download_head__9TProtocolFR6packet
+  - RcvRegist__9TProtocolFR6packet
+  - RcvRoomInfo__9TProtocolFR6packet
+  - RcvStartGame3__9TProtocolFR6packet
+  - RcvStartGame__9TProtocolFR6packet
+  - RcvStartLobby2__9TProtocolFR6packet
+  - RcvSystemFile__9TProtocolFR6packet
+  - RcvText__9TProtocolFR6packet
+  - RcvTextList__9TProtocolFR6packet
+  - RcvUpLoad__9TProtocolFR6packet
+  - RcvUserAns__9TProtocolFR6packet
+  - RcvVMDownLoad__9TProtocolFR6packet
+  - RcvVMDownLoadHead__9TProtocolFR6packet
   - ref_counted_load_buffer
   - refill_gstream_buffer__FP10AdxfHandle
   - reflect_velocity_off_collision__10TObjSoccerFP3VecP3Vec
@@ -13333,22 +13333,22 @@ force_active:
   - render__19TBoss3VoloptMissileFv
   - render__21TEffSunShineCollisionFv
   - render__12TEffSunShineFv
-  - render__23TItemShootDrillLauncherFv
+  - render__19TItemShootDorillArmFv
   - render__21TItemShootRocketPunchFv
-  - render__13TWeaponCasingFv
+  - render__17TItemEffCartridgeFv
   - render__16TObjCityElevatorFv
   - render__13TObjEvtPlayerFv
   - render__17TTecGrantsEffRingFv
-  - render__14TFireExplosionFv
-  - render__22TWindowComCardFollowerFv
-  - render__13TOpeningMovieFv
+  - render__13TTecRaFoieEffFv
+  - render__16TWindowConditionFv
+  - render__9TPrologueFv
   - render__22TBoss8DragonLeaderPartFv
   - render__12TEndingMovieFv
   - render__16TEffIndFramePolyFv
   - render__11TTitleFrontFv
   - render__10TTitleBackFv
   - render__15TItemEffPGModelFv
-  - render__16TBoss6RockMarkerFv
+  - render__19TBoss6DrawTransRockFv
   - render__17TBoss7LaserImpactFv
   - render__23TEquippedWeaponDrawTaskFv
   - render__13TBoss6MagMineFv
@@ -13717,12 +13717,12 @@ force_active:
   - request_transition__17TAdEnterPPPPassGCFv
   - request_transition__18TAdEnterPasswordGCFv
   - request_transition__8TFogCtrlFll
-  - draw_held_model__23TItemWeaponPanthersClawFv
-  - draw_held_model__20TItemWeaponEvilCurstFv
-  - draw_held_model__21TItemWeaponPArmsBladeFv
-  - draw_held_model__22TItemWeaponRocketPunchFv
-  - draw_held_model__23TItemWeaponSambaMaracasFv
-  - draw_held_model__24TItemWeaponTwinPsychogunFv
+  - draw_held_model__15TItemWpnCatHandFv
+  - draw_held_model__17TItemWpnDevilCaneFv
+  - draw_held_model__13TItemWpnPArmsFv
+  - draw_held_model__19TItemWpnRocketPunchFv
+  - draw_held_model__13TItemWpnSambaFv
+  - draw_held_model__15TItemWpnTwinGunFv
   - resetTechniqueContactQuery__Fv
   - reset__11TItemMagSubFv
   - reset__14TBoss2TentacleFv
@@ -13981,7 +13981,7 @@ force_active:
   - run_task__13TPhotonFarllaFv
   - run_task__13TQuestBgmCtrlFv
   - run_task__13TQuestColCtrlFv
-  - run_task__20TObjBoss2TunnelSlideFv
+  - run_task__17TBoss2Tunnel_DoorFv
   - run_task__21TBoss3VoloptBgmChangeFv
   - run_task__19TEffVoloptCageLaserFv
   - run_task__15TEffVoloptLaserFv
@@ -13990,25 +13990,25 @@ force_active:
   - run_task__13TFadeWhiteOutFv
   - run_task__14TObjVoloptBeamFv
   - run_task__19TBoss3VoloptMissileFv
-  - run_task__13TCameraVolOptFv
-  - run_task__19TCameraConversationFv
-  - run_task__17TCameraDebugOrbitFv
+  - run_task__16TCamBoss03VoloptFv
+  - run_task__12TCamStoreEvtFv
+  - run_task__8TCamFreeFv
   - run_task__8TCamPathFv
   - run_task__13TCamSetEditorFv
   - run_task__21TEffSunShineCollisionFv
   - run_task__12TEffSunShineFv
   - run_task__21TObjEneDarkGunnerBeamFv
-  - run_task__23TObjNanoDragoSingleBeamFv
+  - run_task__20TObjEneNanoDragoBeamFv
   - run_task__21TFontPlayerStatusHelpFv
   - run_task__18TItemEffArmorPulseFv
-  - run_task__19TItemEffEquipAnchorFv
+  - run_task__18TItemEffActionPartFv
   - run_task__19TItemEffShieldPulseFv
-  - run_task__19TItemTrapVisionTaskFv
-  - run_task__20TItemFollowStarLightFv
-  - run_task__17TItemFollowEffectFv
-  - run_task__13TWeaponCasingFv
+  - run_task__13TItemObjectTVFv
+  - run_task__17TItemEffDevilCaneFv
+  - run_task__16TItemEffFireWandFv
+  - run_task__17TItemEffCartridgeFv
   - run_task__16TObjCityElevatorFv
-  - run_task__17TNpcPlayerSpawnerFv
+  - run_task__11TGetNpcDataFv
   - run_task__13TObjEvtPlayerFv
   - run_task__10TQuestTaskFv
   - run_task__11TTecAntiEffFv
@@ -14016,13 +14016,13 @@ force_active:
   - run_task__17TTecGrantsEffRingFv
   - run_task__13TTecGrantsEffFv
   - run_task__6TTecSEFv
-  - run_task__11TActorLightFv
-  - run_task__14TFireExplosionFv
+  - run_task__9TTecLightFv
+  - run_task__13TTecRaFoieEffFv
   - run_task__12TTecRestaEffFv
   - run_task__15TTecReverserEffFv
-  - run_task__18TTecZondeHitEffectFv
-  - run_task__22TWindowComCardFollowerFv
-  - run_task__13TOpeningMovieFv
+  - run_task__15TTecZondeEffSubFv
+  - run_task__16TWindowConditionFv
+  - run_task__9TPrologueFv
   - run_task__24TBoss7DeRolLeCLaserTrailFv
   - run_task__22TBoss8DragonLeaderPartFv
   - run_task__12TEndingMovieFv
@@ -14032,7 +14032,7 @@ force_active:
   - run_task__10TTitleBackFv
   - run_task__15TItemEffPGModelFv
   - run_task__17TItemQuestBgmTaskFv
-  - run_task__16TBoss6RockMarkerFv
+  - run_task__19TBoss6DrawTransRockFv
   - run_task__17TBoss7LaserImpactFv
   - run_task__21TEquippedItemDrawTaskFv
   - run_task__23TEquippedWeaponDrawTaskFv
@@ -14430,7 +14430,7 @@ force_active:
   - select_item_icon__19TWindowItemIconLineFlUcUcl
   - select_lobby_pigeon_model__15TObjLobbyPigeonFv
   - select_melee_contact_body__11TOVS2Wall01FP10TObjActionf
-  - select_melee_contact_body__15TObjFreezeShellFP10TObjActionf
+  - select_melee_contact_body__10TEffFreezeFP10TObjActionf
   - select_melee_contact_body__15TOAttackableColFP10TObjActionf
   - select_melee_contact_body__19TContainerAncient01FP10TObjActionf
   - select_models__18TObjLazerFenceNormFv
@@ -14473,17 +14473,17 @@ force_active:
   - send__15G_GoGoBall_6x79Fv
   - update_in_card_file__14GuildCardEntryFv
   - send__23G_UpdateEntityStat_6x9AFv
-  - send_login3__9TProtocolFv
+  - SndLogin3__9TProtocolFv
   - send_packed_action__11TBoss4Type3Flll
-  - load_motion__20PlayerActionProviderFllll
+  - load_motion__14TPlyMotionCtrlFllll
   - send_partner_attack_stage_request__10TNpcPlayerFv
   - send_position__12TBoss3VoloptFP10TObjPlayerP3Vecl
   - send_position_update__6TLobbyFv
   - send_run_request__10TNpcPlayerFv
   - send_selected_character__6TLobbyFv
   - get_recent_symbol_chat__18TSymbolChatCaptureFUsP17SymbolChatPayload
-  - send_srank_stat_extra__16TItemWeaponSRankFP10TObjActionl
-  - send_srank_stat_extra_to_locks__16TItemWeaponSRankFv
+  - send_srank_stat_extra__20TItemWpnOriginalNameFP10TObjActionl
+  - send_srank_stat_extra_to_locks__20TItemWpnOriginalNameFv
   - send__17G_NPCControl_6x69Fv
   - send_state__12TODoorCave01FP16QuestObjectEntry
   - send_state_change__15TOAttackableColFUs
@@ -14566,7 +14566,7 @@ force_active:
   - set_owner__18TObjEneBm5WolfNodeFP14TObjEneBm5Wolf
   - set_owner__20TObjEneBm5GibonUNodeFP16TObjEneBm5GibonU
   - set_owner_id__15TPlyPhotonChairFl
-  - set_close_up__13TCameraFollowFl
+  - set_close_up__9TCamZeldaFl
   - set_motion_type__15PlayerMotionKeyFl
   - set_cursor__18TWindowSubItemListFs
   - set_motion__12TMotionModelFP10NJS_MOTION
@@ -14591,8 +14591,8 @@ force_active:
   - set_flags__13MagOwnerWatchFUl
   - set_flags_and_apply_damage_color__10TDarkAlphaFv
   - set_flags_and_apply_damage_color__12TAppearAlphaFv
-  - set_flags_and_apply_damage_color__15RenderFadeStateFv
-  - set_flags_and_apply_damage_color__18CameraDistanceFadeFv
+  - set_flags_and_apply_damage_color__13TCloseUpAlphaFv
+  - set_flags_and_apply_damage_color__10TFadeInOutFv
   - set_flight_height__13TBoss5GryphonFv
   - request_scroll_start__15TObjBoss2TunnelFv
   - set_grid_pos__11TBoss4Type2FP3Vec
@@ -14621,9 +14621,9 @@ force_active:
   - show_information_prompt__6TLobbyFv
   - set_message_by_index__9TSaveChCrFQ29TSaveChCr10message_id
   - set_min_clamped_entry_value__16TObjEneDellBiterFlf
-  - __ct__26TItemWeaponDemolitionCometFP7TObjectP9TItemData
+  - __ct__14TItemWpnBenkeiFP7TObjectP9TItemData
   - set_mode_index_from_state__13TObjLobbyMainFv
-  - __ct__24TItemWeaponMadamsParasolFP7TObjectP9TItemData
+  - __ct__16TItemWpnSunShadeFP7TObjectP9TItemData
   - set_model__11TItemMagSubFP10NJS_OBJECTP11NJS_TEXLISTP10NJS_MOTION
   - set_model__19TBoss3VoloptMonitorFl
   - set_motion_row_stride
@@ -14652,7 +14652,7 @@ force_active:
   - set_pick_up__12CursorActionFv
   - set_player_id__11TPlayerSoulFUs
   - set_player_room_control_flag__FP10TObjPlayer
-  - set_pos_target__13TCameraFollowFP3VecP3Vecl
+  - set_pos_target__9TCamZeldaFP3VecP3Vecl
   - set_position__15TWindowQuantityFP17WindowDrawContext
   - set_primary_p01s__12TBoss3VoloptFl
   - set_quest_label__6TOInfoFl
@@ -14665,7 +14665,7 @@ force_active:
   - set_rate_from_divisor__12TAppearAlphaFl
   - set_air_turn_direction__12TBoss1DragonFll
   - set_damage__21TOHangceilingCaveBaseFf
-  - set_scene_light_diffuse__22TSceneDirectionalLightFv
+  - set_scene_light_diffuse__11TLightBasicFv
   - set_screen_pos__11TBoss6Type2Fv
   - set_script_id__6TOInfoFl
   - set_selected_card__17TWindowSubComCardFl
@@ -14677,7 +14677,7 @@ force_active:
   - set_speed__15PlayerMoveSpeedFf
   - set_state3__10TBoss4ZakoFv
   - set_state4_if_ready__14TBoss6PlotFalzFv
-  - __ct__22TItemWeaponTwinkleStarFP7TObjectP9TItemData
+  - __ct__16TItemWpnStarCaneFP7TObjectP9TItemData
   - start_attribute_switch__11TBoss6Type2Fv
   - set_state_2__13TBoss5GryphonFv
   - set_state__15TObjEneSlimeOneFl
@@ -14691,7 +14691,7 @@ force_active:
   - set_subs_visible__8TItemMagFl
   - set_talk__12CursorActionFv
   - set_target__11TCameraCtrlFii
-  - set_target__16TBoss6RockMarkerFlP3VecPlP11NJS_TEXLISTP10NJS_OBJECTf
+  - set_target__19TBoss6DrawTransRockFlP3VecPlP11NJS_TEXLISTP10NJS_OBJECTf
   - set_target_coords__11TCameraCtrlFii
   - set_body_flag__15TObjEneSlimeOneFv
   - set_target_from_action__13TBoss5GryphonFP28G_GalGryphonBossActions_6x9F
@@ -14707,7 +14707,7 @@ force_active:
   - set_next_floor_index__15FloorTransitionFl
   - set_visible_flag__14TBoss6PlotFalzFv
   - set_volopt_cage_flag__Fv
-  - __ct__23TItemWeaponRainbowBatonFP7TObjectP9TItemData
+  - __ct__21TItemWpnRainbowBattonFP7TObjectP9TItemData
   - setup__13TObjTombstoneFlPC19TObjTombstoneRecord
   - setup_actor_draw_lighting__Fv
   - setup_counter_camera__17TJudgmentSequenceFv
@@ -14798,9 +14798,9 @@ force_active:
   - slime_tail_attack_zero_vec
   - slot_entity_dispatcher_instance
   - smpcmp
-  - snap_to_ground__23TObjNanoDragoSingleBeamFP3Vec
+  - snap_to_ground__20TObjEneNanoDragoBeamFP3Vec
   - snap_to_ground__11TBoss6Type2Fv
-  - snap_to_ground__23TObjEneMorfosGroundShotFP3Vec
+  - snap_to_ground__18TObjEneMorfosLaserFP3Vec
   - snap_to_ground__21TObjEneRe7BeruraPunchFv
   - snap_to_ground__5TItemFv
   - snap_to_owner__8TItemMagFv
@@ -15080,7 +15080,7 @@ force_active:
   - spawn_player_hit_effects__14TBoss6PlotFalzFv
   - spawn_player_tombstones2__Fv
   - spawn_poison_effect__10TObjActionFl
-  - spawn_rafoie_explosion_bursts__14TFireExplosionFv
+  - spawn_rafoie_explosion_bursts__13TTecRaFoieEffFv
   - spawn_random_effect__11TBoss4Type3Fv
   - spawn_recipe_particles__14TItemEffShieldFv
   - spawn_recoil_dust__14TObjEneBm5WolfFP3Vec
@@ -15227,10 +15227,10 @@ force_active:
   - draw_faded_models__11TBoss4Type3Fv
   - is_not_sinking__10TBoss4ZakoFv
   - is_hunting__10TBoss4ZakoFv
-  - apply_override_pose__13TCameraFollowFv
-  - update_manual_camera__13TCameraFollowFv
-  - clear_follow_flags__13TCameraFollowFv
-  - get_target_yaw__13TCameraFollowFv
+  - apply_override_pose__9TCamZeldaFv
+  - update_manual_camera__9TCamZeldaFv
+  - clear_follow_flags__9TCamZeldaFv
+  - get_target_yaw__9TCamZeldaFv
   - close_message__18TObjChallengeRetryFv
   - open_message__18TObjChallengeRetryFv
   - update_state_0__18TObjChallengeRetryFv
@@ -15298,8 +15298,8 @@ force_active:
   - lerp_color__17TColorOverlayFadeFf
   - save_bone_angles_recursive__17TObjEZBoneRotBaseFP10NJS_OBJECT
   - save_bone_angles__17TObjEZBoneRotBaseFv
-  - set_photon_color_id__21TItemWeaponPArmsBladeFs
-  - get_photon_color_id__21TItemWeaponPArmsBladeFv
+  - set_photon_color_id__13TItemWpnPArmsFs
+  - get_photon_color_id__13TItemWpnPArmsFv
   - clear_groups__11TMapCsnCtrlFv
   - set_object_number__11TObjNpcBaseFl
   - set_message_label__11TObjNpcBaseFl
@@ -15393,12 +15393,12 @@ force_active:
   - update_camera__11TBoss6Type2Fv
   - update_head_aim__11TBoss6Type2Fv
   - decay_glow_and_calc_hp_ratio__11TBoss6Type2Fv
-  - initialize_path__16TObjJungleKamomeFv
-  - update_path_steering__14TObjJungleBirdFv
-  - initialize_path__14TObjJungleBirdFv
-  - initialize_path__13TObjJungleEbiFv
-  - update_path_steering__17TObjSeabedDolphinFv
-  - initialize_path__17TObjSeabedDolphinFv
+  - initialize_path__14TObjPathKamomeFv
+  - update_path_steering__12TObjPathBirdFv
+  - initialize_path__12TObjPathBirdFv
+  - initialize_path__11TObjPathEbiFv
+  - update_path_steering__15TObjPathDolphinFv
+  - initialize_path__15TObjPathDolphinFv
   - cancel_appearance__15TObjEneMe1GiGueFv
   - update_proximity_state__15TObjEneMe1GiGueFv
   - update_idle_state__15TObjEneMe1GiGueFv
@@ -15479,8 +15479,8 @@ force_active:
   - submit_cursor_and_notify__16TOTrapAncient02RFv
   - submit_keyboard_input__11TWindowChatFv
   - submit_particle_quad__FPvPfPfl
-  - submit_scene_ambient_color__18TSceneAmbientLightFv
-  - submit_scene_light_direction__22TSceneDirectionalLightFv
+  - submit_scene_ambient_color__20TLightCnkSimpleMultiFv
+  - submit_scene_light_direction__11TLightBasicFv
   - submit_selected_item__22TChallenge4PItemSelectFv
   - sum_offsets__11TBoss6Type2Fv
   - svm_callback_counts
@@ -15617,7 +15617,7 @@ force_active:
   - tombstone_name_label_offset_table
   - tombstone_position_table
   - tombstone_resource_descriptor
-  - action_table__13TObjNpcFomarl
+  - action_table__12TObjNpcForce
   - town_player_motion_clip_index_tables
   - trace_from_owner__11TItemWeaponFP3Vec
   - trade_message_class_name
@@ -15673,7 +15673,7 @@ force_active:
   - turn_toward_player__11TBoss4Type3Fl
   - turn_toward_target__12TObjEneSaverFv
   - tv_render_mode_obj
-  - __ct__24TItemWeaponTwinPsychogunFP7TObjectP9TItemData
+  - __ct__15TItemWpnTwinGunFP7TObjectP9TItemData
   - udp_socket_slots
   - ultimate_area_gsl_filename_table
   - unicode_to_UTF8
@@ -15730,17 +15730,17 @@ force_active:
   - update_armed_switch__11TObjDoorKeyFv
   - update_attachment__14TItemEffNeedleFv
   - update_attachment__18TItemEffNeedleBaseFv
-  - update_attack__23TItemWeaponPanthersClawFv
-  - update_attack__23TItemWeaponMeteorCudgelFv
-  - update_attack__24TItemWeaponSorcerersCaneFv
-  - update_attack__26TItemWeaponChameleonScytheFv
-  - update_attack__24TItemWeaponMonkeyKingBarFv
-  - update_attack__23TItemWeaponImperialPickFv
-  - update_attack__18TItemWeaponHolyRayFv
-  - update_attack__16TItemWeaponRifleFv
-  - update_attack__22TItemWeaponSBeatsBladeFv
-  - update_attack__20TItemWeaponFlightFanFv
-  - update_attack__15TItemWeaponCaneFv
+  - update_attack__15TItemWpnCatHandFv
+  - update_attack__12TItemWpnClubFv
+  - update_attack__15TItemWpnCSorcerFv
+  - update_attack__18TItemWpnIkedaSytheFv
+  - update_attack__15TItemWpnNyoibouFv
+  - update_attack__14TItemWpnPickelFv
+  - update_attack__11TItemWpnRayFv
+  - update_attack__13TItemWpnRifleFv
+  - update_attack__13TItemWpnSBeatFv
+  - update_attack__14TItemWpnTessenFv
+  - update_attack__12TItemWpnWandFv
   - update_attack__15TBoss3VoloptP01Fv
   - update_attack_cast__15TObjEneDelDepthFv
   - update_attack_child__17TObjEneDf2BringerFv
@@ -15994,17 +15994,17 @@ force_active:
   - update_upper_hover_height__17TObjEneMe1CanadinFv
   - update_hp_tp_values__13TWindowStatusFv
   - update_hurt__12TObjEneLappyFv
-  - update_idle__23TItemWeaponPanthersClawFv
-  - update_idle__23TItemWeaponMeteorCudgelFv
-  - update_idle__24TItemWeaponSorcerersCaneFv
-  - update_idle__26TItemWeaponChameleonScytheFv
-  - update_idle__24TItemWeaponMonkeyKingBarFv
-  - update_idle__23TItemWeaponImperialPickFv
-  - update_idle__18TItemWeaponHolyRayFv
-  - update_idle__16TItemWeaponRifleFv
-  - update_idle__22TItemWeaponSBeatsBladeFv
-  - update_idle__20TItemWeaponFlightFanFv
-  - update_idle__15TItemWeaponCaneFv
+  - update_idle__15TItemWpnCatHandFv
+  - update_idle__12TItemWpnClubFv
+  - update_idle__15TItemWpnCSorcerFv
+  - update_idle__18TItemWpnIkedaSytheFv
+  - update_idle__15TItemWpnNyoibouFv
+  - update_idle__14TItemWpnPickelFv
+  - update_idle__11TItemWpnRayFv
+  - update_idle__13TItemWpnRifleFv
+  - update_idle__13TItemWpnSBeatFv
+  - update_idle__14TItemWpnTessenFv
+  - update_idle__12TItemWpnWandFv
   - update_idle__13TCamCharaMakeFv
   - update_idle__14TObjEneIllGillFv
   - update_idle_action__8TItemMagFv
@@ -16053,7 +16053,7 @@ force_active:
   - update_live_camera__18TObjLiveCameraCtrlFv
   - update_load_progress__12TChCrLoadReqFv
   - update_wait_checked_save__16TAdChrSelASlotGCFv
-  - update_load_state__13AfsFileLoaderFv
+  - update_load_state__15TItemLoadPrsAfsFv
   - update_load_status__12TQuestListVMFv
   - update_lobby_pigeon_visibility__15TObjLobbyPigeonFv
   - update_lobby_selection__12TQuestListVMFv
@@ -16140,9 +16140,9 @@ force_active:
   - update_parts_flags__11TBoss6Type2Fv
   - update_password_input__17TAdEnterPPPPassGCFv
   - update_password_input__18TAdEnterPasswordGCFv
-  - update_path_follow_rotation__13TObjJungleEbiFPC14EbiPathProfilef
+  - update_path_follow_rotation__11TObjPathEbiFPC14EbiPathProfilef
   - update_path_motion__18TObjCityAirCar_CarFv
-  - update_path_steering__16TObjJungleKamomeFv
+  - update_path_steering__14TObjPathKamomeFv
   - update_periodic_tick__Fv
   - update_phase1__12TBoss3VoloptFv
   - update_phase2__12TBoss3VoloptFv
@@ -16378,13 +16378,13 @@ force_active:
   - update_warp_occupants__12TObjWarpBossFv
   - update_warp_state__12TObjWarpBossFv
   - update_water_bomb__15TObjEneSlimeOneFv
-  - update_weapon__24TItemWeaponHugeBattleFanFv
-  - update_weapon__20TItemWeaponEvilCurstFv
-  - update_weapon__24TItemWeaponDrillLauncherFv
-  - update_weapon__16TItemWeaponSaberFv
-  - update_weapon__19TItemWeaponStingTipFv
-  - update_weapon__16TItemWeaponSwordFv
-  - update_weapon__25TItemWeaponYasminkov7000VFv
+  - update_weapon__18TItemWpnBigHarisenFv
+  - update_weapon__17TItemWpnDevilCaneFv
+  - update_weapon__17TItemWpnDorillArmFv
+  - update_weapon__13TItemWpnSaberFv
+  - update_weapon__16TItemWpnStingTipFv
+  - update_weapon__13TItemWpnSwordFv
+  - update_weapon__19TItemWpnYasuShotGunFv
   - update_weapon_attack__14TObjEneIllGillFv
   - update_web_attack__9TObjGrassFv
   - update_when_camera_active__13TObjWarnChimeFv
@@ -16516,24 +16516,24 @@ force_active:
   - run_move_action__17TObjEneDarkGunnerFv
   - run_attack_action__12TObjEneLappyFv
   - run_attack_action__12TObjEneSaverFv
-  - transform_model_node__24TItemWeaponHugeBattleFanFv
-  - transform_model_node__23TItemWeaponMeteorCudgelFv
-  - transform_model_node__20TItemWeaponEvilCurstFv
-  - transform_model_node__24TItemWeaponDrillLauncherFv
-  - transform_model_node__26TItemWeaponChameleonScytheFv
-  - transform_model_node__24TItemWeaponMonkeyKingBarFv
-  - transform_model_node__22TItemWeaponLavisCannonFv
-  - transform_model_node__23TItemWeaponImperialPickFv
-  - transform_model_node__21TItemWeaponRabbitWandFv
-  - transform_model_node__18TItemWeaponHolyRayFv
-  - transform_model_node__16TItemWeaponRifleFv
-  - transform_model_node__22TItemWeaponRocketPunchFv
-  - transform_model_node__22TItemWeaponSBeatsBladeFv
-  - transform_model_node__19TItemWeaponStingTipFv
-  - transform_model_node__16TItemWeaponSwordFv
-  - transform_model_node__20TItemWeaponFlightFanFv
-  - transform_model_node__15TItemWeaponCaneFv
-  - transform_model_node__25TItemWeaponYasminkov7000VFv
+  - transform_model_node__18TItemWpnBigHarisenFv
+  - transform_model_node__12TItemWpnClubFv
+  - transform_model_node__17TItemWpnDevilCaneFv
+  - transform_model_node__17TItemWpnDorillArmFv
+  - transform_model_node__18TItemWpnIkedaSytheFv
+  - transform_model_node__15TItemWpnNyoibouFv
+  - transform_model_node__21TItemWpnOriginalSaberFv
+  - transform_model_node__14TItemWpnPickelFv
+  - transform_model_node__18TItemWpnRabbitCaneFv
+  - transform_model_node__11TItemWpnRayFv
+  - transform_model_node__13TItemWpnRifleFv
+  - transform_model_node__19TItemWpnRocketPunchFv
+  - transform_model_node__13TItemWpnSBeatFv
+  - transform_model_node__16TItemWpnStingTipFv
+  - transform_model_node__13TItemWpnSwordFv
+  - transform_model_node__14TItemWpnTessenFv
+  - transform_model_node__12TItemWpnWandFv
+  - transform_model_node__19TItemWpnYasuShotGunFv
   - run_attack_action__14TObjEneDolmOlmFv
   - run_attack_action__14TObjEneIllGillFv
   - run_attack_action__15TObjEneMe1GiGueFv
@@ -16626,7 +16626,7 @@ force_active:
   - apply_saved_state__12TODoorCave01FP16QuestObjectEntryl
   - display_shop_message__12TQuestListVMFll
   - on_accept__13TAdVIConfigGCFv
-  - apply_camera_params__18TCameraWatchPlayerFl
+  - apply_camera_params__15TCamPointPlayerFl
   - apply_saved_state__14TOTrapSeabed01FP16QuestObjectEntryl
   - apply_saved_state__15TOAttackableColFP16QuestObjectEntryl
   - apply_saved_state__15TODoorAncient08FP16QuestObjectEntryl
@@ -16792,8 +16792,8 @@ force_active:
   - write_quest_data__22TQuestVmDownLoadServerFv
   - write_quest_data_named__22TQuestVmDownLoadServerFv
   - write_telepipe_record__13TelepipeStateFUssPC3Vecl
-  - __ct__25TItemWeaponYasminkov2000HFP7TObjectP9TItemData
-  - yasminkov_9000m_eject_casing__25TItemWeaponYasminkov9000MFP3Vecl
+  - __ct__22TItemWpnYasumuraShiki2FP7TObjectP9TItemData
+  - yasminkov_9000m_eject_casing__22TItemWpnYasuMachineGunFP3Vecl
   - adxt_encode_into_input
   - adxt_entry_count_decrement
   - adxt_entry_count_increment

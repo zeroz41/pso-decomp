@@ -255,7 +255,7 @@ void TQuestListOnline::handle_list_selection() {
                 online_quest_list_state = EPISODE_1;
                 break;
             }
-            TLobby::protocol_instance->send_action(selected_entry, get_unlocked_tier(), "", "");
+            TLobby::protocol_instance->SndAction(selected_entry, get_unlocked_tier(), "", "");
             if (description_window != NULL) {
                 description_window->close();
                 description_window = NULL;
@@ -268,7 +268,7 @@ void TQuestListOnline::handle_list_selection() {
         } else if (selection_stage == 1) {
             s32 idx = list_window->get_cursor_value();
             selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
-            TLobby::protocol_instance->send_info(selected_entry.tag);
+            TLobby::protocol_instance->SndInfo(selected_entry.tag);
             set_state(QUEST_LIST_ONLINE_WAIT);
             selection_stage++;
             return;
@@ -321,7 +321,7 @@ void TQuestListOnline::handle_quest_confirm() {
                 if (this->sequence != NULL) {
                     sequence->display_guild_message(GUILD_TEXT_LOADING_ONLINE_QUEST, 1);
                 }
-                TLobby::protocol_instance->send_action(selected_entry, 0, "", "");
+                TLobby::protocol_instance->SndAction(selected_entry, 0, "", "");
                 this->confirm_window->queue_destruction();
                 this->confirm_window = NULL;
                 if (this->info_window != NULL) {

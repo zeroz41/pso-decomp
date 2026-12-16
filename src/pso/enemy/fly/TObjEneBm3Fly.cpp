@@ -52,7 +52,7 @@ AttackParams *bm3_fly_attack_params;
 ActorParamBlock *bm3_fly_resistance_params;
 Bm3FlyParameters *bm3_fly_movement_params;
 BmlResource *bm3_fly_nest_resources;
-TBreakUpMdlData *bm3_fly_breakup_model;
+TBreakUpMdlInfo *bm3_fly_breakup_model;
 
 const BreakUpParamRow bm3_fly_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 const char *bm3_fly_name = "TObjEneBm3Fly";
@@ -78,9 +78,9 @@ TObjMotionAction bm3_fly_action_table[5] = {
 const NpcAnimationBinding bm3_fly_resource_binding_desc = { NULL, bm3_fly_action_table, 0, 1, 5 };
 
 void TObjEneBm3Fly::load_resources() {
-    TBreakUpMdlData *model;
+    TBreakUpMdlInfo *model;
     bm3_fly_nest_resources = TObjEneBm3FlyNest::get_bml_resource();
-    model = new TBreakUpMdlData(bm3_fly_nest_resources->models[0].model);
+    model = new TBreakUpMdlInfo(bm3_fly_nest_resources->models[0].model);
     bm3_fly_breakup_model = model;
     bm3_fly_stats_params = get_battle_stats_params(0);
     bm3_fly_attack_params = get_battle_attack_params(0);

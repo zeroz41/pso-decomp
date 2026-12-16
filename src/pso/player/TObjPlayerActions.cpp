@@ -6,7 +6,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/player/TPlayerReadyCallback.h"
 #include "pso/ui/window/TWindowReturnCity.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -24,7 +24,7 @@
 #include "pso/object/warp/TObjWarpBossMulti.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/technique/TTecReverserEff.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
@@ -32,7 +32,7 @@
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/technique/TechniqueParams.h"
-#include "pso/weapon/TItemWeaponDrillLauncher.h"
+#include "pso/weapon/TItemWpnDorillArm.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
@@ -61,7 +61,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/CapturedTargetList.h"
-#include "pso/weapon/TItemWeaponHeavenPunisher.h"
+#include "pso/weapon/TItemWpnOriginalShot.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/trap/TOMineTrap.h"
@@ -294,7 +294,7 @@ s16 TObjPlayer::select_idle_action() {
     if (this->action_provider == NULL) {
         return -1;
     }
-    if ((get_player_action_provider_selector() == 0) && TFontSmallLobby::is_current_area_lobby()) {
+    if ((get_ply_motion_ctrl_selector() == 0) && TFontSmallLobby::is_current_area_lobby()) {
         if ((is_keyboard_control_held() && keyboard_is_key_down(KEYBOARD_KEY_U)) ||
             (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
              pad_binding.is_button_pressed(BUTTON_A))) {
@@ -3291,7 +3291,7 @@ void TObjPlayer::start_attack_preparation() {
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;
         player_feedback_light_color.b = 1.0f;
-        new TActorLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
+        new TTecLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
         publish_actor_light_scalars(this->get_entity_id(), 1.0f, 0.5f);
         this->play_sound_if_on_floor(0x1AD1C);
         break;
@@ -3303,7 +3303,7 @@ void TObjPlayer::start_attack_preparation() {
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;
         player_feedback_light_color.b = 1.0f;
-        new TActorLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
+        new TTecLight(0.2f, &player_feedback_light_color, &scratch_vec, 8, this, tl_07);
         publish_actor_light_scalars(this->get_entity_id(), 1.0f, 0.5f);
         this->play_sound_if_on_floor(0x1AD1D);
         break;
@@ -5272,11 +5272,11 @@ void TObjPlayer::set_action_flag() {
     this->motion_flags |= MOTION_KEEP_FRAME;
 }
 
-int PlayerActionProvider::get_alt_chair_sit_action() {
+int TPlyMotionCtrl::get_alt_chair_sit_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_chair_sit_action() {
+int TPlyMotionCtrl::get_chair_sit_action() {
     return -1;
 }
 
@@ -5284,183 +5284,183 @@ int get_no_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_4_action() {
+int TPlyMotionCtrl::get_key_4_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_3_action() {
+int TPlyMotionCtrl::get_key_3_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_2_action() {
+int TPlyMotionCtrl::get_key_2_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_1_action() {
+int TPlyMotionCtrl::get_key_1_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_l_action() {
+int TPlyMotionCtrl::get_key_l_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_v_action() {
+int TPlyMotionCtrl::get_key_v_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_x_action() {
+int TPlyMotionCtrl::get_key_x_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_z_action() {
+int TPlyMotionCtrl::get_key_z_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_e_action() {
+int TPlyMotionCtrl::get_key_e_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_a_action() {
+int TPlyMotionCtrl::get_key_a_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_p_action() {
+int TPlyMotionCtrl::get_key_p_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_y_action() {
+int TPlyMotionCtrl::get_key_y_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_g_action() {
+int TPlyMotionCtrl::get_key_g_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f_action() {
+int TPlyMotionCtrl::get_key_f_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_d_action() {
+int TPlyMotionCtrl::get_key_d_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_c_action() {
+int TPlyMotionCtrl::get_key_c_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_t_action() {
+int TPlyMotionCtrl::get_key_t_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_s_action() {
+int TPlyMotionCtrl::get_key_s_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_w_action() {
+int TPlyMotionCtrl::get_key_w_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_k_action() {
+int TPlyMotionCtrl::get_key_k_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_r_action() {
+int TPlyMotionCtrl::get_key_r_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_j_action() {
+int TPlyMotionCtrl::get_key_j_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_q_action() {
+int TPlyMotionCtrl::get_key_q_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_n_action() {
+int TPlyMotionCtrl::get_key_n_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_o_action() {
+int TPlyMotionCtrl::get_key_o_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_b_action() {
+int TPlyMotionCtrl::get_key_b_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_h_action() {
+int TPlyMotionCtrl::get_key_h_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_0_action() {
+int TPlyMotionCtrl::get_key_0_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_9_action() {
+int TPlyMotionCtrl::get_key_9_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_8_action() {
+int TPlyMotionCtrl::get_key_8_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_7_action() {
+int TPlyMotionCtrl::get_key_7_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_6_action() {
+int TPlyMotionCtrl::get_key_6_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_lock_on_idle_action() {
+int TPlyMotionCtrl::get_lock_on_idle_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f12_action() {
+int TPlyMotionCtrl::get_key_f12_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f11_action() {
+int TPlyMotionCtrl::get_key_f11_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f10_action() {
+int TPlyMotionCtrl::get_key_f10_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f9_action() {
+int TPlyMotionCtrl::get_key_f9_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f8_action() {
+int TPlyMotionCtrl::get_key_f8_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f7_action() {
+int TPlyMotionCtrl::get_key_f7_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f6_action() {
+int TPlyMotionCtrl::get_key_f6_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_key_f5_action() {
+int TPlyMotionCtrl::get_key_f5_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_stand_up_action() {
+int TPlyMotionCtrl::get_stand_up_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_walk_action() {
+int TPlyMotionCtrl::get_walk_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_slow_walk_action() {
+int TPlyMotionCtrl::get_slow_walk_action() {
     return -1;
 }
 
-int PlayerActionProvider::get_idle_action() {
+int TPlyMotionCtrl::get_idle_action() {
     return -1;
 }
 

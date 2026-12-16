@@ -1,4 +1,4 @@
-// Sora (sky) reflection: the reflected-scene task (TFloorReflection), its
+// Sora (sky) reflection: the reflected-scene task (TEffMirror), its
 // floor-ray helpers and the recon render hooks. One TU: one .sdata2 pool
 // in first-use order from the floor ray's 35.0 through push_reflection_matrix's
 // 0.0/1.0 to the projection literals, and the task's vtable names functions of
@@ -52,7 +52,7 @@ s32 is_central_control_area() {
 
 // The texture list of the reflected scene, once render_shadows has copied a frame into it.
 NJS_TEXLIST *reflection_texture_list;
-TFloorReflection *scene_sora_instance;
+TEffMirror *scene_sora_instance;
 u16 scene_sora_reflect_active;
 u8 scene_sora_recon_active_flag;
 GinjaRenderTarget *scene_sora_recon_object;
@@ -319,7 +319,7 @@ void setup_projection_texture(Vec *, Angle3 *, u32 flags) {
     }
 }
 
-void TFloorReflection::render_shadows() {
+void TEffMirror::render_shadows() {
     ReflectionPlane c3;
     ReflectionPlane c2;
     ReflectionPlane c1;
@@ -446,15 +446,15 @@ void TFloorReflection::render_shadows() {
     set_reflection_texture_list(&recon_object->texture_list);
 }
 
-void TFloorReflection::render() {}
+void TEffMirror::render() {}
 
-void TFloorReflection::run_task() {
+void TEffMirror::run_task() {
     TScene::set_id(setup_projection_texture);
     TScene::set_active_scene(end_projection_texture);
     TScene::set_instance(load_reflection_texture);
 }
 
-TFloorReflection::~TFloorReflection() {
+TEffMirror::~TEffMirror() {
     scene_sora_reflect_active = 0;
     scene_sora_recon_active_flag = 0;
     reflection_texture_list = NULL;
@@ -467,7 +467,7 @@ TFloorReflection::~TFloorReflection() {
     TScene::set_instance(0);
 }
 
-TFloorReflection::TFloorReflection(TObject *parent) : TObject(parent) {
+TEffMirror::TEffMirror(TObject *parent) : TObject(parent) {
     scene_sora_reflect_active = 0;
     scene_sora_recon_active_flag = 0;
     if (scene_sora_instance != NULL) {
@@ -484,7 +484,7 @@ TFloorReflection::TFloorReflection(TObject *parent) : TObject(parent) {
     reflect_plane.normal.z = 0.0f;
 }
 
-TEffIndirectFrameSet *TFloorReflection::get_indirect_effect() {
+TEffIndirectFrameSet *TEffMirror::get_indirect_effect() {
     return indirect_effect;
 }
 

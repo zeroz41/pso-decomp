@@ -2,7 +2,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/derolle/TObjBoss2RaftSplash.h"
 #include "pso/boss/derolle/TObjBoss2Dust.h"
-#include "pso/boss/derolle/Boss2CommonResource.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
@@ -15,9 +15,9 @@
 #include <ginja/TextureState.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/boss/TObjBoss2TunnelSlide.h"
+#include "pso/boss/TBoss2Tunnel_Door.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixTransforms.h>
@@ -30,7 +30,7 @@
 #include "fused.h"
 
 u32 TObjBoss2Tunnel::global_flags;
-// Two sibling nodes of common model 10 (clear_target_flags); TObjBoss2TunnelSlide slides them apart
+// Two sibling nodes of common model 10 (clear_target_flags); TBoss2Tunnel_Door slides them apart
 // along x after 30 frames, a to +70 and b to -70.
 NJS_OBJECT *boss2_tunnel_slide_node_b;
 NJS_OBJECT *boss2_tunnel_slide_node_a;
@@ -73,14 +73,14 @@ static Vec boss2_tunnel_particle_pos_table[4] = {
     { -26.0f, -19.0f, 0.0f },
 };
 
-TObjBoss2TunnelSlide::TObjBoss2TunnelSlide(TObject *parent) : TObject(parent) {
+TBoss2Tunnel_Door::TBoss2Tunnel_Door(TObject *parent) : TObject(parent) {
     frame = 0;
     slide = 0.0f;
 }
 
-TObjBoss2TunnelSlide::~TObjBoss2TunnelSlide() {}
+TBoss2Tunnel_Door::~TBoss2Tunnel_Door() {}
 
-void TObjBoss2TunnelSlide::run_task() {
+void TBoss2Tunnel_Door::run_task() {
     f32 offset;
     frame += 1;
     if (frame > 30) {
@@ -101,7 +101,7 @@ void TObjBoss2Tunnel::clear_target_flags() {
     NJS_OBJECT *second;
 
     global_flags = 0;
-    first = boss2_common_resource->models[10].model->child->sibling;
+    first = TObjBoss2Common::model_archive->models[10].model->child->sibling;
     boss2_tunnel_slide_node_a = first;
     second = first->sibling;
     boss2_tunnel_slide_node_b = second;
@@ -393,7 +393,7 @@ void TObjBoss2Tunnel::run_task() {
             brake_pos = segment_pos;
             brake_speed = scroll_speed;
             brake_frame = 0;
-            new TObjBoss2TunnelSlide(this);
+            new TBoss2Tunnel_Door(this);
         }
         dust_timer--;
         if (dust_timer <= 0) {
@@ -542,15 +542,15 @@ void TObjBoss2Tunnel::render() {
     if (!is_any_teammate_in_state() && TMainTask::get_render_pass() == 0) {
         push_matrix();
         {
-            NJS_TEXNAME *entries = boss2_common_texture_list->textures;
+            NJS_TEXNAME *entries = TObjBoss2Common::texture_list->textures;
             saved = entries->texture;
             entries->texture = entries[current_texture_index()].texture;
         }
-        set_texture_list(boss2_common_texture_list);
+        set_texture_list(TObjBoss2Common::texture_list);
         if (state == STATE_WAIT_START || state == STATE_LEAVE_START) {
             push_matrix();
             translate_matrix(0, 0.0f, 0.0f, -start_offset);
-            draw_ginja_object(boss2_common_resource->models[13].model);
+            draw_ginja_object(TObjBoss2Common::model_archive->models[13].model);
             pop_matrix();
         }
         if (state == STATE_BRAKE) {
@@ -586,25 +586,25 @@ void TObjBoss2Tunnel::render() {
                 translate_matrix(0, 0.0f, bob_height, 0.0f);
                 rotate_matrix_z(0, roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[18].model);
-                draw_ginja_object(boss2_common_resource->models[21].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[18].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[21].model);
                 pop_matrix();
                 push_matrix();
                 rotate_matrix_z(0, inner_roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[10].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[10].model);
                 pop_matrix();
                 translate_matrix(0, 0.0f, 0.0f, 400.0f);
                 push_matrix();
                 translate_matrix(0, 0.0f, bob_height, 0.0f);
                 rotate_matrix_z(0, roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[19].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[19].model);
                 pop_matrix();
                 push_matrix();
                 rotate_matrix_z(0, inner_roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[11].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[11].model);
                 pop_matrix();
                 post_translate_matrix(&v.x);
             } else {
@@ -612,17 +612,17 @@ void TObjBoss2Tunnel::render() {
                 translate_matrix(0, 0.0f, bob_height, 0.0f);
                 rotate_matrix_z(0, roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_index_table[t]].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[boss2_tunnel_model_index_table[t]].model);
                 pop_matrix();
                 push_matrix();
                 rotate_matrix_z(0, inner_roll_angle);
                 translate_matrix(0, sway_offset, 0.0f, 0.0f);
-                draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_order_table[t]].model);
+                draw_ginja_object(TObjBoss2Common::model_archive->models[boss2_tunnel_model_order_table[t]].model);
                 pop_matrix();
                 post_translate_matrix(&v.x);
             }
         }
-        boss2_common_texture_list->textures->texture = saved;
+        TObjBoss2Common::texture_list->textures->texture = saved;
         pop_matrix();
     }
 }

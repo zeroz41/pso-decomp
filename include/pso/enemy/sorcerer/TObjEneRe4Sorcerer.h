@@ -6,11 +6,12 @@
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/TDarkAlpha.h"
 #include <stddef.h>
+#include "pso/enemy/sorcerer/TObjEneRe4SorcererDefine.h"
 
-struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
+struct TObjEneRe4Sorcerer : public TObjEneDD_ST, public TObjEneRe4SorcererDefine {
     // The mode numbers, named after their handlers in dispatch_action (INIT: update_init_state, two frames; WARP:
     // update_warp_state, which picks a target (see warp_step_id) and warps next to it).
     enum mode_id {
@@ -116,7 +117,7 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     f32 effect_scale;
     TDarkAlpha fade;
     TargetCursorList targets;
-    RenderFadeState fades[4];
+    TCloseUpAlpha fades[4];
     s32 state_timer;
     s32 state_step;
     f32 farthest_distance;
@@ -143,6 +144,5 @@ LAYOUT_ASSERT(TObjEneRe4Sorcerer_size, sizeof(TObjEneRe4Sorcerer) == 0x4F0);
 
 struct BmlResource;
 // The sorcerer model file; the Bit models come from it too (TObjEneRe4Bit::load_resources).
-extern BmlResource *sorcerer_bml_resource;
 
 #endif

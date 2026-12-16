@@ -24,7 +24,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include <stddef.h>
-#include "pso/boss/barbaray/Boss7CommonResource.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjAction.h"
@@ -33,7 +33,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "fused.h"
 
 const s32 boss7_tunnel_kind0_model_indices[3] = { 0, 1, 2 };
@@ -427,10 +427,10 @@ void TObjBoss7TunnelSegment::run_task() {
 void TObjBoss7TunnelSegment::draw_opaque_model() {
     if (is_in_camera_range()) {
         set_draw_list_mask(1);
-        set_texture_list(boss7_common_texture_list);
+        set_texture_list(TObjBoss7Common::texture_list);
         push_matrix();
         ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
-        draw_ginja_object(boss7_common_bml_resource->models[model_indices[0]].model);
+        draw_ginja_object(TObjBoss7Common::model_archive->models[model_indices[0]].model);
         pop_matrix();
         restore_draw_list_mask();
     }
@@ -439,12 +439,12 @@ void TObjBoss7TunnelSegment::draw_opaque_model() {
 void TObjBoss7TunnelSegment::draw_translucent_models() {
     if (is_in_camera_range()) {
         set_draw_list_mask(2);
-        set_texture_list(boss7_common_texture_list);
+        set_texture_list(TObjBoss7Common::texture_list);
         push_matrix();
         ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
-        draw_ginja_object(boss7_common_bml_resource->models[model_indices[1]].model);
+        draw_ginja_object(TObjBoss7Common::model_archive->models[model_indices[1]].model);
         if (model_count == 4) {
-            draw_ginja_object(boss7_common_bml_resource->models[model_indices[2]].model);
+            draw_ginja_object(TObjBoss7Common::model_archive->models[model_indices[2]].model);
         }
         pop_matrix();
         restore_draw_list_mask();
@@ -456,11 +456,11 @@ void TObjBoss7TunnelSegment::draw_tunnel_segment() {
     if (is_in_camera_range()) {
         model_index = model_indices[model_count - 1];
         set_draw_list_mask(2);
-        set_texture_list(boss7_common_texture_list);
+        set_texture_list(TObjBoss7Common::texture_list);
         begin_effect_render();
         push_matrix();
         ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
-        draw_ginja_object(boss7_common_bml_resource->models[model_index].model);
+        draw_ginja_object(TObjBoss7Common::model_archive->models[model_index].model);
         pop_matrix();
         end_effect_render();
         restore_draw_list_mask();
@@ -502,8 +502,8 @@ void TObjBoss7TunnelCol::run_task() {}
 void TObjBoss7TunnelCol::render() {}
 
 TObjBoss7TunnelNode::TObjBoss7TunnelNode(TObject *parent, s32 kind) : TObject(parent) {
-    model = get_bml_model(boss7_common_bml_resource, kind + 17);
-    motion = get_bml_motion(boss7_common_bml_resource, kind);
+    model = get_bml_model(TObjBoss7Common::model_archive, kind + 17);
+    motion = get_bml_motion(TObjBoss7Common::model_archive, kind);
     last_frame = (f32)motion->nbFrame - 1.0f;
     frame = 0.0f;
 }
@@ -521,7 +521,7 @@ void TObjBoss7TunnelNode::draw_particle_effect() {
     set_draw_list_mask(3);
 
     begin_effect_render();
-    set_texture_list(boss7_common_texture_list);
+    set_texture_list(TObjBoss7Common::texture_list);
     set_motion_packed_rotation();
 
     draw_ginja_model_with_motion(model, motion, frame);

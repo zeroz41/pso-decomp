@@ -1,7 +1,7 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 
-#include "pso/ui/window/TWindowWordSelectMode.h"
+#include "pso/ui/window/TWindowDD_WS_Func.h"
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowDD_WS_ScrollBar.h"
@@ -327,7 +327,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
             text->frame_size[0] = 2.0f;
         }
     }
-    mode_window = TWindowWordSelectMode::create();
+    mode_window = TWindowDD_WS_Func::create();
     number_window = 0;
     dialog_state = WORD_SELECT_CHOOSING;
     pending_transition = WORD_SELECT_TRANSITION_NONE;

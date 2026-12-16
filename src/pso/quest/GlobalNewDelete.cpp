@@ -9,7 +9,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TPlyDispData.h"
 
-// One TU: its .sdata holds enable_v2_features, its .data the TGlobalNewDeleteObject vtable.
+// One TU: its .sdata holds enable_v2_features, its .data the TMallocInfo vtable.
 int enable_v2_features = 1;
 
 void *alloc(u32 size) {
@@ -56,7 +56,7 @@ player_stats *TObjAction::get_stats() {
     return stat_block;
 }
 
-// The unit's global TGlobalNewDeleteObject: __sinit constructs it and registers its destructor.
-TGlobalNewDeleteObject global_new_delete_object;
+// The unit's global TMallocInfo: __sinit constructs it and registers its destructor.
+TMallocInfo malloc_info;
 u8 lbl_805005C0[16];
 CameraParams *demo_camera_params_table[16];

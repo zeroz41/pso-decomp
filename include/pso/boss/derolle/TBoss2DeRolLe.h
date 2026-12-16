@@ -12,6 +12,7 @@ struct BmlResource;
 #include "pso/system/NinjaTypes.h"
 #include <dolphin/mtx.h>
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/boss/derolle/TBoss2DeRolLe_Define.h"
 
 struct TBoss2Joint;
 class TBoss2Tentacle;
@@ -19,13 +20,12 @@ class TBoss2Fin;
 class TObjAction;
 class TParticleCtrl;
 struct TBoss2LaserLight;
-class TBoss2FloorMine;
-class TBoss2TargetMine;
+class TBoss2Mine1;
+class TBoss2Mine2;
 class TBoss2LaserTracePtcl;
 class AreaAttackHistory;
 
 // The boss's models and motions, loaded from bm_boss2_de_rol_le(_a).bml by load_resources.
-extern BmlResource *boss2_derolle_resource;
 
 // The 6x13 subcommand: the boss's new action state (handle_6x13_de_rol_le_boss_actions).
 struct DeRolLeActionPacket : game_subcommand {
@@ -59,7 +59,7 @@ struct TBoss2DeRolLeParams {
 
 // The steps of the mode handlers, in state_step (each handler's ENTER event starts it). One enum per handler.
 
-struct TBoss2DeRolLe : public TObjEneDD_ST {
+struct TBoss2DeRolLe : public TObjEneDD_ST, public TBoss2DeRolLe_Define {
     // The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position_index values
     // (position_point_table); the 6x13/6x14 packets carry the mode as their state.
     enum mode_id {
@@ -286,8 +286,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
         FLAG_HOLD_DEATH = 0x4,              // should_start_death stays false while set
         FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
         FLAG_LASER_LIGHT_ON = 0x10,         // activate_laser_light / free_laser
-        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BodyBreakUp: render hides its nodes
-        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss2BodyBreakUp
+        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BreakParts_Mask: render hides its nodes
+        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss2BreakParts_Mask
         FLAG_LOOP_SOUND_CUES = 0x100,       // the looping sound restarts on motion frames 3 and 20
         FLAG_ALREADY_BEATEN = 0x8000,       // set from the stored object state: run_task removes the boss
     };
@@ -411,8 +411,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     GC_Mtx *node_matrices;     // 12 matrices of nodes 0x4D-0x58, recorded while the body draws
     GC_Mtx *tentacle_matrices; // one per tentacle root
     TBoss2Tentacle *tentacles[4];
-    TBoss2FloorMine *mines[5];
-    TBoss2TargetMine *target_mines[3]; // launched at the target (init_launch)
+    TBoss2Mine1 *mines[5];
+    TBoss2Mine2 *target_mines[3]; // launched at the target (init_launch)
     TBoss2Fin *fin;
     s32 position_index;
     s32 next_position_index;          // where the running move ends; it becomes position_index

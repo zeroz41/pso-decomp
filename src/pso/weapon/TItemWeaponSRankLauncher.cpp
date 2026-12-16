@@ -20,7 +20,8 @@ TItem *TItemWeaponSRankLauncher::create(TItemData *item) {
     return NULL;
 }
 
-TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, TItemData *item)
+    : TItemWpnOriginalName(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     muzzle_offset = 0.0f;
 }

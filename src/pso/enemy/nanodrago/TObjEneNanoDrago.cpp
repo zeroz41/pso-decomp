@@ -9,7 +9,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/AreaSound.h"
-#include "pso/enemy/nanodrago/TObjNanoDragoSingleBeam.h"
+#include "pso/enemy/nanodrago/TObjEneNanoDragoBeam.h"
 #include "pso/object/TObjControl.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -96,7 +96,7 @@ inline f32 xz_length_squared(Vec *v) {
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/ActorCollision.h"
@@ -350,7 +350,7 @@ void TObjEneNanoDrago::render() {
     f32 shadowRadius;
     f32 modelScale;
     s32 cameraIndex;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 viewDetail;
     s32 rendered;
     cameraIndex = 0;
@@ -581,7 +581,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
             play_persistent_sound(0x4003AD1E, this, &position, 0, 0);
             if (frame >= 20.0f) {
                 capture_beam_origins();
-                new TObjNanoDragoSingleBeam(&beamOrigins[0], &target->body_center, !(actorFlags & 0x01000000), this);
+                new TObjEneNanoDragoBeam(&beamOrigins[0], &target->body_center, !(actorFlags & 0x01000000), this);
                 spawn_beam_particle(0);
                 play_sound_effect(0x4003A527, &position, 0, 0);
                 state = SINGLE_BEAM_STEP_HOLD;

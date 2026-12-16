@@ -25,7 +25,7 @@
 #include "pso/network/client_id.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "ArrayCount.h"
 
 // The lobby names of the warp's menu, one per lobby.

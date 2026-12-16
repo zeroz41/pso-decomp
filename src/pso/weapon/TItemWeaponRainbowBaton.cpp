@@ -1,6 +1,6 @@
 #include "types.h"
 #include <stddef.h>
-#include "pso/weapon/TItemWeaponRainbowBaton.h"
+#include "pso/weapon/TItemWpnRainbowBatton.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/NinjaTypes.h"
@@ -10,20 +10,20 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
-TItem *TItemWeaponRainbowBaton::create(TItemData *item) {
+TItem *TItemWpnRainbowBatton::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponRainbowBaton(tl_05, item);
+        return new TItemWpnRainbowBatton(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnRainbowBatton::TItemWpnRainbowBatton(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-TItemWeaponRainbowBaton::~TItemWeaponRainbowBaton() {}
+TItemWpnRainbowBatton::~TItemWpnRainbowBatton() {}
 
-void TItemWeaponRainbowBaton::emit_marker_effects() {
+void TItemWpnRainbowBatton::emit_marker_effects() {
     SlicerLaunchState launch;
     init_slicer_launch_state(&launch);
     launch.player_id = owner->get_entity_id();

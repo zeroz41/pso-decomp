@@ -1,5 +1,5 @@
 #include "pso/system/BmlAccessors.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include "types.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/gigue/TObjEneMe1GiGueMissile.h"
@@ -104,7 +104,7 @@ void TObjEneMe1GiGueMissile::on_wall_hit() {
 void TObjEneMe1GiGueMissile::explode(const Vec *pos) {
     TObjPlayer *p;
     s32 i;
-    new TFireExplosion(40.0f, pos, 0, tl_07);
+    new TTecRaFoieEff(40.0f, pos, 0, tl_07);
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL && horizontal_distance_squared(&p->position, pos) <= 1600.0f) {

@@ -70,7 +70,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 BmlResource *TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
-TBreakUpMdlData *TObjEneMe3ShinowaMirage::breakup_model;
+TBreakUpMdlInfo *TObjEneMe3ShinowaMirage::breakup_model;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_a;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_b;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::attack_trail;
@@ -224,8 +224,8 @@ void load_shinowa_mirage_resources() {
         TObjEneMe3ShinowaMirage::material_color_pointers[2] = NULL;
     }
     motion = TObjEneMe3ShinowaMirage::bml_resource->motions[shinowa_mirage_motion_param_table[4].motion].motion;
-    TBreakUpMdlData *breakup =
-        new TBreakUpMdlData(TObjEneMe3ShinowaMirage::bml_resource->models->model, motion, motion->nbFrame - 1);
+    TBreakUpMdlInfo *breakup =
+        new TBreakUpMdlInfo(TObjEneMe3ShinowaMirage::bml_resource->models->model, motion, motion->nbFrame - 1);
     TObjEneMe3ShinowaMirage::breakup_model = breakup;
     {
         Vec first;
@@ -342,8 +342,8 @@ void TObjEneMe3Shinowa::init_enemy() {
     attack_count = 0;
     mirage_index = 0;
     normal_evp = evp;
-    attack_traces[0] = TAttackTraceStrip::create((u32)0xFF0000FF, (u32)0xA08000A0);
-    attack_traces[1] = TAttackTraceStrip::create((u32)0xFF0000FF, (u32)0xA08000A0);
+    attack_traces[0] = TAttackTrace_Polygon::create((u32)0xFF0000FF, (u32)0xA08000A0);
+    attack_traces[1] = TAttackTrace_Polygon::create((u32)0xFF0000FF, (u32)0xA08000A0);
     fade.reset_obstruction_fade();
     state_step = 0;
     state_timer = 0;

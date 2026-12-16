@@ -7,7 +7,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/beast/TObjEneZako.h"
 #include "pso/enemy/TAppearAlpha.h"
 
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 
 struct TObjEneDolmOlm : public TObjEneZako {
     // The modes the Dolmolm adds to TObjEneZako::mode_id, named after their handlers in run_task.
@@ -58,12 +58,12 @@ struct TObjEneDolmOlm : public TObjEneZako {
     virtual void spawn_death_effect();
     virtual void update_attack_trail();
     TAppearAlpha fade;
-    TAttackTraceStrip *attack_traces[2]; // driven by update_attack_trail
-    f32 retreat_chance;                  // 0.3 + parameters[2]: select_post_attack_mode's odds of MODE_RETREAT
-    f32 special_attack_chance;           // 0.3 + parameters[3]: run_attack_action's odds of MODE_SPECIAL_ATTACK
-    f32 retreat_distance;                // how far update_retreat has backed away; it stops at 50
-    Vec floor_point;                     // the floor hit under it, or its position off a reflecting floor
-    u32 floor_flags;                     // the floor hit's flags; 0x4000 is a reflecting floor
+    TAttackTrace_Polygon *attack_traces[2]; // driven by update_attack_trail
+    f32 retreat_chance;                     // 0.3 + parameters[2]: select_post_attack_mode's odds of MODE_RETREAT
+    f32 special_attack_chance;              // 0.3 + parameters[3]: run_attack_action's odds of MODE_SPECIAL_ATTACK
+    f32 retreat_distance;                   // how far update_retreat has backed away; it stops at 50
+    Vec floor_point;                        // the floor hit under it, or its position off a reflecting floor
+    u32 floor_flags;                        // the floor hit's flags; 0x4000 is a reflecting floor
     void load_params_from_table(s32 i);
     static void load_shared_resources();
     static void free_shared_resources();

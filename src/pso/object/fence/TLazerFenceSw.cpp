@@ -20,7 +20,7 @@ struct NJS_TEXLIST;
 #include <ginja/MatrixStack.h>
 
 #include "pso/object/door/TObjDoorJung.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/BmlResourceDescriptor.h"
 

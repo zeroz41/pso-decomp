@@ -4,7 +4,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/object/container/TObjContainerIdo.h"
 #include "pso/system/vector.h"
 #include "pso/ui/hud/TRaderMapCore.h"

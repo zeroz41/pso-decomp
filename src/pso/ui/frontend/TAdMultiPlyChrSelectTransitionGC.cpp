@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
-#include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
+#include "pso/ui/frontend/TWindowSubStatusSimple.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowCallBack.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -11,11 +11,11 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
-TAdMultiPlyChrSelectTransitionGC *multi_chr_select_transition_instance;
+TWindowSubStatusSimple *sub_status_simple_instance;
 
 extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *);
 
-TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *parent, s32 client) : TObject(parent) {
+TWindowSubStatusSimple::TWindowSubStatusSimple(TObject *parent, s32 client) : TObject(parent) {
     this->parent = parent;
     this->position0X = 650.0f;
     this->position0Y = 425.0f;
@@ -27,12 +27,12 @@ TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *pare
     this->target1Y = 425.0f;
     this->client = client;
     this->timer = 0;
-    multi_chr_select_transition_instance = this;
+    sub_status_simple_instance = this;
     this->statusWindow = new TWindowSubStatusDisp(this->client);
     this->callback = create_callback_at_zero_vec2(update_transition_anim_if_active);
 }
 
-TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
+TWindowSubStatusSimple::~TWindowSubStatusSimple() {
     if (this->callback != NULL) {
         this->callback->close();
         this->callback = NULL;
@@ -41,10 +41,10 @@ TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
         this->statusWindow->close();
         this->statusWindow = NULL;
     }
-    multi_chr_select_transition_instance = NULL;
+    sub_status_simple_instance = NULL;
 }
 
-void TAdMultiPlyChrSelectTransitionGC::run_task() {
+void TWindowSubStatusSimple::run_task() {
     this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
     this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
     this->position1X = __fmadds(0.1f, this->target1X - this->position1X, this->position1X);
@@ -69,9 +69,9 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
     }
 }
 
-void TAdMultiPlyChrSelectTransitionGC::render() {}
+void TWindowSubStatusSimple::render() {}
 
-void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
+void TWindowSubStatusSimple::update_transition_anim() {
     f32 fade1;
     f32 fade0;
     s32 timer;
@@ -91,7 +91,7 @@ void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
 }
 
 extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *) {
-    if (multi_chr_select_transition_instance != NULL) {
-        multi_chr_select_transition_instance->update_transition_anim();
+    if (sub_status_simple_instance != NULL) {
+        sub_status_simple_instance->update_transition_anim();
     }
 }

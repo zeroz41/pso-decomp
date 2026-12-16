@@ -7,7 +7,7 @@
 #include "pso/weapon/WeaponSpecialKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/technique/TFireExplosion.h"
+#include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
@@ -468,7 +468,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             if (fire_timer <= 0) {
                 TObjPlayer *player;
                 s32 i;
-                new TFireExplosion(40.0f, d, 0, tl_07);
+                new TTecRaFoieEff(40.0f, d, 0, tl_07);
                 play_sound_effect(0x4003A348, &position, 0, 0);
                 for (i = 0; i < 4; i++) {
                     player = get_player_by_client_id(i);
@@ -974,7 +974,7 @@ void TObjEneEpsilonBody::draw_debug_line() {
 
 void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     s32 i;
-    RenderFadeState *r;
+    TCloseUpAlpha *r;
     i = 0;
     if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();

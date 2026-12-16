@@ -1,7 +1,8 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/object/container/ContainerResources.h"
+#include "pso/object/container/TContainer.h"
+#include "pso/object/container/TContainerAbe.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/object/container/ContainerBreakEffects.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -34,7 +35,7 @@
 #include "pso/render/NinjaUtil.h"
 
 #include "pso/object/fence/TLazerFenceSw.h"
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/object/cave/TOAirconCave01.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -154,16 +155,14 @@ static __declspec(section ".rodata") const char container_item_parameter_message
 // Texture archive names for load_forest_box_resources. They stay outside this unit's
 // .rodata claim: the original reaches them by address while pooling .data, and a stock
 // compiler would pool them too if this unit defined them.
-BmlResource *forest_box_model_archive;
-NJS_TEXLIST *forest_box_textures;
+BmlResource *TContainer::model_archive;
+NJS_TEXLIST *TContainer::texture_list;
 TObjChipParams *forest_box_debris_primary;
 TObjChipParams *forest_box_debris_secondary;
-BmlResource *container_breakup_model_archive;
-NJS_TEXLIST *container_breakup_textures;
+BmlResource *TContainerAbe::model_archive;
+NJS_TEXLIST *TContainerAbe::texture_list;
 extern const f32 container_item_debug_radius;
-NJS_OBJECT *get_container_breakup_model(s32 index);
 extern const f32 container_item_zero;
-NJS_OBJECT *get_forest_box_model(s32 index);
 extern const f32 container_item_model_scale;
 extern const f32 forest_box_ginja_radius;
 extern const f32 container_item_one;
@@ -171,7 +170,7 @@ extern const f32 container_item_view_range;
 extern const f32 container_item_model_radius;
 extern const f32 container_item_fade_distance;
 
-void CameraDistanceFade::set_fade_distance(f32 distance) {
+void TFadeInOut::set_fade_distance(f32 distance) {
     fade_distance = distance;
 }
 
@@ -181,88 +180,88 @@ void TObjContainerBase::update_state() {}
 
 void TObjContainerBase::draw_model() {}
 
-void load_forest_box_resources(void) {
+void load_forest_box_resources() {
     BmlResource *bundle;
     NJS_OBJECT *node;
-    forest_box_model_archive = NULL;
-    forest_box_textures = NULL;
+    TContainer::model_archive = NULL;
+    TContainer::texture_list = NULL;
     switch (get_current_floor_area()) {
     case AREA_SEABED_UPPER:
     case AREA_SEABED_LOWER:
     case AREA_OLGA_FLOW:
         bundle = new BmlResource(5, &bm_obj_seabed_con_resource_descriptor, 0, 0, NULL);
-        forest_box_model_archive = bundle;
-        forest_box_textures = LoadPvmFileTls(seabed_container_texture_filename);
+        TContainer::model_archive = bundle;
+        TContainer::texture_list = LoadPvmFileTls(seabed_container_texture_filename);
         forest_box_debris_primary = &forest_box_break_params[2];
         forest_box_debris_secondary = &forest_box_break_params[3];
-        node = find_object_node(get_bml_model(forest_box_model_archive, 1), 2);
+        node = find_object_node(get_bml_model(TContainer::model_archive, 1), 2);
         if (node != NULL) {
             node->evalflags |= 0x100000;
         }
         break;
     default:
         bundle = new BmlResource(5, &fe_obj_hako01_hahen02_resource_descriptor, 0, 0, NULL);
-        forest_box_model_archive = bundle;
-        forest_box_textures = is_ult_map() ? LoadPvmFileTls(forest_box_texture_filename_a)
-                                           : LoadPvmFileTls(forest_box_texture_filename_n);
+        TContainer::model_archive = bundle;
+        TContainer::texture_list = is_ult_map() ? LoadPvmFileTls(forest_box_texture_filename_a)
+                                                : LoadPvmFileTls(forest_box_texture_filename_n);
         forest_box_debris_primary = &forest_box_break_params[0];
         forest_box_debris_secondary = &forest_box_break_params[1];
         break;
     }
-    TObjNpcEnemy::register_ginja(1, get_forest_box_model(1), forest_box_textures, forest_box_ginja_radius,
+    TObjNpcEnemy::register_ginja(1, TContainer::get_model(1), TContainer::texture_list, forest_box_ginja_radius,
                                  container_item_zero);
 }
 
-void free_forest_box_resources() {
-    if (forest_box_textures != NULL) {
-        release_texture_list(forest_box_textures);
-        safe_free(forest_box_textures);
-        forest_box_textures = NULL;
+void TContainer::free_resources() {
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
     }
-    if (forest_box_model_archive != NULL) {
-        delete forest_box_model_archive;
-        forest_box_model_archive = NULL;
+    if (model_archive != NULL) {
+        delete model_archive;
+        model_archive = NULL;
     }
 }
 
-NJS_OBJECT *get_forest_box_model(s32 index) {
-    return get_bml_model(forest_box_model_archive, index);
+NJS_OBJECT *TContainer::get_model(s32 index) {
+    return get_bml_model(model_archive, index);
 }
 
-void load_container_breakup_resources() {
+void TContainerAbe::load_resources() {
     BmlResource *p;
-    container_breakup_model_archive = 0;
+    model_archive = 0;
     switch (get_current_floor_area()) {
     case AREA_SEABED_UPPER:
     case AREA_SEABED_LOWER:
     case AREA_OLGA_FLOW:
         p = new BmlResource(5, &bm_obj_seabed_con_rare_resource_descriptor, 0, 0, NULL);
-        container_breakup_model_archive = p;
-        container_breakup_textures = LoadPvmFileTls("obj_seabed_con_rare.gvm");
+        model_archive = p;
+        texture_list = LoadPvmFileTls("obj_seabed_con_rare.gvm");
         break;
     case AREA_GAL_GRYPHON:
     default:
         p = new BmlResource(5, &fe_obj_con_hahen1_resource_descriptor, 0, 0, NULL);
-        container_breakup_model_archive = p;
-        container_breakup_textures = LoadPvmFileTls("obj_abecon.gvm");
+        model_archive = p;
+        texture_list = LoadPvmFileTls("obj_abecon.gvm");
         break;
     }
 }
 
-void free_container_breakup_resources() {
-    if (container_breakup_textures != NULL) {
-        release_texture_list(container_breakup_textures);
-        safe_free(container_breakup_textures);
-        container_breakup_textures = NULL;
+void TContainerAbe::free_resources() {
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
     }
-    if (container_breakup_model_archive != NULL) {
-        delete container_breakup_model_archive;
-        container_breakup_model_archive = NULL;
+    if (model_archive != NULL) {
+        delete model_archive;
+        model_archive = NULL;
     }
 }
 
-NJS_OBJECT *get_container_breakup_model(s32 index) {
-    return get_bml_model(container_breakup_model_archive, index);
+NJS_OBJECT *TContainerAbe::get_model(s32 index) {
+    return get_bml_model(model_archive, index);
 }
 
 TObjContainerBase::TObjContainerBase(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {
@@ -418,7 +417,7 @@ void TObjContainerBase::request_configured_item_drop(TObjContainerBase *containe
 
 TObjContainerItem::TObjContainerItem(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
     m_name = container_item_name;
-    model = get_forest_box_model(1);
+    model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
@@ -449,10 +448,10 @@ void TObjContainerItem::update_state() {
 }
 
 void TObjContainerItem::draw_model() {
-    if (forest_box_model_archive != 0) {
+    if (TContainer::model_archive != 0) {
         switch (mode) {
         case MODE_INTACT:
-            set_texture_list(forest_box_textures);
+            set_texture_list(TContainer::texture_list);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
@@ -472,12 +471,12 @@ void TObjContainerItem::spawn_break_effects() const {
         TObjChipParams b = *forest_box_debris_secondary;
         VecCopy(&a.pos, &position);
         a.floor_y = position.y;
-        a.model = get_forest_box_model(2);
-        a.textures = forest_box_textures;
+        a.model = get_model(2);
+        a.textures = TContainer::texture_list;
         VecCopy(&b.pos, &position);
         b.floor_y = position.y;
-        b.model = get_forest_box_model(0);
-        b.textures = forest_box_textures;
+        b.model = get_model(0);
+        b.textures = TContainer::texture_list;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
@@ -506,7 +505,7 @@ void TObjContainerItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
 
 TObjContainerEnemy::TObjContainerEnemy(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
     m_name = container_enemy_name;
-    model = get_forest_box_model(1);
+    model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
@@ -537,12 +536,12 @@ void TObjContainerEnemy::update_state() {
 }
 
 void TObjContainerEnemy::draw_model() {
-    if (forest_box_model_archive == 0) {
+    if (TContainer::model_archive == 0) {
         return;
     }
     switch (mode) {
     case MODE_INTACT:
-        set_texture_list(forest_box_textures);
+        set_texture_list(TContainer::texture_list);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
@@ -585,12 +584,12 @@ void TObjContainerEnemy::spawn_break_effects() const {
         TObjChipParams b = *forest_box_debris_secondary;
         VecCopy(&a.pos, &position);
         a.floor_y = position.y;
-        a.model = get_forest_box_model(2);
-        a.textures = forest_box_textures;
+        a.model = get_model(2);
+        a.textures = TContainer::texture_list;
         VecCopy(&b.pos, &position);
         b.floor_y = position.y;
-        b.model = get_forest_box_model(0);
-        b.textures = forest_box_textures;
+        b.model = get_model(0);
+        b.textures = TContainer::texture_list;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
@@ -619,7 +618,7 @@ void TObjContainerEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
 TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_data)
     : TObjContainerBase(parent, set_data) {
     m_name = container_no_item_name;
-    model = get_forest_box_model(1);
+    model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
@@ -650,12 +649,12 @@ void TObjContainerNoItem::update_state() {
 }
 
 void TObjContainerNoItem::draw_model() {
-    if (forest_box_model_archive != NULL) {
+    if (TContainer::model_archive != NULL) {
         switch (this->mode) {
         case MODE_BROKEN:
             break;
         case MODE_INTACT:
-            set_texture_list(forest_box_textures);
+            set_texture_list(TContainer::texture_list);
             push_matrix();
             post_translate_matrix(&this->position.x);
             rotate_matrix_y(0, this->rotation.y);
@@ -684,12 +683,12 @@ void TObjContainerNoItem::spawn_break_effects() const {
         TObjChipParams b = *forest_box_debris_secondary;
         VecCopy(&a.pos, &position);
         a.floor_y = position.y;
-        a.model = get_forest_box_model(2);
-        a.textures = forest_box_textures;
+        a.model = get_model(2);
+        a.textures = TContainer::texture_list;
         VecCopy(&b.pos, &position);
         b.floor_y = position.y;
-        b.model = get_forest_box_model(0);
-        b.textures = forest_box_textures;
+        b.model = get_model(0);
+        b.textures = TContainer::texture_list;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
@@ -744,14 +743,14 @@ void TObjContainerAbeItem::update_state() {
 }
 
 void TObjContainerAbeItem::draw_model() {
-    if (container_breakup_model_archive != 0) {
+    if (TContainerAbe::model_archive != 0) {
         switch (this->mode) {
         case MODE_INTACT:
-            set_texture_list(container_breakup_textures);
+            set_texture_list(TContainerAbe::texture_list);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
-            draw_ginja_box_tree(get_container_breakup_model(2));
+            draw_ginja_box_tree(get_model(2));
             pop_matrix();
             break;
         case MODE_BROKEN:
@@ -766,15 +765,15 @@ void TObjContainerAbeItem::spawn_break_effects() const {
     a.pos.y = position.y;
     a.pos.z = position.z;
     a.floor_y = position.y;
-    a.model = get_container_breakup_model(0);
-    a.textures = container_breakup_textures;
+    a.model = get_model(0);
+    a.textures = TContainerAbe::texture_list;
     TObjChipParams b = container_break_small_debris_parameters;
     b.pos.x = position.x;
     b.pos.y = position.y;
     b.pos.z = position.z;
     b.floor_y = position.y;
-    b.model = get_container_breakup_model(1);
-    b.textures = container_breakup_textures;
+    b.model = get_model(1);
+    b.textures = TContainerAbe::texture_list;
     spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, &a);
@@ -831,14 +830,14 @@ void TObjContainerAbeEnemy::update_state() {
 }
 
 void TObjContainerAbeEnemy::draw_model() {
-    if (container_breakup_model_archive != 0) {
+    if (TContainerAbe::model_archive != 0) {
         switch (this->mode) {
         case MODE_INTACT:
-            set_texture_list(container_breakup_textures);
+            set_texture_list(TContainerAbe::texture_list);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
-            draw_ginja_box_tree(get_container_breakup_model(2));
+            draw_ginja_box_tree(get_model(2));
             pop_matrix();
             break;
         case MODE_BROKEN:
@@ -878,15 +877,15 @@ void TObjContainerAbeEnemy::spawn_break_effects() const {
         a.pos.y = position.y;
         a.pos.z = position.z;
         a.floor_y = position.y;
-        a.model = get_container_breakup_model(0);
-        a.textures = container_breakup_textures;
+        a.model = get_model(0);
+        a.textures = TContainerAbe::texture_list;
         TObjChipParams b = container_break_debris_desc_b;
         b.pos.x = position.x;
         b.pos.y = position.y;
         b.pos.z = position.z;
         b.floor_y = position.y;
-        b.model = get_container_breakup_model(1);
-        b.textures = container_breakup_textures;
+        b.model = get_model(1);
+        b.textures = TContainerAbe::texture_list;
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);

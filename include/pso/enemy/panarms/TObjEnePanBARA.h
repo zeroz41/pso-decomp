@@ -5,7 +5,7 @@ struct EnemyPlacement;
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 class ModelNodePositionCapture;
 class TObjEnePanarms;
@@ -135,12 +135,12 @@ public:
     f32 partner_distance;
     ModelNodePositionCapture *node_capture; // writes the model node's position into draw_callback_position
     Vec draw_callback_position;
-    RenderFadeState fades[4]; // one per camera (render)
-    s32 frame_count;          // run_task frames (spawn_periodic_particle every 8th)
-    f32 pad_460;              // value 0 of the half's 50/51 parameter table, not read
-    f32 attack_power;         // half 0: power of its direct attack
-    f32 jelin_chance;         // half 1: random_ratio up to it casts Jelin
-    f32 zalure_chance;        // half 1: up to jelin_chance + it casts Zalure
+    TCloseUpAlpha fades[4]; // one per camera (render)
+    s32 frame_count;        // run_task frames (spawn_periodic_particle every 8th)
+    f32 pad_460;            // value 0 of the half's 50/51 parameter table, not read
+    f32 attack_power;       // half 0: power of its direct attack
+    f32 jelin_chance;       // half 1: random_ratio up to it casts Jelin
+    f32 zalure_chance;      // half 1: up to jelin_chance + it casts Zalure
 };
 
 typedef void (TObjEnePanBARA::*PanBARAStateFn)();

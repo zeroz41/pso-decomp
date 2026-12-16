@@ -869,24 +869,23 @@ s32 TSearchPos::step_placement_search() {
     return 1;
 }
 
-TPositionSearch::TPositionSearch(TObject *parent, PositionPlacementQueue *queue, TObjBase *source, const Vec *pos,
-                                 s32 slot)
+TSearchPutPos::TSearchPutPos(TObject *parent, TPutPosCtrl *queue, TObjBase *source, const Vec *pos, s32 slot)
     : TSearchPos(parent, source, pos, slot) {
     this->queue = queue;
     set_ring(0);
     reset_placement_search_ring();
 }
 
-TPositionSearch::~TPositionSearch() {
+TSearchPutPos::~TSearchPutPos() {
     clear_slot(queue);
     finish(queue);
 }
 
-TPositionSearch *TPositionSearch::create(PositionPlacementQueue *queue, TObjBase *source, const Vec *pos, s32 slot) {
-    return new TPositionSearch(tl_07, queue, source, pos, slot);
+TSearchPutPos *TSearchPutPos::create(TPutPosCtrl *queue, TObjBase *source, const Vec *pos, s32 slot) {
+    return new TSearchPutPos(tl_07, queue, source, pos, slot);
 }
 
-void TPositionSearch::run_task() {
+void TSearchPutPos::run_task() {
     switch (this->step_placement_search()) {
     case 0:
         return;
@@ -901,7 +900,7 @@ void TPositionSearch::run_task() {
     queue_destruction();
 }
 
-TItemDropSearch::TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot)
+TSearchItemPutPos::TSearchItemPutPos(TObject *parent, TPutItemCtrl *queue, TObjBase *source, const Vec *pos, s32 slot)
     : TSearchPos(parent, source, pos, slot) {
     PendingItemDrop *entry;
     this->queue = queue;
@@ -920,16 +919,16 @@ TItemDropSearch::TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase
     }
 }
 
-TItemDropSearch::~TItemDropSearch() {
+TSearchItemPutPos::~TSearchItemPutPos() {
     clear_slot(queue);
     finish(queue);
 }
 
-TItemDropSearch *TItemDropSearch::create(ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot) {
-    return new TItemDropSearch(tl_07, queue, source, pos, slot);
+TSearchItemPutPos *TSearchItemPutPos::create(TPutItemCtrl *queue, TObjBase *source, const Vec *pos, s32 slot) {
+    return new TSearchItemPutPos(tl_07, queue, source, pos, slot);
 }
 
-void TItemDropSearch::run_task() {
+void TSearchItemPutPos::run_task() {
     PendingItemDrop *r;
     TObjPlayer *player;
     switch (this->step_placement_search()) {
@@ -964,9 +963,9 @@ void TItemDropSearch::run_task() {
     queue_destruction();
 }
 
-void start_placement_search(PositionPlacementQueue *queue, Vec *pos, TObjBase *source) {
+void start_placement_search(TPutPosCtrl *queue, Vec *pos, TObjBase *source) {
     queue->get_slot(0)->reserve();
-    TPositionSearch::create(queue, source, pos, 0);
+    TSearchPutPos::create(queue, source, pos, 0);
     queue->increment_count();
 }
 
@@ -975,7 +974,7 @@ PlacementSlot &PlacementSlot::operator=(const PlacementSlot &other) {
     return *this;
 }
 
-void ItemDropQueue::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count) {
+void TPutItemCtrl::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count) {
     s32 i;
     PlacementSlot *slot;
     PendingItemDrop *entry;
@@ -986,7 +985,7 @@ void ItemDropQueue::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop 
         if (slot->is_free()) {
             slot->reserve();
             *entry = *drops;
-            TItemDropSearch::create(this, owner, position, i);
+            TSearchItemPutPos::create(this, owner, position, i);
             increment_count();
             ++slot;
             ++entry;
@@ -995,14 +994,14 @@ void ItemDropQueue::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop 
     }
 }
 
-void ItemDropQueue::add_drop(Vec *position, TObjPlayer *owner, TItemData *item, s32 id) {
+void TPutItemCtrl::add_drop(Vec *position, TObjPlayer *owner, TItemData *item, s32 id) {
     PlacementSlot *slot = get_slot(0);
     PendingItemDrop *record = get_record(0);
     if (slot->is_free()) {
         slot->reserve();
         record->set_source_id(id);
         record->copy_item_data(item);
-        TItemDropSearch::create(this, owner, position, 0);
+        TSearchItemPutPos::create(this, owner, position, 0);
         increment_count();
     }
 }
@@ -1015,7 +1014,7 @@ TItemList::TItemList(TObject *parent) : TObject(parent) {
     disallow_rendering();
 }
 
-void PlacementQueue::increment_count() {
+void TPutCtrl::increment_count() {
     ++count;
 }
 
@@ -1031,11 +1030,11 @@ s32 PlacementSlot::is_free() {
     return state == 0;
 }
 
-PendingItemDrop *ItemDropQueue::get_record(s32 index) {
+PendingItemDrop *TPutItemCtrl::get_record(s32 index) {
     return &records[index];
 }
 
-PlacementSlot *PlacementQueue::get_slot(s32 index) {
+PlacementSlot *TPutCtrl::get_slot(s32 index) {
     return &slots[index];
 }
 
@@ -1047,7 +1046,7 @@ void TSearchPos::set_ring(u8 index) {
     ring = index;
 }
 
-void TSearchPos::set_slot_failed(PlacementQueue *queue) {
+void TSearchPos::set_slot_failed(TPutCtrl *queue) {
     queue->get_slot((s8)get_slot())->set_failed();
 }
 
@@ -1059,15 +1058,15 @@ u8 TSearchPos::get_slot() {
     return slot;
 }
 
-u16 TItemDropSearch::get_client_id() {
+u16 TSearchItemPutPos::get_client_id() {
     return this->client_id;
 }
 
-PendingItemDrop *TItemDropSearch::get_record() {
+PendingItemDrop *TSearchItemPutPos::get_record() {
     return queue->get_record((s8)get_slot());
 }
 
-void TItemDropSearch::store_position() {
+void TSearchItemPutPos::store_position() {
     queue->get_position((s8)get_slot())->set_position(get_candidate());
 }
 
@@ -1075,11 +1074,11 @@ void PlacementPosition::set_position(const Vec *v) {
     VecCopy(&pos, v);
 }
 
-PlacementPosition *PositionPlacementQueue::get_position(s32 index) {
+PlacementPosition *TPutPosCtrl::get_position(s32 index) {
     return &positions[index];
 }
 
-void TSearchPos::set_slot_placed(PlacementQueue *queue) {
+void TSearchPos::set_slot_placed(TPutCtrl *queue) {
     queue->get_slot((s8)get_slot())->set_placed();
 }
 
@@ -1087,11 +1086,11 @@ void PlacementSlot::set_placed() {
     state = 2;
 }
 
-void TSearchPos::finish(PlacementQueue *queue) {
+void TSearchPos::finish(TPutCtrl *queue) {
     queue->decrement_count();
 }
 
-void PlacementQueue::decrement_count() {
+void TPutCtrl::decrement_count() {
     s32 value = count - 1;
     count = value;
     if (value < 0) {
@@ -1099,7 +1098,7 @@ void PlacementQueue::decrement_count() {
     }
 }
 
-void TSearchPos::clear_slot(PlacementQueue *queue) {
+void TSearchPos::clear_slot(TPutCtrl *queue) {
     queue->get_slot((s8)get_slot())->clear();
 }
 
@@ -1107,7 +1106,7 @@ void PlacementSlot::clear() {
     state = 0;
 }
 
-void TPositionSearch::store_position() {
+void TSearchPutPos::store_position() {
     queue->get_position((s8)get_slot())->set_position(get_candidate());
 }
 
@@ -1115,21 +1114,21 @@ s32 TItemList::is_item_valid(TItemList *list) {
     return list->has_name(class_name) && list->all_parents_unqueued_for_destruction();
 }
 
-ItemDropQueue::~ItemDropQueue() {}
+TPutItemCtrl::~TPutItemCtrl() {}
 
-PositionPlacementQueue::~PositionPlacementQueue() {}
+TPutPosCtrl::~TPutPosCtrl() {}
 
-PlacementQueue::~PlacementQueue() {}
+TPutCtrl::~TPutCtrl() {}
 
-ItemDropQueue::ItemDropQueue() {}
+TPutItemCtrl::TPutItemCtrl() {}
 
-PositionPlacementQueue::PositionPlacementQueue() {}
+TPutPosCtrl::TPutPosCtrl() {}
 
 PlacementPosition::PlacementPosition() {
     pos.x = pos.y = pos.z = 0.0f;
 }
 
-PlacementQueue::PlacementQueue() {
+TPutCtrl::TPutCtrl() {
     count = 0;
 }
 

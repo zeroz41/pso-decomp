@@ -2,6 +2,7 @@
 #define PSO_OBJECT_FENCE_TOBJLAZERFENCENORM_H
 
 #include "types.h"
+#include "pso/object/fence/TObjLazerFence.h"
 #include "pso/object/fence/LazerFenceState.h"
 #include "pso/object/base/TObjMotion.h"
 
@@ -11,7 +12,7 @@ struct NJS_OBJECT;
 struct GinjaModel;
 struct NJS_TEXLIST;
 
-struct TObjLazerFenceNorm : public TObjColli {
+struct TObjLazerFenceNorm : public TObjColli, public TObjLazerFence {
     TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLazerFenceNorm();
     void update_closed();
@@ -21,7 +22,6 @@ struct TObjLazerFenceNorm : public TObjColli {
     u8 _padB2[0x2];
     u32 state; // lazer_fence_state
     virtual void run_task();
-    static void free_resources();
     void draw_model();
     virtual void render();
     void reset_by_door();
@@ -35,13 +35,5 @@ struct TObjLazerFenceNorm : public TObjColli {
 };
 
 LAYOUT_ASSERT(TObjLazerFenceNorm_size, sizeof(TObjLazerFenceNorm) == 0xD8);
-
-extern "C" {
-extern BmlResource *lazer_fence_norm_bml_resource;
-extern NJS_TEXLIST *lazer_fence_norm_texture_list;
-}
-
-// Loads the fence models (episode 2 areas get fe_obj_lazer2_2); undone by TObjLazerFenceNorm::free_resources.
-void load_lazer_fence_norm_resources(void);
 
 #endif

@@ -64,7 +64,7 @@ short TTcpSocket::send(void *data, size_t size) {
             m_send_crypt.encrypt(data, size);
         }
 
-        if (m_is_invalid_packet || !get_link_status()) {
+        if (m_is_invalid_packet || !CableConnectCheck()) {
             return -1;
         } else {
             if (int status = stat()) {
@@ -101,7 +101,7 @@ short TTcpSocket::send(void *data, size_t size) {
 
 short TTcpSocket::send(u8 *data) {
     if (m_sock_fd != -1) {
-        if (m_is_invalid_packet || !get_link_status()) {
+        if (m_is_invalid_packet || !CableConnectCheck()) {
             return -1;
         } else {
             if (short status = stat()) {
@@ -147,7 +147,7 @@ int TTcpSocket::test_connection() {
         } else if (m_stat_val < 0) {
             m_is_invalid_packet |= 1;
             return 1;
-        } else if (!get_link_status()) {
+        } else if (!CableConnectCheck()) {
             m_is_invalid_packet |= 1;
             return 1;
         } else if (m_send_window > 4095) {
@@ -238,7 +238,7 @@ int TTcpSocket::open() {
                 } else {
                     some_stub();
                     if (m_stat_val < 4) {
-                        if (!get_link_status()) {
+                        if (!CableConnectCheck()) {
                             return -3;
                         } else if (static_cast<s8>(poll_reset_request())) {
                             return -2;

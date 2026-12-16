@@ -15,7 +15,7 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "types.h"
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/PadRumble.h"
@@ -4724,7 +4724,7 @@ void TBoss8Dragon::draw() {
 }
 
 void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     if (!(this->position.y <= -400.0f)) {
         set_texture_list(this->texlist);
         enable_model_depth_write();

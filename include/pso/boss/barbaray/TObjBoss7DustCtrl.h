@@ -2,11 +2,12 @@
 #define PSO_BOSS_BARBARAY_TOBJBOSS7DUSTCTRL_H
 
 #include "pso/system/task/TObject.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "types.h"
 #include <ginja/TrailStrip.h>
 #include <dolphin/mtx.h>
 
-class TObjBoss7DustCtrl : public TObject {
+class TObjBoss7DustCtrl : public TObject, public TObjBoss7Common {
 public:
     TObjBoss7DustCtrl(TObject *parent);
     virtual ~TObjBoss7DustCtrl();

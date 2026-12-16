@@ -9,7 +9,7 @@
 struct QuestObjectEntry;
 
 // What a slicer-type weapon's emit_marker_effects fills in and hands to
-// TTecSlicer::create (0x48 bytes on the stack of TItemWeaponSRankJCutter/4338/5A28/
+// TTecSlicer::create (0x48 bytes on the stack of TItemWpnOnShuriken/4338/5A28/
 // 5B20/64E8/ECDC0 and TItemEffPG_8034EFDC). The fields are the ones
 // TTecSlicer copies into its own playerId..spinVelocity block; the struct
 // name is inferred from init_slicer_launch_state.
@@ -29,8 +29,8 @@ struct SlicerLaunchState {
     Vec second_joint;
 };
 
-// The defaults of a SlicerLaunchState. TItemWeaponSRankJCutter.cpp keeps the copy the
-// game links; TItemWeaponSlicer's TU compiled this inline body too:
+// The defaults of a SlicerLaunchState. TItemWpnOnShuriken.cpp keeps the copy the
+// game links; TItemWpnSlicer's TU compiled this inline body too:
 // its literal pool opens with these 1.0/0.0, emitted with the weak copy right
 // after emit_marker_effects, ahead of update_idle's literals.
 #ifndef SLICER_LAUNCH_STATE_OUT_OF_LINE

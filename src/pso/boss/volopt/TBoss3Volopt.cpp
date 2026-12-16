@@ -1,5 +1,5 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/object/TObjRoomId.h"
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"

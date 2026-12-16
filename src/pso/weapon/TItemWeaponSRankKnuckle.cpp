@@ -9,7 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/PlayerAttackController.h"
-#include "pso/weapon/TItemWeaponFist.h"
+#include "pso/weapon/TItemWpnHand.h"
 
 TItemWeaponSRankKnuckle::~TItemWeaponSRankKnuckle() {}
 
@@ -20,7 +20,8 @@ TItem *TItemWeaponSRankKnuckle::create(TItemData *item) {
     return NULL;
 }
 
-TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {}
+TItemWeaponSRankKnuckle::TItemWeaponSRankKnuckle(TObject *parent, TItemData *item)
+    : TItemWpnOriginalName(parent, item) {}
 
 // S-rank knuckle marker (was s_rank_knuckle_marker): effect at the owner's knuckle joint.
 void TItemWeaponSRankKnuckle::start_attack_effect() {

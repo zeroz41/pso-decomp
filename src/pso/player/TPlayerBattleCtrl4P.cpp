@@ -6,7 +6,7 @@
 #include "pso/map/TSetEvtDestroy.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/player/TPlayerBattleCtrl.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/network/BattleModeDataCmd.h"
 #include "pso/player/PlayerTrapCounts.h"
@@ -25,7 +25,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/map/FloorArea.h"
 #include "pso/ui/window/TWindowMessage.h"
@@ -58,7 +58,7 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/EntityId.h"
@@ -689,7 +689,7 @@ void TPlayerBattleCtrl4P::reset_players() {
         }
     }
     destroy_dead_spots(tl_05);
-    TBattleProximitySound::destroy();
+    TPlayerSonar::destroy();
 }
 
 void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {

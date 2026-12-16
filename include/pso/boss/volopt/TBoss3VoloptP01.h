@@ -8,7 +8,7 @@
 
 #include <dolphin/mtx.h>
 class TObjVoloptShutter;
-class TBreakUpMdlData;
+class TBreakUpMdlInfo;
 struct TBoss3Volopt;
 
 class TParticleCtrl;
@@ -132,7 +132,7 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
     TObjVoloptShutter *shutter;
     TargetCursorList targets;
     static BmlResource *resource_bundle;
-    static TBreakUpMdlData *breakup_model;
+    static TBreakUpMdlInfo *breakup_model;
 };
 
 LAYOUT_ASSERT(TBoss3VoloptP01_size, sizeof(TBoss3VoloptP01) == 0x418);

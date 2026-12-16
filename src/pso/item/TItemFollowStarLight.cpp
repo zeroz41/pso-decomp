@@ -1,4 +1,4 @@
-#include "pso/item/TItemFollowStarLight.h"
+#include "pso/item/TItemEffDevilCane.h"
 #include "pso/effect/TEffStarLight2D.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemMenuCtrl.h"
@@ -12,11 +12,11 @@ static const StarLightParameters weapon_star_light_parameters[] = {
 
 void spawn_item_follow_star_light(TObject *parent, s32 item_id, s32 joint) {
     if (parent != NULL) {
-        new TItemFollowStarLight(parent, item_id, joint);
+        new TItemEffDevilCane(parent, item_id, joint);
     }
 }
 
-TItemFollowStarLight::TItemFollowStarLight(TObject *parent, s32 item_id, s32 joint) : TObject(parent) {
+TItemEffDevilCane::TItemEffDevilCane(TObject *parent, s32 item_id, s32 joint) : TObject(parent) {
     Vec v;
     TItem *p;
     this->item_id = item_id;
@@ -30,9 +30,9 @@ TItemFollowStarLight::TItemFollowStarLight(TObject *parent, s32 item_id, s32 joi
     }
 }
 
-TItemFollowStarLight::~TItemFollowStarLight() {}
+TItemEffDevilCane::~TItemEffDevilCane() {}
 
-void TItemFollowStarLight::run_task() {
+void TItemEffDevilCane::run_task() {
     Vec position;
     TItem *item;
     if (item_generation != (u32)get_item_system_generation()) {

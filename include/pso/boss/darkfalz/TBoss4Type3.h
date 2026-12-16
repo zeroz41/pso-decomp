@@ -17,7 +17,7 @@ class TObjDFYutai;
 
 struct SampledMotionPoints;
 class TParticleCtrl;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 struct CollisionBody;
 struct TBoss4DarkFalz;
 
@@ -118,7 +118,7 @@ struct TBoss4Type3 : public TObjEnemy {
     ModelNodePositionCapture *render_lists[3];
     Vec node_positions[3][6]; // render_lists' captured node positions
     SampledMotionPoints *trail_samples[2];
-    TAttackTraceStrip *trails[2];
+    TAttackTrace_Polygon *trails[2];
     camera_mode_id camera_mode;
 
     void update_libera();

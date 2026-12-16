@@ -12,7 +12,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/object/TDeadSpotGroundEmitter.h"
+#include "pso/object/TDeadPtcl.h"
 #include "pso/system/memory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
@@ -129,7 +129,7 @@ void create_particle_emitter_pair(Vec *position) {
 }
 
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius) {
-    new TDeadSpotGroundEmitter(tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration), radius);
+    new TDeadPtcl(tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration), radius);
 }
 
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius) {
@@ -141,7 +141,7 @@ void spawn_effect_f8(Vec *pos, s32 duration) {
 }
 
 void create_dead_spot(Vec *pos, s32 duration, f32 radius) {
-    new TDeadSpotEmitter(tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
+    new TRadPtcl(tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
 }
 
 void spawn_particles_at(Vec *position) {
@@ -275,14 +275,14 @@ void play_area_variant_sound(Vec *position) {
     }
 }
 
-void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
+void create_breakup_mdl(TBreakUpMdlInfo *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
                         const Vec *position, s32 rotation_y) {
     new TBreakUpMdl(tl_05, model, const_cast<BreakUpParamRow *>(params), texlist, const_cast<Vec *>(position),
                     rotation_y);
 }
 
-TAttackTraceStrip *TAttackTraceStrip::create(u32 color_a, u32 color_b) {
-    return new TAttackTraceStrip(tl_05, color_a, color_b);
+TAttackTrace_Polygon *TAttackTrace_Polygon::create(u32 color_a, u32 color_b) {
+    return new TAttackTrace_Polygon(tl_05, color_a, color_b);
 }
 
 void enable_player_particle_effect(void) {

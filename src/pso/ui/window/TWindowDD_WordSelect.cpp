@@ -16,7 +16,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowDD_WS_String.h"
 #include "pso/ui/window/TWindowInputNumber.h"
-#include "pso/ui/window/TWindowWordSelectMode.h"
+#include "pso/ui/window/TWindowDD_WS_Func.h"
 #include "pso/ui/window/TWindowDD_WS_Word.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TextBuilder.h"

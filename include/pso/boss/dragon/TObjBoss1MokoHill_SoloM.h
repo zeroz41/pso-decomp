@@ -1,13 +1,14 @@
 #ifndef PSO_BOSS_DRAGON_TOBJBOSS1MOKOHILL_SOLOM_H
 #define PSO_BOSS_DRAGON_TOBJBOSS1MOKOHILL_SOLOM_H
 #include "types.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
 
 // The mound that follows the burrowing Dragon (TBoss1Dragon::moko_hill). While active it raises the trail
 // model under the Dragon's position, leaves a TObjBoss1MokoHill_Solo every 10 units it travels and throws
 // rocks ahead of it. The static load/free pair builds and releases the run-time trail meshes.
-class TObjBoss1MokoHill_SoloM : public TObject {
+class TObjBoss1MokoHill_SoloM : public TObject, public TObjBoss1Common {
 public:
     TObjBoss1MokoHill_SoloM(TObject *parent, Vec *position, s32 *heading);
     virtual ~TObjBoss1MokoHill_SoloM();

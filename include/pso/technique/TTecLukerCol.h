@@ -1,0 +1,24 @@
+#ifndef PSO_TECHNIQUE_TTECLUKERCOL_H
+#define PSO_TECHNIQUE_TTECLUKERCOL_H
+#include "types.h"
+#include "pso/object/base/TObjMotion.h"
+
+// The selectable field of a telepipe (TTecLuker) or of a warp (TObjWarpBase): a 0.01 sphere the
+// cursor offers as a telepipe action, latched once a player interacts with it.
+class TTecLukerCol : public TObjColli {
+public:
+    TTecLukerCol(Vec *pos, TObject *parent, s32 always_selectable);
+    virtual ~TTecLukerCol();
+    virtual void run_task();
+    virtual void interact(u16 client);
+    s32 get_interacted();
+    void clear_interacted();
+    // Inferred names: run_task offers the cursor action without the gathered-players check
+    // when this is set (warps pass 1, telepipes 0); interact sets the latch TTecLuker polls.
+    s32 always_selectable;
+    s32 interacted;
+};
+
+LAYOUT_ASSERT(TTecLukerCol_size, sizeof(TTecLukerCol) == 0xB4);
+
+#endif

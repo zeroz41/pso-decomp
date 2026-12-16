@@ -3,8 +3,8 @@
 #include "pso/system/vector.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/ChunkMaterialState.h>
-#include "pso/boss/derolle/TBoss2FloorMine.h"
-#include "pso/boss/derolle/TBoss2TargetMine.h"
+#include "pso/boss/derolle/TBoss2Mine1.h"
+#include "pso/boss/derolle/TBoss2Mine2.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include <ginja/TextureState.h>
@@ -99,8 +99,8 @@ TBoss2Mine::TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 varian
 
 void TBoss2Mine::init(s32 variant) {
     this->init_position_vectors();
-    this->model = boss2_derolle_resource->models[3].model;
-    this->texlist = boss2_derolle_resource->models[2].texlist;
+    this->model = TBoss2DeRolLe_Define::model_archive->models[3].model;
+    this->texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     this->init_model(&boss2_mine_collision_body, 1);
     this->reset_hp(get_battle_stats_params(boss2_mine_stats_param_ids[variant]),
                    get_battle_attack_params(boss2_mine_attack_param_ids[variant]),
@@ -414,12 +414,11 @@ void TBoss2Mine::run_demo_task() {}
 
 void TBoss2Mine::render_demo() {}
 
-TBoss2FloorMine::TBoss2FloorMine(TObject *parent, u16 entity_id, s32 set_index)
-    : TBoss2Mine(parent, entity_id, set_index, 0) {}
+TBoss2Mine1::TBoss2Mine1(TObject *parent, u16 entity_id, s32 set_index) : TBoss2Mine(parent, entity_id, set_index, 0) {}
 
-TBoss2FloorMine::~TBoss2FloorMine() {}
+TBoss2Mine1::~TBoss2Mine1() {}
 
-void TBoss2FloorMine::update_body_colliders() {
+void TBoss2Mine1::update_body_colliders() {
     bodies->offset.y = 5.0f + (body_center.y - position.y);
 }
 
@@ -434,7 +433,7 @@ void TBoss2Mine::set_launch_position_velocity(const Vec *start, const Vec *targe
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
-void TBoss2FloorMine::state_launch(s32 reason) {
+void TBoss2Mine1::state_launch(s32 reason) {
     f32 fall_time;
     f32 y;
     s32 angle;
@@ -485,7 +484,7 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     }
 }
 
-void TBoss2FloorMine::state_armed(s32 reason) {
+void TBoss2Mine1::state_armed(s32 reason) {
     u32 flags;
     s32 extra;
     switch (reason) {
@@ -536,8 +535,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
     }
 }
 
-TBoss2TargetMine::TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index)
-    : TBoss2Mine(parent, entity_id, set_index, 1) {
+TBoss2Mine2::TBoss2Mine2(TObject *parent, u16 entity_id, s32 set_index) : TBoss2Mine(parent, entity_id, set_index, 1) {
     owner = NULL;
     slot = 0;
     owner_offset.x = 0.0f;
@@ -548,13 +546,13 @@ TBoss2TargetMine::TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index
     direction.z = 0.0f;
 }
 
-TBoss2TargetMine::~TBoss2TargetMine() {}
+TBoss2Mine2::~TBoss2Mine2() {}
 
-void TBoss2TargetMine::update_body_colliders() {
+void TBoss2Mine2::update_body_colliders() {
     bodies->offset.y = 1.0f + (body_center.y - position.y);
 }
 
-void TBoss2TargetMine::move_mine() {
+void TBoss2Mine2::move_mine() {
     if (is_alive(owner)) {
         VecCopy(&target_pos, &owner->position);
         vec3_add_to(&target_pos, &owner_offset);
@@ -562,7 +560,7 @@ void TBoss2TargetMine::move_mine() {
     }
 }
 
-void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
+void TBoss2Mine2::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     s32 angle;
     s32 heading;
     this->mine_flags |= FLAG_LAUNCH_REQUESTED;
@@ -595,7 +593,7 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
-void TBoss2TargetMine::state_launch(s32 reason) {
+void TBoss2Mine2::state_launch(s32 reason) {
     Vec to_target;
     f32 t;
     switch (reason) {
@@ -672,7 +670,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
     }
 }
 
-void TBoss2TargetMine::state_armed(s32 reason) {
+void TBoss2Mine2::state_armed(s32 reason) {
     Vec to_target;
     f32 s;
     switch (reason) {

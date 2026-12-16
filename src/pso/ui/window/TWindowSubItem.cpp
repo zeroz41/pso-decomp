@@ -29,7 +29,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/ui/city/TShopArmorListWindow.h"
 #include "pso/system/ControllerInput.h"
@@ -386,7 +386,7 @@ void TWindowSubItem::run_task() {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && is_usable(p) && TBattleProximitySound::create() != 0) {
+            if (p != 0 && is_usable(p) && TPlayerSonar::create() != 0) {
                 p->sonar_stock.consume(1);
                 this->state = STATE_OPEN_ITEM_LIST;
                 return;

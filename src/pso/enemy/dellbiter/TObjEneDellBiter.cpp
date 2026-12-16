@@ -47,7 +47,7 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/enemy/recon/TObjEneRecon.h"
 #include "pso/item/TItemData.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include <ginja/TextureState.h>
@@ -251,7 +251,7 @@ void TObjEneDellBiter::init_params() {
     rush_body = new TObjColli(NULL);
     init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);
-    saver = TAttackTraceStrip::create(0xFF5050FF, 0x80000080);
+    saver = TAttackTrace_Polygon::create(0xFF5050FF, 0x80000080);
     state_timer = 0;
     step = 0;
     drained_tp = 0;
@@ -1466,7 +1466,7 @@ void TObjEneDellBiter::step_demo_script(NJS_OBJECT *) {
 void TObjEneDellBiter::render() {
     s32 cam;
     s32 vis;
-    RenderFadeState *camera_fade;
+    TCloseUpAlpha *camera_fade;
     s32 draw;
     s32 i;
 

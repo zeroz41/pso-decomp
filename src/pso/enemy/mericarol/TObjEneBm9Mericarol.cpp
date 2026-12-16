@@ -19,7 +19,7 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/TextureState.h>
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -65,7 +65,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
-// inferred: the per-species colour the constructor gives its two TAttackTraceStrip effects.
+// inferred: the per-species colour the constructor gives its two TAttackTrace_Polygon effects.
 static const u32 mericarol_species_effect_colors[TObjEneBm9Mericarol::SPECIES_COUNT] = { 0xFFFD42E3, 0xFF39374B,
                                                                                          0xFFDEFB46 };
 
@@ -238,8 +238,8 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     species_index = get_species();
     reset_hp(mericarol_species_stats_params[species_index], mericarol_species_attack_params[species_index],
              mericarol_species_resistance_params[species_index]);
-    trails[0] = TAttackTraceStrip::create(0xA0303030, mericarol_species_effect_colors[species_index]);
-    trails[1] = TAttackTraceStrip::create(0xA0303030, mericarol_species_effect_colors[species_index]);
+    trails[0] = TAttackTrace_Polygon::create(0xA0303030, mericarol_species_effect_colors[species_index]);
+    trails[1] = TAttackTrace_Polygon::create(0xA0303030, mericarol_species_effect_colors[species_index]);
     add_target_attributes(0x12);
     movementParameters = &mericarol_movement_params;
     switch (get_species()) {
@@ -1172,7 +1172,7 @@ void TObjEneBm9Mericarol::update_particle_effect(NJS_OBJECT *) {
 
 void TObjEneBm9Mericarol::render() {
     s32 vis;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s16 saved;
     s32 detail;
     s32 cam;

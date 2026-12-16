@@ -78,7 +78,7 @@ struct NJS_OBJECT;
 #include "pso/boss/TBoss2LaserTracePtcl.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/boss/derolle/TBoss2BreakUp.h"
+#include "pso/boss/derolle/TBoss2BreakParts_Base.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
 
@@ -89,9 +89,9 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TBoss2Mine.h"
 #include "pso/system/ControllerInput.h"
 
-#include "pso/boss/derolle/TBoss2TargetMine.h"
+#include "pso/boss/derolle/TBoss2Mine2.h"
 
-#include "pso/boss/derolle/TBoss2FloorMine.h"
+#include "pso/boss/derolle/TBoss2Mine1.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
@@ -346,7 +346,7 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 #include <stddef.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/object/TSceneAmbientLight.h"
+#include "pso/object/TLightCnkSimpleMulti.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
@@ -354,7 +354,7 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 player_stats *TBoss2DeRolLe::battle_stats_params[1];
 ActorParamBlock *TBoss2DeRolLe::battle_resistance_params[1];
 TBoss2DeRolLeParams *de_rol_le_movement_params[1];
-BmlResource *boss2_derolle_resource;
+BmlResource *TBoss2DeRolLe_Define::model_archive;
 // derolle_capture_node_points's state while the body draws (derolle_begin_node_capture sets it up).
 s32 derolle_capture_node_index;
 s32 derolle_capture_position_index;
@@ -530,7 +530,7 @@ void TBoss2DeRolLe::load_resources() {
     } else {
         res = load_enemy_bml_resource(&boss2_derolle_bml_descriptor);
     }
-    boss2_derolle_resource = res;
+    TBoss2DeRolLe_Define::model_archive = res;
     derolle_capture_node_index = 0;
     derolle_capture_position_index = 0;
     derolle_capture_flags = 0;
@@ -565,7 +565,7 @@ void TBoss2DeRolLe::load_resources() {
         TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
-    res = boss2_derolle_resource;
+    res = TBoss2DeRolLe_Define::model_archive;
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
     for (i = 0; i < ARRAY_COUNT(derolle_segment_joint_node_offsets); i++) {
@@ -601,8 +601,8 @@ void TBoss2DeRolLe::load_resources() {
     p = &derolle_breakup_stub_nodes[ARRAY_COUNT(derolle_breakup_stub_nodes) - 1];
     p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE | NJD_EVAL_BREAK;
     p->child = 0;
-    TBoss2JointBreakUp::create_model();
-    TBoss2BodyBreakUp::create_model();
+    TBoss2BreakParts_Shell::create_model();
+    TBoss2BreakParts_Mask::create_model();
     TWindowCtrl::suppress_all_slots();
 }
 
@@ -611,14 +611,14 @@ TObjEnemy *TBoss2DeRolLe::create(EnemyPlacement *set_data) {
 }
 
 void TBoss2DeRolLe::reset_parts() {
-    TBoss2BodyBreakUp::free_model();
-    TBoss2JointBreakUp::free_model();
+    TBoss2BreakParts_Mask::free_model();
+    TBoss2BreakParts_Shell::free_model();
     TBoss2Fin::release_effect_table();
     TBoss2Mine::free_resources();
     TBoss2Tentacle::release_shared_model();
-    if (boss2_derolle_resource != NULL) {
-        delete boss2_derolle_resource;
-        boss2_derolle_resource = NULL;
+    if (TBoss2DeRolLe_Define::model_archive != NULL) {
+        delete TBoss2DeRolLe_Define::model_archive;
+        TBoss2DeRolLe_Define::model_archive = NULL;
     }
 }
 
@@ -644,12 +644,12 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
         }
     }
     init_position_vectors();
-    model = boss2_derolle_resource->models[2].model;
-    texlist = boss2_derolle_resource->models[2].texlist;
+    model = TBoss2DeRolLe_Define::model_archive->models[2].model;
+    texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     init_model(boss2_derolle_collision_bodies, 3);
     motion_flags = 0;
     set_action_table(boss2_derolle_action_table);
-    set_motion_list(boss2_derolle_resource->motions);
+    set_motion_list(TBoss2DeRolLe_Define::model_archive->motions);
     requested_action = MOTION_ENTER;
     set_animation(requested_action);
     set_requested_action(requested_action);
@@ -688,10 +688,10 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
                                     boss2_derolle_segment_color_targets[j]);
     }
     for (i = 0; i < ARRAY_COUNT(mines); i++) {
-        mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
+        mines[i] = new TBoss2Mine1(&part_group, id++, set++);
     }
     for (i = 0; i < ARRAY_COUNT(target_mines); i++) {
-        target_mines[i] = new TBoss2TargetMine(&part_group, id++, set++);
+        target_mines[i] = new TBoss2Mine2(&part_group, id++, set++);
     }
     fin = new TBoss2Fin(&part_group, &node_positions[1], &node_positions[10]);
     position_index = 0;
@@ -847,7 +847,7 @@ void TBoss2DeRolLe::run_task() {
     if (flags & FLAG_BODY_BREAKUP_REQUESTED) {
         state_flags = flags & ~FLAG_BODY_BREAKUP_REQUESTED;
         state_flags |= FLAG_BODY_BREAKUP_SPAWNED;
-        new TBoss2BodyBreakUp(this, node_matrices[0]);
+        new TBoss2BreakParts_Mask(this, node_matrices[0]);
     }
     if (is_online() && (debug_pad_active == 0)) {
         if (is_local_floor_leader()) {

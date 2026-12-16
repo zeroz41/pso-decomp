@@ -67,7 +67,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/render/model_render_state.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"

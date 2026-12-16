@@ -2,6 +2,7 @@
 #define PSO_BOSS_DRAGON_TOBJBOSS1CRATER_H
 
 #include "types.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/enemy/dd/TObjEneDD_Damage.h"
 
 class AreaAttackHistory;
@@ -9,7 +10,7 @@ class PointerBuffer;
 class TParticleCtrl;
 struct Vec;
 
-struct TObjBoss1Crater : public TObjEneDD_Damage {
+struct TObjBoss1Crater : public TObjEneDD_Damage, public TObjBoss1Common {
     TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos);
     virtual ~TObjBoss1Crater();
     virtual void area_attack_receive_direct(TObjAction *target, const f32 *recoil, DirectAttackPayload *attack);
@@ -39,9 +40,5 @@ void clear_boss1_crater_instances(void);
 s32 attack_target_list_count(PointerBuffer *buffer);
 // Drops entry index, moving the last entry into its place.
 void attack_target_list_remove(PointerBuffer *buffer, s32 index);
-
-// Frees what load_dragon_ground_assets loads: the arena texture list and the ground archive.
-void free_dragon_ground_assets(void);
-void load_dragon_ground_assets(void);
 
 #endif

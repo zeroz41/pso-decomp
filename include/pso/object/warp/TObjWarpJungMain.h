@@ -2,9 +2,10 @@
 #define PSO_OBJECT_WARP_TOBJWARPJUNGMAIN_H
 
 #include "types.h"
+#include "pso/object/warp/TObjWarpJungModel.h"
 #include "pso/object/warp/TObjAreaWarp.h"
 
-struct TObjWarpJungMain : public TObjAreaWarp {
+struct TObjWarpJungMain : public TObjAreaWarp, public TObjWarpJungModel {
     // Declared first: it is the key function, which puts __vt__16TObjWarpJungMain before
     // __vt__12TObjWarpJung in .data as in the original.
     virtual void close_menu();

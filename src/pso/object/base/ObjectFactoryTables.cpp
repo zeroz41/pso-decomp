@@ -241,10 +241,10 @@
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/TObjParticle.h"
 #include "pso/effect/TEF_LensFlare.h"
-#include "pso/object/TObjSeabedDolphin.h"
-#include "pso/object/TObjJungleKamome.h"
-#include "pso/object/TObjJungleBird.h"
-#include "pso/object/TObjJungleEbi.h"
+#include "pso/object/TObjPathDolphin.h"
+#include "pso/object/TObjPathKamome.h"
+#include "pso/object/TObjPathBird.h"
+#include "pso/object/TObjPathEbi.h"
 #include "pso/object/TObjLobbyPigeon.h"
 #include "pso/object/warp/Boss7TunnelAreaWarp.h"
 #include "pso/object/city/TObjCityElevator.h"
@@ -1448,7 +1448,7 @@ ObjectFactoryEntry object_factories_floor_23[65] = {
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
     { OBJECT_TYPE_BIWA_MUSHI, TOBiwaMushi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
     { OBJECT_TYPE_SWITCH_ATTACK, TOSwitchAttack::create, 250000.0f, 0 },
@@ -1505,8 +1505,8 @@ ObjectFactoryEntry object_factories_floor_24[67] = {
     { OBJECT_TYPE_CONTAINER_ANCIENT_01, TContainerAncient01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01R, TContainerAncient01R::create, 250000.0f, 0 },
     { OBJECT_TYPE_FISH, TObjFish::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_EBI, TObjJungleEbi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_BIRD, TObjJungleBird::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_EBI, TObjPathEbi::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_BIRD, TObjPathBird::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_SEABED_01, TOTrapSeabed01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_JUNG_ENEMY, TObjContainerJungEnemy::create, 250000.0f, 0 },
@@ -1517,7 +1517,7 @@ ObjectFactoryEntry object_factories_floor_24[67] = {
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
     { OBJECT_TYPE_BIWA_MUSHI, TOBiwaMushi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_JUNGLE_DESIGN, TOJungleDesign::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
@@ -1574,8 +1574,8 @@ ObjectFactoryEntry object_factories_floor_25[66] = {
     { OBJECT_TYPE_WARP_JUNG_MAIN, TObjWarpJungMain::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01, TContainerAncient01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01R, TContainerAncient01R::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_EBI, TObjJungleEbi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_BIRD, TObjJungleBird::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_EBI, TObjPathEbi::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_BIRD, TObjPathBird::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_SEABED_01, TOTrapSeabed01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_JUNG_ENEMY, TObjContainerJungEnemy::create, 250000.0f, 0 },
@@ -1586,7 +1586,7 @@ ObjectFactoryEntry object_factories_floor_25[66] = {
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
     { OBJECT_TYPE_BIWA_MUSHI, TOBiwaMushi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_JUNGLE_DESIGN, TOJungleDesign::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
@@ -1652,7 +1652,7 @@ ObjectFactoryEntry object_factories_floor_26[63] = {
     { OBJECT_TYPE_MAP_FORCE_WARP, TObjMapForceWarp::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_JUNGLE_DESIGN, TOJungleDesign::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
@@ -1710,8 +1710,8 @@ ObjectFactoryEntry object_factories_floor_27[66] = {
     { OBJECT_TYPE_CONTAINER_ANCIENT_01, TContainerAncient01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01R, TContainerAncient01R::create, 250000.0f, 0 },
     { OBJECT_TYPE_FISH, TObjFish::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_EBI, TObjJungleEbi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_BIRD, TObjJungleBird::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_EBI, TObjPathEbi::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_BIRD, TObjPathBird::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_SEABED_01, TOTrapSeabed01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_JUNG_ENEMY, TObjContainerJungEnemy::create, 250000.0f, 0 },
@@ -1721,7 +1721,7 @@ ObjectFactoryEntry object_factories_floor_27[66] = {
     { OBJECT_TYPE_MAP_FORCE_WARP, TObjMapForceWarp::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_JUNGLE_DESIGN, TOJungleDesign::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
@@ -1775,7 +1775,7 @@ ObjectFactoryEntry object_factories_floor_34[61] = {
     { OBJECT_TYPE_WARP_JUNG_MAIN, TObjWarpJungMain::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01R, TContainerAncient01R::create, 250000.0f, 0 },
     { OBJECT_TYPE_FISH, TObjFish::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_EBI, TObjJungleEbi::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_EBI, TObjPathEbi::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_SEABED_01, TOTrapSeabed01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_JUNG_ENEMY, TObjContainerJungEnemy::create, 250000.0f, 0 },
@@ -1834,8 +1834,8 @@ ObjectFactoryEntry object_factories_floor_35[64] = {
     { OBJECT_TYPE_KEY_JUNGLE_MAIN, TOKeyJungleMain::create, 250000.0f, 0 },
     { OBJECT_TYPE_WARP_JUNG_MAIN, TObjWarpJungMain::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ANCIENT_01R, TContainerAncient01R::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_EBI, TObjJungleEbi::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_BIRD, TObjJungleBird::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_EBI, TObjPathEbi::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_BIRD, TObjPathBird::create, 250000.0f, 0 },
     { OBJECT_TYPE_CAPSULE_LABO, TOCapsuleLabo::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_SEABED_01, TOTrapSeabed01::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_JUNG_ENEMY, TObjContainerJungEnemy::create, 250000.0f, 0 },
@@ -1845,7 +1845,7 @@ ObjectFactoryEntry object_factories_floor_35[64] = {
     { OBJECT_TYPE_WARP_BOSS, TObjWarpBoss::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_DAMAGE, TOTrapChainSawDamage::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_CHAIN_SAW_KEY, TOTrapChainSawKey::create, 250000.0f, 0 },
-    { OBJECT_TYPE_JUNGLE_KAMOME, TObjJungleKamome::create, 250000.0f, 0 },
+    { OBJECT_TYPE_JUNGLE_KAMOME, TObjPathKamome::create, 250000.0f, 0 },
     { OBJECT_TYPE_ATTACKABLE_COL, TOAttackableCol::create, 250000.0f, 0 },
     { OBJECT_TYPE_RADER_ICON, TObjRaderIcon::create, 250000.0f, 0 },
     { OBJECT_TYPE_SWITCH_ATTACK, TOSwitchAttack::create, 250000.0f, 0 },
@@ -1903,7 +1903,7 @@ ObjectFactoryEntry object_factories_floor_28[62] = {
     { OBJECT_TYPE_CONTAINER_ABE_ITEM, TObjContainerAbeItem::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ABE_ENEMY, TObjContainerAbeEnemy::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_ANCIENT_02R, TOTrapAncient02R::create, 250000.0f, 0 },
-    { OBJECT_TYPE_SEABED_DOLPHIN, TObjSeabedDolphin::create, 250000.0f, 0 },
+    { OBJECT_TYPE_SEABED_DOLPHIN, TObjPathDolphin::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_EXTRA, TObjLazerFenceExtra::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_4, TObjLazerFence4::create, 250000.0f, 0 },
     { OBJECT_TYPE_HEAL_GENERAL, TOHealGeneral::create, 250000.0f, 0 },
@@ -1968,7 +1968,7 @@ ObjectFactoryEntry object_factories_floor_29[62] = {
     { OBJECT_TYPE_CONTAINER_ABE_ITEM, TObjContainerAbeItem::create, 250000.0f, 0 },
     { OBJECT_TYPE_CONTAINER_ABE_ENEMY, TObjContainerAbeEnemy::create, 250000.0f, 0 },
     { OBJECT_TYPE_TRAP_ANCIENT_02R, TOTrapAncient02R::create, 250000.0f, 0 },
-    { OBJECT_TYPE_SEABED_DOLPHIN, TObjSeabedDolphin::create, 250000.0f, 0 },
+    { OBJECT_TYPE_SEABED_DOLPHIN, TObjPathDolphin::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_EXTRA, TObjLazerFenceExtra::create, 250000.0f, 0 },
     { OBJECT_TYPE_LAZER_FENCE_4, TObjLazerFence4::create, 250000.0f, 0 },
     { OBJECT_TYPE_HEAL_GENERAL, TOHealGeneral::create, 250000.0f, 0 },

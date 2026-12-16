@@ -25,7 +25,7 @@
 #include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
-#include "pso/camera/TLiveCameraView.h"
+#include "pso/camera/TFrameBufTask.h"
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
@@ -57,7 +57,7 @@ const char *live_camera_class_name = "TObjLiveCamera";
 const char *live_monitor_name = "TObjLiveMonitor";
 const char *live_monitor_small_name = "TObjLiveMonitorSmall";
 }
-// The id each camera slot passes to its TLiveCameraView.
+// The id each camera slot passes to its TFrameBufTask.
 const s32 live_camera_view_ids[2] = { 0xF44E8, 0xF44E9 };
 
 void reset_live_camera_ctrl_globals(void) {
@@ -112,7 +112,7 @@ TObjLiveCameraCtrl::TObjLiveCameraCtrl(TObject *parent) : TObject(parent) {
         target.y = 155.0f;
         target.z = -720.0f;
     }
-    view = new TLiveCameraView(tl_particlemodel, live_camera_view_ids[slot], &eye, &target, 0.5f);
+    view = new TFrameBufTask(tl_particlemodel, live_camera_view_ids[slot], &eye, &target, 0.5f);
 }
 
 TObjLiveCameraCtrl::~TObjLiveCameraCtrl() {

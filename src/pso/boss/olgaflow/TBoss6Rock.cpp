@@ -9,7 +9,7 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
-#include "pso/boss/TBoss6RockMarker.h"
+#include "pso/boss/TBoss6DrawTransRock.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
@@ -515,24 +515,24 @@ NJS_TEXLIST *TBoss6Rock::get_texture_list() {
     return boss6_rock_texture_list;
 }
 
-TBoss6RockMarker *TBoss6Rock::create() {
-    return new TBoss6RockMarker(tl_06);
+TBoss6DrawTransRock *TBoss6Rock::create() {
+    return new TBoss6DrawTransRock(tl_06);
 }
 
-TBoss6RockMarker::TBoss6RockMarker(TObject *parent) : TObject(parent) {
+TBoss6DrawTransRock::TBoss6DrawTransRock(TObject *parent) : TObject(parent) {
     enabled = 0;
 }
 
-TBoss6RockMarker::~TBoss6RockMarker() {}
+TBoss6DrawTransRock::~TBoss6DrawTransRock() {}
 
-void TBoss6RockMarker::run_task() {
+void TBoss6DrawTransRock::run_task() {
     if (!TBoss6Rock::is_active()) {
         enabled = 0;
         queue_destruction();
     }
 }
 
-void TBoss6RockMarker::render() {
+void TBoss6DrawTransRock::render() {
     if (enabled != 0 && boss6_sphere_blocks_player_view(&position, radius - 3.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
@@ -547,8 +547,8 @@ void TBoss6RockMarker::render() {
     }
 }
 
-void TBoss6RockMarker::set_target(s32 enabled, Vec *position, s32 *rotation, NJS_TEXLIST *texlist, NJS_OBJECT *model,
-                                  f32 radius) {
+void TBoss6DrawTransRock::set_target(s32 enabled, Vec *position, s32 *rotation, NJS_TEXLIST *texlist, NJS_OBJECT *model,
+                                     f32 radius) {
     this->enabled = enabled;
     if (this->enabled != 0) {
         VecCopy(&this->position, position);

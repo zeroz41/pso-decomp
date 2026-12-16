@@ -27,7 +27,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/enemy/morfos/TObjEneMorfosGroundShot.h"
+#include "pso/enemy/morfos/TObjEneMorfosLaser.h"
 #include "pso/system/task/TObject.h"
 #include "pso/render/TDarkAlpha.h"
 #include "pso/enemy/TAppearAlpha.h"
@@ -38,7 +38,7 @@
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/enemy/morfos/TObjEneMorfosArm.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/BmlResource.h"
@@ -791,7 +791,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
         case BEAM_STEP_SHOOT:
             if (this->is_passing_frame(6.0f)) {
                 play_sound_effect(0x4003AD24, &position, 0, 0);
-                new TObjEneMorfosGroundShot(node_points, (u16)(this->target_angle + ANGLE_DEGREES(180)), this);
+                new TObjEneMorfosLaser(node_points, (u16)(this->target_angle + ANGLE_DEGREES(180)), this);
                 step = BEAM_STEP_END_SHOT;
             }
             break;
@@ -936,7 +936,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case ROTATING_PROJECTILE_BURST_STEP_SHOOT:
             if (is_passing_frame(6.0f)) {
                 play_sound_effect(0x4003AD24, &position, 0, 0);
-                new TObjEneMorfosGroundShot(node_points, (u16)(rotation.y + ANGLE_DEGREES(180)), this);
+                new TObjEneMorfosLaser(node_points, (u16)(rotation.y + ANGLE_DEGREES(180)), this);
                 step = ROTATING_PROJECTILE_BURST_STEP_END_SHOT;
             }
             break;
@@ -1181,7 +1181,7 @@ void TObjEneMorfos::record_camera_path_point(NJS_OBJECT *) {
 
 void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     s32 vis;
-    RenderFadeState *part;
+    TCloseUpAlpha *part;
     part = &part_fades[idx];
     part->update();
     vis = part->updateFromCamera(&body_center);

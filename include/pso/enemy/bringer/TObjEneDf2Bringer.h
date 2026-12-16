@@ -3,14 +3,14 @@
 
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/render/TDarkAlpha.h"
 
 class AreaAttackHistory;
 struct BmlResource;
 class TObjEneDD_Damage;
 class TObjEneDf2Bringer_Eff_TpAbsorb1;
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 class TParticleCtrl;
 
 // The Bringer's tuning row (get_battle_movement_params(13)).
@@ -132,7 +132,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void update_if_in_band();
     s32 status_flags; // bit 0 hidden (init_enemy), 1 body fade, 2 no flinch, 3 hit since the emerge
     TDarkAlpha body_fade;
-    RenderFadeState renderFadeStates[4];
+    TCloseUpAlpha renderFadeStates[4];
     Vec node_points[4];         // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
     s32 twist_angle;            // turns toward the target within +-45 degrees; render rotates a node by it
     s32 stagger_timer;          // stagger_frames after a charge hit, counted down
@@ -143,7 +143,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     TObjEneDD_Damage *collider; // built over the Bringer's collision bodies
     AreaAttackHistory *attack_history;
     TObjEneDf2Bringer_Eff_TpAbsorb1 *shot_launcher;
-    TAttackTraceStrip *attack_trail;
+    TAttackTrace_Polygon *attack_trail;
     s32 texture_scroll;
     s32 step;
     s32 counter;

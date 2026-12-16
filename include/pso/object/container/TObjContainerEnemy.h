@@ -2,11 +2,12 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERENEMY_H
 
 #include "types.h"
+#include "pso/object/container/TContainer.h"
 #include "pso/object/container/TObjContainerBase.h"
 
 struct QuestObjectEntry;
 
-struct TObjContainerEnemy : public TObjContainerBase {
+struct TObjContainerEnemy : public TObjContainerBase, public TContainer {
     TObjContainerEnemy(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjContainerEnemy();
     virtual void debug_print_item_box_info();

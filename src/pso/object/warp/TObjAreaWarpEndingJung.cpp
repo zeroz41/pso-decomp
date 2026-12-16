@@ -21,7 +21,7 @@
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/technique/TTelepipeSelectField.h"
+#include "pso/technique/TTecLukerCol.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/object/warp/TObjWarpString.h"
 #include "pso/object/warp/TObjMapWarpForest.h"
@@ -220,7 +220,7 @@ TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli
     apply_object_set_data(set_data);
     warp_range = 10.0f;
     menu_window = NULL;
-    field_collider = new TTelepipeSelectField(&position, this, 1);
+    field_collider = new TTecLukerCol(&position, this, 1);
     user_client_id = NO_ENTITY_ID;
 }
 

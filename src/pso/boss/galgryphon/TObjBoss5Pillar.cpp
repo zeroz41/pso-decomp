@@ -1,4 +1,4 @@
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "types.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarDemo.h"
@@ -34,10 +34,10 @@ TObjBoss5Pillar::TObjBoss5Pillar(TObject *parent, Vec *pos) : TObject(parent) {
     this->frame_step = 1.0f;
     this->timer = 0;
     this->smoke = NULL;
-    this->models[0] = boss5_common_bml_resource->models[0].model;
-    this->models[1] = boss5_common_bml_resource->models[1].model;
-    this->motions[0] = boss5_common_bml_resource->motions[2].motion;
-    this->motions[1] = boss5_common_bml_resource->motions[3].motion;
+    this->models[0] = TObjBoss5Common::model_archive->models[0].model;
+    this->models[1] = TObjBoss5Common::model_archive->models[1].model;
+    this->motions[0] = TObjBoss5Common::model_archive->motions[2].motion;
+    this->motions[1] = TObjBoss5Common::model_archive->motions[3].motion;
 }
 
 TObjBoss5Pillar::~TObjBoss5Pillar() {
@@ -83,7 +83,7 @@ void TObjBoss5Pillar::run_task() {
 void TObjBoss5Pillar::render() {
     if (!is_any_teammate_in_state()) {
         push_matrix();
-        set_texture_list(boss5_common_texture_list);
+        set_texture_list(TObjBoss5Common::texture_list);
         post_translate_matrix(&this->position.x);
         if (this->state != STATE_DONE) {
             begin_pillar_smoke_node_capture(this->smoke);

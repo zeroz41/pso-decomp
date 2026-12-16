@@ -2,11 +2,12 @@
 #define PSO_OBJECT_CONTAINER_TOBJCONTAINERNOITEM_H
 
 #include "types.h"
+#include "pso/object/container/TContainer.h"
 #include "pso/object/container/TObjContainerBase.h"
 
 struct QuestObjectEntry;
 
-struct TObjContainerNoItem : public TObjContainerBase {
+struct TObjContainerNoItem : public TObjContainerBase, public TContainer {
     TObjContainerNoItem(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjContainerNoItem();
     virtual void draw_model();

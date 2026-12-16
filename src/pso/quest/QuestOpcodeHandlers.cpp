@@ -125,7 +125,7 @@
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/item/TItemList.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/camera/TCamFixModeEvt.h"
 #include "pso/system/TTokenList.h"
 #include "pso/system/TFadeOut.h"
@@ -152,7 +152,7 @@
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/chat/ShortMail.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/object/warp/TObjLaboMapWarp.h"
 #include "pso/boss/galgryphon/TBoss5GryphonDemo.h"
 #include "pso/ui/chat/TSymbolChatCapture.h"
@@ -181,7 +181,7 @@ __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f,
 
 QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
-    { qst_getargs_void, qst_op_ret },
+    { qst_getargs_void, qst_op_return },
     { qst_getargs_void, qst_op_sync },
     { qst_getargs_s32, qst_op_exit },
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_thread },
@@ -197,10 +197,10 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { 0, 0 },
     { 0, 0 },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_set },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_clear },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_clr },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_rev },
     { qst_getargs_u16, (QuestOpcodeHandler)qst_op_gset },
-    { qst_getargs_u16, (QuestOpcodeHandler)qst_op_gclear },
+    { qst_getargs_u16, (QuestOpcodeHandler)qst_op_gclr },
     { qst_getargs_u16, (QuestOpcodeHandler)qst_op_grev },
     { qst_getargs_u16_u8, (QuestOpcodeHandler)qst_op_glet },
     { qst_getargs_u16_u8, (QuestOpcodeHandler)qst_op_gget },
@@ -244,8 +244,8 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8_s32_u16, (QuestOpcodeHandler)qst_op_ujmpi_le },
     { qst_getargs_u8_u8_u16, (QuestOpcodeHandler)qst_op_jmp_le },
     { qst_getargs_u8_s32_u16, (QuestOpcodeHandler)qst_op_jmpi_le },
-    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_switch_jmp },
-    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_switch_call },
+    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_case_jmp },
+    { qst_getargs_u8_u8_u16ptr, (QuestOpcodeHandler)qst_op_case_call },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_stack_push },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_stack_pop },
     { qst_getargs_u8_s32, (QuestOpcodeHandler)qst_op_stack_pushm },
@@ -260,8 +260,8 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_arg_pusho },
     { qst_getargs_cstring, (QuestOpcodeHandler)qst_op_arg_pushs },
     { 0, 0 },
-    { qst_getargs_void_reset, qst_op_message },
-    { qst_getargs_void_reset, qst_op_list },
+    { qst_getargs_void_reset, qst_op_mes },
+    { qst_getargs_void_reset, qst_op_select },
     { qst_getargs_void, qst_op_fadein },
     { qst_getargs_void, qst_op_fadeout },
     { qst_getargs_void_reset, qst_op_se },
@@ -270,44 +270,44 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { 0, 0 },
     { 0, 0 },
     { 0, 0 },
-    { qst_getargs_void_reset, qst_op_window_msg },
+    { qst_getargs_void_reset, qst_op_window },
     { qst_getargs_void_reset, qst_op_add_msg },
-    { qst_getargs_void, qst_op_mesend },
+    { qst_getargs_void, qst_op_mend },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_gettime },
     { qst_getargs_void, qst_op_winend },
     { 0, 0 },
-    { qst_getargs_void_reset, qst_op_npc_crt },
-    { qst_getargs_void_reset, qst_op_npc_stop },
-    { qst_getargs_void_reset, qst_op_npc_play },
-    { qst_getargs_void_reset, qst_op_npc_kill },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_npc_nont },
-    { qst_getargs_void, (QuestOpcodeHandler)qst_op_npc_talk },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crp },
+    { qst_getargs_void_reset, qst_op_apc_crt },
+    { qst_getargs_void_reset, qst_op_apc_stop },
+    { qst_getargs_void_reset, qst_op_apc_play },
+    { qst_getargs_void_reset, qst_op_apc_kill },
+    { qst_getargs_void, (QuestOpcodeHandler)qst_op_apc_nont },
+    { qst_getargs_void, (QuestOpcodeHandler)qst_op_apc_talk },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_crp },
     { 0, 0 },
-    { qst_getargs_void_reset, qst_op_create_pipe },
+    { qst_getargs_void_reset, qst_op_luker_crt },
     { qst_getargs_void_reset, qst_op_p_hpstat },
     { qst_getargs_void_reset, qst_op_p_dead },
-    { qst_getargs_void, qst_op_p_disablewarp },
-    { qst_getargs_void, qst_op_p_enablewarp },
+    { qst_getargs_void, qst_op_p_nowrp },
+    { qst_getargs_void, qst_op_p_wrp },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_p_move },
     { qst_getargs_void_reset, qst_op_p_look },
     { 0, 0 },
-    { qst_getargs_void, qst_op_p_action_disable },
-    { qst_getargs_void, qst_op_p_action_enable },
-    { qst_getargs_void_reset, qst_op_disable_movement1 },
-    { qst_getargs_void_reset, qst_op_enable_movement1 },
+    { qst_getargs_void, qst_op_npl_stop },
+    { qst_getargs_void, qst_op_npl_play },
+    { qst_getargs_void_reset, qst_op_p_nonpad },
+    { qst_getargs_void_reset, qst_op_p_pad },
     { qst_getargs_void, qst_op_p_noncol },
     { qst_getargs_void, qst_op_p_col },
     { qst_getargs_void_reset, qst_op_p_setpos },
-    { qst_getargs_void, qst_op_p_return_guild },
+    { qst_getargs_void, qst_op_p_return_hunter },
     { qst_getargs_void_reset, qst_op_p_talk_guild },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_talk_pl },
-    { qst_getargs_void_reset, qst_op_npc_talk_kill },
-    { qst_getargs_void_reset, qst_op_npc_crtpk },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crppk },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crptalk },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_talk_pl },
+    { qst_getargs_void_reset, qst_op_apc_talk_kill },
+    { qst_getargs_void_reset, qst_op_apc_crtpk },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_crppk },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_crptalk },
     { qst_getargs_void_reset, qst_op_p_look_at },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crp_id },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_crp_id },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_cam_quake },
     { qst_getargs_void, qst_op_cam_adj },
     { qst_getargs_void, qst_op_cam_zmin },
@@ -315,25 +315,25 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_cam_pan },
     { qst_getargs_void, qst_op_nop_85 },
     { qst_getargs_void, qst_op_nop_86 },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_pos_pipe },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_luker_pos },
     { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_if_zone_clear },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_chk_ene_num },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_unhide_obj },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_unhide_ene },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_at_coords_call },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_at_coords_talk },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_coords_call },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_col_npcinr },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_col_plin },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_col_plina },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_col_apcin },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_col_apcinr },
     { qst_getargs_void_reset, qst_op_switch_on },
     { qst_getargs_void_reset, qst_op_switch_off },
     { qst_getargs_void_reset, qst_op_playbgm_epi },
     { qst_getargs_void_reset, qst_op_set_mainwarp },
     { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_set_obj_param },
-    { qst_getargs_void_reset, qst_op_set_floor_handler },
-    { qst_getargs_void_reset, qst_op_clr_floor_handler },
+    { qst_getargs_void_reset, qst_op_set_stgevent },
+    { qst_getargs_void_reset, qst_op_clr_stgevent },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_check_npc_straggle },
-    { qst_getargs_void, qst_op_hud_hide },
-    { qst_getargs_void, qst_op_hud_show },
+    { qst_getargs_void, qst_op_win_hide },
+    { qst_getargs_void, qst_op_win_show },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_cine_enable },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_cine_disable },
     { 0, 0 },
@@ -359,13 +359,13 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void_reset, qst_op_pl_add_meseta },
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_thread_stg },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_del_obj_param },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_item_create },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_item_create2 },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_item_delete },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_item_delete2 },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_item_check },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_add_item },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_add_item2 },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_sub_item },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_sub_item2 },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_chk_item },
     { qst_getargs_void_reset, qst_op_setevt },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_difficulty_level_v1 },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_gamelv },
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_set_qt_exit },
     { qst_getargs_void, qst_op_clr_qt_exit },
     { qst_getargs_cstring, qst_op_nop_BC },
@@ -373,50 +373,50 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { 0, 0 },
     { 0, 0 },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_particle },
-    { qst_getargs_void_reset, qst_op_npc_text },
-    { qst_getargs_void, qst_op_npc_chkwarp },
+    { qst_getargs_void_reset, qst_op_apc_lang },
+    { qst_getargs_void, qst_op_apc_chkwarp },
     { qst_getargs_void, qst_op_pl_pkoff },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_map_designate },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_scene_setting },
     { qst_getargs_void, qst_op_masterkey_on },
     { qst_getargs_void, qst_op_masterkey_off },
-    { qst_getargs_void, qst_op_show_timer },
+    { qst_getargs_void, qst_op_window_time },
     { qst_getargs_void, qst_op_winend_time },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_winset_time },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_getmtime },
     { qst_getargs_void_reset, qst_op_set_quest_board_handler },
     { qst_getargs_void_reset, qst_op_clear_quest_board_handler },
     { qst_getargs_u8, (QuestOpcodeHandler)qst_op_particle_id },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_npc_crptalk_id },
-    { qst_getargs_void, qst_op_npc_text_clear_all },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_apc_crptalk_id },
+    { qst_getargs_void, qst_op_apc_lang_clean },
     { qst_getargs_void, qst_op_pl_pkon },
-    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_find_inventory_item_ex },
+    { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_pl_chk_item2 },
     { qst_getargs_void, qst_op_enable_mainmenu },
     { qst_getargs_void, qst_op_disable_mainmenu },
     { qst_getargs_void, qst_op_start_battlebgm },
     { qst_getargs_void, qst_op_end_battlebgm },
-    { qst_getargs_void_reset, qst_op_disp_msg_qb },
-    { qst_getargs_void, qst_op_close_msg_qb },
+    { qst_getargs_void_reset, qst_op_window_board },
+    { qst_getargs_void, qst_op_winend_board },
     { qst_getargs_void_reset, qst_op_set_eventflag },
     { qst_getargs_void_reset, qst_op_sync_register },
     { qst_getargs_void, qst_op_set_returnhunter },
     { qst_getargs_void, qst_op_set_returncity },
     { qst_getargs_void, qst_op_load_pvr },
     { qst_getargs_void, qst_op_load_midi },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_delete_bank_item },
-    { qst_getargs_void_reset, qst_op_npc_param },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_del_item_chkroom },
+    { qst_getargs_void_reset, qst_op_apc_param },
     { qst_getargs_void, qst_op_pad_dragon },
-    { qst_getargs_void_reset, qst_op_clear_mainwarp },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_pcam_param },
+    { qst_getargs_void_reset, qst_op_clr_mainwarp },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_cam_param },
     { qst_getargs_void_reset, qst_op_start_setevt },
     { qst_getargs_void, (QuestOpcodeHandler)qst_op_warp_on },
     { qst_getargs_void, qst_op_warp_off },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_client_id },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_leader_id },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_netnumber },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_get_servernumber },
     { qst_getargs_void_reset, qst_op_set_eventflag2 },
     { qst_getargs_u8_u8, (QuestOpcodeHandler)qst_op_mod },
     { qst_getargs_u8_s32, (QuestOpcodeHandler)qst_op_modi },
     { qst_getargs_void_reset, qst_op_set_bgm },
-    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_update_switch_flag },
+    { qst_getargs_u8, (QuestOpcodeHandler)qst_op_sw_send },
     { qst_getargs_void, qst_op_create_bgmctrl },
     { qst_getargs_void_reset, qst_op_pl_add_meseta2 },
     { qst_getargs_void_reset, qst_op_sync_register },
@@ -1612,7 +1612,7 @@ void qst_getargs_u16_u8(s32 op) {
 
 void qst_op_nop(void) {}
 
-void qst_op_ret(void) {
+void qst_op_return(void) {
     u32 nested = qst_call_stack_depth > 0;
     if (nested) {
         qst_pc = qst_call_stack_pop();
@@ -1666,7 +1666,7 @@ void qst_op_set(u8 reg) {
     qst_registers[reg].i = 1;
 }
 
-void qst_op_clear(u8 reg) {
+void qst_op_clr(u8 reg) {
     qst_registers[reg].i = 0;
 }
 
@@ -1678,7 +1678,7 @@ void qst_op_gset(u16 flag) {
     set_story_flag_or_send_quest_flag(flag);
 }
 
-void qst_op_gclear(u16 flag) {
+void qst_op_gclr(u16 flag) {
     clear_story_flag(flag);
 }
 
@@ -1923,7 +1923,7 @@ void qst_op_jmpi_le(u8 reg, s32 value, u16 label) {
     }
 }
 
-void qst_op_switch_jmp(u8 reg, u8 count, u16 *labels) {
+void qst_op_case_jmp(u8 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[reg].i;
     if ((case_index < count) && (case_index >= 0)) {
@@ -1931,7 +1931,7 @@ void qst_op_switch_jmp(u8 reg, u8 count, u16 *labels) {
     }
 }
 
-void qst_op_switch_call(u8 reg, u8 count, u16 *labels) {
+void qst_op_case_call(u8 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[reg].i;
     if ((case_index < count) && (case_index >= 0)) {
@@ -1962,7 +1962,7 @@ void qst_op_stack_popm(u8 regs, s32 count) {
     }
 }
 
-void qst_op_message(void) {
+void qst_op_mes(void) {
     s32 speaker = qst_args[0].i;
     const char *text = qst_args[1].str;
     s32 first;
@@ -2001,7 +2001,7 @@ void qst_op_message(void) {
     }
 }
 
-void qst_op_list(void) {
+void qst_op_select(void) {
     char *text;
     TTokenList *list;
     u8 idx;
@@ -2048,7 +2048,7 @@ void qst_op_bgm(void) {
     play_cue_stream_file(qst_bgm_filename_table[qst_args[0].i]);
 }
 
-void qst_op_window_msg(void) {
+void qst_op_window(void) {
     const char *text;
     TWindowMessageQuest *window;
     text = qst_args[0].str;
@@ -2065,7 +2065,7 @@ void qst_op_window_msg(void) {
     TWindowCtrl::set_close_flag();
 }
 
-void qst_op_disp_msg_qb(void) {
+void qst_op_window_board(void) {
     const char *text = qst_args[0].str;
     NJS_POINT2 size = qb_message_window_size[0];
     if (qst_message_window_qb != 0) {
@@ -2078,7 +2078,7 @@ void qst_op_disp_msg_qb(void) {
     qst_suspend_reason = QST_WAIT_MESSAGE_QB;
 }
 
-void qst_op_close_msg_qb(void) {
+void qst_op_winend_board(void) {
     if (qst_message_window_qb != NULL) {
         qst_message_window_qb->close();
         qst_message_window_qb = NULL;
@@ -2099,10 +2099,10 @@ void qst_op_add_msg(void) {
     }
     qst_args[1].str = text;
     qst_args[0].i = qst_message_speaker;
-    qst_op_message();
+    qst_op_mes();
 }
 
-void qst_op_mesend(void) {
+void qst_op_mend(void) {
     s32 id;
     TObjAction *p;
     s32 start;
@@ -2148,13 +2148,13 @@ void qst_op_winend(void) {
     TWindowCtrl::clear_flag_2();
 }
 
-void qst_op_npc_crt(void) {
+void qst_op_apc_crt(void) {
     TLobby::free_luker_object();
     send_npc_create((u16)qst_args[0].i, qst_args[1].i);
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_param() {
+void qst_op_apc_param() {
     TNpcPlayer::AiParams s;
     u8 i;
     TechniqueFlags flags;
@@ -2206,7 +2206,7 @@ void qst_op_npc_param() {
     s.copy_entry_by_index(arg);
 }
 
-void qst_op_npc_crtpk(void) {
+void qst_op_apc_crtpk(void) {
     s32 a = qst_args[0].i;
     s32 b = qst_args[1].i;
     TLobby::free_luker_object();
@@ -2214,7 +2214,7 @@ void qst_op_npc_crtpk(void) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_crppk(u8 regs) {
+void qst_op_apc_crppk(u8 regs) {
     Vec v;
     s32 angle;
     s32 a;
@@ -2235,7 +2235,7 @@ void qst_op_npc_crppk(u8 regs) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_crptalk(u8 first) {
+void qst_op_apc_crptalk(u8 first) {
     Vec pos;
     TObjPlayer *player;
     int heading;
@@ -2264,7 +2264,7 @@ void qst_op_npc_crptalk(u8 first) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_crptalk_id(u8 first) {
+void qst_op_apc_crptalk_id(u8 first) {
     Vec pos;
     TObjPlayer *player;
     int heading;
@@ -2295,7 +2295,7 @@ void qst_op_npc_crptalk_id(u8 first) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_crp(u8 first) {
+void qst_op_apc_crp(u8 first) {
     Vec pos;
     int heading;
     int leader;
@@ -2313,7 +2313,7 @@ void qst_op_npc_crp(u8 first) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_crp_id(u8 first) {
+void qst_op_apc_crp_id(u8 first) {
     Vec pos;
     int heading;
     int leader;
@@ -2333,11 +2333,11 @@ void qst_op_npc_crp_id(u8 first) {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_stop(void) {
+void qst_op_apc_stop(void) {
     send_npc_stop_6x69((u16)qst_args[0].i);
 }
 
-void qst_op_npc_play(void) {
+void qst_op_apc_play(void) {
     send_npc_control_6x69((u16)qst_args[0].i);
 }
 
@@ -2374,23 +2374,23 @@ void qst_op_cam_adj(void) {
     request_follow_camera_recenter();
 }
 
-void qst_op_npc_kill(void) {
+void qst_op_apc_kill(void) {
     quest_remove_npc_player((u16)qst_args[0].i);
 }
 
-void qst_op_npc_nont(void) {
+void qst_op_apc_nont(void) {
     disable_partner_chatter();
 }
 
-void qst_op_npc_talk(void) {
+void qst_op_apc_talk(void) {
     enable_partner_chatter();
 }
 
-void qst_op_disable_movement1(void) {
+void qst_op_p_nonpad(void) {
     play_effect((u16)qst_args[0].i);
 }
 
-void qst_op_enable_movement1(void) {
+void qst_op_p_pad(void) {
     send_code_45_to_player((u16)qst_args[0].i);
 }
 
@@ -2613,12 +2613,12 @@ void qst_op_p_dead(void) {
     qst_registers[dest_reg].i = 0;
 }
 
-void qst_op_p_disablewarp(void) {
+void qst_op_p_nowrp(void) {
     TTecLuker::apply_all_players();
     TObjPlayer::foreach_player(disable_player_warp);
 }
 
-void qst_op_p_enablewarp(void) {
+void qst_op_p_wrp(void) {
     TObjPlayer::foreach_player(enable_player_warp);
 }
 
@@ -2642,11 +2642,11 @@ void qst_op_p_setpos(void) {
     }
 }
 
-void qst_op_create_pipe(void) {
+void qst_op_luker_crt(void) {
     create_quest_telepipe_for_client((u16)qst_args[0].i);
 }
 
-void qst_op_pos_pipe(u8 regs) {
+void qst_op_luker_pos(u8 regs) {
     s32 i = regs;
     Vec point;
 
@@ -2656,7 +2656,7 @@ void qst_op_pos_pipe(u8 regs) {
     TTecLuker::create_for_player((int)(u16)qst_registers[i].i, &point);
 }
 
-void qst_op_p_action_disable(void) {
+void qst_op_npl_stop(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->disable_action_input();
@@ -2664,7 +2664,7 @@ void qst_op_p_action_disable(void) {
     }
 }
 
-void qst_op_p_action_enable(void) {
+void qst_op_npl_play(void) {
     TObjPlayer *player;
 
     player = get_player_by_client_id(local_client_id);
@@ -2708,7 +2708,7 @@ void qst_op_gettime(u8 reg) {
     qst_registers[reg].i = seconds;
 }
 
-void qst_op_at_coords_call(u8 regs) {
+void qst_op_col_plin(u8 regs) {
     ObjectSetData set;
     u8 first;
 
@@ -2722,7 +2722,7 @@ void qst_op_at_coords_call(u8 regs) {
     create_quest_col(&set, &qst_registers[first].i);
 }
 
-void qst_op_at_coords_talk(u8 regs) {
+void qst_op_col_plina(u8 regs) {
     ObjectSetData set;
     u8 first;
 
@@ -2736,7 +2736,7 @@ void qst_op_at_coords_talk(u8 regs) {
     create_quest_col_a(&set, &qst_registers[first].i);
 }
 
-void qst_op_npc_coords_call(u8 regs) {
+void qst_op_col_apcin(u8 regs) {
     ObjectSetData set;
     u8 first;
 
@@ -2750,7 +2750,7 @@ void qst_op_npc_coords_call(u8 regs) {
     create_quest_col_apc(&set, &qst_registers[first].i);
 }
 
-void qst_op_col_npcinr(u8 regs) {
+void qst_op_col_apcinr(u8 regs) {
     ObjectSetData set;
     u8 first;
 
@@ -2800,7 +2800,7 @@ void qst_op_check_npc_straggle(u8 i) {
     }
 }
 
-void qst_op_npc_chkwarp() {
+void qst_op_apc_chkwarp() {
     send_quest_collision_warp();
 }
 
@@ -2812,12 +2812,12 @@ void qst_op_pl_pkon(void) {
     enable_pk_mode_for_all_players();
 }
 
-void qst_op_hud_hide(void) {
+void qst_op_win_hide(void) {
     TWindowCtrl::suppress_slot(local_client_id);
     TRaderMapCore::hide_radar();
 }
 
-void qst_op_hud_show(void) {
+void qst_op_win_show(void) {
     TWindowCtrl::unsuppress_slot(local_client_id);
     TRaderMapCore::show_radar();
 }
@@ -2846,7 +2846,7 @@ void qst_op_nop_A0_debug(void) {
     delete fields;
 }
 
-void qst_op_npc_text() {
+void qst_op_apc_lang() {
     set_partner_common_remark(qst_args[0].i, qst_args[1].str);
 }
 
@@ -2862,11 +2862,11 @@ void qst_op_load_midi() {
     TLobby::clear_quest_vm_flag();
 }
 
-void qst_op_npc_text_clear_all() {
+void qst_op_apc_lang_clean() {
     clear_partner_dialogue_flags();
 }
 
-void qst_op_p_return_guild(void) {
+void qst_op_p_return_hunter(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->prepare_guild_return(0);
@@ -2880,7 +2880,7 @@ void qst_op_p_talk_guild(void) {
     }
 }
 
-void qst_op_npc_talk_pl(u8 regs) {
+void qst_op_apc_talk_pl(u8 regs) {
     s32 i;
     ObjectSetData set;
 
@@ -2897,7 +2897,7 @@ void qst_op_npc_talk_pl(u8 regs) {
     create_npc(&set);
 }
 
-void qst_op_npc_talk_kill(void) {
+void qst_op_apc_talk_kill(void) {
     set_npc_proximity_target_id(qst_args[0].i);
 }
 
@@ -2924,7 +2924,7 @@ void qst_op_set_mainwarp(void) {
     TObjDoor::set_main_warp_id(main_warp_id);
 }
 
-void qst_op_clear_mainwarp() {
+void qst_op_clr_mainwarp() {
     TObjCityMainWarp::clear_active_bit(qst_args[0].i);
 }
 
@@ -2932,7 +2932,7 @@ void qst_op_clear_mainwarp_all() {
     clear_enabled_main_warps();
 }
 
-void qst_op_pcam_param(u8 regs) {
+void qst_op_cam_param(u8 regs) {
     s32 i = regs;
     Vec a;
     Vec b;
@@ -2946,11 +2946,11 @@ void qst_op_pcam_param(u8 regs) {
     request_follow_camera_offsets(&a, &b, CAMERA_ALL_VIEWS);
 }
 
-void qst_op_set_floor_handler(void) {
+void qst_op_set_stgevent(void) {
     TQuestThread::set_floor_handler(qst_args[0].i, (u16)qst_args[1].i);
 }
 
-void qst_op_clr_floor_handler(void) {
+void qst_op_clr_stgevent(void) {
     TQuestThread::clear_floor_handler(qst_args[0].i);
 }
 
@@ -3003,7 +3003,7 @@ void qst_op_del_obj_param(u8 reg) {
     TQuestColCtrl::delete_by_param(qst_registers[reg].i);
 }
 
-void qst_op_item_create(u8 regs, u8 dst) {
+void qst_op_pl_add_item(u8 regs, u8 dst) {
     TItemData item;
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
@@ -3024,7 +3024,7 @@ void qst_op_item_create(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_item_create2(u8 regs, u8 dst) {
+void qst_op_pl_add_item2(u8 regs, u8 dst) {
     TItemData item;
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
@@ -3054,7 +3054,7 @@ void qst_op_item_create2(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_item_delete(u8 src, u8 dst) {
+void qst_op_pl_sub_item(u8 src, u8 dst) {
     TItemData item;
     TObjPlayer *player;
     TItemList *slot;
@@ -3093,7 +3093,7 @@ void qst_op_item_delete(u8 src, u8 dst) {
     qst_registers[dst].i = -1;
 }
 
-void qst_op_item_delete2(u8 src, u8 dst) {
+void qst_op_pl_sub_item2(u8 src, u8 dst) {
     TItemData item;
     TObjPlayer *player;
     TItemList *slot;
@@ -3136,7 +3136,7 @@ void qst_op_item_delete2(u8 src, u8 dst) {
     qst_registers[dst].i = -1;
 }
 
-void qst_op_item_check(u8 first, u8 destination) {
+void qst_op_pl_chk_item(u8 first, u8 destination) {
     TItemData item;
     TObjPlayer *player;
     TItemList *slot;
@@ -3163,7 +3163,7 @@ void qst_op_item_check(u8 first, u8 destination) {
     qst_registers[destination].i = -1;
 }
 
-void qst_op_find_inventory_item_ex(u8 regs, u8 dst) {
+void qst_op_pl_chk_item2(u8 regs, u8 dst) {
     TItemData item;
     TObjPlayer *player;
     TItemList *slot;
@@ -3191,7 +3191,7 @@ void qst_op_find_inventory_item_ex(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_map_designate(u8 first) {
+void qst_op_scene_setting(u8 first) {
     s32 floor = qst_registers[first++].i;
     s16 mode = qst_registers[first++].i;
     s32 terrain = qst_registers[first++].i;
@@ -3209,7 +3209,7 @@ void qst_op_masterkey_off() {
     TObjDoor::reset_instance();
 }
 
-void qst_op_show_timer(void) {
+void qst_op_window_time(void) {
     TWindowCtrl::create_alt_timer();
 }
 
@@ -3253,7 +3253,7 @@ void qst_op_setevt(void) {
     pkt.send();
 }
 
-void qst_op_get_difficulty_level_v1(u8 reg) {
+void qst_op_get_gamelv(u8 reg) {
     s32 difficulty;
     difficulty = game_difficulty_selection;
     if (difficulty < 0) {
@@ -3365,7 +3365,7 @@ void qst_op_set_returncity() {
     }
 }
 
-void qst_op_delete_bank_item(u8 regs, u8 dst) {
+void qst_op_del_item_chkroom(u8 regs, u8 dst) {
     TItemData item;
     item.init();
     item.data1.data_u8[0] = qst_registers[(u8)regs++].i;
@@ -3405,15 +3405,15 @@ void qst_op_warp_off() {
     disable_quest_warp();
 }
 
-void qst_op_get_client_id(u8 reg) {
+void qst_op_get_netnumber(u8 reg) {
     qst_registers[reg].i = local_client_id;
 }
 
-void qst_op_get_leader_id(u8 reg) {
+void qst_op_get_servernumber(u8 reg) {
     qst_registers[reg].i = designated_client_id;
 }
 
-void qst_op_update_switch_flag(u8 regs) {
+void qst_op_sw_send(u8 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
     pkt.client_id = 0;

@@ -1,5 +1,5 @@
 // The card weapons.
-#include "pso/weapon/TItemWeaponCard.h"
+#include "pso/weapon/TItemWpnCard.h"
 #include "types.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/item/TItemEquipBase.h"
@@ -33,9 +33,9 @@ struct VecWords {
     s32 c;
 };
 
-TItemWeaponCard::~TItemWeaponCard() {}
+TItemWpnCard::~TItemWpnCard() {}
 
-TItemWeaponHitogata::~TItemWeaponHitogata() {}
+TItemWpnCardHitogata::~TItemWpnCardHitogata() {}
 
 TItemWeaponDancingHitogata::~TItemWeaponDancingHitogata() {}
 
@@ -43,11 +43,11 @@ TItemWeaponAmoreRose::~TItemWeaponAmoreRose() {}
 
 TItemWeaponSectionIdCard::~TItemWeaponSectionIdCard() {}
 
-TItemWeaponMahu::~TItemWeaponMahu() {}
+TItemWpnCardMafu::~TItemWpnCardMafu() {}
 
-TItemWeaponTalis::~TItemWeaponTalis() {}
+TItemWpnCardTaris::~TItemWpnCardTaris() {}
 
-TItem *TItemWeaponCard::create(TItemData *item) {
+TItem *TItemWpnCard::create(TItemData *item) {
     if (item != NULL) {
         switch (item->data1.data_u8[1]) {
         case WEAPON_GROUP_TALIS:
@@ -55,9 +55,9 @@ TItem *TItemWeaponCard::create(TItemData *item) {
             case 0:
                 break;
             case 1:
-                return new TItemWeaponMahu(tl_05, item);
+                return new TItemWpnCardMafu(tl_05, item);
             case 2:
-                return new TItemWeaponHitogata(tl_05, item);
+                return new TItemWpnCardHitogata(tl_05, item);
             case 3:
                 return new TItemWeaponDancingHitogata(tl_05, item);
             }
@@ -69,12 +69,12 @@ TItem *TItemWeaponCard::create(TItemData *item) {
         case WEAPON_GROUP_GAL_WIND:
             return new TItemWeaponGalWind(tl_05, item);
         }
-        return new TItemWeaponTalis(tl_05, item);
+        return new TItemWpnCardTaris(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponCard::TItemWeaponCard(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnCard::TItemWpnCard(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     fan_flags = 0;
     effect_id = 445;
@@ -83,13 +83,13 @@ TItemWeaponCard::TItemWeaponCard(TObject *parent, TItemData *item) : TItemWeapon
     effect_scale = 4.0f;
 }
 
-void TItemWeaponCard::draw_held_model() {
+void TItemWpnCard::draw_held_model() {
     if (!test_weapon_flags(WEAPON_FLAG_ACTION_DONE)) {
         draw_weapon_model();
     }
 }
 
-void TItemWeaponCard::transform_model_node() {
+void TItemWpnCard::transform_model_node() {
     if (get_model_node_counter() == 0) {
         NJS_POINT3 offset = { 0.0f, 0.0f, 0.5f };
         post_translate_matrix(&offset.x);
@@ -107,7 +107,7 @@ void TItemWeaponCard::transform_model_node() {
     }
 }
 
-void TItemWeaponCard::emit_marker_effects() {
+void TItemWpnCard::emit_marker_effects() {
     Vec pos;
     owner->get_anim_node_position(48, &pos);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
@@ -120,13 +120,13 @@ void TItemWeaponCard::emit_marker_effects() {
     spawn_throw_effect(&pos);
 }
 
-void TItemWeaponCard::spawn_throw_effect(Vec *pos) {
+void TItemWpnCard::spawn_throw_effect(Vec *pos) {
     if (get_attack_stage() == 0) {
         TItemEffCane::create(tl_05, this, -1, effect_id);
     }
 }
 
-void TItemWeaponCard::update_weapon() {
+void TItemWpnCard::update_weapon() {
     if (get_attack_stage() == 2) {
         fan_flags |= 1;
     } else {
@@ -134,7 +134,7 @@ void TItemWeaponCard::update_weapon() {
     }
 }
 
-void TItemWeaponCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+void TItemWpnCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->scale = effect_scale;
     desc->spin[2] = ANGLE_DEGREES(270);
     desc->flags |= ATTACK_COL_FLAG_STAR_LIGHT;
@@ -186,28 +186,27 @@ void spawn_hitogata_particle(Vec *pos) {
     }
 }
 
-TItemWeaponTalis::TItemWeaponTalis(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWpnCardTaris::TItemWpnCardTaris(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_scale = 5.0f;
 }
 
-TItemWeaponMahu::TItemWeaponMahu(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWpnCardMafu::TItemWpnCardMafu(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_id = 341;
     wall_effect = start_red_wall_card;
     hit_effect = create_aux_object;
 }
 
-TItemWeaponHitogata::TItemWeaponHitogata(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWpnCardHitogata::TItemWpnCardHitogata(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_id = 447;
     wall_effect = alloc_and_init;
     hit_effect = create_and_init_effect;
 }
 
-void TItemWeaponHitogata::spawn_throw_effect(Vec *pos) {
+void TItemWpnCardHitogata::spawn_throw_effect(Vec *pos) {
     spawn_hitogata_particle(pos);
 }
 
-TItemWeaponDancingHitogata::TItemWeaponDancingHitogata(TObject *parent, TItemData *item)
-    : TItemWeaponCard(parent, item) {
+TItemWeaponDancingHitogata::TItemWeaponDancingHitogata(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     s32 i;
     Vec *origin;
     orbit_timer = 0;
@@ -340,11 +339,11 @@ void TItemWeaponDancingHitogata::spawn_throw_effect(Vec *pos) {
 }
 
 void TItemWeaponDancingHitogata::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    TItemWeaponCard::init_weapon_effect_descriptor(desc);
+    TItemWpnCard::init_weapon_effect_descriptor(desc);
     desc->speed = 5.0f;
 }
 
-TItemWeaponSectionIdCard::TItemWeaponSectionIdCard(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWeaponSectionIdCard::TItemWeaponSectionIdCard(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_id = 341;
     hit_effect = spawn_hit_particles_at;
     wall_effect = spawn_hit_particles_at_vec;
@@ -378,18 +377,18 @@ void TItemWeaponSectionIdCard::spawn_hit_particles(Vec *pos, const Vec *dir) {
     }
 }
 
-TItemWeaponAmoreRose::TItemWeaponAmoreRose(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWeaponAmoreRose::TItemWeaponAmoreRose(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_scale = 1.0f;
     wall_effect = create_needle_pos_effect;
     hit_effect = create_needle_effect;
 }
 
 void TItemWeaponAmoreRose::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    TItemWeaponCard::init_weapon_effect_descriptor(desc);
+    TItemWpnCard::init_weapon_effect_descriptor(desc);
     desc->spin[0] = ANGLE_DEGREES(180);
 }
 
-TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
+TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, TItemData *item) : TItemWpnCard(parent, item) {
     effect_scale = 5.0f;
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY);
     hit_effect = spawn_hit_effect;
@@ -397,7 +396,7 @@ TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, TItemData *item) : TItem
 }
 
 void TItemWeaponGalWind::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    TItemWeaponCard::init_weapon_effect_descriptor(desc);
+    TItemWpnCard::init_weapon_effect_descriptor(desc);
     if (is_special_attack()) {
         drain_owner_hp_fraction(0.07f);
         desc->hits = 10;

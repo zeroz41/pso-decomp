@@ -12,7 +12,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
 
@@ -20,7 +20,7 @@ BmlResource *green_door_bml_resource;
 NJS_TEXLIST *green_door_texture_handle;
 
 void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const DragonAttackParams *params) {
-    NJS_OBJECT *root = boss5_common_bml_resource->models[7].model;
+    NJS_OBJECT *root = TObjBoss5Common::model_archive->models[7].model;
     f32 range_squared = calc_sq_offset(params, 15.0f);
     for (NJS_OBJECT *node = root->child; node != NULL; node = node->sibling) {
         if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared)) {

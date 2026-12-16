@@ -30,12 +30,12 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/player/TBattleProximitySound.h"
+#include "pso/player/TPlayerSonar.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/map/FloorArea.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/network/LegacyEnemyKill.h"
 #include <string.h>
@@ -50,7 +50,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/object/TDeadSpot.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include <dolphin/os/OSTime.h>
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
@@ -757,7 +757,7 @@ void init_char_slots(void) {
     battle_mode_data_ptr = 0;
     battle_frame_rate = get_video_standard() == VIDEO_STANDARD_PAL ? 25 : 30;
     lobby_char_slot_array = new PlayerCharDataEntry[CLIENT_SLOT_COUNT];
-    TBattleProximitySound::clear_battle_proximity_sound();
+    TPlayerSonar::clear_player_sonar();
     clear_battle_player_ready_flags();
     battle_ctrl_default_value = 1;
     clear_duel_result_window();
@@ -1115,7 +1115,7 @@ void TPlayerBattleCtrl::init() {
     queue_destroy_event_descendants(tl_01);
     TQuestThread::destroy_all_in(tl_00);
     mark_floor_enemies_dead();
-    TBattleProximitySound::destroy();
+    TPlayerSonar::destroy();
     destroy_floor_decoration_objects();
     i = 0;
     battle_ctrl_default = 0;
@@ -1160,7 +1160,7 @@ void finish_chr_select_scene_init(void) {
         reset_cameras_to_actor(player, 0);
     }
     ((TLobby *)tl_05)->destroy_matching_children();
-    TBattleProximitySound::destroy();
+    TPlayerSonar::destroy();
 }
 
 void TLobby::destroy_matching_children() {

@@ -1,7 +1,7 @@
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/item/item_pmt.h"
 #include "pso/item/ItemType.h"
 #include "ArrayCount.h"
@@ -13,7 +13,7 @@ struct NJS_OBJECT;
 #include "pso/weapon/TItemWeaponTsumikiri.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/weapon/TItemWeaponWindmill.h"
+#include "pso/weapon/TItemWpnWindCane.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemAttackCol.h"
@@ -23,7 +23,7 @@ struct NJS_OBJECT;
 #include "pso/weapon/WeaponAttackActions.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
-#include "pso/weapon/TItemWeaponPartisan.h"
+#include "pso/weapon/TItemWpnPartisan.h"
 #include "pso/system/PadRumble.h"
 #include "pso/item/TItemEquipBase.h"
 #include <stddef.h>
@@ -98,7 +98,7 @@ s32 TItemWeapon::is_special_attack() {
 void TItemWeapon::spawn_light_task() {
     Vec direction = weapon_light_direction;
     NJS_ARGB color = weapon_light_color;
-    new TActorLight(0.2f, &color, &direction, 1, owner, tl_07);
+    new TTecLight(0.2f, &color, &direction, 1, owner, tl_07);
 }
 
 void TItemWeapon::restore_action_type() {
@@ -486,7 +486,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
     return launched;
 }
 
-void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
+void TItemWpnWindCane::for_each_target_in_range(f32 range) {
     TObjAction *target;
     u16 uid;
     CapturedTargetList *lockon_targets;
@@ -513,7 +513,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     }
 }
 
-void TItemWeaponPartisan::apply_scale_if_active(f32 damage_scale) {
+void TItemWpnPartisan::apply_scale_if_active(f32 damage_scale) {
     if (this->is_active_in_game()) {
         this->remap_extra_attack_type();
         owner->deliver_attack_hits(damage_scale);

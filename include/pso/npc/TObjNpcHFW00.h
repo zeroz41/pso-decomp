@@ -2,9 +2,9 @@
 #define PSO_NPC_TOBJNPCHFW00_H
 
 #include "types.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 
-struct TObjNpcHFW00 : public TObjNpcFomarl {
+struct TObjNpcHFW00 : public TObjNpcForce {
     TObjNpcHFW00(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjNpcHFW00();
     static void free_resources();

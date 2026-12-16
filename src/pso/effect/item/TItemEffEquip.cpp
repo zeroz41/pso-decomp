@@ -26,7 +26,7 @@ extern const CollisionBody equip_anchor_body = {
 };
 const char *TItemEffEquip::class_name = "TItemEffEquip";
 
-TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node) : TObjColli(parent) {
+TItemEffActionPart::TItemEffActionPart(TObject *parent, u16 client_id, s32 node) : TObjColli(parent) {
     this->client_id = client_id;
     this->node = node;
     copy_collision_body(&body, &equip_anchor_body);
@@ -38,7 +38,7 @@ TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 nod
     disallow_rendering();
 }
 
-TItemEffEquipAnchor::~TItemEffEquipAnchor() {
+TItemEffActionPart::~TItemEffActionPart() {
     if (bodies != NULL) {
         unregister_object_by_id();
         clear_collision_bodies();
@@ -47,14 +47,14 @@ TItemEffEquipAnchor::~TItemEffEquipAnchor() {
     }
 }
 
-void TItemEffEquipAnchor::run_task() {
+void TItemEffActionPart::run_task() {
     TObjPlayer *player = get_player_by_client_id(client_id);
     if (player != NULL) {
         player->get_anim_node_position(node, &position);
     }
 }
 
-Vec *TItemEffEquipAnchor::get_center() {
+Vec *TItemEffActionPart::get_center() {
     TObjPlayer *player = get_player_by_client_id(client_id);
     if (player != NULL) {
         player->get_anim_node_position(node, &position);
@@ -70,7 +70,7 @@ TItemEffEquip::TItemEffEquip(TObject *parent, u16 client_id, s32 node, s32 parti
     : TObject(parent) {
     m_name = class_name;
     disallow_rendering();
-    anchor = new TItemEffEquipAnchor(this, client_id, node);
+    anchor = new TItemEffActionPart(this, client_id, node);
     particle = NULL;
     this->next_particle_id = next_particle_id;
     if (anchor != NULL) {

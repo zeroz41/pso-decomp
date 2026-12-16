@@ -10,7 +10,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/MatrixStack.h>
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
@@ -62,25 +62,25 @@ void TParticleCtrl::set_scale(f32 a, f32 b) {
     scale_y = b;
 }
 
-void TObjFreezeShell::apply_knockback_from_attacker(TObjBase *, f32) {}
+void TEffFreeze::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TObjFreezeShell::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
+f32 TEffFreeze::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     return 0.0f;
 }
 
-f32 TObjFreezeShell::receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32) {
+f32 TEffFreeze::receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32) {
     return 0.0f;
 }
 
-int TObjFreezeShell::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
+int TEffFreeze::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
     return 1;
 }
 
-s32 TObjFreezeShell::select_melee_contact_body(TObjAction *, f32) {
+s32 TEffFreeze::select_melee_contact_body(TObjAction *, f32) {
     return 1;
 }
 
-TObjFreezeShell::TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32) : TObjAction(tl_05) {
+TEffFreeze::TEffFreeze(TObjAction *chara, CollisionBody *body, s32) : TObjAction(tl_05) {
     player_stats *stats;
     this->model = get_bml_model(freeze_shell_bml_resource, 1);
     if (chara != NULL) {
@@ -120,35 +120,35 @@ TObjFreezeShell::TObjFreezeShell(TObjAction *chara, CollisionBody *body, s32) : 
     }
 }
 
-TObjFreezeShell::~TObjFreezeShell() {
+TEffFreeze::~TEffFreeze() {
     if (this->emitter != NULL) {
         TParticleCtrl::release(this->emitter);
     }
 }
 
-void TObjFreezeShell::load_freeze_ice_resource() {
+void TEffFreeze::load_freeze_ice_resource() {
     freeze_shell_bml_resource = new BmlResource(5, &enemy_freeze_ice_resource_descriptor, 0, 0, NULL);
 }
 
-void TObjFreezeShell::free_freeze_ice_resource() {
+void TEffFreeze::free_freeze_ice_resource() {
     if (freeze_shell_bml_resource != NULL) {
         delete freeze_shell_bml_resource;
         freeze_shell_bml_resource = NULL;
     }
 }
 
-void TObjFreezeShell::create(TObjAction *chara, CollisionBody *body, s32 duration) {
+void TEffFreeze::create(TObjAction *chara, CollisionBody *body, s32 duration) {
     u16 entity_id;
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
         if ((entity_id != NO_ENTITY_ID) && (entity_id < FIRST_OBJECT_ID)) {
-            new TObjFreezeShell(chara, body, duration);
+            new TEffFreeze(chara, body, duration);
         }
     }
 }
 
-void TObjFreezeShell::render() {
+void TEffFreeze::render() {
     s32 visible = 1;
     TObjColli *owner = find_active_entity_by_id(this->owner_id);
     if (owner != NULL && owner->all_parents_unqueued_for_destruction()) {
@@ -180,7 +180,7 @@ void TObjFreezeShell::render() {
     }
 }
 
-void TObjFreezeShell::run_task() {
+void TEffFreeze::run_task() {
     TObject *active_entity;
     u16 id = this->owner_id;
     if ((id != NO_ENTITY_ID) && (id < FIRST_OBJECT_ID)) {
@@ -214,7 +214,7 @@ void TObjFreezeShell::run_task() {
     }
 }
 
-void TObjFreezeShell::freeze_shell_grow() {
+void TEffFreeze::freeze_shell_grow() {
     Vec mist_pos;
     f32 size;
     this->rotation.y = (this->rotation.y + 0x1000);
@@ -239,7 +239,7 @@ void TObjFreezeShell::freeze_shell_grow() {
     }
 }
 
-void TObjFreezeShell::freeze_shell_hold() {
+void TEffFreeze::freeze_shell_hold() {
     TObjColli *owner = find_active_entity_by_id(this->owner_id);
     TParticleCtrl *effect;
     if (owner == NULL) {
@@ -266,7 +266,7 @@ void TObjFreezeShell::freeze_shell_hold() {
     this->frame = 0.0f;
 }
 
-void TObjFreezeShell::update_freeze_shell_timer() {
+void TEffFreeze::update_freeze_shell_timer() {
     this->color.a -= 0.4f;
     if (this->color.a <= -1.0f) {
         this->state = FREEZE_SHELL_DONE;
@@ -274,11 +274,11 @@ void TObjFreezeShell::update_freeze_shell_timer() {
     }
 }
 
-void TObjFreezeShell::freeze_shell_done() {
+void TEffFreeze::freeze_shell_done() {
     queue_destruction();
 }
 
-f32 TObjFreezeShell::receive_physical_attack(TObjAction *attacker, f32) {
+f32 TEffFreeze::receive_physical_attack(TObjAction *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
         if (this->hit_count >= 3) {

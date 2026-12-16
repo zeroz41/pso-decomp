@@ -1,0 +1,27 @@
+#ifndef PSO_UI_WINDOW_TWINDOWSUBSTATUS_H
+#define PSO_UI_WINDOW_TWINDOWSUBSTATUS_H
+#include "types.h"
+#include "pso/system/task/TObject.h"
+
+struct TWindowMainMenu;
+struct TWindowMenu;
+struct TWindowSubStatusDisp;
+
+// Opened by TWindowMainMenu::create_submenu (case 25): a three-entry category menu (messages 266-268)
+// over a TWindowSubStatusDisp page window that follows the selected entry.
+class TWindowSubStatus : public TObject {
+public:
+    TWindowSubStatus(TWindowMainMenu *parent, s32 client);
+    virtual ~TWindowSubStatus();
+    virtual void render();
+    virtual void run_task();
+    TWindowMenu *create_status_category_menu();
+    s32 client_id;
+    TWindowMainMenu *main_menu;
+    TWindowMenu *category_menu;
+    TWindowSubStatusDisp *status_disp;
+};
+
+LAYOUT_ASSERT(TWindowSubStatus_size, sizeof(TWindowSubStatus) == 0x2C);
+
+#endif

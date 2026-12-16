@@ -5,7 +5,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "dolphin/mtx.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/BmlResource.h"
 
 // The 6x85 message: Vol Opt ver.2 phase-2 commands.
@@ -231,7 +231,7 @@ public:
     s32 pulse_angle;
     s32 pulse_speed;
     f32 pulse_color[3];
-    RenderFadeState fade;
+    TCloseUpAlpha fade;
     s16 part_hp[VOLOPT_P02_PART_COUNT];
     s16 part_hp_max[VOLOPT_P02_PART_COUNT];
     u8 pad_4BC[0x4];

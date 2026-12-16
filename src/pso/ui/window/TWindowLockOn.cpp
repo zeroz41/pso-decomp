@@ -32,7 +32,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/ui/window/TWindowItemString.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"

@@ -5,7 +5,7 @@
 #include "pso/npc/TObjNpcHFW00.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/player/TObjPlayer.h"
@@ -18,7 +18,7 @@ const char *TObjNpcHFW00::name = "TObjNpcHFW00";
 NJS_OBJECT **TObjNpcHFW00::shared_resource_obj;
 NJS_TEXLIST *TObjNpcHFW00::texture_handle;
 
-TObjNpcHFW00::TObjNpcHFW00(TObject *parent, EnemyPlacement *set_data) : TObjNpcFomarl(parent) {
+TObjNpcHFW00::TObjNpcHFW00(TObject *parent, EnemyPlacement *set_data) : TObjNpcForce(parent) {
     this->m_name = name;
     this->apply_set_data(set_data);
     init_position_vectors();

@@ -5,7 +5,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowComCard.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/window/TWindowLockOn.h"
 #include "pso/ui/window/TWindowSimpleStatus.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -335,7 +335,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     s32 i;
     s32 j;
     s32 help_mode;
-    TWindowComCardFollower *window;
+    TWindowCondition *window;
     TObjPlayer *player = get_player_by_client_id(this->client_index);
     if (player == NULL || !is_open_and_unblocked()) {
         for (i = 0; i < ARRAY_COUNT(this->w); i++) {
@@ -356,14 +356,14 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         }
         help_mode = get_chain_help_mode(i);
-        window = (TWindowComCardFollower *)this->w[j];
+        window = (TWindowCondition *)this->w[j];
         if (window == NULL) {
-            window = new TWindowComCardFollower(this, ofs, 0, help_mode, this->client_index);
+            window = new TWindowCondition(this, ofs, 0, help_mode, this->client_index);
             this->w[j] = window;
             this->w[j]->set_depth(1.0f + get_scale());
         } else {
             window->set_column(0);
-            ((TWindowComCardFollower *)this->w[j])->set_selected_index(help_mode);
+            ((TWindowCondition *)this->w[j])->set_selected_index(help_mode);
         }
         count = 1;
     } else if (this->w[j] != NULL) {
@@ -380,14 +380,14 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         } else {
             help_mode = get_status_effect_icon_index(word);
-            window = (TWindowComCardFollower *)this->w[j];
+            window = (TWindowCondition *)this->w[j];
             if (window == NULL) {
-                window = new TWindowComCardFollower(this, ofs, count, help_mode, this->client_index);
+                window = new TWindowCondition(this, ofs, count, help_mode, this->client_index);
                 this->w[j] = window;
                 this->w[j]->set_depth(2.0f + ((f32)k + get_scale()));
             } else {
                 window->set_column(count);
-                ((TWindowComCardFollower *)this->w[j])->set_selected_index(help_mode);
+                ((TWindowCondition *)this->w[j])->set_selected_index(help_mode);
             }
             count++;
         }

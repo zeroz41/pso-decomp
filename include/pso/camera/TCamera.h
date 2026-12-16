@@ -53,7 +53,7 @@ public:
 
 LAYOUT_ASSERT(TCamera_size, sizeof(TCamera) == 0x6C);
 
-// The pose TCameraFollow::init_pose gives the follow camera when there is no local
+// The pose TCamZelda::init_pose gives the follow camera when there is no local
 // player, per floor area (Pioneer 2 Ep1, Lobby, Pioneer 2 Ep2).
 struct FollowCameraInitPose {
     Vec pos;

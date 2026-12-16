@@ -97,7 +97,7 @@ public:
     s32 is_node_visible(NJS_OBJECT *node, f32 depth, f32 near_depth);
     // Which of the four culling passes render runs this frame.
     s32 get_cull_mode();
-    // Empty: the TEffIndirect nodes init_material_nodes creates are child tasks.
+    // Empty: the TEffIndirectSet nodes init_material_nodes creates are child tasks.
     void release_material_nodes();
     s32 is_within_view_edge(Vec *pos, Vec *dir, Vec *edge, f32 radius);
     s32 check_object_in_view_cone(SceneMaterialSection *section, Vec *pos, Vec *dir, s32 angle);

@@ -33,7 +33,7 @@
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 #include <ginja/TextureState.h>
 
@@ -784,7 +784,7 @@ void TObjEneRecobox::update_demo_mode() {
 
 void TObjEneRecobox::render() {
     s32 camera_fading;
-    RenderFadeState *camera_fade;
+    TCloseUpAlpha *camera_fade;
     s32 camera_mode;
     s32 view_detail;
     s32 fading_in;

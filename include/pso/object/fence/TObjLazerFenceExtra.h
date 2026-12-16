@@ -2,6 +2,7 @@
 #define PSO_OBJECT_FENCE_TOBJLAZERFENCEEXTRA_H
 
 #include "types.h"
+#include "pso/object/fence/TObjLazerFence.h"
 #include "pso/object/fence/LazerFenceState.h"
 #include "pso/object/base/TObjMotion.h"
 
@@ -9,7 +10,7 @@ struct NJS_MOTION;
 struct NJS_OBJECT;
 struct GinjaModel;
 
-struct TObjLazerFenceExtra : public TObjColli {
+struct TObjLazerFenceExtra : public TObjColli, public TObjLazerFence {
     TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLazerFenceExtra();
     void update_wait_switch();

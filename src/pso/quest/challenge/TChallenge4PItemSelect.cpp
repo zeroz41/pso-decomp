@@ -31,7 +31,7 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/ui/window/TWindowCondition.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"

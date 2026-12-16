@@ -100,7 +100,7 @@ u32 *me3_sinow_zoa_material_color_pointers[4];
 
 BmlResource *me3_sinow_zoa_bml_resource;
 s32 me3_sinow_zoa_render_node_index;
-TBreakUpMdlData *me3_sinow_zoa_breakup_model;
+TBreakUpMdlInfo *me3_sinow_zoa_breakup_model;
 
 EnemyMoveParams TObjEneMe3SinowZoa_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody sinow_zoa_collision_parts = { { 0.0f, 0.0f, 0.0f },
@@ -160,7 +160,7 @@ void TObjEneMe3SinowZoa::load_resources() {
     NJS_OBJECT *model;
     NJS_CNK_MODEL *chunk;
     NJS_MOTION *motion;
-    TBreakUpMdlData *breakup;
+    TBreakUpMdlInfo *breakup;
     TObjEneMe3SinowZoaParams *params;
 
     me3_sinow_zoa_zero_vector.x = 0.0f;
@@ -222,7 +222,7 @@ void TObjEneMe3SinowZoa::load_resources() {
         me3_sinow_zoa_material_color_pointers[2] = NULL;
     }
     motion = me3_sinow_zoa_bml_resource->motions[me3_sinow_zoa_animation_descriptors[5].motion].motion;
-    breakup = new TBreakUpMdlData(me3_sinow_zoa_bml_resource->models->model, motion, motion->nbFrame - 1);
+    breakup = new TBreakUpMdlInfo(me3_sinow_zoa_bml_resource->models->model, motion, motion->nbFrame - 1);
     me3_sinow_zoa_breakup_model = breakup;
     {
         NpcAnimationBinding info = sinow_zoa_attack_binding_desc_a;

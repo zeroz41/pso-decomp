@@ -1,0 +1,34 @@
+#include "types.h"
+#include "pso/npc/TObjNpcForce.h"
+#include "pso/object/base/TObjMotion.h"
+
+const TObjMotionAction TObjNpcForce::action_table[2] = {
+    { MOTION_MODE_LOOP, -1, 0, 0.9f, 1 },
+    { MOTION_MODE_LOOP, -1, 3, 1.4f, ACTION_INTERPOLATE | 2 },
+};
+u32 TObjNpcForce::shared_resource;
+
+TObjNpcForce::TObjNpcForce(TObject *parent) : TObjNpcBase(parent) {
+    init_motion((TObjMotionAction *)action_table, *npc_town_motion_data, 0);
+    set_motion_interpolation_flag();
+}
+
+TObjNpcForce::~TObjNpcForce() {}
+
+void TObjNpcForce::load_resources() {
+    shared_resource = town_npc_shared_resource;
+}
+
+void TObjNpcForce::free_resources() {
+    if (shared_resource != 0) {
+        shared_resource = 0;
+    }
+}
+
+void TObjNpcForce::request_action(s32 action) {
+    if (action != MOTION_WALK) {
+        this->requested_action = MOTION_STAND;
+        return;
+    }
+    this->requested_action = MOTION_WALK;
+}

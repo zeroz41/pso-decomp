@@ -95,7 +95,7 @@ extern StelthBehaviorParams *stelth_movement_params[];
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
 s32 me3_stelth_render_node_index;
-TBreakUpMdlData *me3_stelth_breakup_model;
+TBreakUpMdlInfo *me3_stelth_breakup_model;
 SampledMotionPoints *me3_stelth_trail_buffer;
 s32 stelth_projection_texture_handle;
 f32 me3_stelth_zero_vector[3]; // zeroed by the resource loader, never read
@@ -238,9 +238,9 @@ void TObjEneMe3Stelth::load_shared_resources() {
     motion = me3_stelth_bml_resource->motions[me3_stelth_animation_descriptors[5].motion].motion;
     if (is_split_screen()) {
         me3_stelth_breakup_model =
-            new TBreakUpMdlData(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
+            new TBreakUpMdlInfo(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
     } else {
-        me3_stelth_breakup_model = new TBreakUpMdlData((long)(saddr)me3_stelth_bml_resource->models->model,
+        me3_stelth_breakup_model = new TBreakUpMdlInfo((long)(saddr)me3_stelth_bml_resource->models->model,
                                                        (long)motion, (f32)(motion->nbFrame - 1));
     }
     {

@@ -22,7 +22,7 @@
 #include <ginja/TextureState.h>
 #include <ginja/MotionContext.h>
 #include <ginja/GinjaView.h>
-#include "pso/object/city/CitySeasonResources.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixReflect.h>
@@ -86,9 +86,9 @@ void measure_traffic_path_lengths(void) {
     for (i = 0; i < 5; i++) {
         air_car_buffer_pair_table[i] = 0;
     }
-    city_air_car_model_resource = get_city_season_resource(2);
+    city_air_car_model_resource = TObjCitySeasonEventCtrl::get_resource(2);
     if (city_air_car_model_resource != 0) {
-        city_air_car_model_handle = get_city_season_texlist(2);
+        city_air_car_model_handle = TObjCitySeasonEventCtrl::get_texlist(2);
         for (j = 0; j < ARRAY_COUNT(city_traffic_car_chunk_index_table); j++) {
             air_car_buffer_pair_table[j] = new StripBufferPair(
                 city_air_car_model_resource->models[city_traffic_car_chunk_index_table[j]].model, 1);

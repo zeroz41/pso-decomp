@@ -20,14 +20,14 @@ TItemWpnHandGun::TItemWpnHandGun(TObject *parent, TItemData *item) : TItemWeapon
     }
 }
 
-TItem *TItemWeaponSuppressedGun::create(TItemData *item) {
+TItem *TItemWpnHandGunSilent::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemWeaponSuppressedGun(tl_05, item);
+        return new TItemWpnHandGunSilent(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSuppressedGun::TItemWeaponSuppressedGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+TItemWpnHandGunSilent::TItemWpnHandGunSilent(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
 }
 

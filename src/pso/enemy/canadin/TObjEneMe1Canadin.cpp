@@ -76,8 +76,8 @@ BmlResource *bm_ene_me1_mb_resource;
 u32 me1_canadin_render_node_index;
 Vec *me1_canadin_render_point_cursor;
 
-TBreakUpMdlData *canadin_leader_breakup_model;
-TBreakUpMdlData *canadin_breakup_model;
+TBreakUpMdlInfo *canadin_leader_breakup_model;
+TBreakUpMdlInfo *canadin_breakup_model;
 // Colour words of the first material chunk (polygon_list + 2) of nodes 3 and 2 of the leader and member models;
 // apply_model_color writes core_color_packed into them.
 s32 *canadin_leader_node3_diffuse;
@@ -153,8 +153,8 @@ void TObjEneMe1Canadin::load_resources() {
             (TObjEneMe1CanadinParams *)get_battle_movement_params(canadin_movement_param_ids[i]);
     }
     me1_canadin_render_node_index = 0;
-    canadin_leader_breakup_model = new TBreakUpMdlData(bm_ene_me1_mb_resource->models[1].model);
-    canadin_breakup_model = new TBreakUpMdlData(bm_ene_me1_mb_resource->models[0].model);
+    canadin_leader_breakup_model = new TBreakUpMdlInfo(bm_ene_me1_mb_resource->models[1].model);
+    canadin_breakup_model = new TBreakUpMdlInfo(bm_ene_me1_mb_resource->models[0].model);
     model = bm_ene_me1_mb_resource->models[1].model;
     canadin_leader_node3_diffuse = (s32 *)(find_model_node(model, 3)->chunk_model->polygon_list + 2);
     canadin_leader_node2_diffuse = (s32 *)(find_model_node(model, 2)->chunk_model->polygon_list + 2);

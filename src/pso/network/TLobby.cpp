@@ -323,7 +323,7 @@ void TLobby::disconnect_protocol() {
     TProtocol *protocol;
     protocol = protocol_instance;
     if (protocol != NULL) {
-        protocol->send_logout();
+        protocol->SndLogout();
     }
 }
 
@@ -380,8 +380,8 @@ void TLobby::send_game_character() {
     challenge.battle_reserved_count_2 = card->online_battle.reserved_counts[1];
     challenge.battle_reserved_value_1 = card->online_battle.reserved_values[0];
     challenge.battle_reserved_value_2 = card->online_battle.reserved_values[1];
-    protocol_instance->send_update_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge,
-                                                 choice_search_config, blocked_senders, auto_reply, c);
+    protocol_instance->SndUpdateCharaData(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge,
+                                          choice_search_config, blocked_senders, auto_reply, c);
 }
 
 void TDialCut::run_task() {
@@ -907,7 +907,7 @@ void TLobby::run_task() {
         update_network_wait_icon();
     }
     r = query_task_active();
-    if (protocol_instance->m_is_invalid_packet != 0 || get_link_status() == 0 || r < 0) {
+    if (protocol_instance->m_is_invalid_packet != 0 || CableConnectCheck() == 0 || r < 0) {
         protocol_instance->m_is_invalid_packet = 0;
         close_windows_and_reset();
         if (r < 0) {
@@ -927,13 +927,13 @@ void TLobby::handle_team_select() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = NULL;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_taisen_team, "");
+            protocol_instance->SndAction(protocol_instance->m_game_entries[idx], lobby_window_title_taisen_team, "");
             enter_action_sent();
             return;
         }
         if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
-            protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
+            protocol_instance->SndInfo(protocol_instance->m_game_entries[idx].tag);
         }
     }
 }
@@ -946,7 +946,7 @@ void TLobby::handle_game_list_select() {
             cursor_value = list_window->get_cursor_value();
             list_window->close();
             list_window = NULL;
-            protocol_instance->send_action(protocol_instance->m_game_entries[cursor_value], "", "");
+            protocol_instance->SndAction(protocol_instance->m_game_entries[cursor_value], "", "");
             enter_action_sent();
             return;
         }
@@ -1021,7 +1021,7 @@ void TLobby::update_game_list_menu() {
                 open_keyboard_window();
                 return;
             }
-            protocol_instance->send_action(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", "");
+            protocol_instance->SndAction(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", "");
             destroy_lobby_ui();
             return;
         }
@@ -1034,7 +1034,7 @@ void TLobby::update_game_list_menu() {
         if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             lobby_selected_game_list_index = list_window->get_cursor_value();
             if (lobby_selected_game_list_index < protocol_instance->m_entry_count) {
-                protocol_instance->send_info(protocol_instance->m_game_entries[lobby_selected_game_list_index].tag);
+                protocol_instance->SndInfo(protocol_instance->m_game_entries[lobby_selected_game_list_index].tag);
             }
         }
     }
@@ -1070,13 +1070,13 @@ void TLobby::update_ship_select_window() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = NULL;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_ship_jump, "");
+            protocol_instance->SndAction(protocol_instance->m_game_entries[idx], lobby_window_title_ship_jump, "");
             enter_action_sent();
             return;
         }
         if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
-            protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
+            protocol_instance->SndInfo(protocol_instance->m_game_entries[idx].tag);
         }
     }
 }
@@ -1088,13 +1088,13 @@ void TLobby::update_block_jump_list() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = NULL;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_block_jump, "");
+            protocol_instance->SndAction(protocol_instance->m_game_entries[idx], lobby_window_title_block_jump, "");
             enter_action_sent();
             return;
         }
         if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
-            protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
+            protocol_instance->SndInfo(protocol_instance->m_game_entries[idx].tag);
         }
     }
 }
@@ -1143,7 +1143,7 @@ void TLobby::handle_create_game_window() {
                 difficulty = lobby_make_team_window->get_difficulty();
                 challenge_mode = (s8)lobby_make_team_window->get_mode() == GAME_PLAY_MODE_CHALLENGE;
                 episode = lobby_make_team_window->get_kind();
-                protocol_instance->send_create_game(name, password, difficulty, battle_mode, challenge_mode, episode);
+                protocol_instance->SndCreateGame(name, password, difficulty, battle_mode, challenge_mode, episode);
                 destroy_lobby_ui();
                 return;
             }
@@ -1210,7 +1210,7 @@ void TLobby::handle_password_keyboard() {
         }
         if (lobby_keyboard_controller->is_confirmed()) {
             text = lobby_keyboard_controller->realloc_buffer();
-            protocol_instance->send_action(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", text);
+            protocol_instance->SndAction(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", text);
             delete[] text;
             lobby_keyboard_controller->queue_destruction();
             lobby_keyboard_controller = NULL;
@@ -1235,7 +1235,7 @@ void TLobby::update_card_list_window() {
         list_window = 0;
         GameListEntry e;
         e.tag = protocol_instance->m_quest_entries[sel].tag;
-        protocol_instance->send_action(e, "", "");
+        protocol_instance->SndAction(e, "", "");
         if (card_list_window != 0) {
             card_list_window->close();
             card_list_window = 0;
@@ -1261,7 +1261,7 @@ void TLobby::update_card_list_window() {
         sel = list_window->get_cursor_value();
         GameListEntry e2;
         e2.tag = protocol_instance->m_quest_entries[sel].tag;
-        protocol_instance->send_info(e2.tag);
+        protocol_instance->SndInfo(e2.tag);
     } else if (btn & BUTTON_B) {
         if (card_list_window != 0) {
             card_list_window->close();
@@ -1558,7 +1558,7 @@ void TLobby::request_game_list() {
         lobby_submenu_window->close();
         lobby_submenu_window = NULL;
     }
-    protocol_instance->send_game_list();
+    protocol_instance->SndGameList();
     lobby_state = LOBBY_STATE_GAME_LIST;
 }
 
@@ -1650,7 +1650,7 @@ void TLobby::request_block_list() {
 void TLobby::close_and_send_text_list() {
     close_all_windows();
     init_player_window_effect();
-    protocol_instance->send_text_list();
+    protocol_instance->SndTextList();
 }
 
 void TLobby::open_keyboard_window() {
@@ -1685,7 +1685,7 @@ void TLobby::enter_action_sent() {
 void TLobby::send_room_change(int idx) {
     room_change_pending = 1;
     init_player_window_effect();
-    protocol_instance->send_room_change(idx);
+    protocol_instance->SndRoomChange(idx);
     lobby_state = LOBBY_STATE_ROOM_CHANGE;
 }
 
@@ -1876,9 +1876,9 @@ void TLobby::add_lobby_members(TPlyJoinLobbyEntry *src, int n, int client_id, in
 void TLobby::handle_regist_check(int ok) {
     if (ok) {
         lobby_debug_printf_stub(lobby_msg_regist_check_ok);
-        protocol_instance->send_login2(get_option_state());
+        protocol_instance->SndLogin2(get_option_state());
     } else {
-        protocol_instance->send_regist();
+        protocol_instance->SndRegist();
     }
 }
 
@@ -1950,7 +1950,7 @@ void TLobby::handle_regist_check_result(unsigned int result) {
 void TLobby::handle_register_name_result(int ok) {
     if (ok) {
         lobby_debug_printf_stub(lobby_msg_registed);
-        protocol_instance->send_login2(get_option_state());
+        protocol_instance->SndLogin2(get_option_state());
     } else {
         lobby_debug_printf_stub(lobby_msg_name_taken);
         dispatch_by_index(2);
@@ -2048,8 +2048,8 @@ void TLobby::send_selected_character() {
     challenge.battle_reserved_count_2 = card->online_battle.reserved_counts[1];
     challenge.battle_reserved_value_1 = card->online_battle.reserved_values[0];
     challenge.battle_reserved_value_2 = card->online_battle.reserved_values[1];
-    protocol_instance->send_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge,
-                                          choice_search_config, blocked_senders, auto_reply, c);
+    protocol_instance->SndCharaData(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge, choice_search_config,
+                                    blocked_senders, auto_reply, c);
 }
 
 void TLobby::queue_static_object_destruction() {
@@ -2571,7 +2571,7 @@ void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 
 
 void TLobby::send_logout() {
     if (protocol_instance != NULL) {
-        protocol_instance->send_logout();
+        protocol_instance->SndLogout();
     }
 }
 

@@ -2,9 +2,9 @@
 #define PSO_ENEMY_MOJA_TOBJENEMOJA_H
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
-class TAttackTraceStrip;
+class TAttackTrace_Polygon;
 struct BmlResource;
 
 extern BmlResource *moja_bml_resource;
@@ -100,8 +100,8 @@ struct TObjEneMoja : public TObjEnemy {
     f32 sinkOffset;
     f32 techniqueChance;
     f32 jumpChance;
-    TAttackTraceStrip *attack_trace;
-    RenderFadeState camera_fades[4];
+    TAttackTrace_Polygon *attack_trace;
+    TCloseUpAlpha camera_fades[4];
     static TObjEnemy *create(EnemyPlacement *setData);
     static void free_resources();
     s32 calc_technique_level();

@@ -2,8 +2,8 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/object/TDeadSpotEmitter.h"
-#include "pso/object/TDeadSpotGroundEmitter.h"
+#include "pso/object/TRadPtcl.h"
+#include "pso/object/TDeadPtcl.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>
@@ -11,8 +11,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius)
-    : TObject(parent) {
+TRadPtcl::TRadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
     VecCopy(&this->position, position);
     this->radius = radius;
     timer = 0;
@@ -20,9 +19,9 @@ TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl
     this->emitter = emitter;
 }
 
-TDeadSpotEmitter::~TDeadSpotEmitter() {}
+TRadPtcl::~TRadPtcl() {}
 
-void TDeadSpotEmitter::place_emitter() {
+void TRadPtcl::place_emitter() {
     Vec stack;
     f32 x;
     s32 angle = random_angle();
@@ -34,7 +33,7 @@ void TDeadSpotEmitter::place_emitter() {
     emitter->set_position(&stack);
 }
 
-void TDeadSpotEmitter::run_task() {
+void TRadPtcl::run_task() {
     if (emitter == NULL || !emitter->all_parents_unqueued_for_destruction()) {
         queue_destruction();
         return;
@@ -46,14 +45,14 @@ void TDeadSpotEmitter::run_task() {
     }
 }
 
-TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius)
-    : TDeadSpotEmitter(parent, position, emitter, radius) {
+TDeadPtcl::TDeadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius)
+    : TRadPtcl(parent, position, emitter, radius) {
     interval = 8;
 }
 
-TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
+TDeadPtcl::~TDeadPtcl() {}
 
-void TDeadSpotGroundEmitter::place_emitter() {
+void TDeadPtcl::place_emitter() {
     Vec stack;
     f32 x;
     s32 angle = random_angle();

@@ -30,7 +30,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/task/TObject.h"
 
 #include "pso/system/vector.h"
@@ -108,7 +108,7 @@ void TObjEneBeast::update_attack_trail() {
     Vec trail[2];
     Vec *entry;
     s32 idx;
-    TAttackTraceStrip *eff;
+    TAttackTrace_Polygon *eff;
     if (this->frame < 12.0f) {
         switch (this->requested_action) {
         case 3:
@@ -461,8 +461,8 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneZ
     add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
     set_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     corpse_offset_y = 0.0f;
-    attack_trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
-    attack_trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
+    attack_trails[0] = TAttackTrace_Polygon::create(0xA0303030, 0xFF303030);
+    attack_trails[1] = TAttackTrace_Polygon::create(0xA0303030, 0xFF303030);
     far_move_speed = beast_battle_movement_params[subtype][0];
     far_anim_speed = beast_battle_movement_params[subtype][1];
     near_move_speed = beast_battle_movement_params[subtype][2];

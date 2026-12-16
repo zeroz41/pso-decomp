@@ -1,9 +1,9 @@
 #ifndef PSO_WEAPON_TITEMWEAPONSRANKKNUCKLE_H
 #define PSO_WEAPON_TITEMWEAPONSRANKKNUCKLE_H
 #include "types.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 
-class TItemWeaponSRankKnuckle : public TItemWeaponSRank {
+class TItemWeaponSRankKnuckle : public TItemWpnOriginalName {
 public:
     TItemWeaponSRankKnuckle(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);

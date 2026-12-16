@@ -15,7 +15,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "pso/ui/window/TWindowReturnCity.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/player/TPlyOnCountOver.h"
@@ -125,7 +125,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/DebugFont.h>
 #include "pso/player/TPlayerBattleCtrl.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/network/protocol/subcommand_validation.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
@@ -140,8 +140,8 @@
 #include "pso/player/TPlayerLobbyMarker.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/item/TItemTimerEvent.h"
-#include "pso/player/LobbyPlayerActionProvider.h"
-#include "pso/player/GamePlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrlLobby.h"
+#include "pso/player/TPlyMotionCtrlGame.h"
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/player/TPlyDispConfig.h"
 #include "pso/effect/particle/TPlyFollowParticleCtrl.h"
@@ -682,10 +682,10 @@ void TObjPlayer::init_battle(void *record) {
 }
 
 void TObjPlayer::init_action_provider() {
-    if (get_player_action_provider_selector() == 1) {
-        action_provider = new GamePlayerActionProvider;
-    } else if (get_player_action_provider_selector() == 0) {
-        action_provider = new LobbyPlayerActionProvider;
+    if (get_ply_motion_ctrl_selector() == 1) {
+        action_provider = new TPlyMotionCtrlGame;
+    } else if (get_ply_motion_ctrl_selector() == 0) {
+        action_provider = new TPlyMotionCtrlLobby;
     }
     pad_33b = 0;
     battle_mode = 0;
@@ -3133,7 +3133,7 @@ void TObjPlayer::spawn_level_change_feedback(const char *message) {
     player_feedback_light_color.r = player_feedback_light_color.a = player_one;
     player_feedback_light_color.g = player_feedback_light_green;
     player_feedback_light_color.b = player_feedback_light_blue;
-    new TActorLight(player_feedback_light_step, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
+    new TTecLight(player_feedback_light_step, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
     publish_actor_light_scalars(get_entity_id(), player_one, player_half);
 }
 

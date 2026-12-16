@@ -202,8 +202,8 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     fade.reset_obstruction_fade();
     appearing = 1;
-    attack_traces[0] = TAttackTraceStrip::create(0xA0303030, col);
-    attack_traces[1] = TAttackTraceStrip::create(0xA0303030, col);
+    attack_traces[0] = TAttackTrace_Polygon::create(0xA0303030, col);
+    attack_traces[1] = TAttackTrace_Polygon::create(0xA0303030, col);
     far_move_speed = dolm_olm_battle_movement_params[variant]->params[0];
     far_anim_speed = dolm_olm_battle_movement_params[variant]->params[1];
     near_move_speed = dolm_olm_battle_movement_params[variant]->params[2];
@@ -886,7 +886,7 @@ void TObjEneDolmOlm::update_attack_trail() {
     Vec trail[2];
     Vec *e;
     s32 idx;
-    TAttackTraceStrip *eff;
+    TAttackTrace_Polygon *eff;
     if (!(this->frame < 12.0f)) {
         return;
     }

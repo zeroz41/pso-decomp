@@ -1,5 +1,5 @@
 #include "pso/boss/derolle/TObjBoss2Dust.h"
-#include "pso/boss/derolle/Boss2CommonResource.h"
+#include "pso/boss/derolle/TObjBoss2Common.h"
 #include "pso/system/vector.h"
 #include <ginja/TrailStrip.h>
 #include <ginja/MatrixStack.h>
@@ -144,7 +144,7 @@ void TObjBoss2Dust::render() {
 }
 
 void init_boss2_tunnel(void) {
-    load_boss2_common_resource();
+    TObjBoss2Common::load_resources();
     TObjBoss2Tunnel::clear_target_flags();
     TObjBoss2DustCtrl::init_strips();
 }
@@ -158,5 +158,5 @@ void create_boss2_tunnel(void) {
 void free_boss2_tunnel(void) {
     TObjBoss2DustCtrl::free_strips();
     TObjBoss2Tunnel::free_state();
-    free_boss2_common_resource();
+    TObjBoss2Common::free_resources();
 }

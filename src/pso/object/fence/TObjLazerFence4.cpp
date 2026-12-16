@@ -17,7 +17,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/camera/CameraDistanceFade.h"
+#include "pso/camera/TFadeInOut.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/fence/TLazerFenceSw.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -134,7 +134,7 @@ void TObjLazerFence4::draw_model() {
         set_ginja_model_texture_slot(beam_nodes[i], color_slot);
         i += 1;
     } while (i < ARRAY_COUNT(beam_nodes));
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(0, this->rotation.y);
@@ -146,7 +146,7 @@ void TObjLazerFence4::draw_model() {
 }
 
 void TObjLazerFence4::draw() {
-    set_texture_list(lazer_fence_norm_texture_list);
+    set_texture_list(TObjLazerFence::texture_list);
     push_matrix();
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(0, this->rotation.y);
@@ -159,13 +159,13 @@ void TObjLazerFence4::init_models() {
     s32 i;
     s32 j;
     if (set_params[2] % 2 == 0) {
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 4);
-        post_model = get_bml_model(lazer_fence_norm_bml_resource, 5);
-        motion = get_bml_motion(lazer_fence_norm_bml_resource, 2);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 4);
+        post_model = get_bml_model(TObjLazerFence::model_archive, 5);
+        motion = get_bml_motion(TObjLazerFence::model_archive, 2);
     } else {
-        beam_model = get_bml_model(lazer_fence_norm_bml_resource, 6);
-        post_model = get_bml_model(lazer_fence_norm_bml_resource, 7);
-        motion = get_bml_motion(lazer_fence_norm_bml_resource, 3);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 6);
+        post_model = get_bml_model(TObjLazerFence::model_archive, 7);
+        motion = get_bml_motion(TObjLazerFence::model_archive, 3);
     }
     for (j = 0; j < ARRAY_COUNT(beam_nodes); j++) {
         beam_nodes[j] = 0;

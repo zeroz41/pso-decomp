@@ -1,7 +1,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/technique/TTecSupportCharge.h"
+#include "pso/technique/TTecOtherStoreEff.h"
 
 #include "pso/system/vector.h"
 
@@ -12,18 +12,18 @@ extern "C" {
 __declspec(section ".data") u32 support_charge_effect_ids[2] = { 500, 501 };
 }
 
-TTecSupportCharge::TTecSupportCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
+TTecOtherStoreEff::TTecOtherStoreEff(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     this->actor = actor;
     VecCopy(&position, &this->actor->body_center);
     age = 0;
     sound = play_sound_effect(0x4002B71B, &position, 0, 0);
 }
 
-TTecSupportCharge::~TTecSupportCharge() {
+TTecOtherStoreEff::~TTecOtherStoreEff() {
     stop_sound_request(sound);
 }
 
-void TTecSupportCharge::run_task() {
+void TTecOtherStoreEff::run_task() {
     ++age;
     if (age % 10 == 0) {
         for (int i = 0; i < 2; ++i)

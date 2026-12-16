@@ -25,7 +25,7 @@ s32 init_seabed_area() {
     }
     init_area_lights();
     if (!is_split_screen()) {
-        new TFloorReflection(tl_particlemodel);
+        new TEffMirror(tl_particlemodel);
     }
     TLobby::create_tasks();
     debug_area_hook(0);

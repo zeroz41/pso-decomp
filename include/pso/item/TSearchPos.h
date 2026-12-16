@@ -5,9 +5,9 @@
 #include "pso/system/vector.h"
 
 class TObjBase;
-class PlacementQueue;
-class PositionPlacementQueue;
-class ItemDropQueue;
+class TPutCtrl;
+class TPutPosCtrl;
+class TPutItemCtrl;
 struct CollisionBodySet;
 struct PendingItemDrop;
 
@@ -23,10 +23,10 @@ public:
     s32 step_placement_search();
     Vec *get_candidate();
     u8 get_slot();
-    void set_slot_placed(PlacementQueue *queue);
-    void set_slot_failed(PlacementQueue *queue);
-    void clear_slot(PlacementQueue *queue);
-    void finish(PlacementQueue *queue);
+    void set_slot_placed(TPutCtrl *queue);
+    void set_slot_failed(TPutCtrl *queue);
+    void clear_slot(TPutCtrl *queue);
+    void finish(TPutCtrl *queue);
     s8 slot; // the queue slot this search places
     s8 ring;
     s8 sample;
@@ -43,31 +43,31 @@ public:
 };
 
 // Finds the spot for a position queue entry (the telepipe) and stores it.
-class TPositionSearch : public TSearchPos {
+class TSearchPutPos : public TSearchPos {
 public:
-    TPositionSearch(TObject *parent, PositionPlacementQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
-    virtual ~TPositionSearch();
+    TSearchPutPos(TObject *parent, TPutPosCtrl *queue, TObjBase *source, const Vec *pos, s32 slot);
+    virtual ~TSearchPutPos();
     virtual void run_task();
-    static TPositionSearch *create(PositionPlacementQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
+    static TSearchPutPos *create(TPutPosCtrl *queue, TObjBase *source, const Vec *pos, s32 slot);
     void store_position();
-    PositionPlacementQueue *queue;
+    TPutPosCtrl *queue;
 };
 
-LAYOUT_ASSERT(TPositionSearch_size, sizeof(TPositionSearch) == 0x58);
+LAYOUT_ASSERT(TSearchPutPos_size, sizeof(TSearchPutPos) == 0x58);
 
 // Finds the spot for a pending item drop, then drops the item there.
-class TItemDropSearch : public TSearchPos {
+class TSearchItemPutPos : public TSearchPos {
 public:
-    TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
-    virtual ~TItemDropSearch();
+    TSearchItemPutPos(TObject *parent, TPutItemCtrl *queue, TObjBase *source, const Vec *pos, s32 slot);
+    virtual ~TSearchItemPutPos();
     virtual void run_task();
-    static TItemDropSearch *create(ItemDropQueue *queue, TObjBase *source, const Vec *pos, s32 slot);
+    static TSearchItemPutPos *create(TPutItemCtrl *queue, TObjBase *source, const Vec *pos, s32 slot);
     void store_position();
     u16 get_client_id();
     PendingItemDrop *get_record();
-    ItemDropQueue *queue;
+    TPutItemCtrl *queue;
 };
 
-LAYOUT_ASSERT(TItemDropSearch_size, sizeof(TItemDropSearch) == 0x58);
+LAYOUT_ASSERT(TSearchItemPutPos_size, sizeof(TSearchItemPutPos) == 0x58);
 
 #endif

@@ -1,6 +1,6 @@
 #include "pso/network/protocol/subcommand_validation.h"
 #include "pso/render/render_util.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/LocalClientId.h"
 

@@ -1,7 +1,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/SoundEffect.h"
 #include "types.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
@@ -22,7 +22,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/technique/TTecLuker.h"
-#include "pso/technique/TTelepipeEffect.h"
+#include "pso/technique/TTecLukerEff.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
@@ -104,7 +104,7 @@ void TObjLuker::run_task() {
         if (p->telepipe.is_placed()) {
             this->warp_active = 1;
             if (this->effect_pending != 0 && this->effect == NULL) {
-                this->effect = new TTelepipeEffect(&this->position, this->owner_id, tl_07);
+                this->effect = new TTecLukerEff(&this->position, this->owner_id, tl_07);
                 this->effect_pending = 0;
             }
             play_persistent_sound(0x4002B219, this, &this->position, 0, 0);

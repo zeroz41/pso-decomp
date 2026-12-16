@@ -13,7 +13,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/network/TLobby.h"
-#include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/BmlResource.h"
 #include <ginja/MatrixReflect.h>
 #include <stdlib.h>
@@ -28,8 +28,8 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-BmlResource *dragon_ground_resource;
-NJS_TEXLIST *dragon_common_texture_list;
+BmlResource *TObjBoss1Common::model_archive;
+NJS_TEXLIST *TObjBoss1Common::texture_list;
 s32 TObjBoss1Crater::instance_count;
 
 // The crater's hit: kind and power (run_task replaces both), the body radius the ctor gives it, and the
@@ -196,25 +196,25 @@ void TObjBoss1Crater::run_task() {
 
 void TObjBoss1Crater::render() {
     push_matrix();
-    set_texture_list(dragon_common_texture_list);
+    set_texture_list(TObjBoss1Common::texture_list);
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     model_render_flags |= 0x01000000;
-    draw_chunk_object(dragon_ground_resource->models[0].model);
+    draw_chunk_object(TObjBoss1Common::model_archive->models[0].model);
     model_render_flags &= 0xFEFFFFFF;
     pop_matrix();
 }
 
-void load_dragon_ground_assets(void) {
+void load_dragon_ground_assets() {
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
-        dragon_ground_resource = load_enemy_bml_resource(&dragon_ground_resource_descriptor);
-        dragon_common_texture_list = LoadPvmFileTls(dragon_common_texture_filename);
+        TObjBoss1Common::model_archive = load_enemy_bml_resource(&dragon_ground_resource_descriptor);
+        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_texture_filename);
         break;
     case 1:
-        dragon_ground_resource =
+        TObjBoss1Common::model_archive =
             load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, dragon_common_alternate_bml_filename);
-        dragon_common_texture_list = LoadPvmFileTls(dragon_common_alternate_texture_filename);
+        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_alternate_texture_filename);
         break;
     }
 }

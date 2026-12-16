@@ -1,27 +1,27 @@
 #include "types.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/system/memory.h"
 
-RenderFadeState::RenderFadeState() {
+TCloseUpAlpha::TCloseUpAlpha() {
     activate_and_dispatch();
 }
 
-RenderFadeState::~RenderFadeState() {}
+TCloseUpAlpha::~TCloseUpAlpha() {}
 
-void RenderFadeState::set_flags_and_apply_damage_color() {
+void TCloseUpAlpha::set_flags_and_apply_damage_color() {
     TFadeBase::set_flags_and_apply_damage_color();
     set_chunk_blend(0x2500);
 }
 
-void RenderFadeState::activate_and_dispatch() {
+void TCloseUpAlpha::activate_and_dispatch() {
     restoring = 1;
     reset_color();
 }
 
-void RenderFadeState::update() {
+void TCloseUpAlpha::update() {
     f32 adjustment = color.a;
     if (restoring == 0) {
         adjustment -= 0.04f;
@@ -37,19 +37,19 @@ void RenderFadeState::update() {
     color.a = adjustment;
 }
 
-void RenderFadeState::fadeOut() {
+void TCloseUpAlpha::fadeOut() {
     restoring = 0;
 }
 
-void RenderFadeState::restore() {
+void TCloseUpAlpha::restore() {
     restoring = 1;
 }
 
-s32 RenderFadeState::isFading() const {
+s32 TCloseUpAlpha::isFading() const {
     return color.a < 0.0f;
 }
 
-s32 RenderFadeState::updateFromCamera(const Vec *position) {
+s32 TCloseUpAlpha::updateFromCamera(const Vec *position) {
     Vec cameraPosition;
     matrix_mult_vec(NULL, position, &cameraPosition);
     if (-cameraPosition.z < 28.0f) {
@@ -60,7 +60,7 @@ s32 RenderFadeState::updateFromCamera(const Vec *position) {
     return isFading();
 }
 
-void RenderFadeState::update_fast() {
+void TCloseUpAlpha::update_fast() {
     f32 v = color.a;
     if (restoring == 0) {
         v -= 0.23333333f;

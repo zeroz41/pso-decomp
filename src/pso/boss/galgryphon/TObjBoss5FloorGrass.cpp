@@ -1,4 +1,4 @@
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/BmlResource.h"
 #include "pso/boss/galgryphon/TObjBoss5FloorGrass.h"
 
@@ -28,8 +28,8 @@ void TObjBoss5FloorGrass::run_task() {}
 void TObjBoss5FloorGrass::render() {
     if (!is_any_teammate_in_state()) {
         push_matrix();
-        set_texture_list(boss5_common_texture_list);
-        draw_ginja_object(boss5_common_bml_resource->models[7].model);
+        set_texture_list(TObjBoss5Common::texture_list);
+        draw_ginja_object(TObjBoss5Common::model_archive->models[7].model);
         pop_matrix();
     }
 }

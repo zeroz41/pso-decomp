@@ -26,7 +26,7 @@ s32 init_scene_delo2(void) {
     debug_area_hook(0);
     play_area_music("delo2.adx");
     if (!is_split_screen()) {
-        new TFloorReflection(tl_particlemodel);
+        new TEffMirror(tl_particlemodel);
     }
     return 1;
 }

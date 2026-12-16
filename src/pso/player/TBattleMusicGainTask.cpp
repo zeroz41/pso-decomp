@@ -1,16 +1,16 @@
 #include "types.h"
 #include "pso/player/TPlayerBattleCtrl.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TPlayerBattleCtrl4P.h"
-#include "pso/player/TBattleMusicGainTask.h"
+#include "pso/player/TBgmVolOfs.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-TBattleMusicGainTask *duel_result_window;
+TBgmVolOfs *duel_result_window;
 
 BattleRanking *get_battle_rankings(void) {
     if (is_split_screen_active() == 1) {
@@ -19,13 +19,13 @@ BattleRanking *get_battle_rankings(void) {
     return duel_result_table;
 }
 
-TBattleMusicGainTask::TBattleMusicGainTask(TObject *parent, s32 gain, s32 duration) : TObject(parent) {
+TBgmVolOfs::TBgmVolOfs(TObject *parent, s32 gain, s32 duration) : TObject(parent) {
     countdown = duration;
     gain_offset = gain;
     set_and_notify(gain);
 }
 
-void TBattleMusicGainTask::run_task() {
+void TBgmVolOfs::run_task() {
     if (--countdown <= 0) {
         set_and_notify(0);
         queue_destruction();
@@ -36,7 +36,7 @@ void TBattleMusicGainTask::run_task() {
     }
 }
 
-TBattleMusicGainTask::~TBattleMusicGainTask() {
+TBgmVolOfs::~TBgmVolOfs() {
     duel_result_window = NULL;
 }
 
@@ -47,5 +47,5 @@ void show_duel_result_window(s32 gain, s32 duration) {
         set_and_notify(gain);
         return;
     }
-    duel_result_window = new TBattleMusicGainTask(tl_00, gain, duration);
+    duel_result_window = new TBgmVolOfs(tl_00, gain, duration);
 }

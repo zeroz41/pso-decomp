@@ -6,7 +6,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
@@ -32,7 +32,7 @@ void trigger_pillars_in_range(TObjBoss5PillarCtrl *pillar_controller, const Vec 
     NJS_OBJECT *n;
     s32 i;
 
-    n = boss5_common_bml_resource->models[2].model;
+    n = TObjBoss5Common::model_archive->models[2].model;
     off = calc_sq_offset(params, 50.0f);
     n = n->child;
     for (i = 0; i < pillar_controller->count; i++) {

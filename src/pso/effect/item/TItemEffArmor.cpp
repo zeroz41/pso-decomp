@@ -3,7 +3,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/system/task/TObject.h"
-#include "pso/object/TActorLight.h"
+#include "pso/object/TTecLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/player/PlayerSlots.h"
@@ -65,7 +65,7 @@ TItemEffArmor::TItemEffArmor(TObjPlayer *owner, f32 scale, f32 rise) : TObject(t
     copy_argb(&color, (NJS_ARGB *)&armor_glow_color);
     {
         Vec up = { 0.0f, 1.0f, 0.0f };
-        new TActorLight(0.2f, (NJS_ARGB *)&armor_glow_color, &up, 58, owner, tl_07);
+        new TTecLight(0.2f, (NJS_ARGB *)&armor_glow_color, &up, 58, owner, tl_07);
     }
 }
 

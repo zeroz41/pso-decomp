@@ -3,9 +3,9 @@
 #include "pso/item/armor/TItemProUnit.h"
 #include "pso/item/TItemData.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventPbCharge.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
+#include "pso/item/TItemUpPB.h"
+#include "pso/item/TItemUpTP.h"
+#include "pso/item/TItemUpHP.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/item_pmt.h"
@@ -15,8 +15,7 @@
 const char *item_pro_unit_class_name = "TItemProUnit";
 
 // This object's copy of the timer event constructor (on_equip calls it).
-TItemTimerEventPbCharge::TItemTimerEventPbCharge(TItemHeapObject *parent, u16 client, s32 period)
-    : TItemTimerEvent(parent, client, period) {}
+TItemUpPB::TItemUpPB(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 
 // The out-of-line copies of PlayerAttackController's EVP scale accessors.
 f32 PlayerAttackController::get_evp() {
@@ -104,17 +103,17 @@ void TItemProUnit::on_equip() {
     switch (effect_type) {
     case UNIT_EFFECT_HP_REGEN:
         if (effect_objects != NULL) {
-            new TItemTimerEventHpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
+            new TItemUpHP(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
     case UNIT_EFFECT_TP_REGEN:
         if (effect_objects != NULL) {
-            new TItemTimerEventTpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
+            new TItemUpTP(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
     case UNIT_EFFECT_PB_CHARGE:
         if (effect_objects != NULL) {
-            new TItemTimerEventPbCharge(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
+            new TItemUpPB(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
     }

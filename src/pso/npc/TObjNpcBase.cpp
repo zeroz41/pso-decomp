@@ -8,7 +8,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/npc/TObjNpcFemaleBase.h"
 #include "pso/system/task/TObject.h"
-#include "pso/camera/TCameraConversation.h"
+#include "pso/camera/TCamStoreEvt.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TNpcPlayer.h"
@@ -30,7 +30,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/network/client_id.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include <ginja/MatrixTransforms.h>

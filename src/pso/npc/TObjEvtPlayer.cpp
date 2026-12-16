@@ -2,7 +2,7 @@
 #include "pso/npc/TObjEvtPlayer.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/npc/TNpcPlayerSpawner.h"
+#include "pso/npc/TGetNpcData.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/TObjPlayer.h"
@@ -88,7 +88,7 @@ void TObjEvtPlayer::run_task() {
         set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         if (spawned == 0) {
             spawned = 1;
-            new TNpcPlayerSpawner(&position, rotation.y, npc_slot, record, set_params[1], tl_07);
+            new TGetNpcData(&position, rotation.y, npc_slot, record, set_params[1], tl_07);
         }
     } else {
         player = get_player_by_client_id(npc_slot);
@@ -109,7 +109,7 @@ void set_npc_proximity_target_id(int id) {
     npc_proximity_target_id = id;
 }
 
-TNpcPlayerSpawner::TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot, s32 record, s32 mode, TObject *parent)
+TGetNpcData::TGetNpcData(const Vec *position, s32 heading, s32 slot, s32 record, s32 mode, TObject *parent)
     : TObject(parent) {
     VecCopy(&this->position, position);
     this->heading = heading;
@@ -121,7 +121,7 @@ TNpcPlayerSpawner::TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot,
     request_file_read("npcplayerchar.dat", npc_player_char_data_buffer, (s32 *)&load_state, (void **)0);
 }
 
-TNpcPlayerSpawner::~TNpcPlayerSpawner() {
+TGetNpcData::~TGetNpcData() {
     TObjPlayer *player =
         create_player_object(slot, PLAYER_CONTROL_ROLE_SCRIPT, TNpcPlayer::build_npc_player_record(record));
     if (player != NULL) {
@@ -134,7 +134,7 @@ TNpcPlayerSpawner::~TNpcPlayerSpawner() {
     }
 }
 
-void TNpcPlayerSpawner::run_task() {
+void TGetNpcData::run_task() {
     if (this->load_state == 1) {
         queue_destruction();
     }

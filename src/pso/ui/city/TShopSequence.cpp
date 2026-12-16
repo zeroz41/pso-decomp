@@ -6,7 +6,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/TShopMessage.h"
-#include "pso/camera/TCameraConversation.h"
+#include "pso/camera/TCamStoreEvt.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjBase.h"
@@ -125,7 +125,7 @@ int TShopSequence::is_message_ready() {
     return 1;
 }
 
-TCameraConversation *set_service_counter_camera(void *sequence, s32 counter) {
+TCamStoreEvt *set_service_counter_camera(void *sequence, s32 counter) {
     if (get_episode() == EPISODE_1) {
         return create_conversation_camera(service_counter_camera_table[counter]);
     }

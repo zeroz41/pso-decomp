@@ -12,7 +12,7 @@
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/npc/TObjNpcFemale.h"
-#include "pso/npc/TObjNpcFomarl.h"
+#include "pso/npc/TObjNpcForce.h"
 #include "pso/npc/TObjNpcMale.h"
 #include "pso/enemy/dubchik/TObjEneDubchik.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
@@ -212,7 +212,7 @@ extern "C" {
 FloorResourceCallbacks floor_resource_callbacks_selector_00[43] = {
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcFemaleBase::load_shared_resource, TObjNpcFemaleBase::free_static_data },
     { TObjNpcFemaleChild::load_shared_resource, TObjNpcFemaleChild::release_static_instance },
@@ -458,7 +458,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_17[10] = {
 FloorResourceCallbacks floor_resource_callbacks_selector_18[29] = {
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcFemaleDwarf::load_static_resource, TObjNpcFemaleDwarf::unload_static_data },
     { TObjNpcFemaleOld::load_resource_instance, TObjNpcFemaleOld::destroy_static_instance },
@@ -538,7 +538,7 @@ FloorResourceCallbacks floor_resource_callbacks_selectors_23_24_25_26_27[16] = {
     { TObjEneLappy::load_resources, TObjEneLappy::free_resources },
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcNgcBase::load_resources, TObjNpcNgcBase::free_shared_resources },
     { 0, 0 },
@@ -556,7 +556,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_34[15] = {
     { TObjEneLappy::load_resources, TObjEneLappy::free_resources },
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcNgcBase::load_resources, TObjNpcNgcBase::free_shared_resources },
     { 0, 0 },
@@ -575,7 +575,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_35[16] = {
     { TObjEneIllGill::load_shared_resources, TObjEneIllGill::free_effect },
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcNgcBase::load_resources, TObjNpcNgcBase::free_shared_resources },
     { 0, 0 },
@@ -592,7 +592,7 @@ FloorResourceCallbacks floor_resource_callbacks_selectors_28_29[14] = {
     { TObjEneDellBiter::load_resources, TObjEneDellBiter::destroy_static_instance },
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },
     { TObjNpcFemale::load_resources, TObjNpcFemale::free_resources },
-    { TObjNpcFomarl::load_resources, TObjNpcFomarl::free_resources },
+    { TObjNpcForce::load_resources, TObjNpcForce::free_resources },
     { TObjNpcMale::load_resources, TObjNpcMale::free_resources },
     { TObjNpcNgcBase::load_resources, TObjNpcNgcBase::free_shared_resources },
     { 0, 0 },

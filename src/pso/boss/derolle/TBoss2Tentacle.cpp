@@ -45,10 +45,10 @@ void TBoss2Tentacle::load_shared_model() {
     NJS_OBJECT *src;
     NJS_OBJECT *dst = tentacle_model_nodes;
     s32 i;
-    boss2_tentacle_model = boss2_derolle_resource->models[4].model;
+    boss2_tentacle_model = TBoss2DeRolLe_Define::model_archive->models[4].model;
     src = boss2_tentacle_model;
-    motion_data = boss2_derolle_resource->motions[17].motion;
-    boss2_tentacle_texlist = boss2_derolle_resource->models[2].texlist;
+    motion_data = TBoss2DeRolLe_Define::model_archive->motions[17].motion;
+    boss2_tentacle_texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     for (i = 0; i < 12; i++) {
         copy_model_node(dst, src);
         dst->child = dst + 1;

@@ -66,7 +66,7 @@
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TSnapshotFileSetup.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
-#include "pso/audio/SoundControlState.h"
+#include "pso/audio/TSeSound.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/main_loop.h"
@@ -84,9 +84,9 @@
 #include "pso/network/client_id.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
-#include "pso/effect/TObjFreezeShell.h"
+#include "pso/effect/TEffFreeze.h"
 #include "dolphin/base/PPCArch.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/quest/QuestStoryFlags.h"
@@ -141,7 +141,7 @@ FloorResourceCallbacks online_lobby_scene_callback_table[43] = {
     { TRaderMapCore::create_heap, TRaderMapCore::free_heap },
     { alloc_work_buffer, free_deferred_packet_buffer },
     { init_switch_table, clear_switch_table },
-    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { TEffFreeze::load_freeze_ice_resource, TEffFreeze::free_freeze_ice_resource },
     { reset_shop_stock_and_params, clear_all_shop_stock },
     { THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks },
     { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },
@@ -210,7 +210,7 @@ TAdDialingGC *TAdDialingGC::get_instance(void) {
 }
 
 void select_game_player_actions(void) {
-    player_action_provider_selector = 1;
+    ply_motion_ctrl_selector = 1;
 }
 
 void TLobby::reset_counter() {
@@ -451,7 +451,7 @@ void cleanup_online_lobby_scene(void) {
         render_tick();
         i += 1;
     } while (i < 30);
-    cleanup();
+    NetworkDisconnect();
     if (online_connect_result == CONNECT_RESULT_OK) {
         run_area_scene_cleanup(&floor_transition_state);
     }

@@ -1,9 +1,9 @@
 #ifndef PSO_WEAPON_TITEMWEAPONSRANKLAUNCHER_H
 #define PSO_WEAPON_TITEMWEAPONSRANKLAUNCHER_H
 #include "types.h"
-#include "pso/weapon/TItemWeaponSRank.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
 
-class TItemWeaponSRankLauncher : public TItemWeaponSRank {
+class TItemWeaponSRankLauncher : public TItemWpnOriginalName {
 public:
     TItemWeaponSRankLauncher(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item); // weapon_factory_table entry

@@ -256,8 +256,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
         FLAG_HOLD_DEATH = 0x4,              // should_start_death stays false while set
         FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
         FLAG_LASER_LIGHT_ON = 0x10,         // turn_on_laser_light / turn_off_laser_light
-        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss7BodyBreakUp: render hides its nodes
-        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss7BodyBreakUp
+        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss7BreakParts_Mask: render hides its nodes
+        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss7BreakParts_Mask
         FLAG_LOOP_SOUND_CUES = 0x100,       // the looping sound restarts on motion frames 3 and 20
         FLAG_BITE_SOUND = 0x200,            // the bite landed: its sound plays on until the roll dive or death
         FLAG_SUBMERGED = 0x400,             // set by a travel downwards, cleared by one upwards

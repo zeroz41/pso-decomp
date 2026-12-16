@@ -30,7 +30,7 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PlayerPkState.h"
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/ui/window/ActionPaletteTag.h"
-#include "pso/player/PlayerActionProvider.h"
+#include "pso/player/TPlyMotionCtrl.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
@@ -711,8 +711,8 @@ struct TObjPlayer : public TObjAction {
     s32 regen_timer; // frames toward the next regeneration tick (tick_regen_timer)
     MaterialUsage materials;
     // Inferred: the action provider init_action_provider creates
-    // (GamePlayerActionProvider or LobbyPlayerActionProvider).
-    PlayerActionProvider *action_provider;
+    // (TPlyMotionCtrlGame or TPlyMotionCtrlLobby).
+    TPlyMotionCtrl *action_provider;
     PlayerFollowParticles follow_particles;
     player_return_destination return_destination; // where the player returns from the field
     TPlayerLobbyMarker *lobby_marker;             // set_lobby_marker creates it on the lobby floor
@@ -856,7 +856,7 @@ struct TObjPlayer : public TObjAction {
     s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
     // State flag 0x20000. While it is set the player's items stay hidden: TItem::update_owner_visibility
-    // hides them, TItemTimerEventArmorParticle spawns no particle and TItemMag::on_unequip keeps the
+    // hides them, TItemTimerParticle spawns no particle and TItemMag::on_unequip keeps the
     // photon blast charge (set off-floor, where items are disabled, and around silent re-equips).
     s32 are_items_hidden();
     s32 is_hidden();

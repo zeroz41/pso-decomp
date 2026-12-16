@@ -21,7 +21,7 @@
 #include "dolphin/mtx.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/network/TLobby.h"
 #include "pso/technique/TTecJelin.h"
 #include "pso/technique/TTecResta.h"
@@ -305,7 +305,7 @@ void TObjEnePanBARA::run_task() {
 void TObjEnePanBARA::render() {
     s32 render_flags;
     s32 camera_mode;
-    RenderFadeState *fade;
+    TCloseUpAlpha *fade;
     s32 draw_now;
     if (update_object_view_visibility(500.0f, 20.0f) == 0 || visible == 0) {
         shadow_position.x = shadow_position.y = shadow_position.z = 0.0f;

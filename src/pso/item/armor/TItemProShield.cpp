@@ -5,8 +5,8 @@
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/item/TItemData.h"
 #include "pso/item/TItemHeapObject.h"
-#include "pso/item/TItemTimerEventTpRegen.h"
-#include "pso/item/TItemTimerEventHpRegen.h"
+#include "pso/item/TItemUpTP.h"
+#include "pso/item/TItemUpHP.h"
 #include "pso/effect/item/TItemEffShield.h"
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/player/TObjPlayer.h"
@@ -122,8 +122,8 @@ void TItemProShield::on_equip() {
         switch (index) {
         case 39:
             if (effect_objects != NULL) {
-                new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 450);
-                new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 450);
+                new TItemUpHP(effect_objects, get_owner_client(), 450);
+                new TItemUpTP(effect_objects, get_owner_client(), 450);
             }
             break;
         case 26:

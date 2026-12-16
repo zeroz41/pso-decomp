@@ -3,7 +3,7 @@
 
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TAppearAlpha.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 
 struct BmlResource;
 
@@ -123,13 +123,13 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     TAppearAlpha appearFade;
     f32 flightHeight;
     f32 descentSpeed;
-    RenderFadeState cameraFades[4];
+    TCloseUpAlpha cameraFades[4];
 };
 
 LAYOUT_ASSERT(TObjEneNanoDrago_size, sizeof(TObjEneNanoDrago) == 0x47C);
 extern BmlResource *nano_drago_entry_params_resource;
 extern NanoDragoBehaviorParams *nano_drago_movement_params;
-// The straight beam's (TObjNanoDragoSingleBeam) parameters update_attack_parameters reads.
+// The straight beam's (TObjEneNanoDragoBeam) parameters update_attack_parameters reads.
 extern f32 nano_drago_single_beam_speed; // the beam's speed, also its hit radius
 extern s32 nano_drago_single_beam_power; // the direct attack's power
 // The homing beam parameters update_attack_parameters reads from the attack table.

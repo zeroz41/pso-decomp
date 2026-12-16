@@ -22,7 +22,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/object/city/TObjCityAirCar_Ctrl.h"
-#include "pso/object/city/CitySeasonResources.h"
+#include "pso/object/city/TObjCitySeasonEventCtrl.h"
 #include "pso/ui/city/JudgeItem.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/CounterTextLookup.h"
@@ -36,7 +36,7 @@ FloorResourceCallbacks TLobby_scene_load_callback_table[12] = {
     { load_judge_item, free_judge_item },
     { TQuestListOffline::reset_global_if_not_split_screen, TQuestListOffline::free_global },
     { reset_globals2, TQuestListChallenge::reset_globals },
-    { load_city_season_resources, free_city_season_resources },
+    { TObjCitySeasonEventCtrl::load_resources, TObjCitySeasonEventCtrl::free_resources },
     { TCheckRoomSequence::alloc_item_buffers, TCheckRoomSequence::free_bank_item_records },
     { measure_traffic_path_lengths, free_buffer_pair_table },
     { TQuestVmDownLoadServer::reset_download_state, TQuestVmDownLoadServer::free_download_buffers },

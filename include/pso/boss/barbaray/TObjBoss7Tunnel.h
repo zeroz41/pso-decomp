@@ -2,12 +2,13 @@
 #define PSO_BOSS_BARBARAY_TOBJBOSS7TUNNEL_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/boss/barbaray/TObjBoss7Common.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include <dolphin/mtx/GeoTypes.h>
 
 // Barba Ray's tunnel, the twin of TObjBoss2Tunnel: it builds TObjBoss7TunnelCol, two
 // TObjBoss7RaftSplash and TObjBoss7Dust, and runs the same sway state machine.
-class TObjBoss7Tunnel : public TObject {
+class TObjBoss7Tunnel : public TObject, public TObjBoss7Common {
 public:
     // phase, the index into run_task's phase handlers.
     enum phase_id {

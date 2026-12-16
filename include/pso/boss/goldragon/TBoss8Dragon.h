@@ -4,7 +4,7 @@
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
-#include "pso/render/RenderFadeState.h"
+#include "pso/render/TCloseUpAlpha.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
 
@@ -345,7 +345,7 @@ public:
     s32 burrow_run_count; // 0 on the first update_burrow_inward_run, +1 on each after it; calc_step_value speeds up with it
     s32 run_mode_locked; // as TBoss1Dragon::run_mode_locked: while set, run_task stops refreshing run_mode
     ControllerInputContext *controller_input; // points into controller_input_state.controllers
-    RenderFadeState renderFadeStates[4];
+    TCloseUpAlpha renderFadeStates[4];
     s32 player_controlled; // 1 while a player steers the dragon (select_freeze_target, boss8_dragon_player_control)
     u16 target_client_id;  // as TBoss1Dragon::target_client_id: the steering player, frozen at the dragon
     u8 _pad752[0x2];
@@ -529,7 +529,7 @@ public:
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(TBoss8DragonFadeStride, sizeof(RenderFadeState) == 0x1C);
+LAYOUT_ASSERT(TBoss8DragonFadeStride, sizeof(TCloseUpAlpha) == 0x1C);
 LAYOUT_ASSERT(TBoss8DragonFadeOffset, offsetof(TBoss8Dragon, renderFadeStates) == 0x6DC);
 LAYOUT_ASSERT(TBoss8DragonSize, sizeof(TBoss8Dragon) == 0x8A4);
 LAYOUT_ASSERT(TBoss8DragonSubTasksOffset, offsetof(TBoss8Dragon, sub_tasks) == 0x3C4);

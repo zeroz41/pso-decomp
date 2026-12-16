@@ -6,7 +6,7 @@
 struct TObjPlayer;
 
 // The NPC placed by the quest opcode npc_talk_pl (create_npc): while
-// the local player is within scale.x of it, a TNpcPlayerSpawner brings the
+// the local player is within scale.x of it, a TGetNpcData brings the
 // NPC player into npc_slot; once that player is inactive again and the local
 // player has left, the NPC player is removed. set_params[0] is the NPC record,
 // set_params[1] the spawn mode and set_params[2] the id npc_talk_kill names.

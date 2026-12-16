@@ -8,7 +8,7 @@
 #include "pso/player/PlayerAttackKind.h"
 
 // The hit a delayed weapon attack carries to its target (launch_shot,
-// launch_rare_weapon_special, TItemWeaponDoubleCannon::fire_special_shots).
+// launch_rare_weapon_special, TItemWpnDoubleCanon::fire_special_shots).
 struct DelayedWeaponHit {
     void copy_from(DelayedWeaponHit *source_record);
     s32 reserved;            // always 0

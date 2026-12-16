@@ -25,7 +25,7 @@ struct ItemModelResource {
 // An AFS archive opened through ADXF: the partition info block (sized for
 // nfiles files, as ADXF_CALC_PTINFO_SIZE does) and the file open in it.
 // Name inferred from what it calls.
-class AfsPartition {
+class TItemLoadAfs {
 public:
     void *partition_info;
     AdxfHandle *handle;
@@ -33,8 +33,8 @@ public:
     s32 size_sectors;
     s32 ready;
 
-    AfsPartition(const char *path, s32 partition_id, s32 nfiles);
-    virtual ~AfsPartition();
+    TItemLoadAfs(const char *path, s32 partition_id, s32 nfiles);
+    virtual ~TItemLoadAfs();
     void close();
     AdxfHandle *open(s32 index);
     void read(void *destination);
@@ -42,9 +42,9 @@ public:
     s32 get_size_sectors();
 };
 
-LAYOUT_ASSERT(AfsPartitionSize, sizeof(AfsPartition) == 0x18);
+LAYOUT_ASSERT(TItemLoadAfsSize, sizeof(TItemLoadAfs) == 0x18);
 
-// AfsFileLoader::state, named after what update_state runs for each.
+// TItemLoadPrsAfs::state, named after what update_state runs for each.
 enum afs_file_load_state {
     AFS_FILE_LOAD_IDLE = 0,
     AFS_FILE_LOAD_OPEN = 1,      // advance_load_state
@@ -54,14 +54,14 @@ enum afs_file_load_state {
 
 // Reads one file of an AFS partition into the shared compressed work buffer
 // and hands it to on_loaded (update_state drives it). Name inferred.
-class AfsFileLoader : public AfsPartition {
+class TItemLoadPrsAfs : public TItemLoadAfs {
 public:
     afs_file_load_state state;
     FlagWord flags;
     s32 file_index;
 
-    AfsFileLoader(const char *path, s32 partition_id, s32 nfiles);
-    virtual ~AfsFileLoader();
+    TItemLoadPrsAfs(const char *path, s32 partition_id, s32 nfiles);
+    virtual ~TItemLoadPrsAfs();
     virtual void on_loaded();
     void reset_ring_state();
     void update_state();
@@ -73,31 +73,31 @@ public:
     s32 is_loaded();
 };
 
-LAYOUT_ASSERT(AfsFileLoaderSize, sizeof(AfsFileLoader) == 0x24);
+LAYOUT_ASSERT(TItemLoadPrsAfsSize, sizeof(TItemLoadPrsAfs) == 0x24);
 
 // Loads a GVM texture archive of ItemTexture.afs into a texture list (the
-// item_texture_archive_loader). Name from the archive it loads.
-class ItemTextureArchiveLoader : public AfsFileLoader {
+// item_load_texture_prs_afs). Name from the archive it loads.
+class TItemLoadTexturePrsAfs : public TItemLoadPrsAfs {
 public:
     NJS_TEXLIST *texlist;
 
-    ItemTextureArchiveLoader(const char *path, s32 partition_id, s32 nfiles);
-    virtual ~ItemTextureArchiveLoader();
+    TItemLoadTexturePrsAfs(const char *path, s32 partition_id, s32 nfiles);
+    virtual ~TItemLoadTexturePrsAfs();
     virtual void on_loaded();
     void begin_load_if_pending(NJS_TEXLIST *dst, s32 index);
 };
 
 // Loads one ItemModel.afs file and splits it into its NJCM, NJTL and NMDM
-// chunks (the item_model_chunk_loader). Name from the archive it loads.
-class ItemModelChunkLoader : public AfsFileLoader {
+// chunks (the item_load_model_prs_afs). Name from the archive it loads.
+class TItemLoadModelPrsAfs : public TItemLoadPrsAfs {
 public:
     u8 *buffer;
     NJS_TEXLIST *texlist;
     NJS_OBJECT *models[4];
     NJS_MOTION *motion;
 
-    ItemModelChunkLoader(const char *path, s32 partition_id, s32 nfiles);
-    virtual ~ItemModelChunkLoader();
+    TItemLoadModelPrsAfs(const char *path, s32 partition_id, s32 nfiles);
+    virtual ~TItemLoadModelPrsAfs();
     virtual void on_loaded();
     void start_load_with_id(u8 *dst, s32 index);
     NJS_MOTION *get_motion();

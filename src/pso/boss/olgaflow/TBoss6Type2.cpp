@@ -58,7 +58,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
-#include "pso/camera/TCameraFollow.h"
+#include "pso/camera/TCamZelda.h"
 #include "pso/network/client_id.h"
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjBase.h"

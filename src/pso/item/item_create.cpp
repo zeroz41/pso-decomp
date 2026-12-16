@@ -1,5 +1,5 @@
-#include "pso/weapon/TItemWeaponTwinChakram.h"
-#include "pso/weapon/TItemWeaponRocketPunch.h"
+#include "pso/weapon/TItemWpnChacram.h"
+#include "pso/weapon/TItemWpnRocketPunch.h"
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include "pso/player/TEquippedItemDrawTask.h"
 #include "pso/enemy/EnemyStateRecord.h"
@@ -20,19 +20,19 @@
 #include "pso/network/TLobby.h"
 #include "pso/item/TItemData.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/item/TItemToolMate.h"
-#include "pso/item/TItemToolFluid.h"
-#include "pso/item/TItemToolTechniqueDisk.h"
-#include "pso/item/TItemToolSolAtomizer.h"
-#include "pso/item/TItemToolMoonAtomizer.h"
-#include "pso/item/TItemToolStarAtomizer.h"
-#include "pso/item/TItemToolStatusCure.h"
-#include "pso/item/TItemToolTelepipe.h"
-#include "pso/item/TItemToolTrapVision.h"
-#include "pso/item/TItemToolGrinder.h"
-#include "pso/item/TItemToolMaterial.h"
-#include "pso/item/TItemToolMagCell.h"
-#include "pso/item/TItemToolAddSlot.h"
+#include "pso/item/TItemObjHpRecover.h"
+#include "pso/item/TItemObjTpRecover.h"
+#include "pso/item/TItemObjTecBook.h"
+#include "pso/item/TItemObjSolAtomizer.h"
+#include "pso/item/TItemObjMoonAtomizer.h"
+#include "pso/item/TItemObjStarAtomizer.h"
+#include "pso/item/TItemObjRecovery.h"
+#include "pso/item/TItemObjTeleport.h"
+#include "pso/item/TItemObjTrapVision.h"
+#include "pso/item/TItemObjWpnPowerUp.h"
+#include "pso/item/TItemObjStatusUp.h"
+#include "pso/item/TItemObjMagChanger.h"
+#include "pso/item/TItemObjAddSlot.h"
 #include "pso/item/ItemUseEffects.h"
 #include "pso/item/TItemToolRandomItem.h"
 #include "pso/item/TItemToolQuestBgm.h"
@@ -61,68 +61,68 @@
 #include "pso/item/mag/TItemMag.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/effect/item/TItemEffPG.h"
-#include "pso/weapon/TItemWeaponPanzerFaust.h"
+#include "pso/weapon/TItemWpnFast.h"
 #include "pso/weapon/TItemWeaponSRankCard.h"
-#include "pso/weapon/TItemWeaponPhotonLauncher.h"
+#include "pso/weapon/TItemWpnBazooka.h"
 #include "pso/weapon/TItemWeaponSRankLauncher.h"
-#include "pso/weapon/TItemWeaponHeavenPunisher.h"
+#include "pso/weapon/TItemWpnOriginalShot.h"
 #include "pso/weapon/TItemWeaponDarkMeteor.h"
-#include "pso/weapon/TItemWeaponNug2000Bazooka.h"
-#include "pso/weapon/TItemWeaponSBerillsHands.h"
+#include "pso/weapon/TItemWpnBazookaR.h"
+#include "pso/weapon/TItemWpnBerilKnuckle.h"
 #include "pso/weapon/TItemWeaponTsumikiri.h"
 #include "pso/system/scene/TEnding.h"
 #include "pso/weapon/TItemWeaponRubyBullet.h"
 #include "pso/weapon/SpecialProjectileWeapons.h"
-#include "pso/weapon/TItemWeaponEvilCurst.h"
-#include "pso/weapon/TItemWeaponMechgun.h"
-#include "pso/weapon/TItemWeaponSpecialGun.h"
-#include "pso/weapon/TItemWeaponBelraCannon.h"
-#include "pso/weapon/TItemWeaponGuldMilla.h"
-#include "pso/weapon/TItemWeaponDagger.h"
-#include "pso/weapon/TItemWeaponHildebluesCane.h"
-#include "pso/weapon/TItemWeaponFlowerBouquet.h"
-#include "pso/weapon/TItemWeaponWand.h"
-#include "pso/weapon/TItemWeaponStrikerOfChao.h"
-#include "pso/weapon/TItemWeaponWokOfAkikosShop.h"
-#include "pso/weapon/TItemWeaponClaw.h"
-#include "pso/weapon/TItemWeaponSorcerersCane.h"
-#include "pso/weapon/TItemWeaponDelsabersBuster.h"
-#include "pso/weapon/TItemWeaponFlameVisit.h"
-#include "pso/weapon/TItemWeaponFrozenShooter.h"
+#include "pso/weapon/TItemWpnDevilCane.h"
+#include "pso/weapon/TItemWpnMachineGun.h"
+#include "pso/weapon/TItemWpnAnoRifle.h"
+#include "pso/weapon/TItemWpnBerlaCanon.h"
+#include "pso/weapon/TItemWpnBindMechGun.h"
+#include "pso/weapon/TItemWpnBlade.h"
+#include "pso/weapon/TItemWpnBlueCane.h"
+#include "pso/weapon/TItemWpnBouquet.h"
+#include "pso/weapon/TItemWpnCane.h"
+#include "pso/weapon/TItemWpnChaoCane.h"
+#include "pso/weapon/TItemWpnChineseFlypan2.h"
+#include "pso/weapon/TItemWpnClaw.h"
+#include "pso/weapon/TItemWpnCSorcer.h"
+#include "pso/weapon/TItemWpnDelsabre.h"
+#include "pso/weapon/TItemWpnFrameVisit.h"
+#include "pso/weapon/TItemWpnFreezeBeam.h"
 #include "pso/weapon/TItemWpnHandGun.h"
 #include "pso/weapon/TItemWeaponAgito.h"
-#include "pso/weapon/TItemWeaponLavisBlade.h"
-#include "pso/weapon/TItemWeaponMagicalPiece.h"
-#include "pso/weapon/TItemWeaponYamigarasu.h"
-#include "pso/weapon/TItemWeaponSRankJCutter.h"
-#include "pso/weapon/TItemWeaponSRankSlicer.h"
-#include "pso/weapon/TItemWeaponLavisCannon.h"
-#include "pso/weapon/TItemWeaponPartisan.h"
-#include "pso/weapon/TItemWeaponPsychoWand.h"
-#include "pso/weapon/TItemWeaponRod.h"
-#include "pso/weapon/TItemWeaponSaber.h"
-#include "pso/weapon/TItemWeaponSambaMaracas.h"
-#include "pso/weapon/TItemWeaponSBeatsBlade.h"
-#include "pso/weapon/TItemWeaponSoulEater.h"
-#include "pso/weapon/TItemWeaponSealedJSword.h"
-#include "pso/weapon/TItemWeaponSlicer.h"
-#include "pso/weapon/TItemWeaponShot.h"
-#include "pso/weapon/TItemWeaponStingTip.h"
-#include "pso/weapon/TItemWeaponMadamsParasol.h"
-#include "pso/weapon/TItemWeaponSword.h"
-#include "pso/weapon/TItemWeaponTwinPsychogun.h"
-#include "pso/weapon/TItemWeaponCane.h"
-#include "pso/weapon/TItemWeaponYasminkov9000M.h"
-#include "pso/weapon/TItemWeaponYasminkov3000R.h"
-#include "pso/weapon/TItemWeaponYasminkov2000H.h"
-#include "pso/weapon/TItemWeaponYasminkov7000V.h"
-#include "pso/weapon/TItemWeaponMusashi.h"
-#include "pso/weapon/TItemWeaponCard.h"
-#include "pso/weapon/TItemWeaponRainbowBaton.h"
-#include "pso/weapon/TItemWeaponDarkBridge.h"
-#include "pso/weapon/TItemWeaponMorningGlory.h"
-#include "pso/weapon/TItemWeaponDarkFlow.h"
-#include "pso/weapon/TItemWeaponGuardianna.h"
+#include "pso/weapon/TItemWpnLavisBlade.h"
+#include "pso/weapon/TItemWpnMagicalPiece.h"
+#include "pso/weapon/TItemWpnMuramasa.h"
+#include "pso/weapon/TItemWpnOnShuriken.h"
+#include "pso/weapon/TItemWpnOnSlicer.h"
+#include "pso/weapon/TItemWpnOriginalSaber.h"
+#include "pso/weapon/TItemWpnPartisan.h"
+#include "pso/weapon/TItemWpnPsychowand.h"
+#include "pso/weapon/TItemWpnRod.h"
+#include "pso/weapon/TItemWpnSaber.h"
+#include "pso/weapon/TItemWpnSamba.h"
+#include "pso/weapon/TItemWpnSBeat.h"
+#include "pso/weapon/TItemWpnScythe.h"
+#include "pso/weapon/TItemWpnSealNodachi.h"
+#include "pso/weapon/TItemWpnSlicer.h"
+#include "pso/weapon/TItemWpnSpreadGun.h"
+#include "pso/weapon/TItemWpnStingTip.h"
+#include "pso/weapon/TItemWpnSunShade.h"
+#include "pso/weapon/TItemWpnSword.h"
+#include "pso/weapon/TItemWpnTwinGun.h"
+#include "pso/weapon/TItemWpnWand.h"
+#include "pso/weapon/TItemWpnYasuMachineGun.h"
+#include "pso/weapon/TItemWpnYasumuraShiki.h"
+#include "pso/weapon/TItemWpnYasumuraShiki2.h"
+#include "pso/weapon/TItemWpnYasuShotGun.h"
+#include "pso/weapon/TItemWpnMusashi.h"
+#include "pso/weapon/TItemWpnCard.h"
+#include "pso/weapon/TItemWpnRainbowBatton.h"
+#include "pso/weapon/TItemWpnOrgaFlowRod.h"
+#include "pso/weapon/TItemWpnBarlog.h"
+#include "pso/weapon/TItemWpnDarkFlow.h"
+#include "pso/weapon/TItemWpnGuardian.h"
 #include "pso/weapon/TItemWeaponNeisClaw.h"
 #include "pso/weapon/TItemWeaponRikasClaw.h"
 #include "pso/weapon/TItemWeaponSRankKnuckle.h"
@@ -141,68 +141,68 @@
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/weapon/TItemWeaponAngelHarp.h"
-#include "pso/weapon/TItemWeaponBranchOfPakupaku.h"
-#include "pso/weapon/TItemWeaponBringersRifle.h"
-#include "pso/weapon/TItemWeaponBroom.h"
-#include "pso/weapon/TItemWeaponCaduceus.h"
-#include "pso/weapon/TItemWeaponChainSawd.h"
-#include "pso/weapon/TItemWeaponChameleonScythe.h"
-#include "pso/weapon/TItemWeaponDemolitionComet.h"
-#include "pso/weapon/TItemWeaponDoubleCannon.h"
-#include "pso/weapon/TItemWeaponDragonsClaw.h"
-#include "pso/weapon/TItemWeaponEggBlaster.h"
-#include "pso/weapon/TItemWeaponElysion.h"
-#include "pso/weapon/TItemWeaponFlightFan.h"
-#include "pso/weapon/TItemWeaponFlowerCane.h"
-#include "pso/weapon/TItemWeaponGAssassinsSabers.h"
+#include "pso/weapon/TItemWpnAngelHarp.h"
+#include "pso/weapon/TItemWpnChaoBranch.h"
+#include "pso/weapon/TItemWpnCBringer.h"
+#include "pso/weapon/TItemWpnBroom.h"
+#include "pso/weapon/TItemWpnCaduseus.h"
+#include "pso/weapon/TItemWpnChainSaw.h"
+#include "pso/weapon/TItemWpnIkedaSythe.h"
+#include "pso/weapon/TItemWpnBenkei.h"
+#include "pso/weapon/TItemWpnDoubleCanon.h"
+#include "pso/weapon/TItemWpnDragonClaw.h"
+#include "pso/weapon/TItemWpnEggman.h"
+#include "pso/weapon/TItemWpnMagicSaber.h"
+#include "pso/weapon/TItemWpnTessen.h"
+#include "pso/weapon/TItemWpnFlowerCane.h"
+#include "pso/weapon/TItemWpnTwinAssasin.h"
 #include "pso/weapon/TItemWeaponGiGueBazooka.h"
-#include "pso/weapon/TItemWeaponHarisenBattleFan.h"
-#include "pso/weapon/TItemWeaponHeartOfPoumn.h"
-#include "pso/weapon/TItemWeaponHildebearsCane.h"
-#include "pso/weapon/TItemWeaponHolyRay.h"
-#include "pso/weapon/TItemWeaponHugeBattleFan.h"
-#include "pso/weapon/TItemWeaponImperialPick.h"
-#include "pso/weapon/TItemWeaponInfernoBazooka.h"
-#include "pso/weapon/TItemWeaponMadamsUmbrella.h"
-#include "pso/weapon/TItemWeaponMarinasBag.h"
-#include "pso/weapon/TItemWeaponMaserBeam.h"
-#include "pso/weapon/TItemWeaponMeteorCudgel.h"
-#include "pso/weapon/TItemWeaponMonkeyKingBar.h"
-#include "pso/weapon/TItemWeaponPArmsBlade.h"
-#include "pso/weapon/TItemWeaponPanthersClaw.h"
-#include "pso/weapon/TItemWeaponPartisanOfLightning.h"
-#include "pso/weapon/TItemWeaponPlantainFan.h"
-#include "pso/weapon/TItemWeaponPlantainHugeFan.h"
-#include "pso/weapon/TItemWeaponProphetsOfMotav.h"
-#include "pso/weapon/TItemWeaponRabbitWand.h"
+#include "pso/weapon/TItemWpnHarisen.h"
+#include "pso/weapon/TItemWpnNaganoClaw.h"
+#include "pso/weapon/TItemWpnBearCane.h"
+#include "pso/weapon/TItemWpnRay.h"
+#include "pso/weapon/TItemWpnBigHarisen.h"
+#include "pso/weapon/TItemWpnPickel.h"
+#include "pso/weapon/TItemWpnSpreadGunB.h"
+#include "pso/weapon/TItemWpnUmbrella.h"
+#include "pso/weapon/TItemWpnBag.h"
+#include "pso/weapon/TItemWpnMaserBeam.h"
+#include "pso/weapon/TItemWpnClub.h"
+#include "pso/weapon/TItemWpnNyoibou.h"
+#include "pso/weapon/TItemWpnPArms.h"
+#include "pso/weapon/TItemWpnCatHand.h"
+#include "pso/weapon/TItemWpnBeamNaginata.h"
+#include "pso/weapon/TItemWpnBasyoSen.h"
+#include "pso/weapon/TItemWpnBasyoSen2.h"
+#include "pso/weapon/TItemWpnMagicBook.h"
+#include "pso/weapon/TItemWpnRabbitCane.h"
 #include "pso/weapon/TItemWeaponRappysFan.h"
-#include "pso/weapon/TItemWeaponRifle.h"
-#include "pso/weapon/TItemWeaponSRankBazooka.h"
-#include "pso/weapon/TItemWeaponSRankClaw.h"
-#include "pso/weapon/TItemWeaponSRankMechgun.h"
-#include "pso/weapon/TItemWeaponSRankNeedle.h"
-#include "pso/weapon/TItemWeaponSRankPsychogun.h"
-#include "pso/weapon/TItemWeaponSRankPunch.h"
-#include "pso/weapon/TItemWeaponSRankScythe.h"
-#include "pso/weapon/TItemWeaponSRankShot.h"
-#include "pso/weapon/TItemWeaponSRankWand.h"
-#include "pso/weapon/TItemWeaponSRankWindmill.h"
-#include "pso/weapon/TItemWeaponSRedsBlade.h"
-#include "pso/weapon/TItemWeaponSpreadNeedle.h"
-#include "pso/weapon/TItemWeaponTechnicalCrozier.h"
-#include "pso/weapon/TItemWeaponTheSighOfAGod.h"
-#include "pso/weapon/TItemWeaponTwinBlaze.h"
-#include "pso/weapon/TItemWeaponWindmill.h"
-#include "pso/weapon/TItemWeaponBaranzLauncher.h"
-#include "pso/weapon/TItemWeaponDrillLauncher.h"
-#include "pso/weapon/TItemWeaponFist.h"
-#include "pso/weapon/TItemWeaponFlightCutter.h"
-#include "pso/weapon/TItemWeaponSRank.h"
-#include "pso/weapon/TItemWeaponSRankBlade.h"
-#include "pso/weapon/TItemWeaponSRankGun.h"
-#include "pso/weapon/TItemWeaponSRankHarisen.h"
-#include "pso/weapon/TItemWeaponTwinkleStar.h"
+#include "pso/weapon/TItemWpnRifle.h"
+#include "pso/weapon/TItemWpnOnSpreadGunB.h"
+#include "pso/weapon/TItemWpnOnClaw.h"
+#include "pso/weapon/TItemWpnOnMachineGun.h"
+#include "pso/weapon/TItemWpnOnSpreadNeedle.h"
+#include "pso/weapon/TItemWpnOnTwinGun.h"
+#include "pso/weapon/TItemWpnOnRocketPunch.h"
+#include "pso/weapon/TItemWpnOnScythe.h"
+#include "pso/weapon/TItemWpnOnSpreadGun.h"
+#include "pso/weapon/TItemWpnOnCane.h"
+#include "pso/weapon/TItemWpnOnWindCane.h"
+#include "pso/weapon/TItemWpnSRed.h"
+#include "pso/weapon/TItemWpnSpreadNeedle.h"
+#include "pso/weapon/TItemWpnTechnicalCrozier.h"
+#include "pso/weapon/TItemWpnThunderCane.h"
+#include "pso/weapon/TItemWpnFireWand.h"
+#include "pso/weapon/TItemWpnWindCane.h"
+#include "pso/weapon/TItemWpnGyaranzo.h"
+#include "pso/weapon/TItemWpnDorillArm.h"
+#include "pso/weapon/TItemWpnHand.h"
+#include "pso/weapon/TItemWpnShuriken.h"
+#include "pso/weapon/TItemWpnOriginalName.h"
+#include "pso/weapon/TItemWpnOnBlade.h"
+#include "pso/weapon/TItemWpnOnHandGun.h"
+#include "pso/weapon/TItemWpnOnHarisen.h"
+#include "pso/weapon/TItemWpnStarCane.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/map/Episode.h"
@@ -221,186 +221,186 @@ int lobby_drop_flag;
 // Weapon item factories, indexed by the weapon type byte (get_weapon_factory_for_item); 0 = none.
 ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     NULL,
-    TItemWeaponSaber::create,
-    TItemWeaponSword::create,
-    TItemWeaponDagger::create,
-    TItemWeaponPartisan::create,
-    TItemWeaponSlicer::create,
+    TItemWpnSaber::create,
+    TItemWpnSword::create,
+    TItemWpnBlade::create,
+    TItemWpnPartisan::create,
+    TItemWpnSlicer::create,
     TItemWpnHandGun::create,
-    TItemWeaponRifle::create,
-    TItemWeaponMechgun::create,
-    TItemWeaponShot::create,
-    TItemWeaponCane::create,
-    TItemWeaponRod::create,
-    TItemWeaponWand::create,
-    TItemWeaponClaw::create,
+    TItemWpnRifle::create,
+    TItemWpnMachineGun::create,
+    TItemWpnSpreadGun::create,
+    TItemWpnWand::create,
+    TItemWpnRod::create,
+    TItemWpnCane::create,
+    TItemWpnClaw::create,
     create_common_weapon,
-    TItemWeaponFist::create,
+    TItemWpnHand::create,
     TItemWeaponAgito::create,
-    TItemWeaponSoulEater::create,
-    TItemWeaponSpreadNeedle::create,
-    TItemWeaponHolyRay::create,
-    TItemWeaponInfernoBazooka::create,
-    TItemWeaponFlameVisit::create,
+    TItemWpnScythe::create,
+    TItemWpnSpreadNeedle::create,
+    TItemWpnRay::create,
+    TItemWpnSpreadGunB::create,
+    TItemWpnFrameVisit::create,
     create_common_weapon,
-    TItemWeaponSorcerersCane::create,
-    TItemWeaponSBeatsBlade::create,
-    TItemWeaponPArmsBlade::create,
-    TItemWeaponDelsabersBuster::create,
-    TItemWeaponBringersRifle::create,
-    TItemWeaponEggBlaster::create,
-    TItemWeaponPsychoWand::create,
+    TItemWpnCSorcer::create,
+    TItemWpnSBeat::create,
+    TItemWpnPArms::create,
+    TItemWpnDelsabre::create,
+    TItemWpnCBringer::create,
+    TItemWpnEggman::create,
+    TItemWpnPsychowand::create,
     create_heaven_punisher,
-    TItemWeaponLavisCannon::create,
+    TItemWpnOriginalSaber::create,
     create_common_weapon,
-    TItemWeaponChainSawd::create,
-    TItemWeaponCaduceus::create,
-    TItemWeaponStingTip::create,
-    TItemWeaponMagicalPiece::create,
-    TItemWeaponTechnicalCrozier::create,
-    TItemWeaponSuppressedGun::create,
+    TItemWpnChainSaw::create,
+    TItemWpnCaduseus::create,
+    TItemWpnStingTip::create,
+    TItemWpnMagicalPiece::create,
+    TItemWpnTechnicalCrozier::create,
+    TItemWpnHandGunSilent::create,
     create_common_weapon,
-    TItemWeaponHarisenBattleFan::create,
-    TItemWeaponYamigarasu::create,
+    TItemWpnHarisen::create,
+    TItemWpnMuramasa::create,
     create_common_weapon,
     create_common_weapon,
-    TItemWeaponElysion::create,
+    TItemWpnMagicSaber::create,
     create_common_weapon,
-    TItemWeaponMeteorCudgel::create,
-    TItemWeaponMonkeyKingBar::create,
-    TItemWeaponDoubleCannon::create,
-    TItemWeaponHugeBattleFan::create,
+    TItemWpnClub::create,
+    TItemWpnNyoibou::create,
+    TItemWpnDoubleCanon::create,
+    TItemWpnBigHarisen::create,
     create_photon_field_weapon,
-    TItemWeaponSealedJSword::create,
+    TItemWpnSealNodachi::create,
     create_common_weapon,
     create_common_weapon,
-    TItemWeaponTwinChakram::create,
-    TItemWeaponWokOfAkikosShop::create,
-    TItemWeaponLavisBlade::create,
-    TItemWeaponDagger::create,
-    TItemWeaponMadamsParasol::create,
-    TItemWeaponMadamsUmbrella::create,
-    TItemWeaponImperialPick::create,
+    TItemWpnChacram::create,
+    TItemWpnChineseFlypan2::create,
+    TItemWpnLavisBlade::create,
+    TItemWpnBlade::create,
+    TItemWpnSunShade::create,
+    TItemWpnUmbrella::create,
+    TItemWpnPickel::create,
     create_photon_field_weapon,
-    TItemWeaponPartisan::create,
-    TItemWeaponFlightCutter::create,
-    TItemWeaponFlightFan::create,
-    TItemWeaponSlicer::create,
-    TItemWeaponSpecialGun::create,
-    TItemWeaponSpecialGun::create,
+    TItemWpnPartisan::create,
+    TItemWpnShuriken::create,
+    TItemWpnTessen::create,
+    TItemWpnSlicer::create,
+    TItemWpnAnoRifle::create,
+    TItemWpnAnoRifle::create,
     TItemWpnHandGun::create,
-    TItemWeaponFrozenShooter::create,
-    TItemWeaponSpecialGun::create,
-    TItemWeaponRocketPunch::create,
-    TItemWeaponSambaMaracas::create,
-    TItemWeaponTwinPsychogun::create,
-    TItemWeaponDrillLauncher::create,
-    TItemWeaponGuldMilla::create,
-    TItemWeaponMechgun::create,
-    TItemWeaponBelraCannon::create,
+    TItemWpnFreezeBeam::create,
+    TItemWpnAnoRifle::create,
+    TItemWpnRocketPunch::create,
+    TItemWpnSamba::create,
+    TItemWpnTwinGun::create,
+    TItemWpnDorillArm::create,
+    TItemWpnBindMechGun::create,
+    TItemWpnMachineGun::create,
+    TItemWpnBerlaCanon::create,
     create_panzer_faust,
     create_common_weapon,
-    TItemWeaponWindmill::create,
-    TItemWeaponEvilCurst::create,
-    TItemWeaponFlowerCane::create,
-    TItemWeaponHildebearsCane::create,
-    TItemWeaponHildebluesCane::create,
-    TItemWeaponRabbitWand::create,
+    TItemWpnWindCane::create,
+    TItemWpnDevilCane::create,
+    TItemWpnFlowerCane::create,
+    TItemWpnBearCane::create,
+    TItemWpnBlueCane::create,
+    TItemWpnRabbitCane::create,
     create_common_weapon,
     create_common_weapon,
-    TItemWeaponStrikerOfChao::create,
-    TItemWeaponBroom::create,
-    TItemWeaponProphetsOfMotav::create,
-    TItemWeaponTheSighOfAGod::create,
-    TItemWeaponTwinkleStar::create,
-    TItemWeaponPlantainFan::create,
-    TItemWeaponTwinBlaze::create,
-    TItemWeaponMarinasBag::create,
-    TItemWeaponDragonsClaw::create,
-    TItemWeaponPanthersClaw::create,
-    TItemWeaponSRedsBlade::create,
-    TItemWeaponPlantainHugeFan::create,
-    TItemWeaponChameleonScythe::create,
-    TItemWeaponYasminkov3000R::create,
-    TItemWeaponSpecialGun::create,
-    TItemWeaponBaranzLauncher::create,
-    TItemWeaponBranchOfPakupaku::create,
-    TItemWeaponHeartOfPoumn::create,
-    TItemWeaponYasminkov2000H::create,
-    TItemWeaponYasminkov7000V::create,
-    TItemWeaponYasminkov9000M::create,
-    TItemWeaponMaserBeam::create,
+    TItemWpnChaoCane::create,
+    TItemWpnBroom::create,
+    TItemWpnMagicBook::create,
+    TItemWpnThunderCane::create,
+    TItemWpnStarCane::create,
+    TItemWpnBasyoSen::create,
+    TItemWpnFireWand::create,
+    TItemWpnBag::create,
+    TItemWpnDragonClaw::create,
+    TItemWpnCatHand::create,
+    TItemWpnSRed::create,
+    TItemWpnBasyoSen2::create,
+    TItemWpnIkedaSythe::create,
+    TItemWpnYasumuraShiki::create,
+    TItemWpnAnoRifle::create,
+    TItemWpnGyaranzo::create,
+    TItemWpnChaoBranch::create,
+    TItemWpnNaganoClaw::create,
+    TItemWpnYasumuraShiki2::create,
+    TItemWpnYasuShotGun::create,
+    TItemWpnYasuMachineGun::create,
+    TItemWpnMaserBeam::create,
     create_common_weapon,
-    TItemWeaponFlowerBouquet::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRankBlade::create,
-    TItemWeaponSRank::create,
+    TItemWpnBouquet::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOnBlade::create,
+    TItemWpnOriginalName::create,
     create_s_rank_slicer_weapon,
-    TItemWeaponSRankGun::create,
-    TItemWeaponSRankGun::create,
-    TItemWeaponSRankMechgun::create,
-    TItemWeaponSRankShot::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRankWand::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRankClaw::create,
-    TItemWeaponSRankBazooka::create,
-    TItemWeaponSRankNeedle::create,
-    TItemWeaponSRankScythe::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRank::create,
-    TItemWeaponSRankPsychogun::create,
-    TItemWeaponSRankPunch::create,
-    TItemWeaponSRankWindmill::create,
-    TItemWeaponSRankHarisen::create,
-    TItemWeaponSRank::create,
+    TItemWpnOnHandGun::create,
+    TItemWpnOnHandGun::create,
+    TItemWpnOnMachineGun::create,
+    TItemWpnOnSpreadGun::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOnCane::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOnClaw::create,
+    TItemWpnOnSpreadGunB::create,
+    TItemWpnOnSpreadNeedle::create,
+    TItemWpnOnScythe::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOriginalName::create,
+    TItemWpnOnTwinGun::create,
+    TItemWpnOnRocketPunch::create,
+    TItemWpnOnWindCane::create,
+    TItemWpnOnHarisen::create,
+    TItemWpnOriginalName::create,
     create_s_rank_j_cutter_weapon,
-    TItemWeaponMusashi::create,
+    TItemWpnMusashi::create,
     create_common_weapon,
-    TItemWeaponPhotonLauncher::create,
-    TItemWeaponCard::create,
+    TItemWpnBazooka::create,
+    TItemWpnCard::create,
     create_nug2000_bazooka,
     create_s_berills_hands_weapon,
-    TItemWeaponSword::create,
-    TItemWeaponSaber::create,
+    TItemWpnSword::create,
+    TItemWpnSaber::create,
     TItemWeaponGiGueBazooka::create,
     create_guardianna,
-    TItemWeaponCard::create,
-    TItemWeaponMorningGlory::create,
-    TItemWeaponPartisanOfLightning::create,
-    TItemWeaponCard::create,
+    TItemWpnCard::create,
+    TItemWpnBarlog::create,
+    TItemWpnBeamNaginata::create,
+    TItemWpnCard::create,
     create_common_weapon,
     TItemWeaponRikasClaw::create,
-    TItemWeaponAngelHarp::create,
-    TItemWeaponDemolitionComet::create,
+    TItemWpnAngelHarp::create,
+    TItemWpnBenkei::create,
     TItemWeaponNeisClaw::create,
-    TItemWeaponRainbowBaton::create,
-    TItemWeaponDarkFlow::create,
+    TItemWpnRainbowBatton::create,
+    TItemWpnDarkFlow::create,
     create_dark_meteor_weapon,
-    TItemWeaponDarkBridge::create,
-    TItemWeaponGAssassinsSabers::create,
+    TItemWpnOrgaFlowRod::create,
+    TItemWpnTwinAssasin::create,
     TItemWeaponRappysFan::create,
     create_common_weapon,
     TItemWeaponRubyBullet::create,
-    TItemWeaponCard::create,
-    TItemWeaponSRankBlade::create,
+    TItemWpnCard::create,
+    TItemWpnOnBlade::create,
     TItemWeaponSRankLauncher::create,
     TItemWeaponSRankCard::create,
     TItemWeaponSRankKnuckle::create,
-    TItemWeaponSRank::create,
+    TItemWpnOriginalName::create,
 };
 // Tool item factories, indexed by the tool type byte.
 ItemCreateFunction item_tool_factory_table[TOOL_GROUP_COUNT] = {
-    TItemToolMate::create,        TItemToolFluid::create,        TItemToolTechniqueDisk::create,
-    TItemToolSolAtomizer::create, TItemToolMoonAtomizer::create, TItemToolStarAtomizer::create,
-    TItemToolStatusCure::create,  TItemToolTelepipe::create,     TItemToolTrapVision::create,
-    TItemObject::create,          TItemToolGrinder::create,      TItemToolMaterial::create,
-    TItemToolMagCell::create,     TItemObject::create,           TItemObject::create,
-    TItemToolAddSlot::create,     TItemObject::create,           TItemObject::create,
-    TItemObject::create,          TItemObject::create,           TItemToolUseEffect::create,
-    TItemToolRandomItem::create,  TItemToolQuestBgm::create,     TItemToolKillCounter::create,
+    TItemObjHpRecover::create,   TItemObjTpRecover::create,    TItemObjTecBook::create,
+    TItemObjSolAtomizer::create, TItemObjMoonAtomizer::create, TItemObjStarAtomizer::create,
+    TItemObjRecovery::create,    TItemObjTeleport::create,     TItemObjTrapVision::create,
+    TItemObject::create,         TItemObjWpnPowerUp::create,   TItemObjStatusUp::create,
+    TItemObjMagChanger::create,  TItemObject::create,          TItemObject::create,
+    TItemObjAddSlot::create,     TItemObject::create,          TItemObject::create,
+    TItemObject::create,         TItemObject::create,          TItemToolUseEffect::create,
+    TItemToolRandomItem::create, TItemToolQuestBgm::create,    TItemToolKillCounter::create,
 };
 
 // The item class resource sets, one {load, unload} pair each, ended by a null pair;

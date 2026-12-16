@@ -17,12 +17,12 @@ public:
 
 // The trace an enemy's attack leaves: a strip of up to 16 segments between two
 // edge points, drawn additively; the oldest segment fades and is dropped.
-class TAttackTraceStrip : public TAttackTrace {
+class TAttackTrace_Polygon : public TAttackTrace {
 public:
-    TAttackTraceStrip(TObject *parent, u32 color_a, u32 color_b);
-    static TAttackTraceStrip *create(u32 color_a, u32 color_b);
+    TAttackTrace_Polygon(TObject *parent, u32 color_a, u32 color_b);
+    static TAttackTrace_Polygon *create(u32 color_a, u32 color_b);
     void clear_segments();
-    virtual ~TAttackTraceStrip();
+    virtual ~TAttackTrace_Polygon();
     virtual void add_segment(Vec *edge_a, Vec *edge_b);
     virtual void shift_line_buffer_down();
     void set_edge_colors(u32 color_a, u32 color_b);
@@ -32,6 +32,6 @@ public:
     u32 edge_colors[2];
 };
 
-LAYOUT_ASSERT(TAttackTraceStrip_size, sizeof(TAttackTraceStrip) == 0x128);
+LAYOUT_ASSERT(TAttackTrace_Polygon_size, sizeof(TAttackTrace_Polygon) == 0x128);
 
 #endif

@@ -1,4 +1,4 @@
-#include "pso/boss/galgryphon/Boss5CommonResource.h"
+#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "types.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
 
@@ -37,14 +37,14 @@ TObjBoss5PillarCtrl::TObjBoss5PillarCtrl(TObject *parent) : TObject(parent) {
     m_name = name;
     this->count = 0;
     this->pillars = NULL;
-    for (node = boss5_common_bml_resource->models[2].model->child; node != NULL; node = node->sibling) {
+    for (node = TObjBoss5Common::model_archive->models[2].model->child; node != NULL; node = node->sibling) {
         this->count++;
     }
     if (this->count <= 0) {
         queue_destruction();
         return;
     }
-    root = boss5_common_bml_resource->models[2].model;
+    root = TObjBoss5Common::model_archive->models[2].model;
     this->pillars = new TObjBoss5Pillar *[this->count];
     for (i = 0, node = root->child; i < this->count; i++) {
         this->pillars[i] = TObjBoss5Pillar::create((Vec *)node->pos);
