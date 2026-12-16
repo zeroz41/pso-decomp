@@ -656,7 +656,7 @@ force_active:
   - is_duel_ranking_empty__Fv
   - send_player_ready__17TPlayerBattleCtrlFv
   - restart_battle_after_fade__Fv
-  - update_battle_rematch_sequence__FP17TPlayerBattleCtrl
+  - update_battle_rematch_sequence__17TPlayerBattleCtrlFv
   - show_lobby_transport_notice__17TPlayerBattleCtrlFv
   - get_battle_time_limit_frames__Fv
   - bswap_u32_in_place__FPUl

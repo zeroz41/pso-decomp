@@ -285,7 +285,7 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
         requests++;
     }
     owner = get_player_by_client_id(owner_client_id);
-    apply_photon_blast_action_hold(this, summon_count * 150 + 100, owner_client_id);
+    apply_photon_blast_action_hold(summon_count * 150 + 100, owner_client_id);
     if (this->animated != 0) {
         send_neg30();
         TWindowCtrl::disable_client_main_menu(local_client_id);
@@ -762,7 +762,7 @@ void clear_photon_blast_donations(void) {
     }
 }
 
-void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, s32 owner_client_id) {
+void TPhotonBlastSequence::apply_photon_blast_action_hold(s32 duration, s32 owner_client_id) {
     TObjPlayer *player;
     TObjColli *owner;
     s32 i;

@@ -137,6 +137,7 @@ public:
     void send_6x7D_battle_rematch();
     void update_duel_result();
     virtual void run_task();
+    void update_battle_rematch_sequence();
     s32 state_1c;
     s32 state_20;
     s32 state_24;
@@ -177,7 +178,6 @@ s32 get_ranked_battle_ctrl_value(void);
 s32 is_duel_ranking_empty(void);
 // Fade-in callback: sends the controller back to its first state for the next round.
 void restart_battle_after_fade(void);
-void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl);
 void free_char_slots(void);
 s32 get_battle_time_limit_frames(void);
 void clear_battle_player_ready_flags(void);

@@ -1597,6 +1597,13 @@ struct TObjPlayer : public TObjAction {
     void init_saved_technique_caps(TPlyCharData *record);
     void init_session_area_sync(void *record);
     s32 build_player_equipment_requirement_stats(PlayerRequirementStats *player_requirement_stats);
+    int is_android_player();
+    void update_player_action_palette(u8 slot);
+    // Nonzero when the player has no trap of this kind left.
+    s32 is_trap_stock_empty(s32 kind);
+    void set_selected_palette_tag_slot(s32 secondary, s32 row, s32 index, u16 slot);
+    // Whether any of mask is set in the flags of collision body `body` (name inferred).
+    s32 has_collision_body_flags(s32 body, u32 mask);
 };
 
 s32 is_valid_technique_slot(u8 slot);
@@ -1679,12 +1686,9 @@ void on_inventory_item_added(TItem *item);
 
 // The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
 u16 get_action_palette_mode(TObjPlayer *player, s32 index);
-void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s32 index, u16 slot);
 // Sends subject's name after the colour code `color` (and, for a player, its battle score) to every message window.
 void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color);
 
-// Whether any of mask is set in the flags of collision body `body` (name inferred).
-s32 has_collision_body_flags(TObjColli *obj, s32 body, u32 mask);
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 
 void emit_water_footstep_effect(PlayerFollowParticles *particles);
@@ -1702,7 +1706,5 @@ s32 count_members();
 s32 is_technique_ready();
 // The inventory id of the item with this kind/group/index code, or -1.
 s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index);
-// Nonzero when the player has no trap of this kind left.
-s32 is_trap_stock_empty(TObjPlayer *player, s32 kind);
 
 #endif

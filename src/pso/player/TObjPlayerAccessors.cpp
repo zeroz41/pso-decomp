@@ -304,8 +304,8 @@ void TObjPlayer::set_input_mode(s32 v) {
     this->input_mode = v;
 }
 
-s32 has_collision_body_flags(TObjColli *obj, s32 body, u32 mask) {
-    return (u8)((obj->bodies[body].flags & mask) != 0);
+s32 TObjPlayer::has_collision_body_flags(s32 body, u32 mask) {
+    return (u8)((bodies[body].flags & mask) != 0);
 }
 
 void TObjPlayer::get_position_history_entry(int index, f32 *x, f32 *z) {

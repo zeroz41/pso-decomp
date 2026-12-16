@@ -3387,11 +3387,10 @@ u32 TObjPlayer::resolve_move_collision() {
         clear_velocity();
         return 2;
     }
-    if (has_collision_body_flags(
-            this, 0, COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT) &&
-        has_collision_body_flags(this, 0,
-                                 COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
-                                     COLLISION_BODY_BLOCKED_BY_OBJECT)) {
+    if (has_collision_body_flags(0, COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY |
+                                        COLLISION_BODY_TOUCHES_OBJECT) &&
+        has_collision_body_flags(0, COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
+                                        COLLISION_BODY_BLOCKED_BY_OBJECT)) {
         clear_velocity();
         return 4;
     }
@@ -3478,8 +3477,8 @@ void TObjPlayer::select_contextual_pickup_action() {
         if (type == CURSOR_ACTION_NONE && is_action_input_disabled()) {
             type = 2;
         }
-        set_selected_palette_tag_slot(this, 0, 0, ACTION_PALETTE_SLOT_TARGET, type);
-        set_selected_palette_tag_slot(this, 0, 1, ACTION_PALETTE_SLOT_TARGET, type);
+        set_selected_palette_tag_slot(0, 0, ACTION_PALETTE_SLOT_TARGET, type);
+        set_selected_palette_tag_slot(0, 1, ACTION_PALETTE_SLOT_TARGET, type);
     }
 }
 
@@ -3512,8 +3511,8 @@ u16 TObjPlayer::get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index)
     return this->select_action_palette(secondary)->get_tag_slot(row, index);
 }
 
-void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s32 index, u16 slot) {
-    player->select_action_palette(secondary)->set_tag_slot(row, index, slot);
+void TObjPlayer::set_selected_palette_tag_slot(s32 secondary, s32 row, s32 index, u16 slot) {
+    select_action_palette(secondary)->set_tag_slot(row, index, slot);
 }
 
 void TObjPlayer::set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot) {
@@ -6244,8 +6243,8 @@ s32 TObjPlayer::is_action_available() {
     return is_android() ? 1 : 0;
 }
 
-s32 is_trap_stock_empty(TObjPlayer *player, s32 kind) {
-    return player->trap_counts.is_empty(kind);
+s32 TObjPlayer::is_trap_stock_empty(s32 kind) {
+    return trap_counts.is_empty(kind);
 }
 
 TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {

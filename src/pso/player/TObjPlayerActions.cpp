@@ -83,10 +83,6 @@
 #include "pso/weapon/WeaponSpecialKind.h"
 #include "pso/system/KeyboardKey.h"
 
-extern "C" {
-void update_player_action_palette(TObjPlayer *player, u8 slot);
-}
-int is_android_player(TObjPlayer *p);
 void remove_photon_blast_participant(u16 id);
 extern "C" {
 const f64 freeze_escape_timer_scale = 0.1;
@@ -3030,7 +3026,7 @@ void TObjPlayer::enter_attack_stage3() {
     this->action_state = PLAYER_ACTION_ATTACK3;
     this->run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     this->attack_state.set_attack_kind(this->attack_state.get_validated_queued_kind());
-    update_player_action_palette(this, static_cast<u8>(this->attack_state.get_validated_attack_kind()));
+    update_player_action_palette(static_cast<u8>(this->attack_state.get_validated_attack_kind()));
     this->attack_state.begin(this, 2, 2);
     this->setup_attack_stage();
     this->set_action_state(PLAYER_ACTION_ATTACK3, this->get_model_state());
@@ -3157,7 +3153,7 @@ void TObjPlayer::enter_attack_stage2() {
     this->action_state = PLAYER_ACTION_ATTACK2;
     this->run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     this->attack_state.set_attack_kind(this->attack_state.get_validated_queued_kind());
-    update_player_action_palette(this, static_cast<u8>(this->attack_state.get_validated_attack_kind()));
+    update_player_action_palette(static_cast<u8>(this->attack_state.get_validated_attack_kind()));
     this->attack_state.begin(this, 1, 1);
     this->setup_attack_stage();
     this->set_action_state(PLAYER_ACTION_ATTACK2, this->get_state());
@@ -4207,7 +4203,7 @@ void TObjPlayer::update_action() {
     if (is_newman() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
         add_actor_tp(this, 1);
     }
-    if (is_android_player(this) && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
+    if (is_android_player() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
         add_actor_hp(this, 1);
     }
 }
@@ -4562,12 +4558,12 @@ void TObjPlayer::set_float_param(s16 value) {
     this->photon_blast_gauge.set_charge((f32)value);
 }
 
-void update_player_action_palette(TObjPlayer *player, u8 slot) {
-    player->action_palette_state.set_slot(slot);
+void TObjPlayer::update_player_action_palette(u8 slot) {
+    action_palette_state.set_slot(slot);
 }
 
-int is_android_player(TObjPlayer *p) {
-    return (p->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
+int TObjPlayer::is_android_player() {
+    return (appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void PhotonChairSeat::set_move_angle(s32 v) {
