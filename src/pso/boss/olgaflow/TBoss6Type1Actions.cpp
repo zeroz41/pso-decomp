@@ -94,7 +94,7 @@ void TBoss6Type1::choose_next_action() {
     if (action_timer == 0) {
         if (target_mode == TARGET_MODE_BEFORE_SCREAM) {
             if (is_scream_threshold_reached()) {
-                send_flow_action_if_idle(this, ACTION_SCREAM);
+                send_flow_action_if_idle(ACTION_SCREAM);
                 return;
             }
             if (count_matches(ACTION_RND_MOVE, 16) == 0) {
@@ -369,7 +369,7 @@ void TBoss6Type1::set_phase_90() {
 
 void TBoss6Type1::start_action_if_idle() {
     if (action_timer == 0) {
-        send_flow_action_if_idle(this, ACTION_CHAL_FLOAT);
+        send_flow_action_if_idle(ACTION_CHAL_FLOAT);
     }
 }
 
@@ -395,10 +395,10 @@ void TBoss6Type1::idle_chal_float() {
     }
     if (action_timer == 0) {
         if (is_raised()) {
-            send_flow_action_if_idle(this, ACTION_GOTO_CENTOP);
+            send_flow_action_if_idle(ACTION_GOTO_CENTOP);
             return;
         }
-        send_flow_action_if_idle(this, ACTION_GOTO_CENBTM);
+        send_flow_action_if_idle(ACTION_GOTO_CENBTM);
     }
 }
 
@@ -507,10 +507,10 @@ void TBoss6Type1::advance_plot_to_state2() {
 void TBoss6Type1::update_attack_state() {
     if (action_timer == 0) {
         if (is_delta_threshold_reached()) {
-            send_flow_action_if_idle(this, ACTION_TKOF_CENTOP);
+            send_flow_action_if_idle(ACTION_TKOF_CENTOP);
             return;
         }
-        send_flow_action_if_idle(this, ACTION_BOMB_CENTOP);
+        send_flow_action_if_idle(ACTION_BOMB_CENTOP);
     }
 }
 
@@ -657,7 +657,7 @@ void TBoss6Type1::update_state() {
             return;
         }
         if (has_enough_free_child_ids()) {
-            send_flow_action_if_idle(this, ACTION_PUT_MINE);
+            send_flow_action_if_idle(ACTION_PUT_MINE);
             return;
         }
         send_ret_rnd();
@@ -725,8 +725,8 @@ void TBoss6Type1::update_attack_countdown() {
 
 void TBoss6Type1::idle_waitnext() {
     if (actorFlags & ACTOR_FLAG_DEAD) {
-        send_flow_action_if_idle(this, ACTION_DEAD);
+        send_flow_action_if_idle(ACTION_DEAD);
         return;
     }
-    send_flow_action_if_idle(this, ACTION_RND_FLOAT);
+    send_flow_action_if_idle(ACTION_RND_FLOAT);
 }

@@ -331,11 +331,11 @@ void TBoss6Type1::load_params(const OlgaFlowActionMsg *message) {
     random_factor = message->random_factor;
 }
 
-void send_flow_action_if_idle(TBoss6Type1 *boss6_type1, s32 action) {
+void TBoss6Type1::send_flow_action_if_idle(s32 action) {
     OlgaFlowActionMsg message;
-    if (boss6_type1->plot_falz->is_idle()) {
+    if (plot_falz->is_idle()) {
         message.initialize();
-        boss6_type1->set_sync_data(&message);
+        set_sync_data(&message);
         message.flow.action = static_cast<s8>(action);
         message.send();
     }
@@ -443,15 +443,15 @@ void TBoss6Type1::choose_attack() {
     switch (target_mode) {
     case TARGET_MODE_BEFORE_SCREAM:
         if (is_near_center()) {
-            send_flow_action_if_idle(this, rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
+            send_flow_action_if_idle(rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
             break;
         }
         switch (pick_remapped_list_value(ACTION_KAKUSAN, ACTION_SWORD, 32)) {
         case ACTION_KAKUSAN:
-            send_flow_action_if_idle(this, (s8)ACTION_KAKUSAN);
+            send_flow_action_if_idle((s8)ACTION_KAKUSAN);
             return;
         case ACTION_SWORD:
-            send_flow_action_if_idle(this, rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
+            send_flow_action_if_idle(rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
             return;
         case ACTION_KAKUSAN_MV:
             return;
