@@ -17,7 +17,7 @@ void TItemWpnBarlog::draw_held_model() {
 }
 
 TItemWpnBarlog::TItemWpnBarlog(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(this, 2, 6, 5);
+    set_weapon_trail_joints(2, 6, 5);
     set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
