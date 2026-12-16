@@ -478,7 +478,7 @@ void TPlayerBattleCtrl::update_duel_result() {
                     if (window_50->is_decided()) {
                         switch (window_50->get_selected_value()) {
                         case BATTLE_REMATCH_YES:
-                            send_6x7D_battle_rematch(this);
+                            send_6x7D_battle_rematch();
                             state_20 = RESULT_DONE;
                             break;
                         case BATTLE_REMATCH_NO:
@@ -1128,7 +1128,7 @@ void TPlayerBattleCtrl::init() {
     } while (i < 4);
 }
 
-void send_6x7D_battle_rematch(void *) {
+void TPlayerBattleCtrl::send_6x7D_battle_rematch() {
     G_SetBattleModeData_6x7D msg;
     s32 i;
     s32 a;

@@ -14449,7 +14449,7 @@ force_active:
   - send_6x6E_sync_game_state__6TLobbyFi
   - send_6x6F_quest_flags__Fl
   - send_6x70_player_data__6TLobbyFi
-  - send_6x7D_battle_rematch__FPv
+  - send_6x7D_battle_rematch__17TPlayerBattleCtrlFv
   - send_6x9C_enemy_low_game_flags__9TObjEnemyFl
   - send__18G_BuyShopItem_6x5EFv
   - send__18VoloptPartsMessageFv
