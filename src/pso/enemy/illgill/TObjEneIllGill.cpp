@@ -153,10 +153,10 @@ void TObjEneIllGill::free_effect() {
     illGillResource = NULL;
 }
 
-TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
     this->set_param(RT_INDEX_ILL_GILL);
-    this->apply_set_data(setData);
+    this->apply_set_data(set_data);
     this->clear_lobby_object_state();
     init_position_vectors();
     apply_actor_gravity(this, (s32 *)0, 0.0f);
@@ -222,9 +222,9 @@ TObjEneIllGill::~TObjEneIllGill() {
     free_collision_body_parts(this);
 }
 
-TObjEnemy *TObjEneIllGill::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneIllGill::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneIllGill(parent, setData);
+    return new TObjEneIllGill(parent, set_data);
 }
 
 void TObjEneIllGill::run_task() {

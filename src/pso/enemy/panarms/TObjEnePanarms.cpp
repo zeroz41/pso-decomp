@@ -172,8 +172,8 @@ ModelNodePositionEntry panarms_model_node_desc[6] = {
     { 53 }, { 34 }, { 56 }, { 70 }, { 59 }, { -1 },
 };
 
-TObjEnemy *TObjEnePanarms::create(EnemyPlacement *setData) {
-    return new TObjEnePanarms(new TObjControl(tl_04), setData);
+TObjEnemy *TObjEnePanarms::create(EnemyPlacement *set_data) {
+    return new TObjEnePanarms(new TObjControl(tl_04), set_data);
 }
 
 #include "pso/enemy/panarms/TObjEnePanarmsHelpers.h"
@@ -198,12 +198,12 @@ void TObjEnePanarms::free_data() {
     }
 }
 
-TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     s32 i;
 
     m_name = panarms_name;
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
-    apply_set_data(setData);
+    apply_set_data(set_data);
     clear_lobby_object_state();
     texlist = get_bml_texlist(panarms_entry_params_resource, 0);
     model = get_bml_model(panarms_entry_params_resource, 0);
@@ -245,7 +245,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
         fades[i].activate_and_dispatch();
     }
     set_state(STATE_WAIT_HIDDEN);
-    EnemyPlacement entry = *setData;
+    EnemyPlacement entry = *set_data;
     entry.enemy_index = set_index + 1;
     entry.id = entity_id + 1;
     halves[0] = create_bara(&entry, 0);

@@ -168,15 +168,15 @@ void TObjEneNanoDrago::run_attack_action() {}
 
 void TObjEneNanoDrago::run_idle_action() {}
 
-TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : TObjEnemyCustom(parent) {
+TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
     s32 i;
     m_name = nano_drago_name;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     VecCopy(&move_origin, VecCopy(&move_destination, &position));
     motion_list = nano_drago_entry_params_resource->motions;
     variant = 0;
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
-    state36C = setData->state;
+    state36C = set_data->state;
     load_entry_params_nanodrago(variant);
     action_table = nanodrago_action_table;
     set_action_table(action_table);
@@ -209,7 +209,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     alternateBeam = 0;
     set_param(RT_INDEX_NANO_DRAGON);
     sinkingOffset = 0.0f;
-    if (setData->wave != 0 && !(behavior_flags & 0x40000)) {
+    if (set_data->wave != 0 && !(behavior_flags & 0x40000)) {
         start_appear();
     }
     flightHeight = 0.0f;
@@ -247,9 +247,9 @@ void TObjEneNanoDrago::free_resources() {
     }
 }
 
-TObjEnemy *TObjEneNanoDrago::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneNanoDrago::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
-    return new TObjEneNanoDrago(control, setData);
+    return new TObjEneNanoDrago(control, set_data);
 }
 
 void TObjEneNanoDrago::run_task() {

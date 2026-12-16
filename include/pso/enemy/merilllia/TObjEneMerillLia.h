@@ -68,9 +68,9 @@ struct TObjEneMerillLia : public TObjEneZako {
         SUBTYPE_MERILTAS = 1,
     };
 
-    TObjEneMerillLia(TObject *parent, EnemyPlacement *setData);
+    TObjEneMerillLia(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMerillLia();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     virtual void beast_idle_update();
     virtual void beast_update_hurt();
     virtual void run_task();

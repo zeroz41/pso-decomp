@@ -122,8 +122,8 @@ void load_re2_flower_resources(void) {
                                           re2_flower_zero);
 }
 
-TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *setData) {
-    return new TObjEneRe2Flower(tl_04, setData);
+TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *set_data) {
+    return new TObjEneRe2Flower(tl_04, set_data);
 }
 
 void TObjEneRe2Flower::destroy_instance() {
@@ -134,11 +134,11 @@ void TObjEneRe2Flower::destroy_instance() {
     }
 }
 
-TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : TObjEneDD_ST(parent) {
+TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     s32 variant;
 
     m_name = re2_flower_class_name;
-    invoke_initialization_hook(setData);
+    invoke_initialization_hook(set_data);
     init_stub();
     flags = 0;
     if (get_current_floor_area() == AREA_TOWER) {

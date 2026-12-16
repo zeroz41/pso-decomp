@@ -153,9 +153,9 @@ void TObjEneMerillLia::select_model_record(s32 i) {
     texlist = merill_lia_bml_resource->models[i].texlist;
 }
 
-TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
+TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     m_name = merill_lia_class_name;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_behavior_params();
     init_position_vectors();
     subtype = variant;
@@ -265,9 +265,9 @@ void TObjEneMerillLia::free_resources() {
     }
 }
 
-TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneMerillLia(parent, setData);
+    return new TObjEneMerillLia(parent, set_data);
 }
 
 void TObjEneMerillLia::run_task() {

@@ -144,19 +144,19 @@ TObjMotionAction *panbara_motion_params_by_half[2] = { panbara_pal_motion_params
 
 s32 panarms_turn_delta_table[2] = { ANGLE_DEGREES(90), -ANGLE_DEGREES(90) };
 
-TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) {
-    return new TObjEnePanBARA(new TObjControl(tl_04), setData, index);
+TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *set_data, s32 index) {
+    return new TObjEnePanBARA(new TObjControl(tl_04), set_data, index);
 }
 
 #include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
 #include "fused.h"
 
-TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index) : TObjEnemy(parent) {
+TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 index) : TObjEnemy(parent) {
     s32 i;
 
     m_name = pan_bara_name;
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
-    apply_set_data(setData);
+    apply_set_data(set_data);
     // The statements of TObjEnemy::clear_lobby_object_state, expanded here.
     EnemyStateRecord objectState;
     if (this->exchange_object_state(&objectState, 1) != 0) {

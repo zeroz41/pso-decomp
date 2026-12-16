@@ -93,7 +93,7 @@ struct TObjEneDelDepth : public TObjEnemy {
     };
 
     TObjEneDelDepth(TObject *, EnemyPlacement *);
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     virtual ~TObjEneDelDepth();
     typedef void (TObjEneDelDepth::*Action)();
 

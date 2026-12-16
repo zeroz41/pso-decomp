@@ -391,9 +391,9 @@ CollisionBody shark_collision_body_table[3] = {
 };
 // clang-format on
 
-TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneShark::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneShark(parent, setData);
+    return new TObjEneShark(parent, set_data);
 }
 
 void TObjEneShark::free_resources() {
@@ -518,12 +518,12 @@ void TObjEneShark::set_model_variant(s32 i) {
 
 void TObjEneZako::play_group_chase_sound() {}
 
-TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
+TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 color;
     s32 i;
 
     m_name = TObjEneShark_name_ref;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_position_vectors();
     subtype = variant;
     apply_clamped_mode_param();

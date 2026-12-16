@@ -79,7 +79,7 @@ struct TObjEneIllGill : public TObjEnemy {
         CHARGE_ATTACK_PHASE_RECOVER = 4,
     };
 
-    TObjEneIllGill(TObject *parent, EnemyPlacement *setData);
+    TObjEneIllGill(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneIllGill();
     virtual s32 is_target_in_attack_range();
     s32 project_step_to_ground(s32);
@@ -126,7 +126,7 @@ struct TObjEneIllGill : public TObjEnemy {
     void move_toward_dest_with_detour();
     void render();
     void run_task();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_effect();
     static void load_shared_resources();
 };

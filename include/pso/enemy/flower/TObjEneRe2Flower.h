@@ -26,7 +26,7 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
         STATE_DESTROY = 11,
     };
 
-    TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData);
+    TObjEneRe2Flower(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRe2Flower();
     virtual void run_task();
     virtual void render();
@@ -65,7 +65,7 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
     void set_child_flags();
     TObjPlayer *find_target_in_range();
     static void destroy_instance();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     int is_tower_variant();
 
     s32 base_yaw;      // the stem's yaw; rotation_y - base_yaw turns the head (node 1)

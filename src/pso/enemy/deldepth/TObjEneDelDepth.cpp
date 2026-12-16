@@ -174,8 +174,8 @@ void TObjEneDelDepth::reset_globals() {
     model_render_flags = saved_model_render_flags;
 }
 
-TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *setData) {
-    return new TObjEneDelDepth(new TObjControl(tl_04), setData);
+TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *set_data) {
+    return new TObjEneDelDepth(new TObjControl(tl_04), set_data);
 }
 
 void TObjEneDelDepth::load_assets() {
@@ -211,10 +211,10 @@ void TObjEneDelDepth::free_shared_data() {
     }
 }
 
-TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = del_depth_name;
     add_target_attributes(TARGET_ATTRIBUTE_DARK);
-    apply_set_data(setData);
+    apply_set_data(set_data);
     update_target_depth();
     init();
     project_actor_to_ground(this, &position, 0);

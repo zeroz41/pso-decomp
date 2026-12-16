@@ -167,10 +167,10 @@ Vec *TObjEneGibbles::get_center() {
     return &body_center;
 }
 
-TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     s32 i;
     m_name = gibbles_class_name;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_position_vectors();
     scale.x = scale.y = scale.z = 1.0f;
     init_params();
@@ -264,9 +264,9 @@ void TObjEneGibbles::free_static() {
     }
 }
 
-TObjEnemy *TObjEneGibbles::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneGibbles::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneGibbles(parent, setData);
+    return new TObjEneGibbles(parent, set_data);
 }
 
 void TObjEneGibbles::init_params() {

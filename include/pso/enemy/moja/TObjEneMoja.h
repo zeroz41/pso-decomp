@@ -75,7 +75,7 @@ struct TObjEneMoja : public TObjEnemy {
         ATTACK_JUMP_PHASE_LAND = 2,
     };
 
-    TObjEneMoja(TObject *parent, EnemyPlacement *setData);
+    TObjEneMoja(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMoja();
     void set_appearance_from_param();
     static void load_resources();
@@ -102,7 +102,7 @@ struct TObjEneMoja : public TObjEnemy {
     f32 jumpChance;
     TAttackTrace_Polygon *attack_trace;
     TCloseUpAlpha camera_fades[4];
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_resources();
     s32 calc_technique_level();
     void select_rare_variant();

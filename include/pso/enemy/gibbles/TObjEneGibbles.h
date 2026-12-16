@@ -118,7 +118,7 @@ struct TObjEneGibbles : public TObjEnemy {
         DEAD_PHASE_DESTROY = 3,
     };
 
-    TObjEneGibbles(TObject *parent, EnemyPlacement *setData);
+    TObjEneGibbles(TObject *parent, EnemyPlacement *set_data);
     virtual void run_death_reaction();
     virtual ~TObjEneGibbles();
     void state_guard();
@@ -186,7 +186,7 @@ struct TObjEneGibbles : public TObjEnemy {
     void state_init();
     void clamp_angle(s32 angle);
     void init_params();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_static();
     static void load_resources();
     void turn_toward_target();

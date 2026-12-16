@@ -66,7 +66,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
         DYING_STEP_SINK = 4,             // sinks into the ground and is destroyed
     };
 
-    TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData);
+    TObjEneNanoDrago(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneNanoDrago();
     virtual void run_task();
     virtual void render();
@@ -107,7 +107,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     void update_circling_state();
     static void load_resources();
     static void free_resources();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
 
     s16 growth_count;
     Vec moveDestination;

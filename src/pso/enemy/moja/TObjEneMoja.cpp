@@ -132,9 +132,9 @@ SampledMotionPoints *moja_punch_points;
 // The collision flags the Moja gets back when it can be hit again.
 static const s32 moja_hittable_body_flags = COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY;
 
-TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = moja_name;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_position_vectors();
     mode = MODE_IDLE;
     phase = IDLE_PHASE_START;
@@ -267,9 +267,9 @@ void TObjEneMoja::free_resources() {
     }
 }
 
-TObjEnemy *TObjEneMoja::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMoja::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneMoja(parent, setData);
+    return new TObjEneMoja(parent, set_data);
 }
 
 void TObjEneMoja::run_task() {
