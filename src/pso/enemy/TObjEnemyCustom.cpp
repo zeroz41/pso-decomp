@@ -228,7 +228,7 @@ void TObjEnemyCustom::update_knockback_state() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
         apply_actor_gravity(NULL, 0.0f);
@@ -268,7 +268,7 @@ void TObjEnemyCustom::update_dying_state() {
         apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (this->frame < 0.5f * (30.0f * this->play_speed)) {
-            move_with_wall_slide(this);
+            move_with_wall_slide();
             velocity.x *= 0.5f;
             velocity.z *= 0.5f;
         }
@@ -380,7 +380,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
     CsnHit *hit;
     s32 angle;
     s32 i;
-    calc_velocity_toward_destination(this, *&position, dest, speed);
+    calc_velocity_toward_destination(*&position, dest, speed);
     VecCopy(&prev_position, &position);
     VecCopy(&probe_end, &body_center);
     Vec step = velocity;

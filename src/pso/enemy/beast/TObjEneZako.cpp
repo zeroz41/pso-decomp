@@ -188,7 +188,7 @@ void TObjEneZako::refresh_target() {
                     VecCopy(&d, &player->body_center);
                     subtract_vector(&d, &body_center);
                     dist = d.x * d.x + d.z * d.z;
-                    if (dist < best_dist && check_path_obstructed(this, &player->body_center) != 1 &&
+                    if (dist < best_dist && check_path_obstructed(&player->body_center) != 1 &&
                         csnVector(&body_center, &player->body_center, -1) == 0) {
                         best = id;
                         best_dist = dist;
@@ -651,8 +651,8 @@ void TObjEneZako::beast_update_hurt() {
     vec3_add_to(&v, &scratch_vec);
     v.x += velocity.x;
     v.z += velocity.z;
-    if (check_path_obstructed(this, &v) == 0) {
-        move_with_wall_slide(this);
+    if (check_path_obstructed(&v) == 0) {
+        move_with_wall_slide();
         velocity.x *= BEAST_HORIZONTAL_SPEED_DAMPING;
         velocity.z *= BEAST_HORIZONTAL_SPEED_DAMPING;
     } else {
@@ -697,7 +697,7 @@ void TObjEneZako::beast_update_dead() {
         spawn_death_effect();
     }
     if (frame < (BEAST_DEATH_SLIDE_FRAME_SCALE * (BEAST_DEATH_SLIDE_FRAME_COUNT * play_speed))) {
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= BEAST_HORIZONTAL_SPEED_DAMPING;
         velocity.z *= BEAST_HORIZONTAL_SPEED_DAMPING;
     } else if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {

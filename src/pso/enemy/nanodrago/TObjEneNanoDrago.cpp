@@ -512,7 +512,7 @@ void TObjEneNanoDrago::update_circling_state() {
         }
         rotation.y += movementParameters->turn_speed / 2;
         enemy_set_heading_velocity(speed, this, rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         circlingAngle += movementParameters->turn_speed / 2;
         if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
@@ -697,13 +697,13 @@ void TObjEneNanoDrago::update_flight_state() {
         if (actorFlags & 0x01000000) {
             if (behavior_flags & 0x40000) {
                 VecCopy(&moveDestination, &home_position);
-                calc_velocity_toward_destination(this, position, moveDestination, speed);
+                calc_velocity_toward_destination(position, moveDestination, speed);
                 behavior_flags &= ~0x40000;
                 clear_untargetable_invulnerable();
                 flightHeight = 50.0f;
             } else {
                 find_target_in_range(movementParameters->search_range);
-                calc_velocity_toward_destination(this, position, moveDestination, speed);
+                calc_velocity_toward_destination(position, moveDestination, speed);
             }
             requested_action = 7;
         } else {
@@ -715,16 +715,16 @@ void TObjEneNanoDrago::update_flight_state() {
                 VecCopy(&v, &position);
                 subtract_vector(&v, &target->position);
                 find_open_direction(&v);
-                calc_velocity_toward_destination(this, position, moveDestination, speed);
+                calc_velocity_toward_destination(position, moveDestination, speed);
             } else {
                 VecCopy(&moveDestination, &home_position);
-                calc_velocity_toward_destination(this, position, moveDestination, speed);
+                calc_velocity_toward_destination(position, moveDestination, speed);
             }
         }
         break;
     case FLIGHT_STEP_FLY:
         advance_animation();
-        calc_velocity_toward_destination(this, position, moveDestination, get_float_parameter(0));
+        calc_velocity_toward_destination(position, moveDestination, get_float_parameter(0));
         if (flightHeight < 50.0f) {
             s32 ok = 1;
             if (requested_action == 6 && frame < 22.0f) {
@@ -857,8 +857,8 @@ void TObjEneNanoDrago::update_knockback_state() {
             Vec v = body_center;
             v.x += velocity.x;
             v.z += velocity.z;
-            if (check_path_obstructed(this, &v) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&v) == 0) {
+                move_with_wall_slide();
             } else {
                 velocity.x = velocity.z = 0.0f;
             }
@@ -969,7 +969,7 @@ void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
     VecCopy(&this->move_destination, &this->moveDestination);
     this->enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->speed, this, this->rotation.y);
-    move_with_wall_slide(this);
+    move_with_wall_slide();
 }
 
 void TObjEneNanoDrago::spawn_beam_particle(s32 i) {

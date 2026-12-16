@@ -442,7 +442,7 @@ void TObjEneLappy::update_dying() {
     }
     refresh_collision_body_centers(this);
     if (this->frame < (0.5f * (30.0f * this->play_speed))) {
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         this->velocity.x *= 0.5f;
         this->velocity.z *= 0.5f;
     }
@@ -476,8 +476,8 @@ void TObjEneLappy::update_hurt() {
     Vec v = body_center;
     v.x += velocity.x;
     v.z += velocity.z;
-    if (check_path_obstructed(this, &v) == 0) {
-        move_with_wall_slide(this);
+    if (check_path_obstructed(&v) == 0) {
+        move_with_wall_slide();
     } else {
         velocity.x = velocity.z = 0.0f;
     }
@@ -723,7 +723,7 @@ void TObjEneLappy::run_move_action() {
         if (this->mode != MODE_MOVING) {
             chased = this->target;
             if (chased != NULL) {
-                if (select_enemy_destination(this, chased->body_center, 1) == 1) {
+                if (select_enemy_destination(chased->body_center, 1) == 1) {
                     switch ((s8)this->idle_mode) {
                     case IDLE_WANDER:
                         this->requested_action = 3;
@@ -875,7 +875,7 @@ void TObjEneLappy::refresh_target() {
                     xx = v.x * v.x;
                     zz = v.z * v.z;
                     d = xx + zz;
-                    if (d < best && check_path_obstructed(this, &p->body_center) != 1) {
+                    if (d < best && check_path_obstructed(&p->body_center) != 1) {
                         best_id = id;
                         best = d;
                     }

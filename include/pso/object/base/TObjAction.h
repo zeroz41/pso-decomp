@@ -263,6 +263,18 @@ public:
     s32 add_actor_tp(s16 amount);
     s32 add_actor_tp_bonus(s32 amount);
     s32 subtract_actor_hp(s32 amount);
+    // Sets the velocity that carries `from` toward `to` at `speed`.
+    void calc_velocity_toward_destination(Vec from, Vec to, f32 speed);
+    // 1 when csnLookAt finds a wall between the body centre and `target` (a far target is
+    // pulled in to 300 units along the same heading), else 0.
+    s32 check_path_obstructed(Vec *target);
+    // Starts a new move at the current position when `pos` is on the ground.
+    s32 copy_position_if_valid(Vec pos);
+    // Advances position through the wall and ground probes.
+    void move_with_wall_slide();
+    // Makes `dest` the new move_destination when it is on the ground and reachable (flags: 2 skips
+    // the check_path_obstructed test, 4 the csnVector line test).
+    s32 select_enemy_destination(Vec dest, s32 flags);
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
@@ -352,8 +364,6 @@ LAYOUT_ASSERT(TObjActionGroundNormalOffset, offsetof(TObjAction, ground_normal) 
 
 LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_credit_slots) == 0xFC);
 
-// Advances position through the wall and ground probes.
-void move_with_wall_slide(TObjAction *actor);
 
 
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
@@ -371,8 +381,5 @@ void show_meseta_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
 void show_tp_font(TObjAction *chara, Vec *pos, s32 delay, s16 value);
 void draw_hp_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
 
-// 1 when csnLookAt finds a wall between the body centre and `target` (a far target is
-// pulled in to 300 units along the same heading), else 0.
-s32 check_path_obstructed(TObjAction *chara, Vec *target);
 
 #endif

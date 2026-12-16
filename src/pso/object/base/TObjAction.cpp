@@ -757,19 +757,19 @@ void TObjAction::enemy_turn_half_toward_dest() {
     angle_difference_abs(rotation.y, a);
 }
 
-s32 copy_position_if_valid(TObjAction *chara, Vec pos) {
-    if (project_actor_to_ground(chara, &pos, 0) != 0) {
-        VecCopy(&chara->move_origin, &chara->position);
+s32 TObjAction::copy_position_if_valid(Vec pos) {
+    if (project_actor_to_ground(this, &pos, 0) != 0) {
+        VecCopy(&move_origin, &position);
         return 1;
     }
     return 0;
 }
 
-s32 check_path_obstructed(TObjAction *chara, Vec *target) {
+s32 TObjAction::check_path_obstructed(Vec *target) {
     Vec d;
     s32 a;
     VecCopy(&d, target);
-    subtract_vector(&d, &chara->body_center);
+    subtract_vector(&d, &body_center);
     if (90000.0f < (d.x * d.x) + (d.z * d.z)) {
         a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
         d.y = d.x = 0.0f;
@@ -778,45 +778,45 @@ s32 check_path_obstructed(TObjAction *chara, Vec *target) {
         rotate_matrix_y(0, a);
         rotate_vector_by_matrix(0, &d, &d);
         pop_matrix();
-        vec3_add_to(&d, &chara->body_center);
+        vec3_add_to(&d, &body_center);
     } else {
         VecCopy(&d, target);
     }
-    if (csnLookAt(&chara->body_center, &d) != 0) {
+    if (csnLookAt(&body_center, &d) != 0) {
         return 1;
     }
     return 0;
 }
 
-s32 select_enemy_destination(TObjAction *chara, Vec dest, s32 flags) {
+s32 TObjAction::select_enemy_destination(Vec dest, s32 flags) {
     Vec d;
     s32 a;
-    if (project_actor_to_ground(chara, &dest, 0) != 0) {
+    if (project_actor_to_ground(this, &dest, 0) != 0) {
         VecCopy(&d, &dest);
         if (!(flags & 1)) {
-            d.y = chara->body_center.y;
+            d.y = body_center.y;
         } else {
-            d.y += chara->body_center.y - chara->position.y;
+            d.y += body_center.y - position.y;
         }
-        if (chara->bodies != NULL) {
-            subtract_vector(&d, &chara->body_center);
+        if (bodies != NULL) {
+            subtract_vector(&d, &body_center);
             a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
             scratch_vec.x = scratch_vec.y = 0.0f;
-            scratch_vec.z = chara->bodies->radius;
+            scratch_vec.z = bodies->radius;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, a);
             rotate_vector_by_matrix(0, &scratch_vec, &scratch_vec);
             pop_matrix();
             vec3_add_to(&d, &scratch_vec);
-            vec3_add_to(&d, &chara->body_center);
+            vec3_add_to(&d, &body_center);
         }
-        if (!(flags & 2) && check_path_obstructed(chara, &d) != 0) {
+        if (!(flags & 2) && check_path_obstructed(&d) != 0) {
             return 0;
         }
-        if (!(flags & 4) && csnVector(&chara->body_center, &d, -1) != 0) {
+        if (!(flags & 4) && csnVector(&body_center, &d, -1) != 0) {
             return 0;
         }
-        VecCopy(&chara->move_destination, &dest);
+        VecCopy(&move_destination, &dest);
         return 1;
     }
     return 0;
@@ -833,19 +833,19 @@ s32 select_destination_away_from(TObjAction *chara, Vec point) {
     if ((1e-05f) < vec_squared_length(&d)) {
         normalize_vector(&d);
         vec3_add_to(&d, &chara->body_center);
-        return select_enemy_destination(chara, d, 1);
+        return chara->select_enemy_destination(d, 1);
     }
     return 0;
 }
 
-void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 speed) {
+void TObjAction::calc_velocity_toward_destination(Vec from, Vec to, f32 speed) {
     Vec d;
     s32 a;
     VecCopy(&d, &to);
     subtract_vector(&d, &from);
     if (d.x * d.x + d.z * d.z < (1e-05f)) {
-        chara->velocity.z = 0.0f;
-        chara->velocity.x = 0.0f;
+        velocity.z = 0.0f;
+        velocity.x = 0.0f;
     } else {
         a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
         d.z = speed;
@@ -854,8 +854,8 @@ void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 s
         rotate_matrix_y(0, a);
         rotate_vector_by_matrix(0, &d, &d);
         pop_matrix();
-        chara->velocity.x = d.x;
-        chara->velocity.z = d.z;
+        velocity.x = d.x;
+        velocity.z = d.z;
     }
 }
 
@@ -872,7 +872,7 @@ void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading) {
     enemy->velocity.z = stack.z;
 }
 
-void move_with_wall_slide(TObjAction *actor) {
+void TObjAction::move_with_wall_slide() {
     Vec next;
     Vec direction;
     Vec tangent;
@@ -883,55 +883,55 @@ void move_with_wall_slide(TObjAction *actor) {
     f32 velocity_x_squared;
     f32 velocity_z_squared;
 
-    VecCopy(&actor->prev_position, &actor->position);
-    VecCopy(&next, &actor->body_center);
-    vec3_add_to(&next, &actor->velocity);
-    VecCopy(&direction, &actor->velocity);
+    VecCopy(&prev_position, &position);
+    VecCopy(&next, &body_center);
+    vec3_add_to(&next, &velocity);
+    VecCopy(&direction, &velocity);
     normalize_vector_xz(&direction);
     next.x = __fmadds(5.0f, direction.x, next.x);
     next.z = __fmadds(5.0f, direction.z, next.z);
-    hit = csnVector(&actor->body_center, &next, 0x8FE0);
+    hit = csnVector(&body_center, &next, 0x8FE0);
     if (hit != NULL) {
         contact = hit->contact;
         tangent.x = contact->normal.z;
         tangent.z = -contact->normal.x;
         normalize_vector_xz(&tangent);
-        velocity_x_squared = actor->velocity.x * actor->velocity.x;
-        velocity_z_squared = actor->velocity.z * actor->velocity.z;
+        velocity_x_squared = velocity.x * velocity.x;
+        velocity_z_squared = velocity.z * velocity.z;
         speed = newton_sqrtf(velocity_x_squared + velocity_z_squared);
-        if (__fmadds(actor->velocity.x, tangent_x = tangent.x, actor->velocity.z * tangent.z) >= 0.0f) {
-            actor->velocity.x = tangent_x * speed;
-            actor->velocity.z = tangent.z * speed;
+        if (__fmadds(velocity.x, tangent_x = tangent.x, velocity.z * tangent.z) >= 0.0f) {
+            velocity.x = tangent_x * speed;
+            velocity.z = tangent.z * speed;
         } else {
-            actor->velocity.x = -tangent_x * speed;
-            actor->velocity.z = -tangent.z * speed;
+            velocity.x = -tangent_x * speed;
+            velocity.z = -tangent.z * speed;
         }
-        VecCopy(&next, &actor->body_center);
-        vec3_add_to(&next, &actor->velocity);
-        VecCopy(&direction, &actor->velocity);
+        VecCopy(&next, &body_center);
+        vec3_add_to(&next, &velocity);
+        VecCopy(&direction, &velocity);
         normalize_vector_xz(&direction);
         next.x = __fmadds(5.0f, direction.x, next.x);
         next.z = __fmadds(5.0f, direction.z, next.z);
-        if (csnVector(&actor->body_center, &next, 0x8FE0) != NULL) {
+        if (csnVector(&body_center, &next, 0x8FE0) != NULL) {
             return;
         }
     }
-    VecCopy(&next, &actor->body_center);
-    vec3_add_to(&next, &actor->velocity);
+    VecCopy(&next, &body_center);
+    vec3_add_to(&next, &velocity);
     next.y += 10.0f;
-    if (csnVecterUnder(&next, 0xE0) == NULL && project_actor_to_ground(actor, &next, NULL) != 0) {
-        VecCopy(&actor->position, &next);
+    if (csnVecterUnder(&next, 0xE0) == NULL && project_actor_to_ground(this, &next, NULL) != 0) {
+        VecCopy(&position, &next);
     }
 }
 
 f32 TObjAction::update_enemy_wander_move(Vec dest, s32 flags, f32 speed) {
     if (is_actor_cadence_frame(30)) {
-        if (select_enemy_destination(this, dest, flags) != 0) {
-            copy_position_if_valid(this, body_center);
+        if (select_enemy_destination(dest, flags) != 0) {
+            copy_position_if_valid(body_center);
         }
     }
-    calc_velocity_toward_destination(this, move_origin, move_destination, speed);
-    move_with_wall_slide(this);
+    calc_velocity_toward_destination(move_origin, move_destination, speed);
+    move_with_wall_slide();
     return horizontal_distance_squared(&dest, &position);
 }
 
@@ -950,13 +950,13 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
         v.x *= range_x;
         v.z *= range_z;
         vec3_add_to(&v, &this->home_position);
-        select_enemy_destination(this, v, 1);
+        select_enemy_destination(v, 1);
         this->velocity.x = this->velocity.z = 0.0f;
         this->move_timer = 0;
     } else {
         this->enemy_turn_toward_dest(turn);
         enemy_set_heading_velocity(speed, this, this->rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         dist_sq = horizontal_distance_squared(&this->move_destination, &this->body_center);
         this->move_timer += 1;
     }
@@ -965,9 +965,9 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
 
 f32 TObjAction::enemy_backstep_from_point(Vec point, f32 speed) {
     if (select_destination_away_from(this, point) != 0) {
-        copy_position_if_valid(this, body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, speed);
-        move_with_wall_slide(this);
+        copy_position_if_valid(body_center);
+        calc_velocity_toward_destination(move_origin, move_destination, speed);
+        move_with_wall_slide();
         return horizontal_distance_squared(&point, &position);
     }
     return 0.0f;
@@ -993,20 +993,20 @@ f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f
         rotate_vector_by_matrix(0, &d, &d);
         pop_matrix();
         vec3_add_to(&d, &enemy->body_center);
-        if (select_enemy_destination(enemy, d, 1) != 0) {
-            copy_position_if_valid(enemy, enemy->body_center);
+        if (enemy->select_enemy_destination(d, 1) != 0) {
+            enemy->copy_position_if_valid(enemy->body_center);
         }
     }
     enemy->enemy_turn_toward_dest(turn_speed);
     enemy_set_heading_velocity(speed, enemy, enemy->rotation.y);
-    move_with_wall_slide(enemy);
+    enemy->move_with_wall_slide();
     return horizontal_distance_squared(&point, &enemy->body_center);
 }
 
 f32 TObjAction::step_toward_destination(Vec dest, f32 speed) {
     VecCopy(&move_destination, &dest);
     VecCopy(&move_origin, &body_center);
-    calc_velocity_toward_destination(this, move_origin, move_destination, speed);
+    calc_velocity_toward_destination(move_origin, move_destination, speed);
     position.x += velocity.x;
     position.z += velocity.z;
     return horizontal_distance_squared(&dest, &position);
@@ -1015,13 +1015,13 @@ f32 TObjAction::step_toward_destination(Vec dest, f32 speed) {
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 speed) {
     if (horizontal_distance_squared(&enemy->move_destination, &enemy->position) < (1e-05f) ||
         enemy->is_actor_cadence_frame(30)) {
-        if (select_enemy_destination(enemy, dest, flags) != 0) {
-            copy_position_if_valid(enemy, enemy->body_center);
+        if (enemy->select_enemy_destination(dest, flags) != 0) {
+            enemy->copy_position_if_valid(enemy->body_center);
         }
     }
     enemy->enemy_turn_toward_dest(turn_speed);
     enemy_set_heading_velocity(speed, enemy, enemy->rotation.y);
-    move_with_wall_slide(enemy);
+    enemy->move_with_wall_slide();
     return horizontal_distance_squared(&dest, &enemy->position);
 }
 
@@ -2935,7 +2935,7 @@ u16 TObjAction::find_nearest_visible_player(Vec *direction, f32 range) {
                 VecCopy(&diff, &player->body_center);
                 subtract_vector(&diff, &body_center);
                 dist = (diff.x * diff.x) + (diff.z * diff.z);
-                if (dist < best && check_path_obstructed(this, &player->body_center) == 0) {
+                if (dist < best && check_path_obstructed(&player->body_center) == 0) {
                     best = dist;
                     result = player->entity_id;
                     if (direction != NULL) {

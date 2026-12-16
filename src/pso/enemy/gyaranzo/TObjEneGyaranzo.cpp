@@ -531,8 +531,8 @@ void TObjEneGyaranzo::update_damaged() {
         Vec next = body_center;
         next.x += velocity.x;
         next.z += velocity.z;
-        if (check_path_obstructed(this, &next) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&next) == 0) {
+            move_with_wall_slide();
         } else {
             velocity.x = velocity.z = 0.0f;
         }
@@ -870,7 +870,7 @@ void TObjEneGyaranzo::select_targets() {
         dist = d.x * d.x + d.z * d.z;
         if (!(dist < 90000.0f))
             continue;
-        if (check_path_obstructed(this, &p->body_center) == 1)
+        if (check_path_obstructed(&p->body_center) == 1)
             continue;
         TObjGyaranzoMissile_target_slots[n].distance_squared = dist;
         TObjGyaranzoMissile_target_slots[n].id = p->get_entity_id();
@@ -965,9 +965,9 @@ void TObjEneGyaranzo::update_return_home() {
         advance_animation();
         apply_actor_gravity(NULL, 0.0f);
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
+        calc_velocity_toward_destination(move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         update_collisions();
         if (xz_distance_squared(&position, &home_position) <= 100.0f) {
             update_if_active(MODE_IDLE);

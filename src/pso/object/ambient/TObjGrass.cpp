@@ -421,7 +421,7 @@ void TObjGrass::refresh_target() {
                     xx = v.x * v.x;
                     zz = v.z * v.z;
                     d = xx + zz;
-                    if (d < best && check_path_obstructed(this, &p->body_center) != 1) {
+                    if (d < best && check_path_obstructed(&p->body_center) != 1) {
                         best_id = id;
                         best = d;
                     }
@@ -600,7 +600,7 @@ void TObjGrass::update_ai() {
                 }
                 enemy_turn_toward_dest(movementParameters->turn_speed);
                 enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-                move_with_wall_slide(this);
+                move_with_wall_slide();
             } else {
                 enemy_wander_home(0.25f * movementParameters->move_speed, 100.0f, 50.0f,
                                   movementParameters->turn_speed);
@@ -968,13 +968,13 @@ void TObjGrass::update_charge_attack() {
                 rotate_vector_by_matrix(0, &v, &v);
                 pop_matrices(1);
                 vec3_add_to(&v, &this->body_center);
-                if (select_enemy_destination(this, v, 1) != 0 ||
-                    select_enemy_destination(this, this->target->body_center, 1) != 0) {
+                if (select_enemy_destination(v, 1) != 0 ||
+                    select_enemy_destination(this->target->body_center, 1) != 0) {
                     this->phase = ATTACK_PHASE_CHARGE_START;
                     this->requested_action = 7;
                     this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
                     this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
-                    copy_position_if_valid(this, this->body_center);
+                    copy_position_if_valid(this->body_center);
                     play_sound_effect(this->remap_sound_for_area(0x4003A806), &this->position, 0, 0);
                     play_effect_if_v2(-0x200);
                 } else {
@@ -1039,7 +1039,7 @@ void TObjGrass::update_charge_attack() {
             }
             this->enemy_turn_toward_dest((s32)(2.0f * (f32)prm->turn_speed));
             enemy_set_heading_velocity(spd, this, this->rotation.y);
-            move_with_wall_slide(this);
+            move_with_wall_slide();
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
             if (this->targetId == NO_ENTITY_ID) {
                 this->lost_target_frames++;
@@ -1313,7 +1313,7 @@ void TObjGrass::update_dying() {
         }
         break;
     case DYING_PHASE_SLIDE:
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
         if (is_passing_frame(23.0f)) {

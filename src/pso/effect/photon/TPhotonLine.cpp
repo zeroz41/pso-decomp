@@ -58,7 +58,7 @@ void TPhotonLine::run_task() {
     VecCopy(&body_center, &position);
     body_center.y += 60.0f;
     next.y += 60.0f;
-    if (check_path_obstructed(this, &next) == 1) {
+    if (check_path_obstructed(&next) == 1) {
         queue_destruction();
         return;
     }

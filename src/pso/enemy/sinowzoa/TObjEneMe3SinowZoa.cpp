@@ -1947,17 +1947,17 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
 }
 
 inline s32 TObjEneMe3SinowZoa::approach_destination() {
-    copy_position_if_valid(this, this->body_center);
+    copy_position_if_valid(this->body_center);
     this->body_center.y += 5.0f;
     return enemy_turn_toward_dest(this->movementParameters->turn_speed);
 }
 
 inline s32 TObjEneMe3SinowZoa::seek_destination(Vec *diff) {
     s32 angle;
-    if (select_enemy_destination(this, this->destination, 1) != 0) {
+    if (select_enemy_destination(this->destination, 1) != 0) {
         angle = approach_destination();
         enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
     } else {
         VecCopy(diff, &this->destination);
         subtract_vector(diff, &this->body_center);

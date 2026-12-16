@@ -733,8 +733,8 @@ void TObjEneDarkGunner::update_damage() {
             Vec v = body_center;
             v.x = v.x + velocity.x;
             v.z = v.z + velocity.z;
-            if (check_path_obstructed(this, &v) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&v) == 0) {
+                move_with_wall_slide();
             } else {
                 velocity.z = 0.0f;
                 velocity.x = 0.0f;
@@ -1037,8 +1037,8 @@ void TObjEneDarkGunner::update_return_home() {
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity((s32 *)0, 0.0f);
         }
-        calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));
-        move_with_wall_slide(this);
+        calc_velocity_toward_destination(position, home_position, get_float_parameter(0));
+        move_with_wall_slide();
         if (xz_distance_squared(&position, &home_position) <= 100.0f) {
             behavior_flags &= ~0x80000;
             return_home_or_wait();

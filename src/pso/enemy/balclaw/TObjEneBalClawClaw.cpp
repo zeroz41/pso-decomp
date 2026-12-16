@@ -347,8 +347,8 @@ void TObjEneBalClawClaw::update_damage() {
         Vec next = body_center;
         next.x += velocity.x;
         next.z += velocity.z;
-        if (check_path_obstructed(this, &next) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&next) == 0) {
+            move_with_wall_slide();
         } else {
             velocity.x = velocity.z = 0.0f;
         }
@@ -570,7 +570,7 @@ void TObjEneBalClawClaw::update_follow_parent() {
         clear_attack_flag();
         state = STATE_RUN;
     case STATE_RUN: {
-        select_enemy_destination(this, parent->position, 1);
+        select_enemy_destination(parent->position, 1);
         target_distance_sq = update_enemy_wander_move(parent->position, 1, movementParameters->move_speed);
         enemy_turn_half_toward_dest();
         advance_animation();
@@ -627,9 +627,9 @@ void TObjEneBalClawClaw::update_return_home() {
     case STATE_RUN:
         velocity.y = 0.0f;
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
+        calc_velocity_toward_destination(move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         advance_animation();
         apply_actor_gravity(NULL, 0.0f);
         break;

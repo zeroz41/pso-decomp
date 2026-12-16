@@ -534,7 +534,7 @@ void TObjEneMe1GiGue::update_circling_state() {
         }
         rotation.y += movementParameters->turn_speed / 2;
         enemy_set_heading_velocity(moveSpeed, this, rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         circlingAngle += movementParameters->turn_speed / 2;
         if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
@@ -830,10 +830,10 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 VecCopy(&d, &this->position);
                 subtract_vector(&d, &((TObjBase *)this->target)->position);
                 find_open_direction(&d);
-                calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
+                calc_velocity_toward_destination(this->position, this->moveDestination, this->moveSpeed);
             } else {
                 VecCopy(&this->moveDestination, &this->home_position);
-                calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
+                calc_velocity_toward_destination(this->position, this->moveDestination, this->moveSpeed);
             }
         }
         this->check_player_collisions();
@@ -844,7 +844,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         s32 rising;
         this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         this->advance_animation();
-        calc_velocity_toward_destination(this, this->position, this->moveDestination, get_gigue_float_parameter(0));
+        calc_velocity_toward_destination(this->position, this->moveDestination, get_gigue_float_parameter(0));
         rising = 1;
         if (this->requested_action == 6 && this->frame < 22.0f) {
             rising = 0;
@@ -864,7 +864,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
     }
     case RUSH_ATTACK_STEP_FLY:
         this->advance_animation();
-        calc_velocity_toward_destination(this, this->position, this->moveDestination, get_gigue_float_parameter(0));
+        calc_velocity_toward_destination(this->position, this->moveDestination, get_gigue_float_parameter(0));
         this->velocity.y = 0.0f;
         VecCopy(&this->prev_position, &this->position);
         vec3_add_to(&this->position, &this->velocity);
@@ -954,8 +954,8 @@ void TObjEneMe1GiGue::update_hit_reaction() {
             Vec v = body_center;
             v.x += velocity.x;
             v.z += velocity.z;
-            if (check_path_obstructed(this, &v) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&v) == 0) {
+                move_with_wall_slide();
             } else {
                 velocity.x = velocity.z = 0.0f;
             }
@@ -1020,7 +1020,7 @@ void TObjEneMe1GiGue::move_around_center(const Vec *center, f32 radius) {
     VecCopy(&this->move_destination, &this->moveDestination);
     enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->moveSpeed, this, this->rotation.y);
-    move_with_wall_slide(this);
+    move_with_wall_slide();
 }
 
 void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
@@ -1095,7 +1095,7 @@ void TObjEneMe1GiGue::update_landing_state() {
     switch (state) {
     case STATE_ENTER:
         VecCopy(&moveDestination, &home_position);
-        calc_velocity_toward_destination(this, position, moveDestination, moveSpeed);
+        calc_velocity_toward_destination(position, moveDestination, moveSpeed);
         behavior_flags &= ~0x40000;
         clear_untargetable_invulnerable();
         flightHeight = entryHeight;

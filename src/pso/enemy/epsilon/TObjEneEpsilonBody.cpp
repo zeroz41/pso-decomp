@@ -402,7 +402,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             if (target_player != NO_ENTITY_ID) {
                 TObjPlayer *player = TObjPlayer::get_player_data(target_player);
                 if (is_valid_and_active(player)) {
-                    if (check_path_obstructed(this, &player->body_center) == 1) {
+                    if (check_path_obstructed(&player->body_center) == 1) {
                         action_timer = FIRE_SHOT_STEP_PICK_TARGET;
                         target_player = NO_ENTITY_ID;
                     } else {
@@ -1184,7 +1184,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         dist = d.x * d.x + d.z * d.z;
         if (!(dist < 160000.0f))
             continue;
-        if (check_path_obstructed(this, &player->body_center) == 1)
+        if (check_path_obstructed(&player->body_center) == 1)
             continue;
         list[n].distance_squared = dist;
         list[n].id = id;

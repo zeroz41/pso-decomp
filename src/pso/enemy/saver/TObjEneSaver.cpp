@@ -69,11 +69,8 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 speed);
 extern "C" {
-s32 select_enemy_destination(TObjAction *chara, Vec dest, s32 flags);
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 *params, f32 speed);
-s32 copy_position_if_valid(TObjAction *chara, Vec pos);
 
 extern const char *bm_ene_df1_saver_model_names[2];
 extern const char *bm_ene_df1_saver_motion_names[12];
@@ -474,7 +471,7 @@ void TObjEneSaver::refresh_target() {
                     VecCopy(&v, &p->body_center);
                     subtract_vector(&v, &body_center);
                     d = v.x * v.x + v.z * v.z;
-                    if (d < best && check_path_obstructed(this, &p->body_center) != 1) {
+                    if (d < best && check_path_obstructed(&p->body_center) != 1) {
                         best_id = id;
                         best = d;
                     }
@@ -531,12 +528,12 @@ void TObjEneSaver::refresh_target() {
             subtract_vector(&v, &body_center);
             d = v.x * v.x + v.z * v.z;
             if ((p->appearance.classFlags & parameter_mask) && d < best &&
-                check_path_obstructed(this, &p->body_center) != 1) {
+                check_path_obstructed(&p->body_center) != 1) {
                 best_id = p->get_entity_id();
                 best = d;
                 best_p = p;
             }
-            if (d < best2 && check_path_obstructed(this, &p->body_center) != 1) {
+            if (d < best2 && check_path_obstructed(&p->body_center) != 1) {
                 best_id2 = p->get_entity_id();
                 best2 = d;
                 best_p2 = p;
@@ -792,10 +789,10 @@ void TObjEneSaver::update_move_toward_target() {
     if (t != NULL) {
         switch (phase) {
         case MOVE_TOWARD_TARGET_PHASE_PICK_DESTINATION: {
-            if (select_enemy_destination(this, t->body_center, 1) != 0) {
+            if (select_enemy_destination(t->body_center, 1) != 0) {
                 set_override_speed(saver_battle_movement_params[3]);
                 phase = MOVE_TOWARD_TARGET_PHASE_APPROACH;
-                copy_position_if_valid(this, body_center);
+                copy_position_if_valid(body_center);
                 apply_actor_gravity(NULL, 0.0f);
             }
             break;
@@ -971,10 +968,10 @@ void TObjEneSaver::state_attack() {
                 phase = ATTACK_PHASE_WIND_UP;
                 requested_action = 2;
                 set_override_speed(saver_battle_movement_params[0]);
-                if (check_path_obstructed(this, &target->body_center) == 1) {
+                if (check_path_obstructed(&target->body_center) == 1) {
                     velocity.x = velocity.y = velocity.z = 0.0f;
                 } else {
-                    calc_velocity_toward_destination(this, body_center, target->body_center,
+                    calc_velocity_toward_destination(body_center, target->body_center,
                                                      movementParameters->move_speed);
                 }
             }
@@ -1001,7 +998,7 @@ void TObjEneSaver::state_attack() {
         break;
     case ATTACK_PHASE_ADVANCE_2:
         requested_action = 2;
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(32.0f)) {
             phase = ATTACK_PHASE_SLASH_2;
             play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
@@ -1021,7 +1018,7 @@ void TObjEneSaver::state_attack() {
         break;
     case ATTACK_PHASE_ADVANCE_3:
         requested_action = 2;
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(52.0f)) {
             phase = ATTACK_PHASE_SLASH_3;
             play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
@@ -1165,15 +1162,15 @@ void TObjEneSaver::state_jump_attack() {
             apply_actor_gravity(NULL, 0.0f);
         }
         if (is_passing_frame(11.0f)) {
-            if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
+            if (target != NULL && select_enemy_destination(target->body_center, 1) != 0) {
                 phase = JUMP_ATTACK_PHASE_LEAP;
-                copy_position_if_valid(this, body_center);
+                copy_position_if_valid(body_center);
                 VecCopy(&d, &move_destination);
                 subtract_vector(&d, &body_center);
                 {
                     f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
                     dist -= 15.0f;
-                    calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
+                    calc_velocity_toward_destination(move_origin, move_destination, 0.058333334f * dist);
                 }
                 play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
             } else {
@@ -1183,7 +1180,7 @@ void TObjEneSaver::state_jump_attack() {
         }
         break;
     case JUMP_ATTACK_PHASE_LEAP:
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (11.0f <= frame && frame <= 27.0f) {
             if ((e = saver_jump_trail_points->lookup(frame)) != NULL) {
                 push_matrix();
@@ -1354,7 +1351,7 @@ void TObjEneSaver::update_knockback_state() {
         apply_actor_gravity(NULL, 0.0f);
         break;
     case KNOCKBACK_PHASE_SLIDE:
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
         if (action_flags != 8) {
@@ -1441,7 +1438,7 @@ void TObjEneSaver::update_collapse_and_destroy() {
         return;
     case COLLAPSE_PHASE_FADE_OUT:
         step_angle_clamped(0);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
         if (body_fade.decay_value_toward_floor() == 1) {

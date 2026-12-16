@@ -322,7 +322,7 @@ void TObjNpcBase::update_wandering() {
         v.z *= parameters[0];
         vec3_add_to(&v, &home_position);
         if (100.0f < horizontal_distance_squared(&v, &position)) {
-            select_enemy_destination(this, v, 0);
+            select_enemy_destination(v, 0);
             velocity.x = velocity.z = 0.0f;
             phase = WANDERING_WALK;
             request_action(MOTION_WALK);
@@ -333,7 +333,7 @@ void TObjNpcBase::update_wandering() {
         f32 r;
         enemy_turn_toward_dest(movementParameters->turn_speed);
         enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(1.0f) || is_passing_frame(15.0f)) {
             play_voice();
         }

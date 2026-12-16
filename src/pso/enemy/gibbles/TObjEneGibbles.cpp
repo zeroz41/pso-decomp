@@ -490,7 +490,7 @@ void TObjEneGibbles::refresh_target() {
                     VecCopy(&v, &p->body_center);
                     subtract_vector(&v, &body_center);
                     d = v.x * v.x + v.z * v.z;
-                    if (d < best && check_path_obstructed(this, &p->body_center) != 1) {
+                    if (d < best && check_path_obstructed(&p->body_center) != 1) {
                         best_id = id;
                         best = d;
                     }
@@ -547,12 +547,12 @@ void TObjEneGibbles::refresh_target() {
             subtract_vector(&v, &body_center);
             d = v.x * v.x + v.z * v.z;
             if ((p->appearance.classFlags & target_class_mask) && d < best &&
-                check_path_obstructed(this, &p->body_center) != 1) {
+                check_path_obstructed(&p->body_center) != 1) {
                 best_id = p->get_entity_id();
                 best = d;
                 best_p = p;
             }
-            if (d < best2 && check_path_obstructed(this, &p->body_center) != 1) {
+            if (d < best2 && check_path_obstructed(&p->body_center) != 1) {
                 best_id2 = p->get_entity_id();
                 best2 = d;
                 best_p2 = p;
@@ -856,9 +856,9 @@ void TObjEneGibbles::state_chase_target() {
     case 2:
         break;
     case CHASE_TARGET_PHASE_PICK_DESTINATION:
-        if (select_enemy_destination(this, target->body_center, 7) != 0) {
+        if (select_enemy_destination(target->body_center, 7) != 0) {
             this->phase = CHASE_TARGET_PHASE_APPROACH;
-            copy_position_if_valid(this, body_center);
+            copy_position_if_valid(body_center);
             apply_actor_gravity(NULL, 0.0f);
             this->state_timer = 0.0f;
         } else {
@@ -874,7 +874,7 @@ void TObjEneGibbles::state_chase_target() {
         enemy_move_toward(this, movementParameters->turn_speed, target->body_center, 0, speed);
     }
         d = horizontal_distance_squared(&move_destination, &position);
-        ok = select_enemy_destination(this, target->body_center, 1);
+        ok = select_enemy_destination(target->body_center, 1);
         if (d >= 22500.0f && ok != 0) {
             this->status_flags |= 0x10;
         } else if (this->state_timer >= 50.0f) {
@@ -1168,10 +1168,10 @@ void TObjEneGibbles::state_attack() {
                 status_flags |= 0x100;
                 phase = ATTACK_PHASE_WIND_UP;
                 requested_action = 2;
-                if (check_path_obstructed(this, &target->body_center) == 1) {
+                if (check_path_obstructed(&target->body_center) == 1) {
                     velocity.x = velocity.y = velocity.z = 0.0f;
                 } else {
-                    calc_velocity_toward_destination(this, body_center, target->body_center,
+                    calc_velocity_toward_destination(body_center, target->body_center,
                                                      movementParameters->move_speed);
                 }
             }
@@ -1200,7 +1200,7 @@ void TObjEneGibbles::state_attack() {
         break;
     case ATTACK_PHASE_ADVANCE_2:
         requested_action = 2;
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(19.0f)) {
             phase = ATTACK_PHASE_SLAM_2;
             play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
@@ -1222,7 +1222,7 @@ void TObjEneGibbles::state_attack() {
         break;
     case ATTACK_PHASE_ADVANCE_3:
         requested_action = 2;
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(38.0f)) {
             phase = ATTACK_PHASE_SLAM_3;
             play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
@@ -1367,16 +1367,16 @@ void TObjEneGibbles::state_jump_attack() {
     case JUMP_ATTACK_PHASE_WAIT:
         wait_timer++;
         if (wait_timer >= wait_frames) {
-            if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
+            if (target != NULL && select_enemy_destination(target->body_center, 1) != 0) {
                 Vec v;
                 f32 dist;
                 phase = JUMP_ATTACK_PHASE_LEAP;
-                copy_position_if_valid(this, body_center);
+                copy_position_if_valid(body_center);
                 VecCopy(&v, &move_destination);
                 subtract_vector(&v, &body_center);
                 dist = newton_sqrtf(v.x * v.x + v.z * v.z);
                 dist -= 15.0f;
-                calc_velocity_toward_destination(this, move_origin, move_destination, 0.026923077f * dist);
+                calc_velocity_toward_destination(move_origin, move_destination, 0.026923077f * dist);
                 play_sound_effect(resolve_sound_id(0x3A82F), &position, 0, 0);
                 jump_speed = 12.5f;
                 requested_action = 5;
@@ -1396,7 +1396,7 @@ void TObjEneGibbles::state_jump_attack() {
         break;
     case JUMP_ATTACK_PHASE_LEAP:
         if (frame >= 8.0f) {
-            move_with_wall_slide(this);
+            move_with_wall_slide();
             jump_height += jump_speed;
             if (frame >= 25.0f) {
                 jump_speed -= 1.0989012f;

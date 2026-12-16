@@ -1960,11 +1960,11 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
             if (current_target == 0) {
                 transition_enemy_state(STATE_ROAMING);
             } else {
-                if (select_enemy_destination(this, destination, 1) != 0) {
-                    copy_position_if_valid(this, body_center);
+                if (select_enemy_destination(destination, 1) != 0) {
+                    copy_position_if_valid(body_center);
                     r = enemy_turn_toward_dest(movementParameters->turn_speed);
                     enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-                    move_with_wall_slide(this);
+                    move_with_wall_slide();
                 } else {
                     VecCopy(&v, &destination);
                     subtract_vector(&v, &body_center);

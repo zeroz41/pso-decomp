@@ -602,8 +602,8 @@ void TObjEneDubchik::update_knockback() {
             Vec pos = body_center;
             pos.x += velocity.x;
             pos.z += velocity.z;
-            if (check_path_obstructed(this, &pos) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&pos) == 0) {
+                move_with_wall_slide();
             } else {
                 velocity.x = velocity.z = 0.0f;
             }
@@ -677,8 +677,8 @@ void TObjEneDubchik::update_fall_apart() {
         Vec pos = body_center;
         pos.x += velocity.x;
         pos.z += velocity.z;
-        if (check_path_obstructed(this, &pos) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&pos) == 0) {
+            move_with_wall_slide();
         } else {
             velocity.x = velocity.z = 0.0f;
         }
@@ -1056,9 +1056,9 @@ void TObjEneDubchik::update_return_home() {
             speed = dubchik_walk_speed_by_variant[variant];
         }
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, speed);
+        calc_velocity_toward_destination(move_origin, move_destination, speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (xz_distance_squared(&position, &home_position) < 100.0f) {
             requested_action = 5;
             advance_animation();

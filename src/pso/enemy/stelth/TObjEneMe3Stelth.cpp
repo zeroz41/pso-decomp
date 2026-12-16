@@ -1988,12 +1988,12 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 break;
             }
             {
-                if (select_enemy_destination(this, this->destination, 1) != 0) {
-                    copy_position_if_valid(this, this->body_center);
+                if (select_enemy_destination(this->destination, 1) != 0) {
+                    copy_position_if_valid(this->body_center);
                     this->body_center.y += 5.0f;
                     r = enemy_turn_toward_dest(this->movementParameters->turn_speed);
                     enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
-                    move_with_wall_slide(this);
+                    move_with_wall_slide();
                 } else {
                     VecCopy(&d, &this->destination);
                     subtract_vector(&d, &this->body_center);
