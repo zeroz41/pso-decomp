@@ -18,7 +18,7 @@ struct TBoss4Thanks : public TObject {
         STATE_FADE_OUT = 2,
     };
 
-    TBoss4Thanks(TObject *);
+    TBoss4Thanks(TObject *parent);
     virtual ~TBoss4Thanks();
     void render();
     state_id state;

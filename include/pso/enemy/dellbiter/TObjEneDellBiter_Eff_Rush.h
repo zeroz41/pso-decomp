@@ -9,7 +9,7 @@ class TObjAction;
 class TObjEneDellBiter_Eff_Rush : public TObject {
 public:
     static const char *class_name;
-    TObjEneDellBiter_Eff_Rush(TObject *, TObjBase *, TObjAction *, f32);
+    TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjAction *recipient, f32 speed);
     virtual ~TObjEneDellBiter_Eff_Rush();
     virtual void render();
     virtual void run_task();

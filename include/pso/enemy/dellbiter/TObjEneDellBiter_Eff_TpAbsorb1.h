@@ -7,7 +7,8 @@ class AreaAttackHistory;
 class TObjEneDellBiter_Eff_TpAbsorb1 : public TObjEneDD_Damage {
 public:
     static const char *class_name;
-    TObjEneDellBiter_Eff_TpAbsorb1(TObject *, TObjBase *, const Vec *, s32, AreaAttackHistory *, f32);
+    TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, const Vec *origin, s32 angle,
+                                   AreaAttackHistory *history, f32 attack_power);
     virtual ~TObjEneDellBiter_Eff_TpAbsorb1();
     virtual void render();
     virtual void run_task();
