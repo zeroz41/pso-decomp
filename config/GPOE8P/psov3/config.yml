@@ -201,7 +201,7 @@ force_active:
   - mount_memcard__Fl
   - open_or_create_memcard_file__FlPCcPvUl
   - __ct__19TAdPlyPltAnimCtrlGCFP7TObject
-  - reset_plate_animations__FP19TAdPlyPltAnimCtrlGC
+  - reset_plate_animations__19TAdPlyPltAnimCtrlGCFv
   - tcp_fasttimo
   - tcp_drop
   - tcp_slowtimo
@@ -5903,7 +5903,7 @@ force_active:
   - find_parts_in_range__13NpcPlayerViewFP3VecUsf
   - find_obstruction__10TSearchPosFP16CollisionBodySet
   - find_player_on_floor__12TBoss1DragonFv
-  - find_player_texture_name_ordinal__FP22TChCrLoadAfsTextureReq
+  - find_player_texture_name_ordinal__22TChCrLoadAfsTextureReqFv
   - find_random_player__12TBoss3VoloptFv
   - find_strongest_player__12TBoss3VoloptFv
   - find_support_technique_contact__19TTecPlayerInfluenceFP9TObjColliP13CollisionBodyP8TObjBase

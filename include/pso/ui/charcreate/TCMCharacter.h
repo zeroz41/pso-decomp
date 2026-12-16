@@ -69,6 +69,7 @@ public:
     // Clears the hair, cap and head part tables, then binds the parts again.
     void update_pair();
     static void init_entry_tables();
+    void load_creation_shape_rel();
 
     // The class's shape file loads into a buffer of SHAPE_REL_BUFFER_SIZE bytes; a larger one is not used.
     enum ShapeRelBufferSize { SHAPE_REL_BUFFER_SIZE = 0x44000 };
