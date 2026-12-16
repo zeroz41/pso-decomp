@@ -101,7 +101,7 @@ void TLoadingCur::run_task() {
     velocity.x *= 0.9f;
     velocity.y *= 0.9f;
     velocity.z *= 0.9f;
-    VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos(this)));
+    VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos()));
     update_camera_facing_offset();
     if (x != 0.0f || y != 0.0f) {
         if (is_split_screen()) {
@@ -162,13 +162,13 @@ s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
     return 1;
 }
 
-Vec calc_loading_cursor_pos(TLoadingCur *cursor) {
+Vec TLoadingCur::calc_loading_cursor_pos() {
     if (camera_ctrl_instance != NULL) {
-        cursor->anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
-        cursor->anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
-        cursor->anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
+        anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
+        anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+        anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
     }
-    return cursor->anchor;
+    return anchor;
 }
 
 void TLoadingCur::update_camera_facing_offset() {

@@ -17,6 +17,7 @@ struct TLoadingCur : public TObject {
     void update_camera_facing_offset();
     s32 calc_clamp_offset(const f32 *screen, NJS_POINT2 *push);
     void keep_on_screen();
+    Vec calc_loading_cursor_pos();
 
     static const char *class_name;
 
@@ -29,7 +30,5 @@ struct TLoadingCur : public TObject {
 };
 
 LAYOUT_ASSERT(TLoadingCur_size, sizeof(TLoadingCur) == 0x5C);
-
-Vec calc_loading_cursor_pos(TLoadingCur *cursor);
 
 #endif

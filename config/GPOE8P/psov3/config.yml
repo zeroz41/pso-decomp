@@ -4554,7 +4554,7 @@ force_active:
   - gba_calc_joyboot_checksum__Fv
   - calc_large_tp__17TItemObjTpRecoverFv
   - calc_lightning_scatter_direction__12TTecZondeEffFQ212TTecZondeEff7axis_idP3Vec
-  - calc_loading_cursor_pos__FP11TLoadingCur
+  - calc_loading_cursor_pos__11TLoadingCurFv
   - calc_move_state__12TObjEneSaverFv
   - calc_move_vector__17TObjEneMe1CanadinFP3Vec
   - get_close_progress__11TWindowBaseFv

@@ -101,6 +101,7 @@ struct TMainCursor : public TObject {
     void set_target_id(u8 target_id);
     void set_entity_id(u16 id);
     s32 is_unpickable_item_target();
+    void render_marker();
     static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjColli *candidate, TObjPlayer *owner,
                                         LockOnNearestTarget *best);
 };
@@ -115,7 +116,6 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
 void load_target_cursor_models(void);
-void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
 NJS_OBJECT *get_lock_on_cursor_model(void);
