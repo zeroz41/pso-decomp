@@ -275,6 +275,12 @@ public:
     // Makes `dest` the new move_destination when it is on the ground and reachable (flags: 2 skips
     // the check_path_obstructed test, 4 the csnVector line test).
     s32 select_enemy_destination(Vec dest, s32 flags);
+    // Floating damage/heal numbers over a character: green HP, blue TP, yellow meseta and
+    // magenta EXP, shown at `pos`.
+    void display_exp_gain(Vec *pos, s32 delay, s16 value);
+    void show_meseta_label(Vec *pos, s32 delay, s16 value);
+    void show_tp_font(Vec *pos, s32 delay, s16 value);
+    void draw_hp_label(Vec *pos, s32 delay, s16 value);
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
@@ -374,12 +380,6 @@ f32 fabs_float(f32 x);
 s32 get_current_floor(void);
 BOOL is_split_screen(void);
 f32 newton_sqrtf(f32 x);
-// Floating damage/heal numbers over a character: green HP, blue TP, yellow meseta and
-// magenta EXP, shown at `pos`.
-void display_exp_gain(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void show_meseta_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void show_tp_font(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void draw_hp_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
 
 
 #endif

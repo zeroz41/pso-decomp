@@ -1444,32 +1444,32 @@ void TObjAction::try_apply_damage(const Vec *pos, s32 damage) {
     }
 }
 
-void draw_hp_label(TObjAction *chara, Vec *pos, s32 delay, s16 value) {
-    if (!chara->test_actor_flags(ACTOR_FLAG_HIDDEN) && !chara->is_locally_controlled() && (pos != NULL)) {
+void TObjAction::draw_hp_label(Vec *pos, s32 delay, s16 value) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && !is_locally_controlled() && (pos != NULL)) {
         create_font_small_task_default_color(pos, 0xFF00FF00, 20, delay, "HP", value);
     }
 }
 
-void show_tp_font(TObjAction *chara, Vec *pos, s32 delay, s16 value) {
-    if (!chara->test_actor_flags(ACTOR_FLAG_HIDDEN) && !chara->is_locally_controlled() && (pos != NULL)) {
+void TObjAction::show_tp_font(Vec *pos, s32 delay, s16 value) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && !is_locally_controlled() && (pos != NULL)) {
         create_font_small_task_default_color(pos, 0xFF00B2FF, 20, delay, "TP", value);
     }
 }
 
-void show_meseta_label(TObjAction *chara, Vec *pos, s32 delay, s16 value) {
+void TObjAction::show_meseta_label(Vec *pos, s32 delay, s16 value) {
     s32 size;
-    if (!chara->test_actor_flags(ACTOR_FLAG_HIDDEN) && pos != NULL) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && pos != NULL) {
         size = 20;
-        if (chara->is_locally_controlled()) {
+        if (is_locally_controlled()) {
             size <<= 1;
         }
-        create_font_small_task(pos, 0xFFFFFF00, size, delay, meseta_label_text, value, chara->get_entity_id());
+        create_font_small_task(pos, 0xFFFFFF00, size, delay, meseta_label_text, value, get_entity_id());
     }
 }
 
-void display_exp_gain(TObjAction *chara, Vec *pos, s32 delay, s16 value) {
-    if (!chara->test_actor_flags(ACTOR_FLAG_HIDDEN) && !chara->is_locally_controlled() && (pos != NULL)) {
-        create_font_small_task(pos, 0xFFFF00FF, 20, delay, "EXP", value, chara->get_entity_id());
+void TObjAction::display_exp_gain(Vec *pos, s32 delay, s16 value) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && !is_locally_controlled() && (pos != NULL)) {
+        create_font_small_task(pos, 0xFFFF00FF, 20, delay, "EXP", value, get_entity_id());
     }
 }
 
@@ -2226,7 +2226,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             add_actor_hp(heal);
             clamp_hp();
         }
-        draw_hp_label(this, &pos, 0, heal);
+        draw_hp_label(&pos, 0, heal);
         dmg = 0.0f;
         break;
     case ATTACK_KIND_ANTI:
@@ -2503,7 +2503,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
             } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                 if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
-                    draw_hp_label(this, &pos, 10, dmg);
+                    draw_hp_label(&pos, 10, dmg);
                     subtract_actor_hp(dmg);
                 } else if (!att->is_remotely_controlled()) {
                     att->add_actor_hp(dmg);
@@ -2515,7 +2515,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         } else {
             if (att->is_locally_controlled()) {
                 att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
-                draw_hp_label(this, &pos, 10, dmg);
+                draw_hp_label(&pos, 10, dmg);
                 subtract_actor_hp(dmg);
             } else if (!att->is_remotely_controlled()) {
                 att->add_actor_hp(dmg);
@@ -2558,7 +2558,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                 } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     if (att->is_locally_controlled()) {
                         att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_TP, (s32)dmg);
-                        show_tp_font(this, &pos, 10, dmg);
+                        show_tp_font(&pos, 10, dmg);
                         subtract_actor_tp((s32)dmg);
                     } else if (!att->is_remotely_controlled()) {
                         att->add_actor_tp(dmg);
@@ -2570,7 +2570,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
             } else {
                 if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_TP, (s32)dmg);
-                    show_tp_font(this, &pos, 10, dmg);
+                    show_tp_font(&pos, 10, dmg);
                     subtract_actor_tp((s32)dmg);
                 } else if (!att->is_remotely_controlled()) {
                     att->add_actor_tp(dmg);
@@ -2616,7 +2616,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
             dispatch_weapon_special_effect(att, this, &pos, 1);
             if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
                 TEffHit::create(&pos);
-                display_exp_gain(this, &pos, 10, dmg);
+                display_exp_gain(&pos, 10, dmg);
             }
         }
         receive_physical_attack(att, 0.6f);
@@ -2633,13 +2633,13 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                     receive_physical_attack(att, 3.0f);
                 } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     att->try_spend_actor_meseta((s32)cost);
-                    show_meseta_label(att, &att->body_center, 0, -cost);
+                    att->show_meseta_label(&att->body_center, 0, -cost);
                     receive_physical_attack(att, 3.0f);
                 }
             } else {
                 if (immune == 0) {
                     att->try_spend_actor_meseta((s32)cost);
-                    show_meseta_label(att, &att->body_center, 0, -cost);
+                    att->show_meseta_label(&att->body_center, 0, -cost);
                 }
                 receive_physical_attack(att, 3.0f);
             }
@@ -3273,9 +3273,9 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
         v = amount;
         player->subtract_actor_hp(v);
         if (is_entity_locally_controlled(command->entity_index)) {
-            draw_hp_label(player, &player->body_center, 10, v);
+            player->draw_hp_label(&player->body_center, 10, v);
         } else {
-            draw_hp_label(player, &player->body_center, 10, -amount);
+            player->draw_hp_label(&player->body_center, 10, -amount);
         }
         break;
     }
@@ -3283,27 +3283,27 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
         v = amount;
         player->subtract_actor_tp(v);
         if (is_entity_locally_controlled(command->entity_index)) {
-            show_tp_font(player, &player->body_center, 10, v);
+            player->show_tp_font(&player->body_center, 10, v);
         } else {
-            show_tp_font(player, &player->body_center, 10, -amount);
+            player->show_tp_font(&player->body_center, 10, -amount);
         }
         break;
     }
     case ENTITY_STAT_SPEND_MESETA:
         player->try_spend_actor_meseta(amount);
-        show_meseta_label(player, &player->body_center, 10, -amount);
+        player->show_meseta_label(&player->body_center, 10, -amount);
         break;
     case ENTITY_STAT_ADD_HP: {
         v = amount;
         player->add_actor_hp(v);
-        draw_hp_label(player, &player->body_center, 10, v);
+        player->draw_hp_label(&player->body_center, 10, v);
         player->spawn_recovery_effect();
         break;
     }
     case ENTITY_STAT_ADD_TP: {
         v = amount;
         player->add_actor_tp(v);
-        show_tp_font(player, &player->body_center, 10, v);
+        player->show_tp_font(&player->body_center, 10, v);
         player->spawn_recovery_effect();
         break;
     }

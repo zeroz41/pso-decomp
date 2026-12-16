@@ -98,7 +98,7 @@ void TItemWpnPartisan::emit_marker_effects() {
     case 6:
         if (is_special_attack() && owner->get_actor_meseta() >= 10000) {
             owner->try_spend_actor_meseta(10000);
-            show_meseta_label(owner, &owner->body_center, 0, -10000);
+            owner->show_meseta_label(&owner->body_center, 0, -10000);
             apply_scale_if_active(3.0f);
             spawn_particle_effect(&owner->body_center, 102);
             spawn_particle_effect(&owner->body_center, 102);
