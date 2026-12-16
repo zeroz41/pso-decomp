@@ -157,7 +157,7 @@ void TObjGyaranzoMine::explode() {
     bodies->radius = 5.0f;
     clear_hit_actors();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_hit_actor(i);

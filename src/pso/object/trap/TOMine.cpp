@@ -307,7 +307,7 @@ void TOMine::detonate() {
     bodies->radius = this->trigger_radius;
     clear_hit_actors();
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     for (i = 0; i < 16; i++) {
         obj = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(obj)) {

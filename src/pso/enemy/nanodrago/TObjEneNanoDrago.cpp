@@ -519,7 +519,7 @@ void TObjEneNanoDrago::update_circling_state() {
             state = CIRCLING_STEP_WANDER;
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         break;
     case CIRCLING_STEP_WANDER:
         enemy_wander_home(speed, 100.0f, 50.0f, movementParameters->turn_speed);
@@ -538,7 +538,7 @@ void TObjEneNanoDrago::update_circling_state() {
             }
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         break;
     }
 }

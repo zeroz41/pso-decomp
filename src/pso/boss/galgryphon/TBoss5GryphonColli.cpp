@@ -55,7 +55,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
         body++;
     }
     refresh_collision_body_centers(this);
-    register_entity_by_id(this);
+    register_entity_by_id();
     clear_segment_flags();
 }
 

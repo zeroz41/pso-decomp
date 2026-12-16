@@ -104,7 +104,7 @@ void TBoss3VoloptMissile::run_task() {
         bodies->flags |= COLLISION_BODY_HIGH;
     }
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         explode_and_destroy();
         return;

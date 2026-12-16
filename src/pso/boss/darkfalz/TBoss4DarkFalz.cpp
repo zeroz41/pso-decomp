@@ -295,7 +295,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
         bind_enemy_combat_stats(get_battle_stats_params(56), get_battle_attack_params(56),
                                 get_battle_resistance_params(56));
     }
-    register_entity_by_id(this);
+    register_entity_by_id();
     actorFlags |= ACTOR_FLAG_HIDDEN;
     update_visible_flag();
     active_player_count = count_active_players();

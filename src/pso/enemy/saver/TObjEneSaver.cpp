@@ -823,7 +823,7 @@ void TObjEneSaver::update_move_toward_target() {
         advance_animation();
         turn_toward_target();
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         submit_cursor_candidate(this, -1);
     }
@@ -1051,7 +1051,7 @@ void TObjEneSaver::state_attack() {
     advance_animation();
     step_angle_clamped(0);
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
@@ -1131,7 +1131,7 @@ void TObjEneSaver::state_nail() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
@@ -1199,7 +1199,7 @@ void TObjEneSaver::state_jump_attack() {
         }
         if (is_passing_frame(23.0f)) {
             check_player_collisions();
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             phase = JUMP_ATTACK_PHASE_LAND;
             damage_targets_in_reach();
             spawn_particle_effect(&position, 243);
@@ -1314,7 +1314,7 @@ void TObjEneSaver::state_defence() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     actorFlags &= ~0x200000;
 }
@@ -1376,7 +1376,7 @@ void TObjEneSaver::update_knockback_state() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;
@@ -1408,7 +1408,7 @@ void TObjEneSaver::update_entry_motion() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;

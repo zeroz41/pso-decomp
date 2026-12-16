@@ -675,7 +675,7 @@ void TObjEneGibbles::state_wander() {
     enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
     refresh_collision_body_centers(this);
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
     clear_actor_flags(0x200000);
     play_ground_contact_sound();
@@ -903,7 +903,7 @@ void TObjEneGibbles::state_chase_target() {
     advance_animation();
     turn_toward_target();
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     this->update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1258,7 +1258,7 @@ void TObjEneGibbles::state_attack() {
     advance_animation();
     clamp_angle(0);
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1321,7 +1321,7 @@ void TObjEneGibbles::state_punch() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1529,7 +1529,7 @@ void TObjEneGibbles::state_guard() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     this->actorFlags &= ~0x200000;
@@ -1597,7 +1597,7 @@ void TObjEneGibbles::state_hit_reaction() {
         break;
     }
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);

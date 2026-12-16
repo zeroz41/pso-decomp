@@ -466,7 +466,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     s->shape = COLLISION_SHAPE_BOX;
     s->flags = 0x9D01;
     rotation.y = angle;
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     res = (s->flags & 0x380000) != 0;
     copy_collision_body(s, &me3_stelth_collision_body_template);
     s->flags = b;
@@ -574,7 +574,7 @@ void TObjEneMe3Stelth::update_distance_state() {
 void TObjEneMe3Stelth::check_collisions() {
     update_body_colliders();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
 }
 

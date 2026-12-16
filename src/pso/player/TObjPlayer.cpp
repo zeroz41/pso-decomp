@@ -1231,7 +1231,7 @@ void TObjPlayer::run_task() {
         switch (control_state) {
         case CONTROL_STATE_LOCAL:
             refresh_collision_body_centers(this);
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         case CONTROL_STATE_SCRIPT:
@@ -1240,7 +1240,7 @@ void TObjPlayer::run_task() {
             break;
         case CONTROL_STATE_LOCAL_NPC:
             refresh_collision_body_centers(this);
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         }
@@ -1249,7 +1249,7 @@ void TObjPlayer::run_task() {
         case CONTROL_STATE_LOCAL_NPC:
         case CONTROL_STATE_LOCAL:
             check_player_collisions();
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         case CONTROL_STATE_REMOTE:
@@ -1589,7 +1589,7 @@ s32 TObjPlayer::register_player_slot() {
         delete previous;
     }
     player_slot_table[(u16)this->get_entity_id()] = this;
-    return register_entity_by_id(this) == (u16)NO_ENTITY_ID ? 1 : 0;
+    return register_entity_by_id() == (u16)NO_ENTITY_ID ? 1 : 0;
 }
 
 void TObjPlayer::set_action_state(s16 state, s16 animation_number) {

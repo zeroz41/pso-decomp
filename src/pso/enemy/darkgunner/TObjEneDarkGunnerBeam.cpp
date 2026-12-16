@@ -87,7 +87,7 @@ s32 TObjEneDarkGunnerBeam::check_player_hits(u16 id) {
     owner->bodies->flags &= ~COLLISION_BODY_ENABLED;
     clear_hit_actors();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     owner->bodies->flags |= COLLISION_BODY_ENABLED;
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {

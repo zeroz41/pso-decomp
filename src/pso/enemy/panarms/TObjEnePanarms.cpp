@@ -220,7 +220,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *set_data) : TObj
     bind_enemy_combat_stats(get_battle_stats_params(49), get_battle_attack_params(49),
                             get_battle_resistance_params(49));
     referenceHp = hp;
-    register_entity_by_id(this);
+    register_entity_by_id();
     set_param(RT_INDEX_PAN_ARMS);
     for (i = 0; i < 2; i++) {
         particle_handles[i] = 0;

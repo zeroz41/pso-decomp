@@ -459,14 +459,14 @@ void TObjEneMe1GiGue::update_idle_state() {
             state_timer = 90;
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
         apply_actor_gravity(0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
         state_timer -= 1;
         if (state_timer <= 0) {
@@ -557,7 +557,7 @@ void TObjEneMe1GiGue::update_circling_state() {
             }
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
         break;
     }
@@ -837,7 +837,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             }
         }
         this->check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         this->update_object_contact_flags();
         break;
     case RUSH_ATTACK_STEP_TAKE_OFF: {
@@ -918,7 +918,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
         this->check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         this->update_object_contact_flags();
         apply_actor_gravity(0, 0.0f);
         break;

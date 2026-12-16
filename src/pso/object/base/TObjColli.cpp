@@ -179,7 +179,7 @@ void TObjColli::clear_collision_bodies() {
 
 void TObjColli::update_collisions() {
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
 }
 
 void TObjColli::check_player_collisions() {
@@ -208,22 +208,22 @@ void TObjColli::check_player_collisions() {
     }
 }
 
-void check_enemy_body_collisions(TObjColli *actor) {
+void TObjColli::check_enemy_body_collisions() {
     TObjPlayer *other;
     s32 i;
     CollisionBody *contact;
-    if (actor->bodies != NULL) {
-        actor->bodies->flags &= ~(COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
+    if (bodies != NULL) {
+        bodies->flags &= ~(COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
         for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
             other = TObjPlayer::get_player_data(i);
             if (other != NULL) {
-                if (actor->room == other->room || actor->entity_id < FIRST_ENEMY_ID) {
-                    contact = actor->find_actor_body_contact(other, 10000.0f);
+                if (room == other->room || entity_id < FIRST_ENEMY_ID) {
+                    contact = find_actor_body_contact(other, 10000.0f);
                     if (contact != NULL) {
-                        actor->bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
-                        if (!check_body_flag_pair(actor->bodies->flags, contact->flags) &&
-                            respond_to_body_contact(actor, other, contact) != 0) {
-                            actor->bodies->flags |= COLLISION_BODY_BLOCKED_BY_ENEMY;
+                        bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
+                        if (!check_body_flag_pair(bodies->flags, contact->flags) &&
+                            respond_to_body_contact(this, other, contact) != 0) {
+                            bodies->flags |= COLLISION_BODY_BLOCKED_BY_ENEMY;
                         }
                     }
                 }
@@ -854,14 +854,14 @@ TObjColli *find_entity_by_id(u16 id) {
     return NULL;
 }
 
-u16 register_entity_by_id(TObjColli *actor) {
+u16 TObjColli::register_entity_by_id() {
     u16 id;
     s32 lo;
     s32 mid;
     s32 hi;
     u16 actor_id;
 
-    id = actor->entity_id;
+    id = entity_id;
     if (id == NO_ENTITY_ID) {
         return id;
     }
@@ -883,9 +883,9 @@ u16 register_entity_by_id(TObjColli *actor) {
     } else {
         lo = entity_table_count;
     }
-    entity_table[lo] = actor;
+    entity_table[lo] = this;
     entity_table_count++;
-    actor_id = actor->get_entity_id();
+    actor_id = get_entity_id();
     if (actor_id < FIRST_ENEMY_ID) {
         registered_player_count++;
     } else if (actor_id < FIRST_OBJECT_ID) {
@@ -898,7 +898,7 @@ u16 register_entity_by_id(TObjColli *actor) {
 
 void TObjColli::register_object_by_id() {
     get_or_assign_entity_id(0);
-    register_entity_by_id(this);
+    register_entity_by_id();
 }
 
 s32 TObjColli::unregister_object_by_id() {

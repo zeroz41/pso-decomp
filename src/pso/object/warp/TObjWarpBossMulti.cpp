@@ -200,7 +200,7 @@ TObjWarpBoss::TObjWarpBoss(TObject *parent, ObjectSetData *set_data) : TObjAreaW
     warp_range = 19.0f;
     dest_floor = get_boss_warp_destination();
     bodies = NULL;
-    register_entity_by_id(this);
+    register_entity_by_id();
     player_list_window = NULL;
     yes_no_window = NULL;
     local_player_in_range = 0;
@@ -796,7 +796,7 @@ TObjWarpBossMulti::TObjWarpBossMulti(TObject *parent, ObjectSetData *set_data) :
     m_name = warp_boss_multi_name;
     dest_floor = get_boss_warp_destination();
     bodies = NULL;
-    register_entity_by_id(this);
+    register_entity_by_id();
     update();
     init_warp_params();
     if (is_split_screen_active() == 1) {

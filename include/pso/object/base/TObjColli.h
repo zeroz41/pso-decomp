@@ -127,6 +127,9 @@ public:
     s32 get_cursor_action();
     void set_shadow_flag();
     void clear_shadow_flag();
+    void check_enemy_body_collisions();
+    // Enters the actor in the id-sorted entity table; returns its entity id.
+    u16 register_entity_by_id();
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;

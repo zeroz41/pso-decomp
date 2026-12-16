@@ -661,7 +661,7 @@ void TObjEneDD::update_body_colliders() {}
 void TObjEneDD::check_collisions() {
     this->update_body_colliders();
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
 }
 
 s32 TObjEneDD::has_body_contact() {

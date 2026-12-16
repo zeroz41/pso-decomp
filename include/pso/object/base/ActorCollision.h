@@ -55,9 +55,6 @@ void clear_entity_tables(void);
 // Gives the actor a copy of `count` collision bodies (once) and its contact
 // list; returns the actor's bodies.
 CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *bodies, s32 count);
-void check_enemy_body_collisions(TObjColli *actor);
-// Enters the actor in the id-sorted entity table; returns its entity id.
-u16 register_entity_by_id(TObjColli *actor);
 extern "C" {
 // The actor with this entity id if it can be hit on that collision body now,
 // else NULL.
