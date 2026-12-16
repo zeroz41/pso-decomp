@@ -167,7 +167,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
 
 TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     s32 i;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (warp_emitter != NULL) {
         warp_emitter->queue_destruction();
         warp_emitter = NULL;
@@ -430,7 +430,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                     if (is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
                         VecCopy(d, &position);
                         d->y += 10.0f;
-                        if (project_actor_to_ground(this, d, 0) != 0) {
+                        if (project_actor_to_ground(d, 0) != 0) {
                             action_timer = FIRE_SHOT_STEP_TRAVEL;
                             fire_timer = epsilon_body_battle_movement_params->fire_travel_frames;
                         }
@@ -451,7 +451,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             b.x = __fmadds(a.x, s, b.x);
             b.y += 10.0f;
             b.z = __fmadds(a.z, s, b.z);
-            if (project_actor_to_ground(this, &b, 0) != 0 && csnVector(d, &b, 0x88E0) == 0) {
+            if (project_actor_to_ground(&b, 0) != 0 && csnVector(d, &b, 0x88E0) == 0) {
                 VecCopy(d, &b);
             }
             fire_timer--;

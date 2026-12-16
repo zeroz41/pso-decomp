@@ -217,7 +217,7 @@ TObjEneRe2Flower::~TObjEneRe2Flower() {
         charge_effect->queue_destruction();
         charge_effect = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe2Flower::run_task() {

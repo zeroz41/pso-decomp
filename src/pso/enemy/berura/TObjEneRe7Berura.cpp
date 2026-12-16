@@ -355,7 +355,7 @@ TObjEneRe7Berura::~TObjEneRe7Berura() {
         punch->queue_destruction();
         punch = 0;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe7Berura::run_task() {

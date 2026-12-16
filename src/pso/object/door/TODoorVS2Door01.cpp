@@ -41,7 +41,7 @@ TODoorVS2Door01::TODoorVS2Door01(TObject *parent, ObjectSetData *set_data) : TOD
     animation_end_frame = 30.0f;
     animation_step = SLIDE_DISTANCE / animation_end_frame;
     slide_offset = 0.0f;
-    init_collision_body_parts(this, door_vs2door01_collision_body, 1);
+    init_collision_body_parts(door_vs2door01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
@@ -49,7 +49,7 @@ TODoorVS2Door01::TODoorVS2Door01(TObject *parent, ObjectSetData *set_data) : TOD
 
 TODoorVS2Door01::~TODoorVS2Door01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorVS2Door01::load_resources() {

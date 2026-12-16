@@ -315,7 +315,7 @@ TObjEneDf2Bringer::~TObjEneDf2Bringer() {
     this->attack_history = NULL;
     delete this->collider;
     this->collider = NULL;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneDf2Bringer::run_task() {

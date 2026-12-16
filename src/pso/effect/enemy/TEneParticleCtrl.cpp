@@ -18,7 +18,7 @@ Vec *TEneParticleCtrl::get_position_ptr() {
 
 TEneParticleCtrl::TEneParticleCtrl(TObjAction *owner, s32 effect_index) : TObjColli(owner) {
     m_name = class_name;
-    init_collision_body_parts(this, &collision_body, 1);
+    init_collision_body_parts(&collision_body, 1);
     register_object_by_id();
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     owner_id = owner->get_entity_id();
@@ -36,7 +36,7 @@ TEneParticleCtrl::~TEneParticleCtrl() {
         TParticleCtrl::release(particle);
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TEneParticleCtrl::skip_next_run() {

@@ -263,7 +263,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     blink_level = 0;
     appear_fade.reset_obstruction_fade();
     attack_body = new TObjColli(0);
-    init_collision_body_parts(attack_body, &mericarol_collision_bodies[1], 1);
+    attack_body->init_collision_body_parts(&mericarol_collision_bodies[1], 1);
     attack_history = new AreaAttackHistory(8);
     state_step = 0;
     state_timer = 0;
@@ -296,7 +296,7 @@ TObjEneBm9Mericarol::~TObjEneBm9Mericarol() {
         attack_history = NULL;
     }
     if (attack_body != NULL) {
-        free_collision_body_parts(attack_body);
+        attack_body->free_collision_body_parts();
         delete attack_body;
         attack_body = NULL;
     }
@@ -304,7 +304,7 @@ TObjEneBm9Mericarol::~TObjEneBm9Mericarol() {
         charge_effect->queue_destruction();
         charge_effect = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm9Mericarol::run_task() {

@@ -56,7 +56,7 @@ TOBarrierEnergy01::TOBarrierEnergy01(TObject *parent, ObjectSetData *set_data) :
     motion = get_bml_motion(barrier_energy_shared_bml_archive, 0);
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 2.0f;
-    init_collision_body_parts(this, barrier_energy01_collision_body_parts, 1);
+    init_collision_body_parts(barrier_energy01_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
@@ -66,7 +66,7 @@ TOBarrierEnergy01::TOBarrierEnergy01(TObject *parent, ObjectSetData *set_data) :
 
 TOBarrierEnergy01::~TOBarrierEnergy01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOBarrierEnergy01::load_resources() {

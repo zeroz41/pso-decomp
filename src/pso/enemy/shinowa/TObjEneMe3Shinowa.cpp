@@ -370,7 +370,7 @@ TObjEneMe3Shinowa::~TObjEneMe3Shinowa() {
         particle_emitters[1]->queue_destruction();
         particle_emitters[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe3Shinowa::run_task() {

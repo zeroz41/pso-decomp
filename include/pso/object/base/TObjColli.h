@@ -130,6 +130,14 @@ public:
     void check_enemy_body_collisions();
     // Enters the actor in the id-sorted entity table; returns its entity id.
     u16 register_entity_by_id();
+    void free_collision_body_parts();
+    // Gives the actor a copy of `count` collision bodies (once) and its contact
+    // list; returns the actor's bodies.
+    CollisionBody *init_collision_body_parts(const CollisionBody *bodies, s32 count);
+    // Drops pos onto the ground under it (from 10 units up, through the actor's
+    // ground cache when it has one); 1 if found, the ground normal in *normal.
+    s32 project_actor_to_ground(Vec *pos, Vec *normal);
+    s32 respond_to_body_contact(TObjColli *other, CollisionBody *contact);
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;
@@ -159,7 +167,6 @@ void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
 struct game_subcommand;
 void handle_6x0B_update_object_state(game_subcommand *subcommand);
 
-void free_collision_body_parts(TObjColli *actor);
 
 // Mark body index of bodies as COLLISION_BODY_TEAM0 or COLLISION_BODY_TEAM1 for battle mode; actor is unused.
 void set_collision_body_team0(TObjColli *actor, CollisionBody *bodies, s32 index);

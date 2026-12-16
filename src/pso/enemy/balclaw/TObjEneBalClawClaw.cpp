@@ -99,7 +99,7 @@ void TObjEneBalClawClaw::init() {
     this->motion_list = balclaw_bml_resource->motions;
     this->action_table = balclaw_claw_actions;
     this->set_action_table(this->action_table);
-    init_collision_body_parts(this, &bal_claw_claw_collision_body_template, 1);
+    init_collision_body_parts(&bal_claw_claw_collision_body_template, 1);
     this->variant = 0;
     this->movementParameters = &balclaw_claw_movement;
     this->bind_enemy_combat_stats(balclaw_claw_stats_params[0], balclaw_claw_attack_params[0],
@@ -127,7 +127,7 @@ void TObjEneBalClawClaw::init() {
 }
 
 TObjEneBalClawClaw::~TObjEneBalClawClaw() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEnemy *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {

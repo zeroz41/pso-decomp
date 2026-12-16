@@ -168,7 +168,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 in
     texlist = get_bml_texlist(panarms_entry_params_resource, panbara_model_index_by_half[half_index]);
     model = get_bml_model(panarms_entry_params_resource, panbara_model_index_by_half[half_index]);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision_body_parts = init_collision_body_parts(this, panbara_collision_body, 1);
+    collision_body_parts = init_collision_body_parts(panbara_collision_body, 1);
     set_action_table(panbara_motion_params_by_half[half_index]);
     set_motion_list(panarms_entry_params_resource->motions);
     set_animation(0);
@@ -233,7 +233,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 in
 }
 
 TObjEnePanBARA::~TObjEnePanBARA() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collision_body_parts = NULL;
     ModelNodePositionCapture::destroy(node_capture);
 }
@@ -356,7 +356,7 @@ void TObjEnePanBARA::update_linked_effect() {
     s32 tilt_z;
 
     VecCopy(&shadow_position, &draw_callback_position);
-    if (project_actor_to_ground(this, &shadow_position, &ground_normal) != 0) {
+    if (project_actor_to_ground(&shadow_position, &ground_normal) != 0) {
         push_matrix();
         shadow_position.y += 0.2f;
         post_translate_matrix(&shadow_position.x);
@@ -519,7 +519,7 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
         VecCopy(&p, &position);
         vec3_add_to(&p, &dir);
         p.y += 10.0f;
-        if (project_actor_to_ground(this, &p, 0) != 0 && csnLookAt(&position, &p) == NULL) {
+        if (project_actor_to_ground(&p, 0) != 0 && csnLookAt(&position, &p) == NULL) {
             VecCopy(&prev_position, &position);
             VecCopy(&position, &p);
             update_collisions();

@@ -134,7 +134,7 @@ TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data)
     }
     switch_id = (s16)set_params[0];
     select_models();
-    init_collision_body_parts(this, laser_fence_collision_body_parts[set_params[2] % 2], 3);
+    init_collision_body_parts(laser_fence_collision_body_parts[set_params[2] % 2], 3);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     refresh_collision_body_centers(this);
@@ -142,7 +142,7 @@ TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data)
 
 TObjLazerFenceNorm::~TObjLazerFenceNorm() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjLazerFenceNorm::run_task() {
@@ -265,7 +265,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
         size_valid = 1;
     }
     init_models();
-    init_collision_body_parts(this, laser_fence_collision_body_parts[set_params[2] % 2], 3);
+    init_collision_body_parts(laser_fence_collision_body_parts[set_params[2] % 2], 3);
     actorFlags |= ACTOR_FLAG_OBJECT;
     bodies->half_width = scale.y;
     bodies->radius = scale.z;
@@ -280,7 +280,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
 
 TObjLazerFenceExtra::~TObjLazerFenceExtra() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjLazerFenceExtra::run_task() {

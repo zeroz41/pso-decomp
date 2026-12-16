@@ -24,7 +24,7 @@ CollisionBody construct_collision_body_parts = {
 };
 
 TObjEneDD_Damage::TObjEneDD_Damage(TObject *parent, TObjBase *owner) : TObjColli(parent) {
-    init_collision_body_parts(this, &construct_collision_body_parts, 1);
+    init_collision_body_parts(&construct_collision_body_parts, 1);
     if (owner != NULL) {
         set_owner(owner);
     } else {
@@ -34,12 +34,12 @@ TObjEneDD_Damage::TObjEneDD_Damage(TObject *parent, TObjBase *owner) : TObjColli
 
 TObjEneDD_Damage::TObjEneDD_Damage(TObject *parent, TObjBase *owner, const CollisionBody *parts, s32 count)
     : TObjColli(parent) {
-    init_collision_body_parts(this, parts, count);
+    init_collision_body_parts(parts, count);
     this->owner = owner;
 }
 
 TObjEneDD_Damage::~TObjEneDD_Damage() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 // Invulnerable actors are out of its reach.

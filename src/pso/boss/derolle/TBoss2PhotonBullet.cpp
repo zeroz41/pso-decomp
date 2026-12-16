@@ -121,7 +121,7 @@ void TBoss2PhotonBullet::run_task() {
         effect->set_position(&travel);
     }
     if (age % 15 == 0) {
-        if (project_actor_to_ground(this, &position, &shadow_pos) != 0) {
+        if (project_actor_to_ground(&position, &shadow_pos) != 0) {
             grounded |= 1;
         } else {
             grounded &= ~1;

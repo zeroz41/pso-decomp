@@ -140,7 +140,7 @@ void TObjEneRe4Bit::init() {
 }
 
 TObjEneRe4Bit::~TObjEneRe4Bit() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe4Bit::run_task() {

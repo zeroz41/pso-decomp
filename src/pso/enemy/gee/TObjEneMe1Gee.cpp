@@ -287,7 +287,7 @@ TObjEneMe1Gee::~TObjEneMe1Gee() {
         particle_emitter->queue_destruction();
         particle_emitter = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe1Gee::run_task() {

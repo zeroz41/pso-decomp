@@ -171,7 +171,7 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &dolmolm_collision_bodies[variant], 1);
+    init_collision_body_parts(&dolmolm_collision_bodies[variant], 1);
     bind_enemy_combat_stats(dolm_olm_stats_params[variant], dolm_olm_attack_params[variant],
                             dolm_olm_resistance_params[variant]);
     movementParameters = &dolmolm_movement_params[variant];
@@ -223,7 +223,7 @@ TObjEneDolmOlm::~TObjEneDolmOlm() {
         }
     }
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneDolmOlm::load_shared_resources() {

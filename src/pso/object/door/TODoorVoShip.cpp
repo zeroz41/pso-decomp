@@ -45,7 +45,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TOBase(pa
     shape_motion = get_bml_motion(bml_resource, 1);
     light_model = get_bml_model(bml_resource, 0);
     light_texlist = get_bml_texlist(bml_resource, 0);
-    init_collision_body_parts(this, door_vo_ship_collision_body, 1);
+    init_collision_body_parts(door_vo_ship_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
@@ -69,7 +69,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TOBase(pa
 
 TODoorVoShip::~TODoorVoShip() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorVoShip::load_shared_resource() {

@@ -169,7 +169,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, saver_collision_body_part_table, 1);
+    init_collision_body_parts(saver_collision_body_part_table, 1);
     attack_index = ATTACK_INDEX_SLASH;
     step_counter = 0;
     bind_enemy_combat_stats(saver_stats_params, saver_attack_params[attack_index], saver_resistance_params);
@@ -201,7 +201,7 @@ TObjEneSaver::~TObjEneSaver() {
             attack_traces[i] = NULL;
         }
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void initialize_saver_resources(void) {

@@ -94,7 +94,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, collision_body_parts, ARRAY_COUNT(collision_body_parts));
+    init_collision_body_parts(collision_body_parts, ARRAY_COUNT(collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
@@ -137,7 +137,7 @@ TBoss6MagMine::~TBoss6MagMine() {
         TParticleCtrl::release(particle_emitter);
         particle_emitter = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss6MagMine::run_task() {

@@ -43,7 +43,7 @@ TObjNpcEnemy::TObjNpcEnemy(TObject *parent, EnemyPlacement *set_data) : TObjNpcB
     apply_set_params(0, 1);
     movementParameters = &npc_movement_parameters;
     set_motion_params(&npc_default_battle_stats);
-    init_collision_body_parts(this, &collision_body_parts, 1);
+    init_collision_body_parts(&collision_body_parts, 1);
     register_object_by_id();
     update_prev_position();
     copy_position();

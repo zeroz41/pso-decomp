@@ -86,7 +86,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision = init_collision_body_parts(this, TBoss4Zako_collision_body_parts, 1);
+    collision = init_collision_body_parts(TBoss4Zako_collision_body_parts, 1);
     VecCopy(&body_center, &position);
     TObjAction::velocity.z = 0.0f;
     TObjAction::velocity.y = 0.0f;
@@ -128,7 +128,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
 #pragma fp_contract reset
 
 TBoss4Zako::~TBoss4Zako() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collision = 0;
     if (emitter != 0) {
         TParticleCtrl::release(emitter);

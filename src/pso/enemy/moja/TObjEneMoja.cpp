@@ -156,7 +156,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &moja_collision_body, 1);
+    init_collision_body_parts(&moja_collision_body, 1);
     attack = ATTACK_PUNCH;
     bind_enemy_combat_stats(moja_stats_params[variant], moja_attack_params[attack + variant * ATTACK_COUNT],
                             moja_resistance_params[variant]);
@@ -185,7 +185,7 @@ TObjEneMoja::~TObjEneMoja() {
         attack_trace->queue_destruction();
         attack_trace = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMoja::load_resources() {

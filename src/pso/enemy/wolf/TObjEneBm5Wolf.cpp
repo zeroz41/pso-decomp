@@ -297,7 +297,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     status_flags = 0;
     jump_height = 0.0f;
     attack_collider = new TObjColli(NULL);
-    init_collision_body_parts(attack_collider, &bm5_wolf_collider_params[1], 1);
+    attack_collider->init_collision_body_parts(&bm5_wolf_collider_params[1], 1);
     reaction_delay = 0;
     reaction_attacker_id = NO_ENTITY_ID;
     set_colliders_contact_low();
@@ -332,7 +332,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
 
 TObjEneBm5Wolf::~TObjEneBm5Wolf() {
     if (attack_collider != NULL) {
-        free_collision_body_parts(attack_collider);
+        attack_collider->free_collision_body_parts();
         delete attack_collider;
         attack_collider = NULL;
     }
@@ -340,7 +340,7 @@ TObjEneBm5Wolf::~TObjEneBm5Wolf() {
     if (is_leader != 0) {
         remove_from_instance_list();
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm5Wolf::run_task() {

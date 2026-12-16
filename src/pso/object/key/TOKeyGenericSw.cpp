@@ -60,7 +60,7 @@ TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 2.0f;
     texlist = key_generic_sw_texture_lists[1];
-    init_collision_body_parts(this, key_generic_sw_collision_body, 1);
+    init_collision_body_parts(key_generic_sw_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
@@ -79,7 +79,7 @@ TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey
 
 TOKeyGenericSw::~TOKeyGenericSw() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOKeyGenericSw::load_resources() {

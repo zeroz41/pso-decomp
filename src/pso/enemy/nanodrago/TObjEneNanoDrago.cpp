@@ -180,7 +180,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *set_data) : 
     load_entry_params_nanodrago(variant);
     action_table = nanodrago_action_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, nano_drago_bodies, 2);
+    init_collision_body_parts(nano_drago_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &nano_drago_movement;
     bind_enemy_combat_stats(nano_drago_stats_params, nano_drago_attack_params, nano_drago_resistance_params);
@@ -222,7 +222,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *set_data) : 
 }
 
 TObjEneNanoDrago::~TObjEneNanoDrago() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneNanoDrago::load_resources() {
@@ -756,7 +756,7 @@ void TObjEneNanoDrago::update_flight_state() {
         if (flightHeight > 15.0f) {
             turn_toward_direction(movementParameters->turn_speed * 2, &velocity);
         }
-        project_actor_to_ground(this, &position, 0);
+        project_actor_to_ground(&position, 0);
         break;
     case FLIGHT_STEP_LAND:
         bodies[1].flags |= COLLISION_BODY_ENABLED;
@@ -1209,7 +1209,7 @@ void TObjEneNanoDrago::cancel_appearance() {
     if (behavior_flags & 0x40000) {
         behavior_flags &= ~0x40000;
         VecCopy(&position, &home_position);
-        project_actor_to_ground(this, &position, NULL);
+        project_actor_to_ground(&position, NULL);
         return;
     }
     if (next_action == MODE_FADE_IN) {

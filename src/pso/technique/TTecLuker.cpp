@@ -679,7 +679,7 @@ void TTecLuker::apply_all_players() {
 
 TTecLukerCol::TTecLukerCol(Vec *pos, TObject *parent, s32 always) : TObjColli(parent) {
     VecCopy(&position, pos);
-    init_collision_body_parts(this, &telepipe_field_collision_body_template, 1);
+    init_collision_body_parts(&telepipe_field_collision_body_template, 1);
     set_actor_flags(ACTOR_FLAG_OBJECT);
     register_object_by_id();
     cursor_action.set_telepipe();
@@ -689,7 +689,7 @@ TTecLukerCol::TTecLukerCol(Vec *pos, TObject *parent, s32 always) : TObjColli(pa
 
 TTecLukerCol::~TTecLukerCol() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     interacted = 0;
 }
 

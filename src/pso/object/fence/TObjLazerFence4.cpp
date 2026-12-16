@@ -71,7 +71,7 @@ TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TOb
     }
     color_slot = lazer_fence4_color_slots[i];
     init_models();
-    init_collision_body_parts(this, laser_fence4_collision_body_sets[set_params[2] % 2], 5);
+    init_collision_body_parts(laser_fence4_collision_body_sets[set_params[2] % 2], 5);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     refresh_collision_body_centers(this);
@@ -79,7 +79,7 @@ TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TOb
 
 TObjLazerFence4::~TObjLazerFence4() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjLazerFence4::create(ObjectSetData *set_data) {

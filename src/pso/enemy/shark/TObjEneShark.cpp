@@ -481,7 +481,7 @@ TObjEneShark::~TObjEneShark() {
         }
     }
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 // Emitted last-first: the constructor follows the destructor in .text and
@@ -534,7 +534,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *set_data) : TObjEneZ
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &shark_collision_body_table[subtype], 1);
+    init_collision_body_parts(&shark_collision_body_table[subtype], 1);
     bind_enemy_combat_stats(shark_stats_params[subtype], shark_attack_params[subtype],
                             shark_resistance_params[subtype]);
     movementParameters = &shark_movement_params[subtype];

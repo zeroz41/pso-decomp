@@ -84,7 +84,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, collision_body_template, ARRAY_COUNT(collision_body_template));
+    init_collision_body_parts(collision_body_template, ARRAY_COUNT(collision_body_template));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -125,7 +125,7 @@ TBoss6Mine::~TBoss6Mine() {
         TParticleCtrl::release(this->emitter);
         this->emitter = 0;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (this->owner != NULL) {
         this->owner->tick_timer();
     }
@@ -276,7 +276,7 @@ void TBoss6Mine::state_5() {
     VecCopy(&ground, &this->position);
     ground_y = ground.y - 10.0f;
     ground.y = ground_y;
-    if ((project_actor_to_ground(this, &ground, 0) != 0) && (ground_y < ground.y)) {
+    if ((project_actor_to_ground(&ground, 0) != 0) && (ground_y < ground.y)) {
         ground.y += 10.0f;
         VecCopy(&this->position, &ground);
         this->state_frames = 0;

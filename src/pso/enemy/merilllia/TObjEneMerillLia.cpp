@@ -167,7 +167,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *set_data) : 
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &merill_lia_collision_bodies[subtype], 1);
+    init_collision_body_parts(&merill_lia_collision_bodies[subtype], 1);
     bind_enemy_combat_stats(merill_lia_stats_params[subtype], merill_lia_attack_params[subtype],
                             merill_lia_resistance_params[subtype]);
     movementParameters = &merill_lia_movement_params[subtype];
@@ -201,7 +201,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *set_data) : 
 
 TObjEneMerillLia::~TObjEneMerillLia() {
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMerillLia::load_resources() {
@@ -630,7 +630,7 @@ void TObjEneMerillLia::beast_idle_update() {
             rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
             pop_matrices(1);
             vec3_add_to(&scratch_vec2, &position);
-            if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+            if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                 requested_action = 2;
                 VecCopy(&position, &scratch_vec2);
                 rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -649,7 +649,7 @@ void TObjEneMerillLia::beast_idle_update() {
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
-                if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                     requested_action = 2;
                     VecCopy(&position, &scratch_vec2);
                     rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -669,7 +669,7 @@ void TObjEneMerillLia::beast_idle_update() {
                     rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                     pop_matrices(1);
                     vec3_add_to(&scratch_vec2, &position);
-                    if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                    if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                         requested_action = 2;
                         VecCopy(&position, &scratch_vec2);
                         rotation.y = approach_angle_limited(rotation.y, ang2, movementParameters->turn_speed);

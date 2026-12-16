@@ -606,7 +606,7 @@ void TObjEneDD::clear_active_flags() {
 }
 
 void TObjEneDD::init_model(CollisionBody *bodies, s32 count) {
-    init_collision_body_parts(this, bodies, count);
+    init_collision_body_parts(bodies, count);
     transform_part_positions();
 }
 

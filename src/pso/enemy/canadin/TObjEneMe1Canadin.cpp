@@ -295,7 +295,7 @@ TObjEneMe1Canadin::~TObjEneMe1Canadin() {
     }
     eff_light->queue_destruction();
     eff_light = NULL;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe1Canadin::run_task() {

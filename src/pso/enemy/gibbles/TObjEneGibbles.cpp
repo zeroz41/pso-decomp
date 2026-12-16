@@ -186,7 +186,7 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, gibbles_collision_bodies, 1);
+    init_collision_body_parts(gibbles_collision_bodies, 1);
     attack_kind = COMBAT_ATTACK;
     combo_count = 0;
     movementParameters = &gibbles_move_params;
@@ -204,9 +204,9 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *set_data) : TObj
     armor_state = 0x101;
     reported_armor_state = 0x101;
     attack_colliders[0] = new TObjColli(NULL);
-    init_collision_body_parts(attack_colliders[0], &gibbles_collision_bodies[1], 1);
+    attack_colliders[0]->init_collision_body_parts(&gibbles_collision_bodies[1], 1);
     attack_colliders[1] = new TObjColli(NULL);
-    init_collision_body_parts(attack_colliders[1], &gibbles_collision_bodies[2], 1);
+    attack_colliders[1]->init_collision_body_parts(&gibbles_collision_bodies[2], 1);
     fade.reset_obstruction_fade();
     for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
@@ -216,16 +216,16 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *set_data) : TObj
 
 TObjEneGibbles::~TObjEneGibbles() {
     if (attack_colliders[0] != NULL) {
-        free_collision_body_parts(attack_colliders[0]);
+        attack_colliders[0]->free_collision_body_parts();
         delete attack_colliders[0];
         attack_colliders[0] = NULL;
     }
     if (attack_colliders[1] != NULL) {
-        free_collision_body_parts(attack_colliders[1]);
+        attack_colliders[1]->free_collision_body_parts();
         delete attack_colliders[1];
         attack_colliders[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneGibbles::load_resources() {

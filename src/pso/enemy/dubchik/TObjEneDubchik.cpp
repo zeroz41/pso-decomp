@@ -187,7 +187,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     init_level_stats(variant);
     action_table = dubchik_action_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, dubchik_collision_body, 1);
+    init_collision_body_parts(dubchik_collision_body, 1);
     movementParameters = &dubchik_movement;
     bind_enemy_combat_stats(dubchik_stats_params[variant], dubchik_attack_params[variant],
                             dubchik_resistance_params[variant]);
@@ -227,7 +227,7 @@ TObjEneDubchik::~TObjEneDubchik() {
     if (effect != NULL) {
         effect->queue_destruction();
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     for (i = 0; i < ARRAY_COUNT(parts); i++) {
         if (parts[i] != NULL) {
             parts[i]->queue_destruction();

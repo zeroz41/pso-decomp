@@ -110,14 +110,14 @@ TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjColli(parent)
     if (this->cameraMode > CAMERA_PENDING) {
         this->cameraMode = CAMERA_PENDING;
     }
-    init_collision_body_parts(this, &collision_desc, 1);
+    init_collision_body_parts(&collision_desc, 1);
     this->actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjDoor::~TObjDoor() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjDoor::run_task() {

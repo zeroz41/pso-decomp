@@ -758,7 +758,7 @@ void TObjAction::enemy_turn_half_toward_dest() {
 }
 
 s32 TObjAction::copy_position_if_valid(Vec pos) {
-    if (project_actor_to_ground(this, &pos, 0) != 0) {
+    if (project_actor_to_ground(&pos, 0) != 0) {
         VecCopy(&move_origin, &position);
         return 1;
     }
@@ -791,7 +791,7 @@ s32 TObjAction::check_path_obstructed(Vec *target) {
 s32 TObjAction::select_enemy_destination(Vec dest, s32 flags) {
     Vec d;
     s32 a;
-    if (project_actor_to_ground(this, &dest, 0) != 0) {
+    if (project_actor_to_ground(&dest, 0) != 0) {
         VecCopy(&d, &dest);
         if (!(flags & 1)) {
             d.y = body_center.y;
@@ -919,7 +919,7 @@ void TObjAction::move_with_wall_slide() {
     VecCopy(&next, &body_center);
     vec3_add_to(&next, &velocity);
     next.y += 10.0f;
-    if (csnVecterUnder(&next, 0xE0) == NULL && project_actor_to_ground(this, &next, NULL) != 0) {
+    if (csnVecterUnder(&next, 0xE0) == NULL && project_actor_to_ground(&next, NULL) != 0) {
         VecCopy(&position, &next);
     }
 }
@@ -2891,7 +2891,7 @@ void TObjAction::apply_actor_gravity(s32 *ground_position, f32 hover_height) {
     f32 y;
     s32 grounded;
     VecCopy(&position, &this->position);
-    grounded = project_actor_to_ground(this, &position, &ground_normal);
+    grounded = project_actor_to_ground(&position, &ground_normal);
     if (ground_position != NULL) {
         VecCopy((Vec *)ground_position, &position);
     }

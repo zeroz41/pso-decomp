@@ -196,7 +196,7 @@ void TBoss6GravBall::update_lifetime() {
 
 s32 TBoss6GravBall::clamp_to_ground() {
     Vec v = ball_position;
-    if (project_actor_to_ground(this, &v, NULL) == 0) {
+    if (project_actor_to_ground(&v, NULL) == 0) {
         queue_destruction();
         return 1;
     }
@@ -265,7 +265,7 @@ void TBoss6GravBall::pull_players() {
             v.z *= s;
         }
         vec3_add_to(&v, &pl->position);
-        project_actor_to_ground(this, &v, NULL);
+        project_actor_to_ground(&v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
             pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;
@@ -310,7 +310,7 @@ void TBoss6GravBall::push_players() {
             v.z *= s;
         }
         vec3_add_to(&v, &pl->position);
-        project_actor_to_ground(this, &v, NULL);
+        project_actor_to_ground(&v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
             pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;

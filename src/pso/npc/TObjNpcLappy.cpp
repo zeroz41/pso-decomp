@@ -37,7 +37,7 @@ TObjNpcLappy::TObjNpcLappy(TObject *parent, EnemyPlacement *set_data) : TObjNpcB
     init_motion(npc_lappy_animation_table, rappy_bml_resource->motions, requested_action);
     movementParameters = &npc_movement_parameters;
     set_motion_params(&npc_default_battle_stats);
-    init_collision_body_parts(this, &collision_body_parts, 1);
+    init_collision_body_parts(&collision_body_parts, 1);
     register_object_by_id();
     update_prev_position();
     copy_position();

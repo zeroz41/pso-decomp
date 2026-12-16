@@ -105,7 +105,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     motion_list = balclaw_bml_resource->motions;
     action_table = balclaw_body_actions;
     set_action_table(action_table);
-    init_collision_body_parts(this, &balclaw_body_collision, 1);
+    init_collision_body_parts(&balclaw_body_collision, 1);
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
@@ -140,7 +140,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
 TObjEneBalClawBody::~TObjEneBalClawBody() {
     s32 i;
     TObject *child;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (effects[0] != NULL) {
         effects[0]->queue_destruction();
     }

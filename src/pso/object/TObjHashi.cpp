@@ -214,14 +214,14 @@ TObjHashi::TObjHashi(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(p
     m_name = class_name;
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
-    init_collision_body_parts(this, hashi_collision_bodies, 1);
+    init_collision_body_parts(hashi_collision_bodies, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjHashi::~TObjHashi() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjHashi::load_shared_resource() {
@@ -248,14 +248,14 @@ TObjHashiVersus1::TObjHashiVersus1(TObject *parent, ObjectSetData *set_data) : T
     riseSpeed = scale.y;
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
-    init_collision_body_parts(this, hashi_versus1_collision_bodies, 2);
+    init_collision_body_parts(hashi_versus1_collision_bodies, 2);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjHashiVersus1::~TObjHashiVersus1() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjHashiVersus1::load_shared_resource() {
@@ -283,14 +283,14 @@ TObjHashiVersus2::TObjHashiVersus2(TObject *parent, ObjectSetData *set_data) : T
     model_radius = hashi_versus2_model_radius;
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
-    init_collision_body_parts(this, hashi_versus2_collision_bodies, 2);
+    init_collision_body_parts(hashi_versus2_collision_bodies, 2);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjHashiVersus2::~TObjHashiVersus2() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjHashiVersus2::load_shared_resource() {

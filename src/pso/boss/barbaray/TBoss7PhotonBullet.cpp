@@ -107,7 +107,7 @@ void TBoss7PhotonBullet::run_task() {
         }
     }
     if (age % 16 == 0) {
-        if (project_actor_to_ground(this, &position, &shadow_pos) != 0) {
+        if (project_actor_to_ground(&position, &shadow_pos) != 0) {
             grounded |= 1;
         } else {
             grounded &= ~1;

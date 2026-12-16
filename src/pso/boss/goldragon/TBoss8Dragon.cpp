@@ -659,7 +659,7 @@ TBoss8Dragon::~TBoss8Dragon() {
         delete tail;
         tail = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (boss8_dragon_main_instance == this) {
         boss8_dragon_main_instance = NULL;
     }

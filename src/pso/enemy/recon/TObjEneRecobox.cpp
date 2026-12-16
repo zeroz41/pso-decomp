@@ -302,7 +302,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
 }
 
 TObjEneRecobox::~TObjEneRecobox() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRecobox::run_task() {

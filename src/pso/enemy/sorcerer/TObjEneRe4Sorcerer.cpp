@@ -282,7 +282,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
         }
         bit_ids[i] = NO_ENTITY_ID;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe4Sorcerer::run_task() {

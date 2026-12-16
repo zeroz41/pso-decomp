@@ -43,7 +43,7 @@ TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey
     init_switch_id();
     model = get_bml_model(key_ancient02_model_archive, 1);
     texlist = get_bml_texlist(key_ancient02_model_archive, 1);
-    init_collision_body_parts(this, key_ancient02_collision_body, 1);
+    init_collision_body_parts(key_ancient02_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
@@ -60,7 +60,7 @@ TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey
 
 TOKeyAncient02::~TOKeyAncient02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOKeyAncient02::load_resources() {

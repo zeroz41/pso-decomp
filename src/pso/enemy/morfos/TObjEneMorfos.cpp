@@ -241,7 +241,7 @@ TObjEneMorfos::~TObjEneMorfos() {
         burst_emitter->queue_destruction();
         burst_emitter = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMorfos::run_task() {

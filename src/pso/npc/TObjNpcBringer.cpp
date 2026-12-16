@@ -35,7 +35,7 @@ TObjNpcBringer::TObjNpcBringer(TObject *parent, EnemyPlacement *set_data) : TObj
     init_motion(npc_bringer_animation_table, TObjEneDf2Bringer::resource_bundle->motions, requested_action);
     movementParameters = &npc_movement_parameters;
     set_motion_params(&npc_default_battle_stats);
-    init_collision_body_parts(this, collision_body_parts, 2);
+    init_collision_body_parts(collision_body_parts, 2);
     register_object_by_id();
     update_prev_position();
     copy_position();

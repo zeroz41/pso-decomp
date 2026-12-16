@@ -138,7 +138,7 @@ void TBoss2Mine::init(s32 variant) {
 }
 
 TBoss2Mine::~TBoss2Mine() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss2Mine::run_task() {

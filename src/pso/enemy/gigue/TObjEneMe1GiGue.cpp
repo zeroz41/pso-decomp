@@ -173,7 +173,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     load_params_from_table(variant);
     action_table = gigue_enemy_param_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, gigue_collision_bodies, 2);
+    init_collision_body_parts(gigue_collision_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &gigue_move_params;
     bind_enemy_combat_stats(gigue_stats_params, gigue_attack_params, gigue_resistance_params);
@@ -215,7 +215,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     } else {
         start_appear();
     }
-    project_actor_to_ground(this, &position, 0);
+    project_actor_to_ground(&position, 0);
     flightHeight = 0.0f;
     cameraFade.activate_and_dispatch();
     set_actor_flags(0x01000000);
@@ -224,7 +224,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
 }
 
 TObjEneMe1GiGue::~TObjEneMe1GiGue() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe1GiGue::load_resources() {
@@ -887,7 +887,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             this->turn_toward_direction(this->movementParameters->turn_speed * 2, &this->velocity);
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
-        project_actor_to_ground(this, &this->position, 0);
+        project_actor_to_ground(&this->position, 0);
         break;
     case RUSH_ATTACK_STEP_LAND:
         this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
@@ -1273,7 +1273,7 @@ void TObjEneMe1GiGue::cancel_appearance() {
     if (flags & 0x40000) {
         behavior_flags = flags & ~0x40000;
         VecCopy(&position, &home_position);
-        project_actor_to_ground(this, &position, 0);
+        project_actor_to_ground(&position, 0);
         return;
     }
     if (next_action == MODE_APPEAR) {

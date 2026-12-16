@@ -115,7 +115,7 @@ TOWreckAncient::TOWreckAncient(s32 model_index) : TObjColli(tl_05) {
 
 TOWreckAncient::~TOWreckAncient() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOWreckAncient::load_resources() {
@@ -150,7 +150,7 @@ void TOWreckAncient::render() {
 TOWreckAncient01::TOWreckAncient01(ObjectSetData *set_data) : TOWreckAncient(1) {
     m_name = wreck_ancient01_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[1], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[1], 1);
     register_object_by_id();
 }
 
@@ -165,7 +165,7 @@ TObjBase *TOWreckAncient01::create(ObjectSetData *set_data) {
 TOWreckAncient04::TOWreckAncient04(ObjectSetData *set_data) : TOWreckAncient(4) {
     m_name = wreck_ancient04_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[4], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[4], 1);
     register_object_by_id();
 }
 
@@ -180,7 +180,7 @@ TObjBase *TOWreckAncient04::create(ObjectSetData *set_data) {
 TOWreckAncient05::TOWreckAncient05(ObjectSetData *set_data) : TOWreckAncient(3) {
     m_name = wreck_ancient05_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[3], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[3], 1);
     register_object_by_id();
 }
 
@@ -195,7 +195,7 @@ TObjBase *TOWreckAncient05::create(ObjectSetData *set_data) {
 TOWreckAncient06::TOWreckAncient06(ObjectSetData *set_data) : TOWreckAncient(6) {
     m_name = wreck_ancient06_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[6], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[6], 1);
     register_object_by_id();
 }
 
@@ -210,7 +210,7 @@ TObjBase *TOWreckAncient06::create(ObjectSetData *set_data) {
 TOWreckAncient07::TOWreckAncient07(ObjectSetData *set_data) : TOWreckAncient(5) {
     m_name = wreck_ancient07_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[5], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[5], 1);
     register_object_by_id();
 }
 
@@ -287,7 +287,7 @@ void TOWreckAncientBrakable::run_task_stub() {}
 TOWreckAncientBrakable05::TOWreckAncientBrakable05(ObjectSetData *set_data) : TOWreckAncientBrakable(3) {
     m_name = wreck_ancient_brakable05_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[3], 1);
+    init_collision_body_parts(&TOWreckAncient::collision_body_templates[3], 1);
     register_object_by_id();
     switch_id = set_params[0];
     if (switch_id < 0 || switch_id >= 256) {

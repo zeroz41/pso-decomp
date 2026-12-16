@@ -114,7 +114,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
     if (this->set_params[2] > 9) {
         this->set_params[2] = 9;
     }
-    init_collision_body_parts(this, door_key_collision_body_parts, 1);
+    init_collision_body_parts(door_key_collision_body_parts, 1);
     this->actorFlags |= ACTOR_FLAG_OBJECT;
     this->register_object_by_id();
     Vec pos = this->position;
@@ -125,7 +125,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
 
 TObjDoorKey::~TObjDoorKey() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (particle != NULL) {
         particle->queue_destruction();
         particle = NULL;

@@ -825,7 +825,7 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         tentacles[i] = NULL;
     }
     delete[] tentacle_matrices;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (instance == this) {
         instance = NULL;
     }

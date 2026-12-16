@@ -234,7 +234,7 @@ const char *obj_quest_col_alock_class_name = "TObjQuestColALock";
 
 TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = obj_quest_col_alock_class_name;
-    init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
+    init_collision_body_parts(&quest_col_a_lock_collision_desc, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
                                     COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
@@ -245,7 +245,7 @@ TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) :
 
 TObjQuestColALock::~TObjQuestColALock() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 int TObjQuestColALock::is_triggered() {
@@ -512,7 +512,7 @@ const char *quest_col_a_lock2_name = "TObjQuestColALock2";
 
 TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col_a_lock2_name;
-    init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
+    init_collision_body_parts(&quest_col_a_lock_collision_desc, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
                                     COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
@@ -541,7 +541,7 @@ TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data)
 
 TObjQuestColALock2::~TObjQuestColALock2() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 int TObjQuestColALock2::is_triggered() {

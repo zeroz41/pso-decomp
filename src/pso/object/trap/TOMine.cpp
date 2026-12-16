@@ -723,7 +723,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         behavior = BEHAVIOR_STAY;
         target_id = NO_ENTITY_ID;
         actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-        init_collision_body_parts(this, mine_collision_body_parts, 1);
+        init_collision_body_parts(mine_collision_body_parts, 1);
         register_object_by_id();
     } else {
         queue_destruction();
@@ -734,7 +734,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
 
 TOMineTrap::~TOMineTrap() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void *TOMineTrap::get_mine_data_ptr() {

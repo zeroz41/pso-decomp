@@ -274,7 +274,7 @@ void TObjEneLappy::cancel_appearance() {
     flags = lappy_flags;
     if (flags & (LAPPY_DROP_IN | LAPPY_FALLING)) {
         lappy_flags = flags & ~(LAPPY_DROP_IN | LAPPY_FALLING);
-        project_actor_to_ground(this, &position, 0);
+        project_actor_to_ground(&position, 0);
         set_actor_flags(ACTOR_FLAG_ON_GROUND);
     }
 }
@@ -346,7 +346,7 @@ s32 TObjEneLappy::advance_flee_step() {
             }
             VecCopy(&probe, &position);
             vec3_add_to(&probe, &step);
-            if (project_actor_to_ground(this, &probe, 0) == 1) {
+            if (project_actor_to_ground(&probe, 0) == 1) {
                 VecCopy(&position, &probe);
                 VecCopy(&velocity, &position);
                 subtract_vector(&velocity, &prev_position);
@@ -355,7 +355,7 @@ s32 TObjEneLappy::advance_flee_step() {
         }
         return 0;
     }
-    if (project_actor_to_ground(this, &next, 0) == 1) {
+    if (project_actor_to_ground(&next, 0) == 1) {
         VecCopy(&position, &next);
         VecCopy(&velocity, &position);
         subtract_vector(&velocity, &prev_position);
@@ -822,7 +822,7 @@ void TObjEneLappy::run_idle_action() {
             this->lappy_flags = flags & ~LAPPY_DROP_IN;
             this->clear_actor_flags(ACTOR_FLAG_HIDDEN);
             Vec v = position;
-            if (project_actor_to_ground(this, &v, 0) == 1) {
+            if (project_actor_to_ground(&v, 0) == 1) {
                 position.y = 300.0f + v.y;
             }
         }
@@ -1083,7 +1083,7 @@ __declspec(section ".rodata") const char re3_b_lappy_base_niji_gvm[] = "re3_b_la
 __declspec(section ".rodata") const char re3_b_lappy_base_ao_gvm[] = "re3_b_lappy_base_ao.gvm";
 
 TObjEneLappy::~TObjEneLappy() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 #pragma defer_codegen on
@@ -1178,7 +1178,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     idle_mode = CLAMP((s16)parameters[0], 0, 1);
     move_phase = MOVE_PHASE_CHASE;
     movementParameters = lappy_movement_params;
-    init_collision_body_parts(this, lappy_collision_bodies, 1);
+    init_collision_body_parts(lappy_collision_bodies, 1);
     if (set->wave > 0) {
         lappy_flags |= LAPPY_DROP_IN | LAPPY_FALLING;
         idle_mode = IDLE_STAND;

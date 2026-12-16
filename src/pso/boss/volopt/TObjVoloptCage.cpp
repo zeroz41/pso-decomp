@@ -78,7 +78,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
         queue_destruction();
         return;
     }
-    init_collision_body_parts(this, volopt_cage_collision_body, 1);
+    init_collision_body_parts(volopt_cage_collision_body, 1);
     entity_id = id;
     set_index = group;
     set_entry = 0;
@@ -105,7 +105,7 @@ TObjVoloptCage::~TObjVoloptCage() {
         enable_actions(player);
     }
     clear_volopt_cage_flag();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjVoloptCage::run_task() {

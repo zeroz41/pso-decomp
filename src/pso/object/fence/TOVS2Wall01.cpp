@@ -164,7 +164,7 @@ TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TOBase(tl_05) {
     model = get_bml_model(vs2_wall01_bml_resource, index);
     model_radius = 50.0f + model->chunk_model->r;
     texlist = get_bml_texlist(vs2_wall01_bml_resource, index);
-    init_collision_body_parts(this, &ovs2wall01_collision_parts[index], 1);
+    init_collision_body_parts(&ovs2wall01_collision_parts[index], 1);
     register_object_by_id();
     map_collision = static_cast<TObjMapCsn *>(TObjMapCsn::create(set_data));
     visible = 1;
@@ -176,7 +176,7 @@ TOVS2::~TOVS2() {
         map_collision = NULL;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOVS2Wall01::load_resources() {
@@ -273,7 +273,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjAction(tl_05) {
     set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     model = get_bml_model(vs2_wall01_bml_resource, 6);
     texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
-    init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
+    init_collision_body_parts(&ovs2wall01_collision_parts[6], 1);
     set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     register_object_by_id();
     mode = MODE_INTACT;
@@ -287,7 +287,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjAction(tl_05) {
 
 TOVS2Wall01::~TOVS2Wall01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TOVS2Wall01::create(ObjectSetData *set_data) {

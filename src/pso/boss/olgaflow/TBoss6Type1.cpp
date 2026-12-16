@@ -253,7 +253,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&position, &boss6_type1_spawn_position);
     copy_xyz(&rotation, const_cast<s32 *>(boss6_type1_spawn_rotation));
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, collision_body_parts, ARRAY_COUNT(collision_body_parts));
+    init_collision_body_parts(collision_body_parts, ARRAY_COUNT(collision_body_parts));
     update_position();
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -315,7 +315,7 @@ TBoss6Type1::~TBoss6Type1() {
             draw_callback_lists[i] = NULL;
         }
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
@@ -1285,7 +1285,7 @@ void TBoss6Type1::check_laser_hits() {
             m.z *= -1.0f;
         }
         vec3_add_to(&m, &pl->position);
-        if (project_actor_to_ground((TObjAction *)this, &m, 0) == 0) {
+        if (project_actor_to_ground(&m, 0) == 0) {
             m.y = 0.0f;
             if (vector_length(&m) <= 0.00001f) {
                 continue;

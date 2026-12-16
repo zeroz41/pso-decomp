@@ -265,14 +265,14 @@ TORockCaveS01::TORockCaveS01(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 2);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 2);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[0], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[0], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveS01::~TORockCaveS01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveS01::create(ObjectSetData *set_data) {
@@ -285,14 +285,14 @@ TORockCaveM01::TORockCaveM01(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 1);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 1);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[1], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[1], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveM01::~TORockCaveM01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveM01::create(ObjectSetData *set_data) {
@@ -305,14 +305,14 @@ TORockCaveL01::TORockCaveL01(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveL01::~TORockCaveL01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveL01::create(ObjectSetData *set_data) {
@@ -325,14 +325,14 @@ TORockCaveS02::TORockCaveS02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 2);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 2);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[0], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[0], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveS02::~TORockCaveS02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveS02::create(ObjectSetData *set_data) {
@@ -345,14 +345,14 @@ TORockCaveM02::TORockCaveM02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 1);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 1);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[1], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[1], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveM02::~TORockCaveM02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveM02::create(ObjectSetData *set_data) {
@@ -365,14 +365,14 @@ TORockCaveL02::TORockCaveL02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveL02::~TORockCaveL02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveL02::create(ObjectSetData *set_data) {
@@ -385,14 +385,14 @@ TORockCaveSS02::TORockCaveSS02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 5);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 5);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[0], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[0], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveSS02::~TORockCaveSS02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveSS02::create(ObjectSetData *set_data) {
@@ -405,14 +405,14 @@ TORockCaveSM02::TORockCaveSM02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 4);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 4);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[1], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[1], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveSM02::~TORockCaveSM02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveSM02::create(ObjectSetData *set_data) {
@@ -425,14 +425,14 @@ TORockCaveSL02::TORockCaveSL02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 3);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 3);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveSL02::~TORockCaveSL02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveSL02::create(ObjectSetData *set_data) {
@@ -445,14 +445,14 @@ TORockCaveS03::TORockCaveS03(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 2);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 2);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[0], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[0], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveS03::~TORockCaveS03() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveS03::create(ObjectSetData *set_data) {
@@ -465,14 +465,14 @@ TORockCaveM03::TORockCaveM03(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 1);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 1);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[1], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[1], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveM03::~TORockCaveM03() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveM03::create(ObjectSetData *set_data) {
@@ -485,14 +485,14 @@ TORockCaveL03::TORockCaveL03(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TORockCaveL03::~TORockCaveL03() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveL03::create(ObjectSetData *set_data) {
@@ -505,7 +505,7 @@ TORockCaveBL01::TORockCaveBL01(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     switch_id = set_params[0];
@@ -516,7 +516,7 @@ TORockCaveBL01::TORockCaveBL01(ObjectSetData *set_data) {
 
 TORockCaveBL01::~TORockCaveBL01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveBL01::create(ObjectSetData *set_data) {
@@ -529,7 +529,7 @@ TORockCaveBL02::TORockCaveBL02(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     switch_id = set_params[0];
@@ -540,7 +540,7 @@ TORockCaveBL02::TORockCaveBL02(ObjectSetData *set_data) {
 
 TORockCaveBL02::~TORockCaveBL02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveBL02::create(ObjectSetData *set_data) {
@@ -553,7 +553,7 @@ TORockCaveBL03::TORockCaveBL03(ObjectSetData *set_data) {
     model = get_bml_model(cave_rock_resource_bundle, 0);
     texlist = get_bml_texlist(cave_rock_resource_bundle, 0);
     view_radius = 40.0f;
-    init_collision_body_parts(this, &cave_rock_collision_body_templates[2], 1);
+    init_collision_body_parts(&cave_rock_collision_body_templates[2], 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     switch_id = set_params[0];
@@ -564,7 +564,7 @@ TORockCaveBL03::TORockCaveBL03(ObjectSetData *set_data) {
 
 TORockCaveBL03::~TORockCaveBL03() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TORockCaveBL03::create(ObjectSetData *set_data) {

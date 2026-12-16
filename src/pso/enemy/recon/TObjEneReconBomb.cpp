@@ -93,7 +93,7 @@ void TObjEneReconBomb::run_task() {
         VecCopy(&pos, &position);
         vec3_add_to(&pos, &velocity);
         Vec g = pos;
-        if (project_actor_to_ground(this, &g, &ground_normal) != 0) {
+        if (project_actor_to_ground(&g, &ground_normal) != 0) {
             ground_y = g.y;
             if (pos.y <= g.y) {
                 pos.y = ground_y;

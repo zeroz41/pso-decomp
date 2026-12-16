@@ -420,7 +420,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
         }
         VecCopy(&next, &position);
         vec3_add_to(&next, &dir);
-        if (project_actor_to_ground(this, &next, 0) == 1) {
+        if (project_actor_to_ground(&next, 0) == 1) {
             VecCopy(&position, &next);
             VecCopy(&velocity, &position);
             subtract_vector(&velocity, &prev_position);

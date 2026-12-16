@@ -60,7 +60,7 @@ TTecBomb::TTecBomb(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     }
     this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
-        init_collision_body_parts(this->collidable, &this->collisionBody, 1);
+        this->collidable->init_collision_body_parts(&this->collisionBody, 1);
     }
 }
 
@@ -110,13 +110,13 @@ TTecBomb::TTecBomb(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     }
     this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
-        init_collision_body_parts(this->collidable, &this->collisionBody, 1);
+        this->collidable->init_collision_body_parts(&this->collisionBody, 1);
     }
 }
 
 TTecBomb::~TTecBomb() {
     if (this->collidable != NULL) {
-        free_collision_body_parts(this->collidable);
+        this->collidable->free_collision_body_parts();
     }
 }
 

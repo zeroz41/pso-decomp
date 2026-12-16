@@ -282,7 +282,7 @@ TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data)
     if (kind > ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1) {
         kind = ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1;
     }
-    init_collision_body_parts(this, &seabed_suiso_chip_collision_bodies[kind], 1);
+    init_collision_body_parts(&seabed_suiso_chip_collision_bodies[kind], 1);
     register_object_by_id();
     if (seabed_suiso_kind_params[kind].particle >= 0) {
         emitter = create_particle_emitter(&position, seabed_suiso_kind_params[kind].particle);
@@ -330,7 +330,7 @@ TObjSeabedSuiso_CH::~TObjSeabedSuiso_CH() {
         emitter = NULL;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjSeabedSuiso_CH::render() {
@@ -452,13 +452,13 @@ TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
-    init_collision_body_parts(this, &seabed_suiso_brakable_collision_bodies[kind], 1);
+    init_collision_body_parts(&seabed_suiso_brakable_collision_bodies[kind], 1);
     register_object_by_id();
 }
 
 TObjSeabedSuisoBrakable::~TObjSeabedSuisoBrakable() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjSeabedSuisoBrakable::create_instance(ObjectSetData *set_data) {

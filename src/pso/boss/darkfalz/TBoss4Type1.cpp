@@ -326,7 +326,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&position, &boss4_type1_start_position);
     rotation.y = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision_body_parts = init_collision_body_parts(this, boss4_type1_collision_body_desc, 3);
+    collision_body_parts = init_collision_body_parts(boss4_type1_collision_body_desc, 3);
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
@@ -387,7 +387,7 @@ TBoss4Type1::~TBoss4Type1() {
     }
     ModelNodePositionCapture::destroy(core_capture);
     core_capture = 0;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collision_body_parts = 0;
 }
 
@@ -629,7 +629,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
                     for (;;) {
                         f32 m;
                         q.y += 5.0f;
-                        if (project_actor_to_ground(this, &q, 0) != 0) {
+                        if (project_actor_to_ground(&q, 0) != 0) {
                             break;
                         }
                         q.y = 0.0f;

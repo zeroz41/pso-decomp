@@ -428,7 +428,7 @@ TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_d
     m_name = TOTrapChainSawDamage_class_name;
     decode_params();
     select_model();
-    init_collision_body_parts(this, chain_saw_damage_collision_body_parts[variant], 2);
+    init_collision_body_parts(chain_saw_damage_collision_body_parts[variant], 2);
     refresh_collision_body_centers(this);
     register_object_by_id();
     position.y += 5.0f;
@@ -443,7 +443,7 @@ TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_d
 
 TOTrapChainSawDamage::~TOTrapChainSawDamage() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TOTrapChainSawDamage::create(ObjectSetData *set_data) {
@@ -537,14 +537,14 @@ TOTrapChainSawKey::TOTrapChainSawKey(TObject *parent, ObjectSetData *set_data) :
     m_name = trap_chain_saw_key_name;
     decode_params();
     select_model();
-    init_collision_body_parts(this, chain_saw_collision_body_part_table[variant], 2);
+    init_collision_body_parts(chain_saw_collision_body_part_table[variant], 2);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TOTrapChainSawKey::~TOTrapChainSawKey() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TOTrapChainSawKey::create(ObjectSetData *set_data) {

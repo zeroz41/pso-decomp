@@ -87,7 +87,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     init_position_vectors();
     model = ctrl_dubchik_shared_resource->models[0].model;
     texlist = ctrl_dubchik_shared_resource->models[0].texlist;
-    init_collision_body_parts(this, &ctrl_dubchik_collision_body, 1);
+    init_collision_body_parts(&ctrl_dubchik_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
@@ -107,7 +107,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
 
 TOCtrlDubchik::~TOCtrlDubchik() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOCtrlDubchik::load_shared_resource() {

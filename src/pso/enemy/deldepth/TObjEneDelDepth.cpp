@@ -217,7 +217,7 @@ TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *set_data) : TO
     apply_set_data(set_data);
     update_target_depth();
     init();
-    project_actor_to_ground(this, &position, 0);
+    project_actor_to_ground(&position, 0);
     set_action_state(ACTION_RELOCATE);
 }
 
@@ -225,7 +225,7 @@ void TObjEneDelDepth::init() {
     this->texlist = get_bml_texlist(shared_resource = get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
     VecCopy(&this->prev_position, VecCopy(&this->home_position, VecCopy(&this->center, &this->position)));
-    this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
+    this->collisionBody = init_collision_body_parts(TObjEneDelDepth_collision_body_parts, 1);
     this->set_action_table(deldepth_motion_actions);
     this->set_motion_list(shared_resource->motions);
     this->set_animation(0);
@@ -256,7 +256,7 @@ void TObjEneDelDepth::update_target_depth() {
 }
 
 TObjEneDelDepth::~TObjEneDelDepth() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collisionBody = NULL;
     delete motionController;
     motionController = 0;
@@ -360,7 +360,7 @@ s32 TObjEneDelDepth::adjust_height_to_ground() {
     v.x = __fmadds(15.0f, cos_table_lookup(this->rotation.y), v.x);
     v.y += 5.0f;
     v.x = __fmadds(15.0f, sin_table_lookup(this->rotation.y), v.x);
-    if (project_actor_to_ground(this, &v, 0) != 0) {
+    if (project_actor_to_ground(&v, 0) != 0) {
         FUSED_ADD_TO(this->position.y, 0.5f, (v.y - this->position.y));
         return 1;
     }
@@ -817,7 +817,7 @@ void TObjEneDelDepth::update_approach() {
     v.y *= 0.2f;
     v.z *= 0.2f;
     vec3_add_to(&this->position, &v);
-    if (project_actor_to_ground(this, &this->position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
+    if (project_actor_to_ground(&this->position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
         VecCopy(&this->position, &this->prev_position);
     }
     if (--this->timer <= 0) {
@@ -1024,7 +1024,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
         vec3_add_to(&a, &this->fallVelocity);
         VecCopy(&b, &a);
         b.y += k + fabs_float(this->fallVelocity.y);
-        if (project_actor_to_ground(this, &b, 0) != 0) {
+        if (project_actor_to_ground(&b, 0) != 0) {
             VecCopy(&this->position, &a);
             if (!(this->position.y > b.y)) {
                 this->position.y = b.y;
@@ -1042,7 +1042,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
         this->fallVelocity.x = this->fallVelocity.z = 0.0f;
         VecCopy(&c, &this->position);
         c.y += 5.0f + fabs_float(this->fallVelocity.y);
-        if (project_actor_to_ground(this, &c, 0) != 0) {
+        if (project_actor_to_ground(&c, 0) != 0) {
             if (!(this->position.y > c.y)) {
                 this->position.y = c.y;
                 done = 1;
@@ -1112,7 +1112,7 @@ void TObjEneDelDepthBomb::run_task() {
     }
     Vec ground = position;
     ground.y += 5.0f;
-    if (project_actor_to_ground(this, &ground, &ground_normal) != 0) {
+    if (project_actor_to_ground(&ground, &ground_normal) != 0) {
         groundHeight = ground.y;
         if (position.y <= groundHeight) {
             done = 1;

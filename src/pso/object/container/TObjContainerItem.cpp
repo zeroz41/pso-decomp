@@ -420,7 +420,7 @@ TObjContainerItem::TObjContainerItem(TObject *parent, ObjectSetData *set_data) :
     model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
+    init_collision_body_parts(&forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -429,7 +429,7 @@ TObjContainerItem::TObjContainerItem(TObject *parent, ObjectSetData *set_data) :
 
 TObjContainerItem::~TObjContainerItem() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjContainerItem::create(ObjectSetData *set_data) {
@@ -508,7 +508,7 @@ TObjContainerEnemy::TObjContainerEnemy(TObject *parent, ObjectSetData *set_data)
     model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
+    init_collision_body_parts(&forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -517,7 +517,7 @@ TObjContainerEnemy::TObjContainerEnemy(TObject *parent, ObjectSetData *set_data)
 
 TObjContainerEnemy::~TObjContainerEnemy() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjContainerEnemy::create(ObjectSetData *set_data) {
@@ -621,7 +621,7 @@ TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_dat
     model = get_model(1);
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
+    init_collision_body_parts(&forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -630,7 +630,7 @@ TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_dat
 
 TObjContainerNoItem::~TObjContainerNoItem() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjContainerNoItem::create(ObjectSetData *set_data) {
@@ -719,7 +719,7 @@ TObjContainerAbeItem::TObjContainerAbeItem(TObject *parent, ObjectSetData *set_d
     m_name = container_base_name;
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
+    init_collision_body_parts(&forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -728,7 +728,7 @@ TObjContainerAbeItem::TObjContainerAbeItem(TObject *parent, ObjectSetData *set_d
 
 TObjContainerAbeItem::~TObjContainerAbeItem() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjContainerAbeItem::update_state() {
@@ -806,7 +806,7 @@ TObjContainerAbeEnemy::TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set
     m_name = container_abe_enemy_name;
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
+    init_collision_body_parts(&forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -815,7 +815,7 @@ TObjContainerAbeEnemy::TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set
 
 TObjContainerAbeEnemy::~TObjContainerAbeEnemy() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjContainerAbeEnemy::update_state() {

@@ -61,7 +61,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
 
 TBoss5GryphonColli_C::~TBoss5GryphonColli_C() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss5GryphonColli_C::set_segment_flags() {

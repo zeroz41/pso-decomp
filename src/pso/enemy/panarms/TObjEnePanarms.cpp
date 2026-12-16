@@ -208,7 +208,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *set_data) : TObj
     texlist = get_bml_texlist(panarms_entry_params_resource, 0);
     model = get_bml_model(panarms_entry_params_resource, 0);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision_body_parts = init_collision_body_parts(this, panarms_collision_body, 1);
+    collision_body_parts = init_collision_body_parts(panarms_collision_body, 1);
     set_action_table(panarms_motion_param_table);
     set_motion_list(panarms_entry_params_resource->motions);
     set_animation(0);
@@ -263,7 +263,7 @@ TObjEnePanarms::~TObjEnePanarms() {
     ModelNodePositionCapture::destroy(node_capture);
     halves[0]->queue_destruction();
     halves[1]->queue_destruction();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     this->collision_body_parts = 0;
     this->destroy_handles();
 }
@@ -407,7 +407,7 @@ void TObjEnePanarms::set_state(s32 next) {
 void TObjEnePanarms::snap_to_ground() {
     Vec v = position;
     v.y += 10.0f;
-    if (project_actor_to_ground(this, &v, &ground_normal) != 0) {
+    if (project_actor_to_ground(&v, &ground_normal) != 0) {
         ground_y = v.y;
     }
 }
@@ -432,7 +432,7 @@ s32 TObjEnePanarms::try_warp_to_position(Vec *pos) {
                 VecCopy(&p, &position);
                 vec3_add_to(&p, &d);
                 p.y += 10.0f;
-                if (project_actor_to_ground(this, &p, &hit) != 0 && csnLookAt(&position, &p) == 0) {
+                if (project_actor_to_ground(&p, &hit) != 0 && csnLookAt(&position, &p) == 0) {
                     VecCopy(&prev_position, &position);
                     VecCopy(&position, &p);
                     ground_y = p.y;
@@ -510,7 +510,7 @@ s32 TObjEnePanarms::find_combine_position() {
     t = 0.0f;
     while (t < dist) {
         probe.y += 10.0f;
-        if (project_actor_to_ground(this, &probe, 0) != 0 && has_ground_around(&probe) != 0 &&
+        if (project_actor_to_ground(&probe, 0) != 0 && has_ground_around(&probe) != 0 &&
             check_ground_along_path(&halves[0]->position, &probe, 10.0f, 10.0f) != 0 &&
             check_ground_along_path(&halves[1]->position, &probe, 10.0f, 10.0f) != 0) {
             TObjEnePanBARA *left;
@@ -545,7 +545,7 @@ s32 TObjEnePanarms::check_ground_along_path(Vec *from, Vec *to, f32 step, f32 ri
     d.z *= step;
     for (t = 0.0f; t < len;) {
         p.y += rise;
-        if (project_actor_to_ground(this, &p, 0) == 0) {
+        if (project_actor_to_ground(&p, 0) == 0) {
             return 0;
         }
         t += step;
@@ -561,7 +561,7 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
     s32 a;
     VecCopy(&v, pos);
     v.y += 10.0f;
-    if (project_actor_to_ground(this, &v, 0) == 0) {
+    if (project_actor_to_ground(&v, 0) == 0) {
         return 0;
     }
     for (r = 10.0f; r <= 20.0f; r += 10.0f) {
@@ -571,7 +571,7 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
             v.x = __fmadds(r, sin_table_lookup(a), v.x);
             v.y += 10.0f;
             v.z = __fmadds(r, cos_table_lookup(a), v.z);
-            if (project_actor_to_ground(this, &v, 0) == 0) {
+            if (project_actor_to_ground(&v, 0) == 0) {
                 return 0;
             }
         }

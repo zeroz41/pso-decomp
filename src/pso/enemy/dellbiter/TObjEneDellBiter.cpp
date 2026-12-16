@@ -249,7 +249,7 @@ void TObjEneDellBiter::init_params() {
     attack_bodies[0] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[1], 1);
     attack_bodies[1] = new TObjEneDD_Damage(this, this, &dell_biter_collision_bodies[2], 1);
     rush_body = new TObjColli(NULL);
-    init_collision_body_parts(rush_body, &dell_biter_collision_bodies[3], 1);
+    rush_body->init_collision_body_parts(&dell_biter_collision_bodies[3], 1);
     attack_history = new AreaAttackHistory(8);
     saver = TAttackTrace_Polygon::create(0xFF5050FF, 0x80000080);
     state_timer = 0;
@@ -295,11 +295,11 @@ TObjEneDellBiter::~TObjEneDellBiter() {
         attack_bodies[0] = NULL;
     }
     if (rush_body != NULL) {
-        free_collision_body_parts(rush_body);
+        rush_body->free_collision_body_parts();
         delete rush_body;
         rush_body = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneDellBiter::run_task() {

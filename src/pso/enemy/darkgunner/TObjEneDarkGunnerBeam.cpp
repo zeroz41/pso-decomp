@@ -26,7 +26,7 @@ CollisionBody dark_gunner_shot_collision_body[] = {
 
 TObjEneDarkGunnerBeam::TObjEneDarkGunnerBeam(TObjEneDarkGunner *owner, Vec *start, Vec *target) : TObjColli(tl_04) {
     CsnHit *wall;
-    init_collision_body_parts(this, dark_gunner_shot_collision_body, 1);
+    init_collision_body_parts(dark_gunner_shot_collision_body, 1);
     bodies->radius = 0.75f * dark_gunner_shot_speed;
     owner_id = owner->get_entity_id();
     trail_particle_id = owner->is_death_gunner() ? 0xDA : 0xD5;
@@ -54,7 +54,7 @@ TObjEneDarkGunnerBeam::TObjEneDarkGunnerBeam(TObjEneDarkGunner *owner, Vec *star
 }
 
 TObjEneDarkGunnerBeam::~TObjEneDarkGunnerBeam() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (trail != NULL) {
         trail->queue_destruction();
     }

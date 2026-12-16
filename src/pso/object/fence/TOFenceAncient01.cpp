@@ -78,7 +78,7 @@ __declspec(section ".rodata") const char TOFenceAncient01::texture_file_p[] = "o
 
 TOFenceAncient01::~TOFenceAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TOFenceAncient01::TOFenceAncient01(TObject *parent, ObjectSetData *set_data) : TOFence(parent) {
@@ -88,7 +88,7 @@ TOFenceAncient01::TOFenceAncient01(TObject *parent, ObjectSetData *set_data) : T
     texlist = texlists[read_texture_variant()];
     motion = model_resource->motions[0].motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    init_collision_body_parts(this, fence_ancient01_collision_bodies, 3);
+    init_collision_body_parts(fence_ancient01_collision_bodies, 3);
     refresh_collision_body_centers(this);
     register_object_by_id();
     read_trigger_params();

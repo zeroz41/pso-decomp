@@ -66,7 +66,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
     apply_object_set_data(set_data);
     model = monument_ancient02_bml_resource->models[0].model;
     texlist = monument_ancient02_bml_resource->models[0].texlist;
-    init_collision_body_parts(this, monument_ancient02_collision_parts, 1);
+    init_collision_body_parts(monument_ancient02_collision_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     area = get_current_floor_area();
@@ -106,7 +106,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
 TOMonumentAncient02::~TOMonumentAncient02() {
     TParticleCtrl::release(effect);
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOMonumentAncient02::load_resources() {

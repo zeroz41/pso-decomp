@@ -89,7 +89,7 @@ TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TOBase(
     fade_state = FADE_STATE_SHOWN;
     model_radius = 120.0f;
     animation_frame = 0.0f;
-    init_collision_body_parts(this, &lobby_main_collision_body, 1);
+    init_collision_body_parts(&lobby_main_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
@@ -104,7 +104,7 @@ TObjLobbyMain::~TObjLobbyMain() {
         emitter1 = NULL;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjLobbyMain::load_resources() {

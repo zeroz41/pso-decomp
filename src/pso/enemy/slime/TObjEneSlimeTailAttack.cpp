@@ -463,7 +463,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     }
     parent_slime = owner;
     initialize_slime_instance_state();
-    project_actor_to_ground(this, &position, 0);
+    project_actor_to_ground(&position, 0);
     set_state(STATE_WAIT_SEARCH);
 }
 
@@ -497,7 +497,7 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
     this->texlist = get_bml_texlist(this->model_archive, id);
     this->model = get_bml_model(this->model_archive, id);
     VecCopy(&this->prev_position, VecCopy(&this->home_position, VecCopy(&this->center, &this->position)));
-    this->collision_body_parts = init_collision_body_parts(this, slime_one_collision_body, 1);
+    this->collision_body_parts = init_collision_body_parts(slime_one_collision_body, 1);
     this->set_action_table(slime_motion_action_table);
     this->set_motion_list(this->model_archive->motions);
     this->set_animation(0);
@@ -529,7 +529,7 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
 }
 
 TObjEneSlimeOne::~TObjEneSlimeOne() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     this->collision_body_parts = NULL;
     if (this->particle != NULL) {
         TParticleCtrl::release(this->particle);
@@ -611,7 +611,7 @@ void TObjEneSlimeOne::set_random_timer(s32 minimum, s32 range) {
 s32 TObjEneSlimeOne::project_to_ground() {
     Vec sp = position;
     sp.y += 5.0f;
-    if (project_actor_to_ground(this, &sp, 0) != 0) {
+    if (project_actor_to_ground(&sp, 0) != 0) {
         FUSED_ADD_TO(position.y, 0.5f, (sp.y - position.y));
         return 1;
     }
@@ -1020,7 +1020,7 @@ void TObjEneSlimeOne::update_approach() {
     v.y *= 0.2f;
     v.z *= 0.2f;
     vec3_add_to(&position, &v);
-    if (project_actor_to_ground(this, &position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
+    if (project_actor_to_ground(&position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
         VecCopy(&position, &prev_position);
     }
     if (--state_timer <= 0) {
@@ -1096,7 +1096,7 @@ void TObjEneSlimeOne::enter_tail_attack() {
     pos.y += 5.0f;
     while (n > 0) {
         Vec tmp = pos;
-        if (project_actor_to_ground(this, &tmp, 0) == 0 || csnLookAt(&this->position, &pos) != 0) {
+        if (project_actor_to_ground(&tmp, 0) == 0 || csnLookAt(&this->position, &pos) != 0) {
             this->set_state(STATE_WATER_BOMB);
             return;
         }
@@ -1208,7 +1208,7 @@ void TObjEneSlimeOne::update_launched() {
         vec3_add_to(&next, &this->launch_velocity);
         VecCopy(&probe, &next);
         probe.y += 5.0f + fabs_float(this->launch_velocity.y);
-        if (project_actor_to_ground(this, &probe, 0) != 0) {
+        if (project_actor_to_ground(&probe, 0) != 0) {
             VecCopy(&this->position, &next);
             if (!(this->position.y > probe.y)) {
                 this->position.y = probe.y;
@@ -1226,7 +1226,7 @@ void TObjEneSlimeOne::update_launched() {
         this->launch_velocity.x = this->launch_velocity.z = 0.0f;
         VecCopy(&probe, &this->position);
         probe.y += 5.0f + fabs_float(this->launch_velocity.y);
-        if (project_actor_to_ground(this, &probe, 0) != 0) {
+        if (project_actor_to_ground(&probe, 0) != 0) {
             if (!(this->position.y > probe.y)) {
                 this->position.y = probe.y;
                 landed = 1;
@@ -1352,7 +1352,7 @@ void TObjEneSlimeWaterBomb::run_task() {
     {
         Vec probe = position;
         probe.y += 5.0f;
-        if (project_actor_to_ground(this, &probe, &ground_normal) != 0) {
+        if (project_actor_to_ground(&probe, &ground_normal) != 0) {
             ground_height = probe.y;
             if (position.y <= ground_height) {
                 position.y = ground_height;
@@ -1636,7 +1636,7 @@ void TObjEneSlimeTailAttack::draw_blob_shadows() {
         Vec v = pose.shadows[i];
         Vec normal;
         v.y += k;
-        if (project_actor_to_ground(this, &v, &normal) != 0) {
+        if (project_actor_to_ground(&v, &normal) != 0) {
             push_matrix();
             translate_matrix(0, v.x, 0.1f + v.y, v.z);
             direction_to_rotation_xz(&normal, &angle_x, &angle_z);

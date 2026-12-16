@@ -223,7 +223,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&position, &TBoss6Type2::initial_position);
     copy_xyz(&rotation, const_cast<s32 *>(initial_rotation));
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, boss6_type2_collision_parts, ARRAY_COUNT(boss6_type2_collision_parts));
+    init_collision_body_parts(boss6_type2_collision_parts, ARRAY_COUNT(boss6_type2_collision_parts));
     advance_position();
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -314,7 +314,7 @@ TBoss6Type2::~TBoss6Type2() {
             node_capture[i] = 0;
         }
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss6Type2::build_state_packet(OlgaFlowType2ActionMsg *message) {
@@ -1441,7 +1441,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
             off.z = dir.z * t;
             VecCopy(&pos, target);
             vec3_add_to(&pos, &off);
-            if (project_actor_to_ground(this, &pos, 0) != 0) {
+            if (project_actor_to_ground(&pos, 0) != 0) {
                 TBoss6PlotFalz::move_player_to(pl, &pos);
                 break;
             }
@@ -1801,7 +1801,7 @@ s32 TBoss6Type2::snap_to_ground() {
     f32 t;
     VecCopy(&p, &this->position);
     p.y += 10.0f;
-    if (project_actor_to_ground(this, &p, 0) != 0) {
+    if (project_actor_to_ground(&p, 0) != 0) {
         VecCopy(&this->position, &p);
         this->position.y = 0.0f;
         return 0;
@@ -1817,7 +1817,7 @@ s32 TBoss6Type2::snap_to_ground() {
             p.x = __fmadds(t, d.x, -10000.0f);
             p.y = 10.0f + this->position.y;
             p.z = t * d.z;
-            if (project_actor_to_ground(this, &p, 0) != 0) {
+            if (project_actor_to_ground(&p, 0) != 0) {
                 break;
             }
         }

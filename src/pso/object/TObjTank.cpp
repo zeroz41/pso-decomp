@@ -66,14 +66,14 @@ TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjColli(parent
     VecCopy(&position, &placement->position);
     copy_xyz(&rotation, placement->rotation);
     VecCopy(&scale, &placement->scale);
-    init_collision_body_parts(this, &tobjtank_collision_body_parts, 1);
+    init_collision_body_parts(&tobjtank_collision_body_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjTank::~TObjTank() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjTank::run_task() {}

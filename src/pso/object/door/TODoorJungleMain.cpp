@@ -89,7 +89,7 @@ TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : T
     motion = get_bml_motion(bml_resource, 0);
     animation_step = 1.0f;
     animation_end_frame = 0.0f;
-    init_collision_body_parts(this, TODoorJungleMain_collision_body_parts, 1);
+    init_collision_body_parts(TODoorJungleMain_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 800.0f;
@@ -111,7 +111,7 @@ TODoorJungleMain::~TODoorJungleMain() {
         map_csn = NULL;
     }
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorJungleMain::run_task() {

@@ -57,7 +57,7 @@ TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_d
     m_name = door_four_light_ruins_class_name;
     apply_object_set_data(set_data);
     init_door_switch_binding();
-    init_collision_body_parts(this, &door_four_light_collision_body_params, 1);
+    init_collision_body_parts(&door_four_light_collision_body_params, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     this->model_tree = get_green_door_model(0);
@@ -75,7 +75,7 @@ TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_d
 
 TODoorFourLightRuins::~TODoorFourLightRuins() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorFourLightRuins::render() {
@@ -257,7 +257,7 @@ TODoorFourLightSpace::TODoorFourLightSpace(TObject *parent, ObjectSetData *set_d
     m_name = door_four_light_space_class_name;
     apply_object_set_data(set_data);
     init_door_switch_binding();
-    init_collision_body_parts(this, &door_four_light_collision_body_params, 1);
+    init_collision_body_parts(&door_four_light_collision_body_params, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     this->model_tree = get_green_door_model(0);
@@ -275,7 +275,7 @@ TODoorFourLightSpace::TODoorFourLightSpace(TObject *parent, ObjectSetData *set_d
 
 TODoorFourLightSpace::~TODoorFourLightSpace() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorFourLightSpace::render() {

@@ -192,7 +192,7 @@ void TBoss3VoloptP02::init_params() {
     motion_list = volopt_p02_resources->motions;
     action_table = action_entries;
     set_action_table(action_table);
-    init_collision_body_parts(this, collision_bodies, 5);
+    init_collision_body_parts(collision_bodies, 5);
     variant = 0;
     movementParameters = &movement_params;
     recalc_combat_stats(p02_stats_params, p02_attack_params, p02_resistance_params, 1.0f, 1.0f);
@@ -233,7 +233,7 @@ void TBoss3VoloptP02::init_params() {
 }
 
 TBoss3VoloptP02::~TBoss3VoloptP02() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (heal_emitter != NULL) {
         heal_emitter->queue_destruction();
     }

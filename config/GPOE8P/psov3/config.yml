@@ -13803,7 +13803,7 @@ force_active:
   - resolve_set_row_factory_indices__FPvP17FloorObjectSetRowi
   - resolve_theme_index__13TObjLobbyMainFv
   - resource_bundle__16TObjWeddingLobby
-  - respond_to_body_contact__FP9TObjColliP9TObjColliP13CollisionBody
+  - respond_to_body_contact__9TObjColliFP9TObjColliP13CollisionBody
   - restart_primary_sequence__12TBoss1DragonFv
   - restorePosition__12TBoss1DragonFv
   - restoreTargetPosition__12TBoss1DragonFv

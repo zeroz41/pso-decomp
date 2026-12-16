@@ -41,7 +41,7 @@ TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data)
     apply_object_set_data(set_data);
     model = model_resource->models->model;
     texlist = model_resource->models->texlist;
-    init_collision_body_parts(this, &capsule_ancient01_collision_body, 1);
+    init_collision_body_parts(&capsule_ancient01_collision_body, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK |
                                     COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ATTACK);
     refresh_collision_body_centers(this);
@@ -60,7 +60,7 @@ TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data)
 
 TOCapsuleAncient01::~TOCapsuleAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOCapsuleAncient01::load_resources() {

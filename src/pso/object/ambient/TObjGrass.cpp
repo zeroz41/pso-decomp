@@ -157,7 +157,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &grass_collision_body_parts[variant], 1);
+    init_collision_body_parts(&grass_collision_body_parts[variant], 1);
     attack_kind = ATTACK_SWING;
     bind_enemy_combat_stats(grass_stats_params, grass_attack_params[attack_kind], grass_resistance_params);
     movementParameters = &grass_movement_params[variant];
@@ -188,7 +188,7 @@ TObjGrass::~TObjGrass() {
             savers[i] = NULL;
         }
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjGrass::load_resources() {
@@ -550,7 +550,7 @@ void TObjGrass::update_ai() {
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
-                if (project_actor_to_ground(this, &scratch_vec2, NULL) == 1) {
+                if (project_actor_to_ground(&scratch_vec2, NULL) == 1) {
                     requested_action = 1;
                     VecCopy(&position, &scratch_vec2);
                     rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -569,7 +569,7 @@ void TObjGrass::update_ai() {
                     rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                     pop_matrices(1);
                     vec3_add_to(&scratch_vec2, &position);
-                    if (project_actor_to_ground(this, &scratch_vec2, NULL) == 1) {
+                    if (project_actor_to_ground(&scratch_vec2, NULL) == 1) {
                         requested_action = 1;
                         VecCopy(&position, &scratch_vec2);
                         rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -589,7 +589,7 @@ void TObjGrass::update_ai() {
                         rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                         pop_matrices(1);
                         vec3_add_to(&scratch_vec2, &position);
-                        if (project_actor_to_ground(this, &scratch_vec2, NULL) == 1) {
+                        if (project_actor_to_ground(&scratch_vec2, NULL) == 1) {
                             requested_action = 1;
                             VecCopy(&position, &scratch_vec2);
                             rotation.y = approach_angle_limited(rotation.y, ang2, movementParameters->turn_speed);

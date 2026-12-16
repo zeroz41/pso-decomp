@@ -65,7 +65,7 @@ TObjGyaranzoMine::TObjGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spi
     rotate_vector_by_matrix(0, &velocity, &velocity);
     pop_matrix();
     roll_distance = 0.0f;
-    init_collision_body_parts(this, &gyaranzo_mine_collision_body, 1);
+    init_collision_body_parts(&gyaranzo_mine_collision_body, 1);
     bodies->radius = 3.0f;
     register_object_by_id();
     arm_delay = 15;
@@ -73,7 +73,7 @@ TObjGyaranzoMine::TObjGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spi
 
 TObjGyaranzoMine::~TObjGyaranzoMine() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjGyaranzoMine::run_task() {
@@ -180,7 +180,7 @@ void TObjGyaranzoMine::update_ground_fall(Vec *ground, f32 height) {
     Vec ground_pos;
     s32 hit;
     VecCopy(&ground_pos, &position);
-    hit = project_actor_to_ground(this, &ground_pos, 0);
+    hit = project_actor_to_ground(&ground_pos, 0);
     if (ground != NULL) {
         VecCopy(ground, &ground_pos);
     }

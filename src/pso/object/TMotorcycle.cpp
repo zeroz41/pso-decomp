@@ -54,14 +54,14 @@ TMotorcycle::TMotorcycle(TObject *parent, ObjectSetData *placement) : TObjMesBas
     model_index = (s32)fabs_float(scale.x);
     model_index %= 2;
     model_index = motorcycle_model_ids[model_index];
-    init_collision_body_parts(this, motorcycle_collision_parts, 1);
+    init_collision_body_parts(motorcycle_collision_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TMotorcycle::~TMotorcycle() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TMotorcycle::load_resources() {

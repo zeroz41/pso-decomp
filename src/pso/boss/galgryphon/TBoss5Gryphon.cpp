@@ -671,7 +671,7 @@ TBoss5Gryphon::~TBoss5Gryphon() {
         delete this->attack_history;
         this->attack_history = 0;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (boss5_gryphon_instance == this) {
         boss5_gryphon_instance = 0;
     }

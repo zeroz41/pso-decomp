@@ -228,7 +228,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&position, &boss4_type3_start_position);
     rotation.y = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision = init_collision_body_parts(this, boss4_type3_collision_body_desc, 1);
+    collision = init_collision_body_parts(boss4_type3_collision_body_desc, 1);
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
@@ -302,7 +302,7 @@ TBoss4Type3::~TBoss4Type3() {
         ModelNodePositionCapture::destroy(render_lists[i]);
         render_lists[i] = 0;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collision = 0;
 }
 

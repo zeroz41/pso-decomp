@@ -268,7 +268,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, dark_gunner_collision_bodies, 1);
+    init_collision_body_parts(dark_gunner_collision_bodies, 1);
     movementParameters = dark_gunner_movement_params;
     bind_enemy_combat_stats(dark_gunner_stats_params[variant], dark_gunner_attack_params[variant],
                             dark_gunner_resistance_params[variant]);
@@ -301,7 +301,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
 
 TObjEneDarkGunner::~TObjEneDarkGunner() {
     s32 i;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     for (i = 0; i < ARRAY_COUNT(children); i++) {
         if (children[i] != NULL) {
             children[i]->queue_destruction();
@@ -1092,7 +1092,7 @@ void TObjEneDarkGunner::step_along_ground() {
         }
         VecCopy(&v, &position);
         vec3_add_to(&v, &dir);
-        if (project_actor_to_ground(this, &v, 0) == 1) {
+        if (project_actor_to_ground(&v, 0) == 1) {
             VecCopy(&position, &v);
             VecCopy(&velocity, &position);
             subtract_vector(&velocity, &prev_position);

@@ -173,7 +173,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *set_data) : TObj
     scale.y = 1.2f;
     scale.z = 1.2f;
     this->add_target_attributes(TARGET_ATTRIBUTE_DARK);
-    init_collision_body_parts(this, &illGillCollisionBody, 1);
+    init_collision_body_parts(&illGillCollisionBody, 1);
     this->update_prev_position();
     copy_position();
     register_object_by_id();
@@ -219,7 +219,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *set_data) : TObj
 
 TObjEneIllGill::~TObjEneIllGill() {
     free_resources();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEnemy *TObjEneIllGill::create(EnemyPlacement *set_data) {
@@ -447,7 +447,7 @@ s32 TObjEneIllGill::project_step_to_ground(s32 angle) {
     rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
     pop_matrices(1);
     vec3_add_to(&scratch_vec2, &position);
-    return project_actor_to_ground(this, &scratch_vec2, 0);
+    return project_actor_to_ground(&scratch_vec2, 0);
 }
 
 void TObjEneIllGill::clear_charge_hits() {

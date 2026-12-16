@@ -32,7 +32,7 @@ TOMonumentAncient01::TOMonumentAncient01(TObject *parent, ObjectSetData *set_dat
     apply_object_set_data(set_data);
     model = get_bml_model(model_resource, 2);
     texlist = get_bml_texlist(model_resource, 2);
-    init_collision_body_parts(this, &monument_ancient01_collision_body, 1);
+    init_collision_body_parts(&monument_ancient01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
@@ -42,7 +42,7 @@ TOMonumentAncient01::TOMonumentAncient01(TObject *parent, ObjectSetData *set_dat
 
 TOMonumentAncient01::~TOMonumentAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOMonumentAncient01::load_resources() {

@@ -55,7 +55,7 @@ TODoorMachine01::TODoorMachine01(TObject *parent, ObjectSetData *set_data) : TOD
     motion = bml_resource->motions[0].motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
-    init_collision_body_parts(this, door_machine01_collision_body, 1);
+    init_collision_body_parts(door_machine01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
@@ -74,7 +74,7 @@ TODoorMachine01::TODoorMachine01(TObject *parent, ObjectSetData *set_data) : TOD
 
 TODoorMachine01::~TODoorMachine01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorMachine01::load_resources() {

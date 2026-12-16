@@ -151,7 +151,7 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
 }
 
 TObjNpcBase::~TObjNpcBase() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjNpcBase::load_resources() {
@@ -551,7 +551,7 @@ void TObjNpcBase::interact(u16 client) {
 void TObjNpcBase::setup_common() {
     set_motion_params(&npc_default_battle_stats);
     movementParameters = &npc_movement_parameters;
-    init_collision_body_parts(this, &npc_base_collision_body_desc, 1);
+    init_collision_body_parts(&npc_base_collision_body_desc, 1);
     register_object_by_id();
     update_prev_position();
     copy_position();

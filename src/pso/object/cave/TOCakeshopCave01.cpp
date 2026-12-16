@@ -36,7 +36,7 @@ TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TOBase(tl_05) {
     view_range = 500.0f;
     model_radius = 60.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
-    init_collision_body_parts(this, cakeshop_cave01_collision_body_part, 1);
+    init_collision_body_parts(cakeshop_cave01_collision_body_part, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
@@ -46,7 +46,7 @@ TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TOBase(tl_05) {
 }
 
 TOCakeshopCave01::~TOCakeshopCave01() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     unregister_object_by_id();
 }
 

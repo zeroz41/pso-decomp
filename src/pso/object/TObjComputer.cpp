@@ -87,7 +87,7 @@ TObjComputer::TObjComputer(TObject *parent, ObjectSetData *placement) : TObjMesB
         queue_destruction();
         return;
     }
-    init_collision_body_parts(this, &obj_computer_collision_body_parts, 1);
+    init_collision_body_parts(&obj_computer_collision_body_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     cursor_action.set_use();
@@ -97,7 +97,7 @@ TObjComputer::TObjComputer(TObject *parent, ObjectSetData *placement) : TObjMesB
 
 TObjComputer::~TObjComputer() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void load_computer_resources(void) {
@@ -204,7 +204,7 @@ void TObjComputer::debug_draw_label() {
 
 TObjGbAdvance::TObjGbAdvance(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
     m_name = gb_advance_class_name;
-    init_collision_body_parts(this, &gb_advance_collision_body_parts, 1);
+    init_collision_body_parts(&gb_advance_collision_body_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     cursor_action.set_use();
@@ -214,7 +214,7 @@ TObjGbAdvance::TObjGbAdvance(TObject *parent, ObjectSetData *placement) : TObjMe
 
 TObjGbAdvance::~TObjGbAdvance() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjGbAdvance::update_idle() {

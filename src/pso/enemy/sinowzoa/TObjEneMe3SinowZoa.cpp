@@ -323,7 +323,7 @@ TObjEneMe3SinowZoa::~TObjEneMe3SinowZoa() {
         owned_objects[1]->queue_destruction();
         owned_objects[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe3SinowZoa::run_task() {

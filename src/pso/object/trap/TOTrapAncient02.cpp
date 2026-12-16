@@ -161,7 +161,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
     }
     timer = reset;
     player = NO_ENTITY_ID;
-    init_collision_body_parts(this, &trap_ancient02_collision_body, 1);
+    init_collision_body_parts(&trap_ancient02_collision_body, 1);
     refresh_collision_body_centers(this);
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     this->register_object_by_id();
@@ -177,7 +177,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
 
 TOTrapAncient02::~TOTrapAncient02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOTrapAncient02::load_resources() {

@@ -294,7 +294,7 @@ void TObjEneZako::beast_idle_update() {
         rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
         pop_matrices(1);
         vec3_add_to(&scratch_vec2, &position);
-        if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+        if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
             requested_action = 2;
             VecCopy(&position, &scratch_vec2);
             rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
@@ -312,7 +312,7 @@ void TObjEneZako::beast_idle_update() {
             rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
             pop_matrices(1);
             vec3_add_to(&scratch_vec2, &position);
-            if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+            if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                 requested_action = 2;
                 VecCopy(&position, &scratch_vec2);
                 rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
@@ -330,7 +330,7 @@ void TObjEneZako::beast_idle_update() {
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
-                if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                     requested_action = 2;
                     VecCopy(&position, &scratch_vec2);
                     rotation.y = approach_angle_limited(rotation.y, angle2, movementParameters->turn_speed);

@@ -322,7 +322,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->current_speed = 0.0f;
     this->status_flags = 0;
     this->attack_collider = new TObjColli(NULL);
-    init_collision_body_parts(this->attack_collider, &gibon_collision_body_templates[2], 1);
+    this->attack_collider->init_collision_body_parts(&gibon_collision_body_templates[2], 1);
     this->reaction_delay = 0;
     this->reaction_attacker_id = NO_ENTITY_ID;
     this->set_colliders_contact_low();
@@ -358,7 +358,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
 
 TObjEneBm5GibonU::~TObjEneBm5GibonU() {
     if (attack_collider != NULL) {
-        free_collision_body_parts(attack_collider);
+        attack_collider->free_collision_body_parts();
         delete attack_collider;
         attack_collider = NULL;
     }
@@ -366,7 +366,7 @@ TObjEneBm5GibonU::~TObjEneBm5GibonU() {
     if (is_leader != 0) {
         remove_from_instance_list();
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm5GibonU::run_task() {

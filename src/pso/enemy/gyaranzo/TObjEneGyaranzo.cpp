@@ -159,7 +159,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     motion_list = gyaranzo_bml_resource->motions;
     action_table = gyaranzo_action_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, gyaranzo_collision_bodies, 1);
+    init_collision_body_parts(gyaranzo_collision_bodies, 1);
     variant = 0;
     movementParameters = &gyaranzo_move_params;
     bind_enemy_combat_stats(gyaranzo_stats_params, gyaranzo_attack_params, gyaranzo_resistance_params);
@@ -193,7 +193,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
 }
 
 TObjEneGyaranzo::~TObjEneGyaranzo() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneGyaranzo::load_resources() {

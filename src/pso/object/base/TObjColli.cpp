@@ -106,7 +106,7 @@ void TObjColli::reset_motion_fields() {
     }
 }
 
-s32 project_actor_to_ground(TObjColli *actor, Vec *pos, Vec *normal) {
+s32 TObjColli::project_actor_to_ground(Vec *pos, Vec *normal) {
     Vec origin;
     CsnHit *hit;
     u16 id_kind;
@@ -114,12 +114,12 @@ s32 project_actor_to_ground(TObjColli *actor, Vec *pos, Vec *normal) {
     s32 mask;
     VecCopy(&origin, pos);
     origin.y += 10.0f;
-    id_kind = get_entity_id_kind(actor->entity_id);
+    id_kind = get_entity_id_kind(entity_id);
     mask = 0x15;
     if (id_kind == FIRST_PLAYER_ID) {
         mask = 0x55;
     }
-    cache = actor->ground_cache;
+    cache = ground_cache;
     if (cache != NULL) {
         hit = csnVectorUnder(&origin, cache->groups, mask);
     } else {
@@ -135,32 +135,32 @@ s32 project_actor_to_ground(TObjColli *actor, Vec *pos, Vec *normal) {
     return 1;
 }
 
-CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *bodies, s32 count) {
+CollisionBody *TObjColli::init_collision_body_parts(const CollisionBody *bodies, s32 count) {
     s32 n;
     s32 i;
-    if (actor->bodies == NULL) {
-        actor->body_count = count;
-        actor->bodies = new CollisionBody[actor->body_count];
-        for (i = 0; i < actor->body_count; i++) {
-            copy_collision_body(&actor->bodies[i], bodies++);
+    if (this->bodies == NULL) {
+        body_count = count;
+        this->bodies = new CollisionBody[body_count];
+        for (i = 0; i < body_count; i++) {
+            copy_collision_body(&this->bodies[i], bodies++);
         }
-        refresh_collision_body_centers(actor);
+        refresh_collision_body_centers(this);
     }
-    if (actor->body_flags == NULL) {
-        n = actor->body_count;
-        actor->body_flags = new FlagWord[n];
+    if (body_flags == NULL) {
+        n = body_count;
+        body_flags = new FlagWord[n];
     }
-    return actor->bodies;
+    return this->bodies;
 }
 
-void free_collision_body_parts(TObjColli *actor) {
-    if (actor->body_flags != NULL) {
-        delete[] actor->body_flags;
-        actor->body_flags = NULL;
+void TObjColli::free_collision_body_parts() {
+    if (body_flags != NULL) {
+        delete[] body_flags;
+        body_flags = NULL;
     }
-    if (actor->bodies != NULL) {
-        delete[] actor->bodies;
-        actor->bodies = NULL;
+    if (bodies != NULL) {
+        delete[] bodies;
+        bodies = NULL;
     }
 }
 
@@ -196,7 +196,7 @@ void TObjColli::check_player_collisions() {
                 if (contact != NULL) {
                     bodies->flags |= COLLISION_BODY_TOUCHES_PLAYER;
                     if (!check_body_flag_pair(bodies->flags, contact->flags) &&
-                        respond_to_body_contact(this, player, contact) != 0) {
+                        respond_to_body_contact(player, contact) != 0) {
                         bodies->flags |= COLLISION_BODY_BLOCKED_BY_PLAYER;
                     }
                 }
@@ -222,7 +222,7 @@ void TObjColli::check_enemy_body_collisions() {
                     if (contact != NULL) {
                         bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
                         if (!check_body_flag_pair(bodies->flags, contact->flags) &&
-                            respond_to_body_contact(this, other, contact) != 0) {
+                            respond_to_body_contact(other, contact) != 0) {
                             bodies->flags |= COLLISION_BODY_BLOCKED_BY_ENEMY;
                         }
                     }
@@ -244,7 +244,7 @@ void TObjColli::update_object_contact_flags() {
             if (object != NULL) {
                 contact = find_actor_body_contact(object, 10000.0f);
                 if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
-                    respond_to_body_contact(this, object, contact) != 0) {
+                    respond_to_body_contact(object, contact) != 0) {
                     bodies->flags |= COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT;
                 }
             }
@@ -541,13 +541,13 @@ s32 check_body_flag_pair(s32 flags, s32 other_flags) {
     return 0;
 }
 
-s32 respond_to_body_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact) {
+s32 TObjColli::respond_to_body_contact(TObjColli *other, CollisionBody *contact) {
     if (other != NULL && contact != NULL) {
         switch (contact->shape) {
         case COLLISION_SHAPE_SPHERE:
-            return resolve_actor_sphere_contact(actor, other, contact);
+            return resolve_actor_sphere_contact(this, other, contact);
         default:
-            return resolve_player_box_contact(actor, other, contact);
+            return resolve_player_box_contact(this, other, contact);
         }
     }
     return 0;
@@ -561,7 +561,7 @@ s32 respond_to_body_contact(TObjColli *actor, TObjColli *other, CollisionBody *c
     rotate_vector_by_current_matrix(&v, &v);                                                                           \
     pop_matrix();                                                                                                      \
     vec3_add_to(&v, &actor->position);                                                                                 \
-    if (project_actor_to_ground(actor, &v, NULL) != 0) {                                                               \
+    if (actor->project_actor_to_ground(&v, NULL) != 0) {                                                               \
         VecCopy(&actor->position, &v);                                                                                 \
         moved = 1;                                                                                                     \
     }
@@ -649,7 +649,7 @@ s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody
     if (angle_difference_abs((s32)(RADIANS_TO_ANGLE * atan2_float(radial.x, radial.z)), actor->rotation.y) < 0x3000) {
         return 0;
     }
-    if (project_actor_to_ground(actor, &actor->prev_position, NULL) != 0) {
+    if (actor->project_actor_to_ground(&actor->prev_position, NULL) != 0) {
         VecCopy(&actor->position, &actor->prev_position);
         return 1;
     }
@@ -690,13 +690,13 @@ s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *, CollisionBody *c
             displacement.x = (displacement.x * tangent_scale);
             displacement.z *= tangent_scale;
             vec3_add_to(&displacement, &actor->prev_position);
-            if (project_actor_to_ground(actor, &displacement, NULL) != 0) {
+            if (actor->project_actor_to_ground(&displacement, NULL) != 0) {
                 VecCopy(&actor->position, &displacement);
                 return 1;
             }
         }
     }
-    if (project_actor_to_ground(actor, &actor->prev_position, NULL) != 0) {
+    if (actor->project_actor_to_ground(&actor->prev_position, NULL) != 0) {
         VecCopy(&actor->position, &actor->prev_position);
         return 1;
     }
