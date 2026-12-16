@@ -39,6 +39,7 @@ struct WarpPartyCheck {
     void open_player_names_window();
     s32 get_all_in_range();
     void update_visibility();
+    void update_players_in_range();
     f32 radius_sq;
     s32 member_count; // count_members() when the window was last built
     Vec center;
@@ -51,9 +52,6 @@ struct WarpPartyCheck {
 };
 
 LAYOUT_ASSERT(TAdVIConfigGC_size, sizeof(TAdVIConfigGC) == 0x4C);
-
-// Recomputes which party members stand within the check's radius.
-void update_players_in_range(WarpPartyCheck *check);
 
 extern s32 logo_clear_flag;
 

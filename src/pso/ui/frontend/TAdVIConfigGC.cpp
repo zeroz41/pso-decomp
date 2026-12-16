@@ -122,7 +122,7 @@ void WarpPartyCheck::update_visibility() {
         member_count = count;
         open_player_names_window();
     }
-    update_players_in_range(this);
+    update_players_in_range();
     if (win != NULL) {
         if (any_in_range != 0) {
             win->clear_update_suspension();
@@ -165,35 +165,35 @@ void WarpPartyCheck::open_player_names_window() {
 
 // Ticks the names of the players on this floor within the radius init() set (in the
 // window open_player_names_window made) and records which of them are in range.
-void update_players_in_range(WarpPartyCheck *check) {
+void WarpPartyCheck::update_players_in_range() {
     TObjPlayer *player;
     s32 i;
-    check->all_in_range = 1;
-    check->any_in_range = 0;
-    check->in_range_mask = 0;
-    if (check->win != NULL) {
+    all_in_range = 1;
+    any_in_range = 0;
+    in_range_mask = 0;
+    if (win != NULL) {
         i = 0;
         do {
             player = get_player_by_client_id(i);
             if (player != NULL) {
                 if ((get_current_floor() == player->get_floor()) &&
-                    (xz_distance_squared(&player->position, &check->center) <= check->radius_sq)) {
-                    check->win->advance_matching_entries(1, i);
-                    check->in_range_mask |= 1 << i;
-                    check->any_in_range = 1;
+                    (xz_distance_squared(&player->position, &center) <= radius_sq)) {
+                    win->advance_matching_entries(1, i);
+                    in_range_mask |= 1 << i;
+                    any_in_range = 1;
                 } else {
-                    check->win->advance_matching_entries(0, i);
-                    check->in_range_mask &= ~(1 << i);
-                    check->all_in_range = 0;
+                    win->advance_matching_entries(0, i);
+                    in_range_mask &= ~(1 << i);
+                    all_in_range = 0;
                 }
             } else {
-                check->win->advance_matching_entries(0, i);
+                win->advance_matching_entries(0, i);
             }
             i += 1;
         } while (i < 4);
     }
-    if (check->all_in_range == 0) {
-        check->confirmed_mask = check->in_range_mask;
+    if (all_in_range == 0) {
+        confirmed_mask = in_range_mask;
     }
 }
 
