@@ -1171,8 +1171,7 @@ void TObjEneGibbles::state_attack() {
                 if (check_path_obstructed(&target->body_center) == 1) {
                     velocity.x = velocity.y = velocity.z = 0.0f;
                 } else {
-                    calc_velocity_toward_destination(body_center, target->body_center,
-                                                     movementParameters->move_speed);
+                    calc_velocity_toward_destination(body_center, target->body_center, movementParameters->move_speed);
                 }
             }
         }

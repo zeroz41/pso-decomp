@@ -154,8 +154,8 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     }
 }
 
-void TWindowSimpleStatus::draw_photon_blast_gauge_ring(WindowDrawContext *ctx, const NJS_POINT2 *pos,
-                                  f32 charge, f32 radius) {
+void TWindowSimpleStatus::draw_photon_blast_gauge_ring(WindowDrawContext *ctx, const NJS_POINT2 *pos, f32 charge,
+                                                       f32 radius) {
     NJS_POINT2 p;
     u32 n;
     if (charge > 500.0f) {

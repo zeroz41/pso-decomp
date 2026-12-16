@@ -167,7 +167,6 @@ void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
 struct game_subcommand;
 void handle_6x0B_update_object_state(game_subcommand *subcommand);
 
-
 // Mark body index of bodies as COLLISION_BODY_TEAM0 or COLLISION_BODY_TEAM1 for battle mode; actor is unused.
 void set_collision_body_team0(TObjColli *actor, CollisionBody *bodies, s32 index);
 void set_collision_body_team1(TObjColli *actor, CollisionBody *bodies, s32 index);

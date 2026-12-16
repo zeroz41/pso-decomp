@@ -1689,7 +1689,6 @@ void release_control_lock(TObjPlayer *player);
 // Empty; pickup_item calls it when an item can be picked up and again as it joins the inventory.
 void on_inventory_item_added(TItem *item);
 
-
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 
 void emit_water_footstep_effect(PlayerFollowParticles *particles);

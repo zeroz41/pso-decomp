@@ -569,8 +569,8 @@ TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_yes_no() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     window->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_BOTH_CONFIRMED_PROMPT),
-                       get_window_layout_position(95), 282.0f);
+                               TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_BOTH_CONFIRMED_PROMPT),
+                               get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -596,8 +596,8 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message
 TWindowMessageYesNo *TWindowSubTradeMain::open_cancel_trade_prompt() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     window->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_PROMPT),
-                       get_window_layout_position(95), 282.0f);
+                               TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_PROMPT),
+                               get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }

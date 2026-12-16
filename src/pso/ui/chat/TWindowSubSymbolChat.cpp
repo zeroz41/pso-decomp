@@ -911,8 +911,8 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
 TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
     TWindowMessageYesNo *r = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     r->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_SOUND_EFFECT_OK_PROMPT),
-                       get_window_layout_position(122), 178.0f);
+                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_SOUND_EFFECT_OK_PROMPT),
+                          get_window_layout_position(122), 178.0f);
     r->set_choice_menu_flag70_bit10();
     return r;
 }

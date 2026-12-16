@@ -123,7 +123,8 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     const NJS_POINT2 *detail_origin = get_entry_ptr(icon_detail);
     detail_icon->set_sprite_uv_from_pixels(detail_origin->x, detail_origin->y);
     kind_label->set_text_entry_string(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CATEGORY), 0);
-    kind_name->set_text_entry_string(TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
+    kind_name->set_text_entry_string(
+        TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
     s32 kind_sprite = shortcut_kind_sprites[kind - 1];
     const NJS_POINT2 *kind_origin = get_entry_ptr(kind_sprite);
     kind_icon->set_sprite_uv_from_pixels(kind_origin->x, kind_origin->y);

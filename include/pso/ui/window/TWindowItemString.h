@@ -36,5 +36,4 @@ public:
 
 LAYOUT_ASSERT(TWindowItemString_size, sizeof(TWindowItemString) == 0x2C);
 
-
 #endif

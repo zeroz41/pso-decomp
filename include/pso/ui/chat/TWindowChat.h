@@ -70,7 +70,6 @@ public:
     void consume_input_active_flag();
 };
 
-
 #include <stddef.h>
 LAYOUT_ASSERT(ChatBaseSize, sizeof(TObject) == 0x1C);
 LAYOUT_ASSERT(ChatSize, sizeof(TWindowChat) == 0x3C);

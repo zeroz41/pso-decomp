@@ -193,7 +193,7 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSE_PROMPT));
     prompt = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     prompt->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
+                               (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();
     return prompt;

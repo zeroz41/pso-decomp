@@ -56,7 +56,6 @@ struct ChrSelPlateLayout {
 
 LAYOUT_ASSERT(ChrSelPlateLayout_size, sizeof(ChrSelPlateLayout) == 0x10);
 
-
 // The original loop advances one word through three separate arrays in the plate.
 struct SelectionPlateInit {
     const char *name;

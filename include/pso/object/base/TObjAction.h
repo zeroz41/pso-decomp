@@ -370,8 +370,6 @@ LAYOUT_ASSERT(TObjActionGroundNormalOffset, offsetof(TObjAction, ground_normal) 
 
 LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_credit_slots) == 0xFC);
 
-
-
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 
 f32 atan2_float(f32 y, f32 x);
@@ -380,6 +378,5 @@ f32 fabs_float(f32 x);
 s32 get_current_floor(void);
 BOOL is_split_screen(void);
 f32 newton_sqrtf(f32 x);
-
 
 #endif

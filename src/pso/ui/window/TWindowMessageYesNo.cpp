@@ -53,8 +53,8 @@ void TWindowMessageYesNo::open_yes_no_prompt_with_text(const char *text, const N
     open_yes_no_prompt(0, text, pos, width);
 }
 
-void TWindowMessageYesNo::open_yes_no_prompt(const char *title, const char *text,
-                        const NJS_POINT2 *message_position, f32 width) {
+void TWindowMessageYesNo::open_yes_no_prompt(const char *title, const char *text, const NJS_POINT2 *message_position,
+                                             f32 width) {
     NJS_POINT2 position;
     if (title == NULL) {
         message_menu = create_window_menu(message_position, 1, client_id);
