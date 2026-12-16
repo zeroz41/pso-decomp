@@ -92,7 +92,7 @@ struct TObjEneDelDepth : public TObjEnemy {
         COLLISION_MODE_TARGETABLE_NO_RESPONSE = 3,
     };
 
-    TObjEneDelDepth(TObject *, EnemyPlacement *);
+    TObjEneDelDepth(TObject *parent, EnemyPlacement *set_data);
     static TObjEnemy *create(EnemyPlacement *set_data);
     virtual ~TObjEneDelDepth();
     typedef void (TObjEneDelDepth::*Action)();
