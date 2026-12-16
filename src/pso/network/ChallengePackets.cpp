@@ -73,7 +73,7 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     rec->records = command->records;
 }
 
-void send_challenge_with_value(TChallenge *challenge, s32 window_mode) {
+void TChallenge::send_6x8A_show_challenge_time_records_window(s32 window_mode) {
     G_ShowChallengeTimeRecordsWindow_6x8A packet;
     build_6x8A_packet(&packet);
     packet.which = window_mode;

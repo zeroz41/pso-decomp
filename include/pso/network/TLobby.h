@@ -338,8 +338,6 @@ void queue_destruction_and_cleanup(TObject *fade);
 
 void release_scene_resources();
 
-void send_challenge_with_value(TChallenge *challenge, s32 window_mode);
-
 void init_fadeout_state(void (*callback)());
 
 LAYOUT_ASSERT(TLobby_size, sizeof(TLobby) == 0x1C);
