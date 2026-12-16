@@ -198,7 +198,7 @@ void TObjEneRe4Sorcerer::load_resources() {
 }
 
 TObjEnemy *TObjEneRe4Sorcerer::create(EnemyPlacement *set_data) {
-    return new TObjEneRe4Sorcerer((TObject *)tl_04, set_data);
+    return new TObjEneRe4Sorcerer(tl_04, set_data);
 }
 
 void TObjEneRe4Sorcerer::free_bits() {
