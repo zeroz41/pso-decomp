@@ -102,33 +102,33 @@ void TWindowItemString::render(WindowDrawContext *context) {
 }
 
 void TWindowDuelResult::set_default_status(TWindowItemString *entry, const char *text) {
-    set_text_entry_string(entry, text, 0);
+    entry->set_text_entry_string(text, 0);
 }
 
-void set_text_entry_string(TWindowItemString *entry, const char *str, s32 flags) {
+void TWindowItemString::set_text_entry_string(const char *str, s32 flags) {
     s32 num;
     u16 old_flags;
-    if (entry->text != NULL) {
-        old_flags = entry->flags;
+    if (text != NULL) {
+        old_flags = this->flags;
         if (old_flags & 0x20) {
-            entry->flags = old_flags & ~0x20;
-            delete[] entry->text;
+            this->flags = old_flags & ~0x20;
+            delete[] text;
         }
     }
     if ((str != NULL) && (flags & 0x20)) {
         num = bounded_strlen(str, 1024);
-        entry->text = new char[num + 1];
-        strncpy(entry->text, str, num);
-        *(char *)(num + (uaddr)entry->text) = 0;
-        entry->flags |= 0x20;
+        text = new char[num + 1];
+        strncpy(text, str, num);
+        *(char *)(num + (uaddr)text) = 0;
+        this->flags |= 0x20;
     } else {
-        entry->text = (char *)str;
+        text = (char *)str;
     }
-    if (entry->reveal_step > TEXT_ENTRY_ZERO) {
-        entry->reveal_pos = TEXT_ENTRY_ZERO;
+    if (reveal_step > TEXT_ENTRY_ZERO) {
+        reveal_pos = TEXT_ENTRY_ZERO;
     }
-    entry->flags &= ~0x2D1;
-    entry->flags |= flags & 0x2C1;
+    this->flags &= ~0x2D1;
+    this->flags |= flags & 0x2C1;
 }
 
 void TWindowItemString::measure_text(f32 max_width) {

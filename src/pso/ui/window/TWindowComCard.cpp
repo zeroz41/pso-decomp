@@ -172,7 +172,7 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     t10 = (TWindowItemString *)s[4];
     t4 = (TWindowItemString *)s[1];
     t14 = (TWindowItemString *)s[5];
-    set_text_entry_string(t0, card->get_name(), 0x220);
+    t0->set_text_entry_string(card->get_name(), 0x220);
     n = card->get_language();
     if (n > ARRAY_COUNT(com_card_status_text_table) - 1) {
         n = ARRAY_COUNT(com_card_status_text_table) - 1;
@@ -195,7 +195,7 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
         } else {
             text_builder_reset();
             text_builder_append_int(id);
-            set_text_entry_string(t4, get_shared_text_buffer(), 0x20);
+            t4->set_text_entry_string(get_shared_text_buffer(), 0x20);
             measure_message_text_width_default(t4);
             t4->x = 198.0f - t4->width;
             t4->flags &= ~2;
@@ -203,5 +203,5 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     } else {
         t4->flags |= 2;
     }
-    set_text_entry_string(t14, card->get_text(), 0x220);
+    t14->set_text_entry_string(card->get_text(), 0x220);
 }

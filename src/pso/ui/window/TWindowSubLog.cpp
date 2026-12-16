@@ -70,10 +70,10 @@ TWindowSubLog::~TWindowSubLog() {
 void TWindowSubLog::run_task() {
     ControllerInputContext *context;
     if (chat->is_mode_bit4() && (chat_accept_submission(&submission) != 0)) {
-        consume_active_flag(chat);
+        chat->consume_active_flag();
     }
     if (chat->is_visible()) {
-        consume_input_active_flag(chat);
+        chat->consume_input_active_flag();
     }
     if (chat->is_chat_in_use()) {
         log_window->set_target_height(200.0f);

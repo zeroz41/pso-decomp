@@ -127,7 +127,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     } else {
         f = 0.0f;
     }
-    draw_photon_blast_gauge_ring(this, ctx, &photon_blast_gauge_ring_offset, f, 17.0f);
+    draw_photon_blast_gauge_ring(ctx, &photon_blast_gauge_ring_offset, f, 17.0f);
     pos.x = 6.0f + ctx->inner_x;
     pos.y = 2.0f + ctx->inner_y;
     size.x = 36.0f;
@@ -154,7 +154,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     }
 }
 
-void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos,
+void TWindowSimpleStatus::draw_photon_blast_gauge_ring(WindowDrawContext *ctx, const NJS_POINT2 *pos,
                                   f32 charge, f32 radius) {
     NJS_POINT2 p;
     u32 n;
@@ -166,8 +166,8 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
     if (ctx->open_tick >= 0) {
         p.x = ctx->x + pos->x;
         p.y = ctx->y + pos->y;
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
+        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
+        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
                               __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
@@ -261,7 +261,7 @@ void TWindowItemString::show_player_name(s32 client_id) {
     }
     show();
     if ((get_text() == NULL) || (strcmp(get_text(), str) != 0)) {
-        set_text_entry_string(this, str, 0x20);
+        set_text_entry_string(str, 0x20);
     }
     if (player->is_actor_dead()) {
         color = 0xFFFF0000;

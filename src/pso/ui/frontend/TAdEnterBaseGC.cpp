@@ -345,7 +345,7 @@ void draw_entry_field_box(void) {
     layout.height = src[1];
     TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
     NJS_COLOR w = entry_field_box_color;
-    draw_selection_plate(&plate, const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
+    plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
 }
 
 void draw_masked_password_field(WindowDrawContext *context) {
@@ -360,7 +360,7 @@ void draw_masked_password_field(WindowDrawContext *context) {
         layout.height = password_field_box_size[1];
         TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
         NJS_COLOR w = password_field_box_color;
-        draw_selection_plate(&plate, const_cast<NJS_POINT2 *>(&password_field_box_pos), w, 0);
+        plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&password_field_box_pos), w, 0);
         str = password_entry_keyboard_control->realloc_buffer();
         len = strlen(str);
         delete[] str;

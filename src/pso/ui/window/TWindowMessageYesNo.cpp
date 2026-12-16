@@ -50,23 +50,23 @@ void TWindowMessageYesNo::run_task() {
 void TWindowMessageYesNo::render() {}
 
 void TWindowMessageYesNo::open_yes_no_prompt_with_text(const char *text, const NJS_POINT2 *pos, f32 width) {
-    open_yes_no_prompt(this, 0, text, pos, width);
+    open_yes_no_prompt(0, text, pos, width);
 }
 
-void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const char *text,
+void TWindowMessageYesNo::open_yes_no_prompt(const char *title, const char *text,
                         const NJS_POINT2 *message_position, f32 width) {
     NJS_POINT2 position;
     if (title == NULL) {
-        dialog->message_menu = create_window_menu(message_position, 1, dialog->client_id);
+        message_menu = create_window_menu(message_position, 1, client_id);
     } else {
-        dialog->message_menu = create_titled_window_menu(message_position, 1, title, dialog->client_id);
+        message_menu = create_titled_window_menu(message_position, 1, title, client_id);
     }
-    dialog->message_menu->add_text_entry(text, 0x21, 0);
-    reinterpret_cast<TWindowMenu *>(dialog->message_menu)->disable_input();
-    dialog->message_menu->set_status_flag_80();
-    dialog->message_menu->calc_layout_height(width);
-    dialog->get_choice_menu_position(&position);
-    dialog->choice_menu = create_yes_no_window(&position, dialog->client_id, dialog->yes_text, dialog->no_text);
+    message_menu->add_text_entry(text, 0x21, 0);
+    reinterpret_cast<TWindowMenu *>(message_menu)->disable_input();
+    message_menu->set_status_flag_80();
+    message_menu->calc_layout_height(width);
+    get_choice_menu_position(&position);
+    choice_menu = create_yes_no_window(&position, client_id, yes_text, no_text);
 }
 
 void initialize_option_dialog(TWindowMessageYesNo *dialog, const char *message, const NJS_POINT2 *position, f32 width) {

@@ -280,7 +280,7 @@ void TTitle::dispatch_title_choice() {
     if (transition_controller->is_title_choice_confirmed()) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
         if (start_offline_seq() != 0) {
-            title_choice_stub(this);
+            title_choice_stub();
             TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor(this)];
             (this->*handler)();
         }
@@ -307,7 +307,7 @@ void TTitle::open_keyboard() {
     request_main_phase(MAIN_PHASE_MODEM_CHECK);
 }
 
-void title_choice_stub(TTitle *scene) {}
+void TTitle::title_choice_stub() {}
 
 void TTitle::set_flag_and_clear_download() {
     transition_flags |= 1;

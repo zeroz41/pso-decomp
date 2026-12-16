@@ -150,9 +150,9 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     e->y = next_line_y;
     e->color = color;
     if (flags & 2) {
-        set_text_entry_string(e, text, 0x20);
+        e->set_text_entry_string(text, 0x20);
     } else {
-        set_text_entry_string(e, text, 0);
+        e->set_text_entry_string(text, 0);
     }
     if (flags & 0x20) {
         e->flags |= 1;

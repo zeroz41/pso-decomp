@@ -427,10 +427,10 @@ void TWindowCtrl::update_window_visibility() {
         }
         chat_window->open_input();
         if (chat_window->is_mode_bit4() && (chat_accept_submission(&this->submission) != 0)) {
-            consume_active_flag(chat_window);
+            chat_window->consume_active_flag();
         }
         if (chat_window->is_visible()) {
-            consume_input_active_flag(chat_window);
+            chat_window->consume_input_active_flag();
         }
     }
 }

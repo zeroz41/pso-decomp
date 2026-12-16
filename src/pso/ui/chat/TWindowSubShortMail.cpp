@@ -551,7 +551,7 @@ TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
 
 TWindowMessageYesNo *TWindowSubShortMail::open_send_confirm_prompt(TObject *parent, int client_id) {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
-    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+    dialog->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL_PROMPT)),
                        get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
@@ -609,7 +609,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_delete_confirm_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+    dialog->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)), get_window_layout_position(159),
                        206.0f);
     dialog->set_menu_selected_index(0);
@@ -621,7 +621,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_response_confirm_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+    dialog->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(TEXT_MENU_RESPONSE_OK_PROMPT)),
                        get_window_layout_position(163), 206.0f);
     dialog->set_menu_selected_index(0);

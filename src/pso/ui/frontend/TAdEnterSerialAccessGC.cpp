@@ -431,9 +431,9 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         case INPUT_STATE_OPEN_ACCESS_KEY:
             break;
         case INPUT_STATE_ENTER_SERIAL_NUMBER:
-            draw_selection_plate(&narrow_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[0]), color, 0);
+            narrow_plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&serial_plate_position_table[0]), color, 0);
             for (i = 0; i < 2; i++) {
-                draw_selection_plate(&wide_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[i + 1]), color,
+                wide_plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&serial_plate_position_table[i + 1]), color,
                                      0);
             }
             draw_serial_separators();
@@ -441,7 +441,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         case INPUT_STATE_ENTER_ACCESS_KEY:
             for (i = 0; i < 3; i++) {
                 pos.x = FUSED_MUL_ADD(59.0f, (f32)i, 234.0f);
-                draw_selection_plate(&wide_plate, &pos, color, 0);
+                wide_plate.draw_selection_plate(&pos, color, 0);
             }
             draw_serial_separators();
             break;

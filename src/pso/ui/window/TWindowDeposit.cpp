@@ -46,7 +46,7 @@ TWindowDeposit::TWindowDeposit(s16 client)
     width = calc_title_overflow_width(96.0f + (12.0f + text_width));
     label = (TWindowItemString *)get_array_entry(0);
     amount = (TWindowItemCursor *)get_array_entry(1);
-    set_text_entry_string(label, text, 0);
+    label->set_text_entry_string(text, 0);
     amount->x = 96.0f + (12.0f + (8.0f + text_width));
     target_size[0] = get_base_y(width);
     save_position();

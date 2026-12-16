@@ -31,10 +31,10 @@ public:
     // Shows the name of the player with client_id in its name colour (red while dead); hides the entry
     // when there is no such active player.
     void show_player_name(s32 client_id);
+    void set_text_entry_string(const char *str, s32 flags);
 };
 
 LAYOUT_ASSERT(TWindowItemString_size, sizeof(TWindowItemString) == 0x2C);
 
-void set_text_entry_string(TWindowItemString *entry, const char *str, s32 flags);
 
 #endif

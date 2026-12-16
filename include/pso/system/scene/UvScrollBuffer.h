@@ -33,6 +33,7 @@ public:
     ~UvScrollBuffer();
     void offset_position(s32 du, s32 dv);
     void apply_uv_offset(s16 du, s16 dv);
+    void visit_matching_models(NJS_OBJECT *node, s32 texture_id);
 };
 
 // Write cursors collect_scroll_uv_entries appends entries and uvs at.
@@ -46,7 +47,6 @@ void visit_model_tree_recursive(ScrolledStripTotals *acc, NJS_OBJECT *node, s32 
 // scroll list at scroll_uv_entry_write_cursor, copying their uvs to
 // scroll_uv_coordinate_write_cursor.
 void collect_scroll_uv_entries(UvScrollBuffer *buffer, GinjaModel *model, s32 texture_id);
-void visit_matching_models(UvScrollBuffer *buffer, NJS_OBJECT *root, s32 texture_id);
 
 LAYOUT_ASSERT(UvScrollBuffer_size, sizeof(UvScrollBuffer) == 0x14);
 

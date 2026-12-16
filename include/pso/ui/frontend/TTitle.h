@@ -26,6 +26,7 @@ public:
     void request_change_game_mode();
     void open_keyboard();
     void close_auxiliary_window();
+    void title_choice_stub();
 
     TTitleBack *title_layer;
     TTitleFront *overlay_layer;
@@ -51,7 +52,6 @@ LAYOUT_ASSERT(TTitle_children_offset, offsetof(TTitle, transition_children) == 0
 
 s8 lobby_server_choice_stub(void);
 
-void title_choice_stub(TTitle *scene);
 void initialize_lobby_title_scene(void);
 
 struct TitleTextureFilenameTable {

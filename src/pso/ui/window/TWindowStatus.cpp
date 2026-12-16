@@ -103,7 +103,7 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
 
     {
         TWindowItemNumber *charge = static_cast<TWindowItemNumber *>(get_array_entry(14));
-        draw_photon_blast_gauge_ring(this, context, &pos, charge->value, 26.0f);
+        draw_photon_blast_gauge_ring(context, &pos, charge->value, 26.0f);
     }
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
