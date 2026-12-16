@@ -1604,6 +1604,12 @@ struct TObjPlayer : public TObjAction {
     void set_selected_palette_tag_slot(s32 secondary, s32 row, s32 index, u16 slot);
     // Whether any of mask is set in the flags of collision body `body` (name inferred).
     s32 has_collision_body_flags(s32 body, u32 mask);
+    void assign_inventory_item_ids(TPlyInventoryItem *records, s32 count);
+    // Sends subject's name after the colour code `color` (and, for a player, its battle score) to every message window.
+    void draw_player_status(TObjBase *subject, const char *color);
+    // The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
+    u16 get_action_palette_mode(s32 index);
+    void init_from_sync_record_stub(PlayerSyncRecord *record);
 };
 
 s32 is_valid_technique_slot(u8 slot);
@@ -1672,7 +1678,6 @@ extern s16 demo_camera_index;
 extern TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 
 void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot);
-void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s32 count);
 void rebuild_player_inventory(TObjPlayer *player);
 // Buys item for the player: 0 once bought, 1 when it does not fit the inventory, 2 when the
 // player cannot pay for it.
@@ -1684,10 +1689,6 @@ void release_control_lock(TObjPlayer *player);
 // Empty; pickup_item calls it when an item can be picked up and again as it joins the inventory.
 void on_inventory_item_added(TItem *item);
 
-// The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
-u16 get_action_palette_mode(TObjPlayer *player, s32 index);
-// Sends subject's name after the colour code `color` (and, for a player, its battle score) to every message window.
-void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color);
 
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 

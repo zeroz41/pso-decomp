@@ -1512,9 +1512,9 @@ void TObjPlayer::enter_death_state() {
                 culprit = find_entity_by_id(killer);
                 record_death(culprit, 1);
             }
-            draw_player_status(this, (entity), "\tC9");
+            draw_player_status((entity), "\tC9");
         }
-        draw_player_status(this, this, "\tC8");
+        draw_player_status(this, "\tC8");
         if (this->is_locally_controlled()) {
             play_duel_result_stream("death.adx", 150);
         }
@@ -3468,15 +3468,15 @@ void TObjPlayer::send_attack_target_packet() {
 
 s32 TObjPlayer::select_attack_palette_slot() {
     s32 r = -1;
-    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_A) == ACTION_PALETTE_MODE_ATTACK &&
+    if (get_action_palette_mode(ACTION_PALETTE_SLOT_A) == ACTION_PALETTE_MODE_ATTACK &&
         pad_binding.is_button_pressed(BUTTON_A)) {
         r = ACTION_PALETTE_SLOT_A;
     }
-    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_X) == ACTION_PALETTE_MODE_ATTACK &&
+    if (get_action_palette_mode(ACTION_PALETTE_SLOT_X) == ACTION_PALETTE_MODE_ATTACK &&
         pad_binding.is_button_pressed(BUTTON_X) && !is_palettex_activated(this->get_entity_id())) {
         r = ACTION_PALETTE_SLOT_X;
     }
-    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_B) == ACTION_PALETTE_MODE_ATTACK &&
+    if (get_action_palette_mode(ACTION_PALETTE_SLOT_B) == ACTION_PALETTE_MODE_ATTACK &&
         pad_binding.is_button_pressed(BUTTON_B)) {
         r = ACTION_PALETTE_SLOT_B;
     }

@@ -495,8 +495,8 @@ void TObjEnemy::award_enemy_experience(u16 client) {
     if (client == this->attacker_id) {
         if (lobby_rule_settings.get_rules_active() == 1) {
             p->record_kill(this, 1);
-            draw_player_status(p, p, "\tC1");
-            draw_player_status(p, this, "\tC4");
+            p->draw_player_status(p, "\tC1");
+            p->draw_player_status(this, "\tC4");
         }
         p->add_kill_count(1);
     } else {

@@ -169,7 +169,6 @@
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
-void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record);
 }
 
 PhotonBlastRegistry *TObjPlayer::shared_photon_blast_state;
@@ -370,7 +369,7 @@ TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjAction(p
     this->init_from_source(record);
     init_session_area_sync(record);
     init_battle(record);
-    init_from_sync_record_stub(this, record);
+    init_from_sync_record_stub(record);
     this->init_class_flags(record);
     load_pending_actions_from_sync_record((u8 *)record);
     this->hp = record->current_hp;
@@ -509,7 +508,7 @@ void TObjPlayer::load_character_state(TPlyCharData *record) {
     set_action_provider_variant((s16)default_action_provider_variant());
     if (!is_remotely_controlled() || !TFontSmallLobby::is_current_area_lobby()) {
         if (!(shared_state_flags[0] & 1)) {
-            assign_inventory_item_ids(this, records, count);
+            assign_inventory_item_ids(records, count);
         }
         bind_saved_inventory_equipment(this, records, count);
     }
@@ -1041,10 +1040,7 @@ void TObjPlayer::reset_action_input() {
     enable_action_input();
 }
 
-extern "C" {
-
-void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record) {}
-}
+void TObjPlayer::init_from_sync_record_stub(PlayerSyncRecord *record) {}
 
 void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
     this->hp = (s16)this->hpmax;
@@ -2516,11 +2512,11 @@ void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventor
     }
 }
 
-void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s32 count) {
+void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count) {
     s32 i;
     u16 client;
     if (records != NULL) {
-        client = player->get_entity_id();
+        client = get_entity_id();
         for (i = 0; i < count; i++) {
             records->m_data.id = advance_item_id_counter(client);
             ++records;
@@ -2536,7 +2532,7 @@ void rebuild_player_inventory(TObjPlayer *player) {
         player->inventory_objects->queue_destruction();
         player->inventory_objects = NULL;
         player->create_inventory();
-        assign_inventory_item_ids(player, buffer.items, buffer.count);
+        player->assign_inventory_item_ids(buffer.items, buffer.count);
         TObjPlayer::bind_saved_inventory_equipment(player, buffer.items, buffer.count);
     }
 }
@@ -3499,8 +3495,8 @@ ActionPalette *TObjPlayer::select_action_palette(int secondary) {
     return action_palettes.ref_primary_palette();
 }
 
-u16 get_action_palette_mode(TObjPlayer *player, s32 index) {
-    return player->refresh_effect()->get_current_tag_mode(index);
+u16 TObjPlayer::get_action_palette_mode(s32 index) {
+    return refresh_effect()->get_current_tag_mode(index);
 }
 
 u16 TObjPlayer::get_action_palette_entry(s32 index) {
@@ -4244,7 +4240,7 @@ void TObjPlayer::stop_battle_music() {
 }
 
 s32 TObjPlayer::execute_palette_action(s32 slot, TObjColli *target) {
-    s16 kind = get_action_palette_mode(this, slot);
+    s16 kind = get_action_palette_mode(slot);
     s16 act = get_action_palette_entry(slot);
     action_palette_state.set_mode(kind);
     action_palette_state.set_slot(act);
@@ -5837,16 +5833,16 @@ void show_sub_status_window(TObjPlayer *player, const char *color, const char *n
 }
 }
 
-void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color) {
+void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
     const char *name;
 
     name = subject->get_name();
     if (name != NULL) {
         if (subject->has_name(TObjPlayer_name)) {
-            draw_status_line(player, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
+            draw_status_line(this, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
             return;
         }
-        show_sub_status_window(player, color, name);
+        show_sub_status_window(this, color, name);
     }
 }
 

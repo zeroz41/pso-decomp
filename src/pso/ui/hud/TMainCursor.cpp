@@ -549,7 +549,7 @@ void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_
 }
 
 s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
-    s32 kind = get_action_palette_mode(player, index);
+    s32 kind = player->get_action_palette_mode(index);
     s32 sub = player->get_action_palette_entry(index);
     switch (kind) {
     case ACTION_PALETTE_MODE_INTERACT:
@@ -635,7 +635,7 @@ void TLockOnCursor::bind_action_channels() {
     slot = 0;
     for (i = 0; i < count; i++) {
         if (entry->get_priority() != 0) {
-            setup_action_channel(player, slot, get_action_palette_mode(player, entry->get_index()),
+            setup_action_channel(player, slot, player->get_action_palette_mode(entry->get_index()),
                                  player->get_action_palette_entry(entry->get_index()));
             slot++;
         }
