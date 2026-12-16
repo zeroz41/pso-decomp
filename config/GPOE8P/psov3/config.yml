@@ -4545,7 +4545,7 @@ force_active:
   - calc_follow_camera_offsets__12TBoss1DragonFP3VecP3Vec
   - calc_follow_goal__10TNpcPlayerFv
   - calc_forward_point__12TBoss1DragonFPfPf
-  - calc_freeze_chance__FP10TObjActionP8TObjBaseP8TObjBasef
+  - calc_freeze_chance__10TObjActionFP8TObjBaseP8TObjBasef
   - calc_grid_index__11TBoss4Type3Fv
   - calc_grid_target_position__11TBoss4Type2Fv
   - calc_gvm_entry_stride
@@ -4578,7 +4578,7 @@ force_active:
   - calc_rotated_vector__16TObjEneBm5GibonUFlP3VecPl
   - calc_scale__18TWindowEffectLightFv
   - calc_segment_uvs__25TBoss5GryphonLightningEffFPv
-  - calc_shock_chance__FP10TObjActionP8TObjBaseP8TObjBasef
+  - calc_shock_chance__10TObjActionFP8TObjBaseP8TObjBasef
   - calc_slot_offset_position__18TObjEneBalClawBodyFlP3VecPl
   - calc_font_scale__14TFontSmallTaskFv
   - calc_small_tp__17TItemObjTpRecoverFv
@@ -8351,7 +8351,7 @@ force_active:
   - obj_lobby_main_class_name
   - obj_particle_lobby_class_name
   - obj_rainbow_lobby_class_name
-  - obj_setField96_1
+  - set_hit_receive_state__10TObjActionFv
   - obj_stendglass_lobby_class_name
   - obj_suisou_lobby_class_name
   - obj_tree_lobby_class_name
@@ -13144,7 +13144,7 @@ force_active:
   - record_camera_angle_samples__18TObjEneEpsilonBodyFP10NJS_OBJECT
   - record_camera_path_point__13TObjEneMorfosFP10NJS_OBJECT
   - record_results__17TPlayerBattleCtrlFv
-  - record_local_damage_if_enabled__FP10TObjActionP8TObjBasel
+  - record_local_damage_if_enabled__10TObjActionFP8TObjBasel
   - RcvBaner__9TProtocolFR6packet
   - RcvBanerHead__9TProtocolFR6packet
   - RcvBattleData__9TProtocolFR6packet

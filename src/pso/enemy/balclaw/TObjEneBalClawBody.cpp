@@ -369,11 +369,11 @@ void TObjEneBalClawBody::update_chase() {
         play_persistent_sound(0x4003B235, this, &this->position, 0, 0);
         this->velocity.y = 0.0f;
         {
-            update_enemy_wander_move(this, this->target->body_center, 1, this->movementParameters->move_speed);
+            update_enemy_wander_move(this->target->body_center, 1, this->movementParameters->move_speed);
         }
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         break;
     case STATE_LEAVE:
@@ -404,7 +404,7 @@ void TObjEneBalClawBody::update_damage() {
         }
         this->velocity.x *= 0.9f;
         this->velocity.z *= 0.9f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         if (this->action_flags != 8U) {
             next_mode = MODE_WAIT;
@@ -601,7 +601,7 @@ void TObjEneBalClawBody::update_attack() {
         break;
     }
     this->advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     this->check_player_collisions();
     check_enemy_body_collisions(this);
 }
@@ -683,7 +683,7 @@ void TObjEneBalClawBody::update_combined_attack() {
         break;
     }
     this->advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     this->update_collisions();
 }
 
@@ -717,7 +717,7 @@ void TObjEneBalClawBody::update_appear() {
         this->state = STATE_RUN;
     case STATE_RUN:
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->fade.advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
@@ -741,7 +741,7 @@ void TObjEneBalClawBody::update_wait() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         return;
     case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
@@ -907,7 +907,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_GATHER:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         all = 1;
         cnt = 0;
         lim = 225.0f;
@@ -945,7 +945,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_MERGE:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->frame < 9.0f) {
             this->effects[1]->skip_next_run();
         } else {
@@ -967,7 +967,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_REST:
         this->effects[1]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (--this->timer <= 0) {
             this->behavior_flags &= ~1;
             this->reset_enemy_state();
@@ -1015,7 +1015,7 @@ void TObjEneBalClawBody::update_split() {
         return;
     case STATE_RUN:
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->timer--;
         if (this->timer <= 0) {
             this->reset_enemy_state();
@@ -1094,7 +1094,7 @@ void TObjEneBalClawBody::update_retreat() {
             move_with_wall_slide(this);
         }
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         break;
     }
@@ -1130,7 +1130,7 @@ void TObjEneBalClawBody::update_return_home() {
             this->reset_enemy_state();
         }
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     }
     case STATE_LEAVE:

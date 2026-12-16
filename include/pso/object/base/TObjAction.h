@@ -244,6 +244,20 @@ public:
     void set_model_id(s16 v);
     s16 get_special_kind();
     s16 get_special_power();
+    void apply_actor_gravity(s32 *ground_position, f32 hover_height);
+    s32 calc_freeze_chance(TObjBase *attacker, TObjBase *target, f32 base_chance);
+    s32 calc_shock_chance(TObjBase *attacker, TObjBase *target, f32 power);
+    void record_local_damage_if_enabled(TObjBase *attacker, s32 damage);
+    f32 enemy_backstep_from_point(Vec point, f32 speed);
+    // Turns rotation_y half way toward move_destination.
+    void enemy_turn_half_toward_dest();
+    f32 step_toward_destination(Vec dest, f32 speed);
+    f32 update_enemy_wander_move(Vec dest, s32 flags, f32 speed);
+    // The nearest hit-receivable enemy within range (NO_ENTITY_ID for none), with its offset if requested.
+    u16 find_nearest_hittable_enemy(Vec *direction, f32 range);
+    // The nearest visible player on the current floor, with its direction if requested.
+    u16 find_nearest_visible_player(Vec *direction, f32 range);
+    void set_hit_receive_state();
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
@@ -344,7 +358,6 @@ s32 add_actor_tp_bonus(TObjAction *actor, s32 amount);
 
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 
-void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_height);
 f32 atan2_float(f32 y, f32 x);
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 f32 fabs_float(f32 x);
@@ -361,7 +374,5 @@ void draw_hp_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
 // 1 when csnLookAt finds a wall between the body centre and `target` (a far target is
 // pulled in to 300 units along the same heading), else 0.
 s32 check_path_obstructed(TObjAction *chara, Vec *target);
-// Turns rotation_y half way toward move_destination.
-void enemy_turn_half_toward_dest(TObjAction *chara);
 
 #endif

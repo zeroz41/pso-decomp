@@ -104,7 +104,7 @@ void TObjEnePanarmsAtkColli::hit_enemy_near(Vec *point) {
     s32 id;
     TObjAction *enemy;
     VecCopy(&position, point);
-    if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != NO_ENTITY_ID) {
+    if ((id = find_nearest_hittable_enemy(NULL, radius)) != NO_ENTITY_ID) {
         if ((enemy = get_enemy_entity(id)) != NULL && enemy != m_up) {
             hit_enemy(enemy);
         }

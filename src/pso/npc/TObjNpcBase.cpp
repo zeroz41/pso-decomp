@@ -242,7 +242,7 @@ void TObjNpcBase::render() {
 void TObjNpcBase::refresh_target() {
     if (mode != MODE_CONVERSATION) {
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
             {
                 u32 id = targetId;
                 if (id != NO_ENTITY_ID) {

@@ -9,9 +9,6 @@ class TObjAction;
 
 // Sets the velocity that carries `from` toward `to` at `speed`.
 void calc_velocity_toward_destination(TObjAction *chara, Vec from, Vec to, f32 speed);
-f32 enemy_backstep_from_point(TObjEnemy *enemy, Vec point, f32 speed);
-f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed);
-f32 step_toward_destination(TObjAction *chara, Vec dest, f32 speed);
 extern "C" {
 // Makes `dest` the new move_destination when it is on the ground and reachable (flags: 2 skips
 // the check_path_obstructed test, 4 the csnVector line test).

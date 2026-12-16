@@ -344,7 +344,7 @@ void TOTrapSeabed01::check_hold_player() {
     TObjPlayer *held;
     f32 distance;
     target = NULL;
-    player = find_nearest_visible_player(this, NULL, range);
+    player = find_nearest_visible_player(NULL, range);
     if (player != NO_ENTITY_ID) {
         held = get_player_by_client_id(player);
         target = held;

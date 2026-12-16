@@ -138,7 +138,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     m_name = grass_class_name;
     apply_set_data(set_data);
     init_position_vectors();
-    apply_actor_gravity(this, 0, 0.0f);
+    apply_actor_gravity(0, 0.0f);
     motion_list = grass_resource_bundle->motions;
     scale.y = 1.3f;
     variant = 0;
@@ -429,7 +429,7 @@ void TObjGrass::refresh_target() {
             }
             this->targetId = best_id;
         } else {
-            this->targetId = find_nearest_visible_player(this, NULL, this->movementParameters->search_range);
+            this->targetId = find_nearest_visible_player(NULL, this->movementParameters->search_range);
         }
         tid = this->targetId;
         if (tid < 0x1000U) {
@@ -610,7 +610,7 @@ void TObjGrass::update_ai() {
         default:
             requested_action = 0;
             if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-                apply_actor_gravity(this, (s32 *)0, 0.0f);
+                apply_actor_gravity((s32 *)0, 0.0f);
             }
             break;
         }
@@ -651,14 +651,14 @@ void TObjGrass::update_move_forward() {
     rotate_vector_by_matrix(0, &v, &v);
     pop_matrices(1);
     vec3_add_to(&v, &home_position);
-    d = step_toward_destination(this, v, 2.0f * movementParameters->move_speed);
+    d = step_toward_destination(v, 2.0f * movementParameters->move_speed);
     lo2 = movementParameters->search_range * movementParameters->search_range;
     hi2 = movementParameters->move_speed * movementParameters->move_speed;
     if (lo2 < d || d < hi2) {
         target = NULL;
         move_mode = 0;
     }
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
     play_effect_if_v2(-0x200);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -830,7 +830,7 @@ void TObjGrass::update_swing_attack() {
             VecCopy(&to_target, &this->target->body_center);
             subtract_vector(&to_target, &this->body_center);
             ang = turn_toward_direction(this->movementParameters->turn_speed, &to_target);
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
             if (ang < this->attack_params->get_attack_angle()) {
                 this->phase = ATTACK_PHASE_STRIKE;
                 if (0.5f < random_ratio()) {
@@ -842,7 +842,7 @@ void TObjGrass::update_swing_attack() {
         }
         break;
     case ATTACK_PHASE_STRIKE:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (is_passing_frame(14.0f)) {
             if (this->target != NULL && this->target->select_melee_contact_body(this, 1.0f) != 0) {
                 f32 damage = this->target->receive_physical_attack(this, 1.0f);
@@ -902,7 +902,7 @@ void TObjGrass::update_swing_attack() {
         }
         break;
     case ATTACK_PHASE_RECOVER:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         (this->timer)--;
         if (this->timer < 0) {
             this->actorFlags &= ~0x200000;
@@ -945,7 +945,7 @@ void TObjGrass::update_charge_attack() {
         play_effect_if_v2(-0x200);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (this->target != NULL) {
             Vec v;
             s32 d;
@@ -994,7 +994,7 @@ void TObjGrass::update_charge_attack() {
         this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
         this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (this->action_flags != 0x20) {
             this->phase = ATTACK_PHASE_STRIKE;
             this->requested_action = 1;
@@ -1083,7 +1083,7 @@ void TObjGrass::update_charge_attack() {
         this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         this->timer--;
         if (this->timer < 0) {
             this->clear_actor_flags(0x200000);
@@ -1124,7 +1124,7 @@ void TObjGrass::update_web_attack() {
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
             d = turn_toward_direction(movementParameters->turn_speed, &v);
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
             if (d < grass_attack_params[1]->get_attack_angle()) {
                 phase = ATTACK_PHASE_STRIKE;
                 requested_action = 4;
@@ -1134,7 +1134,7 @@ void TObjGrass::update_web_attack() {
         break;
     case ATTACK_PHASE_STRIKE:
         play_persistent_sound(remap_sound_for_area(0x40039E07), this, &position, 0, 0);
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (target != NULL) {
             s32 d;
             VecCopy(&v2, &target->body_center);
@@ -1167,7 +1167,7 @@ void TObjGrass::update_web_attack() {
         }
         break;
     case ATTACK_PHASE_RECOVER:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         timer--;
         if (timer < 0) {
             actorFlags &= ~0x200000;
@@ -1195,7 +1195,7 @@ void TObjGrass::update() {
     this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
     }
     update_collisions();
     play_persistent_sound(this->remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
@@ -1225,7 +1225,7 @@ void TObjGrass::update_hit_reaction() {
     advance_animation();
     this->velocity.z = 0.0f;
     this->velocity.x = 0.0f;
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     update_collisions();
     if (is_passing_frame(0.0f)) {
         play_sound_effect(remap_sound_for_area(0x4003A603), &this->position, 0, 0);
@@ -1306,7 +1306,7 @@ void TObjGrass::update_dying() {
     default:
         phase = DYING_PHASE_START;
     case DYING_PHASE_START:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
             phase = DYING_PHASE_SLIDE;

@@ -126,7 +126,7 @@ void TOTrap::play_sounds() {
 
 void TOTrap::find_target_player() {
     calc_attach_pos();
-    this->player = find_nearest_visible_player(this, 0, this->range);
+    this->player = find_nearest_visible_player(0, this->range);
     if (this->player != (u16)NO_ENTITY_ID) {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
@@ -150,7 +150,7 @@ void TOTrap::submit_cursor_and_notify() {
 void TOTrap::update_springing() {
     TObjPlayer *pl;
     calc_attach_pos();
-    this->player = find_nearest_visible_player(this, 0, this->range);
+    this->player = find_nearest_visible_player(0, this->range);
     if (this->player != NO_ENTITY_ID) {
         pl = get_player_by_client_id(this->player);
         this->target = pl;

@@ -227,7 +227,7 @@ void TOCtrlDubchik::update_waiting() {
     TObjEnemy *p;
     bob_phase += 2184.0f;
     hover_height = 60.0f + sin_table_lookup(bob_phase);
-    apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
+    apply_actor_gravity((s32 *)&shadow_pos, hover_height);
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
         if (p != NULL && p != this && p->test_actor_flags(ACTOR_FLAG_DEAD) && p->has_name(dubchik_class_name) &&
@@ -240,7 +240,7 @@ void TOCtrlDubchik::update_waiting() {
 void TOCtrlDubchik::update_parts_spread() {
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
-    apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
+    apply_actor_gravity((s32 *)&shadow_pos, hover_height);
     part_spread += 0.1f;
     if (1.0f < part_spread) {
         part_spread = 1.0f;
@@ -251,7 +251,7 @@ void TOCtrlDubchik::update_parts_spread() {
 void TOCtrlDubchik::update_effect_grow() {
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
-    apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
+    apply_actor_gravity((s32 *)&shadow_pos, hover_height);
     effect_scale += 0.1f;
     if (1.0f < effect_scale) {
         effect_scale = 1.0f;
@@ -264,7 +264,7 @@ void TOCtrlDubchik::update_effect_grow() {
 void TOCtrlDubchik::update_spin() {
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
-    apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
+    apply_actor_gravity((s32 *)&shadow_pos, hover_height);
     spin_angle += 0x147;
 }
 

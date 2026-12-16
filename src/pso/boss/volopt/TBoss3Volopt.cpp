@@ -537,7 +537,7 @@ void TBoss3Volopt::select_phase1_attack() {
     s32 count;
     s32 count_v1;
 
-    if (are_p01s_idle() && find_nearest_visible_player(this, 0, 400.0f) != NO_ENTITY_ID) {
+    if (are_p01s_idle() && find_nearest_visible_player(0, 400.0f) != NO_ENTITY_ID) {
         if (attack_delay > 0) {
             attack_delay--;
         } else if (is_v2_mode()) {
@@ -676,7 +676,7 @@ void TBoss3Volopt::select_phase2_attack() {
     if (!is_p02_idle()) {
         return;
     }
-    if (find_nearest_visible_player(this, 0, 400.0f) == NO_ENTITY_ID) {
+    if (find_nearest_visible_player(0, 400.0f) == NO_ENTITY_ID) {
         return;
     }
     if (attack_delay > 0) {
@@ -817,7 +817,7 @@ void TBoss3Volopt::select_phase2_attack() {
             return;
         case PHASE2_ATTACK_STEP_ATTACK:
             if (p02->can_attack()) {
-                u16 target = find_nearest_visible_player(this, 0, 400.0f);
+                u16 target = find_nearest_visible_player(0, 400.0f);
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
@@ -846,7 +846,7 @@ void TBoss3Volopt::select_phase2_attack() {
             return;
         case PHASE2_ATTACK_STEP_FRONT_ATTACK:
             if (p02->can_front_attack()) {
-                u16 target = find_nearest_visible_player(this, 0, 400.0f);
+                u16 target = find_nearest_visible_player(0, 400.0f);
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
@@ -1161,7 +1161,7 @@ void TBoss3Volopt::spawn_parts() {
 // Not called anywhere in the game, so the linker drops it; its 400.0f still
 // takes its place in this file's constant pool.
 u16 TBoss3Volopt::find_attack_target() {
-    return find_nearest_visible_player(this, 0, 400.0f);
+    return find_nearest_visible_player(0, 400.0f);
 }
 
 BOOL TBoss3Volopt::are_p01s_idle() {

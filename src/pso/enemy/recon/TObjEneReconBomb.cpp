@@ -184,7 +184,7 @@ s32 TObjEneReconBomb::has_player_nearby() {
     s32 near = 0;
     TObjPlayer *player;
     VecCopy(&body_center, &position);
-    u16 id = find_nearest_visible_player(this, NULL, 25.0f);
+    u16 id = find_nearest_visible_player(NULL, 25.0f);
     if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player != 0) {

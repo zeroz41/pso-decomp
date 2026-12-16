@@ -494,7 +494,7 @@ void TObjEneDarkGunner::update_move() {
         }
         break;
     case MOVE_STEP_DROP:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         rotation.z -= 0x1000;
         if (rotation.z < 0) {
             rotation.z = 0;
@@ -512,7 +512,7 @@ void TObjEneDarkGunner::update_move() {
         }
         break;
     case MOVE_STEP_LAND:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (requested_action == 0) {
             state = MOVE_STEP_IDLE;
         }
@@ -575,7 +575,7 @@ void TObjEneDarkGunner::update_move() {
         if (!(actor_frame_tick & 2)) {
             spawn_hamon_effects(15, 0, 1.5f);
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case STATE_LEAVE:
         break;
@@ -684,7 +684,7 @@ void TObjEneDarkGunner::update_attack() {
     }
     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -740,7 +740,7 @@ void TObjEneDarkGunner::update_damage() {
                 velocity.x = 0.0f;
             }
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (action_flags != 8U) {
             clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_UNTARGETABLE);
@@ -772,7 +772,7 @@ void TObjEneDarkGunner::update_dying() {
         break;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (render_control.decay_value_toward_floor() == 1) {
             spawn_dead_spot_kind0_scale7_5(&position, 0);
             queue_destruction();
@@ -918,7 +918,7 @@ void TObjEneDarkGunner::update_miss() {
     case STATE_RUN:
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         update_collisions();
         left = timer;
@@ -1006,7 +1006,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
     case STATE_RUN:
         advance_animation();
         if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
         }
         update_collisions();
         left = hide_timer - 1;
@@ -1035,7 +1035,7 @@ void TObjEneDarkGunner::update_return_home() {
     case STATE_RUN: {
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
         }
         calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));
         move_with_wall_slide(this);

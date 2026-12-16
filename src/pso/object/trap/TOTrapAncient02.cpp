@@ -340,7 +340,7 @@ void TOTrapAncient02::update_springing() {
         }
         break;
     case PHASE_RAISED:
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             p = get_player_by_client_id(player);
             target = p;
@@ -567,7 +567,7 @@ void TOTrapAncient02R::find_target_player() {
     clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             target = get_player_by_client_id(player);
             if (target != NULL) {
@@ -608,7 +608,7 @@ void TOTrapAncient02R::update_springing() {
         }
         break;
     case PHASE_RAISED:
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             TObjPlayer *p = get_player_by_client_id(player);
             target = p;

@@ -238,7 +238,7 @@ void TBoss4Zako::update_move_to_target_state() {
         velocity.z = 0.0f;
         velocity.x = 0.0f;
         if (--state_timer < 0) {
-            id = find_nearest_visible_player(this, 0, 150.0f);
+            id = find_nearest_visible_player(0, 150.0f);
             target_id = id;
             if (id == NO_ENTITY_ID) {
                 state_timer = 60;
@@ -339,7 +339,7 @@ void TBoss4Zako::apply_contact_damage() {
     if (((n - 1) & frame_count) != 0 || !is_hunting()) {
         return;
     }
-    id = find_nearest_visible_player(this, 0, 8.0f);
+    id = find_nearest_visible_player(0, 8.0f);
     if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == 0) {
         return;
     }
@@ -475,7 +475,7 @@ void TBoss4Uro::update_target_position() {
     TBoss4Type1 *instance;
     if (!(frame_count & 0x7F)) {
         if (target_id == NO_ENTITY_ID) {
-            target_id = find_nearest_visible_player(this, 0, 287.5f);
+            target_id = find_nearest_visible_player(0, 287.5f);
             return;
         }
         target_id = NO_ENTITY_ID;
@@ -559,8 +559,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     s32 id;
     TObjPlayer *pl;
     m_name = name;
-    if ((id = find_nearest_visible_player(this, 0, 100.0f)) == NO_ENTITY_ID ||
-        (pl = get_player_by_client_id(id)) == 0) {
+    if ((id = find_nearest_visible_player(0, 100.0f)) == NO_ENTITY_ID || (pl = get_player_by_client_id(id)) == 0) {
         velocity.x = velocity.z = 0.0f;
     } else {
         VecCopy(&velocity, &pl->position);

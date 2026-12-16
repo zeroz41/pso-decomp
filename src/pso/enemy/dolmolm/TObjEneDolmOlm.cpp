@@ -524,7 +524,7 @@ void TObjEneDolmOlm::update_retreat() {
 
     switch (phase) {
     case RETREAT_PHASE_START:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         advance_animation();
         phase = RETREAT_PHASE_RETREAT;
         requested_action = 2;
@@ -637,7 +637,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 phase = 1;
             }
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case 1:
         if (target != 0) {
@@ -654,10 +654,10 @@ void TObjEneDolmOlm::update_special_attack() {
         } else {
             requested_action = phase = 2;
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case 3:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (target != 0) {
             Vec v;
             s32 a;
@@ -685,7 +685,7 @@ void TObjEneDolmOlm::update_special_attack() {
         }
         break;
     case 2:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         actorFlags &= ~0x200000;
         mode = MODE_APPROACH;
         phase = 1;

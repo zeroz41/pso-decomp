@@ -461,7 +461,7 @@ void TObjEneMe1GiGue::update_idle_state() {
         check_player_collisions();
         check_enemy_body_collisions(this);
         update_object_contact_flags();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
@@ -512,7 +512,7 @@ void TObjEneMe1GiGue::update_circling_state() {
         state = CIRCLING_STEP_CIRCLE;
     case CIRCLING_STEP_CIRCLE:
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (target != NULL) {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
@@ -546,7 +546,7 @@ void TObjEneMe1GiGue::update_circling_state() {
     case CIRCLING_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 50.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         wanderDistance += moveSpeed;
         if (wanderDistance > 100.0f) {
             if (find_target_in_range(movementParameters->search_range) != 0) {
@@ -614,10 +614,10 @@ void TObjEneMe1GiGue::update_missile_state() {
             break;
         }
         VecCopy(&move_destination, &target->body_center);
-        enemy_turn_half_toward_dest(this);
+        enemy_turn_half_toward_dest();
         advance_animation();
         if (!(actorFlags & 0x01000000)) {
-            apply_actor_gravity(this, 0, 0.0f);
+            apply_actor_gravity(0, 0.0f);
         }
         update_collisions();
         if (--state_timer <= 0) {
@@ -689,7 +689,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
             break;
         }
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer--;
         if (state_timer <= 0) {
@@ -707,7 +707,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
     case MULTI_SHOT_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 100.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer--;
         if (state_timer <= 0) {
@@ -764,7 +764,7 @@ void TObjEneMe1GiGue::update_technique_state() {
             break;
         }
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         if (requested_action != 3) {
             update_if_active(MODE_RUSH_ATTACK);
@@ -786,13 +786,13 @@ void TObjEneMe1GiGue::update_create_barrier() {
         state = CREATE_BARRIER_STEP_WANDER;
         state_timer = 45;
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         return;
     case CREATE_BARRIER_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 100.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer -= 1;
         if (state_timer <= 0) {
@@ -817,7 +817,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->actorFlags &= ~0x1000000;
         this->enemy_wander_home(this->moveSpeed, 100.0f, 50.0f, this->movementParameters->turn_speed);
         this->advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         this->rushDelay--;
         if (this->rushDelay <= 0) {
             this->state = RUSH_ATTACK_STEP_TAKE_OFF;
@@ -920,7 +920,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->check_player_collisions();
         check_enemy_body_collisions(this);
         this->update_object_contact_flags();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         break;
     case STATE_LEAVE:
         if (this->next_action != MODE_HIT && this->next_action != MODE_BREAK_APART) {
@@ -962,7 +962,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
             velocity.x *= 0.5f;
             velocity.z *= 0.5f;
         }
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         if (action_flags != 8) {
             state = STATE_LEAVE;
@@ -1038,7 +1038,7 @@ void TObjEneMe1GiGue::update_proximity_state() {
     switch (mode) {
     case MODE_IDLE:
         if (is_actor_cadence_frame(30)) {
-            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != NO_ENTITY_ID) {
+            if (find_nearest_visible_player(NULL, movementParameters->search_range) != NO_ENTITY_ID) {
                 find_target_in_range(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
                     init_move();
@@ -1049,14 +1049,14 @@ void TObjEneMe1GiGue::update_proximity_state() {
         }
         break;
     case MODE_CIRCLE:
-        if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 50.0f) != NO_ENTITY_ID) {
             if (random_ratio() <= techniqueChance) {
                 update_if_active(MODE_TECHNIQUE);
             } else {
                 update_if_active(MODE_RUSH_ATTACK);
                 resume_action = MODE_CIRCLE;
             }
-        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
+        } else if (find_nearest_visible_player(NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
             update_if_active(MODE_IDLE);
         }
         break;
@@ -1132,7 +1132,7 @@ void TObjEneMe1GiGue::update_landing_state() {
         update_if_active(MODE_CIRCLE);
         break;
     }
-    apply_actor_gravity(this, 0, 0.0f);
+    apply_actor_gravity(0, 0.0f);
 }
 
 void TObjEneMe1GiGue::update_appear() {

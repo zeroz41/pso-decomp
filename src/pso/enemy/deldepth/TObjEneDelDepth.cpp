@@ -447,7 +447,7 @@ void TObjEneDelDepth::enter_relocate() {
 
 void TObjEneDelDepth::update_relocate() {
     if (--this->timer <= 0) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
                 this->position.x = this->home_position.x;
                 this->position.z = this->home_position.z;
@@ -487,7 +487,7 @@ void TObjEneDelDepth::update_surface() {
         this->opacity = 2.0f * this->progress;
     }
     if ((this->progress += 0.033333335f) > 1.0f) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) != NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 200.0f) != NO_ENTITY_ID) {
             this->set_action_state(ACTION_SLIDE);
             play_sound_effect(0x4003A822, &this->position, 0, 0);
         } else {
@@ -531,7 +531,7 @@ void TObjEneDelDepth::update_shrink() {
 void TObjEneDelDepth::enter_slide() {
     s32 angle;
     this->movementSpeed = 0.0f;
-    if (find_nearest_visible_player(this, &direction, 200.0f) == NO_ENTITY_ID) {
+    if (find_nearest_visible_player(&direction, 200.0f) == NO_ENTITY_ID) {
         this->set_action_state(ACTION_SHRINK);
         return;
     }
@@ -654,7 +654,7 @@ void TObjEneDelDepth::update_slide() {
     }
     if (this->progress <= 0.0f && this->movementSpeed == 0.0f) {
         Vec q;
-        if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
+        if (find_nearest_visible_player(&q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(ACTION_EMERGE);
         } else {
             this->set_action_state(ACTION_SLIDE);
@@ -723,7 +723,7 @@ void TObjEneDelDepth::update_look_around() {
     }
     this->rotation.y = (s32)__fmadds(f, (f32)this->turnSpeed, (f32)this->rotation.y);
     if (this->targetPlayer == NO_ENTITY_ID) {
-        id = find_nearest_visible_player(this, &v, 162.5f);
+        id = find_nearest_visible_player(&v, 162.5f);
         if (id != NO_ENTITY_ID &&
             angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
                 ANGLE_DEGREES(40)) {
@@ -937,7 +937,7 @@ void TObjEneDelDepth::update_damage() {
         timer = this->timer - 1;
         this->timer = timer;
         if (timer <= 0) {
-            if (((find_nearest_visible_player(this, &direction, 50.0f)) != NO_ENTITY_ID) &&
+            if (((find_nearest_visible_player(&direction, 50.0f)) != NO_ENTITY_ID) &&
                 (vector_length(&direction) > 15.0f)) {
                 this->set_action_state(ACTION_EMERGE);
                 return;

@@ -662,7 +662,7 @@ void TObjEneSaver::state_disappear() {
             scale.x = 1.0f;
             step_counter = 0;
             body_fade.start_fade_out();
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
             play_area_variant_sound(&position);
         }
         break;
@@ -742,7 +742,7 @@ void TObjEneSaver::state_wait_for_target() {
     switch (phase) {
     case WAIT_FOR_TARGET_PHASE_START:
         phase = WAIT_FOR_TARGET_PHASE_WAIT;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         return;
     case WAIT_FOR_TARGET_PHASE_WAIT:
         if (horizontal_distance_squared(&target->body_center, &body_center) < 40000.0f) {
@@ -766,7 +766,7 @@ void TObjEneSaver::state_appear() {
         phase = APPEAR_PHASE_FADE_IN;
         play_area_se_with_particle(&position);
         body_fade.start_fade_in();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         play_area_variant_sound(&position);
         break;
     case APPEAR_PHASE_FADE_IN:
@@ -796,7 +796,7 @@ void TObjEneSaver::update_move_toward_target() {
                 set_override_speed(saver_battle_movement_params[3]);
                 phase = MOVE_TOWARD_TARGET_PHASE_APPROACH;
                 copy_position_if_valid(this, body_center);
-                apply_actor_gravity(this, NULL, 0.0f);
+                apply_actor_gravity(NULL, 0.0f);
             }
             break;
         }
@@ -965,7 +965,7 @@ void TObjEneSaver::state_attack() {
             subtract_vector(&d, &body_center);
             a = turn_toward_direction(movementParameters->turn_speed, &d);
             if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-                apply_actor_gravity(this, NULL, 0.0f);
+                apply_actor_gravity(NULL, 0.0f);
             }
             if (a < 16) {
                 phase = ATTACK_PHASE_WIND_UP;
@@ -1082,12 +1082,12 @@ void TObjEneSaver::state_nail() {
     switch (phase) {
     case NAIL_PHASE_START:
         phase = NAIL_PHASE_STRIKE;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         play_sound_effect(remap_sound_for_area(0x4003AD02), &position, 0, 0);
         break;
     case NAIL_PHASE_STRIKE:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (is_passing_frame(7.0f)) {
             if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
@@ -1162,7 +1162,7 @@ void TObjEneSaver::state_jump_attack() {
     switch (phase) {
     case JUMP_ATTACK_PHASE_START:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (is_passing_frame(11.0f)) {
             if (target != NULL && select_enemy_destination(this, target->body_center, 1) != 0) {
@@ -1209,7 +1209,7 @@ void TObjEneSaver::state_jump_attack() {
         break;
     case JUMP_ATTACK_PHASE_LAND:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (action_flags != 4) {
             enemy_set_heading_velocity(0.0f, this, rotation.y);
@@ -1272,12 +1272,12 @@ void TObjEneSaver::state_defence() {
     advance_animation();
     step_angle_clamped(0);
     if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
     }
     switch (phase) {
     case DEFENCE_PHASE_START:
         phase = DEFENCE_PHASE_GUARD;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (last_attacker != NULL) {
             s32 bonus;
             s32 atp = last_attacker->get_actor_attack_params_atp_min();
@@ -1351,7 +1351,7 @@ void TObjEneSaver::update_knockback_state() {
     switch (phase) {
     case KNOCKBACK_PHASE_START:
         phase = KNOCKBACK_PHASE_SLIDE;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case KNOCKBACK_PHASE_SLIDE:
         move_with_wall_slide(this);
@@ -1364,7 +1364,7 @@ void TObjEneSaver::update_knockback_state() {
         break;
     case KNOCKBACK_PHASE_RECOVER:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (action_flags != 0x20) {
             if (guard_hp <= 0) {
@@ -1388,19 +1388,19 @@ void TObjEneSaver::update_entry_motion() {
     switch (phase) {
     case ENTRY_MOTION_PHASE_START:
         phase = ENTRY_MOTION_PHASE_MOTION;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case ENTRY_MOTION_PHASE_MOTION:
         velocity.z = 0.0f;
         velocity.x = 0.0f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (action_flags != 8) {
             phase = ENTRY_MOTION_PHASE_RECOVER;
         }
         break;
     case ENTRY_MOTION_PHASE_RECOVER:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
         bodies->flags &= ~COLLISION_BODY_HIT;
@@ -1436,7 +1436,7 @@ void TObjEneSaver::update_collapse_and_destroy() {
         phase = COLLAPSE_PHASE_FADE_OUT;
         create_particle_emitter_pair(&position);
         body_fade.start_fade_out();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         play_sound_effect(remap_sound_for_area(0x4003B207), &position, 0, 0);
         return;
     case COLLAPSE_PHASE_FADE_OUT:

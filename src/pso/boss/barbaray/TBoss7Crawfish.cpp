@@ -276,7 +276,7 @@ void TBoss7Crawfish::update_attack_state() {
 }
 
 void TBoss7Crawfish::aim_at_nearest_player() {
-    u16 player = find_nearest_visible_player(this, &velocity, 400.0f);
+    u16 player = find_nearest_visible_player(&velocity, 400.0f);
     f32 speed = 1.0f + params->speed;
     if (player != NO_ENTITY_ID) {
         normalize_vector(&velocity);

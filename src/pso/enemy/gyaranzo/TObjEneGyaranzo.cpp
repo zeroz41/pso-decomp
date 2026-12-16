@@ -351,7 +351,7 @@ void TObjEneGyaranzo::update_target_selection() {
         break;
     case MODE_CHASE:
         if (is_actor_cadence_frame(30)) {
-            found = find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range);
+            found = find_nearest_visible_player(NULL, 50.0f + movementParameters->search_range);
             if (targetId == NO_ENTITY_ID) {
                 targetId = found;
             }
@@ -461,7 +461,7 @@ void TObjEneGyaranzo::update_chase_target() {
         move_along_ground_avoiding_walls(chase_destination, movementParameters->move_speed, bodies->radius);
         chase_distance += movementParameters->move_speed;
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (mode == MODE_MINE_CHASE) {
             mine_drop_distance += movementParameters->move_speed;
             if (mine_drop_distance >= 20.0f) {
@@ -538,7 +538,7 @@ void TObjEneGyaranzo::update_damaged() {
         }
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (action_flags != 8) {
             state = STATE_LEAVE;
@@ -648,7 +648,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
         break;
     }
     advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     update_collisions();
 }
 
@@ -963,7 +963,7 @@ void TObjEneGyaranzo::update_return_home() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         VecCopy(&move_origin, &body_center);
         calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);

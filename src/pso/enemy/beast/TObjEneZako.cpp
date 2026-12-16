@@ -170,7 +170,7 @@ void TObjEneZako::refresh_target() {
             retreat_timer = 0;
             set_actor_flags(0x1000);
         } else {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
     } else if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         if (is_actor_cadence_frame(30)) {
@@ -200,7 +200,7 @@ void TObjEneZako::refresh_target() {
     } else if (in_group != 0) {
         targetId = get_enemy_target_id(groupRoot());
     } else if (is_actor_cadence_frame(30)) {
-        targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+        targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
     }
     if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
@@ -346,7 +346,7 @@ void TObjEneZako::beast_idle_update() {
         request_stand_action();
     }
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -433,7 +433,7 @@ void TObjEneZako::update_turn_toward_target() {
         }
         break;
     }
-    apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
+    apply_actor_gravity(0, BEAST_GROUND_HEIGHT_OFFSET);
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
@@ -443,7 +443,7 @@ void TObjEneZako::beast_update_approach() {
     f32 r;
     switch (phase) {
     case 0:
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
         advance_animation();
         if (is_passing_frame(BEAST_ANIMATION_START_FRAME)) {
             play_alert_sound();
@@ -495,7 +495,7 @@ void TObjEneZako::beast_update_group_chase() {
         break;
     }
     if (target != NULL) {
-        d = enemy_backstep_from_point(this, target->body_center, far_move_speed);
+        d = enemy_backstep_from_point(target->body_center, far_move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         r = far_move_speed + bodies->radius;
         if (d < r * r) {
@@ -617,7 +617,7 @@ void TObjEneZako::beast_update_attack() {
         }
         break;
     }
-    apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
+    apply_actor_gravity(0, BEAST_GROUND_HEIGHT_OFFSET);
     enemy_turn_toward_dest(movementParameters->turn_speed);
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -701,7 +701,7 @@ void TObjEneZako::beast_update_dead() {
         velocity.x *= BEAST_HORIZONTAL_SPEED_DAMPING;
         velocity.z *= BEAST_HORIZONTAL_SPEED_DAMPING;
     } else if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     corpse_offset_y -= corpse_sink_speed;
     if (corpse_offset_y <= corpse_sink_limit) {

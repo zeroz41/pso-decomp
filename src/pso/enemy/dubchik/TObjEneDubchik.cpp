@@ -566,13 +566,13 @@ void TObjEneDubchik::update_chase() {
             } else {
                 speed = dubchik_walk_speed_by_variant[variant];
             }
-            update_enemy_wander_move(this, target->body_center, 1, speed);
+            update_enemy_wander_move(target->body_center, 1, speed);
             chase_distance += speed;
             turn_toward_direction(movementParameters->turn_speed, &velocity);
         } else {
             update_if_active(MODE_WAIT);
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         break;
@@ -641,7 +641,7 @@ void TObjEneDubchik::update_knockback() {
         update_if_active(MODE_CHASE);
         return;
     }
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     check_player_collisions();
     check_enemy_body_collisions(this);
 }
@@ -765,7 +765,7 @@ void TObjEneDubchik::update_fall_apart() {
         clear_actor_flags(ACTOR_FLAG_HIT);
         break;
     }
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     check_player_collisions();
     check_enemy_body_collisions(this);
 }
@@ -881,7 +881,7 @@ void TObjEneDubchik::update_shoot() {
             enemy_turn_toward_dest(movementParameters->turn_speed);
         }
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         fire = 0;
@@ -905,7 +905,7 @@ void TObjEneDubchik::update_shoot() {
             VecCopy(&move_destination, &target->body_center);
             enemy_turn_toward_dest(movementParameters->turn_speed);
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         render_anim_model_at_pos();
@@ -926,7 +926,7 @@ void TObjEneDubchik::update_shoot() {
         break;
     case SHOOT_STEP_RECOIL:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         if (shot_count > 0) {
@@ -945,7 +945,7 @@ void TObjEneDubchik::update_shoot() {
         }
         break;
     case SHOOT_STEP_PAUSE:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         timer -= 1;
@@ -954,7 +954,7 @@ void TObjEneDubchik::update_shoot() {
         }
         break;
     case SHOOT_STEP_REST:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         timer -= 1;
@@ -985,7 +985,7 @@ void TObjEneDubchik::update_timed_state() {
         state = STATE_RUN;
     case STATE_RUN:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (actorFlags & ACTOR_FLAG_UNTARGETABLE) {
             t = timer;
@@ -1047,7 +1047,7 @@ void TObjEneDubchik::update_return_home() {
         return;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         check_enemy_body_collisions(this);
         if (collapsed != 0) {

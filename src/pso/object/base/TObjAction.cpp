@@ -131,12 +131,8 @@
 
 class TObjPlayer;
 
-s32 calc_freeze_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
-s32 calc_shock_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f32 power);
-
 extern "C" {
 s32 select_destination_away_from(TObjAction *chara, Vec point);
-void obj_setField96_1(TObjColli *p);
 const f32 player_attack_stat_status_light_colors[4] = { 1.0f, 0.9f, 0.5f, 0.2f };
 const f32 player_defense_stat_status_light_colors[4] = { 1.0f, 0.4f, 0.8f, 1.0f };
 const f32 status_light_desired[3] = { 0.0f, 1.0f, 0.0f };
@@ -149,7 +145,6 @@ const Vec nearest_player_zero_vec = { 0.0f, 0.0f, 0.0f };
 
 static const f32 subtractive_rng_ratio_divisor = 65536.0f;
 }
-void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_height);
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 s32 is_entity_locally_controlled(u16 id);
 f64 fabs_double(f64 x);
@@ -264,8 +259,8 @@ s32 TObjColli::test_actor_flags(u32 mask) {
     return actorFlags & mask;
 }
 
-void obj_setField96_1(TObjColli *p) {
-    p->hit_receive_state = 1;
+void TObjAction::set_hit_receive_state() {
+    hit_receive_state = 1;
 }
 
 TObjPlayer *TObjPlayer::get_player_data(int index) {
@@ -542,7 +537,7 @@ TObjAction::TObjAction(TObject *parent) : TObjMotion(parent) {
     local_attacker_id = NO_ENTITY_ID;
     TObjPlayer::clear_s16_arrays(this);
     this->low_game_flags = 0;
-    obj_setField96_1(this);
+    set_hit_receive_state();
     clear_immunity_flags();
 }
 
@@ -752,14 +747,14 @@ s32 TObjEnemy::turn_toward_direction(s32 max_step, Vec *direction) {
     return angle_difference_abs(this->rotation.y, target_angle);
 }
 
-void enemy_turn_half_toward_dest(TObjAction *chara) {
+void TObjAction::enemy_turn_half_toward_dest() {
     Vec d;
     s32 a;
-    VecCopy(&d, &chara->move_destination);
-    subtract_vector(&d, &chara->position);
+    VecCopy(&d, &move_destination);
+    subtract_vector(&d, &position);
     a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
-    chara->rotation.y = lerp_angle_half(chara->rotation.y, a);
-    angle_difference_abs(chara->rotation.y, a);
+    rotation.y = lerp_angle_half(rotation.y, a);
+    angle_difference_abs(rotation.y, a);
 }
 
 s32 copy_position_if_valid(TObjAction *chara, Vec pos) {
@@ -929,15 +924,15 @@ void move_with_wall_slide(TObjAction *actor) {
     }
 }
 
-f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
-    if (enemy->is_actor_cadence_frame(30)) {
-        if (select_enemy_destination(enemy, dest, flags) != 0) {
-            copy_position_if_valid(enemy, enemy->body_center);
+f32 TObjAction::update_enemy_wander_move(Vec dest, s32 flags, f32 speed) {
+    if (is_actor_cadence_frame(30)) {
+        if (select_enemy_destination(this, dest, flags) != 0) {
+            copy_position_if_valid(this, body_center);
         }
     }
-    calc_velocity_toward_destination(enemy, enemy->move_origin, enemy->move_destination, speed);
-    move_with_wall_slide(enemy);
-    return horizontal_distance_squared(&dest, &enemy->position);
+    calc_velocity_toward_destination(this, move_origin, move_destination, speed);
+    move_with_wall_slide(this);
+    return horizontal_distance_squared(&dest, &position);
 }
 
 f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) {
@@ -968,12 +963,12 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
     return dist_sq;
 }
 
-f32 enemy_backstep_from_point(TObjEnemy *enemy, Vec point, f32 speed) {
-    if (select_destination_away_from(enemy, point) != 0) {
-        copy_position_if_valid(enemy, enemy->body_center);
-        calc_velocity_toward_destination(enemy, enemy->move_origin, enemy->move_destination, speed);
-        move_with_wall_slide(enemy);
-        return horizontal_distance_squared(&point, &enemy->position);
+f32 TObjAction::enemy_backstep_from_point(Vec point, f32 speed) {
+    if (select_destination_away_from(this, point) != 0) {
+        copy_position_if_valid(this, body_center);
+        calc_velocity_toward_destination(this, move_origin, move_destination, speed);
+        move_with_wall_slide(this);
+        return horizontal_distance_squared(&point, &position);
     }
     return 0.0f;
 }
@@ -1008,13 +1003,13 @@ f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f
     return horizontal_distance_squared(&point, &enemy->body_center);
 }
 
-f32 step_toward_destination(TObjAction *chara, Vec dest, f32 speed) {
-    VecCopy(&chara->move_destination, &dest);
-    VecCopy(&chara->move_origin, &chara->body_center);
-    calc_velocity_toward_destination(chara, chara->move_origin, chara->move_destination, speed);
-    chara->position.x += chara->velocity.x;
-    chara->position.z += chara->velocity.z;
-    return horizontal_distance_squared(&dest, &chara->position);
+f32 TObjAction::step_toward_destination(Vec dest, f32 speed) {
+    VecCopy(&move_destination, &dest);
+    VecCopy(&move_origin, &body_center);
+    calc_velocity_toward_destination(this, move_origin, move_destination, speed);
+    position.x += velocity.x;
+    position.z += velocity.z;
+    return horizontal_distance_squared(&dest, &position);
 }
 
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 speed) {
@@ -1996,7 +1991,7 @@ f32 TObjAction::receive_physical_attack(TObjAction *attacker, f32 scale) {
     if (this->is_locally_controlled()) {
         gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * total)));
     }
-    record_local_damage_if_enabled(this, attacker, (s32)total);
+    record_local_damage_if_enabled(attacker, (s32)total);
     empty_post_damage_hook(this, attacker);
     return total;
 }
@@ -2155,7 +2150,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
                 if (f < 0.0f) {
                     f = 0.0f;
                 }
-                if (calc_freeze_chance(this, att, this, 0.025f * __fmadds(0.025f, f, 5.0f)) != 0) {
+                if (calc_freeze_chance(att, this, 0.025f * __fmadds(0.025f, f, 5.0f)) != 0) {
                     this->apply_movement_ailment(coll);
                 }
             }
@@ -2179,7 +2174,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
-                calc_shock_chance(this, att, this, info.power) != 0) {
+                calc_shock_chance(att, this, info.power) != 0) {
                 this->apply_shock_status();
             }
             activate_switch_attacks(&pos);
@@ -2378,7 +2373,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
     if (this->is_locally_controlled()) {
         gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
-    record_local_damage_if_enabled(this, att, (s32)dmg);
+    record_local_damage_if_enabled(att, (s32)dmg);
     empty_post_damage_hook(this, att);
     return dmg;
 }
@@ -2721,7 +2716,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-        if (calc_freeze_chance(this, att, this, chance) != 0) {
+        if (calc_freeze_chance(att, this, chance) != 0) {
             if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
                 TEffHit::create(&pos);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
@@ -2794,7 +2789,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
         if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
-            calc_shock_chance(this, att, this, dmg) != 0) {
+            calc_shock_chance(att, this, dmg) != 0) {
             apply_shock_status();
         }
         if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
@@ -2885,36 +2880,36 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
     if (this->is_locally_controlled()) {
         gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
-    record_local_damage_if_enabled(this, att, (s32)dmg);
+    record_local_damage_if_enabled(att, (s32)dmg);
     return dmg;
 }
 
 #pragma pop
 
-void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_height) {
+void TObjAction::apply_actor_gravity(s32 *ground_position, f32 hover_height) {
     Vec position;
     f32 y;
     s32 grounded;
-    VecCopy(&position, &enemy->position);
-    grounded = project_actor_to_ground(enemy, &position, &enemy->ground_normal);
+    VecCopy(&position, &this->position);
+    grounded = project_actor_to_ground(this, &position, &ground_normal);
     if (ground_position != NULL) {
         VecCopy((Vec *)ground_position, &position);
     }
     if (grounded != 0) {
-        enemy->velocity.y += -0.10888889f;
-        enemy->position.y += enemy->velocity.y;
+        velocity.y += -0.10888889f;
+        this->position.y += velocity.y;
         y = position.y + hover_height;
         position.y = y;
-        if (enemy->position.y <= y) {
-            enemy->position.y = y;
-            enemy->velocity.y = 0.0f;
-            enemy->actorFlags |= ACTOR_FLAG_ON_GROUND;
+        if (this->position.y <= y) {
+            this->position.y = y;
+            velocity.y = 0.0f;
+            actorFlags |= ACTOR_FLAG_ON_GROUND;
             return;
         }
-        enemy->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
+        actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         return;
     }
-    enemy->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
+    actorFlags &= ~ACTOR_FLAG_ON_GROUND;
 }
 
 s32 TObjAction::is_actor_cadence_frame(s32 x) {
@@ -2925,7 +2920,7 @@ s32 TObjAction::is_actor_cadence_frame(s32 x) {
     return 0;
 }
 
-u16 find_nearest_visible_player(TObjAction *searcher, Vec *direction, f32 range) {
+u16 TObjAction::find_nearest_visible_player(Vec *direction, f32 range) {
     f32 best = range * range;
     u16 result = NO_ENTITY_ID;
     Vec diff = nearest_player_zero_vec;
@@ -2938,9 +2933,9 @@ u16 find_nearest_visible_player(TObjAction *searcher, Vec *direction, f32 range)
             !(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
             if (player->get_floor() == get_current_floor()) {
                 VecCopy(&diff, &player->body_center);
-                subtract_vector(&diff, &searcher->body_center);
+                subtract_vector(&diff, &body_center);
                 dist = (diff.x * diff.x) + (diff.z * diff.z);
-                if (dist < best && check_path_obstructed(searcher, &player->body_center) == 0) {
+                if (dist < best && check_path_obstructed(this, &player->body_center) == 0) {
                     best = dist;
                     result = player->entity_id;
                     if (direction != NULL) {
@@ -2953,7 +2948,7 @@ u16 find_nearest_visible_player(TObjAction *searcher, Vec *direction, f32 range)
     return result;
 }
 
-u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
+u16 TObjAction::find_nearest_hittable_enemy(Vec *direction, f32 range) {
     Vec pos;
     f32 best = range * range;
     f32 dist;
@@ -2969,7 +2964,7 @@ u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
             u16 id = p->get_entity_id();
             if (id >= FIRST_ENEMY_ID && id < FIRST_OBJECT_ID &&
                 !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
-                dist = calc_xz_distance_sq(searcher, p, &pos);
+                dist = calc_xz_distance_sq(this, p, &pos);
                 if (dist < best) {
                     best = dist;
                     result = p->entity_id;
@@ -3237,10 +3232,10 @@ void TObjAction::gain_photon_blast_chain_charge(f32) {}
 
 void TObjAction::send_status_effect_add(DirectAttackPayload) {}
 
-void record_local_damage_if_enabled(TObjAction *victim, TObjBase *attacker, s32 damage) {
-    if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) &&
+void TObjAction::record_local_damage_if_enabled(TObjBase *attacker, s32 damage) {
+    if ((((lobby_rule_settings.get_rules_active() == 1) && is_locally_controlled()) && (damage > 0)) &&
         (attacker != NULL)) {
-        record_damage_stats(victim, attacker, damage);
+        record_damage_stats(this, attacker, damage);
     }
 }
 
@@ -3506,11 +3501,11 @@ void TObjAction::clear_velocity() {
     velocity.x = 0.0f;
 }
 
-s32 calc_shock_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f32 power) {
+s32 TObjAction::calc_shock_chance(TObjBase *attacker, TObjBase *target, f32 power) {
     f32 chance;
 
     if ((attacker->get_entity_id() >= FIRST_ENEMY_ID) && (target->get_entity_id() < FIRST_ENEMY_ID)) {
-        chance = 0.75f - ((f32)actor->get_eth() / 100.0f);
+        chance = 0.75f - ((f32)get_eth() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
@@ -3519,16 +3514,16 @@ s32 calc_shock_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f
     } else {
         chance = 0.06666667f;
     }
-    return actor->random_ratio() < chance;
+    return random_ratio() < chance;
 }
 
-s32 calc_freeze_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, f32 base_chance) {
+s32 TObjAction::calc_freeze_chance(TObjBase *attacker, TObjBase *target, f32 base_chance) {
     f32 chance;
 
     chance = base_chance;
     if ((attacker->get_entity_id() >= FIRST_ENEMY_ID) && (attacker->get_entity_id() < FIRST_OBJECT_ID) &&
         (target->get_entity_id() < FIRST_ENEMY_ID)) {
-        chance = 0.75f - ((f32)actor->get_eic() / 100.0f);
+        chance = 0.75f - ((f32)get_eic() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
@@ -3537,7 +3532,7 @@ s32 calc_freeze_chance(TObjAction *actor, TObjBase *attacker, TObjBase *target, 
     } else if (0.4f < chance) {
         chance = 0.4f;
     }
-    return actor->random_ratio() < chance;
+    return random_ratio() < chance;
 }
 
 void TObjAction::spawn_poison_effect(s32 play_sound) {

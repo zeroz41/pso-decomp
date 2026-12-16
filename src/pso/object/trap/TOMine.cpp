@@ -286,7 +286,7 @@ void TOMine::run_task() {
 int TOMine::find_target_player() {
     u16 client;
     unsigned short no_client;
-    target_id = find_nearest_visible_player(this, NULL, detect_radius);
+    target_id = find_nearest_visible_player(NULL, detect_radius);
     client = target_id;
     no_client = -1;
     if (client != no_client) {

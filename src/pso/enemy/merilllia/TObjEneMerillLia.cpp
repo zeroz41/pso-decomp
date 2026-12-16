@@ -416,7 +416,7 @@ void TObjEneMerillLia::beast_update_approach() {
     f32 r;
     switch (phase) {
     case APPROACH_PHASE_START:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         advance_animation();
         if (action_flags != 0x20) {
             phase = APPROACH_PHASE_MOVE;
@@ -484,7 +484,7 @@ void TObjEneMerillLia::beast_update_appear() {
         }
         break;
     case APPEAR_PHASE_DONE:
-        targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+        targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         mode = MODE_IDLE;
         break;
     }
@@ -509,9 +509,9 @@ void TObjEneMerillLia::beast_update_group_chase() {
             save.y = position.y;
             save.z = position.z;
             if (retreat_speed <= 0.0f) {
-                dist = enemy_backstep_from_point(this, target->body_center, far_move_speed);
+                dist = enemy_backstep_from_point(target->body_center, far_move_speed);
             } else {
-                dist = enemy_backstep_from_point(this, target->body_center, retreat_speed);
+                dist = enemy_backstep_from_point(target->body_center, retreat_speed);
             }
             turn_toward_direction(movementParameters->turn_speed, &velocity);
             retreat_timer--;
@@ -541,7 +541,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
             break;
         }
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
@@ -559,7 +559,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
     case GROUP_CHASE_PHASE_DONE:
         clear_actor_flags(0x1000);
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
@@ -688,7 +688,7 @@ void TObjEneMerillLia::beast_idle_update() {
         }
     }
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -829,7 +829,7 @@ void TObjEneMerillLia::update_burrow() {
 void TObjEneMerillLia::search_target() {
     TObjPlayer *p;
     s32 floor;
-    targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+    targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
     if (targetId < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(targetId);
         if (p != NULL) {

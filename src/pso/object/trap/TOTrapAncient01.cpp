@@ -236,7 +236,7 @@ void TOTrapAncient01::update_springing() {
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         spawn_particle_effect(&position, 143);
         spawn_particle_effect(&position, 143);
-        this->player = find_nearest_visible_player(this, NULL, range);
+        this->player = find_nearest_visible_player(NULL, range);
         if (this->player != NO_ENTITY_ID) {
             player = get_player_by_client_id(this->player);
             target = player;

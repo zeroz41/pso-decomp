@@ -457,7 +457,7 @@ void TObjEneMoja::refresh_target() {
             }
             targetId = best_id;
         } else {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         tid = targetId;
         if (tid < 0x1000U) {
@@ -645,7 +645,7 @@ void TObjEneMoja::update_appearance_jump() {
         play_effect_if_v2(-0x300);
         break;
     case APPEARANCE_JUMP_PHASE_LAND:
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
             bodies->flags |= COLLISION_BODY_ENABLED;
@@ -725,7 +725,7 @@ void TObjEneMoja::update_appearance_drop() {
         play_effect_if_v2(-0x300);
         break;
     case APPEARANCE_DROP_PHASE_LAND:
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
             bodies->flags |= COLLISION_BODY_ENABLED;
@@ -762,7 +762,7 @@ void TObjEneMoja::update_approach_state() {
     TObjAction *t;
     switch (phase) {
     case APPROACH_PHASE_START:
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x3AD0A), &position, 0, 0);
             play_effect_if_v2(-0x200);
@@ -978,7 +978,7 @@ void TObjEneMoja::update_punch_attack() {
         }
         break;
     }
-    apply_actor_gravity(this, 0, 0.0f);
+    apply_actor_gravity(0, 0.0f);
     update_collisions();
 }
 
@@ -1134,7 +1134,7 @@ void TObjEneMoja::update_technique_state() {
         }
         break;
     }
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     update_collisions();
 }
 
@@ -1150,7 +1150,7 @@ void TObjEneMoja::update_attack_jump() {
     switch (phase) {
     case ATTACK_JUMP_PHASE_START:
     default:
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (is_passing_frame(8.0f)) {
             if (target != NULL) {
                 if (select_enemy_destination(this, target->body_center, 1) != 0) {
@@ -1201,7 +1201,7 @@ void TObjEneMoja::update_attack_jump() {
         }
         break;
     case ATTACK_JUMP_PHASE_LAND:
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= ~0x06200000;
             bodies->flags |= COLLISION_BODY_ENABLED;
@@ -1236,7 +1236,7 @@ void TObjEneMoja::update_miss() {
 
     advance_animation();
     if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
     }
     update_collisions();
     t = timer;
@@ -1276,7 +1276,7 @@ void TObjEneMoja::update_hit_reaction() {
     }
     velocity.z = 0.0f;
     velocity.x = 0.0f;
-    apply_actor_gravity(this, 0, 0.0f);
+    apply_actor_gravity(0, 0.0f);
     update_collisions();
     if (action_flags != 8U) {
         actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_INVULNERABLE);
@@ -1325,7 +1325,7 @@ void TObjEneMoja::update_death_state() {
         velocity.x *= 0.5f;
         this->velocity.z *= 0.5f;
     } else if (!((this->actorFlags) & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
     }
     this->sinkOffset -= 0.1f;
     if (this->sinkOffset < -20.0f) {

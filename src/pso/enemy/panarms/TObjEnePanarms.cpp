@@ -461,7 +461,7 @@ u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
     Vec sp;
     s32 t;
     s32 var;
-    if ((t = find_nearest_visible_player(this, &sp, 200.0f)) != NO_ENTITY_ID) {
+    if ((t = find_nearest_visible_player(&sp, 200.0f)) != NO_ENTITY_ID) {
         if (mode == 0 || vector_length(&sp) < 30.0f) {
             var = 0;
         } else {
@@ -674,7 +674,7 @@ void TObjEnePanarms::update_wait_hidden() {
     s32 t;
     if (--this->state_timer < 0) {
         r = 1;
-    } else if ((t = find_nearest_visible_player(this, &sp, (f32)this->search_range)) != NO_ENTITY_ID) {
+    } else if ((t = find_nearest_visible_player(&sp, (f32)this->search_range)) != NO_ENTITY_ID) {
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         r = 1;
     }
@@ -801,7 +801,7 @@ void TObjEnePanarms::enter_dead() {
     refresh_lobby_state();
     this->send_entity_set_flags();
     st = 5;
-    if (find_nearest_visible_player(this, &v, 200.0f) != NO_ENTITY_ID) {
+    if (find_nearest_visible_player(&v, 200.0f) != NO_ENTITY_ID) {
         if (__fmadds(v.x, sin_table_lookup(this->rotation.y), v.z * cos_table_lookup(this->rotation.y)) < 0.0f) {
             st = 4;
         }

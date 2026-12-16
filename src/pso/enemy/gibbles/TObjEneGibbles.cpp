@@ -696,7 +696,7 @@ void TObjEneGibbles::state_leap_away() {
         this->requested_action = 5;
         this->jump_height = 0.0f;
         this->jump_speed = 16.483517f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case LEAP_AWAY_PHASE_TAKE_OFF:
         if (is_passing_frame(8.0f)) {
@@ -705,7 +705,7 @@ void TObjEneGibbles::state_leap_away() {
             play_sound_effect(this->resolve_sound_id(0x3A82F), &position, 0, 0);
             this->fade.reset_color();
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case LEAP_AWAY_PHASE_FADE_OUT:
         if (this->fade.decay_value_toward_floor() == 1) {
@@ -780,7 +780,7 @@ void TObjEneGibbles::state_wait_hidden() {
     switch (this->phase) {
     case WAIT_HIDDEN_PHASE_START:
         this->phase = WAIT_HIDDEN_PHASE_WAIT_FOR_TARGET;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         return;
     case WAIT_HIDDEN_PHASE_WAIT_FOR_TARGET:
         if (horizontal_distance_squared(&target->body_center, &body_center) < 40000.0f) {
@@ -809,7 +809,7 @@ void TObjEneGibbles::state_drop_in() {
         fade.start_fade_in();
         this->jump_height = 100.00001f;
         this->jump_speed = 1.0989012f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case DROP_IN_PHASE_FALL:
         if (fade.advance_toward_max() != 0) {
@@ -859,7 +859,7 @@ void TObjEneGibbles::state_chase_target() {
         if (select_enemy_destination(this, target->body_center, 7) != 0) {
             this->phase = CHASE_TARGET_PHASE_APPROACH;
             copy_position_if_valid(this, body_center);
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
             this->state_timer = 0.0f;
         } else {
             this->phase = 0;
@@ -1162,7 +1162,7 @@ void TObjEneGibbles::state_attack() {
             subtract_vector(&d, &body_center);
             diff = turn_toward_direction(movementParameters->turn_speed, &d);
             if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-                apply_actor_gravity(this, NULL, 0.0f);
+                apply_actor_gravity(NULL, 0.0f);
             }
             if (diff < 16) {
                 status_flags |= 0x100;
@@ -1288,14 +1288,14 @@ void TObjEneGibbles::state_punch() {
     switch (phase) {
     case PUNCH_PHASE_START:
         phase = PUNCH_PHASE_STRIKE;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         status_flags |= 0x100;
         play_sound_effect(resolve_sound_id(0x3AD2E), &position, 0, 0);
         break;
     case PUNCH_PHASE_STRIKE:
     case PUNCH_PHASE_FOLLOW_THROUGH:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (is_passing_frame(10.0f)) {
             play_sound_effect(resolve_sound_id(0x3A82D), &body_center, 0, 0);
@@ -1349,7 +1349,7 @@ void TObjEneGibbles::state_jump_attack() {
     case JUMP_ATTACK_PHASE_START:
         jump_height = 0.0f;
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         wait_timer = 0;
         if (status_flags & 0x80) {
@@ -1425,7 +1425,7 @@ void TObjEneGibbles::state_jump_attack() {
         break;
     case JUMP_ATTACK_PHASE_LAND:
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         if (is_passing_frame(frame_count - 1.0f - play_speed)) {
             actorFlags &= ~0x200000;
@@ -1486,12 +1486,12 @@ void TObjEneGibbles::state_guard() {
     this->advance_animation();
     this->clamp_angle(0);
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
     }
     switch (this->phase) {
     case GUARD_PHASE_START:
         this->phase = GUARD_PHASE_GUARD;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->guarded_player != NULL) {
             this->armor = (s16)__fnmsubs(0.2f,
                                          (f32)(this->guarded_player->get_atp() +
@@ -1570,20 +1570,20 @@ void TObjEneGibbles::state_hit_reaction() {
         break;
     case HIT_REACTION_PHASE_START:
         this->phase = HIT_REACTION_PHASE_MOTION;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
         break;
     case HIT_REACTION_PHASE_MOTION:
         this->velocity.z = 0.0f;
         this->velocity.x = 0.0f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->action_flags != 8U) {
             this->phase = HIT_REACTION_PHASE_RECOVER;
         }
         break;
     case HIT_REACTION_PHASE_RECOVER:
         if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
         this->bodies->flags &= ~COLLISION_BODY_HIT;
@@ -1621,7 +1621,7 @@ void TObjEneGibbles::state_dead() {
     case DEAD_PHASE_START:
         this->phase = DEAD_PHASE_FALL_DOWN;
         this->state_timer = 0.0f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         play_sound_effect(this->resolve_sound_id(0x3A333), &position, 0, 0);
         return;
     case DEAD_PHASE_FALL_DOWN:
