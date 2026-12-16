@@ -84,7 +84,7 @@ void TItemWeapon::set_weapon_category_flags() {
 
 void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
     if (owner != NULL) {
-        subtract_actor_hp(owner, fraction * (f32)((TObjAction *)owner)->get_hpmax());
+        owner->subtract_actor_hp(fraction * (f32)((TObjAction *)owner)->get_hpmax());
     }
 }
 

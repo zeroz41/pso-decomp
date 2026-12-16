@@ -61,8 +61,8 @@ void TItemWpnOrgaFlowRod::update_weapon() {
         }
         if (lost > 0) {
             half = lost / 2;
-            subtract_actor_hp(owner, (s16)half);
-            add_actor_tp(owner, half);
+            owner->subtract_actor_hp((s16)half);
+            owner->add_actor_tp(half);
         }
     }
     update_count += 1;

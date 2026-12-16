@@ -4201,10 +4201,10 @@ void TObjPlayer::update_action() {
         rewind_position_history();
     }
     if (is_newman() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
-        add_actor_tp(this, 1);
+        add_actor_tp(1);
     }
     if (is_android_player() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
-        add_actor_hp(this, 1);
+        add_actor_hp(1);
     }
 }
 

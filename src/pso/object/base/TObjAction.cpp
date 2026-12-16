@@ -1119,7 +1119,7 @@ s32 TObjAction::update_poison_status() {
                 dmg = 1;
             }
             dmg += poison_damage_bonus_by_difficulty[game_difficulty_selection];
-            subtract_actor_hp(this, dmg);
+            subtract_actor_hp(dmg);
             if (this->clamp_hp() <= 0) {
                 if (!this->test_actor_flags(ACTOR_FLAG_DEAD)) {
                     set_hp_clamped(1);
@@ -1980,7 +1980,7 @@ f32 TObjAction::receive_physical_attack(TObjAction *attacker, f32 scale) {
     set_actor_flags(ACTOR_FLAG_HIT);
     this->check_heavy_damage_flag(total);
     if (immune == 0) {
-        subtract_actor_hp(this, total);
+        subtract_actor_hp(total);
         if (this->hp <= 0) {
             this->actorFlags |= ACTOR_FLAG_DEAD;
         }
@@ -2100,7 +2100,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.2f;
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2119,7 +2119,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_FIRE]);
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2138,7 +2138,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2165,7 +2165,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_THUNDER]);
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2187,7 +2187,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_LIGHT]);
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2223,7 +2223,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
     case ATTACK_KIND_HEAL:
         heal = __fmadds(0.5f, mst, info.power);
         if (immune == 0) {
-            add_actor_hp(this, heal);
+            add_actor_hp(heal);
             clamp_hp();
         }
         draw_hp_label(this, &pos, 0, heal);
@@ -2321,7 +2321,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     this->actorFlags |= ACTOR_FLAG_DEAD;
                 }
@@ -2348,7 +2348,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg = info.power;
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                 }
@@ -2504,11 +2504,11 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                 if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
                     draw_hp_label(this, &pos, 10, dmg);
-                    subtract_actor_hp(this, dmg);
+                    subtract_actor_hp(dmg);
                 } else if (!att->is_remotely_controlled()) {
-                    add_actor_hp(att, dmg);
+                    att->add_actor_hp(dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
-                    subtract_actor_hp(this, dmg);
+                    subtract_actor_hp(dmg);
                 }
                 receive_physical_attack(att, 0.6f);
             }
@@ -2516,11 +2516,11 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
             if (att->is_locally_controlled()) {
                 att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
                 draw_hp_label(this, &pos, 10, dmg);
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
             } else if (!att->is_remotely_controlled()) {
-                add_actor_hp(att, dmg);
+                att->add_actor_hp(dmg);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
             }
             receive_physical_attack(att, 0.6f);
         }
@@ -2561,7 +2561,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                         show_tp_font(this, &pos, 10, dmg);
                         subtract_actor_tp((s32)dmg);
                     } else if (!att->is_remotely_controlled()) {
-                        add_actor_tp(att, dmg);
+                        att->add_actor_tp(dmg);
                         dispatch_weapon_special_effect(att, this, &pos, 1);
                         subtract_actor_tp((s32)dmg);
                     }
@@ -2573,7 +2573,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                     show_tp_font(this, &pos, 10, dmg);
                     subtract_actor_tp((s32)dmg);
                 } else if (!att->is_remotely_controlled()) {
-                    add_actor_tp(att, dmg);
+                    att->add_actor_tp(dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
                     subtract_actor_tp((s32)dmg);
                 }
@@ -2691,7 +2691,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_SUBTRACT_HP, (s32)amt);
                     receive_physical_attack(att, 3.0f);
                 } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
-                    subtract_actor_hp(att, amt);
+                    att->subtract_actor_hp(amt);
                     receive_physical_attack(att, 3.0f);
                 }
             } else {
@@ -2758,7 +2758,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         rec.power = 5.0f * __fmadds(20.0f, 1.0f + (f32)power, (f32)att->get_actor_level_index() / (5.0f - (f32)power));
         dmg = rec.power * (0.002f * (f32)(100 - element_resist[ELEMENT_FIRE]));
         if (immune == 0) {
-            subtract_actor_hp(this, dmg);
+            subtract_actor_hp(dmg);
             if (this->clamp_hp() <= 0) {
                 set_actor_flags(ACTOR_FLAG_DEAD);
                 empty_post_damage_hook(this, att);
@@ -2779,7 +2779,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         rec.power = 5.0f * __fmadds(20.0f, 1.0f + (f32)power, (f32)att->get_actor_level_index() / (5.0f - (f32)power));
         dmg = rec.power * (0.002f * (f32)(100 - element_resist[ELEMENT_THUNDER]));
         if (immune == 0) {
-            subtract_actor_hp(this, dmg);
+            subtract_actor_hp(dmg);
             if (this->clamp_hp() <= 0) {
                 set_actor_flags(ACTOR_FLAG_DEAD);
                 empty_post_damage_hook(this, att);
@@ -2852,7 +2852,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
                 dmg = 1.0f;
             }
             if (immune == 0) {
-                subtract_actor_hp(this, dmg);
+                subtract_actor_hp(dmg);
                 if (this->clamp_hp() <= 0) {
                     set_actor_flags(ACTOR_FLAG_DEAD);
                     empty_post_damage_hook(this, att);
@@ -2982,29 +2982,29 @@ s32 TObjAction::damage_hp(s32 amount) {
     if (is_remotely_controlled()) {
         return 0;
     }
-    return subtract_actor_hp(this, amount);
+    return subtract_actor_hp(amount);
 }
 
 // Callers pass whole s32 damage sums; only the low 16 bits count, the width of hp.
-s32 subtract_actor_hp(TObjAction *actor, s32 amount) {
+s32 TObjAction::subtract_actor_hp(s32 amount) {
     if (static_cast<s16>(amount) < 0) {
         return 0;
     }
-    actor->hp = static_cast<s16>(actor->hp - amount);
-    if (actor->hp < 0) {
-        actor->hp = 0;
+    hp = static_cast<s16>(hp - amount);
+    if (hp < 0) {
+        hp = 0;
         return 0;
     }
     return 1;
 }
 
-s32 add_actor_hp(TObjAction *actor, s16 amount) {
+s32 TObjAction::add_actor_hp(s16 amount) {
     if (amount < 0) {
         return 0;
     }
-    actor->hp = static_cast<s16>(actor->hp + amount);
-    if (actor->hp > actor->hpmax) {
-        actor->hp = actor->hpmax;
+    hp = static_cast<s16>(hp + amount);
+    if (hp > hpmax) {
+        hp = hpmax;
         return 0;
     }
     return 1;
@@ -3030,10 +3030,10 @@ s32 TObjAction::clamp_hp_value(s16 *value) {
     return 1;
 }
 
-s32 add_actor_hp_bonus(TObjAction *actor, s32 amount) {
-    actor->hp_bonus = static_cast<s16>(static_cast<u32>(actor->hp_bonus) + static_cast<u32>(amount));
-    if (actor->hp_bonus < 0) {
-        actor->hp_bonus = 0;
+s32 TObjAction::add_actor_hp_bonus(s32 amount) {
+    hp_bonus = static_cast<s16>(static_cast<u32>(hp_bonus) + static_cast<u32>(amount));
+    if (hp_bonus < 0) {
+        hp_bonus = 0;
         return 0;
     }
     return 1;
@@ -3067,19 +3067,19 @@ s32 TObjAction::subtract_actor_tp(s32 amount) {
     return 1;
 }
 
-s32 add_actor_tp(TObjAction *actor, s16 amount) {
-    actor->tp += amount;
-    if (actor->tp > actor->tpmax) {
-        actor->tp = actor->tpmax;
+s32 TObjAction::add_actor_tp(s16 amount) {
+    tp += amount;
+    if (tp > tpmax) {
+        tp = tpmax;
         return 0;
     }
     return 1;
 }
 
-s32 add_actor_tp_bonus(TObjAction *actor, s32 amount) {
-    actor->tp_bonus = static_cast<s16>(static_cast<u32>(actor->tp_bonus) + static_cast<u32>(amount));
-    if (actor->tp_bonus < 0) {
-        actor->tp_bonus = 0;
+s32 TObjAction::add_actor_tp_bonus(s32 amount) {
+    tp_bonus = static_cast<s16>(static_cast<u32>(tp_bonus) + static_cast<u32>(amount));
+    if (tp_bonus < 0) {
+        tp_bonus = 0;
         return 0;
     }
     return 1;
@@ -3271,7 +3271,7 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
     switch (command->what) {
     case ENTITY_STAT_SUBTRACT_HP: {
         v = amount;
-        subtract_actor_hp(player, v);
+        player->subtract_actor_hp(v);
         if (is_entity_locally_controlled(command->entity_index)) {
             draw_hp_label(player, &player->body_center, 10, v);
         } else {
@@ -3295,14 +3295,14 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
         break;
     case ENTITY_STAT_ADD_HP: {
         v = amount;
-        add_actor_hp(player, v);
+        player->add_actor_hp(v);
         draw_hp_label(player, &player->body_center, 10, v);
         player->spawn_recovery_effect();
         break;
     }
     case ENTITY_STAT_ADD_TP: {
         v = amount;
-        add_actor_tp(player, v);
+        player->add_actor_tp(v);
         show_tp_font(player, &player->body_center, 10, v);
         player->spawn_recovery_effect();
         break;

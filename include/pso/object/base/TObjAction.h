@@ -258,6 +258,11 @@ public:
     // The nearest visible player on the current floor, with its direction if requested.
     u16 find_nearest_visible_player(Vec *direction, f32 range);
     void set_hit_receive_state();
+    s32 add_actor_hp(s16 amount);
+    s32 add_actor_hp_bonus(s32 amount);
+    s32 add_actor_tp(s16 amount);
+    s32 add_actor_tp_bonus(s32 amount);
+    s32 subtract_actor_hp(s32 amount);
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
@@ -350,11 +355,6 @@ LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_cre
 // Advances position through the wall and ground probes.
 void move_with_wall_slide(TObjAction *actor);
 
-s32 add_actor_hp(TObjAction *actor, s16 amount);
-s32 subtract_actor_hp(TObjAction *actor, s32 amount);
-s32 add_actor_tp(TObjAction *actor, s16 amount);
-s32 add_actor_hp_bonus(TObjAction *actor, s32 amount);
-s32 add_actor_tp_bonus(TObjAction *actor, s32 amount);
 
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 

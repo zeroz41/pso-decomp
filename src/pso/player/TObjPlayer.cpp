@@ -5102,10 +5102,10 @@ void handle_6x2F_change_player_hp(game_subcommand *subcommand) {
         player->set_hp_clamped(pkt.amount);
         break;
     case 1:
-        add_actor_hp(player, pkt.amount);
+        player->add_actor_hp(pkt.amount);
         break;
     case 2:
-        add_actor_hp(player, player->hpmax);
+        player->add_actor_hp(player->hpmax);
         break;
     }
 }
@@ -6455,14 +6455,14 @@ void TObjPlayer::add_hp_material(u8 amount) {
     if (is_camera_mode_active()) {
         amount *= 5;
     }
-    add_actor_hp_bonus(this, amount);
+    add_actor_hp_bonus(amount);
 }
 
 void TObjPlayer::add_tp_material(u8 amount) {
     if (is_camera_mode_active()) {
         amount *= 5;
     }
-    add_actor_tp_bonus(this, amount);
+    add_actor_tp_bonus(amount);
 }
 
 void TObjPlayer::add_power_material(u8 amount) {

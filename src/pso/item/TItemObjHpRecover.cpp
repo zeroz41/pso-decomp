@@ -26,8 +26,8 @@ void TItemObjHpRecover::apply_use_effect() {
         t = get_pmt_amount();
         heal = game_difficulty_selection;
         heal = t + (heal * (t / 2));
-        add_actor_hp((TObjAction *)this->owner, heal);
+        this->owner->add_actor_hp(heal);
     } else {
-        add_actor_hp((TObjAction *)this->owner, ((TObjAction *)this->owner)->get_hpmax());
+        this->owner->add_actor_hp(((TObjAction *)this->owner)->get_hpmax());
     }
 }

@@ -102,11 +102,11 @@ void TItemProShield::perform_action() {
         if (shield_flags & SHIELD_FLAG_BLOCK_RECOVERY) {
             switch (get_item_index()) {
             case 34:
-                add_actor_hp(owner, 0.05f * (f32)owner->get_hpmax());
+                owner->add_actor_hp(0.05f * (f32)owner->get_hpmax());
                 break;
             case 35:
-                add_actor_hp(owner, 0.05f * (f32)owner->get_hpmax());
-                add_actor_tp(owner, 0.05f * (f32)owner->get_tpmax());
+                owner->add_actor_hp(0.05f * (f32)owner->get_hpmax());
+                owner->add_actor_tp(0.05f * (f32)owner->get_tpmax());
                 break;
             }
         }
