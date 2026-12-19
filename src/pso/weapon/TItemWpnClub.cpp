@@ -14,8 +14,8 @@ TItem *TItemWpnClub::create(TItemData *item) {
 }
 
 TItemWpnClub::TItemWpnClub(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(this, 0, 3, 2);
-    set_weapon_trail_joints(this, 1, 4, 5);
+    set_weapon_trail_joints(0, 3, 2);
+    set_weapon_trail_joints(1, 4, 5);
     scale.x = scale.y = scale.z = 1.0f;
 }
 

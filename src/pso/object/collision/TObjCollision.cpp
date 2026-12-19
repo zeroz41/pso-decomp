@@ -31,12 +31,12 @@ TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCol
     } else {
         body.flags |= COLLISION_BODY_NO_RESPONSE_PLAYER;
     }
-    init_collision_body_parts(this, &body, 1);
+    init_collision_body_parts(&body, 1);
     register_object_by_id();
 }
 
 TObjCollision::~TObjCollision() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     this->unregister_object_by_id();
 }
 

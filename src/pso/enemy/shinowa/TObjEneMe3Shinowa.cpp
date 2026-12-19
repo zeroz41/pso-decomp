@@ -370,7 +370,7 @@ TObjEneMe3Shinowa::~TObjEneMe3Shinowa() {
         particle_emitters[1]->queue_destruction();
         particle_emitters[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe3Shinowa::run_task() {
@@ -450,7 +450,7 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     res = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     copy_collision_body(body, shinowa_mirage_model_init_data);
@@ -581,7 +581,7 @@ void TObjEneMe3Shinowa::update_by_distance() {
 void TObjEneMe3Shinowa::check_collisions() {
     update_body_colliders();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
 }
 
 s32 TObjEneMe3Shinowa::is_mirage_enabled() {

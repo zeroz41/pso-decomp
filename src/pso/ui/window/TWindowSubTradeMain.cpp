@@ -146,10 +146,10 @@ void TWindowSubTradeMain::run_task() {
     s32 n;
     const char *error_text;
     if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
-        consume_active_flag(this->chat);
+        this->chat->consume_active_flag();
     }
     if (this->chat->is_visible()) {
-        consume_input_active_flag(this->chat);
+        this->chat->consume_input_active_flag();
     }
     if (this->chat->is_chat_in_use()) {
         this->set_labels(10);
@@ -568,9 +568,9 @@ TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_yes_no() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_BOTH_CONFIRMED_PROMPT),
-                       get_window_layout_position(95), 282.0f);
+    window->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                               TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_BOTH_CONFIRMED_PROMPT),
+                               get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -595,9 +595,9 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_cancel_trade_prompt() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_PROMPT),
-                       get_window_layout_position(95), 282.0f);
+    window->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                               TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_PROMPT),
+                               get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }

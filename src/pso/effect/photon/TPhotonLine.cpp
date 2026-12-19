@@ -34,7 +34,7 @@ TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id
     vel.z *= params->speed;
     power = params->power;
     owner = find_entity_by_id(owner_id);
-    init_collision_body_parts(this, photon_line_collision_body_part, 1);
+    init_collision_body_parts(photon_line_collision_body_part, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
@@ -45,7 +45,7 @@ TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id
 
 TPhotonLine::~TPhotonLine() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TPhotonLine::run_task() {
@@ -58,7 +58,7 @@ void TPhotonLine::run_task() {
     VecCopy(&body_center, &position);
     body_center.y += 60.0f;
     next.y += 60.0f;
-    if (check_path_obstructed(this, &next) == 1) {
+    if (check_path_obstructed(&next) == 1) {
         queue_destruction();
         return;
     }

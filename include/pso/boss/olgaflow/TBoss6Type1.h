@@ -385,6 +385,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void clear_map_csn();
     // Called by the destructor: release_map_csn (destroy_map_csn is an inferred name).
     void destroy_map_csn();
+    void send_flow_action_if_idle(s32 action);
     static const char *name;
     static const s32 param_table[12];
     static Boss6Type1MotionSet motion_set_table[21];

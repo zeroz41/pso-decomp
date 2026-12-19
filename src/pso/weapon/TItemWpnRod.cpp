@@ -15,13 +15,13 @@ TItemWpnRod::TItemWpnRod(TObject *parent, TItemData *item) : TItemWeapon(parent,
     switch (item->data1.data_u8[2]) {
     case 5:
     case 6:
-        set_weapon_trail_joints(this, 0, 3, 2);
+        set_weapon_trail_joints(0, 3, 2);
         break;
     case 4:
-        set_weapon_trail_joints(this, 0, 2, 1);
+        set_weapon_trail_joints(0, 2, 1);
         break;
     default:
-        set_weapon_trail_joints(this, 0, 2, 3);
+        set_weapon_trail_joints(0, 2, 3);
         break;
     }
     if (item->data1.data_u8[2] >= 4U) {

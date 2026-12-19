@@ -363,7 +363,7 @@ TObjEneMe3Stelth::~TObjEneMe3Stelth() {
         owned_objects[1]->queue_destruction();
         owned_objects[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe3Stelth::run_task() {
@@ -466,7 +466,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     s->shape = COLLISION_SHAPE_BOX;
     s->flags = 0x9D01;
     rotation.y = angle;
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     res = (s->flags & 0x380000) != 0;
     copy_collision_body(s, &me3_stelth_collision_body_template);
     s->flags = b;
@@ -574,7 +574,7 @@ void TObjEneMe3Stelth::update_distance_state() {
 void TObjEneMe3Stelth::check_collisions() {
     update_body_colliders();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
 }
 
@@ -1988,12 +1988,12 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 break;
             }
             {
-                if (select_enemy_destination(this, this->destination, 1) != 0) {
-                    copy_position_if_valid(this, this->body_center);
+                if (select_enemy_destination(this->destination, 1) != 0) {
+                    copy_position_if_valid(this->body_center);
                     this->body_center.y += 5.0f;
                     r = enemy_turn_toward_dest(this->movementParameters->turn_speed);
                     enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
-                    move_with_wall_slide(this);
+                    move_with_wall_slide();
                 } else {
                     VecCopy(&d, &this->destination);
                     subtract_vector(&d, &this->body_center);

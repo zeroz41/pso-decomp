@@ -73,13 +73,13 @@ TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f
         e++;
     }
     refresh_collision_body_centers(this);
-    register_entity_by_id(this);
+    register_entity_by_id();
     this->clear_segment_flags();
 }
 
 TBoss1DragonColli_C::~TBoss1DragonColli_C() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss1DragonColli_C::set_segment_flags() {

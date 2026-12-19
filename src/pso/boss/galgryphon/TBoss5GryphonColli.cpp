@@ -55,13 +55,13 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
         body++;
     }
     refresh_collision_body_centers(this);
-    register_entity_by_id(this);
+    register_entity_by_id();
     clear_segment_flags();
 }
 
 TBoss5GryphonColli_C::~TBoss5GryphonColli_C() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss5GryphonColli_C::set_segment_flags() {

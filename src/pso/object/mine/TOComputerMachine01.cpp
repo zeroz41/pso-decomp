@@ -46,14 +46,14 @@ TOComputerMachine01::TOComputerMachine01(ObjectSetData *set_data) : TOInfo(tl_05
     view_range = 500.0f;
     model_radius = 50.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
-    init_collision_body_parts(this, &computer_machine01_collision_body, 1);
+    init_collision_body_parts(&computer_machine01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     read_set_params();
 }
 
 TOComputerMachine01::~TOComputerMachine01() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     unregister_object_by_id();
 }
 

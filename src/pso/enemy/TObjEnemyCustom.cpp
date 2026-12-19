@@ -118,7 +118,7 @@ void TObjEnemyCustom::update_idle() {
     case STATE_RUN:
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         break;
     case STATE_LEAVE:
@@ -141,14 +141,14 @@ void TObjEnemyCustom::update_wander_state() {
     case STATE_RUN:
         advance_animation();
         if (target != NULL) {
-            f32 distance = update_enemy_wander_move(this, target->body_center, 1, movementParameters->move_speed);
+            f32 distance = update_enemy_wander_move(target->body_center, 1, movementParameters->move_speed);
             EnemyMoveParams *params = movementParameters;
             if (params->search_range < distance || distance < params->move_speed) {
                 target = NULL;
             }
             turn_toward_direction(movementParameters->turn_speed, &velocity);
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         return;
     }
@@ -197,7 +197,7 @@ void TObjEnemyCustom::update_miss() {
     case STATE_RUN:
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, NULL, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         update_collisions();
         remaining = timer;
@@ -228,10 +228,10 @@ void TObjEnemyCustom::update_knockback_state() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (this->action_flags != 8) {
             state = STATE_LEAVE;
@@ -265,10 +265,10 @@ void TObjEnemyCustom::update_dying_state() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (this->frame < 0.5f * (30.0f * this->play_speed)) {
-            move_with_wall_slide(this);
+            move_with_wall_slide();
             velocity.x *= 0.5f;
             velocity.z *= 0.5f;
         }
@@ -380,7 +380,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
     CsnHit *hit;
     s32 angle;
     s32 i;
-    calc_velocity_toward_destination(this, *&position, dest, speed);
+    calc_velocity_toward_destination(*&position, dest, speed);
     VecCopy(&prev_position, &position);
     VecCopy(&probe_end, &body_center);
     Vec step = velocity;
@@ -420,7 +420,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
         }
         VecCopy(&next, &position);
         vec3_add_to(&next, &dir);
-        if (project_actor_to_ground(this, &next, 0) == 1) {
+        if (project_actor_to_ground(&next, 0) == 1) {
             VecCopy(&position, &next);
             VecCopy(&velocity, &position);
             subtract_vector(&velocity, &prev_position);
@@ -433,13 +433,13 @@ BOOL TObjEnemyCustom::find_target_in_range(f32 radius) {
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         return select_nearest_target(radius);
     }
-    targetId = find_nearest_visible_player(this, NULL, radius);
+    targetId = find_nearest_visible_player(NULL, radius);
     target = get_player_by_client_id(targetId);
     return has_target();
 }
 
 BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
-    u16 player = find_nearest_visible_player(this, NULL, radius);
+    u16 player = find_nearest_visible_player(NULL, radius);
     u16 enemy = find_nearest_enemy(NULL, radius);
     f32 player_distance;
     if (player == NO_ENTITY_ID) {

@@ -322,7 +322,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->current_speed = 0.0f;
     this->status_flags = 0;
     this->attack_collider = new TObjColli(NULL);
-    init_collision_body_parts(this->attack_collider, &gibon_collision_body_templates[2], 1);
+    this->attack_collider->init_collision_body_parts(&gibon_collision_body_templates[2], 1);
     this->reaction_delay = 0;
     this->reaction_attacker_id = NO_ENTITY_ID;
     this->set_colliders_contact_low();
@@ -358,7 +358,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
 
 TObjEneBm5GibonU::~TObjEneBm5GibonU() {
     if (attack_collider != NULL) {
-        free_collision_body_parts(attack_collider);
+        attack_collider->free_collision_body_parts();
         delete attack_collider;
         attack_collider = NULL;
     }
@@ -366,7 +366,7 @@ TObjEneBm5GibonU::~TObjEneBm5GibonU() {
     if (is_leader != 0) {
         remove_from_instance_list();
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm5GibonU::run_task() {
@@ -1960,11 +1960,11 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
             if (current_target == 0) {
                 transition_enemy_state(STATE_ROAMING);
             } else {
-                if (select_enemy_destination(this, destination, 1) != 0) {
-                    copy_position_if_valid(this, body_center);
+                if (select_enemy_destination(destination, 1) != 0) {
+                    copy_position_if_valid(body_center);
                     r = enemy_turn_toward_dest(movementParameters->turn_speed);
                     enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-                    move_with_wall_slide(this);
+                    move_with_wall_slide();
                 } else {
                     VecCopy(&v, &destination);
                     subtract_vector(&v, &body_center);

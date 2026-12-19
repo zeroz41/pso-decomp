@@ -168,7 +168,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     this->set_animation(this->requested_action);
     this->set_requested_action((int)this->requested_action);
     this->actorFlags |= ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
-    init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
+    init_collision_body_parts(&container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
@@ -179,7 +179,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
 
 TContainerAncient01::~TContainerAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TContainerAncient01::load_resources() {
@@ -472,7 +472,7 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
     set_animation(requested_action);
     set_requested_action(requested_action);
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
+    init_collision_body_parts(&container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
@@ -483,7 +483,7 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
 
 TContainerAncient01R::~TContainerAncient01R() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TContainerAncient01R::init_table_entries() {

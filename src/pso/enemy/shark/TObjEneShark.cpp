@@ -391,9 +391,9 @@ CollisionBody shark_collision_body_table[3] = {
 };
 // clang-format on
 
-TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneShark::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneShark(parent, setData);
+    return new TObjEneShark(parent, set_data);
 }
 
 void TObjEneShark::free_resources() {
@@ -481,7 +481,7 @@ TObjEneShark::~TObjEneShark() {
         }
     }
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 // Emitted last-first: the constructor follows the destructor in .text and
@@ -518,12 +518,12 @@ void TObjEneShark::set_model_variant(s32 i) {
 
 void TObjEneZako::play_group_chase_sound() {}
 
-TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
+TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     s32 color;
     s32 i;
 
     m_name = TObjEneShark_name_ref;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_position_vectors();
     subtype = variant;
     apply_clamped_mode_param();
@@ -534,7 +534,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneZa
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &shark_collision_body_table[subtype], 1);
+    init_collision_body_parts(&shark_collision_body_table[subtype], 1);
     bind_enemy_combat_stats(shark_stats_params[subtype], shark_attack_params[subtype],
                             shark_resistance_params[subtype]);
     movementParameters = &shark_movement_params[subtype];

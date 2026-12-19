@@ -890,7 +890,7 @@ TBoss1Dragon::~TBoss1Dragon() {
         delete this->tail;
         this->tail = 0;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (boss1_dragon_main_instance == this) {
         boss1_dragon_main_instance = NULL;
     }

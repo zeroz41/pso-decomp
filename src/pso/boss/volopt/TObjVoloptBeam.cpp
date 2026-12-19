@@ -45,7 +45,7 @@ f32 TObjVoloptCage::get_float_param(s32 index) {
 }
 
 TObjVoloptBeam::TObjVoloptBeam(TObjEnemy *owner, Vec *pos, s32 target) : TObjColli(owner) {
-    init_collision_body_parts(this, volopt_shot_collision_body, 1);
+    init_collision_body_parts(volopt_shot_collision_body, 1);
     entity_id = owner->get_entity_id();
     VecCopy(&position, pos);
     target_id = target;
@@ -64,7 +64,7 @@ TObjVoloptBeam::TObjVoloptBeam(TObjEnemy *owner, Vec *pos, s32 target) : TObjCol
 }
 
 TObjVoloptBeam::~TObjVoloptBeam() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (trail != NULL) {
         ((TObject *)trail)->queue_destruction();
     }

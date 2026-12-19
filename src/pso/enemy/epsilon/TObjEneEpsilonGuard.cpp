@@ -131,7 +131,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     mode = STATE_FOLLOW_BODY;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     collider = new TObjColli(NULL);
-    init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
+    collider->init_collision_body_parts(&epsilon_guard_model_desc[1], 1);
     emitter = NULL;
     add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
 }
@@ -142,11 +142,11 @@ TObjEneEpsilonGuard::~TObjEneEpsilonGuard() {
         emitter = NULL;
     }
     if (collider != NULL) {
-        free_collision_body_parts(collider);
+        collider->free_collision_body_parts();
         delete collider;
         collider = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEneEpsilonGuard *TObjEneEpsilonGuard::create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,

@@ -203,7 +203,6 @@ const char *TCMCharacter::name = "TCMCharacter";
 // empty model part copied into every slot by init_entry_tables (inferred)
 __declspec(section ".rodata") CreationModelPart empty_creation_model_part = { 0, 0 };
 __declspec(section ".data") NodeFlagEntry creation_empty_model_node = { 0, 0 };
-void load_creation_shape_rel(TCMCharacter *character);
 s32 scan_creation_resources(void *context);
 
 extern s32 creation_region_sample_index_table[24];
@@ -245,7 +244,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     rotation.z = 0;
     rotation.y = 0;
     rotation.x = 0;
-    load_creation_shape_rel(this);
+    load_creation_shape_rel();
     reset_character_creation_figure_rotation();
     creation_resource_ready_state = CREATION_RESOURCES_LOADING;
 }
@@ -431,14 +430,14 @@ void bind_character_preview_models(const CharacterPreviewModels *models) {
     }
 }
 
-void load_creation_shape_rel(TCMCharacter *character) {
+void TCMCharacter::load_creation_shape_rel() {
     s32 rc;
-    character->shape_rel = alloc(TCMCharacter::SHAPE_REL_BUFFER_SIZE);
+    shape_rel = alloc(SHAPE_REL_BUFFER_SIZE);
     rc = request_file_read(chara_select_creation_shape_rel_files[character_display_index(creation_player_character)],
-                           character->shape_rel, &character->shape_rel_ready, NULL);
-    character->shape_rel_size = rc;
+                           shape_rel, &shape_rel_ready, NULL);
+    shape_rel_size = rc;
     if (rc >= 0) {
-        if (character->shape_rel_size > TCMCharacter::SHAPE_REL_BUFFER_SIZE) {
+        if (shape_rel_size > SHAPE_REL_BUFFER_SIZE) {
             return;
         }
     }

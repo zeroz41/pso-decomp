@@ -160,6 +160,8 @@ struct TItemWeapon : public TItemEquipBase {
     // get_joint_position of gun_point_joint, where shots start.
     void get_gun_point(Vec *out);
     void sample_dual_muzzles(Vec *primary, Vec *secondary);
+    u32 pack_weapon_trail_color();
+    void set_weapon_trail_joints(s32 trail, s32 start_joint, s32 end_joint);
 
     TItemEffectWeapon *trails[4];
     s8 trail_start_joints[4]; // set_weapon_trail_joints
@@ -210,7 +212,6 @@ LAYOUT_ASSERT(WeaponShotCallbackOffset, offsetof(TItemWeapon, shot_callback) == 
 LAYOUT_ASSERT(WeaponGunPointOffset, offsetof(TItemWeapon, gun_point_joint) == 0x1CE);
 LAYOUT_ASSERT(WeaponHitCallbackOffset, offsetof(TItemWeapon, hit_callback) == 0x1F4);
 LAYOUT_ASSERT(WeaponBaseSize, sizeof(TItemWeapon) == 0x1F8);
-void set_weapon_trail_joints(TItemWeapon *weapon, s32 trail, s32 start_joint, s32 end_joint);
 void increment_model_node_counter(void);
 // weapon_factory_table's entry for weapons without a class of their own.
 TItem *create_common_weapon(TItemData *item);

@@ -215,9 +215,9 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
                 prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];
                 if (is_tower_variant()) {
-                    setup_attack_at_owner(this, &prm);
+                    setup_attack_at_owner(&prm);
                 } else {
-                    setup_attack_at_owner(this, &enemy_dd_attack_param_block);
+                    setup_attack_at_owner(&enemy_dd_attack_param_block);
                 }
             }
             play_sound_effect(remap_sound_for_variant(0x4003A311), &position, 0, 0);

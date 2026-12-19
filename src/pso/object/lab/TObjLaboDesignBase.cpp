@@ -148,7 +148,7 @@ TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data,
     apply_object_set_data(set_data);
     this->design = design_id;
     model_resource = get_labo_design_object(this->design);
-    init_collision_body_parts(this, get_labo_design_entry(this->design), 1);
+    init_collision_body_parts(get_labo_design_entry(this->design), 1);
     register_object_by_id();
     view_depth = 400.0f;
     view_radius = 50.0f;
@@ -169,7 +169,7 @@ TObjLaboDesignBase::~TObjLaboDesignBase() {
         map_csn = 0;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjLaboDesignBase::run_task() {}

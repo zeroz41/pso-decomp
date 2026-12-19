@@ -198,7 +198,7 @@ void TObjEneRe4Sorcerer::load_resources() {
 }
 
 TObjEnemy *TObjEneRe4Sorcerer::create(EnemyPlacement *set_data) {
-    return new TObjEneRe4Sorcerer((TObject *)tl_04, set_data);
+    return new TObjEneRe4Sorcerer(tl_04, set_data);
 }
 
 void TObjEneRe4Sorcerer::free_bits() {
@@ -282,7 +282,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
         }
         bit_ids[i] = NO_ENTITY_ID;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe4Sorcerer::run_task() {
@@ -439,7 +439,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
 }
 
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
-    if (tick_period_counter(this, &acquire_counter, 30) != 0) {
+    if (tick_period_counter(&acquire_counter, 30) != 0) {
         return select_attack_target(ranger_range_sq, range_sq);
     }
     if (enemy_has_live_target() != 0) {

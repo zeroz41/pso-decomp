@@ -86,7 +86,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "ArrayCount.h"
 #include "fused.h"
 
-s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {
+s32 TObjEneDD::tick_period_counter(s32 *counter, s32 limit) {
     s32 count;
     count = *counter;
     if (count >= limit) {
@@ -606,7 +606,7 @@ void TObjEneDD::clear_active_flags() {
 }
 
 void TObjEneDD::init_model(CollisionBody *bodies, s32 count) {
-    init_collision_body_parts(this, bodies, count);
+    init_collision_body_parts(bodies, count);
     transform_part_positions();
 }
 
@@ -661,7 +661,7 @@ void TObjEneDD::update_body_colliders() {}
 void TObjEneDD::check_collisions() {
     this->update_body_colliders();
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
 }
 
 s32 TObjEneDD::has_body_contact() {
@@ -764,8 +764,8 @@ void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
     setup_instance(owner, pos, params, NULL);
 }
 
-void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
-    TObjEneDD::setup_instance(owner, &owner->position, params, NULL);
+void TObjEneDD::setup_attack_at_owner(DragonAttackParams *params) {
+    setup_instance(this, &position, params, NULL);
 }
 
 void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {
@@ -1133,7 +1133,7 @@ s32 TObjEneDD_ST::select_nearest_target(f32 distance) {
 
 s32 TObjEneDD_ST::enemy_tick_target_acquisition(s32 *counter, s32 limit, f32 range) {
     s32 has_target;
-    if (tick_period_counter(this, counter, limit) != 0) {
+    if (tick_period_counter(counter, limit) != 0) {
         has_target = this->acquire_target(range);
     } else {
         has_target = enemy_has_live_target();
@@ -1165,7 +1165,7 @@ void TObjEneDD_ST::enemy_init_validate_period(s32 period) {
 }
 
 s32 TObjEneDD_ST::enemy_validate_retained_target() {
-    if (tick_period_counter(this, &this->validate_counter, this->validate_period) != 0) {
+    if (tick_period_counter(&this->validate_counter, this->validate_period) != 0) {
         if (is_target_unobstructed_from(this->current_target) != 0) {
             return 1;
         }

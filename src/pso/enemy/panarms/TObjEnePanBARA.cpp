@@ -144,19 +144,19 @@ TObjMotionAction *panbara_motion_params_by_half[2] = { panbara_pal_motion_params
 
 s32 panarms_turn_delta_table[2] = { ANGLE_DEGREES(90), -ANGLE_DEGREES(90) };
 
-TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) {
-    return new TObjEnePanBARA(new TObjControl(tl_04), setData, index);
+TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *set_data, s32 index) {
+    return new TObjEnePanBARA(new TObjControl(tl_04), set_data, index);
 }
 
 #include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
 #include "fused.h"
 
-TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index) : TObjEnemy(parent) {
+TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 index) : TObjEnemy(parent) {
     s32 i;
 
     m_name = pan_bara_name;
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
-    apply_set_data(setData);
+    apply_set_data(set_data);
     // The statements of TObjEnemy::clear_lobby_object_state, expanded here.
     EnemyStateRecord objectState;
     if (this->exchange_object_state(&objectState, 1) != 0) {
@@ -168,7 +168,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     texlist = get_bml_texlist(panarms_entry_params_resource, panbara_model_index_by_half[half_index]);
     model = get_bml_model(panarms_entry_params_resource, panbara_model_index_by_half[half_index]);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    collision_body_parts = init_collision_body_parts(this, panbara_collision_body, 1);
+    collision_body_parts = init_collision_body_parts(panbara_collision_body, 1);
     set_action_table(panbara_motion_params_by_half[half_index]);
     set_motion_list(panarms_entry_params_resource->motions);
     set_animation(0);
@@ -233,7 +233,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
 }
 
 TObjEnePanBARA::~TObjEnePanBARA() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collision_body_parts = NULL;
     ModelNodePositionCapture::destroy(node_capture);
 }
@@ -356,7 +356,7 @@ void TObjEnePanBARA::update_linked_effect() {
     s32 tilt_z;
 
     VecCopy(&shadow_position, &draw_callback_position);
-    if (project_actor_to_ground(this, &shadow_position, &ground_normal) != 0) {
+    if (project_actor_to_ground(&shadow_position, &ground_normal) != 0) {
         push_matrix();
         shadow_position.y += 0.2f;
         post_translate_matrix(&shadow_position.x);
@@ -519,7 +519,7 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
         VecCopy(&p, &position);
         vec3_add_to(&p, &dir);
         p.y += 10.0f;
-        if (project_actor_to_ground(this, &p, 0) != 0 && csnLookAt(&position, &p) == NULL) {
+        if (project_actor_to_ground(&p, 0) != 0 && csnLookAt(&position, &p) == NULL) {
             VecCopy(&prev_position, &position);
             VecCopy(&position, &p);
             update_collisions();
@@ -550,8 +550,7 @@ s32 TObjEnePanBARA::find_target_in_front() {
         return (u8)ret;
     } else {
         ret = !partner->is_chasing_or_attacking() &&
-              (target_id = find_nearest_visible_player(this, &direction, panbara_target_range[half_index])) !=
-                  NO_ENTITY_ID &&
+              (target_id = find_nearest_visible_player(&direction, panbara_target_range[half_index])) != NO_ENTITY_ID &&
               angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z))) < 0x400;
         return (u8)ret;
     }
@@ -669,7 +668,7 @@ void TObjEnePanBARA::update_wait() {
         set_state(STATE_MOVE_TO_PARTNER);
         return;
     }
-    idx = find_nearest_visible_player(this, &v, 500.0f);
+    idx = find_nearest_visible_player(&v, 500.0f);
     ok = 0;
     if (idx != NO_ENTITY_ID) {
         angle = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
@@ -864,7 +863,7 @@ void TObjEnePanBARA::enter_dead() {
     refresh_lobby_state();
     motion = 7;
     this->motion_flags &= ~MOTION_NO_BLEND;
-    if (find_nearest_visible_player(this, &v, 500.0f) != NO_ENTITY_ID) {
+    if (find_nearest_visible_player(&v, 500.0f) != NO_ENTITY_ID) {
         if (__fmadds(v.x, sin_table_lookup(this->rotation.y), v.z * cos_table_lookup(this->rotation.y)) < 0.0f) {
             motion = 6;
         }
@@ -1225,7 +1224,7 @@ void TObjEnePanarms::spawn_npc_pair() {
 int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
     this->actorFlags |= ACTOR_FLAG_HIDDEN;
-    target_id = find_nearest_hittable_enemy(this, direction, range);
+    target_id = find_nearest_hittable_enemy(direction, range);
     this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }

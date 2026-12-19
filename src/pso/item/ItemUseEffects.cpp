@@ -41,11 +41,11 @@ void TItemToolUseEffect::send_nearby_players() {
 }
 
 void TItemToolUseEffect::restore_tp() {
-    add_actor_tp(owner, owner->get_tpmax());
+    owner->add_actor_tp(owner->get_tpmax());
 }
 
 void TItemToolUseEffect::restore_hp() {
-    add_actor_hp(owner, owner->get_hpmax());
+    owner->add_actor_hp(owner->get_hpmax());
 }
 
 void TItemToolUseEffect::inflict_poison() {

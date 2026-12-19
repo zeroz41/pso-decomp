@@ -863,7 +863,7 @@ void TChallenge::update_quest_challenge_state() {
         }
         if ((quest_send_timer <= 0 || n != CHALLENGE_RECORD_WINDOW_CLOSED) &&
             n != challenge_mode_state.record_window_mode) {
-            send_challenge_with_value(this, n);
+            send_6x8A_show_challenge_time_records_window(n);
         }
     }
 }

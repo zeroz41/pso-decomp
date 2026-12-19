@@ -39,7 +39,7 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     meseta = this->get_meseta_value();
     a = (TWindowItemString *)get_array_entry(0);
     b = static_cast<TWindowItemNumberAdjust *>(get_array_entry(1));
-    set_text_entry_string(a, str, 0);
+    a->set_text_entry_string(str, 0);
     b->set_all_values(meseta);
     target_size[0] = 10.0f + b->x;
     save_position();

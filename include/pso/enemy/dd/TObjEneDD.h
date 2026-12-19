@@ -137,6 +137,8 @@ struct TObjEneDD : public TObjEnemy {
     void debug_effect_hook(int id);
     void debug_effect_hook_scaled(s32 id, f32 scale);
     void enemy_death_stub();
+    s32 tick_period_counter(s32 *counter, s32 limit);
+    void setup_attack_at_owner(DragonAttackParams *params);
 
     s32 previous_mode;         // mode when the last state handler finished; has_action_state_changed tests for a change
     s32 next_mode;             // mode a finished action hands back to (transition_enemy_state(next_mode))
@@ -161,7 +163,6 @@ s32 is_player_entity_id(u16 id);
 int is_enemy_entity_id(u16 id);
 s32 pack_debug_text_position(s32 x, s32 y);
 void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance);
-void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params);
 // The class flags of a target that is a player.
 int is_target_android(TObjAction *target);
 int is_target_ranger(TObjAction *target);
@@ -170,7 +171,6 @@ void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src);
 void set_collider_contact_high(CollisionBody *body);
 void set_collider_contact_low(CollisionBody *body);
 void update_collider_contact_by_height(CollisionBody *body, f32 height);
-s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit);
 
 // The far (310) and near (155) depths the enemies' render() hands classify_actor_view_detail.
 extern const f32 view_detail_far_depth;

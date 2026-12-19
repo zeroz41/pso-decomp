@@ -171,7 +171,7 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &dolmolm_collision_bodies[variant], 1);
+    init_collision_body_parts(&dolmolm_collision_bodies[variant], 1);
     bind_enemy_combat_stats(dolm_olm_stats_params[variant], dolm_olm_attack_params[variant],
                             dolm_olm_resistance_params[variant]);
     movementParameters = &dolmolm_movement_params[variant];
@@ -223,7 +223,7 @@ TObjEneDolmOlm::~TObjEneDolmOlm() {
         }
     }
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneDolmOlm::load_shared_resources() {
@@ -524,7 +524,7 @@ void TObjEneDolmOlm::update_retreat() {
 
     switch (phase) {
     case RETREAT_PHASE_START:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         advance_animation();
         phase = RETREAT_PHASE_RETREAT;
         requested_action = 2;
@@ -547,15 +547,15 @@ void TObjEneDolmOlm::update_retreat() {
             advance_animation();
             play_sound_effect(remap_sound_for_area(0x4003B205), &position, 0, 0);
             if (horizontal_distance_squared(&move_destination, &position) < 0.00001f || is_actor_cadence_frame(30)) {
-                if (select_enemy_destination(this, v, 1) != 0) {
-                    copy_position_if_valid(this, body_center);
+                if (select_enemy_destination(v, 1) != 0) {
+                    copy_position_if_valid(body_center);
                 }
             }
             f = 4.0f * move_speed;
             if (check_path_ahead(rotation.y + ANGLE_DEGREES(180), f) == 0) {
                 enemy_turn_toward_dest(movementParameters->turn_speed);
                 enemy_set_heading_velocity(f, this, rotation.y + ANGLE_DEGREES(180));
-                move_with_wall_slide(this);
+                move_with_wall_slide();
                 retreat_distance += f;
                 if (retreat_distance >= 50.0f) {
                     phase = RETREAT_PHASE_DONE;
@@ -637,7 +637,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 phase = 1;
             }
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case 1:
         if (target != 0) {
@@ -654,10 +654,10 @@ void TObjEneDolmOlm::update_special_attack() {
         } else {
             requested_action = phase = 2;
         }
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     case 3:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (target != 0) {
             Vec v;
             s32 a;
@@ -685,7 +685,7 @@ void TObjEneDolmOlm::update_special_attack() {
         }
         break;
     case 2:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         actorFlags &= ~0x200000;
         mode = MODE_APPROACH;
         phase = 1;
@@ -856,7 +856,7 @@ s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
 
     pop_matrices(1);
     vec3_add_to(&stack, &body_center);
-    return check_path_obstructed(this, &stack);
+    return check_path_obstructed(&stack);
 }
 
 void TObjEneDolmOlm::apply_variant() {

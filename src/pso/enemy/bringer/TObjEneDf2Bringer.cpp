@@ -315,7 +315,7 @@ TObjEneDf2Bringer::~TObjEneDf2Bringer() {
     this->attack_history = NULL;
     delete this->collider;
     this->collider = NULL;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneDf2Bringer::run_task() {
@@ -408,7 +408,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     hit = 0;
     clear_hit_actors();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {

@@ -66,10 +66,9 @@ public:
     int is_mode_bit4();
     int is_open();
     static struct SymbolChatPreset *open_symbol_chat(s32 *index);
+    void consume_active_flag();
+    void consume_input_active_flag();
 };
-
-void consume_input_active_flag(TWindowChat *chat);
-void consume_active_flag(TWindowChat *chat);
 
 #include <stddef.h>
 LAYOUT_ASSERT(ChatBaseSize, sizeof(TObject) == 0x1C);

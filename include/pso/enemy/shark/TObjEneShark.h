@@ -24,9 +24,9 @@ public:
         SUBTYPE_GUIL_SHARK = 2,
     };
 
-    TObjEneShark(TObject *parent, EnemyPlacement *setData);
+    TObjEneShark(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneShark();
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_resources();
     virtual void render();

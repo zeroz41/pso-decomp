@@ -31,6 +31,7 @@ public:
     void deliver_photon_blast_results_animated();
     void deliver_photon_blast_results_delayed();
     virtual void run_task();
+    void apply_photon_blast_action_hold(s32 duration, s32 owner_client_id);
 
     TObject *summon;
     s32 summon_index;

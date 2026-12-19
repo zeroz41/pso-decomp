@@ -1184,7 +1184,7 @@ void TWindowHelpItem::show_item_description() {
     m_callback = &TWindowHelpItem::idle_update;
     e = (TWindowItemString *)this->get_array_entry(0);
     this->format_description_with_price();
-    set_text_entry_string(e, get_shared_text_buffer(), 0x20);
+    e->set_text_entry_string(get_shared_text_buffer(), 0x20);
     e->reveal_all();
     e2 = (TWindowItemRare *)this->get_array_entry(1);
     e2->stars = (u8)active_item->calc_display_grade();
@@ -1209,7 +1209,7 @@ void TWindowHelpItem::update_tech_disk_details() {
         if (current_language == LANGUAGE_JAPANESE) {
             text_builder_append(get_help_text_string(active_item->data1.data_u8[4]));
         }
-        set_text_entry_string(e0, get_shared_text_buffer(), 0x20);
+        e0->set_text_entry_string(get_shared_text_buffer(), 0x20);
         e0->reveal_all();
         e1 = (TWindowItemTexture *)this->get_array_entry(1);
         e2 = (TWindowItemString *)this->get_array_entry(2);
@@ -1266,7 +1266,7 @@ void TWindowHelpItem::init_text(const char *str) {
     init_window_layout_entries(&this->entry_list, &TWindowHelpItem::description_text_layout, this->client_index);
     m_callback = &TWindowHelpItem::idle_update;
     e = (TWindowItemString *)this->get_array_entry(0);
-    set_text_entry_string(e, str, 0x20);
+    e->set_text_entry_string(str, 0x20);
     e->reveal_all();
 }
 

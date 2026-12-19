@@ -21,7 +21,6 @@ s32 motion_trail_node_index;
 const s32 *sample_node_indices;
 const Vec *boss4_type3_motion_trail_points;
 extern Vec default_trail_point;
-s32 transform_motion_node_points(SampledMotionPoints *sampled_motion_points, NJS_OBJECT *node, s32 idx);
 
 extern Vec TObjEneMe3ShinowaMirage_motion_trail_points[2];
 extern s32 trail_node_indices[3];
@@ -71,7 +70,7 @@ void SampledMotionPoints::sample(NJS_OBJECT *model, NJS_MOTION *motion, const s3
         motion_trail_node_index = 0;
         set_matrix_identity(0);
         bind_motion_context(motion, f);
-        transform_motion_node_points(this, model, 0);
+        transform_motion_node_points(model, 0);
         f += step;
     }
     pop_matrix();
@@ -93,7 +92,7 @@ void SampledMotionPoints::sample_node_offsets(NJS_OBJECT *model, NJS_MOTION *mot
     sample(model, motion, trail_node_indices, TObjEneMe3ShinowaMirage_motion_trail_points);
 }
 
-s32 transform_motion_node_points(SampledMotionPoints *sampled_motion_points, NJS_OBJECT *node, s32 idx) {
+s32 SampledMotionPoints::transform_motion_node_points(NJS_OBJECT *node, s32 idx) {
     u32 flags;
     do {
         push_matrix();
@@ -110,7 +109,7 @@ s32 transform_motion_node_points(SampledMotionPoints *sampled_motion_points, NJS
         }
         idx++;
         if (!(flags & 0x10)) {
-            idx = transform_motion_node_points(sampled_motion_points, node->child, idx);
+            idx = transform_motion_node_points(node->child, idx);
         }
         pop_matrix();
         node = node->sibling;

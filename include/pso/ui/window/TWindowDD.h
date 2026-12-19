@@ -305,6 +305,10 @@ struct TWindowDD : public TObject {
     s32 is_word_select_cancel_input();
     s32 update_numeric_parameter_input();
     void finish_word_select();
+    s32 get_entry_value_by_language(u32 state, s32 entry_id, s32 value_index);
+    // The confirm handler's lookups for the chosen word id: its next state and its message type.
+    word_select_state get_word_next_state(s32 id);
+    word_select_message_type get_word_message_type(s16 id);
 };
 
 #include <stddef.h>
@@ -313,7 +317,6 @@ LAYOUT_ASSERT(WindowListCountOffset, offsetof(TWindowDDValueList, count) == 4);
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask);
 void measure_message_text_width_default(TWindowItemString *entry);
-s32 get_entry_value_by_language(TWindowDD *window, u32 state, s32 entry_id, s32 value_index);
 void load_word_select_data(void);
 void clear_window_dd_nodes(void);
 void ws_data_load(void);
@@ -408,9 +411,6 @@ extern const s32 list_all_form_id_count;
 extern const s32 answer_form_id_count;
 
 s32 get_word_select_type_state(word_select_form_column column, s32 word);
-// The confirm handler's lookups for the chosen word id: its next state and its message type.
-word_select_state get_word_next_state(TWindowDD *window, s32 id);
-word_select_message_type get_word_message_type(TWindowDD *window, s16 id);
 // Moves id to the front of the recent word-select ids.
 void push_recent_id(s16 id);
 // Upper bounds of the numeric word-select entries, indexed by TWindowDD::classify_id.

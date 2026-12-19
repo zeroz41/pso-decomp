@@ -341,7 +341,7 @@ TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set
     : TODoorFourLightBase(parent, set_data) {
     s32 i;
     m_name = door_four_light_seabed_class_name;
-    init_collision_body_parts(this, labo_door_collision_body_parts, 1);
+    init_collision_body_parts(labo_door_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     model = get_bml_model(door_labo_bml_resource, 0);
@@ -359,7 +359,7 @@ TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set
 
 TODoorFourLightSeabed::~TODoorFourLightSeabed() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 NJS_TEXLIST *TODoorFourLightSeabed::get_unlit_textures() {
@@ -410,7 +410,7 @@ TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *s
     : TODoorFourLightBase(parent, set_data) {
     s32 i;
     m_name = odoor_four_light_seabed_u_class_name;
-    init_collision_body_parts(this, labo_door_collision_body_parts, 1);
+    init_collision_body_parts(labo_door_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     model = get_bml_model(seabed_four_light_door_bml_resource, 0);
@@ -428,7 +428,7 @@ TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *s
 
 TODoorFourLightSeabedU::~TODoorFourLightSeabedU() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 NJS_TEXLIST *TODoorFourLightSeabedU::get_unlit_textures() {
@@ -471,7 +471,7 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
     s32 i;
 
     m_name = odoor_labo_class_name;
-    init_collision_body_parts(this, labo_door_collision_body_parts, 1);
+    init_collision_body_parts(labo_door_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_model_by_type();
@@ -490,7 +490,7 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
 
 TODoorLabo::~TODoorLabo() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 NJS_TEXLIST *TODoorLabo::get_unlit_textures() {
@@ -541,7 +541,7 @@ const char *door_labo_normal_class_name = "TODoorLaboNormal";
 TODoorLaboNormal::TODoorLaboNormal(TObject *parent, ObjectSetData *set_data) : TODoorFourLightBase(parent, set_data) {
     s32 i;
     m_name = door_labo_normal_class_name;
-    init_collision_body_parts(this, labo_door_collision_body_parts, 1);
+    init_collision_body_parts(labo_door_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     load_model();
@@ -562,7 +562,7 @@ TODoorLaboNormal::TODoorLaboNormal(TObject *parent, ObjectSetData *set_data) : T
 
 TODoorLaboNormal::~TODoorLaboNormal() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 NJS_TEXLIST *TODoorLaboNormal::get_unlit_textures() {

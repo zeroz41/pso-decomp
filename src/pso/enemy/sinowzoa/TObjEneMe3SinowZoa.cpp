@@ -323,7 +323,7 @@ TObjEneMe3SinowZoa::~TObjEneMe3SinowZoa() {
         owned_objects[1]->queue_destruction();
         owned_objects[1] = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe3SinowZoa::run_task() {
@@ -474,7 +474,7 @@ s32 TObjEneMe3SinowZoa::check_body_collision_at(s32 angle, f32 distance) {
     body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     res = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     copy_collision_body(body, &sinow_zoa_collision_parts);
@@ -583,7 +583,7 @@ void TObjEneMe3SinowZoa::update_distance_state() {
 void TObjEneMe3SinowZoa::check_collisions() {
     update_body_colliders();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     update_object_contact_flags();
 }
 
@@ -1947,17 +1947,17 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
 }
 
 inline s32 TObjEneMe3SinowZoa::approach_destination() {
-    copy_position_if_valid(this, this->body_center);
+    copy_position_if_valid(this->body_center);
     this->body_center.y += 5.0f;
     return enemy_turn_toward_dest(this->movementParameters->turn_speed);
 }
 
 inline s32 TObjEneMe3SinowZoa::seek_destination(Vec *diff) {
     s32 angle;
-    if (select_enemy_destination(this, this->destination, 1) != 0) {
+    if (select_enemy_destination(this->destination, 1) != 0) {
         angle = approach_destination();
         enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
     } else {
         VecCopy(diff, &this->destination);
         subtract_vector(diff, &this->body_center);

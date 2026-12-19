@@ -240,7 +240,7 @@ void TOContainerAncient::free_resources() {
 TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     mode = MODE_INTACT;
     actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
+    init_collision_body_parts(&container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -251,7 +251,7 @@ TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjCo
 
 TOContainerAncientItem::~TOContainerAncientItem() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOContainerAncientItem::update_state() {
@@ -396,7 +396,7 @@ TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObj
     m_name = container_ancient_enemy_name;
     mode = MODE_INTACT;
     actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
+    init_collision_body_parts(&container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -407,7 +407,7 @@ TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObj
 
 TOContainerAncientEnemy::~TOContainerAncientEnemy() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOContainerAncientEnemy::update_state() {

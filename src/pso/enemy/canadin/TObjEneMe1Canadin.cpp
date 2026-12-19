@@ -295,7 +295,7 @@ TObjEneMe1Canadin::~TObjEneMe1Canadin() {
     }
     eff_light->queue_destruction();
     eff_light = NULL;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe1Canadin::run_task() {
@@ -1586,7 +1586,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
             DragonAttackParams c = canadin_self_destruct_attack_params;
             TObjEneMe1CanadinParams *t = this->kind_params;
             c.attack.power = t->self_destruct_power;
-            setup_attack_at_owner(this, &c);
+            setup_attack_at_owner(&c);
             this->status_flags |= 0x800000;
         }
         if (this->stage % 10 < 5) {

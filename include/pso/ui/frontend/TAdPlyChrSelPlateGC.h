@@ -20,6 +20,8 @@ public:
     s32 is_plate_faded_in(s32 i);
     void reset_selection_slots();
     void push_plate_position(const CharacterSlotPosition *position);
+    // Draws one plate quad of `plate`'s size at `pos` in `color`, `depth` steps in front.
+    void draw_selection_plate(NJS_POINT2 *pos, NJS_COLOR color, u32 depth);
 
     NJS_POINT2 plate_pos[32]; // 0x1C: top-left corner of each plate (inferred)
     NJS_POINT2 target_pos[32];
@@ -53,9 +55,6 @@ struct ChrSelPlateLayout {
 };
 
 LAYOUT_ASSERT(ChrSelPlateLayout_size, sizeof(ChrSelPlateLayout) == 0x10);
-
-// Draws one plate quad of `plate`'s size at `pos` in `color`, `depth` steps in front.
-void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth);
 
 // The original loop advances one word through three separate arrays in the plate.
 struct SelectionPlateInit {

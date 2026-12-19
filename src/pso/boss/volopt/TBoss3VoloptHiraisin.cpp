@@ -92,7 +92,7 @@ void TBoss3VoloptHiraisin::init_params() {
     motion_list = volopt_hiraisin_resources->motions;
     action_table = volopt_hiraisin_motions;
     set_action_table(action_table);
-    init_collision_body_parts(this, volopt_hiraisin_body_parts, 1);
+    init_collision_body_parts(volopt_hiraisin_body_parts, 1);
     variant = 0;
     movementParameters = &volopt_hiraisin_movement;
     recalc_combat_stats(volopt_hiraisin_stats_params, volopt_hiraisin_attack_params, volopt_hiraisin_resistance_params,
@@ -113,7 +113,7 @@ void TBoss3VoloptHiraisin::init_params() {
 }
 
 TBoss3VoloptHiraisin::~TBoss3VoloptHiraisin() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEnemy *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {

@@ -715,7 +715,7 @@ void TObjDFHorming::run_task() {
     velocity.z *= speed;
     vec3_add_to(&body_center, &velocity);
     {
-        s32 id = find_nearest_visible_player(this, NULL, 7.5f);
+        s32 id = find_nearest_visible_player(NULL, 7.5f);
         if (id != NO_ENTITY_ID && (p = get_player_by_client_id(id)) != NULL) {
             if (is_boss_active()) {
                 s.kind = ATTACK_KIND_PHYSICAL;

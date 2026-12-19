@@ -46,7 +46,7 @@ TOKeyAncient01::TOKeyAncient01(TObject *parent, ObjectSetData *set_data) : TOKey
     motion = key_ancient01_shared_resource_object->motions[0].motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.99f;
-    init_collision_body_parts(this, key_ancient01_collision_body, 1);
+    init_collision_body_parts(key_ancient01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     view_range = 400.0f;
@@ -60,7 +60,7 @@ TOKeyAncient01::TOKeyAncient01(TObject *parent, ObjectSetData *set_data) : TOKey
 
 TOKeyAncient01::~TOKeyAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOKeyAncient01::load_resources() {

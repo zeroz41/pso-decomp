@@ -825,7 +825,7 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         tentacles[i] = NULL;
     }
     delete[] tentacle_matrices;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (instance == this) {
         instance = NULL;
     }
@@ -3679,15 +3679,15 @@ void derolle_capture_node_points(NJS_OBJECT *) {
     derolle_capture_node_index += 1;
 }
 
-void derolle_begin_node_capture(TBoss2DeRolLe *boss) {
+void TBoss2DeRolLe::derolle_begin_node_capture() {
     derolle_capture_node_index = 0;
-    copy_argb(&derolle_capture_color, &boss->body_color);
-    derolle_capture_flags = boss->state_flags;
+    copy_argb(&derolle_capture_color, &body_color);
+    derolle_capture_flags = state_flags;
     derolle_capture_position_index = 0;
-    derolle_capture_positions = boss->node_positions;
-    derolle_capture_tentacle_matrices = boss->tentacle_matrices;
-    derolle_capture_node_matrices = boss->node_matrices;
-    derolle_capture_part_points = boss->part_points;
+    derolle_capture_positions = node_positions;
+    derolle_capture_tentacle_matrices = tentacle_matrices;
+    derolle_capture_node_matrices = node_matrices;
+    derolle_capture_part_points = part_points;
 }
 
 void copy_argb(NJS_ARGB *dst, NJS_ARGB *src) {
@@ -3731,7 +3731,7 @@ void TBoss2DeRolLe::render() {
     } else {
         derolle_breakup_node->child = derolle_breakup_node_child;
     }
-    derolle_begin_node_capture(this);
+    derolle_begin_node_capture();
     set_texture_list(texlist);
     set_chunk_model_node_callback(derolle_capture_node_points);
     {
@@ -3833,7 +3833,7 @@ void TBoss2DeRolLe::render_body() {
             frame = motion->nbFrame;
         }
     }
-    derolle_begin_node_capture(this);
+    derolle_begin_node_capture();
     set_chunk_model_node_callback(derolle_capture_node_points);
     set_texture_list(this->texlist);
     draw_model_motion(model, motion, frame);

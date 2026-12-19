@@ -142,7 +142,7 @@ void TItemDownHP::advance_timer() {
 void TItemDownHP::apply_effect() {
     if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
         !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        subtract_actor_hp(this->player, 1);
+        this->player->subtract_actor_hp(1);
     }
 }
 
@@ -161,13 +161,13 @@ void TItemDownTP::apply_effect() {
 
 void TItemUpHP::apply_effect() {
     if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        add_actor_hp(this->player, 1);
+        this->player->add_actor_hp(1);
     }
 }
 
 void TItemUpTP::apply_effect() {
     if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        add_actor_tp(this->player, 1);
+        this->player->add_actor_tp(1);
     }
 }
 

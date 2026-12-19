@@ -44,7 +44,7 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
     text_style = style;
     entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
-        set_text_entry_string(entry, str, 0x80);
+        entry->set_text_entry_string(str, 0x80);
         entry->x = 0.0f;
         entry->y = 0.0f;
         measure_message_text_width_default(entry);
@@ -61,7 +61,7 @@ TWindowDD_WS_String::~TWindowDD_WS_String() {}
 void TWindowDD_WS_String::set_first_entry_text(const char *str) {
     TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
-        set_text_entry_string(entry, str, 0x80);
+        entry->set_text_entry_string(str, 0x80);
     }
 }
 

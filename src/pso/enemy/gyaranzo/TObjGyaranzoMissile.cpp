@@ -47,7 +47,7 @@ static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { ATTAC
 TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target)
     : TObjColli(tl_04) {
     m_name = gyaranzo_missile_class_name;
-    init_collision_body_parts(this, &gyaranzo_missile_collision_body, 1);
+    init_collision_body_parts(&gyaranzo_missile_collision_body, 1);
     bodies->radius = 4.0f;
     VecCopy(&position, launch->position);
     target_id = target;
@@ -70,7 +70,7 @@ TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissile
 }
 
 TObjGyaranzoMissile::~TObjGyaranzoMissile() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjGyaranzoMissile::run_task() {
@@ -96,12 +96,12 @@ void TObjGyaranzoMissile::run_task() {
             return;
         }
         Vec ground = position;
-        if (project_actor_to_ground(this, &ground, 0) == 1) {
+        if (project_actor_to_ground(&ground, 0) == 1) {
             if (position.y - ground.y < 22.0f) {
                 bodies->flags |= COLLISION_BODY_LOW;
                 bodies->flags &= ~COLLISION_BODY_HIGH;
                 check_player_collisions();
-                check_enemy_body_collisions(this);
+                check_enemy_body_collisions();
                 if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
                     explode();
                     return;
@@ -137,7 +137,7 @@ void TObjGyaranzoMissile::explode() {
     bodies->radius = 6.0f;
     clear_hit_actors();
     check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_hit_actor(i);

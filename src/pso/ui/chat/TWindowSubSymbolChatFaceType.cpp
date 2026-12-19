@@ -87,7 +87,7 @@ void TWindowSubSymbolChatFaceType::render() {
     WindowDrawContext *context = draw_default_entry();
     update_parts_entries();
     draw_window_frame(context);
-    draw_face_selection(this, context);
+    draw_face_selection(context);
     status_disp->render(context);
     draw_visible_window_entries(this, &entry_list, context);
 }
@@ -100,12 +100,12 @@ void TWindowSubSymbolChatFaceType::update_parts_entries() {
     }
 }
 
-void draw_face_selection(TWindowSubSymbolChatFaceType *window, WindowDrawContext *context) {
+void TWindowSubSymbolChatFaceType::draw_face_selection(WindowDrawContext *context) {
     int entry_index;
     TWindowItemTexture *face;
     NJS_POINT2 corner;
-    entry_index = window->get_face_index();
-    face = (TWindowItemTexture *)window->get_array_entry(entry_index);
+    entry_index = get_face_index();
+    face = (TWindowItemTexture *)get_array_entry(entry_index);
     corner.x = face->x - 3.0f;
     corner.y = face->y - 3.0f;
     draw_selection_corners(context, (f32 *)&corner, 66.0f, 0.3f);

@@ -1522,7 +1522,7 @@ struct G_ShieldAttack_6x4A : game_subcommand {
 
 LAYOUT_ASSERT(G_ShieldAttack_6x4ASize, sizeof(G_ShieldAttack_6x4A) == 0x4);
 
-// 6x8A: Shows the challenge mode time records window. Sent by send_challenge_with_value;
+// 6x8A: Shows the challenge mode time records window. Sent by send_6x8A_show_challenge_time_records_window;
 // received by handle_6x8A_show_challenge_time_records_window. Size checked: build_6x8A_packet sets
 // the header size to 2 words.
 struct G_ShowChallengeTimeRecordsWindow_6x8A : game_subcommand {

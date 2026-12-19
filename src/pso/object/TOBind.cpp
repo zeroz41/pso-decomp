@@ -50,7 +50,7 @@ TOBind::TOBind(ObjectSetData *set_data) : TObjColli(tl_05) {
     motion_frame = 0.0f;
     motion_end_frame = static_cast<f32>(motion->nbFrame) - 1.0f;
     motion_step = 1.0f;
-    init_collision_body_parts(this, bind_collision_body_parts, 2);
+    init_collision_body_parts(bind_collision_body_parts, 2);
     refresh_collision_body_centers(this);
     register_object_by_id();
     actorFlags |= ACTOR_FLAG_OBJECT;
@@ -64,7 +64,7 @@ TOBind::TOBind(ObjectSetData *set_data) : TObjColli(tl_05) {
 
 TOBind::~TOBind() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOBind::load_static_resource() {

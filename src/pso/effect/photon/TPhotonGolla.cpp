@@ -67,7 +67,7 @@ TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBase() {
     blast_kind = 2;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
-    init_collision_body_parts(this, golla_collision_bodies, 1);
+    init_collision_body_parts(golla_collision_bodies, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     target = NULL;
@@ -137,7 +137,7 @@ TPhotonGolla::~TPhotonGolla() {
     update_if_active();
     free_photon();
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TPhotonGolla::run_task() {

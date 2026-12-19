@@ -65,7 +65,7 @@ void TObjEneDarkGunCenter::run_task() {
     switch (state) {
     case STATE_SEARCH:
         if (is_actor_cadence_frame(30)) {
-            id = find_nearest_visible_player(this, NULL, 1000.0f);
+            id = find_nearest_visible_player(NULL, 1000.0f);
             if (id != NO_ENTITY_ID) {
                 target = get_player_by_client_id(id);
                 ang = (s32)(RADIANS_TO_ANGLE *
@@ -100,7 +100,7 @@ void TObjEneDarkGunCenter::run_task() {
         }
         break;
     case STATE_SELECT:
-        if (find_nearest_visible_player(this, NULL, 1000.0f) != NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 1000.0f) != NO_ENTITY_ID) {
             move_gunners();
             select_death_gunner();
         } else {

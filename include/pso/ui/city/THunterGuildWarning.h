@@ -41,6 +41,7 @@ public:
     static party_not_ready_reason_id get_party_not_ready_reason(u16 client_id);
     void close_windows();
     void open_warning_windows(s32 unused);
+    void clear_windows();
 
     hunter_guild_warning_mode_id mode; // 0x1C
     s32 timer;                         // 0x20: frames left before the task destroys itself
@@ -49,7 +50,6 @@ public:
 
 void update_hunter_guild_phase();
 
-void clear_windows(THunterGuildWarning *warning);
 void clear_guild_warning_on_guild_exit(void);
 void clear_guild_warning_on_quest_exit(void);
 

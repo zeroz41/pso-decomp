@@ -9,8 +9,8 @@ class AreaAttackHistory;
 
 class TObjEneDD_Damage : public TObjColli {
 public:
-    TObjEneDD_Damage(TObject *, TObjBase *);
-    TObjEneDD_Damage(TObject *, TObjBase *, const CollisionBody *, s32);
+    TObjEneDD_Damage(TObject *parent, TObjBase *owner);
+    TObjEneDD_Damage(TObject *parent, TObjBase *owner, const CollisionBody *parts, s32 count);
     virtual ~TObjEneDD_Damage();
     void update_body_contact_flag(f32);
     virtual s32 call_vt13_with_default(const AreaAttackContact *contact, DirectAttackPayload *attack,

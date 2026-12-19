@@ -173,7 +173,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     load_params_from_table(variant);
     action_table = gigue_enemy_param_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, gigue_collision_bodies, 2);
+    init_collision_body_parts(gigue_collision_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &gigue_move_params;
     bind_enemy_combat_stats(gigue_stats_params, gigue_attack_params, gigue_resistance_params);
@@ -215,7 +215,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     } else {
         start_appear();
     }
-    project_actor_to_ground(this, &position, 0);
+    project_actor_to_ground(&position, 0);
     flightHeight = 0.0f;
     cameraFade.activate_and_dispatch();
     set_actor_flags(0x01000000);
@@ -224,7 +224,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
 }
 
 TObjEneMe1GiGue::~TObjEneMe1GiGue() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMe1GiGue::load_resources() {
@@ -459,14 +459,14 @@ void TObjEneMe1GiGue::update_idle_state() {
             state_timer = 90;
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
         state_timer -= 1;
         if (state_timer <= 0) {
@@ -512,7 +512,7 @@ void TObjEneMe1GiGue::update_circling_state() {
         state = CIRCLING_STEP_CIRCLE;
     case CIRCLING_STEP_CIRCLE:
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (target != NULL) {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
@@ -534,7 +534,7 @@ void TObjEneMe1GiGue::update_circling_state() {
         }
         rotation.y += movementParameters->turn_speed / 2;
         enemy_set_heading_velocity(moveSpeed, this, rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         circlingAngle += movementParameters->turn_speed / 2;
         if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
@@ -546,7 +546,7 @@ void TObjEneMe1GiGue::update_circling_state() {
     case CIRCLING_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 50.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         wanderDistance += moveSpeed;
         if (wanderDistance > 100.0f) {
             if (find_target_in_range(movementParameters->search_range) != 0) {
@@ -557,7 +557,7 @@ void TObjEneMe1GiGue::update_circling_state() {
             }
         }
         check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         update_object_contact_flags();
         break;
     }
@@ -614,10 +614,10 @@ void TObjEneMe1GiGue::update_missile_state() {
             break;
         }
         VecCopy(&move_destination, &target->body_center);
-        enemy_turn_half_toward_dest(this);
+        enemy_turn_half_toward_dest();
         advance_animation();
         if (!(actorFlags & 0x01000000)) {
-            apply_actor_gravity(this, 0, 0.0f);
+            apply_actor_gravity(0, 0.0f);
         }
         update_collisions();
         if (--state_timer <= 0) {
@@ -689,7 +689,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
             break;
         }
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer--;
         if (state_timer <= 0) {
@@ -707,7 +707,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
     case MULTI_SHOT_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 100.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer--;
         if (state_timer <= 0) {
@@ -764,7 +764,7 @@ void TObjEneMe1GiGue::update_technique_state() {
             break;
         }
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         if (requested_action != 3) {
             update_if_active(MODE_RUSH_ATTACK);
@@ -786,13 +786,13 @@ void TObjEneMe1GiGue::update_create_barrier() {
         state = CREATE_BARRIER_STEP_WANDER;
         state_timer = 45;
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         return;
     case CREATE_BARRIER_STEP_WANDER:
         enemy_wander_home(moveSpeed, 100.0f, 100.0f, movementParameters->turn_speed);
         advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         state_timer -= 1;
         if (state_timer <= 0) {
@@ -817,7 +817,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->actorFlags &= ~0x1000000;
         this->enemy_wander_home(this->moveSpeed, 100.0f, 50.0f, this->movementParameters->turn_speed);
         this->advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         this->rushDelay--;
         if (this->rushDelay <= 0) {
             this->state = RUSH_ATTACK_STEP_TAKE_OFF;
@@ -830,21 +830,21 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 VecCopy(&d, &this->position);
                 subtract_vector(&d, &((TObjBase *)this->target)->position);
                 find_open_direction(&d);
-                calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
+                calc_velocity_toward_destination(this->position, this->moveDestination, this->moveSpeed);
             } else {
                 VecCopy(&this->moveDestination, &this->home_position);
-                calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
+                calc_velocity_toward_destination(this->position, this->moveDestination, this->moveSpeed);
             }
         }
         this->check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         this->update_object_contact_flags();
         break;
     case RUSH_ATTACK_STEP_TAKE_OFF: {
         s32 rising;
         this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         this->advance_animation();
-        calc_velocity_toward_destination(this, this->position, this->moveDestination, get_gigue_float_parameter(0));
+        calc_velocity_toward_destination(this->position, this->moveDestination, get_gigue_float_parameter(0));
         rising = 1;
         if (this->requested_action == 6 && this->frame < 22.0f) {
             rising = 0;
@@ -864,7 +864,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
     }
     case RUSH_ATTACK_STEP_FLY:
         this->advance_animation();
-        calc_velocity_toward_destination(this, this->position, this->moveDestination, get_gigue_float_parameter(0));
+        calc_velocity_toward_destination(this->position, this->moveDestination, get_gigue_float_parameter(0));
         this->velocity.y = 0.0f;
         VecCopy(&this->prev_position, &this->position);
         vec3_add_to(&this->position, &this->velocity);
@@ -887,7 +887,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             this->turn_toward_direction(this->movementParameters->turn_speed * 2, &this->velocity);
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
-        project_actor_to_ground(this, &this->position, 0);
+        project_actor_to_ground(&this->position, 0);
         break;
     case RUSH_ATTACK_STEP_LAND:
         this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
@@ -918,9 +918,9 @@ void TObjEneMe1GiGue::update_rush_attack() {
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
         this->check_player_collisions();
-        check_enemy_body_collisions(this);
+        check_enemy_body_collisions();
         this->update_object_contact_flags();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         break;
     case STATE_LEAVE:
         if (this->next_action != MODE_HIT && this->next_action != MODE_BREAK_APART) {
@@ -954,15 +954,15 @@ void TObjEneMe1GiGue::update_hit_reaction() {
             Vec v = body_center;
             v.x += velocity.x;
             v.z += velocity.z;
-            if (check_path_obstructed(this, &v) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&v) == 0) {
+                move_with_wall_slide();
             } else {
                 velocity.x = velocity.z = 0.0f;
             }
             velocity.x *= 0.5f;
             velocity.z *= 0.5f;
         }
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         update_collisions();
         if (action_flags != 8) {
             state = STATE_LEAVE;
@@ -1020,7 +1020,7 @@ void TObjEneMe1GiGue::move_around_center(const Vec *center, f32 radius) {
     VecCopy(&this->move_destination, &this->moveDestination);
     enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->moveSpeed, this, this->rotation.y);
-    move_with_wall_slide(this);
+    move_with_wall_slide();
 }
 
 void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
@@ -1038,7 +1038,7 @@ void TObjEneMe1GiGue::update_proximity_state() {
     switch (mode) {
     case MODE_IDLE:
         if (is_actor_cadence_frame(30)) {
-            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != NO_ENTITY_ID) {
+            if (find_nearest_visible_player(NULL, movementParameters->search_range) != NO_ENTITY_ID) {
                 find_target_in_range(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
                     init_move();
@@ -1049,14 +1049,14 @@ void TObjEneMe1GiGue::update_proximity_state() {
         }
         break;
     case MODE_CIRCLE:
-        if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 50.0f) != NO_ENTITY_ID) {
             if (random_ratio() <= techniqueChance) {
                 update_if_active(MODE_TECHNIQUE);
             } else {
                 update_if_active(MODE_RUSH_ATTACK);
                 resume_action = MODE_CIRCLE;
             }
-        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
+        } else if (find_nearest_visible_player(NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
             update_if_active(MODE_IDLE);
         }
         break;
@@ -1095,7 +1095,7 @@ void TObjEneMe1GiGue::update_landing_state() {
     switch (state) {
     case STATE_ENTER:
         VecCopy(&moveDestination, &home_position);
-        calc_velocity_toward_destination(this, position, moveDestination, moveSpeed);
+        calc_velocity_toward_destination(position, moveDestination, moveSpeed);
         behavior_flags &= ~0x40000;
         clear_untargetable_invulnerable();
         flightHeight = entryHeight;
@@ -1132,7 +1132,7 @@ void TObjEneMe1GiGue::update_landing_state() {
         update_if_active(MODE_CIRCLE);
         break;
     }
-    apply_actor_gravity(this, 0, 0.0f);
+    apply_actor_gravity(0, 0.0f);
 }
 
 void TObjEneMe1GiGue::update_appear() {
@@ -1273,7 +1273,7 @@ void TObjEneMe1GiGue::cancel_appearance() {
     if (flags & 0x40000) {
         behavior_flags = flags & ~0x40000;
         VecCopy(&position, &home_position);
-        project_actor_to_ground(this, &position, 0);
+        project_actor_to_ground(&position, 0);
         return;
     }
     if (next_action == MODE_APPEAR) {

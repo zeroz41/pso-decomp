@@ -874,7 +874,7 @@ void TLobby::run_task() {
         update_block_jump_list();
         break;
     case LOBBY_STATE_CONNECTION_LOST:
-        queue_join_entry_exit_on_input(this);
+        queue_join_entry_exit_on_input();
         return;
     case LOBBY_STATE_MESSAGE:
         update();
@@ -1099,12 +1099,12 @@ void TLobby::update_block_jump_list() {
     }
 }
 
-void queue_join_entry_exit_on_input(TObject *task) {
-    if ((controller_input_state.sources[0]->pressed & BUTTON_START) || TLobby::join_lobby_idle_timer++ > 3600) {
+void TLobby::queue_join_entry_exit_on_input() {
+    if ((controller_input_state.sources[0]->pressed & BUTTON_START) || join_lobby_idle_timer++ > 3600) {
         TAdSinglePlyChrSelectGC::init();
         set_queued_main_phase(MAIN_PHASE_TITLE);
         request_main_phase(MAIN_PHASE_CHAR_SELECT);
-        task->queue_destruction();
+        queue_destruction();
     }
 }
 

@@ -152,7 +152,7 @@ TObjContainerJung::TObjContainerJung(TObject *parent, ObjectSetData *set_data) :
     m_name = container_jung_name;
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_jung_collision_desc, 1);
+    init_collision_body_parts(&container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -161,7 +161,7 @@ TObjContainerJung::TObjContainerJung(TObject *parent, ObjectSetData *set_data) :
 
 TObjContainerJung::~TObjContainerJung() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjContainerJung::update_state() {
@@ -270,7 +270,7 @@ TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_dat
     m_name = container_jung_ex_name;
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_jung_collision_desc, 1);
+    init_collision_body_parts(&container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -279,7 +279,7 @@ TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_dat
 
 TObjContainerJungEx::~TObjContainerJungEx() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjContainerJungEx::update_state() {
@@ -359,7 +359,7 @@ TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *s
     load_models();
     mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &container_jung_collision_desc, 1);
+    init_collision_body_parts(&container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);
     VecCopy(&body_center, &position);
@@ -368,7 +368,7 @@ TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *s
 
 TObjContainerJungEnemy::~TObjContainerJungEnemy() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TObjContainerJungEnemy::create(ObjectSetData *set_data) {

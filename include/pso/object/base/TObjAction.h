@@ -244,6 +244,43 @@ public:
     void set_model_id(s16 v);
     s16 get_special_kind();
     s16 get_special_power();
+    void apply_actor_gravity(s32 *ground_position, f32 hover_height);
+    s32 calc_freeze_chance(TObjBase *attacker, TObjBase *target, f32 base_chance);
+    s32 calc_shock_chance(TObjBase *attacker, TObjBase *target, f32 power);
+    void record_local_damage_if_enabled(TObjBase *attacker, s32 damage);
+    f32 enemy_backstep_from_point(Vec point, f32 speed);
+    // Turns rotation_y half way toward move_destination.
+    void enemy_turn_half_toward_dest();
+    f32 step_toward_destination(Vec dest, f32 speed);
+    f32 update_enemy_wander_move(Vec dest, s32 flags, f32 speed);
+    // The nearest hit-receivable enemy within range (NO_ENTITY_ID for none), with its offset if requested.
+    u16 find_nearest_hittable_enemy(Vec *direction, f32 range);
+    // The nearest visible player on the current floor, with its direction if requested.
+    u16 find_nearest_visible_player(Vec *direction, f32 range);
+    void set_hit_receive_state();
+    s32 add_actor_hp(s16 amount);
+    s32 add_actor_hp_bonus(s32 amount);
+    s32 add_actor_tp(s16 amount);
+    s32 add_actor_tp_bonus(s32 amount);
+    s32 subtract_actor_hp(s32 amount);
+    // Sets the velocity that carries `from` toward `to` at `speed`.
+    void calc_velocity_toward_destination(Vec from, Vec to, f32 speed);
+    // 1 when csnLookAt finds a wall between the body centre and `target` (a far target is
+    // pulled in to 300 units along the same heading), else 0.
+    s32 check_path_obstructed(Vec *target);
+    // Starts a new move at the current position when `pos` is on the ground.
+    s32 copy_position_if_valid(Vec pos);
+    // Advances position through the wall and ground probes.
+    void move_with_wall_slide();
+    // Makes `dest` the new move_destination when it is on the ground and reachable (flags: 2 skips
+    // the check_path_obstructed test, 4 the csnVector line test).
+    s32 select_enemy_destination(Vec dest, s32 flags);
+    // Floating damage/heal numbers over a character: green HP, blue TP, yellow meseta and
+    // magenta EXP, shown at `pos`.
+    void display_exp_gain(Vec *pos, s32 delay, s16 value);
+    void show_meseta_label(Vec *pos, s32 delay, s16 value);
+    void show_tp_font(Vec *pos, s32 delay, s16 value);
+    void draw_hp_label(Vec *pos, s32 delay, s16 value);
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
@@ -333,35 +370,13 @@ LAYOUT_ASSERT(TObjActionGroundNormalOffset, offsetof(TObjAction, ground_normal) 
 
 LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_credit_slots) == 0xFC);
 
-// Advances position through the wall and ground probes.
-void move_with_wall_slide(TObjAction *actor);
-
-s32 add_actor_hp(TObjAction *actor, s16 amount);
-s32 subtract_actor_hp(TObjAction *actor, s32 amount);
-s32 add_actor_tp(TObjAction *actor, s16 amount);
-s32 add_actor_hp_bonus(TObjAction *actor, s32 amount);
-s32 add_actor_tp_bonus(TObjAction *actor, s32 amount);
-
 void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
 
-void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_height);
 f32 atan2_float(f32 y, f32 x);
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 f32 fabs_float(f32 x);
 s32 get_current_floor(void);
 BOOL is_split_screen(void);
 f32 newton_sqrtf(f32 x);
-// Floating damage/heal numbers over a character: green HP, blue TP, yellow meseta and
-// magenta EXP, shown at `pos`.
-void display_exp_gain(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void show_meseta_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void show_tp_font(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-void draw_hp_label(TObjAction *chara, Vec *pos, s32 delay, s16 value);
-
-// 1 when csnLookAt finds a wall between the body centre and `target` (a far target is
-// pulled in to 300 units along the same heading), else 0.
-s32 check_path_obstructed(TObjAction *chara, Vec *target);
-// Turns rotation_y half way toward move_destination.
-void enemy_turn_half_toward_dest(TObjAction *chara);
 
 #endif

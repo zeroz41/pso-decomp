@@ -59,13 +59,13 @@ TObjEvtPlayer::TObjEvtPlayer(TObject *parent, ObjectSetData *set_data) : TObjCol
     npc_slot = 3;
     record = set_params[0];
     spawned = 0;
-    init_collision_body_parts(this, &npc_player_collision_body_part, 1);
+    init_collision_body_parts(&npc_player_collision_body_part, 1);
     register_object_by_id();
 }
 
 TObjEvtPlayer::~TObjEvtPlayer() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (npc_slot != NO_ENTITY_ID) {
         TObjPlayer *player = get_player_by_client_id(npc_slot);
         if (player != NULL) {

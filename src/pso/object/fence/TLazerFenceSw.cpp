@@ -263,7 +263,7 @@ __declspec(section ".rodata") const char fe_obj_switch_laz_gvm[] = "fe_obj_switc
 
 TLazerFenceSw::~TLazerFenceSw() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
@@ -275,7 +275,7 @@ TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(
     color_slot = lazer_fence_sw_color_slots[this->set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
     this->animation_step = 2.0f;
     switch_frame = 0.0f;
-    init_collision_body_parts(this, lazer_fence_sw_collision_body_part, 1);
+    init_collision_body_parts(lazer_fence_sw_collision_body_part, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     this->register_object_by_id();
     distance_fade.reset();

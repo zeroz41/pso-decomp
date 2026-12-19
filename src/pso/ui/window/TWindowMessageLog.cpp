@@ -31,9 +31,9 @@ char *chat_log_lines[30];
 
 const char *TWindowMessageLog::class_name = "TWindowMessageLog";
 
-void set_message_log_window(TWindowMessageLog *window_message_log) {
+void TWindowMessageLog::set_message_log_window() {
     if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->message_log = window_message_log;
+        TWindowCtrl::instance->message_log = this;
     }
 }
 
@@ -81,7 +81,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     NJS_POINT2 extent;
     f32 bar_width;
     m_name = class_name;
-    set_message_log_window(this);
+    set_message_log_window();
     bar_width = this->target_size[0] - 8.0f;
     extent.y = 0.0f;
     extent.x = bar_width;

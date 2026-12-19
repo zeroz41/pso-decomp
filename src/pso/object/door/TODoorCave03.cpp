@@ -48,7 +48,7 @@ TODoorCave03::TODoorCave03(TObject *parent, ObjectSetData *set_data) : TODoor(pa
     apply_object_set_data(set_data);
     model = bml_resource->models[0].model;
     texlist = bml_resource->models[0].texlist;
-    init_collision_body_parts(this, door_cave03_collision_body, 1);
+    init_collision_body_parts(door_cave03_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
@@ -60,7 +60,7 @@ TODoorCave03::TODoorCave03(TObject *parent, ObjectSetData *set_data) : TODoor(pa
 
 TODoorCave03::~TODoorCave03() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TODoorCave03::load_resources() {

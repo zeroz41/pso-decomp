@@ -160,7 +160,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             }
             switch (arg) {
             case 13:
-                if (is_trap_stock_empty(this, TRAP_KIND_FIRE)) {
+                if (is_trap_stock_empty(TRAP_KIND_FIRE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -168,7 +168,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 14:
-                if (is_trap_stock_empty(this, TRAP_KIND_FREEZE)) {
+                if (is_trap_stock_empty(TRAP_KIND_FREEZE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -176,7 +176,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 15:
-                if (is_trap_stock_empty(this, TRAP_KIND_SLOW)) {
+                if (is_trap_stock_empty(TRAP_KIND_SLOW)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -184,7 +184,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 16:
-                if (is_trap_stock_empty(this, TRAP_KIND_CONFUSE)) {
+                if (is_trap_stock_empty(TRAP_KIND_CONFUSE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {

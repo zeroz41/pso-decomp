@@ -58,7 +58,7 @@ s32 door_jung_beam_blue_texture;
 TObjDoorJung::TObjDoorJung(TObject *parent, ObjectSetData *set_data) : TODoor(parent) {
     this->m_name = door_jung_class_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, &door_jung_collision_desc, 1);
+    init_collision_body_parts(&door_jung_collision_desc, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     init_door_switch_binding();
@@ -67,7 +67,7 @@ TObjDoorJung::TObjDoorJung(TObject *parent, ObjectSetData *set_data) : TODoor(pa
 
 TObjDoorJung::~TObjDoorJung() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjDoorJung::run_task() {

@@ -122,8 +122,8 @@ void load_re2_flower_resources(void) {
                                           re2_flower_zero);
 }
 
-TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *setData) {
-    return new TObjEneRe2Flower(tl_04, setData);
+TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *set_data) {
+    return new TObjEneRe2Flower(tl_04, set_data);
 }
 
 void TObjEneRe2Flower::destroy_instance() {
@@ -134,11 +134,11 @@ void TObjEneRe2Flower::destroy_instance() {
     }
 }
 
-TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : TObjEneDD_ST(parent) {
+TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     s32 variant;
 
     m_name = re2_flower_class_name;
-    invoke_initialization_hook(setData);
+    invoke_initialization_hook(set_data);
     init_stub();
     flags = 0;
     if (get_current_floor_area() == AREA_TOWER) {
@@ -217,7 +217,7 @@ TObjEneRe2Flower::~TObjEneRe2Flower() {
         charge_effect->queue_destruction();
         charge_effect = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneRe2Flower::run_task() {
@@ -525,7 +525,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         idx = NO_ENTITY_ID;
-        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
+        if (tick_period_counter(&retarget_counter, 20) != 0) {
             if (destination_distance > 30.0f) {
                 if (is_confused()) {
                     idx = enemy_nearest_visible_enemy(destination_distance - 30.0f);

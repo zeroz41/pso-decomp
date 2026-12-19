@@ -176,8 +176,8 @@ void TItemEquipBase::add_equip_stats(s32 apply) {
             deduct_cap_excess(item, &stat_bonus.stats.lck, owner->add_lck(stat_bonus.stats.lck));
         }
         if (apply) {
-            add_actor_hp_bonus(owner, hp_tp_bonus.hp);
-            add_actor_tp_bonus(owner, hp_tp_bonus.tp);
+            owner->add_actor_hp_bonus(hp_tp_bonus.hp);
+            owner->add_actor_tp_bonus(hp_tp_bonus.tp);
             apply_owner_bonuses();
             owner->recalc_stats();
         }
@@ -204,8 +204,8 @@ void TItemEquipBase::remove_equip_stats(s32 apply) {
         player_stats *stats = owner->get_stats();
         subtract_equip_stats(attack, params, stats);
         if (apply) {
-            add_actor_hp_bonus(owner, (s16)-hp_tp_bonus.hp);
-            add_actor_tp_bonus(owner, (s16)-hp_tp_bonus.tp);
+            owner->add_actor_hp_bonus((s16)-hp_tp_bonus.hp);
+            owner->add_actor_tp_bonus((s16)-hp_tp_bonus.tp);
             remove_owner_bonuses();
             owner->recalc_stats();
             owner->clamp_hp();

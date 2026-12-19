@@ -114,7 +114,7 @@ void TBoss3VoloptCore::init_params() {
     motion_list = core_resources->motions;
     action_table = core_motions;
     set_action_table(action_table);
-    init_collision_body_parts(this, core_body_parts, 1);
+    init_collision_body_parts(core_body_parts, 1);
     variant = 0;
     movementParameters = &core_movement;
     recalc_combat_stats(core_stats_params, core_attack_params, core_resistance_params, 1.0f, 1.0f);
@@ -144,7 +144,7 @@ void TBoss3VoloptCore::init_params() {
 }
 
 TBoss3VoloptCore::~TBoss3VoloptCore() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     TBoss3Volopt::set_camera_focus(NULL);
 }
 

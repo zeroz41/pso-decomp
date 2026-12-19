@@ -32,7 +32,7 @@ void TItemObjTpRecover::apply_use_effect() {
         stat_value = get_max_tp();
         break;
     }
-    add_actor_tp(this->owner, stat_value);
+    this->owner->add_actor_tp(stat_value);
 }
 
 s16 TItemObjTpRecover::calc_small_tp() {

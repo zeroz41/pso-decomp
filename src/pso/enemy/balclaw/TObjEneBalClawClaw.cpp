@@ -99,7 +99,7 @@ void TObjEneBalClawClaw::init() {
     this->motion_list = balclaw_bml_resource->motions;
     this->action_table = balclaw_claw_actions;
     this->set_action_table(this->action_table);
-    init_collision_body_parts(this, &bal_claw_claw_collision_body_template, 1);
+    init_collision_body_parts(&bal_claw_claw_collision_body_template, 1);
     this->variant = 0;
     this->movementParameters = &balclaw_claw_movement;
     this->bind_enemy_combat_stats(balclaw_claw_stats_params[0], balclaw_claw_attack_params[0],
@@ -127,7 +127,7 @@ void TObjEneBalClawClaw::init() {
 }
 
 TObjEneBalClawClaw::~TObjEneBalClawClaw() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEnemy *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
@@ -324,10 +324,10 @@ void TObjEneBalClawClaw::update_chase() {
             break;
         }
         play_persistent_sound(0x4003B235, this, &position, 0, 0);
-        update_enemy_wander_move(this, target->body_center, 1, movementParameters->move_speed);
+        update_enemy_wander_move(target->body_center, 1, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         break;
     }
@@ -347,14 +347,14 @@ void TObjEneBalClawClaw::update_damage() {
         Vec next = body_center;
         next.x += velocity.x;
         next.z += velocity.z;
-        if (check_path_obstructed(this, &next) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&next) == 0) {
+            move_with_wall_slide();
         } else {
             velocity.x = velocity.z = 0.0f;
         }
         velocity.x *= 0.9f;
         velocity.z *= 0.9f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         play_persistent_sound(0x4003B235, this, &position, 0, 0);
         if (action_flags != 8) {
@@ -411,7 +411,7 @@ void TObjEneBalClawClaw::update_attack() {
             reset_active_state();
             return;
         }
-        update_enemy_wander_move(this, target->body_center, 1, 0.7f);
+        update_enemy_wander_move(target->body_center, 1, 0.7f);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         if (target_distance_sq <= attack_params->get_attack_range() * attack_params->get_attack_range()) {
             requested_action = 2;
@@ -424,7 +424,7 @@ void TObjEneBalClawClaw::update_attack() {
             reset_active_state();
             return;
         }
-        update_enemy_wander_move(this, target->body_center, 1, 0.7f);
+        update_enemy_wander_move(target->body_center, 1, 0.7f);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         if (is_passing_frame(8.0f)) {
             play_sound_effect(0x4003B032, &position, 0, 0);
@@ -448,7 +448,7 @@ void TObjEneBalClawClaw::update_attack() {
         break;
     }
     advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     update_collisions();
 }
 
@@ -468,7 +468,7 @@ void TObjEneBalClawClaw::update_appear() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (fade.advance_toward_max() == 1) {
             old = behavior_flags;
             cleared = old & ~5;
@@ -492,7 +492,7 @@ void TObjEneBalClawClaw::update_wait() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         return;
     case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
@@ -570,11 +570,11 @@ void TObjEneBalClawClaw::update_follow_parent() {
         clear_attack_flag();
         state = STATE_RUN;
     case STATE_RUN: {
-        select_enemy_destination(this, parent->position, 1);
-        target_distance_sq = update_enemy_wander_move(this, parent->position, 1, movementParameters->move_speed);
-        enemy_turn_half_toward_dest(this);
+        select_enemy_destination(parent->position, 1);
+        target_distance_sq = update_enemy_wander_move(parent->position, 1, movementParameters->move_speed);
+        enemy_turn_half_toward_dest();
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         check_player_collisions();
         break;
     }
@@ -627,11 +627,11 @@ void TObjEneBalClawClaw::update_return_home() {
     case STATE_RUN:
         velocity.y = 0.0f;
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
+        calc_velocity_toward_destination(move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     }
 }
@@ -667,7 +667,7 @@ void TObjEneBalClawClaw::update_drop() {
         state = DROP_STEP_FADE_OUT;
     case DROP_STEP_FADE_OUT:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (fade.decay_value_toward_floor() == 1) {
             behavior_flags &= ~4;
             set_actor_flags(ACTOR_FLAG_HIDDEN);
@@ -716,7 +716,7 @@ void TObjEneBalClawClaw::update_retreat() {
         move_along_ground_avoiding_walls(target->body_center, -0.6f, bodies->radius);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         break;
     }

@@ -128,7 +128,7 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObject *parent, EnemyPlacement *set_da
     variant = 0;
     timer = 0;
     init_params();
-    init_collision_body_parts(this, volopt_monitor_collision, 1);
+    init_collision_body_parts(volopt_monitor_collision, 1);
     set_model(1);
 }
 
@@ -153,12 +153,12 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s3
     pop_matrix();
     VecCopy(&volopt_slot_positions[slot], &position);
     volopt_slot_positions[slot].y = (slot & 3) == 0 ? 43.0f : 15.0f;
-    init_collision_body_parts(this, &volopt_monitor_collision[variant], 1);
+    init_collision_body_parts(&volopt_monitor_collision[variant], 1);
     bodies->flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY;
 }
 
 TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss3VoloptMonitor::init_params() {

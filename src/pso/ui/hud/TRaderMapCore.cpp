@@ -97,7 +97,6 @@ extern RadarScissorRect radar_map_view_scissor_table[3];
 extern RadarViewportRect radar_map_view_rect_table[3];
 s32 init_radar_floor_flags(s32 floor, RadarRegionMap *map);
 extern RadarBackdropColor radar_map_backdrop_color;
-void set_radar_marker_color(TRaderMapCore *unused, u32 color);
 // Marker colours (a, r, g, b) per player slot: red, green, yellow, blue.
 static const NJS_ARGB radar_player_slot_color_table[4] = {
     { 1.0f, 1.0f, 0.0f, 0.0f },
@@ -108,7 +107,6 @@ static const NJS_ARGB radar_player_slot_color_table[4] = {
 extern "C" {
 NJS_POINT2 get_follow_marker_position(TRaderMapCore *core);
 }
-void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos);
 
 RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
@@ -354,12 +352,12 @@ void TRaderMapCore::run_task() {
             do {
                 player = get_player_by_client_id(i);
                 if (player != 0) {
-                    update_radar_auto_discovery(this, 0, &player->position);
+                    update_radar_auto_discovery(0, &player->position);
                 }
                 i += 1;
             } while (i < 4);
         } else {
-            update_radar_auto_discovery(this, 0, &player_marker_records[follow_marker].position);
+            update_radar_auto_discovery(0, &player_marker_records[follow_marker].position);
         }
         advance_scroll();
     }
@@ -800,7 +798,7 @@ void TRaderMapCore::draw_enemy_gate_markers() {
     model_render_flags |= this->radar_render_flags;
     set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_IL);
     for (i = 0, g = radar_marker_buffer; i < radar_marker_count; i++, g++) {
-        set_radar_marker_color(this, g->color);
+        set_radar_marker_color(g->color);
         push_matrix();
         translate_matrix(0, g->x, 0.0f, g->z);
         rotate_matrix_y(0, g->rot);
@@ -932,13 +930,13 @@ void TRaderMapCore::set_target_flag() {
     view_flags |= radar_view_target_flag;
 }
 
-void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos) {
+void TRaderMapCore::update_radar_auto_discovery(s32 unused, Vec *pos) {
     Vec v;
     RadarRegion *r;
     s32 i;
-    if (TRaderMapCore::floor_map_resource != NULL) {
-        r = TRaderMapCore::floor_map_resource->regions;
-        for (i = 0; i < TRaderMapCore::floor_map_resource->count; i++, r++) {
+    if (floor_map_resource != NULL) {
+        r = floor_map_resource->regions;
+        for (i = 0; i < floor_map_resource->count; i++, r++) {
             if (!(r->flags & 2) && (r->flags & 1)) {
                 if (r->flags & 4) {
                     const SceneModel *model = static_cast<SceneModel *>(r->model->model);
@@ -1171,7 +1169,7 @@ void TRaderMapCore::add_zoom_distance(f32 delta) {
     }
 }
 
-void set_radar_marker_color(TRaderMapCore *unused, u32 color) {
+void TRaderMapCore::set_radar_marker_color(u32 color) {
     f32 rgba[4];
     rgba[0] = (f32)(color >> 24) / 255.0f;
     rgba[1] = (f32)(u8)(color >> 16) / 255.0f;

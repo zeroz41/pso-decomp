@@ -102,7 +102,7 @@ void TItemWpnCSorcer::update_weapon() {
         return;
     }
     if (tp_drop > 0) {
-        add_actor_tp(this->owner, 0.1f * (f32)tp_drop);
+        this->owner->add_actor_tp(0.1f * (f32)tp_drop);
         this->cached_tp = this->owner->get_actor_tp();
     }
 }

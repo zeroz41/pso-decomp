@@ -99,8 +99,8 @@ TWindowSimpleStatus::~TWindowSimpleStatus() {
 
 void TWindowSimpleStatus::run_task() {
     update_hp_tp_level();
-    update_lockon_window(this);
-    update_status_help_item(this);
+    update_lockon_window();
+    update_status_help_item();
     update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();
@@ -127,7 +127,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     } else {
         f = 0.0f;
     }
-    draw_photon_blast_gauge_ring(this, ctx, &photon_blast_gauge_ring_offset, f, 17.0f);
+    draw_photon_blast_gauge_ring(ctx, &photon_blast_gauge_ring_offset, f, 17.0f);
     pos.x = 6.0f + ctx->inner_x;
     pos.y = 2.0f + ctx->inner_y;
     size.x = 36.0f;
@@ -154,8 +154,8 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     }
 }
 
-void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos,
-                                  f32 charge, f32 radius) {
+void TWindowSimpleStatus::draw_photon_blast_gauge_ring(WindowDrawContext *ctx, const NJS_POINT2 *pos, f32 charge,
+                                                       f32 radius) {
     NJS_POINT2 p;
     u32 n;
     if (charge > 500.0f) {
@@ -166,20 +166,20 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
     if (ctx->open_tick >= 0) {
         p.x = ctx->x + pos->x;
         p.y = ctx->y + pos->y;
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
+        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
+        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
                               __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
 
-void update_status_help_item(TWindowSimpleStatus *window) {
+void TWindowSimpleStatus::update_status_help_item() {
     s32 client_id;
 
-    client_id = window->get_width();
+    client_id = get_width();
     if (get_current_floor_area() == AREA_LOBBY) {
         client_id = 0;
     }
-    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(window->get_array_entry(0)), client_id);
+    update_photon_blast_player_marker(static_cast<TWindowItemTexture *>(get_array_entry(0)), client_id);
 }
 
 void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) {
@@ -230,9 +230,9 @@ void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) 
     }
 }
 
-void update_lockon_window(TWindowSimpleStatus *window) {
-    TWindowItemString *name = (TWindowItemString *)window->get_array_entry(1);
-    name->show_player_name(window->get_width());
+void TWindowSimpleStatus::update_lockon_window() {
+    TWindowItemString *name = (TWindowItemString *)get_array_entry(1);
+    name->show_player_name(get_width());
 }
 
 void TWindowItemString::show_player_name(s32 client_id) {
@@ -261,7 +261,7 @@ void TWindowItemString::show_player_name(s32 client_id) {
     }
     show();
     if ((get_text() == NULL) || (strcmp(get_text(), str) != 0)) {
-        set_text_entry_string(this, str, 0x20);
+        set_text_entry_string(str, 0x20);
     }
     if (player->is_actor_dead()) {
         color = 0xFFFF0000;

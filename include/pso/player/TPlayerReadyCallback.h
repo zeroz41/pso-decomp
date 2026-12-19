@@ -5,7 +5,7 @@ struct TObjPlayer;
 
 class TPlayerReadyCallback : public TObject {
 public:
-    TPlayerReadyCallback(TObject *, u16, void (*)(TObjPlayer *));
+    TPlayerReadyCallback(TObject *parent, u16 id, void (*fn)(TObjPlayer *));
     virtual void run_task();
     virtual ~TPlayerReadyCallback();
     u16 player_id;

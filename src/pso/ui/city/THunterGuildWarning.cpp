@@ -200,7 +200,7 @@ THunterGuildWarning::THunterGuildWarning(TObject *object, hunter_guild_warning_m
     m_name = hunter_guild_warning_name;
     mode = initial_mode;
     timer = 90;
-    clear_windows(this);
+    clear_windows();
     open_warning_windows(mode);
     instance = this;
 }
@@ -223,10 +223,10 @@ void THunterGuildWarning::run_task() {
     }
 }
 
-void clear_windows(THunterGuildWarning *warning) {
+void THunterGuildWarning::clear_windows() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(warning->windows); i++)
-        warning->windows[i] = NULL;
+    for (i = 0; i < ARRAY_COUNT(windows); i++)
+        windows[i] = NULL;
 }
 
 // Opens the warning message windows for the local or remote players.

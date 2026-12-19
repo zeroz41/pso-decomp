@@ -87,14 +87,14 @@ TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TCusto
     step_distance = scale.x / switch_count;
     speed = scale.y;
     fade.activate_and_dispatch();
-    init_collision_body_parts(this, container_ido_collision_parts, 1);
+    init_collision_body_parts(container_ido_collision_parts, 1);
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
 TObjContainerIdo::~TObjContainerIdo() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjContainerIdo::load_resources() {

@@ -47,13 +47,13 @@ int TWindowChat::is_mode_bit4() {
     return (this->flags & 0x10) != 0;
 }
 
-void consume_active_flag(TWindowChat *window_chat) {
-    if (window_chat->is_mode_bit4()) {
-        window_chat->flags &= ~0x10;
-        if (window_chat->composer != NULL) {
-            window_chat->composer->flush_if_flagged();
+void TWindowChat::consume_active_flag() {
+    if (is_mode_bit4()) {
+        flags &= ~0x10;
+        if (composer != NULL) {
+            composer->flush_if_flagged();
         }
-        window_chat->open_next_input_window();
+        open_next_input_window();
     }
 }
 
@@ -61,10 +61,10 @@ int TWindowChat::is_visible() {
     return (this->flags & 0x20) != 0;
 }
 
-void consume_input_active_flag(TWindowChat *window_chat) {
-    if (window_chat->is_visible()) {
-        window_chat->flags &= ~0x20;
-        window_chat->open_next_input_window();
+void TWindowChat::consume_input_active_flag() {
+    if (is_visible()) {
+        flags &= ~0x20;
+        open_next_input_window();
     }
 }
 
@@ -363,8 +363,8 @@ void TWindowChat::handle_dpad_shortcuts() {
 
 void TWindowChat::open_input() {
     if (is_open()) {
-        consume_active_flag(this);
-        consume_input_active_flag(this);
+        consume_active_flag();
+        consume_input_active_flag();
         flags &= 0xFFFE;
         flags |= 2;
         hardKeyboard->resume_input();
@@ -376,8 +376,8 @@ void TWindowChat::update() {
     TObjPlayer *player;
     if (!is_open()) {
         this->flags |= 1;
-        consume_active_flag(this);
-        consume_input_active_flag(this);
+        consume_active_flag();
+        consume_input_active_flag();
         player = get_player_by_client_id(local_client_id);
         if ((player != NULL) && !(this->flags & 2) && is_mode_bit6()) {
             if (!TWindowCtrl::has_player_active_menu(local_client_id)) {

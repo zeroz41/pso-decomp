@@ -39,13 +39,13 @@ TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TOBase(tl_05) 
     view_range = 500.0f;
     model_radius = 50.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
-    init_collision_body_parts(this, capsule_machine01_collision_body, 1);
+    init_collision_body_parts(capsule_machine01_collision_body, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
 
 TOCapsuleMachine01::~TOCapsuleMachine01() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     unregister_object_by_id();
 }
 

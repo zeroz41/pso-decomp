@@ -151,7 +151,7 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
 }
 
 TObjNpcBase::~TObjNpcBase() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjNpcBase::load_resources() {
@@ -242,7 +242,7 @@ void TObjNpcBase::render() {
 void TObjNpcBase::refresh_target() {
     if (mode != MODE_CONVERSATION) {
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
             {
                 u32 id = targetId;
                 if (id != NO_ENTITY_ID) {
@@ -322,7 +322,7 @@ void TObjNpcBase::update_wandering() {
         v.z *= parameters[0];
         vec3_add_to(&v, &home_position);
         if (100.0f < horizontal_distance_squared(&v, &position)) {
-            select_enemy_destination(this, v, 0);
+            select_enemy_destination(v, 0);
             velocity.x = velocity.z = 0.0f;
             phase = WANDERING_WALK;
             request_action(MOTION_WALK);
@@ -333,7 +333,7 @@ void TObjNpcBase::update_wandering() {
         f32 r;
         enemy_turn_toward_dest(movementParameters->turn_speed);
         enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         if (is_passing_frame(1.0f) || is_passing_frame(15.0f)) {
             play_voice();
         }
@@ -551,7 +551,7 @@ void TObjNpcBase::interact(u16 client) {
 void TObjNpcBase::setup_common() {
     set_motion_params(&npc_default_battle_stats);
     movementParameters = &npc_movement_parameters;
-    init_collision_body_parts(this, &npc_base_collision_body_desc, 1);
+    init_collision_body_parts(&npc_base_collision_body_desc, 1);
     register_object_by_id();
     update_prev_position();
     copy_position();

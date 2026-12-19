@@ -142,7 +142,7 @@ void TBoss3VoloptP01::init_params() {
     motion_list = resource_bundle->motions;
     action_table = volopt_p01_action_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, &volopt_p01_collision_parts, 1);
+    init_collision_body_parts(&volopt_p01_collision_parts, 1);
     variant = 0;
     movementParameters = &volopt_p01_movement;
     recalc_combat_stats(volopt_p01_stats_params, volopt_p01_attack_params, volopt_p01_resistance_params, 1.0f, 1.0f);
@@ -166,7 +166,7 @@ void TBoss3VoloptP01::init_params() {
 }
 
 TBoss3VoloptP01::~TBoss3VoloptP01() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjEnemy *TBoss3VoloptP01::create(EnemyPlacement *set_data) {

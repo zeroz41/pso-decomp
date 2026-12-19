@@ -72,8 +72,8 @@ TWindowStatus::~TWindowStatus() {}
 
 void TWindowStatus::run_task() {
     update_hp_tp_values();
-    update_lockon_window(this);
-    update_status_help_item(this);
+    update_lockon_window();
+    update_status_help_item();
     update_status_icons(get_window_layout_position(29));
     update_window();
     update_fade();
@@ -103,7 +103,7 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
 
     {
         TWindowItemNumber *charge = static_cast<TWindowItemNumber *>(get_array_entry(14));
-        draw_photon_blast_gauge_ring(this, context, &pos, charge->value, 26.0f);
+        draw_photon_blast_gauge_ring(context, &pos, charge->value, 26.0f);
     }
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

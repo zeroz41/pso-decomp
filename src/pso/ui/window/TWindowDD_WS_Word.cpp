@@ -142,7 +142,7 @@ void TWindowDD_WS_Word::load_element_list() {
     visible_entry_count = n;
     for (i = 0; i < visible_entry_count; i++) {
         ent = (TWindowItemString *)get_array_entry(i);
-        set_text_entry_string(ent, get_word_select_token_text(token_ids[i]), 0xC0);
+        ent->set_text_entry_string(get_word_select_token_text(token_ids[i]), 0xC0);
         ent->y = i * 20;
         measure_message_text_width_default(ent);
     }
@@ -457,7 +457,7 @@ void TWindowDD_WS_Word::render() {
         idx = selected_token_index - selected_row;
         for (i = 0; i < visible_entry_count; i++, idx++) {
             item = (TWindowItemString *)get_array_entry(i);
-            set_text_entry_string(item, get_word_select_token_text(token_ids[idx]), 0xC0);
+            item->set_text_entry_string(get_word_select_token_text(token_ids[idx]), 0xC0);
             item->y = (f32)(i * 20);
             measure_message_text_width_default(item);
             item->reveal_all();

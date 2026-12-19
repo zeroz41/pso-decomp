@@ -269,9 +269,9 @@ s32 TWindowMenu::add_text_entry(const char *text, s32 flags, s32 id, s32 color) 
     entry->y = (f32)(row_index * 20);
     entry->color = color;
     if (flags & 1) {
-        set_text_entry_string(entry, text, 0x20);
+        entry->set_text_entry_string(text, 0x20);
     } else {
-        set_text_entry_string(entry, text, 0);
+        entry->set_text_entry_string(text, 0);
     }
     if (flags & 4) {
         entry->flags |= 1;

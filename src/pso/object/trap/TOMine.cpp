@@ -286,7 +286,7 @@ void TOMine::run_task() {
 int TOMine::find_target_player() {
     u16 client;
     unsigned short no_client;
-    target_id = find_nearest_visible_player(this, NULL, detect_radius);
+    target_id = find_nearest_visible_player(NULL, detect_radius);
     client = target_id;
     no_client = -1;
     if (client != no_client) {
@@ -307,7 +307,7 @@ void TOMine::detonate() {
     bodies->radius = this->trigger_radius;
     clear_hit_actors();
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
     for (i = 0; i < 16; i++) {
         obj = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(obj)) {
@@ -723,7 +723,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         behavior = BEHAVIOR_STAY;
         target_id = NO_ENTITY_ID;
         actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-        init_collision_body_parts(this, mine_collision_body_parts, 1);
+        init_collision_body_parts(mine_collision_body_parts, 1);
         register_object_by_id();
     } else {
         queue_destruction();
@@ -734,7 +734,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
 
 TOMineTrap::~TOMineTrap() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void *TOMineTrap::get_mine_data_ptr() {

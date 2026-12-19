@@ -70,7 +70,7 @@ TObjCity_Season_Base::TObjCity_Season_Base(TObject *parent, ObjectSetData *set_d
     if (get_anim_frame() != NULL) {
         CollisionBody body = city_season_collision_template;
         body.radius = radius;
-        init_collision_body_parts(this, &body, 1);
+        init_collision_body_parts(&body, 1);
         register_object_by_id();
     } else {
         bodies = NULL;
@@ -81,7 +81,7 @@ TObjCity_Season_Base::TObjCity_Season_Base(TObject *parent, ObjectSetData *set_d
 TObjCity_Season_Base::~TObjCity_Season_Base() {
     if (bodies != NULL) {
         unregister_object_by_id();
-        free_collision_body_parts(this);
+        free_collision_body_parts();
     }
 }
 

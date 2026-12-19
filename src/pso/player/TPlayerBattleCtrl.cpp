@@ -224,7 +224,7 @@ void TPlayerBattleCtrl::update_state() {
         show_lobby_transport_notice();
         return;
     case STATE_REMATCH_SEQUENCE:
-        update_battle_rematch_sequence(this);
+        update_battle_rematch_sequence();
     default:
         return;
     }
@@ -417,7 +417,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         if (check_score_reports((timeout)--) != 0 || timeout <= 0) {
             reset_score_counters();
             calc_player_rankings();
-            record_local_battle_placement(this);
+            record_results();
             if (duel_result_table[0].client_id == local_client_id) {
                 play_duel_result_stream("win.adx", 150);
             } else {
@@ -478,7 +478,7 @@ void TPlayerBattleCtrl::update_duel_result() {
                     if (window_50->is_decided()) {
                         switch (window_50->get_selected_value()) {
                         case BATTLE_REMATCH_YES:
-                            send_6x7D_battle_rematch(this);
+                            send_6x7D_battle_rematch();
                             state_20 = RESULT_DONE;
                             break;
                         case BATTLE_REMATCH_NO:
@@ -780,18 +780,18 @@ void init_battle_ctrl(BattleRules *config, const char *src) {
     }
 }
 
-void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl) {
+void TPlayerBattleCtrl::update_battle_rematch_sequence() {
     TObjPlayer *player;
-    switch (ctrl->state_20) {
-    case TPlayerBattleCtrl::REMATCH_STEP_HOLD_PLAYER:
+    switch (state_20) {
+    case REMATCH_STEP_HOLD_PLAYER:
         player = get_local_player();
         if (player != NULL) {
             send_impose_hold(player, -1);
         }
-        ctrl->timer = 15;
-        ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_WAIT_BEFORE_FADE;
-    case TPlayerBattleCtrl::REMATCH_STEP_WAIT_BEFORE_FADE:
-        if (--ctrl->timer <= 0) {
+        timer = 15;
+        state_20 = REMATCH_STEP_WAIT_BEFORE_FADE;
+    case REMATCH_STEP_WAIT_BEFORE_FADE:
+        if (--timer <= 0) {
             destroy_current_floor_objects();
             reset_map();
             if (quest_mission_manager != NULL) {
@@ -800,17 +800,17 @@ void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl) {
             stop_audio_streams();
             battle_fadeout_done = 0;
             init_fadeout_state(init_and_set_flag);
-            ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_WAIT_FOR_FADE;
+            state_20 = REMATCH_STEP_WAIT_FOR_FADE;
         }
         break;
-    case TPlayerBattleCtrl::REMATCH_STEP_WAIT_FOR_FADE:
+    case REMATCH_STEP_WAIT_FOR_FADE:
         if (battle_fadeout_done != 0) {
             finish_chr_select_scene_init();
             TLobby::set_fade_params(restart_battle_after_fade);
-            ctrl->state_20 = TPlayerBattleCtrl::REMATCH_STEP_DONE;
+            state_20 = REMATCH_STEP_DONE;
         }
         break;
-    case TPlayerBattleCtrl::REMATCH_STEP_DONE:
+    case REMATCH_STEP_DONE:
     default:
         break;
     }
@@ -954,7 +954,7 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
     return 1;
 }
 
-void record_local_battle_placement(void *battle_ctrl) {
+void TPlayerBattleCtrl::record_results() {
     s32 slot;
     s32 i;
     s32 n;
@@ -1128,7 +1128,7 @@ void TPlayerBattleCtrl::init() {
     } while (i < 4);
 }
 
-void send_6x7D_battle_rematch(void *) {
+void TPlayerBattleCtrl::send_6x7D_battle_rematch() {
     G_SetBattleModeData_6x7D msg;
     s32 i;
     s32 a;

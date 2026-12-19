@@ -54,7 +54,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     update_state();
     target_id = NO_ENTITY_ID;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, mine_collision_body_parts, 1);
+    init_collision_body_parts(mine_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
 }
@@ -63,7 +63,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
 
 TOMineIcon04::~TOMineIcon04() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TOMineIcon04::create(ObjectSetData *set_data) {

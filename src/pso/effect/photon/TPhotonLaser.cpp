@@ -36,7 +36,7 @@ TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner
 
 TPhotonLaser::~TPhotonLaser() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (emitter != NULL) {
         emitter->queue_destruction();
         emitter = NULL;

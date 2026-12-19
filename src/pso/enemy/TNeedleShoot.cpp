@@ -289,7 +289,7 @@ void TNeedleShoot::run_task() {
 
 TNeedleShoot::~TNeedleShoot() {
     if (this->collider != NULL) {
-        free_collision_body_parts(this->collider);
+        this->collider->free_collision_body_parts();
         this->collider = 0;
     }
 }
@@ -334,7 +334,7 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     collider = new TObjColli(this);
     if (collider != NULL) {
-        init_collision_body_parts(collider, &collision_body, 1);
+        collider->init_collision_body_parts(&collision_body, 1);
     }
 }
 

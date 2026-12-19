@@ -159,7 +159,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     motion_list = gyaranzo_bml_resource->motions;
     action_table = gyaranzo_action_table;
     set_action_table(action_table);
-    init_collision_body_parts(this, gyaranzo_collision_bodies, 1);
+    init_collision_body_parts(gyaranzo_collision_bodies, 1);
     variant = 0;
     movementParameters = &gyaranzo_move_params;
     bind_enemy_combat_stats(gyaranzo_stats_params, gyaranzo_attack_params, gyaranzo_resistance_params);
@@ -193,7 +193,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
 }
 
 TObjEneGyaranzo::~TObjEneGyaranzo() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneGyaranzo::load_resources() {
@@ -351,7 +351,7 @@ void TObjEneGyaranzo::update_target_selection() {
         break;
     case MODE_CHASE:
         if (is_actor_cadence_frame(30)) {
-            found = find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range);
+            found = find_nearest_visible_player(NULL, 50.0f + movementParameters->search_range);
             if (targetId == NO_ENTITY_ID) {
                 targetId = found;
             }
@@ -461,7 +461,7 @@ void TObjEneGyaranzo::update_chase_target() {
         move_along_ground_avoiding_walls(chase_destination, movementParameters->move_speed, bodies->radius);
         chase_distance += movementParameters->move_speed;
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (mode == MODE_MINE_CHASE) {
             mine_drop_distance += movementParameters->move_speed;
             if (mine_drop_distance >= 20.0f) {
@@ -531,14 +531,14 @@ void TObjEneGyaranzo::update_damaged() {
         Vec next = body_center;
         next.x += velocity.x;
         next.z += velocity.z;
-        if (check_path_obstructed(this, &next) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&next) == 0) {
+            move_with_wall_slide();
         } else {
             velocity.x = velocity.z = 0.0f;
         }
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         update_collisions();
         if (action_flags != 8) {
             state = STATE_LEAVE;
@@ -648,7 +648,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
         break;
     }
     advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     update_collisions();
 }
 
@@ -870,7 +870,7 @@ void TObjEneGyaranzo::select_targets() {
         dist = d.x * d.x + d.z * d.z;
         if (!(dist < 90000.0f))
             continue;
-        if (check_path_obstructed(this, &p->body_center) == 1)
+        if (check_path_obstructed(&p->body_center) == 1)
             continue;
         TObjGyaranzoMissile_target_slots[n].distance_squared = dist;
         TObjGyaranzoMissile_target_slots[n].id = p->get_entity_id();
@@ -963,11 +963,11 @@ void TObjEneGyaranzo::update_return_home() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
+        calc_velocity_toward_destination(move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         update_collisions();
         if (xz_distance_squared(&position, &home_position) <= 100.0f) {
             update_if_active(MODE_IDLE);

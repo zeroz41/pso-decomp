@@ -66,7 +66,7 @@ TObjBase *TObjTuitate::create(ObjectSetData *set_data) {
 TObjTuitate::TObjTuitate(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, collision_parts, 1);
+    init_collision_body_parts(collision_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     ObjectSetData csn_data = *set_data;
@@ -83,7 +83,7 @@ TObjTuitate::~TObjTuitate() {
         map_csn = NULL;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjTuitate::run_task() {
@@ -142,7 +142,7 @@ TObjBase *TObjBigTuitate::create(ObjectSetData *set_data) {
 TObjBigTuitate::TObjBigTuitate(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, collision_parts, 1);
+    init_collision_body_parts(collision_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     ObjectSetData csn_data = *set_data;
@@ -159,7 +159,7 @@ TObjBigTuitate::~TObjBigTuitate() {
         map_csn = NULL;
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjBigTuitate::run_task() {

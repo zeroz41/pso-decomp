@@ -35,7 +35,7 @@ public:
         STATE_COUNT = 17,
     };
 
-    TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index);
+    TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 index);
     virtual ~TObjEnePanBARA();
     void set_state(s32 next);
     // Links the half to the body and to the other half (the body's constructor).

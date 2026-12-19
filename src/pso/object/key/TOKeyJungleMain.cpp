@@ -39,7 +39,7 @@ TOKeyJungleMain::TOKeyJungleMain(TObject *parent, ObjectSetData *set_data) : TOK
     m_name = key_jungle_main_class_name;
     apply_object_set_data(set_data);
     init_switch_id();
-    init_collision_body_parts(this, TOKeyJungleMain_collision_body_parts, 1);
+    init_collision_body_parts(TOKeyJungleMain_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     mode = KEY_MODE_ONCE;
@@ -56,7 +56,7 @@ TOKeyJungleMain::TOKeyJungleMain(TObject *parent, ObjectSetData *set_data) : TOK
 
 TOKeyJungleMain::~TOKeyJungleMain() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOKeyJungleMain::update_switch_off() {

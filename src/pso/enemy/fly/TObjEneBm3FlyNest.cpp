@@ -335,7 +335,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
 }
 
 TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm3FlyNest::run_task() {

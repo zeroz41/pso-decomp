@@ -133,8 +133,11 @@ public:
     s32 check_all_players_ready();
     s32 check_team_balance(s32 check_rule);
     s32 calc_player_rankings();
+    void record_results();
+    void send_6x7D_battle_rematch();
     void update_duel_result();
     virtual void run_task();
+    void update_battle_rematch_sequence();
     s32 state_1c;
     s32 state_20;
     s32 state_24;
@@ -175,15 +178,12 @@ s32 get_ranked_battle_ctrl_value(void);
 s32 is_duel_ranking_empty(void);
 // Fade-in callback: sends the controller back to its first state for the next round.
 void restart_battle_after_fade(void);
-void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl);
 void free_char_slots(void);
 s32 get_battle_time_limit_frames(void);
 void clear_battle_player_ready_flags(void);
 void handle_6x7E(game_subcommand *subcommand);
 void handle_6x7D_set_battle_mode_data(game_subcommand *subcommand);
 void handle_6x7F_battle_scores(game_subcommand *subcommand);
-void record_local_battle_placement(void *battle_ctrl);
-void send_6x7D_battle_rematch(void *battle_ctrl);
 // Battle-mode setup run outside any battle controller.
 void init_char_slots(void);
 void init_battle_ctrl(BattleRules *config, const char *src);

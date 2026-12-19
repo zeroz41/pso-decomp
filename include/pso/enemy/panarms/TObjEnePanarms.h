@@ -32,7 +32,7 @@ struct TObjEnePanarms : public TObjEnemy {
         STATE_COUNT = 14,
     };
 
-    TObjEnePanarms(TObject *parent, EnemyPlacement *setData);
+    TObjEnePanarms(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEnePanarms();
     virtual void run_task();
     virtual void render();
@@ -64,8 +64,8 @@ struct TObjEnePanarms : public TObjEnemy {
     s32 wait_frames;  // state timer start value of the hidden wait
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
     static void spawn_npc_pair();
-    static TObjEnePanBARA *create_bara(EnemyPlacement *setData, s32 index);
-    static TObjEnemy *create(EnemyPlacement *setData);
+    static TObjEnePanBARA *create_bara(EnemyPlacement *set_data, s32 index);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     int get_state_flag();
     // State table (enter, update), named after the action each state plays (panarms_motion_param_table):
     // idle (demo), wait hidden under the ground, rise out of it, move (walkl / walkr), dead (deada /

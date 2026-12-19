@@ -169,7 +169,6 @@
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
-void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record);
 }
 
 PhotonBlastRegistry *TObjPlayer::shared_photon_blast_state;
@@ -370,7 +369,7 @@ TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjAction(p
     this->init_from_source(record);
     init_session_area_sync(record);
     init_battle(record);
-    init_from_sync_record_stub(this, record);
+    init_from_sync_record_stub(record);
     this->init_class_flags(record);
     load_pending_actions_from_sync_record((u8 *)record);
     this->hp = record->current_hp;
@@ -509,7 +508,7 @@ void TObjPlayer::load_character_state(TPlyCharData *record) {
     set_action_provider_variant((s16)default_action_provider_variant());
     if (!is_remotely_controlled() || !TFontSmallLobby::is_current_area_lobby()) {
         if (!(shared_state_flags[0] & 1)) {
-            assign_inventory_item_ids(this, records, count);
+            assign_inventory_item_ids(records, count);
         }
         bind_saved_inventory_equipment(this, records, count);
     }
@@ -1041,10 +1040,7 @@ void TObjPlayer::reset_action_input() {
     enable_action_input();
 }
 
-extern "C" {
-
-void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record) {}
-}
+void TObjPlayer::init_from_sync_record_stub(PlayerSyncRecord *record) {}
 
 void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
     this->hp = (s16)this->hpmax;
@@ -1231,7 +1227,7 @@ void TObjPlayer::run_task() {
         switch (control_state) {
         case CONTROL_STATE_LOCAL:
             refresh_collision_body_centers(this);
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         case CONTROL_STATE_SCRIPT:
@@ -1240,7 +1236,7 @@ void TObjPlayer::run_task() {
             break;
         case CONTROL_STATE_LOCAL_NPC:
             refresh_collision_body_centers(this);
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         }
@@ -1249,7 +1245,7 @@ void TObjPlayer::run_task() {
         case CONTROL_STATE_LOCAL_NPC:
         case CONTROL_STATE_LOCAL:
             check_player_collisions();
-            check_enemy_body_collisions(this);
+            check_enemy_body_collisions();
             update_object_contact_flags();
             break;
         case CONTROL_STATE_REMOTE:
@@ -1589,7 +1585,7 @@ s32 TObjPlayer::register_player_slot() {
         delete previous;
     }
     player_slot_table[(u16)this->get_entity_id()] = this;
-    return register_entity_by_id(this) == (u16)NO_ENTITY_ID ? 1 : 0;
+    return register_entity_by_id() == (u16)NO_ENTITY_ID ? 1 : 0;
 }
 
 void TObjPlayer::set_action_state(s16 state, s16 animation_number) {
@@ -2516,11 +2512,11 @@ void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventor
     }
 }
 
-void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s32 count) {
+void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count) {
     s32 i;
     u16 client;
     if (records != NULL) {
-        client = player->get_entity_id();
+        client = get_entity_id();
         for (i = 0; i < count; i++) {
             records->m_data.id = advance_item_id_counter(client);
             ++records;
@@ -2536,7 +2532,7 @@ void rebuild_player_inventory(TObjPlayer *player) {
         player->inventory_objects->queue_destruction();
         player->inventory_objects = NULL;
         player->create_inventory();
-        assign_inventory_item_ids(player, buffer.items, buffer.count);
+        player->assign_inventory_item_ids(buffer.items, buffer.count);
         TObjPlayer::bind_saved_inventory_equipment(player, buffer.items, buffer.count);
     }
 }
@@ -3387,11 +3383,10 @@ u32 TObjPlayer::resolve_move_collision() {
         clear_velocity();
         return 2;
     }
-    if (has_collision_body_flags(
-            this, 0, COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT) &&
-        has_collision_body_flags(this, 0,
-                                 COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
-                                     COLLISION_BODY_BLOCKED_BY_OBJECT)) {
+    if (has_collision_body_flags(0, COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY |
+                                        COLLISION_BODY_TOUCHES_OBJECT) &&
+        has_collision_body_flags(0, COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
+                                        COLLISION_BODY_BLOCKED_BY_OBJECT)) {
         clear_velocity();
         return 4;
     }
@@ -3478,8 +3473,8 @@ void TObjPlayer::select_contextual_pickup_action() {
         if (type == CURSOR_ACTION_NONE && is_action_input_disabled()) {
             type = 2;
         }
-        set_selected_palette_tag_slot(this, 0, 0, ACTION_PALETTE_SLOT_TARGET, type);
-        set_selected_palette_tag_slot(this, 0, 1, ACTION_PALETTE_SLOT_TARGET, type);
+        set_selected_palette_tag_slot(0, 0, ACTION_PALETTE_SLOT_TARGET, type);
+        set_selected_palette_tag_slot(0, 1, ACTION_PALETTE_SLOT_TARGET, type);
     }
 }
 
@@ -3500,8 +3495,8 @@ ActionPalette *TObjPlayer::select_action_palette(int secondary) {
     return action_palettes.ref_primary_palette();
 }
 
-u16 get_action_palette_mode(TObjPlayer *player, s32 index) {
-    return player->refresh_effect()->get_current_tag_mode(index);
+u16 TObjPlayer::get_action_palette_mode(s32 index) {
+    return refresh_effect()->get_current_tag_mode(index);
 }
 
 u16 TObjPlayer::get_action_palette_entry(s32 index) {
@@ -3512,8 +3507,8 @@ u16 TObjPlayer::get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index)
     return this->select_action_palette(secondary)->get_tag_slot(row, index);
 }
 
-void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s32 index, u16 slot) {
-    player->select_action_palette(secondary)->set_tag_slot(row, index, slot);
+void TObjPlayer::set_selected_palette_tag_slot(s32 secondary, s32 row, s32 index, u16 slot) {
+    select_action_palette(secondary)->set_tag_slot(row, index, slot);
 }
 
 void TObjPlayer::set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot) {
@@ -4245,7 +4240,7 @@ void TObjPlayer::stop_battle_music() {
 }
 
 s32 TObjPlayer::execute_palette_action(s32 slot, TObjColli *target) {
-    s16 kind = get_action_palette_mode(this, slot);
+    s16 kind = get_action_palette_mode(slot);
     s16 act = get_action_palette_entry(slot);
     action_palette_state.set_mode(kind);
     action_palette_state.set_slot(act);
@@ -5103,10 +5098,10 @@ void handle_6x2F_change_player_hp(game_subcommand *subcommand) {
         player->set_hp_clamped(pkt.amount);
         break;
     case 1:
-        add_actor_hp(player, pkt.amount);
+        player->add_actor_hp(pkt.amount);
         break;
     case 2:
-        add_actor_hp(player, player->hpmax);
+        player->add_actor_hp(player->hpmax);
         break;
     }
 }
@@ -5838,16 +5833,16 @@ void show_sub_status_window(TObjPlayer *player, const char *color, const char *n
 }
 }
 
-void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color) {
+void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
     const char *name;
 
     name = subject->get_name();
     if (name != NULL) {
         if (subject->has_name(TObjPlayer_name)) {
-            draw_status_line(player, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
+            draw_status_line(this, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
             return;
         }
-        show_sub_status_window(player, color, name);
+        show_sub_status_window(this, color, name);
     }
 }
 
@@ -6244,8 +6239,8 @@ s32 TObjPlayer::is_action_available() {
     return is_android() ? 1 : 0;
 }
 
-s32 is_trap_stock_empty(TObjPlayer *player, s32 kind) {
-    return player->trap_counts.is_empty(kind);
+s32 TObjPlayer::is_trap_stock_empty(s32 kind) {
+    return trap_counts.is_empty(kind);
 }
 
 TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {
@@ -6456,14 +6451,14 @@ void TObjPlayer::add_hp_material(u8 amount) {
     if (is_camera_mode_active()) {
         amount *= 5;
     }
-    add_actor_hp_bonus(this, amount);
+    add_actor_hp_bonus(amount);
 }
 
 void TObjPlayer::add_tp_material(u8 amount) {
     if (is_camera_mode_active()) {
         amount *= 5;
     }
-    add_actor_tp_bonus(this, amount);
+    add_actor_tp_bonus(amount);
 }
 
 void TObjPlayer::add_power_material(u8 amount) {

@@ -46,7 +46,7 @@ static CollisionBody volopt_pillar_collision_body[1] = {
 TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjColli(tl_04) {
     f32 dist;
     m_name = TObjVoloptPillar_name;
-    init_collision_body_parts(this, volopt_pillar_collision_body, 1);
+    init_collision_body_parts(volopt_pillar_collision_body, 1);
     VecCopy(&position, pos);
     dist = vec_xz_distance(&position, &boss3_volopt_spawn_pos);
     if (dist < 60.0f) {
@@ -61,7 +61,7 @@ TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjColli(tl_04) 
 }
 
 TObjVoloptPillar::~TObjVoloptPillar() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjVoloptPillar::cache_target_values() {

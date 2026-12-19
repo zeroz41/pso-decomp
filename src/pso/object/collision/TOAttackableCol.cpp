@@ -100,7 +100,7 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjAction(tl_05) {
     apply_object_set_data(set_data);
     calc_attach_pos();
     set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    init_collision_body_parts(this, &attackable_col_collision_parts, 1);
+    init_collision_body_parts(&attackable_col_collision_parts, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
                                     COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
                                     COLLISION_BODY_NO_RESPONSE_ENEMY);
@@ -113,7 +113,7 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjAction(tl_05) {
 
 TOAttackableCol::~TOAttackableCol() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {

@@ -60,7 +60,7 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TOBase(tl_05) {
     model = model_resource->models->model;
     texlist = model_resource->models->texlist;
     model_radius = 40.0f;
-    init_collision_body_parts(this, &heal_general_collision_body_part, 1);
+    init_collision_body_parts(&heal_general_collision_body_part, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
@@ -92,7 +92,7 @@ TOHealGeneral::~TOHealGeneral() {
         }
     }
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOHealGeneral::load_resources() {
@@ -228,8 +228,8 @@ void TOHealGeneral::apply_heal_to_target() {
         player = get_player_by_client_id(id);
         if (player != NULL && !player->test_actor_flags(ACTOR_FLAG_DEAD) &&
             horizontal_distance_squared(&player->position, &position) < 225.0f) {
-            add_actor_hp(player, 9);
-            add_actor_tp(player, 9);
+            player->add_actor_hp(9);
+            player->add_actor_tp(9);
         }
     }
 }

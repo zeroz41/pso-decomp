@@ -94,7 +94,7 @@ TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set
     apply_object_set_data(set_data);
     model = get_bml_model(hangceiling_cave01_model_archive, turiten_singo_key_model_index);
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, hanging_ceiling_motion_index);
-    init_collision_body_parts(this, &hangceiling_cave01_collision_body_parts, 1);
+    init_collision_body_parts(&hangceiling_cave01_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     clear_hit_players();
@@ -103,7 +103,7 @@ TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set
 
 TOHangceilingCaveBase::~TOHangceilingCaveBase() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void load_turiten_singo_resources(void) {

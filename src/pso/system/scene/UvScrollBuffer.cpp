@@ -20,7 +20,7 @@ UvScrollBuffer::UvScrollBuffer(NJS_OBJECT *root, s32 texture_id) {
         this->source_uvs = new s16[this->totals.sum * 2];
         scroll_uv_entry_write_cursor = this->entries;
         scroll_uv_coordinate_write_cursor = this->source_uvs;
-        visit_matching_models(this, root, texture_id);
+        visit_matching_models(root, texture_id);
     }
     this->u = 0;
     this->v = 0;
@@ -126,15 +126,15 @@ void collect_scroll_uv_entries(UvScrollBuffer *, GinjaModel *model, s32 id) {
     }
 }
 
-void visit_matching_models(UvScrollBuffer *buffer, NJS_OBJECT *node, s32 texture_id) {
+void UvScrollBuffer::visit_matching_models(NJS_OBJECT *node, s32 texture_id) {
     u32 id;
     do {
         id = texture_id;
         if (node->model != NULL) {
-            collect_scroll_uv_entries(buffer, node->ginja_model, id);
+            collect_scroll_uv_entries(this, node->ginja_model, id);
         }
         if (node->child != NULL) {
-            visit_matching_models(buffer, node->child, id);
+            visit_matching_models(node->child, id);
         }
         node = node->sibling;
     } while (node != NULL);

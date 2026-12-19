@@ -151,7 +151,7 @@ struct TAdMultiPlyChrSelectGC : public TObject {
         s32 cursor_column;
     };
 
-    TAdMultiPlyChrSelectGC(TObject *, mode_id);
+    TAdMultiPlyChrSelectGC(TObject *parent, mode_id mode);
     virtual ~TAdMultiPlyChrSelectGC();
     static TAdChrSelPlayerGC *get_or_create_player(TObject *parent, TAdChrSelPlayerGC_layout_mode mode, s32 index,
                                                    s32 slot);

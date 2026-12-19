@@ -549,7 +549,7 @@ void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_
 }
 
 s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
-    s32 kind = get_action_palette_mode(player, index);
+    s32 kind = player->get_action_palette_mode(index);
     s32 sub = player->get_action_palette_entry(index);
     switch (kind) {
     case ACTION_PALETTE_MODE_INTERACT:
@@ -635,7 +635,7 @@ void TLockOnCursor::bind_action_channels() {
     slot = 0;
     for (i = 0; i < count; i++) {
         if (entry->get_priority() != 0) {
-            setup_action_channel(player, slot, get_action_palette_mode(player, entry->get_index()),
+            setup_action_channel(player, slot, player->get_action_palette_mode(entry->get_index()),
                                  player->get_action_palette_entry(entry->get_index()));
             slot++;
         }
@@ -1045,7 +1045,7 @@ void TMainCursor::render() {
         return;
     }
     set_texture_list(&shared_effect_texture_list);
-    render_marker(this);
+    render_marker();
 }
 
 void TMainCursor::validate_target() {
@@ -1154,33 +1154,33 @@ s32 TMainCursor::is_unpickable_item_target() {
     return 0;
 }
 
-void render_marker(TMainCursor *main_cursor) {
+void TMainCursor::render_marker() {
     Vec offset;
     f32 y;
 
     begin_effect_render();
-    y = main_cursor->height;
+    y = height;
     push_matrix();
-    offset_point_toward_camera(&main_cursor->position, &offset, main_cursor->size);
+    offset_point_toward_camera(&position, &offset, size);
     translate_matrix_vec3(0, &offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
     rotate_matrix_z(0, ANGLE_DEGREES(60));
     translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-    main_cursor->update_photon_chair();
-    main_cursor->update_chair();
+    update_photon_chair();
+    update_chair();
     pop_matrix();
     push_matrix();
     rotate_matrix_z(0, 0x7FFF);
     translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-    main_cursor->update_photon_chair();
-    main_cursor->update_chair();
+    update_photon_chair();
+    update_chair();
     pop_matrix();
     push_matrix();
     rotate_matrix_z(0, 0xD554);
     translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-    main_cursor->update_photon_chair();
-    main_cursor->update_chair();
+    update_photon_chair();
+    update_chair();
     pop_matrix();
     pop_matrix();
     end_effect_render();

@@ -38,7 +38,7 @@ TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOInfo(
     apply_object_set_data(set_data);
     model = get_bml_model(model_resource, 0);
     texlist = get_bml_texlist(model_resource, 0);
-    init_collision_body_parts(this, &capsule_labo_collision_body, 1);
+    init_collision_body_parts(&capsule_labo_collision_body, 1);
     set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK |
                                     COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ATTACK);
     refresh_collision_body_centers(this);
@@ -57,7 +57,7 @@ TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOInfo(
 
 TOCapsuleLabo::~TOCapsuleLabo() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOCapsuleLabo::animate() {

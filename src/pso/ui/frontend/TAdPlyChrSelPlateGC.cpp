@@ -118,7 +118,7 @@ void TAdPlyChrSelPlateGC::render() {
                 u8 *pos = (u8 *)this;
                 pos += i * sizeof(NJS_POINT2);
                 pos += offsetof(TAdPlyChrSelPlateGC, plate_pos);
-                draw_selection_plate(this, (NJS_POINT2 *)pos, plate_color[i], i);
+                draw_selection_plate((NJS_POINT2 *)pos, plate_color[i], i);
             }
         }
         set_color_blending_mode(0, 8);
@@ -129,7 +129,7 @@ void TAdPlyChrSelPlateGC::render() {
 #pragma push
 #pragma fp_contract on
 
-void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
+void TAdPlyChrSelPlateGC::draw_selection_plate(NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
     NJS_POINT2COL fan;
     NJS_POINT2 *xyp;
     NJS_COLOR col[4];
@@ -150,12 +150,12 @@ void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR
     fan.p[0].y = y;
     copy4(&fan.col[0], &color);
     fan.p[1].x = fan.p[0].x;
-    fan.p[1].y = fan.p[0].y + plate->plate_size.y;
+    fan.p[1].y = fan.p[0].y + plate_size.y;
     copy4(&fan.col[1], &color);
-    fan.p[2].x = fan.p[0].x + plate->plate_size.x;
-    fan.p[2].y = fan.p[0].y + plate->plate_size.y;
+    fan.p[2].x = fan.p[0].x + plate_size.x;
+    fan.p[2].y = fan.p[0].y + plate_size.y;
     copy4(&fan.col[2], &color);
-    fan.p[3].x = fan.p[0].x + plate->plate_size.x;
+    fan.p[3].x = fan.p[0].x + plate_size.x;
     fan.p[3].y = fan.p[0].y;
     copy4(&fan.col[3], &color);
     draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));

@@ -216,7 +216,7 @@ void TObjEneRecon::init_state() {
 
 TObjEneRecon::~TObjEneRecon() {
     this->send_entity_set_flags();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (emitter != NULL) {
         emitter->queue_destruction();
         emitter = NULL;
@@ -405,7 +405,7 @@ void TObjEneRecon::update_body_colliders() {
     } else {
         Vec v = position;
         v.y += hover_height;
-        if (project_actor_to_ground(this, &v, &ground_normal) != 0) {
+        if (project_actor_to_ground(&v, &ground_normal) != 0) {
             position.y = v.y;
         }
     }
@@ -1030,7 +1030,7 @@ void TObjEneRecon::state_death(s32 reason) {
             {
                 Vec v = position;
                 v.y += hover_height;
-                if (project_actor_to_ground(this, &v, &ground_normal) != 0) {
+                if (project_actor_to_ground(&v, &ground_normal) != 0) {
                     position.y = v.y;
                 }
             }

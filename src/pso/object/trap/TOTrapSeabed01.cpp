@@ -101,7 +101,7 @@ TOTrapSeabed01::TOTrapSeabed01(TObject *parent, ObjectSetData *set_data) : TOTra
     play_speed = 1.0f;
     frame = 0.0f;
     clamp_params_and_init();
-    init_collision_body_parts(this, &seabed_trap_collision_body, 1);
+    init_collision_body_parts(&seabed_trap_collision_body, 1);
     refresh_collision_body_centers(this);
     this->register_object_by_id();
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
@@ -111,7 +111,7 @@ TOTrapSeabed01::TOTrapSeabed01(TObject *parent, ObjectSetData *set_data) : TOTra
 
 TOTrapSeabed01::~TOTrapSeabed01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOTrapSeabed01::apply_saved_state(QuestObjectEntry *state, s32 live) {
@@ -344,7 +344,7 @@ void TOTrapSeabed01::check_hold_player() {
     TObjPlayer *held;
     f32 distance;
     target = NULL;
-    player = find_nearest_visible_player(this, NULL, range);
+    player = find_nearest_visible_player(NULL, range);
     if (player != NO_ENTITY_ID) {
         held = get_player_by_client_id(player);
         target = held;

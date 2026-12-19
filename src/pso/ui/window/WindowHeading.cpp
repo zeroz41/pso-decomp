@@ -38,20 +38,20 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     text_builder_reset();
     text_builder_append(":");
     text_builder_append(record->get_sub_disp_ptr());
-    set_text_entry_string(entry_1, get_shared_text_buffer(), 0x60);
+    entry_1->set_text_entry_string(get_shared_text_buffer(), 0x60);
     text_builder_reset();
     text_builder_append(":");
     text_builder_append(record->get_ship_name());
-    set_text_entry_string(entry_3, get_shared_text_buffer(), 0x60);
+    entry_3->set_text_entry_string(get_shared_text_buffer(), 0x60);
     text_builder_reset();
     text_builder_append(":");
     text_builder_append(get_guild_card_block_name(record));
-    set_text_entry_string(entry_5, get_shared_text_buffer(), 0x60);
+    entry_5->set_text_entry_string(get_shared_text_buffer(), 0x60);
     if ((s8) * (u8 *)record->get_team_name() != 0) {
         text_builder_reset();
         text_builder_append(":");
         text_builder_append(record->get_team_name());
-        set_text_entry_string(entry_7, get_shared_text_buffer(), 0x60);
+        entry_7->set_text_entry_string(get_shared_text_buffer(), 0x60);
         entry_6->show();
         entry_7->show();
     } else {
@@ -62,7 +62,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
         text_builder_reset();
         text_builder_append(record->get_sub_obj());
         text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAYER_CHANGED_NAME));
-        set_text_entry_string(entry_8, get_shared_text_buffer(), 0x60);
+        entry_8->set_text_entry_string(get_shared_text_buffer(), 0x60);
         entry_8->show();
         return;
     }

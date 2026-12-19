@@ -110,7 +110,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     TWindowItemString *preview = (TWindowItemString *)get_array_entry(10);
 
     kind = shortcut[0];
-    set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_KEY), 0);
+    shortcut_label->set_text_entry_string(TWindowSubStatusDisp::get_message_10(TEXT_MENU_KEY), 0);
     get_shortcut_entry_codes(index, &icon, &icon_detail, client_index);
     if (icon != ITEM_LIST_ICON_NONE) {
         const NJS_POINT2 *origin = get_entry_ptr(icon);
@@ -122,23 +122,23 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
 
     const NJS_POINT2 *detail_origin = get_entry_ptr(icon_detail);
     detail_icon->set_sprite_uv_from_pixels(detail_origin->x, detail_origin->y);
-    set_text_entry_string(kind_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CATEGORY), 0);
-    set_text_entry_string(kind_name,
-                          TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
+    kind_label->set_text_entry_string(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CATEGORY), 0);
+    kind_name->set_text_entry_string(
+        TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
     s32 kind_sprite = shortcut_kind_sprites[kind - 1];
     const NJS_POINT2 *kind_origin = get_entry_ptr(kind_sprite);
     kind_icon->set_sprite_uv_from_pixels(kind_origin->x, kind_origin->y);
 
     position.x = 211.0f;
     position.y = 380.0f;
-    set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), 0);
+    preview_label->set_text_entry_string(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), 0);
 
     switch (kind) {
     case CHAT_SHORTCUT_KIND_NONE:
         break;
     case CHAT_SHORTCUT_KIND_TEXT: {
         char *text = get_chat_shortcut_text(shortcut + 1);
-        set_text_entry_string(preview, text, 0);
+        preview->set_text_entry_string(text, 0);
         preview->measure_text(200.0f);
         preview->flags |= 2;
         size.x = 0.1f + (8.0f + preview->width);
@@ -154,7 +154,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         char *buffer = get_shared_text_buffer();
         u16 player = (u16)local_client_id;
         TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(shortcut + 1), buffer, player);
-        set_text_entry_string(preview, get_shared_text_buffer(), 0);
+        preview->set_text_entry_string(get_shared_text_buffer(), 0);
         measure_message_text_width_default(preview);
         preview->flags |= 2;
         size.x = 0.1f + (8.0f + preview->width);
@@ -168,7 +168,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
-        set_text_entry_string(preview, preset->get_symbol_chat_data(), 0);
+        preview->set_text_entry_string(preset->get_symbol_chat_data(), 0);
         f32 height;
         f32 width = 203.0f;
         height = 78.0f;

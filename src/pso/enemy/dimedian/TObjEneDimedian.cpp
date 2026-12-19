@@ -504,7 +504,7 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &dimedian_collision_body_table[subtype], 1);
+    init_collision_body_parts(&dimedian_collision_body_table[subtype], 1);
     bind_enemy_combat_stats(dimedian_stats_params[subtype], dimedian_attack_params[subtype],
                             dimedian_resistance_params[subtype]);
     movementParameters = &dimedian_movement_params[subtype];
@@ -572,5 +572,5 @@ TObjEneDimedian::~TObjEneDimedian() {
         }
     }
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }

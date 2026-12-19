@@ -111,7 +111,6 @@ PhotonBlastEntry *get_photon_blast_entry(int kind);
 // Chains the requests whose players are in owner's room into one photon blast
 // sequence (a TPhotonBlastSequence), unless another player's sequence is still running.
 void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner);
-void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, s32 owner_client_id);
 
 // The photon blast entry of the scene load callback table.
 void load_photon_blast_resources(void);

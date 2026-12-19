@@ -170,7 +170,7 @@ void TObjEneZako::refresh_target() {
             retreat_timer = 0;
             set_actor_flags(0x1000);
         } else {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
     } else if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         if (is_actor_cadence_frame(30)) {
@@ -188,7 +188,7 @@ void TObjEneZako::refresh_target() {
                     VecCopy(&d, &player->body_center);
                     subtract_vector(&d, &body_center);
                     dist = d.x * d.x + d.z * d.z;
-                    if (dist < best_dist && check_path_obstructed(this, &player->body_center) != 1 &&
+                    if (dist < best_dist && check_path_obstructed(&player->body_center) != 1 &&
                         csnVector(&body_center, &player->body_center, -1) == 0) {
                         best = id;
                         best_dist = dist;
@@ -200,7 +200,7 @@ void TObjEneZako::refresh_target() {
     } else if (in_group != 0) {
         targetId = get_enemy_target_id(groupRoot());
     } else if (is_actor_cadence_frame(30)) {
-        targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+        targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
     }
     if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
@@ -294,7 +294,7 @@ void TObjEneZako::beast_idle_update() {
         rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
         pop_matrices(1);
         vec3_add_to(&scratch_vec2, &position);
-        if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+        if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
             requested_action = 2;
             VecCopy(&position, &scratch_vec2);
             rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
@@ -312,7 +312,7 @@ void TObjEneZako::beast_idle_update() {
             rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
             pop_matrices(1);
             vec3_add_to(&scratch_vec2, &position);
-            if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+            if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                 requested_action = 2;
                 VecCopy(&position, &scratch_vec2);
                 rotation.y = approach_angle_limited(rotation.y, angle, movementParameters->turn_speed);
@@ -330,7 +330,7 @@ void TObjEneZako::beast_idle_update() {
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
-                if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                     requested_action = 2;
                     VecCopy(&position, &scratch_vec2);
                     rotation.y = approach_angle_limited(rotation.y, angle2, movementParameters->turn_speed);
@@ -346,7 +346,7 @@ void TObjEneZako::beast_idle_update() {
         request_stand_action();
     }
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -433,7 +433,7 @@ void TObjEneZako::update_turn_toward_target() {
         }
         break;
     }
-    apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
+    apply_actor_gravity(0, BEAST_GROUND_HEIGHT_OFFSET);
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
@@ -443,7 +443,7 @@ void TObjEneZako::beast_update_approach() {
     f32 r;
     switch (phase) {
     case 0:
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
         advance_animation();
         if (is_passing_frame(BEAST_ANIMATION_START_FRAME)) {
             play_alert_sound();
@@ -495,7 +495,7 @@ void TObjEneZako::beast_update_group_chase() {
         break;
     }
     if (target != NULL) {
-        d = enemy_backstep_from_point(this, target->body_center, far_move_speed);
+        d = enemy_backstep_from_point(target->body_center, far_move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         r = far_move_speed + bodies->radius;
         if (d < r * r) {
@@ -617,7 +617,7 @@ void TObjEneZako::beast_update_attack() {
         }
         break;
     }
-    apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
+    apply_actor_gravity(0, BEAST_GROUND_HEIGHT_OFFSET);
     enemy_turn_toward_dest(movementParameters->turn_speed);
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -651,8 +651,8 @@ void TObjEneZako::beast_update_hurt() {
     vec3_add_to(&v, &scratch_vec);
     v.x += velocity.x;
     v.z += velocity.z;
-    if (check_path_obstructed(this, &v) == 0) {
-        move_with_wall_slide(this);
+    if (check_path_obstructed(&v) == 0) {
+        move_with_wall_slide();
         velocity.x *= BEAST_HORIZONTAL_SPEED_DAMPING;
         velocity.z *= BEAST_HORIZONTAL_SPEED_DAMPING;
     } else {
@@ -697,11 +697,11 @@ void TObjEneZako::beast_update_dead() {
         spawn_death_effect();
     }
     if (frame < (BEAST_DEATH_SLIDE_FRAME_SCALE * (BEAST_DEATH_SLIDE_FRAME_COUNT * play_speed))) {
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= BEAST_HORIZONTAL_SPEED_DAMPING;
         velocity.z *= BEAST_HORIZONTAL_SPEED_DAMPING;
     } else if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
+        apply_actor_gravity(NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     corpse_offset_y -= corpse_sink_speed;
     if (corpse_offset_y <= corpse_sink_limit) {

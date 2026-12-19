@@ -74,13 +74,13 @@ TObjCityDoorBase::TObjCityDoorBase(TObject *parent, ObjectSetData *set, const Ci
     CollisionBody body = city_door_init_params;
     body.radius = this->params->body_radius;
     body.half_width = this->params->body_half_width;
-    init_collision_body_parts(this, &body, 1);
+    init_collision_body_parts(&body, 1);
     register_object_by_id();
 }
 
 TObjCityDoorBase::~TObjCityDoorBase() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 s32 TObjCityDoorBase::check_player_in_range(f32 range_sq) {

@@ -59,7 +59,7 @@ TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) :
                           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
     target = new TObjColli(this);
     if (target != NULL) {
-        init_collision_body_parts(target, &collisionBody, 1);
+        target->init_collision_body_parts(&collisionBody, 1);
     }
     show_effects = 1;
     if (source != NULL && source->get_entity_id() < 4 && (source->actorFlags & ACTOR_FLAG_HIDDEN)) {
@@ -69,7 +69,7 @@ TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) :
 
 TTecPlayerInfluence::~TTecPlayerInfluence() {
     if (target != NULL) {
-        free_collision_body_parts(target);
+        target->free_collision_body_parts();
     }
 }
 

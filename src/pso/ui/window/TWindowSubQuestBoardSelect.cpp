@@ -68,7 +68,7 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<TWindowItemString *>(this->get_array_entry(0));
-    set_text_entry_string(entry_0, TQuestThread::get_quest_name(), 0);
+    entry_0->set_text_entry_string(TQuestThread::get_quest_name(), 0);
     title_width = (f32)calc_text_width(entry_0->get_text());
     entry_0->x = FUSED_SUB_MUL(210.0f, 0.5f, title_width);
     slot = -1;
@@ -264,7 +264,7 @@ void TWindowSubQuestBoardSelect::update_slot_title() {
     TWindowItemString *entry_1;
     str = quest_board_handlers[this->slot].title;
     entry_1 = static_cast<TWindowItemString *>(this->get_array_entry(1));
-    set_text_entry_string(entry_1, str, 0);
+    entry_1->set_text_entry_string(str, 0);
     entry_1->measure_text(100000.0f);
     entry_1->x = 385.0f - entry_1->width;
 }

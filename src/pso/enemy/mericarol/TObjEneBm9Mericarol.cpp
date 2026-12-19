@@ -263,7 +263,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     blink_level = 0;
     appear_fade.reset_obstruction_fade();
     attack_body = new TObjColli(0);
-    init_collision_body_parts(attack_body, &mericarol_collision_bodies[1], 1);
+    attack_body->init_collision_body_parts(&mericarol_collision_bodies[1], 1);
     attack_history = new AreaAttackHistory(8);
     state_step = 0;
     state_timer = 0;
@@ -296,7 +296,7 @@ TObjEneBm9Mericarol::~TObjEneBm9Mericarol() {
         attack_history = NULL;
     }
     if (attack_body != NULL) {
-        free_collision_body_parts(attack_body);
+        attack_body->free_collision_body_parts();
         delete attack_body;
         attack_body = NULL;
     }
@@ -304,7 +304,7 @@ TObjEneBm9Mericarol::~TObjEneBm9Mericarol() {
         charge_effect->queue_destruction();
         charge_effect = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm9Mericarol::run_task() {
@@ -585,7 +585,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         target = NO_ENTITY_ID;
-        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
+        if (tick_period_counter(&retarget_counter, 20) != 0) {
             if (destination_distance > 30.0f) {
                 if (is_confused()) {
                     target = enemy_nearest_visible_enemy(destination_distance - 30.0f);

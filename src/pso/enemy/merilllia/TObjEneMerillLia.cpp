@@ -153,9 +153,9 @@ void TObjEneMerillLia::select_model_record(s32 i) {
     texlist = merill_lia_bml_resource->models[i].texlist;
 }
 
-TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : TObjEneZako(parent) {
+TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *set_data) : TObjEneZako(parent) {
     m_name = merill_lia_class_name;
-    apply_set_data(setData);
+    apply_set_data(set_data);
     init_behavior_params();
     init_position_vectors();
     subtype = variant;
@@ -167,7 +167,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    init_collision_body_parts(this, &merill_lia_collision_bodies[subtype], 1);
+    init_collision_body_parts(&merill_lia_collision_bodies[subtype], 1);
     bind_enemy_combat_stats(merill_lia_stats_params[subtype], merill_lia_attack_params[subtype],
                             merill_lia_resistance_params[subtype]);
     movementParameters = &merill_lia_movement_params[subtype];
@@ -201,7 +201,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
 
 TObjEneMerillLia::~TObjEneMerillLia() {
     unlink_enemy_group_relations();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneMerillLia::load_resources() {
@@ -265,9 +265,9 @@ void TObjEneMerillLia::free_resources() {
     }
 }
 
-TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneMerillLia(parent, setData);
+    return new TObjEneMerillLia(parent, set_data);
 }
 
 void TObjEneMerillLia::run_task() {
@@ -416,7 +416,7 @@ void TObjEneMerillLia::beast_update_approach() {
     f32 r;
     switch (phase) {
     case APPROACH_PHASE_START:
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         advance_animation();
         if (action_flags != 0x20) {
             phase = APPROACH_PHASE_MOVE;
@@ -484,7 +484,7 @@ void TObjEneMerillLia::beast_update_appear() {
         }
         break;
     case APPEAR_PHASE_DONE:
-        targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+        targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         mode = MODE_IDLE;
         break;
     }
@@ -509,9 +509,9 @@ void TObjEneMerillLia::beast_update_group_chase() {
             save.y = position.y;
             save.z = position.z;
             if (retreat_speed <= 0.0f) {
-                dist = enemy_backstep_from_point(this, target->body_center, far_move_speed);
+                dist = enemy_backstep_from_point(target->body_center, far_move_speed);
             } else {
-                dist = enemy_backstep_from_point(this, target->body_center, retreat_speed);
+                dist = enemy_backstep_from_point(target->body_center, retreat_speed);
             }
             turn_toward_direction(movementParameters->turn_speed, &velocity);
             retreat_timer--;
@@ -541,7 +541,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
             break;
         }
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
@@ -559,7 +559,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
     case GROUP_CHASE_PHASE_DONE:
         clear_actor_flags(0x1000);
         if (is_actor_cadence_frame(30)) {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
@@ -630,7 +630,7 @@ void TObjEneMerillLia::beast_idle_update() {
             rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
             pop_matrices(1);
             vec3_add_to(&scratch_vec2, &position);
-            if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+            if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                 requested_action = 2;
                 VecCopy(&position, &scratch_vec2);
                 rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -649,7 +649,7 @@ void TObjEneMerillLia::beast_idle_update() {
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
-                if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                     requested_action = 2;
                     VecCopy(&position, &scratch_vec2);
                     rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -669,7 +669,7 @@ void TObjEneMerillLia::beast_idle_update() {
                     rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                     pop_matrices(1);
                     vec3_add_to(&scratch_vec2, &position);
-                    if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                    if (project_actor_to_ground(&scratch_vec2, 0) == 1) {
                         requested_action = 2;
                         VecCopy(&position, &scratch_vec2);
                         rotation.y = approach_angle_limited(rotation.y, ang2, movementParameters->turn_speed);
@@ -688,7 +688,7 @@ void TObjEneMerillLia::beast_idle_update() {
         }
     }
     if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -711,8 +711,8 @@ void TObjEneMerillLia::beast_update_hurt() {
     vec3_add_to(&pos, &scratch_vec);
     pos.x += velocity.x;
     pos.z += velocity.z;
-    if (check_path_obstructed(this, &pos) == 0) {
-        move_with_wall_slide(this);
+    if (check_path_obstructed(&pos) == 0) {
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
     } else {
@@ -829,7 +829,7 @@ void TObjEneMerillLia::update_burrow() {
 void TObjEneMerillLia::search_target() {
     TObjPlayer *p;
     s32 floor;
-    targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+    targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
     if (targetId < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(targetId);
         if (p != NULL) {

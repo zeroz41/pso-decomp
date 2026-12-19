@@ -35,7 +35,7 @@ TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) :
     s32 i;
     m_name = symbolchat_colli_name;
     apply_object_set_data(set_data);
-    init_collision_body_parts(this, symbolchatcolli_collision_body_parts, 1);
+    init_collision_body_parts(symbolchatcolli_collision_body_parts, 1);
     this->register_object_by_id();
     this->init_collision_params();
     for (i = 0; i < ARRAY_COUNT(player_inside); i++) {
@@ -45,7 +45,7 @@ TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) :
 
 TOSymbolchatColli::~TOSymbolchatColli() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOSymbolchatColli::load_symbol_chat_data() {

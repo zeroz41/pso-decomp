@@ -1180,7 +1180,6 @@ void apply_room_transform_to_object_rows(FloorObjectSetRow *arr, s32 n);
 void apply_room_transform(Vec *position, s32 *angles, SceneMaterialSection *room);
 void resolve_set_row_factory_indices(void *unused, FloorObjectSetRow *rows, int count);
 s32 is_within_camera_distance(void *unused, Vec *pos, f32 max_dist_sq);
-void spawn_decorations_in_range(TSetManager *manager);
 
 const char *TSetManager::class_name = "TSetManager";
 
@@ -2227,7 +2226,7 @@ s32 is_within_camera_distance(void *unused, Vec *pos, f32 max_dist_sq) {
     return 0;
 }
 
-void spawn_decorations_in_range(TSetManager *manager) {
+void TSetManager::spawn_decorations_in_range() {
     ObjectFactoryEntry *tbl;
     FloorObjectSetRow *p;
     s32 i;
@@ -2242,10 +2241,10 @@ void spawn_decorations_in_range(TSetManager *manager) {
     p = floor_decoration_rows;
     for (i = 0; i < floor_decoration_row_count; i++, p++) {
         if (p->type != -1 && !(p->flags & 2) && !(p->flags & 8) &&
-            is_within_camera_distance(manager, &p->placement.position, tbl[p->type].creation_distance_squared) == 1) {
+            is_within_camera_distance(this, &p->placement.position, tbl[p->type].creation_distance_squared) == 1) {
             p->placement.entity_id = NO_ENTITY_ID;
             p->placement.set_index = -1;
-            obj = call_area_set_factory(manager, p);
+            obj = call_area_set_factory(this, p);
             if (obj != NULL) {
                 p->object = obj;
                 obj->room = p->placement.room;
@@ -2260,7 +2259,7 @@ void spawn_decorations_in_range(TSetManager *manager) {
 }
 
 void TSetManager::update_decoration_spawning() {
-    spawn_decorations_in_range(this);
+    spawn_decorations_in_range();
 }
 
 void TSetManager::apply_floor_set_rows() {

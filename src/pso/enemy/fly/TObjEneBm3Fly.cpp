@@ -183,7 +183,7 @@ TObjEneBm3Fly::~TObjEneBm3Fly() {
         particle_effect->queue_destruction();
         particle_effect = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjEneBm3Fly::run_task() {

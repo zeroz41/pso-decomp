@@ -103,17 +103,17 @@ void TAdPlyPltAnimCtrlGC::run_task() {
 }
 
 void TAdPlyPltAnimCtrlGC::init(void *a1) {
-    reset_plate_animations(this);
+    reset_plate_animations();
     copy_vec2(&plate_position, a1);
     this->state = STATE_START_PLATE_0;
 }
 
-void reset_plate_animations(TAdPlyPltAnimCtrlGC *ctrl) {
+void TAdPlyPltAnimCtrlGC::reset_plate_animations() {
     s32 i = 0;
-    ctrl->state = TAdPlyPltAnimCtrlGC::STATE_IDLE;
-    ctrl->frame = -1;
+    state = STATE_IDLE;
+    frame = -1;
     do {
-        TAdPlyPltAnimGC *anim = TAdPlyPltAnimCtrlGC::get_table_value(i);
+        TAdPlyPltAnimGC *anim = get_table_value(i);
         if (anim != NULL) {
             anim->reset_to_idle();
         }

@@ -161,7 +161,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
     }
     timer = reset;
     player = NO_ENTITY_ID;
-    init_collision_body_parts(this, &trap_ancient02_collision_body, 1);
+    init_collision_body_parts(&trap_ancient02_collision_body, 1);
     refresh_collision_body_centers(this);
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     this->register_object_by_id();
@@ -177,7 +177,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
 
 TOTrapAncient02::~TOTrapAncient02() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOTrapAncient02::load_resources() {
@@ -340,7 +340,7 @@ void TOTrapAncient02::update_springing() {
         }
         break;
     case PHASE_RAISED:
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             p = get_player_by_client_id(player);
             target = p;
@@ -567,7 +567,7 @@ void TOTrapAncient02R::find_target_player() {
     clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             target = get_player_by_client_id(player);
             if (target != NULL) {
@@ -608,7 +608,7 @@ void TOTrapAncient02R::update_springing() {
         }
         break;
     case PHASE_RAISED:
-        player = find_nearest_visible_player(this, NULL, range);
+        player = find_nearest_visible_player(NULL, range);
         if (player != NO_ENTITY_ID) {
             TObjPlayer *p = get_player_by_client_id(player);
             target = p;

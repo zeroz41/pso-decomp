@@ -504,9 +504,9 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     }
     entry = (TWindowItemString *)get_array_entry(0);
     if (flags & 1) {
-        set_text_entry_string(entry, str, 0x20);
+        entry->set_text_entry_string(str, 0x20);
     } else {
-        set_text_entry_string(entry, str, 0);
+        entry->set_text_entry_string(str, 0);
     }
     if (flags & 4) {
         entry->flags |= 0x40;

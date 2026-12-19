@@ -2044,7 +2044,7 @@ NpcPlayerView::NpcPlayerView(s32 id) {
                        COLLISION_BODY_NO_RESPONSE_ATTACK;
     probe = new TObjColli(tl_05);
     if (probe != 0) {
-        init_collision_body_parts(probe, &probe_body, 1);
+        probe->init_collision_body_parts(&probe_body, 1);
     }
     target_id = NO_ENTITY_ID;
     prev_target_id = NO_ENTITY_ID;
@@ -2062,7 +2062,7 @@ s32 NpcPlayerView::is_player_lost() {
 
 NpcPlayerView::~NpcPlayerView() {
     if (probe != NULL) {
-        free_collision_body_parts(probe);
+        probe->free_collision_body_parts();
         probe->queue_destruction();
         probe = NULL;
     }

@@ -71,7 +71,7 @@ TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoor(par
     m_name = doa_ex01_name;
     apply_object_set_data(placement);
     init_door_switch_binding();
-    init_collision_body_parts(this, &doa_ex01_collision_body_parts, 1);
+    init_collision_body_parts(&doa_ex01_collision_body_parts, 1);
     refresh_collision_body_centers(this);
     register_object_by_id();
     this->animation_frame = 0.0f;
@@ -86,7 +86,7 @@ TObjDoaEx01::TObjDoaEx01(TObject *parent, ObjectSetData *placement) : TODoor(par
 
 TObjDoaEx01::~TObjDoaEx01() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TObjDoaEx01::render() {

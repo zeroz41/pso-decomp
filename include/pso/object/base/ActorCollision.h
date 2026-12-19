@@ -46,18 +46,11 @@ s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSp
 // box); 1 when it moved.
 s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
 s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
-s32 respond_to_body_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
 // Empties the entity table and the hit actor slots; init_entity_tables also
 // zeroes the registered actor counts.
 void init_entity_tables();
 void clear_entity_tables(void);
 
-// Gives the actor a copy of `count` collision bodies (once) and its contact
-// list; returns the actor's bodies.
-CollisionBody *init_collision_body_parts(TObjColli *actor, const CollisionBody *bodies, s32 count);
-void check_enemy_body_collisions(TObjColli *actor);
-// Enters the actor in the id-sorted entity table; returns its entity id.
-u16 register_entity_by_id(TObjColli *actor);
 extern "C" {
 // The actor with this entity id if it can be hit on that collision body now,
 // else NULL.

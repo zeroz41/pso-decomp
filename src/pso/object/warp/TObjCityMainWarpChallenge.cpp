@@ -97,7 +97,7 @@ TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetD
     dest_floor = set_params[0];
     city_main_warp_destination_id = dest_floor;
     bodies = NULL;
-    register_entity_by_id(this);
+    register_entity_by_id();
     player_list_window = NULL;
     yes_no_window = NULL;
     if (get_current_floor_area() == AREA_PIONEER2_EP1) {

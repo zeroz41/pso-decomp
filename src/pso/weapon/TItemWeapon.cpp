@@ -84,7 +84,7 @@ void TItemWeapon::set_weapon_category_flags() {
 
 void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
     if (owner != NULL) {
-        subtract_actor_hp(owner, fraction * (f32)((TObjAction *)owner)->get_hpmax());
+        owner->subtract_actor_hp(fraction * (f32)((TObjAction *)owner)->get_hpmax());
     }
 }
 
@@ -221,7 +221,7 @@ void TItemWeapon::update_trail_slot(s32 slot) {
 }
 
 void TItemWeapon::create_weapon_trail_effects() {
-    u32 flags = pack_weapon_trail_color(this) & 0x8FFFFFFF;
+    u32 flags = pack_weapon_trail_color() & 0x8FFFFFFF;
     s32 i;
     if (effect_objects != NULL) {
         for (i = 0; i != ARRAY_COUNT(trail_start_joints); i++) {
@@ -235,8 +235,8 @@ void TItemWeapon::create_weapon_trail_effects() {
     }
 }
 
-u32 pack_weapon_trail_color(TItemWeapon *weapon) {
-    NJS_ARGB w = weapon->get_weapon_color();
+u32 TItemWeapon::pack_weapon_trail_color() {
+    NJS_ARGB w = get_weapon_color();
     return ((u32)(255.0f * w.a) << 24 | (u32)(255.0f * w.r) << 16 | (u32)(255.0f * w.g) << 8) | (u32)(255.0f * w.b);
 }
 
@@ -1119,10 +1119,10 @@ TItemWeapon::TItemWeapon(TObject *parent, TItemData *item) : TItemEquipBase(pare
     hit_callback = 0;
     shot_callback = create_gun_shot;
     this->gun_point_joint = parameters->gun_point_joint;
-    set_weapon_trail_joints(this, 0, parameters->trail_joints[0], parameters->trail_joints[1]);
-    set_weapon_trail_joints(this, 1, parameters->trail_joints[2], parameters->trail_joints[3]);
-    set_weapon_trail_joints(this, 2, -1, -1);
-    set_weapon_trail_joints(this, 3, -1, -1);
+    set_weapon_trail_joints(0, parameters->trail_joints[0], parameters->trail_joints[1]);
+    set_weapon_trail_joints(1, parameters->trail_joints[2], parameters->trail_joints[3]);
+    set_weapon_trail_joints(2, -1, -1);
+    set_weapon_trail_joints(3, -1, -1);
     memset(trails, 0, sizeof(trails));
     weapon_flags = 0;
     shot_speed = 19.0f;
@@ -1194,9 +1194,9 @@ void TItemWeapon::set_equip_done() {
     set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
 }
 
-void set_weapon_trail_joints(TItemWeapon *weapon, s32 trail, s32 start_joint, s32 end_joint) {
-    weapon->trail_start_joints[trail] = start_joint;
-    weapon->trail_end_joints[trail] = end_joint;
+void TItemWeapon::set_weapon_trail_joints(s32 trail, s32 start_joint, s32 end_joint) {
+    trail_start_joints[trail] = start_joint;
+    trail_end_joints[trail] = end_joint;
 }
 
 void TObjAction::set_model_param(s16 v) {

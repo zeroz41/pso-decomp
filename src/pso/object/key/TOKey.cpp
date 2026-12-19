@@ -28,14 +28,14 @@ void CursorAction::set_use() {
     kind = CURSOR_ACTION_USE;
 }
 
-void init_6x04_packet(G_SwitchStateChanged_6x05 *cmd) {
-    cmd->unused2 = 0;
-    cmd->header.subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
-    cmd->header.size = 2;
+void G_SwitchStateChanged_6x05::init_6x04_packet() {
+    unused2 = 0;
+    header.subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
+    header.size = 2;
 }
 
 G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
-    init_6x04_packet(this);
+    init_6x04_packet();
     header.subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
     header.size = 3;
     return this;

@@ -100,8 +100,8 @@ void TItemWpnPsychowand::update_weapon() {
             last_tp = tp;
         }
         if (spent > 0) {
-            subtract_actor_hp(owner, spent);
-            add_actor_tp((TObjAction *)owner, spent / 2);
+            owner->subtract_actor_hp(spent);
+            owner->add_actor_tp(spent / 2);
         }
     }
 }

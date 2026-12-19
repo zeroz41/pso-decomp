@@ -14,7 +14,7 @@ TItem *TItemWpnDragonClaw::create(TItemData *item) {
 }
 
 TItemWpnDragonClaw::TItemWpnDragonClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(this, 2, 6, 5);
+    set_weapon_trail_joints(2, 6, 5);
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(13);
 }

@@ -2011,7 +2011,7 @@ void TWindowDD::update_selection_state() {
 void TWindowDD::refresh_word_select_child_list() {
     s32 next;
 
-    next = get_entry_value_by_language(this, state, list_ids[0], word_windows[depth]->get_selected_token_index());
+    next = get_entry_value_by_language(state, list_ids[0], word_windows[depth]->get_selected_token_index());
     if (next != list_ids[1]) {
         list_ids[1] = next;
         word_windows[depth + 1]->init_child(list_ids[1]);
@@ -2204,18 +2204,18 @@ int TWindowDD::test_input_flag_4() {
     return TWindowDD_check_input_mask(&menu_index, 4);
 }
 
-s32 get_entry_value_by_language(TWindowDD *window, u32 state, s32 entry_id, s32 value_index) {
-    switch ((s32)TWindowDD::data_language) {
+s32 TWindowDD::get_entry_value_by_language(u32 state, s32 entry_id, s32 value_index) {
+    switch ((s32)data_language) {
     case LANGUAGE_JAPANESE:
-        return window->get_entry_value_japanese(state, entry_id, value_index);
+        return get_entry_value_japanese(state, entry_id, value_index);
     default:
-        return window->get_entry_value_english(state, entry_id, value_index);
+        return get_entry_value_english(state, entry_id, value_index);
     case LANGUAGE_SPANISH:
-        return window->get_entry_value_spanish(state, entry_id, value_index);
+        return get_entry_value_spanish(state, entry_id, value_index);
     case LANGUAGE_GERMAN:
-        return window->get_entry_value_german(state, entry_id, value_index);
+        return get_entry_value_german(state, entry_id, value_index);
     case LANGUAGE_FRENCH:
-        return window->get_entry_value_french(state, entry_id, value_index);
+        return get_entry_value_french(state, entry_id, value_index);
     }
 }
 
@@ -2236,11 +2236,11 @@ s32 TWindowDD::get_word_select_context() {
     return (enemies_active != 0 ? 1 : 0) + WORD_SELECT_CONTEXT_FIELD;
 }
 
-word_select_state get_word_next_state(TWindowDD *window, s32 id) {
+word_select_state TWindowDD::get_word_next_state(s32 id) {
     return (word_select_state)get_word_select_type_state(WORD_SELECT_FORM_NEXT_STATE, id);
 }
 
-word_select_message_type get_word_message_type(TWindowDD *window, s16 id) {
+word_select_message_type TWindowDD::get_word_message_type(s16 id) {
     return (word_select_message_type)get_word_select_type_state(WORD_SELECT_FORM_MESSAGE_TYPE, id);
 }
 

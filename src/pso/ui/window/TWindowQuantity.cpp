@@ -50,7 +50,7 @@ TWindowQuantity::TWindowQuantity(s32 client)
     width = calc_title_overflow_width(24.0f + (12.0f + n));
     e0 = (TWindowItemString *)this->get_array_entry(0);
     e1 = (TWindowItemCursor *)this->get_array_entry(1);
-    set_text_entry_string(e0, id, 0);
+    e0->set_text_entry_string(id, 0);
     e1->x = 24.0f + (12.0f + (8.0f + n));
     target_size[0] = get_base_y(width);
     this->save_position();

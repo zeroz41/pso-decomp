@@ -28,6 +28,7 @@ struct TWindowMessageLog : public TWindowMessage {
     void advance_scroll(f32 v);
     // Starts a 3-tick resize when the height changes.
     void set_target_height(f32 height);
+    void set_message_log_window();
 };
 
 LAYOUT_ASSERT(TWindowMessageLog_size, sizeof(TWindowMessageLog) == 0x98);
@@ -39,7 +40,6 @@ void post_chat_log_message(u16 id, const char *text);
 
 s32 find_free_chat_log_slot();
 void clear_message_log_window(void);
-void set_message_log_window(TWindowMessageLog *window_message_log);
 void free_chat_log_lines(void);
 void init_chat_log_heap(void);
 

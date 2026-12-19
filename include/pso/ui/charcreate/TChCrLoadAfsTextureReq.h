@@ -38,6 +38,7 @@ struct TChCrLoadAfsTextureReq : public TObject {
     s32 try_acquire_load_slot();
     void init_texture_table();
     static TChCrLoadAfsTextureReq *create(TObject *parent, TChCrLoadAfsTextureReqArgs *args);
+    s32 find_player_texture_name_ordinal();
 
     s32 textures_loaded;
     s32 stop_count;

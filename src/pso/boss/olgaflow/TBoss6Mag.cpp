@@ -104,7 +104,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     texlist = 0;
     model = NULL;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, collision_body_parts, ARRAY_COUNT(collision_body_parts));
+    init_collision_body_parts(collision_body_parts, ARRAY_COUNT(collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -150,7 +150,7 @@ TBoss6Mag::~TBoss6Mag() {
         ModelNodePositionCapture::destroy(capture);
         capture = NULL;
     }
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     instance_slots[index] = NULL;
 }
 
@@ -532,7 +532,7 @@ s32 TBoss6Mag::fly_toward_target() {
         VecCopy(&a, &position);
         a.x = __fmadds(4.4444447f, sin_table_lookup(rotation.y), a.x);
         a.z = __fmadds(4.4444447f, cos_table_lookup(rotation.y), a.z);
-        if (project_actor_to_ground(this, &a, 0) == 0) {
+        if (project_actor_to_ground(&a, 0) == 0) {
             position.x = a.x;
             position.z = a.z;
             return 0;
@@ -596,7 +596,7 @@ void TBoss6Mag::turn_toward_target() {
         VecCopy(&v, &player->position);
         v.y = 30.0f;
     }
-    if (project_actor_to_ground(this, &v, 0) != 0) {
+    if (project_actor_to_ground(&v, 0) != 0) {
         v.y += 30.0f;
     }
     subtract_vector(&v, &position);

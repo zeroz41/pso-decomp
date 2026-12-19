@@ -79,7 +79,7 @@ TTecShoot::TTecShoot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect
     }
     this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
-        init_collision_body_parts(this->collidable, &this->collisionBody, 1);
+        this->collidable->init_collision_body_parts(&this->collisionBody, 1);
     }
 }
 
@@ -151,13 +151,13 @@ TTecShoot::TTecShoot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffe
     }
     this->collidable = new TObjColli(this);
     if (this->collidable != NULL) {
-        init_collision_body_parts(this->collidable, &this->collisionBody, 1);
+        this->collidable->init_collision_body_parts(&this->collisionBody, 1);
     }
 }
 
 TTecShoot::~TTecShoot() {
     if (collidable != NULL) {
-        free_collision_body_parts(collidable);
+        collidable->free_collision_body_parts();
         collidable = 0;
     }
 }

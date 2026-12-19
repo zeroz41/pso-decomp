@@ -5,7 +5,7 @@ struct TObjPlayer;
 
 class TPlayerLevelFeedback : public TObject {
 public:
-    TPlayerLevelFeedback(TObject *, u16);
+    TPlayerLevelFeedback(TObject *parent, u16 id);
     virtual ~TPlayerLevelFeedback();
     virtual void run_task();
     u16 player_id;

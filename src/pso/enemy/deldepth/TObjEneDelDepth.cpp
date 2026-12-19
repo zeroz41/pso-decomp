@@ -174,8 +174,8 @@ void TObjEneDelDepth::reset_globals() {
     model_render_flags = saved_model_render_flags;
 }
 
-TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *setData) {
-    return new TObjEneDelDepth(new TObjControl(tl_04), setData);
+TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *set_data) {
+    return new TObjEneDelDepth(new TObjControl(tl_04), set_data);
 }
 
 void TObjEneDelDepth::load_assets() {
@@ -211,13 +211,13 @@ void TObjEneDelDepth::free_shared_data() {
     }
 }
 
-TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = del_depth_name;
     add_target_attributes(TARGET_ATTRIBUTE_DARK);
-    apply_set_data(setData);
+    apply_set_data(set_data);
     update_target_depth();
     init();
-    project_actor_to_ground(this, &position, 0);
+    project_actor_to_ground(&position, 0);
     set_action_state(ACTION_RELOCATE);
 }
 
@@ -225,7 +225,7 @@ void TObjEneDelDepth::init() {
     this->texlist = get_bml_texlist(shared_resource = get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
     VecCopy(&this->prev_position, VecCopy(&this->home_position, VecCopy(&this->center, &this->position)));
-    this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
+    this->collisionBody = init_collision_body_parts(TObjEneDelDepth_collision_body_parts, 1);
     this->set_action_table(deldepth_motion_actions);
     this->set_motion_list(shared_resource->motions);
     this->set_animation(0);
@@ -256,7 +256,7 @@ void TObjEneDelDepth::update_target_depth() {
 }
 
 TObjEneDelDepth::~TObjEneDelDepth() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     collisionBody = NULL;
     delete motionController;
     motionController = 0;
@@ -360,7 +360,7 @@ s32 TObjEneDelDepth::adjust_height_to_ground() {
     v.x = __fmadds(15.0f, cos_table_lookup(this->rotation.y), v.x);
     v.y += 5.0f;
     v.x = __fmadds(15.0f, sin_table_lookup(this->rotation.y), v.x);
-    if (project_actor_to_ground(this, &v, 0) != 0) {
+    if (project_actor_to_ground(&v, 0) != 0) {
         FUSED_ADD_TO(this->position.y, 0.5f, (v.y - this->position.y));
         return 1;
     }
@@ -447,7 +447,7 @@ void TObjEneDelDepth::enter_relocate() {
 
 void TObjEneDelDepth::update_relocate() {
     if (--this->timer <= 0) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
                 this->position.x = this->home_position.x;
                 this->position.z = this->home_position.z;
@@ -487,7 +487,7 @@ void TObjEneDelDepth::update_surface() {
         this->opacity = 2.0f * this->progress;
     }
     if ((this->progress += 0.033333335f) > 1.0f) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) != NO_ENTITY_ID) {
+        if (find_nearest_visible_player(NULL, 200.0f) != NO_ENTITY_ID) {
             this->set_action_state(ACTION_SLIDE);
             play_sound_effect(0x4003A822, &this->position, 0, 0);
         } else {
@@ -531,7 +531,7 @@ void TObjEneDelDepth::update_shrink() {
 void TObjEneDelDepth::enter_slide() {
     s32 angle;
     this->movementSpeed = 0.0f;
-    if (find_nearest_visible_player(this, &direction, 200.0f) == NO_ENTITY_ID) {
+    if (find_nearest_visible_player(&direction, 200.0f) == NO_ENTITY_ID) {
         this->set_action_state(ACTION_SHRINK);
         return;
     }
@@ -654,7 +654,7 @@ void TObjEneDelDepth::update_slide() {
     }
     if (this->progress <= 0.0f && this->movementSpeed == 0.0f) {
         Vec q;
-        if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
+        if (find_nearest_visible_player(&q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(ACTION_EMERGE);
         } else {
             this->set_action_state(ACTION_SLIDE);
@@ -723,7 +723,7 @@ void TObjEneDelDepth::update_look_around() {
     }
     this->rotation.y = (s32)__fmadds(f, (f32)this->turnSpeed, (f32)this->rotation.y);
     if (this->targetPlayer == NO_ENTITY_ID) {
-        id = find_nearest_visible_player(this, &v, 162.5f);
+        id = find_nearest_visible_player(&v, 162.5f);
         if (id != NO_ENTITY_ID &&
             angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
                 ANGLE_DEGREES(40)) {
@@ -817,7 +817,7 @@ void TObjEneDelDepth::update_approach() {
     v.y *= 0.2f;
     v.z *= 0.2f;
     vec3_add_to(&this->position, &v);
-    if (project_actor_to_ground(this, &this->position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
+    if (project_actor_to_ground(&this->position, 0) == 0 || csnLookAt(&prev_position, &position) != 0) {
         VecCopy(&this->position, &this->prev_position);
     }
     if (--this->timer <= 0) {
@@ -937,7 +937,7 @@ void TObjEneDelDepth::update_damage() {
         timer = this->timer - 1;
         this->timer = timer;
         if (timer <= 0) {
-            if (((find_nearest_visible_player(this, &direction, 50.0f)) != NO_ENTITY_ID) &&
+            if (((find_nearest_visible_player(&direction, 50.0f)) != NO_ENTITY_ID) &&
                 (vector_length(&direction) > 15.0f)) {
                 this->set_action_state(ACTION_EMERGE);
                 return;
@@ -1024,7 +1024,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
         vec3_add_to(&a, &this->fallVelocity);
         VecCopy(&b, &a);
         b.y += k + fabs_float(this->fallVelocity.y);
-        if (project_actor_to_ground(this, &b, 0) != 0) {
+        if (project_actor_to_ground(&b, 0) != 0) {
             VecCopy(&this->position, &a);
             if (!(this->position.y > b.y)) {
                 this->position.y = b.y;
@@ -1042,7 +1042,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
         this->fallVelocity.x = this->fallVelocity.z = 0.0f;
         VecCopy(&c, &this->position);
         c.y += 5.0f + fabs_float(this->fallVelocity.y);
-        if (project_actor_to_ground(this, &c, 0) != 0) {
+        if (project_actor_to_ground(&c, 0) != 0) {
             if (!(this->position.y > c.y)) {
                 this->position.y = c.y;
                 done = 1;
@@ -1112,7 +1112,7 @@ void TObjEneDelDepthBomb::run_task() {
     }
     Vec ground = position;
     ground.y += 5.0f;
-    if (project_actor_to_ground(this, &ground, &ground_normal) != 0) {
+    if (project_actor_to_ground(&ground, &ground_normal) != 0) {
         groundHeight = ground.y;
         if (position.y <= groundHeight) {
             done = 1;

@@ -105,7 +105,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     motion_list = balclaw_bml_resource->motions;
     action_table = balclaw_body_actions;
     set_action_table(action_table);
-    init_collision_body_parts(this, &balclaw_body_collision, 1);
+    init_collision_body_parts(&balclaw_body_collision, 1);
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
@@ -140,7 +140,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
 TObjEneBalClawBody::~TObjEneBalClawBody() {
     s32 i;
     TObject *child;
-    free_collision_body_parts(this);
+    free_collision_body_parts();
     if (effects[0] != NULL) {
         effects[0]->queue_destruction();
     }
@@ -369,11 +369,11 @@ void TObjEneBalClawBody::update_chase() {
         play_persistent_sound(0x4003B235, this, &this->position, 0, 0);
         this->velocity.y = 0.0f;
         {
-            update_enemy_wander_move(this, this->target->body_center, 1, this->movementParameters->move_speed);
+            update_enemy_wander_move(this->target->body_center, 1, this->movementParameters->move_speed);
         }
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         break;
     case STATE_LEAVE:
@@ -397,14 +397,14 @@ void TObjEneBalClawBody::update_damage() {
         Vec v = this->body_center;
         v.x += this->velocity.x;
         v.z += this->velocity.z;
-        if (check_path_obstructed(this, &v) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&v) == 0) {
+            move_with_wall_slide();
         } else {
             this->velocity.x = this->velocity.z = 0.0f;
         }
         this->velocity.x *= 0.9f;
         this->velocity.z *= 0.9f;
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         if (this->action_flags != 8U) {
             next_mode = MODE_WAIT;
@@ -517,13 +517,13 @@ void TObjEneBalClawBody::update_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
+            calc_velocity_toward_destination(this->body_center, this->target->body_center, 0.7f);
             {
                 Vec n1 = this->body_center;
                 n1.x += this->velocity.x;
                 n1.z += this->velocity.z;
-                if (check_path_obstructed(this, &n1) == 0) {
-                    move_with_wall_slide(this);
+                if (check_path_obstructed(&n1) == 0) {
+                    move_with_wall_slide();
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
@@ -564,13 +564,13 @@ void TObjEneBalClawBody::update_attack() {
             this->effects[3]->skip_next_run();
         }
         this->velocity.y = 0.0f;
-        calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
+        calc_velocity_toward_destination(this->body_center, this->target->body_center, 0.7f);
         {
             Vec n2 = this->body_center;
             n2.x += this->velocity.x;
             n2.z += this->velocity.z;
-            if (check_path_obstructed(this, &n2) == 0) {
-                move_with_wall_slide(this);
+            if (check_path_obstructed(&n2) == 0) {
+                move_with_wall_slide();
             }
         }
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
@@ -601,9 +601,9 @@ void TObjEneBalClawBody::update_attack() {
         break;
     }
     this->advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     this->check_player_collisions();
-    check_enemy_body_collisions(this);
+    check_enemy_body_collisions();
 }
 
 void TObjEneBalClawBody::update_combined_attack() {
@@ -617,8 +617,8 @@ void TObjEneBalClawBody::update_combined_attack() {
         if (this->targetId != NO_ENTITY_ID) {
             this->requested_action = 1;
             this->state = COMBINED_ATTACK_STEP_APPROACH;
-            if (select_enemy_destination(this, this->body_center, 1) != 0) {
-                copy_position_if_valid(this, this->body_center);
+            if (select_enemy_destination(this->body_center, 1) != 0) {
+                copy_position_if_valid(this->body_center);
             }
         } else {
             this->reset_enemy_state();
@@ -629,13 +629,13 @@ void TObjEneBalClawBody::update_combined_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
+            calc_velocity_toward_destination(this->body_center, this->target->body_center, 0.7f);
             {
                 Vec n1 = this->body_center;
                 n1.x += this->velocity.x;
                 n1.z += this->velocity.z;
-                if (check_path_obstructed(this, &n1) == 0) {
-                    move_with_wall_slide(this);
+                if (check_path_obstructed(&n1) == 0) {
+                    move_with_wall_slide();
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
@@ -653,14 +653,14 @@ void TObjEneBalClawBody::update_combined_attack() {
             this->reset_enemy_state();
         } else {
             this->velocity.y = 0.0f;
-            calc_velocity_toward_destination(this, this->body_center, this->target->body_center, 0.7f);
-            move_with_wall_slide(this);
+            calc_velocity_toward_destination(this->body_center, this->target->body_center, 0.7f);
+            move_with_wall_slide();
             {
                 Vec n2 = this->body_center;
                 n2.x += this->velocity.x;
                 n2.z += this->velocity.z;
-                if (check_path_obstructed(this, &n2) == 0) {
-                    move_with_wall_slide(this);
+                if (check_path_obstructed(&n2) == 0) {
+                    move_with_wall_slide();
                 }
             }
             if (this->is_passing_frame(10.0f)) {
@@ -683,7 +683,7 @@ void TObjEneBalClawBody::update_combined_attack() {
         break;
     }
     this->advance_animation();
-    apply_actor_gravity(this, NULL, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     this->update_collisions();
 }
 
@@ -717,7 +717,7 @@ void TObjEneBalClawBody::update_appear() {
         this->state = STATE_RUN;
     case STATE_RUN:
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->fade.advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
@@ -741,7 +741,7 @@ void TObjEneBalClawBody::update_wait() {
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         return;
     case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
@@ -907,7 +907,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_GATHER:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         all = 1;
         cnt = 0;
         lim = 225.0f;
@@ -945,7 +945,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_MERGE:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (this->frame < 9.0f) {
             this->effects[1]->skip_next_run();
         } else {
@@ -967,7 +967,7 @@ void TObjEneBalClawBody::update_combine() {
     case COMBINE_STEP_REST:
         this->effects[1]->set_position(&this->body_center);
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         if (--this->timer <= 0) {
             this->behavior_flags &= ~1;
             this->reset_enemy_state();
@@ -1015,7 +1015,7 @@ void TObjEneBalClawBody::update_split() {
         return;
     case STATE_RUN:
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->timer--;
         if (this->timer <= 0) {
             this->reset_enemy_state();
@@ -1084,17 +1084,17 @@ void TObjEneBalClawBody::update_retreat() {
             this->pick_open_direction((f32 *)&d2, 60.0f, 30.0f);
         }
         VecCopy(&this->move_origin, &this->body_center);
-        calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
+        calc_velocity_toward_destination(this->move_origin, this->move_destination,
                                          this->movementParameters->move_speed);
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         Vec v = this->body_center;
         v.x += this->velocity.x;
         v.z += this->velocity.z;
-        if (check_path_obstructed(this, &v) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&v) == 0) {
+            move_with_wall_slide();
         }
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         this->update_collisions();
         break;
     }
@@ -1117,20 +1117,20 @@ void TObjEneBalClawBody::update_return_home() {
     case STATE_RUN: {
         this->velocity.y = 0.0f;
         VecCopy(&this->move_origin, &this->body_center);
-        calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
+        calc_velocity_toward_destination(this->move_origin, this->move_destination,
                                          this->movementParameters->move_speed);
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         Vec v = this->body_center;
         v.x += this->velocity.x;
         v.z += this->velocity.z;
-        if (check_path_obstructed(this, &v) == 0) {
-            move_with_wall_slide(this);
+        if (check_path_obstructed(&v) == 0) {
+            move_with_wall_slide();
         }
         if (xz_distance_squared(&this->position, &this->home_position) < 100.0f) {
             this->reset_enemy_state();
         }
         this->advance_animation();
-        apply_actor_gravity(this, NULL, 0.0f);
+        apply_actor_gravity(NULL, 0.0f);
         break;
     }
     case STATE_LEAVE:

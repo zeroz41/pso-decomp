@@ -65,13 +65,13 @@ TOJungleDesign::TOJungleDesign(TObject *parent, ObjectSetData *set_data) : TObjC
     this->m_name = jungle_design_name;
     this->apply_object_set_data(set_data);
     this->init_design_variant();
-    init_collision_body_parts(this, &jungle_design_collision_desc_table[this->variant], 1);
+    init_collision_body_parts(&jungle_design_collision_desc_table[this->variant], 1);
     this->register_object_by_id();
 }
 
 TOJungleDesign::~TOJungleDesign() {
     this->unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOJungleDesign::render() {

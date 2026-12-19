@@ -110,7 +110,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     payload.kind = set_params[1];
     dist = 15.0f;
     player = NO_ENTITY_ID;
-    init_collision_body_parts(this, trap_ancient01_collision_body, 1);
+    init_collision_body_parts(trap_ancient01_collision_body, 1);
     refresh_collision_body_centers(this);
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     get_or_assign_entity_id(0);
@@ -124,7 +124,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
 
 TOTrapAncient01::~TOTrapAncient01() {
     unregister_object_by_id();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TOTrapAncient01::load_resources() {
@@ -236,7 +236,7 @@ void TOTrapAncient01::update_springing() {
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         spawn_particle_effect(&position, 143);
         spawn_particle_effect(&position, 143);
-        this->player = find_nearest_visible_player(this, NULL, range);
+        this->player = find_nearest_visible_player(NULL, range);
         if (this->player != NO_ENTITY_ID) {
             player = get_player_by_client_id(this->player);
             target = player;

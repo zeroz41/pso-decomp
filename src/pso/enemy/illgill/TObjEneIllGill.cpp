@@ -153,13 +153,13 @@ void TObjEneIllGill::free_effect() {
     illGillResource = NULL;
 }
 
-TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
+TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
     this->set_param(RT_INDEX_ILL_GILL);
-    this->apply_set_data(setData);
+    this->apply_set_data(set_data);
     this->clear_lobby_object_state();
     init_position_vectors();
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     model = illGillResource->models->model;
     texlist = illGillResource->models->texlist;
     motion_list = illGillResource->motions;
@@ -173,7 +173,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     scale.y = 1.2f;
     scale.z = 1.2f;
     this->add_target_attributes(TARGET_ATTRIBUTE_DARK);
-    init_collision_body_parts(this, &illGillCollisionBody, 1);
+    init_collision_body_parts(&illGillCollisionBody, 1);
     this->update_prev_position();
     copy_position();
     register_object_by_id();
@@ -219,12 +219,12 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
 
 TObjEneIllGill::~TObjEneIllGill() {
     free_resources();
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
-TObjEnemy *TObjEneIllGill::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneIllGill::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
-    return new TObjEneIllGill(parent, setData);
+    return new TObjEneIllGill(parent, set_data);
 }
 
 void TObjEneIllGill::run_task() {
@@ -346,14 +346,14 @@ void TObjEneIllGill::refresh_target() {
                 VecCopy(&v, &pl->body_center);
                 subtract_vector(&v, &body_center);
                 d = v.x * v.x + v.z * v.z;
-                if (d < bestDist && check_path_obstructed(this, &pl->body_center) == 0) {
+                if (d < bestDist && check_path_obstructed(&pl->body_center) == 0) {
                     best = id;
                     bestDist = d;
                 }
             }
             targetId = best;
         } else {
-            targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
+            targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
         t = targetId;
         if (t < FIRST_ENEMY_ID) {
@@ -447,7 +447,7 @@ s32 TObjEneIllGill::project_step_to_ground(s32 angle) {
     rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
     pop_matrices(1);
     vec3_add_to(&scratch_vec2, &position);
-    return project_actor_to_ground(this, &scratch_vec2, 0);
+    return project_actor_to_ground(&scratch_vec2, 0);
 }
 
 void TObjEneIllGill::clear_charge_hits() {
@@ -496,7 +496,7 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
     this->enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
     (*(&this->body_center)).y += 5.0f;
-    move_with_wall_slide(this);
+    move_with_wall_slide();
 }
 
 void TObjEneIllGill::update_idle() {
@@ -533,7 +533,7 @@ void TObjEneIllGill::update_idle() {
     default:
         this->requested_action = 0;
         if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
         }
         break;
     }
@@ -559,14 +559,14 @@ void TObjEneIllGill::update_forward_movement() {
     pop_matrices(1);
     vec3_add_to(&v, &home_position);
     this->body_center.y += 5.0f;
-    d = step_toward_destination(this, v, 2.0f * movementParameters->move_speed);
+    d = step_toward_destination(v, 2.0f * movementParameters->move_speed);
     movement = movementParameters;
     a = movement->search_range * movement->search_range;
     b = movement->move_speed * movement->move_speed;
     if (a < d || d < b) {
         this->target = 0;
     }
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
@@ -770,7 +770,7 @@ void TObjEneIllGill::update_weapon_attack() {
             Vec v = chase_target->body_center;
             subtract_vector(&v, &body_center);
             angle_left = this->turn_toward_direction(movementParameters->turn_speed, &v);
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
             if (angle_left < this->attack_params->get_attack_angle()) {
                 this->phase = WEAPON_ATTACK_PHASE_SWING;
                 special_param = this->parameters[1];
@@ -832,7 +832,7 @@ void TObjEneIllGill::update_weapon_attack() {
         }
         break;
     case WEAPON_ATTACK_PHASE_SWING:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (this->is_passing_frame(5.0f)) {
             play_sound_effect(0x4003A353, &position, 0, 0);
         }
@@ -889,7 +889,7 @@ void TObjEneIllGill::update_weapon_attack() {
         }
         break;
     case WEAPON_ATTACK_PHASE_REST:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         this->actionTimer = (this->actionTimer - 1);
         if (this->actionTimer < 0) {
             this->actorFlags &= ~0x200000;
@@ -924,7 +924,7 @@ void TObjEneIllGill::update_miss() {
     this->clear_actor_flags(0x04040000);
     this->advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
     }
     update_collisions();
     if (actionTimer-- < 0) {
@@ -957,7 +957,7 @@ void TObjEneIllGill::update_damage_recovery() {
     this->advance_animation();
     this->velocity.z = 0.0f;
     this->velocity.x = 0.0f;
-    apply_actor_gravity(this, (s32 *)0, 0.0f);
+    apply_actor_gravity((s32 *)0, 0.0f);
     update_collisions();
     if (this->is_passing_frame(30.0f)) {
         play_sound_effect(0x4003A350, &position, 0, 0);
@@ -998,7 +998,7 @@ void TObjEneIllGill::update_death_fall() {
     default:
         this->phase = DEATH_FALL_PHASE_START;
     case DEATH_FALL_PHASE_START:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (this->is_passing_frame(10.0f)) {
             play_sound_effect(0x4003A351, &position, 0, 0);
             this->phase = DEATH_FALL_PHASE_SLIDE;
@@ -1007,7 +1007,7 @@ void TObjEneIllGill::update_death_fall() {
         return;
     case DEATH_FALL_PHASE_SLIDE:
         this->body_center.y += 5.0f;
-        move_with_wall_slide(this);
+        move_with_wall_slide();
         velocity.x *= 0.5f;
         this->velocity.z *= 0.5f;
         if (this->is_passing_frame(30.0f)) {
@@ -1095,7 +1095,7 @@ void TObjEneIllGill::update_shadow_attack() {
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
             a = this->turn_toward_direction(movementParameters->turn_speed, &v);
-            apply_actor_gravity(this, (s32 *)0, 0.0f);
+            apply_actor_gravity((s32 *)0, 0.0f);
             if (a < (ill_gill_attack_params[2])->get_attack_angle()) {
                 this->phase = SHADOW_ATTACK_PHASE_WIND_UP;
                 this->requested_action = 4;
@@ -1124,7 +1124,7 @@ void TObjEneIllGill::update_shadow_attack() {
         break;
     case SHADOW_ATTACK_PHASE_CAST:
         play_persistent_sound(0x4003A356, this, &position, 0, 0);
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         if (this->target != NULL) {
             Vec w;
             VecCopy(&w, &target->body_center);
@@ -1151,7 +1151,7 @@ void TObjEneIllGill::update_shadow_attack() {
         }
         break;
     case SHADOW_ATTACK_PHASE_REST:
-        apply_actor_gravity(this, (s32 *)0, 0.0f);
+        apply_actor_gravity((s32 *)0, 0.0f);
         this->actionTimer -= 1;
         if (this->actionTimer < 0) {
             this->actorFlags &= ~0x00200000;
@@ -1193,7 +1193,7 @@ void TObjEneIllGill::update_charge_attack() {
             this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         }
         this->advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         if (this->target != NULL) {
             Vec v = this->target->body_center;
             s32 d;
@@ -1215,13 +1215,13 @@ void TObjEneIllGill::update_charge_attack() {
                 rotate_vector_by_matrix(0, &v, &v);
                 pop_matrices(1);
                 vec3_add_to(&v, &this->body_center);
-                if (select_enemy_destination(this, v, 1) != 0 ||
-                    select_enemy_destination(this, this->target->body_center, 1) != 0) {
+                if (select_enemy_destination(v, 1) != 0 ||
+                    select_enemy_destination(this->target->body_center, 1) != 0) {
                     this->phase = CHARGE_ATTACK_PHASE_WIND_UP;
                     this->requested_action = 8;
                     this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
                     this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
-                    copy_position_if_valid(this, this->body_center);
+                    copy_position_if_valid(this->body_center);
                     this->actionTimer = 10;
                     play_sound_effect(0x4003A34E, &this->position, 0, 0);
                 } else {
@@ -1261,8 +1261,8 @@ void TObjEneIllGill::update_charge_attack() {
                 rotate_vector_by_matrix(0, &v, &v);
                 pop_matrices(1);
                 vec3_add_to(&v, &this->body_center);
-                if (select_enemy_destination(this, v, 1) == 0 &&
-                    select_enemy_destination(this, this->target->body_center, 1) == 0) {
+                if (select_enemy_destination(v, 1) == 0 &&
+                    select_enemy_destination(this->target->body_center, 1) == 0) {
                     if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
@@ -1275,7 +1275,7 @@ void TObjEneIllGill::update_charge_attack() {
             }
         }
         this->advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         this->actionTimer--;
         if (this->actionTimer < 0) {
             this->phase = CHARGE_ATTACK_PHASE_CHARGE;
@@ -1333,7 +1333,7 @@ void TObjEneIllGill::update_charge_attack() {
             }
             this->enemy_turn_toward_dest((s32)(4.5f * (f32)prm->turn_speed));
             enemy_set_heading_velocity(spd, this, this->rotation.y);
-            move_with_wall_slide(this);
+            move_with_wall_slide();
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
             t = spd + this->bodies->radius;
             if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 ||
@@ -1368,7 +1368,7 @@ void TObjEneIllGill::update_charge_attack() {
             this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         }
         this->advance_animation();
-        apply_actor_gravity(this, 0, 0.0f);
+        apply_actor_gravity(0, 0.0f);
         this->actionTimer--;
         if (this->actionTimer < 0) {
             this->clear_actor_flags(0x200000);

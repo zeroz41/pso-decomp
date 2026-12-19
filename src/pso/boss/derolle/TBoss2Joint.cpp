@@ -117,7 +117,7 @@ void TBoss2Joint::init_params() {
 }
 
 TBoss2Joint::~TBoss2Joint() {
-    free_collision_body_parts(this);
+    free_collision_body_parts();
 }
 
 void TBoss2Joint::run_task() {

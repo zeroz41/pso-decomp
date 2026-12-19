@@ -953,7 +953,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     attack_params = get_battle_attack_params(44);
     resistance_params = get_battle_resistance_params(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
-    register_entity_by_id(this);
+    register_entity_by_id();
     actorFlags |= ACTOR_FLAG_HIDDEN;
     set_visible_flag();
     update_active_flag();

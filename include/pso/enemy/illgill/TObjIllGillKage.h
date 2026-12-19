@@ -12,7 +12,7 @@ struct TObjIllGillKage : public TObjBase {
         STATE_DESTROY = 2, // queue_destruction
     };
 
-    TObjIllGillKage(TObject *, TObjBase *);
+    TObjIllGillKage(TObject *parent, TObjBase *target);
     virtual ~TObjIllGillKage();
     virtual void render();
     virtual void run_task();
