@@ -53,4 +53,7 @@ void open_session(const char *path);
 void convert_quest_object_rows(FloorObjectSetRow *rows, u32 byte_size);
 void bswap_enemy_set_rows(EnemySetRecord *rows, u32 byte_size);
 
+// The offline quest's second file name (offline_quest_filename_buffer_b).
+char *get_offline_quest_filename_buffer_b(void);
+
 #endif

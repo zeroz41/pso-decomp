@@ -76,4 +76,7 @@ struct TShopJudgmentItemWindow : public TShopWindowBase {
 };
 
 LAYOUT_ASSERT(TShopJudgmentItemWindow_size, sizeof(TShopJudgmentItemWindow) == 0x178);
+
+int get_shop_value();
+
 #endif

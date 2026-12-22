@@ -28,4 +28,7 @@ extern char ***text_language_group_table;
 // The loaded text resource's soft keyboard layout (its first word).
 extern u8 *soft_keyboard_layouts;
 
+// Loads a GVPL palette file into `palette`.
+void load_gvpl_palette_file(const char *filename, GvplPalette *palette);
+
 #endif

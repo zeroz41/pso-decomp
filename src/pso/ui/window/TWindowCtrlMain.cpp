@@ -37,7 +37,6 @@
 #include "pso/map/FloorArea.h"
 #include "pso/ui/window/TWindowShortListCtrl.h"
 #include "pso/object/TObjLuker.h"
-#include "pso/ui/window/MessageInformationWindow.h"
 #include "pso/ui/window/TWindowStatus.h"
 
 #include "pso/ui/window/TWindowDD.h"

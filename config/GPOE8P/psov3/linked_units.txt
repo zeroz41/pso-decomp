@@ -594,7 +594,6 @@ pso/quest/TQuestBgmCtrl.cpp
 pso/camera/CameraDistanceFade.cpp
 pso/quest/challenge/TChallenge.cpp
 pso/ui/charcreate/CharacterAppearanceTables.cpp
-pso/ui/charcreate/CreationMotion.cpp
 pso/system/scene/EndingSceneTables.cpp
 pso/system/GbaDownloadRuntime.cpp
 pso/ui/keyboard/KeyboardCharacterMaps.cpp
@@ -723,7 +722,6 @@ pso/map/TSetManager.cpp
 pso/object/city/CitySeasonResources.cpp
 pso/network/EntitySetFlagsCmd.cpp
 pso/item/shop/ShopStockCount.cpp
-pso/ui/city/AppraisalScore.cpp
 pso/ui/CounterTextLookup.cpp
 pso/audio/SoundRequests.cpp
 pso/audio/MusicControl.cpp
@@ -757,7 +755,6 @@ pso/ui/LoadingInfoIcon.cpp
 pso/ui/window/TWindowMenuTeamStatus.cpp
 pso/network/InfoBoardState.cpp
 pso/network/InfoBoardRequests.cpp
-pso/ui/frontend/DialingMessageWindow.cpp
 pso/ui/chat/TSymbolChatCapture.cpp
 pso/ui/window/TBGMulti.cpp
 adx/AdxAiff.cpp
@@ -1537,11 +1534,9 @@ pso/network/NetworkSettings.cpp
 pso/object/DoorWarpFactories.cpp
 pso/object/ObjectCreators.cpp
 pso/ui/frontend/TAdDialingSelectGC.cpp
-pso/render/GvplPaletteFile.cpp
 pso/player/ZeroedGlobalObject.cpp
 pso/player/TechniqueLevelLearn.cpp
 pso/quest/QuestFlagSync.cpp
-pso/quest/OfflineQuestFilename.cpp
 pso/quest/QuestStoryFlags.cpp
 pso/quest/challenge/ChallengeTaskQuery.cpp
 pso/player/OtherPlayersHold.cpp
@@ -1556,14 +1551,12 @@ pso/ui/window/TWindowLockOn.cpp
 pso/ui/window/HelpWindowToggle.cpp
 pso/ui/window/MesetaWindowCreate.cpp
 pso/ui/window/MessageWindowReveal.cpp
-pso/ui/window/MessageInformationWindow.cpp
 pso/ui/chat/ChatLogText.cpp
 pso/ui/chat/ChatLogLastLine.cpp
 pso/ui/window/ListPageIndicator.cpp
 pso/math/Vec2Constants.cpp
 pso/object/door/GreenDoorResource.cpp
 pso/render/NodeChainFlags.cpp
-pso/system/DataBlockRelocation.cpp
 pso/ui/charcreate/FigureRotationReset.cpp
 pso/system/MainFrame.cpp
 pso/ui/UISprite.cpp

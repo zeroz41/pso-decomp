@@ -39,9 +39,12 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/city/AppraisalScore.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+
+int get_shop_value() {
+    return item_appraisal_score;
+}
 
 const char *shop_judgment_item_window_class_name = "TShopJudgmentItemWindow";
 

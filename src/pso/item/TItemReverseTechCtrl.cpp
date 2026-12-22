@@ -3,6 +3,7 @@
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/system/ControllerInput.h"
 #include "ArrayCount.h"
+#include "pso/ui/frontend/TTitleBack.h"
 
 const char *TItemReverseTechCtrl_name = "TItemReverseTechCtrl";
 extern ReverseTechCode reverse_tech_codes[3];
@@ -66,4 +67,14 @@ void TItemReverseTechCtrl::run_task() {
             }
         }
     }
+}
+
+void activate_uraending_code(void) {}
+
+void activate_reverse_rotation_code(void) {
+    set_global_flags(1);
+}
+
+void activate_fast_rotation_code(void) {
+    set_global_flags(2);
 }

@@ -24,13 +24,37 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/AsyncFileRead.h"
-#include "pso/system/DataBlockRelocation.h"
 #include "pso/ui/charcreate/FigureRotationReset.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixVector.h>
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"
-#include "pso/ui/charcreate/CreationMotion.h"
 #include "ArrayCount.h"
+#include "pso/item/TLoadInfo.h"
+
+// Relocates a loaded data block in place through a temporary resource file
+// object (the same pass as apply_rel_relocations) and returns its root.
+void *relocate_data_block_pointers(void *data, u32 size) {
+    TLoadInfo c;
+    u16 *idx;
+    uaddr p;
+    RelFileTrailer *h;
+    u32 i;
+    u32 n;
+    void *r;
+    c.data = (u8 *)data;
+    c.size = size;
+    h = (RelFileTrailer *)(c.data + c.size) - 1;
+    p = (uaddr)c.data;
+    idx = (u16 *)(h->reloc_offset + (uaddr)c.data);
+    n = h->reloc_count;
+    for (i = 0; i < n; i++) {
+        p += *idx++ * 4;
+        *(uaddr *)p += (uaddr)c.data;
+    }
+    r = (void *)(h->root_offset + (uaddr)c.data);
+    c.root = r;
+    return r;
+}
 
 s32 char_select_active_flag;
 int char_creation_figure_draw_flag;
@@ -1092,4 +1116,13 @@ s32 CreationTextureCacheEntry::is_entry_equal(CharacterAppearanceFields *charact
         }
     }
     return 1;
+}
+
+s32 creation_motion_group(CharacterAppearanceFields *character) {
+    if (creation_player_character->classFlags & CLASS_FLAG_MALE)
+        return 0;
+    s32 group = 1;
+    if ((s32)creation_player_character->classId == CHAR_CLASS_FOMARL)
+        group = 2;
+    return group;
 }

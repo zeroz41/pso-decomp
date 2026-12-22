@@ -3479,7 +3479,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TObjBagWarnWin.cpp": "228",
             "src/pso/ui/window/TObjSoloPlayWin.cpp": "108",
             "src/pso/ui/window/TWindowCtrl.cpp": "98 1170 1201",
-            "src/pso/ui/window/TWindowCtrlMain.cpp": "409 688",
+            "src/pso/ui/window/TWindowCtrlMain.cpp": "408 687",
             "src/pso/ui/window/TWindowFukidasi.cpp": "753 943 988 1003 1102",
             "src/pso/ui/window/TWindowKeyBoardHard.cpp": "638 648",
             "src/pso/ui/window/TWindowMessagePage.cpp": "74",

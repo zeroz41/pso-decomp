@@ -59,6 +59,8 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+void TObjEneBm3FlyNest::render_shadows() {}
+
 extern "C" {
 
 EnemyMoveParams bm3_fly_nest_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };

@@ -37,7 +37,6 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/frontend/TTitleBack.h"
 #include "pso/ui/TVMSave.h"
 #include "ArrayCount.h"
 
@@ -60,16 +59,6 @@ TItemReverseTechSceneHook TItemReverseTech::cleanup_callback_table[7] = {
     { TAdEndText::load_ending_font, TAdEndText::free_resources },
     { TItemReverseTech::load_textures, TItemReverseTech::free },
 };
-
-void activate_uraending_code(void) {}
-
-void activate_reverse_rotation_code(void) {
-    set_global_flags(1);
-}
-
-void activate_fast_rotation_code(void) {
-    set_global_flags(2);
-}
 
 TItemReverseTechPicture::TItemReverseTechPicture() {
     u1 = 1.0f;
