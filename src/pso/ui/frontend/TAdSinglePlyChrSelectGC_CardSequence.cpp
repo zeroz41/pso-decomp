@@ -268,8 +268,6 @@ extern "C" {
 // Save-message window position and size (the same rect as TSaveChCr's message window).
 static const NJS_POINT2 chr_select_save_message_window_pos = { 46.0f, 131.0f };
 static const NJS_POINT2 chr_select_save_message_window_size = { 548.0f, 220.0f };
-// Game code written over the memory card disk ID.
-static const char card_disk_game_code[] = "GPSE";
 }
 
 void TAdSinglePlyChrSelectGC::copy_name(s32 chan) {
@@ -287,7 +285,7 @@ void TAdSinglePlyChrSelectGC::set_card_disk_id(s32 chan) {
         // The character screen replaces the game code in the active disk ID.
         DVDDiskID *disk_id = const_cast<DVDDiskID *>(CARDGetDiskID(chan));
         if (disk_id != NULL) {
-            strncpy(disk_id->gameName, card_disk_game_code, sizeof(disk_id->gameName));
+            strncpy(disk_id->gameName, "GPSE", sizeof(disk_id->gameName));
         }
     }
 }

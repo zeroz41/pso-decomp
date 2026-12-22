@@ -104,9 +104,6 @@ NJS_MOTION *warp_boss_motion;
 NJS_MOTION *warp_boss_bml_motion;
 NJS_TEXLIST *boss_warp_base_textures;
 NJS_TEXLIST *boss_warp_effect_textures;
-
-const char debug_next_stage_label[] = "<- NEXT STAGE No.";
-const char debug_key_id_format[] = "<- KEY ID : %d";
 }
 
 NJS_OBJECT *get_boss_warp_base_model(void) {
@@ -287,9 +284,9 @@ void TObjWarpBoss::debug_print_area_num() {
     }
     set_debug_text_color(0xFF00FF);
     if (get_current_floor_area() == AREA_PIONEER2_EP1) {
-        debug_printf_at(0x130020, debug_next_stage_label);
+        debug_printf_at(0x130020, "<- NEXT STAGE No.");
     }
-    debug_printf_at(0x130021, debug_key_id_format, key_id);
+    debug_printf_at(0x130021, "<- KEY ID : %d", key_id);
 }
 
 void TObjWarpBoss::update() {
@@ -890,9 +887,9 @@ void TObjWarpBossMulti::debug_print_area_num() {
     update();
     set_debug_text_color(0xFF00FF);
     if (get_current_floor_area() == AREA_PIONEER2_EP1) {
-        debug_printf_at(0x130020, debug_next_stage_label);
+        debug_printf_at(0x130020, "<- NEXT STAGE No.");
     }
-    debug_printf_at(0x130021, debug_key_id_format, key_id);
+    debug_printf_at(0x130021, "<- KEY ID : %d", key_id);
     set_debug_text_color(0xF0F0F0FF);
 }
 

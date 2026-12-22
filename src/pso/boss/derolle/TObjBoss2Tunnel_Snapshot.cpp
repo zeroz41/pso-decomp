@@ -117,8 +117,7 @@ const char snapshot_card_filename[32] = "PSO_SCREEN";
 const char snapshot_card_title[36] = "SNAPSHOT_FILE"; // inferred: copied into the card header's title
 // inferred: copied into the card header's icon
 const u8 snapshot_card_icon[16] = { 0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 0x57, 0x54, 0x54, 0x54 };
-const char screen_binary_filename_string[] = "screen.bin";
-const char *screen_binary_filename = screen_binary_filename_string;
+const char *screen_binary_filename = "screen.bin";
 // Centre of the capture frame, moved with the C stick.
 NJS_POINT2 snapshot_frame_center = { 320.0f, 240.0f };
 

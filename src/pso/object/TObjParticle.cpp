@@ -9,8 +9,7 @@
 #include "ArrayCount.h"
 
 extern "C" {
-extern const char particle_class_name_string[] = "TObjParticle";
-const char *obj_particle_class_name = particle_class_name_string;
+const char *obj_particle_class_name = "TObjParticle";
 }
 
 TObjBase *TObjParticle::create(ObjectSetData *set_data) {

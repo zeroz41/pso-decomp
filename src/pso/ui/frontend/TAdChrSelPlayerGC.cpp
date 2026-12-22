@@ -24,10 +24,9 @@
 #include "fused.h"
 #include "pso/player/PlayerClassFlags.h"
 
-extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
 
-const char *chr_sel_player_class_name = chr_sel_player_class_name_string;
+const char *chr_sel_player_class_name = "TAdChrSelPlayerGC";
 
 TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
 

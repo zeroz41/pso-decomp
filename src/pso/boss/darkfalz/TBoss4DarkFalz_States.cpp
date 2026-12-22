@@ -41,22 +41,6 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 
-extern const char dark_falz_state_name_editor[] = "EDITOR";
-extern const char dark_falz_state_name_wait_casket[] = "WAIT_CASKET";
-extern const char dark_falz_state_name_demo_warp0[] = "DEMO_WARP0";
-extern const char dark_falz_state_name_demo_warp1[] = "DEMO_WARP1";
-extern const char dark_falz_state_name_zako[] = "ZAKO";
-extern const char dark_falz_state_name_app_type1[] = "APP TYPE1";
-extern const char dark_falz_state_name_type1[] = "TYPE1";
-extern const char dark_falz_state_name_app_type2[] = "APP TYPE2";
-extern const char dark_falz_state_name_type2[] = "TYPE2";
-extern const char dark_falz_state_name_die_type2[] = "DIE TYPE2";
-extern const char dark_falz_state_name_get_ring[] = "GET RING";
-extern const char dark_falz_state_name_demo_warp2[] = "DEMO_WARP2";
-extern const char dark_falz_state_name_demo_warp3[] = "DEMO_WARP3";
-extern const char dark_falz_state_name_type3[] = "TYPE3";
-extern const char dark_falz_state_name_die_type3[] = "DIE TYPE3";
-extern const char dark_falz_state_name_ol_ending[] = "OL ENDING";
 extern "C" {
 extern Vec dark_falz_demo5_position;
 
@@ -547,22 +531,22 @@ TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
 
 // clang-format off
 TBoss4DarkFalzState dark_falz_state_table[16] = {
-    { dark_falz_state_name_editor, 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },
-    { dark_falz_state_name_wait_casket, 0, 0, &TBoss4DarkFalz::check_players_near_center, 0 },
-    { dark_falz_state_name_demo_warp0, &TBoss4DarkFalz::start_demo, 0, 0, &TBoss4DarkFalz::update_demo_warp0 },
-    { dark_falz_state_name_demo_warp1, &TBoss4DarkFalz::init_timer, 0, 0, &TBoss4DarkFalz::update_demo_warp1 },
-    { dark_falz_state_name_zako, &TBoss4DarkFalz::enter_zako, 0, &TBoss4DarkFalz::check_timeout, &TBoss4DarkFalz::play_zako_sound },
-    { dark_falz_state_name_app_type1, &TBoss4DarkFalz::start_effect, 0, &TBoss4DarkFalz::update_leader_app_type1, &TBoss4DarkFalz::update_intro_demo },
-    { dark_falz_state_name_type1, &TBoss4DarkFalz::spawn_type1, 0, &TBoss4DarkFalz::request_action_7, &TBoss4DarkFalz::spawn_ancient_trap },
-    { dark_falz_state_name_app_type2, &TBoss4DarkFalz::start_demo1, 0, &TBoss4DarkFalz::update_leader_app_type2, &TBoss4DarkFalz::update_spawn_type2_countdown },
-    { dark_falz_state_name_type2, &TBoss4DarkFalz::update_parts, 0, &TBoss4DarkFalz::request_action_9, &TBoss4DarkFalz::update_type2 },
-    { dark_falz_state_name_die_type2, &TBoss4DarkFalz::enter_demo2_phase, 0, &TBoss4DarkFalz::update_leader_die_type2, &TBoss4DarkFalz::update_timer },
-    { dark_falz_state_name_get_ring, &TBoss4DarkFalz::enter_get_ring, 0, &TBoss4DarkFalz::update_leader_get_ring, &TBoss4DarkFalz::update_get_ring },
-    { dark_falz_state_name_demo_warp2, &TBoss4DarkFalz::init_state, 0, 0, &TBoss4DarkFalz::update_countdown_shrink },
-    { dark_falz_state_name_demo_warp3, &TBoss4DarkFalz::enter_demo_warp3, 0, 0, &TBoss4DarkFalz::update_demo_warp3 },
-    { dark_falz_state_name_type3, &TBoss4DarkFalz::start_phase, 0, &TBoss4DarkFalz::request_action_e, &TBoss4DarkFalz::update_type3 },
-    { dark_falz_state_name_die_type3, &TBoss4DarkFalz::begin_defeat_sequence, 0, 0, &TBoss4DarkFalz::update_fade_countdown },
-    { dark_falz_state_name_ol_ending, &TBoss4DarkFalz::set_state, 0, 0, &TBoss4DarkFalz::update_ol_ending },
+    { "EDITOR", 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },
+    { "WAIT_CASKET", 0, 0, &TBoss4DarkFalz::check_players_near_center, 0 },
+    { "DEMO_WARP0", &TBoss4DarkFalz::start_demo, 0, 0, &TBoss4DarkFalz::update_demo_warp0 },
+    { "DEMO_WARP1", &TBoss4DarkFalz::init_timer, 0, 0, &TBoss4DarkFalz::update_demo_warp1 },
+    { "ZAKO", &TBoss4DarkFalz::enter_zako, 0, &TBoss4DarkFalz::check_timeout, &TBoss4DarkFalz::play_zako_sound },
+    { "APP TYPE1", &TBoss4DarkFalz::start_effect, 0, &TBoss4DarkFalz::update_leader_app_type1, &TBoss4DarkFalz::update_intro_demo },
+    { "TYPE1", &TBoss4DarkFalz::spawn_type1, 0, &TBoss4DarkFalz::request_action_7, &TBoss4DarkFalz::spawn_ancient_trap },
+    { "APP TYPE2", &TBoss4DarkFalz::start_demo1, 0, &TBoss4DarkFalz::update_leader_app_type2, &TBoss4DarkFalz::update_spawn_type2_countdown },
+    { "TYPE2", &TBoss4DarkFalz::update_parts, 0, &TBoss4DarkFalz::request_action_9, &TBoss4DarkFalz::update_type2 },
+    { "DIE TYPE2", &TBoss4DarkFalz::enter_demo2_phase, 0, &TBoss4DarkFalz::update_leader_die_type2, &TBoss4DarkFalz::update_timer },
+    { "GET RING", &TBoss4DarkFalz::enter_get_ring, 0, &TBoss4DarkFalz::update_leader_get_ring, &TBoss4DarkFalz::update_get_ring },
+    { "DEMO_WARP2", &TBoss4DarkFalz::init_state, 0, 0, &TBoss4DarkFalz::update_countdown_shrink },
+    { "DEMO_WARP3", &TBoss4DarkFalz::enter_demo_warp3, 0, 0, &TBoss4DarkFalz::update_demo_warp3 },
+    { "TYPE3", &TBoss4DarkFalz::start_phase, 0, &TBoss4DarkFalz::request_action_e, &TBoss4DarkFalz::update_type3 },
+    { "DIE TYPE3", &TBoss4DarkFalz::begin_defeat_sequence, 0, 0, &TBoss4DarkFalz::update_fade_countdown },
+    { "OL ENDING", &TBoss4DarkFalz::set_state, 0, 0, &TBoss4DarkFalz::update_ol_ending },
 };
 // clang-format on
 

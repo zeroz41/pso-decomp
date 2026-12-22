@@ -22,10 +22,6 @@
 const char *multi_confirm_name = "TAdMultiConfirmGC";
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 
-extern "C" {
-extern const char multi_confirm_empty_line[] = "";
-}
-
 TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     TAdMultiOkSetup arg;
     u32 i;
@@ -65,7 +61,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     guide = p;
     guide->set_line(0, reinterpret_cast<const char *>(
                            (get_localized_text_entry(TEXT_GROUP_MULTI_CONFIRM, TEXT_MULTI_CONFIRM_ARE_YOU_READY))));
-    guide->set_line(1, multi_confirm_empty_line);
+    guide->set_line(1, "");
     set_preview_camera();
 }
 

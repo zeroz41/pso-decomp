@@ -12,10 +12,8 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
 
-extern const char TEffStarLightChild_class_name[] = "TEffStarLightChild";
-extern const char TEffStarLight2D_class_name[] = "TEffStarLight2D";
-const char *TEffStarLightChild::class_name = TEffStarLightChild_class_name;
-const char *TEffStarLight2D::class_name = TEffStarLight2D_class_name;
+const char *TEffStarLightChild::class_name = "TEffStarLightChild";
+const char *TEffStarLight2D::class_name = "TEffStarLight2D";
 
 __declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = { 0.5f, 1.0f, 1.0f, 1.0f };
 
