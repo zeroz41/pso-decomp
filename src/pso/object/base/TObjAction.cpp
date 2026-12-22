@@ -1676,7 +1676,7 @@ void TObjAction::apply_confusion_status() {
 }
 
 void TObjAction::apply_movement_ailment(CollisionBody *body) {
-    if (this->test_actor_flags(0x8000U)) {
+    if (this->test_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE)) {
         return;
     }
     if (this->test_actor_flags(0x01000000U)) {

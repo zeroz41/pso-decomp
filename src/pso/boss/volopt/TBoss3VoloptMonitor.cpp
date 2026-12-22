@@ -176,7 +176,7 @@ void TBoss3VoloptMonitor::init_params() {
     anim_timer = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     volopt_target_slot_used[slot] = 0;
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     clear_lobby_object_state();
 }
 

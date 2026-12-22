@@ -225,7 +225,7 @@ void TBoss3VoloptP02::init_params() {
         }
         behavior_flags |= BEHAVIOR_FLAG_HAS_PART_HP;
     }
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     wave_delays[2] = 0;
     wave_delays[1] = 0;
     wave_delays[0] = 0;
