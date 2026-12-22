@@ -319,7 +319,7 @@ void THunterGuildWarning::queue_destruction() {
     if (instance == NULL) {
         return;
     }
-    if (!THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
+    if (!instance->all_parents_unqueued_for_destruction()) {
         return;
     }
     instance->TObject::queue_destruction();

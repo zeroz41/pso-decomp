@@ -236,7 +236,8 @@ void TOSwitchAttackSub::run_task() {
     if (particle == 0) {
         return;
     }
-    if ((player = get_player_by_client_id(local_client_id)) == 0) {
+    player = get_player_by_client_id(local_client_id);
+    if (player == NULL) {
         return;
     }
     if (camera_ctrl_instance == NULL) {

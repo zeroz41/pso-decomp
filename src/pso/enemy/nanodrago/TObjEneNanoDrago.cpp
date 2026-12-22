@@ -360,7 +360,8 @@ void TObjEneNanoDrago::render() {
     if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
-    if ((viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f)) == 0) {
+    viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f);
+    if (viewDetail == 0) {
         return;
     }
     if (check_demo_mode() != 1 && (behavior_flags & 0x40000)) {

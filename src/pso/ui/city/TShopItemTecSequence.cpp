@@ -43,7 +43,8 @@ void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) 
     if (is_split_screen_active() != 1) {
         return;
     }
-    if ((found = find_item_by_id(item->id)) == NULL) {
+    found = find_item_by_id(item->id);
+    if (found == NULL) {
         return;
     }
     if (window->at_tekker == 0) {

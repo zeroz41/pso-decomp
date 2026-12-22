@@ -795,7 +795,7 @@ void TObjDFHorming::check_attack_trigger() {
     if (game_difficulty_selection != DIFFICULTY_ULTIMATE) {
         return;
     }
-    if (!(lifetime >= 120)) {
+    if (lifetime < 120) {
         return;
     }
     if (!(target_distance > 2.5f * lock_distance)) {

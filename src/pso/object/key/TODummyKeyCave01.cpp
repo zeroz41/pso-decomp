@@ -117,7 +117,8 @@ void TODummyKeyCave01::render() {
     if (this->model == NULL) {
         return;
     }
-    if ((v = this->texlist) == NULL) {
+    v = this->texlist;
+    if (v == NULL) {
         return;
     }
     set_texlist(v);

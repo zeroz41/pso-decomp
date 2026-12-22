@@ -115,7 +115,8 @@ void TWindowMainMenu::handle_menu_selection() {
     if (menu_flags & 4) {
         return;
     }
-    if ((node = menu_window) == NULL) {
+    node = menu_window;
+    if (node == NULL) {
         return;
     }
     selected_slot = node->get_selected_slot();

@@ -35,7 +35,8 @@ void TObjInfoCol::run_task() {
     if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
-    if ((player = get_player_by_client_id(local_client_id)) != NULL && player->is_controls_locked()) {
+    player = get_player_by_client_id(local_client_id);
+    if (player != NULL && player->is_controls_locked()) {
         return;
     }
     if (player != NULL && !player->is_inactive()) {

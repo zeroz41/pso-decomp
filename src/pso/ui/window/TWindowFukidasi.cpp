@@ -599,7 +599,8 @@ void TWindowFukidasi::set_color(u16 color) {
     if ((u32)color >= 12U) {
         return;
     }
-    if ((chara = get_player_by_client_id((u32)color)) == 0) {
+    chara = get_player_by_client_id((u32)color);
+    if (chara == NULL) {
         return;
     }
     if (chara->is_local_npc()) {

@@ -1522,7 +1522,8 @@ void TAdMultiPlyChrSelectGC::update_wait_plate_animation() {
     if (!((f32)frames > 4.5f)) {
         return;
     }
-    if ((plates = get_plate_anim_ctrl()) == NULL) {
+    plates = get_plate_anim_ctrl();
+    if (plates == NULL) {
         return;
     }
     if (plates->is_plate_animation_running()) {
