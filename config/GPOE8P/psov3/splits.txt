@@ -807,14 +807,11 @@ pso/network/ChallengePackets.cpp:
 	.text       start:0x80072230 end:0x800726F0
 
 pso/object/TObjChallengeRetry.cpp:
-	.text       start:0x800726F0 end:0x8007340C
+	.text       start:0x800726F0 end:0x8007341C
 	.rodata     start:0x804385C0 end:0x804385E0
 	.data       start:0x8048D120 end:0x8048D14C
 	.sdata      start:0x805D2860 end:0x805D2868
 	.sdata2     start:0x805D9110 end:0x805D9118
-
-pso/ui/window/TWindowMenuLossFlag.cpp:
-	.text       start:0x8007340C end:0x8007341C
 
 pso/ui/window/ChallengeWindow.cpp:
 	.text       start:0x8007341C end:0x800739D4
@@ -1955,14 +1952,11 @@ pso/effect/item/TItemEffLandHit.cpp:
 	.sdata2     start:0x805DAB38 end:0x805DAB3C
 
 pso/effect/item/TItemEffLavis.cpp:
-	.text       start:0x80109670 end:0x80109798
+	.text       start:0x80109670 end:0x801097F0
 	.rodata     start:0x8043E218 end:0x8043E228
 	.data       start:0x8049F0B8 end:0x8049F0D4
 	.sdata      start:0x805D2BC0 end:0x805D2BC8
 	.sdata2     start:0x805DAB40 end:0x805DAB44
-
-pso/weapon/shoot/TItemShootModel_dtor.cpp:
-	.text       start:0x80109798 end:0x801097F0
 
 pso/effect/item/TItemEffNeedle.cpp:
 	.text       start:0x801097F0 end:0x8010A050
@@ -4095,13 +4089,10 @@ pso/object/TObjHashi.cpp:
 	.sdata2     start:0x805DBE20 end:0x805DBE40
 
 pso/object/collision/TObjInfoCol.cpp:
-	.text       start:0x80191D80 end:0x80191F80
+	.text       start:0x80191D80 end:0x80191F90
 	.rodata     start:0x804459E0 end:0x804459F0
 	.data       start:0x804B7E60 end:0x804B7E98
 	.sdata      start:0x805D3388 end:0x805D3390
-
-pso/network/LobbyIdleState.cpp:
-	.text       start:0x80191F80 end:0x80191F90
 
 pso/item/TObjItemLight.cpp:
 	.text       start:0x80191F90 end:0x80192174
@@ -4185,16 +4176,13 @@ pso/player/TObjPlayerSet.cpp:
 	.sdata2     start:0x805DBEF0 end:0x805DBEF4
 
 pso/object/quest/TObjQuestCol.cpp:
-	.text       start:0x801957B0 end:0x80197094
+	.text       start:0x801957B0 end:0x801970C0
 	.rodata     start:0x80445E50 end:0x80445F2E
 	.data       start:0x804B8658 end:0x804B88D4
 	.bss        start:0x8050DD08 end:0x8050DD18
 	.sdata      start:0x805D33E8 end:0x805D3410
 	.sbss       start:0x805D5C48 end:0x805D5C58
 	.sdata2     start:0x805DBEF8 end:0x805DBF08
-
-pso/quest/TQuestThreadBoard.cpp:
-	.text       start:0x80197094 end:0x801970C0
 
 pso/object/collision/TObjRaderCol.cpp:
 	.text       start:0x801970C0 end:0x801977D4
@@ -4750,19 +4738,13 @@ pso/quest/TQuestVmDownLoadServer_Reset.cpp:
 	.text       start:0x801F9010 end:0x801F9058
 
 pso/ui/hud/TRaderMapCore.cpp:
-	.text       start:0x801F9058 end:0x801FBA20
+	.text       start:0x801F9058 end:0x801FBA48
 	.rodata     start:0x8044A698 end:0x8044A7D0
 	.data       start:0x804C8738 end:0x804C88C0
 	.bss        start:0x80512D08 end:0x805137C8
 	.sdata      start:0x805D35F0 end:0x805D3610
 	.sbss       start:0x805D5F28 end:0x805D5F58
 	.sdata2     start:0x805DC528 end:0x805DC5B8
-
-pso/system/scene/SceneResourceIndex.cpp:
-	.text       start:0x801FBA20 end:0x801FBA28
-
-pso/ui/window/TWindowCtrl_Flags.cpp:
-	.text       start:0x801FBA28 end:0x801FBA48
 
 pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp:
 	.text       start:0x801FBA48 end:0x80202A68
@@ -4912,15 +4894,12 @@ pso/ui/city/TMedicalCenterSequence.cpp:
 	.sdata2     start:0x805DC688 end:0x805DC690
 
 pso/quest/TQuestListOffline.cpp:
-	.text       start:0x80216B44 end:0x80217454
+	.text       start:0x80216B44 end:0x80217464
 	.rodata     start:0x8044BDA0 end:0x8044BEB0
 	.data       start:0x804C9900 end:0x804C9CE8
 	.sdata      start:0x805D3680 end:0x805D3684
 	.sbss       start:0x805D61D8 end:0x805D61DC
 	.sdata2     start:0x805DC690 end:0x805DC6A0
-
-pso/ui/city/ShopWindowMessage.cpp:
-	.text       start:0x80217454 end:0x80217464
 
 pso/quest/TQuestListOnline.cpp:
 	.text       start:0x80217464 end:0x802183F8
@@ -5580,15 +5559,12 @@ pso/ui/window/WindowDrawContext.cpp:
 	.sdata2     start:0x805DCC78 end:0x805DCCA8
 
 pso/ui/window/TWindowDuelResult.cpp:
-	.text       start:0x8024EF3C end:0x8024F688
+	.text       start:0x8024EF3C end:0x8024F690
 	.rodata     start:0x8044ECC0 end:0x8044ECD8
 	.data       start:0x804CEBA0 end:0x804CF038
 	.sdata      start:0x805D38F0 end:0x805D38F8
 	.sbss       start:0x805D6428 end:0x805D6430
 	.sdata2     start:0x805DCCA8 end:0x805DCCB8
-
-pso/ui/window/PageIndicator.cpp:
-	.text       start:0x8024F688 end:0x8024F690
 
 pso/ui/window/TWindowEffectParty.cpp:
 	.text       start:0x8024F690 end:0x8024FBA8
@@ -7115,16 +7091,13 @@ pso/ui/frontend/TAdChrSelPlayerGC.cpp:
 	.sdata2     start:0x805DE8A8 end:0x805DE8E8
 
 pso/ui/frontend/TAdTimeSetGC.cpp:
-	.text       start:0x802E1128 end:0x802E3AE4
+	.text       start:0x802E1128 end:0x802E3AF4
 	.ctors      start:0x80433FD0 end:0x80433FD4
 	.rodata     start:0x80472920 end:0x80472998
 	.data       start:0x804E3040 end:0x804E3530
 	.sdata      start:0x805D3F80 end:0x805D3F88
 	.sbss       start:0x805D68E0 end:0x805D68E8
 	.sdata2     start:0x805DE8E8 end:0x805DE910
-
-pso/ui/frontend/TAdSinglePlyChrSelectGC_BlockCounts.cpp:
-	.text       start:0x802E3AE4 end:0x802E3AF4
 
 pso/weapon/TItemAttackCol.cpp:
 	.text       start:0x802E3AF4 end:0x802E4B80

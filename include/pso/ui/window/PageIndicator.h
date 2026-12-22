@@ -34,4 +34,8 @@ LAYOUT_ASSERT(PageIndicator_arrow_offset, offsetof(PageIndicator, arrow_offset) 
 // Ordinary global-storage release; this known page object has trivial cleanup.
 void *delete_if_allocated(void *storage, s16 release);
 
+inline s8 PageIndicator::get_type() {
+    return page;
+}
+
 #endif

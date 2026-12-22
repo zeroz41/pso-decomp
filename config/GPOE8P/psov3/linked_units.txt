@@ -484,7 +484,6 @@ pso/weapon/TItemWeaponDemolitionComet.cpp
 pso/weapon/TItemWeaponPartisanOfLightning.cpp
 pso/weapon/TItemWeaponDarkFlow.cpp
 pso/weapon/shoot/TItemShoot.cpp
-pso/weapon/shoot/TItemShootModel_dtor.cpp
 pso/item/TItemTexLoad.cpp
 pso/item/TItemTimer.cpp
 pso/item/TItemTimerEvent.cpp
@@ -694,7 +693,6 @@ pso/boss/BossPhaseQuery.cpp
 pso/boss/galgryphon/Boss5PillarCleanup.cpp
 pso/quest/challenge/ChallengeModeQuest.cpp
 pso/object/TObjChallengeRetry.cpp
-pso/ui/window/TWindowMenuLossFlag.cpp
 pso/quest/QuestActiveFlag.cpp
 pso/network/TLobby_Session.cpp
 pso/effect/TObjFreezeShell.cpp
@@ -710,7 +708,6 @@ pso/map/MapCollisionSetup.cpp
 pso/network/UpdateObjectStateCmd.cpp
 pso/network/ObjectStateSend.cpp
 pso/network/NetworkConnect.cpp
-pso/network/LobbyIdleState.cpp
 pso/system/scene/OfflineGameScene.cpp
 pso/system/scene/OnlineLobbyScene.cpp
 pso/player/TPlayerBattleCtrl.cpp
@@ -943,7 +940,6 @@ pso/effect/sprite/TQuadSpriteSclCol.cpp
 pso/effect/sprite/TQuadSpriteSclColRot.cpp
 pso/quest/TQuestListChallenge.cpp
 pso/quest/TQuestListOnline.cpp
-pso/quest/TQuestThreadBoard.cpp
 pso/quest/TQuestVmDownLoadServer.cpp
 pso/quest/ObjectUpdateSuspension.cpp
 pso/quest/TQuestVmDownLoadServer_Reset.cpp
@@ -957,7 +953,6 @@ pso/system/save/TSaveChCr.cpp
 pso/system/scene/TScene.cpp
 pso/system/scene/TSceneSora.cpp
 pso/system/scene/SceneReadyFlag.cpp
-pso/system/scene/SceneResourceIndex.cpp
 pso/system/scene/UvScrollBuffer.cpp
 pso/ui/city/TShopArmorListWindow.cpp
 pso/ui/city/TShopDeleteItemWindow.cpp
@@ -972,7 +967,6 @@ pso/ui/city/TShopJudgmentItemWindow.cpp
 pso/ui/city/TShopKeepItemWindow.cpp
 pso/ui/city/TShopSequence.cpp
 pso/ui/city/TShopWindowBase.cpp
-pso/ui/city/ShopWindowMessage.cpp
 pso/object/switch/TSwitch.cpp
 pso/technique/TTecAnti.cpp
 pso/technique/TTecBarta.cpp
@@ -1018,7 +1012,6 @@ pso/ui/window/TWindowCost.cpp
 pso/ui/window/TWindowCtrl.cpp
 pso/ui/window/TWindowCtrlMain.cpp
 pso/ui/font/TFontSmallLobby.cpp
-pso/ui/window/TWindowCtrl_Flags.cpp
 pso/ui/window/TWindowBase_Position.cpp
 pso/ui/window/WordSelectLayout.cpp
 pso/ui/window/TWindowDD_WS_Func.cpp
@@ -1111,7 +1104,6 @@ pso/ui/window/ChallengeRank.cpp
 pso/ui/window/SmallFontText.cpp
 pso/ui/window/StringLength.cpp
 pso/ui/window/TextBuilder.cpp
-pso/ui/window/PageIndicator.cpp
 pso/ui/window/WindowTextDraw.cpp
 pso/ui/window/TWindowItem.cpp
 pso/ui/window/TWindowItemBar.cpp
@@ -1488,7 +1480,6 @@ pso/ui/city/BankItemRecord.cpp
 pso/ui/frontend/CardFileAccess.cpp
 pso/ui/charcreate/CharacterLoadBuffer.cpp
 pso/ui/charcreate/TCMCharacter.cpp
-pso/ui/frontend/TAdSinglePlyChrSelectGC_BlockCounts.cpp
 pso/ui/frontend/TTitle.cpp
 pso/ui/TVMSave.cpp
 pso/ui/frontend/TAdSnAkPassConfirmGC.cpp

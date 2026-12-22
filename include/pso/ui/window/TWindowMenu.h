@@ -110,4 +110,8 @@ struct MenuWindowLayout {
     TextLayoutRecord rec;
 };
 
+inline void TWindowMenu::set_loss_flag() {
+    menu_flags |= 0x200;
+}
+
 #endif

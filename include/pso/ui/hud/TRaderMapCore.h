@@ -166,8 +166,7 @@ struct TRaderMapCore : public TObjBase {
     void set_radar_marker_color(u32 color);
 };
 
-// A TObject subclass of this unit: its destructor is the unit's last function and its
-// vtable follows TRaderMapCore's. Nothing in the DOL constructs it.
+// Nothing in the DOL constructs it.
 class TRaderPlayer : public TObject {
 public:
     virtual ~TRaderPlayer();

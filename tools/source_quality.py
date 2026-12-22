@@ -3472,7 +3472,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "74 79",
             "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "719",
-            "src/pso/ui/hud/TRaderMapCore.cpp": "504",
+            "src/pso/ui/hud/TRaderMapCore.cpp": "508",
             "src/pso/ui/keyboard/KeyboardKeyState.cpp": "185",
             "src/pso/network/TPacket.cpp": "128",
             "src/pso/ui/window/KeyboardTextBuffer.cpp": "143 335",

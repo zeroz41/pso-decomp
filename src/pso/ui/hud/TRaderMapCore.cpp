@@ -73,6 +73,10 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+int TScene::get_status() {
+    return scene_resource_index;
+}
+
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
 f32 radar_camera_height_min = 1200.0f;
