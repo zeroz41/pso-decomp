@@ -220,7 +220,7 @@ void TWindowChat::handle_chat_input() {
         if (flags & 2) {
             context = &controller_input_state.controllers[0];
             if (test_pressed_buttons_packed(context, BUTTON_Y) &&
-                !test_previous_buttons_packed(context, get_control_button_mask(local_client_id))) {
+                !test_previous_buttons_packed(context, get_palette_button(local_client_id))) {
                 flags &= ~0x2;
                 close_all_children();
                 open_next_input_window();
@@ -339,7 +339,7 @@ void TWindowChat::handle_dpad_shortcuts() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_previous_buttons_packed(pad, get_control_button_mask(local_client_id))) {
+    if (!test_previous_buttons_packed(pad, get_palette_button(local_client_id))) {
         if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
             send_chat_shortcut(CHAT_SHORTCUT_UP);
         }

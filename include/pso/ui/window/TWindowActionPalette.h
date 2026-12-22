@@ -28,7 +28,7 @@ struct TWindowActionPalette : public TWindowBase {
     virtual ~TWindowActionPalette();
 
     gc_tag resources[3];
-    u8 help_highlight_frames; // set to 3 while get_control_button_mask is held; the help icon is lit while non-zero
+    u8 help_highlight_frames; // set to 3 while the palette button is held; the help icon is lit while non-zero
     u8 pad_6d[3];
     Scale scale;
 

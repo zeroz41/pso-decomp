@@ -185,11 +185,11 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     window_choice_setting = &controller_input_state.controllers[controller_index];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
-        test_pressed_buttons_packed(window_choice_setting, get_control_button_mask((int)this->client_index)) ||
+        test_pressed_buttons_packed(window_choice_setting, get_palette_button((int)this->client_index)) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_pressed_buttons_packed(window_choice_setting, get_control_button_mask((int)this->client_index))) {
+        if (test_pressed_buttons_packed(window_choice_setting, get_palette_button((int)this->client_index))) {
             this->bank = 1 - this->bank;
             this->bank_swap_timer = 3U;
         }

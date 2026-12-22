@@ -494,7 +494,7 @@ void TWindowCtrl::handle_controller() {
         return;
     }
     if (!test_pressed_buttons_packed(&controller_input_state.controllers[0],
-                                     get_control_button_mask(local_client_id))) {
+                                     get_palette_button(local_client_id))) {
         return;
     }
     advance_player_status_text_mode(local_client_id);

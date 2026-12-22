@@ -3668,7 +3668,7 @@ void TBoss8Dragon::update_controlled_stand_state(s32 event) {
             return;
         }
         if (this->mask_flags(this->controller_input->pressed_buttons,
-                             get_control_button_mask(boss8_dragon_control_client_id)) != 0) {
+                             get_palette_button(boss8_dragon_control_client_id)) != 0) {
             send_action_packet(MODE_HEAD_DOWN_ATTACK);
         }
         return;
@@ -3758,7 +3758,7 @@ void TBoss8Dragon::update_controlled_walk_state(s32 event) {
             return;
         }
         if (this->mask_flags(this->controller_input->pressed_buttons,
-                             get_control_button_mask(boss8_dragon_control_client_id)) != 0) {
+                             get_palette_button(boss8_dragon_control_client_id)) != 0) {
             send_action_packet(MODE_HEAD_DOWN_ATTACK);
             return;
         }

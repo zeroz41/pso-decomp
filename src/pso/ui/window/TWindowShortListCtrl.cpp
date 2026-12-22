@@ -358,7 +358,7 @@ void TWindowShortListCtrl::refresh_technique_rows(TWindowMenu *tech_window, cons
 
 void TWindowShortListCtrl::cycle_list_page() {
     s32 port = is_player_input_active(client_id);
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_control_button_mask(client_id))) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_palette_button(client_id))) {
         s8 old_page = page;
         TObjPlayer *player = get_player_by_client_id(client_id);
         if (player != NULL) {

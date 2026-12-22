@@ -313,7 +313,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
                 }
             } else if (short_list == NULL && !is_keyboard_held()) {
                 if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx],
-                                                 get_control_button_mask(client_id)) &&
+                                                 get_palette_button(client_id)) &&
                     test_pressed_buttons_packed(btn, BUTTON_Y)) {
                     short_list = new TWindowShortListCtrl(this, client_id);
                 }

@@ -3435,7 +3435,7 @@ s32 TObjPlayer::check_actor_blocking_move() {
 
 void TObjPlayer::update_ground_contact() {
     if (this->is_locally_controlled()) {
-        if (pad_binding.is_button_held(get_control_button_mask(this->get_entity_id()))) {
+        if (pad_binding.is_button_held(get_palette_button(this->get_entity_id()))) {
             action_palettes.set_primary_bank();
             if (this->photon_blast_gauge.has_ready_flag()) {
                 action_palettes.set_secondary_bank();
