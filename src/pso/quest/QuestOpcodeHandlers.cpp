@@ -4857,9 +4857,16 @@ void qst_op_load_serial_number_to_flag_buf() {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
-        move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
+    if (w == NULL) {
+        return;
     }
+    if (idx < 0) {
+        return;
+    }
+    if (idx >= ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
+        return;
+    }
+    move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
 }
 
 void qst_op_set_chat_callback_no_filter(u8 i) {
@@ -5904,9 +5911,16 @@ void qst_op_write_counter() {
     s32 idx = qst_args[0].i;
     s32 val = qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
-    if (record != NULL && idx >= 0 && idx < ARRAY_COUNT(record->quest_counters)) {
-        record->quest_counters[idx] = val;
+    if (record == NULL) {
+        return;
     }
+    if (idx < 0) {
+        return;
+    }
+    if (idx >= ARRAY_COUNT(record->quest_counters)) {
+        return;
+    }
+    record->quest_counters[idx] = val;
 }
 
 void qst_op_find_bank_item(u8 i, u8 out) {

@@ -47,20 +47,41 @@ void TItemEffCane::run_task() {
 }
 
 void TItemEffCane::spawn_pair(TObject *parent, TItem *item, s32 first_attachment, s32 second_attachment) {
-    if (parent != NULL && item != NULL && item->all_parents_unqueued_for_destruction()) {
-        new TItemEffCane(parent, item, first_attachment, 445);
-        new TItemEffCane(parent, item, second_attachment, 445);
+    if (parent == NULL) {
+        return;
     }
+    if (item == NULL) {
+        return;
+    }
+    if (!item->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    new TItemEffCane(parent, item, first_attachment, 445);
+    new TItemEffCane(parent, item, second_attachment, 445);
 }
 
 void TItemEffCane::spawn(TObject *parent, TItem *item, s32 attachment) {
-    if (parent != NULL && item != NULL && item->all_parents_unqueued_for_destruction()) {
-        new TItemEffCane(parent, item, attachment, 445);
+    if (parent == NULL) {
+        return;
     }
+    if (item == NULL) {
+        return;
+    }
+    if (!item->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    new TItemEffCane(parent, item, attachment, 445);
 }
 
 void TItemEffCane::create(TObject *parent, TItem *item, s32 attachment, s32 effect_id) {
-    if (parent != NULL && item != NULL && item->all_parents_unqueued_for_destruction()) {
-        new TItemEffCane(parent, item, attachment, effect_id);
+    if (parent == NULL) {
+        return;
     }
+    if (item == NULL) {
+        return;
+    }
+    if (!item->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    new TItemEffCane(parent, item, attachment, effect_id);
 }

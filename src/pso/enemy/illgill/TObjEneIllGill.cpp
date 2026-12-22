@@ -1418,10 +1418,19 @@ void TObjIllGillKage::attack_target() {
 
     this->state = STATE_SOUND;
     player = get_player_by_client_id(this->target_id);
-    if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        TObjPlayer::play_effect(player, this->timer, 3);
+    if (player == NULL) {
+        return;
     }
+    if (!player->is_locally_controlled()) {
+        return;
+    }
+    if (!player->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    if (player->test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
+    }
+    TObjPlayer::play_effect(player, this->timer, 3);
 }
 
 void TObjIllGillKage::tick_persistent_sound() {

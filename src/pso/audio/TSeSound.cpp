@@ -771,40 +771,47 @@ void TSeSound::update_sound_bank_load() {
             }
         }
     }
-    if (errors == 0 && active != 0 && active == done) {
-        for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
-            if (bank_file_handles[j] != NULL) {
-                ADXF_Close(bank_file_handles[j]);
-                bank_file_handles[j] = NULL;
-            }
+    if (errors != 0) {
+        return;
+    }
+    if (active == 0) {
+        return;
+    }
+    if (active != done) {
+        return;
+    }
+    for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
+        if (bank_file_handles[j] != NULL) {
+            ADXF_Close(bank_file_handles[j]);
+            bank_file_handles[j] = NULL;
         }
-        clear_player_slot_tables(-1);
-        id = route[route_pos];
-        for (i = 0; i < 4; i++) {
-            file = ents[id].file_index[i];
-            crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
-            if (crc != sound_bank_file_crc16[file]) {
-                return;
-            }
-        }
-        sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
-                     musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
-        stack[depth + 1] = id;
-        depth++;
-        if (ents[id].file_data[3] != 0) {
-            xfree(ents[id].file_data[3]);
-            ents[id].file_data[3] = 0;
-        }
-        route_pos++;
-        if (route[route_pos] >= 0) {
-            LoadBankAFS(route[route_pos]);
+    }
+    clear_player_slot_tables(-1);
+    id = route[route_pos];
+    for (i = 0; i < 4; i++) {
+        file = ents[id].file_index[i];
+        crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
+        if (crc != sound_bank_file_crc16[file]) {
             return;
         }
-        group_state = next_group_state;
-        route = NULL;
-        route_pos = -1;
-        load_state = SOUND_LOAD_READY;
     }
+    sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
+                 musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
+    stack[depth + 1] = id;
+    depth++;
+    if (ents[id].file_data[3] != 0) {
+        xfree(ents[id].file_data[3]);
+        ents[id].file_data[3] = 0;
+    }
+    route_pos++;
+    if (route[route_pos] >= 0) {
+        LoadBankAFS(route[route_pos]);
+        return;
+    }
+    group_state = next_group_state;
+    route = NULL;
+    route_pos = -1;
+    load_state = SOUND_LOAD_READY;
 }
 
 s32 TSeSound::is_ready() {

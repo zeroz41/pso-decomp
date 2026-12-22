@@ -131,17 +131,26 @@ void TEffStarLight2D::run_task() {
         return;
     }
     project_world_to_screen(NULL, &position, &screen.x);
-    if (screen.x >= -100.0f && screen.x <= 740.0f && screen.y >= -100.0f && screen.y <= 580.0f) {
-        previous_screen_position.x = screen_position.x;
-        previous_screen_position.y = screen_position.y;
-        screen_position.x = screen.x;
-        screen_position.y = screen.y;
-        dx = screen_position.x - previous_screen_position.x;
-        dy = screen_position.y - previous_screen_position.y;
-        if (dx * dx + dy * dy >= 1.0f) {
-            new TEffStarLightChild(&previous_screen_position, &screen_position, this, parameters.width,
-                                   parameters.speed);
-        }
+    if (!(screen.x >= -100.0f)) {
+        return;
+    }
+    if (!(screen.x <= 740.0f)) {
+        return;
+    }
+    if (!(screen.y >= -100.0f)) {
+        return;
+    }
+    if (!(screen.y <= 580.0f)) {
+        return;
+    }
+    previous_screen_position.x = screen_position.x;
+    previous_screen_position.y = screen_position.y;
+    screen_position.x = screen.x;
+    screen_position.y = screen.y;
+    dx = screen_position.x - previous_screen_position.x;
+    dy = screen_position.y - previous_screen_position.y;
+    if (dx * dx + dy * dy >= 1.0f) {
+        new TEffStarLightChild(&previous_screen_position, &screen_position, this, parameters.width, parameters.speed);
     }
 }
 

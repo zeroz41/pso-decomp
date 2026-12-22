@@ -40,9 +40,16 @@ const char *shop_item_tec_sequence_class_name = "TShopItemTecSequence";
 
 void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) {
     TItem *found;
-    if (is_split_screen_active() == 1 && (found = find_item_by_id(item->id)) != NULL && window->at_tekker != 0) {
-        found->add_item_flags(ITEM_FLAG_AT_TEKKER);
+    if (is_split_screen_active() != 1) {
+        return;
     }
+    if ((found = find_item_by_id(item->id)) == NULL) {
+        return;
+    }
+    if (window->at_tekker == 0) {
+        return;
+    }
+    found->add_item_flags(ITEM_FLAG_AT_TEKKER);
 }
 
 void TShopItemTecSequence::init_slot_table() {

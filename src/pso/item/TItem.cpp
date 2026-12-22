@@ -819,12 +819,19 @@ void handle_6x61_activate_item_effect(game_subcommand *subcommand) {
 }
 
 void TItem::send_activate_effect(s32 effect) {
-    if (owner != NULL && get_current_floor_area() != AREA_LOBBY && !owner->is_remotely_controlled()) {
-        G_ActivateMagEffect_6x61 cmd;
-        cmd.mag_item_id = get_item_id();
-        cmd.effect_number = effect;
-        cmd.send();
+    if (owner == NULL) {
+        return;
     }
+    if (get_current_floor_area() == AREA_LOBBY) {
+        return;
+    }
+    if (owner->is_remotely_controlled()) {
+        return;
+    }
+    G_ActivateMagEffect_6x61 cmd;
+    cmd.mag_item_id = get_item_id();
+    cmd.effect_number = effect;
+    cmd.send();
 }
 
 s16 calc_base_hp_bonus(u16 client) {
@@ -1007,28 +1014,38 @@ s32 is_default_camera() {
 // Sets one of the owner's technique levels, taking the stats of the
 // equipped armor, shield and units off and back on around the change.
 void TItem::set_owner_technique_level(s16 technique, s16 level) {
-    if (technique >= 0 && technique < TECHNIQUE_COUNT && level >= 0 && level <= 29) {
-        TObjPlayer *owner = get_player_by_client_id(get_owner_client());
-        if (owner != NULL) {
-            s16 hp = ((TObjAction *)owner)->get_actor_hp();
-            s16 tp = owner->get_actor_tp();
-            s32 slot;
-            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
-                TItem *equipped = owner->get_equipped_item(slot);
-                if (equipped != NULL) {
-                    equipped->remove_equip_stats(1);
-                }
+    if (technique < 0) {
+        return;
+    }
+    if (technique >= TECHNIQUE_COUNT) {
+        return;
+    }
+    if (level < 0) {
+        return;
+    }
+    if (level > 29) {
+        return;
+    }
+    TObjPlayer *owner = get_player_by_client_id(get_owner_client());
+    if (owner != NULL) {
+        s16 hp = ((TObjAction *)owner)->get_actor_hp();
+        s16 tp = owner->get_actor_tp();
+        s32 slot;
+        for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
+            TItem *equipped = owner->get_equipped_item(slot);
+            if (equipped != NULL) {
+                equipped->remove_equip_stats(1);
             }
-            owner->technique_state.set_learned_level(technique, (u8)level);
-            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
-                TItem *equipped = owner->get_equipped_item(slot);
-                if (equipped != NULL) {
-                    equipped->add_equip_stats(1);
-                }
-            }
-            owner->set_hp_clamped(hp);
-            owner->set_tp(tp);
         }
+        owner->technique_state.set_learned_level(technique, (u8)level);
+        for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
+            TItem *equipped = owner->get_equipped_item(slot);
+            if (equipped != NULL) {
+                equipped->add_equip_stats(1);
+            }
+        }
+        owner->set_hp_clamped(hp);
+        owner->set_tp(tp);
     }
 }
 

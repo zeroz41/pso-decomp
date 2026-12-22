@@ -144,15 +144,22 @@ TItemShootRocketPunch::TItemShootRocketPunch(TItemWpnRocketPunch *owner, const V
 void TItemShootRocketPunch::hook() {}
 
 void TItemShootRocketPunch::render() {
-    if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
-        push_matrix();
-        set_texlist(this->texture_list);
-        post_translate_matrix(&this->m_pos.x);
-        rotate_matrix_y(0, this->rot.y);
-        rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
-        draw_ginja_object(this->model);
-        pop_matrix();
+    if (!is_owner_alive()) {
+        return;
     }
+    if (this->model == NULL) {
+        return;
+    }
+    if (this->texture_list == NULL) {
+        return;
+    }
+    push_matrix();
+    set_texlist(this->texture_list);
+    post_translate_matrix(&this->m_pos.x);
+    rotate_matrix_y(0, this->rot.y);
+    rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
+    draw_ginja_object(this->model);
+    pop_matrix();
 }
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
@@ -167,7 +174,14 @@ void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 targ
     TObjColli *o;
     rocket_punch_return_timer(weapon);
     o = find_entity_by_id(target);
-    if (o && o->bodies && extra < o->body_count) {
-        spawn_particle_effect(&o->bodies[extra].center, 69);
+    if (!o) {
+        return;
     }
+    if (!o->bodies) {
+        return;
+    }
+    if (extra >= o->body_count) {
+        return;
+    }
+    spawn_particle_effect(&o->bodies[extra].center, 69);
 }

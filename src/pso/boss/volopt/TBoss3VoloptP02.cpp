@@ -431,13 +431,19 @@ void TBoss3VoloptP02::render() {
 }
 
 void TBoss3VoloptP02::start_attack(u16 target_id) {
-    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) &&
-        (mode != MODE_ATTACK)) {
-        check_and_notify();
-        targetId = target_id;
-        behavior_flags &= ~1;
-        run_attack_action();
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
     }
+    if (behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) {
+        return;
+    }
+    if (mode == MODE_ATTACK) {
+        return;
+    }
+    check_and_notify();
+    targetId = target_id;
+    behavior_flags &= ~1;
+    run_attack_action();
 }
 
 void TBoss3VoloptP02::start_pillar_heal() {
@@ -449,23 +455,35 @@ void TBoss3VoloptP02::start_pillar_heal() {
 }
 
 void TBoss3VoloptP02::start_front_attack(u16 target_id) {
-    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) &&
-        (mode != MODE_FRONT_ATTACK)) {
-        targetId = target_id;
-        behavior_flags &= ~1;
-        this->update_if_active(MODE_FRONT_ATTACK);
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
     }
+    if (behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) {
+        return;
+    }
+    if (mode == MODE_FRONT_ATTACK) {
+        return;
+    }
+    targetId = target_id;
+    behavior_flags &= ~1;
+    this->update_if_active(MODE_FRONT_ATTACK);
 }
 
 void TBoss3VoloptP02::start_back_attack(u16 target_id) {
-    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN) &&
-        (mode != MODE_BACK_ATTACK)) {
-        check_and_notify();
-        if (target_id != NO_ENTITY_ID) {
-            targetId = target_id;
-            behavior_flags &= ~1;
-            this->update_if_active(MODE_BACK_ATTACK);
-        }
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
+    }
+    if (behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN) {
+        return;
+    }
+    if (mode == MODE_BACK_ATTACK) {
+        return;
+    }
+    check_and_notify();
+    if (target_id != NO_ENTITY_ID) {
+        targetId = target_id;
+        behavior_flags &= ~1;
+        this->update_if_active(MODE_BACK_ATTACK);
     }
 }
 
@@ -1503,13 +1521,19 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
 }
 
 void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
-    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) &&
-        (mode != MODE_RING_ATTACK)) {
-        check_and_notify();
-        ring_radius = 55.0f + extra_radius;
-        behavior_flags &= ~1;
-        this->update_if_active(MODE_RING_ATTACK);
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
     }
+    if (behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) {
+        return;
+    }
+    if (mode == MODE_RING_ATTACK) {
+        return;
+    }
+    check_and_notify();
+    ring_radius = 55.0f + extra_radius;
+    behavior_flags &= ~1;
+    this->update_if_active(MODE_RING_ATTACK);
 }
 
 #pragma fp_contract on

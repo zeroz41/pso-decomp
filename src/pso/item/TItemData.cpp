@@ -1475,69 +1475,76 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
     UnitPmtEntry *parm = (UnitPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     s32 kind;
     s16 amount;
-    if (parm != NULL && stats != NULL && params != NULL) {
-        kind = parm->stat;
-        amount = parm->stat_amount + get_unit_modifier(this);
-        switch (kind) {
-        case UNIT_EFFECT_ATP:
-            stats->stats.atp += amount;
-            break;
-        case UNIT_EFFECT_MST:
-            stats->stats.mst += amount;
-            break;
-        case UNIT_EFFECT_ATA:
-            stats->stats.ata += amount * 10;
-            break;
-        case UNIT_EFFECT_EVP:
-            stats->stats.evp += amount;
-            break;
-        case UNIT_EFFECT_HP:
-            if (hp_tp != NULL) {
-                hp_tp->hp += amount;
-            }
-            break;
-        case UNIT_EFFECT_TP:
-            if (hp_tp != NULL) {
-                hp_tp->tp += amount;
-            }
-            break;
-        case UNIT_EFFECT_DFP:
-            stats->stats.dfp += amount;
-            break;
-        case UNIT_EFFECT_LCK:
-            stats->stats.lck += amount;
-            break;
-        case UNIT_EFFECT_ALL_STATS:
-            stats->stats.atp += amount;
-            stats->stats.mst += amount;
-            stats->stats.ata += amount;
-            stats->stats.evp += amount;
-            stats->stats.dfp += amount;
-            stats->stats.lck += amount;
-            break;
-        case UNIT_EFFECT_EFR:
-            params->add_efr(amount);
-            break;
-        case UNIT_EFFECT_EIC:
-            params->add_eic(amount);
-            break;
-        case UNIT_EFFECT_ETH:
-            params->add_eth(amount);
-            break;
-        case UNIT_EFFECT_ELT:
-            params->add_elt(amount);
-            break;
-        case UNIT_EFFECT_EDK:
-            params->add_edk(amount);
-            break;
-        case UNIT_EFFECT_ALL_RESISTS:
-            params->add_efr(amount);
-            params->add_eic(amount);
-            params->add_eth(amount);
-            params->add_elt(amount);
-            params->add_edk(amount);
-            break;
+    if (parm == NULL) {
+        return;
+    }
+    if (stats == NULL) {
+        return;
+    }
+    if (params == NULL) {
+        return;
+    }
+    kind = parm->stat;
+    amount = parm->stat_amount + get_unit_modifier(this);
+    switch (kind) {
+    case UNIT_EFFECT_ATP:
+        stats->stats.atp += amount;
+        break;
+    case UNIT_EFFECT_MST:
+        stats->stats.mst += amount;
+        break;
+    case UNIT_EFFECT_ATA:
+        stats->stats.ata += amount * 10;
+        break;
+    case UNIT_EFFECT_EVP:
+        stats->stats.evp += amount;
+        break;
+    case UNIT_EFFECT_HP:
+        if (hp_tp != NULL) {
+            hp_tp->hp += amount;
         }
+        break;
+    case UNIT_EFFECT_TP:
+        if (hp_tp != NULL) {
+            hp_tp->tp += amount;
+        }
+        break;
+    case UNIT_EFFECT_DFP:
+        stats->stats.dfp += amount;
+        break;
+    case UNIT_EFFECT_LCK:
+        stats->stats.lck += amount;
+        break;
+    case UNIT_EFFECT_ALL_STATS:
+        stats->stats.atp += amount;
+        stats->stats.mst += amount;
+        stats->stats.ata += amount;
+        stats->stats.evp += amount;
+        stats->stats.dfp += amount;
+        stats->stats.lck += amount;
+        break;
+    case UNIT_EFFECT_EFR:
+        params->add_efr(amount);
+        break;
+    case UNIT_EFFECT_EIC:
+        params->add_eic(amount);
+        break;
+    case UNIT_EFFECT_ETH:
+        params->add_eth(amount);
+        break;
+    case UNIT_EFFECT_ELT:
+        params->add_elt(amount);
+        break;
+    case UNIT_EFFECT_EDK:
+        params->add_edk(amount);
+        break;
+    case UNIT_EFFECT_ALL_RESISTS:
+        params->add_efr(amount);
+        params->add_eic(amount);
+        params->add_eth(amount);
+        params->add_elt(amount);
+        params->add_edk(amount);
+        break;
     }
 }
 

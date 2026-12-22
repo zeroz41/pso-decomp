@@ -4767,9 +4767,16 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
 
 void TBoss8Dragon::get_render_position(Vec *pos) {
     VecCopy(pos, &this->position);
-    if (((s32)main_task.get_task_flags() & 0x10) && !this->has_appeared() && !(this->frame > 63.0f)) {
-        pos->z += -460.0f;
+    if (!((s32)main_task.get_task_flags() & 0x10)) {
+        return;
     }
+    if (this->has_appeared()) {
+        return;
+    }
+    if (this->frame > 63.0f) {
+        return;
+    }
+    pos->z += -460.0f;
 }
 
 s32 TBoss8Dragon::is_hiding_camera_target() {

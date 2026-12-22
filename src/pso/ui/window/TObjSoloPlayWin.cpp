@@ -43,11 +43,18 @@ void TObjSoloPlayWin::run_task() {
 }
 
 void TObjSoloPlayWin::start_win_timer() {
-    if (m_result_window == 0 && can_start_win_timer() && has_at_most_one_player()) {
-        open_result_window();
-        m_countdown = 300;
-        m_state = STATE_UPDATE_CLOSE_TIMER;
+    if (m_result_window != 0) {
+        return;
     }
+    if (!can_start_win_timer()) {
+        return;
+    }
+    if (!has_at_most_one_player()) {
+        return;
+    }
+    open_result_window();
+    m_countdown = 300;
+    m_state = STATE_UPDATE_CLOSE_TIMER;
 }
 
 void TObjSoloPlayWin::update_close_timer() {

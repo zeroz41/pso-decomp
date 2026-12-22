@@ -357,60 +357,66 @@ void TObjEneNanoDrago::render() {
     if (is_split_screen()) {
         cameraIndex = TCameraCtrl::get_camera_mode();
     }
-    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && (viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f)) != 0 &&
-        ((check_demo_mode() == 1) || !(behavior_flags & 0x40000))) {
-        saved_model_render_flags = model_render_flags;
-        fade = &cameraFades[cameraIndex];
-        fade->update();
-        if (fade->updateFromCamera(&body_center) != 0) {
-            fade->set_flags_and_apply_damage_color();
-            if (defer_render() != 0) {
-                model_render_flags = saved_model_render_flags;
-                return;
-            }
-        }
-        set_texture_list(texlist);
-        select_actor_lighting(this);
-        toggle_particle_effect();
-        rendered = 1;
-        push_matrix();
-        translate_matrix(0, position.x, flightHeight + (position.y + sinkingOffset), position.z);
-        rotate_matrix_y(0, rotation.y);
-        modelScale = scale.x;
-        scale_matrix(0, modelScale, modelScale, modelScale);
-        model_render_flags &= ~0x400;
-        if (check_demo_mode() == 1) {
-            draw_chunk_object(model);
-        } else if (behavior_flags & 4) {
-            if (appearFade.has_visible_opacity()) {
-                appearFade.set_flags_and_apply_damage_color();
-                if (viewDetail == 1) {
-                    draw();
-                } else {
-                    draw_motion_model();
-                }
-                appearFade.clear_flag_and_notify();
-            } else {
-                rendered = 0;
-            }
-        } else if (viewDetail == 1) {
-            draw();
-        } else {
-            draw_motion_model();
-        }
-        pop_matrix();
-        restore_scene_lighting();
-        end_effect_render();
-        if (!(actorFlags & ACTOR_FLAG_DEAD) && (rendered != 0)) {
-            shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
-            shadowScale.z = shadowRadius;
-            shadowScale.y = shadowRadius;
-            shadowScale.x = shadowRadius;
-            draw_ground_shadow(&shadowScale, 0);
-        }
-        fade->clear_flag_and_notify();
-        model_render_flags = saved_model_render_flags;
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
+        return;
     }
+    if ((viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f)) == 0) {
+        return;
+    }
+    if (check_demo_mode() != 1 && (behavior_flags & 0x40000)) {
+        return;
+    }
+    saved_model_render_flags = model_render_flags;
+    fade = &cameraFades[cameraIndex];
+    fade->update();
+    if (fade->updateFromCamera(&body_center) != 0) {
+        fade->set_flags_and_apply_damage_color();
+        if (defer_render() != 0) {
+            model_render_flags = saved_model_render_flags;
+            return;
+        }
+    }
+    set_texture_list(texlist);
+    select_actor_lighting(this);
+    toggle_particle_effect();
+    rendered = 1;
+    push_matrix();
+    translate_matrix(0, position.x, flightHeight + (position.y + sinkingOffset), position.z);
+    rotate_matrix_y(0, rotation.y);
+    modelScale = scale.x;
+    scale_matrix(0, modelScale, modelScale, modelScale);
+    model_render_flags &= ~0x400;
+    if (check_demo_mode() == 1) {
+        draw_chunk_object(model);
+    } else if (behavior_flags & 4) {
+        if (appearFade.has_visible_opacity()) {
+            appearFade.set_flags_and_apply_damage_color();
+            if (viewDetail == 1) {
+                draw();
+            } else {
+                draw_motion_model();
+            }
+            appearFade.clear_flag_and_notify();
+        } else {
+            rendered = 0;
+        }
+    } else if (viewDetail == 1) {
+        draw();
+    } else {
+        draw_motion_model();
+    }
+    pop_matrix();
+    restore_scene_lighting();
+    end_effect_render();
+    if (!(actorFlags & ACTOR_FLAG_DEAD) && (rendered != 0)) {
+        shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
+        shadowScale.z = shadowRadius;
+        shadowScale.y = shadowRadius;
+        shadowScale.x = shadowRadius;
+        draw_ground_shadow(&shadowScale, 0);
+    }
+    fade->clear_flag_and_notify();
+    model_render_flags = saved_model_render_flags;
 }
 
 #pragma fp_contract reset

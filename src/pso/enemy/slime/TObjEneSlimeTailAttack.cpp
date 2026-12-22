@@ -570,28 +570,35 @@ void TObjEneSlimeOne::run_task() {
 
 void TObjEneSlimeOne::render() {
     s32 deferred;
-    if (!check_demo_mode() && !(this->alpha <= 0.0f) && (this->update_object_view_visibility(500.0f, 20.0f) != 0)) {
-        deferred = this->defer_render();
-        if (this->alpha < 1.0f) {
-            push_material_fade(this->alpha);
-        }
-        toggle_particle_effect();
-        push_matrix();
-        {
-            Vec v = this->position;
-            v.y += this->draw_offset_y;
-            post_translate_matrix(&v.x);
-        }
-        rotate_matrix_y(0, this->rotation.y);
-        scale_matrix_vec3(0, &this->draw_scale);
-        this->animation->draw(deferred);
-        pop_matrix();
-        end_effect_render();
-        if (this->alpha < 1.0f) {
-            TObjPlayer::init_render_globals();
-        }
-        this->render_trail();
+    if (check_demo_mode()) {
+        return;
     }
+    if (this->alpha <= 0.0f) {
+        return;
+    }
+    if (this->update_object_view_visibility(500.0f, 20.0f) == 0) {
+        return;
+    }
+    deferred = this->defer_render();
+    if (this->alpha < 1.0f) {
+        push_material_fade(this->alpha);
+    }
+    toggle_particle_effect();
+    push_matrix();
+    {
+        Vec v = this->position;
+        v.y += this->draw_offset_y;
+        post_translate_matrix(&v.x);
+    }
+    rotate_matrix_y(0, this->rotation.y);
+    scale_matrix_vec3(0, &this->draw_scale);
+    this->animation->draw(deferred);
+    pop_matrix();
+    end_effect_render();
+    if (this->alpha < 1.0f) {
+        TObjPlayer::init_render_globals();
+    }
+    this->render_trail();
 }
 
 void TObjEneSlimeOne::set_state(s32 new_state) {

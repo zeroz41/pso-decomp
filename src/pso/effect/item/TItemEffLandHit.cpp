@@ -28,10 +28,20 @@ void TItemEffLandHit::run_task() {
 }
 
 void spawn_land_hit_effect(TObject *parent, TItem *item, Vec *start, Vec *end, s32 frames) {
-    if (parent != NULL && start != NULL && end != NULL && item != NULL) {
-        TItemAttacker::spawn_item_timer(new TItemEffLandHit(parent, item, start, end),
-                                        TItemEffLandHit::on_timer_expired, frames);
+    if (parent == NULL) {
+        return;
     }
+    if (start == NULL) {
+        return;
+    }
+    if (end == NULL) {
+        return;
+    }
+    if (item == NULL) {
+        return;
+    }
+    TItemAttacker::spawn_item_timer(new TItemEffLandHit(parent, item, start, end), TItemEffLandHit::on_timer_expired,
+                                    frames);
 }
 
 void TItemEffLandHit::on_timer_expired(TObject *object) {

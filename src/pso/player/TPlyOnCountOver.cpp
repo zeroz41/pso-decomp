@@ -278,24 +278,33 @@ void TPlayerLobbyMarker::run_task() {
 void TPlayerLobbyMarker::render() {
     TObjPlayer *player;
     player = get_player_by_client_id(player_id);
-    if ((player != NULL) && player->all_parents_unqueued_for_destruction() && (get_material_index() != 0) &&
-        !player->is_hidden()) {
-        push_matrix();
-        begin_effect_render();
-        saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
-        set_texture_list(&shared_effect_texture_list);
-        model_render_flags |= 0x11;
-        translate_matrix_vec3(0, get_marker_position(&player->marker_position));
-        rotate_matrix_y(NULL, camera_ctrl_instance->yaw + rotation);
-        scale_matrix(NULL, 1.3f, 1.3f, 1.3f);
-        set_constant_material(&player_lobby_marker_color_table[get_material_index()]);
-        draw_chunk_object(TMainCursor::get_cursor_model());
-        copy_argb(&model_material_color, &saved_model_draw_color);
-        model_render_flags = saved_model_render_flags;
-        end_effect_render();
-        pop_matrix();
+    if (player == NULL) {
+        return;
     }
+    if (!player->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    if (get_material_index() == 0) {
+        return;
+    }
+    if (player->is_hidden()) {
+        return;
+    }
+    push_matrix();
+    begin_effect_render();
+    saved_model_render_flags = model_render_flags;
+    copy_argb(&saved_model_draw_color, &model_material_color);
+    set_texture_list(&shared_effect_texture_list);
+    model_render_flags |= 0x11;
+    translate_matrix_vec3(0, get_marker_position(&player->marker_position));
+    rotate_matrix_y(NULL, camera_ctrl_instance->yaw + rotation);
+    scale_matrix(NULL, 1.3f, 1.3f, 1.3f);
+    set_constant_material(&player_lobby_marker_color_table[get_material_index()]);
+    draw_chunk_object(TMainCursor::get_cursor_model());
+    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_render_flags = saved_model_render_flags;
+    end_effect_render();
+    pop_matrix();
 }
 
 u8 TPlayerLobbyMarker::get_material_index() {

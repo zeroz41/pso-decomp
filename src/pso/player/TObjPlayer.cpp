@@ -1964,13 +1964,19 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
 void TObjPlayer::send_unequip_held_item() {
     G_UnequipItem_6x26 cmd;
     TItem *item = get_equipped_weapon();
-    if ((item != NULL) && (item->check_equip_requirements(this, (s16 *)0) == 0) &&
-        ((this == NULL) || !this->is_remotely_controlled())) {
-        cmd.init();
-        cmd.header.client_id = get_entity_id();
-        cmd.item_id = item->get_item_id();
-        cmd.send();
+    if (item == NULL) {
+        return;
     }
+    if (item->check_equip_requirements(this, (s16 *)0) != 0) {
+        return;
+    }
+    if (this != NULL && this->is_remotely_controlled()) {
+        return;
+    }
+    cmd.init();
+    cmd.header.client_id = get_entity_id();
+    cmd.item_id = item->get_item_id();
+    cmd.send();
 }
 
 void TObjPlayer::perform_guard() {
@@ -2503,13 +2509,22 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
-    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
-        get_slot_value(player->equipped_items.items, item->get_attach_slot()) == NULL) {
-        set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
-        player->hide_items();
-        item->equip();
-        player->show_items();
+    if (item == NULL) {
+        return;
     }
+    if (player->pickup_item(item) == NULL) {
+        return;
+    }
+    if (!(record->m_flags & ITEM_FLAG_EQUIPPED)) {
+        return;
+    }
+    if (get_slot_value(player->equipped_items.items, item->get_attach_slot()) != NULL) {
+        return;
+    }
+    set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
+    player->hide_items();
+    item->equip();
+    player->show_items();
 }
 
 void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count) {
@@ -5897,9 +5912,16 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
 void handle_6x8E(game_subcommand *) {}
 
 void TObjPlayer::apply_camera_shake(TObjColli *target, s32 damage) {
-    if (is_technique_ready() && !target->test_actor_flags(ACTOR_FLAG_PLAYER) && is_locally_controlled()) {
-        accumulate_damage_stats(&battle_score.damage_given, target, damage);
+    if (!is_technique_ready()) {
+        return;
     }
+    if (target->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+        return;
+    }
+    if (!is_locally_controlled()) {
+        return;
+    }
+    accumulate_damage_stats(&battle_score.damage_given, target, damage);
 }
 
 void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
@@ -6350,9 +6372,16 @@ void TObjPlayer::update_movement_effects() {
         !is_stealth_suit_active()) {
         follow_particles.emit_movement_effect();
     }
-    if (!is_hidden() && test_action_mask(PLAYER_ACTION_MASK_IDLE) && contact_surface.has_water_ground_flag()) {
-        follow_particles.emit_idle_water_effect();
+    if (is_hidden()) {
+        return;
     }
+    if (!test_action_mask(PLAYER_ACTION_MASK_IDLE)) {
+        return;
+    }
+    if (!contact_surface.has_water_ground_flag()) {
+        return;
+    }
+    follow_particles.emit_idle_water_effect();
 }
 
 void TObjPlayer::apply_switch_attack() {

@@ -102,26 +102,34 @@ void TWindowMenuMainMenu::render() {
 
 void TWindowMenuMainMenu::handle_navigation_input() {
     ControllerInputContext *window_choice_setting;
-    if (is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() &&
-        !(this->state_flags & 4)) {
-        window_choice_setting = &controller_input_state.controllers[is_player_input_active(this->client_index)];
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-            play_cursor_sound(-1);
-        }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-            play_cursor_sound(1);
-        }
-        if (test_pressed_buttons_packed(window_choice_setting, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
-            this->handle_confirm();
-        }
-        if ((this->get_menu_flag() == 0) &&
-            (test_pressed_buttons_packed(window_choice_setting, BUTTON_B) ||
-             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
-            this->handle_cancel();
-        }
+    if (!is_window_reveal_complete()) {
+        return;
+    }
+    if (this->get_menu_flag() != 0) {
+        return;
+    }
+    if (this->is_flag_set()) {
+        return;
+    }
+    if (this->state_flags & 4) {
+        return;
+    }
+    window_choice_setting = &controller_input_state.controllers[is_player_input_active(this->client_index)];
+    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        play_cursor_sound(-1);
+    }
+    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        play_cursor_sound(1);
+    }
+    if (test_pressed_buttons_packed(window_choice_setting, BUTTON_A) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        this->handle_confirm();
+    }
+    if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, BUTTON_B) ||
+                                         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+        this->handle_cancel();
     }
 }
 

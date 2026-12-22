@@ -418,10 +418,17 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
 void TShopJudgmentItemWindow::update() {
     s32 c = this->timer - 1;
     this->timer = c;
-    if (c <= 0 && is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
-        set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
+    if (c > 0) {
+        return;
     }
+    if (!is_message_ready()) {
+        return;
+    }
+    if (!is_decide_pressed() && !is_cancel_pressed()) {
+        return;
+    }
+    send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
+    set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
 }
 
 void TShopJudgmentItemWindow::handle_pay_confirm() {

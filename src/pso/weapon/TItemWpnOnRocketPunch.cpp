@@ -145,15 +145,22 @@ TItemShootRocketPunchON::TItemShootRocketPunchON(TItemWeapon *owner, const Vec *
 void TItemShootRocketPunchON::hook() {}
 
 void TItemShootRocketPunchON::render() {
-    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
-        push_matrix();
-        set_texlist(texture_list);
-        post_translate_matrix(&m_pos.x);
-        rotate_matrix_y(NULL, rot.y);
-        rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
-        draw_ginja_object(model);
-        pop_matrix();
+    if (!is_owner_alive()) {
+        return;
     }
+    if (model == NULL) {
+        return;
+    }
+    if (texture_list == NULL) {
+        return;
+    }
+    push_matrix();
+    set_texlist(texture_list);
+    post_translate_matrix(&m_pos.x);
+    rotate_matrix_y(NULL, rot.y);
+    rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
+    draw_ginja_object(model);
+    pop_matrix();
 }
 
 void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
@@ -168,9 +175,16 @@ void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_
     TObjColli *o;
     TItemWpnOnRocketPunch::clear_rico_ring_flag(weapon);
     o = find_entity_by_id(target_id);
-    if (o != 0 && o->bodies != 0 && body < o->body_count) {
-        spawn_particle_effect(&o->bodies[body].center, 69);
+    if (o == 0) {
+        return;
     }
+    if (o->bodies == 0) {
+        return;
+    }
+    if (body >= o->body_count) {
+        return;
+    }
+    spawn_particle_effect(&o->bodies[body].center, 69);
 }
 
 void debug_weapon_attack_hook(void) {}

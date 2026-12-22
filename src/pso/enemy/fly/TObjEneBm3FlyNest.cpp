@@ -396,13 +396,20 @@ void TObjEneBm3FlyNest::run_death_reaction() {
     s16 m;
 
     m = mode;
-    if ((m != STATE_DEAD) && (m != STATE_DYING) && (m != STATE_FALL)) {
-        if (fallen == 0) {
-            transition_enemy_state(STATE_FALL);
-            return;
-        }
-        transition_enemy_state(STATE_DYING);
+    if (m == STATE_DEAD) {
+        return;
     }
+    if (m == STATE_DYING) {
+        return;
+    }
+    if (m == STATE_FALL) {
+        return;
+    }
+    if (fallen == 0) {
+        transition_enemy_state(STATE_FALL);
+        return;
+    }
+    transition_enemy_state(STATE_DYING);
 }
 
 void TObjEneBm3FlyNest::run_hit_reaction() {

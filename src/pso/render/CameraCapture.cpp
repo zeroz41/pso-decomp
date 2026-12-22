@@ -448,28 +448,35 @@ s32 is_in_shadow_range(const Vec *pos, f32 radius) {
 
 void end_shadow_map_pass() {
     GXRenderModeObj *mode;
-    if (!is_split_screen() && is_shadow_pass_active() && (camera_ctrl_instance != NULL)) {
-        pop_matrix();
-        pop_matrix();
-        GXColor clear = { 0, 0, 0, 0 };
-        GXSetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL);
-        set_cull_none();
-        GXSetCopyClear(clear, GX_MAX_Z24);
-        GXSetTexCopySrc(0, 0, 256, 256);
-        GXSetTexCopyDst(256, 256, GX_TF_IA4, GX_FALSE);
-        GXCopyTex(shadow_map_texture_list.textures->texture->surface->header.pixels, GX_TRUE);
-        GXPixModeSync();
-        mode = active_gx_render_mode;
-        GXSetCopyFilter(mode->aa, mode->sample_pattern, get_display_copy_filter(), mode->vfilter);
-        GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-        GXSetScissor(0, 0, 640, 480);
-        GXSetProjection(scene_projection_state.matrix, GX_PERSPECTIVE);
-        set_light_ambient_color(0.3f, 0.3f, 0.3f);
-        submit_light0(0, 1);
-        load_gx_light_slot(0);
-        set_ginja_draw_flags(0);
-        TCameraCtrl::restore_saved_view();
+    if (is_split_screen()) {
+        return;
     }
+    if (!is_shadow_pass_active()) {
+        return;
+    }
+    if (camera_ctrl_instance == NULL) {
+        return;
+    }
+    pop_matrix();
+    pop_matrix();
+    GXColor clear = { 0, 0, 0, 0 };
+    GXSetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL);
+    set_cull_none();
+    GXSetCopyClear(clear, GX_MAX_Z24);
+    GXSetTexCopySrc(0, 0, 256, 256);
+    GXSetTexCopyDst(256, 256, GX_TF_IA4, GX_FALSE);
+    GXCopyTex(shadow_map_texture_list.textures->texture->surface->header.pixels, GX_TRUE);
+    GXPixModeSync();
+    mode = active_gx_render_mode;
+    GXSetCopyFilter(mode->aa, mode->sample_pattern, get_display_copy_filter(), mode->vfilter);
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    GXSetScissor(0, 0, 640, 480);
+    GXSetProjection(scene_projection_state.matrix, GX_PERSPECTIVE);
+    set_light_ambient_color(0.3f, 0.3f, 0.3f);
+    submit_light0(0, 1);
+    load_gx_light_slot(0);
+    set_ginja_draw_flags(0);
+    TCameraCtrl::restore_saved_view();
 }
 
 void bind_shadow_map_texture() {

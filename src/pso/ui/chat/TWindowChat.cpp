@@ -160,15 +160,22 @@ TWindowChat::~TWindowChat() {
 }
 
 void TWindowChat::run_task() {
-    if (!this->is_open() && !this->is_mode_bit4() && !this->is_visible()) {
-        this->handle_chat_input();
-        this->handle_input();
-        if (composer->has_text()) {
-            flags |= 4;
-            return;
-        }
-        flags &= ~0x4;
+    if (this->is_open()) {
+        return;
     }
+    if (this->is_mode_bit4()) {
+        return;
+    }
+    if (this->is_visible()) {
+        return;
+    }
+    this->handle_chat_input();
+    this->handle_input();
+    if (composer->has_text()) {
+        flags |= 4;
+        return;
+    }
+    flags &= ~0x4;
 }
 
 void TWindowChat::render() {}

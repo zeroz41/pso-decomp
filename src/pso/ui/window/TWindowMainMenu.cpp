@@ -109,36 +109,43 @@ void TWindowMainMenu::handle_menu_selection() {
     s32 id;
     TWindowMenuMainMenu *node;
     TWindowMainMenuEntry *submenu;
-    if ((menu_flags & 1) && !(menu_flags & 4) && (node = menu_window) != NULL) {
-        selected_slot = node->get_selected_slot();
-        id = node->get_selected_item_type();
-        update_description_text(id);
-        if (node->get_menu_flag() != 0) {
-            add_menu_entry(id);
-            submenu = active_entries[selected_slot].submenu;
-            if (submenu != NULL) {
-                active_entries = submenu;
-                submenu_depth++;
-                restore_cursor_position();
-                refresh_submenu(active_entries);
-                return;
-            }
-            close_child_window();
-            this->update_submenu();
-            create_submenu(id);
+    if (!(menu_flags & 1)) {
+        return;
+    }
+    if (menu_flags & 4) {
+        return;
+    }
+    if ((node = menu_window) == NULL) {
+        return;
+    }
+    selected_slot = node->get_selected_slot();
+    id = node->get_selected_item_type();
+    update_description_text(id);
+    if (node->get_menu_flag() != 0) {
+        add_menu_entry(id);
+        submenu = active_entries[selected_slot].submenu;
+        if (submenu != NULL) {
+            active_entries = submenu;
+            submenu_depth++;
+            restore_cursor_position();
+            refresh_submenu(active_entries);
             return;
         }
-        if (node->is_flag_set()) {
-            if (submenu_depth <= 0) {
-                close_main_menu();
-                return;
-            }
-            add_menu_entry(id);
-            submenu_depth--;
-            load_submenu_entries();
-            update_selection_value();
-            close_submenu(active_entries);
+        close_child_window();
+        this->update_submenu();
+        create_submenu(id);
+        return;
+    }
+    if (node->is_flag_set()) {
+        if (submenu_depth <= 0) {
+            close_main_menu();
+            return;
         }
+        add_menu_entry(id);
+        submenu_depth--;
+        load_submenu_entries();
+        update_selection_value();
+        close_submenu(active_entries);
     }
 }
 
@@ -480,14 +487,24 @@ void TWindowMainMenu::try_open_battle_menu(s16 key) {
 
     id = key;
     player = get_player_by_client_id(this->client_index);
-    if ((player != 0) && !(menu_flags & 1) && (filter_menu_entry(&id, &enabled) != 0) && (enabled != 0)) {
-        menu_flags |= 1;
-        active_entries = 0;
-        open_menu_with_entry(id);
-        this->create_submenu(id);
-        player->reset_equip_slots();
-        this->on_menu_opened();
+    if (player == 0) {
+        return;
     }
+    if (menu_flags & 1) {
+        return;
+    }
+    if (filter_menu_entry(&id, &enabled) == 0) {
+        return;
+    }
+    if (enabled == 0) {
+        return;
+    }
+    menu_flags |= 1;
+    active_entries = 0;
+    open_menu_with_entry(id);
+    this->create_submenu(id);
+    player->reset_equip_slots();
+    this->on_menu_opened();
 }
 
 void TWindowMainMenu::replace_submenu(s16 id) {

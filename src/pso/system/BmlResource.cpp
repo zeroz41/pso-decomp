@@ -494,12 +494,18 @@ void increment_ref_and_set_flag(void *context) {
 
 // Marks the archive loaded once every model, motion and texture has arrived.
 void check_bin_model_loaded(BmlResource *resource) {
-    if (resource->model_count <= resource->loaded_models && resource->motion_count <= resource->loaded_motions &&
-        resource->expected_textures <= resource->loaded_textures) {
-        resource->set_flag_and_notify();
-        resource->handle_count = 0;
-        tmp_buf_release("TBinModel_REQ");
+    if (resource->model_count > resource->loaded_models) {
+        return;
     }
+    if (resource->motion_count > resource->loaded_motions) {
+        return;
+    }
+    if (resource->expected_textures > resource->loaded_textures) {
+        return;
+    }
+    resource->set_flag_and_notify();
+    resource->handle_count = 0;
+    tmp_buf_release("TBinModel_REQ");
 }
 
 void init_download_buffers() {

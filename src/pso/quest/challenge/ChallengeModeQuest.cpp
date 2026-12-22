@@ -327,15 +327,29 @@ s32 get_challenge_retry_choice() {
 }
 
 void create_challenge_retry_menu() {
-    if (is_challenge_mode() && is_ready_to_draw() && (challenge_task != NULL)) {
-        TObjChallengeRetry::create(challenge_task);
+    if (!is_challenge_mode()) {
+        return;
     }
+    if (!is_ready_to_draw()) {
+        return;
+    }
+    if (challenge_task == NULL) {
+        return;
+    }
+    TObjChallengeRetry::create(challenge_task);
 }
 
 void show_challenge_dead_player_list() {
-    if (is_challenge_mode() && is_ready_to_draw() && (challenge_task != NULL)) {
-        TObjDeadListWin::create(challenge_task);
+    if (!is_challenge_mode()) {
+        return;
     }
+    if (!is_ready_to_draw()) {
+        return;
+    }
+    if (challenge_task == NULL) {
+        return;
+    }
+    TObjDeadListWin::create(challenge_task);
 }
 
 void reset_challenge_map() {

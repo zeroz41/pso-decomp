@@ -64,11 +64,20 @@ void TObjDeadListWin::refresh_names() {
         }
     }
     me = get_player_by_client_id(local_client_id);
-    if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) &&
-        has_window_task_root() && me != NULL && !me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-        build_dead_list_window();
-        m_phase = PHASE_UPDATE_COUNTDOWN;
+    if (get_current_floor_area() != AREA_PIONEER2_EP1 && get_current_floor_area() != AREA_PIONEER2_EP2) {
+        return;
     }
+    if (!has_window_task_root()) {
+        return;
+    }
+    if (me == NULL) {
+        return;
+    }
+    if (me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
+        return;
+    }
+    build_dead_list_window();
+    m_phase = PHASE_UPDATE_COUNTDOWN;
 }
 
 void TObjDeadListWin::update_countdown() {

@@ -792,9 +792,16 @@ void TObjDFHorming::steer_homing_direction() {
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
-    if (game_difficulty_selection == DIFFICULTY_ULTIMATE && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
-        state = STATE_STEER;
+    if (game_difficulty_selection != DIFFICULTY_ULTIMATE) {
+        return;
     }
+    if (!(lifetime >= 120)) {
+        return;
+    }
+    if (!(target_distance > 2.5f * lock_distance)) {
+        return;
+    }
+    state = STATE_STEER;
 }
 
 TObjDFYutai *TBoss4Type3::create_yutai(TObject *parent, s32 kind, u16 player_id) {

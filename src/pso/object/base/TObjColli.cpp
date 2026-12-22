@@ -779,18 +779,25 @@ void refresh_collision_body_centers(TObjColli *obj) {
     Vec center;
     s32 n;
     s32 i;
-    if (obj != NULL && obj->bodies != NULL && obj->all_parents_unqueued_for_destruction()) {
-        n = obj->body_count;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, obj->rotation.y);
-        for (i = 0; i < n; i++) {
-            VecCopy(&center, &obj->bodies[i].offset);
-            rotate_vector_by_current_matrix(&center, &center);
-            vec3_add_to(&center, &obj->position);
-            VecCopy(&obj->bodies[i].center, &center);
-        }
-        pop_matrix();
+    if (obj == NULL) {
+        return;
     }
+    if (obj->bodies == NULL) {
+        return;
+    }
+    if (!obj->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    n = obj->body_count;
+    push_matrix_from(identity_matrix);
+    rotate_matrix_y(0, obj->rotation.y);
+    for (i = 0; i < n; i++) {
+        VecCopy(&center, &obj->bodies[i].offset);
+        rotate_vector_by_current_matrix(&center, &center);
+        vec3_add_to(&center, &obj->position);
+        VecCopy(&obj->bodies[i].center, &center);
+    }
+    pop_matrix();
 }
 
 int set_hit_actor_slot(int slot, TObjColli *actor) {

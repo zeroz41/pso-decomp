@@ -424,10 +424,16 @@ void TBoss3VoloptMonitor::update_wait() {
 }
 
 void TBoss3VoloptMonitor::damage_player_if_aligned() {
-    if (!(behavior_flags & 0x40000) && vol_opt_active_hit_zone >= 0 &&
-        vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT == slot / VOLOPT_WALL_MONITOR_COUNT) {
-        TBoss3VoloptCore::link_photon(attacker_id, 0);
+    if (behavior_flags & 0x40000) {
+        return;
     }
+    if (vol_opt_active_hit_zone < 0) {
+        return;
+    }
+    if (vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT != slot / VOLOPT_WALL_MONITOR_COUNT) {
+        return;
+    }
+    TBoss3VoloptCore::link_photon(attacker_id, 0);
 }
 
 void TBoss3VoloptMonitor::spawn_effects() {

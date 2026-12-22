@@ -89,9 +89,16 @@ char split_screen_player_name[32];
 s32 record_challenge_stage_clear(s32 seed, u16 card);
 
 void draw_if_ready2() {
-    if (is_challenge_mode_active() && is_multi_ready() && (challenge_retry_object != NULL)) {
-        TObjChallenge4PRetry::create(challenge_retry_object);
+    if (!is_challenge_mode_active()) {
+        return;
     }
+    if (!is_multi_ready()) {
+        return;
+    }
+    if (challenge_retry_object == NULL) {
+        return;
+    }
+    TObjChallenge4PRetry::create(challenge_retry_object);
 }
 
 s32 check_ready_status() {

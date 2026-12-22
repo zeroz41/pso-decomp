@@ -137,13 +137,20 @@ void TItemShootWindCane::hook() {
 }
 
 void TItemShootWindCane::render() {
-    if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
-        push_matrix();
-        set_texlist(this->texture_list);
-        post_translate_matrix(&this->m_pos.x);
-        rotate_matrix_y(0, this->rot.y);
-        rotate_matrix_x(0, this->rot.x);
-        draw_ginja_object(this->model);
-        pop_matrix();
+    if (!is_owner_alive()) {
+        return;
     }
+    if (this->model == NULL) {
+        return;
+    }
+    if (this->texture_list == NULL) {
+        return;
+    }
+    push_matrix();
+    set_texlist(this->texture_list);
+    post_translate_matrix(&this->m_pos.x);
+    rotate_matrix_y(0, this->rot.y);
+    rotate_matrix_x(0, this->rot.x);
+    draw_ginja_object(this->model);
+    pop_matrix();
 }

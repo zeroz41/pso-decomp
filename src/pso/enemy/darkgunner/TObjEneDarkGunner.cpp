@@ -429,13 +429,21 @@ void TObjEneDarkGunner::run_task() {
     }
     update_hover();
     bodies->offset.y = 4.0f + render_y_offset;
-    if ((actor_frame_tick & 3) == 0 && (behavior_flags & 0x400000) &&
-        !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE) &&
-        classify_actor_view_detail(150.0f, 400.0f, 15.0f) != 0) {
-        Vec p = position;
-        p.y += render_y_offset;
-        spawn_particle_effect(&p, 214);
+    if ((actor_frame_tick & 3) != 0) {
+        return;
     }
+    if (!(behavior_flags & 0x400000)) {
+        return;
+    }
+    if (test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE)) {
+        return;
+    }
+    if (classify_actor_view_detail(150.0f, 400.0f, 15.0f) == 0) {
+        return;
+    }
+    Vec p = position;
+    p.y += render_y_offset;
+    spawn_particle_effect(&p, 214);
 }
 
 void TObjEneDarkGunner::return_home_or_wait() {

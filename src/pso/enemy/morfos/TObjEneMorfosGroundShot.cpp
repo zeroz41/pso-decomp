@@ -92,12 +92,18 @@ s32 TObjEneMorfosLaser::snap_to_ground(Vec *position) {
 void TObjEneMorfosLaser::hit_target_in_range(TObjAction *target, TObjColli *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
-    if (target != 0 && target != owner &&
-        !(target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
-        if (!(xz_distance_squared(&v, &target->body_center) >
-              (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
-            DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_projectile_speed_b };
-            target->receive_direct_attack(owner, hit, 0, -1, -1);
-        }
+    if (target == 0) {
+        return;
+    }
+    if (target == owner) {
+        return;
+    }
+    if (target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
+        return;
+    }
+    if (!(xz_distance_squared(&v, &target->body_center) >
+          (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
+        DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_projectile_speed_b };
+        target->receive_direct_attack(owner, hit, 0, -1, -1);
     }
 }
