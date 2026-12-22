@@ -5817,9 +5817,9 @@ void handle_6x90_set_player_battle_team(game_subcommand *subcommand) {
     team = cmd.team_number;
     p->pk_state.set_team(team);
     if (team == 1) {
-        set_collision_body_team1(p, p->bodies, 0);
+        p->set_collision_body_team1(p->bodies, 0);
     } else {
-        set_collision_body_team0(p, p->bodies, 0);
+        p->set_collision_body_team0(p->bodies, 0);
     }
 }
 

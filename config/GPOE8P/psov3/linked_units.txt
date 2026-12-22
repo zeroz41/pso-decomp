@@ -802,7 +802,6 @@ eth.c
 pso/ui/TLogo.cpp
 pso/network/TPlyJoinLobbySdata2.cpp
 pso/ui/hud/TMainCursor.cpp
-pso/ui/hud/CollisionBodyFlags.cpp
 pso/map/TMapCsnCtrl.cpp
 pso/ui/city/TMedicalCenterSequence.cpp
 pso/object/TMotorcycle.cpp
@@ -1042,7 +1041,6 @@ pso/ui/window/WindowHelpItemTextB.cpp
 pso/ui/window/TWindowInputNumber.cpp
 pso/ui/window/TWindowKeyBoardBase.cpp
 pso/ui/window/TWindowKeyBoardHard.cpp
-pso/ui/window/DeferredPackets.cpp
 pso/ui/window/KeyboardTextBuffer.cpp
 pso/ui/window/BoundedStrlen.cpp
 pso/ui/window/WindowDrawContext.cpp
@@ -1547,7 +1545,6 @@ pso/item/LoadUnloadSet.cpp
 pso/item/TItemIdCounters.cpp
 pso/system/Lzss.cpp
 pso/network/NetworkSettings.cpp
-pso/object/door/DoorProximity.cpp
 pso/object/DoorWarpFactories.cpp
 pso/object/ObjectCreators.cpp
 pso/ui/frontend/TAdDialingSelectGC.cpp
@@ -1584,7 +1581,6 @@ pso/ui/charcreate/FigureRotationReset.cpp
 pso/system/MainFrame.cpp
 pso/ui/UISprite.cpp
 pso/ui/frontend/MultiChrSelectSlot.cpp
-pso/ui/frontend/TitleMenuText.cpp
 pso/ui/frontend/OpeningMovie.cpp
 pso/render/MericarolTexture.cpp
 pso/boss/barbaray/TObjBoss7Common.cpp

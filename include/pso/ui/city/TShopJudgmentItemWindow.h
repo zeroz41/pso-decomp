@@ -72,6 +72,7 @@ struct TShopJudgmentItemWindow : public TShopWindowBase {
     void handle_pay_confirm();
     void update_judge_confirm();
     void handle_judge_confirm();
+    void set_judgment_target_flag(TItemData *item);
 };
 
 LAYOUT_ASSERT(TShopJudgmentItemWindow_size, sizeof(TShopJudgmentItemWindow) == 0x178);

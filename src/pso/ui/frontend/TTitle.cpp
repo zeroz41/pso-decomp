@@ -281,7 +281,7 @@ void TTitle::dispatch_title_choice() {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
         if (start_offline_seq() != 0) {
             title_choice_stub();
-            TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor(this)];
+            TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor()];
             (this->*handler)();
         }
     }
@@ -364,4 +364,8 @@ s8 lobby_server_choice_stub(void) {
 
 int TAdSinglePlyChrSelectGC::get_data() {
     return lobby_game_mode_state;
+}
+
+int TTitle::get_transition_cursor() {
+    return transition_controller->get_cursor();
 }

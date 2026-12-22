@@ -19,13 +19,10 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
-#include "pso/item/TItemData.h"
-#include "pso/ui/city/TShopJudgmentItemWindow.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/ShopToolStock.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 s32 TShopItemTecSequence::slot_table[4];
@@ -37,21 +34,6 @@ TShopItemTecSequence *item_tec_sequence_instance;
 }
 
 const char *shop_item_tec_sequence_class_name = "TShopItemTecSequence";
-
-void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) {
-    TItem *found;
-    if (is_split_screen_active() != 1) {
-        return;
-    }
-    found = find_item_by_id(item->id);
-    if (found == NULL) {
-        return;
-    }
-    if (window->at_tekker == 0) {
-        return;
-    }
-    found->add_item_flags(ITEM_FLAG_AT_TEKKER);
-}
 
 void TShopItemTecSequence::init_slot_table() {
     s32 i;

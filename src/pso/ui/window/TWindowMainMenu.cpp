@@ -15,7 +15,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 
 struct TWindowSubItem;
 

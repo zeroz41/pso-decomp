@@ -18,7 +18,7 @@
 #include "types.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/gjSystem.h>
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "pso/ui/window/TWindowShortListCtrl.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/technique/TTecCtrl.h"

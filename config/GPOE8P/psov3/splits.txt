@@ -3234,11 +3234,8 @@ pso/object/collision/TObjFogCollision.cpp:
 	.sdata      start:0x805D2E78 end:0x805D2E88
 	.sdata2     start:0x805DB250 end:0x805DB270
 
-pso/ui/hud/CollisionBodyFlags.cpp:
-	.text       start:0x80154090 end:0x801542CC
-
 pso/object/base/TObjColli.cpp:
-	.text       start:0x801542CC end:0x80156B18
+	.text       start:0x80154090 end:0x80156B18
 	.rodata     start:0x804400F0 end:0x804400F8
 	.data       start:0x804AF8A0 end:0x804AF8D8
 	.bss        start:0x8050D460 end:0x8050DB50
@@ -4044,11 +4041,8 @@ pso/object/TObjDoaEx01.cpp:
 	.sbss       start:0x805D5BB0 end:0x805D5BC0
 	.sdata2     start:0x805DBDA0 end:0x805DBDC0
 
-pso/object/door/DoorProximity.cpp:
-	.text       start:0x8018E258 end:0x8018E358
-
 pso/object/door/TObjDoor.cpp:
-	.text       start:0x8018E358 end:0x8018F458
+	.text       start:0x8018E258 end:0x8018F458
 	.rodata     start:0x804454A0 end:0x80445598
 	.data       start:0x804B7618 end:0x804B7870
 	.bss        start:0x8050DC78 end:0x8050DC94
@@ -4358,15 +4352,12 @@ pso/ui/frontend/TAdDialingSelectGC.cpp:
 	.data       start:0x804C22B0 end:0x804C22D8
 	.sdata2     start:0x805DC0A8 end:0x805DC0AC
 
-pso/ui/window/DeferredPackets.cpp:
-	.text       start:0x801A529C end:0x801A558C
-	.sbss       start:0x805D5CF8 end:0x805D5D08
-
 pso/network/TPacket.cpp:
-	.text       start:0x801A558C end:0x801A5694
+	.text       start:0x801A529C end:0x801A5694
 	.rodata     start:0x80446998 end:0x804469A0
 	.data       start:0x804C22D8 end:0x804C2304
 	.sdata      start:0x805D34C0 end:0x805D34C8
+	.sbss       start:0x805D5CF8 end:0x805D5D08
 
 pso/system/TLanguageFontPalette.cpp:
 	.text       start:0x801A5694 end:0x801A5778
@@ -5026,7 +5017,7 @@ pso/ui/city/TShopItemListWindow.cpp:
 	.sdata2     start:0x805DC6F8 end:0x805DC6FC
 
 pso/ui/city/TShopItemTecSequence.cpp:
-	.text       start:0x8021FE6C end:0x802205E4
+	.text       start:0x8021FE6C end:0x80220588
 	.rodata     start:0x8044C180 end:0x8044C198
 	.data       start:0x804CA138 end:0x804CA190
 	.bss        start:0x80513EE0 end:0x80513EF0
@@ -5035,7 +5026,7 @@ pso/ui/city/TShopItemTecSequence.cpp:
 	.sdata2     start:0x805DC700 end:0x805DC708
 
 pso/ui/city/TShopJudgmentItemWindow.cpp:
-	.text       start:0x802205E4 end:0x80221820
+	.text       start:0x80220588 end:0x80221820
 	.rodata     start:0x8044C198 end:0x8044C1E8
 	.data       start:0x804CA190 end:0x804CA1F0
 	.sdata      start:0x805D36E0 end:0x805D36E8
@@ -6266,18 +6257,18 @@ pso/boss/galgryphon/TObjBoss5PillarDemo.cpp:
 	.sdata2     start:0x805DD908 end:0x805DD90C
 
 pso/boss/galgryphon/TObjBoss5PillarSmoke.cpp:
-	.text       start:0x8028ACE8 end:0x8028B190
+	.text       start:0x8028ACE8 end:0x8028B0DC
 	.rodata     start:0x80450CB8 end:0x80450CE8
 	.data       start:0x804D3608 end:0x804D3620
 	.sdata      start:0x805D3B30 end:0x805D3B38
 	.sbss       start:0x805D64D0 end:0x805D64D8
-	.sdata2     start:0x805DD910 end:0x805DD914
 
 pso/boss/galgryphon/TObjBoss5PillarCtrl.cpp:
-	.text       start:0x8028B190 end:0x8028B400
+	.text       start:0x8028B0DC end:0x8028B400
 	.rodata     start:0x80450CE8 end:0x80450D00
 	.data       start:0x804D3620 end:0x804D3638
 	.sdata      start:0x805D3B38 end:0x805D3B40
+	.sdata2     start:0x805DD910 end:0x805DD914
 
 pso/boss/galgryphon/TObjBoss5Pillar.cpp:
 	.text       start:0x8028B400 end:0x8028B714
@@ -6575,11 +6566,8 @@ pso/object/door/TODoorLabo.cpp:
 	.sbss       start:0x805D6600 end:0x805D6630
 	.sdata2     start:0x805DDDB8 end:0x805DDDC4
 
-pso/ui/frontend/TitleMenuText.cpp:
-	.text       start:0x802A0A30 end:0x802A0A60
-
 pso/ui/frontend/TAdTitleGC.cpp:
-	.text       start:0x802A0A60 end:0x802A1020
+	.text       start:0x802A0A30 end:0x802A1020
 	.rodata     start:0x80466190 end:0x80466240
 	.data       start:0x804DCA60 end:0x804DCAB8
 	.sdata      start:0x805D3D78 end:0x805D3D80
@@ -7975,12 +7963,12 @@ pso/ui/TTitleMenu.cpp:
 	.sdata2     start:0x805DF8B0 end:0x805DF8C4
 
 pso/ui/TitleTextures.cpp:
-	.text       start:0x80335E7C end:0x80336054
+	.text       start:0x80335E7C end:0x80336030
 	.data       start:0x804EE470 end:0x804EE488
 	.sdata2     start:0x805DF8C8 end:0x805DF8E8
 
 pso/ui/frontend/TTitle.cpp:
-	.text       start:0x80336054 end:0x80336874
+	.text       start:0x80336030 end:0x80336874
 	.ctors      start:0x80433FEC end:0x80433FF0
 	.rodata     start:0x80477668 end:0x80477830
 	.data       start:0x804EE488 end:0x804EEF7C

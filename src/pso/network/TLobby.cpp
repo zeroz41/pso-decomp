@@ -107,7 +107,6 @@
 #include "pso/object/TObjControl.h"
 #include "pso/ui/city/THunterGuildSeqOnline.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/ui/window/DeferredPackets.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"

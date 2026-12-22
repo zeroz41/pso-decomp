@@ -37,7 +37,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerClassFlags.h"

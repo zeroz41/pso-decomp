@@ -3,6 +3,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 #include "pso/boss/galgryphon/TObjBoss5FloorStone.h"
+#include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
 #include "pso/object/door/GreenDoorResource.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
@@ -14,7 +15,7 @@ void boss5_attack_pillars_in_range(const Vec *pos, const DragonAttackParams *par
     if (boss5_ctrl_instance != NULL) {
         pillar_controller = boss5_ctrl_instance->pillar_controller;
         if (pillar_controller != NULL) {
-            trigger_pillars_in_range(pillar_controller, pos, params);
+            pillar_controller->trigger_pillars_in_range(pos, params);
         }
     }
 }

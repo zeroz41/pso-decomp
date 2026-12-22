@@ -35,7 +35,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/BoundedStrlen.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 
 const char *TWindowKeyBoardBase::class_name = "TWindowKeyBoardBase";
 

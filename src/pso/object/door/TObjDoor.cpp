@@ -26,11 +26,14 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/SoundEffect.h"
-#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "fused.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/player/PlayerSlots.h"
+#include <ginja/GinjaDrawUtil.h>
+#include "pso/object/base/EntityId.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -182,7 +185,7 @@ void TObjDoor::update_state() {
         return;
     case STATE_CLOSED:
         set_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        if (check_player_door_proximity(this, 0, 70.0f)) {
+        if (check_player_door_proximity(0, 70.0f)) {
             this->frame = 0.0f;
             this->state = STATE_OPENING;
             clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
@@ -206,7 +209,7 @@ void TObjDoor::update_state() {
         break;
     case STATE_OPEN:
         clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        if (check_player_door_proximity(this, 1, 100.0f)) {
+        if (check_player_door_proximity(1, 100.0f)) {
             this->state = STATE_CLOSING;
             set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
@@ -407,4 +410,33 @@ void TObjDoor::draw_model() {
     draw_ginja_object(g2->signal_back);
     end_effect_render();
     pop_matrix();
+}
+
+s32 TObjDoor::check_player_door_proximity(s32 expect_clear, f32 radius) {
+    TObjPlayer *p;
+    s32 i;
+    s32 j;
+    TObjPlayer *q;
+    if (expect_clear == 1) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+            p = get_player_by_client_id(i);
+            if (p != NULL) {
+                if (p->get_floor() == get_current_floor() && xyz_distance(&position, &p->position) < radius) {
+                    return 0;
+                }
+            }
+        }
+        return 1;
+    } else if (expect_clear == 0) {
+        for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
+            q = get_player_by_client_id(j);
+            if (q != NULL) {
+                if (q->get_floor() == get_current_floor() && xyz_distance(&position, &q->position) < radius) {
+                    return 1;
+                }
+            }
+        }
+        return 0;
+    }
+    return 0;
 }

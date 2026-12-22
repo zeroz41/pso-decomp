@@ -8,6 +8,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/boss/goldragon/DragonAttackRange.h"
 
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";
 
@@ -66,3 +67,19 @@ TObjBoss5PillarCtrl::~TObjBoss5PillarCtrl() {
 void TObjBoss5PillarCtrl::run_task() {}
 
 void TObjBoss5PillarCtrl::render() {}
+
+void TObjBoss5PillarCtrl::trigger_pillars_in_range(const Vec *pos, const DragonAttackParams *params) {
+    f32 off;
+    NJS_OBJECT *n;
+    s32 i;
+
+    n = TObjBoss5Common::model_archive->models[2].model;
+    off = calc_sq_offset(params, 50.0f);
+    n = n->child;
+    for (i = 0; i < count; i++) {
+        if (pillars[i] != NULL && is_within_xz_distance(pos, n, off)) {
+            pillars[i]->play_sound_once();
+        }
+        n = n->sibling;
+    }
+}

@@ -41,6 +41,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/city/AppraisalScore.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/ui/hud/SplitScreenQuery.h"
 
 const char *shop_judgment_item_window_class_name = "TShopJudgmentItemWindow";
 
@@ -311,7 +312,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                 delete_item(player, selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 yes_no_menu->close();
                 yes_no_menu = NULL;
@@ -373,7 +374,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 delete_item(player, selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 item = find_item_by_id(judged_item.id);
                 if (item != NULL && (equipped = player->get_equipped_item(item->get_attach_slot())) != NULL) {
                     player->send_6x26_unequip_item(equipped->get_item_id());
@@ -391,7 +392,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 delete_item(player, selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
@@ -405,7 +406,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             delete_item(player, selected_item.id, 1);
             judged_item.id = selected_item.id;
             player->request_inventory_item(&judged_item);
-            set_judgment_target_flag(this, &judged_item);
+            set_judgment_target_flag(&judged_item);
             send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
             if (get_shop_value() > 0) {
                 play_cue_stream_file("miniclear.adx");
@@ -531,4 +532,19 @@ void TShopJudgmentItemWindow::display_message(const char *text, s32 flags) {
     if (sequence != NULL) {
         sequence->display_message(text, flags);
     }
+}
+
+void TShopJudgmentItemWindow::set_judgment_target_flag(TItemData *item) {
+    TItem *found;
+    if (is_split_screen_active() != 1) {
+        return;
+    }
+    found = find_item_by_id(item->id);
+    if (found == NULL) {
+        return;
+    }
+    if (at_tekker == 0) {
+        return;
+    }
+    found->add_item_flags(ITEM_FLAG_AT_TEKKER);
 }

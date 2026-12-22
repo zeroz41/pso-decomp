@@ -25,7 +25,7 @@
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/TextGroup.h"
 

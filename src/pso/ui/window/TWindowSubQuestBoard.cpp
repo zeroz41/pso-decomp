@@ -25,7 +25,7 @@
 #include "pso/system/PadRumble.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 
 // The {width, height} of the option value window create_option_value_window opens.
 __declspec(section ".rodata") static const NJS_POINT2 option_value_window_size ATTRIBUTE_ALIGN(8) = { 302.0f, 148.0f };

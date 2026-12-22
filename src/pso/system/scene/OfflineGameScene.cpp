@@ -52,7 +52,7 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/item/TItem.h"
 #include "pso/map/MapSetData.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"

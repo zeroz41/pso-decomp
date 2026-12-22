@@ -30,7 +30,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/network/UpdateObjectStateCmd.h"
 #include <ginja/MatrixReflect.h>
-#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
@@ -38,6 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
+#include "pso/object/base/TObjColli.h"
 
 s32 entity_table_count;
 s32 registered_player_count;
@@ -1168,3 +1168,76 @@ void collect_player_body_contacts(CollisionBodySet *set) {
 TObjColli *entity_table[396];
 TObjColli *hit_actor_table[16];
 ActorBodyHit player_unique_pair_entries[16];
+
+s32 TObjColli::is_body_flag_valid(s32 index, u16 client) {
+    if (body_flags == NULL) {
+        return 0;
+    }
+    if (client >= (u32)CLIENT_SLOT_COUNT) {
+        return 0;
+    }
+    return index < body_count;
+}
+
+void TObjColli::set_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        body_flags[index].set(1 << client);
+    }
+}
+
+void TObjColli::clear_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        body_flags[index].clear(1 << client);
+    }
+}
+
+s32 TObjColli::test_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        return body_flags[index].test_flags_any(1 << client);
+    }
+    return 0;
+}
+
+void set_bodies_collision_flag(CollisionBody *arr, s32 n);
+
+void TObjColli::enable_all_bodies() {
+    set_bodies_collision_flag(bodies, body_count);
+}
+
+void clear_bodies_collision_flag(CollisionBody *arr, s32 n);
+
+void TObjColli::disable_all_bodies() {
+    clear_bodies_collision_flag(bodies, body_count);
+}
+
+void set_bodies_collision_flag(CollisionBody *arr, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        arr->flags |= 1;
+        arr++;
+    }
+}
+
+void clear_bodies_collision_flag(CollisionBody *arr, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        arr->flags &= ~1;
+        arr++;
+    }
+}
+
+void TObjColli::set_collision_body_team1(CollisionBody *body_list, s32 index) {
+    if (body_list != NULL) {
+        body_list[index].flags |= COLLISION_BODY_TEAM1;
+    }
+}
+
+void TObjColli::set_collision_body_team0(CollisionBody *body_list, s32 index) {
+    if (body_list != NULL) {
+        body_list[index].flags |= COLLISION_BODY_TEAM0;
+    }
+}
+
+void load_main_cursor_resources() {}
+
+void free_main_cursor_resources() {}

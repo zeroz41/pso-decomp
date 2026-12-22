@@ -29,7 +29,6 @@
 #include <ginja/GinjaDrawUtil.h>
 #include <ginja/nuReLoadTexture.h>
 #include "pso/system/AsyncFileRead.h"
-#include "pso/ui/window/DeferredPackets.h"
 #include "pso/network/TPacket.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/FileExtension.h"

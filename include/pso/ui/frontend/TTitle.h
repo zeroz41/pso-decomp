@@ -27,6 +27,7 @@ public:
     void open_keyboard();
     void close_auxiliary_window();
     void title_choice_stub();
+    int get_transition_cursor();
 
     TTitleBack *title_layer;
     TTitleFront *overlay_layer;

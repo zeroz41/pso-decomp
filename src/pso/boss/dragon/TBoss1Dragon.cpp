@@ -14,7 +14,7 @@
 #include "pso/system/EnemyBmlResource.h"
 #include <ginja/MotionContext.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "AngleUnits.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"

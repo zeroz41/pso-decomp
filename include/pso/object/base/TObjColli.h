@@ -138,6 +138,9 @@ public:
     // ground cache when it has one); 1 if found, the ground normal in *normal.
     s32 project_actor_to_ground(Vec *pos, Vec *normal);
     s32 respond_to_body_contact(TObjColli *other, CollisionBody *contact);
+    // Mark body index of body_list as COLLISION_BODY_TEAM1 or COLLISION_BODY_TEAM0 for battle mode.
+    void set_collision_body_team1(CollisionBody *body_list, s32 index);
+    void set_collision_body_team0(CollisionBody *body_list, s32 index);
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;
@@ -167,8 +170,7 @@ void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
 struct game_subcommand;
 void handle_6x0B_update_object_state(game_subcommand *subcommand);
 
-// Mark body index of bodies as COLLISION_BODY_TEAM0 or COLLISION_BODY_TEAM1 for battle mode; actor is unused.
-void set_collision_body_team0(TObjColli *actor, CollisionBody *bodies, s32 index);
-void set_collision_body_team1(TObjColli *actor, CollisionBody *bodies, s32 index);
+void free_main_cursor_resources(void);
+void load_main_cursor_resources(void);
 
 #endif
