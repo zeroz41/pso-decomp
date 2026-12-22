@@ -1320,7 +1320,6 @@ pso/network/NetworkWaitIconUpdate.cpp
 pso/weapon/TItemWpnYasuShotGun.cpp
 pso/player/PhotonBlastResults.cpp
 pso/player/PlayerClassStats.cpp
-pso/player/PlayerClassTechniques.cpp
 pso/player/TPlyOnCountOver.cpp
 pso/ui/city/THunterGuildSeqOnlineTask.cpp
 pso/ui/city/JudgeItem.cpp
@@ -1549,13 +1548,11 @@ pso/object/ObjectCreators.cpp
 pso/ui/frontend/TAdDialingSelectGC.cpp
 pso/render/GvplPaletteFile.cpp
 pso/player/ZeroedGlobalObject.cpp
-pso/player/CastTechniqueLevel.cpp
 pso/player/TechniqueLevelLearn.cpp
 pso/quest/QuestFlagSync.cpp
 pso/quest/OfflineQuestFilename.cpp
 pso/quest/QuestStoryFlags.cpp
 pso/quest/challenge/ChallengeTaskQuery.cpp
-pso/item/shop/ShopSinglePurchase.cpp
 pso/player/OtherPlayersHold.cpp
 pso/ui/chat/ChatKeyword.cpp
 pso/system/ToUpperLatin1.cpp

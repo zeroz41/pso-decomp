@@ -3502,7 +3502,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
             "src/pso/ui/hud/TMainCursor.cpp": "586",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1906",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1296",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1295",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "338",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
         },
@@ -3515,7 +3515,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "shift_mask_test": {
         "the mask test compiles to other bytes (another rlwinm sequence or size)": {
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1868 1869",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1136",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1135",
             "src/pso/ui/window/TWindowItemNumber.cpp": "45",
             "src/pso/ui/window/TWindowItemString.cpp": "158",
         },

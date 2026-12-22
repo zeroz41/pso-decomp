@@ -30,7 +30,7 @@
 #include "pso/item/item_create.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/CounterTextLookup.h"
-#include "pso/item/shop/ShopSinglePurchase.h"
+#include "pso/item/shop/ShopItemSort.h"
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/GameModeQueries.h"

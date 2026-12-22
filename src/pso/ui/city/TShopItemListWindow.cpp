@@ -28,7 +28,6 @@
 #include "pso/item/shop/ShopItemSort.h"
 #include "pso/network/client_id.h"
 #include "pso/item/TItemIdCounters.h"
-#include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/item/shop/ShopToolStock.h"
 #include "pso/system/task/TObject.h"
 #include "pso/player/TPlyItem.h"

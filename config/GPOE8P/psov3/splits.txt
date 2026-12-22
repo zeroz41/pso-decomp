@@ -4594,16 +4594,10 @@ pso/player/PlayerClassParams.cpp:
 	.sbss       start:0x805D5E10 end:0x805D5E18
 	.sdata2     start:0x805DC400 end:0x805DC408
 
-pso/player/PlayerClassTechniques.cpp:
-	.text       start:0x801D94C8 end:0x801D95B8
+pso/player/PlayerTechniqueStateLevels.cpp:
+	.text       start:0x801D94C8 end:0x801D98F8
 	.rodata     start:0x804493E8 end:0x80449568
 	.data       start:0x804C4A20 end:0x804C4A50
-
-pso/player/PlayerTechniqueStateLevels.cpp:
-	.text       start:0x801D95B8 end:0x801D9870
-
-pso/player/CastTechniqueLevel.cpp:
-	.text       start:0x801D9870 end:0x801D98F8
 
 pso/player/TechniqueLevelLearn.cpp:
 	.text       start:0x801D98F8 end:0x801D9908
@@ -5055,12 +5049,9 @@ pso/ui/CounterTextLookup.cpp:
 	.sdata      start:0x805D36F0 end:0x805D36F8
 	.sbss       start:0x805D6258 end:0x805D6260
 
-pso/item/shop/ShopSinglePurchase.cpp:
-	.text       start:0x80222DE8 end:0x80222FC0
-	.data       start:0x804CA2A0 end:0x804CA334
-
 pso/item/shop/ShopItemSort.cpp:
-	.text       start:0x80222FC0 end:0x802231F0
+	.text       start:0x80222DE8 end:0x802231F0
+	.data       start:0x804CA2A0 end:0x804CA334
 
 pso/ui/city/BankItemRecord.cpp:
 	.text       start:0x802231F0 end:0x802233F8
@@ -5756,10 +5747,10 @@ pso/ui/window/TWindowLockOn.cpp:
 	.sdata2     start:0x805DD100 end:0x805DD138
 
 pso/ui/window/HelpWindowToggle.cpp:
-	.text       start:0x80263A20 end:0x80263AB0
+	.text       start:0x80263A20 end:0x80263AF4
 
 pso/ui/window/TWindowMainMenu.cpp:
-	.text       start:0x80263AB0 end:0x80264A90
+	.text       start:0x80263AF4 end:0x80264A90
 	.rodata     start:0x8044F2D0 end:0x8044F2F0
 	.data       start:0x804D02E0 end:0x804D03F0
 	.sdata      start:0x805D3950 end:0x805D3958

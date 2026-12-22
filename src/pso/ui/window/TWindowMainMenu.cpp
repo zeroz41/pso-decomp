@@ -7,7 +7,6 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowMessage.h"
-#include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
@@ -522,9 +521,3 @@ f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer) {
 }
 
 void equip_window_stub(void *, s32) {}
-
-void call_if_split_screen(TWindowBase *window, s32 client_id) {
-    if (is_split_screen() && (window != NULL)) {
-        hide_window(window);
-    }
-}

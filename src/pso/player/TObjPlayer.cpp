@@ -101,7 +101,7 @@
 #include "pso/player/TForceOperate.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/player/PlayerClassTechniques.h"
+#include "pso/player/PlayerTechniqueStateLevels.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"

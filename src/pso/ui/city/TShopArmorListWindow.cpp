@@ -31,7 +31,7 @@
 #include "pso/item/item_create.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/CounterTextLookup.h"
-#include "pso/item/shop/ShopSinglePurchase.h"
+#include "pso/item/shop/ShopItemSort.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/ItemType.h"
 #include "pso/network/client_id.h"

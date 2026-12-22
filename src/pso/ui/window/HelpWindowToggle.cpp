@@ -7,6 +7,12 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/TWindowCtrl.h"
 
+void call_if_split_screen(TWindowBase *window, s32 client_id) {
+    if (is_split_screen() && (window != NULL)) {
+        hide_window(window);
+    }
+}
+
 void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {
     if (!is_split_screen()) {
         return;
