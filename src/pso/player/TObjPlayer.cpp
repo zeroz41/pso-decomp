@@ -2633,7 +2633,7 @@ void handle_6x28_feed_mag(game_subcommand *subcommand) {
             if (a != NULL && (node = p->inventory_objects->start_inventory_update(cmd.fed_item_id)) != NULL) {
                 b = node->get_owner_if_alive();
                 if (b != NULL) {
-                    feed_item_to_mag(a, b);
+                    a->feed_item_to_mag(b);
                 }
             }
         }

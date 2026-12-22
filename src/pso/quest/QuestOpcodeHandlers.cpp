@@ -4056,7 +4056,7 @@ void qst_op_give_s_rank_weapon() {
     if (id == local_client_id) {
         TObjPlayer *player = get_player_by_client_id(id);
         if (player != NULL) {
-            init_srank_weapon_item(&item, name, (u8)qst_registers[r].i);
+            item.init_srank_weapon_item(name, (u8)qst_registers[r].i);
             if (item.isValidGroundDrop() == 1 && player->can_inventory_accept_item(&item) > 0) {
                 player->request_inventory_item(&item);
             }
@@ -4103,7 +4103,7 @@ void qst_op_award_item_select() {
 void qst_op_award_item_give(u8 reg) {
     TItemData item;
     u8 t = TObjItemNameSelect::get_selected_value();
-    init_srank_weapon_item(&item, get_entered_item_name(), t);
+    item.init_srank_weapon_item(get_entered_item_name(), t);
     if (is_split_screen() == 1) {
         if (challenge_create_reward_item(&item, 0) != 0) {
             qst_registers[reg].i = 1;

@@ -1234,11 +1234,11 @@ u8 TItem::get_slot_count() {
 
 void TItem::add_slot() {}
 
-s32 feed_item_to_mag(TItem *mag, TItem *item) {
+s32 TItem::feed_item_to_mag(TItem *item) {
     TItemData data;
     if (item != NULL) {
         item->copy_to_item_data(&data);
-        return mag->feed(&data);
+        return feed(&data);
     }
     return 0;
 }

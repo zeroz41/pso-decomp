@@ -560,13 +560,13 @@ s32 TItemWeapon::is_active_in_game() {
     return owner != NULL && get_mode() == ITEM_MODE_EQUIPPED;
 }
 
-s32 add_weapon_grind(TItemWeapon *weapon, u8 amount) {
-    if (weapon->parameters->max_grind - amount < weapon->grind) {
-        weapon->grind = weapon->parameters->max_grind;
+s32 TItemWeapon::add_weapon_grind(u8 amount) {
+    if (parameters->max_grind - amount < grind) {
+        grind = parameters->max_grind;
     } else {
-        weapon->grind += amount;
+        grind += amount;
     }
-    weapon->refresh_owner_stats();
+    refresh_owner_stats();
     return 1;
 }
 

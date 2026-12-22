@@ -28,11 +28,11 @@ void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_t
     texture_list = new_texture_list;
 }
 
-NJS_OBJECT *get_punch_shot_model(TItemWpnOnRocketPunch *punch) {
-    if (punch->flags.test_flags_any(4)) {
-        return punch->second_model;
+NJS_OBJECT *TItemWpnOnRocketPunch::get_punch_shot_model() {
+    if (flags.test_flags_any(4)) {
+        return second_model;
     }
-    return punch->model_data[1];
+    return model_data[1];
 }
 
 void TItemWpnOnRocketPunch::clear_rico_ring_flag(TObject *object) {
@@ -139,7 +139,7 @@ TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *
 
 TItemShootRocketPunchON::TItemShootRocketPunchON(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(get_punch_shot_model((TItemWpnOnRocketPunch *)owner), owner->get_texlist());
+    set_render_model(((TItemWpnOnRocketPunch *)owner)->get_punch_shot_model(), owner->get_texlist());
 }
 
 void TItemShootRocketPunchON::hook() {}

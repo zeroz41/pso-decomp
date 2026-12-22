@@ -1206,18 +1206,18 @@ s8 TItemData::letter_index_to_char(s8 index) {
     return (index != 0) ? (s8)(index + 64) : (s8)0;
 }
 
-void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group) {
+void TItemData::init_srank_weapon_item(const char *name, u8 group) {
     // The S-rank name: a marker letter, up to 8 letters and a terminator.
     char custom_name[10];
-    item_data->init();
+    init();
     if ((name != NULL) && (((group >= 0x70U) && (group <= 0x88U)) || ((group >= 0xA5U) && (group <= 0xA9U)))) {
-        item_data->data1.data_u8[0] = ITEM_TYPE_WEAPON;
-        item_data->data1.data_u8[1] = group;
-        item_data->data1.data_u8[2] = 0;
+        data1.data_u8[0] = ITEM_TYPE_WEAPON;
+        data1.data_u8[1] = group;
+        data1.data_u8[2] = 0;
         memset(custom_name, 0, sizeof(custom_name));
         custom_name[0] = 65;
         strncpy(&custom_name[1], name, sizeof(custom_name) - 2);
-        item_data->pack_three_colors(custom_name);
+        pack_three_colors(custom_name);
     }
 }
 

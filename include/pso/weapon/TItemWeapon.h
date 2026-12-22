@@ -162,6 +162,8 @@ struct TItemWeapon : public TItemEquipBase {
     void sample_dual_muzzles(Vec *primary, Vec *secondary);
     u32 pack_weapon_trail_color();
     void set_weapon_trail_joints(s32 trail, s32 start_joint, s32 end_joint);
+    // A grinder use: raises grind by amount, capped at the weapon's max_grind.
+    s32 add_weapon_grind(u8 amount);
 
     TItemEffectWeapon *trails[4];
     s8 trail_start_joints[4]; // set_weapon_trail_joints
@@ -215,8 +217,6 @@ LAYOUT_ASSERT(WeaponBaseSize, sizeof(TItemWeapon) == 0x1F8);
 void increment_model_node_counter(void);
 // weapon_factory_table's entry for weapons without a class of their own.
 TItem *create_common_weapon(TItemData *item);
-// A grinder use: raises grind by amount, capped at the weapon's max_grind.
-s32 add_weapon_grind(TItemWeapon *weapon, u8 amount);
 MtxP get_model_joint_matrix(TObjPlayer *player, int joint);
 void reset_model_node_counter(void);
 // The model node the weapon draw callback is at (counted by increment_model_node_counter).
