@@ -888,3 +888,16 @@ void initialize_enemy_photon_effect(TObjEnemy *enemy) {
 void TObjEnemy::set_param(s32 rt_index) {
     this->rt_index = rt_index;
 }
+
+s32 TObjEnemy::get_rt_index() {
+    return rt_index;
+}
+
+void TObjEnemy::clear_lobby_object_state() {
+    EnemyStateRecord record;
+    if (this->exchange_object_state(&record, 1) != 0) {
+        record.flags = 0;
+        record.damage = 0;
+        this->exchange_object_state(&record, 0);
+    }
+}

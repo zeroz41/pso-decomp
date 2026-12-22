@@ -106,6 +106,21 @@ inline f32 xz_length_squared(Vec *v) {
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
+void TObjEneNanoDrago::load_entry_params_nanodrago(s32 model_variant) {
+    model = nano_drago_entry_params_resource->models[model_variant].model;
+    texlist = nano_drago_entry_params_resource->models[model_variant].texlist;
+}
+
+void TObjEneNanoDrago::update_attack() {}
+
+f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
+    return nano_drago_movement_params->float_params[index];
+}
+
+s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
+    return nano_drago_movement_params->int_params[index];
+}
+
 // inferred: the per-variant rows load_resources fetches (get_battle_stats_params,
 // get_battle_attack_params, get_battle_resistance_params; boss5_gryphon_stats/attack/resistance_params twins)
 player_stats *nano_drago_stats_params;

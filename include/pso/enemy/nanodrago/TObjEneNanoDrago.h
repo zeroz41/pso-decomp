@@ -98,7 +98,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     void update_idle_state();
     void update_proximity_state();
     void begin_hidden_flight();
-    void load_entry_params_nanodrago(s32);
+    void load_entry_params_nanodrago(s32 model_variant);
     s32 get_int_parameter(s32 index);
     f32 get_float_parameter(s32 index);
     void update_attack(); // empty

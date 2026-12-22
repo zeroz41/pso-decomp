@@ -686,12 +686,12 @@ pso/camera/TCamBoss03VoloptZelda.cpp:
 	.sdata2     start:0x805D8F38 end:0x805D8F64
 
 pso/camera/TCamChkPlayer.cpp:
-	.text       start:0x80067CE8 end:0x8006809C
+	.text       start:0x80067CE8 end:0x80068080
 	.data       start:0x80488838 end:0x80488868
 	.sdata2     start:0x805D8F68 end:0x805D8F80
 
 pso/camera/TCamera.cpp:
-	.text       start:0x8006809C end:0x800687C8
+	.text       start:0x80068080 end:0x800687C8
 	.rodata     start:0x80438168 end:0x80438180
 	.data       start:0x80488868 end:0x80488A58
 	.sdata2     start:0x805D8F80 end:0x805D8FA4
@@ -1586,7 +1586,7 @@ pso/animation/SampledMotionPoints.cpp:
 	.sdata2     start:0x805DA3E8 end:0x805DA3F8
 
 pso/enemy/nanodrago/TObjEneNanoDrago.cpp:
-	.text       start:0x800D9BBC end:0x800DC420
+	.text       start:0x800D9BBC end:0x800DC478
 	.rodata     start:0x8043C760 end:0x8043C908
 	.data       start:0x80494B10 end:0x80494E10
 	.sdata      start:0x805D2AA8 end:0x805D2AB0
@@ -1594,7 +1594,7 @@ pso/enemy/nanodrago/TObjEneNanoDrago.cpp:
 	.sdata2     start:0x805DA3F8 end:0x805DA478
 
 pso/enemy/nanodrago/TObjEneNanoDragoBeam.cpp:
-	.text       start:0x800DC420 end:0x800DC9EC
+	.text       start:0x800DC478 end:0x800DC9EC
 	.rodata     start:0x8043C908 end:0x8043C920
 	.data       start:0x80494E10 end:0x80494E48
 	.sdata2     start:0x805DA478 end:0x805DA480
@@ -1657,7 +1657,7 @@ pso/enemy/slime/TObjEneSlimeTailAttack.cpp:
 	.sdata2     start:0x805DA668 end:0x805DA760
 
 pso/enemy/slime/TObjEneSlimeOne.cpp:
-	.text       start:0x800EC348 end:0x800ECA40
+	.text       start:0x800EC348 end:0x800ECA38
 	.rodata     start:0x8043D2A8 end:0x8043D2B0
 	.data       start:0x80496C50 end:0x80496CD0
 	.sbss       start:0x805D52B8 end:0x805D52C8
@@ -1667,7 +1667,7 @@ pso/enemy/sorcerer/Re4BitData.cpp:
 	.rodata     start:0x8043D2B0 end:0x8043D2F0
 
 pso/enemy/sorcerer/TObjEneRe4Bit.cpp:
-	.text       start:0x800ECA40 end:0x800EDB98
+	.text       start:0x800ECA38 end:0x800EDB98
 	.data       start:0x80496CD0 end:0x80496EE0
 	.bss        start:0x80501050 end:0x80501070
 	.sdata      start:0x805D2AE8 end:0x805D2AF0
@@ -1712,14 +1712,11 @@ pso/enemy/stelth/TObjEneMe3Stelth.cpp:
 	.sdata2     start:0x805DA808 end:0x805DA8C0
 
 pso/render/ChunkTextureStripCollector.cpp:
-	.text       start:0x800F58A4 end:0x800F5DD8
+	.text       start:0x800F58A4 end:0x800F5D80
 	.sbss       start:0x805D5318 end:0x805D5324
 
-pso/ui/window/TObjEnemy_RtIndex.cpp:
-	.text       start:0x800F5DD8 end:0x800F5DE0
-
 pso/object/TObjControl.cpp:
-	.text       start:0x800F5DE0 end:0x800F795C
+	.text       start:0x800F5D80 end:0x800F795C
 	.rodata     start:0x8043D760 end:0x8043D788
 	.data       start:0x80497C60 end:0x80497DC4
 	.sdata      start:0x805D2B00 end:0x805D2B08
@@ -4060,7 +4057,7 @@ pso/object/door/TObjDoorJung.cpp:
 	.sdata2     start:0x805DBDF8 end:0x805DBE00
 
 pso/object/door/TObjDoorKey.cpp:
-	.text       start:0x8018FA6C end:0x801902D8
+	.text       start:0x8018FA6C end:0x80190278
 	.rodata     start:0x80445650 end:0x804456F0
 	.data       start:0x804B7910 end:0x804B7A6C
 	.bss        start:0x8050DCA8 end:0x8050DCB8
@@ -4069,7 +4066,7 @@ pso/object/door/TObjDoorKey.cpp:
 	.sdata2     start:0x805DBE00 end:0x805DBE10
 
 pso/object/ambient/TObjEnvSoundGlobal.cpp:
-	.text       start:0x801902D8 end:0x80190BFC
+	.text       start:0x80190278 end:0x80190BFC
 	.rodata     start:0x804456F0 end:0x804458F8
 	.data       start:0x804B7A70 end:0x804B7B9C
 	.sdata      start:0x805D3348 end:0x805D3358
@@ -5810,10 +5807,10 @@ pso/ui/window/MesetaWindowCreate.cpp:
 	.text       start:0x8026934C end:0x802693B4
 
 pso/ui/window/MessageWindowReveal.cpp:
-	.text       start:0x802693B4 end:0x802694F4
+	.text       start:0x802693B4 end:0x80269454
 
 pso/ui/window/TWindowMessage.cpp:
-	.text       start:0x802694F4 end:0x80269FB0
+	.text       start:0x80269454 end:0x80269FB0
 	.rodata     start:0x8044F3E0 end:0x8044F3F8
 	.data       start:0x804D06F8 end:0x804D0748
 	.sdata      start:0x805D3980 end:0x805D3984
@@ -6698,7 +6695,7 @@ pso/system/RlcArchive.cpp:
 	.data       start:0x804DD098 end:0x804DD0A8
 
 pso/object/seabed/TObjSuisoChip.cpp:
-	.text       start:0x802A6088 end:0x802A6F40
+	.text       start:0x802A6088 end:0x802A6EC0
 	.rodata     start:0x80466778 end:0x80466CE0
 	.data       start:0x804DD0A8 end:0x804DD82C
 	.sdata      start:0x805D3E00 end:0x805D3E10
@@ -6706,7 +6703,7 @@ pso/object/seabed/TObjSuisoChip.cpp:
 	.sdata2     start:0x805DDFF8 end:0x805DE018
 
 pso/object/seabed/TObjSeabedSuisoBrakable.cpp:
-	.text       start:0x802A6F40 end:0x802A7238
+	.text       start:0x802A6EC0 end:0x802A7238
 	.rodata     start:0x80466CE0 end:0x80466D10
 	.bss        start:0x80540AC0 end:0x80540AF0
 

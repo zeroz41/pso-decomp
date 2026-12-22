@@ -1045,7 +1045,6 @@ pso/ui/window/KeyboardTextBuffer.cpp
 pso/ui/window/BoundedStrlen.cpp
 pso/ui/window/WindowDrawContext.cpp
 pso/ui/window/TWindowLoadItemTexture.cpp
-pso/ui/window/TObjEnemy_RtIndex.cpp
 pso/ui/window/WindowLayoutY.cpp
 pso/ui/window/TWindowMainMenu.cpp
 pso/ui/window/TWindowMainMenu1P.cpp

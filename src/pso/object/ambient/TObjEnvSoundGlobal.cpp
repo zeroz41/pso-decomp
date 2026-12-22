@@ -328,3 +328,10 @@ s32 TObjEnvSoundGlobal::setup_sound() {
     }
     return result;
 }
+
+TObjBase *TObjEnvSoundGlobal::create(ObjectSetData *set_data) {
+    if (is_split_screen_active() == 1) {
+        return NULL;
+    }
+    return new TObjEnvSoundGlobal(tl_05, set_data);
+}
