@@ -3081,7 +3081,7 @@ void qst_op_pl_sub_item(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
                 qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
                 qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
-                delete_item(player, qst_registers[src].i, 1);
+                player->delete_item(qst_registers[src].i, 1);
                 return;
             }
             qst_registers[dst].i = -1;
@@ -3124,7 +3124,7 @@ void qst_op_pl_sub_item2(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
                 qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
                 qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
-                delete_item(player, item.id, 1);
+                player->delete_item(item.id, 1);
                 return;
             }
             qst_registers[dst].i = -1;
@@ -4371,7 +4371,7 @@ void qst_op_get_guild_card_file_creation_time(u8 reg) {
 void qst_op_kill_player(u8 slot_reg) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        queue_player_kill(player);
+        player->queue_player_kill();
     }
 }
 

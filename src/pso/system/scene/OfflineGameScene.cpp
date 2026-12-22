@@ -510,7 +510,7 @@ void rebuild_area_keep_players() {
         if (p != NULL) {
             p->set_parent(tl_03);
             p->reset_motion_fields();
-            rebuild_player_inventory(p);
+            p->rebuild_player_inventory();
             TObjPlayer::for_each_player_slot(TObjPlayer::recover_player_full);
         }
     }
@@ -576,7 +576,7 @@ void reload_offline_area() {
         if (p != NULL) {
             p->set_parent(tl_03);
             p->reset_motion_fields();
-            rebuild_player_inventory(p);
+            p->rebuild_player_inventory();
             TObjPlayer::for_each_player_slot(TObjPlayer::recover_player_full);
         }
     }

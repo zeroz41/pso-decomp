@@ -292,7 +292,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 TItem *equipped;
                 it.id = advance_item_id_counter(local_client_id);
                 it.set_stack_count(1);
-                try_buy_item(player, &it);
+                player->try_buy_item(&it);
                 item = find_item_by_id(it.id);
                 if (item != NULL && (equipped = player->get_equipped_item(item->get_attach_slot())) != NULL) {
                     player->send_6x26_unequip_item(equipped->get_item_id());
@@ -314,7 +314,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 TItemData it = stock[i];
                 it.id = advance_item_id_counter(local_client_id);
                 it.set_stack_count(1);
-                try_buy_item(player, &it);
+                player->try_buy_item(&it);
                 update_list(&stock[i]);
                 if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
@@ -332,7 +332,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             TItemData it = stock[i];
             it.id = advance_item_id_counter(local_client_id);
             it.set_stack_count(1);
-            try_buy_item(player, &it);
+            player->try_buy_item(&it);
             update_list(&stock[i]);
             if (is_single_purchase_shop_item(&stock[i])) {
                 mark_shop_weapon_sold_out(i, get_split_screen_slot());
@@ -365,7 +365,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
                 TItemData c = stock[i];
                 c.id = advance_item_id_counter(local_client_id);
                 c.set_stack_count(1);
-                try_buy_item(player, &c);
+                player->try_buy_item(&c);
                 update_list(&stock[i]);
                 if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());

@@ -9,8 +9,6 @@ struct Vec;
 class TObject;
 class TObjColli;
 
-// Thin wrapper: sends 6x29 to delete the item with this id (count of it) from the player.
-void delete_item(TObjPlayer *player, s32 id, s32 count);
 s32 try_send_6x27_use_item(TObjPlayer *player, s32 key);
 void submit_cursor_candidate(TObjColli *object, s32 id);
 // Offers target to the lock-on cursor of player `id` (a client id below FIRST_ENEMY_ID).
@@ -26,7 +24,6 @@ s32 can_destroy_with_parents(TObject *obj);
 void send_6x24_teleport_player(u16 slot, const Vec *pos, s32 heading);
 // The TPlayerReadyCallback that queue_player_kill queues: flags the player as killed.
 void mark_player_killed(TObjPlayer *player);
-void queue_player_kill(TObjPlayer *player);
 // Deletes every player and creates them again from the lobby character slots.
 void recreate_all_players(void);
 

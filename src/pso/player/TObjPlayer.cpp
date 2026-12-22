@@ -2402,12 +2402,12 @@ void TObjPlayer::drop_items_on_death() {
     }
 }
 
-s32 try_buy_item(TObjPlayer *player, TItemData *item) {
-    if (player->can_pickup_item(item) == 0) {
+s32 TObjPlayer::try_buy_item(TItemData *item) {
+    if (can_pickup_item(item) == 0) {
         return 1;
     }
-    if (player->try_spend_actor_meseta(item->data2.price * item->get_stack_count()) != 0) {
-        buy_item_for_client(item, player->get_entity_id());
+    if (try_spend_actor_meseta(item->data2.price * item->get_stack_count()) != 0) {
+        buy_item_for_client(item, get_entity_id());
         return 0;
     }
     return 2;
@@ -2423,8 +2423,8 @@ s32 TObjPlayer::try_add_sale_meseta(s32 item_id, s32 amount, s32 count) {
     return 1;
 }
 
-void delete_item(TObjPlayer *player, s32 id, s32 count) {
-    TObjPlayer::send_6x29_delete_item(player, id, count);
+void TObjPlayer::delete_item(s32 id, s32 count) {
+    send_6x29_delete_item(this, id, count);
 }
 
 void TObjPlayer::request_inventory_item(TItemData *item) {
@@ -2539,16 +2539,16 @@ void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count
     }
 }
 
-void rebuild_player_inventory(TObjPlayer *player) {
-    if (player->inventory_objects != NULL) {
+void TObjPlayer::rebuild_player_inventory() {
+    if (inventory_objects != NULL) {
         InventoryItemList buffer;
-        buffer.count = player->query_state_if_present(buffer.items);
-        player->inventory_objects->destroy_subobjects(player);
-        player->inventory_objects->queue_destruction();
-        player->inventory_objects = NULL;
-        player->create_inventory();
-        player->assign_inventory_item_ids(buffer.items, buffer.count);
-        TObjPlayer::bind_saved_inventory_equipment(player, buffer.items, buffer.count);
+        buffer.count = query_state_if_present(buffer.items);
+        inventory_objects->destroy_subobjects(this);
+        inventory_objects->queue_destruction();
+        inventory_objects = NULL;
+        create_inventory();
+        assign_inventory_item_ids(buffer.items, buffer.count);
+        bind_saved_inventory_equipment(this, buffer.items, buffer.count);
     }
 }
 
@@ -2640,13 +2640,13 @@ void handle_6x28_feed_mag(game_subcommand *subcommand) {
     }
 }
 
-s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index) {
+s32 TObjPlayer::find_inventory_item_id_by_code(u8 kind, u8 group, u8 index) {
     TItemData item;
     item.init();
     item.data1.data_u8[0] = kind;
     item.data1.data_u8[1] = group;
     item.data1.data_u8[2] = index;
-    TItemList *list = player->inventory_objects->set_mode_and_refresh_object(&item);
+    TItemList *list = inventory_objects->set_mode_and_refresh_object(&item);
     if (list == NULL) {
         return -1;
     }
@@ -5827,9 +5827,7 @@ int TObjPlayer::get_pk_team() {
     return pk_state.get_team();
 }
 
-extern "C" {
-
-void draw_status_line(TObjPlayer *player, const char *color, const char *name, s32 value) {
+void TObjPlayer::draw_status_line(const char *color, const char *name, s32 value) {
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
@@ -5839,13 +5837,12 @@ void draw_status_line(TObjPlayer *player, const char *color, const char *name, s
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
 }
 
-void show_sub_status_window(TObjPlayer *player, const char *color, const char *name) {
+void TObjPlayer::show_sub_status_window(const char *color, const char *name) {
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
     text_builder_append(status_line_break);
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
-}
 }
 
 void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
@@ -5854,10 +5851,10 @@ void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
     name = subject->get_name();
     if (name != NULL) {
         if (subject->has_name(TObjPlayer_name)) {
-            draw_status_line(this, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
+            draw_status_line(color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
             return;
         }
-        show_sub_status_window(this, color, name);
+        show_sub_status_window(color, name);
     }
 }
 
@@ -6200,8 +6197,8 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
     out->meseta = meseta;
 }
 
-void queue_player_kill(TObjPlayer *player) {
-    new TPlayerReadyCallback(player, player->get_entity_id(), mark_player_killed);
+void TObjPlayer::queue_player_kill() {
+    new TPlayerReadyCallback(this, get_entity_id(), mark_player_killed);
 }
 
 void mark_player_killed(TObjPlayer *player) {

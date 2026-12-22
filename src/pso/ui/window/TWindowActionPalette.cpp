@@ -468,7 +468,7 @@ s32 get_palette_consumable_count(u16 slot, s32 client_id) {
         return -1;
     }
     const PaletteItemKind *kind = &action_palette_item_kinds[slot];
-    return find_inventory_item_id_by_code(player, 3, kind->group, kind->index);
+    return player->find_inventory_item_id_by_code(3, kind->group, kind->index);
 }
 
 // The amount of the item in palette slot `slot` of the player `client_id`

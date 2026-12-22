@@ -7,7 +7,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/city/TShopItemTecSequence.h"
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/item/TItemIdCounters.h"
@@ -36,7 +35,6 @@
 #include "pso/ui/Language.h"
 #include "pso/system/task/TObject.h"
 #include <string.h>
-#include "pso/player/PlayerCommands.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
@@ -312,7 +310,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                     set_state(JUDGMENT_ITEM_WINDOW_EQUIP_NOW_CHOICE);
                     return;
                 }
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(&judged_item);
@@ -374,7 +372,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 }
                 yes_no_menu->close();
                 yes_no_menu = NULL;
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(&judged_item);
@@ -392,7 +390,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             if (sel == 1) {
                 yes_no_menu->close();
                 yes_no_menu = NULL;
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(&judged_item);
@@ -406,7 +404,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
         if (yes_no_menu != NULL && yes_no_menu->is_cancelled()) {
             yes_no_menu->close();
             yes_no_menu = NULL;
-            delete_item(player, selected_item.id, 1);
+            player->delete_item(selected_item.id, 1);
             judged_item.id = selected_item.id;
             player->request_inventory_item(&judged_item);
             set_judgment_target_flag(&judged_item);

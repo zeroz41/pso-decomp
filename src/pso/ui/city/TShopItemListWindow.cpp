@@ -335,7 +335,7 @@ void TShopItemListWindow::handle_amount_confirm() {
                     if (get_item_def(&item) != 0) {
                         item.set_stack_count(purchase_count);
                     }
-                    try_buy_item(player, &item);
+                    player->try_buy_item(&item);
                     if (status_window != NULL) {
                         n = player->inventory_objects->count_items_by_id(&shop_items[sel]);
                         status_window->set_quantity(n);
