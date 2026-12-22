@@ -34,6 +34,8 @@ public:
     virtual void post_update_view();
     virtual void run_task();
     u16 get_actor_id();
+    // Copies this camera's pose into TCameraCtrl's view.
+    void apply_camera_controller_pose();
 
     TObjPlayer *actor; // set_target; looked up again by actor_id
     u16 actor_id;      // get_entity_id(actor)
@@ -65,9 +67,6 @@ struct FollowCameraInitPose {
 
 // Four identical rows of those poses; init_pose reads row 0.
 extern FollowCameraInitPose *follow_camera_init_pose_table[4];
-
-// Copies the controller's pose into TCameraCtrl's view.
-void apply_camera_controller_pose(TCamera *controller);
 
 // Empty hooks: TCameraCtrl::reset and TCameraCtrl::reset_view_state call them.
 void on_camera_reset();

@@ -35,10 +35,9 @@ struct TBoss7LaserPtcl : public TObject {
     void calc_position(Vec *origin, Vec *direction);
     void destroy_particles();
     virtual void render();
+    void calc_laser_ray_hit_point(Vec *out);
     static const char *class_name;
 };
-
-void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out);
 
 LAYOUT_ASSERT(TBoss7LaserPtcl_size, sizeof(TBoss7LaserPtcl) == 0x58);
 

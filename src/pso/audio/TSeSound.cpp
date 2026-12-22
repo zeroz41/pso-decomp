@@ -818,7 +818,7 @@ s32 TSeSound::is_ready() {
     return (u8)(load_state == SOUND_LOAD_READY);
 }
 
-s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index) {
+s32 TSeSound::resolve_sound_effect_bank(s32 kind, s32 bank, s32 index) {
     s32 result = -1;
     SoundEffectRange *r = NULL;
     switch (kind) {
@@ -831,18 +831,18 @@ s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index) {
             r = sound_effect_group_ranges[bank];
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_enemy_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_enemy_ranges[group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENV:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_env_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_env_ranges[group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY_EXTRA:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_enemy_extra_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_enemy_extra_ranges[group_state];
             }
             break;
         }

@@ -1382,7 +1382,7 @@ force_active:
   - __ct__12TObjParticleFP7TObjectP13ObjectSetData
   - __ct__11TObjPathObjFP7TObjectP13ObjectSetData
   - __ct__13TObjPlayerSetFP7TObjectP13ObjectSetData
-  - select_destination_away_from
+  - select_destination_away_from__10TObjActionF3Vec
   - set_status_effect_timer__10TObjActionFll
   - set_status_effect_type__10TObjActionFll
   - set_status_effect_amount__10TObjActionFlf
@@ -3599,7 +3599,7 @@ force_active:
   - add_pow__8MagStatsFs
   - add_synchro__8MagStatsFl
   - add_target_in_front_arc__16TObjEneNanoDragoFP10TObjAction
-  - add_unique_pair_entry__FP9TObjCollil
+  - add_unique_pair_entry__9TObjColliFl
   - adjust_height_to_ground__15TObjEneDelDepthFv
   - advance_afterimage__11TBoss4Type2Fv
   - advance_afterimage__11TBoss4Type3Fv
@@ -13793,7 +13793,7 @@ force_active:
   - reset_visual_state__15TBoss3VoloptP02Fv
   - close_windows__16TAdChrSelBSlotGCFv
   - resolve_active_quest_result__22THunterGuildSeqOfflineFv
-  - resolve_actor_sphere_contact__FP9TObjColliP9TObjColliP13CollisionBody
+  - resolve_actor_sphere_contact__9TObjColliFP9TObjColliP13CollisionBody
   - resolve_anchor_obstruction__11TCameraCtrlFP7TCamera
   - resolve_color__8TItemMagFv
   - resolve_indirect_node_record__FPvP19SceneMaterialStatic
@@ -14717,8 +14717,8 @@ force_active:
   - setup_emitter__17TObjParticleLobbyFv
   - setup_enemy__17TObjEneMe1CanadinFv
   - setup_flags__13TLockOnCursorFP10TObjPlayerP16LockOnActionSlot
-  - setup_indirect_tev_alternate__FP16TEffIndirectCtrllll
-  - setup_indirect_tev_ordinary__FP16TEffIndirectCtrllll
+  - setup_indirect_tev_alternate__16TEffIndirectCtrlFlll
+  - setup_indirect_tev_ordinary__16TEffIndirectCtrlFlll
   - setup_list__13TWindowSubMagFv
   - setup_mode_menu__20TAdSystemFileCheckGCFl
   - setup_projection_tex_matrix__23TIndirectEffectDrawTaskFv

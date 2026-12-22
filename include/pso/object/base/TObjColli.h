@@ -141,6 +141,11 @@ public:
     // Mark body index of body_list as COLLISION_BODY_TEAM1 or COLLISION_BODY_TEAM0 for battle mode.
     void set_collision_body_team1(CollisionBody *body_list, s32 index);
     void set_collision_body_team0(CollisionBody *body_list, s32 index);
+    // Pushes the actor out of the other actor's body it ran into (a sphere or a
+    // box); 1 when it moved.
+    s32 resolve_actor_sphere_contact(TObjColli *other, CollisionBody *contact);
+    // Enters this actor and its body index in the hit pair table unless the pair is already there.
+    void add_unique_pair_entry(s32 body);
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;

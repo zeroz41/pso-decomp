@@ -83,17 +83,17 @@ TCamera::TCamera() : TObject(0) {
 
 TCamera::~TCamera() {}
 
-// Copies the controller's pose into the view; with a forced or photon blast camera the view snaps to it.
-void apply_camera_controller_pose(TCamera *controller) {
+// With a forced or photon blast camera the view snaps to the pose.
+void TCamera::apply_camera_controller_pose() {
     s32 no;
     if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) ||
         (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST)) {
-        camera_ctrl_instance->eye.x = controller->position.x;
-        camera_ctrl_instance->eye.y = controller->position.y;
-        camera_ctrl_instance->eye.z = controller->position.z;
-        camera_ctrl_instance->at.x = controller->target.x;
-        camera_ctrl_instance->at.y = controller->target.y;
-        camera_ctrl_instance->at.z = controller->target.z;
+        camera_ctrl_instance->eye.x = position.x;
+        camera_ctrl_instance->eye.y = position.y;
+        camera_ctrl_instance->eye.z = position.z;
+        camera_ctrl_instance->at.x = target.x;
+        camera_ctrl_instance->at.y = target.y;
+        camera_ctrl_instance->at.z = target.z;
         camera_ctrl_instance->pos.x = camera_ctrl_instance->eye.x;
         camera_ctrl_instance->pos.y = camera_ctrl_instance->eye.y;
         camera_ctrl_instance->pos.z = camera_ctrl_instance->eye.z;
@@ -101,21 +101,21 @@ void apply_camera_controller_pose(TCamera *controller) {
         camera_ctrl_instance->tgt.y = camera_ctrl_instance->at.y;
         camera_ctrl_instance->tgt.z = camera_ctrl_instance->at.z;
         no = TCameraCtrl::get_camera_no();
-        VecCopy(&camera_ctrl_instance->split_pos[no], &controller->position);
-        VecCopy(&camera_ctrl_instance->split_tgt[no], &controller->target);
+        VecCopy(&camera_ctrl_instance->split_pos[no], &position);
+        VecCopy(&camera_ctrl_instance->split_tgt[no], &target);
     } else {
-        camera_ctrl_instance->eye.x = controller->position.x;
-        camera_ctrl_instance->eye.y = controller->position.y;
-        camera_ctrl_instance->eye.z = controller->position.z;
-        camera_ctrl_instance->at.x = controller->target.x;
-        camera_ctrl_instance->at.y = controller->target.y;
-        camera_ctrl_instance->at.z = controller->target.z;
+        camera_ctrl_instance->eye.x = position.x;
+        camera_ctrl_instance->eye.y = position.y;
+        camera_ctrl_instance->eye.z = position.z;
+        camera_ctrl_instance->at.x = target.x;
+        camera_ctrl_instance->at.y = target.y;
+        camera_ctrl_instance->at.z = target.z;
     }
-    camera_ctrl_instance->eye_rate = controller->eye_rate;
-    camera_ctrl_instance->at_rate = controller->at_rate;
-    if (camera_ctrl_instance->fov != controller->fov) {
+    camera_ctrl_instance->eye_rate = eye_rate;
+    camera_ctrl_instance->at_rate = at_rate;
+    if (camera_ctrl_instance->fov != fov) {
         TCameraCtrl::view_state.flags |= CAMERA_VIEW_FLAG_FOV_CHANGED;
-        camera_ctrl_instance->fov = controller->fov;
+        camera_ctrl_instance->fov = fov;
     }
 }
 

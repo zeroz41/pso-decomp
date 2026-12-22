@@ -68,6 +68,7 @@ public:
     int sound_retrace_stub();
     s32 update_sound_frame();
     s32 init_sound_aux_effects();
+    s32 resolve_sound_effect_bank(s32 kind, s32 bank, s32 index);
 
     SND_AUX_REVERBHI reverb;
     SND_AUX_CHORUS chorus;
@@ -113,7 +114,6 @@ void sound_request_voice_set_refresh(struct SoundRequestVoice *voice);
 // Sends the voice's pitch to the sound driver when it changed.
 void sound_request_voice_update_pitch(struct SoundRequestVoice *v);
 void reset_com_card_list_callback(void);
-s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index);
 s32 start_voice_fade(SoundRequestVoice *v, s32 step);
 void fade_out_sound_slot(s32 slot, s32 step);
 s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32 base, s32 flags);

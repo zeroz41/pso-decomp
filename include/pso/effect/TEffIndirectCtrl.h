@@ -70,6 +70,8 @@ public:
     void eff_indirect_update_and_flush();
     static void free_buffers();
     static void free_all();
+    void setup_indirect_tev_alternate(s32 unused, s32 sampler, s32 scale);
+    void setup_indirect_tev_ordinary(s32 sampler, s32 scale, s32 second);
 
     static const char *class_name;
     static TEffIndirectSource *source_buffers[8];
@@ -111,8 +113,6 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
                                   u8 phase_step);
 void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, s32 phase_x, s32 phase_y,
                                   u8 phase_step);
-void setup_indirect_tev_alternate(TEffIndirectCtrl *ctrl, s32 unused, s32 sampler, s32 scale);
-void setup_indirect_tev_ordinary(TEffIndirectCtrl *ctrl, s32 sampler, s32 scale, s32 second);
 void reset_indirect_effect_ctrl_table();
 void clear_indirect_effect_ctrl_table();
 s8 find_indirect_effect_ctrl(s32 kind);

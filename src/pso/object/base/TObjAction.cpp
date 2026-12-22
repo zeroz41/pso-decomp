@@ -132,7 +132,6 @@
 class TObjPlayer;
 
 extern "C" {
-s32 select_destination_away_from(TObjAction *chara, Vec point);
 const f32 player_attack_stat_status_light_colors[4] = { 1.0f, 0.9f, 0.5f, 0.2f };
 const f32 player_defense_stat_status_light_colors[4] = { 1.0f, 0.4f, 0.8f, 1.0f };
 const f32 status_light_desired[3] = { 0.0f, 1.0f, 0.0f };
@@ -822,18 +821,18 @@ s32 TObjAction::select_enemy_destination(Vec dest, s32 flags) {
     return 0;
 }
 
-s32 select_destination_away_from(TObjAction *chara, Vec point) {
+s32 TObjAction::select_destination_away_from(Vec point) {
     Vec d;
     VecCopy(&d, &point);
-    subtract_vector(&d, &chara->body_center);
+    subtract_vector(&d, &body_center);
     push_matrix_from(identity_matrix);
     rotate_matrix_y(0, ANGLE_DEGREES(180));
     rotate_vector_by_matrix(0, &d, &d);
     pop_matrix();
     if ((1e-05f) < vec_squared_length(&d)) {
         normalize_vector(&d);
-        vec3_add_to(&d, &chara->body_center);
-        return chara->select_enemy_destination(d, 1);
+        vec3_add_to(&d, &body_center);
+        return select_enemy_destination(d, 1);
     }
     return 0;
 }
@@ -964,7 +963,7 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
 }
 
 f32 TObjAction::enemy_backstep_from_point(Vec point, f32 speed) {
-    if (select_destination_away_from(this, point) != 0) {
+    if (select_destination_away_from(point) != 0) {
         copy_position_if_valid(body_center);
         calc_velocity_toward_destination(move_origin, move_destination, speed);
         move_with_wall_slide();
