@@ -317,21 +317,21 @@ void TTitle::set_flag_and_clear_download() {
     }
 }
 
-void hide_title_layers_and_release(TTitle *scene) {
-    scene->transition_flags |= 4;
-    if (scene->title_layer != NULL) {
-        scene->title_layer->disallow_rendering();
+void TTitle::hide_title_layers_and_release() {
+    transition_flags |= 4;
+    if (title_layer != NULL) {
+        title_layer->disallow_rendering();
     }
-    if (scene->transition_controller != NULL) {
-        scene->transition_controller->disallow_rendering();
+    if (transition_controller != NULL) {
+        transition_controller->disallow_rendering();
     }
-    if (scene->overlay_layer != NULL) {
-        scene->overlay_layer->disallow_rendering();
+    if (overlay_layer != NULL) {
+        overlay_layer->disallow_rendering();
     }
-    for (s32 i = 0; i != ARRAY_COUNT(scene->transition_children); i++) {
-        if (scene->transition_children[i] != NULL) {
-            scene->transition_children[i]->queue_destruction();
-            scene->transition_children[i] = NULL;
+    for (s32 i = 0; i != ARRAY_COUNT(transition_children); i++) {
+        if (transition_children[i] != NULL) {
+            transition_children[i]->queue_destruction();
+            transition_children[i] = NULL;
         }
     }
 }
@@ -346,7 +346,7 @@ void destroy_download_server(TObject *fade) {
 void queue_destruction_and_cleanup(TObject *fade) {
     fade->queue_destruction();
     if (title_instance != NULL) {
-        hide_title_layers_and_release(title_instance);
+        title_instance->hide_title_layers_and_release();
     }
 }
 

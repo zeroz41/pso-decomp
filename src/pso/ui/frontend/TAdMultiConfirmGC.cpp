@@ -99,8 +99,8 @@ void TAdMultiConfirmGC::run_task() {
         if ((s32)i == 1) {
             for (i = 0; i < this->count; i++) {
                 if (players[i] != NULL) {
-                    enable_spin_model(players[i]);
-                    reset_animation_ticks(players[i]);
+                    players[i]->enable_spin_model();
+                    players[i]->reset_animation_ticks();
                 }
             }
             this->state = STATE_WAIT_CONFIRM;

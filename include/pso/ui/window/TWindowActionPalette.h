@@ -36,6 +36,7 @@ struct TWindowActionPalette : public TWindowBase {
     void update_slot_icon(int idx, u16 mode, u16 slot);
     void update_slot_sprites(int idx, u16 mode, u16 slot);
     void draw_frame(WindowDrawContext *ctx);
+    void spawn_action_palette_slot_light(s32 slot);
 };
 
 class TWindowItemNumber;
@@ -49,7 +50,6 @@ struct PaletteAction {
 void draw_action_palette_icon(TWindowItemTexture *icon, u16 mode, u16 slot);
 void update_palette_item_count_label(TWindowItemNumber *label, TWindowItemTexture *icon, u16 mode, u16 slot,
                                      s32 client_id);
-void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot);
 s32 get_palette_consumable_count(u16 slot, s32 client_id);
 
 struct PaletteItemKind {

@@ -232,9 +232,9 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window,
-                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
-                                         get_window_layout_position(54), 368.0f);
+                this->yes_no_window->initialize_option_dialog(
+                    TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
+                    get_window_layout_position(54), 368.0f);
             }
         }
         break;

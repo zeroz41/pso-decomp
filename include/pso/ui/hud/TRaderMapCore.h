@@ -164,6 +164,7 @@ struct TRaderMapCore : public TObjBase {
     s32 should_show_map();
     void update_radar_auto_discovery(s32 unused, Vec *pos);
     void set_radar_marker_color(u32 color);
+    NJS_POINT2 get_follow_marker_position();
 };
 
 // Nothing in the DOL constructs it.

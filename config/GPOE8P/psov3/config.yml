@@ -1680,7 +1680,7 @@ force_active:
   - __ct__13TWindowStatusFPC10NJS_POINT2lP16WindowDescriptor
   - class_name__21TWindowSubComCardList
   - update_matching_card
-  - draw_window_scanline__FP11TWindowBaselP17WindowDrawContextf
+  - draw_window_scanline__11TWindowBaseFlP17WindowDrawContextf
   - set_popup_size__20TWindowChoiceSettingFPC10NJS_POINT2l
   - class_name__19TWindowSubEquipList
   - class_name__17TWindowSubGameEnd
@@ -1710,7 +1710,7 @@ force_active:
   - symbol_chat_parts_set_part_uv_table
   - create_new_parts_menu__20TWindowSubSymbolChatFv
   - get_symbol_chat_receive_buffer__Fv
-  - draw_second_window_arrow
+  - draw_second_window_arrow__20TWindowSubSymbolChatFv
   - get_technique_description_text__Fl
   - trade_message_names
   - send_local_player_walk__10TObjSoccerFv
@@ -5604,7 +5604,7 @@ force_active:
   - draw_object_tree_recursive
   - draw_outline_quad__18TWindowEffectLightFl
   - draw_palette_cells__22TWindowSubCustomSelectFP17WindowDrawContext
-  - draw_photon_blast_fan__FP19TWindowSimpleStatusP10NJS_POINT2P17WindowDrawContextUlfllf
+  - draw_photon_blast_fan__19TWindowSimpleStatusFP10NJS_POINT2P17WindowDrawContextUlfllf
   - draw_quad__16TAdGuideButtonGCFi
   - draw_queued_models
   - draw_ray_quads__8TAdRayGCFllQ28TAdRayGC7side_id
@@ -6076,13 +6076,13 @@ force_active:
   - get_shop_technique_pool_count__Fl
   - get_shop_rare_tool_pool_count__Fl
   - is_placed__13PlacementSlotFv
-  - update_area_count_text__FP11TWindowArea
+  - update_area_count_text__11TWindowAreaFv
   - apply_object_part_sprites
   - apply_face_appearance_sprite__FP19WindowLayoutEntriesUc
   - has_unconvertible_char__19TWindowKeyBoardBaseFPUc
   - draw_pan_arrows__21TWindowSubAreaMapDispFP17WindowDrawContext
   - reset_current_char_appearance__Fv
-  - enable_item_texture_frame__FP22TWindowLoadItemTexture
+  - enable_item_texture_frame__22TWindowLoadItemTextureFv
   - draw_hexagon__FPvP10NJS_POINT2Ulff
   - draw_bolt__12TBGLightningFP3Vec
   - draw_flash__12TBGLightningFP3Vec
@@ -6594,7 +6594,7 @@ force_active:
   - heaven_punisher_strike_locks__20TItemWpnOriginalShotFv
   - hide__5TItemFv
   - hide_part__9TObjLukerFUs
-  - hide_title_layers_and_release__FP6TTitle
+  - hide_title_layers_and_release__6TTitleFv
   - hit_object_in_radius__20TObjEneNanoDragoBeamFP10TObjActionP9TObjColli
   - hit_target_in_range__18TObjEneMorfosLaserFP10TObjActionP9TObjColli
   - hold_captured_player__12TBoss1DragonFv

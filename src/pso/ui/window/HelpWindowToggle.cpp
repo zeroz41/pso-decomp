@@ -9,7 +9,7 @@
 
 void call_if_split_screen(TWindowBase *window, s32 client_id) {
     if (is_split_screen() && (window != NULL)) {
-        hide_window(window);
+        window->hide_window();
     }
 }
 

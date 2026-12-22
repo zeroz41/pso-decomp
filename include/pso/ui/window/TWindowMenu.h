@@ -94,13 +94,12 @@ struct TWindowMenu : public TWindowAddition {
     void set_silent_cancel();
     void clear_cancelled();
     void align_menu_entry_positions();
+    // Adds a grey text row (colour 0xFF909090) with the row flags plus 0x10.
+    void add_gray_text_entry(const char *text, s32 flags, s32 id);
 };
 
 LAYOUT_ASSERT(TWindowMenu_size, sizeof(TWindowMenu) == 0x8C);
 LAYOUT_ASSERT(TWindowMenu_layout_height_offset, offsetof(TWindowMenu, layout_height) == 0x7C);
-
-// Adds a grey text row (colour 0xFF909090) with the row flags plus 0x10.
-void add_gray_text_entry(TWindowMenu *list, const char *text, s32 flags, s32 id);
 
 // The TWindowMenu layout table (one LAYOUT_RECORD_TEXT record; set_window_menu_rows sets the row count) and
 // the window descriptor the TWindowMenu constructor passes to TWindowAddition.

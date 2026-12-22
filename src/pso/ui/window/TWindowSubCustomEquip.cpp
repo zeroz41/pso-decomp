@@ -545,8 +545,8 @@ void TWindowSubCustomEquip::clear_flag_and_set_entry_state() {
     status_disp->set_state(HEADING_STATE_ACTIVE);
 }
 
-int is_custom_equip_cancelled(TWindowSubCustomEquip *custom_equip) {
-    return custom_equip->state_flags & 0x2;
+int TWindowSubCustomEquip::is_custom_equip_cancelled() {
+    return state_flags & 0x2;
 }
 
 int TWindowSubCustomEquip::is_selected() {

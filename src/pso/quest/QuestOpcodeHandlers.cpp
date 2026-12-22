@@ -2057,7 +2057,7 @@ void qst_op_window(void) {
     }
     window = create_quest_message_window();
     qst_message_window = window;
-    dispatch_message_window_text(window, text, 3);
+    window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_flag_bit2();
     close_window_if_active(local_client_id);
@@ -2088,7 +2088,7 @@ void qst_op_winend_board(void) {
 void qst_op_add_msg(void) {
     char *text = qst_args[0].str;
     if (qst_message_window != NULL) {
-        dispatch_message_window_text(qst_message_window, text, 3);
+        qst_message_window->dispatch_message_window_text(text, 3);
         qst_suspend_reason = QST_WAIT_MESSAGE;
         return;
     }
@@ -6012,7 +6012,7 @@ void qst_op_chat_box() {
     size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     qst_message_window = create_quest_message_window_at(&pos, &size);
     qst_message_window->set_frame_mode(frame_mode);
-    dispatch_message_window_text(qst_message_window, text, 3);
+    qst_message_window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_flag_bit2();
     close_window_if_active(local_client_id);
@@ -6111,7 +6111,7 @@ void qst_op_scroll_text() {
     size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     win = open_message_scroll_window(&pos, &size, &qst_registers[msg].i);
     win->set_frame_mode(frame_mode);
-    dispatch_message_window_text(win, text, 0x13);
+    win->dispatch_message_window_text(text, 0x13);
     win->set_scroll_speed(timer);
     qst_message_window = win;
 }

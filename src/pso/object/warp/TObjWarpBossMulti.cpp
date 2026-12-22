@@ -341,9 +341,9 @@ void TObjWarpBoss::update_warp_dialogs() {
             i = 54;
             yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (yes_no_window != 0) {
-                initialize_option_dialog(yes_no_window,
-                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
-                                         get_window_layout_position(i), 368.0f);
+                yes_no_window->initialize_option_dialog(
+                    TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
+                    get_window_layout_position(i), 368.0f);
             }
         }
         break;

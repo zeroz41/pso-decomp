@@ -108,9 +108,6 @@ static const NJS_ARGB radar_player_slot_color_table[4] = {
     { 1.0f, 1.0f, 1.0f, 0.0f },
     { 1.0f, 0.0f, 0.0f, 1.0f },
 };
-extern "C" {
-NJS_POINT2 get_follow_marker_position(TRaderMapCore *core);
-}
 
 RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
@@ -961,11 +958,11 @@ void TRaderMapCore::update_radar_auto_discovery(s32 unused, Vec *pos) {
     }
 }
 
-NJS_POINT2 get_follow_marker_position(TRaderMapCore *core) {
+NJS_POINT2 TRaderMapCore::get_follow_marker_position() {
     NJS_POINT2 p = { 0.0f, 0.0f };
-    if (core->follow_marker >= 0) {
-        p.x = core->player_marker_records[core->follow_marker].position.x;
-        p.y = core->player_marker_records[core->follow_marker].position.z;
+    if (follow_marker >= 0) {
+        p.x = player_marker_records[follow_marker].position.x;
+        p.y = player_marker_records[follow_marker].position.z;
     }
     return p;
 }
@@ -1153,7 +1150,7 @@ void TRaderMapCore::open_free_map_view() {
     NJS_CAMERA *camera = &radar_map_view_state[1].camera;
     view_mode = RADAR_VIEW_FREE_MAP;
     {
-        NJS_POINT2 p = get_follow_marker_position(instance);
+        NJS_POINT2 p = instance->get_follow_marker_position();
         camera->px = p.x;
         camera->pz = p.y;
     }

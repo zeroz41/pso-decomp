@@ -86,7 +86,7 @@ void TWindowSubCustom::run_task() {
     case STATE_EQUIP_LIST:
         this->custom_equip->get_cursor_slot_action(&ev);
         update_customize_help_text(&ev);
-        if (is_custom_equip_cancelled(this->custom_equip)) {
+        if (this->custom_equip->is_custom_equip_cancelled()) {
             main_menu->on_submenu_closed();
             state = STATE_CLOSED;
         } else if (this->custom_equip->is_selected()) {

@@ -358,7 +358,7 @@ void TWindowSubComCard::run_task() {
         }
         if (this->message_window == NULL) {
             this->message_window = this->create();
-            hide_window(this->message_window);
+            this->message_window->hide_window();
             this->shown_message = -1;
         }
         if (this->card_list == NULL) {
@@ -1126,12 +1126,12 @@ TWindowMenu *TWindowSubComCard::create_menu() {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BLOCK_SENDER), 6,
                              STATE_OPEN_BLOCK_SENDER_MENU);
     } else {
-        add_gray_text_entry(list, get_message_text(TEXT_GAME_MESSAGES_CHOICE_SEARCH), 6,
-                            STATE_REQUEST_CHOICE_SEARCH_OPTIONS);
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), 6,
-                            STATE_REQUEST_CHOICE_SETTING_OPTIONS);
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_BLOCK_SENDER), 6,
-                            STATE_OPEN_BLOCK_SENDER_MENU);
+        list->add_gray_text_entry(get_message_text(TEXT_GAME_MESSAGES_CHOICE_SEARCH), 6,
+                                  STATE_REQUEST_CHOICE_SEARCH_OPTIONS);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), 6,
+                                  STATE_REQUEST_CHOICE_SETTING_OPTIONS);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BLOCK_SENDER), 6,
+                                  STATE_OPEN_BLOCK_SENDER_MENU);
     }
     list->set_flag70_bit10();
     list->update_layout_height(179.0f);
@@ -1159,7 +1159,7 @@ TWindowMenu *TWindowSubComCard::create_contact_menu() {
     if (get_current_floor_area() == AREA_LOBBY) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
     }
     list->set_flag70_bit10();
     list->update_layout_height(186.0f);
@@ -1183,7 +1183,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
         i++;
     } while (i < 12);
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(213.0f, 124.0f);
@@ -1206,7 +1206,7 @@ TWindowMenu *TWindowSubComCard::open_menu() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, STATE_SEARCH);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, STATE_SEARCH);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, STATE_SEARCH);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_COMMENT), 6, STATE_OPEN_VIEW_COMMENT);
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CARD_WRITE_COMMENT), 6,
@@ -1278,7 +1278,7 @@ void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
         }
     }
     if (n <= 0) {
-        add_gray_text_entry(list_window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_DATA), 6, -1);
+        list_window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_DATA), 6, -1);
     }
     list_window->update_layout_height(243.0f);
     if (sel == -1) {
@@ -1408,7 +1408,7 @@ TWindowMenu *TWindowSubComCard::create_choice_search_result_menu() {
         w->add_text_entry(e->name, 6, i);
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 124.0f);
@@ -1427,7 +1427,7 @@ TWindowMenu *TWindowSubComCard::create_menu_window() {
     if (get_current_floor_area() == AREA_LOBBY) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MEET_THE_USER), 6, STATE_MEET_USER);
     }
     list->set_flag70_bit10();
     list->update_layout_height(206.0f);
@@ -1444,8 +1444,8 @@ TWindowMenu *TWindowSubComCard::create_block_sender_menu() {
     if (init_card() != 0) {
         w->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ADD_TO_LIST), 6, STATE_OPEN_ADD_TO_LIST_MENU);
     } else {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ADD_TO_LIST), 6,
-                            STATE_OPEN_ADD_TO_LIST_MENU);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ADD_TO_LIST), 6,
+                               STATE_OPEN_ADD_TO_LIST_MENU);
     }
     w->set_flag70_bit10();
     w->update_layout_height(233.0f);
@@ -1480,7 +1480,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
         i++;
     } while (i < 12);
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -1499,7 +1499,7 @@ TWindowMenu *TWindowSubComCard::create_short_mail_list_menu() {
         w->add_text_entry(e->get_sender_name(), 7, e->get_id());
     }
     if (n <= 0) {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_MAIL), 7, 0);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_MAIL), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);

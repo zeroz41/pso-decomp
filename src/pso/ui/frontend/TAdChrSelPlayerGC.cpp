@@ -367,8 +367,8 @@ BOOL is_player_model_shown(TAdChrSelPlayerGC *player) {
     return player->state == TAdChrSelPlayerGC::STATE_SHOWN ? TRUE : FALSE;
 }
 
-void enable_spin_model(TAdChrSelPlayerGC *player) {
-    player->spin_model = 1;
+void TAdChrSelPlayerGC::enable_spin_model() {
+    spin_model = 1;
 }
 
 void TAdChrSelPlayerGC::reset_cursor() {
@@ -383,6 +383,6 @@ void TAdChrSelPlayerGC::set_cursor_index_2() {
     set_cursor_index(2);
 }
 
-void reset_animation_ticks(TAdChrSelPlayerGC *player) {
-    player->animation_ticks = 0;
+void TAdChrSelPlayerGC::reset_animation_ticks() {
+    animation_ticks = 0;
 }

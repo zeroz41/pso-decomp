@@ -394,7 +394,7 @@ void TWindowCtrlPlayer::replace_submenu(s16 id) {
 
 void TWindowCtrlPlayer::spawn_palette_slot_light(s32 kind) {
     if (action_palette != NULL) {
-        spawn_action_palette_slot_light(action_palette, kind);
+        action_palette->spawn_action_palette_slot_light(kind);
     }
 }
 

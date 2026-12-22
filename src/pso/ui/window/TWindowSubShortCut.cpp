@@ -221,7 +221,7 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     if (chat_shortcut->kind.value != CHAT_SHORTCUT_KIND_NONE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     }
     list->set_flag70_bit10();
     list->update_layout_height(205.0f);

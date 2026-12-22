@@ -338,15 +338,15 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
     }
 }
 
-void mark_unequippable_items(TWindowSubEquipKind *window) {
+void TWindowSubEquipKind::mark_unequippable_items() {
     u8 equip_buf[8];
     s16 i;
-    u8 *item = (u8 *)get_player_by_client_id(window->client_index);
+    u8 *item = (u8 *)get_player_by_client_id(client_index);
     TWindowItemIconLine *e;
     TItem *t;
     if (item != NULL) {
-        for (i = 0; i < window->entry_capacity; i++) {
-            e = static_cast<TWindowItemIconLine *>(window->get_array_entry(i));
+        for (i = 0; i < entry_capacity; i++) {
+            e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
             if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
                 if ((t = find_item_by_id(e->get_item())) != NULL &&
                     t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
