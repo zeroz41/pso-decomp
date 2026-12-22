@@ -493,11 +493,11 @@ void TWindowCtrl::handle_controller() {
     if (has_player_active_menu(local_client_id)) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0],
-                                     get_palette_button(local_client_id))) {
-        return;
+    s32 palette_button = get_palette_button(local_client_id);
+    s32 palette_button_pressed = test_pressed_buttons_packed(&controller_input_state.controllers[0], palette_button);
+    if (palette_button_pressed) {
+        advance_player_status_text_mode(local_client_id);
     }
-    advance_player_status_text_mode(local_client_id);
 }
 
 void TWindowCtrl::update_trade_window() {
