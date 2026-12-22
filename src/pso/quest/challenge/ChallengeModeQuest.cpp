@@ -11,7 +11,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/chat/ChatLogText.h"
-#include "pso/ui/chat/ChatLogLastLine.h"
 #include "pso/object/TObjTombstone.h"
 #include "pso/object/TObjChallengeRetry.h"
 #include "pso/player/TObjPlayer.h"

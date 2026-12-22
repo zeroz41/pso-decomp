@@ -35,7 +35,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/window/TWindowCheckBox.h"
 #include "pso/ui/window/WindowLayout.h"
-#include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/network/client_id.h"
@@ -575,4 +574,37 @@ void TObjCityMainWarpChallenge::close_windows() {
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
     TWindowCtrl::clear_flag();
     TWindowCtrl::unsuppress_slot(local_client_id);
+}
+
+TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    if (player != NULL) {
+        s32 current_floor = get_current_floor();
+        s32 player_floor = player->get_floor();
+        if ((player_floor == current_floor) &&
+            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+            return player;
+        }
+    }
+    return NULL;
+}
+
+s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
+    s32 r = 1;
+    s32 i;
+    TObjPlayer *p;
+    for (i = 0; i < 4; i++) {
+        p = get_player_by_client_id(i);
+        if (p != 0) {
+            if (p->get_floor() != get_current_floor() ||
+                xz_distance_squared(&p->position, &position) > this->warp_range * this->warp_range) {
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+
+s32 TObjCityMainWarp::get_phase_flag() {
+    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
 }

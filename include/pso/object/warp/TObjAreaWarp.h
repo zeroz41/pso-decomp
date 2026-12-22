@@ -19,6 +19,4 @@ struct TObjAreaWarp : public TObjWarpBase {
 
 LAYOUT_ASSERT(TObjAreaWarp_size, sizeof(TObjAreaWarp) == 0xC4);
 
-TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range);
-
 #endif

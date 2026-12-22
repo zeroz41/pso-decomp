@@ -787,11 +787,8 @@ pso/object/ending/OnlineEndingCardValue.cpp:
 	.text       start:0x8007172C end:0x80071774
 
 pso/ui/window/ChallengeRank.cpp:
-	.text       start:0x80071774 end:0x80071A9C
+	.text       start:0x80071774 end:0x80071B30
 	.sdata      start:0x805D2858 end:0x805D2860
-
-pso/quest/challenge/ChallengeClearedStages.cpp:
-	.text       start:0x80071A9C end:0x80071B30
 
 pso/quest/challenge/ChallengeStagePlayers.cpp:
 	.text       start:0x80071B30 end:0x80071DF4
@@ -1125,13 +1122,13 @@ pso/effect/particle/TParticleSpairal.cpp:
 	.sdata2     start:0x805D9528 end:0x805D9554
 
 pso/effect/particle/TParticleVacuum.cpp:
-	.text       start:0x8008B478 end:0x8008C4F4
+	.text       start:0x8008B478 end:0x8008C4BC
 	.rodata     start:0x80439540 end:0x80439568
 	.data       start:0x8048E7A8 end:0x8048E7C0
 	.sdata2     start:0x805D9558 end:0x805D9570
 
 pso/system/scene/TEnding.cpp:
-	.text       start:0x8008C4F4 end:0x8008C9FC
+	.text       start:0x8008C4BC end:0x8008C9FC
 	.rodata     start:0x80439568 end:0x804395A0
 	.data       start:0x8048E7C0 end:0x8048E840
 	.sdata      start:0x805D2950 end:0x805D2958
@@ -2206,12 +2203,12 @@ pso/weapon/TItemWpnBearCane.cpp:
 	.sdata2     start:0x805DACC8 end:0x805DACD0
 
 pso/weapon/TItemWpnBerlaCanon.cpp:
-	.text       start:0x80121CB8 end:0x80122014
+	.text       start:0x80121CB8 end:0x80122028
 	.data       start:0x804A0CB8 end:0x804A0DB0
 	.sdata2     start:0x805DACD0 end:0x805DACD8
 
 pso/weapon/TItemWpnBigHarisen.cpp:
-	.text       start:0x80122014 end:0x801221A0
+	.text       start:0x80122028 end:0x801221A0
 	.data       start:0x804A0DB0 end:0x804A0EA8
 	.sdata2     start:0x805DACD8 end:0x805DACE0
 
@@ -3964,7 +3961,7 @@ pso/object/city/CitySeasonResources.cpp:
 	.sbss       start:0x805D5B30 end:0x805D5B4C
 
 pso/object/warp/TObjLaboMapWarp.cpp:
-	.text       start:0x80185160 end:0x80186C44
+	.text       start:0x80185160 end:0x80186B00
 	.rodata     start:0x80444720 end:0x80444A28
 	.data       start:0x804B5FF8 end:0x804B6188
 	.sdata      start:0x805D32A8 end:0x805D32B8
@@ -3972,7 +3969,7 @@ pso/object/warp/TObjLaboMapWarp.cpp:
 	.sdata2     start:0x805DBC80 end:0x805DBCA8
 
 pso/object/warp/TObjCityMainWarpChallenge.cpp:
-	.text       start:0x80186C44 end:0x80187D44
+	.text       start:0x80186B00 end:0x80187D44
 	.rodata     start:0x80444A28 end:0x80444A70
 	.data       start:0x804B6188 end:0x804B61F8
 	.sdata      start:0x805D32B8 end:0x805D32BC
@@ -4843,7 +4840,7 @@ pso/system/TMemberCheck.cpp:
 	.sdata2     start:0x805DC648 end:0x805DC650
 
 pso/ui/city/THunterGuildSeqOffline.cpp:
-	.text       start:0x8021250C end:0x80213788
+	.text       start:0x8021250C end:0x80213474
 	.rodata     start:0x8044BCA0 end:0x8044BCB8
 	.data       start:0x804C96D8 end:0x804C9740
 	.bss        start:0x80513DC8 end:0x80513DE8
@@ -4852,7 +4849,7 @@ pso/ui/city/THunterGuildSeqOffline.cpp:
 	.sdata2     start:0x805DC650 end:0x805DC658
 
 pso/ui/city/THunterGuildSeqOnline.cpp:
-	.text       start:0x80213788 end:0x80214BC4
+	.text       start:0x80213474 end:0x80214BC4
 	.data       start:0x804C9740 end:0x804C9828
 	.bss        start:0x80513DE8 end:0x80513E80
 	.sbss       start:0x805D6190 end:0x805D61C0
@@ -5784,11 +5781,8 @@ pso/ui/window/TWindowMessageInfomation.cpp:
 	.sdata      start:0x805D3988 end:0x805D3990
 
 pso/ui/chat/ChatLogText.cpp:
-	.text       start:0x8026A14C end:0x8026A328
+	.text       start:0x8026A14C end:0x8026A360
 	.sbss       start:0x805D6460 end:0x805D6468
-
-pso/ui/chat/ChatLogLastLine.cpp:
-	.text       start:0x8026A328 end:0x8026A360
 
 pso/ui/window/TWindowMessageLog.cpp:
 	.text       start:0x8026A360 end:0x8026AD8C
@@ -6126,16 +6120,16 @@ pso/ui/window/TWindowTimer.cpp:
 	.sdata2     start:0x805DD878 end:0x805DD894
 
 pso/ui/window/WindowHeading.cpp:
-	.text       start:0x80288030 end:0x80288298
+	.text       start:0x80288030 end:0x80288104
 	.rodata     start:0x8044FCF0 end:0x8044FDD0
 	.data       start:0x804D2EA0 end:0x804D2F48
-	.sdata2     start:0x805DD898 end:0x805DD8A0
 
 pso/ui/window/TWindowUserSort.cpp:
-	.text       start:0x80288298 end:0x802883EC
+	.text       start:0x80288104 end:0x802883EC
 	.rodata     start:0x8044FDD0 end:0x8044FE00
 	.data       start:0x804D2F48 end:0x804D3078
 	.sdata      start:0x805D3AE0 end:0x805D3AE8
+	.sdata2     start:0x805DD898 end:0x805DD8A0
 
 pso/ui/window/TWindowMainMenu1P.cpp:
 	.text       start:0x802883EC end:0x80288940
@@ -6528,15 +6522,15 @@ pso/ui/frontend/OpeningMovie.cpp:
 	.sbss       start:0x805D6638 end:0x805D6640
 
 pso/player/TPlyCharDataInit.cpp:
-	.text       start:0x802A1440 end:0x802A15BC
+	.text       start:0x802A1440 end:0x802A16C8
+	.sdata2     start:0x805DDDF8 end:0x805DDDFC
 
 pso/ui/frontend/TAdSelectTxtGC.cpp:
-	.text       start:0x802A15BC end:0x802A19F4
+	.text       start:0x802A16C8 end:0x802A19F4
 	.rodata     start:0x804662D8 end:0x80466368
 	.data       start:0x804DCB80 end:0x804DCBD8
 	.sdata      start:0x805D3D88 end:0x805D3D90
 	.sbss       start:0x805D6640 end:0x805D6644
-	.sdata2     start:0x805DDDF8 end:0x805DDDFC
 
 pso/ui/charcreate/TChCrTag.cpp:
 	.text       start:0x802A19F4 end:0x802A1BFC
@@ -7419,10 +7413,7 @@ pso/ui/frontend/TAdLoadQuestGC.cpp:
 	.sdata      start:0x805D40B0 end:0x805D40B8
 
 pso/ui/charcreate/CharCreationTagSelect.cpp:
-	.text       start:0x80309890 end:0x803098DC
-
-pso/ui/charcreate/CharCreationTagClear.cpp:
-	.text       start:0x803098DC end:0x803098F4
+	.text       start:0x80309890 end:0x803098F4
 
 pso/ui/charcreate/TChCrTagInformationStr.cpp:
 	.text       start:0x803098F4 end:0x80309D80
@@ -8406,12 +8397,12 @@ pso/boss/olgaflow/TBoss6SwordShot.cpp:
 	.sdata2     start:0x805DFFE8 end:0x805E0018
 
 pso/boss/olgaflow/Boss6SubordinateActions.cpp:
-	.text       start:0x80356E50 end:0x80357058
+	.text       start:0x80356E50 end:0x803570E4
 	.rodata     start:0x804793B8 end:0x804793C0
 	.sdata2     start:0x805E0018 end:0x805E0028
 
 pso/effect/item/TItemEffOrgaFlowShot.cpp:
-	.text       start:0x80357058 end:0x80357734
+	.text       start:0x803570E4 end:0x80357734
 	.rodata     start:0x804793C0 end:0x804793D8
 	.data       start:0x804F1488 end:0x804F14A8
 	.sdata      start:0x805D43B0 end:0x805D43B8

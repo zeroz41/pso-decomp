@@ -19,7 +19,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
-#include "pso/enemy/TObjEnemyCustom.h"
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/model_render_state.h"
 #include "ArrayCount.h"
@@ -218,26 +217,5 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(game_subcommand *subcommand)
                 break;
             }
         }
-    }
-}
-
-void clear_6xAD_action_buffer(s8 *buf) {
-    s32 var_ctr;
-
-    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
-        *buf = -1;
-        buf += 1;
-    }
-}
-
-void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
-    G_OlgaFlowSubordinateBossActions_6xAD b;
-    s32 i;
-    if (is_local_client_floor_leader()) {
-        build_6xAD_olga_flow_subordinate_boss_actions(&b);
-        for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
-            b.actions[i] = actions[i];
-        }
-        b.send();
     }
 }
