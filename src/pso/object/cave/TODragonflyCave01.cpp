@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/object/TODragonfly.h"
 #include "pso/object/cave/TODragonflyCave01.h"
 #include "pso/system/BmlResource.h"
@@ -187,7 +188,7 @@ TODragonflyCave01::TODragonflyCave01(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.1f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = STATE_IDLE;
     bob_rate = __fmadds(0.1f, (f32)set_params[0], 1.0f);
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
