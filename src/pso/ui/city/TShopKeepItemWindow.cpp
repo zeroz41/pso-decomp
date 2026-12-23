@@ -30,7 +30,6 @@
 #include "pso/ui/window/TShopMessage.h"
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/player/PlayerCommands.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
@@ -266,7 +265,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
         if (r == 0) {
             i = this->item_list_window->get_cursor_value();
             if (store_item_in_bank(&this->entries[i].data, this->deposit_count, base) != 0) {
-                delete_item(this->player, this->entries[i].item->get_item_id(), this->deposit_count);
+                this->player->delete_item(this->entries[i].item->get_item_id(), this->deposit_count);
                 copy_bank_to_card_window(base);
                 play_sound_effect(0x52D01, 0, 0, 0);
                 this->confirm_window->close();

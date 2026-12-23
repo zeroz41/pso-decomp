@@ -161,8 +161,7 @@ void TWindowActionPalette::run_task() {
         open_tick = 0x01000000;
     }
     slot = is_player_input_active(client_index);
-    if (test_previous_buttons_packed(&controller_input_state.controllers[slot],
-                                     get_control_button_mask(client_index))) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_palette_button(client_index))) {
         help_highlight_frames = 3;
     }
     help = static_cast<TWindowItemTexture *>(get_array_entry(0));
@@ -325,7 +324,7 @@ void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
     sprite->set_sprite_uv_from_pixels(bank_panel_uv_origins[state][0], bank_panel_uv_origins[state][1]);
 }
 
-void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
+void TWindowActionPalette::spawn_action_palette_slot_light(s32 slot) {
     NJS_POINT2 pt;
     s16 kind;
     TWindowItemTexture *e;
@@ -333,38 +332,38 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     f32 hw;
     f32 s2;
     f32 hw2;
-    if (!palette->is_open_and_unblocked()) {
+    if (!is_open_and_unblocked()) {
         return;
     }
     switch (slot) {
     case ACTION_PALETTE_SLOT_A:
         kind = TWindowEffectLight::KIND_GREEN_OUTLINE;
-        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(2));
+        e = static_cast<TWindowItemTexture *>(get_array_entry(2));
         break;
     case ACTION_PALETTE_SLOT_X:
         kind = TWindowEffectLight::KIND_WHITE_OUTLINE;
-        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(4));
+        e = static_cast<TWindowItemTexture *>(get_array_entry(4));
         break;
     case ACTION_PALETTE_SLOT_B:
         kind = TWindowEffectLight::KIND_RED_OUTLINE;
-        e = static_cast<TWindowItemTexture *>(palette->get_array_entry(6));
+        e = static_cast<TWindowItemTexture *>(get_array_entry(6));
         break;
         return;
     default:
         return;
     }
     if (is_split_screen()) {
-        hw = 0.5f * palette->frame_size[0];
-        s = palette->scale.x;
-        pt.x = __fmadds(s, __fmadds(0.5f, e->w, e->x) - hw, __fmadds(hw, s, palette->frame_position[0]));
-        hw2 = 0.5f * palette->frame_size[1];
-        s2 = palette->scale.y;
-        pt.y = __fmadds(s2, __fmadds(0.5f, e->h, e->y) - hw2, __fmadds(hw2, s2, palette->frame_position[1]));
+        hw = 0.5f * frame_size[0];
+        s = scale.x;
+        pt.x = __fmadds(s, __fmadds(0.5f, e->w, e->x) - hw, __fmadds(hw, s, frame_position[0]));
+        hw2 = 0.5f * frame_size[1];
+        s2 = scale.y;
+        pt.y = __fmadds(s2, __fmadds(0.5f, e->h, e->y) - hw2, __fmadds(hw2, s2, frame_position[1]));
     } else {
-        pt.x = __fmadds(0.5f, e->w, palette->frame_position[0] + e->x);
-        pt.y = __fmadds(0.5f, e->h, palette->frame_position[1] + e->y);
+        pt.x = __fmadds(0.5f, e->w, frame_position[0] + e->x);
+        pt.y = __fmadds(0.5f, e->h, frame_position[1] + e->y);
     }
-    TWindowEffectLight::create(&pt, kind, palette->client_index);
+    TWindowEffectLight::create(&pt, kind, client_index);
 }
 
 void draw_action_palette_icon(TWindowItemTexture *icon, u16 mode, u16 slot) {
@@ -469,7 +468,7 @@ s32 get_palette_consumable_count(u16 slot, s32 client_id) {
         return -1;
     }
     const PaletteItemKind *kind = &action_palette_item_kinds[slot];
-    return find_inventory_item_id_by_code(player, 3, kind->group, kind->index);
+    return player->find_inventory_item_id_by_code(3, kind->group, kind->index);
 }
 
 // The amount of the item in palette slot `slot` of the player `client_id`

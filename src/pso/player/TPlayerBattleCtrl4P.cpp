@@ -457,10 +457,16 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
 
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
-        set_phase_state(UPDATE_REMATCH_MENU);
+    if (player == NULL) {
+        return;
     }
+    if (player->is_controls_locked()) {
+        return;
+    }
+    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
+        return;
+    }
+    set_phase_state(UPDATE_REMATCH_MENU);
 }
 
 void TPlayerBattleCtrl4P::record_battle_results_after_delay() {

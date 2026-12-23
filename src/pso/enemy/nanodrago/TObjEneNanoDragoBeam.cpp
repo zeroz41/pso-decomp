@@ -15,7 +15,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/system/BmlResource.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
@@ -156,19 +155,4 @@ int TObjMotion::is_action_passing_frame(s32 action, f32 at_frame) {
         }
     }
     return 0;
-}
-
-void TObjEneNanoDrago::load_entry_params_nanodrago(s32 i) {
-    model = nano_drago_entry_params_resource->models[i].model;
-    texlist = nano_drago_entry_params_resource->models[i].texlist;
-}
-
-void TObjEneNanoDrago::update_attack() {}
-
-f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
-    return nano_drago_movement_params->float_params[index];
-}
-
-s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
-    return nano_drago_movement_params->int_params[index];
 }

@@ -144,7 +144,7 @@ void TWindowSubComCardList::refresh_page() {
             msg = TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER);
             break;
         }
-        add_gray_text_entry((TWindowMenu *)this, msg, 4, -1);
+        add_gray_text_entry(msg, 4, -1);
     }
 }
 

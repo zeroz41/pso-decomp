@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-struct CreationInputState;
-
-void copy_creation_input_state(CreationInputState *dst, CreationInputState *src);
+int is_multi_chr_select_slot_chosen();
 
 #endif

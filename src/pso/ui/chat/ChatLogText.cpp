@@ -8,6 +8,13 @@
 #include "pso/ui/window/TWindowMessageLog.h"
 #include "ArrayCount.h"
 
+void free_chat_last_line() {
+    if (chat_last_line_buffer != NULL) {
+        scroll_win_chat_log_heap->heap_free(chat_last_line_buffer);
+        chat_last_line_buffer = NULL;
+    }
+}
+
 THeap *scroll_win_chat_log_heap;
 char *chat_last_line_buffer;
 

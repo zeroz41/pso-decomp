@@ -459,15 +459,22 @@ void TAdChrSelBSlotGC::update_corrupt() {
         state = STATE_NO_CARD;
         return;
     }
-    if ((state_frames > 10) && (format_prompt == NULL) && (get_global_slot_data() != 0)) {
-        if (TAdMultiPlyChrSelectGC::get_instance() != NULL) {
-            port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
-        } else {
-            port = 0;
-        }
-        format_prompt = get_global_slot_data()->create_message_window(1, port);
-        state = STATE_FORMAT_PROMPT;
+    if (state_frames <= 10) {
+        return;
     }
+    if (format_prompt != NULL) {
+        return;
+    }
+    if (get_global_slot_data() == 0) {
+        return;
+    }
+    if (TAdMultiPlyChrSelectGC::get_instance() != NULL) {
+        port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
+    } else {
+        port = 0;
+    }
+    format_prompt = get_global_slot_data()->create_message_window(1, port);
+    state = STATE_FORMAT_PROMPT;
 }
 
 void TAdChrSelBSlotGC::update_format_prompt() {
@@ -523,9 +530,16 @@ void TAdChrSelBSlotGC::update_not_formatted() {
         state = STATE_NO_CARD;
         return;
     }
-    if ((state_frames > 10) && (not_formatted_message == NULL) && (get_global_slot_data() != 0)) {
-        not_formatted_message = get_global_slot_data()->create_not_formatted_window(1);
+    if (state_frames <= 10) {
+        return;
     }
+    if (not_formatted_message != NULL) {
+        return;
+    }
+    if (get_global_slot_data() == 0) {
+        return;
+    }
+    not_formatted_message = get_global_slot_data()->create_not_formatted_window(1);
 }
 
 void TAdChrSelBSlotGC::update_format_confirm() {

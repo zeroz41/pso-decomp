@@ -373,8 +373,8 @@ void *TWindowSubMag::create_action_menu(s32 id) {
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth(parent, 1));
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
-        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
-                            MAG_MENU_ACTION_GIVE_ITEMS);
+        window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
+                                    MAG_MENU_ACTION_GIVE_ITEMS);
     } else {
         window->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
                                MAG_MENU_ACTION_GIVE_ITEMS);
@@ -384,8 +384,8 @@ void *TWindowSubMag::create_action_menu(s32 id) {
         window->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
                                MAG_MENU_ACTION_PHOTON_BLAST);
     } else {
-        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
-                            MAG_MENU_ACTION_PHOTON_BLAST);
+        window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
+                                    MAG_MENU_ACTION_PHOTON_BLAST);
     }
     window->set_flag70_bit10();
     window->update_layout_height(172.0f);

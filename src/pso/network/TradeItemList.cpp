@@ -634,9 +634,16 @@ void TLobby::cancel_trade_list_send() {
 }
 
 void check_flags_and_proceed() {
-    if ((trade_sub_window == NULL) && (trade_main_window == NULL) && (trade_message_controller == NULL)) {
-        cancel_trade();
+    if (trade_sub_window != NULL) {
+        return;
     }
+    if (trade_main_window != NULL) {
+        return;
+    }
+    if (trade_message_controller != NULL) {
+        return;
+    }
+    cancel_trade();
 }
 
 void cancel_trade() {

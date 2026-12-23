@@ -15,11 +15,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
-extern const char TObjDeadListWin_class_name[] = "TObjDeadListWin";
-const char *TObjDeadListWin::class_name = TObjDeadListWin_class_name;
+const char *TObjDeadListWin::class_name = "TObjDeadListWin";
 __declspec(section ".data") f32 dead_list_window_position[2] = { 210.0f, 100.0f };
-extern const char dead_list_text_prefix[] = "\tC8";
-extern const char dead_list_name_separator[] = "\n";
 
 TObjDeadListWin *TObjDeadListWin::create(TObject *parent) {
     return new TObjDeadListWin(parent);
@@ -64,11 +61,20 @@ void TObjDeadListWin::refresh_names() {
         }
     }
     me = get_player_by_client_id(local_client_id);
-    if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) &&
-        has_window_task_root() && me != NULL && !me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
-        build_dead_list_window();
-        m_phase = PHASE_UPDATE_COUNTDOWN;
+    if (get_current_floor_area() != AREA_PIONEER2_EP1 && get_current_floor_area() != AREA_PIONEER2_EP2) {
+        return;
     }
+    if (!has_window_task_root()) {
+        return;
+    }
+    if (me == NULL) {
+        return;
+    }
+    if (me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
+        return;
+    }
+    build_dead_list_window();
+    m_phase = PHASE_UPDATE_COUNTDOWN;
 }
 
 void TObjDeadListWin::update_countdown() {
@@ -97,13 +103,13 @@ void TObjDeadListWin::build_dead_list_window() {
     m_window_handle = TWindowMessage::create(get_window_layout_position(60), dead_list_window_position, 1);
     if (m_window_handle != NULL) {
         text[0] = 0;
-        strcat(text, dead_list_text_prefix);
+        strcat(text, "\tC8");
         i = 0;
         do {
             if (m_names[i].text[0] != 0) {
                 strcat(text, m_names[i].text);
                 if (i != ARRAY_COUNT(m_names) - 1)
-                    strcat(text, dead_list_name_separator);
+                    strcat(text, "\n");
             }
             i += 1;
         } while (i < ARRAY_COUNT(m_names));

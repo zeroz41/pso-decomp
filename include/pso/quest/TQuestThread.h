@@ -95,4 +95,10 @@ struct WindowPos {
     f32 y;
 };
 
+inline void TQuestThreadBoard::destroy_board() {
+    if (quest_thread_board != NULL) {
+        quest_thread_board->queue_destruction();
+    }
+}
+
 #endif

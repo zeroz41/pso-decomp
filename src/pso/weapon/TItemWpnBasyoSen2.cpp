@@ -53,14 +53,21 @@ void TItemShootBasyoSen2::hook() {
 }
 
 void TItemShootBasyoSen2::render() {
-    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
-        push_matrix();
-        begin_effect_render();
-        set_texlist(texture_list);
-        post_translate_matrix(&m_pos.x);
-        rotate_matrix_by_node_angles(&rot.x, 1);
-        draw_ginja_object(model);
-        end_effect_render();
-        pop_matrix();
+    if (!is_owner_alive()) {
+        return;
     }
+    if (model == NULL) {
+        return;
+    }
+    if (texture_list == NULL) {
+        return;
+    }
+    push_matrix();
+    begin_effect_render();
+    set_texlist(texture_list);
+    post_translate_matrix(&m_pos.x);
+    rotate_matrix_by_node_angles(&rot.x, 1);
+    draw_ginja_object(model);
+    end_effect_render();
+    pop_matrix();
 }

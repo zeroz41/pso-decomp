@@ -9,6 +9,12 @@ struct TCameraCtrl;
 
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/system/TextGroup.h"
+#include "pso/network/GuildCardRecord.h"
+#include "pso/enemy/BattleParamTables.h"
+#include "pso/ui/window/TextBuilder.h"
+#include "pso/ui/window/TWindowItemString.h"
+#include <string.h>
 
 const char *TWindowUserSort::class_name = "TWindowUserSort";
 
@@ -55,4 +61,46 @@ void TWindowUserSort::render() {
     context = draw_default_entry();
     draw_window_frame(context);
     draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
+}
+
+void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
+    TWindowItemString **parts = (TWindowItemString **)items;
+    TWindowItemString *entry_1 = parts[1];
+    TWindowItemString *entry_3 = parts[3];
+    TWindowItemString *entry_5 = parts[5];
+    TWindowItemString *entry_7 = parts[7];
+    TWindowItem *entry_6 = parts[6];
+    TWindowItemString *entry_8 = parts[8];
+    text_builder_reset();
+    text_builder_append(":");
+    text_builder_append(record->get_sub_disp_ptr());
+    entry_1->set_text_entry_string(get_shared_text_buffer(), 0x60);
+    text_builder_reset();
+    text_builder_append(":");
+    text_builder_append(record->get_ship_name());
+    entry_3->set_text_entry_string(get_shared_text_buffer(), 0x60);
+    text_builder_reset();
+    text_builder_append(":");
+    text_builder_append(get_guild_card_block_name(record));
+    entry_5->set_text_entry_string(get_shared_text_buffer(), 0x60);
+    if ((s8) * (u8 *)record->get_team_name() != 0) {
+        text_builder_reset();
+        text_builder_append(":");
+        text_builder_append(record->get_team_name());
+        entry_7->set_text_entry_string(get_shared_text_buffer(), 0x60);
+        entry_6->show();
+        entry_7->show();
+    } else {
+        entry_6->hide();
+        entry_7->hide();
+    }
+    if (strcmp((const char *)(record->get_sub_obj()), (const char *)(record->get_sub_disp_ptr())) != 0) {
+        text_builder_reset();
+        text_builder_append(record->get_sub_obj());
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAYER_CHANGED_NAME));
+        entry_8->set_text_entry_string(get_shared_text_buffer(), 0x60);
+        entry_8->show();
+        return;
+    }
+    entry_8->hide();
 }

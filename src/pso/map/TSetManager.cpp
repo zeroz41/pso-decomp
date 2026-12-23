@@ -533,19 +533,26 @@ void TLobby::init_buffers(int id, QuestChunkHeader *chunks) {
     destroy_event_data = (u8 *)find_chunk_by_id(chunks, id);
     items = find_type5_header(chunks, id);
     item_data_table_buffer = (u8 *)items;
-    if (challenge_event_source != NULL && destroy_event_data != NULL && items != NULL) {
-        challenge_enemy_buffer = static_cast<u8 *>(alloc(ChallengeEnemyBufferSize));
-        challenge_event_buffer = static_cast<SetDestroyEventRecord *>(alloc(ChallengeEventBufferSize));
-        challenge_event_count = 0;
-        challenge_action_buffer = static_cast<u8 *>(alloc(ChallengeCommandBufferSize));
-        challenge_action_size = 0;
-        build_challenge_enemy_set(id);
-        safe_free(challenge_action_buffer);
-        safe_free(challenge_event_buffer);
-        challenge_event_buffer = NULL;
-        safe_free(challenge_enemy_buffer);
-        challenge_enemy_buffer = NULL;
+    if (challenge_event_source == NULL) {
+        return;
     }
+    if (destroy_event_data == NULL) {
+        return;
+    }
+    if (items == NULL) {
+        return;
+    }
+    challenge_enemy_buffer = static_cast<u8 *>(alloc(ChallengeEnemyBufferSize));
+    challenge_event_buffer = static_cast<SetDestroyEventRecord *>(alloc(ChallengeEventBufferSize));
+    challenge_event_count = 0;
+    challenge_action_buffer = static_cast<u8 *>(alloc(ChallengeCommandBufferSize));
+    challenge_action_size = 0;
+    build_challenge_enemy_set(id);
+    safe_free(challenge_action_buffer);
+    safe_free(challenge_event_buffer);
+    challenge_event_buffer = NULL;
+    safe_free(challenge_enemy_buffer);
+    challenge_enemy_buffer = NULL;
 }
 
 void TLobby::free_boss4rock() {

@@ -11,6 +11,7 @@ class TWindowInputNumber;
 struct TWindowHelpItem;
 struct TWindowSubItemList;
 struct TObjPlayer;
+struct TItem;
 
 // The actions of the purpose menu (open_purpose_window), named after their menu texts; the menu entry values.
 enum item_purpose_action {
@@ -88,6 +89,7 @@ struct TWindowSubItem : public TObject {
     TWindowMenu *open_purpose_window(s32 item_id);
     static s32 is_usable(TObjPlayer *player);
     void add_item_purpose_actions(TWindowMenu *list, s32 item_id);
+    s32 has_armor_with_unit_slot(TItem *item);
 };
 
 LAYOUT_ASSERT(TWindowSubItem_size, sizeof(TWindowSubItem) == 0x44);

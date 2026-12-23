@@ -57,11 +57,10 @@ struct TWindowSubSymbolChatParts : public TWindowAddition {
     void draw_part_choices(WindowDrawContext *ctx);
     void draw_part_icons(WindowDrawContext *ctx);
     void show_face_parts(s32 *mirror_mode);
+    void select_symbol_chat_slot();
 };
 
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_size, sizeof(TWindowSubSymbolChatParts) == 0x90);
-
-void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts);
 
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_row_count_offset, offsetof(TWindowSubSymbolChatParts, row_count) == 0x74);
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_color_offset, offsetof(TWindowSubSymbolChatParts, color) == 0x78);

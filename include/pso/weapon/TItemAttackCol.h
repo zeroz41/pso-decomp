@@ -40,6 +40,7 @@ struct TItemAttackCol : public TItemAttackColBase {
     virtual void render();
     virtual void run_task();
     static void create(TObject *parent, WeaponEffectDescriptor *params);
+    void apply_extra_node_transform(NJS_OBJECT *node);
 };
 
 LAYOUT_ASSERT(TItemAttackCol_size, sizeof(TItemAttackCol) == 0x144);

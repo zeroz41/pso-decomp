@@ -539,7 +539,8 @@ struct DragonModelState {
     f32 params[4];
 };
 
-// The pad button its owner's card flag 2 picks: BUTTON_L when set, else BUTTON_R.
-s32 get_control_button_mask(s32 client_id);
+// The shoulder button that switches the action palette (and pages and modes in menus): BUTTON_L when the
+// player's card flag 2 is set, else BUTTON_R.
+s32 get_palette_button(s32 client_id);
 
 #endif

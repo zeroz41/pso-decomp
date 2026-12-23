@@ -53,6 +53,7 @@ struct TWindowSubCustomEquip : public TWindowBase {
     void remove_duplicate_bindings(const PaletteAction *tag);
     void toggle_action_binding(PaletteAction *tag);
     void place_bank_slot_on_ring(s32 angle, s32 index);
+    int is_custom_equip_cancelled();
 };
 
 LAYOUT_ASSERT(TWindowSubCustomEquip_size, sizeof(TWindowSubCustomEquip) == 0x70);
@@ -82,7 +83,5 @@ struct CustomEquipLayout {
     SpritePartLayoutRecord rec_16;
     SpritePartLayoutRecord rec_17;
 };
-
-int is_custom_equip_cancelled(TWindowSubCustomEquip *custom_equip);
 
 #endif

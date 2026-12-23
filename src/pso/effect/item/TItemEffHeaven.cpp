@@ -12,9 +12,16 @@
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
 void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) {
-    if (parent != NULL && target_id != NO_ENTITY_ID && attacker != NULL) {
-        new TItemEffHeaven(parent, attacker, target_id, body_index);
+    if (parent == NULL) {
+        return;
     }
+    if (target_id == NO_ENTITY_ID) {
+        return;
+    }
+    if (attacker == NULL) {
+        return;
+    }
+    new TItemEffHeaven(parent, attacker, target_id, body_index);
 }
 
 TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) : TObject(parent) {

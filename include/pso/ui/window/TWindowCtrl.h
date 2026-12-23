@@ -172,4 +172,11 @@ void destroy_com_card_window(void);
 s32 is_player_input_active(s32 client);
 void send_card_window_state();
 
+inline s32 TWindowCtrl::get_flag_bit0() {
+    if (instance == NULL) {
+        return 0;
+    }
+    return instance->flags & 1;
+}
+
 #endif

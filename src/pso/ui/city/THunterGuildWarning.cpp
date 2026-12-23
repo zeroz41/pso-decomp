@@ -313,8 +313,14 @@ void THunterGuildWarning::create_instance(hunter_guild_warning_mode_id mode) {
 }
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_split_screen_active() == 1) && (instance != NULL) &&
-        THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
-        instance->TObject::queue_destruction();
+    if (is_split_screen_active() != 1) {
+        return;
     }
+    if (instance == NULL) {
+        return;
+    }
+    if (!instance->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    instance->TObject::queue_destruction();
 }

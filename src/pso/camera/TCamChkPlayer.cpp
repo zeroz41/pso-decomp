@@ -10,12 +10,6 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 
-void TCamera::set_target_pos(Vec *pos) {
-    target.x = pos->x;
-    target.y = pos->y;
-    target.z = pos->z;
-}
-
 TCamChkPlayer::TCamChkPlayer() {
     flags = 0;
     pad = &controller_input_state.controllers[0];

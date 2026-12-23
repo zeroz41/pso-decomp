@@ -2,8 +2,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 extern "C" {
-extern const char TEnemyTaskList_class_name[] = "TEnemyTaskList";
-const char *TEnemyTaskList_name = TEnemyTaskList_class_name;
+const char *TEnemyTaskList_name = "TEnemyTaskList";
 }
 
 TEnemyTaskList::TEnemyTaskList(TObject *parent, s32 capacity) : TObject(parent) {

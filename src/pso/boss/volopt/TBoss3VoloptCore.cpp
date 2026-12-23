@@ -134,7 +134,7 @@ void TBoss3VoloptCore::init_params() {
     run_idle_action();
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     hit_cooldown = 0;
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     if (TBoss3Volopt::is_v2_mode()) {
         core_turn_angle_limit = 0xA00;
     } else {

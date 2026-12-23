@@ -602,28 +602,35 @@ void TItemMag::render_equipped() {
     s32 i;
     f32 scale;
 
-    if (owner != NULL && !test_actor_flags(0x08000000) && !is_hidden()) {
-        scaled = owner->scale_state.is_scaled();
-        scale = owner->scale_state.get_scalar();
-        push_matrix();
-        TEquippedWeaponDrawTask::save_model_render_state();
-        TEquippedWeaponDrawTask::set_fade_alpha(get_owner_alpha());
-        for (i = 0; i != 2; i++) {
-            if (children[i] != NULL && children[i]->is_growth_inactive()) {
-                child = children[i];
-                if (scaled != 0) {
-                    child->scale_owner_height(scale);
-                    child->render();
-                    child->scale_owner_height(1.0f / scale);
-                } else {
-                    child->render();
-                }
+    if (owner == NULL) {
+        return;
+    }
+    if (test_actor_flags(0x08000000)) {
+        return;
+    }
+    if (is_hidden()) {
+        return;
+    }
+    scaled = owner->scale_state.is_scaled();
+    scale = owner->scale_state.get_scalar();
+    push_matrix();
+    TEquippedWeaponDrawTask::save_model_render_state();
+    TEquippedWeaponDrawTask::set_fade_alpha(get_owner_alpha());
+    for (i = 0; i != 2; i++) {
+        if (children[i] != NULL && children[i]->is_growth_inactive()) {
+            child = children[i];
+            if (scaled != 0) {
+                child->scale_owner_height(scale);
+                child->render();
+                child->scale_owner_height(1.0f / scale);
+            } else {
+                child->render();
             }
         }
-        TEquippedWeaponDrawTask::end_fade();
-        TEquippedWeaponDrawTask::restore_model_render_state();
-        pop_matrix();
     }
+    TEquippedWeaponDrawTask::end_fade();
+    TEquippedWeaponDrawTask::restore_model_render_state();
+    pop_matrix();
 }
 
 void TItemMag::render_equipped_shadow() {
@@ -632,24 +639,31 @@ void TItemMag::render_equipped_shadow() {
     s32 i;
     f32 scale;
 
-    if (owner != NULL && !test_actor_flags(0x08000000) && !is_hidden()) {
-        scaled = owner->scale_state.is_scaled();
-        scale = owner->scale_state.get_scalar();
-        push_matrix();
-        for (i = 0; i != 2; i++) {
-            if (children[i] != NULL && children[i]->is_growth_inactive()) {
-                child = children[i];
-                if (scaled != 0) {
-                    child->scale_owner_height(scale);
-                    child->render_shadows();
-                    child->scale_owner_height(1.0f / scale);
-                } else {
-                    child->render_shadows();
-                }
+    if (owner == NULL) {
+        return;
+    }
+    if (test_actor_flags(0x08000000)) {
+        return;
+    }
+    if (is_hidden()) {
+        return;
+    }
+    scaled = owner->scale_state.is_scaled();
+    scale = owner->scale_state.get_scalar();
+    push_matrix();
+    for (i = 0; i != 2; i++) {
+        if (children[i] != NULL && children[i]->is_growth_inactive()) {
+            child = children[i];
+            if (scaled != 0) {
+                child->scale_owner_height(scale);
+                child->render_shadows();
+                child->scale_owner_height(1.0f / scale);
+            } else {
+                child->render_shadows();
             }
         }
-        pop_matrix();
     }
+    pop_matrix();
 }
 
 void TItemMag::update_owned() {

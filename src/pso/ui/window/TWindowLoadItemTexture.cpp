@@ -29,8 +29,8 @@ const char *TWindowLoadItemTexture::class_name = "TWindowLoadItemTexture";
 
 extern const f32 load_item_texture_window_extent[2] = { 160.0f, 120.0f };
 
-void enable_item_texture_frame(TWindowLoadItemTexture *window) {
-    window->frame_flags |= 1;
+void TWindowLoadItemTexture::enable_item_texture_frame() {
+    frame_flags |= 1;
 }
 
 TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *extent, s32 client)
@@ -97,7 +97,7 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     TWindowItemTexture *sprite;
 
     window = new TWindowLoadItemTexture(position, (f32 *)extent, client);
-    enable_item_texture_frame(window);
+    window->enable_item_texture_frame();
     sprite = static_cast<TWindowItemTexture *>(window->get_array_entry(0));
     sprite->x = __fmsubs(0.5f, window->target_size[0], 32.0f) - 4.0f;
     sprite->y = __fmsubs(0.5f, window->target_size[1], 32.0f) - 10.0f;

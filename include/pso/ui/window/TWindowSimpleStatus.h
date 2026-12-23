@@ -32,6 +32,9 @@ struct TWindowSimpleStatus : public TWindowBase {
     // Draws the photon blast charge ring at pos: one full ring in the colour of the
     // current hundred and the next colour over the part already charged.
     void draw_photon_blast_gauge_ring(WindowDrawContext *ctx, const NJS_POINT2 *pos, f32 charge, f32 radius);
+    // Fans a ring arc from start_angle to end_angle around center in color.
+    void draw_photon_blast_fan(NJS_POINT2 *center, WindowDrawContext *ctx, u32 color, f32 depth_offset, s32 start_angle,
+                               s32 end_angle, f32 radius);
     TWindowBase *w[5]; // child windows; the dtor closes the first four
 };
 
@@ -55,9 +58,6 @@ struct SimpleStatusWindowLayout {
 struct WindowDrawContext;
 class TWindowItemTexture;
 
-// Fans a ring arc from start_angle to end_angle around center in color.
-void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, WindowDrawContext *ctx, u32 color,
-                           f32 depth_offset, s32 start_angle, s32 end_angle, f32 radius);
 void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client);
 
 #endif

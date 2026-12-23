@@ -43,8 +43,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/TextGroup.h"
 
-s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
-
 #define BACK_PRESSED(idx)                                                                                              \
     (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
      test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))
@@ -497,8 +495,8 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
 
 void TWindowSubItem::add_meseta_purpose_actions(TWindowMenu *titled_window_menu) {
     if (get_current_floor_area() == AREA_LOBBY) {
-        add_gray_text_entry(titled_window_menu, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6,
-                            ITEM_PURPOSE_DROP_MESETA);
+        titled_window_menu->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6,
+                                                ITEM_PURPOSE_DROP_MESETA);
         return;
     }
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6,
@@ -510,8 +508,8 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
     id = ((item_id & 0xF) == 4 ? 1 : 0) + ITEM_PURPOSE_SET_TRAP;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET),
-                            6, id);
+        titled_window_menu->add_gray_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET),
+                                                6, id);
         return;
     }
     titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET), 0x26,
@@ -525,7 +523,7 @@ void TWindowSubItem::add_item_purpose_actions(TWindowMenu *list, s32 item_id) {
     if (item != 0) {
         if (item->get_usable_action_flags(2, 0) != 0) {
             if ((item->get_usable_action_flags(1, 0) != 0) || (get_current_floor_area() == AREA_LOBBY)) {
-                add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_USE), 6, ITEM_PURPOSE_USE);
+                list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_USE), 6, ITEM_PURPOSE_USE);
             } else {
                 list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_USE), 6, ITEM_PURPOSE_USE);
             }
@@ -534,8 +532,8 @@ void TWindowSubItem::add_item_purpose_actions(TWindowMenu *list, s32 item_id) {
         if (item->get_usable_action_flags(8, 0) != 0) {
             if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0) {
                 if (get_current_floor_area() == AREA_LOBBY) {
-                    add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_REMOVE), 6,
-                                        ITEM_PURPOSE_REMOVE);
+                    list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REMOVE), 6,
+                                              ITEM_PURPOSE_REMOVE);
                 } else {
                     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REMOVE), 6,
                                          ITEM_PURPOSE_REMOVE);
@@ -544,24 +542,24 @@ void TWindowSubItem::add_item_purpose_actions(TWindowMenu *list, s32 item_id) {
                 player = get_player_by_client_id(client_id);
                 if (player != NULL) {
                     if (((item->check_equip_requirements(player, &requirement) != 0) &&
-                         has_armor_with_unit_slot(this, item)) &&
+                         has_armor_with_unit_slot(item)) &&
                         (get_current_floor_area() != AREA_LOBBY)) {
                         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIP), 6,
                                              ITEM_PURPOSE_EQUIP);
                     } else {
-                        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIP), 6,
-                                            ITEM_PURPOSE_EQUIP);
+                        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIP), 6,
+                                                  ITEM_PURPOSE_EQUIP);
                     }
                 }
             }
         }
         if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0)) {
-            add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6, ITEM_PURPOSE_DROP);
+            list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6, ITEM_PURPOSE_DROP);
         } else {
             list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DROP), 6, ITEM_PURPOSE_DROP);
         }
         if (get_current_floor_area() == AREA_LOBBY) {
-            add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT), 6, ITEM_PURPOSE_SORT);
+            list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT), 6, ITEM_PURPOSE_SORT);
             return;
         }
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT), 6, ITEM_PURPOSE_SORT);
@@ -655,9 +653,9 @@ void TWindowSubItem::swap_selected_items() {
     }
 }
 
-s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
+s32 TWindowSubItem::has_armor_with_unit_slot(TItem *item) {
     TItemData d;
-    TObjPlayer *pl = get_player_by_client_id(window_sub_item->client_id);
+    TObjPlayer *pl = get_player_by_client_id(client_id);
     TItem *armor;
     if (pl == NULL) {
         return 0;

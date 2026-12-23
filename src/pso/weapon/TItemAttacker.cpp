@@ -101,11 +101,23 @@ TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, D
 }
 
 void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record) {
-    if ((parent != NULL) && (attack_record != NULL) && (position != NULL) && (attack_record->source != NO_ENTITY_ID) &&
-        (attack_record->target != NO_ENTITY_ID)) {
-        TItemAttacker::spawn_item_timer(new TItemAttacker(parent, position, frames, attack_record),
-                                        deliver_attacker_timer_hit, frames);
+    if (parent == NULL) {
+        return;
     }
+    if (attack_record == NULL) {
+        return;
+    }
+    if (position == NULL) {
+        return;
+    }
+    if (attack_record->source == NO_ENTITY_ID) {
+        return;
+    }
+    if (attack_record->target == NO_ENTITY_ID) {
+        return;
+    }
+    TItemAttacker::spawn_item_timer(new TItemAttacker(parent, position, frames, attack_record),
+                                    deliver_attacker_timer_hit, frames);
 }
 
 void TItemAttacker::deliver_delayed_weapon_hit() {

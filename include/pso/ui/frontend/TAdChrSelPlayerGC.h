@@ -40,6 +40,8 @@ public:
     void draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha);
     void draw_model_tinted_opaque(NJS_OBJECT *model, CharacterAppearanceFields *appearance);
     void init_selection_model(TAdChrSelPlayerGC_layout_mode);
+    void enable_spin_model();
+    void reset_animation_ticks();
     s32 state;         // run_task switches on it; render draws in STATE_SHOWN
     s32 pending_state; // zero for no request, otherwise the state plus one
     TAdChrSelPlayerGC_layout_mode layout_mode;
@@ -67,7 +69,5 @@ LAYOUT_ASSERT(TAdChrSelPlayerGC_status_index_offset, offsetof(TAdChrSelPlayerGC,
 // player previews take their motions from.
 void load_multi_ply_chr_select_resources(void);
 void free_multi_ply_chr_select_resources(void);
-void reset_animation_ticks(TAdChrSelPlayerGC *player);
-void enable_spin_model(TAdChrSelPlayerGC *player);
 BOOL is_player_model_shown(TAdChrSelPlayerGC *player);
 #endif

@@ -8,159 +8,6 @@
 // --- data head (folded from pso/audio/SoundBankTables.cpp) ---
 
 extern "C" {
-extern const char sound_bank_filename_player_proj[] = "player.proj";
-extern const char sound_bank_filename_player_pool[] = "player.pool";
-extern const char sound_bank_filename_player_sdir[] = "player.sdir";
-extern const char sound_bank_filename_player_samp[] = "player.samp";
-extern const char sound_bank_filename_weapon_proj[] = "weapon.proj";
-extern const char sound_bank_filename_weapon_pool[] = "weapon.pool";
-extern const char sound_bank_filename_weapon_sdir[] = "weapon.sdir";
-extern const char sound_bank_filename_weapon_samp[] = "weapon.samp";
-extern const char sound_bank_filename_technic_proj[] = "technic.proj";
-extern const char sound_bank_filename_technic_pool[] = "technic.pool";
-extern const char sound_bank_filename_technic_sdir[] = "technic.sdir";
-extern const char sound_bank_filename_technic_samp[] = "technic.samp";
-extern const char sound_bank_filename_system_proj[] = "system.proj";
-extern const char sound_bank_filename_system_pool[] = "system.pool";
-extern const char sound_bank_filename_system_sdir[] = "system.sdir";
-extern const char sound_bank_filename_system_samp[] = "system.samp";
-extern const char sound_bank_filename_a_enemy_proj[] = "a_enemy.proj";
-extern const char sound_bank_filename_a_enemy_pool[] = "a_enemy.pool";
-extern const char sound_bank_filename_a_enemy_sdir[] = "a_enemy.sdir";
-extern const char sound_bank_filename_a_enemy_samp[] = "a_enemy.samp";
-extern const char sound_bank_filename_a_env_proj[] = "a_env.proj";
-extern const char sound_bank_filename_a_env_pool[] = "a_env.pool";
-extern const char sound_bank_filename_a_env_sdir[] = "a_env.sdir";
-extern const char sound_bank_filename_a_env_samp[] = "a_env.samp";
-extern const char sound_bank_filename_b1_enemy_proj[] = "b1_enemy.proj";
-extern const char sound_bank_filename_b1_enemy_pool[] = "b1_enemy.pool";
-extern const char sound_bank_filename_b1_enemy_sdir[] = "b1_enemy.sdir";
-extern const char sound_bank_filename_b1_enemy_samp[] = "b1_enemy.samp";
-extern const char sound_bank_filename_b2_enemy_proj[] = "b2_enemy.proj";
-extern const char sound_bank_filename_b2_enemy_pool[] = "b2_enemy.pool";
-extern const char sound_bank_filename_b2_enemy_sdir[] = "b2_enemy.sdir";
-extern const char sound_bank_filename_b2_enemy_samp[] = "b2_enemy.samp";
-extern const char sound_bank_filename_b3_enemy_proj[] = "b3_enemy.proj";
-extern const char sound_bank_filename_b3_enemy_pool[] = "b3_enemy.pool";
-extern const char sound_bank_filename_b3_enemy_sdir[] = "b3_enemy.sdir";
-extern const char sound_bank_filename_b3_enemy_samp[] = "b3_enemy.samp";
-extern const char sound_bank_filename_b4_enemy_proj[] = "b4_enemy.proj";
-extern const char sound_bank_filename_b4_enemy_pool[] = "b4_enemy.pool";
-extern const char sound_bank_filename_b4_enemy_sdir[] = "b4_enemy.sdir";
-extern const char sound_bank_filename_b4_enemy_samp[] = "b4_enemy.samp";
-extern const char sound_bank_filename_b5_enemy_proj[] = "b5_enemy.proj";
-extern const char sound_bank_filename_b5_enemy_pool[] = "b5_enemy.pool";
-extern const char sound_bank_filename_b5_enemy_sdir[] = "b5_enemy.sdir";
-extern const char sound_bank_filename_b5_enemy_samp[] = "b5_enemy.samp";
-extern const char sound_bank_filename_b6_enemy_proj[] = "b6_enemy.proj";
-extern const char sound_bank_filename_b6_enemy_pool[] = "b6_enemy.pool";
-extern const char sound_bank_filename_b6_enemy_sdir[] = "b6_enemy.sdir";
-extern const char sound_bank_filename_b6_enemy_samp[] = "b6_enemy.samp";
-extern const char sound_bank_filename_b7_enemy_proj[] = "b7_enemy.proj";
-extern const char sound_bank_filename_b7_enemy_pool[] = "b7_enemy.pool";
-extern const char sound_bank_filename_b7_enemy_sdir[] = "b7_enemy.sdir";
-extern const char sound_bank_filename_b7_enemy_samp[] = "b7_enemy.samp";
-extern const char sound_bank_filename_b81_enemy_proj[] = "b81_enemy.proj";
-extern const char sound_bank_filename_b81_enemy_pool[] = "b81_enemy.pool";
-extern const char sound_bank_filename_b81_enemy_sdir[] = "b81_enemy.sdir";
-extern const char sound_bank_filename_b81_enemy_samp[] = "b81_enemy.samp";
-extern const char sound_bank_filename_b82_enemy_proj[] = "b82_enemy.proj";
-extern const char sound_bank_filename_b82_enemy_pool[] = "b82_enemy.pool";
-extern const char sound_bank_filename_b82_enemy_sdir[] = "b82_enemy.sdir";
-extern const char sound_bank_filename_b82_enemy_samp[] = "b82_enemy.samp";
-extern const char sound_bank_filename_c_enemy_proj[] = "c_enemy.proj";
-extern const char sound_bank_filename_c_enemy_pool[] = "c_enemy.pool";
-extern const char sound_bank_filename_c_enemy_sdir[] = "c_enemy.sdir";
-extern const char sound_bank_filename_c_enemy_samp[] = "c_enemy.samp";
-extern const char sound_bank_filename_c_env_proj[] = "c_env.proj";
-extern const char sound_bank_filename_c_env_pool[] = "c_env.pool";
-extern const char sound_bank_filename_c_env_sdir[] = "c_env.sdir";
-extern const char sound_bank_filename_c_env_samp[] = "c_env.samp";
-extern const char sound_bank_filename_city_proj[] = "city.proj";
-extern const char sound_bank_filename_city_pool[] = "city.pool";
-extern const char sound_bank_filename_city_sdir[] = "city.sdir";
-extern const char sound_bank_filename_city_samp[] = "city.samp";
-extern const char sound_bank_filename_d1_enemy_proj[] = "d1_enemy.proj";
-extern const char sound_bank_filename_d1_enemy_pool[] = "d1_enemy.pool";
-extern const char sound_bank_filename_d1_enemy_sdir[] = "d1_enemy.sdir";
-extern const char sound_bank_filename_d1_enemy_samp[] = "d1_enemy.samp";
-extern const char sound_bank_filename_d1_env_proj[] = "d1_env.proj";
-extern const char sound_bank_filename_d1_env_pool[] = "d1_env.pool";
-extern const char sound_bank_filename_d1_env_sdir[] = "d1_env.sdir";
-extern const char sound_bank_filename_d1_env_samp[] = "d1_env.samp";
-extern const char sound_bank_filename_d2_enemy_proj[] = "d2_enemy.proj";
-extern const char sound_bank_filename_d2_enemy_pool[] = "d2_enemy.pool";
-extern const char sound_bank_filename_d2_enemy_sdir[] = "d2_enemy.sdir";
-extern const char sound_bank_filename_d2_enemy_samp[] = "d2_enemy.samp";
-extern const char sound_bank_filename_d2_env_proj[] = "d2_env.proj";
-extern const char sound_bank_filename_d2_env_pool[] = "d2_env.pool";
-extern const char sound_bank_filename_d2_env_sdir[] = "d2_env.sdir";
-extern const char sound_bank_filename_d2_env_samp[] = "d2_env.samp";
-extern const char sound_bank_filename_f_enemy_proj[] = "f_enemy.proj";
-extern const char sound_bank_filename_f_enemy_pool[] = "f_enemy.pool";
-extern const char sound_bank_filename_f_enemy_sdir[] = "f_enemy.sdir";
-extern const char sound_bank_filename_f_enemy_samp[] = "f_enemy.samp";
-extern const char sound_bank_filename_f_env_proj[] = "f_env.proj";
-extern const char sound_bank_filename_f_env_pool[] = "f_env.pool";
-extern const char sound_bank_filename_f_env_sdir[] = "f_env.sdir";
-extern const char sound_bank_filename_f_env_samp[] = "f_env.samp";
-extern const char sound_bank_filename_j_enemy_proj[] = "j_enemy.proj";
-extern const char sound_bank_filename_j_enemy_pool[] = "j_enemy.pool";
-extern const char sound_bank_filename_j_enemy_sdir[] = "j_enemy.sdir";
-extern const char sound_bank_filename_j_enemy_samp[] = "j_enemy.samp";
-extern const char sound_bank_filename_j_env_proj[] = "j_env.proj";
-extern const char sound_bank_filename_j_env_pool[] = "j_env.pool";
-extern const char sound_bank_filename_j_env_sdir[] = "j_env.sdir";
-extern const char sound_bank_filename_j_env_samp[] = "j_env.samp";
-extern const char sound_bank_filename_m_enemy_proj[] = "m_enemy.proj";
-extern const char sound_bank_filename_m_enemy_pool[] = "m_enemy.pool";
-extern const char sound_bank_filename_m_enemy_sdir[] = "m_enemy.sdir";
-extern const char sound_bank_filename_m_enemy_samp[] = "m_enemy.samp";
-extern const char sound_bank_filename_m_env_proj[] = "m_env.proj";
-extern const char sound_bank_filename_m_env_pool[] = "m_env.pool";
-extern const char sound_bank_filename_m_env_sdir[] = "m_env.sdir";
-extern const char sound_bank_filename_m_env_samp[] = "m_env.samp";
-extern const char sound_bank_filename_nb_enemy_proj[] = "nb_enemy.proj";
-extern const char sound_bank_filename_nb_enemy_pool[] = "nb_enemy.pool";
-extern const char sound_bank_filename_nb_enemy_sdir[] = "nb_enemy.sdir";
-extern const char sound_bank_filename_nb_enemy_samp[] = "nb_enemy.samp";
-extern const char sound_bank_filename_nb_env_proj[] = "nb_env.proj";
-extern const char sound_bank_filename_nb_env_pool[] = "nb_env.pool";
-extern const char sound_bank_filename_nb_env_sdir[] = "nb_env.sdir";
-extern const char sound_bank_filename_nb_env_samp[] = "nb_env.samp";
-extern const char sound_bank_filename_t_enemy_proj[] = "t_enemy.proj";
-extern const char sound_bank_filename_t_enemy_pool[] = "t_enemy.pool";
-extern const char sound_bank_filename_t_enemy_sdir[] = "t_enemy.sdir";
-extern const char sound_bank_filename_t_enemy_samp[] = "t_enemy.samp";
-extern const char sound_bank_filename_t_env_proj[] = "t_env.proj";
-extern const char sound_bank_filename_t_env_pool[] = "t_env.pool";
-extern const char sound_bank_filename_t_env_sdir[] = "t_env.sdir";
-extern const char sound_bank_filename_t_env_samp[] = "t_env.samp";
-extern const char sound_bank_filename_v1_enemy_proj[] = "v1_enemy.proj";
-extern const char sound_bank_filename_v1_enemy_pool[] = "v1_enemy.pool";
-extern const char sound_bank_filename_v1_enemy_sdir[] = "v1_enemy.sdir";
-extern const char sound_bank_filename_v1_enemy_samp[] = "v1_enemy.samp";
-extern const char sound_bank_filename_v1_env_proj[] = "v1_env.proj";
-extern const char sound_bank_filename_v1_env_pool[] = "v1_env.pool";
-extern const char sound_bank_filename_v1_env_sdir[] = "v1_env.sdir";
-extern const char sound_bank_filename_v1_env_samp[] = "v1_env.samp";
-extern const char sound_bank_filename_v2_enemy_proj[] = "v2_enemy.proj";
-extern const char sound_bank_filename_v2_enemy_pool[] = "v2_enemy.pool";
-extern const char sound_bank_filename_v2_enemy_sdir[] = "v2_enemy.sdir";
-extern const char sound_bank_filename_v2_enemy_samp[] = "v2_enemy.samp";
-extern const char sound_bank_filename_v2_env_proj[] = "v2_env.proj";
-extern const char sound_bank_filename_v2_env_pool[] = "v2_env.pool";
-extern const char sound_bank_filename_v2_env_sdir[] = "v2_env.sdir";
-extern const char sound_bank_filename_v2_env_samp[] = "v2_env.samp";
-extern const char sound_bank_filename_w_enemy_proj[] = "w_enemy.proj";
-extern const char sound_bank_filename_w_enemy_pool[] = "w_enemy.pool";
-extern const char sound_bank_filename_w_enemy_sdir[] = "w_enemy.sdir";
-extern const char sound_bank_filename_w_enemy_samp[] = "w_enemy.samp";
-extern const char sound_bank_filename_w_env_proj[] = "w_env.proj";
-extern const char sound_bank_filename_w_env_pool[] = "w_env.pool";
-extern const char sound_bank_filename_w_env_sdir[] = "w_env.sdir";
-extern const char sound_bank_filename_w_env_samp[] = "w_env.samp";
-extern const char sound_bank_filename_noname[] = "noname";
 
 s16 sound_bank_load_list_city[] = { SOUND_BANK_CITY, -1 };
 s16 sound_bank_load_list_b1_enemy[] = { SOUND_BANK_B1_ENEMY, -1 };
@@ -188,57 +35,32 @@ u32 sound_bank_file_sizes[153] = {
 };
 
 const char *sound_bank_filenames[153] = {
-    sound_bank_filename_player_proj,    sound_bank_filename_player_pool,    sound_bank_filename_player_sdir,
-    sound_bank_filename_player_samp,    sound_bank_filename_weapon_proj,    sound_bank_filename_weapon_pool,
-    sound_bank_filename_weapon_sdir,    sound_bank_filename_weapon_samp,    sound_bank_filename_technic_proj,
-    sound_bank_filename_technic_pool,   sound_bank_filename_technic_sdir,   sound_bank_filename_technic_samp,
-    sound_bank_filename_system_proj,    sound_bank_filename_system_pool,    sound_bank_filename_system_sdir,
-    sound_bank_filename_system_samp,    sound_bank_filename_a_enemy_proj,   sound_bank_filename_a_enemy_pool,
-    sound_bank_filename_a_enemy_sdir,   sound_bank_filename_a_enemy_samp,   sound_bank_filename_a_env_proj,
-    sound_bank_filename_a_env_pool,     sound_bank_filename_a_env_sdir,     sound_bank_filename_a_env_samp,
-    sound_bank_filename_b1_enemy_proj,  sound_bank_filename_b1_enemy_pool,  sound_bank_filename_b1_enemy_sdir,
-    sound_bank_filename_b1_enemy_samp,  sound_bank_filename_b2_enemy_proj,  sound_bank_filename_b2_enemy_pool,
-    sound_bank_filename_b2_enemy_sdir,  sound_bank_filename_b2_enemy_samp,  sound_bank_filename_b3_enemy_proj,
-    sound_bank_filename_b3_enemy_pool,  sound_bank_filename_b3_enemy_sdir,  sound_bank_filename_b3_enemy_samp,
-    sound_bank_filename_b4_enemy_proj,  sound_bank_filename_b4_enemy_pool,  sound_bank_filename_b4_enemy_sdir,
-    sound_bank_filename_b4_enemy_samp,  sound_bank_filename_b5_enemy_proj,  sound_bank_filename_b5_enemy_pool,
-    sound_bank_filename_b5_enemy_sdir,  sound_bank_filename_b5_enemy_samp,  sound_bank_filename_b6_enemy_proj,
-    sound_bank_filename_b6_enemy_pool,  sound_bank_filename_b6_enemy_sdir,  sound_bank_filename_b6_enemy_samp,
-    sound_bank_filename_b7_enemy_proj,  sound_bank_filename_b7_enemy_pool,  sound_bank_filename_b7_enemy_sdir,
-    sound_bank_filename_b7_enemy_samp,  sound_bank_filename_b81_enemy_proj, sound_bank_filename_b81_enemy_pool,
-    sound_bank_filename_b81_enemy_sdir, sound_bank_filename_b81_enemy_samp, sound_bank_filename_b82_enemy_proj,
-    sound_bank_filename_b82_enemy_pool, sound_bank_filename_b82_enemy_sdir, sound_bank_filename_b82_enemy_samp,
-    sound_bank_filename_c_enemy_proj,   sound_bank_filename_c_enemy_pool,   sound_bank_filename_c_enemy_sdir,
-    sound_bank_filename_c_enemy_samp,   sound_bank_filename_c_env_proj,     sound_bank_filename_c_env_pool,
-    sound_bank_filename_c_env_sdir,     sound_bank_filename_c_env_samp,     sound_bank_filename_city_proj,
-    sound_bank_filename_city_pool,      sound_bank_filename_city_sdir,      sound_bank_filename_city_samp,
-    sound_bank_filename_d1_enemy_proj,  sound_bank_filename_d1_enemy_pool,  sound_bank_filename_d1_enemy_sdir,
-    sound_bank_filename_d1_enemy_samp,  sound_bank_filename_d1_env_proj,    sound_bank_filename_d1_env_pool,
-    sound_bank_filename_d1_env_sdir,    sound_bank_filename_d1_env_samp,    sound_bank_filename_d2_enemy_proj,
-    sound_bank_filename_d2_enemy_pool,  sound_bank_filename_d2_enemy_sdir,  sound_bank_filename_d2_enemy_samp,
-    sound_bank_filename_d2_env_proj,    sound_bank_filename_d2_env_pool,    sound_bank_filename_d2_env_sdir,
-    sound_bank_filename_d2_env_samp,    sound_bank_filename_f_enemy_proj,   sound_bank_filename_f_enemy_pool,
-    sound_bank_filename_f_enemy_sdir,   sound_bank_filename_f_enemy_samp,   sound_bank_filename_f_env_proj,
-    sound_bank_filename_f_env_pool,     sound_bank_filename_f_env_sdir,     sound_bank_filename_f_env_samp,
-    sound_bank_filename_j_enemy_proj,   sound_bank_filename_j_enemy_pool,   sound_bank_filename_j_enemy_sdir,
-    sound_bank_filename_j_enemy_samp,   sound_bank_filename_j_env_proj,     sound_bank_filename_j_env_pool,
-    sound_bank_filename_j_env_sdir,     sound_bank_filename_j_env_samp,     sound_bank_filename_m_enemy_proj,
-    sound_bank_filename_m_enemy_pool,   sound_bank_filename_m_enemy_sdir,   sound_bank_filename_m_enemy_samp,
-    sound_bank_filename_m_env_proj,     sound_bank_filename_m_env_pool,     sound_bank_filename_m_env_sdir,
-    sound_bank_filename_m_env_samp,     sound_bank_filename_nb_enemy_proj,  sound_bank_filename_nb_enemy_pool,
-    sound_bank_filename_nb_enemy_sdir,  sound_bank_filename_nb_enemy_samp,  sound_bank_filename_nb_env_proj,
-    sound_bank_filename_nb_env_pool,    sound_bank_filename_nb_env_sdir,    sound_bank_filename_nb_env_samp,
-    sound_bank_filename_t_enemy_proj,   sound_bank_filename_t_enemy_pool,   sound_bank_filename_t_enemy_sdir,
-    sound_bank_filename_t_enemy_samp,   sound_bank_filename_t_env_proj,     sound_bank_filename_t_env_pool,
-    sound_bank_filename_t_env_sdir,     sound_bank_filename_t_env_samp,     sound_bank_filename_v1_enemy_proj,
-    sound_bank_filename_v1_enemy_pool,  sound_bank_filename_v1_enemy_sdir,  sound_bank_filename_v1_enemy_samp,
-    sound_bank_filename_v1_env_proj,    sound_bank_filename_v1_env_pool,    sound_bank_filename_v1_env_sdir,
-    sound_bank_filename_v1_env_samp,    sound_bank_filename_v2_enemy_proj,  sound_bank_filename_v2_enemy_pool,
-    sound_bank_filename_v2_enemy_sdir,  sound_bank_filename_v2_enemy_samp,  sound_bank_filename_v2_env_proj,
-    sound_bank_filename_v2_env_pool,    sound_bank_filename_v2_env_sdir,    sound_bank_filename_v2_env_samp,
-    sound_bank_filename_w_enemy_proj,   sound_bank_filename_w_enemy_pool,   sound_bank_filename_w_enemy_sdir,
-    sound_bank_filename_w_enemy_samp,   sound_bank_filename_w_env_proj,     sound_bank_filename_w_env_pool,
-    sound_bank_filename_w_env_sdir,     sound_bank_filename_w_env_samp,     sound_bank_filename_noname,
+    "player.proj",    "player.pool",    "player.sdir",    "player.samp",    "weapon.proj",    "weapon.pool",
+    "weapon.sdir",    "weapon.samp",    "technic.proj",   "technic.pool",   "technic.sdir",   "technic.samp",
+    "system.proj",    "system.pool",    "system.sdir",    "system.samp",    "a_enemy.proj",   "a_enemy.pool",
+    "a_enemy.sdir",   "a_enemy.samp",   "a_env.proj",     "a_env.pool",     "a_env.sdir",     "a_env.samp",
+    "b1_enemy.proj",  "b1_enemy.pool",  "b1_enemy.sdir",  "b1_enemy.samp",  "b2_enemy.proj",  "b2_enemy.pool",
+    "b2_enemy.sdir",  "b2_enemy.samp",  "b3_enemy.proj",  "b3_enemy.pool",  "b3_enemy.sdir",  "b3_enemy.samp",
+    "b4_enemy.proj",  "b4_enemy.pool",  "b4_enemy.sdir",  "b4_enemy.samp",  "b5_enemy.proj",  "b5_enemy.pool",
+    "b5_enemy.sdir",  "b5_enemy.samp",  "b6_enemy.proj",  "b6_enemy.pool",  "b6_enemy.sdir",  "b6_enemy.samp",
+    "b7_enemy.proj",  "b7_enemy.pool",  "b7_enemy.sdir",  "b7_enemy.samp",  "b81_enemy.proj", "b81_enemy.pool",
+    "b81_enemy.sdir", "b81_enemy.samp", "b82_enemy.proj", "b82_enemy.pool", "b82_enemy.sdir", "b82_enemy.samp",
+    "c_enemy.proj",   "c_enemy.pool",   "c_enemy.sdir",   "c_enemy.samp",   "c_env.proj",     "c_env.pool",
+    "c_env.sdir",     "c_env.samp",     "city.proj",      "city.pool",      "city.sdir",      "city.samp",
+    "d1_enemy.proj",  "d1_enemy.pool",  "d1_enemy.sdir",  "d1_enemy.samp",  "d1_env.proj",    "d1_env.pool",
+    "d1_env.sdir",    "d1_env.samp",    "d2_enemy.proj",  "d2_enemy.pool",  "d2_enemy.sdir",  "d2_enemy.samp",
+    "d2_env.proj",    "d2_env.pool",    "d2_env.sdir",    "d2_env.samp",    "f_enemy.proj",   "f_enemy.pool",
+    "f_enemy.sdir",   "f_enemy.samp",   "f_env.proj",     "f_env.pool",     "f_env.sdir",     "f_env.samp",
+    "j_enemy.proj",   "j_enemy.pool",   "j_enemy.sdir",   "j_enemy.samp",   "j_env.proj",     "j_env.pool",
+    "j_env.sdir",     "j_env.samp",     "m_enemy.proj",   "m_enemy.pool",   "m_enemy.sdir",   "m_enemy.samp",
+    "m_env.proj",     "m_env.pool",     "m_env.sdir",     "m_env.samp",     "nb_enemy.proj",  "nb_enemy.pool",
+    "nb_enemy.sdir",  "nb_enemy.samp",  "nb_env.proj",    "nb_env.pool",    "nb_env.sdir",    "nb_env.samp",
+    "t_enemy.proj",   "t_enemy.pool",   "t_enemy.sdir",   "t_enemy.samp",   "t_env.proj",     "t_env.pool",
+    "t_env.sdir",     "t_env.samp",     "v1_enemy.proj",  "v1_enemy.pool",  "v1_enemy.sdir",  "v1_enemy.samp",
+    "v1_env.proj",    "v1_env.pool",    "v1_env.sdir",    "v1_env.samp",    "v2_enemy.proj",  "v2_enemy.pool",
+    "v2_enemy.sdir",  "v2_enemy.samp",  "v2_env.proj",    "v2_env.pool",    "v2_env.sdir",    "v2_env.samp",
+    "w_enemy.proj",   "w_enemy.pool",   "w_enemy.sdir",   "w_enemy.samp",   "w_env.proj",     "w_env.pool",
+    "w_env.sdir",     "w_env.samp",     "noname",
 };
 
 u16 sound_bank_file_crc16[152] = {
@@ -771,47 +593,54 @@ void TSeSound::update_sound_bank_load() {
             }
         }
     }
-    if (errors == 0 && active != 0 && active == done) {
-        for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
-            if (bank_file_handles[j] != NULL) {
-                ADXF_Close(bank_file_handles[j]);
-                bank_file_handles[j] = NULL;
-            }
+    if (errors != 0) {
+        return;
+    }
+    if (active == 0) {
+        return;
+    }
+    if (active != done) {
+        return;
+    }
+    for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
+        if (bank_file_handles[j] != NULL) {
+            ADXF_Close(bank_file_handles[j]);
+            bank_file_handles[j] = NULL;
         }
-        clear_player_slot_tables(-1);
-        id = route[route_pos];
-        for (i = 0; i < 4; i++) {
-            file = ents[id].file_index[i];
-            crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
-            if (crc != sound_bank_file_crc16[file]) {
-                return;
-            }
-        }
-        sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
-                     musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
-        stack[depth + 1] = id;
-        depth++;
-        if (ents[id].file_data[3] != 0) {
-            xfree(ents[id].file_data[3]);
-            ents[id].file_data[3] = 0;
-        }
-        route_pos++;
-        if (route[route_pos] >= 0) {
-            LoadBankAFS(route[route_pos]);
+    }
+    clear_player_slot_tables(-1);
+    id = route[route_pos];
+    for (i = 0; i < 4; i++) {
+        file = ents[id].file_index[i];
+        crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
+        if (crc != sound_bank_file_crc16[file]) {
             return;
         }
-        group_state = next_group_state;
-        route = NULL;
-        route_pos = -1;
-        load_state = SOUND_LOAD_READY;
     }
+    sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
+                 musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
+    stack[depth + 1] = id;
+    depth++;
+    if (ents[id].file_data[3] != 0) {
+        xfree(ents[id].file_data[3]);
+        ents[id].file_data[3] = 0;
+    }
+    route_pos++;
+    if (route[route_pos] >= 0) {
+        LoadBankAFS(route[route_pos]);
+        return;
+    }
+    group_state = next_group_state;
+    route = NULL;
+    route_pos = -1;
+    load_state = SOUND_LOAD_READY;
 }
 
 s32 TSeSound::is_ready() {
     return (u8)(load_state == SOUND_LOAD_READY);
 }
 
-s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index) {
+s32 TSeSound::resolve_sound_effect_bank(s32 kind, s32 bank, s32 index) {
     s32 result = -1;
     SoundEffectRange *r = NULL;
     switch (kind) {
@@ -824,18 +653,18 @@ s32 resolve_sound_effect_bank(TSeSound *owner, s32 kind, s32 bank, s32 index) {
             r = sound_effect_group_ranges[bank];
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_enemy_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_enemy_ranges[group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENV:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_env_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_env_ranges[group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY_EXTRA:
-            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                r = sound_effect_area_enemy_extra_ranges[owner->group_state];
+            if (group_state >= 0 && group_state < SOUND_ROUTE_COUNT) {
+                r = sound_effect_area_enemy_extra_ranges[group_state];
             }
             break;
         }

@@ -89,70 +89,84 @@ void TItemEffectWeapon::render_trail() {
 }
 
 void TItemEffectWeapon::push_trail_entry(const f32 *first, const f32 *second) {
-    if (vertices != NULL && first != NULL && second != NULL) {
-        if (vertex_count == 32) {
-            vertex_count -= 2;
-        }
-        s32 count = vertex_count;
-        if (count != 0) {
-            TrailStripVertex *buffer = vertices;
-            memcpy(buffer + 2, buffer, count * sizeof(TrailStripVertex));
-        }
-        vertices[0].x = second[0];
-        vertices[0].y = second[1];
-        vertices[0].z = second[2];
-        vertices[0].color = color;
-        vertices[1].x = first[0];
-        vertices[1].y = first[1];
-        vertices[1].z = first[2];
-        vertices[1].color = color & 0x4FFFFFFF;
-        vertex_count += 2;
+    if (vertices == NULL) {
+        return;
     }
+    if (first == NULL) {
+        return;
+    }
+    if (second == NULL) {
+        return;
+    }
+    if (vertex_count == 32) {
+        vertex_count -= 2;
+    }
+    s32 count = vertex_count;
+    if (count != 0) {
+        TrailStripVertex *buffer = vertices;
+        memcpy(buffer + 2, buffer, count * sizeof(TrailStripVertex));
+    }
+    vertices[0].x = second[0];
+    vertices[0].y = second[1];
+    vertices[0].z = second[2];
+    vertices[0].color = color;
+    vertices[1].x = first[0];
+    vertices[1].y = first[1];
+    vertices[1].z = first[2];
+    vertices[1].color = color & 0x4FFFFFFF;
+    vertex_count += 2;
 }
 
 void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *second) {
-    if (vertices != NULL && first != NULL && second != NULL) {
-        if (vertex_count != 0) {
-            TrailStripVertex *prev = vertices;
-            f32 base[3];
-            f32 tip[3];
-            f32 dir[3];
-            f32 base_x = prev[1].x;
-            f32 base_y = prev[1].y;
-            f32 base_z = prev[1].z;
-            f32 tip_x = prev[0].x;
-            f32 tip_y = prev[0].y;
-            f32 tip_z = prev[0].z;
-            f32 tip_dx = (second[0] - tip_x) / 2.0f;
-            f32 tip_dy = (second[1] - tip_y) / 2.0f;
-            f32 tip_dz = (second[2] - tip_z) / 2.0f;
-            f32 base_dx = (first[0] - base_x) / 2.0f;
-            f32 base_dy = (first[1] - base_y) / 2.0f;
-            f32 base_dz = (first[2] - base_z) / 2.0f;
-            f32 length = xyz_distance((Vec *)first, (Vec *)second);
-            s32 i;
-            for (i = 1; i < 2; i++) {
-                base[0] = __fmadds(base_dx, i, base_x);
-                base[1] = __fmadds(base_dy, i, base_y);
-                base[2] = __fmadds(base_dz, i, base_z);
-                tip[0] = __fmadds(tip_dx, i, tip_x);
-                tip[1] = __fmadds(tip_dy, i, tip_y);
-                tip[2] = __fmadds(tip_dz, i, tip_z);
-                dir[0] = tip[0] - base[0];
-                dir[1] = tip[1] - base[1];
-                dir[2] = tip[2] - base[2];
-                normalize_vector((Vec *)dir);
-                base[0] = __fmadds(0.01f, dir[0], base[0]);
-                base[1] = __fmadds(0.01f, dir[1], base[1]);
-                base[2] = __fmadds(0.01f, dir[2], base[2]);
-                tip[0] = __fmadds(dir[0], length, base[0]);
-                tip[1] = __fmadds(dir[1], length, base[1]);
-                tip[2] = __fmadds(dir[2], length, base[2]);
-                push_trail_entry(base, tip);
-            }
-        }
-        push_trail_entry(first, second);
+    if (vertices == NULL) {
+        return;
     }
+    if (first == NULL) {
+        return;
+    }
+    if (second == NULL) {
+        return;
+    }
+    if (vertex_count != 0) {
+        TrailStripVertex *prev = vertices;
+        f32 base[3];
+        f32 tip[3];
+        f32 dir[3];
+        f32 base_x = prev[1].x;
+        f32 base_y = prev[1].y;
+        f32 base_z = prev[1].z;
+        f32 tip_x = prev[0].x;
+        f32 tip_y = prev[0].y;
+        f32 tip_z = prev[0].z;
+        f32 tip_dx = (second[0] - tip_x) / 2.0f;
+        f32 tip_dy = (second[1] - tip_y) / 2.0f;
+        f32 tip_dz = (second[2] - tip_z) / 2.0f;
+        f32 base_dx = (first[0] - base_x) / 2.0f;
+        f32 base_dy = (first[1] - base_y) / 2.0f;
+        f32 base_dz = (first[2] - base_z) / 2.0f;
+        f32 length = xyz_distance((Vec *)first, (Vec *)second);
+        s32 i;
+        for (i = 1; i < 2; i++) {
+            base[0] = __fmadds(base_dx, i, base_x);
+            base[1] = __fmadds(base_dy, i, base_y);
+            base[2] = __fmadds(base_dz, i, base_z);
+            tip[0] = __fmadds(tip_dx, i, tip_x);
+            tip[1] = __fmadds(tip_dy, i, tip_y);
+            tip[2] = __fmadds(tip_dz, i, tip_z);
+            dir[0] = tip[0] - base[0];
+            dir[1] = tip[1] - base[1];
+            dir[2] = tip[2] - base[2];
+            normalize_vector((Vec *)dir);
+            base[0] = __fmadds(0.01f, dir[0], base[0]);
+            base[1] = __fmadds(0.01f, dir[1], base[1]);
+            base[2] = __fmadds(0.01f, dir[2], base[2]);
+            tip[0] = __fmadds(dir[0], length, base[0]);
+            tip[1] = __fmadds(dir[1], length, base[1]);
+            tip[2] = __fmadds(dir[2], length, base[2]);
+            push_trail_entry(base, tip);
+        }
+    }
+    push_trail_entry(first, second);
 }
 
 void TItemEffectWeapon::run_task() {

@@ -178,23 +178,33 @@ void TItemProShield::request_equipped_model() {
 }
 
 void TItemProShield::draw_at_joint(s32 joint) {
-    if ((item_model != NULL) && (owner != NULL) && !test_actor_flags(0x08000000) && !is_hidden()) {
-        push_matrix_from(owner->get_joint_matrix(joint));
-        TEquippedWeaponDrawTask::save_model_render_state();
-        model_render_flags &= ~0x10;
-        TEquippedWeaponDrawTask::set_fade_alpha(get_owner_alpha());
-        if (shield_flags & SHIELD_FLAG_EFFECT_RENDER) {
-            ::begin_effect_render();
-        }
-        set_texlist(texlist);
-        draw_ginja_object(item_model);
-        if (shield_flags & SHIELD_FLAG_EFFECT_RENDER) {
-            ::end_effect_render();
-        }
-        TEquippedWeaponDrawTask::end_fade();
-        TEquippedWeaponDrawTask::restore_model_render_state();
-        pop_matrix();
+    if (item_model == NULL) {
+        return;
     }
+    if (owner == NULL) {
+        return;
+    }
+    if (test_actor_flags(0x08000000)) {
+        return;
+    }
+    if (is_hidden()) {
+        return;
+    }
+    push_matrix_from(owner->get_joint_matrix(joint));
+    TEquippedWeaponDrawTask::save_model_render_state();
+    model_render_flags &= ~0x10;
+    TEquippedWeaponDrawTask::set_fade_alpha(get_owner_alpha());
+    if (shield_flags & SHIELD_FLAG_EFFECT_RENDER) {
+        ::begin_effect_render();
+    }
+    set_texlist(texlist);
+    draw_ginja_object(item_model);
+    if (shield_flags & SHIELD_FLAG_EFFECT_RENDER) {
+        ::end_effect_render();
+    }
+    TEquippedWeaponDrawTask::end_fade();
+    TEquippedWeaponDrawTask::restore_model_render_state();
+    pop_matrix();
 }
 
 void TItemProShield::render_equipped() {

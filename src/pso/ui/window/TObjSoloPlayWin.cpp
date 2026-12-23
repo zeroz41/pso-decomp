@@ -15,8 +15,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 
-extern const char TObjSoloPlayWin_class_name[] = "TObjSoloPlayWin";
-const char *TObjSoloPlayWin::class_name = TObjSoloPlayWin_class_name;
+const char *TObjSoloPlayWin::class_name = "TObjSoloPlayWin";
 __declspec(section ".data") float solo_play_result_window_extent[2] = { 240.0f, 180.0f };
 
 TObjSoloPlayWin *TObjSoloPlayWin::create(TObject *parent) {
@@ -43,11 +42,18 @@ void TObjSoloPlayWin::run_task() {
 }
 
 void TObjSoloPlayWin::start_win_timer() {
-    if (m_result_window == 0 && can_start_win_timer() && has_at_most_one_player()) {
-        open_result_window();
-        m_countdown = 300;
-        m_state = STATE_UPDATE_CLOSE_TIMER;
+    if (m_result_window != 0) {
+        return;
     }
+    if (!can_start_win_timer()) {
+        return;
+    }
+    if (!has_at_most_one_player()) {
+        return;
+    }
+    open_result_window();
+    m_countdown = 300;
+    m_state = STATE_UPDATE_CLOSE_TIMER;
 }
 
 void TObjSoloPlayWin::update_close_timer() {

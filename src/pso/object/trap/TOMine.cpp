@@ -407,12 +407,18 @@ void TOMine::set_armed() {
 
 void TOMine::update_trigger() {
     QuestObjectEntry saved;
-    if ((this->entity_id >= FIRST_OBJECT_ID) && (this->set_entry != NULL) &&
-        (access_object_saved_state(&saved, 1) != 0)) {
-        this->mode = MODE_TRIGGERED;
-        saved.flags = this->mode;
-        send_object_state_update(&saved);
+    if (this->entity_id < FIRST_OBJECT_ID) {
+        return;
     }
+    if (this->set_entry == NULL) {
+        return;
+    }
+    if (access_object_saved_state(&saved, 1) == 0) {
+        return;
+    }
+    this->mode = MODE_TRIGGERED;
+    saved.flags = this->mode;
+    send_object_state_update(&saved);
 }
 
 f32 TOMine::receive_direct_attack(TObjBase *player, DirectAttackPayload payload, CollisionBody *, s32, s32) {

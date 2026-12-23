@@ -29,25 +29,13 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
-#include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/audio/SoundRequests.h"
-#include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/audio/MusicControl.h"
 #include "AngleUnits.h"
 
 static const Angle3 vacuum_particle_zero_angles = { 0, 0, 0 };
-
-// Queues object's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the audio streams stopped.
-void destroy_keyboard_objects(TObject *fade) {
-    fade->queue_destruction();
-    set_queued_main_phase(MAIN_PHASE_TITLE);
-    request_main_phase(MAIN_PHASE_CHAR_SELECT);
-    stop_audio_streams();
-    stop_cue_stream();
-}
 
 TParticleVacuum::TParticleVacuum(ParticleParam *entry, Vec *position, TObject *parent)
     : TParticleBehaiv(entry, parent) {

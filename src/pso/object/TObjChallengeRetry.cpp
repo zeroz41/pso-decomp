@@ -124,12 +124,18 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     TObjPlayer *player;
     play_default_effect();
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
-        send_45_and_close_windows();
-        show_ctrl_and_play_effect();
-        this->state = STATE_RETRY_MENU;
+    if (player == NULL) {
+        return;
     }
+    if (player->is_controls_locked()) {
+        return;
+    }
+    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        return;
+    }
+    send_45_and_close_windows();
+    show_ctrl_and_play_effect();
+    this->state = STATE_RETRY_MENU;
 }
 
 void TObjChallengeRetry::update_challenge_retry() {

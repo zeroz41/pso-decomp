@@ -10,8 +10,7 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 
-extern const char TObjWarnChime_class_name[] = "TObjWarnChime";
-const char *TObjWarnChime_name = TObjWarnChime_class_name;
+const char *TObjWarnChime_name = "TObjWarnChime";
 
 s16 TObjAction::get_hpmax() {
     return hpmax;

@@ -68,61 +68,45 @@ struct NJS_OBJECT;
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 
-static const char gibbles_model_name[] = "gibb_body.nj";
-static const char gibbles_attack_motion_name[] = "attack_gibb_body.njm";
-static const char gibbles_damage_motion_name[] = "damage_gibb_body.njm";
-static const char gibbles_dead_motion_name[] = "dead_gibb_body.njm";
-static const char gibbles_guard_motion_name[] = "guard_gibb_body.njm";
-static const char gibbles_jump_motion_name[] = "jump_gibb_body.njm";
-static const char gibbles_ready_motion_name[] = "kamae_gibb_body.njm";
-static const char gibbles_landing_motion_name[] = "landing_gibb_body.njm";
-static const char gibbles_punch_motion_name[] = "punch_gibb_body.njm";
-static const char gibbles_wait_motion_name[] = "wait_gibb_body.njm";
-static const char gibbles_walk_motion_name[] = "walk_gibb_body.njm";
-static const char gibbles_archive_name[] = "bm_ene_gibbles.bml";
-static const char gibbles_low_detail_model_name[] = "lo_gibb_body.nj";
-static const char gibbles_low_detail_archive_name[] = "bm_ene_gibbles_low.bml";
-static const char gibbles_class_name_string[] = "TObjEneGibbles";
-
 __declspec(section ".data") const char *gibbles_model_filenames[2] = {
-    gibbles_model_name,
+    "gibb_body.nj",
     NULL,
 };
 const char *gibbles_motion_names_and_resource_descriptor[11] = {
-    gibbles_attack_motion_name,
-    gibbles_damage_motion_name,
-    gibbles_dead_motion_name,
-    gibbles_guard_motion_name,
-    gibbles_jump_motion_name,
-    gibbles_ready_motion_name,
-    gibbles_landing_motion_name,
-    gibbles_punch_motion_name,
-    gibbles_wait_motion_name,
-    gibbles_walk_motion_name,
+    "attack_gibb_body.njm",
+    "damage_gibb_body.njm",
+    "dead_gibb_body.njm",
+    "guard_gibb_body.njm",
+    "jump_gibb_body.njm",
+    "kamae_gibb_body.njm",
+    "landing_gibb_body.njm",
+    "punch_gibb_body.njm",
+    "wait_gibb_body.njm",
+    "walk_gibb_body.njm",
     NULL,
 };
 BmlResourceDescriptor bm_ene_gibbles_resource_descriptor = {
-    gibbles_archive_name, gibbles_model_filenames, gibbles_motion_names_and_resource_descriptor, 1, 10,
+    "bm_ene_gibbles.bml", gibbles_model_filenames, gibbles_motion_names_and_resource_descriptor, 1, 10,
 };
 __declspec(section ".data") const char *bm_ene_gibbles_low_model_names[2] = {
-    gibbles_low_detail_model_name,
+    "lo_gibb_body.nj",
     NULL,
 };
 const char *gibbles_motion_name_table[11] = {
-    gibbles_attack_motion_name,
-    gibbles_damage_motion_name,
-    gibbles_dead_motion_name,
-    gibbles_guard_motion_name,
-    gibbles_jump_motion_name,
-    gibbles_ready_motion_name,
-    gibbles_landing_motion_name,
-    gibbles_punch_motion_name,
-    gibbles_wait_motion_name,
-    gibbles_walk_motion_name,
+    "attack_gibb_body.njm",
+    "damage_gibb_body.njm",
+    "dead_gibb_body.njm",
+    "guard_gibb_body.njm",
+    "jump_gibb_body.njm",
+    "kamae_gibb_body.njm",
+    "landing_gibb_body.njm",
+    "punch_gibb_body.njm",
+    "wait_gibb_body.njm",
+    "walk_gibb_body.njm",
     NULL,
 };
 BmlResourceDescriptor bm_ene_gibbles_low_resource_descriptor = {
-    gibbles_low_detail_archive_name, bm_ene_gibbles_low_model_names, gibbles_motion_name_table, 1, 10,
+    "bm_ene_gibbles_low.bml", bm_ene_gibbles_low_model_names, gibbles_motion_name_table, 1, 10,
 };
 // actions/action_count hold gibbles_action_table and its 10 entries (same layout as GeeAnimationBinding)
 TObjMotionAction gibbles_action_table[10] = {
@@ -132,7 +116,7 @@ TObjMotionAction gibbles_action_table[10] = {
     { MOTION_MODE_LOOP, 0, 6, 0.7f, 0x4 },  { MOTION_MODE_LOOP, 0, 3, 0.8f, 0x20 },
     { MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x8 }, { MOTION_MODE_ONCE, 0, 2, 0.7f, 0x10 },
 };
-const char *gibbles_class_name = gibbles_class_name_string;
+const char *gibbles_class_name = "TObjEneGibbles";
 const NpcAnimationBinding gibbles_resource_binding_desc = { NULL, gibbles_action_table, 0, 1, 10 };
 const Vec gibbles_target_zero_vec = { 0.0f, 0.0f, 0.0f };
 const Vec gibbles_target_pair_zero_vec = { 0.0f, 0.0f, 0.0f };

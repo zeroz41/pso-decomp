@@ -9,7 +9,6 @@
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/enemy/slime/TObjEneSlimeOne.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/enemy/sorcerer/TObjEneRe4Bit.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/slime/TObjEneSlimeWaterBomb.h"
 #include "pso/enemy/slime/TObjEneSlimeTailAttack.h"
@@ -42,10 +41,6 @@ u8 slime_one_target_depth_initialized;
 f32 slime_one_animation_end_frame;
 s8 slime_one_animation_end_initialized;
 }
-
-void TObjEneRe4Bit::run_demo_task() {}
-
-void TObjEneRe4Bit::render_demo() {}
 
 SlimeAnimationState::SlimeAnimationState(TObjEneSlimeOne *owner) : owner(owner), state(-1) {}
 

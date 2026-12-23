@@ -1,6 +1,5 @@
 #include "types.h"
 #include "pso/weapon/TItemWpnBigHarisen.h"
-#include "pso/weapon/TItemWpnBerlaCanon.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include <ginja/MatrixStack.h>
@@ -38,11 +37,5 @@ void TItemWpnBigHarisen::emit_marker_effects() {
 void TItemWpnBigHarisen::transform_model_node() {
     if (get_model_node_counter() == 1) {
         scale_current_matrix(&scale.x);
-    }
-}
-
-void belra_cannon_return_timer(TObject *weapon) {
-    if (weapon != NULL) {
-        static_cast<TItemWpnBerlaCanon *>(weapon)->shot_ready = 1;
     }
 }

@@ -22,4 +22,8 @@ struct ReverseTechCode {
     void (*activate)(void);
 };
 
+void activate_fast_rotation_code(void);
+void activate_reverse_rotation_code(void);
+void activate_uraending_code(void);
+
 #endif

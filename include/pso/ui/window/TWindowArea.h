@@ -14,9 +14,9 @@ public:
     virtual void run_task();
     // Shows "<label> count/total" in the title entry.
     void set_count_ratio_text(s32 count, s32 total);
+    void update_area_count_text();
 };
 
-void update_area_count_text(TWindowArea *area);
 TWindowArea *create_area_window(const char *text);
 TWindowArea *create_window_area();
 

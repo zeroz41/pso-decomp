@@ -17,6 +17,8 @@ public:
     virtual void emit_marker_effects();
     // Item timer callback: the ring is no longer out.
     static void clear_rico_ring_flag(TObject *object);
+    // The model its shots are drawn with: second_model while flag 4 is set, else model_data[1].
+    NJS_OBJECT *get_punch_shot_model();
     FlagWord flags;      // 1: drawing the second barrel, 2: ring out, 4: firing
     Vec shot_origins[2]; // get_joint_position(1) per barrel, launch_shot origins
 };

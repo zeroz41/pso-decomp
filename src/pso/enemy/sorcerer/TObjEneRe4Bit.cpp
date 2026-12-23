@@ -565,3 +565,7 @@ void TObjEneRe4Bit::render() {
     update_primary_light();
     texlist->textures[3].texture = saved;
 }
+
+void TObjEneRe4Bit::run_demo_task() {}
+
+void TObjEneRe4Bit::render_demo() {}

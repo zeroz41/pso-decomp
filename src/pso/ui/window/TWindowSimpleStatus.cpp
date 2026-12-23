@@ -166,8 +166,8 @@ void TWindowSimpleStatus::draw_photon_blast_gauge_ring(WindowDrawContext *ctx, c
     if (ctx->open_tick >= 0) {
         p.x = ctx->x + pos->x;
         p.y = ctx->y + pos->y;
-        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
-        draw_photon_blast_fan(this, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
+        draw_photon_blast_fan(&p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
+        draw_photon_blast_fan(&p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
                               __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
@@ -292,8 +292,8 @@ void TWindowSimpleStatus::apply_random_shake() {
     }
 }
 
-void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, WindowDrawContext *ctx, u32 color,
-                           f32 depth_offset, s32 start_angle, s32 end_angle, f32 radius) {
+void TWindowSimpleStatus::draw_photon_blast_fan(NJS_POINT2 *center, WindowDrawContext *ctx, u32 color, f32 depth_offset,
+                                                s32 start_angle, s32 end_angle, f32 radius) {
     NJS_POINT2 verts[3];
     NJS_POINT2COL prim;
     NJS_COLOR colors[3];
@@ -303,7 +303,7 @@ void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, Wind
     f32 amp_y;
     f32 depth;
 
-    depth = __fmadds(0.299f, depth_offset, window->draw_depth);
+    depth = __fmadds(0.299f, depth_offset, draw_depth);
     amp_x = radius * ctx->scale[0];
     amp_y = radius * ctx->scale[1];
     prim.p = verts;

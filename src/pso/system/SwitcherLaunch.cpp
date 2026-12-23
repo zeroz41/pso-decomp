@@ -11,26 +11,13 @@
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
 #include "pso/ui/keyboard/SystemBootInitInternal.h"
 
-// The switcher.dol pages: the modem check and the dial screen
-// (select_dial_image) pick one by index. Defined first: they open the unit's .rodata and
-// .data, ahead of the disc error texts.
-const char sonic_index_url[] = "file:/sonic/index.html";
-const char sonic_config_url[] = "file:/sonic/config.htm";
-const char sonic_license_url[] = "file:/sonic/license.htm";
-const char *trial_modem_check_urls[] = { sonic_index_url, sonic_config_url, sonic_config_url };
-// Three slots, NULL-ended: the 12-byte table sits in .data (an 8-byte one would go to .sdata).
-const char *dial_image_urls[] = { sonic_config_url, sonic_license_url, NULL };
+// The switcher.dol pages: the modem check and the dial screen (select_dial_image) pick one by index.
+const char *trial_modem_check_urls[] = { "file:/sonic/index.html", "file:/sonic/config.htm", "file:/sonic/config.htm" };
+// NULL-ended.
+const char *dial_image_urls[] = { "file:/sonic/config.htm", "file:/sonic/license.htm", NULL };
 
 const char disc_error_message_text[] = "An error has occurred. \nTurn the power off and refer to \nthe Nintendo "
                                        "GameCube Instruction Booklet \nfor more information.";
-const char disc_error_insert_disc_text[] = "Please insert the PSO Episode 1 & 2 Plus Game Disc.";
-const char disc_error_cover_open_text[] =
-    "The Disc Cover is Open. \nIf you want to continue the game,\nplease close the Disc Cover.";
-const char disc_error_wrong_disc_text[] =
-    "This is not the PSO Episode 1 & 2 Plus Game Disc.\nPlease insert the PSO Episode 1 & 2 Plus Game Disc.";
-const char disc_error_read_failed_text[] =
-    "The Game Disc could not be read.\nPlease read the Nintendo GameCube Instruction\nBooklet for more information.";
-const char switcher_dol_filename[] = "switcher.dol";
 s32 lbl_805D4EB8;
 s16 lbl_805D4EBC;
 s16 disc_error_code;
@@ -54,9 +41,9 @@ void launch_browser(s32 use_modem_url) {
 
 s32 launch_switcher_dol(const char *url) {
     char buf[256];
-    s32 r = get_resource_file_size(switcher_dol_filename);
+    s32 r = get_resource_file_size("switcher.dol");
     u8 *v;
-    read_disc_file(switcher_dol_filename, v = resource_decompress_buffer);
+    read_disc_file("switcher.dol", v = resource_decompress_buffer);
     VISetBlack(1);
     VIFlush();
     VIWaitForRetrace();
@@ -82,10 +69,13 @@ void init_disc_error_messages(void) {
     init_shared_memory();
     set_disc_messages_byte0(0);
     set_disc_error_message(4, disc_error_message_text);
-    set_disc_error_message(1, disc_error_insert_disc_text);
-    set_disc_error_message(0, disc_error_cover_open_text);
-    set_disc_error_message(2, disc_error_wrong_disc_text);
-    set_disc_error_message(3, disc_error_read_failed_text);
+    set_disc_error_message(1, "Please insert the PSO Episode 1 & 2 Plus Game Disc.");
+    set_disc_error_message(0,
+                           "The Disc Cover is Open. \nIf you want to continue the game,\nplease close the Disc Cover.");
+    set_disc_error_message(
+        2, "This is not the PSO Episode 1 & 2 Plus Game Disc.\nPlease insert the PSO Episode 1 & 2 Plus Game Disc.");
+    set_disc_error_message(3, "The Game Disc could not be read.\nPlease read the Nintendo GameCube "
+                              "Instruction\nBooklet for more information.");
 }
 
 void select_dial_image(s32, s32 x) {

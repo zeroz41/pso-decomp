@@ -6,11 +6,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/ModelDrawContext.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
-#include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
 #include "pso/system/BmlResource.h"
 
 const char *TObjBoss5PillarSmoke::name = "TObjBoss5PillarSmoke";
@@ -25,23 +22,6 @@ static const Vec pillar_smoke_node_origin = { 0.0f, 0.0f, 0.0f };
 // the model callback, not at the destructor.
 s32 boss5_pillar_demo_index;
 TObjBoss5PillarSmoke *boss5_pillar_demo_ptr;
-
-void trigger_pillars_in_range(TObjBoss5PillarCtrl *pillar_controller, const Vec *pos,
-                              const DragonAttackParams *params) {
-    f32 off;
-    NJS_OBJECT *n;
-    s32 i;
-
-    n = TObjBoss5Common::model_archive->models[2].model;
-    off = calc_sq_offset(params, 50.0f);
-    n = n->child;
-    for (i = 0; i < pillar_controller->count; i++) {
-        if (pillar_controller->pillars[i] != NULL && is_within_xz_distance(pos, n, off)) {
-            pillar_controller->pillars[i]->play_sound_once();
-        }
-        n = n->sibling;
-    }
-}
 
 TObjBoss5PillarSmoke *TObjBoss5Pillar::create_smoke(TObject *parent, NJS_OBJECT *node) {
     return new TObjBoss5PillarSmoke(parent, node);

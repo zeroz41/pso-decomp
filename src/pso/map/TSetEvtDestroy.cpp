@@ -11,8 +11,7 @@
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/npc/NpcPartnerControl.h"
 
-extern const char TSetEvtDestroy_class_name[] = "TSetEvtDestroy";
-const char *TSetEvtDestroy_name = TSetEvtDestroy_class_name;
+const char *TSetEvtDestroy_name = "TSetEvtDestroy";
 
 #include "types.h"
 

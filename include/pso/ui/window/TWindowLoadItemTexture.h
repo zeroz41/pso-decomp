@@ -21,6 +21,7 @@ struct TWindowLoadItemTexture : public TWindowBase {
     static TWindowLoadItemTexture *create(const NJS_POINT2 *position, s32 client);
     void set_mag_slot_state(TItemData *item);
     void bind_item_texture();
+    void enable_item_texture_frame();
 
     u8 load_state;  // 1 while the icon texture is loading (render binds it once ready), else 2
     u8 frame_flags; // bit 0: draw the window frame
@@ -36,7 +37,6 @@ LAYOUT_ASSERT(TWindowLoadItemTexture_loader_offset, offsetof(TWindowLoadItemText
 LAYOUT_ASSERT(TWindowLoadItemTexture_list_offset, offsetof(TWindowLoadItemTexture, texture_list) == 0x70);
 
 TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *position, const f32 *extent, s32 client);
-void enable_item_texture_frame(TWindowLoadItemTexture *window);
 
 // TWindowLoadItemTexture::window_descriptor (passed to the TWindowBase constructor by the window's constructor) and
 // TWindowLoadItemTexture::layout_entries, the layout table it points at.

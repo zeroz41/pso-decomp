@@ -2,7 +2,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/ModelDrawContext.h>
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
-#include "pso/ui/frontend/TitleMenuText.h"
 #include "pso/render/render_util.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
@@ -18,6 +17,7 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/Language.h"
+#include "pso/ui/MenuText.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
@@ -118,7 +118,7 @@ void TAdTitleGC::render() {
     draw_title_layer(title, 0x1FFFFFFF);
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    draw_title_text(this, text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF,
+    draw_title_text(text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF,
                     get_localized_text_entry(TEXT_GROUP_SCREEN_TITLES, title));
     if (render_direct == 0) {
         restore_saved_depth_alpha_state();
@@ -134,4 +134,8 @@ void TAdTitleGC::draw_title_layer(s32 layer, s32 color) {
         draw_textured_quad_at_depth(&rects[i].x0, -1.0f / -(113.0f - (f32)i));
     }
     end_screen_draw();
+}
+
+void TAdTitleGC::draw_title_text(f32 *position, s32 title_line, s32 color, const char *text) {
+    draw_menu_text(position[0], position[1], text, color);
 }

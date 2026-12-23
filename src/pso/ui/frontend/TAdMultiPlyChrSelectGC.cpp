@@ -1519,9 +1519,17 @@ void TAdMultiPlyChrSelectGC::update_wait_plate_animation() {
     s32 frames = this->state_frames + 1;
     TAdPlyPltAnimCtrlGC *plates;
     this->state_frames = frames;
-    if (((f32)frames > 4.5f) && (plates = get_plate_anim_ctrl()) != NULL && !plates->is_plate_animation_running()) {
-        this->state = this->next_state;
+    if (!((f32)frames > 4.5f)) {
+        return;
     }
+    plates = get_plate_anim_ctrl();
+    if (plates == NULL) {
+        return;
+    }
+    if (plates->is_plate_animation_running()) {
+        return;
+    }
+    this->state = this->next_state;
 }
 
 void TAdMultiPlyChrSelectGC::update_back() {

@@ -21,6 +21,6 @@ void TItemObjWpnPowerUp::apply_use_effect() {
 
     weapon = static_cast<TItemWeapon *>(this->owner->get_equipped_weapon());
     if (weapon != NULL) {
-        add_weapon_grind(weapon, get_pmt_amount());
+        weapon->add_weapon_grind(get_pmt_amount());
     }
 }
