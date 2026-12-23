@@ -1,6 +1,7 @@
 #ifndef PSO_UI_FRONTEND_TADDRAWLINETASK_H
 #define PSO_UI_FRONTEND_TADDRAWLINETASK_H
 
+#include "ByteOrder.h"
 #include "pso/system/task/TObject.h"
 
 class TAdDrawLineCtrl;
@@ -9,10 +10,17 @@ union DrawLineColor {
     u32 value;
 
     struct {
+#if PSO_LITTLE_ENDIAN
+        u8 blue;
+        u8 green;
+        u8 red;
+        u8 alpha;
+#else
         u8 alpha;
         u8 red;
         u8 green;
         u8 blue;
+#endif
     } channels;
 };
 
