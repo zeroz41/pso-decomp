@@ -75,6 +75,7 @@ struct TItemData {
         u32 data_u32;
         s32 price;  // a shop stock item's price
         s32 meseta; // a meseta item's amount
+
         // A mag's synchro, IQ, photon blast flags and color live in bytes 0..3 of the host-order word.
         struct MagBytes {
 #if PSO_LITTLE_ENDIAN

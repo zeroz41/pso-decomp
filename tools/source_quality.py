@@ -187,6 +187,10 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"ByteBlock"),
     _p("overlay_type", "Structs only reached by casts", "struct PhaseView { u8 pad[0x28]; s32 phase; };", _NEVER,
        "layout"),
+    _p("endian_union", "Word/byte-struct unions without PSO_LITTLE_ENDIAN",
+       "union Color { u32 value; struct { u8 a, r, g, b; } channels; };", _NEVER, "layout", needle=r"union",
+       fix="order the four byte fields by #if PSO_LITTLE_ENDIAN from ByteOrder.h so each named byte is the same "
+           "lane of the 32-bit word on both big-endian and little-endian CPUs"),
     _p("duplicate_type", "Record types copied under another name", "(RadarDot *)&radar_marker_buffer (RadarMarker's "
        "fields)", _NEVER, "layout",
        fix="keep the type the owner header declares, convert every use of the copy and drop the cast; run "
@@ -282,6 +286,10 @@ CATALOG: tuple[Pattern, ...] = (
        fix="convert the value as it is declared, `(f32)adv`; on assignment to an int drop the outer cast "
            "(`(s32)(u16)x` -> `(u16)x`); a signed step before a float or a signed compare is real on CW, so write "
            "the wrap as `x & 0xFFFF`, or fix the declaration (a parameter declared s32 that is an s16)"),
+    _p("rvalue_addr", "Addresses of temporaries outside #ifdef __MWERKS__",
+       "VecCopy(&dst, &static_cast<const Vec &>(get_pos()))", _NEVER, "types", needle=r"&",
+       fix="assign the returned value to a named local and take its address; where MWCC's bytes require the "
+           "temporary, guard it with #ifdef __MWERKS__ and use a named local in the #else arm"),
     # decompiler output
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
@@ -2622,6 +2630,63 @@ def _drops_const(blanked: "_Blanked", at: int) -> bool:
 _MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)\n]*)\)((?:[^\n]*\\\n)*[^\n]*)")
 
 
+_RVALUE_ADDR = re.compile(
+    r"&\s*(?:static_cast\s*<\s*const\s+[^>]+\&\s*>\s*\(|\(\s*const\s+[^)]+\&\s*\))"
+    r"|(?<=[\(,=?:])\s*&\s*[A-Za-z_]\w*\s*\([^()]*\)(?!\s*(?:->|\.|\[))"
+)
+
+
+def rvalue_addrs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each address taken of a cast-to-const-reference or direct function-call temporary outside
+    `#ifdef __MWERKS__`: CodeWarrior accepts them with a warning, while standard C++ compilers reject them."""
+    code, conds, out = blanked(), _conditions(blanked.kept()), []
+    for match in _RVALUE_ADDR.finditer(code):
+        where = blanked.line(match.start())
+        if ("__MWERKS__", True) not in conds[where - 1]:
+            out.append((where, _normal(match[0])))
+    return out
+
+
+_UNION_HEAD = re.compile(r"\bunion\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_WORD_MEMBER = re.compile(r"\b(?:u32|s32|uint32_t|int32_t)\s+[A-Za-z_]\w*\s*;")
+_BYTE_STRUCT = re.compile(r"\bstruct\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_BYTE_FIELD = re.compile(r"^(?:u8|s8|unsigned\s+char|signed\s+char|uint8_t|int8_t)\s+"
+                         r"([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)$")
+
+
+def endian_unions(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each union overlaying a 32-bit integer with a 4-byte struct whose fields are not ordered by
+    `PSO_LITTLE_ENDIAN`: the named bytes read the wrong lanes on a little-endian CPU."""
+    code, kept, out = blanked(), blanked.kept(), []
+    for match in _UNION_HEAD.finditer(code):
+        brace = match.end() - 1
+        close = _matching(code, brace)
+        if close <= brace:
+            continue
+        union_body = code[brace + 1:close]
+        if not _WORD_MEMBER.search(union_body):
+            continue
+        for sm in _BYTE_STRUCT.finditer(code, brace + 1, close):
+            sbrace = sm.end() - 1
+            sclose = _matching(code, sbrace)
+            if sclose <= sbrace or sclose >= close:
+                continue
+            if "PSO_LITTLE_ENDIAN" in kept[sbrace + 1:sclose]:
+                continue
+            stmts = [s.strip() for s in code[sbrace + 1:sclose].split(";") if s.strip()]
+            names, all_bytes = [], True
+            for st in stmts:
+                fm = _BYTE_FIELD.match(st)
+                if not fm:
+                    all_bytes = False
+                    break
+                names += [n.strip() for n in fm[1].split(",")]
+            if all_bytes and len(names) == 4:
+                out.append((blanked.line(match.start()), _normal(match[0].rstrip("{"))))
+                break
+    return out
+
+
 def cast_macros(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, `#define NAME`) of each function-like macro whose body casts one of its parameters to a pointer to some
     type other than void or a byte: each use re-types an argument out of sight."""
@@ -3673,6 +3738,8 @@ PARSED = {
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
     "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
     "int_double_cast": lambda rel, text, blanked: int_double_casts(blanked),
+    "rvalue_addr": lambda rel, text, blanked: rvalue_addrs(blanked) if "&" in text else [],
+    "endian_union": lambda rel, text, blanked: endian_unions(blanked) if "union" in text and "struct" in text else [],
     "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
