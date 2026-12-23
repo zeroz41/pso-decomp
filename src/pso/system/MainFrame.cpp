@@ -17,21 +17,12 @@
 #include "pso/system/MallocLoadFilePrc.h"
 
 void run_char_create_frame(void) {
-    s32 *task;
     begin_gx_frame();
     update_controller_input();
     update_keyboard_input_frame();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
     main_task.begin_frame();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
     main_task.run_task();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
     main_task.render();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
     main_task.render_screen_overlay();
     process_async_file_reads();
     update_sound_request_slots();
@@ -41,17 +32,13 @@ void run_char_create_frame(void) {
         switch_to_fallback_main_phase();
     }
     if (is_ready() != 0) {
-        task = NULL;
         request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }
 
 void exit_char_create_scene(void) {
-    s32 *task;
     stop_audio_streams();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
     main_task.delete_layer_children();
     free_all_resources();
     render_tick();

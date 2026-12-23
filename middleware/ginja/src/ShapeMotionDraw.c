@@ -233,10 +233,14 @@ void interpolate_shape_vertices(void *vertex_keys, u32 vertex_key_count, void *n
 // Starts the first row of the current shape motion; each row holds
 // `channels` key pointers and then `channels` key counts.
 void set_shape_motion_row_stride(s32 channels) {
-    s32 size = channels * 4;
+    s32 size = channels * sizeof(void *);
+    s32 count_size = channels * sizeof(u32);
     u8 *row;
+    if (sizeof(void *) > sizeof(u32)) {
+        count_size = (count_size + sizeof(void *) - 1) & ~(sizeof(void *) - 1);
+    }
     current_shape_motion_context->key_list_size = size;
-    current_shape_motion_context->row_size = size + size;
+    current_shape_motion_context->row_size = size + count_size;
     row = current_shape_motion_context->row;
     current_shape_motion_context->keys = (void **)row;
     current_shape_motion_context->key_counts = (u32 *)(row + current_shape_motion_context->key_list_size);
