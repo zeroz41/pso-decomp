@@ -89,6 +89,7 @@ def _switch(flags: List[str], *switches: str, drop: Tuple[str, ...] = ()) -> Lis
 DEFAULT_VERSION = "GPOE8P"
 VERSIONS = [
     "GPOE8P",  # USA v1.02
+    "GPOE8P-r00",  # USA v1.00
 ]
 
 # ===================================================================
@@ -187,6 +188,13 @@ parser.add_argument("--data-replacements", type=Path, metavar="DIR",
                     help="verify exact runtime data replacements under DIR/files/")
 args = parser.parse_args()
 
+builds_from_source = args.version == "GPOE8P" and args.target == "psov3"
+if args.version == "GPOE8P-r00":
+    if args.target != "psov3":
+        parser.error("GPOE8P-r00 only supports the psov3 target")
+    if args.data_replacements is not None:
+        parser.error("GPOE8P-r00 has no runtime data manifest")
+
 # ===================================================================
 # Project Configuration
 # ===================================================================
@@ -200,7 +208,7 @@ config.objdiff_path = args.objdiff
 config.compilers_path = args.compilers
 config.binutils_path = args.binutils
 config.sjiswrap_path = getattr(args, "sjiswrap", None)
-config.progress = args.progress
+config.progress = args.progress and args.version != "GPOE8P-r00"
 if not is_windows():
     config.wrapper = getattr(args, "wrapper", None)
 
@@ -1121,7 +1129,7 @@ def TRKLib(lib_name: str, objects: list) -> dict:
 # runtime units are listed by hand so each one's compiler settings sit next to it.
 # ===================================================================
 
-if args.target == "psov3":
+if builds_from_source:
     config.reconfig_deps = [
         Path("config/GPOE8P/psov3/splits.txt"),
         _LINKED_UNITS_FILE.relative_to(Path(__file__).resolve().parent),
@@ -1429,7 +1437,7 @@ if args.target == "psov3":
         ),
     ]
 else:
-    # main.dol has no recovered source; it is rebuilt from its original objects.
+    # Both main.dol and USA v1.00 relink their original objects.
     config.libs = []
 
 # ===================================================================
@@ -1603,7 +1611,7 @@ def refuse_fp_contract(config: ProjectConfig) -> None:
 # Main Dispatch
 # ===================================================================
 refuse_fp_contract(config)
-if args.target == "psov3":
+if builds_from_source:
     add_orig_asm_steps(config)
     add_extract_outputs(config)
     # A disc image in orig/GPOE8P/, or the disc extracted there by wit.

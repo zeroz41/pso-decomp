@@ -1,0 +1,9 @@
+name: psov3
+object_base: orig/GPOE8P-r00
+object: files/PsoV3.dol
+hash: 53c30e2a93313d40df1a79384dee196cf8dc3def
+fill_gaps: true
+# DTK treats this return sequence as a separate function without a prologue.
+skip_cfa_ranges:
+  - start: .text:0x8042ACF4
+    end: .text:0x8042AD08

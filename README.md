@@ -55,6 +55,16 @@ in assembly: `tools/orig_asm.py` rebuilds their bodies from your disc before any
 embeds in its executable (font textures, the MusyX DSP program, debug models) are written out of your disc's
 executable by the split step, and `tools/extract_convert.py` turns the debug models into typed initializer lists.
 
+### USA v1.00 reference build
+
+Place the USA v1.00 disc image in `orig/GPOE8P-r00/`, then run:
+
+    python configure.py --version GPOE8P-r00
+    ninja
+
+This relinks the original objects into `build/GPOE8P-r00/psov3.dol` and verifies its SHA-1.
+Run `python configure.py` to return to the USA Plus v1.02 source build.
+
 ## Objdiff and the progress page
 
 `ninja` also writes `objdiff.json` in the repository folder and the objdiff progress report,
