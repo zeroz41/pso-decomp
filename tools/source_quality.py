@@ -3505,6 +3505,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/window/TWindowHelpItem.cpp": "1295",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "338",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
+            "src/pso/ui/window/TWindowSubMag.cpp": "77",
         },
     },
     "flag_var_bool": {
