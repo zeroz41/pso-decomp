@@ -2,13 +2,18 @@
 #define PSO_TEFFSTARLIGHT2D_H
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/render/ColorLineList.h"
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
 
 union StarLightColor {
     struct {
+#if PSO_LITTLE_ENDIAN
+        u8 b, g, r, a;
+#else
         u8 a, r, g, b;
+#endif
     } channels;
 
     u32 packed;
