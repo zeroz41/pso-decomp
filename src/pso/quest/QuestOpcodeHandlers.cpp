@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "pso/system/byteswap.h"
+#include "ByteOrder.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/quest/TQuestTask.h"
@@ -4409,7 +4410,11 @@ void qst_op_set_eventflag16() {
     s16 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
+#if PSO_LITTLE_ENDIAN
+        pso_write_be16_bytes(&w->event_flags[i], (u16)v);
+#else
         move_data(&w->event_flags[i], &v, sizeof(v));
+#endif
     }
 }
 
@@ -4447,7 +4452,11 @@ void qst_op_set_eventflag32() {
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
+#if PSO_LITTLE_ENDIAN
+        pso_write_be32_bytes(&w->event_flags[i], (u32)v);
+#else
         move_data(&w->event_flags[i], &v, sizeof(v));
+#endif
     }
 }
 
@@ -4687,7 +4696,11 @@ void qst_op_get_eventflag16(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
+#if PSO_LITTLE_ENDIAN
+            v = (s16)pso_read_be16_bytes(&w->event_flags[i]);
+#else
             memcpy(&v, &w->event_flags[i], sizeof(v));
+#endif
             qst_registers[a1].i = v;
         }
     }
@@ -4700,7 +4713,11 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
+#if PSO_LITTLE_ENDIAN
+            v = (s32)pso_read_be32_bytes(&w->event_flags[i]);
+#else
             memcpy(&v, &w->event_flags[i], sizeof(v));
+#endif
             qst_registers[a1].i = v;
         }
     }
@@ -4846,7 +4863,11 @@ void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     if (idx >= ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
         return;
     }
+#if PSO_LITTLE_ENDIAN
+    pso_write_be32_bytes(&w->event_flags[idx], qst_flag_buf);
+#else
     move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
+#endif
 }
 
 void qst_op_set_chat_callback_no_filter(u8 i) {
