@@ -65,8 +65,19 @@ def lengthed(text: str) -> tuple[str, str] | None:
     return text[m.end():m.end() + n], text[m.end() + n:]
 
 
+OPERATOR_SPELLINGS = {
+    "__dl": r"operator\s+delete",
+    "__nw": r"operator\s+new",
+    "__dla": r"operator\s+delete\s*\[\s*\]",
+    "__nwa": r"operator\s+new\s*\[\s*\]",
+    "__as": r"operator\s*=",
+    "__eq": r"operator\s*==",
+}
+
+
 def spellings(mangled: str) -> list[str]:
-    """Regexes for the declarator of a CW-mangled function: Class::Class, Class::~Class, Class::name or name."""
+    """Regexes for the declarator of a CW-mangled function: Class::Class, Class::~Class, Class::operator X,
+    Class::name or name."""
     for prefix, dtor in (("__ct__", False), ("__dt__", True)):
         if mangled.startswith(prefix):
             parsed = lengthed(mangled[len(prefix):])
@@ -74,6 +85,16 @@ def spellings(mangled: str) -> list[str]:
                 return []
             cls = re.escape(parsed[0].split("<")[0])
             return [rf"\b{cls}\s*::\s*{'~' if dtor else ''}{cls}\s*\("]
+    for prefix, op in OPERATOR_SPELLINGS.items():
+        if mangled.startswith(prefix + "__"):
+            rest = mangled[len(prefix) + 2:]
+            if rest.startswith("F"):
+                return [rf"\b{op}\s*\("]
+            parsed = lengthed(rest)
+            if not parsed:
+                return []
+            cls = re.escape(parsed[0].split("<")[0])
+            return [rf"\b{cls}\s*::\s*{op}\s*\("]
     m = re.match(r"^(\w+?)__(\d.*|F.*)$", mangled)
     if not m:
         return []

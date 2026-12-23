@@ -86,7 +86,7 @@ void TItemMagSub::reset() {
     motion = NULL;
 }
 
-inline TItemHeapObject::~TItemHeapObject() {}
+SHARED_INLINE TItemHeapObject::~TItemHeapObject() {}
 
 TItemMagSub::~TItemMagSub() {}
 

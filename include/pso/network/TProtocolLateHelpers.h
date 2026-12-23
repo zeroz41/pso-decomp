@@ -18,7 +18,7 @@
 #include "pso/network/TLobby.h"
 #include "ArrayCount.h"
 
-inline void TProtocol::operator delete(void *ptr) {
+SHARED_INLINE void TProtocol::operator delete(void *ptr) {
     obj_heap->heap_free(ptr);
 }
 
