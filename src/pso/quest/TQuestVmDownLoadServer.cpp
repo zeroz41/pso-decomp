@@ -20,6 +20,7 @@
 #include "pso/system/task/TObject.h"
 
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInput.h"
@@ -310,10 +311,10 @@ void TQuestVmDownLoadServer::encrypt_download_data(u32 *data, s32 size) {
     void *src;
     void *dst;
     body = data + 1;
-    data[0] = quest_download_cipher_state.next();
+    pso_write_be32(&data[0], quest_download_cipher_state.next());
     *body = 0;
-    *body = calc_download_crc32(data, size);
-    quest_download_cipher_state.set_seed(data[0]);
+    pso_write_be32(body, (u32)calc_download_crc32(data, size));
+    quest_download_cipher_state.set_seed(pso_read_be32(&data[0]));
     quest_download_cipher_state.xor_buffer(body, (size - 4) & ~3);
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(data, size & ~3);
@@ -344,7 +345,7 @@ void TQuestVmDownLoadServer::unshuffle_and_decrypt(u8 *data, s32 size) {
     words = (u32 *)data;
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(words, size & ~3);
-    quest_download_cipher_state.set_seed(words[0]);
+    quest_download_cipher_state.set_seed(pso_read_be32(&words[0]));
     quest_download_cipher_state.xor_buffer(words + 1, (size - 4) & ~3);
 }
 
@@ -375,7 +376,7 @@ s32 TQuestVmDownLoadServer::verify_checksum(const u8 *data, s32 size) {
     }
     move_data(copy, data, size);
     // The word at +4 is the stored checksum: it must be zero while the CRC runs.
-    stored = copy[1];
+    stored = (s32)pso_read_be32(&copy[1]);
     copy[1] = 0;
     crc = calc_download_crc32(copy, size);
     safe_free(copy);

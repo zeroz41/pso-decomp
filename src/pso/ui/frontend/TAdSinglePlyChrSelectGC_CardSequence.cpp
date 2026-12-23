@@ -16,6 +16,7 @@
 #include "pso/player/PlayerCharacterRecord.h"
 #include "pso/player/TPlyCharData.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/gjSystem.h>
 #include "pso/network/TPacket.h"
@@ -1056,7 +1057,7 @@ card_save_check check_slot_a_card_save(void) {
         return CARD_SAVE_CHECK_CORRUPT;
     TAdPlayerLoadGC::reset_load_state(0, &serial_number.value);
     for (i = 0; i < ARRAY_COUNT(system_save_payload->serial_number); i++) {
-        u8 b = serial_number.bytes[i];
+        u8 b = serial_number.bytes[pso_be_byte_index(sizeof(serial_number.bytes), i)];
         u8 a = system_save_payload->serial_number[i];
         if (a != b)
             return CARD_SAVE_CHECK_CORRUPT;
@@ -1080,7 +1081,7 @@ card_save_check check_slot_b_card_save(void) {
         return CARD_SAVE_CHECK_CORRUPT;
     TAdPlayerLoadGC::reset_load_state(1, &serial_number.value);
     for (i = 0; i < ARRAY_COUNT(secondary_card_system_save_payload->serial_number); i++) {
-        u8 b = serial_number.bytes[i];
+        u8 b = serial_number.bytes[pso_be_byte_index(sizeof(serial_number.bytes), i)];
         u8 a = secondary_card_system_save_payload->serial_number[i];
         if (a != b)
             return CARD_SAVE_CHECK_CORRUPT;
@@ -2718,7 +2719,11 @@ void TAdSinglePlyChrSelectGC::reset_save_header() {
     system_save_payload->udp_option = 0;
     system_save_payload->surround_sound = 0;
     TAdPlayerLoadGC::reset_load_state(0, &serial_number);
+#if PSO_LITTLE_ENDIAN
+    pso_write_be64_bytes(system_save_payload->serial_number, serial_number);
+#else
     memmove(&system_save_payload->serial_number, &serial_number, sizeof(serial_number));
+#endif
     getDateStamp(&now);
     DateToSeconds(&now, (int *)&system_save_payload->serial_seed);
 }

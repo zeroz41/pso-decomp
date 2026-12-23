@@ -9,6 +9,7 @@
 #include <dolphin/si.h>
 #include <keyboard/KeyboardDeviceDriver.h>
 #include "ArrayCount.h"
+#include "ByteOrder.h"
 
 KeyboardChannelState keyboard_pad_state_table[4];
 s32 keyboard_polling_disabled;
@@ -382,7 +383,12 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
             state->type = 0;
             break;
         case 0:
+#if PSO_LITTLE_ENDIAN
+            pso_write_be32_bytes(state->in, resp[0]);
+            pso_write_be32_bytes(state->in + 4, resp[1]);
+#else
             memcpy(state->in, resp, sizeof(resp));
+#endif
             break;
         }
     }

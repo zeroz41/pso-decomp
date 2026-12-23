@@ -12,6 +12,7 @@
 #include "pso/technique/TTecLukerCol.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/object/TTecLight.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
@@ -118,7 +119,15 @@ void G_SetTelepipeState_6x68::bswap() {
     header.bswap();
     bswap_16(&state.owner_client_id);
     bswap_16((u16 *)&state.floor);
+#if PSO_LITTLE_ENDIAN
+    // Wire holds the high half little-endian and the low half big-endian (the console swapped only bytes 0..1).
+    {
+        const u8 *room = (const u8 *)&state.room_id;
+        state.room_id = ((u32)pso_read_le16_bytes(room) << 16) | pso_read_be16_bytes(room + 2);
+    }
+#else
     bswap_16((u16 *)&state.room_id); // only the high half: the room id is swapped as 16 bits
+#endif
     bswap_32((u32 *)&state.pos.x);
     bswap_32((u32 *)&state.pos.y);
     bswap_32((u32 *)&state.pos.z);
@@ -126,7 +135,21 @@ void G_SetTelepipeState_6x68::bswap() {
 }
 
 void G_SetTelepipeState_6x68::send() {
+#if PSO_LITTLE_ENDIAN
+    u8 *room = (u8 *)&state.room_id;
+    const u32 room_id = state.room_id;
+    header.bswap();
+    bswap_16(&state.owner_client_id);
+    bswap_16((u16 *)&state.floor);
+    pso_write_le16_bytes(room, (u16)(room_id >> 16));
+    pso_write_be16_bytes(room + 2, (u16)room_id);
+    bswap_32((u32 *)&state.pos.x);
+    bswap_32((u32 *)&state.pos.y);
+    bswap_32((u32 *)&state.pos.z);
+    bswap_32(&state.angle_y);
+#else
     bswap();
+#endif
     send_subcommand(this);
 }
 

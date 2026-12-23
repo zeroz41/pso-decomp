@@ -6,6 +6,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/client_id.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/byteswap.h"
@@ -53,11 +54,11 @@ void TPvrWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
 
     this->image_data = image;
     this->displacement_map = displacement_map;
-    this->width = (s32)this->image_data->width;
-    this->height = (s32)this->image_data->height;
+    this->width = (s32)pso_read_be16(&this->image_data->width);
+    this->height = (s32)pso_read_be16(&this->image_data->height);
     header = this->image_data;
-    this->texture_id = (s32)header->global_index[0];
-    this->texture_id |= header->global_index[1] << 16;
+    this->texture_id = (s32)pso_read_be16(&header->global_index[0]);
+    this->texture_id |= pso_read_be16(&header->global_index[1]) << 16;
     this->output = (GvrTexture *)alloc((this->height * (this->width * 2)) + 32);
     this->texture_list->textures = &this->texture_name;
     this->texture_list->nbTexture = 1;
@@ -118,8 +119,8 @@ void TPvrWave::distort_image() {
             if (sy >= height) {
                 sy -= height;
             }
-            color = image[sx + sy * width] | 0x8000;
-            out[calc_gx_tile_index(x, y, width)] = color;
+            color = pso_read_be16(&image[sx + sy * width]) | 0x8000;
+            pso_write_be16(&out[calc_gx_tile_index(x, y, width)], color);
         }
     }
     reload_texture_num(0, output->texels, NJD_TEXATTR_TYPE_MEMORY, 0);
