@@ -101,7 +101,13 @@ void TLoadingCur::run_task() {
     velocity.x *= 0.9f;
     velocity.y *= 0.9f;
     velocity.z *= 0.9f;
+    // VecCopy reads the position calc_loading_cursor_pos returns, with no named copy.
+#ifdef __MWERKS__
     VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos()));
+#else
+    Vec cursor_pos = calc_loading_cursor_pos();
+    VecCopy(&anchor, &cursor_pos);
+#endif
     update_camera_facing_offset();
     if (x != 0.0f || y != 0.0f) {
         if (is_split_screen()) {

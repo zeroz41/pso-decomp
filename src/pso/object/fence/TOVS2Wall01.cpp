@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include <ginja/MatrixReflect.h>
@@ -162,7 +163,7 @@ TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TOBase(tl_05) {
     m_name = vs2_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(vs2_wall01_bml_resource, index);
-    model_radius = 50.0f + model->chunk_model->r;
+    model_radius = 50.0f + static_cast<SceneModel *>(model->model)->center[0];
     texlist = get_bml_texlist(vs2_wall01_bml_resource, index);
     init_collision_body_parts(&ovs2wall01_collision_parts[index], 1);
     register_object_by_id();
@@ -278,7 +279,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjAction(tl_05) {
     register_object_by_id();
     mode = MODE_INTACT;
     view_range = 800.0f;
-    model_radius = 50.0f + model->chunk_model->r;
+    model_radius = 50.0f + static_cast<SceneModel *>(model->model)->center[0];
     initial_hits = set_params[0];
     hits_left = initial_hits + 256;
     fade.activate_and_dispatch();

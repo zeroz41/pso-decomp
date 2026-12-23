@@ -2,6 +2,7 @@
 #include <string.h>
 #include <ntinf/NetworkInfoCodec.h>
 #include "ArrayCount.h"
+#include "ByteOrder.h"
 char network_info_file_header[19] = "GAMECUBE_NETINFO\r\n";
 extern char network_info_unparsed_config_lines[1024];
 extern char network_info_config_key_iver[5];
@@ -337,9 +338,24 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
 #pragma optimization_level 2
 void copy_network_info_cipher_block(u32 *dst, u32 *src) {
     s32 i;
+#if PSO_LITTLE_ENDIAN
+    u8 *d = (u8 *)dst;
+    const u8 *s = (const u8 *)src;
+    for (i = 0; i < 4; i++, d += 4, s += 4) {
+        u8 b0 = s[0];
+        u8 b1 = s[1];
+        u8 b2 = s[2];
+        u8 b3 = s[3];
+        d[0] = b3;
+        d[1] = b2;
+        d[2] = b1;
+        d[3] = b0;
+    }
+#else
     for (i = 0; i < 4; i++, dst++, src++) {
         *dst = *src;
     }
+#endif
 }
 #pragma pop
 

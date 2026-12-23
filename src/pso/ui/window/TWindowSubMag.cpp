@@ -73,8 +73,8 @@ void TWindowHelpItem::disable_help_toggle() {
     help_flags |= 8;
 }
 
-bool is_mag_full(TItemMag *mag) {
-    return (mag->feeds_while_full < 2.0f) == 0;
+s32 is_mag_full(TItemMag *mag) {
+    return (s32)(mag->feeds_while_full < 2.0f) == 0 ? 1 : 0;
 }
 
 int TWindowSubMagPhoton::is_cancelled() {
@@ -372,7 +372,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     window = create_titled_window_menu(get_window_layout_position(8), 2,
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth(parent, 1));
-    if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
+    if (is_mag_full(item)) {
         window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
                                     MAG_MENU_ACTION_GIVE_ITEMS);
     } else {

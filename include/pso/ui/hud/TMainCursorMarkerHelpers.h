@@ -12,7 +12,7 @@ SHARED_INLINE MarkerColor::MarkerColor() {
     clear_marker_color();
 }
 
-inline MarkerColor::~MarkerColor() {}
+SHARED_INLINE MarkerColor::~MarkerColor() {}
 
 void MarkerColor::set_color(NJS_ARGB *src) {
     copy_argb(&color, src);

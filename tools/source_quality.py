@@ -187,6 +187,10 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"ByteBlock"),
     _p("overlay_type", "Structs only reached by casts", "struct PhaseView { u8 pad[0x28]; s32 phase; };", _NEVER,
        "layout"),
+    _p("endian_union", "Word/byte-struct unions without PSO_LITTLE_ENDIAN",
+       "union Color { u32 value; struct { u8 a, r, g, b; } channels; };", _NEVER, "layout", needle=r"union",
+       fix="order the four byte fields by #if PSO_LITTLE_ENDIAN from ByteOrder.h so each named byte is the same "
+           "lane of the 32-bit word on both big-endian and little-endian CPUs"),
     _p("duplicate_type", "Record types copied under another name", "(RadarDot *)&radar_marker_buffer (RadarMarker's "
        "fields)", _NEVER, "layout",
        fix="keep the type the owner header declares, convert every use of the copy and drop the cast; run "
@@ -282,6 +286,10 @@ CATALOG: tuple[Pattern, ...] = (
        fix="convert the value as it is declared, `(f32)adv`; on assignment to an int drop the outer cast "
            "(`(s32)(u16)x` -> `(u16)x`); a signed step before a float or a signed compare is real on CW, so write "
            "the wrap as `x & 0xFFFF`, or fix the declaration (a parameter declared s32 that is an s16)"),
+    _p("rvalue_addr", "Addresses of temporaries outside #ifdef __MWERKS__",
+       "VecCopy(&dst, &static_cast<const Vec &>(get_pos()))", _NEVER, "types", needle=r"&",
+       fix="assign the returned value to a named local and take its address; where MWCC's bytes require the "
+           "temporary, guard it with #ifdef __MWERKS__ and use a named local in the #else arm"),
     # decompiler output
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
@@ -2622,6 +2630,63 @@ def _drops_const(blanked: "_Blanked", at: int) -> bool:
 _MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)\n]*)\)((?:[^\n]*\\\n)*[^\n]*)")
 
 
+_RVALUE_ADDR = re.compile(
+    r"&\s*(?:static_cast\s*<\s*const\s+[^>]+\&\s*>\s*\(|\(\s*const\s+[^)]+\&\s*\))"
+    r"|(?<=[\(,=?:])\s*&\s*[A-Za-z_]\w*\s*\([^()]*\)(?!\s*(?:->|\.|\[))"
+)
+
+
+def rvalue_addrs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each address taken of a cast-to-const-reference or direct function-call temporary outside
+    `#ifdef __MWERKS__`: CodeWarrior accepts them with a warning, while standard C++ compilers reject them."""
+    code, conds, out = blanked(), _conditions(blanked.kept()), []
+    for match in _RVALUE_ADDR.finditer(code):
+        where = blanked.line(match.start())
+        if ("__MWERKS__", True) not in conds[where - 1]:
+            out.append((where, _normal(match[0])))
+    return out
+
+
+_UNION_HEAD = re.compile(r"\bunion\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_WORD_MEMBER = re.compile(r"\b(?:u32|s32|uint32_t|int32_t)\s+[A-Za-z_]\w*\s*;")
+_BYTE_STRUCT = re.compile(r"\bstruct\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_BYTE_FIELD = re.compile(r"^(?:u8|s8|unsigned\s+char|signed\s+char|uint8_t|int8_t)\s+"
+                         r"([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)$")
+
+
+def endian_unions(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each union overlaying a 32-bit integer with a 4-byte struct whose fields are not ordered by
+    `PSO_LITTLE_ENDIAN`: the named bytes read the wrong lanes on a little-endian CPU."""
+    code, kept, out = blanked(), blanked.kept(), []
+    for match in _UNION_HEAD.finditer(code):
+        brace = match.end() - 1
+        close = _matching(code, brace)
+        if close <= brace:
+            continue
+        union_body = code[brace + 1:close]
+        if not _WORD_MEMBER.search(union_body):
+            continue
+        for sm in _BYTE_STRUCT.finditer(code, brace + 1, close):
+            sbrace = sm.end() - 1
+            sclose = _matching(code, sbrace)
+            if sclose <= sbrace or sclose >= close:
+                continue
+            if "PSO_LITTLE_ENDIAN" in kept[sbrace + 1:sclose]:
+                continue
+            stmts = [s.strip() for s in code[sbrace + 1:sclose].split(";") if s.strip()]
+            names, all_bytes = [], True
+            for st in stmts:
+                fm = _BYTE_FIELD.match(st)
+                if not fm:
+                    all_bytes = False
+                    break
+                names += [n.strip() for n in fm[1].split(",")]
+            if all_bytes and len(names) == 4:
+                out.append((blanked.line(match.start()), _normal(match[0].rstrip("{"))))
+                break
+    return out
+
+
 def cast_macros(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, `#define NAME`) of each function-like macro whose body casts one of its parameters to a pointer to some
     type other than void or a byte: each use re-types an argument out of sight."""
@@ -3406,7 +3471,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
         "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
             "middleware/avetcp/src/NetDhcp.c": "1016",
             "middleware/avetcp/src/PppVj.c": "108",
-            "middleware/ginja/src/MotionContext.c": "300 311 325 350",
+            "middleware/ginja/src/MotionContext.c": "304 315 329 354",
             "middleware/musyx/src/runtime/hw_aramdma.c": "44",
             "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
             "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
@@ -3471,7 +3536,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "255",
             "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "74 79",
             "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
-            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "717",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "718",
             "src/pso/ui/hud/TRaderMapCore.cpp": "505",
             "src/pso/ui/keyboard/KeyboardKeyState.cpp": "185",
             "src/pso/network/TPacket.cpp": "128",
@@ -3495,16 +3560,17 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TOHealGeneral.cpp": "277",
             "src/pso/object/collision/TOSymbolchatColli.cpp": "148",
             "src/pso/player/TObjPlayer.cpp": "6256",
-            "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
+            "src/pso/quest/TQuestVmDownLoadServer.cpp": "383",
             "src/pso/ui/charcreate/TCharaMaking.cpp": "116",
             "src/pso/ui/city/TCheckRoomSequence.cpp": "894",
-            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "401 610 1258 1284",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "402 611 1259 1285",
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
             "src/pso/ui/hud/TMainCursor.cpp": "586",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1906",
             "src/pso/ui/window/TWindowHelpItem.cpp": "1295",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "338",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
+            "src/pso/ui/window/TWindowSubMag.cpp": "77",
         },
     },
     "flag_var_bool": {
@@ -3538,7 +3604,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/eth/src/eth.c": "513 517 561 585 691",
             "middleware/ginja/src/BoxSphereContact.c": "106 108",
             "middleware/ginja/src/ChunkModelDraw.c": "597 603",
-            "middleware/modem/src/mdm.c": "260 285 668 851",
+            "middleware/modem/src/mdm.c": "260 285 671 854",
             "middleware/musyx/src/runtime/seq.c": "1050 1056",
             "middleware/musyx/src/runtime/snd_synthapi.c": "72 77 82",
             "middleware/musyx/src/runtime/synth.c": "182 251",
@@ -3578,8 +3644,8 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/player/TObjPlayerActions.cpp": "826",
             "src/pso/player/TPlayerBattleCtrl.cpp": "1051",
             "src/pso/player/TPlyOnCountOver.cpp": "754",
-            "src/pso/quest/QuestOpcodeHandlers.cpp": "5513 5522",
-            "src/pso/render/psoLoadTexture.cpp": "59",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5534 5543",
+            "src/pso/render/psoLoadTexture.cpp": "60",
             "src/pso/system/movie/MovieFramePack.cpp": "161 205",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "205",
             "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "127",
@@ -3672,6 +3738,8 @@ PARSED = {
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
     "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
     "int_double_cast": lambda rel, text, blanked: int_double_casts(blanked),
+    "rvalue_addr": lambda rel, text, blanked: rvalue_addrs(blanked) if "&" in text else [],
+    "endian_union": lambda rel, text, blanked: endian_unions(blanked) if "union" in text and "struct" in text else [],
     "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
