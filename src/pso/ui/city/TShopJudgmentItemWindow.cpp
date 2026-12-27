@@ -7,7 +7,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/city/TShopItemTecSequence.h"
 #include "pso/ui/window/TWindowShop.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/item/TItemIdCounters.h"
@@ -36,11 +35,14 @@
 #include "pso/ui/Language.h"
 #include "pso/system/task/TObject.h"
 #include <string.h>
-#include "pso/player/PlayerCommands.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/city/AppraisalScore.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/ui/hud/SplitScreenQuery.h"
+
+int get_shop_value() {
+    return item_appraisal_score;
+}
 
 const char *shop_judgment_item_window_class_name = "TShopJudgmentItemWindow";
 
@@ -308,10 +310,10 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                     set_state(JUDGMENT_ITEM_WINDOW_EQUIP_NOW_CHOICE);
                     return;
                 }
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 yes_no_menu->close();
                 yes_no_menu = NULL;
@@ -370,10 +372,10 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 }
                 yes_no_menu->close();
                 yes_no_menu = NULL;
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 item = find_item_by_id(judged_item.id);
                 if (item != NULL && (equipped = player->get_equipped_item(item->get_attach_slot())) != NULL) {
                     player->send_6x26_unequip_item(equipped->get_item_id());
@@ -388,10 +390,10 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             if (sel == 1) {
                 yes_no_menu->close();
                 yes_no_menu = NULL;
-                delete_item(player, selected_item.id, 1);
+                player->delete_item(selected_item.id, 1);
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
-                set_judgment_target_flag(this, &judged_item);
+                set_judgment_target_flag(&judged_item);
                 send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
@@ -402,10 +404,10 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
         if (yes_no_menu != NULL && yes_no_menu->is_cancelled()) {
             yes_no_menu->close();
             yes_no_menu = NULL;
-            delete_item(player, selected_item.id, 1);
+            player->delete_item(selected_item.id, 1);
             judged_item.id = selected_item.id;
             player->request_inventory_item(&judged_item);
-            set_judgment_target_flag(this, &judged_item);
+            set_judgment_target_flag(&judged_item);
             send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
             if (get_shop_value() > 0) {
                 play_cue_stream_file("miniclear.adx");
@@ -418,10 +420,17 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
 void TShopJudgmentItemWindow::update() {
     s32 c = this->timer - 1;
     this->timer = c;
-    if (c <= 0 && is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
-        set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
+    if (c > 0) {
+        return;
     }
+    if (!is_message_ready()) {
+        return;
+    }
+    if (!is_decide_pressed() && !is_cancel_pressed()) {
+        return;
+    }
+    send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
+    set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
 }
 
 void TShopJudgmentItemWindow::handle_pay_confirm() {
@@ -524,4 +533,19 @@ void TShopJudgmentItemWindow::display_message(const char *text, s32 flags) {
     if (sequence != NULL) {
         sequence->display_message(text, flags);
     }
+}
+
+void TShopJudgmentItemWindow::set_judgment_target_flag(TItemData *item) {
+    TItem *found;
+    if (is_split_screen_active() != 1) {
+        return;
+    }
+    found = find_item_by_id(item->id);
+    if (found == NULL) {
+        return;
+    }
+    if (at_tekker == 0) {
+        return;
+    }
+    found->add_item_flags(ITEM_FLAG_AT_TEKKER);
 }

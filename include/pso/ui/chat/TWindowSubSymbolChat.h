@@ -124,6 +124,7 @@ struct TWindowSubSymbolChat : public TObject {
     virtual void run_task();
     // The "New Parts" menu.
     TWindowMenu *create_new_parts_menu();
+    void draw_second_window_arrow();
 };
 
 LAYOUT_ASSERT(TWindowSubSymbolChat_size, sizeof(TWindowSubSymbolChat) == 0x60);

@@ -3668,7 +3668,7 @@ void TBoss8Dragon::update_controlled_stand_state(s32 event) {
             return;
         }
         if (this->mask_flags(this->controller_input->pressed_buttons,
-                             get_control_button_mask(boss8_dragon_control_client_id)) != 0) {
+                             get_palette_button(boss8_dragon_control_client_id)) != 0) {
             send_action_packet(MODE_HEAD_DOWN_ATTACK);
         }
         return;
@@ -3758,7 +3758,7 @@ void TBoss8Dragon::update_controlled_walk_state(s32 event) {
             return;
         }
         if (this->mask_flags(this->controller_input->pressed_buttons,
-                             get_control_button_mask(boss8_dragon_control_client_id)) != 0) {
+                             get_palette_button(boss8_dragon_control_client_id)) != 0) {
             send_action_packet(MODE_HEAD_DOWN_ATTACK);
             return;
         }
@@ -4767,9 +4767,16 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
 
 void TBoss8Dragon::get_render_position(Vec *pos) {
     VecCopy(pos, &this->position);
-    if (((s32)main_task.get_task_flags() & 0x10) && !this->has_appeared() && !(this->frame > 63.0f)) {
-        pos->z += -460.0f;
+    if (!((s32)main_task.get_task_flags() & 0x10)) {
+        return;
     }
+    if (this->has_appeared()) {
+        return;
+    }
+    if (this->frame > 63.0f) {
+        return;
+    }
+    pos->z += -460.0f;
 }
 
 s32 TBoss8Dragon::is_hiding_camera_target() {

@@ -2057,7 +2057,7 @@ void qst_op_window(void) {
     }
     window = create_quest_message_window();
     qst_message_window = window;
-    dispatch_message_window_text(window, text, 3);
+    window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_flag_bit2();
     close_window_if_active(local_client_id);
@@ -2088,7 +2088,7 @@ void qst_op_winend_board(void) {
 void qst_op_add_msg(void) {
     char *text = qst_args[0].str;
     if (qst_message_window != NULL) {
-        dispatch_message_window_text(qst_message_window, text, 3);
+        qst_message_window->dispatch_message_window_text(text, 3);
         qst_suspend_reason = QST_WAIT_MESSAGE;
         return;
     }
@@ -3081,7 +3081,7 @@ void qst_op_pl_sub_item(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
                 qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
                 qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
-                delete_item(player, qst_registers[src].i, 1);
+                player->delete_item(qst_registers[src].i, 1);
                 return;
             }
             qst_registers[dst].i = -1;
@@ -3124,7 +3124,7 @@ void qst_op_pl_sub_item2(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
                 qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
                 qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
-                delete_item(player, item.id, 1);
+                player->delete_item(item.id, 1);
                 return;
             }
             qst_registers[dst].i = -1;
@@ -4056,7 +4056,7 @@ void qst_op_give_s_rank_weapon() {
     if (id == local_client_id) {
         TObjPlayer *player = get_player_by_client_id(id);
         if (player != NULL) {
-            init_srank_weapon_item(&item, name, (u8)qst_registers[r].i);
+            item.init_srank_weapon_item(name, (u8)qst_registers[r].i);
             if (item.isValidGroundDrop() == 1 && player->can_inventory_accept_item(&item) > 0) {
                 player->request_inventory_item(&item);
             }
@@ -4103,7 +4103,7 @@ void qst_op_award_item_select() {
 void qst_op_award_item_give(u8 reg) {
     TItemData item;
     u8 t = TObjItemNameSelect::get_selected_value();
-    init_srank_weapon_item(&item, get_entered_item_name(), t);
+    item.init_srank_weapon_item(get_entered_item_name(), t);
     if (is_split_screen() == 1) {
         if (challenge_create_reward_item(&item, 0) != 0) {
             qst_registers[reg].i = 1;
@@ -4371,7 +4371,7 @@ void qst_op_get_guild_card_file_creation_time(u8 reg) {
 void qst_op_kill_player(u8 slot_reg) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        queue_player_kill(player);
+        player->queue_player_kill();
     }
 }
 
@@ -4857,9 +4857,16 @@ void qst_op_load_serial_number_to_flag_buf() {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
-        move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
+    if (w == NULL) {
+        return;
     }
+    if (idx < 0) {
+        return;
+    }
+    if (idx >= ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
+        return;
+    }
+    move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
 }
 
 void qst_op_set_chat_callback_no_filter(u8 i) {
@@ -5904,9 +5911,16 @@ void qst_op_write_counter() {
     s32 idx = qst_args[0].i;
     s32 val = qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
-    if (record != NULL && idx >= 0 && idx < ARRAY_COUNT(record->quest_counters)) {
-        record->quest_counters[idx] = val;
+    if (record == NULL) {
+        return;
     }
+    if (idx < 0) {
+        return;
+    }
+    if (idx >= ARRAY_COUNT(record->quest_counters)) {
+        return;
+    }
+    record->quest_counters[idx] = val;
 }
 
 void qst_op_find_bank_item(u8 i, u8 out) {
@@ -5998,7 +6012,7 @@ void qst_op_chat_box() {
     size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     qst_message_window = create_quest_message_window_at(&pos, &size);
     qst_message_window->set_frame_mode(frame_mode);
-    dispatch_message_window_text(qst_message_window, text, 3);
+    qst_message_window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_flag_bit2();
     close_window_if_active(local_client_id);
@@ -6097,7 +6111,7 @@ void qst_op_scroll_text() {
     size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     win = open_message_scroll_window(&pos, &size, &qst_registers[msg].i);
     win->set_frame_mode(frame_mode);
-    dispatch_message_window_text(win, text, 0x13);
+    win->dispatch_message_window_text(text, 0x13);
     win->set_scroll_speed(timer);
     qst_message_window = win;
 }

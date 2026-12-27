@@ -158,16 +158,23 @@ void send_star_atomizer_targets(TObjPlayer *player) {
     G_UseStarAtomizer_6x66 cmd;
     LockOnActionSlot *slot;
     s32 i;
-    if (player != NULL && player->is_local_or_split_screen() && player->lock_on_cursor != NULL) {
-        slot = player->lock_on_cursor->find_by_palette_tag(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER);
-        if (slot != NULL) {
-            cmd.init_header();
-            cmd.target_client_ids[0] = player->get_entity_id();
-            for (i = 0; i != ARRAY_COUNT(cmd.target_client_ids) - 1; i++) {
-                cmd.target_client_ids[i + 1] = slot->target_records.get_record(i)->get_entity_id();
-            }
-            cmd.send();
+    if (player == NULL) {
+        return;
+    }
+    if (!player->is_local_or_split_screen()) {
+        return;
+    }
+    if (player->lock_on_cursor == NULL) {
+        return;
+    }
+    slot = player->lock_on_cursor->find_by_palette_tag(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER);
+    if (slot != NULL) {
+        cmd.init_header();
+        cmd.target_client_ids[0] = player->get_entity_id();
+        for (i = 0; i != ARRAY_COUNT(cmd.target_client_ids) - 1; i++) {
+            cmd.target_client_ids[i + 1] = slot->target_records.get_record(i)->get_entity_id();
         }
+        cmd.send();
     }
 }
 

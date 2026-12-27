@@ -53,6 +53,8 @@ public:
     void set_size(f32 *size);
     void snap_to(NJS_POINT2 *pos);
     void draw_window_scanlines(WindowDrawContext *context);
+    void hide_window();
+    void draw_window_scanline(s32 row, WindowDrawContext *r, f32 len);
 
     static const char *class_name;
 
@@ -88,7 +90,6 @@ LAYOUT_ASSERT(WindowOpenTickOffset, offsetof(TWindowBase, open_tick) == 0x5C);
 struct TWindowSubComCard;
 class TWindowFukidasi;
 BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size);
-void hide_window(TWindowBase *window);
 int get_area_total(void);
 void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active);
 // The highlight sweep drawn over a status window: begin sets the texture and blend, draw_window_sweep_strip draws it

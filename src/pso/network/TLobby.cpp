@@ -107,7 +107,6 @@
 #include "pso/object/TObjControl.h"
 #include "pso/ui/city/THunterGuildSeqOnline.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/ui/window/DeferredPackets.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"
@@ -179,15 +178,12 @@ TWindowMessage *lobby_idle_timeout_window;
 
 const char *lobby_class_name = "TLobby";
 // Lobby server host names (each listed twice in its table).
-const char join_lobby_game04_server_host[] = "game04.st-pso.games.sega.net";
-const char join_lobby_ss702_server_host[] = "ss702.sonicteam.com";
-const char join_lobby_ddplanet_server_host[] = "ddplanet.sega.co.jp";
-LobbyServerAddress join_lobby_server_table[2] = { { join_lobby_game04_server_host, 0x238F },
-                                                  { join_lobby_game04_server_host, 0x238F } };
-LobbyServerAddress join_lobby_ss702_server_table[2] = { { join_lobby_ss702_server_host, 0x238C },
-                                                        { join_lobby_ss702_server_host, 0x238C } };
-LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { join_lobby_ddplanet_server_host, 0x2329 },
-                                                           { join_lobby_ddplanet_server_host, 0x2329 } };
+LobbyServerAddress join_lobby_server_table[2] = { { "game04.st-pso.games.sega.net", 0x238F },
+                                                  { "game04.st-pso.games.sega.net", 0x238F } };
+LobbyServerAddress join_lobby_ss702_server_table[2] = { { "ss702.sonicteam.com", 0x238C },
+                                                        { "ss702.sonicteam.com", 0x238C } };
+LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { "ddplanet.sega.co.jp", 0x2329 },
+                                                           { "ddplanet.sega.co.jp", 0x2329 } };
 
 inline TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
 

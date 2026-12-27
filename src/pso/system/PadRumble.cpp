@@ -9,7 +9,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 
 static PadRumbleEffect pad_rumble_effect_slots[PAD_RUMBLE_EFFECT_COUNT];
 static PadRumbleChannel pad_rumble_channel_states[PAD_RUMBLE_CHANNEL_COUNT];

@@ -1610,6 +1610,17 @@ struct TObjPlayer : public TObjAction {
     // The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
     u16 get_action_palette_mode(s32 index);
     void init_from_sync_record_stub(PlayerSyncRecord *record);
+    // Buys item for the player: 0 once bought, 1 when it does not fit the inventory, 2 when the
+    // player cannot pay for it.
+    s32 try_buy_item(TItemData *item);
+    // Thin wrapper: sends 6x29 to delete the item with this id (count of it) from the player.
+    void delete_item(s32 id, s32 count);
+    void rebuild_player_inventory();
+    // The inventory id of the item with this kind/group/index code, or -1.
+    s32 find_inventory_item_id_by_code(u8 kind, u8 group, u8 index);
+    void draw_status_line(const char *color, const char *name, s32 value);
+    void show_sub_status_window(const char *color, const char *name);
+    void queue_player_kill();
 };
 
 s32 is_valid_technique_slot(u8 slot);
@@ -1678,10 +1689,6 @@ extern s16 demo_camera_index;
 extern TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 
 void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot);
-void rebuild_player_inventory(TObjPlayer *player);
-// Buys item for the player: 0 once bought, 1 when it does not fit the inventory, 2 when the
-// player cannot pay for it.
-s32 try_buy_item(TObjPlayer *player, TItemData *item);
 
 // Clears the player's control-lock flag (0x200); run on every player slot.
 void release_control_lock(TObjPlayer *player);
@@ -1704,7 +1711,5 @@ struct PhotonBlastMotionTiming {
 
 s32 count_members();
 s32 is_technique_ready();
-// The inventory id of the item with this kind/group/index code, or -1.
-s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index);
 
 #endif

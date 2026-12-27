@@ -55,26 +55,32 @@ TObjNpcEnemy::~TObjNpcEnemy() {}
 void TObjNpcEnemy::render() {
     TObjNpcEnemyEntry *entry;
 
-    if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) &&
-        (this->visible == 1)) {
-        select_actor_lighting(this);
-        if (is_not_jungle_grass()) {
-            model_render_flags |= 1;
-        }
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
-        push_matrix_from(0);
-        translate_matrix_vec3(0, &this->position);
-        entry = this->entry;
-        translate_matrix(0, 0.0f, entry->y_offset, 0.0f);
-        rotate_matrix_y(0, this->rotation.y);
-        update_state();
-        pop_matrix();
-        if (is_not_jungle_grass()) {
-            model_render_flags &= ~1;
-        }
-        restore_scene_lighting();
-        draw_ground_shadow(0, 0);
+    if (this->entry == NULL) {
+        return;
     }
+    if (this->update_object_view_visibility(this->view_distance, this->view_radius) == 0) {
+        return;
+    }
+    if (this->visible != 1) {
+        return;
+    }
+    select_actor_lighting(this);
+    if (is_not_jungle_grass()) {
+        model_render_flags |= 1;
+    }
+    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
+    push_matrix_from(0);
+    translate_matrix_vec3(0, &this->position);
+    entry = this->entry;
+    translate_matrix(0, 0.0f, entry->y_offset, 0.0f);
+    rotate_matrix_y(0, this->rotation.y);
+    update_state();
+    pop_matrix();
+    if (is_not_jungle_grass()) {
+        model_render_flags &= ~1;
+    }
+    restore_scene_lighting();
+    draw_ground_shadow(0, 0);
 }
 
 void TObjNpcEnemy::update_state() {

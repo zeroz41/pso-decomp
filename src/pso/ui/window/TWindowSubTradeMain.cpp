@@ -589,7 +589,7 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog_thunk(const char *m
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message) {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    initialize_option_dialog(dialog, message, get_window_layout_position(95), 282.0f);
+    dialog->initialize_option_dialog(message, get_window_layout_position(95), 282.0f);
     return dialog;
 }
 

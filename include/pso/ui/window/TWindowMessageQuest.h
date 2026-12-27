@@ -19,6 +19,7 @@ struct TWindowMessageQuest : public TWindowMessage {
     static const char *class_name;
     virtual void render();
     void set_frame_mode(s32 mode);
+    int dispatch_message_window_text(const char *text, s32 flags);
     s32 frame_mode;
 };
 
@@ -33,6 +34,5 @@ struct DefaultQuestMessageExtent {
 };
 
 TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, const NJS_POINT2 *extent);
-int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, s32 flags);
 
 #endif

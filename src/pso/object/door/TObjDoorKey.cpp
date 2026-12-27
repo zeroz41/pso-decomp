@@ -5,7 +5,6 @@
 #include "types.h"
 #include "pso/object/door/TObjDoorKey.h"
 #include "pso/render/TFadeBase.h"
-#include "pso/object/ambient/TObjEnvSoundGlobal.h"
 #include <dolphin/base/PPCArch.h>
 #include "pso/render/ChunkMaterialColor.h"
 #include <ginja/ChunkMaterialState.h>
@@ -35,7 +34,6 @@
 #include "pso/object/key/TOKey.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -65,13 +63,6 @@ BmlResource *door_key_resource_handle;
 NJS_TEXLIST *door_key_texture_handle;
 u16 door_key_id_counter;
 s32 beam_uv_scroll_last_tick;
-
-TObjBase *TObjEnvSoundGlobal::create(ObjectSetData *rader_map_core) {
-    if (is_split_screen_active() == 1) {
-        return NULL;
-    }
-    return new TObjEnvSoundGlobal(tl_05, rader_map_core);
-}
 
 void TObjDoorKey::load_resources() {
     door_key_resource_handle = new BmlResource(5, &door_key_resource_descriptor, 0, 0, NULL);

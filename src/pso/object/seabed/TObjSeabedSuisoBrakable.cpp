@@ -106,3 +106,21 @@ void TObjSeabedSuisoBrakable::free_static_resources() {
         bml_resource = NULL;
     }
 }
+
+NJS_OBJECT *TObjSeabedSuisoBrakable::get_model(int index) {
+    if (bml_resource != NULL) {
+        return get_bml_model(bml_resource, index);
+    }
+    return NULL;
+}
+
+NJS_TEXLIST *TObjSeabedSuisoBrakable::get_texlist(int index) {
+    return texture_list;
+}
+
+NJS_MOTION *TObjSeabedSuisoBrakable::get_bml_motion_by_index(s32 index) {
+    if (bml_resource != NULL) {
+        return get_bml_motion(bml_resource, index);
+    }
+    return NULL;
+}

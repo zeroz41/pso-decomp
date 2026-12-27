@@ -120,10 +120,19 @@ void TWindowLockOn::render() {
 
     context = setup_window_draw_context(&scale);
     draw_window_frame(context);
-    if (target_position[0] == frame_position[0] && target_position[1] == frame_position[1] &&
-        target_size[0] == frame_size[0] && target_size[1] == frame_size[1]) {
-        draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
+    if (target_position[0] != frame_position[0]) {
+        return;
     }
+    if (target_position[1] != frame_position[1]) {
+        return;
+    }
+    if (target_size[0] != frame_size[0]) {
+        return;
+    }
+    if (target_size[1] != frame_size[1]) {
+        return;
+    }
+    draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
 }
 
 TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {

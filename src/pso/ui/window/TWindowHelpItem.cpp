@@ -32,7 +32,6 @@
 #include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowItemBarDouble.h"
 #include "pso/ui/window/TWindowInputNumber.h"
-#include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubMag.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

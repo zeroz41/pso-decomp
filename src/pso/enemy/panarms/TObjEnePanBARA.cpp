@@ -88,10 +88,9 @@ TObjMotionAction panbara_par_motion_params[10] = {
     { MOTION_MODE_ONCE, 0, 7, 0.6f, 0 },
 };
 
-// The TU's .rodata, in this order; every table is indexed by the half (half_index) unless noted.
-extern const char pan_bara_class_name[] = "TObjEnePanBARA";
-const char *pan_bara_name = pan_bara_class_name;
+const char *pan_bara_name = "TObjEnePanBARA";
 
+// The tables below are indexed by the half (half_index) unless noted.
 // The half's bml model/texlist index (ctor).
 const s32 panbara_model_index_by_half[2] = { 1, 2 };
 

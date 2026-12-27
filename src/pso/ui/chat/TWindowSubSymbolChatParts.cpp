@@ -409,12 +409,12 @@ s32 TWindowSubSymbolChatParts::calc_symbol_index() {
     return (s8)this->cursor_col + ((s8)this->cursor_row * 4);
 }
 
-void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
+void TWindowSubSymbolChatParts::select_symbol_chat_slot() {
     s32 j;
     s32 i;
     s32 face_part_count;
     SymbolChatPreset *preset;
-    i = parts->calc_symbol_index();
+    i = calc_symbol_index();
     preset = TWindowSubSymbolChat::get_instance();
     face_part_count = TWindowSubSymbolChat::count_face_parts();
     if (face_part_count > i) {

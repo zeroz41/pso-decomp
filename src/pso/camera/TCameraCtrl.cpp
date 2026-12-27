@@ -412,7 +412,7 @@ void TCameraCtrl::update_active_controller() {
         } else if (view_state.flags & CAMERA_VIEW_FLAG_PARAMS_END) {
             controller->apply_camera_params(1);
         }
-        apply_camera_controller_pose(controller);
+        controller->apply_camera_controller_pose();
         snap = 0;
         if (is_split_screen()) {
             if (((view_state.flags & CAMERA_VIEW_FLAG_RESTORE) || (view_state.flags & CAMERA_VIEW_FLAG_RETARGETED)) &&

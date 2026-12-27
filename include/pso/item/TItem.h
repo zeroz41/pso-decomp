@@ -182,6 +182,7 @@ struct TItem : public TObjColli {
     u8 get_item_index();
     NJS_OBJECT *get_item_model();
     static void push_equipped_id(s32 id);
+    s32 feed_item_to_mag(TItem *item);
 
     CollisionBody collision_body; // the pick-up sphere (item_collider_body)
     u32 item_id;
@@ -243,7 +244,6 @@ s32 is_item_stackable(s32 type, s32 kind);
 void handle_6x59_pick_up_item(game_subcommand *subcommand);
 TItem *find_equipped_item(s32 id);
 void scroll_item_model_uvs(NJS_OBJECT *object, s32 du, s32 dv, u16 mesh);
-s32 feed_item_to_mag(TItem *mag, TItem *item);
 void give_item_to_client(u16 client, TItemData *data);
 void replace_item_with_new_code(const TItemData *data, TItem *item);
 s32 is_point_on_screen(const Vec *pos, f32 range, f32 radius);

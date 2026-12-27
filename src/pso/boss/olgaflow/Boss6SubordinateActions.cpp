@@ -3,6 +3,30 @@
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include <stdlib.h>
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
+#include "pso/network/protocol/subcmd_6x.h"
+#include "pso/enemy/TObjEnemyCustom.h"
+#include "ArrayCount.h"
+
+void clear_6xAD_action_buffer(s8 *buf) {
+    s32 var_ctr;
+
+    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
+        *buf = -1;
+        buf += 1;
+    }
+}
+
+void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
+    G_OlgaFlowSubordinateBossActions_6xAD b;
+    s32 i;
+    if (is_local_client_floor_leader()) {
+        build_6xAD_olga_flow_subordinate_boss_actions(&b);
+        for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
+            b.actions[i] = actions[i];
+        }
+        b.send();
+    }
+}
 
 // The two packet flag bits are loaded from .sdata2 ahead of the function's float literals: file constants
 // read through inlined references, emitted at their first user (the TBoss6Type2.cpp form).

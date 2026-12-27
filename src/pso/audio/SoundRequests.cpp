@@ -116,9 +116,16 @@ void update_music_stream_gain(s32 user) {
 void cleanup_city_area_stub(void) {}
 
 void set_sound_pitch_request(s32 slot, s32 pitch, s32 duration) {
-    if ((sound_requests_enabled != 0) && (slot >= 0) && (slot < 40)) {
-        set_sound_slot_pitch(slot, pitch, duration);
+    if (sound_requests_enabled == 0) {
+        return;
     }
+    if (slot < 0) {
+        return;
+    }
+    if (slot >= 40) {
+        return;
+    }
+    set_sound_slot_pitch(slot, pitch, duration);
 }
 
 extern SetSoundPitchRequestSndEnt sound_pitch_requests[];
@@ -126,12 +133,19 @@ extern SetSoundPitchRequestSndEnt sound_pitch_requests[];
 const u32 sound_pitch_request_keep_mask = 1;
 
 void stop_sound_request(s32 idx) {
-    if (sound_requests_enabled != 0 && idx >= 0 && idx < 40) {
-        release_sound_with_fade(idx);
-        sound_pitch_requests[idx].flags &= sound_pitch_request_keep_mask;
-        sound_pitch_requests[idx].timer = 0;
-        sound_pitch_requests[idx].src = 0;
+    if (sound_requests_enabled == 0) {
+        return;
     }
+    if (idx < 0) {
+        return;
+    }
+    if (idx >= 40) {
+        return;
+    }
+    release_sound_with_fade(idx);
+    sound_pitch_requests[idx].flags &= sound_pitch_request_keep_mask;
+    sound_pitch_requests[idx].timer = 0;
+    sound_pitch_requests[idx].src = 0;
 }
 
 int init_sound_output_mode(void) {

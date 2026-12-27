@@ -134,7 +134,3 @@ void TAdPlyPltAnimCtrlGC::render() {
         return;
     }
 }
-
-s32 test_flags_all(s32 *flags, s32 mask) {
-    return (u8)(mask == (mask & *flags));
-}

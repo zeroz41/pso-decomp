@@ -29,12 +29,23 @@ TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjColli(p
 void TObjInfoCol::run_task() {
     f32 radius = interaction_radius;
     TObjPlayer *player;
-    if (is_target_in_range(radius * radius) == 1 &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) &&
-        ((player = get_player_by_client_id(local_client_id)) == NULL || !player->is_controls_locked()) &&
-        (player == NULL || player->is_inactive()) && TLobby::is_idle()) {
-        TLobby::open_lobby_warp_menu();
+    if (is_target_in_range(radius * radius) != 1) {
+        return;
     }
+    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        return;
+    }
+    player = get_player_by_client_id(local_client_id);
+    if (player != NULL && player->is_controls_locked()) {
+        return;
+    }
+    if (player != NULL && !player->is_inactive()) {
+        return;
+    }
+    if (!TLobby::is_idle()) {
+        return;
+    }
+    TLobby::open_lobby_warp_menu();
 }
 
 s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {

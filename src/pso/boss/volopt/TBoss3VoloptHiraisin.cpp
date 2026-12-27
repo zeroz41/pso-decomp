@@ -108,7 +108,7 @@ void TBoss3VoloptHiraisin::init_params() {
     load_params_from_table(16);
     start_appear();
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     clear_lobby_object_state();
 }
 

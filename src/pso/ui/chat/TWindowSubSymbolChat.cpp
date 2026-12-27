@@ -125,9 +125,6 @@ s8 symbol_chat_color;
 s32 symbol_chat_flip_u;
 s32 symbol_chat_flip_v;
 s32 symbol_chat_mirror_mode;
-extern "C" {
-void draw_second_window_arrow(TWindowSubSymbolChat *window);
-}
 
 SymbolChatPreset *SymbolChatPreset::commit(const SymbolChatPreset *src) {
     *this = *src;
@@ -811,14 +808,14 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
     if (selected_preset->is_initialized()) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_COPY), 6, SYMBOL_CHAT_OPEN_COPY_LIST);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_COPY), 6, SYMBOL_CHAT_OPEN_COPY_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_COPY), 6, SYMBOL_CHAT_OPEN_COPY_LIST);
     }
     if ((s8)get_pending_symbol_chat_count() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME), 6,
                              SYMBOL_CHAT_USE_CAPTURE);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME), 6,
-                            SYMBOL_CHAT_USE_CAPTURE);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME), 6,
+                                  SYMBOL_CHAT_USE_CAPTURE);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(193.0f, 128.0f);
@@ -840,8 +837,8 @@ void TWindowSubSymbolChat::open_menu(TWindowMenu *menu) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_FACE_PARTS), 6,
                              SYMBOL_CHAT_OPEN_FACE_PARTS_LIST);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_FACE_PARTS), 6,
-                            SYMBOL_CHAT_OPEN_FACE_PARTS_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_FACE_PARTS), 6,
+                                  SYMBOL_CHAT_OPEN_FACE_PARTS_LIST);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OBJECT_PARTS), 6,
                          SYMBOL_CHAT_OPEN_OBJECT_PARTS_LIST);
@@ -865,10 +862,10 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(121), 3,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_EDIT));
     if (count_placed_parts() <= 0) {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_MOVE_PARTS), 6,
-                            SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST);
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PARTS), 6,
-                            SYMBOL_CHAT_OPEN_DELETE_PARTS_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MOVE_PARTS), 6,
+                                  SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PARTS), 6,
+                                  SYMBOL_CHAT_OPEN_DELETE_PARTS_LIST);
     } else {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MOVE_PARTS), 6,
                              SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST);
@@ -879,8 +876,8 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ALL), 6,
                              SYMBOL_CHAT_DELETE_ALL_PARTS);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ALL), 6,
-                            SYMBOL_CHAT_DELETE_ALL_PARTS);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ALL), 6,
+                                  SYMBOL_CHAT_DELETE_ALL_PARTS);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(193.0f, 128.0f);
@@ -1014,7 +1011,7 @@ void TWindowSubSymbolChat::update_state() {
         this->selected_value = SYMBOL_CHAT_OPEN_MOVE_PARTS_PLACE;
         return;
     case SYMBOL_CHAT_OPEN_DELETE_PARTS_LIST:
-        select_symbol_chat_slot(this->parts);
+        this->parts->select_symbol_chat_slot();
         this->symbol_window->update_visibility();
         if (count_placed_parts() <= 0) {
             this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
@@ -1055,19 +1052,19 @@ s32 TWindowSubSymbolChat::is_card_confirmed() {
     return this->symbol_list->is_row_enabled(row) ? 1 : 0;
 }
 
-void draw_second_window_arrow(TWindowSubSymbolChat *window) {
+void TWindowSubSymbolChat::draw_second_window_arrow() {
     TexturedQuad q;
     u32 color;
     f32 scale;
     TWindowChatSymbol *sub;
-    sub = window->second_symbol_window;
+    sub = second_symbol_window;
     if (sub != NULL) {
         if (sub->open_tick < 6) {
             color = ((s32)(0.16666667f * (f32)(sub->open_tick * 0xFF)) << 24) | 0xFFFFFF;
         } else {
             color = 0xFFFFFFFF;
         }
-        scale = -1.0f / TWindowCtrlMain::get_scale(window->client_id);
+        scale = -1.0f / TWindowCtrlMain::get_scale(client_id);
         begin_screen_draw(1);
         set_texture_list(hud_texlist);
         set_draw_texture_and_color(0, color);
@@ -1088,6 +1085,6 @@ void TWindowSubSymbolChat::close_child(TWindowCallBack *, WindowDrawContext *) {
     TWindowSubSymbolChat *chat;
     chat = (TWindowSubSymbolChat *)instance;
     if (chat != NULL) {
-        draw_second_window_arrow(chat);
+        chat->draw_second_window_arrow();
     }
 }

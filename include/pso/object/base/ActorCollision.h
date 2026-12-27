@@ -26,8 +26,6 @@ void collect_player_body_contacts(CollisionBodySet *set);
 void collect_enemy_body_contacts(CollisionBodySet *set);
 void collect_object_body_contacts(CollisionBodySet *set);
 void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count);
-// Enters (target, body) in the hit pair table unless it is already there.
-void add_unique_pair_entry(TObjColli *target, s32 body);
 // 1 if two bodies with these flags can touch / hit each other.
 s32 check_body_flag_pair(s32 flags, s32 other_flags);
 s32 check_body_flags(s32 flags, s32 other_flags);
@@ -42,9 +40,6 @@ CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src);
 void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src);
 // The sphere of a body on the ground plane (y 0); 1 when written to *out.
 s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSphere *out);
-// Pushes the actor out of the other actor's body it ran into (a sphere or a
-// box); 1 when it moved.
-s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
 s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);
 // Empties the entity table and the hit actor slots; init_entity_tables also
 // zeroes the registered actor counts.

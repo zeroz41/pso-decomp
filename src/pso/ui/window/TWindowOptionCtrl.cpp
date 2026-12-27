@@ -434,7 +434,7 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
     do {
         if (is_music_flag_unlocked_stub(idx)) {
             if (!check_flag_index_set(idx)) {
-                add_gray_text_entry(list, (const char *)("?????"), 0x26, idx);
+                list->add_gray_text_entry((const char *)("?????"), 0x26, idx);
             } else {
                 list->add_text_entry(get_option_table_entry(idx), 0x26, idx);
             }

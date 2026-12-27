@@ -1166,15 +1166,24 @@ void TObjEneMe1GiGue::update_appear() {
 
 void TObjEneMe1GiGue::add_target_in_cone(TObjAction *target) {
     int angle;
-    if (this->targetCount < 12 && target != NULL && target != this &&
-        !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE))) {
-        Vec v = target->position;
-        subtract_vector(&v, &this->position);
-        if (!(v.x * v.x + v.z * v.z > this->attackRange * this->attackRange)) {
-            angle = -(s32)(RADIANS_TO_ANGLE * atan2_float(v.z, v.x)) + ANGLE_DEGREES(90);
-            if (angle_difference_abs(angle, this->rotation.y) <= this->attackAngle / 2) {
-                this->targetIds[this->targetCount++] = target->get_entity_id();
-            }
+    if (this->targetCount >= 12) {
+        return;
+    }
+    if (target == NULL) {
+        return;
+    }
+    if (target == this) {
+        return;
+    }
+    if (target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE)) {
+        return;
+    }
+    Vec v = target->position;
+    subtract_vector(&v, &this->position);
+    if (!(v.x * v.x + v.z * v.z > this->attackRange * this->attackRange)) {
+        angle = -(s32)(RADIANS_TO_ANGLE * atan2_float(v.z, v.x)) + ANGLE_DEGREES(90);
+        if (angle_difference_abs(angle, this->rotation.y) <= this->attackAngle / 2) {
+            this->targetIds[this->targetCount++] = target->get_entity_id();
         }
     }
 }

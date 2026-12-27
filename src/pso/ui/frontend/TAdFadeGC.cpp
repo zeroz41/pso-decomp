@@ -9,8 +9,7 @@
 
 f32 fade_line_depth;
 s8 fade_line_depth_ready;
-extern const char TAdFadeGC_class_name_string[] = "TAdFadeGC";
-const char *TAdFadeGC::name = TAdFadeGC_class_name_string;
+const char *TAdFadeGC::name = "TAdFadeGC";
 
 TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
     m_name = name;

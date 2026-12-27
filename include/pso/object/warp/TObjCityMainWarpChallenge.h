@@ -63,4 +63,6 @@ LAYOUT_ASSERT(TObjCityMainWarpChallenge_model_offset, offsetof(TObjCityMainWarpC
 LAYOUT_ASSERT(TObjCityMainWarpChallenge_warp_effect_timer,
               offsetof(TObjCityMainWarpChallenge, warp_effect_timer) == 0x174);
 
+TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range);
+
 #endif

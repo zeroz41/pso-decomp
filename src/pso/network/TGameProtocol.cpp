@@ -6,7 +6,6 @@
 #include "pso/boss/galgryphon/Boss5GryphonBehavior.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/network/LegacyEnemyKill.h"
-#include "pso/ui/window/DeferredPackets.h"
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "pso/audio/SoundPlayback.h"
@@ -271,7 +270,7 @@ void broadcast_subcommand(void *cmd) {
     if (game_protocol_instance != NULL) {
         client = game_protocol_instance->m_down;
         while (client != NULL) {
-            append_command_to_batch_buffer((TPacket *)client, cmd);
+            ((TPacket *)client)->append_command_to_batch_buffer(cmd);
             client = client->m_next;
         }
     }
@@ -366,7 +365,7 @@ void TGameProtocol::run_task() {
             n->recv();
         }
         if (n->m_id == frame_slot) {
-            flush_packet_send_buffer(n);
+            n->flush_packet_send_buffer();
             n->clear_send_buffer();
         }
     }

@@ -55,4 +55,6 @@ void release_ending_scene(void);
 void ending_scene_nop_release(void);
 void ending_scene_nop_load(void);
 
+void destroy_keyboard_objects(TObject *fade);
+
 #endif

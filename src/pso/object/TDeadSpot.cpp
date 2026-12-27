@@ -172,17 +172,23 @@ void TDeadSpot::run_task() {
 }
 
 void TDeadSpot::render() {
-    if ((TMainTask::get_render_pass() != 1) && (scale > 0.0f) &&
-        (horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
-        saved_model_render_flags = model_render_flags;
-        set_default_alpha_blend();
-        setup_alpha_test_render_state(0x8F);
-        set_texture_list(texture);
-        set_texture_num(selector);
-        draw_particle_strip(verts, 4, 1);
-        restore_saved_depth_alpha_state();
-        model_render_flags = saved_model_render_flags;
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
+    if (!(scale > 0.0f)) {
+        return;
+    }
+    if (!(horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
+        return;
+    }
+    saved_model_render_flags = model_render_flags;
+    set_default_alpha_blend();
+    setup_alpha_test_render_state(0x8F);
+    set_texture_list(texture);
+    set_texture_num(selector);
+    draw_particle_strip(verts, 4, 1);
+    restore_saved_depth_alpha_state();
+    model_render_flags = saved_model_render_flags;
 }
 
 #pragma fp_contract on

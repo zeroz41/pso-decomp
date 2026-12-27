@@ -379,94 +379,103 @@ void TObjFish::render() {
         f32 x, y, z;
     } d;
 
-    if (TMainTask::get_render_pass() != 1 && update_object_view_visibility(400.0f, 200.0f) != 0 && fish != NULL &&
-        update_state() != 0) {
-        f = fish;
-        n = (s32)fish_count;
-        push_matrix();
-        translate_matrix_vec3(0, &position);
-        rotate_matrix_y(0, rotation.y);
-        if (camera_ctrl_instance != NULL) {
-            d.x = camera_ctrl_instance->pos.x - position.x;
-            d.y = camera_ctrl_instance->pos.y - position.y;
-            d.z = camera_ctrl_instance->pos.z - position.z;
-        }
-        while (n-- != 0) {
-            s16 a;
-            s16 *pa = &a;
-            f32 r;
-            *pa = (s16)f->yaw - f->angle;
-            if (*pa > 0) {
-                *pa -= ANGLE_DEGREES(90);
-            } else {
-                *pa += ANGLE_DEGREES(90);
-            }
-            r = 0.2f * a;
-            {
-                struct {
-                    f32 x, y, z;
-                } e, t;
-
-                e.x = d.x - f->pos.x;
-                e.y = d.y - f->pos.y;
-                e.z = d.z - f->pos.z;
-                t.x = f->target.x - f->pos.x;
-                t.y = f->target.y - f->pos.y;
-                t.z = f->target.z - f->pos.z;
-                if (f->seen == 0 || __fmadds(e.z, e.z, __fmadds(e.x, e.x, e.y * e.y)) <
-                                        __fmadds(t.z, t.z, __fmadds(t.x, t.x, t.y * t.y))) {
-                    f->seen = 1;
-                    f->target.x = d.x;
-                    f->target.y = d.y;
-                    f->target.z = d.z;
-                }
-            }
-            push_matrix();
-            post_translate_matrix(&f->pos.x);
-            rotate_matrix_y(0, f->angle + (s32)r);
-            set_draw_list_mask(3);
-            if (get_current_floor_area() == AREA_SEABED_UPPER) {
-                switch (f->anim) {
-                case 1:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 1));
-                    draw_ginja_object(get_bml_model(fish_area_bml_resource, 1));
-                    break;
-                case 2:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 2));
-                    draw_ginja_object(get_bml_model(fish_area_bml_resource, 2));
-                    break;
-                default:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 0));
-                    draw_ginja_object(get_bml_model(fish_area_bml_resource, 0));
-                    break;
-                }
-            } else {
-                set_motion_packed_rotation();
-                switch (f->anim) {
-                case 1:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 1));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 1),
-                                                 get_bml_motion(fish_area_bml_resource, 1), f->frame);
-                    break;
-                case 2:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 2));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 2),
-                                                 get_bml_motion(fish_area_bml_resource, 2), f->frame);
-                    break;
-                default:
-                    set_texture_list(get_bml_texlist(fish_area_bml_resource, 0));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 0),
-                                                 get_bml_motion(fish_area_bml_resource, 0), f->frame);
-                    break;
-                }
-                clear_motion_packed_rotation();
-            }
-            restore_draw_list_mask();
-            pop_matrix();
-            f++;
-        }
-        pop_matrix();
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
+    if (update_object_view_visibility(400.0f, 200.0f) == 0) {
+        return;
+    }
+    if (fish == NULL) {
+        return;
+    }
+    if (update_state() == 0) {
+        return;
+    }
+    f = fish;
+    n = (s32)fish_count;
+    push_matrix();
+    translate_matrix_vec3(0, &position);
+    rotate_matrix_y(0, rotation.y);
+    if (camera_ctrl_instance != NULL) {
+        d.x = camera_ctrl_instance->pos.x - position.x;
+        d.y = camera_ctrl_instance->pos.y - position.y;
+        d.z = camera_ctrl_instance->pos.z - position.z;
+    }
+    while (n-- != 0) {
+        s16 a;
+        s16 *pa = &a;
+        f32 r;
+        *pa = (s16)f->yaw - f->angle;
+        if (*pa > 0) {
+            *pa -= ANGLE_DEGREES(90);
+        } else {
+            *pa += ANGLE_DEGREES(90);
+        }
+        r = 0.2f * a;
+        {
+            struct {
+                f32 x, y, z;
+            } e, t;
+
+            e.x = d.x - f->pos.x;
+            e.y = d.y - f->pos.y;
+            e.z = d.z - f->pos.z;
+            t.x = f->target.x - f->pos.x;
+            t.y = f->target.y - f->pos.y;
+            t.z = f->target.z - f->pos.z;
+            if (f->seen == 0 ||
+                __fmadds(e.z, e.z, __fmadds(e.x, e.x, e.y * e.y)) < __fmadds(t.z, t.z, __fmadds(t.x, t.x, t.y * t.y))) {
+                f->seen = 1;
+                f->target.x = d.x;
+                f->target.y = d.y;
+                f->target.z = d.z;
+            }
+        }
+        push_matrix();
+        post_translate_matrix(&f->pos.x);
+        rotate_matrix_y(0, f->angle + (s32)r);
+        set_draw_list_mask(3);
+        if (get_current_floor_area() == AREA_SEABED_UPPER) {
+            switch (f->anim) {
+            case 1:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 1));
+                draw_ginja_object(get_bml_model(fish_area_bml_resource, 1));
+                break;
+            case 2:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 2));
+                draw_ginja_object(get_bml_model(fish_area_bml_resource, 2));
+                break;
+            default:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 0));
+                draw_ginja_object(get_bml_model(fish_area_bml_resource, 0));
+                break;
+            }
+        } else {
+            set_motion_packed_rotation();
+            switch (f->anim) {
+            case 1:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 1));
+                draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 1),
+                                             get_bml_motion(fish_area_bml_resource, 1), f->frame);
+                break;
+            case 2:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 2));
+                draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 2),
+                                             get_bml_motion(fish_area_bml_resource, 2), f->frame);
+                break;
+            default:
+                set_texture_list(get_bml_texlist(fish_area_bml_resource, 0));
+                draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 0),
+                                             get_bml_motion(fish_area_bml_resource, 0), f->frame);
+                break;
+            }
+            clear_motion_packed_rotation();
+        }
+        restore_draw_list_mask();
+        pop_matrix();
+        f++;
+    }
+    pop_matrix();
 }
 
 s32 TObjFish::update_state() {

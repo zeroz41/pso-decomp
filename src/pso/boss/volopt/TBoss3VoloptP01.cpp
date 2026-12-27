@@ -161,7 +161,7 @@ void TBoss3VoloptP01::init_params() {
     charge_effect = NULL;
     glow_effect = NULL;
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     clear_lobby_object_state();
 }
 

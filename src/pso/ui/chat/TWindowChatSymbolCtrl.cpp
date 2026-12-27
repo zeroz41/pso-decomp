@@ -30,7 +30,7 @@ TWindowChatSymbolCtrl::TWindowChatSymbolCtrl(TObject *parent) : TObject(parent) 
         if (is_symbol_chat_preset_in_use(symbol_chat_preset)) {
             preset_list->add_text_entry(text, 0x66, i);
         } else {
-            add_gray_text_entry(preset_list, text, 0x46, i);
+            preset_list->add_gray_text_entry(text, 0x46, i);
         }
         i += 1;
     } while (i < 12);

@@ -178,7 +178,7 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BOARD_WRITE), 6, STATE_WRITE);
     list->set_flag70_bit10();
@@ -205,11 +205,11 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         if (it->text[0] != 0) {
             w->add_text_entry(it->name, 0x16, i);
         } else {
-            add_gray_text_entry(w, it->name, 0x16, i);
+            w->add_gray_text_entry(it->name, 0x16, i);
         }
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 6, -1);
+        w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 6, -1);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);

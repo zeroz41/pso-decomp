@@ -30,7 +30,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/network/UpdateObjectStateCmd.h"
 #include <ginja/MatrixReflect.h>
-#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
@@ -38,6 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
+#include "pso/object/base/TObjColli.h"
 
 s32 entity_table_count;
 s32 registered_player_count;
@@ -545,7 +545,7 @@ s32 TObjColli::respond_to_body_contact(TObjColli *other, CollisionBody *contact)
     if (other != NULL && contact != NULL) {
         switch (contact->shape) {
         case COLLISION_SHAPE_SPHERE:
-            return resolve_actor_sphere_contact(this, other, contact);
+            return resolve_actor_sphere_contact(other, contact);
         default:
             return resolve_player_box_contact(this, other, contact);
         }
@@ -658,17 +658,17 @@ s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody
 
 #undef TRY_STEP
 
-s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *, CollisionBody *contact) {
+s32 TObjColli::resolve_actor_sphere_contact(TObjColli *, CollisionBody *contact) {
     Vec displacement;
     f32 tangent_scale;
     s32 turn;
     u16 angle;
-    if (horizontal_distance_squared(&actor->position, &actor->prev_position) < 9.9999994e-11f) {
+    if (horizontal_distance_squared(&position, &prev_position) < 9.9999994e-11f) {
         return 0;
     }
     VecCopy(&displacement, &contact->center);
-    subtract_vector(&displacement, &actor->prev_position);
-    angle = angle_diff_s16(RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z), actor->rotation.y);
+    subtract_vector(&displacement, &prev_position);
+    angle = angle_diff_s16(RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z), rotation.y);
     if ((s32)angle < ANGLE_DEGREES(90)) {
         tangent_scale = 0.25f;
         turn = ANGLE_DEGREES(90);
@@ -679,7 +679,7 @@ s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *, CollisionBody *c
         }
         tangent_scale = 0.25f;
     }
-    if (actor->entity_id >= FIRST_ENEMY_ID) {
+    if (entity_id >= FIRST_ENEMY_ID) {
         push_matrix_from(&identity_matrix);
         rotate_matrix_y(0, turn);
         rotate_vector_by_current_matrix(&displacement, &displacement);
@@ -689,15 +689,15 @@ s32 resolve_actor_sphere_contact(TObjColli *actor, TObjColli *, CollisionBody *c
             normalize_vector(&displacement);
             displacement.x = (displacement.x * tangent_scale);
             displacement.z *= tangent_scale;
-            vec3_add_to(&displacement, &actor->prev_position);
-            if (actor->project_actor_to_ground(&displacement, NULL) != 0) {
-                VecCopy(&actor->position, &displacement);
+            vec3_add_to(&displacement, &prev_position);
+            if (project_actor_to_ground(&displacement, NULL) != 0) {
+                VecCopy(&position, &displacement);
                 return 1;
             }
         }
     }
-    if (actor->project_actor_to_ground(&actor->prev_position, NULL) != 0) {
-        VecCopy(&actor->position, &actor->prev_position);
+    if (project_actor_to_ground(&prev_position, NULL) != 0) {
+        VecCopy(&position, &prev_position);
         return 1;
     }
     return 0;
@@ -779,18 +779,25 @@ void refresh_collision_body_centers(TObjColli *obj) {
     Vec center;
     s32 n;
     s32 i;
-    if (obj != NULL && obj->bodies != NULL && obj->all_parents_unqueued_for_destruction()) {
-        n = obj->body_count;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, obj->rotation.y);
-        for (i = 0; i < n; i++) {
-            VecCopy(&center, &obj->bodies[i].offset);
-            rotate_vector_by_current_matrix(&center, &center);
-            vec3_add_to(&center, &obj->position);
-            VecCopy(&obj->bodies[i].center, &center);
-        }
-        pop_matrix();
+    if (obj == NULL) {
+        return;
     }
+    if (obj->bodies == NULL) {
+        return;
+    }
+    if (!obj->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    n = obj->body_count;
+    push_matrix_from(identity_matrix);
+    rotate_matrix_y(0, obj->rotation.y);
+    for (i = 0; i < n; i++) {
+        VecCopy(&center, &obj->bodies[i].offset);
+        rotate_vector_by_current_matrix(&center, &center);
+        vec3_add_to(&center, &obj->position);
+        VecCopy(&obj->bodies[i].center, &center);
+    }
+    pop_matrix();
 }
 
 int set_hit_actor_slot(int slot, TObjColli *actor) {
@@ -1031,17 +1038,17 @@ void reset_global_table(void) {
     player_unique_pair_entry_count = 0;
 }
 
-void add_unique_pair_entry(TObjColli *target, s32 body) {
+void TObjColli::add_unique_pair_entry(s32 body) {
     ActorBodyHit *p;
     s32 i;
     if ((u32)player_unique_pair_entry_count < 16) {
         p = player_unique_pair_entries;
         for (i = 0; i != player_unique_pair_entry_count; i++, p++) {
-            if (p->target == target && p->body == body) {
+            if (p->target == this && p->body == body) {
                 return;
             }
         }
-        p->target = target;
+        p->target = this;
         p->body = body;
         player_unique_pair_entry_count++;
     }
@@ -1137,7 +1144,7 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
                         }
                     }
                     if (hit != NULL) {
-                        add_unique_pair_entry(actor, j);
+                        actor->add_unique_pair_entry(j);
                     }
                 }
                 pop_matrix();
@@ -1161,3 +1168,76 @@ void collect_player_body_contacts(CollisionBodySet *set) {
 TObjColli *entity_table[396];
 TObjColli *hit_actor_table[16];
 ActorBodyHit player_unique_pair_entries[16];
+
+s32 TObjColli::is_body_flag_valid(s32 index, u16 client) {
+    if (body_flags == NULL) {
+        return 0;
+    }
+    if (client >= (u32)CLIENT_SLOT_COUNT) {
+        return 0;
+    }
+    return index < body_count;
+}
+
+void TObjColli::set_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        body_flags[index].set(1 << client);
+    }
+}
+
+void TObjColli::clear_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        body_flags[index].clear(1 << client);
+    }
+}
+
+s32 TObjColli::test_body_flag(s32 index, u16 client) {
+    if (is_body_flag_valid(index, client)) {
+        return body_flags[index].test_flags_any(1 << client);
+    }
+    return 0;
+}
+
+void set_bodies_collision_flag(CollisionBody *arr, s32 n);
+
+void TObjColli::enable_all_bodies() {
+    set_bodies_collision_flag(bodies, body_count);
+}
+
+void clear_bodies_collision_flag(CollisionBody *arr, s32 n);
+
+void TObjColli::disable_all_bodies() {
+    clear_bodies_collision_flag(bodies, body_count);
+}
+
+void set_bodies_collision_flag(CollisionBody *arr, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        arr->flags |= 1;
+        arr++;
+    }
+}
+
+void clear_bodies_collision_flag(CollisionBody *arr, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        arr->flags &= ~1;
+        arr++;
+    }
+}
+
+void TObjColli::set_collision_body_team1(CollisionBody *body_list, s32 index) {
+    if (body_list != NULL) {
+        body_list[index].flags |= COLLISION_BODY_TEAM1;
+    }
+}
+
+void TObjColli::set_collision_body_team0(CollisionBody *body_list, s32 index) {
+    if (body_list != NULL) {
+        body_list[index].flags |= COLLISION_BODY_TEAM0;
+    }
+}
+
+void load_main_cursor_resources() {}
+
+void free_main_cursor_resources() {}

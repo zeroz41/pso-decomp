@@ -235,85 +235,92 @@ void TObjEneZako::link_into_group_chain() {
     TObjEnemy *q;
     TObjEnemy *r;
     u16 id;
-    if ((s32)state36C > 0 && this->group == NULL && this->previous == NULL) {
-        head = NULL;
-        tail = NULL;
-        for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
-            p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-            if (p == NULL || p == this) {
-                continue;
-            }
-            id = p->get_entity_id();
-            if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
-                continue;
-            }
-            if (p->actorFlags & ACTOR_FLAG_DEAD) {
-                continue;
-            }
-            if ((s32)p->state36C != (s32)state36C || p->room != room) {
-                continue;
-            }
-            switch (subtype) {
+    if ((s32)state36C <= 0) {
+        return;
+    }
+    if (this->group != NULL) {
+        return;
+    }
+    if (this->previous != NULL) {
+        return;
+    }
+    head = NULL;
+    tail = NULL;
+    for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
+        p = (TObjEnemy *)TObjPlayer::get_player_data(i);
+        if (p == NULL || p == this) {
+            continue;
+        }
+        id = p->get_entity_id();
+        if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
+            continue;
+        }
+        if (p->actorFlags & ACTOR_FLAG_DEAD) {
+            continue;
+        }
+        if ((s32)p->state36C != (s32)state36C || p->room != room) {
+            continue;
+        }
+        switch (subtype) {
+        case 2:
+            switch (p->subtype) {
             case 2:
-                switch (p->subtype) {
-                case 2:
-                    FIND_LIST_TAIL(p);
-                    break;
-                }
+                FIND_LIST_TAIL(p);
                 break;
-            case 1:
-                switch (p->subtype) {
-                case 2:
-                    if (head == NULL) {
-                        q = p->children;
-                        if (q == NULL) {
-                            head = p;
-                        } else
-                            FIND_LIST_TAIL(q);
-                    }
-                    break;
-                case 1:
-                    FIND_LIST_TAIL(p);
-                    break;
-                }
-                break;
-            case 0:
-                switch (p->subtype) {
-                case 2:
-                    if (head == NULL) {
-                        q = p->children;
-                        if (q == NULL) {
-                            head = p;
-                        } else {
-                            r = q->children;
-                            if (r == NULL) {
-                                head = q;
-                            } else
-                                FIND_LIST_TAIL(r);
-                        }
-                    }
-                    break;
-                case 1:
+            }
+            break;
+        case 1:
+            switch (p->subtype) {
+            case 2:
+                if (head == NULL) {
                     q = p->children;
                     if (q == NULL) {
                         head = p;
                     } else
                         FIND_LIST_TAIL(q);
-                    break;
-                default:
-                    FIND_LIST_TAIL(p);
-                    break;
                 }
                 break;
+            case 1:
+                FIND_LIST_TAIL(p);
+                break;
             }
+            break;
+        case 0:
+            switch (p->subtype) {
+            case 2:
+                if (head == NULL) {
+                    q = p->children;
+                    if (q == NULL) {
+                        head = p;
+                    } else {
+                        r = q->children;
+                        if (r == NULL) {
+                            head = q;
+                        } else
+                            FIND_LIST_TAIL(r);
+                    }
+                }
+                break;
+            case 1:
+                q = p->children;
+                if (q == NULL) {
+                    head = p;
+                } else
+                    FIND_LIST_TAIL(q);
+                break;
+            default:
+                FIND_LIST_TAIL(p);
+                break;
+            }
+            break;
         }
-        if (head != NULL) {
-            this->group = head;
-            head->children = this;
-        } else if (tail != NULL) {
-            this->previous = tail;
-            tail->next = this;
-        }
+    }
+    if (head != NULL) {
+        this->group = head;
+        head->children = this;
+    } else if (tail != NULL) {
+        this->previous = tail;
+        tail->next = this;
     }
 }
 
@@ -880,4 +887,17 @@ void initialize_enemy_photon_effect(TObjEnemy *enemy) {
 
 void TObjEnemy::set_param(s32 rt_index) {
     this->rt_index = rt_index;
+}
+
+s32 TObjEnemy::get_rt_index() {
+    return rt_index;
+}
+
+void TObjEnemy::clear_lobby_object_state() {
+    EnemyStateRecord record;
+    if (this->exchange_object_state(&record, 1) != 0) {
+        record.flags = 0;
+        record.damage = 0;
+        this->exchange_object_state(&record, 0);
+    }
 }

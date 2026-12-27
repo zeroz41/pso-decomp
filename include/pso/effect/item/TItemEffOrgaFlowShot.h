@@ -43,10 +43,8 @@ public:
 
 LAYOUT_ASSERT(TItemEffOrgaFlowShot_size, sizeof(TItemEffOrgaFlowShot) == 0x1A0);
 
-// The Olga Flow subordinate-boss action packet (6xAD) the shot's unit sends and handles.
-void clear_6xAD_action_buffer(s8 *buf);
+// The Olga Flow subordinate-boss action packet (6xAD): built and handled here, sent by Boss6SubordinateActions.
 void disable_olga_flow_subordinate_actions(void);
 void enable_olga_flow_subordinate_actions(void);
 void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet);
-void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions);
 #endif

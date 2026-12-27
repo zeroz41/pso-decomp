@@ -101,7 +101,7 @@
 #include "pso/player/TForceOperate.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/player/PlayerClassTechniques.h"
+#include "pso/player/PlayerTechniqueStateLevels.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
@@ -1964,13 +1964,19 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
 void TObjPlayer::send_unequip_held_item() {
     G_UnequipItem_6x26 cmd;
     TItem *item = get_equipped_weapon();
-    if ((item != NULL) && (item->check_equip_requirements(this, (s16 *)0) == 0) &&
-        ((this == NULL) || !this->is_remotely_controlled())) {
-        cmd.init();
-        cmd.header.client_id = get_entity_id();
-        cmd.item_id = item->get_item_id();
-        cmd.send();
+    if (item == NULL) {
+        return;
     }
+    if (item->check_equip_requirements(this, (s16 *)0) != 0) {
+        return;
+    }
+    if (this != NULL && this->is_remotely_controlled()) {
+        return;
+    }
+    cmd.init();
+    cmd.header.client_id = get_entity_id();
+    cmd.item_id = item->get_item_id();
+    cmd.send();
 }
 
 void TObjPlayer::perform_guard() {
@@ -2396,12 +2402,12 @@ void TObjPlayer::drop_items_on_death() {
     }
 }
 
-s32 try_buy_item(TObjPlayer *player, TItemData *item) {
-    if (player->can_pickup_item(item) == 0) {
+s32 TObjPlayer::try_buy_item(TItemData *item) {
+    if (can_pickup_item(item) == 0) {
         return 1;
     }
-    if (player->try_spend_actor_meseta(item->data2.price * item->get_stack_count()) != 0) {
-        buy_item_for_client(item, player->get_entity_id());
+    if (try_spend_actor_meseta(item->data2.price * item->get_stack_count()) != 0) {
+        buy_item_for_client(item, get_entity_id());
         return 0;
     }
     return 2;
@@ -2417,8 +2423,8 @@ s32 TObjPlayer::try_add_sale_meseta(s32 item_id, s32 amount, s32 count) {
     return 1;
 }
 
-void delete_item(TObjPlayer *player, s32 id, s32 count) {
-    TObjPlayer::send_6x29_delete_item(player, id, count);
+void TObjPlayer::delete_item(s32 id, s32 count) {
+    send_6x29_delete_item(this, id, count);
 }
 
 void TObjPlayer::request_inventory_item(TItemData *item) {
@@ -2503,13 +2509,22 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
-    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
-        get_slot_value(player->equipped_items.items, item->get_attach_slot()) == NULL) {
-        set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
-        player->hide_items();
-        item->equip();
-        player->show_items();
+    if (item == NULL) {
+        return;
     }
+    if (player->pickup_item(item) == NULL) {
+        return;
+    }
+    if (!(record->m_flags & ITEM_FLAG_EQUIPPED)) {
+        return;
+    }
+    if (get_slot_value(player->equipped_items.items, item->get_attach_slot()) != NULL) {
+        return;
+    }
+    set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
+    player->hide_items();
+    item->equip();
+    player->show_items();
 }
 
 void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count) {
@@ -2524,16 +2539,16 @@ void TObjPlayer::assign_inventory_item_ids(TPlyInventoryItem *records, s32 count
     }
 }
 
-void rebuild_player_inventory(TObjPlayer *player) {
-    if (player->inventory_objects != NULL) {
+void TObjPlayer::rebuild_player_inventory() {
+    if (inventory_objects != NULL) {
         InventoryItemList buffer;
-        buffer.count = player->query_state_if_present(buffer.items);
-        player->inventory_objects->destroy_subobjects(player);
-        player->inventory_objects->queue_destruction();
-        player->inventory_objects = NULL;
-        player->create_inventory();
-        player->assign_inventory_item_ids(buffer.items, buffer.count);
-        TObjPlayer::bind_saved_inventory_equipment(player, buffer.items, buffer.count);
+        buffer.count = query_state_if_present(buffer.items);
+        inventory_objects->destroy_subobjects(this);
+        inventory_objects->queue_destruction();
+        inventory_objects = NULL;
+        create_inventory();
+        assign_inventory_item_ids(buffer.items, buffer.count);
+        bind_saved_inventory_equipment(this, buffer.items, buffer.count);
     }
 }
 
@@ -2618,20 +2633,20 @@ void handle_6x28_feed_mag(game_subcommand *subcommand) {
             if (a != NULL && (node = p->inventory_objects->start_inventory_update(cmd.fed_item_id)) != NULL) {
                 b = node->get_owner_if_alive();
                 if (b != NULL) {
-                    feed_item_to_mag(a, b);
+                    a->feed_item_to_mag(b);
                 }
             }
         }
     }
 }
 
-s32 find_inventory_item_id_by_code(TObjPlayer *player, u8 kind, u8 group, u8 index) {
+s32 TObjPlayer::find_inventory_item_id_by_code(u8 kind, u8 group, u8 index) {
     TItemData item;
     item.init();
     item.data1.data_u8[0] = kind;
     item.data1.data_u8[1] = group;
     item.data1.data_u8[2] = index;
-    TItemList *list = player->inventory_objects->set_mode_and_refresh_object(&item);
+    TItemList *list = inventory_objects->set_mode_and_refresh_object(&item);
     if (list == NULL) {
         return -1;
     }
@@ -3420,7 +3435,7 @@ s32 TObjPlayer::check_actor_blocking_move() {
 
 void TObjPlayer::update_ground_contact() {
     if (this->is_locally_controlled()) {
-        if (pad_binding.is_button_held(get_control_button_mask(this->get_entity_id()))) {
+        if (pad_binding.is_button_held(get_palette_button(this->get_entity_id()))) {
             action_palettes.set_primary_bank();
             if (this->photon_blast_gauge.has_ready_flag()) {
                 action_palettes.set_secondary_bank();
@@ -5802,9 +5817,9 @@ void handle_6x90_set_player_battle_team(game_subcommand *subcommand) {
     team = cmd.team_number;
     p->pk_state.set_team(team);
     if (team == 1) {
-        set_collision_body_team1(p, p->bodies, 0);
+        p->set_collision_body_team1(p->bodies, 0);
     } else {
-        set_collision_body_team0(p, p->bodies, 0);
+        p->set_collision_body_team0(p->bodies, 0);
     }
 }
 
@@ -5812,9 +5827,7 @@ int TObjPlayer::get_pk_team() {
     return pk_state.get_team();
 }
 
-extern "C" {
-
-void draw_status_line(TObjPlayer *player, const char *color, const char *name, s32 value) {
+void TObjPlayer::draw_status_line(const char *color, const char *name, s32 value) {
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
@@ -5824,13 +5837,12 @@ void draw_status_line(TObjPlayer *player, const char *color, const char *name, s
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
 }
 
-void show_sub_status_window(TObjPlayer *player, const char *color, const char *name) {
+void TObjPlayer::show_sub_status_window(const char *color, const char *name) {
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
     text_builder_append(status_line_break);
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
-}
 }
 
 void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
@@ -5839,10 +5851,10 @@ void TObjPlayer::draw_player_status(TObjBase *subject, const char *color) {
     name = subject->get_name();
     if (name != NULL) {
         if (subject->has_name(TObjPlayer_name)) {
-            draw_status_line(this, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
+            draw_status_line(color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
             return;
         }
-        show_sub_status_window(this, color, name);
+        show_sub_status_window(color, name);
     }
 }
 
@@ -5897,9 +5909,16 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
 void handle_6x8E(game_subcommand *) {}
 
 void TObjPlayer::apply_camera_shake(TObjColli *target, s32 damage) {
-    if (is_technique_ready() && !target->test_actor_flags(ACTOR_FLAG_PLAYER) && is_locally_controlled()) {
-        accumulate_damage_stats(&battle_score.damage_given, target, damage);
+    if (!is_technique_ready()) {
+        return;
     }
+    if (target->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+        return;
+    }
+    if (!is_locally_controlled()) {
+        return;
+    }
+    accumulate_damage_stats(&battle_score.damage_given, target, damage);
 }
 
 void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
@@ -6178,8 +6197,8 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
     out->meseta = meseta;
 }
 
-void queue_player_kill(TObjPlayer *player) {
-    new TPlayerReadyCallback(player, player->get_entity_id(), mark_player_killed);
+void TObjPlayer::queue_player_kill() {
+    new TPlayerReadyCallback(this, get_entity_id(), mark_player_killed);
 }
 
 void mark_player_killed(TObjPlayer *player) {
@@ -6350,9 +6369,16 @@ void TObjPlayer::update_movement_effects() {
         !is_stealth_suit_active()) {
         follow_particles.emit_movement_effect();
     }
-    if (!is_hidden() && test_action_mask(PLAYER_ACTION_MASK_IDLE) && contact_surface.has_water_ground_flag()) {
-        follow_particles.emit_idle_water_effect();
+    if (is_hidden()) {
+        return;
     }
+    if (!test_action_mask(PLAYER_ACTION_MASK_IDLE)) {
+        return;
+    }
+    if (!contact_surface.has_water_ground_flag()) {
+        return;
+    }
+    follow_particles.emit_idle_water_effect();
 }
 
 void TObjPlayer::apply_switch_attack() {

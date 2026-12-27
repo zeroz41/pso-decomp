@@ -55,4 +55,12 @@ public:
     TObjPlayer *player; // the player at the counter
 };
 
+inline int TShopWindowBase::is_message_ready() {
+    return 1;
+}
+
+inline void TShopWindowBase::display_guild_message(s32 index, s32 flags) {}
+
+inline void TShopWindowBase::display_message(const char *text, s32 flags) {}
+
 #endif

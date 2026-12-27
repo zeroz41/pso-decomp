@@ -591,21 +591,26 @@ void TObjEneLappy::update_attacking() {
 
 void TObjEneLappy::run_attack_action() {
     u16 id;
-    if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
-        !test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS) &&
-        (this->mode != MODE_ATTACKING)) {
-        this->mode = MODE_ATTACKING;
-        this->requested_action = 5;
-        this->phase = ATTACKING_PHASE_TURN;
-        this->actorFlags |= 0x200000;
-        if (this->last_attack_target != (s32)(id = this->targetId)) {
-            this->last_attack_target = (s16)id;
-            this->attack_streak = 0;
-        } else {
-            this->attack_streak += 1;
-        }
-        this->pad_388 = 0;
+    if (this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) {
+        return;
     }
+    if (test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS)) {
+        return;
+    }
+    if (this->mode == MODE_ATTACKING) {
+        return;
+    }
+    this->mode = MODE_ATTACKING;
+    this->requested_action = 5;
+    this->phase = ATTACKING_PHASE_TURN;
+    this->actorFlags |= 0x200000;
+    if (this->last_attack_target != (s32)(id = this->targetId)) {
+        this->last_attack_target = (s16)id;
+        this->attack_streak = 0;
+    } else {
+        this->attack_streak += 1;
+    }
+    this->pad_388 = 0;
 }
 
 void TObjEneLappy::update_moving() {

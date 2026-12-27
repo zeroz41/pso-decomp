@@ -143,7 +143,7 @@
 #include "pso/object/jungle/TOJungleDesign.h"
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/object/switch/TOSwitchAttack.h"
-#include "pso/ui/hud/CollisionBodyFlags.h"
+#include "pso/object/base/TObjColli.h"
 
 FloorLifecycleEntry floor_lifecycle_callbacks_floor_00[12] = {
     { load_area_dialogue_script, TQuestThread::destroy_quest_obj },

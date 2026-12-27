@@ -11,55 +11,33 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
 
-static const char balclaw_body_model[] = "re6_b_bal_body.nj";
-static const char balclaw_bcbody_model[] = "re6_b_bcbody.nj";
-static const char balclaw_claw_body_model[] = "re6_b_claw_body.nj";
-static const char balclaw_bal_attack_motion[] = "balattack_re6_b_bal_body.njm";
-static const char balclaw_bal_comb_motion[] = "balcomb_re6_b_bal_body.njm";
-static const char balclaw_bal_damage_motion[] = "baldamage_re6_b_bal_body.njm";
-static const char balclaw_bal_die_motion[] = "baldie_re6_b_bal_body.njm";
-static const char balclaw_bal_shout_motion[] = "balshout_re6_b_bal_body.njm";
-static const char balclaw_bal_wait_motion[] = "balwait_re6_b_bal_body.njm";
-static const char balclaw_bc_attack_motion[] = "bcattack_re6_b_bcbody.njm";
-static const char balclaw_bc_damage_motion[] = "bcdamage_re6_b_bcbody.njm";
-static const char balclaw_bc_die_motion[] = "bcdie_re6_b_bcbody.njm";
-static const char balclaw_bc_wait_motion[] = "bcwait_re6_b_bcbody.njm";
-static const char balclaw_cl_attack_motion[] = "clattack_re6_b_claw_body.njm";
-static const char balclaw_cl_damage_motion[] = "cldamage_re6_b_claw_body.njm";
-static const char balclaw_cl_die_motion[] = "cldie_re6_b_claw_body.njm";
-static const char balclaw_cl_lturn_motion[] = "cllturn_re6_b_claw_body.njm";
-static const char balclaw_cl_rturn_motion[] = "clrturn_re6_b_claw_body.njm";
-static const char balclaw_cl_wait_motion[] = "clwait_re6_b_claw_body.njm";
-static const char balclaw_bml[] = "bm_ene_balclaw.bml";
-static const char balclaw_class_name_text[] = "TObjEneBalClaw";
-
 static const char *balclaw_model_names[] = {
-    balclaw_body_model,
-    balclaw_bcbody_model,
-    balclaw_claw_body_model,
+    "re6_b_bal_body.nj",
+    "re6_b_bcbody.nj",
+    "re6_b_claw_body.nj",
     NULL,
 };
 static const char *balclaw_motion_names[] = {
-    balclaw_bal_attack_motion,
-    balclaw_bal_comb_motion,
-    balclaw_bal_damage_motion,
-    balclaw_bal_die_motion,
-    balclaw_bal_shout_motion,
-    balclaw_bal_wait_motion,
-    balclaw_bc_attack_motion,
-    balclaw_bc_damage_motion,
-    balclaw_bc_die_motion,
-    balclaw_bc_wait_motion,
-    balclaw_cl_attack_motion,
-    balclaw_cl_damage_motion,
-    balclaw_cl_die_motion,
-    balclaw_cl_lturn_motion,
-    balclaw_cl_rturn_motion,
-    balclaw_cl_wait_motion,
+    "balattack_re6_b_bal_body.njm",
+    "balcomb_re6_b_bal_body.njm",
+    "baldamage_re6_b_bal_body.njm",
+    "baldie_re6_b_bal_body.njm",
+    "balshout_re6_b_bal_body.njm",
+    "balwait_re6_b_bal_body.njm",
+    "bcattack_re6_b_bcbody.njm",
+    "bcdamage_re6_b_bcbody.njm",
+    "bcdie_re6_b_bcbody.njm",
+    "bcwait_re6_b_bcbody.njm",
+    "clattack_re6_b_claw_body.njm",
+    "cldamage_re6_b_claw_body.njm",
+    "cldie_re6_b_claw_body.njm",
+    "cllturn_re6_b_claw_body.njm",
+    "clrturn_re6_b_claw_body.njm",
+    "clwait_re6_b_claw_body.njm",
     NULL,
 };
 static BmlResourceDescriptor balclaw_resource_descriptor = {
-    balclaw_bml, balclaw_model_names, balclaw_motion_names, 3, 16,
+    "bm_ene_balclaw.bml", balclaw_model_names, balclaw_motion_names, 3, 16,
 };
 s32 balclaw_motion_model_index[16] = { 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2 };
 static BalClawPartEntry balclaw_parts[7] = {
@@ -68,7 +46,7 @@ static BalClawPartEntry balclaw_parts[7] = {
     { NULL, 2, 1, 8, 0, 1, 0 },
 };
 static s32 balclaw_part_base[4] = { 0x1C, 0x26, 0x30, 0x3A };
-const char *balclaw_class_name = balclaw_class_name_text;
+const char *balclaw_class_name = "TObjEneBalClaw";
 // inferred: per arm, the visible model nodes (NULL-terminated), filled by the loader
 NJS_OBJECT *balclaw_arm_part_models[4][11];
 

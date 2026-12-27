@@ -26,9 +26,16 @@ const s32 shield_particle_ids[8] = { -1, 446, 447, 145, 32, 416, 417, 177 };
 TItemEffShield::~TItemEffShield() {}
 
 void TItemProShield::create_shield_effect(TObject *parent, u16 client, ShieldEffectEntry *entry) {
-    if (parent != NULL && client != NO_ENTITY_ID && entry != NULL) {
-        new TItemEffShield(parent, client, entry);
+    if (parent == NULL) {
+        return;
     }
+    if (client == NO_ENTITY_ID) {
+        return;
+    }
+    if (entry == NULL) {
+        return;
+    }
+    new TItemEffShield(parent, client, entry);
 }
 
 TItemEffShield::TItemEffShield(TObject *parent, u16 client_id, ShieldEffectEntry *entry) : TObject(parent) {

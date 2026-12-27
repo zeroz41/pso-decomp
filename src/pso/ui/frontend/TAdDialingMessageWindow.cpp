@@ -4,6 +4,11 @@
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/network/TLobby.h"
+
+TAdDialingMessageWindow *TLobby::create_dialing_message_window(const char *message, u32 delay) {
+    return new TAdDialingMessageWindow(message, delay);
+}
 
 const char *TAdDialingMessageWindow::name = "TAdDialingMessageWindow";
 

@@ -125,17 +125,42 @@ void TItemEffCartridge::render() {
 void launch_weapon_casing(TObject *parent, TItemWeapon *item, s32 joint, Vec *velocity, s32 *angle) {
     Vec joint_pos;
     TObject *object;
-    if ((parent != NULL) && (item != NULL) && (velocity != NULL) && (angle != NULL) &&
-        (item->get_joint_position(joint, &joint_pos) != 0)) {
-        object = new TItemEffCartridge(parent, item, &joint_pos, velocity, angle);
-        TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 15);
+    if (parent == NULL) {
+        return;
     }
+    if (item == NULL) {
+        return;
+    }
+    if (velocity == NULL) {
+        return;
+    }
+    if (angle == NULL) {
+        return;
+    }
+    if (item->get_joint_position(joint, &joint_pos) == 0) {
+        return;
+    }
+    object = new TItemEffCartridge(parent, item, &joint_pos, velocity, angle);
+    TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 15);
 }
 
 void spawn_weapon_casing(TObject *parent, TItem *item, Vec *pos, Vec *velocity, s32 *angle) {
     TObject *p;
-    if ((parent != NULL) && (item != NULL) && (pos != NULL) && (velocity != NULL) && (angle != NULL)) {
-        p = new TItemEffCartridge(parent, item, pos, velocity, angle);
-        TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 15);
+    if (parent == NULL) {
+        return;
     }
+    if (item == NULL) {
+        return;
+    }
+    if (pos == NULL) {
+        return;
+    }
+    if (velocity == NULL) {
+        return;
+    }
+    if (angle == NULL) {
+        return;
+    }
+    p = new TItemEffCartridge(parent, item, pos, velocity, angle);
+    TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 15);
 }

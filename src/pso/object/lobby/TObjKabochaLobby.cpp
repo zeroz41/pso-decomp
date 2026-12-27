@@ -85,18 +85,24 @@ void TObjKabochaLobby::run_task() {
 }
 
 void TObjKabochaLobby::render() {
-    if (state != LOBBY_FADE_HIDDEN && lobby_texlist != 0 &&
-        update_object_view_visibility(view_range, model_radius) != 0) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (state != LOBBY_FADE_SHOWN) {
-            scale_matrix(NULL, scale, 1.0f, scale);
-        }
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
+    if (state == LOBBY_FADE_HIDDEN) {
+        return;
     }
+    if (lobby_texlist == 0) {
+        return;
+    }
+    if (update_object_view_visibility(view_range, model_radius) == 0) {
+        return;
+    }
+    begin_effect_render();
+    set_texture_list(texlist);
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(NULL, rotation.y);
+    if (state != LOBBY_FADE_SHOWN) {
+        scale_matrix(NULL, scale, 1.0f, scale);
+    }
+    draw_ginja_object(model);
+    pop_matrix();
+    end_effect_render();
 }

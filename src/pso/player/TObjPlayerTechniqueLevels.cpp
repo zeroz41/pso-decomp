@@ -2,7 +2,7 @@
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/player/PlayerClassTechniques.h"
+#include "pso/player/PlayerTechniqueStateLevels.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 

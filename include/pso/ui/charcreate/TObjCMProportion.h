@@ -3,6 +3,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 
+struct CreationInputState;
+
 class TObjCMProportion : public TObject {
 public:
     static const char *name;
@@ -20,4 +22,7 @@ public:
     static f32 get_right_trigger_ratio();
     static void poll_pad_buttons();
 };
+
+void copy_creation_input_state(CreationInputState *dst, CreationInputState *src);
+
 #endif

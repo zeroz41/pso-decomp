@@ -62,12 +62,19 @@ void TItemWpnHand::emit_marker_effects() {
 
 void TItemWpnHand::transform_model_node() {
     ReflectionPlane plane;
-    if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
-        plane.point.x = plane.point.y = plane.point.z = 0.0f;
-        plane.normal.y = plane.normal.z = 0.0f;
-        plane.normal.x = 1.0f;
-        reflect_matrix_in_plane(NULL, &plane);
+    if (get_model_node_counter() != 0) {
+        return;
     }
+    if (get_item_index() != 3) {
+        return;
+    }
+    if (knuckle_second_hand_pass == 0) {
+        return;
+    }
+    plane.point.x = plane.point.y = plane.point.z = 0.0f;
+    plane.normal.y = plane.normal.z = 0.0f;
+    plane.normal.x = 1.0f;
+    reflect_matrix_in_plane(NULL, &plane);
 }
 
 void TItemWpnHand::on_equipped() {

@@ -33,7 +33,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/quest/QuestActiveFlag.h"
-#include "pso/player/TObjPlayer.h"
 #include "ArrayCount.h"
 #include "pso/ui/CounterTextLookup.h"
 
@@ -557,5 +556,70 @@ void THunterGuildSeqOnline_Client::handle_quest_failure_ack() {
         display_guild_message(GUILD_TEXT_COME_AGAIN, 1);
         exit_action = HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE;
         set_state(HUNTER_GUILD_ONLINE_CLOSE);
+    }
+}
+
+void THunterGuildSeqOnline_Client::open_cancel_choice() {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
+        choice_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
+        choice_menu->set_selected_index(1);
+        choice_menu->set_position_xy(get_scale(), get_scale());
+        display_guild_message(GUILD_TEXT_CANCEL_JOB_CONFIRM, 1);
+        set_state(HUNTER_GUILD_ONLINE_CANCEL_CHOICE);
+    }
+}
+
+void THunterGuildSeqOnline_Client::handle_cancel_choice() {
+    if ((choice_menu != NULL) && choice_menu->is_decided()) {
+        switch (choice_menu->get_selected_value()) {
+        case 0:
+            choice_menu->close();
+            choice_menu = NULL;
+            display_guild_message(GUILD_TEXT_JOB_CANCELLED, 1);
+            exit_action = HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE;
+            if (quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL] != -1) {
+                quest_thread = TQuestThread::create_in_root(quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL]);
+            }
+            set_state(HUNTER_GUILD_ONLINE_CLOSE);
+            break;
+        case 1:
+            choice_menu->close();
+            choice_menu = NULL;
+            display_guild_message(GUILD_TEXT_HAPPY_TO_HEAR, 1);
+            exit_action = HUNTER_GUILD_ONLINE_EXIT_CLOSE;
+            set_state(HUNTER_GUILD_ONLINE_CLOSE);
+            break;
+        }
+    }
+    if ((choice_menu != NULL) && choice_menu->is_cancelled()) {
+        choice_menu->close();
+        choice_menu = NULL;
+        display_guild_message(GUILD_TEXT_HAPPY_TO_HEAR, 1);
+        exit_action = HUNTER_GUILD_ONLINE_EXIT_CLOSE;
+        set_state(HUNTER_GUILD_ONLINE_CLOSE);
+    }
+}
+
+void THunterGuildSeqOnline_Client::close_window() {
+    if (quest_thread != NULL) {
+        if (quest_thread->all_parents_unqueued_for_destruction()) {
+            return;
+        }
+        quest_thread = NULL;
+    }
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
+        switch (exit_action) {
+        case HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE: {
+            new TFadeOut(tl_00, end_online_quest);
+            set_shop_slot_active(player->get_entity_id());
+            break;
+        }
+        case HUNTER_GUILD_ONLINE_EXIT_CLOSE:
+            break;
+        case HUNTER_GUILD_ONLINE_EXIT_SET_ONLINE_QUEST_SOURCE:
+            break;
+        }
+        TShopSequence::close_window();
+        queue_destruction();
     }
 }

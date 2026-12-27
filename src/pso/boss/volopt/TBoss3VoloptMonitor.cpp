@@ -176,7 +176,7 @@ void TBoss3VoloptMonitor::init_params() {
     anim_timer = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
     add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     volopt_target_slot_used[slot] = 0;
-    set_actor_flags(0x8000);
+    set_actor_flags(ACTOR_FLAG_FREEZE_IMMUNE);
     clear_lobby_object_state();
 }
 
@@ -424,10 +424,16 @@ void TBoss3VoloptMonitor::update_wait() {
 }
 
 void TBoss3VoloptMonitor::damage_player_if_aligned() {
-    if (!(behavior_flags & 0x40000) && vol_opt_active_hit_zone >= 0 &&
-        vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT == slot / VOLOPT_WALL_MONITOR_COUNT) {
-        TBoss3VoloptCore::link_photon(attacker_id, 0);
+    if (behavior_flags & 0x40000) {
+        return;
     }
+    if (vol_opt_active_hit_zone < 0) {
+        return;
+    }
+    if (vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT != slot / VOLOPT_WALL_MONITOR_COUNT) {
+        return;
+    }
+    TBoss3VoloptCore::link_photon(attacker_id, 0);
 }
 
 void TBoss3VoloptMonitor::spawn_effects() {

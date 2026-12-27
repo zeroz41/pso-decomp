@@ -1,4 +1,3 @@
-#include "pso/system/BmlAccessors.h"
 // The seabed tanks: the set object TObjSeabedSuiso_CH, the breakable tank
 // TObjSeabedSuisoBrakable and its debris chip TObjSuisoChip. The tank
 // resources they share are loaded by TObjSeabedSuisoBrakable.cpp.
@@ -255,24 +254,6 @@ BmlResource *TObjSeabedSuisoBrakable::bml_resource;
 NJS_TEXLIST *TObjSeabedSuisoBrakable::texture_list;
 s32 TObjSeabedSuiso_CH::last_uv_scroll_tick;
 s32 TObjSeabedSuisoBrakable::last_uv_scroll_tick;
-
-NJS_OBJECT *TObjSeabedSuisoBrakable::get_model(int index) {
-    if (bml_resource != NULL) {
-        return get_bml_model(bml_resource, index);
-    }
-    return NULL;
-}
-
-NJS_TEXLIST *TObjSeabedSuisoBrakable::get_texlist(int index) {
-    return texture_list;
-}
-
-NJS_MOTION *TObjSeabedSuisoBrakable::get_bml_motion_by_index(s32 index) {
-    if (bml_resource != NULL) {
-        return get_bml_motion(bml_resource, index);
-    }
-    return NULL;
-}
 
 TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data) : TOBase(parent) {
     m_name = class_name;

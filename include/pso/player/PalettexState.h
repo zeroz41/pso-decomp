@@ -25,4 +25,7 @@ struct PalettexState {
 
 LAYOUT_ASSERT(PalettexStateSize, sizeof(PalettexState) == 8);
 
+// Whether every bit of `mask` is set in the flag word.
+s32 test_flags_all(s32 *flags, s32 mask);
+
 #endif

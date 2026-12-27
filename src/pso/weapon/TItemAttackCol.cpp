@@ -38,8 +38,6 @@ TItemAttackCol *attack_collider_render_owner;
 
 int attack_collider_active_count;
 
-extern "C" void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node);
-
 const char *TItemAttackCol::name = "TItemAttackCol";
 
 // The particle's direction before the collider's heading is added.
@@ -462,16 +460,16 @@ void TItemAttackCol::shift_collision_bounds() {
 }
 
 void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) {
-    apply_extra_node_transform(attack_collider_render_owner, node);
+    attack_collider_render_owner->apply_extra_node_transform(node);
     attack_collider_active_count = (attack_collider_active_count + 1);
 }
 
 // Called for each node of the model before add_to_active_list counts it:
 // with ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM the second node drawn gets the collider's extra rotation and scale.
-void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node) {
-    if ((col->flags & ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM) && attack_collider_active_count == 1) {
-        rotate_matrix_by_node_angles(col->extra_rotation, 1);
-        scale_current_matrix(col->extra_scale);
+void TItemAttackCol::apply_extra_node_transform(NJS_OBJECT *node) {
+    if ((flags & ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM) && attack_collider_active_count == 1) {
+        rotate_matrix_by_node_angles(extra_rotation, 1);
+        scale_current_matrix(extra_scale);
     }
 }
 

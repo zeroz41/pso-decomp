@@ -37,7 +37,6 @@
 #include "pso/map/FloorArea.h"
 #include "pso/ui/window/TWindowShortListCtrl.h"
 #include "pso/object/TObjLuker.h"
-#include "pso/ui/window/MessageInformationWindow.h"
 #include "pso/ui/window/TWindowStatus.h"
 
 #include "pso/ui/window/TWindowDD.h"
@@ -313,7 +312,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
                 }
             } else if (short_list == NULL && !is_keyboard_held()) {
                 if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx],
-                                                 get_control_button_mask(client_id)) &&
+                                                 get_palette_button(client_id)) &&
                     test_pressed_buttons_packed(btn, BUTTON_Y)) {
                     short_list = new TWindowShortListCtrl(this, client_id);
                 }
@@ -395,7 +394,7 @@ void TWindowCtrlPlayer::replace_submenu(s16 id) {
 
 void TWindowCtrlPlayer::spawn_palette_slot_light(s32 kind) {
     if (action_palette != NULL) {
-        spawn_action_palette_slot_light(action_palette, kind);
+        action_palette->spawn_action_palette_slot_light(kind);
     }
 }
 

@@ -149,10 +149,17 @@ void create_bgm_col_zones(void) {
 }
 
 void TObjPlayer::set_camera_mode(s32 zone) {
-    if ((get_quest_bgm_issued_flag() == 0) && (is_split_screen_active() != 1) && (zone != bgm_zone_category)) {
-        bgm_zone_category = zone;
-        play_area_music(area_music_filename_table[zone]);
+    if (get_quest_bgm_issued_flag() != 0) {
+        return;
     }
+    if (is_split_screen_active() == 1) {
+        return;
+    }
+    if (zone == bgm_zone_category) {
+        return;
+    }
+    bgm_zone_category = zone;
+    play_area_music(area_music_filename_table[zone]);
 }
 
 TObjBgmColCtrl::TObjBgmColCtrl(TObject *parent) : TObject(parent) {
@@ -179,27 +186,32 @@ void TObjBgmColCtrl::run_task() {
 
     frames_left = this->start_delay;
     this->start_delay = (frames_left - 1);
-    if ((frames_left <= 0) &&
-        ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) &&
-        (get_quest_bgm_issued_flag() == 0)) {
-        if (is_split_screen_active() == 1) {
+    if (frames_left > 0) {
+        return;
+    }
+    if (get_current_floor_area() != AREA_LOBBY && get_player_by_client_id(local_client_id) == NULL) {
+        return;
+    }
+    if (get_quest_bgm_issued_flag() != 0) {
+        return;
+    }
+    if (is_split_screen_active() == 1) {
+        if (!is_active()) {
+            play_lobby_theme_music();
+        }
+    } else {
+        bgm_zone_claimed = 0;
+        TObject *root = bgm_col_ctrl_instance;
+        if (root != NULL) {
+            root->run_tasks();
+        }
+        if (bgm_zone_claimed == 0) {
             if (!is_active()) {
                 play_lobby_theme_music();
             }
-        } else {
-            bgm_zone_claimed = 0;
-            TObject *root = bgm_col_ctrl_instance;
-            if (root != NULL) {
-                root->run_tasks();
-            }
-            if (bgm_zone_claimed == 0) {
-                if (!is_active()) {
-                    play_lobby_theme_music();
-                }
-                if ((get_current_floor_area() == AREA_LOBBY) &&
-                    ((s32)TLobby::event_theme_id != (s32)bgm_col_ctrl_current_theme_id)) {
-                    play_lobby_theme_music();
-                }
+            if ((get_current_floor_area() == AREA_LOBBY) &&
+                ((s32)TLobby::event_theme_id != (s32)bgm_col_ctrl_current_theme_id)) {
+                play_lobby_theme_music();
             }
         }
     }

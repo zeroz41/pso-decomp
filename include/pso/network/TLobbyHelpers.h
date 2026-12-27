@@ -23,7 +23,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/MapSetData.h"
 #include "pso/object/TObjControl.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "ArrayCount.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/TDialCut.h"

@@ -112,7 +112,7 @@ void TWindowSubTechnique::draw_technique_row(s16 id, s32 client, TWindowMenu *li
 
     technique_name = get_technique_name(id);
     if (lookup_technique(id, client) == 0) {
-        add_gray_text_entry(list, technique_name, 6, id);
+        list->add_gray_text_entry(technique_name, 6, id);
         return;
     }
     if (is_technique_available(id, client) == 0) {

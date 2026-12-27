@@ -31,8 +31,6 @@
 
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 
-#include "pso/network/TLobby.h"
-
 #include "pso/ui/window/TWindowCtrl.h"
 
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -43,15 +41,12 @@
 
 #include "pso/ui/frontend/TAdChrSelASlotGC.h"
 
-#include "pso/object/warp/TObjCityMainWarpChallenge.h"
-
 #include "pso/player/TObjPlayer.h"
 
 #include "pso/map/FloorMapSelection.h"
 
 #include "pso/map/FloorArea.h"
 
-#include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -62,18 +57,13 @@
 
 #include <ginja/DebugFont.h>
 
-#include <ginja/MatrixStack.h>
-
 #include <ginja/TextureState.h>
 
 #include "pso/object/warp/TObjWarpBase.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/network/client_id.h"
-#include "pso/player/PlayerSlots.h"
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/window/TWindowCondition.h"
@@ -131,39 +121,6 @@ const char *TObjCityMainWarp::class_name = "TObjCityMainWarp";
 const char *TObjCityAreaWarp::class_name = "TObjCityAreaWarp";
 const char *TObjCityMapWarp::class_name = "TObjCityMapWarp";
 const char *TObjLaboMapWarp::class_name = "TObjLaboMapWarp";
-
-TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
-    TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (player != NULL) {
-        s32 current_floor = get_current_floor();
-        s32 player_floor = player->get_floor();
-        if ((player_floor == current_floor) &&
-            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
-            return player;
-        }
-    }
-    return NULL;
-}
-
-s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
-    s32 r = 1;
-    s32 i;
-    TObjPlayer *p;
-    for (i = 0; i < 4; i++) {
-        p = get_player_by_client_id(i);
-        if (p != 0) {
-            if (p->get_floor() != get_current_floor() ||
-                xz_distance_squared(&p->position, &position) > this->warp_range * this->warp_range) {
-                r = 0;
-            }
-        }
-    }
-    return r;
-}
-
-s32 TObjCityMainWarp::get_phase_flag() {
-    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
-}
 
 char *get_area_title() {
     return area_title;

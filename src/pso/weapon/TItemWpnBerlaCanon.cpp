@@ -11,6 +11,12 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
+void belra_cannon_return_timer(TObject *weapon) {
+    if (weapon != NULL) {
+        static_cast<TItemWpnBerlaCanon *>(weapon)->shot_ready = 1;
+    }
+}
+
 TItem *TItemWpnBerlaCanon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWpnBerlaCanon(tl_05, item);

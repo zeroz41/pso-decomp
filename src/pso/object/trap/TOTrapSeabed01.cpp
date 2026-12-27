@@ -207,19 +207,24 @@ void TOTrapSeabed01::clamp_params_and_init() {
 void TOTrapSeabed01::update_effects() {}
 
 void TOTrapSeabed01::render() {
-    if (TMainTask::get_render_pass() != 1 &&
-        (projected == 0 || is_split_screen() || TEffParticleModelListCtrl::enqueue_in_instance(this) == 0) &&
-        visible == 1) {
-        switch (mode) {
-        case MODE_FIND_TARGET:
-        case MODE_SPOTTED:
-            draw();
-            break;
-        case MODE_SPRINGING:
-        case MODE_HOLDING:
-            render_effect_layers();
-            break;
-        }
+    if (TMainTask::get_render_pass() == 1) {
+        return;
+    }
+    if (projected != 0 && !is_split_screen() && TEffParticleModelListCtrl::enqueue_in_instance(this) != 0) {
+        return;
+    }
+    if (visible != 1) {
+        return;
+    }
+    switch (mode) {
+    case MODE_FIND_TARGET:
+    case MODE_SPOTTED:
+        draw();
+        break;
+    case MODE_SPRINGING:
+    case MODE_HOLDING:
+        render_effect_layers();
+        break;
     }
 }
 

@@ -58,9 +58,6 @@ BmlResourceDescriptor turiten_singo_resource_descriptor = { "bm_obj_ruins_turite
                                                             bm_obj_ruins_turiten_motion_names, 1, 1 };
 __declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cave_scale_params = { 1.0f, 2.0f, 3.0f,
                                                                                                    6.0f };
-extern const char hangceiling_cave01_normal_class_name_string[] = "TOHangceilingCave01Normal";
-extern const char hangceiling_cave01_key_class_name_string[] = "TOHangceilingCave01Key";
-extern const char hangceiling_cave01_key_quick_class_name_string[] = "TOHangceilingCave01KeyQuick";
 CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
                                                           17.0f,
                                                           17.0f,
@@ -70,9 +67,9 @@ CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
                                                           { 0.0f, 0.0f, 0.0f },
                                                           0.0f };
 
-const char *hangceiling_cave01_normal_class_name = hangceiling_cave01_normal_class_name_string;
-const char *hangceiling_cave01_key_class_name = hangceiling_cave01_key_class_name_string;
-const char *hangceiling_cave01_key_quick_class_name = hangceiling_cave01_key_quick_class_name_string;
+const char *hangceiling_cave01_normal_class_name = "TOHangceilingCave01Normal";
+const char *hangceiling_cave01_key_class_name = "TOHangceilingCave01Key";
+const char *hangceiling_cave01_key_quick_class_name = "TOHangceilingCave01KeyQuick";
 
 static const s32 hang_ignore_player_flag = COLLISION_BODY_IGNORE_PLAYER;
 

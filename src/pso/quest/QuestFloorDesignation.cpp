@@ -9,7 +9,6 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/system/TGStream.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/quest/OfflineQuestFilename.h"
 #include "pso/map/MapSetData.h"
 #include "pso/system/byteswap.h"
 #include "pso/network/TLobby.h"
@@ -20,11 +19,15 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/TSetManager.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/quest/QuestFlagCommand.h"
 
 s16 quest_floor_designations[20];
 u8 *quest_dat_buffer;
 
-#include "pso/player/TObjPlayer.h"
+char *get_offline_quest_filename_buffer_b(void) {
+    return offline_quest_filename_buffer_b;
+}
 
 u8 *TQuestListOnline::get_quest_list_flag() {
     return online_quest_dat_buffer;

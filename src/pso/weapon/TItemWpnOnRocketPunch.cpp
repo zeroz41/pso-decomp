@@ -28,11 +28,11 @@ void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_t
     texture_list = new_texture_list;
 }
 
-NJS_OBJECT *get_punch_shot_model(TItemWpnOnRocketPunch *punch) {
-    if (punch->flags.test_flags_any(4)) {
-        return punch->second_model;
+NJS_OBJECT *TItemWpnOnRocketPunch::get_punch_shot_model() {
+    if (flags.test_flags_any(4)) {
+        return second_model;
     }
-    return punch->model_data[1];
+    return model_data[1];
 }
 
 void TItemWpnOnRocketPunch::clear_rico_ring_flag(TObject *object) {
@@ -139,21 +139,28 @@ TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *
 
 TItemShootRocketPunchON::TItemShootRocketPunchON(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(get_punch_shot_model((TItemWpnOnRocketPunch *)owner), owner->get_texlist());
+    set_render_model(((TItemWpnOnRocketPunch *)owner)->get_punch_shot_model(), owner->get_texlist());
 }
 
 void TItemShootRocketPunchON::hook() {}
 
 void TItemShootRocketPunchON::render() {
-    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
-        push_matrix();
-        set_texlist(texture_list);
-        post_translate_matrix(&m_pos.x);
-        rotate_matrix_y(NULL, rot.y);
-        rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
-        draw_ginja_object(model);
-        pop_matrix();
+    if (!is_owner_alive()) {
+        return;
     }
+    if (model == NULL) {
+        return;
+    }
+    if (texture_list == NULL) {
+        return;
+    }
+    push_matrix();
+    set_texlist(texture_list);
+    post_translate_matrix(&m_pos.x);
+    rotate_matrix_y(NULL, rot.y);
+    rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
+    draw_ginja_object(model);
+    pop_matrix();
 }
 
 void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
@@ -168,9 +175,16 @@ void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_
     TObjColli *o;
     TItemWpnOnRocketPunch::clear_rico_ring_flag(weapon);
     o = find_entity_by_id(target_id);
-    if (o != 0 && o->bodies != 0 && body < o->body_count) {
-        spawn_particle_effect(&o->bodies[body].center, 69);
+    if (o == 0) {
+        return;
     }
+    if (o->bodies == 0) {
+        return;
+    }
+    if (body >= o->body_count) {
+        return;
+    }
+    spawn_particle_effect(&o->bodies[body].center, 69);
 }
 
 void debug_weapon_attack_hook(void) {}

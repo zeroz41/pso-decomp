@@ -140,10 +140,16 @@ void TItemDownHP::advance_timer() {
 }
 
 void TItemDownHP::apply_effect() {
-    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
-        !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        this->player->subtract_actor_hp(1);
+    if (is_item_area_enabled(this->player->get_area()) != 1) {
+        return;
     }
+    if (this->player->is_local_npc()) {
+        return;
+    }
+    if (this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
+    }
+    this->player->subtract_actor_hp(1);
 }
 
 void TItemDownTP::advance_timer() {
@@ -153,10 +159,16 @@ void TItemDownTP::advance_timer() {
 }
 
 void TItemDownTP::apply_effect() {
-    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
-        !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        this->player->subtract_actor_tp(1);
+    if (is_item_area_enabled(this->player->get_area()) != 1) {
+        return;
     }
+    if (this->player->is_local_npc()) {
+        return;
+    }
+    if (this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
+    }
+    this->player->subtract_actor_tp(1);
 }
 
 void TItemUpHP::apply_effect() {

@@ -7,9 +7,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-extern const char rain_ctrl_class_name_string[] = "TObjRainCtrl";
 #include "pso/ui/hud/TRaderMapCore.h"
-const char *rain_ctrl_class_name = rain_ctrl_class_name_string;
+const char *rain_ctrl_class_name = "TObjRainCtrl";
 
 TObjRainCtrl::TObjRainCtrl(TObject *parent) : TObject(parent) {
     m_name = rain_ctrl_class_name;

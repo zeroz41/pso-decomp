@@ -26,4 +26,6 @@ public:
     s32 is_owner_alive();
 };
 
+inline TItemShootModel::~TItemShootModel() {}
+
 #endif

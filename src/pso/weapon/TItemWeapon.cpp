@@ -210,13 +210,25 @@ void TItemWeapon::refresh_special() {
 void TItemWeapon::update_trail_slot(s32 slot) {
     Vec a;
     Vec b;
-    if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK) &&
-        !owner->test_motion_blending() && !(main_task.get_task_flags() & 0x78)) {
-        if (trails[slot] != NULL) {
-            get_joint_position(trail_start_joints[slot], &a);
-            get_joint_position(trail_end_joints[slot], &b);
-            trails[slot]->push_trail_interpolated(&a.x, &b.x);
-        }
+    if (!is_default_camera()) {
+        return;
+    }
+    if (has_no_defer_render()) {
+        return;
+    }
+    if (!owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK)) {
+        return;
+    }
+    if (owner->test_motion_blending()) {
+        return;
+    }
+    if (main_task.get_task_flags() & 0x78) {
+        return;
+    }
+    if (trails[slot] != NULL) {
+        get_joint_position(trail_start_joints[slot], &a);
+        get_joint_position(trail_end_joints[slot], &b);
+        trails[slot]->push_trail_interpolated(&a.x, &b.x);
     }
 }
 
@@ -548,13 +560,13 @@ s32 TItemWeapon::is_active_in_game() {
     return owner != NULL && get_mode() == ITEM_MODE_EQUIPPED;
 }
 
-s32 add_weapon_grind(TItemWeapon *weapon, u8 amount) {
-    if (weapon->parameters->max_grind - amount < weapon->grind) {
-        weapon->grind = weapon->parameters->max_grind;
+s32 TItemWeapon::add_weapon_grind(u8 amount) {
+    if (parameters->max_grind - amount < grind) {
+        grind = parameters->max_grind;
     } else {
-        weapon->grind += amount;
+        grind += amount;
     }
-    weapon->refresh_owner_stats();
+    refresh_owner_stats();
     return 1;
 }
 
@@ -623,34 +635,41 @@ void TItemWeapon::perform_action() {
     ItemSoundRequest sound;
     Vec gun_point;
     Vec fallback_point;
-    if (is_active_in_game() && !is_hidden() && is_current_area_item_enabled()) {
-        rotation.y = owner->rotation.y;
-        stage = get_attack_stage();
-        sound.clear();
-        sound.group = get_item_group();
-        sound.index = get_item_index();
-        sound.player = owner;
-        play_weapon_owner_sounds(&sound);
-        if (test_weapon_flags(WEAPON_FLAG_RUMBLE)) {
-            start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
-        } else if (test_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE) && is_special_attack()) {
-            start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
+    if (!is_active_in_game()) {
+        return;
+    }
+    if (is_hidden()) {
+        return;
+    }
+    if (!is_current_area_item_enabled()) {
+        return;
+    }
+    rotation.y = owner->rotation.y;
+    stage = get_attack_stage();
+    sound.clear();
+    sound.group = get_item_group();
+    sound.index = get_item_index();
+    sound.player = owner;
+    play_weapon_owner_sounds(&sound);
+    if (test_weapon_flags(WEAPON_FLAG_RUMBLE)) {
+        start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
+    } else if (test_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE) && is_special_attack()) {
+        start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
+    }
+    emit_marker_effects();
+    set_weapon_flags(WEAPON_FLAG_ACTION_DONE);
+    if (!test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK)) {
+        if (test_weapon_flags(WEAPON_FLAG_SHOT_MODEL)) {
+            get_gun_point(&gun_point);
+            fire_shot_at_target(&gun_point, second_model, 0);
+            return;
         }
-        emit_marker_effects();
-        set_weapon_flags(WEAPON_FLAG_ACTION_DONE);
-        if (!test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK)) {
-            if (test_weapon_flags(WEAPON_FLAG_SHOT_MODEL)) {
-                get_gun_point(&gun_point);
-                fire_shot_at_target(&gun_point, second_model, 0);
-                return;
-            }
-            if (test_weapon_flags(WEAPON_FLAG_MELEE)) {
-                update_active_game_effect();
-                return;
-            }
-            get_gun_point(&fallback_point);
-            launch_shot(&fallback_point, 0, 0, 1);
+        if (test_weapon_flags(WEAPON_FLAG_MELEE)) {
+            update_active_game_effect();
+            return;
         }
+        get_gun_point(&fallback_point);
+        launch_shot(&fallback_point, 0, 0, 1);
     }
 }
 
@@ -677,53 +696,71 @@ void TItemWeapon::update_trails() {
 }
 
 void TItemWeapon::render_equipped_deferred() {
-    if ((this->owner != NULL) &&
-        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
-         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
-        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0)) {
-        this->draw_held_model();
-        update_trails();
+    if (this->owner == NULL) {
+        return;
     }
+    if (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) !=
+        (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_HIDDEN) != 0) {
+        return;
+    }
+    this->draw_held_model();
+    update_trails();
 }
 
 void TItemWeapon::render_equipped_shadow() {
-    if ((this->owner != NULL) &&
-        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
-         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
-        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0) && (test_weapon_flags(WEAPON_FLAG_NO_SHADOW) == 0)) {
-        this->draw_held_model();
-        if (test_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS) != 0) {
-            draw_weapon_at_joint(48);
-            draw_weapon_at_joint(35);
-            return;
-        }
-        if (test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW) == 0) {
-            draw_weapon_model();
-        }
+    if (this->owner == NULL) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) !=
+        (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_HIDDEN) != 0) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_NO_SHADOW) != 0) {
+        return;
+    }
+    this->draw_held_model();
+    if (test_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS) != 0) {
+        draw_weapon_at_joint(48);
+        draw_weapon_at_joint(35);
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW) == 0) {
+        draw_weapon_model();
     }
 }
 
 void TItemWeapon::render_equipped() {
     s32 count;
-    if ((this->owner != NULL) &&
-        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
-         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
-        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0)) {
-        if (test_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW) != 0) {
-            TEquippedWeaponDrawTask::queue_weapon(get_item_id());
-            return;
-        }
-        this->draw_held_model();
-        this->update_trails();
-        count = 0;
-        do {
-            TItemEffectWeapon *trail = this->trails[count];
-            if (trail) {
-                trail->render_trail();
-            }
-            count++;
-        } while (count != ARRAY_COUNT(this->trails));
+    if (this->owner == NULL) {
+        return;
     }
+    if (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) !=
+        (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_HIDDEN) != 0) {
+        return;
+    }
+    if (test_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW) != 0) {
+        TEquippedWeaponDrawTask::queue_weapon(get_item_id());
+        return;
+    }
+    this->draw_held_model();
+    this->update_trails();
+    count = 0;
+    do {
+        TItemEffectWeapon *trail = this->trails[count];
+        if (trail) {
+            trail->render_trail();
+        }
+        count++;
+    } while (count != ARRAY_COUNT(this->trails));
 }
 
 void TItemWeapon::update_equipped() {

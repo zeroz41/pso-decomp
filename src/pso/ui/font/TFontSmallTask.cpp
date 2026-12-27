@@ -28,7 +28,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/FloorResourceCallbacks.h"
 const char *font_small_task_class_name = "TFontSmallTask";

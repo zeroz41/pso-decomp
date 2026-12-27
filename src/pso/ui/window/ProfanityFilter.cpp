@@ -5,8 +5,6 @@
 
 #define TOLOWERCASE(x) (((x) & 0x5F) + 0x20)
 
-const char profanity_word_mask[] = "#!@%#!@%#!@%#!@%#!@%#!@%#!@%#!@%#!@%";
-
 char profanity_word_table[258][20] = {
     "adulterine",   " anal ",
     " anus",        "a s s h o l e",
@@ -148,7 +146,7 @@ u8 soft_keyboard_key_class[7 * 16] = {
 
 void mask_profanity_words(char *src, char *dst) {
     char buf[264];
-    const char *mask = profanity_word_mask;
+    const char *mask = "#!@%#!@%#!@%#!@%#!@%#!@%#!@%#!@%#!@%";
     s32 i;
     s32 j;
     s32 k;

@@ -233,12 +233,20 @@ void TOSwitchAttackSub::run_task() {
         queue_destruction();
         return;
     }
-    if (particle != 0 && (player = get_player_by_client_id(local_client_id)) != 0 && camera_ctrl_instance != NULL) {
-        playerDistance = horizontal_distance_squared(&player->position, &camera_ctrl_instance->pos);
-        if (2.0f * horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < playerDistance) {
-            particle->skip_next_run();
-            return;
-        }
-        particle->cancel_skip_next_run();
+    if (particle == 0) {
+        return;
     }
+    player = get_player_by_client_id(local_client_id);
+    if (player == NULL) {
+        return;
+    }
+    if (camera_ctrl_instance == NULL) {
+        return;
+    }
+    playerDistance = horizontal_distance_squared(&player->position, &camera_ctrl_instance->pos);
+    if (2.0f * horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < playerDistance) {
+        particle->skip_next_run();
+        return;
+    }
+    particle->cancel_skip_next_run();
 }

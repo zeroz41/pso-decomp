@@ -1,7 +1,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"
 #include "pso/network/NetworkWaitIcon.h"
-#include "pso/ui/chat/SymbolChatPayload.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -11,23 +10,8 @@
 #include "pso/render/render_util.h"
 #include <ginja/AngleLookup.h>
 #include "AngleUnits.h"
-#include "ArrayCount.h"
 
 s32 network_wait_icon_frame;
-
-void SymbolChatPayload::clear() {
-    s32 i;
-    appearance = 0;
-    for (i = 0; i < ARRAY_COUNT(object_parts); i++) {
-        object_parts[i] = 0xFF;
-    }
-    for (i = 0; i < ARRAY_COUNT(parts); i++) {
-        parts[i].id = -1;
-        parts[i].x = 0;
-        parts[i].y = 0;
-        parts[i].flags = 0;
-    }
-}
 
 void advance_network_wait_icon(void) {
     s32 frame;

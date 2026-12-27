@@ -137,14 +137,21 @@ void unlock_music_flag(s32 flag) {
     u32 *word;
     s32 i;
 
-    if (check_flag_index_set(flag) != 1 && flag >= 0 && flag < MUSIC_TRACK_COUNT) {
-        word = get_flag_word_mask(flag, &mask);
-        if (word != 0) {
-            *word |= mask;
-            for (i = 0; music_flag_link_table[i].flag != -1; i++) {
-                if (flag == music_flag_link_table[i].flag) {
-                    unlock_music_flag(music_flag_link_table[i].linked);
-                }
+    if (check_flag_index_set(flag) == 1) {
+        return;
+    }
+    if (flag < 0) {
+        return;
+    }
+    if (flag >= MUSIC_TRACK_COUNT) {
+        return;
+    }
+    word = get_flag_word_mask(flag, &mask);
+    if (word != 0) {
+        *word |= mask;
+        for (i = 0; music_flag_link_table[i].flag != -1; i++) {
+            if (flag == music_flag_link_table[i].flag) {
+                unlock_music_flag(music_flag_link_table[i].linked);
             }
         }
     }

@@ -40,8 +40,8 @@ void TWindowArea::run_task() {
 TWindowArea *create_window_area() {
     TWindowArea *object = new TWindowArea();
     TWindowItemString *title_entry;
-    hide_window(object);
-    update_area_count_text(object);
+    object->hide_window();
+    object->update_area_count_text();
     title_entry = static_cast<TWindowItemString *>(object->get_title_entry());
     title_entry->x = __fnmsubs(0.5f, (f32)calc_text_width(title_entry->get_text()), 80.0f);
     return object;
@@ -54,7 +54,7 @@ TWindowArea *create_area_window(const char *text) {
     TWindowArea *object = new TWindowArea();
     TWindowItemString *title_entry;
     object->set_entry_display_value(text);
-    hide_window(object);
+    object->hide_window();
     title_entry = static_cast<TWindowItemString *>(object->get_title_entry());
     title_entry->x = FUSED_SUB_MUL(80.0f, 0.5f, (f32)calc_text_width(text));
     return object;
@@ -62,10 +62,10 @@ TWindowArea *create_area_window(const char *text) {
 
 #pragma pop
 
-void update_area_count_text(TWindowArea *area) {
+void TWindowArea::update_area_count_text() {
     s32 count = get_current_lobby_id();
     s32 total = get_area_total();
-    area->set_count_ratio_text(count, total);
+    set_count_ratio_text(count, total);
 }
 
 void TWindowArea::set_count_ratio_text(s32 count, s32 total) {

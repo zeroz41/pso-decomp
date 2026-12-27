@@ -924,9 +924,16 @@ void TObjPlayer::reset_lobby_state() {
 }
 
 void TObjPlayer::try_use_mag() {
-    if (!this->is_frozen() && this->is_locally_controlled() && (stick_escape_detector.check_input_angle() != 0)) {
-        this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, this->freeze_escape_step);
+    if (this->is_frozen()) {
+        return;
     }
+    if (!this->is_locally_controlled()) {
+        return;
+    }
+    if (stick_escape_detector.check_input_angle() == 0) {
+        return;
+    }
+    this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, this->freeze_escape_step);
 }
 
 void TObjPlayer::enter_freeze_action() {
@@ -1519,15 +1526,22 @@ void TObjPlayer::enter_death_state() {
             play_duel_result_stream("death.adx", 150);
         }
     }
-    if (this->is_locally_controlled() && !is_camera_mode_active() && !is_technique_ready()) {
-        if (is_multi_view()) {
-            character_save_record = get_character_save_record((u16)(this->get_entity_id()));
-            character_save_record->death_count += 1;
-            return;
-        }
-        save_record = get_character_save_record(0xFFFF);
-        save_record->death_count += 1;
+    if (!this->is_locally_controlled()) {
+        return;
     }
+    if (is_camera_mode_active()) {
+        return;
+    }
+    if (is_technique_ready()) {
+        return;
+    }
+    if (is_multi_view()) {
+        character_save_record = get_character_save_record((u16)(this->get_entity_id()));
+        character_save_record->death_count += 1;
+        return;
+    }
+    save_record = get_character_save_record(0xFFFF);
+    save_record->death_count += 1;
 }
 
 void handle_6x4D_player_died(game_subcommand *subcommand) {
@@ -3456,14 +3470,22 @@ void handle_6x46_attack_finished(game_subcommand *subcommand) {
 }
 
 void TObjPlayer::send_attack_target_packet() {
-    if ((!this->is_remotely_controlled() || this->is_item_area_enabled_here()) &&
-        (this->is_local_npc() || (this->attack_state.capture_lockon_targets(this) != 0)) && !this->is_hidden() &&
-        ((this == NULL) || !this->is_remotely_controlled())) {
-        G_AttackFinished_6x46 packet;
-        packet.header.client_id = this->get_entity_id();
-        copy_attack_targets((u32 *)&packet.targets, (u32 *)(this->attack_state.get_lockon_targets()));
-        packet.send();
+    if (this->is_remotely_controlled() && !this->is_item_area_enabled_here()) {
+        return;
     }
+    if (!this->is_local_npc() && this->attack_state.capture_lockon_targets(this) == 0) {
+        return;
+    }
+    if (this->is_hidden()) {
+        return;
+    }
+    if (this != NULL && this->is_remotely_controlled()) {
+        return;
+    }
+    G_AttackFinished_6x46 packet;
+    packet.header.client_id = this->get_entity_id();
+    copy_attack_targets((u32 *)&packet.targets, (u32 *)(this->attack_state.get_lockon_targets()));
+    packet.send();
 }
 
 s32 TObjPlayer::select_attack_palette_slot() {
@@ -3531,18 +3553,32 @@ void TObjPlayer::apply_movement_if_ready() {
     s16 handle_value;
 
     handle_value = this->get_handle_value();
-    if ((handle_value != 0x11) && ((handle_value >= 0x11) || (handle_value >= 0xA) || (handle_value < 6)) &&
-        !this->test_motion_blending() && ((s16)this->requested_action == (s16)this->current_action) &&
-        (this->action_flags & ACTION_INTERPOLATE) && !this->is_motion_paused()) {
-        if (0.0f > get_root_motion_step(&this->velocity.x, &this->velocity.z)) {
-            clear_velocity();
-        }
-        if (this->check_actor_blocking_move() != 0) {
-            clear_velocity();
-        }
-        if (this->resolve_move_collision() == 0U) {
-            this->apply_velocity();
-        }
+    if (handle_value == 0x11) {
+        return;
+    }
+    if (handle_value < 0x11 && handle_value < 0xA && handle_value >= 6) {
+        return;
+    }
+    if (this->test_motion_blending()) {
+        return;
+    }
+    if ((s16)this->requested_action != (s16)this->current_action) {
+        return;
+    }
+    if (!(this->action_flags & ACTION_INTERPOLATE)) {
+        return;
+    }
+    if (this->is_motion_paused()) {
+        return;
+    }
+    if (0.0f > get_root_motion_step(&this->velocity.x, &this->velocity.z)) {
+        clear_velocity();
+    }
+    if (this->check_actor_blocking_move() != 0) {
+        clear_velocity();
+    }
+    if (this->resolve_move_collision() == 0U) {
+        this->apply_velocity();
     }
 }
 
@@ -4203,9 +4239,16 @@ void TObjPlayer::update_action() {
     if (is_newman() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
         add_actor_tp(1);
     }
-    if (is_android_player() && !TFontSmallLobby::is_current_area_lobby() && (tick_regen_timer() != 0)) {
-        add_actor_hp(1);
+    if (!is_android_player()) {
+        return;
     }
+    if (TFontSmallLobby::is_current_area_lobby()) {
+        return;
+    }
+    if (tick_regen_timer() == 0) {
+        return;
+    }
+    add_actor_hp(1);
 }
 
 void TObjPlayer::start_animation() {

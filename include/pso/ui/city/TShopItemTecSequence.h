@@ -8,8 +8,6 @@
 struct TObjPlayer;
 class TWindowBase;
 struct TWindowMenu;
-struct TShopJudgmentItemWindow;
-struct TItemData;
 class TShopWindowBase;
 
 // TShopItemTecSequence::state (the Tools Shop), named after update_state's handlers.
@@ -49,6 +47,5 @@ LAYOUT_ASSERT(TShopItemTecSequence_size, sizeof(TShopItemTecSequence) == 0x38);
 LAYOUT_ASSERT(TShopItemTecSequence_choice_menu_offset, offsetof(TShopItemTecSequence, choice_menu) == 0x30);
 
 int get_shop_tool_stock_count(int slot);
-void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item);
 
 #endif

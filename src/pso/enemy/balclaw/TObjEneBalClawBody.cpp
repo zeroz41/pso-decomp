@@ -45,8 +45,6 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
-static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
-
 // The body's actions (TObjMotion::action_table, installed by the ctor).
 TObjMotionAction balclaw_body_actions[12] = {
     { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 },    { MOTION_MODE_LOOP, 1, 9, 0.8f, 0x1 },
@@ -76,7 +74,7 @@ player_stats *balclaw_body_stats_params[2];
 AttackParams *balclaw_body_attack_params[2];
 ActorParamBlock *balclaw_body_resistance_params[2];
 BalClawBehaviorParams *balclaw_body_movement_params[2];
-const char *balclaw_body_class_name = balclaw_body_class_name_text;
+const char *balclaw_body_class_name = "TObjEneBalClawBody";
 
 // int_params[0] is the hp percent at which the body turns on its target (update_damage).
 s32 TObjEneBalClawBody::get_int_parameter(s32 i) {

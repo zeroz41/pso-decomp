@@ -481,9 +481,21 @@ void TWindowCtrl::prune_destroyed_balloons() {
 }
 
 void TWindowCtrl::handle_controller() {
-    if ((get_current_floor_area() == AREA_LOBBY) && !is_slot_suppressed(local_client_id) &&
-        !is_client_main_menu_disabled(local_client_id) && !has_player_active_menu(local_client_id) &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id))) {
+    if (get_current_floor_area() != AREA_LOBBY) {
+        return;
+    }
+    if (is_slot_suppressed(local_client_id)) {
+        return;
+    }
+    if (is_client_main_menu_disabled(local_client_id)) {
+        return;
+    }
+    if (has_player_active_menu(local_client_id)) {
+        return;
+    }
+    s32 palette_button = get_palette_button(local_client_id);
+    s32 palette_button_pressed = test_pressed_buttons_packed(&controller_input_state.controllers[0], palette_button);
+    if (palette_button_pressed) {
         advance_player_status_text_mode(local_client_id);
     }
 }

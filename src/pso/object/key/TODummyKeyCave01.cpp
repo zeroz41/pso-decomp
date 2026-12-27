@@ -111,39 +111,47 @@ void TODummyKeyCave01::render() {
     NJS_TEXLIST *v;
     NJS_OBJECT *node;
     s32 id;
-    if (this->update_object_view_visibility(400.0f, 20.0f) != 0 && this->model != NULL && (v = this->texlist) != NULL) {
-        set_texlist(v);
-        push_matrix();
-        post_translate_matrix(&this->position.x);
-        rotate_matrix_zyx(0, this->rotation.x, this->rotation.y, this->rotation.z);
-        scale_current_matrix(&this->scale.x);
-        node = model;
-        draw_ginja_model(node->model);
-        if (switch_state == 0) {
-            id = model_render_flags;
-            saved_model_render_flags = id;
-            model_render_flags = id | 0x10;
-            set_constant_material(&color);
-        }
-        begin_effect_render();
-        node = node->child;
-        if (spins != 0) {
-            rotate_matrix_y(0, key_angle);
-        } else {
-            post_translate_matrix(&key_offset.x);
-        }
-        post_translate_matrix(node->pos);
-        draw_ginja_model(node->model);
-        node = node->child;
-        post_translate_matrix(node->pos);
-        draw_ginja_model(node->model);
-        if (switch_state == 0) {
-            set_constant_material(&chunk_material_color_half_alpha_f32);
-            model_render_flags = saved_model_render_flags;
-        }
-        end_effect_render();
-        pop_matrix();
+    if (this->update_object_view_visibility(400.0f, 20.0f) == 0) {
+        return;
     }
+    if (this->model == NULL) {
+        return;
+    }
+    v = this->texlist;
+    if (v == NULL) {
+        return;
+    }
+    set_texlist(v);
+    push_matrix();
+    post_translate_matrix(&this->position.x);
+    rotate_matrix_zyx(0, this->rotation.x, this->rotation.y, this->rotation.z);
+    scale_current_matrix(&this->scale.x);
+    node = model;
+    draw_ginja_model(node->model);
+    if (switch_state == 0) {
+        id = model_render_flags;
+        saved_model_render_flags = id;
+        model_render_flags = id | 0x10;
+        set_constant_material(&color);
+    }
+    begin_effect_render();
+    node = node->child;
+    if (spins != 0) {
+        rotate_matrix_y(0, key_angle);
+    } else {
+        post_translate_matrix(&key_offset.x);
+    }
+    post_translate_matrix(node->pos);
+    draw_ginja_model(node->model);
+    node = node->child;
+    post_translate_matrix(node->pos);
+    draw_ginja_model(node->model);
+    if (switch_state == 0) {
+        set_constant_material(&chunk_material_color_half_alpha_f32);
+        model_render_flags = saved_model_render_flags;
+    }
+    end_effect_render();
+    pop_matrix();
 }
 
 void TODummyKeyCave01::init_from_set_data() {

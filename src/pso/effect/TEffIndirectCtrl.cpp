@@ -414,7 +414,7 @@ void TEffIndirectCtrl::update_scroll_mode() {
     DCFlushRange(pixels, sizeof(source_buffers[0]->pixels));
 }
 
-void setup_indirect_tev_alternate(TEffIndirectCtrl *ctrl, s32 unused, s32 sampler, s32 scale) {
+void TEffIndirectCtrl::setup_indirect_tev_alternate(s32 unused, s32 sampler, s32 scale) {
     if ((u8)scale < 5) {
         u8 index = scale;
         GXTexCoordID coords[5] = { GX_TEXCOORD0, GX_TEXCOORD1, GX_TEXCOORD2, GX_TEXCOORD3, GX_TEXCOORD4 };
@@ -431,12 +431,12 @@ void setup_indirect_tev_alternate(TEffIndirectCtrl *ctrl, s32 unused, s32 sample
         mtx[1][1] = 0.5f;
         mtx[1][2] = 0.0f;
         GXSetIndTexMtx(GX_ITM_0, mtx, 1);
-        set_texture_list(ctrl->texture_list);
+        set_texture_list(texture_list);
         load_list_texture(0, sampler, sampler, 5);
     }
 }
 
-void setup_indirect_tev_ordinary(TEffIndirectCtrl *ctrl, s32 sampler, s32 scale, s32 second) {
+void TEffIndirectCtrl::setup_indirect_tev_ordinary(s32 sampler, s32 scale, s32 second) {
     GXIndTexScale scales[5] = { GX_ITS_1, GX_ITS_2, GX_ITS_4, GX_ITS_8, GX_ITS_16 };
     f32 m0[2][3];
     f32 m1[2][3];
@@ -465,7 +465,7 @@ void setup_indirect_tev_ordinary(TEffIndirectCtrl *ctrl, s32 sampler, s32 scale,
         m1[1][2] = 0.0f;
         GXSetIndTexMtx(GX_ITM_0, m1, 1);
     }
-    set_texture_list(ctrl->texture_list);
+    set_texture_list(texture_list);
     load_list_texture(0, sampler, sampler, 5);
 }
 
@@ -488,10 +488,10 @@ void play_particle_at_active_slot(s32 kind, s32 sampler, s32 scale, s32 alternat
     indirect_effect_ctrl = (s32)(s8)find_indirect_effect_ctrl(kind);
     if ((indirect_effect_ctrl != -1) && (indirect_effect_ctrl_table[indirect_effect_ctrl] != NULL)) {
         if (alternate != 0) {
-            setup_indirect_tev_alternate(indirect_effect_ctrl_table[indirect_effect_ctrl], unused, sampler, scale);
+            indirect_effect_ctrl_table[indirect_effect_ctrl]->setup_indirect_tev_alternate(unused, sampler, scale);
             return;
         }
-        setup_indirect_tev_ordinary(indirect_effect_ctrl_table[indirect_effect_ctrl], sampler, scale, second);
+        indirect_effect_ctrl_table[indirect_effect_ctrl]->setup_indirect_tev_ordinary(sampler, scale, second);
     }
 }
 

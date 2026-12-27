@@ -49,13 +49,13 @@ TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, 
     return new TWindowMessageQuest(position);
 }
 
-int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, s32 flags) {
-    switch (window->frame_mode) {
-    case TWindowMessageQuest::FRAME_QUEST:
-        return window->append_line_colored(text, flags, 0xFF000000);
-    case TWindowMessageQuest::FRAME_WINDOW:
-    case TWindowMessageQuest::FRAME_NONE:
-        return window->append_line(text, flags);
+int TWindowMessageQuest::dispatch_message_window_text(const char *text, s32 flags) {
+    switch (frame_mode) {
+    case FRAME_QUEST:
+        return append_line_colored(text, flags, 0xFF000000);
+    case FRAME_WINDOW:
+    case FRAME_NONE:
+        return append_line(text, flags);
     default:
         return 0;
     }

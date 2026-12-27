@@ -59,7 +59,7 @@
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
 #include "pso/item/TItem.h"
 #include "pso/map/FloorWaveEvents.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
@@ -226,10 +226,16 @@ void set_floor_transition_ready(FloorTransition *transition) {
 }
 
 void update_periodic_tick() {
-    if ((lobby_state_flags & LOBBY_STATE_FLAG_KEEPALIVE) && ((actor_frame_tick % 900) == 0) &&
-        (TLobby::protocol_instance != NULL)) {
-        TLobby::protocol_instance->send_keepalive();
+    if (!(lobby_state_flags & LOBBY_STATE_FLAG_KEEPALIVE)) {
+        return;
     }
+    if ((actor_frame_tick % 900) != 0) {
+        return;
+    }
+    if (TLobby::protocol_instance == NULL) {
+        return;
+    }
+    TLobby::protocol_instance->send_keepalive();
 }
 
 void run_online_lobby_scene(void) {

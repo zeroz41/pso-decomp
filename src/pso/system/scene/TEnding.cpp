@@ -195,3 +195,13 @@ void release_ending_scene(void) {
     call_funcs_reverse(ending_scene_callbacks, sizeof(ending_scene_callbacks));
     render_tick();
 }
+
+// Queues fade's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the
+// audio streams stopped.
+void destroy_keyboard_objects(TObject *fade) {
+    fade->queue_destruction();
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
+    stop_audio_streams();
+    stop_cue_stream();
+}

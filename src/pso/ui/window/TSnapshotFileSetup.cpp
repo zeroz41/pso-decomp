@@ -275,7 +275,7 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
         this->message_window->open_yes_no_prompt_with_text(message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
         return;
     }
-    initialize_option_dialog(this->message_window, message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
+    this->message_window->initialize_option_dialog(message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
 }
 
 TSnapshotFileSetup::result_id TSnapshotFileSetup::get_result() {

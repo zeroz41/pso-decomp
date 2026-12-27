@@ -17,6 +17,7 @@ struct TWindowSubEquipKind : public TWindowMenuIconLine {
     s16 trade_state; // indexes the status-display tab labels; 4 after the list opens
     s16 state_timer; // 60 when set_trade_state enters state 3, counted down to 0
     virtual void run_task();
+    void mark_unequippable_items();
 };
 
 LAYOUT_ASSERT(TWindowSubEquipKind_size, sizeof(TWindowSubEquipKind) == 0x8C);
@@ -24,7 +25,6 @@ LAYOUT_ASSERT(TWindowSubEquipKind_size, sizeof(TWindowSubEquipKind) == 0x8C);
 struct NJS_POINT2;
 
 TWindowSubEquipKind *create_equip_kind_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client);
-void mark_unequippable_items(TWindowSubEquipKind *window);
 void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item);
 
 #endif

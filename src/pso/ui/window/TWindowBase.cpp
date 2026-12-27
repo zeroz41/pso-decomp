@@ -44,8 +44,6 @@
 const char *TWindowBase::class_name = "TWindowBase";
 static const SelectionBarCoordinates selection_bar_texture_coordinates = { { { 151.0f, 57.0f }, { 151.0f, 76.0f } } };
 
-void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f32 len);
-
 int get_area_total(void) {
     return area_total;
 }
@@ -120,10 +118,10 @@ s32 TWindowBase::is_open_and_unblocked() {
     return 1;
 }
 
-void hide_window(TWindowBase *window) {
-    window->window_flags &= ~0x7;
-    window->closing_tick = 0;
-    window->disallow_rendering();
+void TWindowBase::hide_window() {
+    window_flags &= ~0x7;
+    closing_tick = 0;
+    disallow_rendering();
 }
 
 void TWindowBase::close() {
@@ -558,7 +556,7 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
     end_screen_draw();
 }
 
-void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f32 len) {
+void TWindowBase::draw_window_scanline(s32 row, WindowDrawContext *r, f32 len) {
     NJS_POINT2COL lines;
     NJS_COLOR colors[3];
     NJS_POINT2 pts[3];
@@ -570,7 +568,7 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     if (len <= 0.0f) {
         return;
     }
-    if (len >= window->frame_size[0] - 24.0f) {
+    if (len >= frame_size[0] - 24.0f) {
         return;
     }
     lines.p = pts;
@@ -625,7 +623,7 @@ void TWindowBase::draw_window_scanlines(WindowDrawContext *context) {
     set_additive_blend();
     step = 1.0f;
     for (i = 0; i < n2; i++) {
-        draw_window_scanline(this, i, context, y);
+        draw_window_scanline(i, context, y);
         y -= step;
     }
     set_default_alpha_blend();

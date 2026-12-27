@@ -58,19 +58,30 @@ TObjEneHoldEffect::~TObjEneHoldEffect() {
 
 void TObjEneHoldEffect::render() {
     TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(ACTOR_FLAG_DEAD) && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction()) {
-        Vec to_camera;
-        Vec pos;
-        VecCopy(&to_camera, &position);
-        subtract_vector(&to_camera, &camera_ctrl_instance->pos);
-        normalize_vector(&to_camera);
-        pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
-        pos.y = position.y;
-        pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
-        particle->set_position(&pos);
+    if (player == NULL) {
+        return;
     }
+    if (!player->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    if (player->test_actor_flags(ACTOR_FLAG_DEAD)) {
+        return;
+    }
+    if (particle == NULL) {
+        return;
+    }
+    if (!particle->all_parents_unqueued_for_destruction()) {
+        return;
+    }
+    Vec to_camera;
+    Vec pos;
+    VecCopy(&to_camera, &position);
+    subtract_vector(&to_camera, &camera_ctrl_instance->pos);
+    normalize_vector(&to_camera);
+    pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
+    pos.y = position.y;
+    pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
+    particle->set_position(&pos);
 }
 
 void TObjEneHoldEffect::run_task() {

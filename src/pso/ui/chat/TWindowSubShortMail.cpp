@@ -498,22 +498,22 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6, SHORT_MAIL_OPEN_CARD_LIST);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6,
-                            SHORT_MAIL_OPEN_CARD_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6,
+                                  SHORT_MAIL_OPEN_CARD_LIST);
     }
     if (TLobby::get_short_mail_ctrl() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
                              SHORT_MAIL_OPEN_MAIL_LIST);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
-                            SHORT_MAIL_OPEN_MAIL_LIST);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
+                                  SHORT_MAIL_OPEN_MAIL_LIST);
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
                              SHORT_MAIL_ANSWER_SERVICE);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
-                            SHORT_MAIL_ANSWER_SERVICE);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
+                                  SHORT_MAIL_ANSWER_SERVICE);
     }
     list->set_flag70_bit10();
     list->update_layout_height(179.0f);
@@ -530,8 +530,8 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY), 6, SHORT_MAIL_OPEN_KEYBOARD);
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
     } else {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY), 6, SHORT_MAIL_OPEN_KEYBOARD);
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REPLY), 6, SHORT_MAIL_OPEN_KEYBOARD);
+        list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, SHORT_MAIL_OPEN_DELETE_CONFIRM);
     list->set_flag70_bit10();
@@ -581,7 +581,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_status_window(void) {
         list->add_text_entry(get_card_window_area(), 0, 0);
     } else {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF), 0, 0);
-        add_gray_text_entry(list, get_card_window_area(), 0, 0);
+        list->add_gray_text_entry(get_card_window_area(), 0, 0);
     }
     list->disable_input();
     list->set_status_flag_80();

@@ -69,12 +69,12 @@ void TWindowMessageYesNo::open_yes_no_prompt(const char *title, const char *text
     choice_menu = create_yes_no_window(&position, client_id, yes_text, no_text);
 }
 
-void initialize_option_dialog(TWindowMessageYesNo *dialog, const char *message, const NJS_POINT2 *position, f32 width) {
-    dialog->message_menu = create_window_menu(position, 1, dialog->client_id);
-    dialog->message_menu->add_text_entry(message, 0x21, 0);
-    dialog->message_menu->disable_input();
-    dialog->message_menu->set_status_flag_80();
-    dialog->message_menu->calc_layout_height(width);
+void TWindowMessageYesNo::initialize_option_dialog(const char *message, const NJS_POINT2 *position, f32 width) {
+    message_menu = create_window_menu(position, 1, client_id);
+    message_menu->add_text_entry(message, 0x21, 0);
+    message_menu->disable_input();
+    message_menu->set_status_flag_80();
+    message_menu->calc_layout_height(width);
 }
 
 s32 TWindowMessageYesNo::is_child_visible() {

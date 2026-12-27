@@ -146,7 +146,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         position.x = round_away_from_zero(__fnmsubs(0.5f, size.x, position.x));
         position.y = round_away_from_zero(__fnmsubs(0.5f, size.y, position.y));
         preview_window = create_quest_message_window_at(&position, &size);
-        dispatch_message_window_text(preview_window, text, 0x402);
+        preview_window->dispatch_message_window_text(text, 0x402);
         preview_window->set_depth(50060.0f);
         break;
     }
@@ -162,7 +162,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         position.x = round_away_from_zero(__fnmsubs(0.5f, size.x, position.x));
         position.y = round_away_from_zero(__fnmsubs(0.5f, size.y, position.y));
         preview_window = create_quest_message_window_at(&position, &size);
-        dispatch_message_window_text(preview_window, get_shared_text_buffer(), 2);
+        preview_window->dispatch_message_window_text(get_shared_text_buffer(), 2);
         preview_window->set_depth(50060.0f);
         break;
     }

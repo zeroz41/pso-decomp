@@ -151,11 +151,11 @@ struct TItemData {
     void add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, player_stats *stats,
                               EquipHpTpBonus *hp_tp);
     f32 get_set_bonus_multiplier(TObjPlayer *player);
+    void init_srank_weapon_item(const char *name, u8 group);
 };
 
 // The ItemPMT record for an item's type bytes, NULL for none.
 void *lookup_item_pmt_record(u8 *item);
-void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group);
 // The help text of an item: its description, with a unit's modifier or a tool's count filled in.
 const char *format_item_description(TItemData *item);
 // The inventory icon of an item: 1-3 by weapon class for a weapon, 0 otherwise.

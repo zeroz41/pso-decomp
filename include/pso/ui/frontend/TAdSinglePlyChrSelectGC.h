@@ -297,4 +297,12 @@ s32 get_guild_card_file_block_count(void);
 // 1 when the file's CRC32 holds.
 s32 load_and_verify_character_save(char *serial_number, char *access_key);
 
+inline int TAdSinglePlyChrSelectGC::get_selected_count() {
+    return system_save_file_block_count;
+}
+
+inline int TAdSinglePlyChrSelectGC::get_flag_count() {
+    return character_save_file_block_count;
+}
+
 #endif

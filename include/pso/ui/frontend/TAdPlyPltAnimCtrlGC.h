@@ -44,7 +44,4 @@ LAYOUT_ASSERT(TAdPlyPltAnimCtrlGC_size, sizeof(TAdPlyPltAnimCtrlGC) == 0x2C);
 
 extern TAdPlyPltAnimCtrlGC *plyplt_anim_ctrl_instance;
 
-// Whether every bit of `mask` is set in the flag word.
-s32 test_flags_all(s32 *flags, s32 mask);
-
 #endif

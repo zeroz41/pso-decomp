@@ -128,14 +128,24 @@ int TItemEffNeedle::update_attachment() {
 }
 
 void spawn_needle_wall_impact(TObject *parent, TItemEquipBase *weapon, const Vec *from, Vec *hit) {
-    if (parent != NULL && from != NULL && weapon != NULL && hit != NULL) {
-        Vec dir = *hit;
-        subtract_vector(&dir, from);
-        TItemEffNeedlePos *needle = new TItemEffNeedlePos(parent, weapon, hit, &dir);
-        if (needle != NULL) {
-            needle->model = weapon->second_model;
-            needle->texlist = weapon->get_texlist();
-        }
+    if (parent == NULL) {
+        return;
+    }
+    if (from == NULL) {
+        return;
+    }
+    if (weapon == NULL) {
+        return;
+    }
+    if (hit == NULL) {
+        return;
+    }
+    Vec dir = *hit;
+    subtract_vector(&dir, from);
+    TItemEffNeedlePos *needle = new TItemEffNeedlePos(parent, weapon, hit, &dir);
+    if (needle != NULL) {
+        needle->model = weapon->second_model;
+        needle->texlist = weapon->get_texlist();
     }
 }
 

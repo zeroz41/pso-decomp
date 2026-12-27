@@ -14,7 +14,7 @@
 #include "pso/system/EnemyBmlResource.h"
 #include <ginja/MotionContext.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 #include "AngleUnits.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
@@ -412,7 +412,7 @@ s32 TWindowKeyBoardHard::get_button_config_option(s32 client_id) {
     return test_card_flag(client_id, 2);
 }
 
-s32 get_control_button_mask(s32 client_id) {
+s32 get_palette_button(s32 client_id) {
     return TWindowKeyBoardHard::get_button_config_option(client_id) ? BUTTON_L : BUTTON_R;
 }
 
@@ -4163,7 +4163,7 @@ void TBoss1Dragon::update_controlled_stand_state(u32 reason) {
             return;
         }
         if (this->filter_input_flags(this->controller_input->pressed_buttons,
-                                     get_control_button_mask(boss1_dragon_control_client_id)) != 0) {
+                                     get_palette_button(boss1_dragon_control_client_id)) != 0) {
             this->request_state_change(MODE_HEAD_DOWN_ATTACK);
         }
         return;
@@ -4256,7 +4256,7 @@ void TBoss1Dragon::update_controlled_walk_state(u32 reason) {
             return;
         }
         if (this->filter_input_flags(this->controller_input->pressed_buttons,
-                                     get_control_button_mask(boss1_dragon_control_client_id)) != 0) {
+                                     get_palette_button(boss1_dragon_control_client_id)) != 0) {
             this->request_state_change(MODE_HEAD_DOWN_ATTACK);
             return;
         }

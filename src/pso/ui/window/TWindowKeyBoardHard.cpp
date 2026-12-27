@@ -9,7 +9,7 @@
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-#include "pso/ui/window/DeferredPackets.h"
+#include "pso/network/TPacket.h"
 
 const char *TWindowKeyBoardHard::class_name = "TWindowKeyBoardHard";
 u8 keyboard_dead_key_layout_masks[4] = { 0x1D, 0x1F, 0x07, 0x00 };

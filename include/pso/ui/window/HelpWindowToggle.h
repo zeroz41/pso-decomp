@@ -5,6 +5,7 @@
 
 class TWindowBase;
 
+void call_if_split_screen(TWindowBase *window, s32 client_id);
 void toggle_help_window_on_button(TWindowBase *window, s32 client_index);
 
 #endif

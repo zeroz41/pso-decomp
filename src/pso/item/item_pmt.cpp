@@ -449,10 +449,19 @@ void find_tool_pmt_base_id(s32 tool_id, u8 *item) {
 }
 
 void TItemData::register_item_drop(TItemData *item) {
-    if (item != NULL && item_mgr != NULL && item->data1.data_u8[0] == ITEM_TYPE_ARMOR &&
-        item->data1.data_u8[1] == ARMOR_GROUP_FRAME) {
-        item_mgr->set_drop_index(item);
+    if (item == NULL) {
+        return;
     }
+    if (item_mgr == NULL) {
+        return;
+    }
+    if (item->data1.data_u8[0] != ITEM_TYPE_ARMOR) {
+        return;
+    }
+    if (item->data1.data_u8[1] != ARMOR_GROUP_FRAME) {
+        return;
+    }
+    item_mgr->set_drop_index(item);
 }
 
 u8 get_technique_learn_limit(s8 char_class, u8 technique) {

@@ -281,6 +281,7 @@ public:
     void show_meseta_label(Vec *pos, s32 delay, s16 value);
     void show_tp_font(Vec *pos, s32 delay, s16 value);
     void draw_hp_label(Vec *pos, s32 delay, s16 value);
+    s32 select_destination_away_from(Vec point);
 
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.

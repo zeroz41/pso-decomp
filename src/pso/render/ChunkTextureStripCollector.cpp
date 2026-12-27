@@ -3,24 +3,13 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/memory.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/enemy/TObjEnemy.h"
 #include "pso/network/TLobby.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/ui/window/TWindowLockOn.h"
 
 StripUvRef *plist_strip_write_ptr;
 s16 *plist_strip_uv_write_ptr;
 s32 plist_texture_matches_filter;
-
-void TObjEnemy::clear_lobby_object_state() {
-    EnemyStateRecord record;
-    if (this->exchange_object_state(&record, 1) != 0) {
-        record.flags = 0;
-        record.damage = 0;
-        this->exchange_object_state(&record, 0);
-    }
-}
 
 StripBufferPair::StripBufferPair(NJS_OBJECT *model, s32 texture_filter) {
     strip_count = 0;

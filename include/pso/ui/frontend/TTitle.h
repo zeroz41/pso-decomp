@@ -27,6 +27,8 @@ public:
     void open_keyboard();
     void close_auxiliary_window();
     void title_choice_stub();
+    int get_transition_cursor();
+    void hide_title_layers_and_release();
 
     TTitleBack *title_layer;
     TTitleFront *overlay_layer;
@@ -40,7 +42,6 @@ public:
     TObject *transition_children[3];
 };
 
-void hide_title_layers_and_release(TTitle *scene);
 LAYOUT_ASSERT(TTitle_size, sizeof(TTitle) == 0x4C);
 
 LAYOUT_ASSERT(TTitle_title_layer_offset, offsetof(TTitle, title_layer) == 0x1C);

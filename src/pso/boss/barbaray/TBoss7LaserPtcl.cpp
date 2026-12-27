@@ -161,14 +161,14 @@ void TBoss7LaserPtcl::calc_world_position(Vec *out) {
 }
 
 // Where the ray from the laser's origin along its displacement crosses y = 10.
-void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out) {
+void TBoss7LaserPtcl::calc_laser_ray_hit_point(Vec *out) {
     f32 y;
     f32 t;
     if (out != NULL) {
-        y = laser->position.y;
+        y = position.y;
         t = (10.0f - y) / (boss7_sea_level_y - y);
-        out->x = __fmadds(laser->displacement.x, t, laser->position.x);
-        out->y = __fmadds(laser->displacement.y, t, laser->position.y);
-        out->z = __fmadds(laser->displacement.z, t, laser->position.z);
+        out->x = __fmadds(displacement.x, t, position.x);
+        out->y = __fmadds(displacement.y, t, position.y);
+        out->z = __fmadds(displacement.z, t, position.z);
     }
 }

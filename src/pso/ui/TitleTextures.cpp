@@ -6,7 +6,6 @@
 #include "pso/ui/TTitleFront.h"
 #include "pso/ui/frontend/TTitle.h"
 
-#include "pso/ui/TTitleMenu.h"
 #include <ginja/ScreenQuadDraw.h>
 
 #include "pso/network/TLobby.h"
@@ -16,10 +15,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/window/WindowDrawContext.h"
-
-int get_transition_cursor(TTitle *scene) {
-    return scene->transition_controller->get_cursor();
-}
 
 void bind_title_texture_list(void) {
     set_texlist(&title_texture_list);

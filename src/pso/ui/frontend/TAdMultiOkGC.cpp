@@ -7,8 +7,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ControllerInputState.h"
-const char multi_confirm_texture_archive_name[] = "f064_multiconfirm";
-NJS_TEXNAME multi_confirm_texture_entries[1] = { { (char *)multi_confirm_texture_archive_name, 0, { 0 } } };
+NJS_TEXNAME multi_confirm_texture_entries[1] = { { (char *)"f064_multiconfirm", 0, { 0 } } };
 __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
@@ -23,7 +22,7 @@ const char *TAdMultiOkGC::name = "TAdMultiOkGC";
 
 void load_multi_confirm_textures(void) {
     multi_confirm_texture_list = &multi_confirm_texture_descriptor;
-    load_streamed_prs_texture(multi_confirm_texture_archive_name, &multi_confirm_texture_descriptor);
+    load_streamed_prs_texture("f064_multiconfirm", &multi_confirm_texture_descriptor);
 }
 
 void free_multi_confirm_textures(void) {

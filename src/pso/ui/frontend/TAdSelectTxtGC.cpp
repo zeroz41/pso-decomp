@@ -8,9 +8,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/player/PlayerStats.h"
 #include "pso/player/TPlyDispData.h"
-#include "pso/player/PlayerGuildCardTag.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
@@ -90,55 +88,3 @@ void TAdSelectTxtGC::reset_slots(TAdSelectTxtLayout *layout, s32 value) {
 }
 
 void TAdSelectTxtGC::render() {}
-
-s32 TObjPlayer::get_control_role() {
-    return control_role;
-}
-
-void PlayerGuildCardTag::clear() {
-    tag0 = 0;
-    tag1 = 0;
-    tag2 = 0;
-    guildcard_number = 0;
-}
-
-void player_stats::clear() {
-    stats.dfp = 0;
-    stats.hp = 0;
-    stats.evp = 0;
-    stats.mst = 0;
-    stats.atp = 0;
-    esp = 0;
-    stats.lck = 0;
-    stats.ata = 0;
-    proportions = 0.0f;
-    knockback_resist = 0.0f;
-    meseta = 0;
-    exp = 0;
-    level = 0;
-}
-
-void disp_data_part2::clear() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(name); i++) {
-        name[i] = 0;
-    }
-    for (i = 0; i < ARRAY_COUNT(smth); i++) {
-        smth[i] = 0;
-    }
-    extra_model = 0;
-    name_colour = 0;
-    for (i = 0; i < ARRAY_COUNT(padding); i++) {
-        padding[i] = 0;
-    }
-    v1_flags = 0;
-    version = 0;
-    v2_flags = 0;
-    char_class = 0;
-    section_id = 0;
-    name_colour_checksum = 0;
-    for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
-        appearance_data[i] = 0;
-    }
-    proportions.x = proportions.y = 0.0f;
-}

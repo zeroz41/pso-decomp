@@ -35,7 +35,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/window/TWindowCheckBox.h"
 #include "pso/ui/window/WindowLayout.h"
-#include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/network/client_id.h"
@@ -58,8 +57,6 @@
 
 const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;
-static const char debug_next_stage_format[] = "<- NEXT STAGE No.%d";
-static const char debug_key_id_format_challenge[] = "<- KEY ID : %d";
 
 void TWindowMenuIconLine::disable_input() {
     state_flags |= 0x40;
@@ -181,9 +178,9 @@ void TObjCityMainWarpChallenge::debug_print_area_num() {
     }
     set_debug_text_color(0xFF00FF);
     if (get_current_floor_area() == AREA_PIONEER2_EP1) {
-        debug_printf_at(0x130020, debug_next_stage_format, set_params[0]);
+        debug_printf_at(0x130020, "<- NEXT STAGE No.%d", set_params[0]);
     }
-    debug_printf_at(0x130021, debug_key_id_format_challenge, key_id);
+    debug_printf_at(0x130021, "<- KEY ID : %d", key_id);
 }
 
 void TObjCityMainWarpChallenge::update_state() {
@@ -233,9 +230,9 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window,
-                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
-                                         get_window_layout_position(54), 368.0f);
+                this->yes_no_window->initialize_option_dialog(
+                    TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
+                    get_window_layout_position(54), 368.0f);
             }
         }
         break;
@@ -575,4 +572,37 @@ void TObjCityMainWarpChallenge::close_windows() {
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
     TWindowCtrl::clear_flag();
     TWindowCtrl::unsuppress_slot(local_client_id);
+}
+
+TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    if (player != NULL) {
+        s32 current_floor = get_current_floor();
+        s32 player_floor = player->get_floor();
+        if ((player_floor == current_floor) &&
+            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+            return player;
+        }
+    }
+    return NULL;
+}
+
+s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
+    s32 r = 1;
+    s32 i;
+    TObjPlayer *p;
+    for (i = 0; i < 4; i++) {
+        p = get_player_by_client_id(i);
+        if (p != 0) {
+            if (p->get_floor() != get_current_floor() ||
+                xz_distance_squared(&p->position, &position) > this->warp_range * this->warp_range) {
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+
+s32 TObjCityMainWarp::get_phase_flag() {
+    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
 }

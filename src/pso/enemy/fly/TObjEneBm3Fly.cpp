@@ -281,13 +281,20 @@ void TObjEneBm3Fly::refresh_target() {}
 void TObjEneBm3Fly::run_death_reaction() {
     s16 state;
     state = this->mode;
-    if ((state != STATE_DEATH_FALL) && (state != STATE_DESTROY) && (state != STATE_BREAKUP)) {
-        if (this->was_hit_by_ranged()) {
-            this->transition_enemy_state(STATE_BREAKUP);
-            return;
-        }
-        this->transition_enemy_state(STATE_DEATH_FALL);
+    if (state == STATE_DEATH_FALL) {
+        return;
     }
+    if (state == STATE_DESTROY) {
+        return;
+    }
+    if (state == STATE_BREAKUP) {
+        return;
+    }
+    if (this->was_hit_by_ranged()) {
+        this->transition_enemy_state(STATE_BREAKUP);
+        return;
+    }
+    this->transition_enemy_state(STATE_DEATH_FALL);
 }
 
 void TObjEneBm3Fly::run_hit_reaction() {

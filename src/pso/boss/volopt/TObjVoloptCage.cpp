@@ -88,7 +88,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
     recalc_combat_stats(volopt_cage_stats_params, NULL, NULL, 1.0f, 1.0f);
-    actorFlags |= ACTOR_FLAG_UNTARGETABLE | 0x8000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_FREEZE_IMMUNE;
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     next_action = MODE_RISE;
     mode = MODE_RISE;

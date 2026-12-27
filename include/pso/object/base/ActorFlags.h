@@ -23,6 +23,9 @@ enum actor_flag_id {
     // Set by TObjAction::apply_action_hold_status; update_action_hold_status
     // clears it when the STATUS_SLOT_ACTION_HOLD timer runs out.
     ACTOR_FLAG_ACTION_HOLD = 0x4000,
+    // Set by the Vol Opt parts and the Vol Opt cage; TObjAction::apply_movement_ailment
+    // does not freeze an actor that has it.
+    ACTOR_FLAG_FREEZE_IMMUNE = 0x8000,
     // TObjPlayer::is_action_available is false and the action palette entries
     // are disabled while it is set. The Olga Flow gravity ball, the Vol Opt
     // cage and the battle mode controllers set it on players.

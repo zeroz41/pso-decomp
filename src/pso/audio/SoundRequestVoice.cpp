@@ -779,7 +779,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
         switch (v->state) {
         case SOUND_VOICE_STARTING:
             v->age++;
-            v->effect = resolve_sound_effect_bank(v->owner, v->kind, v->bank, v->index);
+            v->effect = v->owner->resolve_sound_effect_bank(v->kind, v->bank, v->index);
             if (v->effect < 0) {
                 v->state = SOUND_VOICE_FREE;
                 return 0;

@@ -414,4 +414,8 @@ const char *get_online_message_text(s32 id);
 TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src);
 void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src);
 
+inline s32 TLobby::is_idle() {
+    return (u8)(lobby_state == LOBBY_STATE_IDLE);
+}
+
 #endif

@@ -158,7 +158,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
         equip_kind_window->refresh_equip_list_by_type(2);
         break;
     }
-    mark_unequippable_items(equip_kind_window);
+    equip_kind_window->mark_unequippable_items();
     return equip_kind_window;
 }
 

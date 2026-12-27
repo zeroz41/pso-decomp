@@ -23,4 +23,6 @@ s32 item_type_greater(TItemData *a, TItemData *b);
 s32 item_class_greater(TItemData *a, TItemData *b);
 void swap_shop_items(TItemData *a, TItemData *b);
 
+s32 is_single_purchase_shop_item(const TItemData *item);
+
 #endif
