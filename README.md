@@ -62,7 +62,8 @@ Place the USA v1.00 disc image in `orig/GPOE8P-r00/`, then run:
     python configure.py --version GPOE8P-r00
     ninja
 
-This relinks the original objects into `build/GPOE8P-r00/psov3.dol` and verifies its SHA-1.
+This compiles the [matched v1.00 units](config/GPOE8P-r00/psov3/linked_units.txt) and relinks them with the
+remaining original objects. The build verifies the SHA-1 of `build/GPOE8P-r00/psov3.dol`.
 Run `python configure.py` to return to the USA Plus v1.02 source build.
 
 ## Objdiff and the progress page

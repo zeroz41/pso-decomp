@@ -38,14 +38,8 @@ from tools.project import (
 # ===================================================================
 # A unit is LINKED into the DOL from its compiled object when every function
 # and data section in it matches. linked_units.txt is the only authority for
-# that; tools/link_units.py maintains it.
-_LINKED_UNITS_FILE = Path(__file__).resolve().parent / "config" / "GPOE8P" / "psov3" / "linked_units.txt"
+# that. tools/link_units.py maintains the Plus list.
 _LINKED_UNITS = set()
-if _LINKED_UNITS_FILE.exists():
-    for _line in _LINKED_UNITS_FILE.read_text().splitlines():
-        _line = _line.split("#", 1)[0].strip()
-        if _line:
-            _LINKED_UNITS.add(_line)
 
 
 def Unit(name: str, **kwargs: Any) -> Object:
@@ -56,7 +50,7 @@ def Unit(name: str, **kwargs: Any) -> Object:
 def _units_from_splits(prefix: str) -> List[Tuple[str, int]]:
     """(unit, link address) of every `prefix` unit in splits.txt, in link order.
     A unit without .text takes the address of the last .text before it."""
-    path = Path(__file__).resolve().parent / "config" / "GPOE8P" / "psov3" / "splits.txt"
+    path = Path(__file__).resolve().parent / config.config_path.with_name("splits.txt")
     out: List[Tuple[str, int]] = []
     unit, addr = None, 0
     for line in path.read_text().splitlines() if path.exists() else []:
@@ -188,7 +182,7 @@ parser.add_argument("--data-replacements", type=Path, metavar="DIR",
                     help="verify exact runtime data replacements under DIR/files/")
 args = parser.parse_args()
 
-builds_from_source = args.version == "GPOE8P" and args.target == "psov3"
+builds_plus_game = args.version == "GPOE8P" and args.target == "psov3"
 if args.version == "GPOE8P-r00":
     if args.target != "psov3":
         parser.error("GPOE8P-r00 only supports the psov3 target")
@@ -204,6 +198,7 @@ config.build_dir = args.build_dir
 config.non_matching = args.non_matching
 config.generate_map = args.map
 config.dtk_path = args.dtk
+config.dtk_update_config = args.version != "GPOE8P-r00"
 config.objdiff_path = args.objdiff
 config.compilers_path = args.compilers
 config.binutils_path = args.binutils
@@ -237,6 +232,14 @@ config.wibo_tag = "1.0.3"
 if args.target == "psov3":
     config.config_path = Path("config") / config.version / "psov3" / "config.yml"
     config.check_sha_path = Path("config") / config.version / "psov3" / "build.sha1"
+    linked_units_file = config.config_path.with_name("linked_units.txt")
+    config.reconfig_deps = [config.config_path.with_name("splits.txt"), linked_units_file]
+    linked_units_path = Path(__file__).resolve().parent / linked_units_file
+    if linked_units_path.exists():
+        for line in linked_units_path.read_text(encoding="utf-8").splitlines():
+            unit = line.split("#", 1)[0].strip()
+            if unit:
+                _LINKED_UNITS.add(unit)
 else:
     config.config_path = Path("config") / config.version / "config.yml"
     config.check_sha_path = Path("config") / config.version / "build.sha1"
@@ -1037,6 +1040,11 @@ def _middleware_src_dir(unit: str) -> str:
     return ""
 
 
+def _game_lib(objects: List[Object]) -> Dict[str, Any]:
+    return {"lib": "psov3_main", "mw_version": GAME_COMPILER, "cflags": cflags_pso,
+            "progress_category": "game", "src_dir": "src", "objects": objects}
+
+
 def _game_and_middleware_libs() -> List[Dict[str, Any]]:
     """The game's units (src/pso/) and the middleware's (middleware/<folder>/src/) in
     splits.txt, sorted into the game lib and the MIDDLEWARE libs by link address."""
@@ -1061,8 +1069,7 @@ def _game_and_middleware_libs() -> List[Dict[str, Any]]:
         if not src_dir:
             print(f"configure.py: no source for {unit} (in {MIDDLEWARE[i][0]}) yet", file=sys.stderr)
         libs[i]["objects"].append(Unit(unit, **MIDDLEWARE[i][4].get(unit, {})))
-    return [{"lib": "psov3_main", "mw_version": GAME_COMPILER, "cflags": cflags_pso,
-             "progress_category": "game", "src_dir": "src", "objects": game}, *libs]
+    return [_game_lib(game), *libs]
 
 
 # ===================================================================
@@ -1129,11 +1136,7 @@ def TRKLib(lib_name: str, objects: list) -> dict:
 # runtime units are listed by hand so each one's compiler settings sit next to it.
 # ===================================================================
 
-if builds_from_source:
-    config.reconfig_deps = [
-        Path("config/GPOE8P/psov3/splits.txt"),
-        _LINKED_UNITS_FILE.relative_to(Path(__file__).resolve().parent),
-    ]
+if builds_plus_game:
     config.libs = [
         *_game_and_middleware_libs(),
         DolphinLib(
@@ -1436,8 +1439,10 @@ if builds_from_source:
             ],
         ),
     ]
+elif args.target == "psov3":
+    config.libs = [_game_lib([Unit(unit) for unit, _ in _units_from_splits("pso/")])]
 else:
-    # Both main.dol and USA v1.00 relink their original objects.
+    # main.dol is rebuilt from its original objects.
     config.libs = []
 
 # ===================================================================
@@ -1611,7 +1616,7 @@ def refuse_fp_contract(config: ProjectConfig) -> None:
 # Main Dispatch
 # ===================================================================
 refuse_fp_contract(config)
-if builds_from_source:
+if builds_plus_game:
     add_orig_asm_steps(config)
     add_extract_outputs(config)
     # A disc image in orig/GPOE8P/, or the disc extracted there by wit.
