@@ -521,8 +521,8 @@ PointLight::PointLight(s32 index) {
     light_id = light_type_id_table[index];
     position.x = position.y = position.z = 0.0f;
     apply_position();
-    range[0] = 5.0f;
-    range[1] = 30.0f;
+    range.inner = 5.0f;
+    range.outer = 30.0f;
     apply_range();
     color[0] = 1.0f;
     color[1] = 1.0f;
@@ -540,13 +540,8 @@ void PointLight::apply_position() {}
 
 void PointLight::apply_range() {}
 
-void copy_light_range(f32 *dst, f32 *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-}
-
-void PointLight::set_range(f32 *range) {
-    copy_light_range(this->range, range);
+void PointLight::set_range(PointLightRange *range) {
+    this->range = *range;
 }
 
 void PointLight::enable() {}

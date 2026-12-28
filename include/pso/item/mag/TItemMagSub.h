@@ -7,32 +7,12 @@ struct NJS_MOTION;
 #include "types.h"
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/item/MagStats.h"
 
 struct NJS_TEXLIST;
 
 class TObjPlayer;
 struct TItemMag;
-
-struct MagNodeOscillationState {
-    // Takes over another state, as the mag model table lists it.
-    void copy_from(MagNodeOscillationState *src);
-    // Flags 0xE0: the node does not oscillate.
-    void disable();
-    s32 is_disabled();
-    // Bits 0-2: the model node it turns; bits 5-7: the axis (x, y, z).
-    int node_index();
-    int uses_x();
-    int uses_y();
-    int uses_z();
-    s32 get_angle();
-    // One frame: value swings between minimum and maximum by speed (bit 3:
-    // rising), or with bit 4 set steps by maximum and wraps to minimum.
-    void update();
-
-    s8 flags;
-    s8 speed;
-    s16 value, minimum, maximum;
-};
 
 struct MagAxisOscillationParameters {
     f32 amplitude;
@@ -55,7 +35,6 @@ struct MagFollowParameters {
 };
 
 LAYOUT_ASSERT(MagFollowParametersSize, sizeof(MagFollowParameters) == 0x64);
-LAYOUT_ASSERT(MagOscillationStateSize, sizeof(MagNodeOscillationState) == 8);
 
 class TItemMagSub : public TItemHeapObject {
 public:
@@ -154,5 +133,42 @@ struct MagOwnerPose {
     u8 pad_0[0x4];
     MagOwnerPoseNode *node;
 };
+
+inline void TItemMagSub::set_flags(u32 value) {
+    flags |= value;
+}
+
+inline void TItemMagSub::set_node_id(s32 index, s32 id) {
+    node_ids[index] = id;
+}
+
+inline void TItemMagSub::set_material_node(s32 node, NJS_ARGB *parameters) {
+    node_ids[0] = node;
+    if (parameters != 0) {
+        *(NJS_ARGB *)material_parameters = *parameters;
+    }
+}
+
+inline void TItemMagSub::set_model(NJS_OBJECT *model_arg, NJS_TEXLIST *textures_arg, NJS_MOTION *animation_arg) {
+    model = model_arg;
+    textures = textures_arg;
+    animation = animation_arg;
+    if (animation != NULL) {
+        animation_frame = 0.0f;
+        animation_length = (f32)animation->nbFrame - 1.0f;
+    }
+}
+
+inline void TItemMagSub::scale_owner_height(f32 factor) {
+    owner_height_scale *= factor;
+}
+
+inline int TItemMagSub::is_growth_inactive() {
+    return test_flags(0x40) == 0;
+}
+
+inline u32 TItemMagSub::test_flags(u32 mask) {
+    return flags & mask;
+}
 
 #endif

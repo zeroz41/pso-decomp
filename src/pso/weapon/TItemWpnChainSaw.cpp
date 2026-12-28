@@ -4,12 +4,17 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWpnChainSaw::emit_marker_effects() {
-    Vec pos;
+TItemWpnChainSaw::~TItemWpnChainSaw() {}
 
-    get_joint_position(2, &pos);
-    pos.y -= 15.0f;
-    spawn_particle_effect(&pos, 466);
+TItem *TItemWpnChainSaw::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnChainSaw(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnChainSaw::TItemWpnChainSaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    uv_scroll = 35;
 }
 
 void TItemWpnChainSaw::update_weapon() {
@@ -21,13 +26,10 @@ void TItemWpnChainSaw::update_weapon() {
     }
 }
 
-TItemWpnChainSaw::TItemWpnChainSaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    uv_scroll = 35;
-}
+void TItemWpnChainSaw::emit_marker_effects() {
+    Vec pos;
 
-TItem *TItemWpnChainSaw::create(TItemData *item) {
-    if (item != NULL) {
-        return new TItemWpnChainSaw(tl_05, item);
-    }
-    return NULL;
+    get_joint_position(2, &pos);
+    pos.y -= 15.0f;
+    spawn_particle_effect(&pos, 466);
 }

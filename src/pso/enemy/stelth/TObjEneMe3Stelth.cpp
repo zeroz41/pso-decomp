@@ -98,11 +98,11 @@ TBreakUpMdlInfo *me3_stelth_breakup_model;
 SampledMotionPoints *me3_stelth_trail_buffer;
 s32 stelth_projection_texture_handle;
 f32 me3_stelth_zero_vector[3]; // zeroed by the resource loader, never read
-__declspec(section ".data") player_stats *stelth_stats_params[2];
-__declspec(section ".data") AttackParams *stelth_attack_params[2];
-__declspec(section ".data") ActorParamBlock *stelth_resistance_params[2];
-__declspec(section ".data") StelthBehaviorParams *stelth_movement_params[2];
-__declspec(section ".data") NJS_TEXLIST me3_stelth_alternate_texture_list;
+player_stats *stelth_stats_params[2];
+AttackParams *stelth_attack_params[2];
+ActorParamBlock *stelth_resistance_params[2];
+StelthBehaviorParams *stelth_movement_params[2];
+NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
 u32 *me3_stelth_material_color_pointers[4];
 
@@ -116,7 +116,7 @@ CollisionBody me3_stelth_collision_body_template = {
     { 0.0f, 0.0f, 0.0f },
     0.0f,
 };
-__declspec(section ".data") const char *stelth_model_names[2] = {
+const char *stelth_model_names[2] = {
     stelth_model,
     NULL,
 };
@@ -128,7 +128,7 @@ const char *stelth_motion_names[12] = {
 BmlResourceDescriptor stelth_bml_resource_desc = {
     stelth_bml, stelth_model_names, stelth_motion_names, 1, 11,
 };
-__declspec(section ".data") const char *stelth_low_model_names[2] = {
+const char *stelth_low_model_names[2] = {
     stelth_low_model,
     NULL,
 };

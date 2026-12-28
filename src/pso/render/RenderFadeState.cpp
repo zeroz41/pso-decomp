@@ -76,4 +76,4 @@ void TCloseUpAlpha::update_fast() {
     color.a = v;
 }
 
-__declspec(section ".data") u32 lbl_804949A0[2] = { 0 };
+u32 lbl_804949A0[2] = { 0 };

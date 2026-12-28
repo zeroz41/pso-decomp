@@ -29,9 +29,7 @@
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
 extern BmlResourceDescriptor photon_chair_resource_descriptor;
-__declspec(section ".data")
 const char *bm_ply_photon_chair_model_names[3] = { "fs_obj_isu_meka.nj", "fs_obj_lobby_isu.nj", NULL };
-__declspec(section ".data")
 const char *bm_ply_photon_chair_motion_names[3] = { "fs_obj_isu_meka.njm", "fs_obj_lobby_isu.njm", NULL };
 BmlResourceDescriptor photon_chair_resource_descriptor = { "bm_ply_photon_chair.bml", bm_ply_photon_chair_model_names,
                                                            bm_ply_photon_chair_motion_names, 2, 2 };

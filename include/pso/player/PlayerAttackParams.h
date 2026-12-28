@@ -76,6 +76,42 @@ struct ActorParamBlock {
     void sub_evp(s32 amount);
 };
 
+inline void ActorParamBlock::add_elt(s32 amount) {
+    elt = elt + amount;
+}
+
+inline void ActorParamBlock::add_edk(s32 amount) {
+    edk = edk + amount;
+}
+
+inline void ActorParamBlock::add_eth(s32 amount) {
+    eth = eth + amount;
+}
+
+inline void ActorParamBlock::add_eic(s32 amount) {
+    eic = eic + amount;
+}
+
+inline void ActorParamBlock::add_efr(s32 amount) {
+    efr = efr + amount;
+}
+
+inline void ActorParamBlock::add_evp(s32 amount) {
+    evp += amount;
+}
+
+inline void ActorParamBlock::add_dfp(s16 amount) {
+    value_1c = value_1c + amount;
+}
+
+inline void ActorParamBlock::sub_dfp(s16 amount) {
+    value_1c = value_1c - amount;
+}
+
+inline void ActorParamBlock::sub_evp(s32 amount) {
+    evp -= amount;
+}
+
 class TObjAction;
 
 // The blocks an actor points at from 0x318 and 0x31C.

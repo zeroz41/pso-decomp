@@ -19,10 +19,10 @@
 
 __declspec(section ".rodata") extern char ending_c_texture_ed_128al[] = "ed_128al";
 __declspec(section ".rodata") extern char ending_c_texture_ed_512kabe_c[] = "ed_512kabe_C";
-__declspec(section ".rodata") extern const char ending_c_class_name_text[] = "TEndingC";
+extern const char ending_c_class_name_text[] = "TEndingC";
 NJS_TEXNAME ending_c_wall_texnames[2] = { { ending_c_texture_ed_128al, 0, 0 },
                                           { ending_c_texture_ed_512kabe_c, 0, 0 } };
-__declspec(section ".data") NJS_TEXLIST ending_c_wall_texlist = { ending_c_wall_texnames, 2 };
+NJS_TEXLIST ending_c_wall_texlist = { ending_c_wall_texnames, 2 };
 const char *ending_c_class_name = ending_c_class_name_text;
 
 NJS_TEXLIST *ending_c_wall_texture_list;
@@ -206,7 +206,7 @@ void TEndingC::run_task() {
 }
 
 void TEndingC::render() {
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(&ending_c_wall_texlist));
+    set_texture_list(&ending_c_wall_texlist);
     begin_screen_draw(1);
     set_draw_texture_and_color(1, ((s32)(255.0f * primary_opacity) << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(render_geometry[0], 0.98f);

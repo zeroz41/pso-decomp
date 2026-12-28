@@ -311,4 +311,4 @@ __declspec(section ".sdata2") extern const f32 re2_flower_node_point1_y = 7.0f;
 __declspec(section ".sdata2") extern const f32 re2_flower_draw_scale = 1.3f;
 __declspec(section ".sdata2") extern const f32 re2_flower_five = 5.0f;
 __declspec(section ".sdata2") extern const f32 re2_flower_one = 1.0f;
-__declspec(section ".sdata2") extern const f32 re2_flower_ten = 10.0f;
+extern const f32 re2_flower_ten = 10.0f;

@@ -26,14 +26,14 @@ const char *bm_o_explosive_machine_model_names[] = {
     "fs_obj_bapipe.gj",     "fs_obj_bapipe_a.gj", "fs_obj_bapipe_b.gj", "fs_obj_baswitch.gj", "fs_obj_baswitch_a.gj",
     "fs_obj_baswitch_b.gj", "fs_obj_batank.gj",   "fs_obj_batank_a.gj", "fs_obj_batank_b.gj", NULL
 };
-__declspec(section ".sdata") const char *bm_o_explosive_machine_motion_names[] = { NULL };
+const char *bm_o_explosive_machine_motion_names[] = { NULL };
 BmlResourceDescriptor explosive_machine_resource_desc = { "bm_o_explosive_machine.bml",
                                                           bm_o_explosive_machine_model_names,
                                                           bm_o_explosive_machine_motion_names, 9, 0 };
-__declspec(section ".rodata") const char explosive_machine_class_name_string[] = "TOExplosiveMachine";
-__declspec(section ".rodata") const char explosive_machine01_class_name_string[] = "TOExplosiveMachine01";
-__declspec(section ".rodata") const char explosive_machine02_class_name_string[] = "TOExplosiveMachine02";
-__declspec(section ".rodata") const char explosive_machine03_class_name_string[] = "TOExplosiveMachine03";
+const char explosive_machine_class_name_string[] = "TOExplosiveMachine";
+const char explosive_machine01_class_name_string[] = "TOExplosiveMachine01";
+const char explosive_machine02_class_name_string[] = "TOExplosiveMachine02";
+const char explosive_machine03_class_name_string[] = "TOExplosiveMachine03";
 const char *explosive_machine_class_name = explosive_machine_class_name_string;
 const char *explosive_machine01_class_name = explosive_machine01_class_name_string;
 const char *explosive_machine02_class_name = explosive_machine02_class_name_string;

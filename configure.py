@@ -465,10 +465,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # (TOBJECT_OUT_OF_LINE_HELPERS). TWindowDD_WordSelect is not
     # deferred, and neither are TQuestListChallenge, TUdpSocket and TAdPlayerLoadGC_MemCard, which inline nothing
     # (see the files built without deferred code generation below).
-    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -501,55 +499,27 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
-    # them, first to last (deferred, the same source comes out last to first). TObjEneBeast, TObjEneDimedian,
-    # TObjEneLappy, TObjEneShark, TPlyItem, TChallenge and TChallenge4P turn deferral on (`#pragma defer_codegen on`)
-    # for the functions they define last.
-    "pso/audio/SoundRequests.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    # them, first to last (deferred, the same source comes out last to first). TPlyItem, TChallenge and
+    # TChallenge4P turn deferral on (`#pragma defer_codegen on`) for the functions they define last.
     "pso/boss/darkfalz/DarkFalzUtil.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/boss/darkfalz/TBoss4ZakoDraw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/olgaflow/TBoss6PlotFalz.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/effect/particle/ParticleResources.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/beast/TObjEneBeast.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/dimedian/TObjEneDimedian.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/lappy/TObjEneLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/shark/TObjEneShark.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/TNeedleShoot.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/PSOV3Encryption.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/network/TradeItemList.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TOFenceAncient01.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TOFenceAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/fence/TOFenceAncient04.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/object/TActorLight.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/PlayerClassParams.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/quest/challenge/TChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/reflection.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/render_util.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/system/scene/TEndingAB.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/system/TLanguage.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/charcreate/TCharaMaking.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/charcreate/TChCrTagName.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/charcreate/TChCrTagPlBack.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/charcreate/TObjCMProportion.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/frontend/TAdMultiSelGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/window/TWindowBase.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/window/TWindowSubTechnique.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/SpecialProjectileWeapons.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWpnCBringer.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWpnChainSaw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWeapon.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
     # -opt nopropagation: TEF_LensFlare::render.

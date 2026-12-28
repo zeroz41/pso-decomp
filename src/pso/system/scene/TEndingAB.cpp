@@ -151,102 +151,73 @@ EndingWallTextureSet ending_wall_texture_sets[4] = {
 ending_picture_state TEndingAB::fade_sequence_state;
 NJS_TEXLIST *ending_ab_wall_texture_list;
 
-void TEndingAB::advance_fade_sequence() {
-    switch (fade_sequence_state) {
-    case ENDING_PICTURE_STATE_WAIT_FIRST: {
-        s32 ticks = ++elapsed_ticks;
-        s32 rate = timing_rate;
-        if (ticks > rate * 3 - rate) {
-            fade_sequence_state = ENDING_PICTURE_STATE_SHOW_FIRST;
-            TAdEndPlayer::set_picture(picture_index);
-            ++picture_index;
-            return;
+void TEndingAB::bind_ending_wall_textures() {
+    EndingWallTextureSet *base = ending_wall_texture_sets;
+    NJS_TEXLIST *t;
+    if (is_secret_ending_active()) {
+        t = &base[3].list;
+        ending_ab_wall_texture_list = t;
+        bind_gvm_texture_list(ending_wall_archive_secret, t);
+    } else {
+        switch (game_difficulty_selection) {
+        case DIFFICULTY_NORMAL:
+        case DIFFICULTY_HARD:
+            t = &base[0].list;
+            ending_ab_wall_texture_list = t;
+            bind_gvm_texture_list(ending_wall_archive_nh, t);
+            break;
+        case DIFFICULTY_VERY_HARD:
+            t = &base[1].list;
+            ending_ab_wall_texture_list = t;
+            bind_gvm_texture_list(ending_wall_archive_sh, t);
+            break;
+        case DIFFICULTY_ULTIMATE:
+            t = &base[2].list;
+            ending_ab_wall_texture_list = t;
+            bind_gvm_texture_list(ending_wall_archive_ul, t);
+            break;
         }
-        break;
     }
-    case ENDING_PICTURE_STATE_SHOW_FIRST:
-        if (++elapsed_ticks > timing_rate * 13) {
-            fade_sequence_state = ENDING_PICTURE_STATE_WAIT_SECOND;
-            return;
-        }
-        break;
-    case ENDING_PICTURE_STATE_WAIT_SECOND: {
-        s32 ticks = ++elapsed_ticks;
-        s32 rate = timing_rate;
-        if (ticks > rate * 14 - rate) {
-            fade_sequence_state = ENDING_PICTURE_STATE_SHOW_SECOND;
-            TAdEndPlayer::set_picture(picture_index);
-            ++picture_index;
-            return;
-        }
-        break;
+}
+
+void TEndingAB::destroy_instance() {
+    if (ending_ab_wall_texture_list != NULL) {
+        release_texture_list(ending_ab_wall_texture_list);
+        ending_ab_wall_texture_list = NULL;
     }
-    case ENDING_PICTURE_STATE_SHOW_SECOND:
-        if (++elapsed_ticks > timing_rate * 24) {
-            elapsed_ticks = 0;
-            fade_sequence_state = ENDING_PICTURE_STATE_WAIT_FIRST;
-            if (++wall_index > 5) {
-                wall_index = 5;
-                fade_sequence_state = ENDING_PICTURE_STATE_LAST;
-                return;
-            }
-        }
+}
+
+TEndingAB::TEndingAB(TObject *parent) : TObject(parent) {
+    m_name = ending_ab_class_name;
+    elapsed_ticks = -1;
+    fade_sequence_state = ENDING_PICTURE_STATE_OFF;
+    pad_20 = 255;
+    wall_index = 0;
+    picture_index = 0;
+    init_float_table();
+    switch (get_video_standard()) {
+    case VIDEO_STANDARD_NTSC:
+        timing_rate = 30;
         break;
-    case ENDING_PICTURE_STATE_LAST:
-        wall_index = 5;
+    case VIDEO_STANDARD_PAL:
+        timing_rate = 25;
         break;
     }
 }
 
-void TEndingAB::draw_overlay() {
-    switch (fade_sequence_state) {
-    case ENDING_PICTURE_STATE_WAIT_FIRST:
-    case ENDING_PICTURE_STATE_WAIT_SECOND:
-        break;
-    case ENDING_PICTURE_STATE_SHOW_FIRST:
-        begin_screen_draw(1);
-        set_draw_texture_and_color(wall_index * 2 + 2, -1);
-        end_screen_draw();
-        set_depth_buffer_settings_2();
-        begin_screen_draw(1);
-        set_draw_texture_and_color(0, -1);
-        draw_textured_quad_at_depth((f32 *)&quads[0], 0.9f);
-        draw_textured_quad_at_depth((f32 *)&quads[1], 0.9f);
-        end_screen_draw();
-        restore_saved_depth_alpha_state();
-        break;
-    case ENDING_PICTURE_STATE_SHOW_SECOND:
-    case ENDING_PICTURE_STATE_LAST:
-        begin_screen_draw(1);
-        set_draw_texture_and_color(wall_index * 2 + 3, -1);
-        end_screen_draw();
-        set_depth_buffer_settings_2();
-        begin_screen_draw(1);
-        set_draw_texture_and_color(1, -1);
-        draw_textured_quad_at_depth((f32 *)&quads[2], 0.9f);
-        draw_textured_quad_at_depth((f32 *)&quads[3], 0.9f);
-        end_screen_draw();
-        restore_saved_depth_alpha_state();
-        break;
-    }
+TEndingAB::~TEndingAB() {}
+
+void TEndingAB::run_task() {
+    advance_fade_sequence();
 }
 
-void TEndingAB::set_fish_global_param() {
-    switch (game_difficulty_selection) {
-    case DIFFICULTY_NORMAL:
-    case DIFFICULTY_HARD:
-        set_texture_list(ending_ab_wall_texture_list);
-        break;
-    case DIFFICULTY_VERY_HARD:
-        set_texture_list(ending_ab_wall_texture_list);
-        break;
-    case DIFFICULTY_ULTIMATE:
-        set_texture_list(ending_ab_wall_texture_list);
-        break;
+void TEndingAB::render() {
+    if (fade_sequence_state != ENDING_PICTURE_STATE_OFF) {
+        set_fish_global_param();
+        draw_overlay();
+        render_ending_ab_stub(this);
     }
 }
-
-extern "C" void render_ending_ab_stub(TEndingAB *) {}
 
 void TEndingAB::init_float_table() {
     quads[0].x0 = 228.0f;
@@ -299,75 +270,104 @@ void TEndingAB::init_float_table() {
     quads[5].v1 = 1.0f;
 }
 
-void TEndingAB::render() {
-    if (fade_sequence_state != ENDING_PICTURE_STATE_OFF) {
-        set_fish_global_param();
-        draw_overlay();
-        render_ending_ab_stub(this);
-    }
-}
+extern "C" void render_ending_ab_stub(TEndingAB *) {}
 
-void TEndingAB::run_task() {
-    advance_fade_sequence();
-}
-
-TEndingAB::~TEndingAB() {}
-
-TEndingAB::TEndingAB(TObject *parent) : TObject(parent) {
-    m_name = ending_ab_class_name;
-    elapsed_ticks = -1;
-    fade_sequence_state = ENDING_PICTURE_STATE_OFF;
-    pad_20 = 255;
-    wall_index = 0;
-    picture_index = 0;
-    init_float_table();
-    switch (get_video_standard()) {
-    case VIDEO_STANDARD_NTSC:
-        timing_rate = 30;
+void TEndingAB::set_fish_global_param() {
+    switch (game_difficulty_selection) {
+    case DIFFICULTY_NORMAL:
+    case DIFFICULTY_HARD:
+        set_texture_list(ending_ab_wall_texture_list);
         break;
-    case VIDEO_STANDARD_PAL:
-        timing_rate = 25;
+    case DIFFICULTY_VERY_HARD:
+        set_texture_list(ending_ab_wall_texture_list);
+        break;
+    case DIFFICULTY_ULTIMATE:
+        set_texture_list(ending_ab_wall_texture_list);
         break;
     }
 }
 
-void TEndingAB::destroy_instance() {
-    if (ending_ab_wall_texture_list != NULL) {
-        release_texture_list(ending_ab_wall_texture_list);
-        ending_ab_wall_texture_list = NULL;
+void TEndingAB::draw_overlay() {
+    switch (fade_sequence_state) {
+    case ENDING_PICTURE_STATE_WAIT_FIRST:
+    case ENDING_PICTURE_STATE_WAIT_SECOND:
+        break;
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
+        begin_screen_draw(1);
+        set_draw_texture_and_color(wall_index * 2 + 2, -1);
+        end_screen_draw();
+        set_depth_buffer_settings_2();
+        begin_screen_draw(1);
+        set_draw_texture_and_color(0, -1);
+        draw_textured_quad_at_depth((f32 *)&quads[0], 0.9f);
+        draw_textured_quad_at_depth((f32 *)&quads[1], 0.9f);
+        end_screen_draw();
+        restore_saved_depth_alpha_state();
+        break;
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
+    case ENDING_PICTURE_STATE_LAST:
+        begin_screen_draw(1);
+        set_draw_texture_and_color(wall_index * 2 + 3, -1);
+        end_screen_draw();
+        set_depth_buffer_settings_2();
+        begin_screen_draw(1);
+        set_draw_texture_and_color(1, -1);
+        draw_textured_quad_at_depth((f32 *)&quads[2], 0.9f);
+        draw_textured_quad_at_depth((f32 *)&quads[3], 0.9f);
+        end_screen_draw();
+        restore_saved_depth_alpha_state();
+        break;
     }
 }
 
-void TEndingAB::bind_ending_wall_textures() {
-    EndingWallTextureSet *base = ending_wall_texture_sets;
-    NJS_TEXLIST *t;
-    if (is_secret_ending_active()) {
-        t = &base[3].list;
-        ending_ab_wall_texture_list = t;
-        bind_gvm_texture_list(ending_wall_archive_secret, t);
-    } else {
-        switch (game_difficulty_selection) {
-        case DIFFICULTY_NORMAL:
-        case DIFFICULTY_HARD:
-            t = &base[0].list;
-            ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_nh, t);
-            break;
-        case DIFFICULTY_VERY_HARD:
-            t = &base[1].list;
-            ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_sh, t);
-            break;
-        case DIFFICULTY_ULTIMATE:
-            t = &base[2].list;
-            ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_ul, t);
-            break;
+void TEndingAB::advance_fade_sequence() {
+    switch (fade_sequence_state) {
+    case ENDING_PICTURE_STATE_WAIT_FIRST: {
+        s32 ticks = ++elapsed_ticks;
+        s32 rate = timing_rate;
+        if (ticks > rate * 3 - rate) {
+            fade_sequence_state = ENDING_PICTURE_STATE_SHOW_FIRST;
+            TAdEndPlayer::set_picture(picture_index);
+            ++picture_index;
+            return;
         }
+        break;
+    }
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
+        if (++elapsed_ticks > timing_rate * 13) {
+            fade_sequence_state = ENDING_PICTURE_STATE_WAIT_SECOND;
+            return;
+        }
+        break;
+    case ENDING_PICTURE_STATE_WAIT_SECOND: {
+        s32 ticks = ++elapsed_ticks;
+        s32 rate = timing_rate;
+        if (ticks > rate * 14 - rate) {
+            fade_sequence_state = ENDING_PICTURE_STATE_SHOW_SECOND;
+            TAdEndPlayer::set_picture(picture_index);
+            ++picture_index;
+            return;
+        }
+        break;
+    }
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
+        if (++elapsed_ticks > timing_rate * 24) {
+            elapsed_ticks = 0;
+            fade_sequence_state = ENDING_PICTURE_STATE_WAIT_FIRST;
+            if (++wall_index > 5) {
+                wall_index = 5;
+                fade_sequence_state = ENDING_PICTURE_STATE_LAST;
+                return;
+            }
+        }
+        break;
+    case ENDING_PICTURE_STATE_LAST:
+        wall_index = 5;
+        break;
     }
 }
 
-__declspec(section ".rodata") extern const char ending_wall_archive_secret[] = "ed_512kabe_AB_Secret";
-__declspec(section ".rodata") extern const char ending_wall_archive_nh[] = "ed_512kabe_AB_NH";
-__declspec(section ".rodata") extern const char ending_wall_archive_sh[] = "ed_512kabe_AB_SH";
-__declspec(section ".rodata") extern const char ending_wall_archive_ul[] = "ed_512kabe_AB_UL";
+extern const char ending_wall_archive_secret[] = "ed_512kabe_AB_Secret";
+extern const char ending_wall_archive_nh[] = "ed_512kabe_AB_NH";
+extern const char ending_wall_archive_sh[] = "ed_512kabe_AB_SH";
+extern const char ending_wall_archive_ul[] = "ed_512kabe_AB_UL";

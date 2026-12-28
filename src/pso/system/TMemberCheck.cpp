@@ -19,7 +19,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") f32 member_name_window_pos[2] = { 219.0f, 100.0f };
+f32 member_name_window_pos[2] = { 219.0f, 100.0f };
 
 extern "C" {
 const char *member_check_name_ptr = "TMemberCheck";

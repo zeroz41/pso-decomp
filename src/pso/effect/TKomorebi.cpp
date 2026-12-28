@@ -27,7 +27,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") const char *bm_fe_obj_komo_model_names[2] = { "fe_obj_komo.gj", NULL };
+const char *bm_fe_obj_komo_model_names[2] = { "fe_obj_komo.gj", NULL };
 const char *bm_fe_obj_komo_motion_names[1] = { NULL };
 BmlResourceDescriptor komorebi_resource_descriptor = { "bm_fe_obj_komo.bml", bm_fe_obj_komo_model_names,
                                                        bm_fe_obj_komo_motion_names, 1, 0 };

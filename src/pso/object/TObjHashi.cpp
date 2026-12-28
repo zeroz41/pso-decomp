@@ -34,16 +34,16 @@ extern const f32 hashi_versus2_model_radius; // TObjHashiVersus2's model radius
 extern const f32 hashi_view_depth;
 extern const f32 hashi_model_radius;
 
-__declspec(section ".data") const char *fe_obj_hashi_model_names[2] = { "fe_obj_hashi.gj", NULL };
-__declspec(section ".sdata") const char *fe_obj_hashi_motion_names[1] = { NULL };
+const char *fe_obj_hashi_model_names[2] = { "fe_obj_hashi.gj", NULL };
+const char *fe_obj_hashi_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj_hashi_resource_descriptor = { "fe_obj_hashi.bml", fe_obj_hashi_model_names,
                                                            fe_obj_hashi_motion_names, 1, 0 };
-__declspec(section ".data") const char *fe_obj306_hashi_model_names[2] = { "fe_obj306_hashi.gj", NULL };
-__declspec(section ".sdata") const char *fe_obj306_hashi_motion_names[1] = { NULL };
+const char *fe_obj306_hashi_model_names[2] = { "fe_obj306_hashi.gj", NULL };
+const char *fe_obj306_hashi_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj306_hashi_resource_descriptor = { "fe_obj306_hashi.bml", fe_obj306_hashi_model_names,
                                                               fe_obj306_hashi_motion_names, 1, 0 };
-__declspec(section ".data") const char *fe_obj321_hashi_model_names[2] = { "fe_obj321_hashi.gj", NULL };
-__declspec(section ".sdata") const char *fe_obj321_hashi_motion_names[1] = { NULL };
+const char *fe_obj321_hashi_model_names[2] = { "fe_obj321_hashi.gj", NULL };
+const char *fe_obj321_hashi_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj321_hashi_resource_descriptor = { "fe_obj321_hashi.bml", fe_obj321_hashi_model_names,
                                                               fe_obj321_hashi_motion_names, 1, 0 };
 

@@ -44,7 +44,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 extern "C" {
-__declspec(section ".data")
 const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_obj_hako_ido.gj", NULL };
 const char *fe_obj_hako_i_rail_motion_names[1] = { NULL };
 BmlResourceDescriptor container_ido_resource_descriptor = { "fe_obj_hako_i_rail.bml", fe_obj_hako_i_rail_model_names,

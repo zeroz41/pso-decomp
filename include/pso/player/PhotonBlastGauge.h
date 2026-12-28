@@ -198,4 +198,16 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand);
 void handle_6x3A_clear_photon_blast_ready_flag(game_subcommand *subcommand);
 void handle_6x3B_clear_temporary_photon_blast_state_flags(game_subcommand *subcommand);
 
+inline void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
+    blast_levels[blast] = level;
+}
+
+inline f32 PhotonBlastGauge::get_charge() {
+    return charge;
+}
+
+inline void PhotonBlastGauge::clear_charge() {
+    charge = 0.0f;
+}
+
 #endif

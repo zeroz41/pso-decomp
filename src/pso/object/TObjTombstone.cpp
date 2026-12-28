@@ -49,8 +49,8 @@ extern "C" {
 void set_tombstone_position(s32 i, Vec *pos);
 }
 
-__declspec(section ".data") const char *re_b_mark_base_model_names[2] = { "re_b_mark_base.gj", NULL };
-__declspec(section ".sdata") const char *re_b_mark_base_motion_names[1] = { NULL };
+const char *re_b_mark_base_model_names[2] = { "re_b_mark_base.gj", NULL };
+const char *re_b_mark_base_motion_names[1] = { NULL };
 BmlResourceDescriptor tombstone_resource_descriptor = { "re_b_mark_base.bml", re_b_mark_base_model_names,
                                                         re_b_mark_base_motion_names, 1, 0 };
 extern "C" {

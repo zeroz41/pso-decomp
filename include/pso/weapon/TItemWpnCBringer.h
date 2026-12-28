@@ -6,7 +6,7 @@
 // The Bringer's Rifle.
 class TItemWpnCBringer : public TItemWeapon {
 public:
-    // No destructor of its own: the compiler's comes last in the TU.
+    virtual ~TItemWpnCBringer();
     virtual void update_weapon();
     TItemWpnCBringer(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);

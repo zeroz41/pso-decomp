@@ -11,24 +11,24 @@ extern "C" const char *quest_bgm_ctrl_class_name;
 
 extern const char *quest_bgm_area_filename_table[];
 
-extern "C" __declspec(section ".rodata") const char quest_bgm_epi1_filename[] = "epi1.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_epi2_filename[] = "epi2.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_ed_piano_filename[] = "ED_PIANO.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_matter_filename[] = "matter.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_open_filename[] = "open.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_dreams_filename[] = "dreams.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_mambo_filename[] = "mambo.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_carnaval_filename[] = "carnaval.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_hearts_filename[] = "hearts.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_smile_filename[] = "smile.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_nomal_filename[] = "nomal.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_chu_f_filename[] = "chu_f.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_ending_loop_filename[] = "ENDING_LOOP.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_dreams_kids_filename[] = "DreamS_KIDS.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_escape_filename[] = "ESCAPE.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_live_filename[] = "LIVE.adx";
-extern "C" __declspec(section ".rodata") const char quest_bgm_miles_filename[] = "MILES.adx";
-extern "C" __declspec(section ".rodata") const char TQuestBgmCtrl_class_name_string[] = "TQuestBgmCtrl";
+extern "C" const char quest_bgm_epi1_filename[] = "epi1.adx";
+extern "C" const char quest_bgm_epi2_filename[] = "epi2.adx";
+extern "C" const char quest_bgm_ed_piano_filename[] = "ED_PIANO.adx";
+extern "C" const char quest_bgm_matter_filename[] = "matter.adx";
+extern "C" const char quest_bgm_open_filename[] = "open.adx";
+extern "C" const char quest_bgm_dreams_filename[] = "dreams.adx";
+extern "C" const char quest_bgm_mambo_filename[] = "mambo.adx";
+extern "C" const char quest_bgm_carnaval_filename[] = "carnaval.adx";
+extern "C" const char quest_bgm_hearts_filename[] = "hearts.adx";
+extern "C" const char quest_bgm_smile_filename[] = "smile.adx";
+extern "C" const char quest_bgm_nomal_filename[] = "nomal.adx";
+extern "C" const char quest_bgm_chu_f_filename[] = "chu_f.adx";
+extern "C" const char quest_bgm_ending_loop_filename[] = "ENDING_LOOP.adx";
+extern "C" const char quest_bgm_dreams_kids_filename[] = "DreamS_KIDS.adx";
+extern "C" const char quest_bgm_escape_filename[] = "ESCAPE.adx";
+extern "C" const char quest_bgm_live_filename[] = "LIVE.adx";
+extern "C" const char quest_bgm_miles_filename[] = "MILES.adx";
+extern "C" const char TQuestBgmCtrl_class_name_string[] = "TQuestBgmCtrl";
 
 const char *quest_bgm_area_filename_table[QUEST_BGM_COUNT] = {
     quest_bgm_epi1_filename,        quest_bgm_epi2_filename,        quest_bgm_ed_piano_filename,

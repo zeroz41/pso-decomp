@@ -44,7 +44,6 @@ void reset_global();
 sound_mode_option init_sound_mode();
 
 // The flag bits a sound pitch request keeps when it is cleared (bit 0)
-extern const u32 sound_pitch_request_keep_mask;
 void clear_sound_listener_position(void);
 int enable_sound_requests(s32);
 void update_sound_request_slots(void);

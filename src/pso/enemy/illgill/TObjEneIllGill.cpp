@@ -77,7 +77,7 @@ Vec illGillShadowEffectPosition;
 Vec illGillChargeEffectPosition1;
 Vec illGillChargeEffectPosition2;
 u32 lbl_80543A90[4];
-__declspec(section ".data") const char *TObjEneIllGill_model_file_list[2] = {
+const char *TObjEneIllGill_model_file_list[2] = {
     "darkand_body.nj",
     NULL,
 };

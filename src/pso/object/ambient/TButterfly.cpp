@@ -19,8 +19,8 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-__declspec(section ".data") const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
-__declspec(section ".data") const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };
+const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
+const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };
 BmlResourceDescriptor bm_o_abe_butterfly_resource_descriptor = { "bm_o_abe_butterfly.bml",
                                                                  bm_o_abe_butterfly_model_names,
                                                                  bm_o_abe_butterfly_motion_names, 1, 1 };

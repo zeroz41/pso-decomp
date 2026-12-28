@@ -618,4 +618,9 @@ inline void DirectAttackPayload::bswap() {
     bswap_32((u32 *)&kind);
     bswap_32((u32 *)&power);
 }
+
+inline s32 TObjAction::is_in_fixed_pose() {
+    return control_state == CONTROL_STATE_FIXED_POSE;
+}
+
 #endif

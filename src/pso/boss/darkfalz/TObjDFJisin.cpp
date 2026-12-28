@@ -71,10 +71,10 @@ const char *TObjDFYutai::name = "TObjDFYutai";
 // The TU's .data opens with these, ahead of the vtables.
 Vec uso_tower_start_position = { 0.0f, 0.0f, -81.0f }; // name inferred: TObjDFUsoTower's ctor copies it to its position
 Vec dark_falz_jisin_zero_vec = { 0.0f, 0.0f, 0.0f };
-__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = { 224, 244 };
-__declspec(section ".data") YutaiRange yutai_height_range = { 10.0f, 0.0f };
-__declspec(section ".data") YutaiRange yutai_scale_range = { 2.0f, 1.0f };
-__declspec(section ".data") YutaiRange yutai_weight_range = { 0.0f, 0.75f };
+s32 TObjDFHorming::particle_emitter_id_table[2] = { 224, 244 };
+YutaiRange yutai_height_range = { 10.0f, 0.0f };
+YutaiRange yutai_scale_range = { 2.0f, 1.0f };
+YutaiRange yutai_weight_range = { 0.0f, 0.75f };
 
 int TObjDFTenchuFuru::matrix_node_index;
 // World positions transform_node_tree captures at player nodes 59 (where the head and hair are drawn)

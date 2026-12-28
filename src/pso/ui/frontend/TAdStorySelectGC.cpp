@@ -24,7 +24,7 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-__declspec(section ".rodata") extern const char TAdStorySelectGC_class_name_string[] = "TAdStorySelectGC";
+extern const char TAdStorySelectGC_class_name_string[] = "TAdStorySelectGC";
 const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
 
 s32 story_select_cursor;

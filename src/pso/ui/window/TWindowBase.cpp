@@ -44,112 +44,6 @@
 const char *TWindowBase::class_name = "TWindowBase";
 static const SelectionBarCoordinates selection_bar_texture_coordinates = { { { 151.0f, 57.0f }, { 151.0f, 76.0f } } };
 
-int get_area_total(void) {
-    return area_total;
-}
-
-char *TWindowItemString::get_text() {
-    return text;
-}
-
-f32 TWindowBase::get_transition_progress() {
-    f32 v = get_close_progress();
-    if (v < 1.0f) {
-        return v;
-    }
-    return get_normalized_progress();
-}
-
-f32 TWindowBase::get_close_progress() {
-    s16 close_ticks;
-
-    close_ticks = closing_tick;
-    if (close_ticks != 0) {
-        return 1.0f - ((f32)close_ticks / 4.5f);
-    }
-    return 1.0f;
-}
-
-f32 TWindowBase::get_normalized_progress() {
-    s32 progress_ticks;
-    if (window_flags & 0x2000) {
-        return 1.0f;
-    }
-    progress_ticks = open_tick;
-    if ((f32)progress_ticks >= 7.5f) {
-        return 1.0f;
-    }
-    return (f32)progress_ticks / 7.5f;
-}
-
-void TWindowBase::reparent_to_main_ctrl() {
-    set_parent(get_main_window_root());
-}
-
-void TWindowBase::save_position() {
-    frame_position[0] = target_position[0];
-    frame_position[1] = target_position[1];
-    frame_size[0] = target_size[0];
-    frame_size[1] = target_size[1];
-}
-
-void TWindowBase::slide_to(NJS_POINT2 *pos) {
-    copy_vec2(target_position, pos);
-    tween_ticks = 3;
-}
-
-void TWindowBase::set_size(f32 *size) {
-    copy_vec2(target_size, size);
-    copy_vec2(frame_size, target_size);
-}
-
-void TWindowBase::snap_to(NJS_POINT2 *pos) {
-    copy_vec2(target_position, pos);
-    copy_vec2(frame_position, target_position);
-}
-
-s32 TWindowBase::is_open_and_unblocked() {
-    if (this->is_closed()) {
-        return 0;
-    }
-    if (this->window_flags & 4) {
-        return 0;
-    }
-    return 1;
-}
-
-void TWindowBase::hide_window() {
-    window_flags &= ~0x7;
-    closing_tick = 0;
-    disallow_rendering();
-}
-
-void TWindowBase::close() {
-    request_close();
-    window_flags |= 0x10;
-}
-
-void TWindowBase::request_close() {
-    s32 flags = window_flags;
-    if (!(flags & 1)) {
-        window_flags = flags & ~4;
-        return;
-    }
-    if (flags & 2) {
-        window_flags = flags | 4;
-        return;
-    }
-    if (!(flags & 0x20)) {
-        play_sound_effect(0x53704, 0, 0, 0);
-    }
-    window_flags &= ~1;
-    window_flags |= 2;
-}
-
-s32 TWindowBase::is_window_reveal_complete() {
-    return (f32)this->open_tick >= 7.5f;
-}
-
 NJS_TEXLIST *hud_texlist;
 
 // window_scanline_state: what the scanline that sweeps over the windows is doing
@@ -163,208 +57,461 @@ enum window_scanline_state_id {
 u16 window_scanline_state;
 s16 window_scanline_timer;
 
-void TWindowBase::request_refresh() {
-    if (!((f32)open_tick >= 7.5f)) {
-        open_tick = 7;
+// The HUD texture archives, defined after their use so load_hud_palette_textures
+// addresses each one on its own.
+
+int TWindowFukidasi::is_overlapped() {
+    return ((u32)window_flags >> 10) & 0x1;
+}
+
+int TWindowFukidasi::get_visible_flag() {
+    return ((u32)window_flags >> 9) & 0x1;
+}
+
+int TWindowFukidasi::is_bit8_set() {
+    return ((u32)window_flags >> 8) & 0x1;
+}
+
+s32 TWindowBase::is_closed() {
+    return (u8)(!(window_flags & 1));
+}
+
+void load_hud_palette_textures(void) {
+    GvplPalette palette;
+    palette.data = tmp_buf_use_req("TWindowBase");
+    TLanguage::load_palette_tlut("f256_hyouji_a.gvp", &palette, 64);
+    TLanguage::load_palette_tlut("f256_hyouji_b.gvp", &palette, 65);
+    TLanguage::load_palette_tlut("f256_hyouji_c.gvp", &palette, 66);
+    TLanguage::load_palette_tlut("b256_mainmenu.gvp", &palette, 68);
+    TLanguage::load_palette_tlut("f256_actionpallet_a.gvp", &palette, 69);
+    TLanguage::load_palette_tlut("f256_actionpallet_b.gvp", &palette, 70);
+    TLanguage::load_palette_tlut("f256_actionpallet_c.gvp", &palette, 71);
+    TLanguage::load_palette_tlut("r256_symparts.gvp", &palette, 1);
+    TLanguage::load_palette_tlut("f256_duelcount.gvp", &palette, 74);
+    TLanguage::load_palette_tlut("f256_carsol.gvp", &palette, 67);
+    tmp_buf_release("TWindowBase");
+    load_disc_prs_texture("f256_hyouji", &f256_hyouji_texlist);
+    hud_texlist = &f256_hyouji_texlist;
+    set_texture_list(&f256_hyouji_texlist);
+    set_context_texture_palette_bank(0, 64);
+    set_context_texture_palette_bank(1, 65);
+    set_context_texture_palette_bank(2, 66);
+    set_context_texture_palette_bank(3, 69);
+    set_context_texture_palette_bank(4, 70);
+    set_context_texture_palette_bank(5, 71);
+    set_context_texture_palette_bank(11, 68);
+    set_context_texture_palette_bank(12, 67);
+    set_context_texture_palette_bank(6, 74);
+    set_context_texture_palette_bank(7, 1);
+    set_context_texture_palette_bank(8, 1);
+    set_context_texture_palette_bank(9, 1);
+    set_context_texture_palette_bank(10, 1);
+    window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
+}
+
+void TWindowCtrlMain::free_window() {
+    if (hud_texlist != NULL) {
+        release_texture_list(hud_texlist);
+        hud_texlist = NULL;
     }
 }
 
-void TWindowBase::request_show() {
+TWindowBase::TWindowBase(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
+    : TObject(get_client_window_root(client)) {
+    init_window(descriptor, position, client);
+}
+
+TWindowBase::~TWindowBase() {
+    entry_list.destroy_all_items();
+    bring_to_front();
+}
+
+void TWindowBase::run_task() {}
+
+void TWindowBase::render() {}
+
+void TWindowBase::update_window() {
+    update_open_close();
+}
+
+void update_com_card() {
+    update_window_scanline();
+}
+
+void TWindowBase::update_open_close() {
+    s32 value;
     s32 state_flags;
 
+    if (open_tick < 0x01000000) {
+        value = TWindowSubStatusDisp::get_message_speed_option(client_index);
+        value += open_tick;
+        open_tick = value + 1;
+    }
     state_flags = window_flags;
-    if (state_flags & 1) {
-        window_flags = state_flags & ~0x4;
-        return;
-    }
-    if (state_flags & 2) {
-        window_flags = state_flags | 4;
-        return;
-    }
-    if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
-        open_tick = 0;
-    }
-    window_flags |= 3;
-    if (!(window_flags & 0x20)) {
-        play_sound_effect(0x53703, 0, 0, 0);
-    }
-    allow_rendering();
-}
-
-WindowDrawContext *TWindowBase::setup_window_draw_context(f32 *scale) {
-    WindowDrawContext *context =
-        WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
-    s32 tick;
-    if (window_flags & 0x40) {
-        context->animate_scale();
-    }
-    if (window_flags & 0x80) {
-        context->shrink_clip_right();
-    }
-    if (window_flags & 8) {
-        context->set_bounds(0.0f, 0.0f, 640.0f, 480.0f);
-    }
-    tick = open_tick;
-    if (!(window_flags & 0x2000)) {
-        tick = (s32)((f32)tick - 7.5f);
-    }
-    context->set_open_tick(tick);
-    context->apply_closing_stretch(closing_tick);
-    return context;
-}
-
-WindowDrawContext *TWindowBase::draw_default_entry() {
-    return setup_window_draw_context((f32 *)get_one_vec2());
-}
-
-void TWindowBase::set_depth(f32 depth) {
-    bring_to_front();
-    this->sort_depth = depth;
-    resort_window_order();
-}
-
-s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size) {
-    f32 y;
-    f32 top;
-    f32 x = position[0];
-    if (x >= balloon->target_position[0] + balloon->target_size[0]) {
-        return 0;
-    }
-    if (x + size[0] <= balloon->frame_position[0]) {
-        return 0;
-    }
-    top = balloon->target_position[1];
-    y = position[1];
-    if (y >= top + balloon->target_size[1]) {
-        return 0;
-    }
-    if (y + size[1] <= top) {
-        return 0;
-    }
-    return 1;
-}
-
-TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first) {
-    if (!is_bit8_set()) {
-        return NULL;
-    }
-    if (is_overlapped()) {
-        return NULL;
-    }
-    if (!this->is_open_and_unblocked()) {
-        return NULL;
-    }
-    for (TWindowFukidasi *p = static_cast<TWindowFukidasi *>(first); p != NULL;
-         p = static_cast<TWindowFukidasi *>(p->m_next)) {
-        if (p->is_bit8_set() && !p->is_overlapped() && p->is_open_and_unblocked() && p != this &&
-            (get_visible_flag() == 0 || p->get_visible_flag() == 0) && is_balloon_overlapping(p, position, size)) {
-            return p;
+    if (!(state_flags & 2)) {
+        if ((state_flags & 0x10) && is_closed()) {
+            this->queue_destruction();
+        }
+    } else if (state_flags & 1) {
+        if ((f32)open_tick >= 7.5f) {
+            if (state_flags & 4) {
+                if (!(state_flags & 0x20)) {
+                    play_sound_effect(0x53704, 0, 0, 0);
+                }
+                window_flags &= ~5;
+                return;
+            }
+            window_flags = state_flags & ~0x2;
+        }
+    } else {
+        closing_tick += 1;
+        if ((f32)closing_tick >= 4.5f) {
+            if (window_flags & 0x10) {
+                this->disallow_rendering();
+                this->queue_destruction();
+            }
+            closing_tick = 0;
+            value = window_flags;
+            if (value & 4) {
+                if (!(value & 0x20)) {
+                    play_sound_effect(0x53703, 0, 0, 0);
+                }
+                window_flags &= ~0x4;
+                window_flags |= 1;
+                open_tick = 0;
+                return;
+            }
+            window_flags = value & ~0x2;
+            this->disallow_rendering();
         }
     }
-    return NULL;
 }
 
-TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
-    return find_overlapping_balloon(target_position, target_size, first);
-}
-
-void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client) {
-    m_name = class_name;
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
-    copy_vec2(target_size, descriptor);
-    save_position();
-    sort_depth = descriptor->sort_depth;
-    draw_depth = -10000.0f;
-    window_flags = descriptor->flags;
-    resort_window_order();
-    tween_ticks = 0;
-    client_index = client;
-    init_window_layout_entries(&entry_list, descriptor->layout, client_index);
-    open_tick = 0;
-    closing_tick = 0;
-    if (!(window_flags & 1) && !(window_flags & 2)) {
-        disallow_rendering();
-    }
-    if ((window_flags & 1) && (window_flags & 2) && !(window_flags & 0x20)) {
-        play_sound_effect(0x53703, 0, 0, 0);
-    }
-    if (TWindowSubStatusDisp::get_text_reveal_step((int)client_index) <= 0.0f) {
-        open_tick = 0x01000000;
+void update_window_scanline(void) {
+    switch (window_scanline_state) {
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+        window_scanline_timer = __fmadds(60.0f, (1.0f / 32768.0f) * rand(), 60.0f);
+        window_scanline_state = WINDOW_SCANLINE_STATE_WAIT;
+    case WINDOW_SCANLINE_STATE_WAIT:
+        if (window_scanline_timer-- < 0) {
+            window_scanline_timer = 0;
+            window_scanline_state = WINDOW_SCANLINE_STATE_SWEEP;
+        }
+        break;
+    case WINDOW_SCANLINE_STATE_SWEEP:
+        window_scanline_timer++;
+        if (5.0f * __fnmsubs(0.2f, trunc_float(120.0f), (f32)window_scanline_timer) >= 840.0f) {
+            window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
+        }
+        break;
     }
 }
 
-void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active) {
-    SelectionBarCoordinates uv = selection_bar_texture_coordinates;
-    NJS_POINT2 *p;
-    TexturedQuad q;
-    f32 x1;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 t;
-    f32 u;
-    if (context->open_tick < 0) {
+void TWindowBase::update_fade() {
+    u32 ticks;
+
+    ticks = this->tween_ticks;
+    if (ticks == 0) {
+        this->save_position();
         return;
     }
-    p = &uv.e[0];
-    if (active != 0) {
-        p = &uv.e[1];
-    }
-    y = context->inner_y + entry->y;
-    x = context->inner_x;
-    z = -1.0f / (0.22424999f + context->depth);
-    set_additive_blend();
-    begin_screen_draw(1);
-    set_texture_list(hud_texlist);
-    set_draw_texture_and_color(2, -1);
-    q.x0 = x - 2.0f;
-    q.y0 = y;
-    q.x1 = x1 = (16.0f + x) - 2.0f;
-    q.y1 = y + entry->height;
-    q.u0 = p->x / 256.0f;
-    q.v0 = p->y / 256.0f;
-    q.u1 = (16.0f + p->x) / 256.0f;
-    q.v1 = (18.0f + p->y) / 256.0f;
-    if (context->clip_and_transform_quad(&q) != 0) {
-        draw_textured_quad_at_depth(&q.x0, z);
-    }
-    t = x + context->inner_w;
-    q.x0 = 2.0f + (t - 16.0f);
-    q.y0 = y;
-    q.x1 = 2.0f + t;
-    q.y1 = y + entry->height;
-    u = 32.0f + p->x;
-    q.u0 = u / 256.0f;
-    q.v0 = p->y / 256.0f;
-    q.u1 = (16.0f + u) / 256.0f;
-    q.v1 = (18.0f + p->y) / 256.0f;
-    if (context->clip_and_transform_quad(&q) != 0) {
-        draw_textured_quad_at_depth(&q.x0, z);
-    }
-    q.x0 = x1;
-    q.y0 = y;
-    q.x1 = 2.0f + ((x + context->inner_w) - 16.0f);
-    q.y1 = y + entry->height;
-    q.u0 = (16.0f + p->x) / 256.0f;
-    q.v0 = p->y / 256.0f;
-    q.u1 = (16.0f + (16.0f + p->x)) / 256.0f;
-    q.v1 = (18.0f + p->y) / 256.0f;
-    if (context->clip_and_transform_quad(&q) != 0) {
-        draw_textured_quad_at_depth(&q.x0, z);
-    }
-    end_screen_draw();
-    set_default_alpha_blend();
+    this->frame_position[0] += (this->target_position[0] - this->frame_position[0]) / (f32)ticks;
+    this->frame_position[1] += (this->target_position[1] - this->frame_position[1]) / (f32)this->tween_ticks;
+    this->frame_size[0] += (this->target_size[0] - this->frame_size[0]) / (f32)this->tween_ticks;
+    this->frame_size[1] += (this->target_size[1] - this->frame_size[1]) / (f32)this->tween_ticks;
+    this->tween_ticks -= 1;
 }
 
-void end_window_sweep_draw(s32 texture) {
+void TWindowBase::draw_window_frame(WindowDrawContext *context) {
+    TexturedQuad q;
+    s32 n;
+    f32 h;
+    f32 dy;
+    f32 rem;
+    begin_screen_draw(1);
+    set_texture_list(hud_texlist);
+    set_draw_texture_and_color(1, context->color);
+    n = (s32)frame_size[1];
+    n += (4 - (n & 3)) & 3;
+    if (((f32)n) < 64.0f) {
+        h = 0.5f * n;
+    } else {
+        h = 32.0f;
+    }
+    q.y0 = context->y;
+    q.y1 = context->y + h;
+    q.v0 = 0.0f;
+    q.v1 = h / 256.0f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    draw_window_frame_strips(&q, context);
+    q.y0 = (context->y + n) - h;
+    q.y1 = context->y + n;
+    q.v0 = (96.0f - h) / 256.0f;
+    q.v1 = 0.375f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    draw_window_frame_strips(&q, context);
+    q.y0 = 32.0f + context->y;
+    q.v0 = 0.125f;
+    q.v1 = 0.25f;
+    rem = n - 64.0f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    dy = 32.0f * context->scale[1];
+    while (rem >= 0.0f) {
+        if (rem < 32.0f) {
+            dy = rem * context->scale[1];
+            q.v1 = (32.0f + rem) / 256.0f;
+        }
+        q.y1 = q.y0 + dy;
+        draw_window_frame_strips(&q, context);
+        rem -= 32.0f;
+        q.y0 += dy;
+    }
+    end_screen_draw();
+    draw_window_scanlines(context);
+}
+
+#pragma fp_contract on
+
+void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext *context) {
+    f32 rem;
+    f32 t;
+    f32 z = -1.0f / context->depth;
+    f32 w = 0.5f * frame_size[0];
+    if (w > 32.0f) {
+        w = 32.0f;
+    }
+    quad->x0 = context->x;
+    quad->x1 = context->x + w;
+    quad->u0 = 0.0f;
+    quad->u1 = w / 256.0f;
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    draw_textured_quad_at_depth(&quad->x0, z);
+    quad->x0 = (context->x + frame_size[0]) - w;
+    quad->x1 = context->x + frame_size[0];
+    quad->u0 = (96.0f - w) / 256.0f;
+    quad->u1 = 0.375f;
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    draw_textured_quad_at_depth(&quad->x0, z);
+    quad->x0 = 32.0f + context->x;
+    quad->u0 = 0.125f;
+    quad->u1 = 0.25f;
+    rem = context->scale[0] * (frame_size[0] - 64.0f);
+    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    while (rem >= 0.0f) {
+        if (rem < 32.0f) {
+            quad->x1 = quad->x0 + rem;
+            t = 32.0f + rem;
+            quad->u1 = t / 256.0f;
+        } else {
+            quad->x1 = 32.0f + quad->x0;
+        }
+        draw_textured_quad_at_depth(&quad->x0, z);
+        rem -= 32.0f;
+        quad->x0 += 32.0f;
+    }
+}
+
+#pragma fp_contract reset
+
+void TWindowBase::draw_window_scanlines(WindowDrawContext *context) {
+    s32 n1;
+    s32 i;
+    s32 n2;
+    f32 step;
+    f32 y;
     switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
-    end_screen_textured_draw();
+    n1 = trunc_float((12.0f + frame_position[1]) / 4.0f);
+    n2 = trunc_float((frame_size[1] - 24.0f) / 4.0f);
+    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - frame_position[0];
+    if (y <= 0.0f) {
+        return;
+    }
+    if (y - (f32)n2 >= frame_size[0] - 24.0f) {
+        return;
+    }
+    set_line_width(12.0f * context->scale[1]);
+    set_additive_blend();
+    step = 1.0f;
+    for (i = 0; i < n2; i++) {
+        draw_window_scanline(i, context, y);
+        y -= step;
+    }
     set_default_alpha_blend();
-    init_tev_swap();
+    reset_line_width();
+}
+
+void TWindowBase::draw_window_scanline(s32 row, WindowDrawContext *r, f32 len) {
+    NJS_POINT2COL lines;
+    NJS_COLOR colors[3];
+    NJS_POINT2 pts[3];
+    f32 depth;
+    f32 t;
+    u8 alpha;
+    f32 y;
+
+    if (len <= 0.0f) {
+        return;
+    }
+    if (len >= frame_size[0] - 24.0f) {
+        return;
+    }
+    lines.p = pts;
+    lines.col = colors;
+    lines.tex = NULL;
+    lines.num = 3;
+    t = len / (r->w - 24.0f);
+    depth = r->depth;
+    lines.col[0].color = 0x282828;
+    lines.col[1].color = 0x282828;
+    lines.col[2].color = 0x282828;
+    if (t > 0.5f) {
+        alpha = 2.0f * (255.0f * (1.0f - t));
+    } else {
+        alpha = 255.0f * (2.0f * t);
+    }
+    lines.col[1].color |= alpha << 24;
+    pts[0].x = 12.0f + r->x;
+    pts[2].x = (r->x + r->w) - 12.0f;
+    pts[1].x = pts[0].x + len;
+    y = __fmadds(4.0f, (f32)row, 12.0f + r->y);
+    pts[0].y = y;
+    pts[1].y = y;
+    pts[2].y = y;
+    r->scale_point_about_pivot(&pts[0].x);
+    r->scale_point_about_pivot(&pts[1].x);
+    r->scale_point_about_pivot(&pts[2].x);
+    draw_color_lines(&lines, 3, 0x14, depth);
+}
+
+void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
+    TexturedQuad q;
+    f32 step;
+    f32 rem;
+    f32 half;
+    begin_screen_draw(1);
+    set_texture_list(hud_texlist);
+    set_draw_texture_and_color(1, -1);
+    if (frame_size[1] < 64.0f) {
+        half = 0.5f * frame_size[1];
+    } else {
+        half = 32.0f;
+    }
+    q.y0 = context->y;
+    q.y1 = context->y + half;
+    q.v0 = 0.0f;
+    q.v1 = 0.125f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    draw_message_frame_row(&q, context);
+    q.y1 = context->y + frame_size[1];
+    q.y0 = q.y1 - half;
+    q.v0 = 0.25f;
+    q.v1 = 0.375f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    draw_message_frame_row(&q, context);
+    q.y0 = 32.0f + context->y;
+    q.v0 = 0.125f;
+    q.v1 = 0.25f;
+    step = 32.0f * context->scale[1];
+    rem = frame_size[1] - 64.0f;
+    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+    step = 32.0f * context->scale[1];
+    while (rem >= 0.0f) {
+        if (rem < 32.0f) {
+            step = rem * context->scale[1];
+            q.v1 = (32.0f + rem) / 256.0f;
+        }
+        q.y1 = q.y0 + step;
+        draw_message_frame_row(&q, context);
+        rem -= 32.0f;
+        q.y0 += step;
+    }
+    end_screen_draw();
+}
+
+#pragma fp_contract on
+
+void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *context) {
+    f32 rem;
+    f32 t;
+    f32 z;
+    f32 w;
+    if (this->frame_size[0] < 64.0f) {
+        w = 0.5f * this->frame_size[0];
+    } else {
+        w = 32.0f;
+    }
+    z = -1.0f / context->depth;
+    quad->x0 = context->x;
+    quad->x1 = context->x + w;
+    quad->u0 = 0.3828125f;
+    quad->u1 = 0.5078125f;
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    draw_textured_quad_at_depth(&quad->x0, z);
+    quad->x0 = (context->x + this->frame_size[0]) - w;
+    quad->x1 = context->x + this->frame_size[0];
+    quad->u0 = 0.6328125f;
+    quad->u1 = 0.7578125f;
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    draw_textured_quad_at_depth(&quad->x0, z);
+    quad->x0 = 32.0f + context->x;
+    quad->u0 = 0.5078125f;
+    quad->u1 = 0.6328125f;
+    rem = context->scale[0] * (this->frame_size[0] - 64.0f);
+    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    while (rem >= 0.0f) {
+        if (rem < 32.0f) {
+            quad->x1 = quad->x0 + rem;
+            t = 130.0f + rem;
+            quad->u1 = t / 256.0f;
+        } else {
+            quad->x1 = 32.0f + quad->x0;
+        }
+        draw_textured_quad_at_depth(&quad->x0, z);
+        rem -= 32.0f;
+        quad->x0 += 32.0f;
+    }
+}
+
+#pragma fp_contract reset
+
+BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size) {
+    f32 limit_x;
+    f32 start_x;
+
+    start_x = *position;
+    limit_x = __fmsubs(5.0f, (f32)window_scanline_timer, 100.0f);
+    if (limit_x <= start_x) {
+        return FALSE;
+    }
+    if (limit_x >= (start_x + *size)) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+void begin_window_sweep_draw(s32 texture) {
+    switch (window_scanline_state) {
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+    case WINDOW_SCANLINE_STATE_WAIT:
+        return;
+    }
+    set_additive_blend();
+    set_tev_swap_channels(3, 3, 3, 3);
+    set_texture_list(hud_texlist);
+    set_texture_num(texture);
+    begin_screen_textured_draw(1);
 }
 
 #pragma fp_contract on
@@ -433,482 +580,312 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
 
 #pragma fp_contract reset
 
-void begin_window_sweep_draw(s32 texture) {
+void end_window_sweep_draw(s32 texture) {
     switch (window_scanline_state) {
     case WINDOW_SCANLINE_STATE_START_WAIT:
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
-    set_additive_blend();
-    set_tev_swap_channels(3, 3, 3, 3);
-    set_texture_list(hud_texlist);
-    set_texture_num(texture);
-    begin_screen_textured_draw(1);
-}
-
-BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size) {
-    f32 limit_x;
-    f32 start_x;
-
-    start_x = *position;
-    limit_x = __fmsubs(5.0f, (f32)window_scanline_timer, 100.0f);
-    if (limit_x <= start_x) {
-        return FALSE;
-    }
-    if (limit_x >= (start_x + *size)) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-#pragma fp_contract on
-
-void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *context) {
-    f32 rem;
-    f32 t;
-    f32 z;
-    f32 w;
-    if (this->frame_size[0] < 64.0f) {
-        w = 0.5f * this->frame_size[0];
-    } else {
-        w = 32.0f;
-    }
-    z = -1.0f / context->depth;
-    quad->x0 = context->x;
-    quad->x1 = context->x + w;
-    quad->u0 = 0.3828125f;
-    quad->u1 = 0.5078125f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
-    draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = (context->x + this->frame_size[0]) - w;
-    quad->x1 = context->x + this->frame_size[0];
-    quad->u0 = 0.6328125f;
-    quad->u1 = 0.7578125f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
-    draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = 32.0f + context->x;
-    quad->u0 = 0.5078125f;
-    quad->u1 = 0.6328125f;
-    rem = context->scale[0] * (this->frame_size[0] - 64.0f);
-    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    while (rem >= 0.0f) {
-        if (rem < 32.0f) {
-            quad->x1 = quad->x0 + rem;
-            t = 130.0f + rem;
-            quad->u1 = t / 256.0f;
-        } else {
-            quad->x1 = 32.0f + quad->x0;
-        }
-        draw_textured_quad_at_depth(&quad->x0, z);
-        rem -= 32.0f;
-        quad->x0 += 32.0f;
-    }
-}
-
-#pragma fp_contract reset
-
-void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
-    TexturedQuad q;
-    f32 step;
-    f32 rem;
-    f32 half;
-    begin_screen_draw(1);
-    set_texture_list(hud_texlist);
-    set_draw_texture_and_color(1, -1);
-    if (frame_size[1] < 64.0f) {
-        half = 0.5f * frame_size[1];
-    } else {
-        half = 32.0f;
-    }
-    q.y0 = context->y;
-    q.y1 = context->y + half;
-    q.v0 = 0.0f;
-    q.v1 = 0.125f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
-    draw_message_frame_row(&q, context);
-    q.y1 = context->y + frame_size[1];
-    q.y0 = q.y1 - half;
-    q.v0 = 0.25f;
-    q.v1 = 0.375f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
-    draw_message_frame_row(&q, context);
-    q.y0 = 32.0f + context->y;
-    q.v0 = 0.125f;
-    q.v1 = 0.25f;
-    step = 32.0f * context->scale[1];
-    rem = frame_size[1] - 64.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    step = 32.0f * context->scale[1];
-    while (rem >= 0.0f) {
-        if (rem < 32.0f) {
-            step = rem * context->scale[1];
-            q.v1 = (32.0f + rem) / 256.0f;
-        }
-        q.y1 = q.y0 + step;
-        draw_message_frame_row(&q, context);
-        rem -= 32.0f;
-        q.y0 += step;
-    }
-    end_screen_draw();
-}
-
-void TWindowBase::draw_window_scanline(s32 row, WindowDrawContext *r, f32 len) {
-    NJS_POINT2COL lines;
-    NJS_COLOR colors[3];
-    NJS_POINT2 pts[3];
-    f32 depth;
-    f32 t;
-    u8 alpha;
-    f32 y;
-
-    if (len <= 0.0f) {
-        return;
-    }
-    if (len >= frame_size[0] - 24.0f) {
-        return;
-    }
-    lines.p = pts;
-    lines.col = colors;
-    lines.tex = NULL;
-    lines.num = 3;
-    t = len / (r->w - 24.0f);
-    depth = r->depth;
-    lines.col[0].color = 0x282828;
-    lines.col[1].color = 0x282828;
-    lines.col[2].color = 0x282828;
-    if (t > 0.5f) {
-        alpha = 2.0f * (255.0f * (1.0f - t));
-    } else {
-        alpha = 255.0f * (2.0f * t);
-    }
-    lines.col[1].color |= alpha << 24;
-    pts[0].x = 12.0f + r->x;
-    pts[2].x = (r->x + r->w) - 12.0f;
-    pts[1].x = pts[0].x + len;
-    y = __fmadds(4.0f, (f32)row, 12.0f + r->y);
-    pts[0].y = y;
-    pts[1].y = y;
-    pts[2].y = y;
-    r->scale_point_about_pivot(&pts[0].x);
-    r->scale_point_about_pivot(&pts[1].x);
-    r->scale_point_about_pivot(&pts[2].x);
-    draw_color_lines(&lines, 3, 0x14, depth);
-}
-
-void TWindowBase::draw_window_scanlines(WindowDrawContext *context) {
-    s32 n1;
-    s32 i;
-    s32 n2;
-    f32 step;
-    f32 y;
-    switch (window_scanline_state) {
-    case WINDOW_SCANLINE_STATE_START_WAIT:
-    case WINDOW_SCANLINE_STATE_WAIT:
-        return;
-    }
-    n1 = trunc_float((12.0f + frame_position[1]) / 4.0f);
-    n2 = trunc_float((frame_size[1] - 24.0f) / 4.0f);
-    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - frame_position[0];
-    if (y <= 0.0f) {
-        return;
-    }
-    if (y - (f32)n2 >= frame_size[0] - 24.0f) {
-        return;
-    }
-    set_line_width(12.0f * context->scale[1]);
-    set_additive_blend();
-    step = 1.0f;
-    for (i = 0; i < n2; i++) {
-        draw_window_scanline(i, context, y);
-        y -= step;
-    }
+    end_screen_textured_draw();
     set_default_alpha_blend();
-    reset_line_width();
+    init_tev_swap();
 }
 
-#pragma fp_contract on
-
-void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext *context) {
-    f32 rem;
-    f32 t;
-    f32 z = -1.0f / context->depth;
-    f32 w = 0.5f * frame_size[0];
-    if (w > 32.0f) {
-        w = 32.0f;
-    }
-    quad->x0 = context->x;
-    quad->x1 = context->x + w;
-    quad->u0 = 0.0f;
-    quad->u1 = w / 256.0f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
-    draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = (context->x + frame_size[0]) - w;
-    quad->x1 = context->x + frame_size[0];
-    quad->u0 = (96.0f - w) / 256.0f;
-    quad->u1 = 0.375f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
-    draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = 32.0f + context->x;
-    quad->u0 = 0.125f;
-    quad->u1 = 0.25f;
-    rem = context->scale[0] * (frame_size[0] - 64.0f);
-    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    while (rem >= 0.0f) {
-        if (rem < 32.0f) {
-            quad->x1 = quad->x0 + rem;
-            t = 32.0f + rem;
-            quad->u1 = t / 256.0f;
-        } else {
-            quad->x1 = 32.0f + quad->x0;
-        }
-        draw_textured_quad_at_depth(&quad->x0, z);
-        rem -= 32.0f;
-        quad->x0 += 32.0f;
-    }
-}
-
-#pragma fp_contract reset
-
-void TWindowBase::draw_window_frame(WindowDrawContext *context) {
+void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active) {
+    SelectionBarCoordinates uv = selection_bar_texture_coordinates;
+    NJS_POINT2 *p;
     TexturedQuad q;
-    s32 n;
-    f32 h;
-    f32 dy;
-    f32 rem;
-    begin_screen_draw(1);
-    set_texture_list(hud_texlist);
-    set_draw_texture_and_color(1, context->color);
-    n = (s32)frame_size[1];
-    n += (4 - (n & 3)) & 3;
-    if (((f32)n) < 64.0f) {
-        h = 0.5f * n;
-    } else {
-        h = 32.0f;
-    }
-    q.y0 = context->y;
-    q.y1 = context->y + h;
-    q.v0 = 0.0f;
-    q.v1 = h / 256.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
-    draw_window_frame_strips(&q, context);
-    q.y0 = (context->y + n) - h;
-    q.y1 = context->y + n;
-    q.v0 = (96.0f - h) / 256.0f;
-    q.v1 = 0.375f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
-    draw_window_frame_strips(&q, context);
-    q.y0 = 32.0f + context->y;
-    q.v0 = 0.125f;
-    q.v1 = 0.25f;
-    rem = n - 64.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    dy = 32.0f * context->scale[1];
-    while (rem >= 0.0f) {
-        if (rem < 32.0f) {
-            dy = rem * context->scale[1];
-            q.v1 = (32.0f + rem) / 256.0f;
-        }
-        q.y1 = q.y0 + dy;
-        draw_window_frame_strips(&q, context);
-        rem -= 32.0f;
-        q.y0 += dy;
-    }
-    end_screen_draw();
-    draw_window_scanlines(context);
-}
-
-void TWindowBase::update_fade() {
-    u32 ticks;
-
-    ticks = this->tween_ticks;
-    if (ticks == 0) {
-        this->save_position();
+    f32 x1;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 t;
+    f32 u;
+    if (context->open_tick < 0) {
         return;
     }
-    this->frame_position[0] += (this->target_position[0] - this->frame_position[0]) / (f32)ticks;
-    this->frame_position[1] += (this->target_position[1] - this->frame_position[1]) / (f32)this->tween_ticks;
-    this->frame_size[0] += (this->target_size[0] - this->frame_size[0]) / (f32)this->tween_ticks;
-    this->frame_size[1] += (this->target_size[1] - this->frame_size[1]) / (f32)this->tween_ticks;
-    this->tween_ticks -= 1;
+    p = &uv.e[0];
+    if (active != 0) {
+        p = &uv.e[1];
+    }
+    y = context->inner_y + entry->y;
+    x = context->inner_x;
+    z = -1.0f / (0.22424999f + context->depth);
+    set_additive_blend();
+    begin_screen_draw(1);
+    set_texture_list(hud_texlist);
+    set_draw_texture_and_color(2, -1);
+    q.x0 = x - 2.0f;
+    q.y0 = y;
+    q.x1 = x1 = (16.0f + x) - 2.0f;
+    q.y1 = y + entry->height;
+    q.u0 = p->x / 256.0f;
+    q.v0 = p->y / 256.0f;
+    q.u1 = (16.0f + p->x) / 256.0f;
+    q.v1 = (18.0f + p->y) / 256.0f;
+    if (context->clip_and_transform_quad(&q) != 0) {
+        draw_textured_quad_at_depth(&q.x0, z);
+    }
+    t = x + context->inner_w;
+    q.x0 = 2.0f + (t - 16.0f);
+    q.y0 = y;
+    q.x1 = 2.0f + t;
+    q.y1 = y + entry->height;
+    u = 32.0f + p->x;
+    q.u0 = u / 256.0f;
+    q.v0 = p->y / 256.0f;
+    q.u1 = (16.0f + u) / 256.0f;
+    q.v1 = (18.0f + p->y) / 256.0f;
+    if (context->clip_and_transform_quad(&q) != 0) {
+        draw_textured_quad_at_depth(&q.x0, z);
+    }
+    q.x0 = x1;
+    q.y0 = y;
+    q.x1 = 2.0f + ((x + context->inner_w) - 16.0f);
+    q.y1 = y + entry->height;
+    q.u0 = (16.0f + p->x) / 256.0f;
+    q.v0 = p->y / 256.0f;
+    q.u1 = (16.0f + (16.0f + p->x)) / 256.0f;
+    q.v1 = (18.0f + p->y) / 256.0f;
+    if (context->clip_and_transform_quad(&q) != 0) {
+        draw_textured_quad_at_depth(&q.x0, z);
+    }
+    end_screen_draw();
+    set_default_alpha_blend();
 }
 
-void update_window_scanline(void) {
-    switch (window_scanline_state) {
-    case WINDOW_SCANLINE_STATE_START_WAIT:
-        window_scanline_timer = __fmadds(60.0f, (1.0f / 32768.0f) * rand(), 60.0f);
-        window_scanline_state = WINDOW_SCANLINE_STATE_WAIT;
-    case WINDOW_SCANLINE_STATE_WAIT:
-        if (window_scanline_timer-- < 0) {
-            window_scanline_timer = 0;
-            window_scanline_state = WINDOW_SCANLINE_STATE_SWEEP;
-        }
-        break;
-    case WINDOW_SCANLINE_STATE_SWEEP:
-        window_scanline_timer++;
-        if (5.0f * __fnmsubs(0.2f, trunc_float(120.0f), (f32)window_scanline_timer) >= 840.0f) {
-            window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
-        }
-        break;
+void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client) {
+    m_name = class_name;
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
+    copy_vec2(target_size, descriptor);
+    save_position();
+    sort_depth = descriptor->sort_depth;
+    draw_depth = -10000.0f;
+    window_flags = descriptor->flags;
+    resort_window_order();
+    tween_ticks = 0;
+    client_index = client;
+    init_window_layout_entries(&entry_list, descriptor->layout, client_index);
+    open_tick = 0;
+    closing_tick = 0;
+    if (!(window_flags & 1) && !(window_flags & 2)) {
+        disallow_rendering();
+    }
+    if ((window_flags & 1) && (window_flags & 2) && !(window_flags & 0x20)) {
+        play_sound_effect(0x53703, 0, 0, 0);
+    }
+    if (TWindowSubStatusDisp::get_text_reveal_step((int)client_index) <= 0.0f) {
+        open_tick = 0x01000000;
     }
 }
 
-void TWindowBase::update_open_close() {
-    s32 value;
+TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
+    return find_overlapping_balloon(target_position, target_size, first);
+}
+
+TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first) {
+    if (!is_bit8_set()) {
+        return NULL;
+    }
+    if (is_overlapped()) {
+        return NULL;
+    }
+    if (!this->is_open_and_unblocked()) {
+        return NULL;
+    }
+    for (TWindowFukidasi *p = static_cast<TWindowFukidasi *>(first); p != NULL;
+         p = static_cast<TWindowFukidasi *>(p->m_next)) {
+        if (p->is_bit8_set() && !p->is_overlapped() && p->is_open_and_unblocked() && p != this &&
+            (get_visible_flag() == 0 || p->get_visible_flag() == 0) && is_balloon_overlapping(p, position, size)) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
+s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size) {
+    f32 y;
+    f32 top;
+    f32 x = position[0];
+    if (x >= balloon->target_position[0] + balloon->target_size[0]) {
+        return 0;
+    }
+    if (x + size[0] <= balloon->frame_position[0]) {
+        return 0;
+    }
+    top = balloon->target_position[1];
+    y = position[1];
+    if (y >= top + balloon->target_size[1]) {
+        return 0;
+    }
+    if (y + size[1] <= top) {
+        return 0;
+    }
+    return 1;
+}
+
+void TWindowBase::set_depth(f32 depth) {
+    bring_to_front();
+    this->sort_depth = depth;
+    resort_window_order();
+}
+
+WindowDrawContext *TWindowBase::draw_default_entry() {
+    return setup_window_draw_context((f32 *)get_one_vec2());
+}
+
+WindowDrawContext *TWindowBase::setup_window_draw_context(f32 *scale) {
+    WindowDrawContext *context =
+        WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
+    s32 tick;
+    if (window_flags & 0x40) {
+        context->animate_scale();
+    }
+    if (window_flags & 0x80) {
+        context->shrink_clip_right();
+    }
+    if (window_flags & 8) {
+        context->set_bounds(0.0f, 0.0f, 640.0f, 480.0f);
+    }
+    tick = open_tick;
+    if (!(window_flags & 0x2000)) {
+        tick = (s32)((f32)tick - 7.5f);
+    }
+    context->set_open_tick(tick);
+    context->apply_closing_stretch(closing_tick);
+    return context;
+}
+
+void TWindowBase::request_show() {
     s32 state_flags;
 
-    if (open_tick < 0x01000000) {
-        value = TWindowSubStatusDisp::get_message_speed_option(client_index);
-        value += open_tick;
-        open_tick = value + 1;
-    }
     state_flags = window_flags;
-    if (!(state_flags & 2)) {
-        if ((state_flags & 0x10) && is_closed()) {
-            this->queue_destruction();
-        }
-    } else if (state_flags & 1) {
-        if ((f32)open_tick >= 7.5f) {
-            if (state_flags & 4) {
-                if (!(state_flags & 0x20)) {
-                    play_sound_effect(0x53704, 0, 0, 0);
-                }
-                window_flags &= ~5;
-                return;
-            }
-            window_flags = state_flags & ~0x2;
-        }
-    } else {
-        closing_tick += 1;
-        if ((f32)closing_tick >= 4.5f) {
-            if (window_flags & 0x10) {
-                this->disallow_rendering();
-                this->queue_destruction();
-            }
-            closing_tick = 0;
-            value = window_flags;
-            if (value & 4) {
-                if (!(value & 0x20)) {
-                    play_sound_effect(0x53703, 0, 0, 0);
-                }
-                window_flags &= ~0x4;
-                window_flags |= 1;
-                open_tick = 0;
-                return;
-            }
-            window_flags = value & ~0x2;
-            this->disallow_rendering();
-        }
+    if (state_flags & 1) {
+        window_flags = state_flags & ~0x4;
+        return;
+    }
+    if (state_flags & 2) {
+        window_flags = state_flags | 4;
+        return;
+    }
+    if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
+        open_tick = 0;
+    }
+    window_flags |= 3;
+    if (!(window_flags & 0x20)) {
+        play_sound_effect(0x53703, 0, 0, 0);
+    }
+    allow_rendering();
+}
+
+void TWindowBase::request_refresh() {
+    if (!((f32)open_tick >= 7.5f)) {
+        open_tick = 7;
     }
 }
 
-void update_com_card() {
-    update_window_scanline();
+s32 TWindowBase::is_window_reveal_complete() {
+    return (f32)this->open_tick >= 7.5f;
 }
 
-void TWindowBase::update_window() {
-    update_open_close();
-}
-
-void TWindowBase::render() {}
-
-void TWindowBase::run_task() {}
-
-TWindowBase::~TWindowBase() {
-    entry_list.destroy_all_items();
-    bring_to_front();
-}
-
-TWindowBase::TWindowBase(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
-    : TObject(get_client_window_root(client)) {
-    init_window(descriptor, position, client);
-}
-
-extern const char f256_hyouji_a_palette_file[];
-extern const char hud_palette_texture_filename[];
-extern const char f256_hyouji_c_palette_file[];
-extern const char b256_mainmenu_palette_file[];
-extern const char f256_actionpallet_a_palette_file[];
-extern const char f256_actionpallet_b_palette_file[];
-extern const char f256_actionpallet_c_palette_file[];
-extern const char r256_symparts_palette_file[];
-extern const char f256_duelcount_palette_file[];
-extern const char f256_carsol_palette_file[];
-extern const char f256_hyouji_texture_file[];
-
-void TWindowCtrlMain::free_window() {
-    if (hud_texlist != NULL) {
-        release_texture_list(hud_texlist);
-        hud_texlist = NULL;
+void TWindowBase::request_close() {
+    s32 flags = window_flags;
+    if (!(flags & 1)) {
+        window_flags = flags & ~4;
+        return;
     }
+    if (flags & 2) {
+        window_flags = flags | 4;
+        return;
+    }
+    if (!(flags & 0x20)) {
+        play_sound_effect(0x53704, 0, 0, 0);
+    }
+    window_flags &= ~1;
+    window_flags |= 2;
 }
 
-void load_hud_palette_textures(void) {
-    GvplPalette palette;
-    palette.data = tmp_buf_use_req("TWindowBase");
-    TLanguage::load_palette_tlut(f256_hyouji_a_palette_file, &palette, 64);
-    TLanguage::load_palette_tlut(hud_palette_texture_filename, &palette, 65);
-    TLanguage::load_palette_tlut(f256_hyouji_c_palette_file, &palette, 66);
-    TLanguage::load_palette_tlut(b256_mainmenu_palette_file, &palette, 68);
-    TLanguage::load_palette_tlut(f256_actionpallet_a_palette_file, &palette, 69);
-    TLanguage::load_palette_tlut(f256_actionpallet_b_palette_file, &palette, 70);
-    TLanguage::load_palette_tlut(f256_actionpallet_c_palette_file, &palette, 71);
-    TLanguage::load_palette_tlut(r256_symparts_palette_file, &palette, 1);
-    TLanguage::load_palette_tlut(f256_duelcount_palette_file, &palette, 74);
-    TLanguage::load_palette_tlut(f256_carsol_palette_file, &palette, 67);
-    tmp_buf_release("TWindowBase");
-    load_disc_prs_texture(f256_hyouji_texture_file, &f256_hyouji_texlist);
-    hud_texlist = &f256_hyouji_texlist;
-    set_texture_list(&f256_hyouji_texlist);
-    set_context_texture_palette_bank(0, 64);
-    set_context_texture_palette_bank(1, 65);
-    set_context_texture_palette_bank(2, 66);
-    set_context_texture_palette_bank(3, 69);
-    set_context_texture_palette_bank(4, 70);
-    set_context_texture_palette_bank(5, 71);
-    set_context_texture_palette_bank(11, 68);
-    set_context_texture_palette_bank(12, 67);
-    set_context_texture_palette_bank(6, 74);
-    set_context_texture_palette_bank(7, 1);
-    set_context_texture_palette_bank(8, 1);
-    set_context_texture_palette_bank(9, 1);
-    set_context_texture_palette_bank(10, 1);
-    window_scanline_state = WINDOW_SCANLINE_STATE_START_WAIT;
+void TWindowBase::close() {
+    request_close();
+    window_flags |= 0x10;
 }
 
-// The HUD texture archives, defined after their use so load_hud_palette_textures
-// addresses each one on its own.
-__declspec(section ".rodata") const char f256_hyouji_a_palette_file[] = "f256_hyouji_a.gvp";
-__declspec(section ".rodata") const char hud_palette_texture_filename[] = "f256_hyouji_b.gvp";
-__declspec(section ".rodata") const char f256_hyouji_c_palette_file[] = "f256_hyouji_c.gvp";
-__declspec(section ".rodata") const char b256_mainmenu_palette_file[] = "b256_mainmenu.gvp";
-__declspec(section ".rodata") const char f256_actionpallet_a_palette_file[] = "f256_actionpallet_a.gvp";
-__declspec(section ".rodata") const char f256_actionpallet_b_palette_file[] = "f256_actionpallet_b.gvp";
-__declspec(section ".rodata") const char f256_actionpallet_c_palette_file[] = "f256_actionpallet_c.gvp";
-__declspec(section ".rodata") const char r256_symparts_palette_file[] = "r256_symparts.gvp";
-__declspec(section ".rodata") const char f256_duelcount_palette_file[] = "f256_duelcount.gvp";
-__declspec(section ".rodata") const char f256_carsol_palette_file[] = "f256_carsol.gvp";
-__declspec(section ".rodata") const char f256_hyouji_texture_file[] = "f256_hyouji";
-
-s32 TWindowBase::is_closed() {
-    return (u8)(!(window_flags & 1));
+void TWindowBase::hide_window() {
+    window_flags &= ~0x7;
+    closing_tick = 0;
+    disallow_rendering();
 }
 
-int TWindowFukidasi::is_bit8_set() {
-    return ((u32)window_flags >> 8) & 0x1;
+s32 TWindowBase::is_open_and_unblocked() {
+    if (this->is_closed()) {
+        return 0;
+    }
+    if (this->window_flags & 4) {
+        return 0;
+    }
+    return 1;
 }
 
-int TWindowFukidasi::get_visible_flag() {
-    return ((u32)window_flags >> 9) & 0x1;
+void TWindowBase::snap_to(NJS_POINT2 *pos) {
+    copy_vec2(target_position, pos);
+    copy_vec2(frame_position, target_position);
 }
 
-int TWindowFukidasi::is_overlapped() {
-    return ((u32)window_flags >> 10) & 0x1;
+void TWindowBase::set_size(f32 *size) {
+    copy_vec2(target_size, size);
+    copy_vec2(frame_size, target_size);
+}
+
+void TWindowBase::slide_to(NJS_POINT2 *pos) {
+    copy_vec2(target_position, pos);
+    tween_ticks = 3;
+}
+
+void TWindowBase::save_position() {
+    frame_position[0] = target_position[0];
+    frame_position[1] = target_position[1];
+    frame_size[0] = target_size[0];
+    frame_size[1] = target_size[1];
+}
+
+void TWindowBase::reparent_to_main_ctrl() {
+    set_parent(get_main_window_root());
+}
+
+f32 TWindowBase::get_normalized_progress() {
+    s32 progress_ticks;
+    if (window_flags & 0x2000) {
+        return 1.0f;
+    }
+    progress_ticks = open_tick;
+    if ((f32)progress_ticks >= 7.5f) {
+        return 1.0f;
+    }
+    return (f32)progress_ticks / 7.5f;
+}
+
+f32 TWindowBase::get_close_progress() {
+    s16 close_ticks;
+
+    close_ticks = closing_tick;
+    if (close_ticks != 0) {
+        return 1.0f - ((f32)close_ticks / 4.5f);
+    }
+    return 1.0f;
+}
+
+f32 TWindowBase::get_transition_progress() {
+    f32 v = get_close_progress();
+    if (v < 1.0f) {
+        return v;
+    }
+    return get_normalized_progress();
+}
+
+char *TWindowItemString::get_text() {
+    return text;
+}
+
+int get_area_total(void) {
+    return area_total;
 }

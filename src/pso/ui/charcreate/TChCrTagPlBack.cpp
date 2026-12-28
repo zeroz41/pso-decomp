@@ -18,6 +18,32 @@ extern const vec2f tag_back_inner_top;
 extern const vec2f tag_back_inner_bottom;
 extern const vec2f tag_back_origin;
 
+TChCrTagPlBack *TChCrTagPlBack::create_default() {
+    return create(0);
+}
+
+TChCrTagPlBack *TChCrTagPlBack::create(s32 index) {
+    return new TChCrTagPlBack(tl_03, index);
+}
+
+TChCrTagPlBack::TChCrTagPlBack(TObject *parent, s32 index) : TChCrTag(parent, index) {
+    m_name = name;
+    m_fade_in_step = 0.06666667f;
+    m_fade_out_step = -0.06666667f;
+    m_highlight_in_step = 0.06666667f;
+    m_highlight_out_step = -0.06666667f;
+}
+
+TChCrTagPlBack::~TChCrTagPlBack() {}
+
+s32 TChCrTagPlBack::is_selected() {
+    return 0;
+}
+
+void TChCrTagPlBack::render() {
+    draw_frame();
+}
+
 void TChCrTagPlBack::draw_frame() {
     f32 a = 1.0f;
     if (m_fade < 0.5f) {
@@ -48,39 +74,13 @@ void TChCrTagPlBack::draw_frame() {
     }
 }
 
-void TChCrTagPlBack::render() {
-    draw_frame();
-}
-
-s32 TChCrTagPlBack::is_selected() {
-    return 0;
-}
-
-TChCrTagPlBack::~TChCrTagPlBack() {}
-
-TChCrTagPlBack::TChCrTagPlBack(TObject *parent, s32 index) : TChCrTag(parent, index) {
-    m_name = name;
-    m_fade_in_step = 0.06666667f;
-    m_fade_out_step = -0.06666667f;
-    m_highlight_in_step = 0.06666667f;
-    m_highlight_out_step = -0.06666667f;
-}
-
-TChCrTagPlBack *TChCrTagPlBack::create(s32 index) {
-    return new TChCrTagPlBack(tl_03, index);
-}
-
-TChCrTagPlBack *TChCrTagPlBack::create_default() {
-    return create(0);
-}
-
 // The frame sprites' positions (and the edge scale), defined after their use so
 // draw_frame addresses each one on its own.
-__declspec(section ".rodata") const vec2f tag_back_top_left = { 307.0f, 100.0f };
-__declspec(section ".rodata") const vec2f tag_back_top_right = { 575.0f, 100.0f };
-__declspec(section ".rodata") const vec2f tag_back_bottom_left = { 307.0f, 396.0f };
-__declspec(section ".rodata") const vec2f tag_back_bottom_right = { 575.0f, 396.0f };
-__declspec(section ".rodata") const vec2f tag_back_scale = { 7.375f, 1.0f };
-__declspec(section ".rodata") const vec2f tag_back_inner_top = { 339.0f, 100.0f };
-__declspec(section ".rodata") const vec2f tag_back_inner_bottom = { 339.0f, 396.0f };
-__declspec(section ".rodata") const vec2f tag_back_origin = { 307.0f, 132.0f };
+const vec2f tag_back_top_left = { 307.0f, 100.0f };
+const vec2f tag_back_top_right = { 575.0f, 100.0f };
+const vec2f tag_back_bottom_left = { 307.0f, 396.0f };
+const vec2f tag_back_bottom_right = { 575.0f, 396.0f };
+const vec2f tag_back_scale = { 7.375f, 1.0f };
+const vec2f tag_back_inner_top = { 339.0f, 100.0f };
+const vec2f tag_back_inner_bottom = { 339.0f, 396.0f };
+const vec2f tag_back_origin = { 307.0f, 132.0f };

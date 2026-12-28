@@ -161,7 +161,7 @@ CollisionBody dark_gunner_collision_bodies[1] = {
 };
 // clang-format on
 
-__declspec(section ".data") NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
+NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 Vec dark_gunner_child_local_offsets[4] = {
     { 0.0f, 10.0f, 2.0f },

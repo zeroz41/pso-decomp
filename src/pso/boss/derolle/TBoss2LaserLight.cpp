@@ -17,8 +17,8 @@ TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(par
     m_color[1] = 1.0f;
     m_color[2] = 0.2f;
     m_color[3] = 2.0f;
-    m_range[0] = 0.0f;
-    m_range[1] = 0.0f;
+    m_range.inner = 0.0f;
+    m_range.outer = 0.0f;
     m_light = TObjLight::alloc_light_slot();
     if (m_light == NULL) {
         queue_destruction();
@@ -26,7 +26,7 @@ TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(par
     }
     m_light->disable();
     m_light->set_color(m_color);
-    m_light->set_range(m_range);
+    m_light->set_range(&m_range);
 }
 
 TBoss2LaserLight::~TBoss2LaserLight() {
@@ -67,31 +67,31 @@ void TBoss2LaserLight::run_task() {
     case OFF:
         break;
     case FADE_IN:
-        range = m_range[0];
+        range = m_range.inner;
         range += 3.0f;
         if (range >= 60.0f) {
             range = 60.0f;
             m_state = ON;
         }
-        m_range[0] = range;
-        m_range[1] = 40.0f + range;
-        m_light->set_range(m_range);
+        m_range.inner = range;
+        m_range.outer = 40.0f + range;
+        m_light->set_range(&m_range);
         m_light->set_position(m_position);
         break;
     case ON:
         m_light->set_position(m_position);
         break;
     case FADE_OUT:
-        range = m_range[0];
+        range = m_range.inner;
         range -= 3.0f;
         if (range <= 0.0f) {
             range = 0.0f;
             m_state = OFF;
             m_light->disable();
         }
-        m_range[0] = range;
-        m_range[1] = 40.0f + range;
-        m_light->set_range(m_range);
+        m_range.inner = range;
+        m_range.outer = 40.0f + range;
+        m_light->set_range(&m_range);
         m_light->set_position(m_position);
         break;
     }

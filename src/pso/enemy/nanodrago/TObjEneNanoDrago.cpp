@@ -125,7 +125,7 @@ f32 nano_drago_beam_homing_gain;
 s32 nano_drago_single_beam_power;
 s32 nano_drago_beam_power;
 
-__declspec(section ".data") const char *bm_ene_nanodrago_model_names[2] = {
+const char *bm_ene_nanodrago_model_names[2] = {
     "bm6_s_drc_body.nj",
     NULL,
 };

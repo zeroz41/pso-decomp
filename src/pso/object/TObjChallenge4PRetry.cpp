@@ -43,7 +43,7 @@ const char *obj_challenge4p_retry_class_name = "TObjChallenge4PRetry";
 }
 
 s32 retry_selection_value_table[3] = { 1, 0, 0 };
-__declspec(section ".data") f32 message_window_position[2] = { 360.0f, 125.0f };
+f32 message_window_position[2] = { 360.0f, 125.0f };
 
 void *TObjChallenge4PRetry::create(TObject *parent) {
     void *o = new TObjChallenge4PRetry(parent);

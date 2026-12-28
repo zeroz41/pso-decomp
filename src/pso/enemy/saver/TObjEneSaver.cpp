@@ -91,7 +91,7 @@ SampledMotionPoints *saver_attack_trail_points;
 SampledMotionPoints *saver_jump_trail_points;
 SampledMotionPoints *saver_nail_trail_points;
 
-__declspec(section ".data") const char *bm_ene_df1_saver_model_names[2] = {
+const char *bm_ene_df1_saver_model_names[2] = {
     "df1_s_kil_body.nj",
     NULL,
 };

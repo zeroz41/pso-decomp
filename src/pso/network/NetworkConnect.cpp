@@ -53,7 +53,7 @@ u32 dhcp_work_buffer[368];
 char lobby_dns_domain[256];
 AccountEntry lobby_account_entries[3];
 NetworkConfig network_config;
-__declspec(section ".data") s32 lobby_network_info_loaded[2];
+s32 lobby_network_info_loaded[2];
 char modem_login_password[32];
 char account_login_password_copy[32];
 u8 lbl_8050CE54[276];

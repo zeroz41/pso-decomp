@@ -174,7 +174,6 @@ const s32 quest_sound_effect_ids[29] = {
 };
 const char quest_bgm_clear_filename[] = "clear.adx";
 const char quest_bgm_miniclear_filename[] = "miniclear.adx";
-__declspec(section ".data")
 const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_miniclear_filename };
 
 __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };

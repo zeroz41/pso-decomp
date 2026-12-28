@@ -77,13 +77,13 @@ SampledMotionPoints *TObjEneMe3ShinowaMirage::attack_trail;
 // Per-variant battle-param rows (TObjEneMe3Stelth names the same four
 // stelth_stats/attack/resistance/movement_params).
 Vec TObjEneMe3ShinowaMirage::node_origin;
-__declspec(section ".data") player_stats *TObjEneMe3ShinowaMirage::battle_stats_params[2];
-__declspec(section ".data") AttackParams *TObjEneMe3ShinowaMirage::battle_attack_params[2];
-__declspec(section ".data") ActorParamBlock *TObjEneMe3ShinowaMirage::battle_resistance_params[2];
-__declspec(section ".data") TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
+player_stats *TObjEneMe3ShinowaMirage::battle_stats_params[2];
+AttackParams *TObjEneMe3ShinowaMirage::battle_attack_params[2];
+ActorParamBlock *TObjEneMe3ShinowaMirage::battle_resistance_params[2];
+TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
 
 // Copy of the model's texture list (the mirage swaps the first three texture addresses).
-__declspec(section ".data") NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
+NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
 Vec TObjEneMe3ShinowaMirage::body_node_position;
 s32 *TObjEneMe3ShinowaMirage::material_color_pointers[4];
 
@@ -100,7 +100,7 @@ CollisionBody shinowa_mirage_model_init_data[1] = {
 // clang-format on
 extern "C" {
 
-__declspec(section ".data") const char *bm_ene_me3_shinowa_model_names[2] = {
+const char *bm_ene_me3_shinowa_model_names[2] = {
     shinowa_model,
     NULL,
 };

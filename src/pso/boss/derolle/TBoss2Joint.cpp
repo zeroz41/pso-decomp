@@ -26,9 +26,9 @@ static const NJS_ARGB joint_flash_colors[TBoss2Joint::FLASH_COUNT] = {
 const char *TBoss2Joint::name = "TBoss2Joint";
 static const u32 joint_white_rgb = 0x00FFFFFF;
 
-__declspec(section ".data") s32 TBoss2Joint::stats_param_ids[2] = { 16, 16 };
-__declspec(section ".data") s32 TBoss2Joint::attack_param_ids[2] = { 15, 15 };
-__declspec(section ".data") s32 TBoss2Joint::resistance_param_ids[2] = { 16, 16 };
+s32 TBoss2Joint::stats_param_ids[2] = { 16, 16 };
+s32 TBoss2Joint::attack_param_ids[2] = { 15, 15 };
+s32 TBoss2Joint::resistance_param_ids[2] = { 16, 16 };
 EnemyMoveParams TBoss2Joint::movement = { 225.0f, 0.0f, 0x600 };
 CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 

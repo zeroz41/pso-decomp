@@ -118,7 +118,7 @@ void SymbolChatPreset::set_flag_bit2() {
 
 const char *TWindowSubSymbolChat::class_name = "TWindowSubSymbolChat";
 static const NJS_POINT2 symbol_chat_window_size = { 203.0f, 78.0f };
-__declspec(section ".data") f32 symbol_chat_check_box_size[2] = { 193.0f, 128.0f };
+f32 symbol_chat_check_box_size[2] = { 193.0f, 128.0f };
 
 void *TWindowSubSymbolChat::instance;
 s8 symbol_chat_color;

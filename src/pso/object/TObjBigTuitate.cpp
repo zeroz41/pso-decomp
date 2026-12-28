@@ -30,11 +30,11 @@
 BmlResource *TObjTuitate::bml_resource;
 BmlResource *TObjBigTuitate::bml_resource;
 
-__declspec(section ".data") const char *fe_obj_tutate_model_names[2] = { "fe_obj_tutate.gj", NULL };
+const char *fe_obj_tutate_model_names[2] = { "fe_obj_tutate.gj", NULL };
 const char *fe_obj_tutate_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj_tutate_resource_descriptor = { "fe_obj_tutate.bml", fe_obj_tutate_model_names,
                                                             fe_obj_tutate_motion_names, 1, 0 };
-__declspec(section ".data") const char *fe_obj_bigtutate_model_names[2] = { "fe_obj_bigtutate.gj", NULL };
+const char *fe_obj_bigtutate_model_names[2] = { "fe_obj_bigtutate.gj", NULL };
 const char *fe_obj_bigtutate_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj_bigtutate_resource_descriptor = { "fe_obj_bigtutate.bml", fe_obj_bigtutate_model_names,
                                                                fe_obj_bigtutate_motion_names, 1, 0 };

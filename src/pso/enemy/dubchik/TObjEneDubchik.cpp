@@ -73,16 +73,16 @@ extern "C" {
 
 // What get_battle_stats_params / get_battle_attack_params / get_battle_resistance_params / get_battle_movement_params
 // (0x1B + variant) return; the behavior table spans 0x50 bytes in the original, only [0] and [1] are read.
-__declspec(section ".data") player_stats *dubchik_stats_params[2];
-__declspec(section ".data") AttackParams *dubchik_attack_params[2];
-__declspec(section ".data") ActorParamBlock *dubchik_resistance_params[2];
+player_stats *dubchik_stats_params[2];
+AttackParams *dubchik_attack_params[2];
+ActorParamBlock *dubchik_resistance_params[2];
 TObjEneDubchikBehaviorParams *dubchik_movement_params[20];
 NJS_OBJECT *dubchik_part0_nodes[4];
 NJS_OBJECT *dubchik_part1_nodes[12];
 NJS_OBJECT *dubchik_part2_nodes[42];
 // The two claw edges (nodes 28/36 and 46/50) sampled over scratch01 [0] and scratch02 [1].
-__declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail0_points[2];
-__declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail1_points[2];
+SampledMotionPoints *dubchik_scratch_trail0_points[2];
+SampledMotionPoints *dubchik_scratch_trail1_points[2];
 
 const char *bm_ene_dubchik_model_names[] = {
     "me2_y_me2.nj",
@@ -104,8 +104,8 @@ BmlResourceDescriptor bm_ene_dubchik_resource_descriptor = {
 const char *dubchik_class_name = "TObjEneDubchik";
 extern "C" {
 
-__declspec(section ".data") f32 dubchik_walk_speed_by_variant[2] = { 0.37037036f, 0.5703704f };
-__declspec(section ".data") s32 dubchik_walk_action_by_variant[2] = { 1, 19 };
+f32 dubchik_walk_speed_by_variant[2] = { 0.37037036f, 0.5703704f };
+s32 dubchik_walk_action_by_variant[2] = { 1, 19 };
 
 // Installed as TObjMotion::action_table by the constructor.
 TObjMotionAction dubchik_action_table[20] = {
@@ -131,10 +131,10 @@ BreakUpParamRow dubchik_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 
 
 EnemyMoveParams dubchik_movement = { 150.0f, 0.37037036f, 0x400, { 0x1E0000, 0, 1, 0 } };
 
-__declspec(section ".data") s16 dubchik_part0_node_ids[3] = { 20, 21, -1 };
+s16 dubchik_part0_node_ids[3] = { 20, 21, -1 };
 s16 dubchik_part1_node_ids[6] = { 43, 49, 50, 51, 52, -1 };
 s16 dubchik_part2_node_ids[9] = { 23, 26, 29, 31, 32, 33, 35, 36, -1 };
-__declspec(section ".data") s16 dubchik_part_root_node_ids[3] = { 20, 43, 23 };
+s16 dubchik_part_root_node_ids[3] = { 20, 43, 23 };
 }
 
 s32 TObjEneDubchik::undo_large_move() {

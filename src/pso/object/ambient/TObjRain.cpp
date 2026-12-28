@@ -23,7 +23,7 @@ NJS_POINT3 rain_streak_points[2] = {
     { 0.0f, 9.0f, 0.0f },
 };
 
-__declspec(section ".data") u32 rain_streak_colors[2] = { 0x80808030, 0x70707020 };
+u32 rain_streak_colors[2] = { 0x80808030, 0x70707020 };
 
 NJS_POINT3COL rain_streak_line_list = { rain_streak_points, rain_streak_colors, NULL, 2 };
 

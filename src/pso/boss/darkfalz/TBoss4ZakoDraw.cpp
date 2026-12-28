@@ -27,6 +27,13 @@
 #include <ginja/GinjaDrawUtil.h>
 #include "ArrayCount.h"
 
+static const f32 zako_draw_height = 0.5f;
+static const f32 zako_min_height = -9.5f;
+static const f32 zako_fade_distance = 75.0f;
+static const f32 zako_fade_color = -1.0f;
+
+static const u32 zako_model_render_flags = 0x82C;
+
 extern "C" {
 void draw_boss4_zako_entries();
 }
@@ -36,35 +43,79 @@ void *falz_zako_chunk_model;
 s32 TBoss4ZakoDraw::draw_buffer_index;
 s32 TBoss4ZakoDraw::rotation_phase;
 
-void TBoss4ZakoDraw::render() {
-    toggle_particle_effect();
-    draw_queued();
-    end_effect_render();
-}
-
-void TBoss4ZakoDraw::run_task() {
-    s32 old;
-    if (dark_falz_controller_instance == NULL) {
-        queue_destruction();
-        return;
-    }
-    old = draw_buffer_index;
-    boss4_zako_draw_buffers[old].count = 0;
-    draw_buffer_index = old ^ 1;
-    if (++rotation_phase >= 4) {
-        rotation_phase = 0;
+void TBoss4DarkFalz::init_uro_link() {
+    falz_zako_texture_list = get_bml_texlist(get_dat_resource(), 8);
+    NJS_OBJECT *child = get_bml_model(get_dat_resource(), 8)->child;
+    child->evalflags &= ~NJD_EVAL_UNIT_ANG;
+    if (child->model != NULL) {
+        falz_zako_chunk_model = child->model;
+        TBoss4ZakoDraw::rotation_phase = 0;
+        clear_uro_link_state();
     }
 }
 
-TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
+void TBoss4DarkFalz::release_uro_link() {
+    clear_uro_link_state();
+}
+
+void TBoss4DarkFalz::clear_uro_link_state() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(boss4_zako_draw_buffers); i++) {
+        boss4_zako_draw_buffers[i].count = 0;
+    }
+    TBoss4ZakoDraw::draw_buffer_index = 0;
+}
 
 const char *TBoss4ZakoDraw::class_name = "TBoss4ZakoDraw";
 
-TBoss4ZakoDraw::TBoss4ZakoDraw(TObject *parent) : TObject(parent) {
-    m_name = class_name;
+s32 TBoss4Zako::queue_entry(Vec *v, s32 a, s32 b) {
+    Boss4ZakoDrawBuffer *t = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index ^ 1];
+    s32 n = t->count;
+    Boss4ZakoDrawEntry *e = &t->entries[n];
+    if (n >= ARRAY_COUNT(t->entries)) {
+        return 0;
+    }
+    VecCopy(&e->position, v);
+    e->rotation_x = a;
+    e->rotation_y = b;
+    t->count += 1;
+    return 1;
 }
 
-extern "C" {
+void TBoss4ZakoDraw::draw_queued() {
+    if (boss4_zako_draw_buffers[draw_buffer_index].count != 0) {
+        const TileRect *rect = &TCameraCtrl::view_params.scissor;
+        if (!is_split_screen()) {
+            set_viewport_scissor(2, rect);
+        }
+        NJS_OBJECT *model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);
+        model->child->ang[1] = rotation_phase << 12;
+        draw_area_chunk_objects();
+        draw_boss4_zako_entries();
+    }
+}
+
+void draw_area_chunk_objects() {
+    NJS_OBJECT *model;
+    Boss4ZakoDrawBuffer *t = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index];
+    Boss4ZakoDrawEntry *p = t->entries;
+    s32 i;
+    model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);
+    begin_alpha_blend(1.0f);
+    set_texture_list(falz_zako_texture_list);
+    for (i = 0; i < t->count; i++, p++) {
+        push_matrix();
+        post_translate_matrix(&p->position.x);
+        rotate_matrix_y(0, p->rotation_y);
+        rotate_matrix_x(0, p->rotation_x);
+        draw_chunk_object(model);
+        pop_matrix();
+    }
+    end_alpha_blend();
+}
+
+// File-scope constants of the zako draw.
+
 void draw_boss4_zako_entries() {
     Vec pos;
     Boss4ZakoDrawBuffer *tbl;
@@ -96,7 +147,7 @@ void draw_boss4_zako_entries() {
             continue;
         }
         t = d / zako_fade_distance;
-        k = __fnmsubs(t, t * t, zako_fade_full);
+        k = __fnmsubs(t, t * t, 1.0f);
         push_matrix();
         // Copy initialization retains the native word copy without an assignment helper.
         Vec v = e->position;
@@ -105,7 +156,7 @@ void draw_boss4_zako_entries() {
         rotate_matrix_y(0, e->rotation_y + rot);
         NJS_ARGB col;
         col.g = col.b = zako_fade_color;
-        col.a = __fmadds(zako_draw_height, k, zako_fade_color);
+        col.a = __fmadds(0.5f, k, zako_fade_color);
         col.r = zako_fade_color;
         set_constant_material(&col);
         draw_chunk_model(falz_zako_chunk_model);
@@ -115,83 +166,31 @@ void draw_boss4_zako_entries() {
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
 }
+
+TBoss4ZakoDraw::TBoss4ZakoDraw(TObject *parent) : TObject(parent) {
+    m_name = class_name;
 }
 
-void draw_area_chunk_objects() {
-    NJS_OBJECT *model;
-    Boss4ZakoDrawBuffer *t = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index];
-    Boss4ZakoDrawEntry *p = t->entries;
-    s32 i;
-    model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);
-    begin_alpha_blend(zako_fade_full);
-    set_texture_list(falz_zako_texture_list);
-    for (i = 0; i < t->count; i++, p++) {
-        push_matrix();
-        post_translate_matrix(&p->position.x);
-        rotate_matrix_y(0, p->rotation_y);
-        rotate_matrix_x(0, p->rotation_x);
-        draw_chunk_object(model);
-        pop_matrix();
-    }
-    end_alpha_blend();
-}
-
-// File-scope constants of the zako draw.
-__declspec(section ".sdata2") const u32 zako_model_render_flags = 0x82C;
-__declspec(section ".sdata2") const f32 zako_draw_height = 0.5f;
-__declspec(section ".sdata2") const f32 zako_min_height = -9.5f;
-__declspec(section ".sdata2") const f32 zako_fade_distance = 75.0f;
-__declspec(section ".sdata2") const f32 zako_fade_full = 1.0f;
-__declspec(section ".sdata2") const f32 zako_fade_color = -1.0f;
-
-void TBoss4ZakoDraw::draw_queued() {
-    if (boss4_zako_draw_buffers[draw_buffer_index].count != 0) {
-        const TileRect *rect = &TCameraCtrl::view_params.scissor;
-        if (!is_split_screen()) {
-            set_viewport_scissor(2, rect);
-        }
-        NJS_OBJECT *model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);
-        model->child->ang[1] = rotation_phase << 12;
-        draw_area_chunk_objects();
-        draw_boss4_zako_entries();
-    }
-}
-
-s32 TBoss4Zako::queue_entry(Vec *v, s32 a, s32 b) {
-    Boss4ZakoDrawBuffer *t = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index ^ 1];
-    s32 n = t->count;
-    Boss4ZakoDrawEntry *e = &t->entries[n];
-    if (n >= ARRAY_COUNT(t->entries)) {
-        return 0;
-    }
-    VecCopy(&e->position, v);
-    e->rotation_x = a;
-    e->rotation_y = b;
-    t->count += 1;
-    return 1;
-}
-
-void TBoss4DarkFalz::clear_uro_link_state() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(boss4_zako_draw_buffers); i++) {
-        boss4_zako_draw_buffers[i].count = 0;
-    }
-    TBoss4ZakoDraw::draw_buffer_index = 0;
-}
+TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
 
 Boss4ZakoDrawBuffer boss4_zako_draw_buffers[2];
 
-void TBoss4DarkFalz::release_uro_link() {
-    clear_uro_link_state();
+void TBoss4ZakoDraw::run_task() {
+    s32 old;
+    if (dark_falz_controller_instance == NULL) {
+        queue_destruction();
+        return;
+    }
+    old = draw_buffer_index;
+    boss4_zako_draw_buffers[old].count = 0;
+    draw_buffer_index = old ^ 1;
+    if (++rotation_phase >= 4) {
+        rotation_phase = 0;
+    }
 }
 
-void TBoss4DarkFalz::init_uro_link() {
-    falz_zako_texture_list = get_bml_texlist(get_dat_resource(), 8);
-    NJS_OBJECT *child = get_bml_model(get_dat_resource(), 8)->child;
-    child->evalflags &= ~NJD_EVAL_UNIT_ANG;
-    if (child->model != NULL) {
-        falz_zako_chunk_model = child->model;
-        TBoss4ZakoDraw::rotation_phase = 0;
-        clear_uro_link_state();
-    }
+void TBoss4ZakoDraw::render() {
+    toggle_particle_effect();
+    draw_queued();
+    end_effect_render();
 }

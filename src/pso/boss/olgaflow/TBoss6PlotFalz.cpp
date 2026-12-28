@@ -410,7 +410,7 @@ f32 TBoss6PlotFalz::arena_center_distance(const Vec *pos) {
     return vector_length(&d);
 }
 
-__declspec(section ".sdata2") const f32 plot_falz_length_epsilon[1] = { 1e-05f };
+const f32 plot_falz_length_epsilon[1] = { 1e-05f };
 
 s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r) {
     Vec c;
@@ -626,7 +626,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     }
 }
 
-__declspec(section ".sdata2") const s32 plot_falz_fade_render_flags[1] = { 0x8829 };
+const s32 plot_falz_fade_render_flags[1] = { 0x8829 };
 
 void TBoss6PlotFalz::set_fade_material_color(f32 f) {
     NJS_ARGB c;
@@ -656,7 +656,7 @@ void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
     TBoss6PlotFalz::apply_fade_material_color(fade, __fmadds(-0.75f, hp_ratio, 1.0f), tint, tint);
 }
 
-__declspec(section ".sdata2") const s32 plot_falz_tint_render_flags[1] = { 0x8810 };
+const s32 plot_falz_tint_render_flags[1] = { 0x8810 };
 // Tints the material toward (r, g, b) by fade; the render state is saved for restore_fade_material_color.
 #pragma fp_contract on
 

@@ -12,7 +12,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
 
-__declspec(section ".rodata") extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";
+extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";
 extern const char *game_start_sub_class_name[2];
 
 NJS_TEXLIST *game_start_player_instance;

@@ -15,7 +15,7 @@
 #include "pso/system/task/TMainTask.h"
 
 extern const char *bm_npc_hosa_motion_names[1];
-__declspec(section ".data") const char *bm_npc_hosa_model_names[2] = { "hosa_hone_body.nj", NULL };
+const char *bm_npc_hosa_model_names[2] = { "hosa_hone_body.nj", NULL };
 BmlResourceDescriptor npc_hosa_resource_descriptor = { "bm_npc_hosa.bml", bm_npc_hosa_model_names,
                                                        bm_npc_hosa_motion_names, 1, 0 };
 

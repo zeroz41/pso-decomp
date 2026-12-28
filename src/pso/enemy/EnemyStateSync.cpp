@@ -424,7 +424,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_33[6] = {
     { 0, 0 },
 };
 
-__declspec(section ".data") FloorResourceCallbacks floor_resource_callbacks_selector_15[1] = {
+FloorResourceCallbacks floor_resource_callbacks_selector_15[1] = {
     { 0, 0 },
 };
 }

@@ -42,7 +42,7 @@ const char *challenge_result_labels[3] = {
 };
 
 // The capped clear time.
-__declspec(section ".rodata") const char challenge_time_limit_text[] = "99:59:59";
+const char challenge_time_limit_text[] = "99:59:59";
 
 void measure_message_text_width_default(TWindowItemString *entry) {
     entry->measure_text(1000000.0f);

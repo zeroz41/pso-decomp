@@ -45,8 +45,8 @@ const char *TObjBagWarnWin4P::class_name = "TObjBagWarnWin4P";
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/TextGroup.h"
 
-__declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = { 350.0f, 120.0f };
-__declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = { 350.0f, 120.0f };
+f32 TObjBagWarnWin::message_window_size[2] = { 350.0f, 120.0f };
+f32 TObjBagWarnWin4P::message_window_size[2] = { 350.0f, 120.0f };
 
 const char *get_message_text(s32 text) {
     return text_language_group_table[TEXT_GROUP_GAME_MESSAGES][text];

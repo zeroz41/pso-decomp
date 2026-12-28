@@ -34,11 +34,4 @@ LAYOUT_ASSERT(TLazerFenceSw_distance_fade, offsetof(TLazerFenceSw, distance_fade
 // Frees what TLazerFenceSw::load_resources loaded (the floor's resource table).
 void free_lazer_fence_switch_resources();
 
-// The texture lists TLazerFenceSw::load_resources picks from. The unit defines
-// them after that function, which reaches each with its own lis/addi while it
-// reaches the .data it uses from one pooled base.
-extern const char fe_obj_switch_laz_j_gvm[];
-extern const char fe_obj_switch_laz_a_gvm[];
-extern const char fe_obj_switch_laz_gvm[];
-
 #endif

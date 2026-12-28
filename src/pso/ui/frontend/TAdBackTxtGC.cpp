@@ -17,7 +17,7 @@ NJS_TEXNAME TAdBackTxtGC_backtext_tex_names[5] = {
     { "f256_backtext01", 0, 0 }, { "f256_backtext02", 0, 0 }, { "f256_backtext03", 0, 0 },
     { "f256_backtext04", 0, 0 }, { "f256_backtext05", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST TAdBackTxtGC_backtext_tex_list = { TAdBackTxtGC_backtext_tex_names, 5 };
+NJS_TEXLIST TAdBackTxtGC_backtext_tex_list = { TAdBackTxtGC_backtext_tex_names, 5 };
 const char *TAdBackTxtGC::name = "TAdBackTxtGC";
 
 void register_texture_f256_backtext(void) {

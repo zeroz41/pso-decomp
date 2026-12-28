@@ -31,4 +31,11 @@ void advance_angle_wrap(s32 *angle, s32 blade_speed);
 TEffStarLight2D *spawn_star_light_2d(const Vec *position, const StarLightParameters *parameters, TObject *parent);
 s32 decrement_timer(u32 *packed, s32 step);
 
+inline s32 TItemMenuCtrl::query_flag(s32 flag_bit) {
+    if (instance != NULL) {
+        return instance->menu_flags.test_flags_any(1 << flag_bit);
+    }
+    return 0;
+}
+
 #endif

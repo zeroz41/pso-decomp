@@ -23,9 +23,8 @@
 #include "pso/quest/TQuestTask.h"
 #include "pso/quest/TQuestThread.h"
 
-__declspec(section ".data")
 const char *bm_o_bind_model_names[3] = { "fe_obj_bind_moto.gj", "fs_obj_bind_laz_moto.gj", NULL };
-__declspec(section ".data") const char *bm_o_bind_motion_names[2] = { "fs_obj_bind_laz_moto.njm", NULL };
+const char *bm_o_bind_motion_names[2] = { "fs_obj_bind_laz_moto.njm", NULL };
 BmlResourceDescriptor bm_o_bind_resource_descriptor = { "bm_o_bind.bml", bm_o_bind_model_names, bm_o_bind_motion_names,
                                                         2, 1 };
 // clang-format off

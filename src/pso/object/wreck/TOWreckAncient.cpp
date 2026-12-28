@@ -30,24 +30,24 @@
 #include <ginja/MatrixVector.h>
 #include "ArrayCount.h"
 
-static __declspec(section ".rodata") const char wreck_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai02.gj";
-static __declspec(section ".rodata") const char wreck_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai01.gj";
-static __declspec(section ".rodata") const char wreck_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai03.gj";
-static __declspec(section ".rodata") const char wreck_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai05.gj";
-static __declspec(section ".rodata") const char wreck_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai04.gj";
-static __declspec(section ".rodata") const char wreck_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai07.gj";
-static __declspec(section ".rodata") const char wreck_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai06.gj";
-static __declspec(section ".rodata") const char wreck_archive[] ATTRIBUTE_ALIGN(4) = "bm_o_wreck_ancient.bml";
-static __declspec(section ".rodata") const char debris_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen01.gj";
-static __declspec(section ".rodata") const char debris_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen02.gj";
-static __declspec(section ".rodata") const char debris_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen03.gj";
-static __declspec(section ".rodata") const char debris_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen04.gj";
-static __declspec(section ".rodata") const char debris_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen05.gj";
-static __declspec(section ".rodata") const char debris_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen06.gj";
-static __declspec(section ".rodata") const char debris_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen07.gj";
-static __declspec(section ".rodata") const char debris_model_08[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen08.gj";
-static __declspec(section ".rodata") const char debris_model_09[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen09.gj";
-static __declspec(section ".rodata") const char debris_archive[] ATTRIBUTE_ALIGN(4) = "bm_fe_obj_o_hahen.bml";
+static const char wreck_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai02.gj";
+static const char wreck_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai01.gj";
+static const char wreck_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai03.gj";
+static const char wreck_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai05.gj";
+static const char wreck_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai04.gj";
+static const char wreck_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai07.gj";
+static const char wreck_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai06.gj";
+static const char wreck_archive[] ATTRIBUTE_ALIGN(4) = "bm_o_wreck_ancient.bml";
+static const char debris_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen01.gj";
+static const char debris_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen02.gj";
+static const char debris_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen03.gj";
+static const char debris_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen04.gj";
+static const char debris_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen05.gj";
+static const char debris_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen06.gj";
+static const char debris_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen07.gj";
+static const char debris_model_08[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen08.gj";
+static const char debris_model_09[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen09.gj";
+static const char debris_archive[] ATTRIBUTE_ALIGN(4) = "bm_fe_obj_o_hahen.bml";
 
 const char *bm_o_wreck_ancient_model_names[8] = {
     wreck_model_02, wreck_model_01, wreck_model_03, wreck_model_05,

@@ -198,4 +198,32 @@ LAYOUT_ASSERT(MagOffset_action_cooldown, offsetof(TItemMag, action_cooldown) == 
 LAYOUT_ASSERT(MagOwnerWatchOffset, offsetof(TItemMag, owner_watch) == 0x1D4);
 LAYOUT_ASSERT(MagSize, sizeof(TItemMag) == 0x1E0);
 
+inline s16 TItemMag::get_synchro() {
+    return stats.synchro;
+}
+
+inline s16 TItemMag::get_iq() {
+    return stats.iq;
+}
+
+inline s16 TItemMag::get_mind_level() {
+    return stats.get_mind_level();
+}
+
+inline s16 TItemMag::get_dex_level() {
+    return stats.get_dex_level();
+}
+
+inline s16 TItemMag::get_pow_level() {
+    return stats.get_pow_level();
+}
+
+inline s16 TItemMag::get_def_level() {
+    return stats.get_def_level();
+}
+
+inline int TItemMag::is_local() {
+    return state & MAG_LOCAL;
+}
+
 #endif

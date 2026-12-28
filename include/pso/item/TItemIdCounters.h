@@ -23,6 +23,11 @@ void remove_item_condition_at(s16 floor, s32 item_id);
 u32 build_item_id(u16 drop_id_base);
 extern s32 build_item_id_mode;
 extern s32 lbl_805D54E0;
+
+inline void item_class_slot7_load(void) {
+    lbl_805D54E0 = 0;
+}
+
 // Advances the owning client's item id counter past an item id seen from the network.
 void observe_item_id(s32 item_id);
 void handle_6x5C_destroy_floor_item(game_subcommand *subcommand);

@@ -14,7 +14,7 @@
 #include "fused.h"
 
 NJS_TEXNAME player_prate_texname = { "f256_player_prate", 0, NULL };
-__declspec(section ".data") NJS_TEXLIST player_prate_texture_list = { &player_prate_texname, 1 };
+NJS_TEXLIST player_prate_texture_list = { &player_prate_texname, 1 };
 TAdPlyPltAnimGC *TAdPlyPltAnimGC::instances[5] = { NULL, NULL, NULL, NULL, NULL };
 const PlyPltAnimVec2 ply_plt_anim_target_position_table[5] = {
     { 4.0f, 10.0f }, { 8.0f, 3.0f }, { 10.0f, 2.0f }, { 6.0f, 5.0f }, { 2.0f, 1.0f },

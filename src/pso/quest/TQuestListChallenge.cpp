@@ -31,83 +31,98 @@ extern const char *quest_list_challenge_name;
 extern __declspec(section ".rodata") const ChallengeWindowExtentResource quest_list_challenge_window_extent[1];
 }
 
-const char *get_selected_quest_text(void) {
+void reset_globals2(void) {
+    lbl_805D64A8 = 0;
+    lbl_805D64AC = 0;
+    quest_list_challenge_active_instance = NULL;
+}
+
+void TQuestListChallenge::reset_globals() {
+    lbl_805D64A8 = 0;
+    lbl_805D64AC = 0;
+    quest_list_challenge_active_instance = NULL;
+}
+
+TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
+    s32 mode;
+    s32 episode;
+    s32 limit;
+    m_name = quest_list_challenge_name;
     if (quest_list_challenge_active_instance != NULL) {
-        if (quest_list_challenge_active_instance->list_window != NULL) {
-            s32 cursor = quest_list_challenge_active_instance->list_window->get_cursor_value();
-            return get_quest_list_text(quest_list_challenge_active_instance->text_group,
-                                       quest_list_challenge_active_instance->entries[cursor].title_text);
+        return;
+    }
+    on_cancel = NULL;
+    on_accept = NULL;
+    this->sequence = sequence;
+    confirmation = NULL;
+    list_window = NULL;
+    description_window = NULL;
+    info_window = NULL;
+    this->player = player;
+    pad_44 = 0;
+    pad_48 = 0;
+    mode = get_game_play_mode();
+    switch (mode) {
+    case GAME_PLAY_MODE_CHALLENGE:
+        if (get_episode() == EPISODE_1) {
+            entries = quest_list_challenge_stage_table;
+        } else {
+            entries = quest_list_challenge2_stage_table;
         }
-    }
-    return NULL;
-}
-
-void TQuestListChallenge::close_windows() {
-    if (confirmation != NULL) {
-        confirmation->close();
-        confirmation = NULL;
-    }
-    if (list_window != NULL) {
-        list_window->close();
-        list_window = NULL;
-    }
-    if (description_window != NULL) {
-        description_window->close();
-        description_window = NULL;
-    }
-    if (info_window != NULL) {
-        info_window->close();
-        info_window = NULL;
-    }
-}
-
-void TQuestListChallenge::state_stub() {}
-
-void TQuestListChallenge::invoke_callback_and_destroy() {
-    void (*callback)(TShopWindowBase *) = on_accept;
-    if (callback != NULL) {
-        callback(sequence);
-    }
-    queue_destruction();
-}
-
-void TQuestListChallenge::destroy() {
-    void (*callback)(TShopWindowBase *) = on_cancel;
-    if (callback != NULL) {
-        callback(sequence);
-    }
-    queue_destruction();
-}
-
-void TQuestListChallenge::handle_confirm_select() {
-    s32 selected_menu_value;
-
-    if (sequence->is_message_ready()) {
-        if (confirmation != NULL && confirmation->is_decided() == 1) {
-            selected_menu_value = confirmation->get_selected_value();
-            if (selected_menu_value == 0) {
-                s32 index = list_window->get_cursor_value();
-                const QuestListStageEntry *catalog = entries;
-                prepare_offline_quest_filenames(catalog[index].filename);
-                set_state(QUEST_LIST_CHALLENGE_ACCEPT);
-                return;
-            }
-            if (selected_menu_value == 1) {
-                close_windows();
-                if (sequence != NULL) {
-                    sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
-                }
-                set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
-                return;
-            }
+        text_group = SHOP_TEXT_GROUP_CHALLENGE_STAGES;
+        count = calc_min_challenge_progress() + 1;
+        episode = get_episode();
+        limit = 5;
+        if (episode == EPISODE_1) {
+            limit = 9;
         }
-        if (confirmation != NULL && confirmation->is_cancelled() == 1) {
-            close_windows();
-            if (sequence != NULL) {
-                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
-            }
-            set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
+        if (count > limit) {
+            count = limit;
         }
+        break;
+    case GAME_PLAY_MODE_BATTLE:
+        text_group = SHOP_TEXT_GROUP_BATTLE_STAGES;
+        entries = quest_list_battle_stage_table;
+        count = 8;
+        break;
+    }
+    set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
+    quest_list_challenge_active_instance = this;
+}
+
+TQuestListChallenge::~TQuestListChallenge() {
+    close_windows();
+    quest_list_challenge_active_instance = NULL;
+}
+
+void TQuestListChallenge::update_state() {
+    typedef void (TQuestListChallenge::*Handler)();
+    static Handler tbl[] = {
+        &TQuestListChallenge::create_quest_list_window,
+        &TQuestListChallenge::update_selection,
+        &TQuestListChallenge::handle_confirm_select,
+        &TQuestListChallenge::invoke_callback_and_destroy,
+        &TQuestListChallenge::destroy,
+        &TQuestListChallenge::state_stub,
+    };
+    (this->*tbl[state])();
+}
+
+void TQuestListChallenge::create_quest_list_window() {
+    s32 id;
+    s32 i;
+    const char *e;
+
+    if (sequence->is_message_ready() && list_window == NULL) {
+        id = player->get_entity_id();
+        list_window = create_item_list_window(get_guild_text(GUILD_TEXT_TITLE), 64, id);
+        for (i = 0; i < count; i++) {
+            e = get_quest_list_text(text_group, entries[i].title_text);
+            list_window->add_list_entry(44, e, i);
+        }
+        list_window->calc_content_extent();
+        set_state(QUEST_LIST_CHALLENGE_SELECT);
     }
 }
 
@@ -160,99 +175,84 @@ void TQuestListChallenge::update_selection() {
     }
 }
 
-void TQuestListChallenge::create_quest_list_window() {
-    s32 id;
-    s32 i;
-    const char *e;
+void TQuestListChallenge::handle_confirm_select() {
+    s32 selected_menu_value;
 
-    if (sequence->is_message_ready() && list_window == NULL) {
-        id = player->get_entity_id();
-        list_window = create_item_list_window(get_guild_text(GUILD_TEXT_TITLE), 64, id);
-        for (i = 0; i < count; i++) {
-            e = get_quest_list_text(text_group, entries[i].title_text);
-            list_window->add_list_entry(44, e, i);
+    if (sequence->is_message_ready()) {
+        if (confirmation != NULL && confirmation->is_decided() == 1) {
+            selected_menu_value = confirmation->get_selected_value();
+            if (selected_menu_value == 0) {
+                s32 index = list_window->get_cursor_value();
+                const QuestListStageEntry *catalog = entries;
+                prepare_offline_quest_filenames(catalog[index].filename);
+                set_state(QUEST_LIST_CHALLENGE_ACCEPT);
+                return;
+            }
+            if (selected_menu_value == 1) {
+                close_windows();
+                if (sequence != NULL) {
+                    sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
+                }
+                set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
+                return;
+            }
         }
-        list_window->calc_content_extent();
-        set_state(QUEST_LIST_CHALLENGE_SELECT);
+        if (confirmation != NULL && confirmation->is_cancelled() == 1) {
+            close_windows();
+            if (sequence != NULL) {
+                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
+            }
+            set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
+        }
     }
 }
 
-void TQuestListChallenge::update_state() {
-    typedef void (TQuestListChallenge::*Handler)();
-    static Handler tbl[] = {
-        &TQuestListChallenge::create_quest_list_window,
-        &TQuestListChallenge::update_selection,
-        &TQuestListChallenge::handle_confirm_select,
-        &TQuestListChallenge::invoke_callback_and_destroy,
-        &TQuestListChallenge::destroy,
-        &TQuestListChallenge::state_stub,
-    };
-    (this->*tbl[state])();
+void TQuestListChallenge::destroy() {
+    void (*callback)(TShopWindowBase *) = on_cancel;
+    if (callback != NULL) {
+        callback(sequence);
+    }
+    queue_destruction();
 }
 
-TQuestListChallenge::~TQuestListChallenge() {
-    close_windows();
-    quest_list_challenge_active_instance = NULL;
+void TQuestListChallenge::invoke_callback_and_destroy() {
+    void (*callback)(TShopWindowBase *) = on_accept;
+    if (callback != NULL) {
+        callback(sequence);
+    }
+    queue_destruction();
 }
 
-TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
-    : TShopWindowBase(parent) {
-    s32 mode;
-    s32 episode;
-    s32 limit;
-    m_name = quest_list_challenge_name;
+void TQuestListChallenge::state_stub() {}
+
+void TQuestListChallenge::close_windows() {
+    if (confirmation != NULL) {
+        confirmation->close();
+        confirmation = NULL;
+    }
+    if (list_window != NULL) {
+        list_window->close();
+        list_window = NULL;
+    }
+    if (description_window != NULL) {
+        description_window->close();
+        description_window = NULL;
+    }
+    if (info_window != NULL) {
+        info_window->close();
+        info_window = NULL;
+    }
+}
+
+const char *get_selected_quest_text(void) {
     if (quest_list_challenge_active_instance != NULL) {
-        return;
+        if (quest_list_challenge_active_instance->list_window != NULL) {
+            s32 cursor = quest_list_challenge_active_instance->list_window->get_cursor_value();
+            return get_quest_list_text(quest_list_challenge_active_instance->text_group,
+                                       quest_list_challenge_active_instance->entries[cursor].title_text);
+        }
     }
-    on_cancel = NULL;
-    on_accept = NULL;
-    this->sequence = sequence;
-    confirmation = NULL;
-    list_window = NULL;
-    description_window = NULL;
-    info_window = NULL;
-    this->player = player;
-    pad_44 = 0;
-    pad_48 = 0;
-    mode = get_game_play_mode();
-    switch (mode) {
-    case GAME_PLAY_MODE_CHALLENGE:
-        if (get_episode() == EPISODE_1) {
-            entries = quest_list_challenge_stage_table;
-        } else {
-            entries = quest_list_challenge2_stage_table;
-        }
-        text_group = SHOP_TEXT_GROUP_CHALLENGE_STAGES;
-        count = calc_min_challenge_progress() + 1;
-        episode = get_episode();
-        limit = 5;
-        if (episode == EPISODE_1) {
-            limit = 9;
-        }
-        if (count > limit) {
-            count = limit;
-        }
-        break;
-    case GAME_PLAY_MODE_BATTLE:
-        text_group = SHOP_TEXT_GROUP_BATTLE_STAGES;
-        entries = quest_list_battle_stage_table;
-        count = 8;
-        break;
-    }
-    set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
-    quest_list_challenge_active_instance = this;
-}
-
-void TQuestListChallenge::reset_globals() {
-    lbl_805D64A8 = 0;
-    lbl_805D64AC = 0;
-    quest_list_challenge_active_instance = NULL;
-}
-
-void reset_globals2(void) {
-    lbl_805D64A8 = 0;
-    lbl_805D64AC = 0;
-    quest_list_challenge_active_instance = NULL;
+    return NULL;
 }
 
 extern "C" const char str_challenge2_mlt_stg1[] = "challenge2_mlt_stg1";

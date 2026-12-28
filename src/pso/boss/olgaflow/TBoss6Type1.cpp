@@ -69,7 +69,7 @@ CollisionBody TBoss6Type1::collision_body_parts[7] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-__declspec(section ".data") s32 boss6_type1_part_model_ids[2] = { 3, 6 };
+s32 boss6_type1_part_model_ids[2] = { 3, 6 };
 
 Boss6Type1MotionSet TBoss6Type1::motion_set_table[21] = {
     { BOSS6_MOTION_MODE_LOOP, 0, 44, 45 },  { BOSS6_MOTION_MODE_LOOP, 1, 42, 45 },

@@ -28,7 +28,7 @@
 #include "pso/network/TPacket.h"
 
 // The {width, height} of the option value window create_option_value_window opens.
-__declspec(section ".rodata") static const NJS_POINT2 option_value_window_size ATTRIBUTE_ALIGN(8) = { 302.0f, 148.0f };
+static const NJS_POINT2 option_value_window_size ATTRIBUTE_ALIGN(8) = { 302.0f, 148.0f };
 
 const char *TWindowSubQuestBoard::class_name = "TWindowSubQuestBoard";
 

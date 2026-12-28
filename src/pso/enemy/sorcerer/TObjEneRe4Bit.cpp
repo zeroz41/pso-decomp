@@ -42,10 +42,10 @@ CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
                                           COLLISION_SHAPE_SPHERE,
                                           COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 
-__declspec(section ".data") player_stats *re4_bit_stats_params[2];
-__declspec(section ".data") AttackParams *re4_bit_attack_params[2];
-__declspec(section ".data") ActorParamBlock *re4_bit_resistance_params[2];
-__declspec(section ".data") void *re4_bit_movement_params[2];
+player_stats *re4_bit_stats_params[2];
+AttackParams *re4_bit_attack_params[2];
+ActorParamBlock *re4_bit_resistance_params[2];
+void *re4_bit_movement_params[2];
 
 void TObjEneRe4Bit::apply_defense_stat_status(DirectAttackPayload *) {}
 

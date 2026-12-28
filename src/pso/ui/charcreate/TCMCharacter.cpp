@@ -226,7 +226,7 @@ TObjMotionAction character_making_action_table[9] = {
 const char *TCMCharacter::name = "TCMCharacter";
 // empty model part copied into every slot by init_entry_tables (inferred)
 __declspec(section ".rodata") CreationModelPart empty_creation_model_part = { 0, 0 };
-__declspec(section ".data") NodeFlagEntry creation_empty_model_node = { 0, 0 };
+NodeFlagEntry creation_empty_model_node = { 0, 0 };
 s32 scan_creation_resources(void *context);
 
 extern s32 creation_region_sample_index_table[24];

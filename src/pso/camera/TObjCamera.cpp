@@ -24,8 +24,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
-__declspec(section ".data") const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };
+const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
+const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };
 BmlResourceDescriptor fe_obj_cam_resource_descriptor = { "fe_obj_cam.bml", fe_obj_cam_model_names,
                                                          fe_obj_cam_motion_names, 1, 1 };
 

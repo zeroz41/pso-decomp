@@ -14,7 +14,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
-__declspec(section ".data") const char *bm_obj_boss8_demoroom_model_names[2] = { "fe_obj_cyl_soto.nj", NULL };
+const char *bm_obj_boss8_demoroom_model_names[2] = { "fe_obj_cyl_soto.nj", NULL };
 const char *bm_obj_boss8_demoroom_motion_names[1] = { NULL };
 BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = { "bm_obj_boss8_demoroom.bml",
                                                            bm_obj_boss8_demoroom_model_names,

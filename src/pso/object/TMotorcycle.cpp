@@ -35,7 +35,6 @@ extern const s32 motorcycle_model_ids[];
 extern CollisionBody motorcycle_collision_parts[1];
 extern const char *motorcycle_class_name;
 
-__declspec(section ".data")
 const char *fe_obj_baiku_model_names[3] = { "fe_obj_baiku.gj", "fe_obj_baiku_jimen.gj", NULL };
 BmlResourceDescriptor motorcycle_resource_descriptor = { "fe_obj_baiku.bml", fe_obj_baiku_model_names,
                                                          fe_obj_baiku_motion_names, 2, 0 };
@@ -46,7 +45,7 @@ CollisionBody motorcycle_collision_parts[1] = {
 // clang-format on
 // model index picked by placement parity (TMotorcycle__ct; debug_draw_label prints it)
 const s32 motorcycle_model_ids[2] = { 1, 0 };
-__declspec(section ".sdata") const char *fe_obj_baiku_motion_names[1] = { NULL };
+const char *fe_obj_baiku_motion_names[1] = { NULL };
 const char *motorcycle_class_name = "TMotorcycle";
 
 TMotorcycle::TMotorcycle(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {

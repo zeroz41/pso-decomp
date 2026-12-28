@@ -16,7 +16,7 @@ NJS_TEXNAME chr_select_ad_pic_2_texnames[8] = {
     { (char *)"f256_adpic04", 0, 0 }, { (char *)"f128_adpic05", 0, 0 }, { (char *)"f128_adpic06", 0, 0 },
     { (char *)"f128_adpic07", 0, 0 }, { (char *)"f128_adpic08", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = { chr_select_ad_pic_2_texnames, 8 };
+NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = { chr_select_ad_pic_2_texnames, 8 };
 const char *TAdBackGC::class_name = "TAdBackGC";
 
 NJS_TEXLIST *chr_select_ad_pic_texture;

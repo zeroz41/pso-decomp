@@ -7,6 +7,8 @@ struct GuildCardRecord;
 #include <stddef.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/system/TextGroup.h"
 
 struct PageIndicator;
 struct MenuGlyphEntry;
@@ -75,6 +77,10 @@ struct TWindowSubStatusDisp : public TWindowBase {
 
     s32 get_display_mode();
 };
+
+inline const char *TWindowSubStatusDisp::get_meseta_unit() {
+    return get_message_text(TEXT_GAME_MESSAGES_MESETA);
+}
 
 void set_gauge_param(void *gauge);
 

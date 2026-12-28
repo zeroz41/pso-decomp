@@ -30,7 +30,7 @@
 
 s32 logo_clear_flag = 1;
 const char *TAdVIConfigGC::class_name = "TAdVIConfigGC";
-__declspec(section ".data") NJS_POINT2 player_names_window_pos = { 229.0f, 104.0f };
+NJS_POINT2 player_names_window_pos = { 229.0f, 104.0f };
 
 s32 TLogo::check_progressive_ready() {
     if (VIGetDTVStatus() == 0) {

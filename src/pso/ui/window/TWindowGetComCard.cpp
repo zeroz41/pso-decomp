@@ -28,7 +28,7 @@
 #include "pso/system/ControllerInputState.h"
 
 const char *TWindowGetComCard::class_name = "TWindowGetComCard";
-__declspec(section ".data") NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
+NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
 
 TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
     TObjPlayer *player;

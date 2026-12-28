@@ -39,7 +39,7 @@ typedef void (*FloorEventCreateFunc)(SetDestroyEventRecord *event);
 
 FloorEventSet *floor_event_sets[FLOOR_COUNT];
 
-__declspec(section ".data") FloorEventCreateFunc floor_event_create_table[] = {
+FloorEventCreateFunc floor_event_create_table[] = {
     create_empty_floor_event,
     spawn_destroy_event,
 };

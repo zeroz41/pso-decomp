@@ -91,7 +91,7 @@ const char *TObjEneBm3FlyNest_CarryFly::name = "TObjEneBm3FlyNest_CarryFly";
 extern "C" {
 Vec bm3_fly_nest_attachment_sample_origin;
 f32 fly_nest_vertex_table[6];
-__declspec(section ".data") s32 fly_nest_vertex_indices[2];
+s32 fly_nest_vertex_indices[2];
 Bm3FlyNestVertexList fly_nest_vertex_list;
 player_stats *bm3_fly_nest_stats_params;
 AttackParams *bm3_fly_nest_attack_params;

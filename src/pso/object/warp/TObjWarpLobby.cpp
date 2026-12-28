@@ -33,8 +33,8 @@ const char *warp_lobby_directory_label_table[15] = {
     "LOBBY-01", "LOBBY-02", "LOBBY-03", "LOBBY-04", "LOBBY-05", "LOBBY-06", "LOBBY-07", "LOBBY-08",
     "LOBBY-09", "LOBBY-10", "LOBBY-11", "LOBBY-12", "LOBBY-13", "LOBBY-14", "LOBBY-15",
 };
-__declspec(section ".data") const char *bm_obj_lobby_warp_model_names[2] = { "de_obj_citybeam.gj", NULL };
-__declspec(section ".data") const char *bm_obj_lobby_warp_motion_names[2] = { "de_obj_citybeam.njm", NULL };
+const char *bm_obj_lobby_warp_model_names[2] = { "de_obj_citybeam.gj", NULL };
+const char *bm_obj_lobby_warp_motion_names[2] = { "de_obj_citybeam.njm", NULL };
 BmlResourceDescriptor warp_lobby_resource_descriptor = {
     "bm_obj_lobby_warp.bml", bm_obj_lobby_warp_model_names, bm_obj_lobby_warp_motion_names, 1, 1,
 };

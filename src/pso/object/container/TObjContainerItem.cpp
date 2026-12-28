@@ -147,10 +147,10 @@ extern const TObjChipParams container_break_debris_desc_b = {
     0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
     0,    0,     0x14,
 };
-static __declspec(section ".rodata") const char container_event_number_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
-static __declspec(section ".rodata") const char container_random_item_message[] ATTRIBUTE_ALIGN(4) = "<- RANDOM ITEM";
-static __declspec(section ".rodata") const char container_fixed_item_message[] ATTRIBUTE_ALIGN(4) = "<- FIXED ITEM";
-static __declspec(section ".rodata") const char container_item_parameter_message[] ATTRIBUTE_ALIGN(4) = "<- ITEM PARAM";
+static const char container_event_number_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
+static const char container_random_item_message[] ATTRIBUTE_ALIGN(4) = "<- RANDOM ITEM";
+static const char container_fixed_item_message[] ATTRIBUTE_ALIGN(4) = "<- FIXED ITEM";
+static const char container_item_parameter_message[] ATTRIBUTE_ALIGN(4) = "<- ITEM PARAM";
 
 // Texture archive names for load_forest_box_resources. They stay outside this unit's
 // .rodata claim: the original reaches them by address while pooling .data, and a stock

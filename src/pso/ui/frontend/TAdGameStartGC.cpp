@@ -29,7 +29,7 @@
 
 extern const char *ad_game_start_name_ptr[2];
 extern const char multiplay_texture_name[];
-__declspec(section ".data") extern NJS_TEXLIST texture_f512_multiplay_descriptor;
+extern NJS_TEXLIST texture_f512_multiplay_descriptor;
 
 void register_texture_f512_multiplay(void) {
     multiplay_texture_f512_handle = &texture_f512_multiplay_descriptor;
@@ -153,8 +153,8 @@ void TAdGameStartGC::destroy_windows() {
 
 void TAdGameStartGC::render() {}
 
-__declspec(section ".rodata") extern const char multiplay_texture_name[] = "f512_multiplay";
-__declspec(section ".rodata") extern const char TAdGameStartGC_class_name_string[] = "TAdGameStartGC";
+extern const char multiplay_texture_name[] = "f512_multiplay";
+extern const char TAdGameStartGC_class_name_string[] = "TAdGameStartGC";
 NJS_TEXNAME texture_f512_multiplay_texnames[1] = { { (char *)multiplay_texture_name, 0, { 0 } } };
 __declspec(section ".data") NJS_TEXLIST texture_f512_multiplay_descriptor = { texture_f512_multiplay_texnames, 1 };
 const char *ad_game_start_name_ptr[2] = { TAdGameStartGC_class_name_string, 0 };

@@ -10,9 +10,9 @@
 #include "pso/system/task/TObject.h"
 
 NJS_TEXNAME chr_sel_slot_texnames_eng[1] = { { "f256_slot_eng", 0, 0 } };
-__declspec(section ".data") NJS_TEXLIST chr_sel_slot_texlist_eng = { chr_sel_slot_texnames_eng, 1 };
+NJS_TEXLIST chr_sel_slot_texlist_eng = { chr_sel_slot_texnames_eng, 1 };
 NJS_TEXNAME chr_sel_slot_texnames[1] = { { "f256_slot", 0, 0 } };
-__declspec(section ".data") NJS_TEXLIST chr_sel_slot_texlist = { chr_sel_slot_texnames, 1 };
+NJS_TEXLIST chr_sel_slot_texlist = { chr_sel_slot_texnames, 1 };
 const char *TAdChrSelSlotGC::name = "TAdChrSelSlotGC";
 /* per current_language: texture archive and texture list */
 const ChrSelSlotNames chr_sel_slot_resource_name_table = { { "f256_slot", "f256_slot_eng", "f256_slot_eng",

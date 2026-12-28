@@ -87,7 +87,7 @@ BmlResourceDescriptor bm_obj_warpboss_ancient_resource_descriptor = {
 };
 
 const char *jungle_boss_warp_model_names[3] = { "fe_obj_warp4_dodai.gj", "fe_obj_warp4_jogo_light.gj", NULL };
-__declspec(section ".data") const char *jungle_boss_warp_motion_names[2] = { "fe_obj_warp4_jogo_light.njm", NULL };
+const char *jungle_boss_warp_motion_names[2] = { "fe_obj_warp4_jogo_light.njm", NULL };
 BmlResourceDescriptor bm_obj_warpboss_jungle_resource_descriptor = {
     "bm_obj_warpboss_jungle.bml", jungle_boss_warp_model_names, jungle_boss_warp_motion_names, 2, 1,
 };

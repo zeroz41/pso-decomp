@@ -22,7 +22,7 @@ CreationIconGroup TObjCMIcon::icon_group_table[7] = {
     { 3, { 0x38, 0x37, 0xAA, 0 } }, { 2, { 0x37, 0xA7, 0, 0 } }, { 2, { 0x37, 0xAB, 0, 0 } },
     { 2, { 0x37, 0xAC, 0, 0 } },
 };
-__declspec(section ".data") vec2f cm_icon_screen_position = { 604.0f, 443.0f };
+vec2f cm_icon_screen_position = { 604.0f, 443.0f };
 
 TObjCMIcon::TObjCMIcon(TObject *parent) : TObject(parent) {
     m_name = cm_icon_name_ptr;

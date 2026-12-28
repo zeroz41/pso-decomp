@@ -74,37 +74,25 @@
 
 extern const f64 dolmolm_radians_to_angle[];
 
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) =
-    "abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) =
-    "abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29]
-    ATTRIBUTE_ALIGN(4) = "atack_l_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29]
-    ATTRIBUTE_ALIGN(4) = "atack_r_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) =
+extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) = "abgc01_wola_body.nj";
+extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) = "abgc01l_wola_body.nj";
+extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) =
+    "atack_l_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) =
+    "atack_r_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) =
     "damage_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
-    "dead_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) =
-    "odori_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
-    "wait_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) =
-    "wait2_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
-    "wake_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
-    "walk_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) =
-    "bm_ene_abgc01_wola_body.bml";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) =
-    "lo_abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) =
-    "lo_abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) =
-    "bm_ene_abgc01_wola_body_low.bml";
-__declspec(section ".rodata") extern const char dolm_olm_class_name_string[15] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
+extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "dead_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "odori_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wait_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "wait2_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wake_abgc01_wola_body.njm";
+extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "walk_abgc01_wola_body.njm";
+extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body.bml";
+extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) = "lo_abgc01_wola_body.nj";
+extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) = "lo_abgc01l_wola_body.nj";
+extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body_low.bml";
+extern const char dolm_olm_class_name_string[15] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
 
 const char *dolmolm_model_names[3] = {
     dolmolm_model_name_abgc01_wola_body_nj,
@@ -1000,7 +988,7 @@ void TObjEneDolmOlm::reset_count() {
     multi_chr_select_state = 0;
 }
 
-__declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
+const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 
 player_stats **dolm_olm_stats_params;

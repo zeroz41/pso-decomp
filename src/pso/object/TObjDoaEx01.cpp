@@ -30,8 +30,8 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/ModelDrawContext.h>
 
-__declspec(section ".data") const char *fs_obj_ex_doa01_model_names[2] = { "fs_obj_ex_doa01.gj", NULL };
-__declspec(section ".data") const char *fs_obj_ex_doa01_motion_names[2] = { "fs_obj_ex_doa01.njm", NULL };
+const char *fs_obj_ex_doa01_model_names[2] = { "fs_obj_ex_doa01.gj", NULL };
+const char *fs_obj_ex_doa01_motion_names[2] = { "fs_obj_ex_doa01.njm", NULL };
 BmlResourceDescriptor doa_ex01_resource_descriptor = { "fs_obj_ex_doa01.bml", fs_obj_ex_doa01_model_names,
                                                        fs_obj_ex_doa01_motion_names, 1, 1 };
 CollisionBody doa_ex01_collision_body_parts = { { 0.0f, 20.0f, -5.0f },

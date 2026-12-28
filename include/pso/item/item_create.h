@@ -64,8 +64,6 @@ void send_6xA2_box_drop_request(TObjAction *box, const Vec *position, s32 random
 
 ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData *item);
 
-void item_class_slot7_load(void);
-
 // The one equipped item item combines with, or NULL when none or several do.
 TItem *find_unique_combination_target(TObjPlayer *player, TItemData *item);
 

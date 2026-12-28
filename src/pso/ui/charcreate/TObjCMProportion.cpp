@@ -137,9 +137,9 @@ void TObjCMProportion::poll_pad_buttons() {
     creation_input_state.pressed_buttons = creation_input_state.held_buttons & ~old;
 }
 
-__declspec(section ".sdata2") extern const f32 creation_stick_range = 115.2f;
-__declspec(section ".sdata2") extern const f32 creation_stick_dead_zone = 0.1f;
-__declspec(section ".sdata2") extern const f32 creation_stick_zero = 0.0f;
+extern const f32 creation_stick_range = 115.2f;
+extern const f32 creation_stick_dead_zone = 0.1f;
+extern const f32 creation_stick_zero = 0.0f;
 
 void TChCrCharSelect::reset_proportions() {
     TObjCMProportion::poll_pad_buttons();

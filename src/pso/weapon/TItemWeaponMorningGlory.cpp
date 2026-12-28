@@ -5,8 +5,18 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWpnBarlog::update_weapon() {
-    refresh_owner_stats();
+TItemWpnBarlog::~TItemWpnBarlog() {}
+
+TItem *TItemWpnBarlog::create(TItemData *item) {
+    if (item != NULL) {
+        return new TItemWpnBarlog(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWpnBarlog::TItemWpnBarlog(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    set_weapon_trail_joints(2, 6, 5);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWpnBarlog::draw_held_model() {
@@ -16,14 +26,6 @@ void TItemWpnBarlog::draw_held_model() {
     update_trail_slot(2);
 }
 
-TItemWpnBarlog::TItemWpnBarlog(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(2, 6, 5);
-    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
-}
-
-TItem *TItemWpnBarlog::create(TItemData *item) {
-    if (item != NULL) {
-        return new TItemWpnBarlog(tl_05, item);
-    }
-    return NULL;
+void TItemWpnBarlog::update_weapon() {
+    refresh_owner_stats();
 }

@@ -34,7 +34,7 @@
 
 extern "C" {
 s32 challenge_retry_cmd_table[3] = { 1, 0, 0 };
-__declspec(section ".data") f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f };
+f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f };
 }
 
 const char *obj_challenge_retry_class_name = "TObjChallengeRetry";

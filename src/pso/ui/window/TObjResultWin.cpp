@@ -22,33 +22,73 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
-__declspec(section ".rodata") extern const char TObjResultWin_class_name[];
-__declspec(section ".rodata") extern const char challenge_result_time_format[];
-__declspec(section ".rodata") extern const char challenge_result_total_time_format[];
-__declspec(section ".rodata") extern const char challenge_result_indent[];
-__declspec(section ".rodata") extern const char challenge_result_equal_time_text[];
-__declspec(section ".rodata") extern const char challenge_result_slower_time_format[];
-__declspec(section ".rodata") extern const char challenge_result_faster_time_format[];
-__declspec(section ".rodata") extern const char challenge_result_value_format[];
-__declspec(section ".rodata") extern const char challenge_result_changed_value_format[];
-__declspec(section ".data") f32 challenge_result_window_extent[2] = { 270.0f, 256.0f };
-__declspec(section ".sdata2") extern const char challenge_result_rank_none[] = "";
-__declspec(section ".sdata2") extern const char challenge_result_rank_b[] = "B";
-__declspec(section ".sdata2") extern const char challenge_result_rank_a[] = "A";
-__declspec(section ".sdata2") extern const char challenge_result_rank_s[] = "S";
-__declspec(section ".data")
+extern const char TObjResultWin_class_name[];
+extern const char challenge_result_time_format[];
+extern const char challenge_result_total_time_format[];
+extern const char challenge_result_indent[];
+extern const char challenge_result_equal_time_text[];
+extern const char challenge_result_slower_time_format[];
+extern const char challenge_result_faster_time_format[];
+extern const char challenge_result_value_format[];
+extern const char challenge_result_changed_value_format[];
+f32 challenge_result_window_extent[2] = { 270.0f, 256.0f };
+extern const char challenge_result_rank_none[] = "";
+extern const char challenge_result_rank_b[] = "B";
+extern const char challenge_result_rank_a[] = "A";
+extern const char challenge_result_rank_s[] = "S";
 const char *challenge_result_rank_labels[4] = { challenge_result_rank_none, challenge_result_rank_b,
                                                 challenge_result_rank_a, challenge_result_rank_s };
-__declspec(section ".sdata2") extern const char challenge_result_newline[] = "\n";
+extern const char challenge_result_newline[] = "\n";
 
-void TWindowMenu::disable_input() {
-    menu_flags |= 0x40;
+TObjResultWin *TObjResultWin::create(const ChallengeResultRecord *result) {
+    return new TObjResultWin(tl_07, result);
 }
 
 const char *TObjResultWin::class_name = TObjResultWin_class_name;
 
-int get_current_lobby_id(void) {
-    return current_lobby_id;
+TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *result) : TObject(parent) {
+    m_name = class_name;
+    m_window = 0;
+    m_result = *result;
+    m_countdown = 60;
+    m_close_requested = 0;
+    build_result_text();
+}
+
+TObjResultWin::~TObjResultWin() {}
+
+void TObjResultWin::create_window() {
+    m_window = TWindowMessage::create(get_window_layout_position(65), challenge_result_window_extent, 1);
+    if (m_window != NULL) {
+        if (TCameraCtrl::get_camera_view_count() == 4) {
+            m_window->set_position_xy(0.75f, 0.75f);
+        }
+        m_window->append_line(m_text, 0);
+        m_window->set_depth(36999.0f);
+    }
+}
+
+void TObjResultWin::run_task() {
+    s32 countdown;
+    if (m_window == NULL) {
+        if (has_window_task_root()) {
+            create_window();
+        }
+    } else {
+        countdown = m_countdown - 1;
+        m_countdown = countdown;
+        if (countdown < 0) {
+            m_countdown = 0;
+        }
+        if (m_close_requested != 0) {
+            if (m_countdown == 0) {
+                m_window->close();
+                queue_destruction();
+            }
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            m_close_requested = 1;
+        }
+    }
 }
 
 void TObjResultWin::build_result_text() {
@@ -121,61 +161,20 @@ void TObjResultWin::build_result_text() {
     }
 }
 
-void TObjResultWin::run_task() {
-    s32 countdown;
-    if (m_window == NULL) {
-        if (has_window_task_root()) {
-            create_window();
-        }
-    } else {
-        countdown = m_countdown - 1;
-        m_countdown = countdown;
-        if (countdown < 0) {
-            m_countdown = 0;
-        }
-        if (m_close_requested != 0) {
-            if (m_countdown == 0) {
-                m_window->close();
-                queue_destruction();
-            }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
-            m_close_requested = 1;
-        }
-    }
+int get_current_lobby_id(void) {
+    return current_lobby_id;
 }
 
-void TObjResultWin::create_window() {
-    m_window = TWindowMessage::create(get_window_layout_position(65), challenge_result_window_extent, 1);
-    if (m_window != NULL) {
-        if (TCameraCtrl::get_camera_view_count() == 4) {
-            m_window->set_position_xy(0.75f, 0.75f);
-        }
-        m_window->append_line(m_text, 0);
-        m_window->set_depth(36999.0f);
-    }
+void TWindowMenu::disable_input() {
+    menu_flags |= 0x40;
 }
 
-TObjResultWin::~TObjResultWin() {}
-
-TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *result) : TObject(parent) {
-    m_name = class_name;
-    m_window = 0;
-    m_result = *result;
-    m_countdown = 60;
-    m_close_requested = 0;
-    build_result_text();
-}
-
-TObjResultWin *TObjResultWin::create(const ChallengeResultRecord *result) {
-    return new TObjResultWin(tl_07, result);
-}
-
-__declspec(section ".rodata") extern const char TObjResultWin_class_name[] = "TObjResultWin";
-__declspec(section ".rodata") extern const char challenge_result_time_format[] = "%s < %s%c >\n   %1d'%02d\"%02d\n";
-__declspec(section ".rodata") extern const char challenge_result_total_time_format[] = "%s\n  %02d'%02d\"%02d\n";
-__declspec(section ".rodata") extern const char challenge_result_indent[] = "    ";
-__declspec(section ".rodata") extern const char challenge_result_equal_time_text[] = "   0'00\"00\n";
-__declspec(section ".rodata") extern const char challenge_result_slower_time_format[] = "  +%1d'%02d\"%02d\n";
-__declspec(section ".rodata") extern const char challenge_result_faster_time_format[] = "  -%1d'%02d\"%02d  %s\n";
-__declspec(section ".rodata") extern const char challenge_result_value_format[] = "%s\n  %s\n";
-__declspec(section ".rodata") extern const char challenge_result_changed_value_format[] = "%s\n  %s -> %s\n";
+extern const char TObjResultWin_class_name[] = "TObjResultWin";
+extern const char challenge_result_time_format[] = "%s < %s%c >\n   %1d'%02d\"%02d\n";
+extern const char challenge_result_total_time_format[] = "%s\n  %02d'%02d\"%02d\n";
+extern const char challenge_result_indent[] = "    ";
+extern const char challenge_result_equal_time_text[] = "   0'00\"00\n";
+extern const char challenge_result_slower_time_format[] = "  +%1d'%02d\"%02d\n";
+extern const char challenge_result_faster_time_format[] = "  -%1d'%02d\"%02d  %s\n";
+extern const char challenge_result_value_format[] = "%s\n  %s\n";
+extern const char challenge_result_changed_value_format[] = "%s\n  %s -> %s\n";

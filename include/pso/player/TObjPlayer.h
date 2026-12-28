@@ -1707,4 +1707,20 @@ struct PhotonBlastMotionTiming {
 s32 count_members();
 s32 is_technique_ready();
 
+inline s32 TObjPlayer::can_use_more_materials_for_class() {
+    return this->materials.can_use_more_materials(get_class_index());
+}
+
+inline s32 ProtectionTimer::get_frames() {
+    return frames;
+}
+
+inline f32 PlayerScaleState::get_scalar() {
+    return scalar;
+}
+
+inline int PlayerScaleState::is_scaled() {
+    return flags.test_flags_any(1);
+}
+
 #endif

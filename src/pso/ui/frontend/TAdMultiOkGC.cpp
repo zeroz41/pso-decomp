@@ -8,7 +8,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ControllerInputState.h"
 NJS_TEXNAME multi_confirm_texture_entries[1] = { { (char *)"f064_multiconfirm", 0, { 0 } } };
-__declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
+NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

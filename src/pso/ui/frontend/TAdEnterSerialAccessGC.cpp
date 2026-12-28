@@ -49,9 +49,9 @@ const NJS_POINT2 TAdEnterSerialAccessGC::selection_positions[2] = { { 155.0f, 23
 const NJS_POINT2 serial_access_cursor_size = { 330.0f, 20.0f };
 const char *TAdEnterSerialAccessGC::name = "TAdEnterSerialAccessGC";
 
-__declspec(section ".data") NJS_POINT2 serial_entry_status_line_position = { 0.0f, 0.0f };
-__declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
-__declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
+NJS_POINT2 serial_entry_status_line_position = { 0.0f, 0.0f };
+char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
+char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
 
 void TAdSelectCurGC::request_navigation_unlock() {
     pending_command = COMMAND_UNLOCK_NAVIGATION;

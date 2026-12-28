@@ -89,10 +89,10 @@ void TAdDialingGC::render() {
     update();
 }
 
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_top_rect_position[] = { 0, 28.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_top_rect_size[] = { 640.0f, 84.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
+extern const NJS_POINT2 dialing_top_rect_position[] = { 0, 28.0f };
+extern const NJS_POINT2 dialing_top_rect_size[] = { 640.0f, 84.0f };
+extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
+extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
 extern const char dialing_message_format[5] = "%s%s";
 
 void TAdDialingGC::render_if_flag_set() {

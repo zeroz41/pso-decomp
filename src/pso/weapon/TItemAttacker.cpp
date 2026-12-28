@@ -22,7 +22,7 @@ const char *TItemAttacker::name = "TItemAttacker";
 s32 item_buffer_temp_mode;
 void *item_buff_buffer;
 
-__declspec(section ".data") char *item_nj_chunk_buffer_table[2];
+char *item_nj_chunk_buffer_table[2];
 
 void *create_item_buff(s32 size) {
     s32 temp_available;

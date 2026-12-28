@@ -73,7 +73,7 @@ CollisionBody bringer_collision_bodies[3] = {
 };
 // clang-format on
 // The Bringer's model and motions, and the archive that holds them.
-__declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
+const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
 const char *bm_ene_df2_bringer_motion_names[12] = {
     "beam_bm8_s_kb_body.njm",  "cold_bm8_s_kb_body.njm",  "damage_bm8_s_kb_body.njm", "dead_bm8_s_kb_body.njm",
     "hoe_bm8_s_kb_body.njm",   "kamae_bm8_s_kb_body.njm", "kiri_bm8_s_kb_body.njm",   "run_bm8_s_kb_body.njm",

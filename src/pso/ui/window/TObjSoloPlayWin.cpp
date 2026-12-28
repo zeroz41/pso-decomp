@@ -16,7 +16,7 @@
 #include "pso/network/client_id.h"
 
 const char *TObjSoloPlayWin::class_name = "TObjSoloPlayWin";
-__declspec(section ".data") float solo_play_result_window_extent[2] = { 240.0f, 180.0f };
+float solo_play_result_window_extent[2] = { 240.0f, 180.0f };
 
 TObjSoloPlayWin *TObjSoloPlayWin::create(TObject *parent) {
     return new TObjSoloPlayWin(parent);

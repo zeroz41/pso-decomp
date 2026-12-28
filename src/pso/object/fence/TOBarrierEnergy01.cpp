@@ -26,7 +26,7 @@ const char *bm_fs_obj_lazerguard_model_names[3] = {
     "fs_obj_laz_guard.gj",
     NULL,
 };
-__declspec(section ".data") const char *bm_fs_obj_lazerguard_motion_names[2] = {
+const char *bm_fs_obj_lazerguard_motion_names[2] = {
     "fs_obj_laz_guard.njm",
     NULL,
 };

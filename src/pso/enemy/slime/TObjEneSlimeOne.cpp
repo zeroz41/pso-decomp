@@ -30,11 +30,11 @@ extern u8 slime_one_target_depth_initialized;
 SlimeShapeMotion slime_one_motion_state_table[2] = { { 11, 12, 0.7f }, { 6, 7, 0.8f } };
 SlimePairedMotion slime_one_paired_motions_variant0[2] = { { 4, 5, 0, 1, 0.6f }, { 4, 0, 0, 4, 0.6f } };
 SlimePairedMotion slime_one_paired_motions_variant1[2] = { { 5, 5, 2, 1, 0.6f }, { 5, 0, 2, 4, 0.6f } };
-__declspec(section ".data") SlimePairedMotion *slime_one_paired_motion_table[2] = { slime_one_paired_motions_variant0,
-                                                                                    slime_one_paired_motions_variant1 };
-__declspec(section ".data") s32 slime_one_shape_model_by_variant[2] = { 4, 5 };
+SlimePairedMotion *slime_one_paired_motion_table[2] = { slime_one_paired_motions_variant0,
+                                                        slime_one_paired_motions_variant1 };
+s32 slime_one_shape_model_by_variant[2] = { 4, 5 };
 }
-__declspec(section ".data") s32 slime_one_part_texture_index_table[2] = { 0, 2 };
+s32 slime_one_part_texture_index_table[2] = { 0, 2 };
 extern "C" {
 f32 slime_one_target_depth;
 u8 slime_one_target_depth_initialized;

@@ -37,7 +37,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") const char *onlineending_dat_model_names[2] = {
+const char *onlineending_dat_model_names[2] = {
     "ending_blue_oya.nj",
     NULL,
 };

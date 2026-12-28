@@ -48,7 +48,7 @@
 #include "fused.h"
 
 extern "C" {
-__declspec(section ".rodata") extern const char window_fukidasi_class_name_string[] = "TWindowFukidasi";
+extern const char window_fukidasi_class_name_string[] = "TWindowFukidasi";
 }
 
 extern const u32 balloon_color_table[16] = {

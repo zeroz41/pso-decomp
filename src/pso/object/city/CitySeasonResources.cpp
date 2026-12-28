@@ -15,78 +15,54 @@ const s32 lobby_event_theme_id_table[6] = {
     LOBBY_EVENT_HALLOWEEN, LOBBY_EVENT_CITY_21,   LOBBY_EVENT_SONIC,
 };
 
-static __declspec(section ".rodata") const char ds_obj_21_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21.nj";
-static __declspec(section ".rodata") const char ds_obj_21_dai_1_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21_dai_1.nj";
-static __declspec(section ".rodata") const char ds_obj_21_njm[] ATTRIBUTE_ALIGN(4) = "ds_obj_21.njm";
-static __declspec(section ".rodata") const char bm_obj_city_21_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_21.bml";
-static __declspec(section ".rodata") const char fs_obj_daiue_nj[] ATTRIBUTE_ALIGN(4) = "fs_obj_daiue.nj";
-static __declspec(section ".rodata") const char fs_obj_egg_nj[] ATTRIBUTE_ALIGN(4) = "fs_obj_egg.nj";
-static __declspec(section ".rodata") const char bm_obj_city_easter_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_easter.bml";
-static __declspec(section ".rodata") const char fd_obj_n_pump_obj6_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_pump_obj6.nj";
-static __declspec(section ".rodata") const char bm_obj_city_pump_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_pump.bml";
-static __declspec(section ".rodata") const char re_b_eggman_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_eggman_body.nj";
-static __declspec(section ".rodata") const char re_b_knuckles_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_knuckles_body.nj";
-static __declspec(section ".rodata") const char re_b_sonic_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_sonic_body.nj";
-static __declspec(section ".rodata") const char re_b_tails_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_tails_body.nj";
-static __declspec(section ".rodata") const char wait_eggman_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_eggman_body.njm";
-static __declspec(section ".rodata") const char wait_knuckles_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_knuckles_body.njm";
-static __declspec(section ".rodata") const char wait_sonic_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_sonic_body.njm";
-static __declspec(section ".rodata") const char wait_tails_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_tails_body.njm";
-static __declspec(section ".rodata") const char bm_obj_city_sonic_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_sonic.bml";
-static __declspec(section ".rodata") const char de_obj_heartstar_01_1_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_heartstar_01_1.nj";
-static __declspec(section ".rodata") const char de_obj_heartstar_02_1_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_heartstar_02_1.nj";
-static __declspec(section ".rodata") const char ds_obj_heart_dai_1_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_heart_dai_1.nj";
-static __declspec(section ".rodata") const char de_obj_heartstar_01_1_njm[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_heartstar_01_1.njm";
-static __declspec(section ".rodata") const char de_obj_heartstar_02_1_njm[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_heartstar_02_1.njm";
-static __declspec(section ".rodata") const char ds_obj_heart_dai_1_njm[] ATTRIBUTE_ALIGN(4) = "ds_obj_heart_dai_1.njm";
-static __declspec(section ".rodata") const char bm_obj_city_valen_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_valen.bml";
-static __declspec(section ".rodata") const char de_obj_o_aircar01_xmas_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_o_aircar01_xmas.nj";
-static __declspec(section ".rodata") const char de_obj_o_aircar02_xmas_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_o_aircar02_xmas.nj";
-static __declspec(section ".rodata") const char de_obj_o_aircar03_xmas_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_o_aircar03_xmas.nj";
-static __declspec(section ".rodata") const char de_obj_o_aircar04_xmas_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_o_aircar04_xmas.nj";
-static __declspec(section ".rodata") const char de_obj_o_aircar05_xmas_nj[] ATTRIBUTE_ALIGN(4) =
-    "de_obj_o_aircar05_xmas.nj";
-static __declspec(section ".rodata") const char fd_obj_n_leas_bmerge1_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_leas_bmerge1.nj";
-static __declspec(section ".rodata") const char fd_obj_n_tree_cyl199_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_tree_cyl199.nj";
-static __declspec(section ".rodata") const char fd_obj_n_tree_cyl200_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_tree_cyl200.nj";
-static __declspec(section ".rodata") const char fd_obj_n_tree_cyl201_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_tree_cyl201.nj";
-static __declspec(section ".rodata") const char fd_obj_n_tree_obj2_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_obj2.nj";
-static __declspec(section ".rodata") const char fd_obj_n_tree_cyl199_njm[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_tree_cyl199.njm";
-static __declspec(section ".rodata") const char fd_obj_n_tree_cyl200_njm[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_tree_cyl200.njm";
-static __declspec(section ".rodata") const char bm_obj_city_xmas_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_xmas.bml";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_board_n_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_board_n.nj";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_hasira_n_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_hasira_n.nj";
-static __declspec(section ".rodata") const char bm_obj_city_board_normal_bml[] ATTRIBUTE_ALIGN(4) =
-    "bm_obj_city_board_normal.bml";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_board_x_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_board_x.nj";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_hasira_x_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_hasira_x.nj";
-static __declspec(section ".rodata") const char bm_obj_city_board_xmas_bml[] ATTRIBUTE_ALIGN(4) =
-    "bm_obj_city_board_xmas.bml";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_board_y_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_board_y.nj";
-static __declspec(section ".rodata") const char fd_obj_n_keijiban_hasira_y_nj[] ATTRIBUTE_ALIGN(4) =
-    "fd_obj_n_keijiban_hasira_y.nj";
+static const char ds_obj_21_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21.nj";
+static const char ds_obj_21_dai_1_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21_dai_1.nj";
+static const char ds_obj_21_njm[] ATTRIBUTE_ALIGN(4) = "ds_obj_21.njm";
+static const char bm_obj_city_21_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_21.bml";
+static const char fs_obj_daiue_nj[] ATTRIBUTE_ALIGN(4) = "fs_obj_daiue.nj";
+static const char fs_obj_egg_nj[] ATTRIBUTE_ALIGN(4) = "fs_obj_egg.nj";
+static const char bm_obj_city_easter_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_easter.bml";
+static const char fd_obj_n_pump_obj6_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_pump_obj6.nj";
+static const char bm_obj_city_pump_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_pump.bml";
+static const char re_b_eggman_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_eggman_body.nj";
+static const char re_b_knuckles_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_knuckles_body.nj";
+static const char re_b_sonic_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_sonic_body.nj";
+static const char re_b_tails_body_nj[] ATTRIBUTE_ALIGN(4) = "re_b_tails_body.nj";
+static const char wait_eggman_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_eggman_body.njm";
+static const char wait_knuckles_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_knuckles_body.njm";
+static const char wait_sonic_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_sonic_body.njm";
+static const char wait_tails_body_njm[] ATTRIBUTE_ALIGN(4) = "wait_tails_body.njm";
+static const char bm_obj_city_sonic_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_sonic.bml";
+static const char de_obj_heartstar_01_1_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_heartstar_01_1.nj";
+static const char de_obj_heartstar_02_1_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_heartstar_02_1.nj";
+static const char ds_obj_heart_dai_1_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_heart_dai_1.nj";
+static const char de_obj_heartstar_01_1_njm[] ATTRIBUTE_ALIGN(4) = "de_obj_heartstar_01_1.njm";
+static const char de_obj_heartstar_02_1_njm[] ATTRIBUTE_ALIGN(4) = "de_obj_heartstar_02_1.njm";
+static const char ds_obj_heart_dai_1_njm[] ATTRIBUTE_ALIGN(4) = "ds_obj_heart_dai_1.njm";
+static const char bm_obj_city_valen_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_valen.bml";
+static const char de_obj_o_aircar01_xmas_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar01_xmas.nj";
+static const char de_obj_o_aircar02_xmas_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar02_xmas.nj";
+static const char de_obj_o_aircar03_xmas_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar03_xmas.nj";
+static const char de_obj_o_aircar04_xmas_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar04_xmas.nj";
+static const char de_obj_o_aircar05_xmas_nj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar05_xmas.nj";
+static const char fd_obj_n_leas_bmerge1_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_leas_bmerge1.nj";
+static const char fd_obj_n_tree_cyl199_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_cyl199.nj";
+static const char fd_obj_n_tree_cyl200_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_cyl200.nj";
+static const char fd_obj_n_tree_cyl201_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_cyl201.nj";
+static const char fd_obj_n_tree_obj2_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_obj2.nj";
+static const char fd_obj_n_tree_cyl199_njm[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_cyl199.njm";
+static const char fd_obj_n_tree_cyl200_njm[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tree_cyl200.njm";
+static const char bm_obj_city_xmas_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_xmas.bml";
+static const char fd_obj_n_keijiban_board_n_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_board_n.nj";
+static const char fd_obj_n_keijiban_hasira_n_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_hasira_n.nj";
+static const char bm_obj_city_board_normal_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_board_normal.bml";
+static const char fd_obj_n_keijiban_board_x_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_board_x.nj";
+static const char fd_obj_n_keijiban_hasira_x_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_hasira_x.nj";
+static const char bm_obj_city_board_xmas_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_board_xmas.bml";
+static const char fd_obj_n_keijiban_board_y_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_board_y.nj";
+static const char fd_obj_n_keijiban_hasira_y_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_hasira_y.nj";
 
-static __declspec(section ".rodata") const char bm_obj_city_board_2001_bml[32] ATTRIBUTE_ALIGN(4) =
-    "bm_obj_city_board_2001.bml";
+static const char bm_obj_city_board_2001_bml[32] ATTRIBUTE_ALIGN(4) = "bm_obj_city_board_2001.bml";
 
 const char *bm_obj_city_21_model_names[3] = { ds_obj_21_nj, ds_obj_21_dai_1_nj, NULL };
 const char *bm_obj_city_21_motion_names[2] = { ds_obj_21_njm, NULL };

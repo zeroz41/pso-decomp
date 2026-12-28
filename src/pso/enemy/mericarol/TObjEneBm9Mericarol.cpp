@@ -97,7 +97,7 @@ CollisionBody mericarol_collision_bodies[2] = {
 };
 // clang-format on
 
-__declspec(section ".data") const char *mericarol_model_names[2] = {
+const char *mericarol_model_names[2] = {
     mericarol_body_model_name,
     NULL,
 };
@@ -112,7 +112,7 @@ BmlResourceDescriptor mericarol_bml_descriptor = {
     mericarol_archive_name, mericarol_model_names, mericarol_motion_names, 1, 8,
 };
 
-__declspec(section ".data") const char *mericarol_low_model_names[2] = {
+const char *mericarol_low_model_names[2] = {
     mericarol_low_detail_body_model_name,
     NULL,
 };

@@ -15,8 +15,8 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 
-__declspec(section ".sdata") const char *bm_obj_lobby_curtain_motion_names[1] = { NULL };
-__declspec(section ".data") const char *bm_obj_lobby_curtain_model_names[2] = { "lobby_kouhaku_hashira.gj", NULL };
+const char *bm_obj_lobby_curtain_motion_names[1] = { NULL };
+const char *bm_obj_lobby_curtain_model_names[2] = { "lobby_kouhaku_hashira.gj", NULL };
 BmlResourceDescriptor bm_obj_lobby_curtain_resource_descriptor = { "bm_obj_lobby_curtain.bml",
                                                                    bm_obj_lobby_curtain_model_names,
                                                                    bm_obj_lobby_curtain_motion_names, 1, 0 };

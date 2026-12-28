@@ -29,23 +29,23 @@
 struct NJS_MOTION;
 
 extern "C" {
-__declspec(section ".data") const char *fe_obj_lazer2_4m_model_names[9] = {
+const char *fe_obj_lazer2_4m_model_names[9] = {
     "fe_obj_lazer2_4m.gj",      "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj",
     "fe_obj_lazer2_6m_moto.gj", "fe_obj_lazer4_4m.gj",      "fe_obj_lazer4_4m_moto.gj",
     "fe_obj_lazer4_6m.gj",      "fe_obj_lazer4_6m_moto.gj", NULL,
 };
-__declspec(section ".data") const char *fe_obj_lazer2_4m_motion_names[5] = {
+const char *fe_obj_lazer2_4m_motion_names[5] = {
     "fe_obj_lazer2_4m.njm", "fe_obj_lazer2_6m.njm", "fe_obj_lazer4_4m.njm", "fe_obj_lazer4_6m.njm", NULL,
 };
 BmlResourceDescriptor lazer_fence_norm_episode1_resource_descriptor = {
     "fe_obj_lazer2_4m.bml", fe_obj_lazer2_4m_model_names, fe_obj_lazer2_4m_motion_names, 8, 4,
 };
-__declspec(section ".data") const char *fe_obj_lazer2_2_model_names[9] = {
+const char *fe_obj_lazer2_2_model_names[9] = {
     "fe_obj_lazer2_4m.gj",      "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj",
     "fe_obj_lazer2_6m_moto.gj", "fe_obj_lazer4_4m.gj",      "fe_obj_lazer4_4m_moto.gj",
     "fe_obj_lazer4_6m.gj",      "fe_obj_lazer4_6m_moto.gj", NULL,
 };
-__declspec(section ".data") const char *fe_obj_lazer2_2_motion_names[5] = {
+const char *fe_obj_lazer2_2_motion_names[5] = {
     "fe_obj_lazer2_4m.njm", "fe_obj_lazer2_6m.njm", "fe_obj_lazer4_4m.njm", "fe_obj_lazer4_6m.njm", NULL,
 };
 }

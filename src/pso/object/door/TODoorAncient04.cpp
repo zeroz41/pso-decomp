@@ -18,11 +18,11 @@
 
 struct NJS_TEXLIST;
 
-__declspec(section ".data") const char *bm_fe_obj_o_door04l_model_names[2] = {
+const char *bm_fe_obj_o_door04l_model_names[2] = {
     "fs_obj_o_door04l.gj",
     NULL,
 };
-__declspec(section ".data") const char *bm_fe_obj_o_door04l_motion_names[2] = {
+const char *bm_fe_obj_o_door04l_motion_names[2] = {
     "fe_obj_o_door04l.njm",
     NULL,
 };

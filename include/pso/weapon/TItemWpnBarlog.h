@@ -6,7 +6,7 @@
 // The Morning Glory.
 class TItemWpnBarlog : public TItemWeapon {
 public:
-    // No destructor of its own: the compiler's comes last in the TU.
+    virtual ~TItemWpnBarlog();
     TItemWpnBarlog(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
     virtual void draw_held_model();

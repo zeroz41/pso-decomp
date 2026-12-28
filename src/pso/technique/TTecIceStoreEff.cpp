@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/audio/SoundRequests.h"
 
-__declspec(section ".data") u32 ice_technique_charge_particle_ids[2] = { 187, 188 };
+u32 ice_technique_charge_particle_ids[2] = { 187, 188 };
 
 TTecIceStoreEff::TTecIceStoreEff(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     m_actor = actor;

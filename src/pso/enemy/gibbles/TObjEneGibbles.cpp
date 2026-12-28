@@ -68,7 +68,7 @@ struct NJS_OBJECT;
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 
-__declspec(section ".data") const char *gibbles_model_filenames[2] = {
+const char *gibbles_model_filenames[2] = {
     "gibb_body.nj",
     NULL,
 };
@@ -88,7 +88,7 @@ const char *gibbles_motion_names_and_resource_descriptor[11] = {
 BmlResourceDescriptor bm_ene_gibbles_resource_descriptor = {
     "bm_ene_gibbles.bml", gibbles_model_filenames, gibbles_motion_names_and_resource_descriptor, 1, 10,
 };
-__declspec(section ".data") const char *bm_ene_gibbles_low_model_names[2] = {
+const char *bm_ene_gibbles_low_model_names[2] = {
     "lo_gibb_body.nj",
     NULL,
 };

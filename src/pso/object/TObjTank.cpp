@@ -22,7 +22,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
 
-__declspec(section ".data") const char *fs_obj_tank_model_names[2] = { "fs_obj_tank.gj", NULL };
+const char *fs_obj_tank_model_names[2] = { "fs_obj_tank.gj", NULL };
 const char *fs_obj_tank_motion_names[1] = { NULL };
 BmlResourceDescriptor fs_obj_tank_resource_descriptor = { "fs_obj_tank.bml", fs_obj_tank_model_names,
                                                           fs_obj_tank_motion_names, 1, 0 };

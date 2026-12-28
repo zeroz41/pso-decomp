@@ -5,6 +5,8 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/client_id.h"
 #include "pso/item/TItemIdCounters.h"
+#include "pso/network/protocol/subcmd_6x_item_drop.h"
+#include "pso/player/TObjPlayerItemInline.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
@@ -434,100 +436,6 @@ ItemCreateFunction item_pro_create_fn_table[4] = {
 ItemCreateFunction item_create_fn_table[ITEM_TYPE_COUNT] = {
     create_weapon_for_item, create_armor_for_item, TItemMag::create, TItemObject::create_tool, TItemMoney::create,
 };
-}
-
-void item_class_slot7_load(void) {
-    lbl_805D54E0 = 0;
-}
-
-G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init() {
-    G_StandardDropItemRequest_PC_V3_BB_6x60::init();
-    G_UnusedHeader &header = *this;
-    header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
-    header.size = 10;
-    return this;
-}
-
-void G_SpecializableItemDropRequest_6xA2::bswap() {
-    G_StandardDropItemRequest_DC_6x60::bswap();
-    bswap_32(reinterpret_cast<u32 *>(&scale_z));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[0]));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[1]));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[2]));
-}
-
-void G_SpecializableItemDropRequest_6xA2::send() {
-    bswap();
-    send_subcommand_to_leader(this);
-}
-
-void G_StandardDropItemRequest_DC_6x60::init() {
-    pos.z = 0.0f;
-    pos.x = 0.0f;
-    room = 0;
-    ignore_def = 0;
-    rt_index = 0;
-    floor = 0;
-    subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    size = 5;
-}
-
-G_StandardDropItemRequest_PC_V3_BB_6x60 *G_StandardDropItemRequest_PC_V3_BB_6x60::init() {
-    G_StandardDropItemRequest_DC_6x60::init();
-    subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    size = 6;
-    return this;
-}
-
-void G_StandardDropItemRequest_DC_6x60::bswap() {
-    bswap_header();
-    bswap_16(reinterpret_cast<u16 *>(&entity_index));
-    bswap_16(reinterpret_cast<u16 *>(&room));
-    bswap_16(reinterpret_cast<u16 *>(&ignore_def));
-    bswap_32(reinterpret_cast<u32 *>(&pos.x));
-    bswap_32(reinterpret_cast<u32 *>(&pos.z));
-}
-
-void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
-    bswap();
-    send_subcommand_to_leader(this);
-}
-
-s32 TItemMenuCtrl::query_flag(s32 flag_bit) {
-    if (instance != NULL) {
-        return instance->menu_flags.test_flags_any(1 << flag_bit);
-    }
-    return 0;
-}
-
-void PlayerRequirementStats::clear_fields() {
-    atp = dfp = mst = ata = evp = lck = 0;
-    resist[0] = resist[1] = resist[2] = resist[3] = resist[4] = 0;
-}
-
-MagStats *MagStats::init() {
-    clear();
-    return this;
-}
-
-TItem *TObjPlayer::get_equipped_armor() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_ARMOR);
-}
-
-TItem *TObjPlayer::get_equipped_shield() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_SHIELD);
-}
-
-TItem *TObjPlayer::get_equipped_mag() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_MAG);
-}
-
-s32 TObjPlayer::is_script_controlled() {
-    return this->control_state == CONTROL_STATE_SCRIPT;
-}
-
-void set_first_inventory_item_flag(TPlyCharData *chr) {
-    chr->m_inventory.m_items[0].m_present[3] |= 1;
 }
 
 void init_game_resources() {

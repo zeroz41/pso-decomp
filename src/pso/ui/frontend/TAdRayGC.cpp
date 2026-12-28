@@ -30,7 +30,7 @@ NJS_TEXNAME ray_texnames[40] = {
     { "f128_ray_right17", 0, 0 }, { "f128_ray_right18", 0, 0 }, { "f128_ray_right19", 0, 0 },
     { "f128_ray_right20", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST ray_texture_list = { ray_texnames, 40 };
+NJS_TEXLIST ray_texture_list = { ray_texnames, 40 };
 
 f32 TAdRayGC_ray_quad_table[4][8] = {
     { 0.0f, 0.0f, 319.0f, 239.0f, 0.0f, 0.0f, 1.0f, 1.0f },

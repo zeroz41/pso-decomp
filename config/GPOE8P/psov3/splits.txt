@@ -1987,7 +1987,7 @@ pso/item/TItemLockCountCtrl.cpp:
 	.sdata      start:0x805D2BF8 end:0x805D2C00
 
 pso/item/mag/TItemMag.cpp:
-	.text       start:0x80110A18 end:0x8011472C
+	.text       start:0x80110A18 end:0x80113F38
 	.rodata     start:0x8043E528 end:0x8043E568
 	.data       start:0x8049F478 end:0x8049F588
 	.sdata      start:0x805D2C00 end:0x805D2C04
@@ -1995,7 +1995,7 @@ pso/item/mag/TItemMag.cpp:
 	.sdata2     start:0x805DAB98 end:0x805DABC0
 
 pso/item/mag/TItemMagSub.cpp:
-	.text       start:0x8011472C end:0x801159C8
+	.text       start:0x80113F38 end:0x801159C8
 	.rodata     start:0x8043E568 end:0x8043E5E0
 	.data       start:0x8049F588 end:0x8049F5D0
 	.sdata      start:0x805D2C08 end:0x805D2C18

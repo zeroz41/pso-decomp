@@ -41,7 +41,7 @@ static const WaitDemoCsnEntry wait_demo_csn_entries[10] = {
 };
 static const Vec wait_demo_orbit_center = { -10000.0f, 0.0f, 0.0f };
 
-__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = { 31, 33 };
+s32 wait_demo_part_motion_ids[2] = { 31, 33 };
 
 TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
     return new TBoss6Demo15_TYPE2_WAIT(plot);

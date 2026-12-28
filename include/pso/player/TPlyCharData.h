@@ -84,4 +84,8 @@ LAYOUT_ASSERT(PlyCharDataAppearanceOffset, offsetof(TPlyCharData, m_disp_part2) 
 
 // Copies one 0x50-byte player visual record over another; returns dst.
 
+inline void set_first_inventory_item_flag(TPlyCharData *chr) {
+    chr->m_inventory.m_items[0].m_present[3] |= 1;
+}
+
 #endif

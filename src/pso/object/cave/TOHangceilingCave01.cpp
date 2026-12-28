@@ -51,8 +51,8 @@ const char *fe_obj_turiten_moto_motion_names[] = { "fe_obj_turiten_moto.njm", "f
 BmlResourceDescriptor fe_obj_turiten_moto_resource_descriptor = { "fe_obj_turiten_moto.bml",
                                                                   fe_obj_turiten_moto_model_names,
                                                                   fe_obj_turiten_moto_motion_names, 3, 2 };
-__declspec(section ".data") const char *bm_obj_ruins_turiten_model_names[] = { "fe_obj_gc_turiten_moto.gj", NULL };
-__declspec(section ".data") const char *bm_obj_ruins_turiten_motion_names[] = { "fe_obj_gc_turiten_moto.njm", NULL };
+const char *bm_obj_ruins_turiten_model_names[] = { "fe_obj_gc_turiten_moto.gj", NULL };
+const char *bm_obj_ruins_turiten_motion_names[] = { "fe_obj_gc_turiten_moto.njm", NULL };
 BmlResourceDescriptor turiten_singo_resource_descriptor = { "bm_obj_ruins_turiten.bml",
                                                             bm_obj_ruins_turiten_model_names,
                                                             bm_obj_ruins_turiten_motion_names, 1, 1 };

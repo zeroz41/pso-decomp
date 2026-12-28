@@ -111,7 +111,7 @@ CollisionBody dell_biter_collision_bodies[4] = {
     { { 0.0f, 12.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
-__declspec(section ".data") const char *dell_biter_model_names[2] = {
+const char *dell_biter_model_names[2] = {
     "biter_body.nj",
     NULL,
 };
@@ -130,7 +130,7 @@ const char *dell_biter_resource_descriptor[11] = {
 };
 BmlResourceDescriptor dell_biter_bml_resource = { "bm_ene_biter_body.bml", dell_biter_model_names,
                                                   dell_biter_resource_descriptor, 1, 10 };
-__declspec(section ".data") const char *dell_biter_low_model_names[2] = {
+const char *dell_biter_low_model_names[2] = {
     "lo_biter_body.nj",
     NULL,
 };

@@ -577,7 +577,7 @@ const char *quest_thread_board_class_name = "TQuestThreadBoard";
 const char *obj_item_name_entry_class_name = "TObjItemNameEntry";
 const char *obj_item_name_select_class_name = "TObjItemNameSelect";
 const char *obj_item_ok_window_class_name = "TObjItemOKWindow";
-__declspec(section ".rodata") extern const char obj_item_ok_window_text_format[] = "%s %s";
+extern const char obj_item_ok_window_text_format[] = "%s %s";
 
 const char *TQuestThread::get_quest_name() {
     if (quest_mission_manager != NULL) {

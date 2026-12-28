@@ -69,7 +69,7 @@ TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
     { BOSS6_MOTION_MODE_CHAIN, 3, 3, 0.4f },  { BOSS6_MOTION_MODE_LOOP, 3, 50, 0.4f },
     { BOSS6_MOTION_MODE_CHAIN, 0, 12, 0.5f },
 };
-__declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
+TBoss6Mag *TBoss6Mag::instance_slots[2] = {
     NULL,
     NULL,
 };
