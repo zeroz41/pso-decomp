@@ -1198,7 +1198,7 @@ void send_card_window_state() {
     CharacterSaveRecord *card;
 
     card = get_character_save_record(0xFFFF);
-    parameters.disabled = TLobby::is_choice_search_disabled(local_client_id) ? 1 : 0;
+    parameters.disabled = is_choice_search_disabled(local_client_id) ? 1 : 0;
     copy_choice_search_selections(card->choice_search.entries, &parameters);
     TLobby::protocol_instance->send_choice_search_parameters(parameters);
 }

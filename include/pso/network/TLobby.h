@@ -110,111 +110,30 @@ struct TLobby : public TObject {
     virtual void run_task();
     static void on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp);
     static s32 get_filtered_event_theme();
-    static s32 clear_record_flags_a();
-    static s32 clear_record_flags_b();
-    static void free_nodes_with_id(const void *root);
     static void dispatch_by_index(s32 index);
     static void open_scroll_text_window(const char *text);
     void render();
-    static void copy_player_records(TPlyChallenge *records, s32 count);
-    static s32 get_option_state();
     static void install_game_join_handlers();
     static void build_location_text();
-    static s32 get_registered_player_count();
     static void send_status_packet();
     // Empty free half of set_ending_callback in the scene load/free tables
-    static int get_lobby_flag();
     static void clear_game_join_handlers();
     static void disconnect_protocol();
-    static char *init_serial_access();
 
     static s32 is_idle();
-    static void clear_quest_active_flag();
-    static void restore_warp_dest_floor();
-    static void set_cleanup_flag();
-    static void reset_door_state();
-    static void set_flag_and_update();
-    static void free_objects();
-    static void reset_counter();
-    static u32 clamp_min_drop(u32 min, u32 max);
-    static void free_boss4rock();
-    static int rebuild_entry();
-    static int init_sub_state();
-    static void clear_flag_bit2();
-    static int get_com_card_data();
-    static s32 get_clamped_time_limit();
-    static s32 is_value_out_of_range(s32 seed);
-    static void init_once(TRecvInfoBoard *info_board);
-    static char *get_info_board_text(); // the player's own info board text (CharacterSaveRecord)
-    static TAdDialingMessageWindow *create_dialing_message_window(const char *message, u32 delay);
     static void send_game_character();
-    static void open_udp_socket_for_player(s32 client);
-    static void send_6x71_to_player(s32 client_id);
-    static void send_6x6D_item_state(s32 client_id);
     static void make_players();
-    static void drain_deferred_packets();
-    static void send_challenge_records(TChallenge *challenge);
-    static void set_fade_params(void (*callback)());
 
-    static void create_tasks();
-    static void clear_session_buffers();
-    static s32 run_lobby_load_tables();
     // Returns 1 when a load step failed or a reset request arrived (the load is aborted), 0 when the area loaded.
-    static s32 load_area_resources();
-    static void abort_area_load();
-    static void clear_reset_callback();
     // Sets the callback run_reset_callback runs (reset_callback).
-    static void set_reset_callback(void (*callback)());
     // Empties the com card list on floor load and unload.
-    static void reset_state();
     static void reset_lobby_state(char *time);
     // Receive handlers for DA (lobby event), D8 (info boards), C4 (choice search results), C0 (choice search options).
     static void set_lobby_event_theme(int theme);
-    static void handle_info_board(TRecvInfoBoard *info_board);
-    static void handle_choice_search_results(ChoiceSearchResultList *results);
-    static void handle_choice_search_options(TRecvChoiceSearchOptions *options);
-    static void send_battle_timed_event(void *_w0);
-    static void clear_quest_vm_flag();
-    static void free_luker_object();
-    static int is_warning_aram_load_done();
-    static int get_lobby_count();
-    static void set_lobby_id(int a0);
-    static void set_area_total(int a0);
-    static void init_floor_encounter_sections();
-    static void handle_msg_type1_for_idle_slots();
-    static s32 handle_msg_type2(s32 floor);
-    static s32 handle_msg_type1(s32 floor);
-    static void init_id_tables();
-    static s32 is_scene_ready();
-    static s32 run_current_floor_initialize_callbacks();
-    static void cancel_trade_list_send();
-    static void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
-    static void send_trade_proposal_result(s8 what, s8 result);
-    static s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
-    static s32 load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size);
-    static void append_color_code(s32 color);
-    static s32 parse_color_code(char *s);
-    void destroy_matching_children();
-    static void send_compressed_packet_6c(s32 client_id);
-    static void send_cmd_6B(s32 client_id);
-    static void append_float_value(s32 reg);
-    static void append_int_param(s32 reg);
-    static void send_simple_mail(s32 target_card_id, void *message);
-    static int get_short_mail_ctrl();
-    static void clear_lobby_flag();
-    static void send_find_user_self_tag(s32 gc_num);
-    static GuildCardRecord *get_com_card_entry(int a0);
     // Empties the com card list and clears its flag.
-    static void reset_com_card_list();
     // Stores the local player's battle score in its score slot and returns it (0 with no player).
-    static s32 calc_local_battle_score(void *);
-    static void handle_battle_result(int client, s32 local);
-    static void close_and_play_effect(int client, s32 local);
     // Members other code calls by their mangled names.
     static void add_lobby_members(TPlyJoinLobbyEntry *, int, int, int);
-    static void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id);
-    static void bswap_header_fields(extended_game_command_header *header);
-    static void bswap_player_data(PlayerSyncRecord *record);
     static void close_all_windows();
     static void close_and_send_text_list();
     static void enter_action_sent();
@@ -223,10 +142,7 @@ struct TLobby : public TObject {
     static void request_block_list();
     static void open_team_menu();
     static void destroy_all_objects();
-    static void destroy_child_recursive(TObject *task, TObject *object);
     static void destroy_lobby_ui();
-    static void disable_window_flags(const char *mesg);
-    static const char *get_online_message(int);
     static void handle_transport_menu();
     static void handle_password_keyboard();
     static void handle_create_game_window();
@@ -242,13 +158,8 @@ struct TLobby : public TObject {
     static void handle_team_select();
     static void handle_regist_check_result(unsigned int);
     static void handle_warp_menu_input();
-    static void init_buffers(int floor, QuestChunkHeader *chunks);
-    static void init_player_window_effect();
-    static s32 load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size);
-    static void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id);
     static void open_marker_menu();
     static void open_download_list_window(int entry_count, TMenuList<QuestListEntry, 30, 0> &quest_list);
-    static s32 is_choice_search_disabled(s32 client_id);
     static void open_information_list(int entry_count, GameListEntry *entries, GameListEntry &entry_0);
     static void open_keyboard_window();
     static void open_lobby_warp_menu();
@@ -258,41 +169,31 @@ struct TLobby : public TObject {
     static void open_transport_menu();
     static void process_deferred_player_setup();
     static void queue_static_object_destruction();
-    static s8 read_byte_advance();
-    static void rebuild_all(u8 *quest);
     static void remove_player(unsigned int, int, int);
     static void request_game_list();
     static void disconnect_with_message(int msg);
     static void reset_state_flags();
-    static void retire_lobby_player(int, int);
     static void request_ship_list();
     static void run_join_lobby_connect(TObject *parent);
-    static void send_6x6E_sync_game_state(int);
-    static void send_6x70_player_data(int);
     static void send_logout();
-    static void send_packet_60(G_ResumeGame_6x72 *packet);
     static void send_position_update();
     static void send_room_change(int);
     static void send_selected_character();
     static void show_select_ship_prompt();
     static void show_select_block_prompt();
     static void show_information_prompt();
-    static void set_player_count(int);
     static void show_online_message(int);
     static void update();
-    static void update_and_reset(u8 *quest);
     static void update_block_jump_list();
     static void update_card_list_window();
     static void handle_marker_menu();
     static void update_game_list_menu();
     static void update_make_team_menu();
     static void handle_team_menu();
-    static void update_player_window();
     static void update_scroll_close();
     static void update_ship_select_window();
     static void update_short_list();
     static void update_state();
-    static void send_modify_trade_proposal(int);
     void queue_join_entry_exit_on_input();
 
     // Lobby state shared by the lobby screens.
@@ -413,5 +314,57 @@ void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src);
 inline s32 TLobby::is_idle() {
     return (u8)(lobby_state == LOBBY_STATE_IDLE);
 }
+
+// Functions of other files whose callers include this header.
+// Frees the resource files loaded under root (MallocLoadFilePrc.cpp).
+void free_resource_files_with_root(const void *root);
+// Starts a fade in from black; callback runs when it ends (TFadeCtrl.cpp).
+void begin_fade_in_from_black(void (*callback)());
+void clear_quest_active_flag();
+void clear_challenge_task_created();
+int get_short_mail_entry_count();
+void send_find_user_self_tag(s32 gc_num);
+void reset_com_card_list_on_unload();
+void clear_short_mail_flag_4();
+// The info board (InfoBoardState.cpp): the player's own text (CharacterSaveRecord), and the reply to
+// request_info_board.
+char *get_info_board_text();
+void store_info_board_response(TRecvInfoBoard *info_board);
+
+// Area loading and its resource tables (AreaResourceLoad.cpp).
+void abort_area_load();
+s32 load_area_resources();
+s32 run_area_load_tables();
+void free_area_resources();
+void create_area_tasks();
+// Four-player challenge clear times (ChallengeModeState.cpp).
+s32 get_clamped_time_limit();
+s32 is_challenge_4p_time_out_of_range(s32 seed);
+// Online session helpers that keep none of TLobby's state (TLobby.cpp, TLobbyHelpers.h).
+s32 is_choice_search_disabled(s32 client_id);
+void set_lobby_player_count(int);
+char *get_serial_number_string();
+void send_packet_60(G_ResumeGame_6x72 *packet);
+void bswap_header_fields(extended_game_command_header *header);
+void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id);
+void bswap_player_data(PlayerSyncRecord *record);
+s32 get_option_state();
+void append_local_client_message(const char *mesg);
+void store_lobby_player_status_records(TPlyChallenge *records, s32 count);
+void init_player_window_effect();
+void update_player_window();
+const char *get_online_message(int);
+void handle_choice_search_options(TRecvChoiceSearchOptions *options);
+void handle_choice_search_results(ChoiceSearchResultList *results);
+void handle_info_board(TRecvInfoBoard *info_board);
+void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id);
+void open_udp_socket_for_player(s32 client);
+void retire_lobby_player(int, int);
+void send_6x6D_item_state(s32 client_id);
+void send_6x6E_sync_game_state(int);
+void send_6x70_player_data(int);
+void send_6x71_to_player(s32 client_id);
+void send_cmd_6B(s32 client_id);
+void send_compressed_packet_6c(s32 client_id);
 
 #endif

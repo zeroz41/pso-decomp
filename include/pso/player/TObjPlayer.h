@@ -786,7 +786,6 @@ struct TObjPlayer : public TObjAction {
     void unequip_item(TItem *item);
     void send_6x26_unequip_item(u32 item_id);
     player_class_type get_class_type();
-    static void render_tree(NJS_OBJECT *model);
     s32 get_entrance_id();
     void set_entrance_id(s32 id);
     s32 is_action_available();
@@ -1128,7 +1127,6 @@ struct TObjPlayer : public TObjAction {
     void set_action_flag();
     void set_action_palette_state_mode(u8 mode);
     void clear_flag_128();
-    static void reset_particle_ctrl(ParticleCtrlHandle *handle);
     s32 get_getup_protection_ticks();
     s32 get_hurt_protection_ticks();
     const Vec *get_offline_city_arrival_position();
@@ -1150,9 +1148,7 @@ struct TObjPlayer : public TObjAction {
     int get_floor_surface_type();
     s32 get_falz_phase();
     s32 get_section_id();
-    static void split_capped_value(u8 level, u8 *capped, u8 *overflow);
     static s32 validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech);
-    static s32 is_invalid_slot(u8 level);
     static void setup_effect_slots(s32 v1_flags, ActionPalette *palette);
     void export_character_data(TPlyCharData *character);
     void export_state_to_record(TPlyCharData *record);
@@ -1377,8 +1373,6 @@ struct TObjPlayer : public TObjAction {
     static void update_party_cursors(ActionPalette *palette, TObjPlayer *player);
     s32 is_palette_entry_displayable(u8 kind, u8 sub);
     s32 can_use_palette_action(u8 kind, u8 arg);
-    void process_trade_target(TItemData *item_data);
-    void trade_item_by_group_kind(s16 group, s16 kind);
     f32 select_normal_attack_marker();
     static void spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);

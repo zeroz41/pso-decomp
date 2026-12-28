@@ -77,4 +77,8 @@ LAYOUT_ASSERT(PlayerTechniqueStateSize, sizeof(PlayerTechniqueState) == 0x84);
 LAYOUT_ASSERT(PlayerTechniqueStateLearnedLevels, offsetof(PlayerTechniqueState, learned_levels) == 0x48);
 LAYOUT_ASSERT(PlayerTechniqueStateLevels, offsetof(PlayerTechniqueState, levels) == 0x5C);
 
+void split_capped_value(u8 level, u8 *capped, u8 *overflow);
+
+s32 is_invalid_slot(u8 level);
+
 #endif

@@ -63,7 +63,7 @@ enum trade_protocol_flag {
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRM_REQUESTED = 0x80,
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED = 0x100,
     TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED = 0x200,
-    // The trade list went to the server (send_trade_list); TLobby::cancel_trade_list_send cancels it, clears the bit.
+    // The trade list went to the server (send_trade_list); cancel_trade_list_send cancels it, clears the bit.
     TRADE_PROTOCOL_FLAG_LIST_SENT = 0x400,
     TRADE_PROTOCOL_FLAG_SESSION_MASK = 0x7F0,
 };
@@ -165,5 +165,11 @@ void handle_trade_result(s32 result);
 const char *get_trade_offer_error();
 void send_trade_proposal_modify();
 const char *get_offer_check_message(s32 client_id, s32 result, s32 item_id);
+
+void cancel_trade_list_send();
+
+void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
+
+void send_trade_proposal_result(s8 what, s8 result);
 
 #endif

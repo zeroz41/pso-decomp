@@ -400,7 +400,7 @@ void handle_6x63_destroy_floor_item(game_subcommand *subcommand) {
 void reset_map(void) {
     s32 i;
     TObjPlayer *p;
-    for (i = 0; i != TLobby::get_lobby_flag(); i++) {
+    for (i = 0; i != get_entity_table_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->test_collision_body_flags(0, COLLISION_BODY_INTERACT) && p->m_up == tl_05) {
             p->TObject::queue_destruction();

@@ -270,7 +270,7 @@ void handle_quest_ready() {
         request_area_reload();
         TWindowCtrl::unsuppress_slot(local_client_id);
     } else {
-        TLobby::clear_quest_active_flag();
+        clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
         clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;
@@ -314,7 +314,7 @@ void handle_quest_ready() {
 void close_windows_and_reset() {
     OnlineQuestDownloadState *q;
     if (is_area_reload_pending() == 0) {
-        TLobby::clear_quest_active_flag();
+        clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
         clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;

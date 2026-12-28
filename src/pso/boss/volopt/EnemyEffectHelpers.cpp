@@ -106,14 +106,14 @@ void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay) {
 void spawn_effect_at_ground(const Vec *pos, s32 duration) {
     Vec ground;
 
-    TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
+    adjust_to_ground(pos, &ground);
     create_timed_particle_emitter(&ground, 228, 0, duration);
 }
 
 void spawn_ground_effect(const Vec *pos, s32 duration) {
     Vec ground;
 
-    TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
+    adjust_to_ground(pos, &ground);
     create_timed_particle_emitter(&ground, 229, 0, duration);
 }
 

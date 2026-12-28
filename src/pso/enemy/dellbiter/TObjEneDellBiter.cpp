@@ -573,7 +573,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (is_alive(player)) {
@@ -596,7 +596,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
     s32 count;
     TObjAction *player;
     s32 i;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (is_alive(player)) {
@@ -955,8 +955,7 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
         rotation.y = approach_angle_limited(
             rotation.y, angle = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
             0x300);
-        part_rotation_x =
-            TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
+        part_rotation_x = turn_toward_angle_limited(rotation.y, part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
         delbiter_movement_parameters = dell_biter_movement_params;
         if (destination_distance <= (f32)delbiter_movement_parameters->attack_distance) {
             facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
@@ -1023,8 +1022,8 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             }
             rotation.y = approach_angle_limited(
                 rotation.y, (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
-            part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, part_rotation_x, rotation.y, 0x200,
-                                                                         ANGLE_DEGREES(45));
+            part_rotation_x =
+                turn_toward_angle_limited(rotation.y, part_rotation_x, rotation.y, 0x200, ANGLE_DEGREES(45));
             this->check_collisions();
             break;
         case RUSH_STEP_RUSH:
@@ -1123,8 +1122,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         angle = rotation.y;
-        part_rotation_x =
-            TObjBoss2Tunnel::turn_toward_angle_limited(angle, part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
+        part_rotation_x = turn_toward_angle_limited(angle, part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
         switch (step) {
         case ATTACK_STEP_BITE:
             if (is_passing_frame(11.0f)) {

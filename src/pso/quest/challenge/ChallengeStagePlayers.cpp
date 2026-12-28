@@ -62,7 +62,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
                 TPlyCharData cd;
                 cd.m_disp_part2 = chr;
                 begin_action_state(&cd);
-                TNpcPlayer::send_command(chr.char_class, t->item_count, t->items, t->level, &cd);
+                init_character_items_and_stats(chr.char_class, t->item_count, t->items, t->level, &cd);
                 if (i == local_client_id) {
                     p = create_player_object(i, PLAYER_CONTROL_ROLE_LOCAL, &cd);
                 } else {

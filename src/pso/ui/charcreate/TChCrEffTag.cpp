@@ -41,7 +41,7 @@ void TChCrEffTag::run_task() {
     }
     current_heading = heading;
     if (current_heading >= 0) {
-        targetWidth = 15.0f + (f32)TObjCMMainMenu::get_creation_sprite_id(heading_sprite_ids[current_heading]);
+        targetWidth = 15.0f + (f32)get_creation_sprite_id(heading_sprite_ids[current_heading]);
     }
     target = targetWidth;
     if (width + 12.933333f < target) {
@@ -93,12 +93,12 @@ void TChCrEffTag::draw_chcr_tag_frame() {
     scale.y = 1.0f;
     draw_ui_sprite_opaque(52, &position, &scale, -3.0625f);
     position.x = width;
-    TChCrEffWall::draw_default_sprite(53, &position, -3.0625f);
+    draw_default_sprite(53, &position, -3.0625f);
 }
 
 void TChCrEffTag::draw_chcr_tag_heading_frame() {
     vec2f pos;
     pos.x = 62.0f;
     pos.y = 67.0f;
-    TChCrEffWall::draw_default_sprite(54, &pos, -2.75f);
+    draw_default_sprite(54, &pos, -2.75f);
 }

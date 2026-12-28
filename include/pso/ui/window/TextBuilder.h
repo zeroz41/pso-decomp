@@ -23,4 +23,6 @@ void append_comma();
 
 s8 *copy_message_page_text(const s8 *text);
 
+void append_play_time(u32 time);
+
 #endif

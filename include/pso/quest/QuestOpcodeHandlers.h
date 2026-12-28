@@ -108,4 +108,26 @@ void append_unit_list_name();
 void append_card_window_text();
 void append_default_string();
 
+void append_color_code(s32 color);
+
+s32 parse_color_code(char *s);
+
+void append_float_value(s32 reg);
+
+void append_int_param(s32 reg);
+
+s8 read_byte_advance();
+
+void clear_quest_vm_flag();
+
+void suspend_quest_mission_manager();
+
+int is_warning_aram_load_done();
+
+int get_lobby_count();
+
+void set_lobby_id(int a0);
+
+void set_area_total(int a0);
+
 #endif

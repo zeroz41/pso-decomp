@@ -20,12 +20,12 @@ void debug_area_hook(s32 _w0) {}
 
 s32 init_boss2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     run_load_callback_table(boss2_tunnel_callbacks, sizeof(boss2_tunnel_callbacks));
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     create_boss2_tunnel();
     debug_area_hook(0);
     play_area_music("delo.adx");
@@ -38,5 +38,5 @@ void cleanup_boss2_area(void) {
     call_funcs_reverse(boss2_tunnel_callbacks, sizeof(boss2_tunnel_callbacks));
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

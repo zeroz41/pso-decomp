@@ -384,7 +384,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         id = NO_ENTITY_ID;
         o1 = find_entity_by_id(this->bit_ids[0]);
         o2 = find_entity_by_id(this->bit_ids[1]);
-        first = TLobby::get_registered_player_count();
+        first = get_registered_player_count();
         n = first + get_enemy_count();
         for (i = first; i < n; i++) {
             p = (TObjAction *)TObjPlayer::get_player_data(i);
@@ -409,7 +409,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         f32 e;
         tA = NO_ENTITY_ID;
         tB = tA;
-        m = TLobby::get_registered_player_count();
+        m = get_registered_player_count();
         for (j = 0; j < m; j++) {
             q = (TObjAction *)TObjPlayer::get_player_data(j);
             if (is_alive((TObjBase *)q)) {
@@ -1028,7 +1028,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
         switch (state_timer) {
         case WARP_STEP_SEARCH_PLAYERS:
             mask = 0;
-            n = TLobby::get_registered_player_count();
+            n = get_registered_player_count();
             *t = 0.0f;
             for (i = 0; i < n; i++) {
                 p = (TObjAction *)TObjPlayer::get_player_data(i);
@@ -1049,7 +1049,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
             }
             break;
         case WARP_STEP_SEARCH_ENEMIES:
-            j = TLobby::get_registered_player_count();
+            j = get_registered_player_count();
             n = j + get_enemy_count();
             *t = 0.0f;
             for (; j < n; j++) {

@@ -879,9 +879,9 @@ force_active:
   - __ct__17TObjBoss2DustCtrlFP7TObject
   - TObjBoss2DustCtrl_dust_counter
   - __ct__15TObjBoss2TunnelFP7TObject
-  - snapshot_buffer__15TObjBoss2Tunnel
-  - snapshot_file_corrupt__15TObjBoss2Tunnel
-  - snapshot_state__15TObjBoss2Tunnel
+  - snapshot_buffer__18ScreenSnapshotCard
+  - snapshot_file_corrupt__18ScreenSnapshotCard
+  - snapshot_state__18ScreenSnapshotCard
   - move_snapshot_frame__Fv
   - init_6xB2_play_sound__FP16G_PlaySound_6xB2
   - __ct__19TObjBoss7TunnelNodeFP7TObjectl
@@ -3680,7 +3680,7 @@ force_active:
   - append_block_space__12TShopMessageFv
   - append_byte__12TShopMessageFUc
   - append_char__16KeyboardKeyStateFSc
-  - append_color_code__6TLobbyFl
+  - append_color_code__Fl
   - append_file_number__12TShopMessageFv
   - append_item__13TPlyInventoryFP9TItemData
   - append_next_char__16KeyboardKeyStateFv
@@ -5218,7 +5218,7 @@ force_active:
   - __dt__16TItemEffFireWandFv
   - destroy_lobby_ui__6TLobbyFv
   - destroy_dead_spots__19TPlayerBattleCtrl4PFP7TObject
-  - destroy_matching_children__6TLobbyFv
+  - destroy_matching_children__7TObjectFv
   - destroy_on_collision__10TTecSlicerFv
   - destroy_on_phase_change__10TChallengeFv
   - destroy_parts__11TBoss4Type3Fv
@@ -5254,7 +5254,7 @@ force_active:
   - disable__23MagNodeOscillationStateFv
   - disable_cancel__19TWindowMenuIconLineFv
   - disable_channel_polling
-  - disable_window_flags__6TLobbyFPCc
+  - append_local_client_message__FPCc
   - perform_recovery__10TNpcPlayerFl
   - dispatch_action__12TBoss1DragonFUll
   - dispatch_action__12TObjEneReconFUll
@@ -5990,7 +5990,7 @@ force_active:
   - free_data__23TAdSinglePlyChrSelectGCFv
   - free_if_not_in_arena__11BmlResourceFPv
   - free_item_pmt__Fv
-  - free_objects__6TLobbyFv
+  - free_floor_game_state__Fv
   - free_parts__13TBoss5GryphonFv
   - free_resources__14TObjEneIllGillFv
   - free_lobby_action_motion_buffer__Fv
@@ -6110,7 +6110,7 @@ force_active:
   - get_clamped_level__16TObjEneBm5GibonUFv
   - get_clamped_level__16TObjEneMerillLiaFv
   - get_clamped_level__19TObjEneBm9MericarolFv
-  - get_clamped_time_limit__6TLobbyFv
+  - get_clamped_time_limit__Fv
   - get_class_type__10TObjPlayerFv
   - get_color__8MagStatsFv
   - get_condition__13NpcPlayerViewFv
@@ -6211,7 +6211,7 @@ force_active:
   - get_selected_blast__19TWindowSubMagPhotonFv
   - get_selected_entry__18TWindowSubItemListFv
   - get_selected_guild_card_record__Fv
-  - get_online_message__6TLobbyFi
+  - get_online_message__Fi
   - get_serial_seed__23TAdSinglePlyChrSelectGCFv
   - get_serial_result__22TAdEnterSerialAccessGCFv
   - get_serial_text__22TAdEnterSerialAccessGCFP7TObject18serial_entry_field
@@ -6348,9 +6348,9 @@ force_active:
   - handle_message__19TObjEneEpsilonGuardFl
   - update_init_state__16TObjEneRe7BeruraFl
   - leave_if_card_unusable__20TAdSystemFileCheckGCFv
-  - handle_msg_type1__6TLobbyFl
-  - handle_msg_type1_for_idle_slots__6TLobbyFv
-  - handle_msg_type2__6TLobbyFl
+  - load_quest_object_sets__Fl
+  - load_quest_object_sets_of_quest_floors__Fv
+  - load_quest_enemy_sets__Fl
   - handle_number_input__21TShopDeleteItemWindowFv
   - handle_open__19TWindowMenuIconLineFv
   - handle_pad_transfer_done
@@ -6539,7 +6539,7 @@ force_active:
   - init_enemy__17TObjEneDf2BringerFv
   - init_enemy__18TObjEneRe4SorcererFv
   - __ct__16TItemWpnUmbrellaFP7TObjectP9TItemData
-  - init_floor_encounter_sections__6TLobbyFv
+  - init_floor_encounter_sections__Fv
   - __ct__19PlayerHandParticlesFv
   - init_follow_target__10TNpcPlayerFv
   - init_fresh_character_slot__Fl
@@ -6554,7 +6554,7 @@ force_active:
   - init_help_texts__15TWindowHelpItemFv
   - init_hp_and_state__11TBoss6Type1Fv
   - init_hp_state__11TBoss6Type1Fv
-  - init_id_tables__6TLobbyFv
+  - init_set_drop_ids__Fv
   - init_instance__13TObjEneMorfosFv
   - __ct__9TTecZaruaFP8TObjBaseP3VecP3Vecl
   - __ct__20EquippedWeaponAndMagFv
@@ -6616,7 +6616,7 @@ force_active:
   - __ct__14TDrawableModelFv
   - init_plate_rects__20TAdChrSelMovePlateGCFv
   - init__16PlayerScaleStateFv
-  - init_player_window_effect__6TLobbyFv
+  - init_player_window_effect__Fv
   - __ct__14TItemWpnTessenFP7TObjectP9TItemData
   - init_positions__10TEndingPicFv
   - init_proto1_adx__14TBoss6PlotFalzFv
@@ -6817,7 +6817,7 @@ force_active:
   - is_target_unobstructed__10TObjActionFPC3Vec
   - is_valid_battle_param_index__Fl
   - get_gender__19TPlyMotionCtrlLobbyFl
-  - is_value_out_of_range__6TLobbyFl
+  - is_challenge_4p_time_out_of_range__Fl
   - is_visible__14TBoss7CrawfishFv
   - is_visible__10TFadeInOutFv
   - clear_attack_history__19TBoss1DragonEffTailFv
@@ -8175,7 +8175,7 @@ force_active:
   - panarms_atk_zero_vec
   - parse_action_packet__11TBoss6Type2FP22OlgaFlowType2ActionMsg
   - parse_aix_header
-  - parse_color_code__6TLobbyFPc
+  - parse_color_code__FPc
   - parse_hex_string__FPc
   - parse_message_tag__Fv
   - parse_message_text__12TShopMessageFPCcPc
@@ -8650,7 +8650,7 @@ force_active:
   - process_key_input__19TWindowKeyBoardHardFUc
   - process_keyboard_input__17TObjItemNameEntryFv
   - draw_door__18TObjCityDoor_LobbyFv
-  - process_trade_target__10TObjPlayerFP9TItemData
+  - process_trade_target__16TObjEndingPlayerFP9TItemData
   - profanity_word_table
   - project_step_to_ground__14TObjEneIllGillFl
   - project_to_screen__13TObjTombstoneCFP10NJS_POINT2PC3Vec
@@ -8736,7 +8736,7 @@ force_active:
   - read_be_u16__Fv
   - read_be_u32__Fv
   - read_byte__12TShopMessageFv
-  - read_byte_advance__6TLobbyFv
+  - read_byte_advance__Fv
   - read_data_sync__FP10AdxfHandlelPv
   - read_file_header__FPUcP13GvmFileHeader
   - read_into_buffer__FPvl
@@ -8745,7 +8745,7 @@ force_active:
   - read_u16_le__Fv
   - read_u32_le__Fv
   - rebuildTechniqueList__19TWindowSubTechniqueFP11TWindowMenul
-  - rebuild_all__6TLobbyFPUc
+  - load_quest_floor_data__FPUc
   - rebuild_area_keep_players__Fv
   - rebuild_item_list__18TShopGetItemWindowFv
   - rebuild_parts__15TBoss3VoloptP02Fv
@@ -9328,7 +9328,7 @@ force_active:
   - render_status__18TAdMultiPlayerNoGCFv
   - render__20TWindowItemParamItemFP17WindowDrawContext
   - render__17TWindowItemStringFP17WindowDrawContext
-  - render_tree__10TObjPlayerFP10NJS_OBJECT
+  - render_tree__FP10NJS_OBJECT
   - render_ui__9TMainTaskFv
   - render_with_fade__13TBoss5GryphonFl
   - render_with_state_debug__17TObjEneBm3FlyNestFv
@@ -9375,7 +9375,7 @@ force_active:
   - start_kafun_attack__16TObjEneMerillLiaFv
   - reset_active_state__18TObjEneBalClawClawFv
   - reset_all_tech_slots__20PlayerTechniqueStateFv
-  - abort_area_load__6TLobbyFv
+  - abort_area_load__Fv
   - reset_and_recreate__14TBoss6PlotFalzFv
   - reset__11BmlResourceFv
   - reset_by_door__18TObjLazerFenceNormFv
@@ -9451,7 +9451,7 @@ force_active:
   - restore_effect_values__11TBoss6Type2Fv
   - restore_target_player_state__11TBoss6Type2Fv
   - resume_challenge_result_processing__FP18TChallenge4PResult
-  - retire_lobby_player__6TLobbyFii
+  - retire_lobby_player__Fii
   - retry_selection_value_table
   - return_to_city_after_defeat__FP7TObject
   - revival_particle_table
@@ -9478,7 +9478,7 @@ force_active:
   - route_around_object__10TNpcPlayerFP3Vec
   - run_active_state__18TObjEneBalClawClawFv
   - __ct__21EquippedItemDrawQueueFv
-  - run_confirm_message_loop__15TObjBoss2TunnelFv
+  - run_snapshot_confirm_message_loop__Fv
   - run_default_state__13TBoss5GryphonFv
   - run_demo_task__16TObjEneNanoDragoFv
   - run_floor_cleanup_callbacks__Fi
@@ -9486,7 +9486,7 @@ force_active:
   - run_freeze_state__16TBoss3VoloptCoreFv
   - circling_state__16TObjEneBm5GibonUFl
   - run_online_quest_frame__Fv
-  - run_lobby_load_tables__6TLobbyFv
+  - run_area_load_tables__Fv
   - run_online_non_quest_frame__Fv
   - run_offline_area_transfer__Fv
   - run_offline_game_frame__Fv
@@ -10086,9 +10086,9 @@ force_active:
   - select_target_in_view__13TObjEneMorfosFv
   - send_45_and_close_windows__18TObjChallengeRetryFv
   - send__24G_DragonBossActions_6x12Fv
-  - send_6x6E_sync_game_state__6TLobbyFi
+  - send_6x6E_sync_game_state__Fi
   - send_6x6F_quest_flags__Fl
-  - send_6x70_player_data__6TLobbyFi
+  - send_6x70_player_data__Fi
   - send_6x7D_battle_rematch__17TPlayerBattleCtrlFv
   - send_6x9C_enemy_low_game_flags__9TObjEnemyFl
   - send__18G_BuyShopItem_6x5EFv
@@ -10104,7 +10104,7 @@ force_active:
   - send_action_packet_if_idle__11TBoss6Type2FlP14Boss6GridBytes
   - send_and_handle_6x75__FP28G_UpdateQuestFlag_V3_BB_6x75
   - send_attack_code__11TBoss4Type2FlUs
-  - send_battle_timed_event__6TLobbyFPv
+  - send_battle_timed_event__17TPlayerBattleCtrlFv
   - send_buy_shop_item__FP9TItemDataUs
   - send_cmd_6A__12TObjWarpBossFUs
   - send_drop_stacked_item__FP9TItemDataUsPf
@@ -10384,7 +10384,7 @@ force_active:
   - show_fee_prompt__22TMedicalCenterSequenceFv
   - show_guide_button__12TAdDialingGCFv
   - show_intro_text__19TPlayerBattleCtrl4PFv
-  - show_message_and_wait__15TObjBoss2TunnelFl
+  - show_snapshot_message_and_wait__Fl
   - show_part__9TObjLukerFUs
   - show_online_message__6TLobbyFi
   - show_status_message__22TQuestVmDownLoadServerFPCcl
@@ -11204,7 +11204,7 @@ force_active:
   - update_all_parts__9TBoss6MagFv
   - collect_hit_targets__13TPhotonFarllaFv
   - update_and_destroy__20TPhotonBlastSequenceFv
-  - update_and_reset__6TLobbyFPUc
+  - reload_quest_floor_sets__FPUc
   - update_angle__13TObjEneMe1GeeFv
   - update_angle__17TObjEneMe1CanadinFv
   - update_anim__8TObjDoorFv
@@ -11644,7 +11644,7 @@ force_active:
   - update_play_time__23TAdSinglePlyChrSelectGCFv
   - update_state__17TPlayerBattleCtrlFv
   - update_player_hp_ratios__13TObjWarnChimeFv
-  - update_player_window__6TLobbyFv
+  - update_player_window__Fv
   - update_plot_timer__14TBoss6PlotFalzFv
   - update_pose_smoothing__11TCameraCtrlFv
   - update_position__11TAdRicoRingFv

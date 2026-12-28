@@ -88,8 +88,8 @@ int get_object_type(int a0) {
     return floor_enemy_set_counts[a0];
 }
 
-s32 TLobby::load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size) {
-    if (load_floor_enemy_group_entries(floor, rows, byte_size) == 1) {
+s32 load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size) {
+    if (TSetManager::load_floor_enemy_group_entries(floor, rows, byte_size) == 1) {
         floor_object_set_counts[floor] = byte_size / sizeof(FloorObjectSetRow);
         return 1;
     }
@@ -97,7 +97,7 @@ s32 TLobby::load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte
     return 0;
 }
 
-s32 TLobby::init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size) {
+s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size) {
     if (init_quest_floor_enemies(floor, source, size) == 1) {
         floor_enemy_set_counts[floor] = size / sizeof(EnemySetRecord);
         return 1;
@@ -317,12 +317,12 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
         r->flags = 0;
     }
     assign_object_ids((FloorObjectSetRow *)map_set_file_buffer, n, area);
-    TLobby::load_object_set_entries(floor, (FloorObjectSetRow *)map_set_file_buffer, len);
+    load_object_set_entries(floor, (FloorObjectSetRow *)map_set_file_buffer, len);
     return 1;
 }
 
-int TLobby::init_sub_state() {
-    return clear_record_flags_b();
+int clear_set_record_flags_b() {
+    return TSetManager::clear_record_flags_b();
 }
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
@@ -374,12 +374,12 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
         p->flags = 0;
     }
     reserve_enemy_set_actor_ids((EnemySetRecord *)map_set_file_buffer, count, area);
-    TLobby::init_floor_enemy_count(floor, (EnemySetRecord *)map_set_file_buffer, size);
+    init_floor_enemy_count(floor, (EnemySetRecord *)map_set_file_buffer, size);
     return 1;
 }
 
-int TLobby::rebuild_entry() {
-    return clear_record_flags_a();
+int clear_set_record_flags_a() {
+    return TSetManager::clear_record_flags_a();
 }
 
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
@@ -463,7 +463,7 @@ s32 load_object_set_file(s32 idx, const char *filename) {
     }
     area = get_floor_area(idx);
     assign_object_ids((FloorObjectSetRow *)map_set_file_buffer, n, area);
-    TLobby::load_object_set_entries(idx, (FloorObjectSetRow *)map_set_file_buffer, size);
+    load_object_set_entries(idx, (FloorObjectSetRow *)map_set_file_buffer, size);
     return 1;
 }
 
@@ -490,13 +490,13 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     }
     floor = get_floor_area(idx);
     reserve_enemy_set_actor_ids((EnemySetRecord *)map_set_file_buffer, n, floor);
-    TLobby::init_floor_enemy_count(idx, (EnemySetRecord *)map_set_file_buffer, size);
+    init_floor_enemy_count(idx, (EnemySetRecord *)map_set_file_buffer, size);
     return 1;
 }
 
 void init_sub_objects() {
-    TLobby::init_sub_state();
-    TLobby::rebuild_entry();
+    clear_set_record_flags_b();
+    clear_set_record_flags_a();
 }
 
 void load_floor_object_set(s32 player) {

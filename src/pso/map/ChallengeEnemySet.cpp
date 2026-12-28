@@ -107,14 +107,14 @@ void init_item_drop_rng(void) {
     challenge_event_shuffle = table;
 }
 
-void TLobby::free_boss4rock() {
+void free_challenge_event_shuffle() {
     destroy_event_shuffle_table(challenge_event_shuffle, 1);
     challenge_event_shuffle = NULL;
     delete item_drop_rng;
     item_drop_rng = 0;
 }
 
-void TLobby::init_buffers(int id, QuestChunkHeader *chunks) {
+void init_challenge_enemy_set_buffers(int id, QuestChunkHeader *chunks) {
     QuestChunkHeader *items;
 
     challenge_event_source = (u8 *)find_header_by_id(chunks, id);
@@ -174,11 +174,11 @@ void build_challenge_enemy_set(s32 floor) {
     for (eventIndex = 0; eventIndex < input.eventCount; ++eventIndex) {
         event = *nextEvent;
         event.swap_endian();
-        waves = TLobby::clamp_min_drop(1, event.maxWaves + 1);
+        waves = item_drop_rng_at_least(1, event.maxWaves + 1);
         wave = event.wave;
         id = event.id;
         while (waves-- > 0) {
-            enemies = TLobby::clamp_min_drop(event.minEnemies, event.maxEnemies + 1);
+            enemies = item_drop_rng_at_least(event.minEnemies, event.maxEnemies + 1);
             select_event_shuffle_table(event.room);
             while (enemies-- > 0) {
                 u8 *placement = challenge_enemy_buffer + enemyOffset;
@@ -198,7 +198,7 @@ void build_challenge_enemy_set(s32 floor) {
                 challenge_event_buffer[challenge_event_count].room = event.room;
                 challenge_event_buffer[challenge_event_count].wave = wave;
                 challenge_event_buffer[challenge_event_count].delay_ticks =
-                    TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
+                    item_drop_rng_at_least(event.minDelay, event.maxDelay + 1);
                 challenge_event_buffer[challenge_event_count].action_offset = commandSize + challenge_action_size;
 
                 // When this wave ends, its action stream triggers the next event.
@@ -224,7 +224,7 @@ void build_challenge_enemy_set(s32 floor) {
         challenge_event_buffer[challenge_event_count].room = event.room;
         challenge_event_buffer[challenge_event_count].wave = wave;
         challenge_event_buffer[challenge_event_count].delay_ticks =
-            TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
+            item_drop_rng_at_least(event.minDelay, event.maxDelay + 1);
         ++nextEvent;
         challenge_event_buffer[challenge_event_count].action_offset = event.commandOffset;
         ++challenge_event_count;
@@ -233,8 +233,7 @@ void build_challenge_enemy_set(s32 floor) {
     if (enemyCount > 0) {
         area = get_floor_area(floor);
         reserve_enemy_set_actor_ids((EnemySetRecord *)challenge_enemy_buffer, enemyCount, area);
-        TLobby::init_floor_enemy_count(floor, (EnemySetRecord *)challenge_enemy_buffer,
-                                       enemyCount * sizeof(EnemySetRecord));
+        init_floor_enemy_count(floor, (EnemySetRecord *)challenge_enemy_buffer, enemyCount * sizeof(EnemySetRecord));
     }
 
     if (challenge_event_count > 0) {
@@ -267,7 +266,7 @@ void build_challenge_enemy_set(s32 floor) {
 }
 
 // A random value in [0, max) from the item drop RNG, raised to at least min.
-u32 TLobby::clamp_min_drop(u32 min, u32 max) {
+u32 item_drop_rng_at_least(u32 min, u32 max) {
     u32 value;
 
     value = item_drop_rng_below(item_drop_rng, max);
@@ -357,7 +356,7 @@ void lookup_item_data_record(EnemySetRecord *out, s32 key) {
         out->placement.parameters[4] = r.f[4];
         out->placement.variant = r.variant;
         out->placement.state = r.state;
-        out->placement.child_count = TLobby::clamp_min_drop(r.child_count_min, r.child_count_max + 1);
+        out->placement.child_count = item_drop_rng_at_least(r.child_count_min, r.child_count_max + 1);
     }
 }
 

@@ -20,7 +20,7 @@
 // 6x7C client_id asking every client to send its challenge records.
 enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };
 
-void TLobby::send_challenge_records(TChallenge *challenge) {
+void TChallenge::send_challenge_records() {
     G_SetChallengeRecords_V3_6x7C packet;
     packet.client_id = (s16)local_client_id;
     packet.records = get_character_save_record(0xFFFF)->challenge;
@@ -34,7 +34,7 @@ void send_own_challenge_records(void) {
         if (get_character_save_record(0xFFFF) != NULL) {
             own->records = get_character_save_record(0xFFFF)->challenge;
             if (challenge_task != NULL) {
-                TLobby::send_challenge_records(challenge_task);
+                challenge_task->send_challenge_records();
             }
         }
     }
@@ -59,7 +59,7 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
         return;
     }
     if (id == CHALLENGE_RECORDS_REQUEST_ALL) {
-        TLobby::send_challenge_records(challenge_task);
+        challenge_task->send_challenge_records();
         return;
     }
     if (id < 0 || id >= ARRAY_COUNT(challenge_mode_state.client_records)) {
@@ -67,7 +67,7 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     }
     rec = &challenge_mode_state.client_records[id];
     if (rec->present == 0) {
-        TLobby::send_challenge_records(challenge_task);
+        challenge_task->send_challenge_records();
     }
     rec->present = 1;
     rec->records = command->records;

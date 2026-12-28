@@ -41,7 +41,7 @@ void TObjNpcHFW00::free_resources() {
         texture_handle = NULL;
     }
     if (shared_resource_obj != NULL) {
-        TLobby::free_nodes_with_id(shared_resource_obj);
+        free_resource_files_with_root(shared_resource_obj);
         shared_resource_obj = NULL;
     }
 }

@@ -13,11 +13,11 @@
 
 s32 init_forest2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     TObjRainCtrl::create();
     debug_area_hook(0);
     if (is_split_screen()) {
@@ -33,5 +33,5 @@ void cleanup_forest2_area(void) {
     stop_audio_streams();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

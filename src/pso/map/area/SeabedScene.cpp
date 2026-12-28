@@ -20,14 +20,14 @@ s32 init_seabed_area() {
     floor_area area;
 
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
     if (!is_split_screen()) {
         new TEffMirror(tl_particlemodel);
     }
-    TLobby::create_tasks();
+    create_area_tasks();
     debug_area_hook(0);
     if (is_split_screen()) {
         play_area_music("w_b.adx");
@@ -53,5 +53,5 @@ void cleanup_seabed_area() {
     stop_audio_streams();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

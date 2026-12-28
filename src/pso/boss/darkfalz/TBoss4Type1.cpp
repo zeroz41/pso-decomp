@@ -178,7 +178,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out = TBoss4Type2::tenchu_furu_array;
     cnt = 0;
     if (is_split_screen()) {
-        cnt = TLobby::get_registered_player_count();
+        cnt = get_registered_player_count();
         if (cnt > 4) {
             cnt = 4;
         }
@@ -276,7 +276,7 @@ void apply_tenchu_hits(TObject *source) {
         }
         spot++;
     }
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (n = 0; n < count; n++) {
         player = TObjPlayer::get_player_data(n);
         hit = 0;
@@ -831,9 +831,9 @@ void TBoss4Type1::choose_next_attack() {
     s32 r;
     if (turn == 1) {
         if (hp <= half_hp) {
-            r = TBoss4Type2::pick_weighted_random(3, boss4_type1_low_hp_attack_weights, boss4_type1_low_hp_attacks);
+            r = pick_weighted_random(3, boss4_type1_low_hp_attack_weights, boss4_type1_low_hp_attacks);
         } else {
-            r = TBoss4Type2::pick_weighted_random(2, boss4_type1_attack_weights, boss4_type1_attacks);
+            r = pick_weighted_random(2, boss4_type1_attack_weights, boss4_type1_attacks);
         }
         switch (r) {
         case STATE_BEAM_L:

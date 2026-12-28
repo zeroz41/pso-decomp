@@ -14,7 +14,7 @@
 // Quest and door state accessors, defined here and compiled only by OfflineGameScene.cpp, which includes this
 // before reset_quest_state.
 
-void TLobby::reset_door_state() {
+void clear_switch_doors_force_closed() {
     switch_doors_force_closed = 0;
 }
 
@@ -22,11 +22,11 @@ void TObjDoor::reset_instance() {
     door_masterkey_on = 0;
 }
 
-void TLobby::set_cleanup_flag() {
+void enable_quest_warp() {
     quest_warp_enabled = 1;
 }
 
-void TLobby::restore_warp_dest_floor() {
+void restore_warp_dest_floor() {
     warp_dest_floor_overridden = 0;
 }
 

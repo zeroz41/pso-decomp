@@ -49,7 +49,7 @@ void TObjNpcARM00::free_resources() {
         texture_list = NULL;
     }
     if (model_resource != NULL) {
-        TLobby::free_nodes_with_id(model_resource);
+        free_resource_files_with_root(model_resource);
         model_resource = NULL;
     }
 }

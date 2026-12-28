@@ -17,11 +17,11 @@
 
 s32 init_spaceship_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (get_current_floor_area()) {
         case AREA_VR_SPACESHIP_BETA:
@@ -42,5 +42,5 @@ void cleanup_spaceship_area(void) {
     stop_audio_streams();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

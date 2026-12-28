@@ -674,7 +674,7 @@ PlayerLevelTableRow *get_ply_level_table_row(s8 cls, s32 level) {
 }
 
 void free_ply_level_tbl() {
-    TLobby::free_nodes_with_id(ply_level_table);
+    free_resource_files_with_root(ply_level_table);
 }
 
 void load_ply_level_tbl(void) {

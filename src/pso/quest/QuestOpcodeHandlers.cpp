@@ -1130,11 +1130,11 @@ void override_warp_dest_floor(void) {
     warp_dest_floor_overridden = 1;
 }
 
-void TLobby::set_area_total(int a0) {
+void set_area_total(int a0) {
     area_total = a0;
 }
 
-void TLobby::set_lobby_id(int a0) {
+void set_lobby_id(int a0) {
     current_lobby_id = a0;
 }
 
@@ -1162,11 +1162,11 @@ void clear_lobby_count(void) {
     lobby_count_value = 0;
 }
 
-int TLobby::get_lobby_count() {
+int get_lobby_count() {
     return lobby_count_value;
 }
 
-int TLobby::is_warning_aram_load_done() {
+int is_warning_aram_load_done() {
     return warning_aram_load_done_flag;
 }
 
@@ -1283,13 +1283,13 @@ s32 TObjPlayer::is_in_freeze_state() {
     return test_action_mask(PLAYER_ACTION_MASK_FREEZE);
 }
 
-void TLobby::free_luker_object() {
+void suspend_quest_mission_manager() {
     if (quest_mission_manager != NULL) {
         quest_mission_manager->suspend_update();
     }
 }
 
-void TLobby::clear_quest_vm_flag() {
+void clear_quest_vm_flag() {
     if (quest_mission_manager != NULL) {
         quest_mission_manager->clear_update_suspension();
     }
@@ -1977,8 +1977,8 @@ void qst_op_mes(void) {
         TWindowCtrl::set_window_id((u16)speaker);
         qst_suspend_reason = QST_WAIT_MESSAGE;
     } else {
-        first = TLobby::get_registered_player_count();
-        end = first + TLobby::get_lobby_flag();
+        first = get_registered_player_count();
+        end = first + get_entity_table_count();
         for (i = first; i < end; i++) {
             actor = TObjPlayer::get_player_data(i);
             if (actor != NULL) {
@@ -2030,7 +2030,7 @@ void qst_op_select(void) {
 }
 
 void qst_op_fadein(void) {
-    TLobby::set_fade_params(NULL);
+    begin_fade_in_from_black(NULL);
     qst_suspend_reason = QST_WAIT_FADE;
 }
 
@@ -2117,8 +2117,8 @@ void qst_op_mend(void) {
         TWindowCtrl::close_windows_by_flags(id);
         return;
     }
-    start = TLobby::get_registered_player_count();
-    end = start + TLobby::get_lobby_flag();
+    start = get_registered_player_count();
+    end = start + get_entity_table_count();
     for (i = start; i < end; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL) {
@@ -2148,9 +2148,9 @@ void qst_op_winend(void) {
 }
 
 void qst_op_apc_crt(void) {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create((u16)qst_args[0].i, qst_args[1].i);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_param() {
@@ -2208,9 +2208,9 @@ void qst_op_apc_param() {
 void qst_op_apc_crtpk(void) {
     s32 a = qst_args[0].i;
     s32 b = qst_args[1].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create_pk(a & 0xFFFF, 1, b);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crppk(u8 regs) {
@@ -2229,9 +2229,9 @@ void qst_op_apc_crppk(u8 regs) {
     a = qst_registers[i++].i;
     b = qst_registers[i++].i;
     c = qst_registers[i].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create_pk_at(a, c, b, &v, angle);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crptalk(u8 first) {
@@ -2248,7 +2248,7 @@ void qst_op_apc_crptalk(u8 first) {
     heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     player = new TObjPlayer(tl_03, 3, 6, load_npc_player_template(appearance));
     if (player != NULL) {
         player->control_state = CONTROL_STATE_SCRIPT;
@@ -2260,7 +2260,7 @@ void qst_op_apc_crptalk(u8 first) {
             set_player_quest_control_flag(player);
         }
     }
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crptalk_id(u8 first) {
@@ -2279,7 +2279,7 @@ void qst_op_apc_crptalk_id(u8 first) {
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     slot = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     player = new TObjPlayer(tl_03, slot, 6, load_npc_player_template(appearance));
     if (player != NULL) {
         player->control_state = CONTROL_STATE_SCRIPT;
@@ -2291,7 +2291,7 @@ void qst_op_apc_crptalk_id(u8 first) {
             set_player_quest_control_flag(player);
         }
     }
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crp(u8 first) {
@@ -2307,9 +2307,9 @@ void qst_op_apc_crp(u8 first) {
     heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     create_default_companion(leader, appearance, &pos, heading);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crp_id(u8 first) {
@@ -2327,9 +2327,9 @@ void qst_op_apc_crp_id(u8 first) {
     leader = qst_registers[i++].i;
     slot = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     create_companion(leader, slot, appearance, &pos, heading);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_stop(void) {
@@ -2850,15 +2850,15 @@ void qst_op_apc_lang() {
 }
 
 void qst_op_load_pvr() {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     load_memcard_file();
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_load_midi() {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     load_midi_stub();
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_lang_clean() {
@@ -3204,7 +3204,7 @@ void qst_op_masterkey_on() {
 }
 
 void qst_op_masterkey_off() {
-    TLobby::reset_door_state();
+    clear_switch_doors_force_closed();
     TObjDoor::reset_instance();
 }
 
@@ -3397,7 +3397,7 @@ void qst_op_start_setevt() {
 }
 
 void qst_op_warp_on(void) {
-    TLobby::set_cleanup_flag();
+    enable_quest_warp();
 }
 
 void qst_op_warp_off() {
@@ -3952,11 +3952,11 @@ void qst_op_ba_set_meseta_drop_mode(void) {
 }
 
 void qst_op_set_area_total() {
-    TLobby::set_area_total(qst_args[0].i);
+    set_area_total(qst_args[0].i);
 }
 
 void qst_op_set_current_area_number(void) {
-    TLobby::set_lobby_id(qst_args[0].i);
+    set_lobby_id(qst_args[0].i);
 }
 
 void qst_op_override_warp_dest_floor() {
@@ -3964,7 +3964,7 @@ void qst_op_override_warp_dest_floor() {
 }
 
 void qst_op_restore_warp_dest_floor(void) {
-    TLobby::restore_warp_dest_floor();
+    restore_warp_dest_floor();
 }
 
 void qst_op_set_ult_map() {
@@ -4960,7 +4960,7 @@ void qst_op_get_cmode_prize_rank(u8 reg) {
 }
 
 void qst_op_get_number_of_players2(u8 a0) {
-    qst_registers[a0].i = TLobby::get_registered_player_count();
+    qst_registers[a0].i = get_registered_player_count();
 }
 
 void qst_op_party_has_name(u8 reg) {
@@ -5091,11 +5091,11 @@ void qst_op_file_dl_req(void) {
 }
 
 void qst_op_get_dl_status(u8 reg) {
-    if (TLobby::get_lobby_count() != 0) {
+    if (get_lobby_count() != 0) {
         qst_registers[reg].i = 0;
         return;
     }
-    if (TLobby::is_warning_aram_load_done()) {
+    if (is_warning_aram_load_done()) {
         qst_registers[reg].i = 2;
         return;
     }
@@ -5146,7 +5146,7 @@ void qst_op_qexit() {
 }
 
 static void end_quest(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }
@@ -5952,10 +5952,10 @@ void qst_op_get_players_present(u8 out) {
 
 void qst_op_prepare_gba_rom_from_disk(void) {
     const char *filename = reinterpret_cast<const char *>(qst_args[0].i);
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     gba_download_load_file(filename);
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_open_pack_select() {
@@ -6031,8 +6031,8 @@ void qst_op_chat_bubble(void) {
         TWindowCtrl::set_window_id(id);
         return;
     }
-    start = TLobby::get_registered_player_count();
-    end = start + TLobby::get_lobby_flag();
+    start = get_registered_player_count();
+    end = start + get_entity_table_count();
     for (i = start; i < end; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL) {
@@ -6264,7 +6264,7 @@ void append_string(const char *s) {
     quest_string_append_cursor += len;
 }
 
-s8 TLobby::read_byte_advance() {
+s8 read_byte_advance() {
     s8 *cursor;
 
     cursor = quest_script_read_ptr;
@@ -6301,13 +6301,13 @@ void append_episode_progress_string(void) {
     append_string(buf);
 }
 
-void TLobby::append_int_param(s32 reg) {
+void append_int_param(s32 reg) {
     char buf[64];
     sprintf(buf, "%d", qst_registers[reg].i);
     append_string(buf);
 }
 
-void TLobby::append_float_value(s32 reg) {
+void append_float_value(s32 reg) {
     char buf[64];
     sprintf(buf, "%f", qst_registers[reg].f);
     append_string(buf);
@@ -6354,7 +6354,7 @@ s32 parse_f_index(const char *a0) {
     return -1;
 }
 
-s32 TLobby::parse_color_code(char *s) {
+s32 parse_color_code(char *s) {
     s32 v;
     v = -1;
     sscanf(s, "color %d", &v);
@@ -6364,7 +6364,7 @@ s32 TLobby::parse_color_code(char *s) {
     return -1;
 }
 
-void TLobby::append_color_code(s32 color) {
+void append_color_code(s32 color) {
     char buf[64];
     sprintf(buf, "\tC%d", color);
     append_string(buf);
@@ -6419,20 +6419,20 @@ void parse_message_tag() {
     s32 idx;
     s8 c;
     for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
-        c = TLobby::read_byte_advance();
+        c = read_byte_advance();
         switch (c) {
         case '>':
             buf[i] = 0;
             if ((idx = parse_r_index(buf)) != -1) {
-                TLobby::append_int_param(idx);
+                append_int_param(idx);
                 return;
             }
             if ((idx = parse_f_index(buf)) != -1) {
-                TLobby::append_float_value(idx);
+                append_float_value(idx);
                 return;
             }
-            if ((idx = TLobby::parse_color_code(buf)) != -1) {
-                TLobby::append_color_code(idx);
+            if ((idx = parse_color_code(buf)) != -1) {
+                append_color_code(idx);
                 return;
             }
             for (i = 0; i < ARRAY_COUNT(tbl.e); i++) {
@@ -6451,7 +6451,7 @@ void parse_message_tag() {
 char *expand_message_substitutions(u8 *source, char *result) {
     begin_message_substitution(source, result);
     while (!is_message_source_exhausted()) {
-        s8 c = TLobby::read_byte_advance();
+        s8 c = read_byte_advance();
         switch (c) {
         case '<':
             parse_message_tag();

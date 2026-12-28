@@ -20,7 +20,7 @@ s32 GuildCardRecord::get_serial() const {
     return serial;
 }
 
-int TLobby::get_com_card_data() {
+int get_com_card_data() {
     return com_card_entry_count;
 }
 
@@ -36,7 +36,7 @@ void set_short_mail_flag_bit2(void) {
     short_mail_flags |= 4;
 }
 
-void TLobby::clear_flag_bit2() {
+void clear_short_mail_flag_4() {
     short_mail_flags &= ~4;
 }
 

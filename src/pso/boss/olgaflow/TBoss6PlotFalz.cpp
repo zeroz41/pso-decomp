@@ -614,7 +614,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     s32 i;
     TObjPlayer *p;
     f32 d;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (is_in_olga_flow_area(p) && p->is_locally_controlled()) {

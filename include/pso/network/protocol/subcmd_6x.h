@@ -860,7 +860,7 @@ struct G_MedicalCenterReviveAllPlayers_6x32 : G_ClientIDHeader {
 LAYOUT_ASSERT(G_MedicalCenterReviveAllPlayers_6x32Size, sizeof(G_MedicalCenterReviveAllPlayers_6x32) == 0x4);
 
 // 6xA6: Changes a trade proposal between two players. Sent by send_trade_proposal_modify,
-// cancel_trade_for_member_out_of_range, send_trade_busy_reply, TLobby::send_modify_trade_proposal
+// cancel_trade_for_member_out_of_range, send_trade_busy_reply, send_modify_trade_proposal
 // and 2 more; received by handle_6xA6_modify_trade_proposal. Size checked:
 // build_6xA6_modify_trade_proposal sets the header size to 4 words.
 struct G_ModifyTradeProposal_6xA6 : G_ClientIDHeader {
@@ -1182,7 +1182,7 @@ struct G_SetChallengeRecordsBase_6x7C : G_ClientIDHeader {
 };
 
 // 6x7C: A player's challenge mode records. Sent by TChallenge::send_6x7c_request_all_records and
-// TLobby::send_challenge_records; received by handle_6x7C_set_challenge_records. Size checked: its
+// TChallenge::send_challenge_records; received by handle_6x7C_set_challenge_records. Size checked: its
 // constructor sets the header size to 66 words.
 struct G_SetChallengeRecords_V3_6x7C : G_SetChallengeRecordsBase_6x7C {
     ChallengeRecord records;
@@ -1547,8 +1547,8 @@ LAYOUT_ASSERT(G_SymbolChat_6x07Size, sizeof(G_SymbolChat_6x07) == 0x44);
 
 // 6x6B/6x6C/6x6D/6x6E: The game state sent to a joining player, LZ-compressed: enemies (6B), objects (6C),
 // floor items (6D) and floor and switch flags (6E). The subcommand header's size is 0 and total_size holds
-// the whole packet's size in bytes; the compressed data follows it. Sent by TLobby::send_cmd_6B,
-// TLobby::send_compressed_packet_6c, TLobby::send_6x6D_item_state and TLobby::send_6x6E_sync_game_state;
+// the whole packet's size in bytes; the compressed data follows it. Sent by send_cmd_6B,
+// send_compressed_packet_6c, send_6x6D_item_state and send_6x6E_sync_game_state;
 // received by handle_6x6B_sync_game_state through handle_6x6E_sync_game_state. Used by our code; the data
 // starts at offset 8, and Lzss::decode takes its length from the LZSS header there, not from total_size.
 struct CompressedSyncPacket : G_UnusedHeader {
@@ -1565,7 +1565,7 @@ enum CompressedSyncBufferSize { SYNC_BUFFER_SIZE = 0x8000 };
 enum FlagSyncBufferSize { FLAG_SYNC_BUFFER_SIZE = 0x4000 };
 
 // 6x6D: The item state sent to a joining player, after decompression: written by
-// write_sync_item_state (TLobby::send_6x6D_item_state compresses it) and read by
+// write_sync_item_state (send_6x6D_item_state compresses it) and read by
 // G_SyncItemState_6x6D_Decompressed::apply (handle_6x6D_sync_game_state). Used by our code; its
 // size is 0x8C bytes plus 0x24 per floor item.
 struct G_SyncItemState_6x6D_Decompressed {
@@ -1595,7 +1595,7 @@ struct G_SyncQuestRegister_6x77 : G_ClientIDHeader {
 LAYOUT_ASSERT(G_SyncQuestRegister_6x77Size, sizeof(G_SyncQuestRegister_6x77) == 0xC);
 
 // 6x6E after decompression: carried as GameStateSyncScratch (pso/map/FloorPopulation.h), written by
-// TLobby::send_6x6E_sync_game_state and read by handle_6x6E_sync_game_state.
+// send_6x6E_sync_game_state and read by handle_6x6E_sync_game_state.
 
 // 6x3D: A target id. Our dispatch table has no handler for it. Layout from newserv, not used by
 // our code yet.
@@ -1657,7 +1657,7 @@ struct G_MoveLobbyChair_6xB0 : G_ClientIDHeader {
 LAYOUT_ASSERT(G_MoveLobbyChair_6xB0Size, sizeof(G_MoveLobbyChair_6xB0) == 0x8);
 
 // 6x71: Lets other players join the game again. Received by handle_6x71_unblock_game_join. Layout
-// from newserv. Size checked: TLobby::send_6x71_to_player sets the header size to 1 word.
+// from newserv. Size checked: send_6x71_to_player sets the header size to 1 word.
 struct G_UnblockGameJoin_6x71 {
     struct G_UnusedHeader header;
 };

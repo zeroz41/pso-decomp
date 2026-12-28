@@ -434,7 +434,7 @@ s32 TObjEneMorfos::select_target_in_view() {
     cosLim = cos_table_lookup(ANGLE_DEGREES(15));
     dx = sin_table_lookup(rotation.y);
     dz = cos_table_lookup(rotation.y);
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (!is_alive(p)) {
@@ -923,7 +923,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case ROTATING_PROJECTILE_BURST_STEP_SPIN: {
             old = rotation.y;
             rotation.y += morfos_battle_movement_params->attack_turn_step;
-            n = TLobby::get_registered_player_count();
+            n = get_registered_player_count();
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (is_alive(pl)) {

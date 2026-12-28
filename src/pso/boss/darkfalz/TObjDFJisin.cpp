@@ -615,7 +615,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     }
     hit.kind = ATTACK_KIND_SLOW;
     hit.power = 0.0f;
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
             !(p->appearance.classFlags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {

@@ -41,11 +41,11 @@ inline void GameStateSyncScratch::bswap() {
     bswap_16(&switch_table_size);
 }
 
-s32 TLobby::is_choice_search_disabled(s32 client_id) {
+s32 is_choice_search_disabled(s32 client_id) {
     return test_card_flag(client_id, 0x40000);
 }
 
-void TLobby::bswap_player_data(PlayerSyncRecord *record) {
+void bswap_player_data(PlayerSyncRecord *record) {
     s32 i;
     bswap_16(&record->client_id);
     bswap_16((u16 *)&record->room_id);
@@ -84,7 +84,7 @@ inline void InventoryItemList::bswap() {
     }
 }
 
-void TLobby::set_player_count(int a0) {
+void set_lobby_player_count(int a0) {
     lobby_player_count = a0;
 }
 
@@ -99,14 +99,14 @@ inline void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
 }
 
 void bswap_extended_subcommand_header(extended_game_command_header *header) {
-    TLobby::bswap_header_fields(header);
+    bswap_header_fields(header);
 }
 
-inline void TLobby::bswap_header_fields(extended_game_command_header *header) {
+inline void bswap_header_fields(extended_game_command_header *header) {
     header->bswap();
 }
 
-inline void TLobby::bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) {
+inline void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) {
     bswap_client_id_header(packet);
     packet->send_to_client(client_id);
 }
@@ -116,7 +116,7 @@ inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
     packet->size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
 
-inline void TLobby::send_packet_60(G_ResumeGame_6x72 *packet) {
+inline void send_packet_60(G_ResumeGame_6x72 *packet) {
     bswap_client_id_header(packet);
     send_subcommand(packet);
 }
@@ -312,7 +312,7 @@ char *get_access_key_input_buffer(void) {
     return TAdEnterSerialAccessGC::access_key_input_buffer;
 }
 
-inline char *TLobby::init_serial_access() {
+inline char *get_serial_number_string() {
     return TAdEnterSerialAccessGC::hex_to_decimal_string(get_raw_serial_input_buffer());
 }
 

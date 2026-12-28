@@ -53,7 +53,7 @@ void load_effect_resources() {
 
 void free_effect_resources() {
     release_texture_list(effect_texture_file.texlist);
-    TLobby::free_nodes_with_id(effect_rel);
+    free_resource_files_with_root(effect_rel);
     effect_rel = NULL;
 }
 

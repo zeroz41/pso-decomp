@@ -1069,7 +1069,7 @@ s32 calc_price_of(TItemData *data) {
     return 0;
 }
 
-s32 TShopEquipmentSellWindow::get_item_data_value(TItem *item) {
+s32 get_item_data_value(TItem *item) {
     TItemData data;
 
     if (item != NULL) {

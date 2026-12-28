@@ -108,10 +108,10 @@ NJS_OBJECT *debug_cylinder_object = &debug_chunk_a_object;
 LAYOUT_ASSERT(ScreenSnapshot_size, sizeof(ScreenSnapshot) == 0x1818C);
 
 u8 boss2_tunnel_state_flag;
-u16 TObjBoss2Tunnel::snapshot_state;
+u16 ScreenSnapshotCard::snapshot_state;
 ScreenSnapshot *boss2_tunnel_snapshot_buffer;
-void *TObjBoss2Tunnel::snapshot_buffer;
-s32 TObjBoss2Tunnel::snapshot_file_corrupt;
+void *ScreenSnapshotCard::snapshot_buffer;
+s32 ScreenSnapshotCard::snapshot_file_corrupt;
 
 // The snapshot's memory card file: name, comment and icon; screen.bin is the same capture on disc.
 const char snapshot_card_filename[32] = "PSO_SCREEN";
@@ -230,7 +230,7 @@ void rotate_vec_xz(const Vec *in, Vec *out, s32 angle) {
     out->x = __fmadds(sin_a, z0, cos_a * x0);
 }
 
-f32 TObjBoss2Tunnel::calc_scaled_value(s32 angle, f32 length) {
+f32 calc_scaled_value(s32 angle, f32 length) {
     return (0.5f * length) / sin_table_lookup(angle / 2);
 }
 
@@ -267,7 +267,7 @@ s32 count_visible_nodes(NJS_OBJECT *node) {
     return count;
 }
 
-s32 TObjBoss2Tunnel::turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit) {
+s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit) {
     target = angle_diff_s16(angle, target);
     if (target > limit) {
         target = limit;
@@ -293,7 +293,7 @@ void rotate_y_and_translate(Vec *v, Vec *origin, s32 angle) {
     vec3_add_to(v, origin);
 }
 
-s32 TObjBoss2Tunnel::adjust_to_ground(const Vec *from, Vec *out) {
+s32 adjust_to_ground(const Vec *from, Vec *out) {
     CsnHit *hit;
 
     VecCopy(out, from);
@@ -307,7 +307,7 @@ s32 TObjBoss2Tunnel::adjust_to_ground(const Vec *from, Vec *out) {
     return 0;
 }
 
-s32 TObjBoss2Tunnel::adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal) {
+s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal) {
     CsnHit *hit;
 
     VecCopy(out, from);
@@ -323,7 +323,7 @@ s32 TObjBoss2Tunnel::adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec
 }
 
 // The timer is the top byte of *packed; returns 1 once it runs out.
-s32 TObjBoss2Tunnel::decrement_packed_timer(u32 *packed, s32 step) {
+s32 decrement_packed_timer(u32 *packed, s32 step) {
     u32 value;
 
     value = *packed;
@@ -524,7 +524,7 @@ s32 PiecewiseCurve::advance(f32 *out) {
     return done;
 }
 
-void TObjBoss2Tunnel::reset_state() {
+void ScreenSnapshotCard::reset_state() {
     snapshot_frame_center.x = 320.0f;
     boss2_tunnel_state_flag = 0;
     snapshot_frame_center.y = 240.0f;
@@ -534,7 +534,7 @@ void TObjBoss2Tunnel::reset_state() {
     TQuestListVM::reset();
 }
 
-void TObjBoss2Tunnel::free_resources(void) {}
+void ScreenSnapshotCard::free_resources(void) {}
 
 /* Moves the capture frame with the C stick and keeps it on screen. */
 void move_snapshot_frame(void) {
@@ -725,20 +725,20 @@ s32 take_snapshot(void) {
     if (boss2_tunnel_state_flag == 0) {
         if (pad->held & BUTTON_A) {
             if (memcard_check_snapshot(0, &err) == 0) {
-                TObjBoss2Tunnel::show_message_and_wait(err);
+                show_snapshot_message_and_wait(err);
                 return 0;
             }
-            if (TObjBoss2Tunnel::run_confirm_message_loop() != 0) {
+            if (run_snapshot_confirm_message_loop() != 0) {
                 boss2_tunnel_state_flag |= 1;
             } else {
                 boss2_tunnel_state_flag = 0;
             }
         } else if (pad->held & BUTTON_X) {
             if (memcard_check_snapshot(0, &err2) == 0) {
-                TObjBoss2Tunnel::show_message_and_wait(err2);
+                show_snapshot_message_and_wait(err2);
                 return 0;
             }
-            if (TObjBoss2Tunnel::run_confirm_message_loop() != 0) {
+            if (run_snapshot_confirm_message_loop() != 0) {
                 boss2_tunnel_state_flag |= 2;
             } else {
                 boss2_tunnel_state_flag = 0;
@@ -774,7 +774,7 @@ s32 take_snapshot(void) {
         levels = (u32 *)(p + sizeof(snap->class_flags));
         name = (char *)(p + sizeof(snap->class_flags) + sizeof(snap->levels));
         memset(name, 0, sizeof(snap->names));
-        count = TLobby::get_registered_player_count();
+        count = get_registered_player_count();
         me = (TObjPlayer *)find_entity_by_id(local_client_id);
         if (me != NULL) {
             *flags++ = me->appearance.classFlags;
@@ -819,8 +819,8 @@ s32 take_snapshot(void) {
         cmd.sound_id = 0x52B20;
         send_6xB2_play_sound(&cmd);
         if (memcard_check_snapshot(0, NULL) != 0) {
-            if (write_card_file(1, snapshot_card_filename, frame->save_image, TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS) ==
-                0) {
+            if (write_card_file(1, snapshot_card_filename, frame->save_image,
+                                ScreenSnapshotCard::SNAPSHOT_CARD_BLOCKS) == 0) {
                 t = 0.0f;
                 graph = TDLGraph::create();
                 if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -852,7 +852,7 @@ s32 take_snapshot(void) {
                     render_tick();
                 } while (poll_memcard_result(1) == (u32)MEMCARD_RESULT_BUSY);
                 if (TAdPlayerLoadGC::get_load_result(1) == (u32)MEMCARD_RESULT_DAMAGED) {
-                    TObjBoss2Tunnel::show_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
+                    show_snapshot_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
                 }
                 if (graph != NULL) {
                     delete graph;
@@ -862,7 +862,7 @@ s32 take_snapshot(void) {
                 }
                 end_effect_render();
             } else {
-                TObjBoss2Tunnel::show_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
+                show_snapshot_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
             }
         }
         tmp_buf_release(buffer_owner);
@@ -954,9 +954,9 @@ void load_data_buffers(void) {
     u8 *file;
     ScreenSnapshot *buf;
 
-    TObjBoss2Tunnel::snapshot_file_corrupt = 0;
-    TObjBoss2Tunnel::snapshot_buffer = xmalloc(TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS * CARD_BLOCK_SIZE);
-    TObjBoss2Tunnel::snapshot_state = TObjBoss2Tunnel::SNAPSHOT_STATE_IDLE;
+    ScreenSnapshotCard::snapshot_file_corrupt = 0;
+    ScreenSnapshotCard::snapshot_buffer = xmalloc(ScreenSnapshotCard::SNAPSHOT_CARD_BLOCKS * CARD_BLOCK_SIZE);
+    ScreenSnapshotCard::snapshot_state = ScreenSnapshotCard::SNAPSHOT_STATE_IDLE;
     init_capture_texture(0);
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
     boss2_tunnel_snapshot_buffer = buf;
@@ -975,7 +975,7 @@ void load_data_buffers(void) {
     }
 }
 
-void TObjBoss2Tunnel::free_buffers() {
+void ScreenSnapshotCard::free_buffers() {
     snapshot_file_corrupt = 0;
     if (boss2_tunnel_snapshot_buffer != NULL) {
         xfree(boss2_tunnel_snapshot_buffer);
@@ -988,7 +988,7 @@ void TObjBoss2Tunnel::free_buffers() {
     }
 }
 
-s32 TObjBoss2Tunnel::check_snapshot_file() {
+s32 ScreenSnapshotCard::check_snapshot_file() {
     s32 status;
 
     memcard_check_snapshot(1, &status);
@@ -1012,7 +1012,7 @@ s32 TObjBoss2Tunnel::check_snapshot_file() {
     return status;
 }
 
-s32 TObjBoss2Tunnel::start_snapshot_write() {
+s32 ScreenSnapshotCard::start_snapshot_write() {
     CardSaveDescriptor c;
     u32 *checksum;
     if (memcard_check_snapshot(1, 0) == 0) {
@@ -1051,14 +1051,14 @@ s32 start_snapshot_read(void) {
     if (memcard_check_snapshot(1, 0) == 0) {
         return 0;
     }
-    if (read_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer) != 0) {
+    if (read_card_file(1, snapshot_card_filename, ScreenSnapshotCard::snapshot_buffer) != 0) {
         return 0;
     }
-    TObjBoss2Tunnel::snapshot_state = TObjBoss2Tunnel::SNAPSHOT_STATE_READING;
+    ScreenSnapshotCard::snapshot_state = ScreenSnapshotCard::SNAPSHOT_STATE_READING;
     return 1;
 }
 
-s32 TObjBoss2Tunnel::poll_snapshot_card_access() {
+s32 ScreenSnapshotCard::poll_snapshot_card_access() {
     CardSaveDescriptor file;
     void *buf;
     if (poll_memcard_result(1) == 0) {
@@ -1075,7 +1075,7 @@ s32 TObjBoss2Tunnel::poll_snapshot_card_access() {
     return 0;
 }
 
-BOOL TObjBoss2Tunnel::verify_snapshot_checksum() {
+BOOL ScreenSnapshotCard::verify_snapshot_checksum() {
     CardSaveDescriptor ld;
     ScreenSnapshot *snapshot;
     u32 saved;
@@ -1106,7 +1106,7 @@ void draw_screen_snapshot(f32 *pos) {
     draw_textured_screen_quad(-1, position, size, 1);
 }
 
-void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
+void show_snapshot_message_and_wait(s32 message) {
     static const f32 window_pos[2] = { 46.0f, 131.0f };
     static const f32 window_size[2] = { 548.0f, 220.0f };
     // Text position and width inside the window, set on first call (the retail build never reads them).
@@ -1159,11 +1159,11 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     }
 }
 
-void TObjBoss2Tunnel::poll_pso_screen_load() {
+void ScreenSnapshotCard::poll_pso_screen_load() {
     TAdPlayerLoadGC::delete_memcard_file(1, snapshot_card_filename);
 }
 
-s32 TObjBoss2Tunnel::run_confirm_message_loop() {
+s32 run_snapshot_confirm_message_loop() {
     s32 result = 0;
     static const f32 window_pos[2] = { 46.0f, 131.0f };
     static const f32 window_size[2] = { 548.0f, 220.0f };

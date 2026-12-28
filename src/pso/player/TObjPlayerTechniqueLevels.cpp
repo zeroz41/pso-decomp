@@ -115,7 +115,7 @@ void PlayerTechniqueState::set_target(s32 slot, u16 entity_id, s16 index) {
 }
 
 s32 PlayerTechniqueState::check_technique_level(s16 technique, u8 level) {
-    if (TObjPlayer::is_invalid_slot(level)) {
+    if (is_invalid_slot(level)) {
         return 1;
     }
     if (level > get_technique_level(technique)) {
@@ -139,13 +139,13 @@ s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
 }
 
 bool is_slot_within_limit(s8 cls, s16 tech, u8 level) {
-    if (TObjPlayer::is_invalid_slot(level)) {
+    if (is_invalid_slot(level)) {
         return 1;
     }
     return level <= get_class_technique_cap(cls, tech);
 }
 
-s32 TObjPlayer::is_invalid_slot(u8 level) {
+s32 is_invalid_slot(u8 level) {
     return (u8)(level == 0xFF);
 }
 
@@ -156,7 +156,7 @@ s32 TObjPlayer::validate_and_clear_slot(PlayerTechniqueState *techs, s16 tech) {
 u8 PlayerTechniqueState::clamp_to_max(u8 level, u8 max) {
     u8 clamped;
 
-    if (TObjPlayer::is_invalid_slot(level)) {
+    if (is_invalid_slot(level)) {
         return level;
     }
     clamped = level;
@@ -186,7 +186,7 @@ void PlayerTechniqueState::level_up_all_techniques(u8 add) {
     s32 i = 0;
     do {
         u8 level = get_cast_technique_level(i);
-        if (!TObjPlayer::is_invalid_slot(level)) {
+        if (!is_invalid_slot(level)) {
             level += add;
             level = clamp_to_max(level, get_effective_technique_level(i));
             set_learned_level(i, clamp_to_max(level, get_technique_level(i)));
@@ -200,7 +200,7 @@ void PlayerTechniqueState::set_learned_technique_levels(u8 level) {
 
     i = 0;
     do {
-        if (!TObjPlayer::is_invalid_slot(get_cast_technique_level(i))) {
+        if (!is_invalid_slot(get_cast_technique_level(i))) {
             set_learned_level(i, level);
         }
         i += 1;
@@ -213,11 +213,11 @@ u8 PlayerTechniqueState::get_castable_technique_level() {
     if (!check_technique_level(technique, level)) {
         level = 29;
     }
-    if (TObjPlayer::is_invalid_slot(level)) {
+    if (is_invalid_slot(level)) {
         return level;
     }
     cap = get_effective_technique_level(technique);
-    if (TObjPlayer::is_invalid_slot(cap)) {
+    if (is_invalid_slot(cap)) {
         return get_item_count_max();
     }
     if (level > cap) {
@@ -236,7 +236,7 @@ u8 PlayerTechniqueState::get_valid_technique() {
     return technique;
 }
 
-void TObjPlayer::split_capped_value(u8 level, u8 *capped, u8 *overflow) {
+void split_capped_value(u8 level, u8 *capped, u8 *overflow) {
     if (is_invalid_slot(level) || (level <= 14U)) {
         *capped = level;
         *overflow = 0;

@@ -141,7 +141,7 @@ void render_tick(void) {
     run_end_of_render_tasks();
 }
 
-void TObjPlayer::render_tree(NJS_OBJECT *model) {
+void render_tree(NJS_OBJECT *model) {
     NJS_OBJECT *node;
 
     node = model;
@@ -161,7 +161,7 @@ void TObjPlayer::render_tree(NJS_OBJECT *model) {
 
 void draw_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
     bind_motion_context(motion, frame);
-    TObjPlayer::render_tree(model);
+    render_tree(model);
 }
 
 void bswap_u32_in_place(u32 *p) {

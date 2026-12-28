@@ -491,7 +491,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (is_alive(player)) {
@@ -517,7 +517,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     s32 total;
     s32 i;
     s32 dmg;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -781,8 +781,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         }
         ang = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
-        twist_angle =
-            TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
+        twist_angle = turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
         prm = bringer_movement_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
@@ -847,8 +846,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             rotation.y = approach_angle_limited(
                 rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
                 0x280);
-            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200,
-                                                                     ANGLE_DEGREES(45));
+            twist_angle = turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, ANGLE_DEGREES(45));
             check_collisions();
             break;
         case RUSH_STEP_RUSH:
@@ -951,7 +949,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         angle = rotation.y;
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
+        twist_angle = turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
         switch (counter) {
         case SLASH_STEP_SLASH:
             if (is_passing_frame(11.0f)) {

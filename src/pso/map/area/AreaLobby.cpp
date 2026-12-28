@@ -32,13 +32,13 @@ s32 init_lobby_area(void) {
     if (run_load_callback_table(lobby_floor_scene_callbacks, sizeof(lobby_floor_scene_callbacks)) == 0) {
         return 0;
     }
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
     TQuestVmDownLoadServer::reset_download_state();
     lobby_rule_settings.reset_settings_to_default();
-    TLobby::create_tasks();
+    create_area_tasks();
     TObjBgmColCtrl::create_controller();
     debug_area_hook(0);
     return 1;
@@ -52,5 +52,5 @@ void cleanup_lobby_area(void) {
     stop_audio_streams();
     refresh_render_state();
     stop_audio_streams();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

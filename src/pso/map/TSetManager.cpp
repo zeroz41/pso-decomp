@@ -1007,7 +1007,7 @@ s32 TObjEnemy::send_entity_set_flags() {
     return 0;
 }
 
-s32 TLobby::clear_record_flags_b() {
+s32 TSetManager::clear_record_flags_b() {
     s32 i;
     s32 j;
     s32 k;
@@ -1026,7 +1026,7 @@ s32 TLobby::clear_record_flags_b() {
     return 1;
 }
 
-s32 TLobby::clear_record_flags_a() {
+s32 TSetManager::clear_record_flags_a() {
     s32 i;
     s32 j;
     s32 k;
@@ -1300,10 +1300,10 @@ void destroy_current_floor_objects(void) {
     n = get_obj_table_entry(get_current_floor());
     for (i = 0; i < n; i++, p++) {
         if (p->object != 0) {
-            TLobby::destroy_child_recursive(tl_02, p->object);
-            TLobby::destroy_child_recursive(tl_05, p->object);
-            TLobby::destroy_child_recursive(tl_06, p->object);
-            TLobby::destroy_child_recursive(tl_07, p->object);
+            tl_02->destroy_child_recursive(p->object);
+            tl_05->destroy_child_recursive(p->object);
+            tl_06->destroy_child_recursive(p->object);
+            tl_07->destroy_child_recursive(p->object);
             p->object = 0;
         }
     }
@@ -1320,16 +1320,16 @@ void init_scene_objects() {
     TQuestThread::create_for_floor();
 }
 
-void TLobby::destroy_child_recursive(TObject *task, TObject *object) {
-    TObject *p = task->m_down;
+void TObject::destroy_child_recursive(TObject *object) {
+    TObject *p = m_down;
     TObject *cur;
-    while (task->m_down != 0 && p != 0) {
+    while (m_down != 0 && p != 0) {
         cur = p;
         p = p->m_next;
         if (cur == object) {
             cur->queue_destruction();
         } else {
-            destroy_child_recursive(cur, object);
+            cur->destroy_child_recursive(object);
         }
     }
 }
@@ -1339,17 +1339,17 @@ void destroy_floor_decoration_objects(void) {
     s32 i;
     for (i = 0; i < floor_decoration_row_count; i++, p++) {
         if (p->object != 0) {
-            TLobby::destroy_child_recursive(tl_02, p->object);
-            TLobby::destroy_child_recursive(tl_05, p->object);
-            TLobby::destroy_child_recursive(tl_06, p->object);
-            TLobby::destroy_child_recursive(tl_07, p->object);
+            tl_02->destroy_child_recursive(p->object);
+            tl_05->destroy_child_recursive(p->object);
+            tl_06->destroy_child_recursive(p->object);
+            tl_07->destroy_child_recursive(p->object);
             p->flags = 0;
             p->object = 0;
         }
     }
 }
 
-s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
+s32 TSetManager::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
         s32 sz = size; // held signed, like the ARAM transfer lengths
         s32 n = sz / sizeof(FloorObjectSetRow);

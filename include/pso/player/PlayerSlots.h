@@ -6,7 +6,7 @@
 struct TObjPlayer;
 class TPlyCharData;
 
-// 1 in a battle mode game, else 0 (the name is wrong): TLobby::set_player_count (from the game join data's
+// 1 in a battle mode game, else 0 (the name is wrong): set_lobby_player_count (from the game join data's
 // battle_mode), the offline multi-mode menu and apply_battle_rules_to_players set it; TObjPlayer::get_player_count
 // reads it.
 extern s32 lobby_player_count;

@@ -417,7 +417,7 @@ s32 TCameraCtrl::get_camera_mode() {
     return camera_mode;
 }
 
-s32 TLobby::get_registered_player_count() {
+s32 get_registered_player_count() {
     return registered_player_count;
 }
 
@@ -1268,7 +1268,7 @@ s32 TBoss1Dragon::select_forward_target() {
     TObjPlayer *p;
     s32 i;
     n = 0;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     if (count > 4) {
         count = 4;
     }
@@ -2291,11 +2291,11 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         this->stateStep = 0;
         switch (isV2Mode()) {
         case 0:
-            this->fallVelocity = 5.0f + TObjBoss2Tunnel::calc_scaled_value(256, 0.8f);
+            this->fallVelocity = 5.0f + calc_scaled_value(256, 0.8f);
             break;
         case 1: {
             f32 s1 = boss1_dragon_movement_params[0]->walk_speed_scale;
-            this->fallVelocity = 5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * s1), s1);
+            this->fallVelocity = 5.0f + calc_scaled_value((s32)(320.0f * s1), s1);
         } break;
         }
         break;

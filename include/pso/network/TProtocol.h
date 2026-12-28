@@ -229,7 +229,7 @@ struct TInfoBoardEntry {
 LAYOUT_ASSERT(TInfoBoardEntrySize, sizeof(TInfoBoardEntry) == 0xBC);
 
 // D8: the info boards of the players in the lobby, the answer to TProtocol::send_info_board_request.
-// TProtocol::handle_cmd_D8 passes them to TLobby::handle_info_board.
+// TProtocol::handle_cmd_D8 passes them to handle_info_board.
 struct TRecvInfoBoard {
     packet_header header;
     TInfoBoardEntry entries[12];
@@ -240,7 +240,7 @@ struct TRecvInfoBoard {
 LAYOUT_ASSERT(TRecvInfoBoardSize, sizeof(TRecvInfoBoard) == 0x8D4);
 
 // C5: the challenge mode records of the players in the lobby; header.flags is the record count.
-// TProtocol::handle_cmd_C5 passes them to TLobby::copy_player_records.
+// TProtocol::handle_cmd_C5 passes them to store_lobby_player_status_records.
 struct TRecvChallengeData {
     packet_header header;
     TPlyChallenge records[12];

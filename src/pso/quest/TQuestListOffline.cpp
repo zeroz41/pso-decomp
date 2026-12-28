@@ -55,7 +55,7 @@ void TQuestListOffline::reset_global_if_not_split_screen() {
 
 void TQuestListOffline::free_global() {
     if (story_quest_list_resource != NULL) {
-        TLobby::free_nodes_with_id(story_quest_list_resource);
+        free_resource_files_with_root(story_quest_list_resource);
         story_quest_list_resource = NULL;
     }
 }

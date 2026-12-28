@@ -460,10 +460,10 @@ s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
     s32 i;
     s16 sel = -1;
     ShortMailEntry *e;
-    TLobby::clear_lobby_flag();
+    clear_short_mail_flag_1();
     mail_list->save_cursor_selection();
     mail_list->reset_list();
-    n = TLobby::get_short_mail_ctrl();
+    n = get_short_mail_entry_count();
     i = n - 1;
     while (i >= 0) {
         e = get_short_mail_entry(i);
@@ -502,7 +502,7 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL), 6,
                                   SHORT_MAIL_OPEN_CARD_LIST);
     }
-    if (TLobby::get_short_mail_ctrl() > 0) {
+    if (get_short_mail_entry_count() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVED_MAIL), 6,
                              SHORT_MAIL_OPEN_MAIL_LIST);
     } else {
@@ -654,9 +654,9 @@ void TWindowSubShortMail::close() {
 
     src = this->keyboard->realloc_buffer();
     mask_profanity_words(src, get_shared_text_buffer());
-    TLobby::send_simple_mail(this->target_card_id, get_shared_text_buffer());
+    send_simple_mail(this->target_card_id, get_shared_text_buffer());
     delete[] src;
-    short_mail_ctrl = TLobby::get_short_mail_ctrl();
+    short_mail_ctrl = get_short_mail_entry_count();
     for (i = 0; i < short_mail_ctrl; i += 1) {
         mail = get_short_mail_entry(i);
         if (reply_mail_id == mail->get_id()) {
@@ -668,5 +668,5 @@ void TWindowSubShortMail::close() {
 
 void TWindowSubShortMail::find_target_user() {
     TWindowSubComCard::get_card_entry(mail_list->get_cursor_value());
-    TLobby::send_find_user_self_tag(target_card_id);
+    send_find_user_self_tag(target_card_id);
 }

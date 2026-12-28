@@ -896,9 +896,12 @@ pso/ui/window/TWindowSubComCard_CardSlots.cpp:
 	.bss        start:0x80500158 end:0x80500398
 	.sbss       start:0x805D4E80 end:0x805D4E84
 
-pso/network/TLobby_Session.cpp:
-	.text       start:0x8007B858 end:0x8007BF8C
+pso/system/scene/AreaResourceLoad.cpp:
+	.text       start:0x8007B858 end:0x8007BC04
 	.data       start:0x8048D4C0 end:0x8048D5C8
+
+pso/network/TLobby_Session.cpp:
+	.text       start:0x8007BC04 end:0x8007BF8C
 
 pso/network/PSOV3EncryptionTCP.cpp:
 	.text       start:0x8007BF8C end:0x8007C0CC
@@ -1483,7 +1486,7 @@ pso/effect/TAttackTrace.cpp:
 	.data       start:0x80494968 end:0x804949A0
 	.sdata      start:0x805D2A90 end:0x805D2A98
 
-pso/render/RenderFadeState.cpp:
+pso/render/TCloseUpAlpha.cpp:
 	.text       start:0x800D7AD0 end:0x800D7CF4
 	.data       start:0x804949A0 end:0x804949D8
 	.sdata2     start:0x805DA368 end:0x805DA380
@@ -2222,7 +2225,7 @@ pso/item/TItemFollowStarLight.cpp:
 	.rodata     start:0x8043E940 end:0x8043E958
 	.data       start:0x804A2018 end:0x804A2030
 
-pso/weapon/SpecialProjectileWeapons.cpp:
+pso/weapon/TItemWpnDevilCane.cpp:
 	.text       start:0x801242F0 end:0x80124760
 	.data       start:0x804A2030 end:0x804A2148
 
@@ -5136,7 +5139,7 @@ pso/object/TActorLight.cpp:
 	.bss        start:0x80516150 end:0x805161D8
 	.sdata2     start:0x805DC888 end:0x805DC8A0
 
-pso/technique/TTecSupportCharge.cpp:
+pso/technique/TTecOtherStoreEff.cpp:
 	.text       start:0x80236D60 end:0x80236EE8
 	.data       start:0x804CCAC0 end:0x804CCAE0
 
@@ -5219,7 +5222,7 @@ pso/technique/TTecZonde.cpp:
 	.sdata      start:0x805D3838 end:0x805D3840
 	.sdata2     start:0x805DC968 end:0x805DC98C
 
-pso/technique/TTecZondeHitEffect.cpp:
+pso/technique/TTecZondeEffSub.cpp:
 	.text       start:0x8023CDC4 end:0x8023CED4
 	.data       start:0x804CCD78 end:0x804CCD90
 
@@ -6854,7 +6857,7 @@ pso/ui/frontend/TAdSinglePlyChrSelectGC.cpp:
 	.sbss       start:0x805D68A0 end:0x805D68A8
 	.sdata2     start:0x805DE780 end:0x805DE788
 
-pso/weapon/TItemWeaponMusashi.cpp:
+pso/weapon/TItemWpnMusashi.cpp:
 	.text       start:0x802D5108 end:0x802D526C
 	.data       start:0x804E1BB0 end:0x804E1CA8
 
@@ -7028,7 +7031,7 @@ pso/boss/barbaray/TObjBoss7Common.cpp:
 	.sbss       start:0x805D6950 end:0x805D6958
 	.sdata2     start:0x805DEC68 end:0x805DEC6C
 
-pso/object/warp/Boss7TunnelAreaWarp.cpp:
+pso/object/warp/TObjAreaWarpBoss7Tunnel.cpp:
 	.text       start:0x802F0F04 end:0x802F105C
 	.data       start:0x804E48D8 end:0x804E4930
 
@@ -7198,7 +7201,7 @@ pso/enemy/dellbiter/TObjEneDellBiter.cpp:
 	.sbss       start:0x805D6A20 end:0x805D6A48
 	.sdata2     start:0x805DEFB8 end:0x805DF040
 
-pso/item/TItemToolAddSlot.cpp:
+pso/item/TItemObjAddSlot.cpp:
 	.text       start:0x80306994 end:0x80306ABC
 	.data       start:0x804E6FA8 end:0x804E705C
 
@@ -7518,7 +7521,7 @@ pso/weapon/TItemWeaponRainbowBaton.cpp:
 	.text       start:0x80326450 end:0x80326618
 	.data       start:0x804ECDC0 end:0x804ECEB8
 
-pso/weapon/TItemWeaponAngelHarp.cpp:
+pso/weapon/TItemWpnAngelHarp.cpp:
 	.text       start:0x80326618 end:0x80326710
 	.data       start:0x804ECEB8 end:0x804ECFB0
 
@@ -7527,26 +7530,26 @@ pso/weapon/TItemWeaponDarkBridge.cpp:
 	.data       start:0x804ECFB0 end:0x804ED0A8
 	.sdata2     start:0x805DF658 end:0x805DF65C
 
-pso/weapon/TItemWeaponGAssassinsSabers.cpp:
+pso/weapon/TItemWpnTwinAssasin.cpp:
 	.text       start:0x803269C8 end:0x80326BD4
 	.data       start:0x804ED0A8 end:0x804ED1A0
 
-pso/weapon/TItemWeaponMorningGlory.cpp:
+pso/weapon/TItemWpnBarlog.cpp:
 	.text       start:0x80326BD4 end:0x80326D54
 	.data       start:0x804ED1A0 end:0x804ED298
 
-pso/weapon/TItemWeaponDemolitionComet.cpp:
+pso/weapon/TItemWpnBenkei.cpp:
 	.text       start:0x80326D54 end:0x80326F9C
 	.rodata     start:0x80476760 end:0x80476770
 	.data       start:0x804ED298 end:0x804ED390
 	.sdata2     start:0x805DF660 end:0x805DF67C
 
-pso/weapon/TItemWeaponPartisanOfLightning.cpp:
+pso/weapon/TItemWpnBeamNaginata.cpp:
 	.text       start:0x80326F9C end:0x80327140
 	.data       start:0x804ED390 end:0x804ED488
 	.sdata2     start:0x805DF680 end:0x805DF690
 
-pso/weapon/TItemWeaponDarkFlow.cpp:
+pso/weapon/TItemWpnDarkFlow.cpp:
 	.text       start:0x80327140 end:0x80327390
 	.data       start:0x804ED488 end:0x804ED580
 	.sdata2     start:0x805DF690 end:0x805DF694
@@ -7790,7 +7793,7 @@ pso/player/MaterialUsage.cpp:
 	.text       start:0x80337348 end:0x80337500
 	.data       start:0x804EF100 end:0x804EF130
 
-pso/enemy/morfos/TObjEneMorfosGroundShot.cpp:
+pso/enemy/morfos/TObjEneMorfosLaser.cpp:
 	.text       start:0x80337500 end:0x80337910
 	.rodata     start:0x80477B70 end:0x80477B78
 	.data       start:0x804EF130 end:0x804EF168
@@ -8184,7 +8187,7 @@ pso/system/scene/TEndingPic.cpp:
 	.sbss       start:0x805D6EE0 end:0x805D6EE8
 	.sdata2     start:0x805DFEF0 end:0x805DFF2C
 
-pso/item/ItemUseEffects.cpp:
+pso/item/TItemToolUseEffect.cpp:
 	.text       start:0x80353018 end:0x8035346C
 	.rodata     start:0x80479100 end:0x80479170
 	.data       start:0x804F10C0 end:0x804F11E0

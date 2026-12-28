@@ -228,7 +228,7 @@ void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id) {
     *table = creation_sprite_cells_other_language;
 }
 
-void TChCrEffWall::draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth) {
+void draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth) {
     draw_ui_sprite(sprite_id, position, depth, 1.0f);
 }
 
@@ -294,7 +294,7 @@ void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec
     draw_ui_sprite_scaled(sprite_id, &pos, scale, depth, alpha);
 }
 
-s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
+s32 get_creation_sprite_id(s32 sprite_id) {
     NJS_TEXANIM *cells;
     resolve_creation_sprite_table(&cells, &sprite_id);
     return cells[sprite_id].sx;

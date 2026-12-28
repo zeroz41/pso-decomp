@@ -395,7 +395,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case MAIN_MENU_ITEM_SIMPLE_MAIL:
-        if (get_main_phase() != MAIN_PHASE_ONLINE && TLobby::get_short_mail_ctrl() <= 0) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE && get_short_mail_entry_count() <= 0) {
             *enabled = 0;
         }
         break;

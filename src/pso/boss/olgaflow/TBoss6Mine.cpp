@@ -298,7 +298,7 @@ void TBoss6Mine::state_7() {
 }
 
 void TBoss6Mine::explode_damage_players() {
-    s32 count = TLobby::get_registered_player_count();
+    s32 count = get_registered_player_count();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {

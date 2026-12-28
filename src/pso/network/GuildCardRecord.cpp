@@ -39,9 +39,9 @@ void handle_user_search_answer(TUserAns &response) {
     add_found_user_com_card(response);
 }
 
-void TLobby::send_find_user_self_tag(s32 gc_num) {
-    if (protocol_instance != NULL) {
-        protocol_instance->SndFindUser(protocol_instance->m_guildcard_tag, gc_num);
+void send_find_user_self_tag(s32 gc_num) {
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->SndFindUser(TLobby::protocol_instance->m_guildcard_tag, gc_num);
     }
 }
 
@@ -65,18 +65,18 @@ void load_selected_guild_card_record(ChoiceSearchResult *src) {
 }
 
 void find_and_load_com_card(u32 serial) {
-    s32 n = TLobby::get_com_card_data();
+    s32 n = get_com_card_data();
     s32 i;
     for (i = 0; i < n; i++) {
-        if (serial == TLobby::get_com_card_entry(i)->get_serial())
+        if (serial == get_com_card_entry(i)->get_serial())
             break;
     }
     if (i < n) {
-        selected_guild_card_record = *TLobby::get_com_card_entry(i);
+        selected_guild_card_record = *get_com_card_entry(i);
     }
 }
 
-GuildCardRecord *TLobby::get_com_card_entry(int a0) {
+GuildCardRecord *get_com_card_entry(int a0) {
     return &com_card_entries[a0];
 }
 
@@ -192,9 +192,9 @@ void add_found_user_com_card(TUserAns &response) {
 
 s32 remove_com_card_by_id(u32 id) {
     s32 i;
-    s32 n = TLobby::get_com_card_data();
+    s32 n = get_com_card_data();
     for (i = 0; i < n; i++) {
-        if (id == ((u32)TLobby::get_com_card_entry(i)->get_id())) {
+        if (id == ((u32)get_com_card_entry(i)->get_id())) {
             remove_com_card_entry(i);
             n -= 1;
         }
@@ -206,17 +206,17 @@ s32 remove_com_card_by_id(u32 id) {
     return 7;
 }
 
-void TLobby::reset_com_card_list() {
+void reset_com_card_list() {
     com_card_entry_count = 0;
-    clear_flag_bit2();
+    clear_short_mail_flag_4();
 }
 
-void TLobby::reset_state() {
+void reset_com_card_list_on_unload() {
     reset_com_card_list();
 }
 
 #include "pso/network/GuildCardRecordHelpers.h"
 
 void reset_com_card_list_callback(void) {
-    TLobby::reset_com_card_list();
+    reset_com_card_list();
 }

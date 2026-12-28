@@ -1400,7 +1400,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
     f32 t;
     f32 dist;
     mask = 0;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (!TBoss6PlotFalz::is_in_olga_flow_area(pl)) {
@@ -1610,7 +1610,7 @@ void TBoss6Type2::request_player_camera_offsets(f32 a, f32 b) {
     f32 adj;
     f32 lim;
 
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     step = 0.125f * b;
     for (i = 0; i < n; i++) {
         lim = fabs_float(b);
@@ -1742,7 +1742,7 @@ void TBoss6Type2::spawn_rocks_around_players() {
     s32 i;
     TObjPlayer *pl;
     n = 0;
-    cnt = TLobby::get_registered_player_count();
+    cnt = get_registered_player_count();
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(pl)) {

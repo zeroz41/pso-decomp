@@ -9,7 +9,7 @@
 // sends and what apply_enemy_state applies.
 struct EnemyStateRecord {
     u32 flags;        // the enemy's actorFlags
-    u16 drop_id;      // TLobby::init_id_tables numbers the entries; 0xFFFF once the drop is taken
+    u16 drop_id;      // init_set_drop_ids numbers the entries; 0xFFFF once the drop is taken
     s16 damage;       // hpmax - hp
     u8 attack_status; // 9 or 11, applied by apply_attack_stat_status
     u8 attack_status_level;

@@ -2041,8 +2041,7 @@ void TBoss5Gryphon::update_bezier_descent(s32 event) {
         switch (this->work.step) {
         case BEZIER_DESCENT_STEP_SINK:
             move_along_angle(1.5f, this->rotation.y);
-            TBoss8Dragon::eval_bezier_curve(boss5_gryphon_landing_bezier_points, 4, 0, &out,
-                                            this->get_motion_frame() / 20.0f);
+            eval_bezier_curve(boss5_gryphon_landing_bezier_points, 4, 0, &out, this->get_motion_frame() / 20.0f);
             this->position.y = out.y;
             if (this->is_passing_frame(20.0f)) {
                 this->enter_ground_mode();
@@ -2241,8 +2240,7 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
         switch (this->work.step) {
         case DESCEND_STEP_SINK:
             move_along_angle(1.5f, this->rotation.y);
-            TBoss8Dragon::eval_bezier_curve(boss5_gryphon_descend_bezier_points, 4, 0, &out,
-                                            this->get_motion_frame() / 17.0f);
+            eval_bezier_curve(boss5_gryphon_descend_bezier_points, 4, 0, &out, this->get_motion_frame() / 17.0f);
             this->position.y = out.y;
             if (this->is_passing_frame(17.0f)) {
                 this->enter_ground_mode();

@@ -80,7 +80,7 @@ void load_chat_sensor(void) {
 
 void TOChatSensor::destroy_global() {
     if (chat_sensor_table != NULL) {
-        TLobby::free_nodes_with_id(chat_sensor_table);
+        free_resource_files_with_root(chat_sensor_table);
         chat_sensor_table = NULL;
     }
 }

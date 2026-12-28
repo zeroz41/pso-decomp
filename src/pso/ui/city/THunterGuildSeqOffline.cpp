@@ -353,7 +353,7 @@ void THunterGuildSeqOffline::on_quest_accepted(TShopWindowBase *) {
 }
 
 void THunterGuildSeqOffline::end_offline_quest(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }

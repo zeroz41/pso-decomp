@@ -99,7 +99,7 @@
 
 BmlResource *forest_warp_bml_resource;
 NJS_TEXLIST *forest_warp_texture_list;
-// Set by the override_warp_dest_floor quest opcode, cleared by TLobby::restore_warp_dest_floor; while it is set,
+// Set by the override_warp_dest_floor quest opcode, cleared by restore_warp_dest_floor; while it is set,
 // TObjAreaWarp's ctor sends the warp to the next floor.
 s32 warp_dest_floor_overridden;
 

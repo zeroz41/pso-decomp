@@ -70,7 +70,7 @@ void TObjCMIcon::run_task() {
                 s32 j;
                 FUSED_ADD_TO(p->x, 0.05f, x - p->x);
                 for (j = 0; j < g->count; j++) {
-                    x += (f32)(TObjCMMainMenu::get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
+                    x += (f32)(get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
                 }
                 x += 8.0f;
             }
@@ -127,7 +127,7 @@ void TObjCMIcon::render() {
         for (n = 0; n < g->count; n++) {
             s = get_sprite_id(g->sprite_ids[n]);
             draw_ui_sprite(s, &pos, z, depth);
-            pos.x += (f32)(TObjCMMainMenu::get_creation_sprite_id(s) + 4);
+            pos.x += (f32)(get_creation_sprite_id(s) + 4);
         }
     }
     restore_saved_depth_alpha_state();

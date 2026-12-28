@@ -117,7 +117,7 @@ FloorResourceCallbacks game_mode_select_scene_callbacks[23] = {
     { load_sonic_logo_texture, free_sonic_logo_texture },
     { init_chat_log_heap, free_chat_log_lines },
     { register_player_prate, free_player_prate },
-    { load_data_buffers, TObjBoss2Tunnel::free_buffers },
+    { load_data_buffers, ScreenSnapshotCard::free_buffers },
     { KeyboardKeyState::reset_global_keys_b, KeyboardKeyState::reset_global_keys_a },
     { TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows },
     { set_ending_callback, free_ending_callback },
@@ -248,18 +248,18 @@ void init_game_mode_select_scene(void) {
     run_load_callback_table(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
     if (is_load_reset_pending()) {
         run_reset_callback();
-        TLobby::clear_reset_callback();
+        clear_reset_callback();
         clear_load_reset_request();
         return;
     }
     run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
     if (is_load_reset_pending()) {
         run_reset_callback();
-        TLobby::clear_reset_callback();
+        clear_reset_callback();
         clear_load_reset_request();
         return;
     }
-    TLobby::clear_reset_callback();
+    clear_reset_callback();
     TParticleCtrl::init_heap(0x100000);
     init_menu_scene_lights(&default_scene_light_config, 4);
     scene_light_state.direction.y = -1.0f * sin_table_lookup(ANGLE_DEGREES(30));

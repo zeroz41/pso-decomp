@@ -1384,7 +1384,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     TObjPlayer *p;
     s32 idx;
     s32 i;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;
@@ -2951,7 +2951,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
                     v.x = r * sin_table_lookup(ang);
                     v.y = -1.85f;
                     v.z = r * cos_table_lookup(ang);
-                    TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                    adjust_to_ground(&v, &v);
                 }
                 tentacles[state_ints[1]]->start_attack_at_position(&v, state_ints[3]);
                 state_ints[1]++;
@@ -3692,7 +3692,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
                         v.x = scale * sin_table_lookup(r);
                         v.y = -1.85f;
                         v.z = scale * cos_table_lookup(r);
-                        TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                        adjust_to_ground(&v, &v);
                     }
                     for (j = 0; j != ARRAY_COUNT(tentacles); j++) {
                         tentacles[j]->start_attack_at_position(&v, state_ints[3]);

@@ -188,7 +188,7 @@ TFadeCtrl::mode_id get_fade_ctrl_mode() {
     return TFadeCtrl::MODE_IDLE;
 }
 
-void TLobby::set_fade_params(void (*callback)()) {
+void begin_fade_in_from_black(void (*callback)()) {
     if (fade_ctrl != NULL) {
         fade_ctrl->callback = callback;
         fade_ctrl->alpha = 255.0f;

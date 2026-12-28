@@ -168,7 +168,7 @@ void initialize_lobby_title_scene(void) {
     lobby_title_texture_list = &title_texture_list;
     load_streamed_prs_texture(names.archive[current_language], &title_texture_list);
     run_load_callback_table(lobby_load_callback_table, sizeof(lobby_load_callback_table));
-    TLobby::reset_counter();
+    clear_challenge_task_created();
     set_current_floor_area(0);
 }
 

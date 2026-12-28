@@ -16,11 +16,11 @@
 
 s32 init_machine1_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     debug_area_hook(0);
     if (is_split_screen()) {
         play_area_music("machin_b.adx");
@@ -38,5 +38,5 @@ void cleanup_machine1_area(void) {
     stop_audio_streams();
     update_current_floor();
     unload_current_floor_resources();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

@@ -81,7 +81,6 @@ public:
     static TBoss4Type2 *create(TBoss4FormSetData *set_data);
     static TBoss4Zanzo *create_zanzo(TObject *parent, TBoss4ZanzoParams *params);
     static TObjDFJisin *create_jisin(TObject *parent, s32 angle);
-    static s32 pick_weighted_random(s32 n, f32 *weights, s32 *values);
     f32 compute_wave_offset(f32 t);
     void init_hanger();
     s32 get_phase();

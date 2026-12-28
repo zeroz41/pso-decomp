@@ -21,7 +21,7 @@ FloorResourceCallbacks gryphon_area_scene_callbacks[1] = {
 s32 init_gryphon_area(void) {
     LightEntry l;
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     TParticleCtrl::init_heap(0x100000);
@@ -41,7 +41,7 @@ s32 init_gryphon_area(void) {
     l.color.g = 0.7f;
     l.color.b = 0.74f;
     init_map_lights(&l);
-    TLobby::create_tasks();
+    create_area_tasks();
     TObjRainCtrl::create();
     TObjBoss5Ctrl::create();
     play_area_music("gryphon.adx");
@@ -56,5 +56,5 @@ void cleanup_gryphon_area(void) {
     TParticleCtrl::free_heap();
     update_current_floor();
     unload_current_floor_resources();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

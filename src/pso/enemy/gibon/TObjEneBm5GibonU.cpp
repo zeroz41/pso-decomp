@@ -1034,7 +1034,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
         this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
-        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+        this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
         break;
     case ENEMY_STATE_DECIDE:
@@ -1073,7 +1073,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
                 this->state_timer = 0;
                 this->pick_wander_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
             }
             this->play_speed = 1.05f * this->current_speed;
             enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
@@ -1097,7 +1097,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
                 this->pick_wander_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
                 this->current_speed = 0.0f;
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
                 this->substate = ROAMING_SUBSTATE_WALK;
                 this->requested_action = 1;
             }
@@ -1537,7 +1537,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         this->desired_speed = 1.6f;
         this->substate = 0;
         VecCopy(home, &this->position);
-        TObjBoss2Tunnel::calc_scaled_value(512, 1.6f);
+        calc_scaled_value(512, 1.6f);
         this->base_heading = this->rotation.y;
         if (this->enemy_has_live_target() != 0) {
             dir.x = sin_table_lookup(this->rotation.y);

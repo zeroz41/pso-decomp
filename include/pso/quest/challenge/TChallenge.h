@@ -48,6 +48,7 @@ struct TChallenge : public TObject {
     void update_battle_cleanup_flag();
     void create_time_window();
     void update_card_save_info();
+    void send_challenge_records();
 };
 
 LAYOUT_ASSERT(TChallenge_size, sizeof(TChallenge) == 0x30);

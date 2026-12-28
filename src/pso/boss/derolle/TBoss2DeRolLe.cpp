@@ -571,7 +571,7 @@ void TBoss2DeRolLe::load_resources() {
     TBoss2Tentacle::load_shared_model();
     TBoss2Mine::load_resources();
     for (k = 0; k < ARRAY_COUNT(derolle_mine_offsets); k++) {
-        TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
+        adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
     res = TBoss2DeRolLe_Define::model_archive;
@@ -1283,7 +1283,7 @@ void TBoss2DeRolLe::pick_random_target() {
     s32 j;
     s32 i;
 
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;
@@ -2814,7 +2814,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
                     v.x = r * sin_table_lookup(a);
                     v.y = -1.85f;
                     v.z = r * cos_table_lookup(a);
-                    TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                    adjust_to_ground(&v, &v);
                 }
                 tentacles[state_ints[1]]->start_attack_at_target(&v, state_ints[3]);
                 state_ints[1]++;

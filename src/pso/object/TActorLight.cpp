@@ -79,7 +79,7 @@ TechniqueContactList *TTecShoot::query_technique_player_contacts(TObjBase *sourc
     VecCopy(&collidable->position, &pos);
     copy_xyz(&collidable->rotation, angles);
     if (source->get_entity_id() < 4) {
-        n = TLobby::get_lobby_flag();
+        n = get_entity_table_count();
         for (i = 0; i < n; i++) {
             pd = TObjPlayer::get_player_data(i);
             if (pd == 0)
@@ -150,7 +150,7 @@ TechniqueContactList *TTecShoot::query_technique_enemy_contacts(TObjBase *source
     pos.z = 0.5f * (pos.z + prev->z);
     VecCopy(&collidable->position, &pos);
     copy_xyz(&collidable->rotation, angles);
-    for (i = TLobby::get_registered_player_count(); i < TLobby::get_lobby_flag(); i++) {
+    for (i = get_registered_player_count(); i < get_entity_table_count(); i++) {
         pd = TObjPlayer::get_player_data(i);
         if (pd == 0)
             continue;
@@ -211,7 +211,7 @@ TechniqueContactList *TTecBomb::collect_body_contacts(TObjColli *target, Collisi
     }
     VecCopy(&target->position, &pos);
     if (player->get_entity_id() < 4) {
-        n = TLobby::get_lobby_flag();
+        n = get_entity_table_count();
         for (i = 0; i < n; i++) {
             pd = TObjPlayer::get_player_data(i);
             if (pd != 0 && pd->get_entity_id() != player->get_entity_id()) {
@@ -272,7 +272,7 @@ TechniqueContactList *TTecBomb::find_area_technique_contact(TObjColli *target, C
         return &technique_contact_query_results;
     }
     VecCopy(&target->position, &pos);
-    for (i = TLobby::get_registered_player_count(); i < TLobby::get_lobby_flag(); i++) {
+    for (i = get_registered_player_count(); i < get_entity_table_count(); i++) {
         pd = TObjPlayer::get_player_data(i);
         if (pd != 0 && (pd->actorFlags & ACTOR_FLAG_ENEMY) && pd->get_entity_id() != player->get_entity_id()) {
             c = target->find_actor_body_contact(pd, range);
@@ -336,7 +336,7 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
         return &technique_contact_query_results;
     }
     VecCopy(&target->position, &pos);
-    for (i = TLobby::get_registered_player_count(); i < TLobby::get_lobby_flag(); i++) {
+    for (i = get_registered_player_count(); i < get_entity_table_count(); i++) {
         pd = TObjPlayer::get_player_data(i);
         if (pd != 0 && (pd->actorFlags & ACTOR_FLAG_ENEMY)) {
             c = target->find_actor_body_contact(pd, range);

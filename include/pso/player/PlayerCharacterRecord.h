@@ -24,4 +24,5 @@ inline int on_local_player_created(TObjPlayer *player) {
 }
 
 void init_battle_selection(void);
+
 #endif

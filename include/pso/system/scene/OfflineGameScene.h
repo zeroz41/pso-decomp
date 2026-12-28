@@ -48,4 +48,10 @@ SHARED_INLINE BOOL is_split_screen(void) {
     return TRUE;
 }
 
+void restore_warp_dest_floor();
+
+void enable_quest_warp();
+
+void clear_switch_doors_force_closed();
+
 #endif

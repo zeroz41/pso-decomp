@@ -40,7 +40,7 @@ void create_named_lobby_object() {
 
 void free_singleton() {
     if (shop_text_groups != NULL) {
-        TLobby::free_nodes_with_id(shop_text_groups);
+        free_resource_files_with_root(shop_text_groups);
         shop_text_groups = NULL;
     }
 }

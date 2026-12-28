@@ -76,7 +76,7 @@ void TBoss5GryphonShockWave::run_task() {
     case STATE_START:
         this->state = STATE_TRAVELLING;
     case STATE_TRAVELLING:
-        TBoss8Dragon::eval_bezier_curve(this->path, 3, 0, &this->position, (f32)this->frame / (f32)this->duration);
+        eval_bezier_curve(this->path, 3, 0, &this->position, (f32)this->frame / (f32)this->duration);
         if (this->trail == NULL) {
             this->trail = spawn_continuous_particle_effect_with_flags(
                 &this->position, gryphon_shockwave_particle_ids_ptr[0], PARTICLE_FLAG_ANY_DISTANCE);

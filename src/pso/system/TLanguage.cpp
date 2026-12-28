@@ -206,7 +206,7 @@ extern const char TextSpanish[] = "TextSpanish";
 extern const char TextEnglish[] = "TextEnglish";
 
 void TLanguage::free_text_resources() {
-    TLobby::free_nodes_with_id(text_resource);
+    free_resource_files_with_root(text_resource);
     soft_keyboard_layouts = NULL;
     text_language_group_table = 0;
     text_resource = NULL;

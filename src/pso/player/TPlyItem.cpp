@@ -795,9 +795,9 @@ void TSearchPos::reset_placement_search_ring() {
 }
 
 void *TSearchPos::find_obstruction(CollisionBodySet *probe) {
-    s32 end = TLobby::get_lobby_flag();
+    s32 end = get_entity_table_count();
     s32 i;
-    for (i = TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
+    for (i = get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
         TObjPlayer *a = TObjPlayer::get_player_data(i);
         if (a != 0 && a->bodies != 0 && !(a->actorFlags & ACTOR_FLAG_DEAD)) {
             if (10000.0f > horizontal_distance_squared(&probe->position, &a->position)) {

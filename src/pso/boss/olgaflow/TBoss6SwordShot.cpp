@@ -209,7 +209,7 @@ void TBoss6SwordWave::check_player_hits() {
     s32 damage;
     f32 distance;
     Vec offset;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {
@@ -312,7 +312,7 @@ void TBoss6SwordShot::run_task() {
 
 void TBoss6SwordShot::damage_players_in_radius() {
     Vec offset;
-    s32 count = TLobby::get_registered_player_count();
+    s32 count = get_registered_player_count();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {

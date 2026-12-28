@@ -856,7 +856,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                     result |= 0x10001;
                 }
                 cur = player->technique_state.get_cast_technique_level((s32)data1.data_u8[4]);
-                if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
+                if (!is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
                     result |= 0x10001;
                 }
                 lim = get_technique_learn_limit(player->appearance.classId, (short)data1.data_u8[4]);

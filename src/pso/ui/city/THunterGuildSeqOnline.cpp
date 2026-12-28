@@ -394,7 +394,7 @@ void start_online_quest(TObject *) {
 }
 
 void end_online_quest(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }

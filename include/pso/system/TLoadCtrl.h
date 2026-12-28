@@ -29,7 +29,6 @@ struct TLoadCtrl : public TObject {
     static void cleanup_scene();
     static void start_loading(u32 mode);
     static void poll_default();
-    static void step();
     static void set_poll_input(s32 poll_input);
     // Whether a loader is running.
     static BOOL is_loading();

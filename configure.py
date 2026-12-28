@@ -514,7 +514,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/charcreate/TObjCMProportion.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/frontend/TAdMultiSelGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/SpecialProjectileWeapons.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/weapon/TItemWpnDevilCane.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
     # -opt nopropagation: TEF_LensFlare::render.

@@ -31,4 +31,8 @@ struct UdpTestGameEntry {
     void bswap_udp_test_header();
 };
 
+void set_new_game_setup_ready();
+
+void free_floor_game_state();
+
 #endif

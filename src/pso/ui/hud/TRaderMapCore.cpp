@@ -243,7 +243,7 @@ void TRaderMapCore::unload_floor_map() {
         }
     }
     if (floor_map_resource != NULL) {
-        TLobby::free_nodes_with_id(floor_map_resource);
+        free_resource_files_with_root(floor_map_resource);
         floor_map_resource = NULL;
     }
     render_mode = 0;

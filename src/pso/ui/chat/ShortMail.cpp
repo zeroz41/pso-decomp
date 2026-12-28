@@ -17,7 +17,7 @@ ShortMailEntry short_mail_entries[8];
 s32 short_mail_next_id;
 int lobby_short_mail_entry_count;
 
-void TLobby::clear_lobby_flag() {
+void clear_short_mail_flag_1() {
     short_mail_flags &= 0xFFFE;
 }
 
@@ -25,7 +25,7 @@ void set_new_mail_flag(void) {
     short_mail_flags |= 1;
 }
 
-int TLobby::get_short_mail_ctrl() {
+int get_short_mail_entry_count() {
     return lobby_short_mail_entry_count;
 }
 
@@ -82,7 +82,7 @@ void clear_short_mails() {
     ShortMailEntry *entry;
     short_mail_next_id = 0;
     lobby_short_mail_entry_count = 0;
-    TLobby::clear_lobby_flag();
+    clear_short_mail_flag_1();
     entry = short_mail_entries;
     for (i = 0; i < ARRAY_COUNT(short_mail_entries); i++) {
         entry->flags &= ~1;
@@ -101,7 +101,7 @@ void remove_short_mail_at(s32 idx) {
 }
 
 void remove_short_mail_by_id(u32 id) {
-    s32 count = TLobby::get_short_mail_ctrl();
+    s32 count = get_short_mail_entry_count();
     s32 i;
     for (i = 0; i < count; i++) {
         if (id == get_short_mail_entry(i)->get_id()) {
@@ -144,7 +144,7 @@ ShortMailEntry *get_short_mail_entry(int index) {
 }
 
 ShortMailEntry *find_short_mail_by_id(u32 id) {
-    s32 count = (TLobby::get_short_mail_ctrl());
+    s32 count = (get_short_mail_entry_count());
     s32 i;
     for (i = 0; i < count; i++) {
         ShortMailEntry *entry = get_short_mail_entry(i);
@@ -167,19 +167,19 @@ void clear_unread_flags(void) {
     } while (i < 8);
 }
 
-void TLobby::send_simple_mail(s32 target_card_id, void *message) {
+void send_simple_mail(s32 target_card_id, void *message) {
     TChatMessage mail;
     GuildCardEntry *own_card;
-    if (protocol_instance != NULL) {
+    if (TLobby::protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
-        mail.tag = protocol_instance->m_guildcard_tag;
+        mail.tag = TLobby::protocol_instance->m_guildcard_tag;
         strncpy(mail.name, own_card->get_name(), sizeof(own_card->name) - 1);
         mail.to_guildcard_number = target_card_id;
         // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
         mail.name[sizeof(own_card->name) - 1] = 0;
         strncpy(mail.text, (char *)message, SHORT_MAIL_TEXT_SIZE - 1);
         mail.text[SHORT_MAIL_TEXT_SIZE - 1] = 0;
-        protocol_instance->send_simple_mail(mail);
+        TLobby::protocol_instance->send_simple_mail(mail);
     }
 }
 

@@ -52,4 +52,6 @@ void buffer_reset(void);
 
 void copy_packet(packet *pkt);
 
+void drain_deferred_packets();
+
 #endif

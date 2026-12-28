@@ -375,7 +375,7 @@ void send_6xA6_modify_trade_proposal(s32 client_id) {
     }
 }
 
-void TLobby::send_trade_proposal_result(s8 what, s8 result) {
+void send_trade_proposal_result(s8 what, s8 result) {
     G_ModifyTradeProposal_6xA6 packet;
     build_6xA6_modify_trade_proposal(&packet);
     packet.what = what;
@@ -383,7 +383,7 @@ void TLobby::send_trade_proposal_result(s8 what, s8 result) {
     packet.prepare_and_send(trade_partner_client_id);
 }
 
-void TLobby::send_modify_trade_proposal(s8 what, s32 item_id, s32 amount) {
+void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount) {
     G_ModifyTradeProposal_6xA6 packet;
     build_6xA6_modify_trade_proposal(&packet);
     packet.what = what;
@@ -545,7 +545,7 @@ void cancel_trade() {
     case TRADE_PROPOSAL_STATE_OFFER_CONFIRMED:
     case TRADE_PROPOSAL_STATE_FINAL_CONFIRMED:
     case TRADE_PROPOSAL_STATE_SEND_LIST:
-        TLobby::send_trade_proposal_result(TRADE_PROPOSAL_CANCEL, TRADE_PROPOSAL_RESULT_WITHDRAWN);
+        send_trade_proposal_result(TRADE_PROPOSAL_CANCEL, TRADE_PROPOSAL_RESULT_WITHDRAWN);
         reset_trade_session();
         break;
     case TRADE_PROPOSAL_STATE_LIST_SENT:
@@ -570,9 +570,9 @@ void check_flags_and_proceed() {
     cancel_trade();
 }
 
-void TLobby::cancel_trade_list_send() {
+void cancel_trade_list_send() {
     if (trade_protocol_flags & TRADE_PROTOCOL_FLAG_LIST_SENT) {
-        protocol_instance->send_cancel_trade();
+        TLobby::protocol_instance->send_cancel_trade();
         trade_protocol_flags &= ~TRADE_PROTOCOL_FLAG_LIST_SENT;
     }
 }
@@ -724,7 +724,7 @@ TradeItemList *get_trade_list_items(void) {
 }
 
 void TWindowSubTradeMain::draw_request(u32 item_id, s32 amount) {
-    TLobby::send_modify_trade_proposal(TRADE_PROPOSAL_ITEM_MOVE, item_id, amount);
+    send_modify_trade_proposal(TRADE_PROPOSAL_ITEM_MOVE, item_id, amount);
     trade_window_state[0].move_trade_item_amount(item_id, amount);
     if (trade_main_window != NULL) {
         trade_main_window->draw_item_slot();
@@ -732,7 +732,7 @@ void TWindowSubTradeMain::draw_request(u32 item_id, s32 amount) {
 }
 
 void TWindowSubTradeMain::draw_offer(u32 item_id, s32 amount) {
-    TLobby::send_modify_trade_proposal(TRADE_PROPOSAL_ITEM_AMOUNT, item_id, amount);
+    send_modify_trade_proposal(TRADE_PROPOSAL_ITEM_AMOUNT, item_id, amount);
     trade_window_state[0].transfer_trade_item_amount(item_id, amount);
     if (trade_main_window != NULL) {
         trade_main_window->draw_item_slot();
@@ -812,7 +812,7 @@ void update_trade_proposal_state() {
     if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRM_REQUESTED)) {
         trade_proposal_delay = 0;
         if (trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRMED) {
-            TLobby::send_trade_proposal_result(TRADE_PROPOSAL_OFFER_CONFIRMATION, TRADE_PROPOSAL_RESULT_WITHDRAWN);
+            send_trade_proposal_result(TRADE_PROPOSAL_OFFER_CONFIRMATION, TRADE_PROPOSAL_RESULT_WITHDRAWN);
             trade_protocol_flags &= ~TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRMED;
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(0);
@@ -821,7 +821,7 @@ void update_trade_proposal_state() {
         }
     } else if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRMED)) {
         if (trade_proposal_delay++ >= 30) {
-            TLobby::send_trade_proposal_result(TRADE_PROPOSAL_OFFER_CONFIRMATION, TRADE_PROPOSAL_RESULT_PROPOSED);
+            send_trade_proposal_result(TRADE_PROPOSAL_OFFER_CONFIRMATION, TRADE_PROPOSAL_RESULT_PROPOSED);
             trade_protocol_flags |= TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRMED;
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(1);
@@ -832,7 +832,7 @@ void update_trade_proposal_state() {
     } else if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRM_REQUESTED)) {
         trade_proposal_delay = 0;
         if (trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED) {
-            TLobby::send_trade_proposal_result(TRADE_PROPOSAL_FINAL_CONFIRMATION, TRADE_PROPOSAL_RESULT_WITHDRAWN);
+            send_trade_proposal_result(TRADE_PROPOSAL_FINAL_CONFIRMATION, TRADE_PROPOSAL_RESULT_WITHDRAWN);
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(1);
             }
@@ -841,7 +841,7 @@ void update_trade_proposal_state() {
         }
     } else if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED)) {
         if (trade_proposal_delay++ >= 30) {
-            TLobby::send_trade_proposal_result(TRADE_PROPOSAL_FINAL_CONFIRMATION, TRADE_PROPOSAL_RESULT_PROPOSED);
+            send_trade_proposal_result(TRADE_PROPOSAL_FINAL_CONFIRMATION, TRADE_PROPOSAL_RESULT_PROPOSED);
             trade_protocol_flags |= TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED;
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(2);
@@ -874,7 +874,7 @@ void update_trade_list_send() {
     case TRADE_PROPOSAL_STATE_ITEMS_GIVEN:
         if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED) ||
             !(trade_protocol_flags & TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED)) {
-            TLobby::cancel_trade_list_send();
+            cancel_trade_list_send();
         }
         break;
     }
@@ -902,7 +902,7 @@ void send_trade_proposal_modify() {
 
 void TWindowTradeRequest::reset_trade() {
     if ((s32)trade_proposal_state == TRADE_PROPOSAL_STATE_REQUEST_RECEIVED) {
-        TLobby::send_trade_proposal_result(TRADE_PROPOSAL_REQUEST, TRADE_PROPOSAL_RESULT_DECLINED);
+        send_trade_proposal_result(TRADE_PROPOSAL_REQUEST, TRADE_PROPOSAL_RESULT_DECLINED);
         close_request_window();
         reset_trade_session();
     }

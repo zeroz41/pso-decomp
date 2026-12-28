@@ -149,7 +149,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     m_config = player->action_palettes;
     for (i = 0; i < 19; i++) {
         overflow = technique_level_overflow(i);
-        TObjPlayer::split_capped_value(player->technique_state.get_learned_level(i), technique_level(i), overflow);
+        split_capped_value(player->technique_state.get_learned_level(i), technique_level(i), overflow);
     }
     m_inventory.m_language = current_language;
     if (game_files_modified() != 0) {
@@ -324,7 +324,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     clear_flag_80000();
 }
 
-s32 TNpcPlayer::send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
+s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
     character->m_inventory.m_num_items = count;
     copy_item_entry_array(count, source, character->m_inventory.get_items());
     init_character_stats_for_level(cls, character, level);

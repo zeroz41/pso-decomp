@@ -37,7 +37,7 @@ void TObjNpcHRM00::destroy_resources() {
         body_texture_gvm = NULL;
     }
     if (named_object_resource != NULL) {
-        TLobby::free_nodes_with_id(named_object_resource);
+        free_resource_files_with_root(named_object_resource);
         named_object_resource = NULL;
     }
 }

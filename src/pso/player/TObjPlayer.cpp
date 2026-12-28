@@ -264,7 +264,7 @@ PlayerCharDataEntry TObjPlayer::char_data_array[CLIENT_SLOT_COUNT];
 
 void init_player_shared() {
     TObjPlayer::alloc_shared_buffers();
-    TLobby::set_player_count(0);
+    set_lobby_player_count(0);
     TObjPlayer::set_shared_count(1);
     TObjPlayer::set_shared_flag(0);
     lbl_805D5D7C = 0;
@@ -280,7 +280,7 @@ void init_player_shared() {
 }
 
 void finalize_player_shared() {
-    TLobby::set_player_count(0);
+    set_lobby_player_count(0);
     TObjPlayer::set_shared_count(0);
     TObjPlayer::set_shared_flag(0);
     lbl_805D5D7C = 0;
@@ -3946,7 +3946,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     record->set_class_flag_0(get_mag_level());
     record->set_class_flag_1(get_class_flag_1());
     record->set_class_flag_2(get_battle_mode());
-    TLobby::bswap_player_data(record);
+    bswap_player_data(record);
 }
 
 TObjPlayer *TObjPlayer::get_battle_ctrl_flag(u16 id) {

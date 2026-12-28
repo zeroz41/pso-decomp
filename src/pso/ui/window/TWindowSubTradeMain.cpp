@@ -508,7 +508,7 @@ void TWindowSubTradeMain::run_task() {
                    (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
                     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            TLobby::cancel_trade_list_send();
+            cancel_trade_list_send();
             this->timer = 900;
             this->state = STATE_RESET_TRADE_SESSION;
         }

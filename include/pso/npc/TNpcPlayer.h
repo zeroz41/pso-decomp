@@ -247,7 +247,6 @@ struct TNpcPlayer : public TObject {
     static TPlyCharData *build_npc_player_record(s32 index);
     static void ensure_rock_singleton();
     void init_equipment();
-    static s32 send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character);
     void update_combat_action();
     void request_technique_cast(s32 kind);
     s32 select_recovery_action(s32 check_leader);
@@ -266,4 +265,8 @@ extern s32 quest_npc_visual_pending;
 extern disp_data_part2 quest_npc_visual_record;
 // Sets quest_npc_visual_pending for the quest opcode that shows the quest NPCs.
 void enable_quest_npc_visual();
+
+// Gives character the count items of source and the stats of class cls at level (PlayerCharacterRecord.cpp).
+s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character);
+
 #endif

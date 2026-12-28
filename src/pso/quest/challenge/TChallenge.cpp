@@ -94,7 +94,7 @@ TChallenge::TChallenge(TObject *parent) : TObject(parent) {
     m_name = class_name;
     challenge_mode_state = challenge_settings_defaults;
     restore_challenge_from_save();
-    TLobby::send_challenge_records(this);
+    send_challenge_records();
     frame_count = 0;
     missing_records_timer = 0;
     records_save_pending = 1;

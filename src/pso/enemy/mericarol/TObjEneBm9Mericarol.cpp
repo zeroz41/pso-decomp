@@ -438,7 +438,7 @@ s32 TObjEneBm9Mericarol::check_hit_flag() {
 
 TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     TObjPlayer *best = NULL;
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     TObjPlayer *pl;
     s32 i;
     for (i = 0; i < n; i++) {

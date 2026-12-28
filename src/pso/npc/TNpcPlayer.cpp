@@ -804,24 +804,24 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index],
+                                       lvl, &npc_player_char_data);
         break;
     default:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     }
     npc_player_char_data.m_disp_part2 = npc_player_visual_record;
@@ -864,24 +864,24 @@ TPlyCharData *load_npc_player_template(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index],
+                                       lvl, &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     }
     npc_player_char_data.m_disp_part2 = npc_player_visual_record;
@@ -2079,9 +2079,9 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
         targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
-    i = TLobby::get_registered_player_count();
+    i = get_registered_player_count();
     range *= range;
-    for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
+    for (; i < get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if (!is_active(actor) || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
@@ -2194,9 +2194,8 @@ s32 NpcPlayerView::probe_obstacles() {
     }
     VecCopy(&sweep->position, &player->position);
     probe->rotation.y = goal_angle;
-    for (i = TLobby::get_registered_player_count();
-         i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count();
-         i++) {
+    for (i = get_registered_player_count();
+         i < get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
             contact = probe->find_actor_body_contact(actor, 10000.0f);

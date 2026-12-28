@@ -101,4 +101,6 @@ void set_music_streams_volume(s32 total);
 void stop_cue_stream(void);
 void update_music_sequencer(void);
 
+void stop_all_audio_streams();
+
 #endif

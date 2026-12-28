@@ -160,6 +160,10 @@ public:
     s8 timed_event_flags[8]; // one per battle_event_second_table entry still to send
     battle_timed_event_state timed_event_state;
     s32 pad_274;
+
+public:
+    s32 calc_local_battle_score();
+    void send_battle_timed_event();
 };
 
 #include <stddef.h>
@@ -223,5 +227,9 @@ extern f32 battle_meseta_score;
 struct UpdateBattleIntroName {
     char s[16];
 };
+
+void release_battle_player_hold(int client, s32 local);
+
+void impose_battle_player_hold(int client, s32 local);
 
 #endif

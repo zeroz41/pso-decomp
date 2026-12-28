@@ -390,7 +390,7 @@ pso/enemy/merilllia/TObjEneMerillLia.cpp
 pso/enemy/moja/TObjEneMoja.cpp
 pso/enemy/morfos/TObjEneMorfos.cpp
 pso/enemy/morfos/TObjEneMorfosArm.cpp
-pso/enemy/morfos/TObjEneMorfosGroundShot.cpp
+pso/enemy/morfos/TObjEneMorfosLaser.cpp
 pso/enemy/nanodrago/TObjEneNanoDrago.cpp
 pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp
 pso/enemy/panarms/TObjEnePanarms.cpp
@@ -417,7 +417,7 @@ pso/ui/window/TWindowSubStatus.cpp
 pso/weapon/TItemWpnOnShuriken.cpp
 pso/weapon/TItemWpnOnSlicer.cpp
 pso/item/TItemFollowStarLight.cpp
-pso/weapon/SpecialProjectileWeapons.cpp
+pso/weapon/TItemWpnDevilCane.cpp
 pso/weapon/TItemWpnDorillArm.cpp
 pso/item/TItem.cpp
 pso/weapon/TItemAttacker.cpp
@@ -459,13 +459,13 @@ pso/item/armor/TItemProUnit.cpp
 pso/item/TItemReverseTech.cpp
 pso/item/TItemReverseTechCtrl.cpp
 pso/weapon/TItemWeaponRainbowBaton.cpp
-pso/weapon/TItemWeaponAngelHarp.cpp
+pso/weapon/TItemWpnAngelHarp.cpp
 pso/weapon/TItemWeaponDarkBridge.cpp
-pso/weapon/TItemWeaponGAssassinsSabers.cpp
-pso/weapon/TItemWeaponMorningGlory.cpp
-pso/weapon/TItemWeaponDemolitionComet.cpp
-pso/weapon/TItemWeaponPartisanOfLightning.cpp
-pso/weapon/TItemWeaponDarkFlow.cpp
+pso/weapon/TItemWpnTwinAssasin.cpp
+pso/weapon/TItemWpnBarlog.cpp
+pso/weapon/TItemWpnBenkei.cpp
+pso/weapon/TItemWpnBeamNaginata.cpp
+pso/weapon/TItemWpnDarkFlow.cpp
 pso/weapon/shoot/TItemShoot.cpp
 pso/item/TItemTexLoad.cpp
 pso/item/TItemTimer.cpp
@@ -553,7 +553,7 @@ pso/weapon/TItemWpnWand.cpp
 pso/weapon/TItemWpnWindCane.cpp
 pso/weapon/TItemWpnYasuMachineGun.cpp
 pso/weapon/TItemWpnYasumuraShiki.cpp
-pso/item/TItemToolAddSlot.cpp
+pso/item/TItemObjAddSlot.cpp
 pso/item/TItemToolRandomItem.cpp
 pso/item/TItemToolQuestBgm.cpp
 pso/item/TItemToolKillCounter.cpp
@@ -580,7 +580,7 @@ pso/ui/keyboard/KeyboardCharacterMaps.cpp
 AskAramFile.cpp
 AskBuffers.cpp
 AskCharTables.c
-pso/render/RenderFadeState.cpp
+pso/render/TCloseUpAlpha.cpp
 pso/item/shop/ShopArmorStock.cpp
 pso/item/shop/ShopToolStock.cpp
 pso/item/shop/ShopWeaponStock.cpp
@@ -670,6 +670,7 @@ pso/quest/challenge/ChallengeModeQuest.cpp
 pso/object/TObjChallengeRetry.cpp
 pso/quest/QuestActiveFlag.cpp
 pso/network/TLobby_Session.cpp
+pso/system/scene/AreaResourceLoad.cpp
 pso/effect/TObjFreezeShell.cpp
 pso/enemy/EnemyStateSync.cpp
 pso/system/MallocLoadFilePrc.cpp
@@ -938,7 +939,7 @@ pso/technique/TTecDeband.cpp
 pso/technique/TTecFoie.cpp
 pso/technique/TTecGiBarta.cpp
 pso/technique/TTecGiZonde.cpp
-pso/technique/TTecZondeHitEffect.cpp
+pso/technique/TTecZondeEffSub.cpp
 pso/technique/TTecGrants.cpp
 pso/technique/TTecJelin.cpp
 pso/technique/TTecKafun.cpp
@@ -1219,7 +1220,7 @@ pso/object/ambient/TObjLight.cpp
 pso/object/ambient/TObjLight_SceneLights.cpp
 pso/technique/TTecFireStoreEff.cpp
 pso/object/TActorLight.cpp
-pso/technique/TTecSupportCharge.cpp
+pso/technique/TTecOtherStoreEff.cpp
 TrailStrip.c
 pso/object/lobby/TObjLobbyMain.cpp
 pso/object/TObjLuker.cpp
@@ -1449,7 +1450,7 @@ pso/ui/charcreate/TObjCMHexTile.cpp
 pso/boss/darkfalz/TObjDFJisin.cpp
 pso/boss/darkfalz/DarkFalzUtil.cpp
 pso/object/TObjLiveMonitor.cpp
-pso/weapon/TItemWeaponMusashi.cpp
+pso/weapon/TItemWpnMusashi.cpp
 pso/weapon/TItemWeaponPhotonLauncher.cpp
 pso/ui/window/TWindowRoom.cpp
 pso/ui/window/TWindowSubTradeMessage.cpp
@@ -1503,13 +1504,13 @@ pso/ui/UISprite.cpp
 pso/ui/frontend/OpeningMovie.cpp
 pso/render/MericarolTexture.cpp
 pso/boss/barbaray/TObjBoss7Common.cpp
-pso/object/warp/Boss7TunnelAreaWarp.cpp
+pso/object/warp/TObjAreaWarpBoss7Tunnel.cpp
 pso/boss/barbaray/TObjBoss7Tunnel_ParticleParent.cpp
 pso/boss/goldragon/Boss8DemoObjects.cpp
 pso/system/RelModule.cpp
 pso/ui/window/WindowLayoutCamera2Data.cpp
 pso/math/CurvePathPoint.cpp
-pso/item/ItemUseEffects.cpp
+pso/item/TItemToolUseEffect.cpp
 pso/effect/item/TItemEffOrgaFlowShot.cpp
 pso/npc/ChaoNpcSpawn.cpp
 pso/npc/NightsNpcResource.cpp

@@ -86,9 +86,9 @@ void TAttackTrace_Polygon::run_task() {
         return;
     }
     color_a = vertices[0].color;
-    faded = TObjBoss2Tunnel::decrement_packed_timer(&color_a, 0x20);
+    faded = decrement_packed_timer(&color_a, 0x20);
     color_b = vertices[1].color;
-    if (faded & TObjBoss2Tunnel::decrement_packed_timer(&color_b, 0x20)) {
+    if (faded & decrement_packed_timer(&color_b, 0x20)) {
         TrailStripVertex *dst = &vertices[0];
         TrailStripVertex *src = &vertices[2];
         s32 i;

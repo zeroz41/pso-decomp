@@ -44,7 +44,7 @@ public:
 LAYOUT_ASSERT(TODoorSize, sizeof(TODoor) == 0xD4);
 
 // Set while the room's switch doors are held shut (TObjDoor raises it,
-// TLobby::reset_door_state clears it).
+// clear_switch_doors_force_closed clears it).
 extern s32 switch_doors_force_closed;
 
 #endif

@@ -1098,7 +1098,7 @@ void TMainCursor::validate_target() {
         }
         return;
     case ACTION_PALETTE_MODE_TECHNIQUE:
-        if (TObjPlayer::is_invalid_slot(
+        if (is_invalid_slot(
                 t->technique_state.get_cast_technique_level(target.palette_tag.get_target_palette_slot()))) {
             this->mark_target_invalid();
             return;

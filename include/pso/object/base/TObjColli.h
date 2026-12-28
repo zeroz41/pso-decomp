@@ -199,4 +199,9 @@ inline void TObjColli::set_hit_receive_state() {
 inline s32 TObjColli::get_cursor_action() {
     return cursor_action.get();
 }
+
+// The actor table's counts (TObjColli.cpp).
+s32 get_registered_player_count();
+int get_entity_table_count();
+
 #endif

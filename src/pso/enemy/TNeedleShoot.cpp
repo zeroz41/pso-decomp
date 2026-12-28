@@ -201,7 +201,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
     VecCopy(&collider->position, &a);
     copy_xyz(&collider->rotation, &rotation_x);
     if (src->get_entity_id() < 4) {
-        n = TLobby::get_lobby_flag();
+        n = get_entity_table_count();
         for (i = 0; i < n; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p == 0)
@@ -265,7 +265,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
     a.z = 0.5f * (a.z + sd->z);
     VecCopy(&collider->position, &a);
     copy_xyz(&collider->rotation, &rotation_x);
-    for (i = TLobby::get_registered_player_count(); i < TLobby::get_lobby_flag(); i++) {
+    for (i = get_registered_player_count(); i < get_entity_table_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == 0)
             continue;
@@ -310,7 +310,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
     a.z = 0.5f * (a.z + sd->z);
     VecCopy(&collider->position, &a);
     copy_xyz(&collider->rotation, &rotation_x);
-    for (i = 0; i < TLobby::get_lobby_flag(); i++) {
+    for (i = 0; i < get_entity_table_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == 0)
             continue;

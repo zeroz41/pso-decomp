@@ -141,6 +141,9 @@ public:
     int defer_render();
 
 public:
+public:
+    void destroy_child_recursive(TObject *object);
+    void destroy_matching_children();
 };
 
 #ifdef __MWERKS__

@@ -26,7 +26,7 @@ struct ChoiceSearchOption {
 
 // C0: the choice search options the server offers, the answer to
 // TProtocol::send_choice_search_options_request; header.flags is the entry count.
-// TProtocol::handle_cmd_C0 passes them to TLobby::handle_choice_search_options.
+// TProtocol::handle_cmd_C0 passes them to handle_choice_search_options.
 struct TRecvChoiceSearchOptions {
     packet_header header;
     ChoiceSearchOption entries[56];
@@ -59,7 +59,7 @@ struct ChoiceSearchResult {
 };
 
 // C4: the players the choice search found. TProtocol::handle_cmd_C4 passes them to
-// TLobby::handle_choice_search_results.
+// handle_choice_search_results.
 struct ChoiceSearchResultList {
     ChoiceSearchResultList();
 

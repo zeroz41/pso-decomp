@@ -37,4 +37,7 @@ void load_creation_sprites(void);
 
 #include <stddef.h>
 LAYOUT_ASSERT(UISpriteScaleSize, sizeof(vec2f) == 8);
+
+s32 get_creation_sprite_id(s32 sprite_id);
+
 #endif

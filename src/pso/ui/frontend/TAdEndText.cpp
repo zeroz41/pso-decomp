@@ -67,7 +67,7 @@ void TAdEndText::free_resources() {
         loaded_font_texture_list = 0;
     }
     if (credit_script_lines != 0) {
-        TLobby::free_nodes_with_id(credit_script_lines);
+        free_resource_files_with_root(credit_script_lines);
         credit_script_lines = 0;
     }
 }

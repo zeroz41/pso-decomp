@@ -163,7 +163,7 @@ void free_weapon_random_tables(void) {
         }
     }
     if (lobby_weapon_random_tables_ptr != NULL) {
-        TLobby::free_nodes_with_id(lobby_weapon_random_tables_ptr);
+        free_resource_files_with_root(lobby_weapon_random_tables_ptr);
         lobby_weapon_random_tables_ptr = NULL;
     }
 }

@@ -101,14 +101,14 @@ s32 is_challenge_time_limit_invalid(s32 limit) {
     return 0;
 }
 
-s32 TLobby::is_value_out_of_range(s32 seed) {
+s32 is_challenge_4p_time_out_of_range(s32 seed) {
     if ((seed < get_clamped_time_limit()) || (seed > 0x8C9F)) {
         return 1;
     }
     return 0;
 }
 
-s32 TLobby::get_clamped_time_limit() {
+s32 get_clamped_time_limit() {
     s32 valid_slot;
 
     if (!is_challenge_mode_active()) {
@@ -349,7 +349,7 @@ void rebuild_players_for_stage(s32 stage) {
                 TPlyCharData cd;
                 cd.m_disp_part2 = info;
                 TObjPlayer::begin_action_state(&cd);
-                TNpcPlayer::send_command(info.char_class, tbl->item_count, tbl->items, tbl->level, &cd);
+                init_character_items_and_stats(info.char_class, tbl->item_count, tbl->items, tbl->level, &cd);
                 p = create_player_object(i, map, &cd);
                 if (p == NULL) {
                     return;
@@ -467,7 +467,7 @@ s32 challenge_check_rank_time(s32 seed, u16 card) {
         return CHALLENGE_RANK_CHECK_ERROR;
     }
     fabs_float(seed - challenge4p_mode_state.base_time);
-    if (TLobby::is_value_out_of_range(seed)) {
+    if (is_challenge_4p_time_out_of_range(seed)) {
         seed = 0x8C9F;
     }
     r = record_challenge_stage_clear(seed, card);
@@ -493,7 +493,7 @@ s32 challenge_set_rank_override(const char *match, const char *title, s32 color)
 }
 
 void challenge_set_time_record(s32 seed) {
-    TLobby::is_value_out_of_range(seed);
+    is_challenge_4p_time_out_of_range(seed);
     fabs_float((f32)(seed - challenge4p_mode_state.base_time));
     store_challenge_seeds(seed);
 }
@@ -504,7 +504,7 @@ void store_challenge_seeds(s32 seed) {
         for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_time_records); i++) {
             if (get_player_by_client_id(i) != NULL) {
                 s32 v = encode_challenge_time(seed);
-                if (TLobby::is_value_out_of_range(seed)) {
+                if (is_challenge_4p_time_out_of_range(seed)) {
                     v = encode_challenge_time(0x8C9F);
                 }
                 challenge4p_mode_state.client_time_records[i] = v;
@@ -528,13 +528,13 @@ s32 challenge_get_time_record(void) {
                 return -1;
             }
             v = decode_challenge_time(v);
-            if (TLobby::is_value_out_of_range(v)) {
+            if (is_challenge_4p_time_out_of_range(v)) {
                 return -2;
             }
             arr[i] = v;
         }
     }
-    static s32 time_limit_floor = TLobby::get_clamped_time_limit() - 1; // only card values above it count
+    static s32 time_limit_floor = get_clamped_time_limit() - 1; // only card values above it count
     best = time_limit_floor;
     for (i = 0; i < ARRAY_COUNT(arr); i++) {
         if (arr[i] != 0 && best < arr[i]) {

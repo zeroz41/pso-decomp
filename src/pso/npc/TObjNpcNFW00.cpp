@@ -37,7 +37,7 @@ void TObjNpcNFW00::free_resources() {
         texture_gvm_handle = NULL;
     }
     if (named_object_resource != NULL) {
-        TLobby::free_nodes_with_id(named_object_resource);
+        free_resource_files_with_root(named_object_resource);
         named_object_resource = NULL;
     }
 }

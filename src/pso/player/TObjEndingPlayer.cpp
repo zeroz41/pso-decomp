@@ -75,7 +75,7 @@ void create_player_ending_motion() {
 }
 
 void free_player_ending_motion() {
-    TLobby::free_nodes_with_id(player_ending_motion_object);
+    free_resource_files_with_root(player_ending_motion_object);
     player_ending_motion_object = NULL;
     TObjPlayer::free_shared_data();
 }
@@ -125,7 +125,7 @@ Vec *TObjEndingPlayer::set_position_from(const Vec *pos) {
 }
 
 // Creates and equips a new item of the given group and kind.
-void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
+void TObjEndingPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
     TItemData item_data;
     item_data.init();
     item_data.data1.data_u8[1] = group;
@@ -135,7 +135,7 @@ void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
 }
 
 // Creates the item `item_data` describes and equips it, deleting the item in its slot first.
-void TObjPlayer::process_trade_target(TItemData *item_data) {
+void TObjEndingPlayer::process_trade_target(TItemData *item_data) {
     TItem *item;
 
     item_data->id = advance_item_id_counter(get_entity_id());

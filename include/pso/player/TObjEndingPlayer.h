@@ -48,6 +48,8 @@ public:
     void set_animation_default(s16 index);
     void set_animation_from_data(s32 picture);
     void assign_lobby_slot_if_flagged(TPlyInventoryItem *item);
+    void process_trade_target(TItemData *item_data);
+    void trade_item_by_group_kind(s16 group, s16 kind);
 };
 
 LAYOUT_ASSERT(TObjEndingPlayer_size, sizeof(TObjEndingPlayer) == 0xDB8);

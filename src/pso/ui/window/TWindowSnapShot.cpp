@@ -46,7 +46,7 @@ TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase(&wind
     TWindowItemString *entry_1;
     m_name = class_name;
     this->result_flags = 0;
-    if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
+    if (!ScreenSnapshotCard::verify_snapshot_checksum()) {
         this->result_flags |= 2;
     }
     entry_1 = static_cast<TWindowItemString *>(this->get_array_entry(1));

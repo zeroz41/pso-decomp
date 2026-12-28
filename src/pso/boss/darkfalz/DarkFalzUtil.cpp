@@ -13,7 +13,7 @@
 
 // Its own TU: the u32-to-float bias double and the 1/32768 scale are pooled again here, after
 // TObjDFJisin's copies of both.
-s32 TBoss4Type2::pick_weighted_random(s32 n, f32 *w, s32 *values) {
+s32 pick_weighted_random(s32 n, f32 *w, s32 *values) {
     s32 i;
     f32 acc;
     f32 r = (1.0f / 32768.0f) * (f32)rand();

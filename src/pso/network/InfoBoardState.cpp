@@ -24,14 +24,14 @@ void set_info_board_text(char *text) {
     info_board_state_flags |= 1;
 }
 
-char *TLobby::get_info_board_text() {
+char *get_info_board_text() {
     return get_character_save_record(0xFFFF)->info_board_text;
 }
 
 void flush_pending_send() {
     if (info_board_state_flags & 1) {
         if (TLobby::protocol_instance != NULL) {
-            TLobby::protocol_instance->send_text_packet_D9(TLobby::get_info_board_text());
+            TLobby::protocol_instance->send_text_packet_D9(get_info_board_text());
         }
         info_board_state_flags &= ~0x1;
     }
@@ -68,7 +68,7 @@ TRecvInfoBoard *get_info_board_ptr() {
     return NULL;
 }
 
-void TLobby::init_once(TRecvInfoBoard *info_board) {
+void store_info_board_response(TRecvInfoBoard *info_board) {
     if (!(info_board_state_flags & 2) && (information_board_response_buffer != NULL)) {
         info_board_state_flags |= 2;
         *information_board_response_buffer = *info_board;

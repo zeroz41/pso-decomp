@@ -50,4 +50,10 @@ char *skip_to_comma_field(char *s, s32 a, s32 b);
 
 void set_short_mail_flag_bit2(void);
 
+GuildCardRecord *get_com_card_entry(int a0);
+
+void reset_com_card_list();
+
+int get_com_card_data();
+
 #endif

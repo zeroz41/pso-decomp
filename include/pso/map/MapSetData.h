@@ -142,4 +142,12 @@ void free_map_set_file();
 s32 init_handle(s32 size);
 s32 sum_floor_enemy_counts();
 
+int clear_set_record_flags_a();
+
+int clear_set_record_flags_b();
+
+s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
+
+s32 load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size);
+
 #endif

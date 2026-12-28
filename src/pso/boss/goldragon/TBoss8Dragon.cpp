@@ -1051,7 +1051,7 @@ s32 TBoss8Dragon::select_target_in_front() {
     s32 i;
 
     n = 0;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     if (count > 4) {
         count = 4;
     }
@@ -1876,7 +1876,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         this->flags &= ~0x36;
         this->stateStep = 0;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -4181,7 +4181,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         this->flags = (this->flags | 0x100);
         this->stateStep = 0;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -4249,7 +4249,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         }
         this->flags |= 0x100;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         this->play_se_at_origin(0x4003A315);
         return;
     case ENEMY_STATE_DEBUG_DECIDE:

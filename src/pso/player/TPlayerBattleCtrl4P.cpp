@@ -542,7 +542,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
 void TPlayerBattleCtrl4P::finish_battle_reload() {
     if (reload_ready != 0) {
         reset_players();
-        TLobby::set_fade_params(reset_ctrl_to_default);
+        begin_fade_in_from_black(reset_ctrl_to_default);
         set_phase_state(IDLE_RELOAD_DONE);
     }
 }
@@ -555,7 +555,7 @@ void TPlayerBattleCtrl4P::return_to_hunters_guild() {
 }
 
 void TPlayerBattleCtrl4P::end_quest_and_reset_rules(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
     lobby_rule_settings.reset_settings_to_default();
@@ -770,7 +770,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         lobby_rule_settings.set_time_limit(rule_data->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
         flag = 0;
-        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_registered_player_count() == 4)) {
+        if ((((s32)rule_data->is_teams) == 1) && (get_registered_player_count() == 4)) {
             t = 1;
             for (s32 j = 0; j < ARRAY_COUNT(player_teams); j++) {
                 p = get_player_by_client_id(j);

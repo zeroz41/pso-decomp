@@ -13,11 +13,11 @@
 
 s32 init_boss3_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     new TBoss3VoloptCtrl;
     return 1;
 }
@@ -28,5 +28,5 @@ void cleanup_boss3_area(void) {
     stop_cue_stream();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

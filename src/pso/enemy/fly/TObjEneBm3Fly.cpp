@@ -905,7 +905,7 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->destination.y = this->hover_height;
         this->destination.z = __fmadds(30.0f, cos_table_lookup(this->hover_angle), this->nest_position.z);
         params = this->movementParameters;
-        this->arrive_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(params->turn_speed, params->move_speed);
+        this->arrive_distance = 2.0f + calc_scaled_value(params->turn_speed, params->move_speed);
         this->update_velocity();
         break;
     case ENEMY_STATE_DECIDE:

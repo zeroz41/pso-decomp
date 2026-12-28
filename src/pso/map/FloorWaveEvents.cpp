@@ -565,7 +565,7 @@ void bswap_enemy_set_row(EnemySetRecord *row) {
     bswap_enemy_set_row_fields(&row->placement);
 }
 
-s32 TLobby::run_current_floor_initialize_callbacks() {
+s32 run_current_floor_initialize_callbacks() {
     return run_floor_initialize_callbacks(get_current_floor_area());
 }
 
@@ -647,7 +647,7 @@ void copy_game_variations(u32 *variations, s32 size) {
     copy_table_entries(variations, size);
 }
 
-s32 TLobby::is_scene_ready() {
+s32 is_scene_ready() {
     s32 status;
 
     if (get_current_floor_area() != AREA_LOBBY) {

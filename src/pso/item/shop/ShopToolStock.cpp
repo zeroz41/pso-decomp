@@ -62,7 +62,7 @@ void free_tool_random_rel(void) {
         index -= 1;
     } while (i >= 0);
     if (lobby_tool_random_rel != NULL) {
-        TLobby::free_nodes_with_id(lobby_tool_random_rel);
+        free_resource_files_with_root(lobby_tool_random_rel);
         lobby_tool_random_rel = NULL;
     }
 }

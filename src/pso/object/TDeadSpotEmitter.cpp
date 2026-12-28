@@ -61,6 +61,6 @@ void TDeadPtcl::place_emitter() {
     stack.x = x;
     stack.z = radius * cos_table_lookup(angle);
     vec3_add_to(&stack, &position);
-    TObjBoss2Tunnel::adjust_to_ground(&stack, &stack);
+    adjust_to_ground(&stack, &stack);
     emitter->set_position(&stack);
 }

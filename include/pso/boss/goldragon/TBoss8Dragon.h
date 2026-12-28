@@ -457,7 +457,6 @@ public:
     void sweep_head_fall_spheres_early();
     void render_nodes_flagged();
     void copy_vectors();
-    static s32 eval_bezier_curve(CurvePathPoint *points, int count, int closed, Vec *out, f32 t);
     static void get_camera_offsets(Vec *target_offset, Vec *eye_offset);
     void render_body_model();
     void select_freeze_target();

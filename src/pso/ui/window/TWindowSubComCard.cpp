@@ -1266,12 +1266,12 @@ void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
     s16 sel = -1;
     s16 pos;
     GuildCardRecord *e;
-    TLobby::clear_flag_bit2();
+    clear_short_mail_flag_4();
     pos = list_window->get_cursor_pos();
     list_window->reset_entries();
-    n = TLobby::get_com_card_data();
+    n = get_com_card_data();
     for (i = n - 1; i >= 0; i--) {
-        e = TLobby::get_com_card_entry(i);
+        e = get_com_card_entry(i);
         list_window->add_text_entry(e->get_sub_obj(), 7, e->get_serial());
         if (cur == e->get_serial()) {
             sel = (n - 1) - i;
@@ -1323,7 +1323,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     u16 id;
     s32 n;
     s32 idx;
-    s32 disabled = TLobby::is_choice_search_disabled(client_id);
+    s32 disabled = is_choice_search_disabled(client_id);
     TWindowChoiceSetting *w;
     ChoiceSearchOption *e;
     TRecvChoiceSearchOptions *l;
@@ -1366,7 +1366,7 @@ TWindowMenu *TWindowSubComCard::create_option_list_window(ChoiceSearchSelection 
     if (key == 0) {
         win->add_text_entry(this->get_message_10(0), 6, 0);
         win->add_text_entry(this->get_message_10(1), 6, 1);
-        win->set_selected_index(TLobby::is_choice_search_disabled(client_id));
+        win->set_selected_index(is_choice_search_disabled(client_id));
     } else {
         sel = find_choice_search_value(selections, key);
         cs = get_choice_search_options();
@@ -1493,7 +1493,7 @@ TWindowMenu *TWindowSubComCard::create_short_mail_list_menu() {
     ShortMailEntry *e;
     TWindowMenu *w = create_titled_window_menu_default(
         get_window_layout_position(149), 8, TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_LIST_TITLE));
-    n = TLobby::get_short_mail_ctrl();
+    n = get_short_mail_entry_count();
     for (i = n - 1; i >= 0; i--) {
         e = get_short_mail_entry(i);
         w->add_text_entry(e->get_sender_name(), 7, e->get_id());
@@ -1611,13 +1611,13 @@ void TWindowSubComCard::send_short_mail() {
     char *text = this->keyboard->realloc_buffer();
     GuildCardRecord *record = get_selected_guild_card_record();
     mask_profanity_words(text, get_shared_text_buffer());
-    TLobby::send_simple_mail(record->get_id(), (u8 *)get_shared_text_buffer());
+    send_simple_mail(record->get_id(), (u8 *)get_shared_text_buffer());
     delete[] text;
 }
 
 void TWindowSubComCard::send_find_user_for_selected_card() {
     const GuildCardSlot *slot = get_card_entry(card_list->get_selected_value());
-    TLobby::send_find_user_self_tag(slot->get_card_id());
+    send_find_user_self_tag(slot->get_card_id());
 }
 
 TWindowSubComCardList *TWindowSubComCard::open_all_cards_list() {
@@ -1662,7 +1662,7 @@ char *TWindowSubComCard::find_option_text(ChoiceSearchSelection *selections, s32
 void TWindowSubComCard::set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val) {
     s32 i;
     if (key == 0) {
-        if (val != TLobby::is_choice_search_disabled(client_id)) {
+        if (val != is_choice_search_disabled(client_id)) {
             this->dirty_flags |= 1;
             set_choice_search_disabled(client_id, val);
             this->entry_list_window->set_entry_string_by_id(this->get_message_10(val), 0);

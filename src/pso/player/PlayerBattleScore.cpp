@@ -13,20 +13,20 @@
 
 PlayerBattleScore::PlayerBattleScore() {
     ctrl = NULL;
-    TObjPlayer::reset_particle_ctrl(this);
+    reset_particle_ctrl();
 }
 
 PlayerBattleScore::~PlayerBattleScore() {
     destroy_particle();
 }
 
-void TObjPlayer::reset_particle_ctrl(ParticleCtrlHandle *handle) {
-    handle->timer = 0;
-    handle->destroy_particle();
+void ParticleCtrlHandle::reset_particle_ctrl() {
+    timer = 0;
+    destroy_particle();
 }
 
 void PlayerBattleScore::reset() {
-    TObjPlayer::reset_particle_ctrl(this);
+    reset_particle_ctrl();
     kills.reset();
     deaths.reset();
     damage_taken.reset();

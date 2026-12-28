@@ -133,7 +133,7 @@ void TObjNpcBase::load_resources() {
 
 void TObjNpcBase::free_static() {
     if (npc_town_motion_data != NULL) {
-        TLobby::free_nodes_with_id(npc_town_motion_data);
+        free_resource_files_with_root(npc_town_motion_data);
         npc_town_motion_data = NULL;
     }
 }

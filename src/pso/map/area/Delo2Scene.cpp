@@ -16,12 +16,12 @@
 
 s32 init_scene_delo2(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_boss7_tunnel();
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     create_boss7_tunnel();
     debug_area_hook(0);
     play_area_music("delo2.adx");
@@ -38,5 +38,5 @@ void update_subsystems() {
     free_boss7_tunnel();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

@@ -175,7 +175,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         close_message_window();
         queue_destruction();
         if (is_quest_active() == 1) {
-            TLobby::clear_quest_active_flag();
+            clear_quest_active_flag();
             quest_source = QUEST_SOURCE_NONE;
             request_area_reload();
         }

@@ -126,7 +126,7 @@ s32 is_load_reset_pending() {
     return load_reset_pending ? 1 : 0;
 }
 
-void TLobby::clear_reset_callback() {
+void clear_reset_callback() {
     set_reset_callback(0);
     clear_controller_reset_request();
 }
@@ -135,24 +135,24 @@ void install_phase_reset_callback() {
     switch (get_main_phase()) {
     case MAIN_PHASE_ONLINE:
         if (is_quest_active()) {
-            TLobby::set_reset_callback(init_chr_select);
+            set_reset_callback(init_chr_select);
         } else {
-            TLobby::set_reset_callback(reset_to_chr_select);
+            set_reset_callback(reset_to_chr_select);
         }
         break;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_quest_active()) {
-            TLobby::set_reset_callback(reset_offline_quest_game);
+            set_reset_callback(reset_offline_quest_game);
         } else {
-            TLobby::set_reset_callback(reset_offline_game);
+            set_reset_callback(reset_offline_game);
         }
         break;
     case MAIN_PHASE_LOGO:
     case MAIN_PHASE_TITLE:
-        TLobby::set_reset_callback(reset_to_fallback_main_phase);
+        set_reset_callback(reset_to_fallback_main_phase);
         break;
     default:
-        TLobby::set_reset_callback(0);
+        set_reset_callback(0);
         break;
     }
 }
@@ -168,7 +168,7 @@ void run_reset_callback() {
     }
 }
 
-void TLobby::set_reset_callback(void (*callback)()) {
+void set_reset_callback(void (*callback)()) {
     reset_callback = callback;
 }
 
@@ -462,7 +462,7 @@ void *load_data_file(const char *path) {
     return load_disc_file(path);
 }
 
-void TLobby::free_nodes_with_id(const void *root) {
+void free_resource_files_with_root(const void *root) {
     TLoadInfo *file = (TLoadInfo *)resource_load_task_root.m_down;
 
     while (file != NULL) {

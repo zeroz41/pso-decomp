@@ -140,7 +140,7 @@ void append_comma() {
     }
 }
 
-void TWindowSubStatusDisp::append_play_time(u32 time) {
+void append_play_time(u32 time) {
     u32 h = time / 3600U;
     u32 rem = time % 3600U;
     if (h > 99U) {

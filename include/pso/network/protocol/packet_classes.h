@@ -305,7 +305,7 @@ LAYOUT_ASSERT(TRecvDownloadHeadSize, sizeof(TRecvDownloadHead) == 0x3C);
 
 // 67: the client joins a lobby; 65 and 68: players join the game or lobby the client is in.
 // TProtocol::RcvStartLobby2, RcvBurstGame and RcvBurstLobby pass it to TLobby::handle_lobby_enter,
-// TLobby::on_game_player_add and TLobby::on_lobby_player_add.
+// TLobby::on_game_player_add and on_lobby_player_add.
 class TPlyJoinLobby {
 public:
     packet_header header;
@@ -404,7 +404,7 @@ public:
 LAYOUT_ASSERT(TSendPsoRegistSize, sizeof(TSendPsoRegist) == 0xA4);
 
 // 66 and 69: a player left the game or the lobby. TProtocol::RcvExitGame and RcvExitLobby pass it to
-// TLobby::remove_player and TLobby::retire_lobby_player.
+// TLobby::remove_player and retire_lobby_player.
 template <bool is_lobby> class TRecvExit {
 public:
     packet_header header;
@@ -573,7 +573,7 @@ public:
 // A guild card tag and a text: 01 (error), 06 (chat), 11 (message box) and B0 (emergency call).
 // TProtocol::RcvError, RcvChat, RcvMessage and RcvEmergencyCall pass the text on (to handle_error,
 // TWindowCtrl::handle_recv_chat once construct_lobby_players installs it, handle_server_message and
-// TLobby::disable_window_flags); TProtocol::SndChat sends 06.
+// append_local_client_message); TProtocol::SndChat sends 06.
 class TMessageBox {
 public:
     TMessageBox();

@@ -43,7 +43,7 @@ class TObjBoss2RaftSplash;
 class TParticleCtrl;
 struct Vec;
 
-// What memcard_check_snapshot and TObjBoss2Tunnel::check_snapshot_file find for the PSO_SCREEN file in slot B. The
+// What memcard_check_snapshot and ScreenSnapshotCard::check_snapshot_file find for the PSO_SCREEN file in slot B. The
 // quoted texts are the TEXT_GROUP_SNAPSHOT messages TSnapshotFileSetup shows for each.
 enum snapshot_file_check {
     SNAPSHOT_FILE_CHECK_FOUND = 1,
@@ -102,14 +102,6 @@ struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
         FLAG_SWAY_POSITIVE_X = 0x2000,
     };
 
-    // snapshot_state, the memory card access the snapshot code started.
-    enum snapshot_state_id {
-        SNAPSHOT_STATE_IDLE = 0,
-        SNAPSHOT_STATE_WRITING = 1, // start_snapshot_write's write_card_file
-        SNAPSHOT_STATE_READING = 2, // start_snapshot_read's read_card_file
-    };
-
-    static void free_resources();
     TObjBoss2Tunnel(TObject *parent);
     virtual ~TObjBoss2Tunnel();
     virtual void run_task();
@@ -167,22 +159,9 @@ struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
     static TObjBoss2Tunnel *create();
     static s32 is_fog_on();
     static void clear_target_flags();
-    static s32 run_confirm_message_loop();
-    static void poll_pso_screen_load();
-    static void show_message_and_wait(s32 message);
-    static BOOL verify_snapshot_checksum();
-    static s32 poll_snapshot_card_access();
-    static s32 start_snapshot_write();
-    static s32 check_snapshot_file();
-    static void free_buffers();
-    static void reset_state();
-    static s32 decrement_packed_timer(u32 *packed, s32 step);
+
     // Drops from 20 units above from to the ground: out gets the ground point and normal its
     // normal, or out = from and 0 when there is no ground.
-    static s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal);
-    static s32 adjust_to_ground(const Vec *from, Vec *out);
-    static s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit);
-    static f32 calc_scaled_value(s32 angle, f32 length);
 
     // Hand the emitter's particles over to particle_parent, adding offset to their
     // step or speed to its z, so they outlive the emitter (TObjBoss2Tunnel_ParticleParent.cpp).
@@ -216,13 +195,6 @@ struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
     static const Vec raft_splash_offset_table[2];
     static const char *name;
     static u32 global_flags;
-
-    // The snapshot's card file takes 15 blocks; snapshot_buffer holds its image.
-    enum SnapshotCardBlocks { SNAPSHOT_CARD_BLOCKS = 15 };
-
-    static void *snapshot_buffer;
-    static u16 snapshot_state;
-    static s32 snapshot_file_corrupt;
 };
 
 LAYOUT_ASSERT(TObjBoss2Tunnel_size, sizeof(TObjBoss2Tunnel) == 0xDC);
@@ -300,5 +272,9 @@ struct Boss2TunnelColor {
     f32 g;
     f32 b;
 };
+
+s32 decrement_packed_timer(u32 *packed, s32 step);
+s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal);
+s32 adjust_to_ground(const Vec *from, Vec *out);
 
 #endif

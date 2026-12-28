@@ -35,14 +35,14 @@ s32 multi_sel_rule;
 
 void reset_multi_sel_rule(void) {
     clear_challenge_and_split_screen_flags();
-    TLobby::set_player_count(0);
+    set_lobby_player_count(0);
 }
 
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
         case MULTI_SEL_RULE_BATTLE:
-            TLobby::set_player_count(1);
+            set_lobby_player_count(1);
             break;
         case MULTI_SEL_RULE_CHALLENGE:
             enable_split_screen_challenge_mode();

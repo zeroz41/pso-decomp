@@ -77,4 +77,8 @@ void free_data_file(void *p);
 // Loads a whole file into a new buffer; free_data_file frees it.
 void *load_data_file(const char *path);
 
+void clear_reset_callback();
+
+void set_reset_callback(void (*callback)());
+
 #endif

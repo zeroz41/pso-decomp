@@ -12,4 +12,6 @@ s32 is_player_in_boss_area(u16 id);
 // (1 - cos(wave * half a turn)) / 2.
 f32 compute_wave_offset(f32 wave);
 
+s32 pick_weighted_random(s32 n, f32 *weights, s32 *values);
+
 #endif

@@ -44,8 +44,8 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     m_name = gryphon_lightning_eff_name;
     this->two_sided = 0;
     this->frame = 0;
-    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->origin, from);
-    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->direction, to);
+    eval_bezier_curve(segments, segment_count, 0, &this->origin, from);
+    eval_bezier_curve(segments, segment_count, 0, &this->direction, to);
     subtract_vector(&this->direction, &this->origin);
     this->length = normalize_vector_safe(&this->direction);
     // one bolt point per 16 units of length
@@ -60,8 +60,7 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     denom = (this->point_count - 1);
     to -= from;
     for (i = 0; i < this->point_count; i++) {
-        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i],
-                                        __fmadds(to, (f32)i / denom, from));
+        eval_bezier_curve(segments, segment_count, 0, &this->base_points[i], __fmadds(to, (f32)i / denom, from));
     }
     this->length = 0.0f;
     for (i = 0; (f32)i < denom; i++) {

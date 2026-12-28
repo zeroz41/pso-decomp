@@ -89,7 +89,7 @@ void TItemEffOrgaFlowShot::run_task() {
         ::approach_value(&spread, 0.6f, max_spread);
     }
     for (i = 0; i != ARRAY_COUNT(trail); i++) {
-        TObjBoss2Tunnel::decrement_packed_timer(&trail[i].color, 2);
+        decrement_packed_timer(&trail[i].color, 2);
     }
     if (spread == max_spread) {
         if (linger_frames-- == 0) {

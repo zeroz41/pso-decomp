@@ -155,7 +155,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ON), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFF), 1);
-        flag = TWindowKeyBoardHard::get_rumble_option(client_id);
+        flag = get_rumble_option(client_id);
         vibration = flag;
         value = (s16)flag;
         break;

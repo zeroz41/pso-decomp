@@ -367,7 +367,7 @@ void start_music_crossfade(s32 frames) {
     music_fade_step = music_fade_full_scale / (f32)frames;
 }
 
-void TLoadCtrl::step() {
+void stop_all_audio_streams() {
     stop_audio_streams();
     stop_cue_stream();
 }
@@ -524,7 +524,7 @@ void start_bgm_stream(s32 index) {
     }
     if (bgm_stream_active == 0) {
         u8 *buf;
-        TLoadCtrl::step();
+        stop_all_audio_streams();
         // the stream is marked busy before the read starts
         bgm_stream_active = 1;
         buf = (u8 *)bgm_stream_buffers[0];
