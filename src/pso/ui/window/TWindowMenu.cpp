@@ -242,7 +242,7 @@ TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char
         window_menu->add_text_entry(no_text, 6, 1);
     }
     window_menu->calc_window_size();
-    if (window_menu->frame_size[0] < 104.0f) {
+    if (window_menu->frame_size.x < 104.0f) {
         window_menu->update_layout_height(104.0f);
     }
     window_menu->align_menu_entry_positions();
@@ -315,9 +315,9 @@ void TWindowMenu::open() {
     if (!(open_flags & 0x20)) {
         menu_flags = open_flags | 0x20;
         selected_entry = static_cast<TWindowItemString *>(get_selected_entry());
-        target_size[1] = 20.0f + selected_entry->height;
+        target_size.y = 20.0f + selected_entry->height;
         if (window_flags & 0x40) {
-            target_size[1] += 6.0f;
+            target_size.y += 6.0f;
         }
         tween_ticks = 3;
     }
@@ -327,7 +327,7 @@ void TWindowMenu::clear_transition_flag() {
     u16 flags = menu_flags;
     if (flags & 0x20) {
         menu_flags = flags & ~0x20;
-        target_size[1] = 20.0f + layout_height;
+        target_size.y = 20.0f + layout_height;
         tween_ticks = 3;
     }
 }
@@ -375,8 +375,8 @@ void TWindowMenu::calc_window_size() {
     if (window_flags & 0x40) {
         sum += 6.0f;
     }
-    target_size[0] = 8.0f + width;
-    target_size[1] = 20.0f + sum;
+    target_size.x = 8.0f + width;
+    target_size.y = 20.0f + sum;
     save_position();
 }
 
@@ -395,18 +395,18 @@ void TWindowMenu::update_layout_height(f32 width) {
     if (window_flags & 0x40) {
         sum += 6.0f;
     }
-    target_size[0] = width;
-    target_size[1] = 20.0f + sum;
+    target_size.x = width;
+    target_size.y = 20.0f + sum;
     layout_height = sum;
     save_position();
 }
 
 void TWindowMenu::set_scroll_target(f32 width, f32 max_height) {
     update_layout_height(width);
-    if (this->target_size[1] > max_height) {
+    if (this->target_size.y > max_height) {
         ensure_scroll_bar();
     }
-    this->target_size[1] = max_height;
+    this->target_size.y = max_height;
     layout_height = max_height - 20.0f;
     save_position();
     update_scroll_target_position();
@@ -427,15 +427,15 @@ void TWindowMenu::calc_layout_height(f32 width) {
     if (window_flags & 0x40) {
         h += 6.0f;
     }
-    target_size[0] = width;
-    target_size[1] = 20.0f + h;
+    target_size.x = width;
+    target_size.y = 20.0f + h;
     layout_height = h;
     save_position();
 }
 
 void TWindowMenu::align_menu_entry_positions() {
-    f32 left = this->target_size[0] - 8.0f;
-    f32 right = __fmsubs(0.5f, this->target_size[0], 4.0f);
+    f32 left = this->target_size.x - 8.0f;
+    f32 right = __fmsubs(0.5f, this->target_size.x, 4.0f);
     u32 i;
     for (i = 0; i < this->row_count; i++) {
         TWindowItemString *e = static_cast<TWindowItemString *>(this->get_array_entry(i));
@@ -478,7 +478,7 @@ void TWindowMenu::update_scroll_value() {
         scroll_offset[1] = v;
         return;
     }
-    FUSED_ADD_TO(v, 0.5f, target_size[1] - frame_size[1]);
+    FUSED_ADD_TO(v, 0.5f, target_size.y - frame_size.y);
     scroll_offset[1] += (v - scroll_offset[1]) / (f32)n;
 }
 
@@ -509,7 +509,7 @@ void TWindowMenu::clamp_menu_choice_scroll() {
     f32 max_scroll_y;
     if (scroll_bar != NULL) {
         scroll_range.x = 0.0f;
-        max_scroll_y = this->frame_size[1] - 20.0f;
+        max_scroll_y = this->frame_size.y - 20.0f;
         scroll_range.y = max_scroll_y;
         if (this->heading != 0) {
             scroll_range.y = max_scroll_y - 6.0f;
@@ -527,7 +527,7 @@ void TWindowMenu::update_target_y() {
     f32 base;
     if (scroll_bar != 0 && this->tween_ticks == 0) {
         v = 9.0f + (f32)(this->selected_row * 20);
-        FUSED_SUB_FROM(v, 0.5f, this->frame_size[1] - 20.0f);
+        FUSED_SUB_FROM(v, 0.5f, this->frame_size.y - 20.0f);
         if (heading != NULL) {
             v -= 3.0f;
         }
@@ -668,7 +668,7 @@ void TWindowMenu::ensure_scroll_bar() {
     NJS_POINT2 extent;
     f32 extent_x;
     if (scroll_bar == NULL) {
-        extent_x = this->target_size[0] - 8.0f;
+        extent_x = this->target_size.x - 8.0f;
         extent.y = 0.0f;
         extent.x = extent_x;
         scroll_bar = new WindowScrollBar(&extent);
@@ -681,7 +681,7 @@ void TWindowMenu::clamp_scroll_offset() {
     f32 max_scroll_y;
     if (scroll_bar != NULL) {
         scroll_range.x = 0.0f;
-        max_scroll_y = frame_size[1] - 20.0f;
+        max_scroll_y = frame_size.y - 20.0f;
         scroll_range.y = max_scroll_y;
         if (heading != NULL) {
             scroll_range.y = max_scroll_y - 6.0f;
@@ -694,7 +694,7 @@ void TWindowMenu::update_scroll_target_position() {
     NJS_POINT2 extent;
     WindowScrollBar *scroll = scroll_bar;
     if (scroll != NULL) {
-        extent.x = (frame_size[0] - 4.0f) - 9.0f;
+        extent.x = (frame_size.x - 4.0f) - 9.0f;
         extent.y = (f32)((entry_count * 20) - 2);
         scroll->set_extent(&extent);
     }

@@ -116,9 +116,9 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
     if (!(flags & 1)) {
         choice_flags = flags | 1;
         entry = (TWindowItemString *)get_array_entry(get_index());
-        target_size[1] = 20.0f + entry->height;
+        target_size.y = 20.0f + entry->height;
         if (window_flags & 0x40) {
-            target_size[1] += 6.0f;
+            target_size.y += 6.0f;
         }
         tween_ticks = 3;
     }
@@ -128,7 +128,7 @@ void TWindowChoiceSetting::expand_to_height(f32 height) {
     u16 flags = choice_flags;
     if (flags & 1) {
         choice_flags = flags & 0xFFFE;
-        target_size[1] = height;
+        target_size.y = height;
         tween_ticks = 3;
     }
 }
@@ -152,7 +152,7 @@ void TWindowChoiceSetting::update_scroll_tween() {
         scroll_offset[1] = target;
         return;
     }
-    FUSED_ADD_TO(target, 0.5f, this->target_size[1] - this->frame_size[1]);
+    FUSED_ADD_TO(target, 0.5f, this->target_size.y - this->frame_size.y);
     scroll_offset[1] += (target - scroll_offset[1]) / (f32)steps;
 }
 

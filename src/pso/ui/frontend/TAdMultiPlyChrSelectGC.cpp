@@ -337,8 +337,8 @@ void TAdMultiPlyChrSelectGC::create_widgets() {
     TitleTexPositions positions = { { { 156.0f, 421.0f }, { 299.0f, 421.0f }, { 432.0f, 421.0f } } };
     set_title_tex_positions(tex, &positions.p[0], &positions.p[1], &positions.p[2]);
     game_start = new TAdGameStartGC(tl_clipout);
-    NJS_POINT2 v = { multi_chr_select_plate_layout.width, multi_chr_select_plate_layout.height };
-    player_plate = TAdChrSelPlyPlateGC::create_singleton(tl_02, (vec2f *)&v);
+    NJS_POINT2 v = { multi_chr_select_plate_layout.size.x, multi_chr_select_plate_layout.size.y };
+    player_plate = TAdChrSelPlyPlateGC::create_singleton(tl_02, &v);
     get_move_effect(tl_clipout);
 }
 

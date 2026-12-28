@@ -18,7 +18,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/frontend/TAdGameStartShadowGC.h"
 #include "pso/ui/frontend/TAdGameStartBackGC.h"
 #include "pso/ui/frontend/TAdGameStartLineGC.h"
@@ -53,8 +53,8 @@ TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
     m_shine = NULL;
     for (i = 0; i < ARRAY_COUNT(m_letters); i++) {
         m_letters[i].cell = i;
-        m_letters[i].x = 94.0f;
-        m_letters[i].y = 196.0f;
+        m_letters[i].position.x = 94.0f;
+        m_letters[i].position.y = 196.0f;
         m_letters[i].color = -1;
         m_letter_tasks[i] = NULL;
     }

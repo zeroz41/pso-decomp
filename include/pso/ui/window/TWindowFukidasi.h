@@ -45,14 +45,14 @@ public:
     void draw_tail(WindowDrawContext *context, u32 color, f32 *offset, f32 depth);
     void draw_name_plate(WindowDrawContext *context, u32 color);
     void init_balloon(u16 speaker, const char *text, s32 client, f32 scale);
-    s32 clamp_position(f32 *pos, f32 scale_factor);
+    s32 clamp_position(NJS_POINT2 *pos, f32 scale_factor);
     void set_color(u16);
     void follow_anchor();
     s32 is_speaker_far_or_offscreen();
     s32 project_anchor(Vec *pos, f32 *out);
     void place_rect_at_head_or_slot();
     void request_balloon_hide();
-    void calc_text_size(f32 *);
+    void calc_text_size(NJS_POINT2 *);
     s32 calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 *size); // dead-stripped
     virtual void render();
     void clear_active();
@@ -73,8 +73,8 @@ public:
     void clear_placed_in_slot();
     void set_avoids_overlap();
 
-    TWindowFukidasi *find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first);
-    TWindowFukidasi *draw_resolved_window(const f32 *position, const f32 *size, s32 viewport);
+    TWindowFukidasi *find_overlapping_balloon(const NJS_POINT2 *position, const NJS_POINT2 *size, TObject *first);
+    TWindowFukidasi *draw_resolved_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 viewport);
     // Window flag 0x400 marks the balloon that loses an overlap (resolve_chat_balloon_overlaps).
     void mark_overlapped();
     void clear_overlapped();
@@ -88,12 +88,12 @@ public:
     TWindowFukidasi *find_balloon_overlap_for(TObject *first);
     void rearm_balloon(s32 flags);
     void refresh_rect_placement();
-    s32 shift_rect_with_head(f32 *rect, f32 *out);
-    s32 rest_balloon(f32 *rect, f32 *out);
-    s32 try_place_bubble(f32 *rect, f32 *out);
+    s32 shift_rect_with_head(NJS_POINT2 *rect, NJS_POINT2 *out);
+    s32 rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out);
+    s32 try_place_bubble(NJS_POINT2 *rect, NJS_POINT2 *out);
     // random spot in the client view; true when draw_resolved_window returns NULL there
-    s32 find_random_free_position(f32 *rect, f32 *out);
-    void clamp_text_size(f32 *out);
+    s32 find_random_free_position(NJS_POINT2 *rect, NJS_POINT2 *out);
+    void clamp_text_size(NJS_POINT2 *out);
     s32 is_speech_balloon_ready();
     void show_immediately();
     void set_text(const char *str, s32 flags);

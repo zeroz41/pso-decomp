@@ -118,26 +118,26 @@ void TKeyBoardControl::set_text(const char *s) {
 }
 
 void TKeyBoardControl::set_sub_position(NJS_POINT2 *point) {
-    m_base->target_position[0] = point->x - 4.0f;
-    m_base->target_position[1] = point->y - 10.0f;
+    m_base->target_position.x = point->x - 4.0f;
+    m_base->target_position.y = point->y - 10.0f;
     m_base->save_position();
 }
 
 void TKeyBoardControl::set_hard_position(NJS_POINT2 *point) {
-    m_hard->target_position[0] = point->x;
-    m_hard->target_position[1] = point->y;
+    m_hard->target_position.x = point->x;
+    m_hard->target_position.y = point->y;
     m_hard->save_position();
 }
 
 void TKeyBoardControl::set_soft_position(NJS_POINT2 *point) {
-    m_soft->target_position[0] = point->x;
-    m_soft->target_position[1] = point->y;
+    m_soft->target_position.x = point->x;
+    m_soft->target_position.y = point->y;
     m_soft->save_position();
 }
 
 void TKeyBoardControl::set_position(NJS_POINT2 *point) {
-    m_base->target_position[0] = point->x - 4.0f;
-    m_base->target_position[1] = point->y - 10.0f;
+    m_base->target_position.x = point->x - 4.0f;
+    m_base->target_position.y = point->y - 10.0f;
     m_base->tween_ticks = 3;
 }
 

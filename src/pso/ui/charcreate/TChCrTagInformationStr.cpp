@@ -2,7 +2,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/MenuText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/task/TObject.h"
@@ -73,7 +73,7 @@ void TChCrTagInformationStr::render() {
     if (alpha != 0.0f) {
         TCameraCtrl::restore_full_screen_view();
         set_depth_buffer_settings_1();
-        vec2f pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
+        NJS_POINT2 pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
         f32 radius_step;
         f32 spread;
         f32 sq;

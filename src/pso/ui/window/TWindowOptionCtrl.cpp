@@ -28,7 +28,7 @@
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TWindowCheckBox.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
@@ -41,10 +41,10 @@
 // The class name opens .rodata, then the menu window positions in this order, ahead of the
 // strings of the functions.
 const char *TWindowOptionCtrl::class_name = "TWindowOptionCtrl";
-const vec2f select_menu_window_size = { 470.0f, 124.0f };
-const vec2f sound_mode_menu_window_size = { 470.0f, 80.0f };
-const vec2f option_menu_window_size = { 470.0f, 80.0f };
-const vec2f serial_info_window_size = { 470.0f, 80.0f };
+const NJS_POINT2 select_menu_window_size = { 470.0f, 124.0f };
+const NJS_POINT2 sound_mode_menu_window_size = { 470.0f, 80.0f };
+const NJS_POINT2 option_menu_window_size = { 470.0f, 80.0f };
+const NJS_POINT2 serial_info_window_size = { 470.0f, 80.0f };
 
 const char *TWindowOptionCtrl::get_saved_password() {
     return TAdSinglePlyChrSelectGC::get_instance()->password;

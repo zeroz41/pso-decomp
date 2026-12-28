@@ -126,7 +126,7 @@ void TWindowDD_WS_Func::render() {
     }
     depth = word_select_inverse_depth(this->draw_depth, 0.2f);
     set_frame_row_vertices_y(ctx, points, 0);
-    h = ctx->scale[1];
+    h = ctx->scale.y;
     step = window_dd_row_height * h;
     dv = mode_row_texture_height * mode_texel_scale;
     q.x0 = points[0].x;

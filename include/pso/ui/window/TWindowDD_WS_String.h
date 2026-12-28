@@ -10,7 +10,7 @@ public:
     TWindowDD_WS_String(NJS_POINT2 *position, NJS_POINT2 *size, const char *text, s32 style);
     virtual ~TWindowDD_WS_String();
     static TWindowDD_WS_String *create(f32 width, NJS_POINT2 *pos, NJS_POINT2 *size, const char *str, s32 style);
-    void fit_width_to_text(); // widens target_size[0] to the first entry's text
+    void fit_width_to_text(); // widens target_size.x to the first entry's text
     virtual void run_task();
     virtual void render();
     void draw(WindowDrawContext *context, s32 idx, f32 offset);
@@ -18,9 +18,9 @@ public:
     void update_position(s32 ticks);
     void set_first_entry_text(const char *str);
     void draw_entry_if_visible(WindowDrawContext *context);
-    s32 text_style;        // point table index passed to draw (ctor argument; 1 and 3 recolor the text)
-    f32 start_position[2]; // position given to the ctor; move_to_start tweens back to it
-    f32 end_position[2];   // second ctor vector (update_position: negative x/y anchor right/bottom)
+    s32 text_style;            // point table index passed to draw (ctor argument; 1 and 3 recolor the text)
+    NJS_POINT2 start_position; // position given to the ctor; move_to_start tweens back to it
+    NJS_POINT2 end_position;   // second ctor vector (update_position: negative x/y anchor right/bottom)
 };
 
 LAYOUT_ASSERT(TWindowDD_WS_String_size, sizeof(TWindowDD_WS_String) == 0x74);

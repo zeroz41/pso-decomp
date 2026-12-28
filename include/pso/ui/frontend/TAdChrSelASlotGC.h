@@ -7,8 +7,6 @@ struct NJS_POINT2;
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdChrSelASlotMode.h"
 
-struct CharacterSlotPosition;
-
 class TAdSubPlyItemGC;
 class TAdChrSelMovePlateGC;
 class TAdPlyChrSelPlateGC;
@@ -62,7 +60,7 @@ struct TAdChrSelASlotGC : public TObject {
     static void render(void *self);
     s32 is_character_transferred(u32 i);
     s32 is_mode_plate_faded_in(TAdChrSelASlotGC_mode mode);
-    PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
+    PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const NJS_POINT2 *pos);
     TWindowBase *create_format_failed_window(s32 kind);
     TWindowBase *create_not_formatted_window(s32 kind);
     TWindowBase *create_formatted_window(s32 kind);

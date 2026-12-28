@@ -52,7 +52,7 @@ TWindowQuantity::TWindowQuantity(s32 client)
     e1 = (TWindowItemCursor *)this->get_array_entry(1);
     e0->set_text_entry_string(id, 0);
     e1->x = 24.0f + (12.0f + (8.0f + n));
-    target_size[0] = get_base_y(width);
+    target_size.x = get_base_y(width);
     this->save_position();
     if (TCameraCtrl::get_camera_view_count() > 2) {
         scale[0] = 0.75f;
@@ -77,7 +77,7 @@ void TWindowQuantity::render() {
 }
 
 void TWindowQuantity::set_position(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, width, 3);
+    draw_window_tab(context, &context->inner_position.x, width, 3);
 }
 
 // Shows how many of the item the player carries (1 for an item that does not stack).

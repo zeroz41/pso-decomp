@@ -1094,18 +1094,18 @@ BOOL ScreenSnapshotCard::verify_snapshot_checksum() {
 }
 
 // Draws the captured snapshot at pos (default 192,144), 345.6 x 259.2.
-void draw_screen_snapshot(f32 *pos) {
-    f32 position[2];
+void draw_screen_snapshot(NJS_POINT2 *pos) {
+    NJS_POINT2 position;
     f32 size[2];
     if (pos == NULL) {
-        position[0] = 192.0f;
-        position[1] = 144.0f;
+        position.x = 192.0f;
+        position.y = 144.0f;
     } else {
-        copy_vec2(position, pos);
+        position = *pos;
     }
     size[0] = 345.6f;
     size[1] = 259.2f;
-    draw_textured_screen_quad(-1, position, size, 1);
+    draw_textured_screen_quad(-1, &position.x, size, 1);
 }
 
 void show_snapshot_message_and_wait(s32 message) {

@@ -86,7 +86,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     f32 bar_width;
     m_name = class_name;
     set_message_log_window();
-    bar_width = this->target_size[0] - 8.0f;
+    bar_width = this->target_size.x - 8.0f;
     extent.y = 0.0f;
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
@@ -241,8 +241,8 @@ s32 find_free_chat_log_slot() {
 
 // Grows or shrinks the window to a new height over 3 ticks.
 void TWindowMessageLog::set_target_height(f32 height) {
-    if (height != target_size[1]) {
-        target_size[1] = height;
+    if (height != target_size.y) {
+        target_size.y = height;
         tween_ticks = 3;
     }
 }
@@ -284,9 +284,9 @@ void TWindowMessageLog::update_fade_offset() {
     f32 height_change;
     f32 old_height;
 
-    old_height = this->frame_size[1];
+    old_height = this->frame_size.y;
     update_fade();
-    height_change = this->frame_size[1] - old_height;
+    height_change = this->frame_size.y - old_height;
     if (height_change != 0.0f) {
         this->target_scroll_y -= height_change;
         this->scroll_offset[1] -= height_change;
@@ -305,7 +305,7 @@ void TWindowMessageLog::update_scroll_position() {
     }
     first_entry = static_cast<TWindowItemString *>(this->get_array_entry(first_line));
     last_entry = static_cast<TWindowItemString *>(this->get_array_entry(last_line));
-    extent.x = (this->frame_size[0] - 4.0f) - 9.0f;
+    extent.x = (this->frame_size.x - 4.0f) - 9.0f;
     extent.y = (last_entry->y + last_entry->height) - first_entry->y;
     scroll_bar->set_extent(&extent);
     this->clamp_scroll_offset();
@@ -314,7 +314,7 @@ void TWindowMessageLog::update_scroll_position() {
 void TWindowMessageLog::clamp_scroll_offset() {
     NJS_POINT2 range;
     range.x = 0.0f;
-    range.y = this->frame_size[1] - 20.0f;
+    range.y = this->frame_size.y - 20.0f;
     if (scroll_bar->clamp_offset(scroll_offset, &range) != 0) {
         this->target_scroll_y = this->scroll_offset[1];
     }

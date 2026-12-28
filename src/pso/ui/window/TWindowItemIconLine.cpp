@@ -90,11 +90,11 @@ void TWindowItemIconLine::render(WindowDrawContext *context) {
     f32 depth;
     s32 style;
     if (has_content()) {
-        y = win->inner_y + this->y;
-        if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_y + this->y) > win->clip_y1))) &&
+        y = win->inner_position.y + this->y;
+        if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_position.y + this->y) > win->clip_y1))) &&
             (win->open_tick >= 0)) {
-            pos.x = win->inner_x + this->x;
-            pos.y = win->inner_y + this->y;
+            pos.x = win->inner_position.x + this->x;
+            pos.y = win->inner_position.y + this->y;
             depth = -1.0f / (0.14949999749660492f + win->depth);
             if (this->flags & 0x200) {
                 draw_item_list_icon(win, &pos, this->status_icon, -1, depth);
@@ -122,7 +122,7 @@ void TWindowItemIconLine::render(WindowDrawContext *context) {
                 set_text_draw_params(win, 1, 1, depth, 100000.0f);
             }
             if (this->flags & 0x400) {
-                pos.x = __fmadds(0.5f, win->inner_w, win->inner_x);
+                pos.x = __fmadds(0.5f, win->inner_w, win->inner_position.x);
                 pos.x = __fnmsubs(0.5f, (f32)calc_text_width(this->label), pos.x);
             }
             if (this->flags & 0x800) {
@@ -136,7 +136,7 @@ void TWindowItemIconLine::render(WindowDrawContext *context) {
                 draw_window_text((f32 *)&pos, this->label, style, 1, 100000.0f);
             }
             f32 width = (f32)calc_text_width(this->suffix);
-            pos.x = (win->inner_x + win->inner_w) - width;
+            pos.x = (win->inner_position.x + win->inner_w) - width;
             draw_window_text((f32 *)&pos, this->suffix, this->suffix_style, 1, 100000.0f);
         }
     }

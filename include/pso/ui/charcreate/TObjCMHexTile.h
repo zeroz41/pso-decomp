@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 
 // TObjCMHexTile::state: each one ends at its state_end_frame, and the tile destroys itself after the last.
 enum cm_hex_tile_state_id {
@@ -15,16 +15,16 @@ enum cm_hex_tile_state_id {
 
 class TObjCMHexTile : public TObject {
 public:
-    TObjCMHexTile(TObject *parent, void *pos);
+    TObjCMHexTile(TObject *parent, NJS_POINT2 *pos);
     virtual ~TObjCMHexTile();
     virtual void run_task();
     virtual void render();
 
     s32 state;
     s32 state_end_frame[CM_HEX_TILE_STATE_COUNT];
-    vec2f drift_offset;
-    vec2f offset;
-    vec2f pos;
+    NJS_POINT2 drift_offset;
+    NJS_POINT2 offset;
+    NJS_POINT2 pos;
     f32 scale_rate;
     f32 scale;
     f32 alpha;
@@ -33,7 +33,7 @@ public:
 
 LAYOUT_ASSERT(TObjCMHexTile_size, sizeof(TObjCMHexTile) == 0x54);
 
-void *create_TObjCMHexTile(void *pos);
+void *create_TObjCMHexTile(NJS_POINT2 *pos);
 
 void create_hex_tile_grid(void);
 

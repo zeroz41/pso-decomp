@@ -10,8 +10,8 @@
 #include <ginja/ScreenQuadDraw.h>
 
 TWindowItemNumber::TWindowItemNumber(ValueLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
-    this->x = rec->pos[0];
-    this->y = rec->pos[1];
+    this->x = rec->pos.x;
+    this->y = rec->pos.y;
     this->depth = rec->depth;
     this->flags = rec->flags;
     this->color = rec->color;
@@ -44,8 +44,8 @@ void TWindowItemNumber::render(WindowDrawContext *context) {
     }
     mode = (this->flags >> 2) & 1;
     n = this->value;
-    x = (context->inner_x) + w;
-    y = (context->inner_y) + h;
+    x = (context->inner_position.x) + w;
+    y = (context->inner_position.y) + h;
     scale = -1.0f / __fmadds(0.299f, this->depth, context->depth);
     switch (mode) {
     case 0:

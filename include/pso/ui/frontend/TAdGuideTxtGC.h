@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 
 class TAdGuideTxtGC : public TObject {
 public:
@@ -12,7 +12,7 @@ public:
     void set_line(s32 index, const char *line);
     const char *text[2];
     const char *previous_text[2];
-    vec2f position[2];
+    NJS_POINT2 position[2];
     u32 alpha[2];
     virtual ~TAdGuideTxtGC();
     virtual void render();

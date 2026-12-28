@@ -21,7 +21,7 @@ extern const StarUV item_rarity_star_uv_table[4] = {
 };
 
 TWindowItemRare::TWindowItemRare(PointLayoutRecord *rec, s32 client) : TWindowItem(client) {
-    copy_vec2(pos, rec->pos);
+    pos = rec->pos;
     stars = 0;
 }
 
@@ -45,8 +45,8 @@ void TWindowItemRare::render(WindowDrawContext *context) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(1, -1);
-    x = context->inner_x + pos[0];
-    y = context->inner_y + pos[1];
+    x = context->inner_position.x + pos.x;
+    y = context->inner_position.y + pos.y;
     depth = -1.0f / (0.1196f + context->depth);
     for (i = 0; i < stars; i++) {
         if (i < 9) {
@@ -68,8 +68,8 @@ void TWindowItemRare::render(WindowDrawContext *context) {
         x += 17.0f;
     }
     uv = item_rarity_star_uv_table;
-    x = context->inner_x + pos[0];
-    y = context->inner_y + pos[1];
+    x = context->inner_position.x + pos.x;
+    y = context->inner_position.y + pos.y;
     depth2 = -1.0f / (0.0897f + context->depth);
     n = stars;
     if (n < 10) {

@@ -73,6 +73,7 @@ s16 *word_select_word_storage;
 
 s16 remembered_word_select_id;
 
+// ws_word_strings and ws_word_string_index are words 0 and 3 of the ws_data archive (id -> string).
 char **ws_word_strings;
 
 TWindowDDValueList *TWindowDD::ws_data_base;
@@ -320,12 +321,12 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         if (text != 0) {
             text->fit_width_to_text();
             text->update_position(0);
-            text->target_position[0] = word_label_hidden_x;
-            text->frame_position[0] = word_label_hidden_x;
-            text->target_position[1] = message_label_y;
-            text->frame_position[1] = message_label_y;
-            text->target_size[0] = 2.0f;
-            text->frame_size[0] = 2.0f;
+            text->target_position.x = word_label_hidden_x;
+            text->frame_position.x = word_label_hidden_x;
+            text->target_position.y = message_label_y;
+            text->frame_position.y = message_label_y;
+            text->target_size.x = 2.0f;
+            text->frame_size.x = 2.0f;
         }
     }
     mode_window = TWindowDD_WS_Func::create();
@@ -520,8 +521,8 @@ void TWindowDD::begin_word_select_state() {
     next_entry = get_state_entry(next_state);
     word_window = word_windows[depth];
     if (word_window != NULL) {
-        word_window->target_position[0] = word_page_exit_x;
-        word_window->target_size[0] = word_page_width;
+        word_window->target_position.x = word_page_exit_x;
+        word_window->target_size.x = word_page_width;
         word_window->tween_ticks = window_dd_tween_ticks;
         if (entry->flags & 4) {
             create_word_select_cursor_label(extra_window_count++);
@@ -531,15 +532,15 @@ void TWindowDD::begin_word_select_state() {
     if (created != NULL) {
         created->set_pos_and_data(word_page_x);
         if (next_entry->flags & 1) {
-            created->target_size[0] = wide_word_page_width;
+            created->target_size.x = wide_word_page_width;
             if (mode_window != NULL) {
-                mode_window->target_position[0] = wide_mode_window_x;
+                mode_window->target_position.x = wide_mode_window_x;
                 mode_window->tween_ticks = window_dd_tween_ticks;
             }
         } else {
-            created->target_size[0] = word_page_width;
+            created->target_size.x = word_page_width;
             if (mode_window != NULL) {
-                mode_window->target_position[0] = mode_window_x;
+                mode_window->target_position.x = mode_window_x;
                 mode_window->tween_ticks = window_dd_tween_ticks;
             }
         }
@@ -594,15 +595,15 @@ void TWindowDD::apply_entry_layout() {
     s32 id;
     if (w != NULL) {
         if (entry->flags & 1) {
-            w->target_size[0] = wide_word_page_width;
+            w->target_size.x = wide_word_page_width;
             if (mode_window != NULL) {
-                mode_window->target_position[0] = wide_mode_window_x;
+                mode_window->target_position.x = wide_mode_window_x;
                 mode_window->tween_ticks = window_dd_tween_ticks;
             }
         } else {
-            w->target_size[0] = word_page_width;
+            w->target_size.x = word_page_width;
             if (mode_window != NULL) {
-                mode_window->target_position[0] = mode_window_x;
+                mode_window->target_position.x = mode_window_x;
                 mode_window->tween_ticks = window_dd_tween_ticks;
             }
         }
@@ -614,11 +615,11 @@ void TWindowDD::apply_entry_layout() {
             update_word_select_child_position(1);
         } else if (entry->flags & 1) {
             child->set_pos_and_data(wide_next_word_page_x);
-            child->target_size[0] = next_word_page_width;
+            child->target_size.x = next_word_page_width;
             move_next_label_after_wide_page();
         } else {
             child->set_pos_and_data(next_word_page_x);
-            child->target_size[0] = next_word_page_width;
+            child->target_size.x = next_word_page_width;
             move_label_to_start(1);
         }
         if (prev->flags & 2) {

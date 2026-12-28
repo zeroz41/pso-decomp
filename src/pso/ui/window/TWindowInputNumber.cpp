@@ -169,8 +169,8 @@ void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowItemNumber *
     if (confirmed != 0) {
         uv = &uvs.uv[1];
     }
-    x = __fnmsubs(0.5f, digit->width, ctx->inner_x + digit->x) - 7.0f - 1.0f;
-    y = ctx->inner_y + digit->y;
+    x = __fnmsubs(0.5f, digit->width, ctx->inner_position.x + digit->x) - 7.0f - 1.0f;
+    y = ctx->inner_position.y + digit->y;
     depth = -1.0f / (0.22424999f + ctx->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
@@ -243,7 +243,7 @@ void TWindowInputNumber::align_digits() {
     f32 scale = 0.5f;
     f32 pos;
     step = 12.0f;
-    pos = __fmadds(scale, target_size[0] - 8.0f, scale * (f32)(digitCount * 12));
+    pos = __fmadds(scale, target_size.x - 8.0f, scale * (f32)(digitCount * 12));
     pos -= 6.0f;
     for (; i < digitCount; i++) {
         TWindowItemNumber *d = static_cast<TWindowItemNumber *>(get_array_entry(i));
@@ -263,12 +263,12 @@ void TWindowInputNumber::create(const char *title) {
         created = new WindowHeading(title, this->client_index);
         this->heading = created;
         this->window_flags |= 0x40;
-        this->target_size[1] += 6.0f;
+        this->target_size.y += 6.0f;
     }
 }
 
 void TWindowInputNumber::set_value(f32 value) {
-    this->target_size[0] = value;
+    this->target_size.x = value;
     save_position();
     align_digits();
 }

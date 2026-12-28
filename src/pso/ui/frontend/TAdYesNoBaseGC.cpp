@@ -107,8 +107,8 @@ void TAdYesNoBaseGC::run_dialog() {
 }
 
 void TAdYesNoBaseGC::init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size) {
-    copy_vec2(&message_position, const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&message_size, const_cast<NJS_POINT2 *>(size));
+    message_position = *position;
+    message_size = *size;
 }
 
 TWindowMenu *TAdYesNoBaseGC::create_menu_window() {

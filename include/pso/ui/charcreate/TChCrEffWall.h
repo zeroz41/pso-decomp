@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 
 class TChCrEffWall : public TObject {
 public:

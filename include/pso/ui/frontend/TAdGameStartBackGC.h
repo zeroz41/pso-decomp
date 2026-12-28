@@ -19,7 +19,7 @@ public:
 
     GameStartQuad m_rest;
     GameStartQuad m_quad;
-    vec2f m_origin;
+    NJS_POINT2 m_origin;
     f32 m_center_x;
     f32 m_center_y;
     f32 m_scale_x;

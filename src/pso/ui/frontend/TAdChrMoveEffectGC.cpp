@@ -13,12 +13,12 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-const f32 chr_move_effect_pos_table[7][2] = {
+const NJS_POINT2 chr_move_effect_pos_table[7] = {
     { 28.0f, 182.0f },  { 28.0f, 225.0f },  { 28.0f, 268.0f },  { 434.0f, 182.0f },
     { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
 };
 const RgbaColor chr_move_effect_color_table[2] = { { 0x257668FF }, { 0x257630FF } };
-const f32 chr_move_effect_size[2] = { 180.0f, 38.0f };
+const NJS_POINT2 chr_move_effect_size = { 180.0f, 38.0f };
 const char *TAdChrMoveEffectGC::class_name = "TAdChrMoveEffectGC";
 
 TAdChrMoveEffectGC *chr_move_effect_instance;
@@ -68,7 +68,7 @@ void TAdChrMoveEffectGC::run_task() {
                 vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
                 vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
-                    copy_vec2(&this->entries[i].current, &this->entries[i].start);
+                    this->entries[i].current = this->entries[i].start;
                     this->entries[i].current_color = this->entries[i].start_color;
                 } else {
                     this->entries[i].current.x += vx;
@@ -85,7 +85,7 @@ void TAdChrMoveEffectGC::run_task() {
                 this->entries[i].alpha = this->entries[i].current_color.a / 5;
                 this->entries[i].frame++;
             } else {
-                copy_vec2(&this->entries[i].current, &this->entries[i].end);
+                this->entries[i].current = this->entries[i].end;
                 this->entries[i].current_color = this->entries[i].end_color;
                 t = this->entries[i].end_color.a / 10;
                 this->entries[i].alpha = (this->entries[i].alpha > t) ? this->entries[i].alpha - t : 0;
@@ -105,11 +105,11 @@ void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
 
 void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) {
     ChrMoveEffectParams p;
-    copy_vec2(&p.start, const_cast<f32 *>(chr_move_effect_pos_table[from_index]));
-    copy_vec2(&p.end, const_cast<f32 *>(chr_move_effect_pos_table[to_index]));
+    p.start = chr_move_effect_pos_table[from_index];
+    p.end = chr_move_effect_pos_table[to_index];
     p.start_color = (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1])->rgba;
     p.end_color = (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1])->rgba;
-    copy_vec2(&p.size, const_cast<f32 *>(chr_move_effect_size));
+    p.size = chr_move_effect_size;
     start_move_effect(&p);
 }
 
@@ -125,7 +125,7 @@ void TAdChrMoveEffectGC::reset_effect_entries() {
     s32 i;
     this->step = 0;
     for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
-        copy_vec2(&this->entries[i].current, &this->entries[i].start);
+        this->entries[i].current = this->entries[i].start;
         this->entries[i].current_color = this->entries[i].start_color;
         this->entries[i].alpha = this->entries[i].start_color.a;
         this->entries[i].flags = 0;
@@ -159,7 +159,7 @@ void TAdChrMoveEffectGC::draw_entries() {
                 desc.col = col;
                 desc.tex = NULL;
                 desc.num = 4;
-                copy_vec2(pos, &this->entries[i].current);
+                *pos = this->entries[i].current;
                 src = &this->entries[i].current_color;
                 reinterpret_cast<RgbaColor *>(&desc.col[0])->rgba = *src;
                 reinterpret_cast<RgbaColor *>(&desc.col[0])->rgba.a = this->entries[i].alpha;

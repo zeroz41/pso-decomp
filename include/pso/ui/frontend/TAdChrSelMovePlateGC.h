@@ -3,7 +3,7 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
-struct CharacterSlotPosition;
+struct NJS_POINT2;
 
 struct MovePlateQuad {
     f32 values[8];
@@ -16,7 +16,7 @@ public:
     virtual void run_task();
     virtual void render();
     void clear_entries();
-    void add_plate_rect(CharacterSlotPosition *position);
+    void add_plate_rect(NJS_POINT2 *position);
     void init_plate_rects();
     void draw_move_plate_quads();
 

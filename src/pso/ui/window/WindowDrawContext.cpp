@@ -47,8 +47,8 @@ WindowDrawContext::WindowDrawContext() {
     y = 0.0f;
     w = 0.0f;
     h = 0.0f;
-    inner_x = 0.0f;
-    inner_y = 0.0f;
+    inner_position.x = 0.0f;
+    inner_position.y = 0.0f;
     inner_w = 0.0f;
     inner_h = 0.0f;
     clip_x0 = 0.0f;
@@ -57,8 +57,8 @@ WindowDrawContext::WindowDrawContext() {
     clip_y1 = 0.0f;
     pivot[0] = 0.0f;
     pivot[1] = 0.0f;
-    scale[0] = 1.0f;
-    scale[1] = 1.0f;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
     open_tick = 0;
     color = 0xFFFFFFFF;
     depth = 0.0f;
@@ -78,7 +78,8 @@ WindowDrawContext *WindowDrawContext::get_or_create_instance() {
     return shared_window_draw_context;
 }
 
-WindowDrawContext *WindowDrawContext::open_singleton(f32 *pos, f32 *size, f32 *scale, f32 depth, u32 flags) {
+WindowDrawContext *WindowDrawContext::open_singleton(NJS_POINT2 *pos, NJS_POINT2 *size, f32 *scale, f32 depth,
+                                                     u32 flags) {
     if (shared_window_draw_context == NULL) {
         return NULL;
     }
@@ -123,7 +124,7 @@ void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
     pos->y /= TCameraCtrl::get_fov();
 }
 
-WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth) {
+WindowDrawContext *WindowDrawContext::init_layout(NJS_POINT2 *pos, NJS_POINT2 *size, f32 *scale, u32 flags, f32 depth) {
     f32 mx;
     f32 my;
     s32 cam;
@@ -135,18 +136,18 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
         mx = 4.0f;
         my = 10.0f;
     }
-    this->w = size[0];
-    this->h = size[1];
-    this->scale[0] = scale[0];
-    this->scale[1] = scale[1];
+    this->w = size->x;
+    this->h = size->y;
+    this->scale.x = scale[0];
+    this->scale.y = scale[1];
     if (flags & 0x4000) {
-        this->pivot[0] = __fmadds(0.5f, this->w, pos[0]);
-        this->pivot[1] = __fmadds(0.5f, this->h, pos[1]);
+        this->pivot[0] = __fmadds(0.5f, this->w, pos->x);
+        this->pivot[1] = __fmadds(0.5f, this->h, pos->y);
     } else {
         t = 0.5f * this->w;
-        this->pivot[0] = __fmadds(t, this->scale[0], pos[0]);
+        this->pivot[0] = __fmadds(t, this->scale.x, pos->x);
         t = 0.5f * this->h;
-        this->pivot[1] = __fmadds(t, this->scale[1], pos[1]);
+        this->pivot[1] = __fmadds(t, this->scale.y, pos->y);
     }
     this->open_tick = 0;
     this->color = -1;
@@ -155,14 +156,14 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
         cam = TCameraCtrl::get_camera_no();
         if (cam != CAMERA_VIEW_FULL_SCREEN) {
             adjust_pos_for_split_screen((NJS_POINT2 *)pivot, cam);
-            this->scale[0] /= TCameraCtrl::get_view_scale();
-            this->scale[1] /= TCameraCtrl::get_fov();
+            this->scale.x /= TCameraCtrl::get_view_scale();
+            this->scale.y /= TCameraCtrl::get_fov();
         }
     }
     this->x = __fnmsubs(0.5f, this->w, this->pivot[0]);
     this->y = __fnmsubs(0.5f, this->h, this->pivot[1]);
-    this->inner_x = this->x + mx;
-    this->inner_y = this->y + my;
+    this->inner_position.x = this->x + mx;
+    this->inner_position.y = this->y + my;
     this->inner_w = __fnmsubs(2.0f, mx, this->w);
     this->inner_h = __fnmsubs(2.0f, my, this->h);
     this->clip_x0 = this->x + mx;
@@ -221,7 +222,7 @@ s32 WindowDrawContext::is_point_in_bounds(TexturedQuad *quad) {
 }
 
 void WindowDrawContext::animate_scale() {
-    this->inner_y += 6.0f;
+    this->inner_position.y += 6.0f;
     this->inner_h -= 6.0f;
     this->clip_y0 += 6.0f;
 }
@@ -256,8 +257,8 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
     f32 step;
     if (ticks != 0) {
         step = 0.22222222f;
-        scale[0] *= __fmadds(2.3f, step * (f32)ticks, 1.0f);
-        scale[1] *= 1.0f - (step * (f32)ticks);
+        scale.x *= __fmadds(2.3f, step * (f32)ticks, 1.0f);
+        scale.y *= 1.0f - (step * (f32)ticks);
     }
 }
 
@@ -265,13 +266,13 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
 #pragma fp_contract on
 
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
-    if (scale[0] != 1.0f) {
-        quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
-        quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
+    if (scale.x != 1.0f) {
+        quad->x0 = FUSED_MUL_ADD(scale.x, quad->x0 - pivot[0], pivot[0]);
+        quad->x1 = __fmadds(scale.x, quad->x1 - pivot[0], pivot[0]);
     }
-    if (scale[1] != 1.0f) {
-        quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
-        quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
+    if (scale.y != 1.0f) {
+        quad->y0 = FUSED_MUL_ADD(scale.y, quad->y0 - pivot[1], pivot[1]);
+        quad->y1 = __fmadds(scale.y, quad->y1 - pivot[1], pivot[1]);
     }
 }
 
@@ -281,11 +282,11 @@ void WindowDrawContext::transform_quad(TexturedQuad *quad) {
 #pragma fp_contract on
 
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
-    if (scale[0] != 1.0f) {
-        q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
+    if (scale.x != 1.0f) {
+        q[0] = FUSED_MUL_ADD(scale.x, q[0] - pivot[0], pivot[0]);
     }
-    if (scale[1] != 1.0f) {
-        q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
+    if (scale.y != 1.0f) {
+        q[1] = FUSED_MUL_ADD(scale.y, q[1] - pivot[1], pivot[1]);
     }
 }
 

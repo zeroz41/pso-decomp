@@ -1,7 +1,6 @@
 #ifndef PSO_UI_UI_SPRITE_H
 #define PSO_UI_UI_SPRITE_H
 #include "types.h"
-#include "pso/math/TMath.h"
 #include "pso/system/NinjaTypes.h"
 
 // Character-creation screen textures and sprite cells.
@@ -20,26 +19,26 @@ extern NJS_POINT3COL creation_ruler_line_desc;
 void draw_creation_ruler_lines(f32 fade);
 
 // The one caller (TChCrEffTagStr::render) passes three more floats in f3-f5 that the body never reads.
-void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha, f32,
-                                 f32, f32);
-void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARGB *tint, f32 depth);
-void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
+void draw_creation_sprite_offset(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth,
+                                 f32 alpha, f32, f32, f32);
+void draw_ui_sprite_tinted(s32 sprite_id, NJS_POINT2 *position, NJS_POINT2 *scale, NJS_ARGB *tint, f32 depth);
+void draw_ui_sprite_shaded(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth, f32 alpha,
                            f32 brightness);
-void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha);
-void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth);
+void draw_ui_sprite_scaled(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth, f32 alpha);
+void draw_ui_sprite_opaque(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth);
 // The UI scale TObjCMMainMenu::get_scale returns.
 extern f32 ui_sprite_scale;
-void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha);
+void draw_ui_sprite(s32 sprite_id, const NJS_POINT2 *position, f32 depth, f32 alpha);
 // Points *table at the cell table of sprite *id; ids from 143 on index the language's own table.
 void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id);
 void free_creation_sprites(void);
 void load_creation_sprites(void);
 
 #include <stddef.h>
-LAYOUT_ASSERT(UISpriteScaleSize, sizeof(vec2f) == 8);
+LAYOUT_ASSERT(UISpriteScaleSize, sizeof(NJS_POINT2) == 8);
 
 s32 get_creation_sprite_id(s32 sprite_id);
 
-void draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth);
+void draw_default_sprite(s32 sprite_id, const NJS_POINT2 *position, f32 depth);
 
 #endif

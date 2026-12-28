@@ -10,14 +10,14 @@ class TAdSelectTxtSubGC;
 // Where a select screen's text goes: its text id and screen position.
 struct TAdSelectTxtLayout {
     s32 text_id;
-    f32 position[2];
+    NJS_POINT2 position;
 };
 
 // One line of a select text: the value it shows, its line number, position and text id.
 struct TAdSelectTxtEntry {
     s32 value;
     s32 index;
-    f32 position[2];
+    NJS_POINT2 position;
     s32 text_id;
 };
 

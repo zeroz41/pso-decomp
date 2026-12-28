@@ -759,7 +759,7 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
     switch (mode) {
     case 0:
         if (center != NULL) {
-            copy_vec2(&corner, center);
+            corner = *center;
             corner.x -= 128.0f;
             corner.y -= 96.0f;
         } else {

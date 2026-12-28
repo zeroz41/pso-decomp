@@ -102,7 +102,7 @@ void TWindowDD_WS_ScrollBar::render() {
     tex = get_draw_count(hud_texlist);
     reset_window_vertices(verts, word_select_inverse_depth(draw_depth, 0.0f), -1);
     uv = word_select_quad_points[6];
-    s = rect->scale[1];
+    s = rect->scale.y;
     v = verts;
     for (i = 0; i < 8; i++) {
         v->u = uv->x;
@@ -111,9 +111,9 @@ void TWindowDD_WS_ScrollBar::render() {
         v++;
     }
 
-    half = 0.5f * frame_size[1];
+    half = 0.5f * frame_size.y;
     t = half * s;
-    c = frame_position[1] + half;
+    c = frame_position.y + half;
     lo = c - t;
     hi = c + t;
     if (t < scroll_bar_tile_height) {
@@ -126,10 +126,10 @@ void TWindowDD_WS_ScrollBar::render() {
     verts[4].y = verts[5].y = hi - d;
     verts[6].y = verts[7].y = hi;
 
-    half = 0.5f * frame_size[0];
-    c = frame_position[0] + half;
-    d = scroll_bar_tile_width * rect->scale[0];
-    t = half * rect->scale[0];
+    half = 0.5f * frame_size.x;
+    c = frame_position.x + half;
+    d = scroll_bar_tile_width * rect->scale.x;
+    t = half * rect->scale.x;
     // Left and right edge of the first tile column.
     t = c - t;
     d = t + d;
@@ -139,7 +139,7 @@ void TWindowDD_WS_ScrollBar::render() {
         v[1].x = d;
         v += 2;
     }
-    half = 0.5f * scroll_arrow_size * rect->scale[0];
+    half = 0.5f * scroll_arrow_size * rect->scale.x;
     quad[0] = c - half;
     quad[2] = c + half;
     draw_window_vertices(verts, 8, tex, 1);

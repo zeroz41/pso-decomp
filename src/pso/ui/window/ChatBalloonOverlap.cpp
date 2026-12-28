@@ -42,7 +42,8 @@ void resolve_chat_balloon_overlaps(void) {
     }
 }
 
-TWindowFukidasi *TWindowFukidasi::draw_resolved_window(const f32 *position, const f32 *size, s32 viewport) {
+TWindowFukidasi *TWindowFukidasi::draw_resolved_window(const NJS_POINT2 *position, const NJS_POINT2 *size,
+                                                       s32 viewport) {
     TObject *root = get_viewport_window_root(viewport);
     return find_overlapping_balloon(position, size, root->m_down);
 }

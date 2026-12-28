@@ -6,16 +6,16 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "ArrayCount.h"
 
 const char *TChCrEffWall::name = "TChCrEffWall";
-extern const vec2f creation_effwall_sprite_position_table[6] = {
+extern const NJS_POINT2 creation_effwall_sprite_position_table[6] = {
     { 0.0f, 0.0f }, { 0.0f, 256.0f }, { 256.0f, 0.0f }, { 256.0f, 128.0f }, { 256.0f, 256.0f }, { 256.0f, 384.0f },
 };
-extern const vec2f creation_effwall_sprite_size_table[2] = {
+extern const NJS_POINT2 creation_effwall_sprite_size_table[2] = {
     { 384.0f, 0.0f },
     { 384.0f, 256.0f },
 };

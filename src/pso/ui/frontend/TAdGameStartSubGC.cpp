@@ -20,7 +20,7 @@ TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *lay
     s32 color;
     m_name = game_start_sub_class_name;
     m_cell = layout->cell;
-    copy_vec2(&m_origin, &layout->x);
+    m_origin = layout->position;
     color = layout->color;
     m_color = color;
     m_frame = -1;

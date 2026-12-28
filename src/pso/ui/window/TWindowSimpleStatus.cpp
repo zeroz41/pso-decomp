@@ -128,8 +128,8 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
         f = 0.0f;
     }
     draw_photon_blast_gauge_ring(ctx, &photon_blast_gauge_ring_offset, f, 17.0f);
-    pos.x = 6.0f + ctx->inner_x;
-    pos.y = 2.0f + ctx->inner_y;
+    pos.x = 6.0f + ctx->inner_position.x;
+    pos.y = 2.0f + ctx->inner_position.y;
     size.x = 36.0f;
     size.y = 35.0f;
     scale = -1.0f / this->draw_depth;
@@ -287,8 +287,8 @@ void TWindowSimpleStatus::apply_random_shake() {
         (this->shake_ticks)--;
         ang = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
         dist = 5.0f * ((1.0f / 32768.0f) * (f32)rand());
-        this->frame_position[0] = __fmadds(dist, cos_table_lookup(ang), this->frame_position[0]);
-        this->frame_position[1] = __fmadds(dist, sin_table_lookup(ang), this->frame_position[1]);
+        this->frame_position.x = __fmadds(dist, cos_table_lookup(ang), this->frame_position.x);
+        this->frame_position.y = __fmadds(dist, sin_table_lookup(ang), this->frame_position.y);
     }
 }
 
@@ -304,15 +304,15 @@ void TWindowSimpleStatus::draw_photon_blast_fan(NJS_POINT2 *center, WindowDrawCo
     f32 depth;
 
     depth = __fmadds(0.299f, depth_offset, draw_depth);
-    amp_x = radius * ctx->scale[0];
-    amp_y = radius * ctx->scale[1];
+    amp_x = radius * ctx->scale.x;
+    amp_y = radius * ctx->scale.y;
     prim.p = verts;
     prim.col = colors;
     prim.tex = NULL;
     prim.num = 1;
     colors[2].color = colors[1].color = colors[0].color = (color << 8) | (color >> 24);
-    verts[0].x = __fmadds(ctx->scale[0], center->x - ctx->pivot[0], ctx->pivot[0]);
-    verts[0].y = __fmadds(ctx->scale[1], center->y - ctx->pivot[1], ctx->pivot[1]);
+    verts[0].x = __fmadds(ctx->scale.x, center->x - ctx->pivot[0], ctx->pivot[0]);
+    verts[0].y = __fmadds(ctx->scale.y, center->y - ctx->pivot[1], ctx->pivot[1]);
     verts[2].x = __fmadds(amp_x, cos_table_lookup(angle), verts[0].x);
     verts[2].y = __fmadds(amp_y, sin_table_lookup(angle), verts[0].y);
     while (angle < end) {

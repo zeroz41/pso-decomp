@@ -9,7 +9,7 @@
 // init_window_layout_entries).
 class TWindowItemRare : public TWindowItem {
 public:
-    f32 pos[2];
+    NJS_POINT2 pos;
     s32 stars;
 
     f32 get_item_star_row_width();

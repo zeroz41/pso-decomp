@@ -16,15 +16,15 @@
 NJS_TEXLIST *multiplay_texlist;
 
 // Shine quad origin and extent the constructor lays the quad out from.
-static const vec2f game_start_shine_origin = { 94.0f, 196.0f };
-static const vec2f game_start_shine_extent = { 512.0f, 128.0f };
+static const NJS_POINT2 game_start_shine_origin = { 94.0f, 196.0f };
+static const NJS_POINT2 game_start_shine_extent = { 512.0f, 128.0f };
 const char *TAdGameStartShineGC_class_name = "TAdGameStartShineGC";
 
 TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
     m_name = TAdGameStartShineGC_class_name;
     m_scale_x = 1.0f;
     m_scale_y = 1.0f;
-    copy_vec2(&m_origin, const_cast<vec2f *>(&game_start_shine_origin));
+    m_origin = game_start_shine_origin;
     m_rest_x0 = m_origin.x;
     m_rest_y0 = m_origin.y;
     m_rest_x1 = m_origin.x + game_start_shine_extent.x;

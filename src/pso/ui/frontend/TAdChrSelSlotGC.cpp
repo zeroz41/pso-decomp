@@ -115,9 +115,9 @@ void TAdChrSelSlotGC::run_task() {
     }
 }
 
-void TAdChrSelSlotGC::init_slot(s32 slot, const CharacterSlotPosition *position) {
+void TAdChrSelSlotGC::init_slot(s32 slot, const NJS_POINT2 *position) {
     visible[slot] = 1;
-    copy_vec2(&positions[slot], const_cast<CharacterSlotPosition *>(position));
+    positions[slot] = *position;
     quads[slot].left = positions[slot].x;
     quads[slot].top = positions[slot].y;
     quads[slot].right = 174.0f + positions[slot].x;
@@ -129,9 +129,9 @@ void TAdChrSelSlotGC::hide_slot(s32 i) {
     visible[i] = 0;
 }
 
-void TAdChrSelSlotGC::init_slot_entry(s32 slot, const CharacterSlotPosition *position) {
+void TAdChrSelSlotGC::init_slot_entry(s32 slot, const NJS_POINT2 *position) {
     visible[slot + 2] = 1;
-    copy_vec2(&positions[slot + 2], const_cast<CharacterSlotPosition *>(position));
+    positions[slot + 2] = *position;
     quads[slot + 2].left = positions[slot + 2].x;
     quads[slot + 2].top = positions[slot + 2].y;
     quads[slot + 2].right = 174.0f + positions[slot + 2].x;

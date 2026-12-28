@@ -73,8 +73,8 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, context->color);
-    quad.x0 = context->inner_x;
-    quad.y0 = context->inner_y;
+    quad.x0 = context->inner_position.x;
+    quad.y0 = context->inner_position.y;
     quad.x1 = 114.0f + quad.x0;
     quad.y1 = 46.0f + quad.y0;
     quad.u0 = 0.0f;
@@ -84,7 +84,7 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     context->transform_quad(&quad);
     draw_textured_quad_at_depth(&quad.x0, depth);
     end_screen_draw();
-    if (scanline_crosses_window(context, &context->inner_x, &context->inner_w)) {
+    if (scanline_crosses_window(context, &context->inner_position.x, &context->inner_w)) {
         begin_window_sweep_draw(11);
         draw_window_sweep_strip(&quad, context);
         end_window_sweep_draw(11);

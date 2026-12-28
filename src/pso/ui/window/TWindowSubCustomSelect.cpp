@@ -68,7 +68,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
     scroll_y = &this->scroll_offset[1];
     *scroll_y = (*scroll_y) + (target_y - (this->scroll_offset[1]));
     range.x = 0.0f;
-    range.y = ((this->frame_size[1]) - 10.0f) - 16.0f;
+    range.y = ((this->frame_size.y) - 10.0f) - 16.0f;
     scroll_bar->clamp_offset(scroll_offset, &range);
 }
 
@@ -156,17 +156,17 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
         }
         fx = 58.0f * (f32)(i % 3);
         fy = 51.0f * (f32)(i / 3);
-        y = ctx->inner_y + fy;
+        y = ctx->inner_position.y + fy;
         if (47.0f + (8.0f + y) < ctx->clip_y0 || 8.0f + y > ctx->clip_y1) {
             continue;
         }
         icon = static_cast<TWindowItemTexture *>(get_array_entry(1));
         background = static_cast<TWindowItemTexture *>(get_array_entry(0));
         label = static_cast<TWindowItemNumber *>(get_array_entry(2));
-        icon->x = 12.0f + fx;
-        icon->y = 10.0f + fy;
-        background->x = 9.0f + fx;
-        background->y = 8.0f + fy;
+        icon->pos.x = 12.0f + fx;
+        icon->pos.y = 10.0f + fy;
+        background->pos.x = 9.0f + fx;
+        background->pos.y = 8.0f + fy;
         id = e->mode;
         sub = e->slot;
         if (p->can_use_palette_action(id, sub) != 0) {

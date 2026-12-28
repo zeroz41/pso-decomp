@@ -23,15 +23,14 @@
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 
-TWindowEffectLight *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
+TWindowEffectLight *TWindowEffectLight::create(NJS_POINT2 *position, s16 effect_kind, u32 player_id) {
     return new TWindowEffectLight(position, effect_kind, player_id);
 }
 
-TWindowEffectLight::TWindowEffectLight(void *position, s16 kind, u32 id) : TObject(tl_window) {
+TWindowEffectLight::TWindowEffectLight(NJS_POINT2 *position, s16 kind, u32 id) : TObject(tl_window) {
     this->m_name = class_name;
-    copy_vec2(&x, position);
-    WindowDrawContext::adjust_pos_for_split_screen(reinterpret_cast<NJS_POINT2 *>(&x),
-                                                   TCameraCtrl::get_split_screen_view_index(id));
+    this->position = *position;
+    WindowDrawContext::adjust_pos_for_split_screen(&this->position, TCameraCtrl::get_split_screen_view_index(id));
     effect_kind = kind;
     age = -1;
     player_id = id;
@@ -97,10 +96,10 @@ void TWindowEffectLight::draw_outline_quad(s32 color) {
         s *= 0.7f;
     }
     set_draw_texture_and_color(2, color);
-    q.x0 = x - 25.0f * s;
-    q.y0 = y - 21.5f * s;
-    q.x1 = x + 25.0f * s;
-    q.y1 = y + 21.5f * s;
+    q.x0 = position.x - 25.0f * s;
+    q.y0 = position.y - 21.5f * s;
+    q.x1 = position.x + 25.0f * s;
+    q.y1 = position.y + 21.5f * s;
     q.u0 = 0.79296875f;
     q.v0 = 0.60546875f;
     q.u1 = 0.98828125f;
@@ -118,20 +117,20 @@ void TWindowEffectLight::draw_capped_bar(f32 width) {
     dx = 0.5f * (width - 20.0f);
     h = 10.0f * s;
 
-    q.x0 = x - dx - h;
-    q.y0 = y - h;
-    q.x1 = x - dx;
-    q.y1 = y + h;
+    q.x0 = position.x - dx - h;
+    q.y0 = position.y - h;
+    q.x1 = position.x - dx;
+    q.y1 = position.y + h;
     q.u0 = 0.9140625f;
     q.v0 = 0.5f;
     q.u1 = 0.953125f;
     q.v1 = 0.578125f;
     draw_textured_quad_at_depth(&q.x0, 0.5f);
 
-    q.x0 = x + dx;
-    q.y0 = y - h;
+    q.x0 = position.x + dx;
+    q.y0 = position.y - h;
     q.x1 = q.x0 + h;
-    q.y1 = y + h;
+    q.y1 = position.y + h;
     q.u0 = 0.953125f;
     q.v0 = 0.5f;
     q.u1 = 0.9921875f;
@@ -139,10 +138,10 @@ void TWindowEffectLight::draw_capped_bar(f32 width) {
     draw_textured_quad_at_depth(&q.x0, 0.5f);
 
     if (width > 20.0f) {
-        q.x0 = x - dx;
-        q.y0 = y - h;
-        q.x1 = x + dx;
-        q.y1 = y + h;
+        q.x0 = position.x - dx;
+        q.y0 = position.y - h;
+        q.x1 = position.x + dx;
+        q.y1 = position.y + h;
         q.u0 = 0.953125f;
         q.v0 = 0.5f;
         q.u1 = 0.953125f;

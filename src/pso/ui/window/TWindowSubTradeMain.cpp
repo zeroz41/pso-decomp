@@ -777,7 +777,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
 }
 
 void TWindowSubTradeMain::update_position_if_changed(TWindowBase *window, NJS_POINT2 *position) {
-    if (window->target_position[0] != position->x || window->target_position[1] != position->y) {
+    if (window->target_position.x != position->x || window->target_position.y != position->y) {
         window->slide_to(position);
     }
 }

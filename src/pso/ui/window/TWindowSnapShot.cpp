@@ -69,18 +69,18 @@ void TWindowSnapShot::run_task() {
 }
 
 void TWindowSnapShot::render() {
-    f32 position[2];
+    NJS_POINT2 position;
     WindowDrawContext *context = draw_default_entry();
     draw_window_frame(context);
     draw_visible_window_entries(this, &this->entry_list, context);
     if (!(result_flags & 2)) {
         if (context->open_tick > 0) {
-            position[0] = 18.0f + context->inner_x;
-            position[1] = context->inner_y;
-            draw_screen_snapshot(position);
+            position.x = 18.0f + context->inner_position.x;
+            position.y = context->inner_position.y;
+            draw_screen_snapshot(&position);
         }
     } else {
-        draw_window_text(&context->inner_x,
+        draw_window_text(&context->inner_position.x,
                          get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT), -1, 0,
                          1000000.0f);
     }

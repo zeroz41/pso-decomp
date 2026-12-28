@@ -178,8 +178,8 @@ void TWindowMenuMainMenu::update_slide_position() {
 
 WindowDrawContext *TWindowMenuMainMenu::setup_content_frame() {
     f32 v;
-    WindowDrawContext *r =
-        WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
+    WindowDrawContext *r = WindowDrawContext::open_singleton(&frame_position, &frame_size, (f32 *)get_one_vec2(),
+                                                             draw_depth, window_flags);
     if (is_not_split_screen()) {
         v = 51.0f;
     } else {
@@ -297,8 +297,8 @@ void TWindowMenuMainMenu::set_target_y(f32 target_y) {
         target_y += 42.0f;
     }
     target_y += 39.0f;
-    if (target_size[1] != target_y) {
-        target_size[1] = target_y;
+    if (target_size.y != target_y) {
+        target_size.y = target_y;
         tween_ticks = 8;
     }
 }
@@ -458,10 +458,10 @@ void TWindowMenuMainMenu::pop_level() {
 }
 
 void TMainMenuEntry::init_color() {
-    position.target[0] = 0.0f;
-    position.target[1] = 0.0f;
-    position.current[0] = 0.0f;
-    position.current[1] = 0.0f;
+    position.target.x = 0.0f;
+    position.target.y = 0.0f;
+    position.current.x = 0.0f;
+    position.current.y = 0.0f;
     fade = 0;
     icon = -1;
     kind = MAIN_MENU_ENTRY_KIND_NORMAL;
@@ -472,11 +472,11 @@ void TMainMenuEntry::init_color() {
 void TMainMenuEntry::update_item_tween() {
     if (is_item_active()) {
         if (tween <= 0) {
-            position.current[0] = position.target[0];
-            position.current[1] = position.target[1];
+            position.current.x = position.target.x;
+            position.current.y = position.target.y;
         } else {
-            position.current[0] += (position.target[0] - position.current[0]) / tween;
-            position.current[1] += (position.target[1] - position.current[1]) / tween;
+            position.current.x += (position.target.x - position.current.x) / tween;
+            position.current.y += (position.target.y - position.current.y) / tween;
             tween--;
         }
         if (fade < 4) {
@@ -486,8 +486,8 @@ void TMainMenuEntry::update_item_tween() {
 }
 
 void TMainMenuEntry::init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade) {
-    copy_vec2(this, row);
-    copy_vec2(&position.current[0], row);
+    position.target = *row;
+    position.current = *row;
     this->fade = fade;
     this->icon = icon;
     kind = MAIN_MENU_ENTRY_KIND_NORMAL;
@@ -495,7 +495,7 @@ void TMainMenuEntry::init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade) {
 }
 
 void TMainMenuEntry::set_row_target(NJS_POINT2 *row) {
-    copy_vec2(this, row);
+    position.target = *row;
     tween = 8;
 }
 
@@ -543,8 +543,8 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
         }
         begin_screen_draw(1);
         set_draw_texture_and_color(2, color);
-        r.x0 = context->clip_x0 + position.current[0];
-        r.y0 = context->clip_y0 + position.current[1];
+        r.x0 = context->clip_x0 + position.current.x;
+        r.y0 = context->clip_y0 + position.current.y;
         r.x1 = 98.0f + r.x0;
         r.y1 = 16.0f + r.y0;
         r.u0 = uv->u / 256.0f;

@@ -27,8 +27,8 @@
 #define TEXT_ENTRY_HALF              0.5f
 
 TWindowItemString::TWindowItemString(TextLayoutRecord *rec, s32 client) : TWindowItemCursor(client) {
-    x = rec->pos[0];
-    y = rec->pos[1];
+    x = rec->pos.x;
+    y = rec->pos.y;
     depth = rec->depth;
     flags = rec->flags;
     reveal_pos = TEXT_ENTRY_ZERO;
@@ -72,8 +72,8 @@ void TWindowItemString::render(WindowDrawContext *context) {
     f32 clip;
     s32 fully_shown;
     if (text != NULL && *text != 0) {
-        pt.x = context->inner_x + x;
-        pt.y = context->inner_y + y;
+        pt.x = context->inner_position.x + x;
+        pt.y = context->inner_position.y + y;
         scale = -1.0f / __fmadds(0.299f, depth, context->depth);
         if (flags & 0x40) {
             clip = TEXT_ENTRY_NO_WRAP_WIDTH;

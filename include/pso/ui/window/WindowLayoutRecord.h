@@ -5,6 +5,7 @@
 
 struct NJS_TEXLIST;
 #include <stddef.h>
+#include "pso/system/NinjaTypes.h"
 
 // Records of a window layout table (cols, rows, then cols * rows records), read by
 // init_window_layout_entries: the first word is the record type, which selects the entry
@@ -31,7 +32,7 @@ enum window_layout_record_type {
 // Packed layout descriptor for a gauge entry.
 struct StatusGaugeLayout {
     u32 kind;
-    f32 pos[2];
+    NJS_POINT2 pos;
     f32 depth;
     u32 color;
     u32 flags;
@@ -54,7 +55,7 @@ LAYOUT_ASSERT(LayoutEntryCopyRecord_size, sizeof(LayoutEntryCopyRecord) == 0x2C)
 // LAYOUT_RECORD_TEXT (0x1C bytes), read by construct_text_entry.
 struct TextLayoutRecord {
     s32 type;
-    f32 pos[2];
+    NJS_POINT2 pos;
     f32 depth;
     u32 color;
     s32 flags;
@@ -65,7 +66,7 @@ struct TextLayoutRecord {
 // TWindowItemNumberAdjust constructors.
 struct ValueLayoutRecord {
     s32 type;
-    f32 pos[2];
+    NJS_POINT2 pos;
     f32 depth;
     u32 color;
     s32 flags;
@@ -76,8 +77,8 @@ struct ValueLayoutRecord {
 // coordinates (divided by 256).
 struct SpritePartLayoutRecord {
     s32 type;
-    f32 pos[2];
-    f32 size[2];
+    NJS_POINT2 pos;
+    NJS_POINT2 size;
     f32 u;
     f32 v;
     f32 depth;
@@ -90,8 +91,8 @@ struct SpritePartLayoutRecord {
 // LAYOUT_RECORD_DIRECT_SPRITE_PART (0x38 bytes), with normalized texture coordinates.
 struct DirectSpritePartLayoutRecord {
     s32 type;
-    f32 pos[2];
-    f32 size[2];
+    NJS_POINT2 pos;
+    NJS_POINT2 size;
     f32 u0;
     f32 v0;
     f32 u1;
@@ -115,7 +116,7 @@ struct TypeLayoutRecord {
 // TWindowItemParamItem constructors.
 struct PointLayoutRecord {
     s32 type;
-    f32 pos[2];
+    NJS_POINT2 pos;
 };
 
 #pragma pack(pop)
@@ -124,7 +125,7 @@ struct PointLayoutRecord {
 // TWindowBase::init_window: layout goes to init_window_layout_entries, flags bits 1/2/0x20
 // select rendering and the open sound.
 struct WindowDescriptor {
-    f32 size[2];
+    NJS_POINT2 size;
     f32 sort_depth;
     const void *layout;
     u32 flags;

@@ -98,7 +98,7 @@ void TWindowSoundBalance::render() {
     WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
     draw_visible_window_entries(this, &entry_list, entry);
-    entry->inner_x += 174.0f;
+    entry->inner_position.x += 174.0f;
     entry->inner_w -= 348.0f;
     apply_balance(entry);
 }

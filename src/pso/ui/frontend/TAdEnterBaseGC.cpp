@@ -50,7 +50,7 @@ const f32 enter_base_message_window_position[2] = { 46.0f, 110.0f };
 
 const f32 enter_base_message_window_size[2] = { 548.0f, 120.0f };
 
-// create_default_callback: the two rects passed to TWindowCallBack::create.
+// create_default_callback: the position and size passed to TWindowCallBack::create.
 const NJS_POINT2 enter_base_callback_position = { 73.0f, 220.0f };
 
 const NJS_POINT2 enter_base_callback_size = { 494.0f, 60.0f };
@@ -340,8 +340,8 @@ void entry_window_render_stub(void) {}
 void draw_entry_field_box(void) {
     ChrSelPlateLayout layout;
     const f32 *src = entry_field_box_size;
-    layout.width = src[0];
-    layout.height = src[1];
+    layout.size.x = src[0];
+    layout.size.y = src[1];
     TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
     RgbaBytes w = entry_field_box_color.rgba;
     plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
@@ -355,8 +355,8 @@ void draw_masked_password_field(WindowDrawContext *context) {
     char *q;
     if (password_entry_keyboard_control != 0) {
         ChrSelPlateLayout layout;
-        layout.width = password_field_box_size[0];
-        layout.height = password_field_box_size[1];
+        layout.size.x = password_field_box_size[0];
+        layout.size.y = password_field_box_size[1];
         TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
         RgbaBytes w = password_field_box_color.rgba;
         plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&password_field_box_pos), w, 0);

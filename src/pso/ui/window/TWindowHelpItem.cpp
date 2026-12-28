@@ -178,7 +178,7 @@ WindowDescriptor window_help_item_layout = {
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
     : TWindowBase(&window_help_item_layout, (s16)idx, pos) {
     this->m_name = class_name;
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(pos));
+    target_position = *pos;
     this->save_position();
     this->help_flags = 0;
     page_indicator = new PageIndicator(0, 3, client_index);

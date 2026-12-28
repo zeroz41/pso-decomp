@@ -143,8 +143,8 @@ force_active:
   - TAdBackTxtGC_backtext_tex_list
   - class_name__18TAdChrMoveEffectGC
   - start_move_effect__18TAdChrMoveEffectGCFP19ChrMoveEffectParams
-  - build_slot_entry__16TAdChrSelASlotGCFllPC21CharacterSlotPosition
-  - build_slot_entry__16TAdChrSelBSlotGCFllPC21CharacterSlotPosition
+  - build_slot_entry__16TAdChrSelASlotGCFllPC10NJS_POINT2
+  - build_slot_entry__16TAdChrSelBSlotGCFllPC10NJS_POINT2
   - update_not_formatted__16TAdChrSelBSlotGCFv
   - update_corrupt__16TAdChrSelBSlotGCFv
   - update_damaged__16TAdChrSelBSlotGCFv
@@ -1927,7 +1927,7 @@ force_active:
   - __ct__18TObjSeabedSuiso_CHFP7TObjectP13ObjectSetData
   - __ct__18TObjTailsTailsMoveFP10TObjPlayer
   - __ct__18TPlayerLobbyMarkerFP7TObjectUsUc
-  - __ct__18TWindowEffectLightFPvsUl
+  - __ct__18TWindowEffectLightFP10NJS_POINT2sUl
   - __ct__19TBoss3VoloptMonitorFP7TObjectP14EnemyPlacement
   - __ct__19TOChatSensorCaptureFP7TObject
   - __ct__19TOComputerMachine01FP13ObjectSetData
@@ -6617,7 +6617,7 @@ force_active:
   - is_target_obstructed__FP16LockOnActionSlotPC3VecPC3Vec
   - init_tech_params__9TTecJelinFv
   - __ct__23G_SetTelepipeState_6x68Fv
-  - init_layout__17WindowDrawContextFPfPfPfUlf
+  - init_layout__17WindowDrawContextFP10NJS_POINT2P10NJS_POINT2PfUlf
   - init_texture_table__22TChCrLoadAfsTextureReqFv
   - init_timer__13TObjCHTimeWinFv
   - show_prize_error__18TChallenge4PResultFv
@@ -6675,7 +6675,7 @@ force_active:
   - is_angle_in_range__16TObjEneMe3StelthFv
   - is_any_player_in_range__16TObjEvtCollisionFf
   - is_any_player_near__16TODoorJungleMainFv
-  - is_balloon_overlapping__FPC15TWindowFukidasiPCfPCf
+  - is_balloon_overlapping__FPC15TWindowFukidasiPC10NJS_POINT2PC10NJS_POINT2
   - is_broken__15TBoss3VoloptP01Fv
   - apply_handakuten_to_last_char__18KeyboardTextBufferFv
   - is_card_confirmed__20TWindowSubSymbolChatFv

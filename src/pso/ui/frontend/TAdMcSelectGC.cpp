@@ -13,8 +13,8 @@
 #include "pso/system/task/TObject.h"
 
 // Screen positions of the two memory card slots, passed to TAdChrSelSlotGC::init_slot by the ctor.
-static const CharacterSlotPosition mc_slot_a_position = { 95.0f, 118.0f };
-static const CharacterSlotPosition mc_slot_b_position = { 381.0f, 118.0f };
+static const NJS_POINT2 mc_slot_a_position = { 95.0f, 118.0f };
+static const NJS_POINT2 mc_slot_b_position = { 381.0f, 118.0f };
 const char *TAdMcSelectGC::class_name = "TAdMcSelectGC";
 TAdMcSelectGC *TAdMcSelectGC::instance;
 

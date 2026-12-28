@@ -183,7 +183,7 @@ void TWindowChat::render() {}
 void TWindowChat::open_next_input_window() {
     if (flags & FLAG_INPUT_CLOSED) {
         result->value = CHAT_SHORTCUT_KIND_TEXT;
-        copy_vec2(composer->target_position, get_window_layout_position(183));
+        composer->target_position = *get_window_layout_position(183);
         composer->tween_ticks = 3;
         return;
     }
@@ -192,7 +192,7 @@ void TWindowChat::open_next_input_window() {
         result->value = CHAT_SHORTCUT_KIND_TEXT;
         softKeyboard = new TWindowKeyBoardSoft(composer, local_client_id);
         softKeyboard->set_cursor_ignores_main_stick();
-        copy_vec2(composer->target_position, get_window_layout_position(184));
+        composer->target_position = *get_window_layout_position(184);
         composer->tween_ticks = 3;
         hardKeyboard->reset_status_text();
         return;

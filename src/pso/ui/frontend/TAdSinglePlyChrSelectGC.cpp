@@ -31,20 +31,19 @@
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/frontend/TAdMultiSelGameModeGC.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/system/TextGroup.h"
 
-const vec2f single_chr_select_item_rect_table[4] = {
+const NJS_POINT2 single_chr_select_item_rect_table[4] = {
     { 131.0f, 182.0f },
     { 131.0f, 225.0f },
     { 131.0f, 268.0f },
     { 131.0f, 311.0f },
 };
-const vec2f single_chr_select_cursor_size = { 180.0f, 38.0f };
+const NJS_POINT2 single_chr_select_cursor_size = { 180.0f, 38.0f };
 const NJS_POINT2 single_chr_select_message_pos = { 432.0f, 172.0f };
 const NJS_POINT2 single_chr_select_yes_no_pos = { 91.0f, 160.0f };
 const NJS_POINT2 single_chr_select_menu_pos = { 428.0f, 132.0f };
@@ -59,9 +58,9 @@ typedef void (TAdSinglePlyChrSelectGC::*StateHandler)();
 
 void set_title_tex_positions(TAdTitleTexGC *title, const NJS_POINT2 *first, const NJS_POINT2 *second,
                              const NJS_POINT2 *third) {
-    copy_vec2(&title->rest_pos[0], const_cast<NJS_POINT2 *>(first));
-    copy_vec2(&title->rest_pos[1], const_cast<NJS_POINT2 *>(second));
-    copy_vec2(&title->rest_pos[2], const_cast<NJS_POINT2 *>(third));
+    title->rest_pos[0] = *first;
+    title->rest_pos[1] = *second;
+    title->rest_pos[2] = *third;
 }
 
 void TAdChrSelPlayerGC::request_state(s32 value) {
@@ -89,8 +88,7 @@ TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(pare
     slot_window = TAdMultiPlyChrSelectGC::get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATE_A);
     player = TAdMultiPlyChrSelectGC::get_or_create_player(this, CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE, -1, 0);
     guide = new TAdGuideTxtGC(this);
-    cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(single_chr_select_item_rect_table),
-                                reinterpret_cast<const NJS_POINT2 *>(&single_chr_select_cursor_size));
+    cursor = new TAdSelectCurGC(this, single_chr_select_item_rect_table, &single_chr_select_cursor_size);
     TAdTitleTexGC *title_tex = new TAdTitleTexGC(this);
     TitleTexPositions t = single_chr_select_position_table;
     set_title_tex_positions(title_tex, &t.p[0], &t.p[1], &t.p[2]);

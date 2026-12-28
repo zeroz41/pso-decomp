@@ -30,7 +30,7 @@ TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *lay
         state->color[i][2] = 0;
         state->color[i][3] = 0;
     }
-    copy_vec2(&plate_size, layout);
+    plate_size = layout->size;
     active_color = layout->color;
 }
 
@@ -82,10 +82,10 @@ void TAdPlyChrSelPlateGC::run_task() {
 
 #pragma pop
 
-void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
+void TAdPlyChrSelPlateGC::push_plate_position(const NJS_POINT2 *position) {
     if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
-        copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
-        copy_vec2(&plate_pos[plate_count], target_pos);
+        target_pos[plate_count] = *position;
+        plate_pos[plate_count] = *target_pos;
         plate_count += 1;
     }
 }

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/system/MotionCurves.h"
 
-// The game's general utility file (file name ours): the screen snapshot and its memory card file, vector, angle
+// The game's general utility file (file name inferred): the screen snapshot and its memory card file, vector, angle
 // and ground helpers, model node counts and the 6xB2 sound packet helpers. The two motion curves it also defines
 // are in MotionCurves.h.
 
@@ -71,7 +71,7 @@ struct SnapshotFrameBuffer {
 };
 
 // The screen snapshot's memory card file: its image buffer, the card access in progress and the checks
-// around it (class name ours).
+// around it (class name inferred).
 class ScreenSnapshotCard {
 public:
     // snapshot_state, the memory card access the snapshot code started.
@@ -98,7 +98,7 @@ public:
 };
 
 // pos is the top-left corner (x, y); NULL draws at 192, 144.
-void draw_screen_snapshot(f32 *pos);
+void draw_screen_snapshot(NJS_POINT2 *pos);
 s32 start_snapshot_read(void);
 // The snapshot messages (TEXT_GROUP_SNAPSHOT): one that waits for a button, and the Yes / No prompt.
 void show_snapshot_message_and_wait(s32 message);
@@ -131,6 +131,8 @@ s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limi
 
 f32 calc_scaled_value(s32 angle, f32 length);
 s32 decrement_packed_timer(u32 *packed, s32 step);
+// Drops from 20 units above from to the ground: out gets the ground point and normal its
+// normal, or out = from and 0 when there is no ground.
 s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal);
 s32 adjust_to_ground(const Vec *from, Vec *out);
 

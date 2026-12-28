@@ -129,7 +129,6 @@ TWindowDDValueList *ws_word_variant_lists;
 TWindowDDValueList *ws_word_form_lists;
 u8 *ws_word_form_index;
 u8 *ws_spanish_prefix_categories;
-// ws_word_strings and ws_word_string_index are words 0 and 3 of the ws_data archive (id -> string).
 // The loaded ws_data_<lang>.bin archives ws_data_load keeps per language
 void *ws_data_jp;
 void *ws_data_us;
@@ -163,17 +162,17 @@ void TWindowBase::calc_inner_rect(WindowDrawContext *context) {
     f32 y0;
     f32 ky;
     f32 x0;
-    f32 x = frame_position[0];
-    f32 y = frame_position[1];
+    f32 x = frame_position.x;
+    f32 y = frame_position.y;
     f32 w;
     f32 h;
     ky = window_dd_frame_margin_y;
     x0 = x + window_dd_frame_margin;
-    w = frame_size[0];
-    h = frame_size[1];
+    w = frame_size.x;
+    h = frame_size.y;
     y0 = y + ky;
-    context->inner_x = x0;
-    context->inner_y = y0;
+    context->inner_position.x = x0;
+    context->inner_position.y = y0;
     context->inner_w = __fnmsubs(2.0f, window_dd_frame_margin, w);
     context->inner_h = __fnmsubs(2.0f, ky, h);
     context->clip_x0 = x0;
@@ -213,7 +212,7 @@ void set_frame_column_vertices_x(WindowDrawContext *context, NJS_TEXTURE_VTX *ve
     f32 x;
     f32 right;
     f32 edge;
-    half_scaled = half_width * context->scale[0];
+    half_scaled = half_width * context->scale.x;
     center_x = context->x + half_width;
     x = (0, center_x - half_scaled);
     right = center_x + half_scaled;
@@ -243,7 +242,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, NJS_TEXTURE_VTX *verti
     f32 v;
     f32 t0;
     f32 step;
-    f32 sc = context->scale[1];
+    f32 sc = context->scale.y;
     t0 = context->y + half;
     step = window_dd_row_height * sc;
     hs = half * sc;
@@ -482,38 +481,38 @@ void TWindowDD::spawn_window() {
 
 void TWindowDD::set_default_positions(TWindowDD_WS_Word *child) {
     update(child);
-    child->target_position[0] = word_page_x;
-    child->frame_position[0] = word_page_x;
-    child->target_position[1] = word_page_y;
-    child->frame_position[1] = word_page_y;
-    child->target_size[0] = word_page_width;
-    child->frame_size[0] = word_page_width;
-    child->target_size[1] = word_page_height;
-    child->frame_size[1] = word_page_height;
+    child->target_position.x = word_page_x;
+    child->frame_position.x = word_page_x;
+    child->target_position.y = word_page_y;
+    child->frame_position.y = word_page_y;
+    child->target_size.x = word_page_width;
+    child->frame_size.x = word_page_width;
+    child->target_size.y = word_page_height;
+    child->frame_size.y = word_page_height;
 }
 
 void TWindowDD::init_layout(TWindowDD_WS_Word *child) {
     dim_next_page(child);
-    child->target_position[0] = next_word_page_x;
-    child->frame_position[0] = next_word_page_x;
-    child->target_position[1] = next_word_page_y;
-    child->frame_position[1] = next_word_page_y;
-    child->target_size[0] = next_word_page_width;
-    child->frame_size[0] = next_word_page_width;
-    child->target_size[1] = next_word_page_height;
-    child->frame_size[1] = next_word_page_height;
+    child->target_position.x = next_word_page_x;
+    child->frame_position.x = next_word_page_x;
+    child->target_position.y = next_word_page_y;
+    child->frame_position.y = next_word_page_y;
+    child->target_size.x = next_word_page_width;
+    child->frame_size.x = next_word_page_width;
+    child->target_size.y = next_word_page_height;
+    child->frame_size.y = next_word_page_height;
 }
 
 void TWindowDD::set_default_coords(TWindowDD_WS_Word *win) {
     refresh_sub(win);
-    win->target_position[0] = last_word_page_x;
-    win->frame_position[0] = last_word_page_x;
-    win->target_position[1] = last_word_page_y;
-    win->frame_position[1] = last_word_page_y;
-    win->target_size[0] = last_word_page_width;
-    win->frame_size[0] = last_word_page_width;
-    win->target_size[1] = last_word_page_height;
-    win->frame_size[1] = last_word_page_height;
+    win->target_position.x = last_word_page_x;
+    win->frame_position.x = last_word_page_x;
+    win->target_position.y = last_word_page_y;
+    win->frame_position.y = last_word_page_y;
+    win->target_size.x = last_word_page_width;
+    win->frame_size.x = last_word_page_width;
+    win->target_size.y = last_word_page_height;
+    win->frame_size.y = last_word_page_height;
 }
 
 void TWindowDD::update(TWindowDD_WS_Word *window_dd) {
@@ -557,7 +556,7 @@ void TWindowDD::move_label_to_start(s32 index) {
 void TWindowDD::move_next_label_after_wide_page() {
     TWindowDD_WS_String *label = labels[1];
     if (label != NULL) {
-        label->target_position[0] = wide_next_word_page_x;
+        label->target_position.x = wide_next_word_page_x;
         label->tween_ticks = window_dd_tween_ticks;
     }
 }
@@ -596,7 +595,7 @@ void TWindowDD::create_word_select_cursor_label(s32 slot) {
         if (o != NULL) {
             o->set_depth(word_cursor_depth);
             o->fit_width_to_text();
-            copy_vec2(o->frame_position, &v);
+            o->frame_position = v;
             o->move_to_start(window_dd_tween_ticks);
             labels[slot + 4] = o;
         }
@@ -636,7 +635,7 @@ void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
             } else {
                 e->x = 0.0f;
             }
-            s->target_size[0] = __fmadds(2.0f, window_dd_frame_margin, x);
+            s->target_size.x = __fmadds(2.0f, window_dd_frame_margin, x);
             if (x <= 0.0f) {
                 s->update_position(window_dd_tween_ticks);
             } else {
@@ -722,7 +721,7 @@ TWindowDD_WS_Word *TWindowDD::init_last_child() {
         if (child != NULL) {
             child->init_and_mark_text_refresh();
             child->set_pos_and_data(word_page_x);
-            child->target_size[0] = word_page_width;
+            child->target_size.x = word_page_width;
         }
     }
     return child;

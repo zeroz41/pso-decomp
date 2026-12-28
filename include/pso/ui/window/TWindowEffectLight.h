@@ -21,7 +21,7 @@ public:
     };
 
     static const char *class_name;
-    TWindowEffectLight(void *position, s16 kind, u32 id);
+    TWindowEffectLight(NJS_POINT2 *position, s16 kind, u32 id);
     virtual ~TWindowEffectLight();
     void draw_capped_bar(f32 width);
     void draw_outline_quad(s32);
@@ -31,10 +31,9 @@ public:
 public:
     f32 calc_scale();
     u32 calc_alpha();
-    static TWindowEffectLight *create(void *position, s16 effect_kind, u32 player_id);
+    static TWindowEffectLight *create(NJS_POINT2 *position, s16 effect_kind, u32 player_id);
 
-    f32 x;
-    f32 y;
+    NJS_POINT2 position;
     s16 effect_kind;
     s16 age;
     u32 player_id;

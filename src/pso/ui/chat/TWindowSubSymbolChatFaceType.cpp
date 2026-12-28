@@ -105,8 +105,8 @@ void TWindowSubSymbolChatFaceType::draw_face_selection(WindowDrawContext *contex
     NJS_POINT2 corner;
     entry_index = get_face_index();
     face = (TWindowItemTexture *)get_array_entry(entry_index);
-    corner.x = face->x - 3.0f;
-    corner.y = face->y - 3.0f;
+    corner.x = face->pos.x - 3.0f;
+    corner.y = face->pos.y - 3.0f;
     draw_selection_corners(context, (f32 *)&corner, 66.0f, 0.3f);
 }
 
@@ -131,8 +131,8 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
     amp = (f32)(actor_frame_tick & 0xF) * amp;
     size -= 12.0f;
     depth = -1.0f / (0.26909998f + ctx->depth);
-    x = ctx->inner_x + pos[0];
-    y = ctx->inner_y + pos[1];
+    x = ctx->inner_position.x + pos[0];
+    y = ctx->inner_position.y + pos[1];
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, alpha | 0xFF0000 | 0xFFFF);

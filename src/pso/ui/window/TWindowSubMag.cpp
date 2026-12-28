@@ -403,7 +403,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     } else {
         scale = 1.0f;
     }
-    copy_vec2(&pos, get_window_layout_position(14));
+    pos = *get_window_layout_position(14);
     FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;

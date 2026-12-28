@@ -228,7 +228,7 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     p.y *= sc;
     p.x += ctr.x;
     p.y += ctr.y;
-    copy_vec2(out, &p);
+    *out = p;
     return 1;
 }
 

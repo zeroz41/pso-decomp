@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/macros.h"
 #include "pso/network/protocol/protocol.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/player/PlayerStats.h"
 #include "pso/player/TPlyDispConfig.h"
@@ -47,7 +47,7 @@ struct disp_data_part2 {
         s16 appearance_data[8];
     };
 
-    vec2f proportions; // x the width; y the body height the mag scales its follow height by
+    NJS_POINT2 proportions; // x the width; y the body height the mag scales its follow height by
 };
 
 LAYOUT_ASSERT(disp_data_part2_size, sizeof(disp_data_part2) == 0x50);

@@ -438,8 +438,8 @@ void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     s16 kind;
 
     get_key_style(calc_key_index(col, row), &type, 0);
-    pos.x = this->frame_position[0] + calc_key_x(col, row);
-    pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position[1]));
+    pos.x = this->frame_position.x + calc_key_x(col, row);
+    pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position.y));
     switch (type) {
     case 1:
         kind = TWindowEffectLight::KIND_KEY_1_COLUMN;

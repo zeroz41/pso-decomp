@@ -99,8 +99,8 @@ void TWindowItemBarDouble::render(WindowDrawContext *context) {
         hi = avail;
     }
     if (!(hi <= 0.0f) || (this->flags & 8)) {
-        pos.x = context->inner_x + this->x;
-        pos.y = context->inner_y + this->y;
+        pos.x = context->inner_position.x + this->x;
+        pos.y = context->inner_position.y + this->y;
         sz = this->depth;
         scale = -1.0f / __fmadds(0.299f, sz, context->depth);
         begin_screen_draw(1);

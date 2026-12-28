@@ -26,16 +26,14 @@ struct TWindowEffectParty : public TObject {
     s8 source_slot;
     s8 target_slot;
     u8 _pad1F[0x1];
-    f32 pos_x;
-    f32 pos_y;
-    f32 target_x;
-    f32 target_y;
+    NJS_POINT2 pos;
+    NJS_POINT2 target;
     TParticleCtrl *m_particle; // the continuous effect spawned by the ctor, released by the dtor
     virtual void render();
     virtual void run_task();
     s32 step_toward_target(f32 to_x, f32 to_y);
     void calc_effect_position(Vec *out);
-    void set_slot_position(s32 slot, f32 *position);
+    void set_slot_position(s32 slot, NJS_POINT2 *position);
     static TWindowEffectParty *create(TObject *owner, u16 from, u16 to, u32 kind);
 };
 

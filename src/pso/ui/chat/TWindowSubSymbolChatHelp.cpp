@@ -147,8 +147,8 @@ void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 ro
     const HelpIconUv *uv = &symbol_chat_help_icon_uv_table[row];
     f32 scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
-    q.x0 = context->inner_x;
-    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
+    q.x0 = context->inner_position.x;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_position.y);
     q.x1 = 16.0f + q.x0;
     q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
@@ -170,8 +170,8 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
     uv = &symbol_chat_help_entry_uv_table[idx];
     scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
-    q.x0 = 16.0f + context->inner_x;
-    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
+    q.x0 = 16.0f + context->inner_position.x;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_position.y);
     q.x1 = 231.0f + q.x0;
     q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
@@ -201,8 +201,8 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
             t = get_chat_help_color(i);
         }
         set_constant_material_color(t);
-        q.x0 = FUSED_ADD_MUL(112.0f + context->inner_x, 12.0f, (f32)i);
-        q.y0 = 50.0f + context->inner_y;
+        q.x0 = FUSED_ADD_MUL(112.0f + context->inner_position.x, 12.0f, (f32)i);
+        q.y0 = 50.0f + context->inner_position.y;
         q.x1 = 14.0f + q.x0;
         q.y1 = 14.0f + q.y0;
         context->transform_quad(&q);
@@ -213,8 +213,8 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     } else {
         set_constant_material_color(0xFF808080);
     }
-    q.x0 = __fmadds(12.0f, (f32)*color_selection, 112.0f + context->inner_x);
-    q.y0 = 50.0f + context->inner_y;
+    q.x0 = __fmadds(12.0f, (f32)*color_selection, 112.0f + context->inner_position.x);
+    q.y0 = 50.0f + context->inner_position.y;
     q.x1 = 14.0f + q.x0;
     q.y1 = 14.0f + q.y0;
     q.u0 = 0.87109375f;

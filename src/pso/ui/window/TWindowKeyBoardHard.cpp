@@ -120,8 +120,8 @@ void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
     if (m_control != NULL && current_language == LANGUAGE_JAPANESE) {
         f32 inv = -1.0f / ctx->depth;
         NJS_POINT2 pt;
-        pt.x = ctx->inner_x;
-        pt.y = ctx->inner_y;
+        pt.x = ctx->inner_position.x;
+        pt.y = ctx->inner_position.y;
         set_text_draw_params(ctx, 0, 0, inv, 100000.0f);
         flags = m_control->composition_flags;
         if (!(flags & TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT)) {

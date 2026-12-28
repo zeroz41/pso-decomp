@@ -388,8 +388,8 @@ void TWindowCtrl::update_party_status_rows() {
                 w->request_close();
             } else {
                 w->request_show();
-                if (w->target_position[1] != y) {
-                    w->target_position[1] = y;
+                if (w->target_position.y != y) {
+                    w->target_position.y = y;
                     w->tween_ticks = 15;
                 }
                 y += 55.0f;
@@ -705,9 +705,9 @@ s8 TWindowFukidasi::alloc_nearest_free_slot() {
     mask = TWindowCtrl::FLAG_BALLOON_SLOT_0;
     best = -1;
     i = 0;
-    cx = __fmadds(0.5f, frame_size[0], frame_position[0]);
+    cx = __fmadds(0.5f, frame_size.x, frame_position.x);
     bestd = 1000000.0f;
-    cy = __fmadds(0.5f, frame_size[1], frame_position[1]);
+    cy = __fmadds(0.5f, frame_size.y, frame_position.y);
     do {
         if (!(TWindowCtrl::instance->flags & mask)) {
             m = TWindowCtrl::get_balloon_slot_position((s8)i, get_client_index());

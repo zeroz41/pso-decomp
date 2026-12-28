@@ -125,8 +125,8 @@ void TWindowMenuInfomation::render() {
 }
 
 void set_choice_setting_popup_size(const NJS_POINT2 *extent, s32 rows) {
-    choice_setting_popup_window_descriptor.size[0] = extent->x;
-    choice_setting_popup_window_descriptor.size[1] = extent->y;
+    choice_setting_popup_window_descriptor.size.x = extent->x;
+    choice_setting_popup_window_descriptor.size.y = extent->y;
     choice_setting_popup_layout_entries.rows = rows;
 }
 
@@ -170,7 +170,7 @@ void TWindowMenuInfomation::clamp_scroll() {
     f32 height;
     if (scroll_bar != NULL) {
         range.x = 0.0f;
-        height = this->frame_size[1] - 20.0f;
+        height = this->frame_size.y - 20.0f;
         range.y = height;
         if (this->heading != 0) {
             range.y = height - 6.0f;
@@ -186,7 +186,7 @@ void TWindowMenuInfomation::update_scroll_offset() {
     f32 v;
     if (scroll_bar != 0 && tween_ticks == 0) {
         v = 9.0f + (f32)(index * 20);
-        FUSED_SUB_FROM(v, 0.5f, (frame_size[1] - 16.0f) - 10.0f);
+        FUSED_SUB_FROM(v, 0.5f, (frame_size.y - 16.0f) - 10.0f);
         scroll_offset[1] += v - scroll_offset[1];
     }
 }
@@ -198,7 +198,7 @@ void TWindowMenuInfomation::update_scroll_offset() {
 // compiled before update_scroll_offset built the same scroll clip. The body follows clamp_scroll's clip.
 static void get_scroll_clip(TWindowMenuInfomation *window, f32 *clip) {
     clip[0] = 0.0f;
-    clip[1] = window->frame_size[1] - 20.0f;
+    clip[1] = window->frame_size.y - 20.0f;
     if (window->heading != 0) {
         clip[1] -= 6.0f;
     }

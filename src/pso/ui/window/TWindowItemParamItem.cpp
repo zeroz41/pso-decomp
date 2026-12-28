@@ -21,7 +21,7 @@ int TWindowItemParamItem::shows_percent() {
 }
 
 TWindowItemParamItem::TWindowItemParamItem(PointLayoutRecord *rec, s32 client) : TWindowItem(client) {
-    copy_vec2(pos, rec->pos);
+    pos = rec->pos;
     color = -1;
     highlight_timer = 0;
     label = NULL;
@@ -52,8 +52,8 @@ void TWindowItemParamItem::render(WindowDrawContext *context) {
     if (!(flags & 4) && !(flags & 8)) {
         return;
     }
-    text_pos.x = context->inner_x + pos[0];
-    text_pos.y = context->inner_y + pos[1];
+    text_pos.x = context->inner_position.x + pos.x;
+    text_pos.y = context->inner_position.y + pos.y;
     set_text_draw_params(context, 1, 0, -1.0f / (0.0897f + context->depth), 100000.0f);
     draw_window_text((f32 *)&text_pos, label, -1, 1, 100000.0f);
     text_pos.x += 86.0f;

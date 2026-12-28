@@ -57,7 +57,7 @@ static const NJS_POINT2 time_set_menu_pos = {
     10.0f + (time_set_message_pos[1] + time_set_message_size[1]),
 };
 static const f32 time_set_menu_width = time_set_message_size[0] - 40.0f;
-static f32 time_set_calendar_pos[2] = {
+static NJS_POINT2 time_set_calendar_pos = {
     FUSED_ADD_MUL(time_set_message_pos[0], 0.5f, time_set_message_size[0]),
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
@@ -1014,7 +1014,7 @@ T_ATS_DrawCalendar *T_ATS_DrawCalendar::create() {
 T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
     m_name = name;
     visible = 0;
-    copy_vec2(&pos, time_set_calendar_pos);
+    pos = time_set_calendar_pos;
 }
 
 T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {}
@@ -1027,7 +1027,7 @@ void T_ATS_DrawCalendar::render() {
     s32 wd;
 
     if (visible != 0) {
-        T_ATS_DrawCalendarPos p = pos;
+        NJS_POINT2 p = pos;
         s = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_CALENDAR);
         draw_menu_font_string_white(s, __fnmsubs(0.5f, (f32)calc_text_width(s), p.x), p.y);
         p.y += 30.0f;

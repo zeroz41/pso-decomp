@@ -267,7 +267,7 @@ void TWindowSubSymbolChat::run_task() {
             this->symbol_window->set_selection(selected_preset);
         }
         window = (u8 *)this->symbol_window;
-        copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
+        this->symbol_window->target_position = *get_window_layout_position(123);
         this->symbol_window->tween_ticks = 6;
         if (this->main_menu == NULL) {
             this->main_menu = open_main_menu();
@@ -967,7 +967,7 @@ void TWindowSubSymbolChat::update_sub_window() {
         if (window_base != NULL) {
             window_base->close();
             this->second_symbol_window = NULL;
-            copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
+            this->symbol_window->target_position = *get_window_layout_position(123);
             this->symbol_window->tween_ticks = 6;
         }
     } else {
@@ -975,7 +975,7 @@ void TWindowSubSymbolChat::update_sub_window() {
             this->second_symbol_window = this->create_chat_symbol_window(0);
             this->second_symbol_window->set_selection(get_symbol_chat_receive_buffer());
             this->second_symbol_window->always_visible = 1;
-            copy_vec2(this->symbol_window->target_position, get_window_layout_position(124));
+            this->symbol_window->target_position = *get_window_layout_position(124);
             this->symbol_window->tween_ticks = 6;
         }
         this->second_symbol_window->update_visibility();

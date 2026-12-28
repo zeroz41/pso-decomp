@@ -133,7 +133,7 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
     context->transform_quad(&q);
     draw_textured_quad_at_depth(&q.x0, s);
     end_screen_draw();
-    if (scanline_crosses_window(context, &context->inner_x, &context->inner_w)) {
+    if (scanline_crosses_window(context, &context->inner_position.x, &context->inner_w)) {
         begin_window_sweep_draw(11);
         draw_window_sweep_strip(&q, context);
         end_window_sweep_draw(11);

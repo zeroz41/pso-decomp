@@ -102,9 +102,9 @@ void TAdPlyPltAnimCtrlGC::run_task() {
     }
 }
 
-void TAdPlyPltAnimCtrlGC::init(void *a1) {
+void TAdPlyPltAnimCtrlGC::init(const NJS_POINT2 *position) {
     reset_plate_animations();
-    copy_vec2(&plate_position, a1);
+    plate_position = *position;
     this->state = STATE_START_PLATE_0;
 }
 

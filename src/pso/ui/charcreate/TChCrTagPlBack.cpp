@@ -4,19 +4,19 @@
 #include "pso/ui/charcreate/TChCrTagPlBack.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/ui/UISprite.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 
 const char *TChCrTagPlBack::name = "TChCrTagPlBack";
 
-extern const vec2f tag_back_top_left;
-extern const vec2f tag_back_top_right;
-extern const vec2f tag_back_bottom_left;
-extern const vec2f tag_back_bottom_right;
-extern const vec2f tag_back_scale;
-extern const vec2f tag_back_inner_top;
-extern const vec2f tag_back_inner_bottom;
-extern const vec2f tag_back_origin;
+extern const NJS_POINT2 tag_back_top_left;
+extern const NJS_POINT2 tag_back_top_right;
+extern const NJS_POINT2 tag_back_bottom_left;
+extern const NJS_POINT2 tag_back_bottom_right;
+extern const NJS_POINT2 tag_back_scale;
+extern const NJS_POINT2 tag_back_inner_top;
+extern const NJS_POINT2 tag_back_inner_bottom;
+extern const NJS_POINT2 tag_back_origin;
 
 TChCrTagPlBack *TChCrTagPlBack::create_default() {
     return create(0);
@@ -49,23 +49,23 @@ void TChCrTagPlBack::draw_frame() {
     if (m_fade < 0.5f) {
         a = m_fade / 0.5f;
     }
-    vec2f p1 = tag_back_top_left;
+    NJS_POINT2 p1 = tag_back_top_left;
     draw_ui_sprite(126, &p1, -3.375f, a);
-    vec2f p2 = tag_back_top_right;
+    NJS_POINT2 p2 = tag_back_top_right;
     draw_ui_sprite(128, &p2, -3.375f, a);
-    vec2f p3 = tag_back_bottom_left;
+    NJS_POINT2 p3 = tag_back_bottom_left;
     draw_ui_sprite(132, &p3, -3.375f, a);
-    vec2f p4 = tag_back_bottom_right;
+    NJS_POINT2 p4 = tag_back_bottom_right;
     draw_ui_sprite(134, &p4, -3.375f, a);
-    vec2f scale = tag_back_scale;
-    vec2f p5 = tag_back_inner_top;
+    NJS_POINT2 scale = tag_back_scale;
+    NJS_POINT2 p5 = tag_back_inner_top;
     draw_ui_sprite_scaled(0x7F, &p5, &scale, -3.375f, a);
-    vec2f p6 = tag_back_inner_bottom;
+    NJS_POINT2 p6 = tag_back_inner_bottom;
     draw_ui_sprite_scaled(0x85, &p6, &scale, -3.375f, a);
-    vec2f base = tag_back_origin;
-    vec2f cur;
+    NJS_POINT2 base = tag_back_origin;
+    NJS_POINT2 cur;
     for (; base.y <= 396.0f; base.y += 8.0f) {
-        copy_vec2(&cur, &base);
+        cur = base;
         draw_ui_sprite(129, &cur, -3.375f, a);
         cur.x += 32.0f;
         draw_ui_sprite_scaled(0x82, &cur, &scale, -3.375f, a);
@@ -76,11 +76,11 @@ void TChCrTagPlBack::draw_frame() {
 
 // The frame sprites' positions (and the edge scale), defined after their use so
 // draw_frame addresses each one on its own.
-const vec2f tag_back_top_left = { 307.0f, 100.0f };
-const vec2f tag_back_top_right = { 575.0f, 100.0f };
-const vec2f tag_back_bottom_left = { 307.0f, 396.0f };
-const vec2f tag_back_bottom_right = { 575.0f, 396.0f };
-const vec2f tag_back_scale = { 7.375f, 1.0f };
-const vec2f tag_back_inner_top = { 339.0f, 100.0f };
-const vec2f tag_back_inner_bottom = { 339.0f, 396.0f };
-const vec2f tag_back_origin = { 307.0f, 132.0f };
+const NJS_POINT2 tag_back_top_left = { 307.0f, 100.0f };
+const NJS_POINT2 tag_back_top_right = { 575.0f, 100.0f };
+const NJS_POINT2 tag_back_bottom_left = { 307.0f, 396.0f };
+const NJS_POINT2 tag_back_bottom_right = { 575.0f, 396.0f };
+const NJS_POINT2 tag_back_scale = { 7.375f, 1.0f };
+const NJS_POINT2 tag_back_inner_top = { 339.0f, 100.0f };
+const NJS_POINT2 tag_back_inner_bottom = { 339.0f, 396.0f };
+const NJS_POINT2 tag_back_origin = { 307.0f, 132.0f };

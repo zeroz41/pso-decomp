@@ -3,14 +3,13 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 
 // Where one of the GAME START letters flies in: its cell in the letter strip,
 // its resting position and its letter colour.
 struct GameStartLetterLayout {
     s32 cell;
-    f32 x;
-    f32 y;
+    NJS_POINT2 position;
     s32 color;
 };
 
@@ -33,7 +32,7 @@ public:
     s32 m_cell;
     GameStartQuad m_rest;
     GameStartQuad m_quad;
-    vec2f m_origin;
+    NJS_POINT2 m_origin;
     f32 m_center_x;
     f32 m_center_y;
     f32 m_scale_x;

@@ -234,8 +234,8 @@ void TWindowMenuIconLine::render() {
 }
 
 void set_menu_icon_line_params(const NJS_POINT2 *size, s32 count) {
-    list_window_descriptor.size[0] = size->x;
-    list_window_descriptor.size[1] = size->y;
+    list_window_descriptor.size.x = size->x;
+    list_window_descriptor.size.y = size->y;
     list_window_layout[1] = count;
 }
 
@@ -291,7 +291,7 @@ void TWindowMenuIconLine::update_scroll_offset() {
     if (n == 0) {
         this->scroll_offset[1] = target_y;
     } else {
-        FUSED_ADD_TO(target_y, 0.5f, (this->target_size[1]) - (this->frame_size[1]));
+        FUSED_ADD_TO(target_y, 0.5f, (this->target_size.y) - (this->frame_size.y));
         this->scroll_offset[1] += (target_y - (this->scroll_offset[1])) / ((f32)n);
     }
 }
@@ -302,7 +302,7 @@ void TWindowMenuIconLine::clamp_item_list_scroll() {
     NJS_POINT2 range;
     if (this->scroll_bar != NULL) {
         range.x = 0.0f;
-        range.y = this->frame_size[1] - 20.0f;
+        range.y = this->frame_size.y - 20.0f;
         if (this->status_display != NULL) {
             range.y -= 6.0f;
         }
@@ -317,7 +317,7 @@ void TWindowMenuIconLine::center_list_selection() {
     f32 target;
 
     if ((this->scroll_bar != NULL) && (this->tween_ticks == 0)) {
-        f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
+        f32 t = (this->frame_size.y - 16.0f) - 10.0f;
         target = 9.0f + (f32)(this->cursor * 20);
         FUSED_SUB_FROM(target, 0.5f, t);
         scroll_offset[1] += target - scroll_offset[1];
@@ -334,9 +334,9 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
     if (!(flags & STATE_FLAG_FITTED_TO_SELECTED_ROW)) {
         state_flags = flags | STATE_FLAG_FITTED_TO_SELECTED_ROW;
         entry = (TWindowItemCursor *)this->get_array_entry(cursor);
-        this->target_size[1] = 20.0f + entry->height;
+        this->target_size.y = 20.0f + entry->height;
         if (this->window_flags & 0x40) {
-            this->target_size[1] += 6.0f;
+            this->target_size.y += 6.0f;
         }
         this->tween_ticks = 3;
     }
@@ -346,7 +346,7 @@ void TWindowMenuIconLine::expand_to_height(f32 height) {
     u16 flags = state_flags;
     if (flags & STATE_FLAG_FITTED_TO_SELECTED_ROW) {
         state_flags = flags & ~STATE_FLAG_FITTED_TO_SELECTED_ROW;
-        target_size[1] = height;
+        target_size.y = height;
         tween_ticks = 3;
     }
 }
@@ -364,7 +364,7 @@ void TWindowMenuIconLine::ensure_status_display(const char *title) {
 void TWindowMenuIconLine::create_menu_scroll_bar() {
     NJS_POINT2 size;
     if (this->scroll_bar == NULL) {
-        size.x = this->target_size[0] - 8.0f;
+        size.x = this->target_size.x - 8.0f;
         size.y = 0.0f;
         this->scroll_bar = new WindowScrollBar(&size);
         this->window_flags |= 0x80;
@@ -685,7 +685,7 @@ void TWindowMenuIconLine::clamp_scroll_offset() {
     NJS_POINT2 range;
     if (scroll_bar != NULL) {
         range.x = 0.0f;
-        range.y = frame_size[1] - 20.0f;
+        range.y = frame_size.y - 20.0f;
         if (status_display != NULL) {
             range.y -= 6.0f;
         }
@@ -697,7 +697,7 @@ void TWindowMenuIconLine::calc_content_extent() {
     NJS_POINT2 extent;
 
     if (scroll_bar != NULL) {
-        extent.x = frame_size[0] - 8.0f;
+        extent.x = frame_size.x - 8.0f;
         if (scroll_bar != NULL) {
             extent.x -= 5.0f;
         }

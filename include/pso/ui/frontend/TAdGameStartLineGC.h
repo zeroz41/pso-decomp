@@ -2,7 +2,7 @@
 #define PSO_UI_FRONTEND_TADGAMESTARTLINEGC_H
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdGameStartGC.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "types.h"
 
 struct NJS_TEXLIST;
@@ -26,7 +26,7 @@ public:
     f32 m_left_y;
     f32 m_right_x;
     f32 m_right_y;
-    vec2f m_centers[4];
+    NJS_POINT2 m_centers[4];
     f32 m_scale_x;
     f32 m_scale_y;
     s32 pad_154;

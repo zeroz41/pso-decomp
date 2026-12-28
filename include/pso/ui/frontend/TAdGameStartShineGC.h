@@ -2,7 +2,7 @@
 #define PSO_UI_FRONTEND_TADGAMESTARTSHINEGC_H
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdGameStartGC.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "types.h"
 
 // The flash over the GAME START banner: from frame 10 on it shows, widens and
@@ -18,7 +18,7 @@ public:
 
     f32 m_scale_x;
     f32 m_scale_y;
-    vec2f m_origin;
+    NJS_POINT2 m_origin;
     f32 m_rest_x0;
     f32 m_rest_y0;
     f32 m_rest_x1;

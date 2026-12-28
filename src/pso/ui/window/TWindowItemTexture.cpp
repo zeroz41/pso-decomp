@@ -15,12 +15,12 @@
 #include "fused.h"
 
 TWindowItemTexture::TWindowItemTexture(SpritePartLayoutRecord *source, s32 client) : TWindowItem(client) {
-    copy_vec2(&x, source->pos);
-    copy_vec2(&w, source->size);
+    pos = source->pos;
+    size = source->size;
     u0 = source->u / 256.0f;
     v0 = source->v / 256.0f;
-    u1 = (source->u + w) / 256.0f;
-    v1 = (source->v + h) / 256.0f;
+    u1 = (source->u + size.x) / 256.0f;
+    v1 = (source->v + size.y) / 256.0f;
     depth = source->depth;
     color = source->color;
     texture_list_slot = source->texture_list_slot;
@@ -29,8 +29,8 @@ TWindowItemTexture::TWindowItemTexture(SpritePartLayoutRecord *source, s32 clien
 }
 
 TWindowItemTexture::TWindowItemTexture(DirectSpritePartLayoutRecord *source, s32 client) : TWindowItem(client) {
-    copy_vec2(&x, source->pos);
-    copy_vec2(&w, source->size);
+    pos = source->pos;
+    size = source->size;
     u0 = source->u0;
     v0 = source->v0;
     u1 = source->u1;
@@ -59,14 +59,14 @@ void TWindowItemTexture::render(WindowDrawContext *context) {
     f32 lo;
     f32 hi;
     f32 w;
-    x = context->inner_x + this->x;
-    y = context->inner_y + this->y;
+    x = context->inner_position.x + this->pos.x;
+    y = context->inner_position.y + this->pos.y;
     scale = -1.0f / FUSED_MUL_ADD(0.299f, this->depth, context->depth);
-    a = this->y / 21.0f;
-    t = a + this->x / context->inner_w;
+    a = this->pos.y / 21.0f;
+    t = a + this->pos.x / context->inner_w;
     t *= 7.5f;
     len = 17.0f * ((f32)context->open_tick - t);
-    len /= 3.5f * this->w;
+    len /= 3.5f * this->size.x;
     if (len <= 0.0f) {
         return;
     }
@@ -83,13 +83,13 @@ void TWindowItemTexture::render(WindowDrawContext *context) {
     }
     set_texture_list(*this->texture_list_slot);
     set_draw_texture_and_color(this->texture, this->color);
-    w = this->w;
+    w = this->size.x;
     lo = 0.5f - len;
     hi = 0.5f + len;
     q.x0 = __fmadds(w, lo, x);
-    q.y0 = __fmadds(this->h, lo, y);
+    q.y0 = __fmadds(this->size.y, lo, y);
     q.x1 = __fmadds(w, hi, x);
-    q.y1 = __fmadds(this->h, hi, y);
+    q.y1 = __fmadds(this->size.y, hi, y);
     q.u0 = this->u0;
     q.v0 = this->v0;
     q.u1 = this->u1;
@@ -107,15 +107,15 @@ void TWindowItemTexture::render(WindowDrawContext *context) {
 #pragma fp_contract reset
 
 void TWindowItemTexture::set_sprite_dimensions(f32 width, f32 height) {
-    this->w = width;
-    this->h = height;
+    this->size.x = width;
+    this->size.y = height;
 }
 
 void TWindowItemTexture::set_sprite_uv_from_pixels(f32 x, f32 y) {
     this->u0 = x / 256.0f;
     this->v0 = y / 256.0f;
-    this->u1 = (x + this->w) / 256.0f;
-    this->v1 = (y + this->h) / 256.0f;
+    this->u1 = (x + this->size.x) / 256.0f;
+    this->v1 = (y + this->size.y) / 256.0f;
 }
 
 void TWindowItemTexture::set_sprite_uv_bounds(f32 u0, f32 v0, f32 u1, f32 v1) {

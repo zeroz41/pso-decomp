@@ -81,22 +81,22 @@ void TWindowSubSymbolChatPartsSet::render() {
     WindowDrawContext *c_arg;
 
     c_arg = reinterpret_cast<WindowDrawContext *>(draw_default_entry());
-    copy_vec2(&saved_pos, &c_arg->inner_x);
-    copy_vec2(&saved_scale, c_arg->scale);
+    saved_pos = c_arg->inner_position;
+    saved_scale = c_arg->scale;
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
-        c_arg->scale[1] = c_arg->scale[0];
+        c_arg->scale.x = (f32)this->open_tick / 7.5f;
+        c_arg->scale.y = c_arg->scale.x;
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x += this->offset_x;
-    c_arg->inner_y += this->offset_y;
-    c_arg->scale[0] *= this->scale;
-    ctx = c_arg->scale[1];
-    c_arg->scale[1] = ctx * this->scale;
+    c_arg->inner_position.x += this->offset_x;
+    c_arg->inner_position.y += this->offset_y;
+    c_arg->scale.x *= this->scale;
+    ctx = c_arg->scale.y;
+    c_arg->scale.y = ctx * this->scale;
     draw_visible_window_entries(this, &this->entry_list, c_arg);
     this->draw_selected_part_cursor(c_arg);
-    copy_vec2(&c_arg->inner_x, &saved_pos);
-    copy_vec2(c_arg->scale, &saved_scale);
+    c_arg->inner_position = saved_pos;
+    c_arg->scale = saved_scale;
     this->heading_display->render(c_arg);
 }
 
@@ -237,8 +237,8 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
         e = get_part_sprite(first_part_index);
-        corner.x = e->x - 3.0f;
-        corner.y = e->y - 3.0f;
+        corner.x = e->pos.x - 3.0f;
+        corner.y = e->pos.y - 3.0f;
         draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
         break;
     case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:

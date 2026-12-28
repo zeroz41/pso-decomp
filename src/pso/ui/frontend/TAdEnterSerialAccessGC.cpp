@@ -419,11 +419,11 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
     ChrSelPlateLayout wide;
     ChrSelPlateLayout narrow;
     u32 i;
-    wide.width = 48.0f;
-    wide.height = 18.0f;
+    wide.size.x = 48.0f;
+    wide.size.y = 18.0f;
     TAdPlyChrSelPlateGC wide_plate(tl_clipout, &wide);
-    narrow.width = 24.0f;
-    narrow.height = 18.0f;
+    narrow.size.x = 24.0f;
+    narrow.size.y = 18.0f;
     TAdPlyChrSelPlateGC narrow_plate(tl_clipout, &narrow);
     {
         NJS_POINT2 pos = serial_narrow_plate_position;

@@ -27,7 +27,7 @@ s32 TChCrCharSelect::selected_slot_index = -1;
 char_select_input_mode_id TChCrCharSelect::input_mode;
 
 const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
-const vec2f char_select_icon_position = { 606.0f, 52.0f };
+const NJS_POINT2 char_select_icon_position = { 606.0f, 52.0f };
 const s32 char_select_icon_ids_mode1[2] = { 0, 4 };
 const int char_select_class_id_table[CHAR_CLASS_COUNT] = {
     CHAR_CLASS_HUMAR, CHAR_CLASS_HUNEWEARL, CHAR_CLASS_HUCAST, CHAR_CLASS_HUCASEAL,

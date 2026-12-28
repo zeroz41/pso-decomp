@@ -180,8 +180,8 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     }
     e = static_cast<TWindowItemString *>(get_array_entry(slot + 2));
     draw_selection_corners(ctx, &e->x, 56.0f, 0.3f);
-    x = ctx->inner_x + e->x;
-    y = ctx->inner_y + e->y;
+    x = ctx->inner_position.x + e->x;
+    y = ctx->inner_position.y + e->y;
     if (ctx->open_tick < 6) {
         alpha = (u32)(0.16666667f * (f32)(ctx->open_tick * 255)) << 24;
     } else {
@@ -198,8 +198,8 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     d.num = 3;
     v[0].x = 28.0f + x;
     v[0].y = 7.0f + y;
-    x2 = ctx->inner_x + e->x;
-    y2 = ctx->inner_y + e->y;
+    x2 = ctx->inner_position.x + e->x;
+    y2 = ctx->inner_position.y + e->y;
     v[1].x = x2;
     v[1].y = 20.0f + y2;
     v[2].x = x2 + e->width;

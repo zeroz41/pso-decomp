@@ -100,7 +100,7 @@ TAdMultiPlyChrSelectGC::state_id TAdMultiPlyChrSelectGC::get_current_state() {
     return state;
 }
 
-TAdChrSelPlyPlateGC *TAdChrSelPlyPlateGC::create_singleton(TObject *parent, vec2f *pos) {
+TAdChrSelPlyPlateGC *TAdChrSelPlyPlateGC::create_singleton(TObject *parent, NJS_POINT2 *pos) {
     if (ad_chr_sel_ply_plate_instance != NULL) {
         return NULL;
     }
@@ -108,14 +108,14 @@ TAdChrSelPlyPlateGC *TAdChrSelPlyPlateGC::create_singleton(TObject *parent, vec2
     return ad_chr_sel_ply_plate_instance;
 }
 
-TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, vec2f *pos) : TObject(parent) {
+TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, NJS_POINT2 *pos) : TObject(parent) {
     u32 i;
     u32 j;
     m_name = name;
     chr_sel_plate_texlist = get_player_tex_texture_list();
     chr_sel_plate_cursor_texture_list = get_cursor_texture_list();
     TAdMultiPlyChrSelectGC::select_mode = TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES;
-    copy_vec2(&this->pos, pos);
+    this->pos = *pos;
     frame_counter = -1;
     captured_card_index = 0;
     TAdMultiPlyChrSelectGC::captured_active_player = 0;
@@ -653,7 +653,7 @@ void TAdMultiPlyChrSelectGC::reset_slot_selection_table() {
 
 void TAdChrSelPlyPlateGC::add_slot_position(const NJS_POINT2 *src, s32 col) {
     if ((u32)slot_count[col] < 4) {
-        copy_vec2(&home[slot_count[col]][col], const_cast<NJS_POINT2 *>(src));
+        home[slot_count[col]][col] = *src;
         quad[slot_count[col]][col].x = home[slot_count[col]][col].x;
         quad[slot_count[col]][col].y = home[slot_count[col]][col].y;
         quad[slot_count[col]][col].z = home[slot_count[col]][col].x + pos.x;
@@ -675,7 +675,7 @@ void TAdChrSelPlyPlateGC::clear_slot_entries(s32 column) {
 }
 
 void TAdChrSelPlyPlateGC::init_slot_position(const NJS_POINT2 *position, s32 row, s32 column) {
-    copy_vec2(&home[row][column], const_cast<NJS_POINT2 *>(position));
+    home[row][column] = *position;
     quad[row][column].x = home[row][column].x;
     quad[row][column].y = home[row][column].y;
     quad[row][column].x = home[row][column].x + pos.x;

@@ -59,8 +59,8 @@ void free_select_cursor_texture() {
 TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size) : TObject(parent) {
     s32 i;
     m_name = name;
-    copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
+    entry_positions[0] = *position;
+    cursor_size = *size;
     selected_index = 0;
     entry_count = 0;
     confirmation = 0;
@@ -148,7 +148,7 @@ void TAdSelectCurGC::run_task() {
 
 void TAdSelectCurGC::append_entry(const void *position) {
     if (entry_count < ARRAY_COUNT(entry_positions)) {
-        copy_vec2(&entry_positions[entry_count], const_cast<void *>(position));
+        entry_positions[entry_count] = *static_cast<const NJS_POINT2 *>(position);
         quads[entry_count].x0 = cursor_end_cap_width + entry_positions[entry_count].x;
         quads[entry_count].y0 = entry_positions[entry_count].y;
         quads[entry_count].x1 = quads[entry_count].x0 + (cursor_size.x - cursor_end_caps_width);

@@ -1,10 +1,7 @@
 #ifndef PSO_UI_FRONTEND_TADGUIDEBUTTONGC_H
 #define PSO_UI_FRONTEND_TADGUIDEBUTTONGC_H
 #include "pso/system/task/TObject.h"
-
-struct GuideButtonPoint {
-    f32 x, y;
-};
+#include "pso/system/NinjaTypes.h"
 
 struct GuideButtonQuad {
     f32 x0, y0, x1, y1, u0, v0, u1, v1;
@@ -14,8 +11,8 @@ struct GuideButtonSpec {
     GuideButtonSpec();
 
     s32 kind;
-    GuideButtonPoint from;
-    GuideButtonPoint to;
+    NJS_POINT2 from;
+    NJS_POINT2 to;
     s32 alpha;
     s32 alpha_step;
     s32 duration;
@@ -29,8 +26,8 @@ public:
     s32 frame;
     s32 settled_frames;
     s32 kind;
-    GuideButtonPoint from;
-    GuideButtonPoint to;
+    NJS_POINT2 from;
+    NJS_POINT2 to;
     u8 reserved_158[0x40];
     s32 alpha_step;
     s32 duration;

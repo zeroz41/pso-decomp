@@ -7,7 +7,7 @@
 #include <stddef.h>
 
 struct ChrSelPlateLayout;
-struct CharacterSlotPosition;
+struct NJS_POINT2;
 
 class TAdPlyChrSelPlateGC : public TObject {
 public:
@@ -20,7 +20,7 @@ public:
 public:
     s32 is_plate_faded_in(s32 i);
     void reset_selection_slots();
-    void push_plate_position(const CharacterSlotPosition *position);
+    void push_plate_position(const NJS_POINT2 *position);
     // Draws one plate quad of `plate`'s size at `pos` in `color`, `depth` steps in front.
     void draw_selection_plate(NJS_POINT2 *pos, RgbaBytes color, u32 depth);
 
@@ -49,8 +49,7 @@ LAYOUT_ASSERT(TAdPlyChrSelPlateGC_size, sizeof(TAdPlyChrSelPlateGC) == 0x3B4);
 
 // Plate size (then four bytes the plate copies and a word) passed to the TAdPlyChrSelPlateGC ctor
 struct ChrSelPlateLayout {
-    f32 width;
-    f32 height;
+    NJS_POINT2 size;
     RgbaBytes color;
     s32 settings;
 };

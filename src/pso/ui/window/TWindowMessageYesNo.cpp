@@ -131,13 +131,13 @@ void TWindowMessageYesNo::disable_choice_input() {
 void TWindowMessageYesNo::move_to(NJS_POINT2 *position) {
     NJS_POINT2 choice_position;
     TWindowBase *window = message_menu;
-    if (window != NULL && (window->target_position[0] != position->x || window->target_position[1] != position->y)) {
+    if (window != NULL && (window->target_position.x != position->x || window->target_position.y != position->y)) {
         window->slide_to(position);
     }
     if (choice_menu != NULL) {
         get_choice_menu_position(&choice_position);
         window = choice_menu;
-        if (window->target_position[0] != choice_position.x || window->target_position[1] != choice_position.y) {
+        if (window->target_position.x != choice_position.x || window->target_position.y != choice_position.y) {
             window->slide_to(&choice_position);
         }
     }
@@ -155,7 +155,7 @@ void TWindowMessageYesNo::reparent_to_main_ctrl() {
 // The yes/no choice menu sits 111 left of and 10 above the message window's bottom-right corner.
 void TWindowMessageYesNo::get_choice_menu_position(NJS_POINT2 *position) {
     if (message_menu != NULL) {
-        position->x = (message_menu->target_position[0] + message_menu->target_size[0]) - 111.0f;
-        position->y = (message_menu->target_position[1] + message_menu->target_size[1]) - 10.0f;
+        position->x = (message_menu->target_position.x + message_menu->target_size.x) - 111.0f;
+        position->y = (message_menu->target_position.y + message_menu->target_size.y) - 10.0f;
     }
 }

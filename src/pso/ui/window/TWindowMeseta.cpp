@@ -48,9 +48,9 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     b = static_cast<TWindowItemNumberAdjust *>(get_array_entry(1));
     a->set_text_entry_string(str, 0);
     b->set_all_values(meseta);
-    target_size[0] = 10.0f + b->x;
+    target_size.x = 10.0f + b->x;
     save_position();
-    width = calc_title_overflow_width(frame_size[0] - 16.0f);
+    width = calc_title_overflow_width(frame_size.x - 16.0f);
     if (TCameraCtrl::get_camera_view_count() > 2) {
         draw_scale[0] = 0.75f;
         draw_scale[1] = 0.75f;
@@ -81,7 +81,7 @@ void TWindowMeseta::render() {
 }
 
 void TWindowMeseta::draw_value(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, width, 3);
+    draw_window_tab(context, &context->inner_position.x, width, 3);
 }
 
 s32 TWindowMeseta::get_meseta_value() {

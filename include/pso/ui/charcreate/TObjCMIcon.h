@@ -1,7 +1,7 @@
 #ifndef PSO_UI_CHARCREATE_TOBJCMICON_H
 #define PSO_UI_CHARCREATE_TOBJCMICON_H
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "types.h"
 
 struct CreationIconState {
@@ -18,7 +18,7 @@ struct CreationIconGroup {
 extern CreationIconState creation_icon_states[7];
 extern const CreationIconState creation_initial_icon_state;
 
-extern vec2f cm_icon_screen_position;
+extern NJS_POINT2 cm_icon_screen_position;
 
 LAYOUT_ASSERT(CreationIconStateSize, sizeof(CreationIconState) == 12);
 LAYOUT_ASSERT(CreationIconGroupSize, sizeof(CreationIconGroup) == 0x14);
@@ -34,7 +34,7 @@ public:
     s32 get_sprite_id(s32 sprite_id);
 
     static TObjCMIcon *create(TObject *object);
-    static void set_screen_position(const vec2f *pos);
+    static void set_screen_position(const NJS_POINT2 *pos);
     static void reset_icon_flags();
     static void show_creation_icon(s32 index);
     static void show_only_creation_icons(s32 count, const s32 *ids);

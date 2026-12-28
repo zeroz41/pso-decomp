@@ -57,9 +57,6 @@ enum window_scanline_state_id {
 u16 window_scanline_state;
 s16 window_scanline_timer;
 
-// The HUD texture archives, defined after their use so load_hud_palette_textures
-// addresses each one on its own.
-
 int TWindowFukidasi::avoids_overlap() {
     return ((u32)window_flags >> 8) & 0x1;
 }
@@ -207,10 +204,10 @@ void TWindowBase::update_fade() {
         this->save_position();
         return;
     }
-    this->frame_position[0] += (this->target_position[0] - this->frame_position[0]) / (f32)ticks;
-    this->frame_position[1] += (this->target_position[1] - this->frame_position[1]) / (f32)this->tween_ticks;
-    this->frame_size[0] += (this->target_size[0] - this->frame_size[0]) / (f32)this->tween_ticks;
-    this->frame_size[1] += (this->target_size[1] - this->frame_size[1]) / (f32)this->tween_ticks;
+    this->frame_position.x += (this->target_position.x - this->frame_position.x) / (f32)ticks;
+    this->frame_position.y += (this->target_position.y - this->frame_position.y) / (f32)this->tween_ticks;
+    this->frame_size.x += (this->target_size.x - this->frame_size.x) / (f32)this->tween_ticks;
+    this->frame_size.y += (this->target_size.y - this->frame_size.y) / (f32)this->tween_ticks;
     this->tween_ticks -= 1;
 }
 
@@ -223,7 +220,7 @@ void TWindowBase::draw_window_frame(WindowDrawContext *context) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(1, context->color);
-    n = (s32)frame_size[1];
+    n = (s32)frame_size.y;
     n += (4 - (n & 3)) & 3;
     if (((f32)n) < 64.0f) {
         h = 0.5f * n;
@@ -234,25 +231,25 @@ void TWindowBase::draw_window_frame(WindowDrawContext *context) {
     q.y1 = context->y + h;
     q.v0 = 0.0f;
     q.v1 = h / 256.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale.y, q.y1 - context->pivot[1], context->pivot[1]);
     draw_window_frame_strips(&q, context);
     q.y0 = (context->y + n) - h;
     q.y1 = context->y + n;
     q.v0 = (96.0f - h) / 256.0f;
     q.v1 = 0.375f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale.y, q.y1 - context->pivot[1], context->pivot[1]);
     draw_window_frame_strips(&q, context);
     q.y0 = 32.0f + context->y;
     q.v0 = 0.125f;
     q.v1 = 0.25f;
     rem = n - 64.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    dy = 32.0f * context->scale[1];
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    dy = 32.0f * context->scale.y;
     while (rem >= 0.0f) {
         if (rem < 32.0f) {
-            dy = rem * context->scale[1];
+            dy = rem * context->scale.y;
             q.v1 = (32.0f + rem) / 256.0f;
         }
         q.y1 = q.y0 + dy;
@@ -270,7 +267,7 @@ void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext
     f32 rem;
     f32 t;
     f32 z = -1.0f / context->depth;
-    f32 w = 0.5f * frame_size[0];
+    f32 w = 0.5f * frame_size.x;
     if (w > 32.0f) {
         w = 32.0f;
     }
@@ -278,21 +275,21 @@ void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext
     quad->x1 = context->x + w;
     quad->u0 = 0.0f;
     quad->u1 = w / 256.0f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    quad->x0 = __fmadds(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale.x, quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = (context->x + frame_size[0]) - w;
-    quad->x1 = context->x + frame_size[0];
+    quad->x0 = (context->x + frame_size.x) - w;
+    quad->x1 = context->x + frame_size.x;
     quad->u0 = (96.0f - w) / 256.0f;
     quad->u1 = 0.375f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    quad->x0 = __fmadds(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale.x, quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
     quad->x0 = 32.0f + context->x;
     quad->u0 = 0.125f;
     quad->u1 = 0.25f;
-    rem = context->scale[0] * (frame_size[0] - 64.0f);
-    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    rem = context->scale.x * (frame_size.x - 64.0f);
+    quad->x0 = FUSED_MUL_ADD(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
     while (rem >= 0.0f) {
         if (rem < 32.0f) {
             quad->x1 = quad->x0 + rem;
@@ -320,16 +317,16 @@ void TWindowBase::draw_window_scanlines(WindowDrawContext *context) {
     case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
-    n1 = trunc_float((12.0f + frame_position[1]) / 4.0f);
-    n2 = trunc_float((frame_size[1] - 24.0f) / 4.0f);
-    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - frame_position[0];
+    n1 = trunc_float((12.0f + frame_position.y) / 4.0f);
+    n2 = trunc_float((frame_size.y - 24.0f) / 4.0f);
+    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - frame_position.x;
     if (y <= 0.0f) {
         return;
     }
-    if (y - (f32)n2 >= frame_size[0] - 24.0f) {
+    if (y - (f32)n2 >= frame_size.x - 24.0f) {
         return;
     }
-    set_line_width(12.0f * context->scale[1]);
+    set_line_width(12.0f * context->scale.y);
     set_additive_blend();
     step = 1.0f;
     for (i = 0; i < n2; i++) {
@@ -352,7 +349,7 @@ void TWindowBase::draw_window_scanline(s32 row, WindowDrawContext *r, f32 len) {
     if (len <= 0.0f) {
         return;
     }
-    if (len >= frame_size[0] - 24.0f) {
+    if (len >= frame_size.x - 24.0f) {
         return;
     }
     lines.p = pts;
@@ -391,8 +388,8 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(1, -1);
-    if (frame_size[1] < 64.0f) {
-        half = 0.5f * frame_size[1];
+    if (frame_size.y < 64.0f) {
+        half = 0.5f * frame_size.y;
     } else {
         half = 32.0f;
     }
@@ -400,26 +397,26 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
     q.y1 = context->y + half;
     q.v0 = 0.0f;
     q.v1 = 0.125f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale.y, q.y1 - context->pivot[1], context->pivot[1]);
     draw_message_frame_row(&q, context);
-    q.y1 = context->y + frame_size[1];
+    q.y1 = context->y + frame_size.y;
     q.y0 = q.y1 - half;
     q.v0 = 0.25f;
     q.v1 = 0.375f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    q.y1 = __fmadds(context->scale.y, q.y1 - context->pivot[1], context->pivot[1]);
     draw_message_frame_row(&q, context);
     q.y0 = 32.0f + context->y;
     q.v0 = 0.125f;
     q.v1 = 0.25f;
-    step = 32.0f * context->scale[1];
-    rem = frame_size[1] - 64.0f;
-    q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
-    step = 32.0f * context->scale[1];
+    step = 32.0f * context->scale.y;
+    rem = frame_size.y - 64.0f;
+    q.y0 = __fmadds(context->scale.y, q.y0 - context->pivot[1], context->pivot[1]);
+    step = 32.0f * context->scale.y;
     while (rem >= 0.0f) {
         if (rem < 32.0f) {
-            step = rem * context->scale[1];
+            step = rem * context->scale.y;
             q.v1 = (32.0f + rem) / 256.0f;
         }
         q.y1 = q.y0 + step;
@@ -437,8 +434,8 @@ void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *
     f32 t;
     f32 z;
     f32 w;
-    if (this->frame_size[0] < 64.0f) {
-        w = 0.5f * this->frame_size[0];
+    if (this->frame_size.x < 64.0f) {
+        w = 0.5f * this->frame_size.x;
     } else {
         w = 32.0f;
     }
@@ -447,21 +444,21 @@ void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *
     quad->x1 = context->x + w;
     quad->u0 = 0.3828125f;
     quad->u1 = 0.5078125f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    quad->x0 = __fmadds(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale.x, quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
-    quad->x0 = (context->x + this->frame_size[0]) - w;
-    quad->x1 = context->x + this->frame_size[0];
+    quad->x0 = (context->x + this->frame_size.x) - w;
+    quad->x1 = context->x + this->frame_size.x;
     quad->u0 = 0.6328125f;
     quad->u1 = 0.7578125f;
-    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
-    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
+    quad->x0 = __fmadds(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale.x, quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
     quad->x0 = 32.0f + context->x;
     quad->u0 = 0.5078125f;
     quad->u1 = 0.6328125f;
-    rem = context->scale[0] * (this->frame_size[0] - 64.0f);
-    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    rem = context->scale.x * (this->frame_size.x - 64.0f);
+    quad->x0 = FUSED_MUL_ADD(context->scale.x, quad->x0 - context->pivot[0], context->pivot[0]);
     while (rem >= 0.0f) {
         if (rem < 32.0f) {
             quad->x1 = quad->x0 + rem;
@@ -600,8 +597,8 @@ void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s3
     if (active != 0) {
         p = &uv.e[1];
     }
-    y = context->inner_y + entry->y;
-    x = context->inner_x;
+    y = context->inner_position.y + entry->y;
+    x = context->inner_position.x;
     z = -1.0f / (0.22424999f + context->depth);
     set_additive_blend();
     begin_screen_draw(1);
@@ -648,8 +645,8 @@ void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s3
 
 void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client) {
     m_name = class_name;
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
-    copy_vec2(target_size, descriptor);
+    target_position = *position;
+    target_size = descriptor->size;
     save_position();
     sort_depth = descriptor->sort_depth;
     draw_depth = -10000.0f;
@@ -672,10 +669,11 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
 }
 
 TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
-    return find_overlapping_balloon(target_position, target_size, first);
+    return find_overlapping_balloon(&target_position, &target_size, first);
 }
 
-TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first) {
+TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const NJS_POINT2 *position, const NJS_POINT2 *size,
+                                                           TObject *first) {
     if (!avoids_overlap()) {
         return NULL;
     }
@@ -695,22 +693,22 @@ TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, 
     return NULL;
 }
 
-s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size) {
+s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const NJS_POINT2 *position, const NJS_POINT2 *size) {
     f32 y;
     f32 top;
-    f32 x = position[0];
-    if (x >= balloon->target_position[0] + balloon->target_size[0]) {
+    f32 x = position->x;
+    if (x >= balloon->target_position.x + balloon->target_size.x) {
         return 0;
     }
-    if (x + size[0] <= balloon->frame_position[0]) {
+    if (x + size->x <= balloon->frame_position.x) {
         return 0;
     }
-    top = balloon->target_position[1];
-    y = position[1];
-    if (y >= top + balloon->target_size[1]) {
+    top = balloon->target_position.y;
+    y = position->y;
+    if (y >= top + balloon->target_size.y) {
         return 0;
     }
-    if (y + size[1] <= top) {
+    if (y + size->y <= top) {
         return 0;
     }
     return 1;
@@ -728,7 +726,7 @@ WindowDrawContext *TWindowBase::draw_default_entry() {
 
 WindowDrawContext *TWindowBase::setup_window_draw_context(f32 *scale) {
     WindowDrawContext *context =
-        WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
+        WindowDrawContext::open_singleton(&frame_position, &frame_size, scale, draw_depth, window_flags);
     s32 tick;
     if (window_flags & 0x40) {
         context->animate_scale();
@@ -819,25 +817,25 @@ s32 TWindowBase::is_open_and_unblocked() {
 }
 
 void TWindowBase::snap_to(NJS_POINT2 *pos) {
-    copy_vec2(target_position, pos);
-    copy_vec2(frame_position, target_position);
+    target_position = *pos;
+    frame_position = target_position;
 }
 
-void TWindowBase::set_size(f32 *size) {
-    copy_vec2(target_size, size);
-    copy_vec2(frame_size, target_size);
+void TWindowBase::set_size(NJS_POINT2 *size) {
+    target_size = *size;
+    frame_size = target_size;
 }
 
 void TWindowBase::slide_to(NJS_POINT2 *pos) {
-    copy_vec2(target_position, pos);
+    target_position = *pos;
     tween_ticks = 3;
 }
 
 void TWindowBase::save_position() {
-    frame_position[0] = target_position[0];
-    frame_position[1] = target_position[1];
-    frame_size[0] = target_size[0];
-    frame_size[1] = target_size[1];
+    frame_position.x = target_position.x;
+    frame_position.y = target_position.y;
+    frame_size.x = target_size.x;
+    frame_size.y = target_size.y;
 }
 
 void TWindowBase::reparent_to_main_ctrl() {

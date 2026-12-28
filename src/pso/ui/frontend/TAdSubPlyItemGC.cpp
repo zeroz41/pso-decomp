@@ -43,7 +43,7 @@ void TAdSubPlyItemGC::set_entry_text(PlayerSlotLabel *e) {
     s32 i = e->slot;
     strncpy(names[i], e->name, sizeof(names[i]) - 1);
     levels[i] = e->level;
-    copy_vec2(&name_pos[i], &e->position);
+    name_pos[i] = e->position;
     level_pos[i].x = (180.0f + name_pos[i].x) - (f32)calc_text_width(format_level_text(levels[i]));
     level_pos[i].y = 20.0f + name_pos[i].y;
     alpha[i] = 0;

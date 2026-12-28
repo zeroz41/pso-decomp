@@ -30,9 +30,9 @@ TWindowEffectParty::TWindowEffectParty(TObject *object, u16 source, u16 target, 
     Vec position;
     m_name = class_name;
     this->source_slot = source;
-    set_slot_position(this->source_slot, &this->pos_x);
+    set_slot_position(this->source_slot, &this->pos);
     this->target_slot = target;
-    set_slot_position(this->target_slot, &this->target_x);
+    set_slot_position(this->target_slot, &this->target);
     this->calc_effect_position(&position);
     this->m_particle = spawn_continuous_particle_effect_with_flags(&position, effect_id, 0xC0);
     this->state = STATE_START;
@@ -57,17 +57,17 @@ void TWindowEffectParty::run_task() {
     case STATE_START:
         this->state = STATE_MOVE_TO_PARTY_COLUMN;
     case STATE_MOVE_TO_PARTY_COLUMN:
-        if (step_toward_target(296.0f, this->pos_y) != 0) {
+        if (step_toward_target(296.0f, this->pos.y) != 0) {
             this->state = STATE_MOVE_TO_TARGET_Y;
         }
         break;
     case STATE_MOVE_TO_TARGET_Y:
-        if (step_toward_target(296.0f, this->target_y) != 0) {
+        if (step_toward_target(296.0f, this->target.y) != 0) {
             this->state = STATE_MOVE_TO_TARGET;
         }
         break;
     case STATE_MOVE_TO_TARGET:
-        if (step_toward_target(this->target_x, this->target_y) != 0) {
+        if (step_toward_target(this->target.x, this->target.y) != 0) {
             this->state = STATE_ARRIVED;
         }
         break;
@@ -132,41 +132,41 @@ TWindowEffectParty *TWindowEffectParty::create(TObject *owner, u16 from, u16 to,
     return new TWindowEffectParty(owner, a, b, id);
 }
 
-void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
+void TWindowEffectParty::set_slot_position(s32 slot, NJS_POINT2 *position) {
     TWindowBase *window;
 
     if (slot <= 0) {
-        copy_vec2(position, get_window_layout_position(28));
-        position[0] += 228.0f;
-        position[1] += 32.0f;
+        *position = *get_window_layout_position(28);
+        position->x += 228.0f;
+        position->y += 32.0f;
         return;
     }
     window = get_simple_status_window(slot - 1);
     if (window != NULL) {
-        position[0] = 111.0f + window->target_position[0];
-        position[1] = 19.0f + window->target_position[1];
+        position->x = 111.0f + window->target_position.x;
+        position->y = 19.0f + window->target_position.y;
     }
 }
 
 void TWindowEffectParty::calc_effect_position(Vec *out) {
-    out->x = this->pos_x;
-    out->y = this->pos_y;
+    out->x = this->pos.x;
+    out->y = this->pos.y;
     out->z = -1.0f / TWindowCtrlMain::get_scale(local_client_id);
 }
 
 s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
     f32 scr;
-    f32 y = to_y - pos_y;
+    f32 y = to_y - pos.y;
     s32 angle;
-    scr = pos_x;
+    scr = pos.x;
     scr = to_x - scr;
     if (__fmadds(scr, scr, y * y) < 25.0f) {
-        pos_x = to_x;
-        pos_y = to_y;
+        pos.x = to_x;
+        pos.y = to_y;
         return 1;
     }
     angle = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)y, (f64)scr));
-    pos_x = __fmadds(5.0f, cos_table_lookup(angle), pos_x);
-    pos_y = __fmadds(5.0f, sin_table_lookup(angle), pos_y);
+    pos.x = __fmadds(5.0f, cos_table_lookup(angle), pos.x);
+    pos.y = __fmadds(5.0f, sin_table_lookup(angle), pos.y);
     return 0;
 }

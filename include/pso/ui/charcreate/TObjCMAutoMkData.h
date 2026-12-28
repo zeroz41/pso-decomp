@@ -18,7 +18,8 @@ public:
     cm_auto_mk_state_id state;
     s32 ticks;
     s16 red, green, blue, padding;
-    f32 width, height, fade;
+    NJS_POINT2 proportions; // the randomised target the appearance's proportions move to
+    f32 fade;
     TObjCMAutoMkData(TObject *parent);
     virtual ~TObjCMAutoMkData();
     virtual void run_task();

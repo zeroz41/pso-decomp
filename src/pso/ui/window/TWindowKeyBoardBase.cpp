@@ -138,8 +138,8 @@ void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
     u16 flags;
     u16 flags_again;
     if (!(this->request_flags & REQUEST_FLAG_WINDOW_FRAME) || (ctx->open_tick >= 0)) {
-        cursor.x = ctx->inner_x;
-        cursor.y = ctx->inner_y;
+        cursor.x = ctx->inner_position.x;
+        cursor.y = ctx->inner_position.y;
         layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 0);
         flags = this->state_flags;
         if (flags & STATE_FLAG_COMPOSING) {
@@ -151,8 +151,8 @@ void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
             }
         }
         reset_gauge(0);
-        cursor.x = ctx->inner_x;
-        cursor.y = ctx->inner_y;
+        cursor.x = ctx->inner_position.x;
+        cursor.y = ctx->inner_position.y;
         layout_wrapped_glyphs(ctx, &cursor, this->m_text.buffer, this->m_text.cursor, 1);
         flags_again = this->state_flags;
         if (flags_again & STATE_FLAG_COMPOSING) {
@@ -202,8 +202,8 @@ void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POIN
         } else {
             adv = get_font_char_advance(code);
         }
-        if (cursor->x + (f32)adv > box->inner_x + box->inner_w) {
-            cursor->x = box->inner_x;
+        if (cursor->x + (f32)adv > box->inner_position.x + box->inner_w) {
+            cursor->x = box->inner_position.x;
             cursor->y += 20.0f;
         }
         if ((s32)ch == ' ') {
@@ -245,8 +245,8 @@ void TWindowKeyBoardBase::draw_wrapped_text(WindowDrawContext *context, NJS_POIN
                 ch |= *p++ & 0xFF;
             }
             adv = bind_menu_font_glyph(map_char_to_font_code(ch), &q, -1);
-            if (cursor->x + (f32)adv > context->inner_x + context->inner_w) {
-                cursor->x = context->inner_x;
+            if (cursor->x + (f32)adv > context->inner_position.x + context->inner_w) {
+                cursor->x = context->inner_position.x;
                 cursor->y += 20.0f;
             }
             if ((s32)ch == ' ') {
@@ -285,8 +285,8 @@ void TWindowKeyBoardBase::draw_composition_background(WindowDrawContext *box, NJ
     while ((s32)*text != 0 && count-- != 0) {
         ch = *text++;
         adv = get_font_char_advance(map_char_to_font_code(ch));
-        if (cursor->x + (f32)adv > box->inner_x + box->inner_w) {
-            cursor->x = box->inner_x;
+        if (cursor->x + (f32)adv > box->inner_position.x + box->inner_w) {
+            cursor->x = box->inner_position.x;
             cursor->y += 20.0f;
         }
         if ((s32)ch == ' ') {
@@ -341,8 +341,8 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
                 ch |= *p++ & 0xFF;
             }
             adv = get_font_char_advance(map_char_to_font_code(ch));
-            if (cursor->x + (f32)adv > context->inner_x + context->inner_w) {
-                cursor->x = context->inner_x;
+            if (cursor->x + (f32)adv > context->inner_position.x + context->inner_w) {
+                cursor->x = context->inner_position.x;
                 cursor->y += 20.0f;
             }
             if ((s32)ch == ' ') {
@@ -968,14 +968,14 @@ s32 TWindowKeyBoardBase::has_unconvertible_char(u8 *text) {
 
 void TWindowKeyBoardBase::init_keyboard_text_field(u32 width, u32 lines) {
     if (lines == 0) {
-        this->target_size[0] = 100000.0f;
-        this->target_size[1] = 38.0f;
+        this->target_size.x = 100000.0f;
+        this->target_size.y = 38.0f;
     } else {
-        this->target_size[0] = (f32)(0.1f + (8.0f + (f32)width));
-        this->target_size[1] = (f32)(20.0f + (f32)(lines * 20));
+        this->target_size.x = (f32)(0.1f + (8.0f + (f32)width));
+        this->target_size.y = (f32)(20.0f + (f32)(lines * 20));
     }
-    this->frame_size[0] = (f32)this->target_size[0];
-    this->frame_size[1] = (f32)this->target_size[1];
+    this->frame_size.x = (f32)this->target_size.x;
+    this->frame_size.y = (f32)this->target_size.y;
     m_text.init(width, lines);
     active_text = &m_text;
     this->state_flags = 0;

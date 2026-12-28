@@ -282,8 +282,8 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     sin_value = sin_table_lookup(angle);
     cos_value = cos_table_lookup(angle);
     part = static_cast<TWindowItemTexture *>(this->get_array_entry(index));
-    part->x = __fmadds(ring_scale, cos_value, 27.0f);
-    part->y = __fmadds(ring_y_scale, sin_value, 34.0f);
+    part->pos.x = __fmadds(ring_scale, cos_value, 27.0f);
+    part->pos.y = __fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
         shade = FUSED_MUL_ADD(0.5f, cos_table_lookup(angle + 0xFFFF4E00), 1.0f);
         part->depth = 0.1f;
@@ -335,8 +335,8 @@ void TWindowSubCustomEquip::layout_entry_group(s32 index) {
         idx = index + i;
         e1 = static_cast<TWindowItemTexture *>(get_array_entry(idx + 1));
         e2 = static_cast<TWindowItemNumber *>(get_array_entry(idx + 4));
-        e1->x = base->x + custom_equip_entry_offset_table[i].x;
-        e1->y = base->y + custom_equip_entry_offset_table[i].y;
+        e1->pos.x = base->pos.x + custom_equip_entry_offset_table[i].x;
+        e1->pos.y = base->pos.y + custom_equip_entry_offset_table[i].y;
         e1->depth = 0.1f + base->depth;
         e2->depth = 0.2f + base->depth;
         e2->color = base->color;
@@ -365,11 +365,11 @@ void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
         d = static_cast<TWindowItemTexture *>(get_array_entry(16));
         p = static_cast<TWindowItemTexture *>(get_array_entry(0));
     }
-    pos.x = 45.0f + p->x;
-    pos.y = 53.0f + p->y;
+    pos.x = 45.0f + p->pos.x;
+    pos.y = 53.0f + p->pos.y;
     set_help_icon_uv(b, this->client_index);
-    copy_vec2(&a->x, &pos);
-    copy_vec2(&b->x, &pos);
+    a->pos = pos;
+    b->pos = pos;
     a->depth = p->depth;
     b->depth = p->depth;
     a->color = p->color;
@@ -380,8 +380,8 @@ void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
 }
 
 void set_relative_pos(NJS_POINT2 *position, TWindowItemTexture *entry) {
-    position->x = entry->x - 11.0f;
-    position->y = entry->y - 15.0f;
+    position->x = entry->pos.x - 11.0f;
+    position->y = entry->pos.y - 15.0f;
 }
 
 void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
@@ -525,8 +525,8 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(12, -1);
-    r.x0 = position->x + context->inner_x;
-    r.y0 = position->y + context->inner_y;
+    r.x0 = position->x + context->inner_position.x;
+    r.y0 = position->y + context->inner_position.y;
     r.x1 = 72.32f + r.x0;
     r.y1 = 72.32f + r.y0;
     r.u0 = t->x / 256.0f;

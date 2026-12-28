@@ -48,7 +48,7 @@ TWindowDeposit::TWindowDeposit(s16 client)
     amount = (TWindowItemCursor *)get_array_entry(1);
     label->set_text_entry_string(text, 0);
     amount->x = 96.0f + (12.0f + (8.0f + text_width));
-    target_size[0] = get_base_y(width);
+    target_size.x = get_base_y(width);
     save_position();
     if (TCameraCtrl::get_camera_view_count() > 2) {
         scale[0] = 0.75f;
@@ -73,7 +73,7 @@ void TWindowDeposit::render() {
 }
 
 void TWindowDeposit::render_status(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, this->width, 3);
+    draw_window_tab(context, &context->inner_position.x, this->width, 3);
 }
 
 void TWindowDeposit::set_meseta(s32 meseta) {

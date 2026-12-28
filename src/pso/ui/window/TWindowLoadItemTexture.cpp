@@ -48,12 +48,12 @@ TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *
         draw_scale[1] = draw_scale[0] = 0.37f;
         break;
     }
-    target_size[0] = extent[0];
-    target_size[1] = extent[1];
+    target_size.x = extent[0];
+    target_size.y = extent[1];
     save_position();
     TWindowItemTexture *entry = static_cast<TWindowItemTexture *>(get_array_entry(0));
-    entry->w = extent[0];
-    entry->h = extent[1];
+    entry->size.x = extent[0];
+    entry->size.y = extent[1];
     texture_loader = TItemTexLoad::create(tl_07);
     frame_flags = 0;
     load_state = 2;
@@ -99,10 +99,10 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     window = new TWindowLoadItemTexture(position, (f32 *)extent, client);
     window->enable_item_texture_frame();
     sprite = static_cast<TWindowItemTexture *>(window->get_array_entry(0));
-    sprite->x = __fmsubs(0.5f, window->target_size[0], 32.0f) - 4.0f;
-    sprite->y = __fmsubs(0.5f, window->target_size[1], 32.0f) - 10.0f;
-    sprite->w = 64.0f;
-    sprite->h = 64.0f;
+    sprite->pos.x = __fmsubs(0.5f, window->target_size.x, 32.0f) - 4.0f;
+    sprite->pos.y = __fmsubs(0.5f, window->target_size.y, 32.0f) - 10.0f;
+    sprite->size.x = 64.0f;
+    sprite->size.y = 64.0f;
     sprite->set_sprite_uv_bounds(0.0f, 0.0f, 1.0f, 1.0f);
     return window;
 }
