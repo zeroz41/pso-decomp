@@ -71,16 +71,13 @@ pso/ui/frontend/TAdEndText.cpp:
 	.sdata2     start:0x805D7DF0 end:0x805D7E48
 
 pso/ui/frontend/TAdRicoRingCtrl.cpp:
-	.text       start:0x8001B424 end:0x8001BED8
+	.text       start:0x8001B424 end:0x8001BF4C
 	.rodata     start:0x804347D0 end:0x80434848
 	.data       start:0x804809B0 end:0x80480A70
 	.bss        start:0x804FE138 end:0x804FE148
 	.sdata      start:0x805D2618 end:0x805D2620
 	.sbss       start:0x805D4A00 end:0x805D4A38
 	.sdata2     start:0x805D7E48 end:0x805D7E70
-
-pso/system/data/FlagWord.cpp:
-	.text       start:0x8001BED8 end:0x8001BF4C
 
 pso/ui/frontend/TAdSEGAlogo.cpp:
 	.text       start:0x8001BF4C end:0x8001C1C4
@@ -4451,18 +4448,14 @@ pso/effect/photon/TPhotonYoulla.cpp:
 	.sdata2     start:0x805DC260 end:0x805DC278
 
 pso/player/TObjPlayer.cpp:
-	.text       start:0x801AEB84 end:0x801BEDC0
+	.text       start:0x801AEB84 end:0x801C23A8
 	.ctors      start:0x80433F8C end:0x80433F90
 	.rodata     start:0x80446F20 end:0x80446F78
-	.data       start:0x804C3BA8 end:0x804C3E38
+	.data       start:0x804C3BA8 end:0x804C3E60
 	.bss        start:0x8050E920 end:0x80511C80
 	.sdata      start:0x805D3530 end:0x805D3538
 	.sbss       start:0x805D5D68 end:0x805D5D90
 	.sdata2     start:0x805DC278 end:0x805DC2E0
-
-pso/player/TObjPlayerAccessors.cpp:
-	.text       start:0x801BEDC0 end:0x801C23A8
-	.data       start:0x804C3E38 end:0x804C3E60
 
 pso/player/TBattleMusicGainTask.cpp:
 	.text       start:0x801C23A8 end:0x801C25B4
@@ -6697,7 +6690,7 @@ pso/object/ambient/TOBiwaMushi.cpp:
 	.sdata2     start:0x805DE068 end:0x805DE088
 
 pso/boss/olgaflow/TBoss6PlotFalz.cpp:
-	.text       start:0x802AABA4 end:0x802ACCC8
+	.text       start:0x802AABA4 end:0x802ACDA8
 	.rodata     start:0x8046FDB8 end:0x804705F8
 	.data       start:0x804DE0C8 end:0x804DE35C
 	.bss        start:0x80540B28 end:0x80540B30
@@ -6706,7 +6699,7 @@ pso/boss/olgaflow/TBoss6PlotFalz.cpp:
 	.sdata2     start:0x805DE088 end:0x805DE0E0
 
 pso/ui/window/TWindowCallBack.cpp:
-	.text       start:0x802ACCC8 end:0x802ACF04
+	.text       start:0x802ACDA8 end:0x802ACF04
 	.rodata     start:0x804705F8 end:0x80470608
 	.data       start:0x804DE360 end:0x804DE38C
 	.sdata      start:0x805D3E58 end:0x805D3E60

@@ -128,6 +128,10 @@ void init_item_system() {
     advance_item_system_generation();
 }
 
+#include "pso/item/TItemInline.h"
+#include "pso/player/TObjPlayerItemInline.h"
+#include "pso/player/RenderMaterialStateInline.h"
+#include "pso/system/data/FlagWordInline.h"
 #include "pso/item/TItemHelpers.h"
 
 void free_item_system() {

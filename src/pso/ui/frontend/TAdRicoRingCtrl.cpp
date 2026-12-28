@@ -13,6 +13,7 @@
 #include "pso/ui/frontend/TAdRicoRing.h"
 #include "pso/ui/frontend/TAdRicoRingCtrl.h"
 #include "pso/system/data/FlagWord.h"
+#include "pso/system/data/FlagWordInline.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include <ginja/DebugFont.h>
 #include <ginja/ProjectedStripDraw.h>

@@ -156,7 +156,7 @@ SHARED_INLINE int TObjPlayer::is_mounted() {
 inline PhotonBlastAim::PhotonBlastAim() {
     target_id = NO_ENTITY_ID;
     pad_2 = 0;
-    position.x = position.y = position.z = player_zero;
+    position.x = position.y = position.z = 0.0f;
 }
 
 inline PlayerNpcControl::PlayerNpcControl() {

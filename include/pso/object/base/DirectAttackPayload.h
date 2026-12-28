@@ -10,6 +10,7 @@ struct DirectAttackPayload {
     // 6x0D remove.
     s32 kind;
     f32 power;
+    void bswap();
 };
 
 #endif

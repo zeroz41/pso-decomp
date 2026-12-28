@@ -138,7 +138,7 @@ void TTecLukerCol::clear_interacted() {
     interacted = 0;
 }
 
-s32 TelepipeState::get_floor() {
+s32 PlayerTelepipe::get_floor() {
     return floor;
 }
 
@@ -180,7 +180,7 @@ TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecB
     }
     traveller = local_client_id;
     if (!is_split_screen() && sourceId != local_client_id) {
-        VecCopy(&pipe_pos, &((TObjPlayer *)this->source)->telepipe.state.pos);
+        VecCopy(&pipe_pos, &((TObjPlayer *)this->source)->telepipe.pos);
     } else {
         traveller = sourceId;
         if (level == LEVEL_PLACED) {
@@ -255,7 +255,7 @@ void TTecLuker::run_task() {
             }
             if (queue->is_first_slot_placed()) {
                 VecCopy(&pipe_pos, &source->position);
-                if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) &&
+                if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe, floor, &pipe_pos, traveller) &&
                     ((s8)visit_counts[sourceId] >= 1)) {
                     queue_destruction();
                     return;
@@ -269,7 +269,7 @@ void TTecLuker::run_task() {
         if (visit_slot < 4U) {
             visit_counts[visit_slot] = visit_counts[visit_slot] + 1;
         }
-        if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller)) {
+        if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe, floor, &pipe_pos, traveller)) {
             queue_destruction();
             return;
         }
@@ -371,8 +371,8 @@ void TTecLuker::setup_telepipe_field() {
         s16 room;
         floor = get_current_floor();
         room = (s32)source->get_room();
-        ((TObjPlayer *)source)->telepipe.state.write_telepipe_record(source->get_entity_id(), floor, &pipe_pos, room);
-        ((TObjPlayer *)source)->telepipe.state.send_telepipe_packet();
+        ((TObjPlayer *)source)->telepipe.write_telepipe_record(source->get_entity_id(), floor, &pipe_pos, room);
+        ((TObjPlayer *)source)->telepipe.send_telepipe_packet();
     }
 }
 
@@ -510,7 +510,7 @@ void TTecLukerEff::run_task() {
 void handle_6x68_set_telepipe_state(game_subcommand *subcommand) {
     G_SetTelepipeState_6x68 *command = static_cast<G_SetTelepipeState_6x68 *>(subcommand);
     TObjPlayer *player;
-    TelepipeState *rec;
+    PlayerTelepipe *rec;
     TObjPlayer *other;
     TObjPlayer *local;
     command->bswap();
@@ -524,7 +524,7 @@ void handle_6x68_set_telepipe_state(game_subcommand *subcommand) {
     if (command->state.owner_client_id >= 4) {
         return;
     }
-    rec = &player->telepipe.state;
+    rec = &player->telepipe;
     if (!telepipe_record_differs(rec, command->state.floor, &command->state.pos, command->state.owner_client_id)) {
         return;
     }
@@ -542,7 +542,7 @@ void handle_6x68_set_telepipe_state(game_subcommand *subcommand) {
     }
 }
 
-void TelepipeState::write_telepipe_record(u16 owner, s16 floor_index, const Vec *position, s32 room) {
+void PlayerTelepipe::write_telepipe_record(u16 owner, s16 floor_index, const Vec *position, s32 room) {
     TObjPlayer *player;
     owner_client_id = owner;
     floor = floor_index;
@@ -556,7 +556,7 @@ void TelepipeState::write_telepipe_record(u16 owner, s16 floor_index, const Vec 
     }
 }
 
-void TelepipeState::send_telepipe_packet() {
+void PlayerTelepipe::send_telepipe_packet() {
     G_SetTelepipeState_6x68 packet;
     packet.state.owner_client_id = owner_client_id;
     packet.state.room_id = room_id;
@@ -566,13 +566,13 @@ void TelepipeState::send_telepipe_packet() {
     packet.send();
 }
 
-void TelepipeState::init_fields(u16 owner) {
+void PlayerTelepipe::init_fields(u16 owner) {
     owner_client_id = owner;
     floor = 0;
     room_id = 0;
 }
 
-void TelepipeState::reset() {
+void PlayerTelepipe::reset() {
     owner_client_id = NO_ENTITY_ID;
     room_id = 0;
     floor = 0;
@@ -582,7 +582,7 @@ void TelepipeState::reset() {
     angle_y = 0;
 }
 
-s32 telepipe_record_differs(TelepipeState *r, s16 floor, Vec *p, u16 unused) {
+s32 telepipe_record_differs(PlayerTelepipe *r, s16 floor, Vec *p, u16 unused) {
     Vec d;
     if (r->floor == floor) {
         d.x = r->pos.x - p->x;
@@ -596,7 +596,7 @@ s32 telepipe_record_differs(TelepipeState *r, s16 floor, Vec *p, u16 unused) {
 }
 
 s32 PlayerTelepipe::is_placed() {
-    if (state.floor != 0) {
+    if (floor != 0) {
         return 1;
     }
     return 0;
@@ -611,8 +611,8 @@ void restore_floor_telepipes(void) {
     for (i = 0; i < 4; i++) {
         TObjPlayer *p = get_player_by_client_id(i);
         if (p != 0) {
-            if (p->telepipe.state.get_floor() == get_current_floor()) {
-                TTecLuker::create(p, &p->position, &p->telepipe.state.pos, TTecLuker::LEVEL_PLACED);
+            if (p->telepipe.get_floor() == get_current_floor()) {
+                TTecLuker::create(p, &p->position, &p->telepipe.pos, TTecLuker::LEVEL_PLACED);
             }
         }
     }
@@ -643,8 +643,8 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
         if (p == 0) {
             return 0;
         }
-        *heading = p->telepipe.state.angle_y;
-        return &p->telepipe.state.pos;
+        *heading = p->telepipe.angle_y;
+        return &p->telepipe.pos;
     }
     return 0;
 }
@@ -671,7 +671,7 @@ void TTecLuker::apply_all_players() {
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            player->telepipe.state.reset();
+            player->telepipe.reset();
         }
         i += 1;
     } while (i < 4);

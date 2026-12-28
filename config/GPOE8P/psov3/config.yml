@@ -1442,7 +1442,7 @@ force_active:
   - reset__16PlayerAppearFadeFv
   - reset__20PlayerAnimationStateFv
   - __ct__18PlayerCameraOffsetFv
-  - __as__29G_CreateInventoryItem_DC_6x2BFR29G_CreateInventoryItem_DC_6x2B
+  - __as__29G_CreateInventoryItem_DC_6x2BFRC29G_CreateInventoryItem_DC_6x2B
   - reset__13PlayerPkStateFv
   - set_unscaled_speed__15PlayerMoveSpeedFf
   - set__18PlayerCameraOffsetFfff
@@ -6280,7 +6280,7 @@ force_active:
   - get_falz_phase__10TObjPlayerFv
   - get_size__21PlayerMotionAramEntryFv
   - get_variant__11TBoss6Type2Fv
-  - get_floor__13TelepipeStateFv
+  - get_floor__14PlayerTelepipeFv
   - prompt_was_accepted__16TCheckMemoryCardFv
   - get_flags__14ShortMailEntryFv
   - stick_enabled__16PlayerPadBindingFv
@@ -8293,7 +8293,7 @@ force_active:
   - obj_lobby_main_class_name
   - obj_particle_lobby_class_name
   - obj_rainbow_lobby_class_name
-  - set_hit_receive_state__10TObjActionFv
+  - set_hit_receive_state__9TObjColliFv
   - obj_stendglass_lobby_class_name
   - obj_suisou_lobby_class_name
   - obj_tree_lobby_class_name
@@ -13729,7 +13729,7 @@ force_active:
   - disconnect_with_message__6TLobbyFi
   - start_burrow__16TObjEneMerillLiaFv
   - reset_state_fields__9TObjEneDDFv
-  - reset__13TelepipeStateFv
+  - reset__14PlayerTelepipeFv
   - reset_view_flags__11TCameraCtrlFv
   - reset_viewport_scissor__11TCameraCtrlFv
   - reset_visual_state__15TBoss3VoloptP02Fv
@@ -15310,7 +15310,7 @@ force_active:
   - technique_contact_query_results
   - technique_menu_category_lists
   - tekker_descriptor_selector_table
-  - telepipe_record_differs__FP13TelepipeStatesP3VecUs
+  - telepipe_record_differs__FP14PlayerTelepipesP3VecUs
   - tenchu_enter__11TBoss4Type2Fv
   - tenchu_idle__11TBoss4Type2Fv
   - tenchu_update__11TBoss4Type2Fv
@@ -16580,7 +16580,7 @@ force_active:
   - write_node_flags__FP10NJS_OBJECT
   - write_quest_data__22TQuestVmDownLoadServerFv
   - write_quest_data_named__22TQuestVmDownLoadServerFv
-  - write_telepipe_record__13TelepipeStateFUssPC3Vecl
+  - write_telepipe_record__14PlayerTelepipeFUssPC3Vecl
   - __ct__22TItemWpnYasumuraShiki2FP7TObjectP9TItemData
   - yasminkov_9000m_eject_casing__22TItemWpnYasuMachineGunFP3Vecl
   - adxt_encode_into_input

@@ -50,6 +50,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -67,34 +68,6 @@ CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
                                                    COLLISION_BODY_INTERACT };
 
 BmlMotionEntry **npc_town_motion_data;
-
-void G_StopAtPosition_6x3E::init() {
-    is_near_enemy = 0;
-    angle = 0;
-    floor = -1;
-    room = -1;
-    pos.z = 0.0f;
-    pos.y = 0.0f;
-    pos.x = 0.0f;
-    subcommand = SUBCMD_6x3E_STOP_AT_POSITION;
-    size = sizeof(G_StopAtPosition_6x3E) / 4;
-}
-
-void G_StopAtPosition_6x3E::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&is_near_enemy);
-    bswap_16((u16 *)&angle);
-    bswap_16((u16 *)&floor);
-    bswap_16((u16 *)&room);
-    bswap_32((u32 *)&pos.x);
-    bswap_32((u32 *)&pos.y);
-    bswap_32((u32 *)&pos.z);
-}
-
-void G_StopAtPosition_6x3E::send() {
-    bswap();
-    send_subcommand(this);
-}
 
 void CursorAction::set_npc_talk() {
     kind = CURSOR_ACTION_NPC_TALK;

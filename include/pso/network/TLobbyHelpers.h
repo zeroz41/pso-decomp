@@ -180,13 +180,13 @@ void disp_data_part2::bswap() {
 }
 
 inline void PlayerTelepipe::bswap() {
-    bswap_16(&state.owner_client_id);
-    bswap_16((u16 *)&state.floor);
-    bswap_32(&state.room_id);
-    bswap_32((u32 *)&state.pos.x);
-    bswap_32((u32 *)&state.pos.y);
-    bswap_32((u32 *)&state.pos.z);
-    bswap_32(&state.angle_y);
+    bswap_16(&owner_client_id);
+    bswap_16((u16 *)&floor);
+    bswap_32(&room_id);
+    bswap_32((u32 *)&pos.x);
+    bswap_32((u32 *)&pos.y);
+    bswap_32((u32 *)&pos.z);
+    bswap_32(&angle_y);
     bswap_32((u32 *)&travel_owner.bits);
 }
 

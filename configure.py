@@ -464,14 +464,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
-    # (TOBJECT_OUT_OF_LINE_HELPERS). TObjPlayerAccessors and TWindowDD_WordSelect are not
+    # (TOBJECT_OUT_OF_LINE_HELPERS). TWindowDD_WordSelect is not
     # deferred, and neither are TQuestListChallenge, TUdpSocket and TAdPlayerLoadGC_MemCard, which inline nothing
     # (see the files built without deferred code generation below).
     "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # TObjPlayerActions: only for the PacketVelocityXZ copy inside the 6x4B and 6x4C packets' operator=.
-    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    # Not deferred, except for the stretch the file turns on with `#pragma defer_codegen on`.
-    "pso/player/TObjPlayerAccessors.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},

@@ -544,9 +544,6 @@ extern int shared_flag;
 
 // Constants the player code shares from its .sdata2 pool.
 extern const char *TObjPlayer_name;
-extern const f32 player_zero;
-extern f32 player_half;
-extern f32 player_one;
 
 // Where a player who leaves the field arrives in the city (TObjPlayer::return_destination).
 enum player_return_destination {
@@ -674,14 +671,11 @@ struct TObjPlayer : public TObjAction {
     // Refills HP and TP after a revive; some field revives give half HP and leave TP.
     void restore_hp_tp();
     void load_action_motions(u16 entity_id);
-    s16 get_ata();
     s16 get_dfp();
     // Fire, dark and light resistance (element_resist 0, 3 and 4).
     s16 get_efr();
     s16 get_edk();
     s16 get_elt();
-    void set_hp_bonus(s16);
-    void set_tp_bonus(s16);
     void update_body_parts(disp_data_part2 *visual);
     void update_body_parts();
     void free_loaded_buffers();
@@ -765,7 +759,7 @@ struct TObjPlayer : public TObjAction {
     PlayerSonarStock sonar_stock;
     PlayerAttackController attack_state; // the attack accuracy/damage-scale block
     PlayerPkState pk_state;
-    PlayerTelepipe telepipe;              // TTecLuker::init_fields, TelepipeState::send_telepipe_packet
+    PlayerTelepipe telepipe;              // TTecLuker::init_fields, PlayerTelepipe::send_telepipe_packet
     PlayerMarkerPosition marker_position; // above the head (calc_marker_position), where the lobby marker is drawn
     FlagWord death_flags;
     CharacterAppearanceFields appearance;
@@ -806,8 +800,6 @@ struct TObjPlayer : public TObjAction {
     // The twelve player slots' characters (create_active_players builds the players from them).
     static PlayerCharDataEntry char_data_array[];
     static void set_shared_count(int count);
-    void set_position(f32 a, f32 b, f32 c);
-    void set_meseta(s32 meseta);
     u16 get_attacker_id();
     void set_attacker_id(u16 id);
     s32 is_local_player();
@@ -837,7 +829,6 @@ struct TObjPlayer : public TObjAction {
     Vec *get_prev_position_ptr();
     static void set_com_card_window(s32 client);
     TItem *get_equipped_weapon(); // equipped_items[EQUIP_SLOT_WEAPON]
-    static TObjPlayer *get_player_data(int index);
     s32 test_action_mask(s32 bits);
     s32 is_walking();
     s32 is_in_death_state();
@@ -851,9 +842,6 @@ struct TObjPlayer : public TObjAction {
     static void init_render_globals();
     // attack_state.get_validated_attack_stage(): the pending stage, 0 when it is not valid.
     s16 get_attack_stage();
-    void set_tp(s16 tp);
-    s32 get_tp_bonus();
-    s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
     // State flag 0x20000. While it is set the player's items stay hidden: TItem::update_owner_visibility
     // hides them, TItemTimerParticle spawns no particle and TItemMag::on_unequip keeps the
@@ -1201,6 +1189,13 @@ struct TObjPlayer : public TObjAction {
     void stop_force_if_alive();
     void update_battle_control_if_unlocked();
     void apply_opposite_gender_motion_list();
+    u8 get_technique_level(s16 technique) const;
+    s16 get_motion_body_type();
+    void send_6x30_level_down();
+    s32 is_selected_palette_channel_active(s32 secondary, s32 row, s32 index);
+    void set_selected_palette_tag_mode(s32 secondary, s32 row, s32 index, action_palette_mode mode);
+    u16 get_selected_palette_tag_mode(s32 secondary, s32 row, s32 index);
+    void set_inventory_item(TPlyInventoryItem *slot, const TPlyInventoryItem *item);
     f32 get_battle_value(u16 client, s16 technique);
     TPlayerLobbyMarker *set_lobby_marker(u8 material);
     s32 are_traps_full();
@@ -1622,14 +1617,6 @@ struct TObjPlayer : public TObjAction {
     void show_sub_status_window(const char *color, const char *name);
     void queue_player_kill();
 };
-
-// TObjAction.cpp holds the game's copy; it and the units built with inlining on define
-// TOBJPLAYER_GET_FLOOR_OUT_OF_LINE and call that copy.
-#ifndef TOBJPLAYER_GET_FLOOR_OUT_OF_LINE
-inline s32 TObjPlayer::get_floor() {
-    return current_floor;
-}
-#endif
 
 s32 is_valid_technique_slot(u8 slot);
 

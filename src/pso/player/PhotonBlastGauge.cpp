@@ -1,5 +1,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"

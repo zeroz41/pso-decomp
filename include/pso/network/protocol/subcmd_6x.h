@@ -35,14 +35,6 @@
 #include "pso/player/BattleRanking.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
 
-// The unit that holds the game's copy and the units built with inlining on define
-// G_CLIENT_ID_HEADER_BSWAP_OUT_OF_LINE and call that copy.
-#ifndef G_CLIENT_ID_HEADER_BSWAP_OUT_OF_LINE
-inline void G_ClientIDHeader::bswap() {
-    bswap_header();
-}
-#endif
-
 // 6x61: Activates the effect of a player's mag. Sent by TItem::send_activate_effect; received by
 // handle_6x61_activate_item_effect. Size checked: its constructor sets the header size to 3 words.
 struct G_ActivateMagEffect_6x61 : G_ClientIDHeader {
@@ -62,7 +54,6 @@ struct G_AddBattleDamageScores_6x8F : G_ClientIDHeader {
     u16 target_entity_id;
     s16 amount;
     void bswap();
-    G_AddBattleDamageScores_6x8F &operator=(G_AddBattleDamageScores_6x8F &src);
     void init();
     void send();
 };
@@ -71,17 +62,13 @@ LAYOUT_ASSERT(G_AddBattleDamageScores_6x8FSize, sizeof(G_AddBattleDamageScores_6
 
 // Body of 6x0C/6x0D: the status effect the sender added or removed.
 // Used by our code; size not checked against a sender yet.
-struct StatusEffectChange : DirectAttackPayload {
-    void bswap();
-};
 
 // 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add; received by
 // handle_6x0C_add_or_remove_status_effect. Size checked: G_AddStatusEffect_6x0C::init sets the
 // header size to 3 words.
 struct G_AddStatusEffect_6x0C : G_ClientIDHeader {
-    struct StatusEffectChange effect;
+    DirectAttackPayload effect;
     void bswap();
-    G_AddStatusEffect_6x0C &operator=(G_AddStatusEffect_6x0C &src);
     void init();
     void send();
 };
@@ -92,9 +79,8 @@ LAYOUT_ASSERT(G_AddStatusEffect_6x0CSize, sizeof(G_AddStatusEffect_6x0C) == 0xC)
 // received by handle_6x0D_remove_status_effect. Size checked: G_RemoveStatusEffect_6x0D::init sets
 // the header size to 3 words.
 struct G_RemoveStatusEffect_6x0D : G_ClientIDHeader {
-    struct StatusEffectChange effect;
+    DirectAttackPayload effect;
     void bswap();
-    G_RemoveStatusEffect_6x0D &operator=(G_RemoveStatusEffect_6x0D &src);
     void init();
     void send();
 };
@@ -106,7 +92,6 @@ LAYOUT_ASSERT(G_RemoveStatusEffect_6x0DSize, sizeof(G_RemoveStatusEffect_6x0D) =
 // checked: the G_AttackFinished_6x46 constructor sets the header size to 12 words.
 struct G_AttackFinished_6x46 : G_ClientIDHeader {
     G_AttackFinished_6x46();
-    G_AttackFinished_6x46 &operator=(G_AttackFinished_6x46 &src);
     // The receive-side swap, as G_ExecutePhotonBlast_6x49::bswap_received.
     void bswap_received();
     // Bytes actually sent: the header, the count and count targets.
@@ -132,7 +117,6 @@ struct G_Attack_6x43 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_Attack_6x43 &operator=(G_Attack_6x43 &src);
 };
 
 LAYOUT_ASSERT(G_Attack_6x43Size, sizeof(G_Attack_6x43) == 0x8);
@@ -146,7 +130,6 @@ struct G_Attack_6x44 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_Attack_6x44 &operator=(G_Attack_6x44 &src);
 };
 
 LAYOUT_ASSERT(G_Attack_6x44Size, sizeof(G_Attack_6x44) == 0x8);
@@ -160,7 +143,6 @@ struct G_Attack_6x45 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_Attack_6x45 &operator=(G_Attack_6x45 &src);
 };
 
 LAYOUT_ASSERT(G_Attack_6x45Size, sizeof(G_Attack_6x45) == 0x8);
@@ -212,7 +194,6 @@ struct G_CastTechniqueComplete_6x48 : G_ClientIDHeader {
     s16 technique_number;
     s16 level;
     void bswap();
-    G_CastTechniqueComplete_6x48 &operator=(G_CastTechniqueComplete_6x48 &src);
     void init();
     void send();
 };
@@ -229,7 +210,6 @@ struct G_ChangePlayerHP_6x2F : G_ClientIDHeader {
     s16 amount;
     u16 client_id;
     void bswap();
-    G_ChangePlayerHP_6x2F &operator=(G_ChangePlayerHP_6x2F &src);
     void init();
     void send();
 };
@@ -312,7 +292,6 @@ LAYOUT_ASSERT(G_ClearTemporaryPhotonBlastStateFlags_6x3BSize,
 // the header size to 6 words.
 struct G_CreateInventoryItem_DC_6x2B : G_ClientIDHeader {
     TItemData item_data;
-    G_CreateInventoryItem_DC_6x2B &operator=(G_CreateInventoryItem_DC_6x2B &src);
     void init();
 };
 
@@ -326,7 +305,6 @@ struct G_CreateInventoryItem_PC_V3_BB_6x2B : G_CreateInventoryItem_DC_6x2B {
     s8 equip_item; // handle_6x2B_create_inventory_item sign-extends it
     u8 unused2[2];
     void bswap();
-    G_CreateInventoryItem_PC_V3_BB_6x2B &operator=(G_CreateInventoryItem_PC_V3_BB_6x2B &src);
     G_CreateInventoryItem_PC_V3_BB_6x2B *init();
     void send();
 };
@@ -341,7 +319,6 @@ struct G_CreateLobbyChair_6xAB : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_CreateLobbyChair_6xAB &operator=(G_CreateLobbyChair_6xAB &src);
     s32 uses_opposite_gender_motions();
     s32 uses_alt_chair();
     void set_opposite_gender_motions();
@@ -379,7 +356,6 @@ struct G_DeleteInventoryItem_6x29 : G_ClientIDHeader {
     u32 item_id;
     u32 amount;
     void bswap();
-    G_DeleteInventoryItem_6x29 &operator=(G_DeleteInventoryItem_6x29 &src);
     void init();
     void send();
 };
@@ -397,7 +373,6 @@ struct G_DeleteMultipleInventoryItems_6xAC : G_ClientIDHeader {
     s32 num_items;
     struct ItemIDList item_ids;
     void bswap();
-    G_DeleteMultipleInventoryItems_6xAC &operator=(G_DeleteMultipleInventoryItems_6xAC &src);
     void init();
 };
 
@@ -531,7 +506,6 @@ struct G_DropItem_6x2A : G_ClientIDHeader {
     u32 item_id;
     Vec pos;
     void bswap();
-    G_DropItem_6x2A &operator=(G_DropItem_6x2A &src);
     void init();
     void send();
 };
@@ -621,7 +595,6 @@ struct G_EquipItem_6x25 : G_ClientIDHeader {
     u32 item_id;
     s32 equip_slot;
     void bswap();
-    G_EquipItem_6x25 &operator=(G_EquipItem_6x25 &src);
     void init();
     void send();
 };
@@ -640,7 +613,6 @@ struct G_FeedMag_6x28 : G_ClientIDHeader {
     u32 mag_item_id;
     u32 fed_item_id;
     void bswap();
-    G_FeedMag_6x28 &operator=(G_FeedMag_6x28 &src);
     void init();
     void send();
 };
@@ -716,7 +688,6 @@ struct G_HitByEnemy_6x4B : G_ClientIDHeader {
     s16 current_hp;
     struct PacketVelocityXZ velocity;
     void bswap();
-    G_HitByEnemy_6x4B &operator=(G_HitByEnemy_6x4B &src);
     void init();
     void send();
 };
@@ -732,7 +703,6 @@ struct G_HitByEnemy_6x4C : G_ClientIDHeader {
     void bswap();
     void init();
     void send();
-    G_HitByEnemy_6x4C &operator=(G_HitByEnemy_6x4C &src);
 };
 
 LAYOUT_ASSERT(G_HitByEnemy_6x4CSize, sizeof(G_HitByEnemy_6x4C) == 0x10);
@@ -786,7 +756,6 @@ struct G_ImposeHold_6x2C : G_ClientIDHeader {
     void bswap();
     void init();
     void send();
-    G_ImposeHold_6x2C &operator=(G_ImposeHold_6x2C &src);
 };
 
 LAYOUT_ASSERT(G_ImposeHold_6x2CSize, sizeof(G_ImposeHold_6x2C) == 0x14);
@@ -796,7 +765,6 @@ LAYOUT_ASSERT(G_ImposeHold_6x2CSize, sizeof(G_ImposeHold_6x2C) == 0x14);
 // 2 words.
 struct G_InterLevelWarp_6x21 : G_ClientIDHeader {
     s32 floor;
-    G_InterLevelWarp_6x21 &operator=(const G_InterLevelWarp_6x21 &src);
     void bswap();
     void init();
     void send();
@@ -858,7 +826,6 @@ struct G_LegacyKillEnemy_6x09 : G_EntityIDHeader {};
 struct G_LevelUpAllTechniques_6x9B : G_ClientIDHeader {
     u8 num_levels;
     char unused[3];
-    G_LevelUpAllTechniques_6x9B &operator=(G_LevelUpAllTechniques_6x9B &src);
     void init();
     void send();
 };
@@ -874,7 +841,6 @@ struct G_LobbyAnimation_6x58 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_LobbyAnimation_6x58 &operator=(G_LobbyAnimation_6x58 &src);
     s32 uses_opposite_gender_motions();
     void set_opposite_gender_motions();
 };
@@ -920,7 +886,6 @@ struct G_MoveToPosition_6x41_6x42 : G_ClientIDHeader {
     struct VectorXZF pos;
     // Clears the position and sets the 6x42 header.
     void init();
-    G_MoveToPosition_6x41_6x42 &operator=(const G_MoveToPosition_6x41_6x42 &src);
     void bswap();
     void send();
 };
@@ -967,7 +932,6 @@ struct G_PhotonBlast_6x37 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_PhotonBlast_6x37 &operator=(G_PhotonBlast_6x37 &src);
 };
 
 LAYOUT_ASSERT(G_PhotonBlast_6x37Size, sizeof(G_PhotonBlast_6x37) == 0x8);
@@ -1004,7 +968,6 @@ struct G_PlaceTrap_6x83 : G_ClientIDHeader {
     s16 trap_type; // trap_kind
     s16 trap_index;
     void bswap();
-    G_PlaceTrap_6x83 &operator=(G_PlaceTrap_6x83 &src);
     void init();
     void send();
 };
@@ -1027,7 +990,6 @@ struct G_PlayerDied_6x4D : G_ClientIDHeader {
     G_PlayerDied_6x4D();
     void bswap();
     void send();
-    G_PlayerDied_6x4D &operator=(G_PlayerDied_6x4D &src);
 };
 
 LAYOUT_ASSERT(G_PlayerDied_6x4DSize, sizeof(G_PlayerDied_6x4D) == 0x8);
@@ -1038,7 +1000,6 @@ LAYOUT_ASSERT(G_PlayerDied_6x4DSize, sizeof(G_PlayerDied_6x4D) == 0x8);
 struct G_PlayerRevivable_6x4E : G_ClientIDHeader {
     void init();
     void send();
-    G_PlayerRevivable_6x4E &operator=(const G_PlayerRevivable_6x4E &src);
 };
 
 LAYOUT_ASSERT(G_PlayerRevivable_6x4ESize, sizeof(G_PlayerRevivable_6x4E) == 0x4);
@@ -1049,7 +1010,6 @@ LAYOUT_ASSERT(G_PlayerRevivable_6x4ESize, sizeof(G_PlayerRevivable_6x4E) == 0x4)
 struct G_PlayerRevived_6x4F : G_ClientIDHeader {
     void init();
     void send();
-    G_PlayerRevived_6x4F &operator=(const G_PlayerRevived_6x4F &src);
 };
 
 LAYOUT_ASSERT(G_PlayerRevived_6x4FSize, sizeof(G_PlayerRevived_6x4F) == 0x4);
@@ -1088,7 +1048,6 @@ struct G_RevivePlayer_6x33 : G_ClientIDHeader {
     u16 client_id2;
     s16 unused;
     void bswap();
-    G_RevivePlayer_6x33 &operator=(G_RevivePlayer_6x33 &src);
     void init();
     void send();
 };
@@ -1130,7 +1089,6 @@ struct G_SetAnimationState_6x52 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_SetAnimationState_6x52 &operator=(G_SetAnimationState_6x52 &src);
 };
 
 LAYOUT_ASSERT(G_SetAnimationState_6x52Size, sizeof(G_SetAnimationState_6x52) == 0xC);
@@ -1144,7 +1102,6 @@ struct G_SetAnimationState_6xAE : G_ClientIDHeader {
     u32 player_flags;
     f32 animation_timer;
     void bswap();
-    G_SetAnimationState_6xAE &operator=(G_SetAnimationState_6xAE &src);
     void init();
     void send_to(u32 client);
 };
@@ -1271,7 +1228,6 @@ struct G_SetKillerEntityID_6x89 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_SetKillerEntityID_6x89 &operator=(G_SetKillerEntityID_6x89 &src);
 };
 
 LAYOUT_ASSERT(G_SetKillerEntityID_6x89Size, sizeof(G_SetKillerEntityID_6x89) == 0x8);
@@ -1282,7 +1238,6 @@ struct G_SetOrClearPlayerFlags_6x2E : G_ClientIDHeader {
     u32 and_mask;
     u32 or_mask;
     void bswap();
-    G_SetOrClearPlayerFlags_6x2E &operator=(G_SetOrClearPlayerFlags_6x2E &src);
     void init();
 };
 
@@ -1326,7 +1281,6 @@ LAYOUT_ASSERT(G_SetPlayerAngle_6x51Size, sizeof(G_SetPlayerAngle_6x51) == 0x8);
 struct G_SetPlayerBattleTeam_6x90 : G_ClientIDHeader {
     u32 team_number;
     void bswap();
-    G_SetPlayerBattleTeam_6x90 &operator=(G_SetPlayerBattleTeam_6x90 &src);
     void init();
 };
 
@@ -1337,7 +1291,6 @@ LAYOUT_ASSERT(G_SetPlayerBattleTeam_6x90Size, sizeof(G_SetPlayerBattleTeam_6x90)
 // 2 words.
 struct G_SetPlayerFloor_6x1F : G_ClientIDHeader {
     s32 floor;
-    G_SetPlayerFloor_6x1F &operator=(const G_SetPlayerFloor_6x1F &src);
     void bswap();
     void init();
     void send();
@@ -1354,7 +1307,6 @@ struct G_SetPlayerPositionAndAngle_6x56 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_SetPlayerPositionAndAngle_6x56 &operator=(G_SetPlayerPositionAndAngle_6x56 &src);
 };
 
 LAYOUT_ASSERT(G_SetPlayerPositionAndAngle_6x56Size, sizeof(G_SetPlayerPositionAndAngle_6x56) == 0x14);
@@ -1386,7 +1338,6 @@ struct G_SetPosition_6x20 : G_ClientIDHeader {
     Vec pos;
     u32 angle_y;
     void bswap();
-    G_SetPosition_6x20 &operator=(G_SetPosition_6x20 &src);
     void init();
     void send();
 };
@@ -1405,7 +1356,6 @@ struct G_SetPosition_6x3F : G_ClientIDHeader {
     void send();
     void bswap();
     void init();
-    G_SetPosition_6x3F &operator=(G_SetPosition_6x3F &src);
 };
 
 LAYOUT_ASSERT(G_SetPosition_6x3FSize, sizeof(G_SetPosition_6x3F) == 0x18);
@@ -1443,7 +1393,6 @@ struct G_SetTechniqueLevelOverride_6x8D : G_ClientIDHeader {
     u8 unused1;
     s16 unused2;
     void bswap();
-    G_SetTechniqueLevelOverride_6x8D &operator=(G_SetTechniqueLevelOverride_6x8D &src);
     void init();
     void send();
 };
@@ -1468,7 +1417,6 @@ LAYOUT_ASSERT(G_SetTelepipeState_6x68Size, sizeof(G_SetTelepipeState_6x68) == 0x
 struct G_ShieldAttack_6x4A : G_ClientIDHeader {
     void init();
     void send();
-    G_ShieldAttack_6x4A &operator=(const G_ShieldAttack_6x4A &src);
 };
 
 LAYOUT_ASSERT(G_ShieldAttack_6x4ASize, sizeof(G_ShieldAttack_6x4A) == 0x4);
@@ -1569,7 +1517,6 @@ struct G_StopAtPosition_6x3E : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_StopAtPosition_6x3E &operator=(G_StopAtPosition_6x3E &src);
 };
 
 LAYOUT_ASSERT(G_StopAtPosition_6x3ESize, sizeof(G_StopAtPosition_6x3E) == 0x18);
@@ -1582,7 +1529,6 @@ struct G_SwitchInteraction_6x50 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_SwitchInteraction_6x50 &operator=(const G_SwitchInteraction_6x50 &src);
 };
 
 LAYOUT_ASSERT(G_SwitchInteraction_6x50Size, sizeof(G_SwitchInteraction_6x50) == 0x8);
@@ -1665,7 +1611,6 @@ struct G_TeleportPlayer_6x24 : G_ClientIDHeader {
     u32 angle_y;
     Vec pos;
     void bswap();
-    G_TeleportPlayer_6x24 &operator=(G_TeleportPlayer_6x24 &src);
     void init();
     void send();
 };
@@ -1696,7 +1641,6 @@ struct G_TurnLobbyChair_6xAF : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_TurnLobbyChair_6xAF &operator=(const G_TurnLobbyChair_6xAF &src);
 };
 
 LAYOUT_ASSERT(G_TurnLobbyChair_6xAFSize, sizeof(G_TurnLobbyChair_6xAF) == 0x8);
@@ -1709,7 +1653,6 @@ struct G_MoveLobbyChair_6xB0 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_MoveLobbyChair_6xB0 &operator=(const G_MoveLobbyChair_6xB0 &src);
 };
 
 LAYOUT_ASSERT(G_MoveLobbyChair_6xB0Size, sizeof(G_MoveLobbyChair_6xB0) == 0x8);
@@ -1748,7 +1691,6 @@ struct G_Unknown_6x36 {
 struct G_EnterFreezeState_6x53 : G_ClientIDHeader {
     void init();
     void send();
-    G_EnterFreezeState_6x53 &operator=(const G_EnterFreezeState_6x53 &src);
 };
 
 LAYOUT_ASSERT(G_EnterFreezeState_6x53Size, sizeof(G_EnterFreezeState_6x53) == 0x4);
@@ -1764,7 +1706,6 @@ struct G_Unknown_6x54 {
 struct G_EnterOffFloorState_6x57 : G_ClientIDHeader {
     void init();
     void send();
-    G_EnterOffFloorState_6x57 &operator=(const G_EnterOffFloorState_6x57 &src);
 };
 
 LAYOUT_ASSERT(G_EnterOffFloorState_6x57Size, sizeof(G_EnterOffFloorState_6x57) == 0x4);
@@ -1842,7 +1783,6 @@ LAYOUT_ASSERT(G_UpdateQuestFlag_V3_BB_6x75Size, sizeof(G_UpdateQuestFlag_V3_BB_6
 struct G_UseItem_6x27 : G_ClientIDHeader {
     u32 item_id;
     void bswap();
-    G_UseItem_6x27 &operator=(G_UseItem_6x27 &src);
     void init();
     void send();
 };
@@ -1897,7 +1837,6 @@ struct G_WalkToPosition_6x40 : G_ClientIDHeader {
     u32 flags;
     // Clears the packet and sets its header (subcommand 0x40, size 4).
     void init();
-    G_WalkToPosition_6x40 &operator=(G_WalkToPosition_6x40 &src);
     void bswap();
     void send();
 };
@@ -1922,5 +1861,8 @@ LAYOUT_ASSERT(G_WalkToPosition_6x40Size, sizeof(G_WalkToPosition_6x40) == 0x10);
 // 6x99: handled by handle_6x99 (ignored); no known layout.
 // 6xA7: handled by handle_6xA7 (ignored); no known layout.
 // 6xB1: handled by handle_6xB1 (ignored); no known layout.
+
+#include "pso/system/byteswap.h"
+#include "pso/object/base/EntityId.h"
 
 #endif

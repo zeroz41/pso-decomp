@@ -9,7 +9,6 @@ struct PlayerPkState {
     s32 enabled;
     s32 team;
 
-    PlayerPkState &operator=(PlayerPkState &src);
     s32 get_team();
     s32 is_enabled();
     void set_team(s32 id);
@@ -21,5 +20,9 @@ struct PlayerPkState {
 };
 
 LAYOUT_ASSERT(PlayerPkState_size, sizeof(PlayerPkState) == 0x8);
+
+inline s32 PlayerPkState::is_enabled() {
+    return enabled;
+}
 
 #endif

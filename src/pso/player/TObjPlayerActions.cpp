@@ -1,6 +1,3 @@
-#define TOBJPLAYER_GET_FLOOR_OUT_OF_LINE
-#define G_CLIENT_ID_HEADER_BSWAP_OUT_OF_LINE
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/player/PlayerClassStats.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/player/WeaponSpecialEffects.h"
@@ -91,1243 +88,156 @@ const f64 freeze_escape_timer_scale = 0.1;
 const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 }
 
-void PlayerHandParticles::emit_heavy_attack_particles(u16 target_id) {
-    emit_effect_on_entity(target_id, 187);
-    emit_effect_on_entity(target_id, 439);
-}
-
-void PlayerFollowParticles::request_heavy_attack_particles() {
-    hands.emit_heavy_attack_particles(owner_id);
-}
-
-s32 PlayerAttackController::get_recovery_timer() {
-    return recovery_timer;
-}
-
-void PlayerAttackController::set_recovery_timer(s32 frames) {
-    recovery_timer = frames;
-}
-
-void PlayerAttackController::increment_hit_count() {
-    hit_count++;
-}
-
-void PlayerAttackController::end_swing() {
-    ((FlagWord *)&flags)->set(1);
-}
-
-void PlayerAttackController::set_lockon_targets(CapturedTargetList *src) {
-    copy_attack_targets((u32 *)&lockon_targets, (u32 *)src);
-}
-
-f32 PlayerAttackController::calc_attack_accuracy_scale(s32 kind) {
-    return attack_type_accuracy_scales[kind] * attack_combo_accuracy_multipliers[get_validated_attack_stage()];
-}
-
-FlagWord *PlayerAttackController::get_flags() {
-    return &flags;
-}
-
-void PlayerAttackController::set_queued_kind(s16 kind) {
-    queued_kind = kind;
-}
-
-f32 PlayerAttackController::get_attack_speed() {
-    return attack_speed;
-}
-
-void PlayerTechniqueState::set_tech_override(u8 v) {
-    level_override = v;
-}
-
-PhotonBlastTarget *PlayerTechniqueState::get_technique_data() {
-    return targets;
-}
-
-void PlayerTechniqueState::set_charge_step(f32 step) {
-    charge_step = step;
-}
-
-f32 PlayerTechniqueState::get_charge_step() {
-    return charge_step;
-}
-
-void PlayerTechniqueState::decrement_state() {
-    state--;
-}
-
-s32 PlayerTechniqueState::test_flag_2() {
-    return flags.test_flags_any(2);
-}
-
-void PlayerTechniqueState::set_level(u8 v) {
-    level = v;
-}
-
-void PlayerTechniqueState::set_technique_state(s32 v) {
-    state = v;
-}
-
-void CapturedTargetList::bswap_for_send() {
-    s32 i;
-    for (i = 0; i < count; i++) {
-        entries[i].bswap();
-    }
-    bswap_32((u32 *)&count);
-}
-
-G_AttackFinished_6x46 &G_AttackFinished_6x46::operator=(G_AttackFinished_6x46 &src) {
-    G_ClientIDHeader::operator=(src);
-    __memcpy(&targets, &src.targets, sizeof(targets));
-    return *this;
-}
-
-void CapturedTarget::bswap() {
-    bswap_16(&uid);
-    bswap_16((u16 *)&collider_index);
-}
-
-void CapturedTargetList::bswap_received() {
-    s32 i;
-    bswap_32((u32 *)&count);
-    for (i = 0; i < count; i++) {
-        entries[i].bswap();
-    }
-}
-
-int TPlyDispConfig::is_secondary_bank_empty(s32 bank) {
-    return m_secondary_palette.is_bank_empty(bank);
-}
-
-PhotonBlastRequest *PhotonBlastRegistry::get_element(s32 index) {
-    return &slots[index];
-}
-
-f32 PhotonBlastGauge::get_dist() {
-    return complete_threshold;
-}
-
-void PhotonBlastGauge::start_photon_blast_action() {
-    ((FlagWord *)&flags)->set(4);
-}
-
-void PhotonBlastGauge::set_charge(f32 v) {
-    charge = v;
-}
-
-PhotonBlastTarget *PhotonBlastGauge::get_target(s32 i) {
-    return &targets[i];
-}
-
-void PhotonBlastGauge::set_countdown(s32 v) {
-    countdown = v;
-}
-
-void PhotonBlastGauge::set_frame_step(f32 v) {
-    frame_step = v;
-}
-
-f32 PhotonBlastGauge::get_frame_step() {
-    return frame_step;
-}
-
-void PhotonBlastGauge::decrement_countdown() {
-    countdown--;
-}
-
-s32 PhotonBlastGauge::get_countdown() {
-    return countdown;
-}
-
-void PhotonBlastGauge::set_complete_threshold(f32 threshold) {
-    complete_threshold = threshold;
-}
-
-int PhotonBlastGauge::is_blast_launched() {
-    return flags.test_flags_any(8);
-}
-
-int PhotonBlastGauge::check_flag_clear() {
-    return flags.test_flags_any(1) == 0;
-}
-
-void PhotonBlastGauge::check_photon_blast_flag() {
-    ((FlagWord *)&flags)->set(8);
-}
-
-void PhotonBlastGauge::trigger_photon_blast() {
-    ((FlagWord *)&flags)->clear(4);
-}
-
-void PhotonBlastGauge::clear_photon_blast_state() {
-    ((FlagWord *)&flags)->clear(0x3E);
-}
-
-G_MoveToPosition_6x41_6x42 &G_MoveToPosition_6x41_6x42::operator=(const G_MoveToPosition_6x41_6x42 &src) {
-    G_ClientIDHeader::operator=(src);
-    __memcpy(&pos, &src.pos, sizeof(pos));
-    return *this;
-}
-
-G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
-    G_ClientIDHeader::operator=(src);
-    angle = src.angle;
-    current_hp = src.current_hp;
-    velocity = src.velocity;
-    return *this;
-}
-
-void PacketVelocityXZ::bswap() {
-    bswap_32((u32 *)&xz[0]);
-    bswap_32((u32 *)&xz[1]);
-}
-
-G_PlayerDied_6x4D &G_PlayerDied_6x4D::operator=(G_PlayerDied_6x4D &src) {
-    G_ClientIDHeader::operator=(src);
-    death_flags.bits = src.death_flags.bits;
-    return *this;
-}
-
-void FlagWord::bswap() {
-    bswap_32((u32 *)&bits);
-}
-
-ControllerInputContext *PlayerPadBinding::get_controller() {
-    return controller;
-}
-
-s32 PlayerMoveSpeed::get_run_counter() {
-    return run_counter;
-}
-
-void PlayerMoveSpeed::increment_run_counter() {
-    run_counter++;
-}
-
-f32 PlayerMoveSpeed::get_unscaled_speed() {
-    return unscaled_speed;
-}
-
-void PlayerDeathSink::add_progress(f32 step) {
-    progress += step;
-    if (progress > 1.0f) {
-        progress = 1.0f;
-    }
-}
-
-s16 PlayerAnimationState::get_state() {
-    return state;
-}
-
-s16 PlayerAnimationState::get_animation() {
-    return animation;
-}
-
-s32 PlayerAnimationState::get_angle() {
-    return angle;
-}
-
-int TPlyMotionCtrl::get_idle_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_slow_walk_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_walk_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_stand_up_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f5_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f6_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f7_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f8_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f9_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f10_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f11_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f12_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_lock_on_idle_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_6_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_7_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_8_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_9_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_0_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_h_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_b_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_o_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_n_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_q_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_j_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_r_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_k_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_w_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_s_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_t_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_c_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_d_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_f_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_g_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_y_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_p_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_a_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_e_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_z_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_x_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_v_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_l_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_1_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_2_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_3_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_key_4_action() {
-    return -1;
-}
-
-int get_no_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_chair_sit_action() {
-    return -1;
-}
-
-int TPlyMotionCtrl::get_alt_chair_sit_action() {
-    return -1;
-}
-
-void TObjPlayer::set_action_flag() {
-    this->motion_flags |= MOTION_KEEP_FRAME;
-}
-
-int TObjPlayer::is_motion_paused() {
-    return (this->motion_flags & MOTION_PAUSED) != 0;
-}
-
-void TObjPlayer::set_override_blend_speed(f32 value) {
-    this->override_blend_speed = value;
-    set_motion_flags(MOTION_OVERRIDE_BLEND_SPEED);
-}
-
-f32 TObjPlayer::get_action_rate_entry() {
-    return action_table[requested_action].speed;
-}
-
-void TObjMotion::resume_motion() {
-    this->motion_flags &= ~MOTION_PAUSED;
-}
-
-void TObjMotion::pause_motion() {
-    this->motion_flags |= MOTION_PAUSED;
-}
-
-void TObjMotion::set_frame(f32 frame) {
-    this->frame = frame;
-}
-
-G_StopAtPosition_6x3E &G_StopAtPosition_6x3E::operator=(G_StopAtPosition_6x3E &src) {
-    G_ClientIDHeader::operator=(src);
-    is_near_enemy = src.is_near_enemy;
-    angle = src.angle;
-    floor = src.floor;
-    room = src.room;
-    __memcpy(&pos, &src.pos, sizeof(Vec));
-    return *this;
-}
-
-G_SetPosition_6x3F &G_SetPosition_6x3F::operator=(G_SetPosition_6x3F &src) {
-    G_ClientIDHeader::operator=(src);
-    is_near_enemy = src.is_near_enemy;
-    angle = src.angle;
-    floor = src.floor;
-    room = src.room;
-    __memcpy(&pos, &src.pos, sizeof(Vec));
-    return *this;
-}
-
-G_WalkToPosition_6x40 &G_WalkToPosition_6x40::operator=(G_WalkToPosition_6x40 &src) {
-    G_ClientIDHeader::operator=(src);
-    __memcpy(&pos, &src.pos, sizeof(pos));
-    flags = src.flags;
-    return *this;
-}
-
-G_Attack_6x43 &G_Attack_6x43::operator=(G_Attack_6x43 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    action_type = src.action_type;
-    return *this;
-}
-
-u8 G_AttackFinished_6x46::get_size() {
-    return sizeof(G_AttackFinished_6x46) - (10 - targets.get_captured_target_count()) * sizeof(CapturedTarget);
-}
-
-void G_AttackFinished_6x46::bswap_for_send() {
-    bswap_header();
-    targets.bswap_for_send();
-}
-
-void G_AttackFinished_6x46::send() {
-    size = (get_size() >> 2) & 0x3F;
-    bswap_for_send();
-    send_subcommand(this);
-}
-
-G_AttackFinished_6x46::G_AttackFinished_6x46() {
-    subcommand = SUBCMD_6x46_ATTACK_FINISHED;
-    size = sizeof(G_AttackFinished_6x46) / 4;
-}
-
-void G_AttackFinished_6x46::bswap_received() {
-    bswap_header();
-    targets.bswap_received();
-}
-
-G_Attack_6x44 &G_Attack_6x44::operator=(G_Attack_6x44 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    action_type = src.action_type;
-    return *this;
-}
-
-G_Attack_6x45 &G_Attack_6x45::operator=(G_Attack_6x45 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    action_type = src.action_type;
-    return *this;
-}
-
-void G_SetTechniqueLevelOverride_6x8D::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetTechniqueLevelOverride_6x8D::init() {
-    unused2 = 0;
-    unused1 = 0;
-    level_upgrade = 0;
-    subcommand = SUBCMD_6x8D_SET_TECHNIQUE_LEVEL_OVERRIDE;
-    size = 2;
-}
-
-G_SetTechniqueLevelOverride_6x8D &G_SetTechniqueLevelOverride_6x8D::operator=(G_SetTechniqueLevelOverride_6x8D &src) {
-    G_ClientIDHeader::operator=(src);
-    level_upgrade = src.level_upgrade;
-    unused1 = src.unused1;
-    unused2 = src.unused2;
-    return *this;
-}
-
-void G_SetTechniqueLevelOverride_6x8D::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&unused2);
-}
-
-G_CastTechnique_6x47 &G_CastTechnique_6x47::operator=(const G_CastTechnique_6x47 &src) {
-    G_ClientIDHeader::operator=(src);
-    __memcpy(&params, &src.params, sizeof(params));
-    __memcpy(targets, src.targets, sizeof(targets));
-    return *this;
-}
-
-void G_CastTechniqueComplete_6x48::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_CastTechniqueComplete_6x48::init() {
-    level = 0;
-    technique_number = 0;
-    subcommand = SUBCMD_6x48_CAST_TECHNIQUE_COMPLETE;
-    size = 2;
-}
-
-G_CastTechniqueComplete_6x48 &G_CastTechniqueComplete_6x48::operator=(G_CastTechniqueComplete_6x48 &src) {
-    G_ClientIDHeader::operator=(src);
-    technique_number = src.technique_number;
-    level = src.level;
-    return *this;
-}
-
-void G_CastTechniqueComplete_6x48::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&technique_number);
-    bswap_16((u16 *)&level);
-}
-
-void G_RevivePlayer_6x33::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_RevivePlayer_6x33::init() {
-    client_id2 = NO_ENTITY_ID;
-    unused = 0;
-    subcommand = SUBCMD_6x33_REVIVE_PLAYER;
-    size = 2;
-}
-
-G_RevivePlayer_6x33 &G_RevivePlayer_6x33::operator=(G_RevivePlayer_6x33 &src) {
-    G_ClientIDHeader::operator=(src);
-    client_id2 = src.client_id2;
-    unused = src.unused;
-    return *this;
-}
-
-void G_RevivePlayer_6x33::bswap() {
-    bswap_header();
-    bswap_16(&client_id2);
-    bswap_16((u16 *)&unused);
-}
-
-u8 G_ExecutePhotonBlast_6x49::get_size() {
-    return sizeof(G_ExecutePhotonBlast_6x49) - (10 - params.target_count) * sizeof(PhotonBlastTarget);
-}
-
-void G_ExecutePhotonBlast_6x49::bswap_for_send() {
-    s32 i;
-    bswap_header();
-    for (i = 0; i < params.target_count; i++) {
-        targets[i].bswap();
-    }
-    params.bswap();
-}
-
-void G_ExecutePhotonBlast_6x49::send() {
-    size = (get_size() >> 2) & 0x3F;
-    bswap_for_send();
-    send_subcommand(this);
-}
-
-G_ExecutePhotonBlastParams_6x49::G_ExecutePhotonBlastParams_6x49() {
-    unused2 = 0;
-    pb_meter_value = 0;
-    target_count = 0;
-    unused1 = 0;
-    photon_blast = 0;
-}
-
-G_ExecutePhotonBlast_6x49::G_ExecutePhotonBlast_6x49() {
-    subcommand = SUBCMD_6x49_EXECUTE_PHOTON_BLAST;
-    size = sizeof(G_ExecutePhotonBlast_6x49) / 4;
-}
-
-G_ExecutePhotonBlast_6x49 &G_ExecutePhotonBlast_6x49::operator=(G_ExecutePhotonBlast_6x49 &src) {
-    G_ClientIDHeader::operator=(src);
-    __memcpy(&params, &src.params, sizeof(params));
-    __memcpy(targets, src.targets, sizeof(targets));
-    return *this;
-}
-
-void G_ExecutePhotonBlastParams_6x49::bswap() {
-    bswap_16((u16 *)&target_count);
-    bswap_16((u16 *)&pb_meter_value);
-    bswap_16((u16 *)&unused2);
-}
-
-void G_ExecutePhotonBlast_6x49::bswap_received() {
-    s32 i;
-    bswap_header();
-    params.bswap();
-    for (i = 0; i < params.target_count; i++) {
-        targets[i].bswap();
-    }
-}
-
-void G_PhotonBlast_6x37::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_PhotonBlast_6x37::init() {
-    amount = 0;
-    unused = 0;
-    subcommand = SUBCMD_6x37_PHOTON_BLAST;
-    size = 2;
-}
-
-G_PhotonBlast_6x37 &G_PhotonBlast_6x37::operator=(G_PhotonBlast_6x37 &src) {
-    G_ClientIDHeader::operator=(src);
-    amount = src.amount;
-    unused = src.unused;
-    return *this;
-}
-
-void G_PhotonBlast_6x37::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&amount);
-    bswap_16((u16 *)&unused);
-}
-
-void G_ShieldAttack_6x4A::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_ShieldAttack_6x4A::init() {
-    subcommand = SUBCMD_6x4A_SHIELD_ATTACK;
-    size = 1;
-}
-
-void G_SwitchInteraction_6x50::send() {
-    bswap();
-    broadcast_subcommand(this);
-}
-
-void G_SwitchInteraction_6x50::init() {
-    angle_y = 0;
-    subcommand = SUBCMD_6x50_SWITCH_INTERACTION;
-    size = 2;
-}
-
-G_SwitchInteraction_6x50 &G_SwitchInteraction_6x50::operator=(const G_SwitchInteraction_6x50 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    return *this;
-}
-
-void G_SwitchInteraction_6x50::bswap() {
-    bswap_header();
-    bswap_32(&angle_y);
-}
-
-void G_SetPlayerAngle_6x51::send() {
-    bswap();
-    broadcast_subcommand(this);
-}
-
-void G_SetPlayerAngle_6x51::init() {
-    angle_y = 0;
-    subcommand = SUBCMD_6x51_SET_PLAYER_ANGLE;
-    size = 2;
-}
-
-void G_SetPlayerAngle_6x51::bswap() {
-    bswap_header();
-    bswap_32(&angle_y);
-}
-
-void G_HitByEnemy_6x4B::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_HitByEnemy_6x4B::init() {
-    current_hp = 0;
-    angle = 0;
-    velocity.xz[1] = 0.0f;
-    velocity.xz[0] = 0.0f;
-    subcommand = SUBCMD_6x4B_HIT_BY_ENEMY;
-    size = 4;
-}
-
-G_HitByEnemy_6x4B &G_HitByEnemy_6x4B::operator=(G_HitByEnemy_6x4B &src) {
-    G_ClientIDHeader::operator=(src);
-    angle = src.angle;
-    current_hp = src.current_hp;
-    velocity = src.velocity;
-    return *this;
-}
-
-void G_HitByEnemy_6x4B::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&angle);
-    bswap_16((u16 *)&current_hp);
-    velocity.bswap();
-}
-
-void G_HitByEnemy_6x4C::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_HitByEnemy_6x4C::init() {
-    current_hp = 0;
-    angle = 0;
-    velocity.xz[1] = 0.0f;
-    velocity.xz[0] = 0.0f;
-    subcommand = SUBCMD_6x4C_HIT_BY_ENEMY;
-    size = 4;
-}
-
-void G_HitByEnemy_6x4C::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&angle);
-    bswap_16((u16 *)&current_hp);
-    velocity.bswap();
-}
-
-void G_SetKillerEntityID_6x89::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_PlayerDied_6x4D::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-G_PlayerDied_6x4D::G_PlayerDied_6x4D() {
-    death_flags.reset();
-    subcommand = SUBCMD_6x4D_PLAYER_DIED;
-    size = 2;
-}
-
-void G_PlayerDied_6x4D::bswap() {
-    bswap_header();
-    death_flags.bswap();
-}
-
-void G_PlayerRevivable_6x4E::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_PlayerRevivable_6x4E::init() {
-    subcommand = SUBCMD_6x4E_PLAYER_REVIVABLE;
-    size = 1;
-}
-
-void G_SetKillerEntityID_6x89::init() {
-    killer_entity_id = NO_ENTITY_ID;
-    unused = 0;
-    subcommand = SUBCMD_6x89_SET_KILLER_ENTITY_ID;
-    size = 2;
-}
-
-G_SetKillerEntityID_6x89 &G_SetKillerEntityID_6x89::operator=(G_SetKillerEntityID_6x89 &src) {
-    G_ClientIDHeader::operator=(src);
-    killer_entity_id = src.killer_entity_id;
-    unused = src.unused;
-    return *this;
-}
-
-void G_SetKillerEntityID_6x89::bswap() {
-    bswap_header();
-    bswap_16(&killer_entity_id);
-    bswap_16((u16 *)&unused);
-}
-
-void G_PlayerRevived_6x4F::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_PlayerRevived_6x4F::init() {
-    subcommand = SUBCMD_6x4F_PLAYER_REVIVED;
-    size = 1;
-}
-
-void G_SetAnimationState_6x52::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetAnimationState_6x52::init() {
-    animation = 0;
-    state = 0;
-    angle = 0;
-    subcommand = SUBCMD_6x52_SET_ANIMATION_STATE;
-    size = 3;
-}
-
-G_SetAnimationState_6x52 &G_SetAnimationState_6x52::operator=(G_SetAnimationState_6x52 &src) {
-    G_ClientIDHeader::operator=(src);
-    animation = src.animation;
-    state = src.state;
-    angle = src.angle;
-    return *this;
-}
-
-void G_SetAnimationState_6x52::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&animation);
-    bswap_16((u16 *)&state);
-    bswap_32((u32 *)&angle);
-}
-
-void G_EnterFreezeState_6x53::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_EnterFreezeState_6x53::init() {
-    subcommand = SUBCMD_6x53_ENTER_FREEZE_STATE;
-    size = 1;
-}
-
-void G_IntraMapWarp_6x55::init() {
-    angle_y = 0;
-    from_pos.z = 0.0f;
-    from_pos.y = 0.0f;
-    from_pos.x = 0.0f;
-    pos.z = 0.0f;
-    pos.y = 0.0f;
-    pos.x = 0.0f;
-    subcommand = SUBCMD_6x55_INTRA_MAP_WARP;
-    size = 8;
-}
-
-void G_IntraMapWarp_6x55::bswap() {
-    bswap_header();
-    bswap_32((u32 *)&angle_y);
-    bswap_32((u32 *)&from_pos.x);
-    bswap_32((u32 *)&from_pos.y);
-    bswap_32((u32 *)&from_pos.z);
-    bswap_32((u32 *)&pos.x);
-    bswap_32((u32 *)&pos.y);
-    bswap_32((u32 *)&pos.z);
-}
-
-void G_IntraMapWarp_6x55::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetPlayerPositionAndAngle_6x56::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetPlayerPositionAndAngle_6x56::init() {
-    pos.z = 0.0f;
-    pos.y = 0.0f;
-    pos.x = 0.0f;
-    subcommand = SUBCMD_6x56_SET_PLAYER_POSITION_AND_ANGLE;
-    size = 5;
-}
-
-G_SetPlayerPositionAndAngle_6x56 &G_SetPlayerPositionAndAngle_6x56::operator=(G_SetPlayerPositionAndAngle_6x56 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    __memcpy(&pos, &src.pos, sizeof(pos));
-    return *this;
-}
-
-void G_SetPlayerPositionAndAngle_6x56::bswap() {
-    bswap_header();
-    bswap_32(&angle_y);
-    bswap_32((u32 *)&pos.x);
-    bswap_32((u32 *)&pos.y);
-    bswap_32((u32 *)&pos.z);
-}
-
-void G_EnterOffFloorState_6x57::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_EnterOffFloorState_6x57::init() {
-    subcommand = SUBCMD_6x57_ENTER_OFF_FLOOR_STATE;
-    size = 1;
-}
-
-G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOffFloorState_6x57 &src) {
-    G_ClientIDHeader::operator=(src);
-    return *this;
-}
-
-void G_LobbyAnimation_6x58::set_opposite_gender_motions() {
-    flags |= 1;
-}
-
-void G_LobbyAnimation_6x58::send() {
-    bswap();
-    broadcast_subcommand(this);
-}
-
-void G_LobbyAnimation_6x58::init() {
-    animation_number = 0;
-    flags = 0;
-    subcommand = SUBCMD_6x58_LOBBY_ANIMATION;
-    size = 2;
-}
-
-G_LobbyAnimation_6x58 &G_LobbyAnimation_6x58::operator=(G_LobbyAnimation_6x58 &src) {
-    G_ClientIDHeader::operator=(src);
-    animation_number = src.animation_number;
-    flags = src.flags;
-    return *this;
-}
-
-void G_LobbyAnimation_6x58::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&animation_number);
-    bswap_16(&flags);
-}
-
-s32 G_LobbyAnimation_6x58::uses_opposite_gender_motions() {
-    return flags & 1;
-}
-
-void G_MoveLobbyChair_6xB0::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_TurnLobbyChair_6xAF::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_CreateLobbyChair_6xAB::set_alt_chair() {
-    flags |= 2;
-}
-
-void G_CreateLobbyChair_6xAB::set_opposite_gender_motions() {
-    flags |= 1;
-}
-
-void G_CreateLobbyChair_6xAB::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_CreateLobbyChair_6xAB::init() {
-    animation_number = 0;
-    flags = 0;
-    subcommand = SUBCMD_6xAB_CREATE_LOBBY_CHAIR;
-    size = 2;
-}
-
-G_CreateLobbyChair_6xAB &G_CreateLobbyChair_6xAB::operator=(G_CreateLobbyChair_6xAB &src) {
-    G_ClientIDHeader::operator=(src);
-    animation_number = src.animation_number;
-    flags = src.flags;
-    return *this;
-}
-
-void G_CreateLobbyChair_6xAB::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&animation_number);
-    bswap_16(&flags);
-}
-
-s32 G_CreateLobbyChair_6xAB::uses_alt_chair() {
-    return (flags & 0x2) != 0;
-}
-
-s32 G_CreateLobbyChair_6xAB::uses_opposite_gender_motions() {
-    return flags & 1;
-}
-
-void G_TurnLobbyChair_6xAF::init() {
-    angle = 0;
-    subcommand = SUBCMD_6xAF_TURN_LOBBY_CHAIR;
-    size = 2;
-}
-
-G_TurnLobbyChair_6xAF &G_TurnLobbyChair_6xAF::operator=(const G_TurnLobbyChair_6xAF &src) {
-    G_ClientIDHeader::operator=(src);
-    angle = src.angle;
-    return *this;
-}
-
-void G_TurnLobbyChair_6xAF::bswap() {
-    bswap_header();
-    bswap_32(&angle);
-}
-
-void G_MoveLobbyChair_6xB0::init() {
-    angle = 0;
-    subcommand = SUBCMD_6xB0_MOVE_LOBBY_CHAIR;
-    size = 2;
-}
-
-G_MoveLobbyChair_6xB0 &G_MoveLobbyChair_6xB0::operator=(const G_MoveLobbyChair_6xB0 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle = src.angle;
-    return *this;
-}
-
-void G_MoveLobbyChair_6xB0::bswap() {
-    bswap_header();
-    bswap_32(&angle);
-}
-
-s32 PhotonChairSeat::is_delay_6xB0_over() {
-    return delay_6xB0 <= 0;
-}
-
-void PhotonChairSeat::tick_delay_6xB0() {
-    if (--delay_6xB0 < 0) {
-        delay_6xB0 = 0;
-    }
-}
-
-void PhotonChairSeat::start_delay_6xB0() {
-    delay_6xB0 = 8;
-}
-
-s32 PhotonChairSeat::is_delay_6xAF_over() {
-    return delay_6xAF <= 0;
-}
-
-void PhotonChairSeat::tick_delay_6xAF() {
-    if (--delay_6xAF < 0) {
-        delay_6xAF = 0;
-    }
-}
-
-void PhotonChairSeat::start_delay_6xAF() {
-    delay_6xAF = 8;
-}
-
-void PhotonChairSeat::set_animation(s16 v) {
-    animation = v;
-}
-
-s16 PhotonChairSeat::get_animation() {
-    return animation;
-}
-
-s32 PhotonChairSeat::get_target_angle() {
-    return target_angle;
-}
-
-void PhotonChairSeat::set_target_angle(s32 angle) {
-    target_angle = angle;
-}
-
-void PhotonChairSeat::set_move_angle(s32 v) {
-    move_angle = v;
-}
-
-int TObjPlayer::is_android_player() {
-    return (appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
-}
-
-void TObjPlayer::update_player_action_palette(u8 slot) {
-    action_palette_state.set_slot(slot);
-}
-
-void TObjPlayer::set_float_param(s16 value) {
-    this->photon_blast_gauge.set_charge((f32)value);
-}
-
-Vec *PhotonBlastAim::set_position(const Vec *src) {
-    return VecCopy(&position, src);
-}
-
-Vec *PhotonBlastAim::get_position() {
-    return &position;
-}
-
-void TObjPlayer::set_flag_200() {
-    this->state_flags |= 0x200;
-}
-
-void TObjPlayer::clear_flag_200() {
-    this->state_flags &= ~0x200;
-}
-
-void release_control_lock(TObjPlayer *player) {
-    player->clear_flag_200();
-}
-
-short TObjPlayer::get_stand_up_action() {
-    return action_provider->get_stand_up_action();
-}
-
-G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    __memcpy(&from_pos, &src.from_pos, sizeof(Vec));
-    __memcpy(&pos, &src.pos, sizeof(Vec));
-    return *this;
-}
-
-int TObjPlayer::get_flag() {
-    return (this->state_flags & 0x20000000) != 0;
-}
-
-void TObjPlayer::clear_lobby_pose_hold() {
-    this->state_flags &= 0xdfffffff;
-}
-
-void TObjPlayer::set_action_flag_28() {
-    this->state_flags |= 0x10000000;
-}
-
-void TObjPlayer::set_opposite_gender_motions() {
-    this->state_flags |= 0x8000000;
-}
-
-int TObjPlayer::is_action_flag_28() {
-    return (this->state_flags & 0x10000000) != 0;
-}
-
-void TObjPlayer::set_chair_seat_animation(s16 value) {
-    chair_seat.set_animation(value);
-}
-
-int TObjPlayer::uses_opposite_gender_motions() {
-    return (this->state_flags & 0x8000000) != 0;
-}
-
-void TObjPlayer::set_chair_seated() {
-    this->state_flags |= 0x4000000;
-}
-
-int TObjPlayer::create_photon_chair() {
-    return this->chair_seat.create_chair();
-}
-
-short TObjPlayer::start_action18_sub() {
-    return chair_seat.get_animation();
-}
-
-s32 TObjPlayer::get_chair_target_angle() {
-    return chair_seat.get_target_angle();
-}
-
-void TObjPlayer::clear_state_flag() {
-    this->state_flags &= 0xefffffff;
-}
-
-void TObjPlayer::clear_opposite_gender_motions() {
-    this->state_flags &= 0xf7ffffff;
-}
-
-void TObjPlayer::clear_chair_seated() {
-    this->state_flags &= 0xfbffffff;
-}
-
-void TObjPlayer::leave_chair_seat() {
-    this->chair_seat.update();
-}
-
-void TObjPlayer::get_chair_state(s32 value) {
-    chair_seat.set_target_angle(value);
-}
-
-void TObjPlayer::update_lobby_chair(s32 value) {
-    chair_seat.set_move_angle(value);
-}
+#include "pso/map/Episode.h"
+#include "pso/system/save/CardFileInfo.h"
+#include "pso/ui/city/TMedicalCenterMes.h"
+#include "pso/object/TObjRoomId.h"
+#include "pso/player/TPlyInventory.h"
+#include "pso/player/PlayerAttackParams.h"
+#include "pso/player/PlayerCharDataEntry.h"
+#include "pso/player/InventoryItemList.h"
+#include "pso/player/PlayerLevelTable.h"
+#include "pso/player/PlayerSyncRecord.h"
+#include "pso/player/PlayerHoldPacket.h"
+#include "pso/player/LocalClientId.h"
+#include "pso/map/FloorTransition.h"
+#include "pso/player/TPlyOnCountOver.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ChunkModelDraw.h>
+#include "pso/player/PlayerTaskEffects.h"
+#include <stdlib.h>
+#include "pso/system/PadRumble.h"
+#include "pso/render/TFadeBase.h"
+#include "pso/render/reflection.h"
+#include "pso/ui/hud/TRaderMapCore.h"
+#include "pso/ui/city/TShopJudgmentItemWindow.h"
+#include "pso/ui/window/TWindowSubItem.h"
+#include "pso/ui/window/TWindowSubMag.h"
+#include "pso/quest/challenge/TChallenge4PResult.h"
+#include "pso/ui/frontend/TAdPlayerLoadGC.h"
+#include "pso/ui/frontend/TAdRicoRing.h"
+#include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/effect/TEffGuard.h"
+#include "pso/item/mag/TItemMag.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/object/container/TObjContainerBase.h"
+#include "pso/boss/barbaray/TBoss7Crawfish.h"
+#include "pso/ui/font/TFontSmallHelp.h"
+#include <stddef.h>
+#include "pso/player/PlayerRequirementStats.h"
+#include "pso/player/TPlyDispData.h"
+#include "pso/item/TItemData.h"
+#include "pso/ui/charcreate/CharacterAppearance.h"
+#include "pso/boss/darkfalz/TBoss4Type3.h"
+#include "pso/item/armor/TItemProShield.h"
+#include "pso/item/TItemIdCounters.h"
+#include "pso/ui/charcreate/TCharaMaking.h"
+#include "pso/ui/font/TFontPlayerStatusHelp.h"
+#include "pso/object/key/TOKeyMachine01.h"
+#include <ginja/TextureState.h>
+#include "pso/map/CsnQuery.h"
+#include "pso/object/base/CollisionBodySet.h"
+#include "pso/object/trap/TOTrap.h"
+#include "pso/player/PhotonBlastGauge.h"
+#include "pso/item/TItemList.h"
+#include "pso/player/TPlyItem.h"
+#include "pso/object/warp/TObjAreaWarpQuest.h"
+#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/player/PlayerTechniqueStateLevels.h"
+#include "pso/network/client_id.h"
+#include "pso/enemy/BattleParamTables.h"
+#include "pso/boss/volopt/TObjVoloptCage.h"
+#include "pso/render/BlobShadow.h"
+#include "pso/object/base/CollisionActorLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
+#include "pso/render/model_render_state.h"
+#include "pso/map/area/AreaScene.h"
+#include "pso/system/MainPhaseCheck.h"
+#include "pso/system/MainPhaseState.h"
+#include "pso/ui/window/TextBuilder.h"
+#include "pso/player/TObjPlayerSet.h"
+#include "pso/player/TPlayerBattleCtrl4P.h"
+#include "pso/player/TPlyCharData.h"
+#include "pso/render/CameraCapture.h"
+#include <ginja/DebugFont.h>
+#include "pso/player/TBgmVolOfs.h"
+#include "pso/boss/dragon/TBoss1Dragon.h"
+#include <ginja/MatrixVector.h>
+#include "pso/player/PlayerTrapCounts.h"
+#include "pso/network/TPlyJoinLobbyEntry.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/player/TPlayerLobbyMarker.h"
+#include "pso/ui/TLevelSelect.h"
+#include "pso/item/TItemTimerEvent.h"
+#include "pso/player/TPlyMotionCtrlLobby.h"
+#include "pso/player/TPlyMotionCtrlGame.h"
+#include "pso/player/TPlyPhotonChair.h"
+#include "pso/player/TPlyDispConfig.h"
+#include "pso/effect/particle/TPlyFollowParticleCtrl.h"
+#include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
+#include "pso/player/TObjEndingPlayer.h"
+#include "pso/network/LobbyRuleSettings.h"
+#include "pso/quest/BattleRules.h"
+#include "pso/system/memory.h"
+#include "pso/player/TPlayerFootStamp.h"
+#include "pso/ui/window/TWindowSnapShot.h"
+#include "pso/audio/SoundPlayback.h"
+#include "pso/player/TObjPlayerCreate.h"
+#include "pso/object/TObjWaitEntryHairMoveSim.h"
+#include "pso/quest/QuestStoryFlags.h"
+#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/item/Meseta.h"
+#include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/ui/Language.h"
+#include "pso/item/ItemType.h"
+#include "pso/object/collision/TObjBgmColCtrl.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/player/TObjPlayerInline.h"
+#include "pso/player/MaterialUsageInline.h"
+#include "pso/player/TObjPlayerInline2.h"
+#include "pso/system/CxxRuntime.h"
+#include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/ui/window/TWindowSubStatusDisp.h"
+#include "pso/quest/GlobalNewDelete.h"
+#include "pso/player/TPlyPtclObjectLeftHand.h"
+#include "pso/player/TPlyPtclObjectRightHand.h"
+#include "pso/player/PlayerTechniqueState.h"
+#include <string.h>
+#include "pso/network/protocol/packet_classes.h"
+#include "pso/item/InventoryEntryCopy.h"
+#include "pso/enemy/wolf/TObjEneBm5Wolf.h"
+#include "pso/player/PlayerTelepipe.h"
+#include "pso/item/TItemInline.h"
+#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/player/TObjPlayerInline3.h"
+#include "pso/player/PlayerAttackControllerInline.h"
+#include "pso/player/PlayerStateInline.h"
+#include "pso/player/TObjPlayerItemInline.h"
+#include "pso/player/RenderMaterialStateInline.h"
+#include "pso/player/PlayerCharDataEntryInline.h"
+#include "pso/player/PhotonChairSeatInline.h"
+#include "pso/player/TPlyCharDataInline.h"
+#include "pso/player/PendingItemDropInline.h"
+#include "pso/system/TFadeRedInline.h"
+#include "pso/system/data/FlagWordInline.h"
+#include "pso/item/InventoryEntryCopyInline.h"
+#include "pso/player/PlayerLevelTableRowInline.h"
+#include "pso/player/TLockOnCursorInline.h"
+#include "pso/object/base/TObjMotionInline.h"
+#include "pso/player/PlayerPadBindingInline.h"
+#include "pso/player/ActionPaletteInline.h"
+#include "pso/player/PhotonBlastGaugeInline.h"
+#include "pso/player/PlayerPkStateInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/player/TPlyMotionCtrlInline.h"
+#include "pso/player/PlayerFollowParticlesInline.h"
+#include "pso/player/PhotonBlastRegistryInline.h"
+#include "pso/player/PlayerTechniqueStateInline.h"
+#include "pso/player/PlayerTelepipeInline.h"
 
 void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
     switch (state) {
@@ -3678,11 +2588,6 @@ void TObjPlayer::send_6x4A_shield_attack() {
     }
 }
 
-G_ShieldAttack_6x4A &G_ShieldAttack_6x4A::operator=(const G_ShieldAttack_6x4A &src) {
-    G_ClientIDHeader::operator=(src);
-    return *this;
-}
-
 void handle_6x4A_shield_attack(game_subcommand *subcommand) {
     G_ShieldAttack_6x4A *command = static_cast<G_ShieldAttack_6x4A *>(subcommand);
     G_ShieldAttack_6x4A m;
@@ -3870,6 +2775,20 @@ void TObjPlayer::send_6x51_set_player_angle() {
         pkt.entity_id = this->get_entity_id();
         pkt.angle_y = this->rotation.y;
         pkt.send();
+    }
+}
+
+// Made up: the linker dropped this function; it fits the emission order.
+void handle_6x51_set_player_angle(game_subcommand *subcommand) {
+    G_SetPlayerAngle_6x51 *command = static_cast<G_SetPlayerAngle_6x51 *>(subcommand);
+    G_SetPlayerAngle_6x51 pkt;
+    TObjPlayer *player;
+    pkt.init();
+    pkt = *command;
+    pkt.bswap();
+    player = get_player_by_client_id(pkt.entity_id);
+    if (player != NULL) {
+        player->rotation.y = pkt.angle_y;
     }
 }
 
@@ -4402,11 +3321,6 @@ void TObjPlayer::send_6x4E_player_revivable() {
     }
 }
 
-G_PlayerRevivable_6x4E &G_PlayerRevivable_6x4E::operator=(const G_PlayerRevivable_6x4E &src) {
-    G_ClientIDHeader::operator=(src);
-    return *this;
-}
-
 void handle_6x4E_player_revivable(game_subcommand *subcommand) {
     G_PlayerRevivable_6x4E *command = static_cast<G_PlayerRevivable_6x4E *>(subcommand);
     G_PlayerRevivable_6x4E m;
@@ -4572,11 +3486,6 @@ void TObjPlayer::send_6x4F_revived() {
         msg.entity_id = this->get_entity_id();
         msg.send();
     }
-}
-
-G_PlayerRevived_6x4F &G_PlayerRevived_6x4F::operator=(const G_PlayerRevived_6x4F &src) {
-    G_ClientIDHeader::operator=(src);
-    return *this;
 }
 
 void handle_6x4F_player_revived(game_subcommand *subcommand) {
@@ -4847,11 +3756,6 @@ void TObjPlayer::send_name_and_state() {
         b.client_id = this->get_entity_id();
         b.send();
     }
-}
-
-G_EnterFreezeState_6x53 &G_EnterFreezeState_6x53::operator=(const G_EnterFreezeState_6x53 &src) {
-    G_ClientIDHeader::operator=(src);
-    return *this;
 }
 
 void handle_6x53(game_subcommand *subcommand) {
@@ -5657,10 +4561,10 @@ void TObjPlayer::start_action_18() {
 
     this->action_state = PLAYER_ACTION_LOBBY_CHAIR;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
-    if (is_action_flag_28()) {
-        sit_action = action_provider->get_alt_chair_sit_action();
-    } else {
+    if (!is_action_flag_28()) {
         sit_action = action_provider->get_chair_sit_action();
+    } else {
+        sit_action = action_provider->get_alt_chair_sit_action();
     }
     set_chair_seat_animation(sit_action);
     if (uses_opposite_gender_motions() != 0) {

@@ -6,6 +6,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/player/TPlyOnCountOver.h"
 #include "pso/system/data/FlagWord.h"

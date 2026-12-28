@@ -75,6 +75,8 @@ struct CollisionBody {
 
 // *dst = *src, the copy CodeWarrior 1.3.2 generates (TBoss1DragonColli's TU).
 
+struct TObjPlayer;
+
 class TObjColli : public TObjBase {
 public:
     TObjColli(TObject *parent);
@@ -87,7 +89,8 @@ public:
     void set_collision_body_flags(s32, s32);
     void clear_collision_body_flags(s32, u32);
     // actorFlags & flags.
-    s32 test_actor_flags(u32 flags);
+    void set_hit_receive_state();
+    static TObjPlayer *get_player_data(int index);
     s32 access_object_saved_state(QuestObjectEntry *saved_state, s16 load);
     void clear_hit_receive_state();
     // 1 when actor is set and obj_is_hit_receivable(actor) holds.
@@ -177,4 +180,21 @@ void handle_6x0B_update_object_state(game_subcommand *subcommand);
 void free_main_cursor_resources(void);
 void load_main_cursor_resources(void);
 
+inline void TObjColli::interact(u16 client) {
+    this->interactor = client;
+}
+
+inline s32 obj_is_hit_receivable(const TObjColli *target) {
+    return target->hit_receive_state == 1;
+}
+
+extern TObjColli *entity_table[396];
+
+inline TObjPlayer *TObjColli::get_player_data(int index) {
+    return (TObjPlayer *)entity_table[index];
+}
+
+inline void TObjColli::set_hit_receive_state() {
+    hit_receive_state = 1;
+}
 #endif

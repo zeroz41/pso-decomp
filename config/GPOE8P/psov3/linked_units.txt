@@ -1311,7 +1311,6 @@ pso/player/TPlyOnCountOver.cpp
 pso/ui/city/THunterGuildSeqOnlineTask.cpp
 pso/ui/city/JudgeItem.cpp
 pso/weapon/TItemWpnHand.cpp
-pso/player/TObjPlayerAccessors.cpp
 pso/player/TObjPlayerSet.cpp
 pso/object/base/TObjAction.cpp
 pso/boss/derolle/TBoss2BreakUp.cpp
@@ -1380,7 +1379,6 @@ ChunkMaterialState.c
 pso/render/ChunkTextureStripCollector.cpp
 pso/object/city/TObjCityAirCar_Car.cpp
 pso/object/city/CityTrafficTables.cpp
-pso/system/data/FlagWord.cpp
 GinjaModelQueue.c
 lsc/LscStream.cpp
 lsc/LscInit.cpp

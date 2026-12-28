@@ -1,4 +1,3 @@
-#define TOBJPLAYER_GET_FLOOR_OUT_OF_LINE
 #include <ginja/MatrixTransforms.h>
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerSlots.h"
@@ -26,6 +25,7 @@
 
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 #include "pso/player/PlayerSubcommandHandlers.h"
 
 #include "pso/network/TGameProtocol.h"
@@ -46,6 +46,10 @@
 #include "pso/enemy/TObjEnemy.h"
 
 #include "pso/object/base/TObjAction.h"
+#include "pso/item/TItemInline.h"
+#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/system/newton_sqrt.h"
+#include "pso/system/SubtractiveRngInline.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
@@ -142,344 +146,9 @@ const s16 poison_damage_bonus_by_difficulty[DIFFICULTY_COUNT] = { 0, 2, 5, 10 };
 
 // inferred: the zero vector find_nearest_visible_player starts its player-distance vector from
 const Vec nearest_player_zero_vec = { 0.0f, 0.0f, 0.0f };
-
-static const f32 subtractive_rng_ratio_divisor = 65536.0f;
 }
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 s32 is_entity_locally_controlled(u16 id);
-f64 fabs_double(f64 x);
-
-void CsnGroundCandidates::clear() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(this->groups); i++) {
-        this->groups[i] = NULL;
-    }
-}
-
-CsnGroundCandidates::CsnGroundCandidates() {
-    clear();
-}
-
-f32 newton_sqrtf(f32 x) {
-    volatile f32 y;
-    if (x > 0.0f) {
-        f64 guess = __frsqrte(x);
-        guess = newton_sqrt_half * guess * __fnmsub((f64)x, guess * guess, newton_sqrt_three);
-        guess = newton_sqrt_half * guess * __fnmsub((f64)x, guess * guess, newton_sqrt_three);
-        guess = newton_sqrt_half * guess * __fnmsub((f64)x, guess * guess, newton_sqrt_three);
-        y = (f32)((f64)x * guess);
-        return y;
-    }
-    return x;
-}
-
-f64 fabs_double(f64 x) {
-    return __fabs(x);
-}
-
-f32 atan2_float(f32 y, f32 x) {
-    return (f32)atan2((f64)y, (f64)x);
-}
-
-f32 fabs_float(f32 x) {
-    return (f32)fabs_double((f64)x);
-}
-
-s32 PlayerPkState::is_enabled() {
-    return enabled;
-}
-
-u8 TItem::get_item_group() {
-    return this->item_group;
-}
-
-TItem *TObjPlayer::get_equipped_weapon() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_WEAPON);
-}
-
-s32 TObjPlayer::get_player_count() {
-    return lobby_player_count;
-}
-
-s32 TObjPlayer::get_floor() {
-    return this->current_floor;
-}
-
-s32 get_current_floor(void) {
-    return current_floor_index;
-}
-
-f32 SubtractiveRng::next_ratio() {
-    const u32 sample = static_cast<u32>(next());
-    return (f32)(sample >> 16) / *(const f32 *)&subtractive_rng_ratio_divisor;
-}
-
-BOOL is_split_screen(void) {
-    if (split_screen_view_count == 1) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-void G_UpdateEntityStat_6x9A::init() {
-    entity_index = NO_ENTITY_ID;
-    what = 0;
-    amount = 0;
-    subcommand = SUBCMD_6x9A_UPDATE_ENTITY_STAT;
-    size = sizeof(G_UpdateEntityStat_6x9A) / 4;
-}
-
-void G_UpdateEntityStat_6x9A::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void game_subcommand::bswap_header() {
-    bswap_16(&entity_id);
-}
-
-void G_UpdateEntityStat_6x9A::bswap() {
-    bswap_header();
-    bswap_16(&entity_index);
-}
-
-void TObjBase::set_actor_flags(s32 flags) {
-    actorFlags |= flags;
-}
-
-void TObjBase::clear_actor_flags(u32 mask) {
-    actorFlags &= ~mask;
-}
-
-u16 TObjBase::get_entity_id() {
-    return entity_id;
-}
-
-s32 TObjColli::test_actor_flags(u32 mask) {
-    return actorFlags & mask;
-}
-
-void TObjAction::set_hit_receive_state() {
-    hit_receive_state = 1;
-}
-
-TObjPlayer *TObjPlayer::get_player_data(int index) {
-    return static_cast<TObjPlayer *>(entity_table[index]);
-}
-
-s32 obj_is_hit_receivable(const TObjColli *target) {
-    return target->hit_receive_state == 1;
-}
-
-void TObjColli::interact(u16 client) {
-    this->interactor = client;
-}
-
-StatusEffect::StatusEffect() {
-    clear();
-}
-
-void TObjAction::add_target_attributes(u32 v) {
-    (this->target_attribute_mask) |= v;
-}
-
-void TObjAction::clear_immunity_flags() {
-    this->immunity_flags = 0;
-}
-
-s16 AttackParams::get_atp_max() {
-    return this->atp_max;
-}
-
-s16 TObjAction::get_stats_atp_max() {
-    return this->attack_params->get_atp_max();
-}
-
-s16 AttackParams::get_ata() {
-    return this->ata;
-}
-
-s16 TObjAction::get_attack_params_ata() {
-    return this->attack_params->get_ata();
-}
-
-s32 TObjAction::add_status_effect_timer(s32 i, s32 frames) {
-    return this->status_effects[i].timer += frames;
-}
-
-f32 AttackParams::get_attack_range() {
-    return attack_range;
-}
-
-f32 TObjAction::get_attack_range() {
-    return this->attack_params->get_attack_range();
-}
-
-s32 AttackParams::get_attack_angle() {
-    return attack_angle;
-}
-
-s32 TObjAction::get_attack_angle() {
-    return this->attack_params->get_attack_angle();
-}
-
-s16 TObjPlayer::get_ata() {
-    return this->ata;
-}
-
-s32 TObjAction::get_status_effect_timer(s32 i) {
-    return this->status_effects[i].timer;
-}
-
-s16 TObjAction::test_immunity_flags(s32 mask) {
-    return (s16)(this->immunity_flags & mask);
-}
-
-void TObjAction::set_status_effect_amount(s32 i, f32 amount) {
-    this->status_effects[i].amount = amount;
-}
-
-void TObjAction::set_status_effect_type(s32 i, s32 type) {
-    this->status_effects[i].type = type;
-}
-
-void TObjAction::set_status_effect_timer(s32 i, s32 timer) {
-    this->status_effects[i].timer = timer;
-}
-
-s16 AttackParams::get_atp_min() {
-    return this->atp_min;
-}
-
-s16 TObjAction::get_actor_attack_params_atp_min() {
-    return this->attack_params->get_atp_min();
-}
-
-void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s) {
-    d->kind = s->kind;
-    d->power = s->power;
-}
-
-s32 TObjAction::is_local_npc() {
-    return this->control_state == CONTROL_STATE_LOCAL_NPC;
-}
-
-s16 TObjAction::get_special_kind() {
-    return this->special_kind;
-}
-
-s16 TObjAction::get_special_power() {
-    return this->special_power;
-}
-
-s32 TObjAction::has_target_attribute(u32 mask) {
-    return (u8)((this->target_attribute_mask & mask) != 0);
-}
-
-s16 TObjAction::get_actor_hp() {
-    return this->hp;
-}
-
-s16 TObjAction::get_tpmax() {
-    return this->tpmax;
-}
-
-int TObjAction::obj_getPtr2B0_1C() {
-    return this->stat_block->exp;
-}
-
-s32 TObjAction::get_actor_meseta() {
-    return this->stat_block->meseta;
-}
-
-s16 TObjAction::get_actor_tp() {
-    return this->tp;
-}
-
-s32 TObjAction::is_remotely_controlled() {
-    return this->control_state == CONTROL_STATE_REMOTE;
-}
-
-void TObjAction::clear_attack_credit_slot(s32 index) {
-    attack_credit_slots[index] = 0xFFFF;
-}
-
-u16 TObjAction::get_attack_credit_slot(s32 index) {
-    return attack_credit_slots[index];
-}
-
-void TObjAction::set_attack_credit_slot(s32 index, u16 id) {
-    attack_credit_slots[index] = id;
-}
-
-s32 TObjAction::get_status_effect_type(s32 i) {
-    return this->status_effects[i].type;
-}
-
-void StatusEffect::clear() {
-    this->type = 0;
-    this->amount = 0.0f;
-    this->timer = 0;
-}
-
-s16 TObjAction::get_base_evp() {
-    return (this->base_evp);
-}
-
-f32 TObjAction::get_status_effect_amount(s32 i) {
-    return this->status_effects[i].amount;
-}
-
-void TObjAction::adjust_evp(int amount) {
-    this->evp = (this->evp + amount);
-}
-
-s16 TObjAction::get_base_atp() {
-    return this->base_atp;
-}
-
-void TObjAction::adjust_atp(int amount) {
-    this->atp = (this->atp + amount);
-}
-
-s16 TObjAction::get_base_atp_range() {
-    return this->base_atp_range;
-}
-
-void TObjAction::adjust_atp_range(int amount) {
-    this->atp_range = (this->atp_range + amount);
-}
-
-s16 TObjAction::get_base_dfp() {
-    return this->base_dfp;
-}
-
-void TObjAction::adjust_dfp(int amount) {
-    this->dfp = (this->dfp + amount);
-}
-
-s16 TObjAction::get_eth() {
-    return this->element_resist[ELEMENT_THUNDER];
-}
-
-s16 TObjAction::get_eic() {
-    return this->element_resist[ELEMENT_ICE];
-}
-
-s32 TObjAction::is_locally_controlled() {
-    return (u8)(this->control_state == CONTROL_STATE_LOCAL);
-}
-
-Vec *VecCopy(Vec *dst, const Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-    return dst;
-}
-
-void TObjAction::get_pos(Vec *out) {
-    VecCopy(out, &this->body_center);
-}
 
 TObjAction::TObjAction(TObject *parent) : TObjMotion(parent) {
     s32 i;
@@ -2091,7 +1760,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
     f32 f;
     f32 heal;
     TObjAction *attacker;
-    obj_copyVec2_0(&info, &payload);
+    info = payload;
     if (info.power < 0.0f) {
         info.power = 0.0f;
     }
@@ -3219,7 +2888,6 @@ void TObjEnemy::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
     s32 rotationX;
     s32 rotationZ;
 
-    (void)&subtractive_rng_ratio_divisor;
     push_matrix();
     direction_to_rotation_xz(&ground_normal, &rotationX, &rotationZ);
     translate_matrix(0, position.x, 0.3f + position.y, position.z);

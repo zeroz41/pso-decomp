@@ -189,4 +189,8 @@ NJS_OBJECT *resolve_indirect_object_record(void *, SceneMaterialAnimated *record
 
 s32 player_auxiliary_surfaces_enabled();
 
+SHARED_INLINE s32 get_current_floor(void) {
+    return current_floor_index;
+}
+
 #endif

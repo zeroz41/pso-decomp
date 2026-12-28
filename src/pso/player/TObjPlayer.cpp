@@ -168,6 +168,81 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/player/TObjPlayerInline.h"
 #include "pso/player/TObjPlayerInline2.h"
+#include "pso/player/MaterialUsageInline.h"
+#include "pso/system/CxxRuntime.h"
+#include "pso/player/PhotonBlastResults.h"
+#include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/ui/window/TWindowSubStatusDisp.h"
+#include "pso/quest/GlobalNewDelete.h"
+#include "pso/player/TPlyMotionCtrl.h"
+#include "pso/player/TPlyPtclObjectLeftHand.h"
+#include "pso/player/TPlyPtclObjectRightHand.h"
+#include "pso/player/PlayerTechniqueState.h"
+#include "pso/network/TGameProtocol.h"
+#include "pso/system/byteswap.h"
+#include <string.h>
+#include "pso/network/protocol/packet_classes.h"
+#include "pso/item/InventoryEntryCopy.h"
+#include "pso/enemy/wolf/TObjEneBm5Wolf.h"
+#include "pso/player/CapturedTargetList.h"
+#include "pso/player/PlayerTelepipe.h"
+#include "pso/player/WeaponSpecialEffects.h"
+#include "pso/system/ControllerInput.h"
+#include "pso/technique/TTecReverserEff.h"
+#include "pso/technique/TechniqueParams.h"
+#include "pso/weapon/TItemWpnDorillArm.h"
+#include "pso/player/PlayerAttackController.h"
+#include "pso/network/protocol/subcommand_validation_photon_blast.h"
+#include "pso/ui/keyboard/TKeyBoardControl.h"
+#include "pso/technique/TTecReverser.h"
+#include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/WeaponSpecialSelection.h"
+#include "pso/weapon/TItemWpnOriginalShot.h"
+#include "pso/item/item_pmt.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/weapon/WeaponSpecialKind.h"
+#include "pso/system/KeyboardKey.h"
+#include "pso/item/TItemInline.h"
+#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/player/TObjPlayerInline3.h"
+#include "pso/player/PlayerAttackControllerInline.h"
+#include "pso/player/PlayerStateInline.h"
+#include "pso/player/TObjPlayerItemInline.h"
+#include "pso/player/RenderMaterialStateInline.h"
+#include "pso/player/PlayerCharDataEntryInline.h"
+#include "pso/player/PhotonChairSeatInline.h"
+#include "pso/player/TPlyCharDataInline.h"
+#include "pso/player/PendingItemDropInline.h"
+#include "pso/system/TFadeRedInline.h"
+#include "pso/system/data/FlagWordInline.h"
+#include "pso/item/InventoryEntryCopyInline.h"
+#include "pso/player/PlayerLevelTableRowInline.h"
+#include "pso/player/TLockOnCursorInline.h"
+#include "pso/object/base/TObjMotionInline.h"
+#include "pso/player/PlayerPadBindingInline.h"
+#include "pso/player/ActionPaletteInline.h"
+#include "pso/player/PhotonBlastGaugeInline.h"
+#include "pso/player/PlayerPkStateInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/player/TPlyMotionCtrlInline.h"
+#include "pso/player/PlayerFollowParticlesInline.h"
+#include "pso/player/PhotonBlastRegistryInline.h"
+#include "pso/player/PlayerTechniqueStateInline.h"
+#include "pso/player/PlayerTelepipeInline.h"
+
+static const f32 player_lock_range_sq = 2500.0f;
+static const f32 player_lock_release_range_sq = 3600.0f;
+static const f32 player_body_radius = 5.0f;
+static const f32 player_shadow_range = 10.0f;
+static const f32 player_view_detail_near = 150.0f;
+static const f32 player_view_detail_far = 400.0f;
+static const f32 player_facing_cone_setback = 20.0f;
+static const f32 player_shadow_lift = 0.3f;
+static const f32 player_wall_probe_margin = 4.0f;
+static const f32 player_wall_facing_limit = -0.87f;
+static const f32 player_velocity_epsilon = 1e-05f;
+static const f32 player_stick_deadzone = 0.1f;
+static const f32 player_rand_pick_limit = 0.99f;
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
@@ -470,7 +545,7 @@ void TObjPlayer::apply_motion_entry() {
         set_motion_interpolation_flag();
     }
     if (frame >= frame_count) {
-        frame = player_zero;
+        frame = 0.0f;
     }
 }
 
@@ -488,7 +563,7 @@ void TObjPlayer::update_action_animation() {
             } else {
                 this->restart_death_pose();
             }
-            death_sink.set_progress(player_one);
+            death_sink.set_progress(1.0f);
             this->revive_or_spawn_marker();
             return;
         }
@@ -577,7 +652,7 @@ void TObjPlayer::init_player_data(player_stats *src) {
     resistance_stats = *get_class_defense_template(this);
     tp_factor = get_tp_class_factor();
     recalc_combat_stats(stat_block, &attack_stats, &resistance_stats, get_class_hp_factor(), tp_factor);
-    bodies->offset.y = player_half * stat_block->proportions;
+    bodies->offset.y = 0.5f * stat_block->proportions;
 }
 
 void TObjPlayer::release_char_data() {}
@@ -697,12 +772,12 @@ void TObjPlayer::init_action_provider() {
     regen_timer = 0;
     reset_entrance_id();
     unit_scale.reset();
-    frame_timer = player_zero;
+    frame_timer = 0.0f;
     state_flags = 0;
     set_input_mode(CLASS_TYPE_HUNTER);
     set_move_mode(RACE_HUMAN);
     lobby_animation = -1;
-    lobby_animation_frame = player_zero;
+    lobby_animation_frame = 0.0f;
     set_return_destination(PLAYER_RETURN_MEDICAL_CENTER);
     controller_input = NULL;
     inventory_objects = NULL;
@@ -743,12 +818,12 @@ void TObjPlayer::reset_state() {
     pad_3f4 = 0;
     target_heading = 0;
     pad_3ec = 0;
-    move_target.z = player_zero;
-    move_target.y = player_zero;
-    move_target.x = player_zero;
-    velocity.z = player_zero;
-    velocity.y = player_zero;
-    velocity.x = player_zero;
+    move_target.z = 0.0f;
+    move_target.y = 0.0f;
+    move_target.x = 0.0f;
+    velocity.z = 0.0f;
+    velocity.y = 0.0f;
+    velocity.x = 0.0f;
     death_sink.reset();
 }
 
@@ -820,7 +895,7 @@ void TObjPlayer::place_on_area_entry() {
                     this->set_position_from(&other->position);
                     this->rotation.y = other->rotation.y;
                 } else {
-                    this->set_position(player_zero, player_zero, player_zero);
+                    this->set_position(0.0f, 0.0f, 0.0f);
                 }
             }
         }
@@ -847,34 +922,11 @@ void calc_move_velocity(const Vec *direction, Vec *out, f32 speed);
 void send_6x28_feed_mag(TObjAction *chara, s32 mag_id, s32 fed_item_id);
 }
 
-extern const f32 player_front_distance;
-extern const char status_line_break[];
-extern f32 player_angle_per_degree;
-extern f32 player_degrees_per_turn;
-extern f32 player_rand_unit;
-extern const f32 player_stick_deadzone;
-extern const f32 player_velocity_epsilon;
-extern const f32 player_velocity_neg_epsilon;
-extern const f32 player_body_radius;
-extern const f32 player_wall_probe_margin;
-extern const f32 player_wall_facing_limit;
-extern const f32 player_lock_range_sq;
-extern const f32 player_lock_release_range_sq;
-extern const f32 player_shadow_lift;
-extern const f32 player_view_detail_near;
-extern const f32 player_view_detail_far;
-extern const f32 player_shadow_range;
 const char *TObjPlayer_name = "TObjPlayer";
 
 s16 item_equip_attach_equip_flag_table[10] = { 0x3E, 0x3F, 0x18, 0x24, 0x32, 0x23, 0x30, 0x0A, 0x13, 0x00 };
 
 // The level-up light colour and direction (spawn_level_change_feedback).
-extern const f32 player_feedback_light_dir_y;
-extern const f32 player_feedback_light_green;
-extern const f32 player_feedback_light_blue;
-extern const f32 player_feedback_light_step;
-
-extern const f32 player_rand_pick_limit;
 
 void TObjPlayer::update_position(PlayerSyncRecord *record) {
     set_position_from(&record->position);
@@ -923,7 +975,7 @@ void TObjPlayer::send_respawn_position() {
     count = 0;
     for (obj = (TObjPlayerSet *)tl_06->m_down; obj != NULL; obj = (TObjPlayerSet *)obj->m_next) {
         if (obj->has_name(TObjPlayerSet::class_name) && obj->set_params[0] == 0) {
-            f32 range = player_lock_range_sq;
+            f32 range = 2500.0f;
             ok = 1;
             for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
                 if (i != (u16)this->get_entity_id()) {
@@ -946,7 +998,7 @@ void TObjPlayer::send_respawn_position() {
         }
     }
     cmd.init();
-    pick = list[(s32)((f32)count * (player_rand_pick_limit * (player_rand_unit * (f32)rand())))].set;
+    pick = list[(s32)((f32)count * (player_rand_pick_limit * ((1.0f / 32768.0f) * (f32)rand())))].set;
     if (pick == NULL || count == 0) {
         area = this->rotation.y;
         VecCopy(&pos, &this->position);
@@ -963,9 +1015,9 @@ void TObjPlayer::send_respawn_position() {
 }
 
 void TObjPlayer::init_collision_body() {
-    this->collision_body.offset.x = player_zero;
-    this->collision_body.offset.y = player_zero;
-    this->collision_body.offset.z = player_zero;
+    this->collision_body.offset.x = 0.0f;
+    this->collision_body.offset.y = 0.0f;
+    this->collision_body.offset.z = 0.0f;
     this->collision_body.radius = player_body_radius;
     this->collision_body.half_width = player_body_radius;
     this->collision_body.shape = COLLISION_SHAPE_SPHERE;
@@ -996,7 +1048,7 @@ void TObjPlayer::init_collision_body() {
     this->collision_body.center.x = this->position.x;
     this->collision_body.center.y = this->position.y;
     this->collision_body.center.z = this->position.z;
-    this->collision_body.defense = player_zero;
+    this->collision_body.defense = 0.0f;
     this->set_collision_body(&this->collision_body);
 }
 
@@ -1274,7 +1326,7 @@ void TObjPlayer::render_shadows() {
         begin_effect_render();
         if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() &&
             (!check_flag_4() || (check_flag_4() && phase == 0))) {
-            f = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, player_front_distance);
+            f = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, 20.0f);
             clear_actor_flags((u32)0x08000000);
             draw_body((s32)f);
             render_material_state.save();
@@ -1310,8 +1362,8 @@ void TObjPlayer::render() {
     f32 detail;
 
     if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() && (!check_flag_4() || (check_flag_4() && phase == 0))) {
-        detail = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, player_front_distance);
-        if (player_zero != detail) {
+        detail = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, 20.0f);
+        if (detail != 0.0f) {
             if (((s32)main_task.get_task_flags() & 0x20) && is_central_control_area()) {
                 if (push_player_reflection_matrix(entity_id, 1) != 0) {
                     render_body_pass(detail);
@@ -1451,7 +1503,7 @@ void TObjPlayer::draw_projected_shadow(Vec *scale, s32 force_draw) {
     rotate_matrix_y(0, rotation.y);
     rotate_matrix_x(0, -ANGLE_DEGREES(90));
     if (scale != NULL) {
-        scale_matrix(0, scale->x, scale->z, player_one);
+        scale_matrix(0, scale->x, scale->z, 1.0f);
     }
     draw_blob_shadow(force_draw);
     pop_matrix();
@@ -1989,9 +2041,9 @@ void TObjPlayer::perform_guard() {
 
 void TObjPlayer::get_anim_node_position(s32 joint, Vec *out_pos) {
     Vec stack;
-    stack.z = player_zero;
-    stack.y = player_zero;
-    stack.x = player_zero;
+    stack.z = 0.0f;
+    stack.y = 0.0f;
+    stack.x = 0.0f;
     push_matrix_from(0);
     copy_matrix(NULL, get_joint_matrix(joint));
     premultiply_matrix(NULL, TCameraCtrl::get_view_matrix());
@@ -2047,12 +2099,12 @@ s32 TObjPlayer::is_target_in_facing_cone(Vec *target) {
     f32 z;
     f32 dot;
     fwd.x = sin_table_lookup(rotation.y);
-    fwd.y = player_zero;
+    fwd.y = 0.0f;
     fwd.z = cos_table_lookup(rotation.y);
-    x = __fmadds(player_front_distance, sin_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.x);
-    z = __fmadds(player_front_distance, cos_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.z);
+    x = __fmadds(player_facing_cone_setback, sin_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.x);
+    z = __fmadds(player_facing_cone_setback, cos_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.z);
     to.x = target->x - x;
-    to.y = player_zero;
+    to.y = 0.0f;
     to.z = target->z - z;
     normalize_vector_safe(&to);
     dot = vec3_dot(&fwd, &to);
@@ -2390,7 +2442,7 @@ void TObjPlayer::drop_items_on_death() {
     }
     if (count > 0) {
         scratch_vec5.x = this->position.x;
-        scratch_vec5.y = player_front_distance + this->position.y;
+        scratch_vec5.y = 20.0f + this->position.y;
         scratch_vec5.z = this->position.z;
         this->inventory_objects->list.add_drops(&scratch_vec5, this, records, count);
         set_action_flag_2();
@@ -2761,7 +2813,7 @@ void calc_wall_slide_point(const Vec *movement, const Vec *normal, Vec *out) {
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed) {
     s32 angle = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
     out->x = speed * sin_table_lookup(angle);
-    out->y = player_zero;
+    out->y = 0.0f;
     out->z = speed * cos_table_lookup(angle);
 }
 
@@ -2806,7 +2858,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
     WallRayQuery query;
     Vec rays[8];
     VecCopy(&move, &velocity);
-    move.y = player_zero;
+    move.y = 0.0f;
     Vec *origin = &query.origin;
     f32 reach = radius + vector_length(&move);
     query.count = 1;
@@ -2817,7 +2869,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
     query.rays = rays;
     angle = (s32)(RADIANS_TO_ANGLE * atan2_float(move.x, move.z));
     rays[0].x = reach * sin_table_lookup(angle);
-    rays[0].y = player_zero;
+    rays[0].y = 0.0f;
     rays[0].z = reach * cos_table_lookup(angle);
     query.radius = player_wall_probe_margin + reach;
     blocked = query_wall_radial(&query);
@@ -2838,7 +2890,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
             vsub(&blocked->header.contact->point, &end, &dir);
             calc_wall_slide_point(&dir, normal, &slide);
             vsub(origin, &move_target, &dir);
-            dir.y = player_zero;
+            dir.y = 0.0f;
             calc_move(&dir, &slide, &step);
             move_target.x = position.x + step.x;
             move_target.z = position.z + step.z;
@@ -2856,7 +2908,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
     offset = rays;
     for (i = 0; i < ARRAY_COUNT(rays); i++) {
         offset->x = radius * sin_table_lookup(angle);
-        offset->y = player_zero;
+        offset->y = 0.0f;
         offset->z = radius * cos_table_lookup(angle);
         angle += ANGLE_DEGREES(45);
         offset++;
@@ -2870,10 +2922,10 @@ CsnHit *TObjPlayer::apply_wall_response() {
         f32 facing = vec3_dot(&dir, normal);
         if (facing <= player_wall_facing_limit) {
             blocked = wall;
-        } else if (facing > player_zero) {
+        } else if (facing > 0.0f) {
             blocked = NULL;
         } else {
-            f32 push = player_velocity_epsilon + wall->depth;
+            f32 push = 1e-05f + wall->depth;
             Vec *wall_normal = &wall->header.contact[ray].normal;
             f32 px = wall_normal->x * push;
             f32 pz = wall_normal->z * push;
@@ -2884,7 +2936,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
             s32 target = calc_angle_to(&corner, &move_target);
             angle = lerp_angle_half(approach_angle_adaptive(rotation.y, target), target);
             move.x = move_speed.get_speed() * sin_table_lookup(angle);
-            move.y = player_zero;
+            move.y = 0.0f;
             move.z = move_speed.get_speed() * cos_table_lookup(angle);
             origin->x = corner.x + move.x;
             origin->z = corner.z + move.z;
@@ -2894,7 +2946,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
             offset = rays;
             for (i = 0; i < ARRAY_COUNT(rays); i++) {
                 offset->x = radius * sin_table_lookup(angle);
-                offset->y = player_zero;
+                offset->y = 0.0f;
                 offset->z = radius * cos_table_lookup(angle);
                 angle += ANGLE_DEGREES(45);
                 offset++;
@@ -2910,7 +2962,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
                 move.x = -velocity.z;
                 move.z = velocity.x;
                 f32 side = vec3_dot(&move, &first_ray);
-                if (side * vec3_dot(&move, &next_ray) >= player_zero) {
+                if (side * vec3_dot(&move, &next_ray) >= 0.0f) {
                     blocked = NULL;
                     position.x += px;
                     position.z += pz;
@@ -3116,18 +3168,38 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     }
 }
 
+// Made up: the linker dropped this function; it fits the emission order.
+void TObjPlayer::send_6x30_level_down() {
+    G_ChangePlayerLevel_6x30 m;
+    player_stats *stats;
+    if (this->is_item_area_enabled_here() && ((this == NULL) || !this->is_remotely_controlled())) {
+        m.init();
+        m.entity_id = this->get_entity_id();
+        stats = this->stat_block;
+        m.atp = stats->stats.atp;
+        m.mst = stats->stats.mst;
+        m.evp = stats->stats.evp;
+        m.hp = stats->stats.hp;
+        m.dfp = stats->stats.dfp;
+        m.ata = stats->stats.ata;
+        m.level = this->clamp_nested_index();
+        m.is_level_down = 1;
+        m.send();
+    }
+}
+
 void TObjPlayer::spawn_level_change_feedback(const char *message) {
     notify_volopt_if_ready();
     new TFontSmallHelp(get_entity_id(), -1, 60, message);
     new_child_object(get_entity_id());
-    scratch_vec.x = player_zero;
-    scratch_vec.y = player_feedback_light_dir_y;
-    scratch_vec.z = player_zero;
-    player_feedback_light_color.r = player_feedback_light_color.a = player_one;
-    player_feedback_light_color.g = player_feedback_light_green;
-    player_feedback_light_color.b = player_feedback_light_blue;
-    new TTecLight(player_feedback_light_step, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
-    publish_actor_light_scalars(get_entity_id(), player_one, player_half);
+    scratch_vec.x = 0.0f;
+    scratch_vec.y = -1.0f;
+    scratch_vec.z = 0.0f;
+    player_feedback_light_color.r = player_feedback_light_color.a = 1.0f;
+    player_feedback_light_color.g = 0.8f;
+    player_feedback_light_color.b = 0.63f;
+    new TTecLight(0.2f, &player_feedback_light_color, &scratch_vec, 10, this, tl_07);
+    publish_actor_light_scalars(get_entity_id(), 1.0f, 0.5f);
 }
 
 void TObjPlayer::notify_volopt_if_ready() {
@@ -3355,15 +3427,15 @@ void TObjPlayer::rewind_position_history() {
 }
 
 void TObjPlayer::damp_planar_velocity() {
-    if (this->velocity.x<player_velocity_epsilon &&this->velocity.x> player_velocity_neg_epsilon) {
-        this->velocity.x = player_zero;
+    if ((this->velocity.x < player_velocity_epsilon) && (this->velocity.x > -player_velocity_epsilon)) {
+        this->velocity.x = 0.0f;
     } else {
-        this->velocity.x *= player_half;
+        this->velocity.x *= 0.5f;
     }
-    if (this->velocity.z<player_velocity_epsilon &&this->velocity.z> player_velocity_neg_epsilon) {
-        this->velocity.z = player_zero;
+    if ((this->velocity.z < player_velocity_epsilon) && (this->velocity.z > -player_velocity_epsilon)) {
+        this->velocity.z = 0.0f;
     } else {
-        this->velocity.z *= player_half;
+        this->velocity.z *= 0.5f;
     }
 }
 
@@ -3399,16 +3471,16 @@ s32 TObjPlayer::check_actor_blocking_move() {
     Vec diff;
     CollisionBody hit;
     pos.x = position.x + velocity.x;
-    pos.y = player_zero;
+    pos.y = 0.0f;
     pos.z = position.z + velocity.z;
     if (test_player_overlap_with_players(this, this, &pos, &hit) != 0) {
         if (hit.flags & COLLISION_BODY_NO_RESPONSE_PLAYER) {
             return 0;
         }
         diff.x = pos.x - hit.center.x;
-        diff.y = player_zero;
+        diff.y = 0.0f;
         diff.z = pos.z - hit.center.z;
-        if (vec3_dot(&diff, &velocity) < player_zero) {
+        if (vec3_dot(&diff, &velocity) < 0.0f) {
             return 1;
         }
     }
@@ -3496,12 +3568,22 @@ u16 TObjPlayer::get_action_palette_mode(s32 index) {
     return refresh_effect()->get_current_tag_mode(index);
 }
 
+// Made up: the linker dropped this function; it fits the emission order.
+u16 TObjPlayer::get_selected_palette_tag_mode(s32 secondary, s32 row, s32 index) {
+    return select_action_palette(secondary)->get_tag_mode(row, index);
+}
+
 u16 TObjPlayer::get_action_palette_entry(s32 index) {
     return this->refresh_effect()->get_current_tag_slot(index);
 }
 
 u16 TObjPlayer::get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index) {
     return this->select_action_palette(secondary)->get_tag_slot(row, index);
+}
+
+// Made up: the linker dropped this function; it fits the emission order.
+void TObjPlayer::set_selected_palette_tag_mode(s32 secondary, s32 row, s32 index, action_palette_mode mode) {
+    select_action_palette(secondary)->set_tag_mode(row, index, mode);
 }
 
 void TObjPlayer::set_selected_palette_tag_slot(s32 secondary, s32 row, s32 index, u16 slot) {
@@ -3530,6 +3612,11 @@ s32 TObjPlayer::is_action_channel_available(s32 channel) {
         }
     }
     return this->refresh_effect()->is_channel_active(channel);
+}
+
+// Made up: the linker dropped this function; it fits the emission order.
+s32 TObjPlayer::is_selected_palette_channel_active(s32 secondary, s32 row, s32 index) {
+    return select_action_palette(secondary)->is_channel_active_at(row, index);
 }
 
 s32 TObjPlayer::has_cursor_action() {
@@ -3697,11 +3784,11 @@ void TObjPlayer::init_trait_flags() {
 }
 
 void send_impose_hold(TObjPlayer *player, int frames) {
-    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), frames, 0);
+    send_6x2C_impose_hold(0.0f, player, player->get_position_ptr(), frames, 0);
 }
 
 void TObjPlayer::play_effect(TObjPlayer *player, s32 effect_id, s32 mode) {
-    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), effect_id, mode);
+    send_6x2C_impose_hold(0.0f, player, player->get_position_ptr(), effect_id, mode);
 }
 
 void send_6x2C_impose_hold(f32 radius, TObjPlayer *player, Vec *pos, s32 frames, s32 mode) {
@@ -3790,7 +3877,7 @@ PlayerSyncRecord::PlayerSyncRecord() {
     client_id = NO_ENTITY_ID;
     room_id = 0;
     game_flags = 0;
-    position.x = position.y = position.z = player_zero;
+    position.x = position.y = position.z = 0.0f;
     angle[0] = angle[1] = angle[2] = 0;
     phase = 0;
     current_hp = 0;
@@ -3883,7 +3970,7 @@ TObjPlayer *TObjPlayer::get_battle_ctrl_flag(u16 id) {
 }
 
 void TObjPlayer::apply_material_color_override() {
-    if (!(this->render_material_state.get_alpha() >= player_one)) {
+    if (!(this->render_material_state.get_alpha() >= 1.0f)) {
         set_default_alpha_blend();
         model_render_flags |= 0x810;
         set_chunk_material_override_pair(-1, NJD_FST_UA);
@@ -3900,7 +3987,7 @@ void TObjPlayer::clear_action_flag() {
 
 void TObjPlayer::update_facing_vector() {
     facing.x = sin_table_lookup(rotation.y);
-    facing.y = player_zero;
+    facing.y = 0.0f;
     facing.z = cos_table_lookup(rotation.y);
     update_ground_contact();
     if (this->lock_on_cursor != NULL) {
@@ -4463,6 +4550,11 @@ s32 TObjPlayer::check_can_add_item(s8 kind, s8 group) {
     return obj->all_parents_unqueued_for_destruction() ? 1 : 0;
 }
 
+// Made up: the linker dropped this function; it fits the emission order.
+void TObjPlayer::set_inventory_item(TPlyInventoryItem *slot, const TPlyInventoryItem *item) {
+    copy_inventory_item(slot, item);
+}
+
 int TObjPlayer::try_use_item_by_type(int kind, int group, int subgroup) {
     TItemData item_data;
     item_data.init();
@@ -4648,7 +4740,7 @@ void TObjPlayer::apply_speed_scale(f32 speed) {
     f32 scale;
 
     if (is_flag30_8_set()) {
-        scale = player_half * speed;
+        scale = 0.5f * speed;
     } else {
         scale = speed;
     }
@@ -4657,7 +4749,7 @@ void TObjPlayer::apply_speed_scale(f32 speed) {
 
 s32 TObjPlayer::calc_scaled_value(s32 value) {
     if (is_flag30_10_set()) {
-        return (s32)(player_angle_per_degree * (player_degrees_per_turn * (player_rand_unit * (f32)rand())));
+        return (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     }
     return value;
 }
@@ -4678,7 +4770,7 @@ void TObjPlayer::send_status_effect_add(DirectAttackPayload effect) {
     if ((this == 0) || !is_remotely_controlled()) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
-        obj_copyVec2_0(&pkt.effect, &effect);
+        pkt.effect = effect;
         pkt.send();
     }
 }
@@ -4717,7 +4809,7 @@ void TObjPlayer::send_status_effect_remove(DirectAttackPayload effect) {
     if ((this == 0) || !is_remotely_controlled()) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
-        obj_copyVec2_0(&pkt.effect, &effect);
+        pkt.effect = effect;
         pkt.send();
     }
 }
@@ -4921,7 +5013,7 @@ s32 TObjPlayer::update_defense_stat_status() {
 void TObjPlayer::sync_status_effect_flags() {
     DirectAttackPayload item;
     u32 diff;
-    item.power = player_zero;
+    item.power = 0.0f;
     diff = (this->sent_status_flags ^ this->actorFlags) & ACTOR_STATUS_AILMENT_MASK;
     if (diff != 0) {
         if (diff & ACTOR_STATUS_SLOT0_MASK) {
@@ -4968,7 +5060,7 @@ void TObjPlayer::sync_status_effect_flags() {
 
 void TObjPlayer::resend_status_effects() {
     DirectAttackPayload item;
-    item.power = player_zero;
+    item.power = 0.0f;
     if (this->test_actor_flags(ACTOR_STATUS_POISON)) {
         item.kind = ATTACK_KIND_POISON;
         this->dispatch_status_effect_msg(item);
@@ -5349,7 +5441,7 @@ void TObjPlayer::draw() {
     push_matrix();
     translate_matrix_vec3(0, this->get_position_ptr());
     rotate_matrix_y(0, this->rotation.y);
-    calc_joint_matrices(current_motion, player_zero, joint_matrices);
+    calc_joint_matrices(current_motion, 0.0f, joint_matrices);
     pop_matrix();
 }
 
@@ -5757,9 +5849,9 @@ void TObjPlayer::draw_status_line(const char *color, const char *name, s32 value
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
-    text_builder_append(status_line_break);
+    text_builder_append("\n");
     text_builder_append_int(value);
-    text_builder_append(status_line_break);
+    text_builder_append("\n");
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
 }
 
@@ -5767,7 +5859,7 @@ void TObjPlayer::show_sub_status_window(const char *color, const char *name) {
     text_builder_reset();
     text_builder_append(color);
     text_builder_append(name);
-    text_builder_append(status_line_break);
+    text_builder_append("\n");
     TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
 }
 
@@ -5992,13 +6084,18 @@ void TObjPlayer::set_action_provider_variant(s16 variant) {
     }
 }
 
+// Made up: the linker dropped this function; it fits the emission order.
+s16 TObjPlayer::get_motion_body_type() {
+    return (s16)(this->action_provider->get_body_type());
+}
+
 s16 TObjPlayer::get_handle_value() {
     return (s16)(this->action_provider->get_motion_type());
 }
 
 f32 TObjPlayer::receive_physical_attack(TObjAction *attacker, f32 scale) {
     if (is_remotely_controlled()) {
-        return player_zero;
+        return 0.0f;
     }
     return TObjAction::receive_physical_attack(attacker, scale);
 }
@@ -6235,9 +6332,14 @@ void handle_6x9B_level_up_all_techniques(game_subcommand *subcommand) {
     }
 }
 
+// Made up: the linker dropped this function; it fits the emission order.
+u8 TObjPlayer::get_technique_level(s16 technique) const {
+    return technique_state.get_technique_level(technique);
+}
+
 f32 TObjPlayer::get_battle_value(u16 client, s16 technique) {
     if (get_player_by_client_id(client) == NULL) {
-        return player_zero;
+        return 0.0f;
     }
     return get_class_technique_boost(get_class_index(), technique);
 }
@@ -6454,30 +6556,3 @@ void TObjPlayer::add_luck_material(u8 amount) {
     add_lck(amount);
     materials.add_item_count_kind4(get_class_index(), 1);
 }
-
-__declspec(section ".sdata2") extern const f32 player_zero = 0.0f;
-__declspec(section ".sdata2") extern const char status_line_break[4] = "\n";
-__declspec(section ".sdata2") extern f32 player_angle_per_degree = DEGREES_TO_ANGLE;
-__declspec(section ".sdata2") extern f32 player_degrees_per_turn = 360.0f;
-__declspec(section ".sdata2") extern f32 player_rand_unit = (1.0f / 32768.0f);
-__declspec(section ".sdata2") extern f32 player_half = 0.5f;
-__declspec(section ".sdata2") extern const f32 player_stick_deadzone = 0.1f;
-__declspec(section ".sdata2") extern f32 player_one = 1.0f;
-__declspec(section ".sdata2") extern const f32 player_velocity_epsilon = 1e-05f;
-__declspec(section ".sdata2") extern const f32 player_velocity_neg_epsilon = -1e-05f;
-__declspec(section ".sdata2") extern const f32 player_feedback_light_dir_y = -1.0f;
-__declspec(section ".sdata2") extern const f32 player_feedback_light_green = 0.8f;
-__declspec(section ".sdata2") extern const f32 player_feedback_light_blue = 0.63f;
-__declspec(section ".sdata2") extern const f32 player_feedback_light_step = 0.2f;
-__declspec(section ".sdata2") extern const f32 player_body_radius = 5.0f;
-__declspec(section ".sdata2") extern const f32 player_wall_probe_margin = 4.0f;
-__declspec(section ".sdata2") extern const f32 player_wall_facing_limit = -0.87f;
-__declspec(section ".sdata2") extern const f32 player_front_distance = 20.0f;
-__declspec(section ".sdata2") extern const f32 player_lock_range_sq = 2500.0f;
-__declspec(section ".sdata2") extern const f32 player_lock_release_range_sq = 3600.0f;
-__declspec(section ".sdata2") extern const f32 player_shadow_lift = 0.3f;
-__declspec(section ".sdata2") extern const f32 player_view_detail_near = 150.0f;
-__declspec(section ".sdata2") extern const f32 player_view_detail_far = 400.0f;
-__declspec(section ".sdata2") extern const f32 player_shadow_range = 10.0f;
-__declspec(section ".sdata2") extern const f32 player_rand_pick_limit = 0.99f;
-__declspec(section ".sdata2") extern const f32 player_scale_initial = 0.4f;

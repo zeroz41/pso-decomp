@@ -38,7 +38,9 @@ public:
     s32 set_event_source_flag(s32);
     void set_entity_id(u16 id);
     u16 get_entity_id();
+    s32 test_actor_flags(u32 mask);
     Vec *get_position_ptr();
+    void set_position(f32 a, f32 b, f32 c);
     Vec *set_position_from(const Vec *pos);
     void save_previous_position();
     Angle3 *get_rotation();
@@ -96,5 +98,27 @@ struct ViewProbe {
     f32 screen[2];
     Vec point;
 };
+
+inline u16 TObjBase::get_entity_id() {
+    return entity_id;
+}
+
+inline void TObjBase::clear_actor_flags(u32 mask) {
+    actorFlags &= ~mask;
+}
+
+inline void TObjBase::set_actor_flags(s32 flags) {
+    actorFlags |= flags;
+}
+
+inline s32 TObjBase::test_actor_flags(u32 mask) {
+    return actorFlags & mask;
+}
+
+inline void TObjBase::set_position(f32 a, f32 b, f32 c) {
+    this->position.x = a;
+    this->position.y = b;
+    this->position.z = c;
+}
 
 #endif

@@ -78,6 +78,7 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
+#include "pso/network/TGameProtocol.h"
 
 s32 TBoss6PlotFalz::is_phase_reached() {
     TBoss6PlotFalz *p = instance;
@@ -1004,6 +1005,42 @@ s32 TBoss6PlotFalz::get_scene_state() {
 
 BmlResource *TBoss6PlotFalz::get_scene_archive() {
     return boss6_scene_archive;
+}
+
+s32 TBoss6Type2::get_state() {
+    return this->action_state;
+}
+
+s32 TBoss6Type1::get_gravity_attack_state() {
+    return action_state;
+}
+
+void OlgaFlowType2ActionMsg::send() {
+    swap_entity_id();
+    send_subcommand(this);
+}
+
+void OlgaFlowType2ActionMsg::swap_entity_id() {
+    bswap_header();
+}
+
+void OlgaFlowType2ActionMsg::initialize() {
+    subcommand = SUBCMD_6xA5_OLGA_FLOW_BOSS_ACTIONS;
+    size = 5;
+}
+
+void OlgaFlowPlotActionMsg::swap_entity_id() {
+    bswap_header();
+}
+
+void OlgaFlowPlotActionMsg::send() {
+    swap_entity_id();
+    send_subcommand(this);
+}
+
+void OlgaFlowPlotActionMsg::initialize() {
+    subcommand = SUBCMD_6xA3_OLGA_FLOW_BOSS_ACTIONS;
+    size = 5;
 }
 
 u16 boss6_plot_falz_player_order_table[4];
