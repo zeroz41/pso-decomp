@@ -531,9 +531,13 @@ pso/boss/darkfalz/TObjDFJisin.cpp:
 	.sdata2     start:0x805D8A30 end:0x805D8AD8
 
 pso/boss/darkfalz/DarkFalzUtil.cpp:
-	.text       start:0x800522CC end:0x800525AC
+	.text       start:0x800522CC end:0x8005254C
 	.rodata     start:0x804374F8 end:0x80437500
-	.sdata2     start:0x805D8AD8 end:0x805D8AF4
+	.sdata2     start:0x805D8AD8 end:0x805D8AE8
+
+pso/boss/darkfalz/DarkFalzCommon.cpp:
+	.text       start:0x8005254C end:0x800525AC
+	.sdata2     start:0x805D8AE8 end:0x805D8AF4
 
 pso/boss/darkfalz/TBoss4Type1.cpp:
 	.text       start:0x800525AC end:0x8005569C
@@ -1808,7 +1812,7 @@ pso/item/drop/TItemDrop.cpp:
 	.data       start:0x8049EF70 end:0x8049EFA0
 	.sdata      start:0x805D2B78 end:0x805D2B80
 	.sbss       start:0x805D5458 end:0x805D5478
-	.sdata2     start:0x805DAAB8 end:0x805DAAE8
+	.sdata2     start:0x805DAAB8 end:0x805DAAD8
 
 pso/item/drop/TItemDropSub.cpp:
 	.text       start:0x80107B74 end:0x80107C9C
@@ -1816,6 +1820,7 @@ pso/item/drop/TItemDropSub.cpp:
 	.data       start:0x8049EFA0 end:0x8049EFB8
 	.sdata      start:0x805D2B80 end:0x805D2B88
 	.sbss       start:0x805D5478 end:0x805D547C
+	.sdata2     start:0x805DAAD8 end:0x805DAAE8
 
 pso/effect/item/TItemEffArmor.cpp:
 	.text       start:0x80107C9C end:0x80108254
@@ -2630,7 +2635,7 @@ pso/object/ambient/TObjLight_SceneLights.cpp:
 	.sdata2     start:0x805DB088 end:0x805DB0A8
 
 pso/network/TLobby.cpp:
-	.text       start:0x801349C8 end:0x8013AE18
+	.text       start:0x801349C8 end:0x8013A2DC
 	.ctors      start:0x80433F80 end:0x80433F84
 	.rodata     start:0x8043ED98 end:0x8043F090
 	.data       start:0x804A6FD8 end:0x804A7130
@@ -2638,6 +2643,9 @@ pso/network/TLobby.cpp:
 	.sdata      start:0x805D2CA8 end:0x805D2CB0
 	.sbss       start:0x805D5580 end:0x805D5640
 	.sdata2     start:0x805DB0A8 end:0x805DB0C0
+
+pso/network/TLobbyHelpers.cpp:
+	.text       start:0x8013A2DC end:0x8013AE18
 
 pso/ui/hud/TMainCursor.cpp:
 	.text       start:0x8013AE18 end:0x8013F290
@@ -5238,10 +5246,13 @@ pso/audio/SoundRequestVoice.cpp:
 	.sdata2     start:0x805DC9E0 end:0x805DCA00
 
 pso/network/GuildCardRecord.cpp:
-	.text       start:0x802421A4 end:0x80242938
+	.text       start:0x802421A4 end:0x802428C4
 	.ctors      start:0x80433FB8 end:0x80433FBC
 	.bss        start:0x80517EE0 end:0x8051857C
 	.sbss       start:0x805D63D8 end:0x805D63E0
+
+pso/network/GuildCardRecordHelpers.cpp:
+	.text       start:0x802428C4 end:0x80242938
 
 pso/system/PadRumble.cpp:
 	.text       start:0x80242938 end:0x80243218

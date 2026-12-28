@@ -54,6 +54,7 @@ GuildCardRecord *get_com_card_entry(int a0);
 
 void reset_com_card_list();
 
+extern int com_card_entry_count;
 int get_com_card_data();
 
 #endif

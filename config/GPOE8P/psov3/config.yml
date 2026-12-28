@@ -383,9 +383,9 @@ force_active:
   - effect_table__18TBoss5GryphonSnarl
   - __ct__15TBoss6CrushPtclFP7TObjectP3Vec
   - name__15TBoss6CrushRock
-  - boss6_type1_appear_name_tag
+  - boss6_type1_appear_name
   - __ct__25TBoss6Demo20_TYPE2_APPEARFP14TBoss6PlotFalz
-  - boss6_type2_appear_name_tag
+  - boss6_type2_appear_name
   - __ct__23TBoss6Demo21_TYPE2_DEADFP14TBoss6PlotFalzPC3Vec
   - name__23TBoss6Demo21_TYPE2_DEAD
   - __ct__14TBoss6EffHyouiFP7TObjectUsll
@@ -1692,7 +1692,7 @@ force_active:
   - get_symbol_chat_receive_buffer__Fv
   - draw_second_window_arrow__20TWindowSubSymbolChatFv
   - get_technique_description_text__Fl
-  - trade_message_names
+  - trade_message_name
   - send_local_player_walk__10TObjSoccerFv
   - init__15G_GoGoBall_6x79Fv
   - close_gogo_ball_timer__Fv
@@ -5078,9 +5078,6 @@ force_active:
   - creation_ruler_line_colors
   - creation_ruler_line_vertices
   - creation_sprite_table_index
-  - creation_stick_dead_zone
-  - creation_stick_range
-  - creation_stick_zero
   - cri_copyright_string
   - __ct__13TSearchPutPosFP7TObjectP11TPutPosCtrlP8TObjBasePC3Vecl
   - __ct__19TItemShootDorillArmFP11TItemWeaponPC3VecPC3Vecf
@@ -5701,7 +5698,7 @@ force_active:
   - find_random_player__12TBoss3VoloptFv
   - find_strongest_player__12TBoss3VoloptFv
   - find_support_technique_contact__19TTecPlayerInfluenceFP9TObjColliP13CollisionBodyP8TObjBase
-  - find_table_entry_id
+  - find_table_entry_id__FP24TRecvChoiceSearchOptionsUsUl
   - find_target_player__16TOTrapAncient02RFv
   - find_target_player__6TOMineFv
   - find_target_pos__11TBoss4Type2FP3Vec

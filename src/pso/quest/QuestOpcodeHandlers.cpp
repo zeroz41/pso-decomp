@@ -1014,8 +1014,6 @@ enum qst_npc_technique {
     QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF = 0x0D,
 };
 
-extern char qst_cstring_buffer[];
-
 QuestValue qst_args[8];
 s32 qst_call_stack[64];
 char quest_player_name_buffer[16];

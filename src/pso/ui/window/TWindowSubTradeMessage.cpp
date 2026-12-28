@@ -8,11 +8,11 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInputState.h"
-__declspec(section ".sdata") const char *trade_message_names[2] = { "TWindowSubTradeMessage", 0 };
+const char *trade_message_name = "TWindowSubTradeMessage";
 extern const f32 trade_message_window_dimensions[2] = { 282.0f, 120.0f };
 
 TWindowSubTradeMessage::TWindowSubTradeMessage(TWindowMainMenu *parent, s32 index) : TObject(parent) {
-    m_name = trade_message_names[0];
+    m_name = trade_message_name;
     parentWindow = parent;
     playerIndex = index;
     messageWindow = 0;

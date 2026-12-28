@@ -139,12 +139,6 @@ void free_draw_line_task_resource() {
     }
 }
 
-// Made up; the linker drops it. It is why RelocatedFile::get_root and the record copy end this file's header functions.
-void set_draw_line_record(s32 group_index, s32 line_index, DrawLineRecord *record) {
-    draw_line_task_data[group_index].lines[line_index] = *record;
-    draw_line_task_data = static_cast<DrawLineGroup *>(draw_line_task_resource->get_root());
-}
-
 TAdDrawLineCtrl *create_draw_line_ctrl(TObject *parent, s32 group_index, f32 depth) {
     if (draw_line_task_data != NULL) {
         return new TAdDrawLineCtrl(parent, &draw_line_task_data[group_index], depth);

@@ -101,4 +101,6 @@ inline void TQuestThreadBoard::destroy_board() {
     }
 }
 
+extern const char obj_item_ok_window_text_format[];
+
 #endif

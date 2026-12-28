@@ -98,4 +98,6 @@ extern s32 dolm_olm_effect_render_state;
 extern TObjMotionAction dolm_olm_param_table[13];
 extern const char *obj_ene_dolm_olm_class_name;
 
+extern const f64 dolmolm_radians_to_angle[];
+
 #endif

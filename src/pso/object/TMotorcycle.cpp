@@ -31,7 +31,6 @@ extern const char *fe_obj_baiku_motion_names[1];
 
 BmlResource *motorcycle_bml_resource;
 NJS_TEXLIST *motorcycle_texture_list;
-extern const s32 motorcycle_model_ids[];
 extern CollisionBody motorcycle_collision_parts[1];
 extern const char *motorcycle_class_name;
 

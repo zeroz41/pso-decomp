@@ -103,6 +103,9 @@ void set_value_by_key(ChoiceSearchSelection *arr, u16 key, s32 val);
 // The option picked in the category `parent_choice_id` of the five selections, or 0.
 s32 find_choice_search_value(ChoiceSearchSelection *selections, u16 parent_choice_id);
 
+// The option `choice_id` if the server offers it in the category `parent_choice_id`, else 0.
+u32 find_table_entry_id(TRecvChoiceSearchOptions *options, u16 parent_choice_id, u32 choice_id);
+
 // Copies the saved choice search selections into the search request.
 void copy_choice_search_selections(ChoiceSearchSelection *selections, TPlyChoiceSearchConfig *config);
 

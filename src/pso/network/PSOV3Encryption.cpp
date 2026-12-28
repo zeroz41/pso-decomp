@@ -4,27 +4,18 @@
 #include "pso/network/PSOV3Encryption.h"
 #include "ArrayCount.h"
 
-u32 PSOV3Encryption::next() {
-    if (++m_buffer_start == m_buffer_end) {
-        update_stream();
-    }
-    return *m_buffer_start;
+PSOEncryption::PSOEncryption() {}
+
+PSOEncryption::~PSOEncryption() {}
+
+PSOV3Encryption::PSOV3Encryption() : PSOEncryption() {
+    init(0);
 }
 
-void PSOV3Encryption::update_stream() {
-    u32 *ptr;
-    u32 *part1;
-    u32 *part2;
-
-    part2 = m_buffer;
-    m_buffer_start = m_buffer;
-    ptr = m_buffer;
-    part1 = &ptr[489];
-
-    for (; part1 != m_buffer_end; *ptr++ ^= *part1++)
-        ;
-    for (; ptr != m_buffer_end; *ptr++ ^= *part2++)
-        ;
+PSOV3Encryption::~PSOV3Encryption() {
+    memset(m_buffer, 0, sizeof(m_buffer));
+    m_buffer_start = nullptr;
+    m_buffer_end = nullptr;
 }
 
 void PSOV3Encryption::init(u32 seed) {
@@ -55,16 +46,25 @@ void PSOV3Encryption::init(u32 seed) {
     m_buffer_start = &m_buffer[size - 1];
 }
 
-PSOV3Encryption::~PSOV3Encryption() {
-    memset(m_buffer, 0, sizeof(m_buffer));
-    m_buffer_start = nullptr;
-    m_buffer_end = nullptr;
+inline void PSOV3Encryption::update_stream() {
+    u32 *ptr;
+    u32 *part1;
+    u32 *part2;
+
+    part2 = m_buffer;
+    m_buffer_start = m_buffer;
+    ptr = m_buffer;
+    part1 = &ptr[489];
+
+    for (; part1 != m_buffer_end; *ptr++ ^= *part1++)
+        ;
+    for (; ptr != m_buffer_end; *ptr++ ^= *part2++)
+        ;
 }
 
-PSOV3Encryption::PSOV3Encryption() : PSOEncryption() {
-    init(0);
+u32 PSOV3Encryption::next() {
+    if (++m_buffer_start == m_buffer_end) {
+        update_stream();
+    }
+    return *m_buffer_start;
 }
-
-PSOEncryption::~PSOEncryption() {}
-
-PSOEncryption::PSOEncryption() {}

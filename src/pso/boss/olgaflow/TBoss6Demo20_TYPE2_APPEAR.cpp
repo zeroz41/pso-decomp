@@ -40,8 +40,7 @@ const Vec boss6_type2_appear_camera_position = { -10000.0f, 0.0f, 0.0f };
 const Angle3 boss6_type2_appear_camera_angles = { 0, 0, 0 };
 const CameraPlayback boss6_type2_appear_camera_script = { 1, 3, 0, 0.0f, 0.7f };
 
-extern s32 boss6_type2_appear_motion_indices[];
-extern AppearanceClassTag boss6_type2_appear_name_tag;
+extern const char *boss6_type2_appear_name;
 }
 
 TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plot) {
@@ -50,7 +49,7 @@ TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plo
 
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     BmlResource *archive;
-    m_name = boss6_type2_appear_name_tag.value;
+    m_name = boss6_type2_appear_name;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();
     for (s32 i = 0; i < 2; i++) {
@@ -294,8 +293,5 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
 // The particle origin, 50 above the appearance origin.
 Vec boss6_type2_appear_offset_particle_origin = { boss6_type2_appear_origin.x, 50.0f + boss6_type2_appear_origin.y,
                                                   boss6_type2_appear_origin.z };
-extern "C" {
 s32 boss6_type2_appear_motion_indices[2] = { 31, 33 };
-__declspec(section ".sdata") AppearanceClassTag boss6_type2_appear_name_tag = { TBoss6Demo20_TYPE2_APPEAR::class_name,
-                                                                                0 };
-}
+const char *boss6_type2_appear_name = TBoss6Demo20_TYPE2_APPEAR::class_name;

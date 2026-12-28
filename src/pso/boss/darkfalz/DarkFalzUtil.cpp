@@ -11,42 +11,13 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/EntityId.h"
 
-// Its own TU: the u32-to-float bias double and the 1/32768 scale are pooled again here, after
-// TObjDFJisin's copies of both.
-s32 pick_weighted_random(s32 n, f32 *w, s32 *values) {
-    s32 i;
-    f32 acc;
-    f32 r = (1.0f / 32768.0f) * (f32)rand();
-    acc = w[0];
-    for (i = 0; i < n - 1; i++) {
-        if (r < acc) {
-            return values[i];
-        }
-        acc += w[i];
-    }
-    return values[n - 1];
+f32 compute_wave_offset(f32 wave) {
+    return 0.5f * (1.0f - cos_table_lookup((s32)(boss4_half_turn_scale * wave)));
 }
 
-void end_alpha_blend() {
-    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-    model_render_flags = saved_model_render_flags;
-}
-
-// Draws what follows with the constant material faded to `alpha` (0..1);
-// end_alpha_blend restores the render flags it saves.
-void begin_alpha_blend(f32 alpha) {
-    NJS_ARGB color;
-    u32 flags = model_render_flags;
-    model_render_flags = flags & ~0x10;
-    saved_model_render_flags = flags;
-    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    model_render_flags |= alpha_blend_render_flags;
-    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
-    color.a = alpha_blend_alpha_bias + alpha;
-    color.r = color.g = color.b = 0.0f;
-    set_constant_material(&color);
+f32 ease_out_pow6(f32 t) {
+    f32 rest = 1.0f - t;
+    return __fnmsubs(rest, rest * (rest * (rest * (rest * rest))), 1.0f);
 }
 
 // Takes up to `damage` HP from the player in Dark Falz's arena and returns what was taken
@@ -71,26 +42,38 @@ u32 drain_player_hp(u16 client, u32 damage) {
     return drained;
 }
 
-f32 ease_out_pow6(f32 t) {
-    f32 rest = 1.0f - t;
-    return __fnmsubs(rest, rest * (rest * (rest * (rest * rest))), 1.0f);
+// Draws what follows with the constant material faded to `alpha` (0..1);
+// end_alpha_blend restores the render flags it saves.
+void begin_alpha_blend(f32 alpha) {
+    NJS_ARGB color;
+    u32 flags = model_render_flags;
+    model_render_flags = flags & ~0x10;
+    saved_model_render_flags = flags;
+    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+    model_render_flags |= alpha_blend_render_flags;
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
+    color.a = alpha_blend_alpha_bias + alpha;
+    color.r = color.g = color.b = 0.0f;
+    set_constant_material(&color);
 }
 
-f32 compute_wave_offset(f32 wave) {
-    return 0.5f * (1.0f - cos_table_lookup((s32)(boss4_half_turn_scale * wave)));
+void end_alpha_blend() {
+    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+    model_render_flags = saved_model_render_flags;
 }
 
-s32 is_player_in_boss_area(u16 id) {
-    TObjPlayer *p;
-    if (id != NO_ENTITY_ID) {
-        p = get_player_by_client_id(id);
-        if (p != 0 && !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) && p->get_area() == AREA_DARK_FALZ) {
-            return 1;
+s32 pick_weighted_random(s32 n, f32 *w, s32 *values) {
+    s32 i;
+    f32 acc;
+    f32 r = (1.0f / 32768.0f) * (f32)rand();
+    acc = w[0];
+    for (i = 0; i < n - 1; i++) {
+        if (r < acc) {
+            return values[i];
         }
+        acc += w[i];
     }
-    return 0;
+    return values[n - 1];
 }
-
-__declspec(section ".sdata2") extern const u32 alpha_blend_render_flags = 0x00008829;
-__declspec(section ".sdata2") extern const f32 alpha_blend_alpha_bias = -1.0f;
-__declspec(section ".sdata2") extern const f32 boss4_half_turn_scale = 32768.0f;

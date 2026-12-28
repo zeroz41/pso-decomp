@@ -208,7 +208,6 @@ extern const char *quest_thread_board_class_name;
 extern const char *obj_item_name_entry_class_name;
 extern const char *obj_item_name_select_class_name;
 extern const char *obj_item_ok_window_class_name;
-extern const char obj_item_ok_window_text_format[];
 
 ItemNameEntry item_name_table_a[] = {
     { 0x165, 0x70 }, { 0x166, 0x71 }, { 0x167, 0x72 }, { 0x168, 0x73 }, { 0x169, 0x74 },

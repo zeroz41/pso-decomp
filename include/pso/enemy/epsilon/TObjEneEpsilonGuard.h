@@ -120,4 +120,6 @@ extern AttackParams *epsilon_guard_attack_params;
 extern ActorParamBlock *epsilon_guard_resistance_params;
 extern TObjEneEpsilonGuardParams *epsilon_guard_movement_params;
 
+extern CollisionBody epsilon_guard_model_desc[];
+
 #endif

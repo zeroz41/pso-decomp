@@ -55,4 +55,6 @@ struct MonthStartDays {
     s32 v[12];
 };
 
+extern u8 *memcard_work_areas[];
+
 #endif

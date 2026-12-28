@@ -82,11 +82,6 @@ void spawn_dead_spot_kind1_scale2_5(const Vec *point, s32 delay) {
     TDeadSpot::spawn(point, 1, delay, 2.5f);
 }
 
-// Dead-stripped, see spawn_dead_spot_kind0_scale2_5.
-void spawn_dead_spot_kind0_scale25(const Vec *point, s32 delay) {
-    spawn_dead_spot_dark(point, 0, delay, 25.0f);
-}
-
 void spawn_dead_spot_kind0_scale15(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 15.0f);
 }
@@ -95,11 +90,10 @@ void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 7.5f);
 }
 
-// Dead-stripped from the DOL: the selector-0 corner dead spots come in the same
-// 2.5/7.5/15/25 scale set as the selector-1 and selector-2 families above, and
-// only the 7.5 and 15 wrappers survive. The two missing ones left their literals:
-// .sdata2 pools 2.5f ahead of 7.5f/15.0f and 25.0f after them,
-// which first use by the surviving code cannot give. Bodies and names inferred
+// Dead-stripped from the DOL: the selector-0 corner dead spots come in the scale set of the
+// selector-1 and selector-2 families above, and only the 7.5 and 15 wrappers survive.
+// This one left its literal: .sdata2 pools 2.5f ahead of 7.5f/15.0f,
+// which first use by the surviving code cannot give. Body and name inferred
 // from the family.
 void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 2.5f);

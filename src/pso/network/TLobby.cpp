@@ -1,4 +1,3 @@
-#define TLOBBY_CPP
 #include "pso/system/TLanguage.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/protocol/commands.h"
@@ -207,8 +206,6 @@ void apply_arrow_colors(TArrowColorList *list);
 void lobby_debug_printf_stub(const char *fmt, ...) {}
 
 void lobby_init_hook(void) {}
-
-#include "pso/network/TLobbyHelpers.h"
 
 const char *get_online_message(int id) {
     return get_online_message_text(id);

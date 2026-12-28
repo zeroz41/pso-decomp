@@ -1,15 +1,7 @@
-#ifndef PSO_NETWORK_TLOBBYHELPERS_H
-#define PSO_NETWORK_TLOBBYHELPERS_H
-
-#ifndef TLOBBY_CPP
-#error "TLobbyHelpers.h holds definitions of TLobby.cpp; include it only there"
-#endif
-
 #include "pso/system/TLanguage.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/TProtocol.h"
 #include "pso/ui/window/TWindowMenu.h"
-#include "pso/network/TGameProtocol.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/network/LegacyEnemyKill.h"
 #include "pso/quest/TQuestListOnline.h"
@@ -29,8 +21,8 @@
 #include "pso/network/TDialCut.h"
 #include "pso/system/TextGroup.h"
 
-// Helpers of the lobby code: packet byte swaps, record copies and small accessors, defined here and compiled only
-// by TLobby.cpp, which includes this behind its first two functions.
+// Helpers of the lobby code: byte swaps of the records a joining player is sent, record copies, the packets that
+// end a join, and small accessors of the windows and input buffers the lobby reads.
 
 void *TProtocol::operator new(size_t size) {
     return obj_heap->heap_alloc(size);
@@ -329,5 +321,3 @@ void GameStateSyncScratch::bswap() {
 }
 
 void TDialCut::render() {}
-
-#endif

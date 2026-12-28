@@ -28,7 +28,6 @@ void *banner_file_buf;
 s32 memcard_file_size;
 s32 card_result_code;
 int card_wait_state;
-extern u8 *memcard_work_areas[];
 extern CARDFileInfo memcard_file_info;
 extern CARDStat memcard_file_status;
 

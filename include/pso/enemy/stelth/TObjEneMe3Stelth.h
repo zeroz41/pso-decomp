@@ -226,4 +226,6 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
 LAYOUT_ASSERT(TObjEneMe3StelthFadeOffset, offsetof(TObjEneMe3Stelth, fade) == 0x404);
 LAYOUT_ASSERT(TObjEneMe3Stelth_size, sizeof(TObjEneMe3Stelth) == 0x44C);
 
+extern StelthBehaviorParams *stelth_movement_params[];
+
 #endif

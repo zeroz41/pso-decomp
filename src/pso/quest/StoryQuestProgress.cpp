@@ -5,9 +5,6 @@
 
 #include <stddef.h>
 
-extern const StoryQuestFlagPair episode1_story_quest_flag_pairs[];
-extern const StoryQuestFlagPair episode2_story_quest_flag_pairs[];
-
 void refresh_story_quest_availability(void *p) {
     clear_episode1_quest_availability(p);
     apply_story_quest_unlock_rules(p);

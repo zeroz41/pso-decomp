@@ -75,7 +75,6 @@ s32 bgm_stream_active;
 s16 music_current_slot;
 
 void *bgm_stream_buffers[32];
-extern const char *bgm_stream_files[];
 
 s32 music_slot_cues[2];
 s32 music_slot_progress[2];
@@ -83,8 +82,6 @@ s32 music_slot_sample_counts[2];
 f32 music_fade_volumes[2];
 char music_slot_entries[2][32];
 u8 music_afs_work_buffer[536];
-
-extern TLoadCtrlProgram *music_programs[];
 
 // The four .acx streams start_bgm_stream starts by index.
 // MusyX allocation hooks; init_adx_audio_system hands a copy to sndSetHooks (name inferred from that use).

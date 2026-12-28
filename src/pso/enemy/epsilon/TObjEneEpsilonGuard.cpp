@@ -51,8 +51,6 @@ Vec *epsilon_guard_camera_ctrl_ptr;
 extern const BreakUpParamRow epsilon_guard_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 const char *epsilon_guard_class_name = "TObjEneEpsilonGuard";
 
-extern CollisionBody epsilon_guard_model_desc[];
-
 EnemyMoveParams epsilon_guard_params = {
     150.0f,
     0.5555555f,

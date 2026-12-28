@@ -29,7 +29,7 @@ extern const Boss6StripDesc boss6_type1_appear_model_node_descriptors[];
 extern const Angle3 boss6_type1_appear_camera_angles;
 extern const CameraPlayback boss6_type1_appear_camera_script;
 extern s32 boss6_type1_appear_motion_indices[];
-extern AppearanceClassTag boss6_type1_appear_name_tag;
+extern const char *boss6_type1_appear_name;
 }
 
 TBoss6Demo10_TYPE1_APPEAR *TBoss6Demo10_TYPE1_APPEAR::create(TBoss6PlotFalz *plot) {
@@ -40,7 +40,7 @@ TBoss6Demo10_TYPE1_APPEAR::TBoss6Demo10_TYPE1_APPEAR(TBoss6PlotFalz *plot) : TOb
     s32 k;
     BmlResource *archive;
     s32 i;
-    m_name = boss6_type1_appear_name_tag.value;
+    m_name = boss6_type1_appear_name;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();
     for (i = 0; i < 2; i++) {
@@ -160,7 +160,7 @@ void TBoss6Demo10_TYPE1_APPEAR::draw_parts() {
     pop_matrix();
 }
 
-__declspec(section ".sdata") AppearanceClassTag boss6_type1_appear_name_tag = { "TBoss6Demo10_TYPE1_APPEAR", 0 };
+const char *boss6_type1_appear_name = "TBoss6Demo10_TYPE1_APPEAR";
 const Vec boss6_type1_appear_origin = { 0.0f, 25.0f, 75.0f };
 const ModelNodePositionEntry boss6_type1_appear_node_desc[] = { { 0 }, { -1 } };
 const Boss6StripDesc boss6_type1_appear_model_node_descriptors[] = { { 3, 1, 0 }, { 6, 1, 0 } };

@@ -22,4 +22,6 @@ LAYOUT_ASSERT(TMotorcycle_size, sizeof(TMotorcycle) == 0xC0);
 
 TObjBase *create_stage_motorcycle(ObjectSetData *placement);
 
+extern const s32 motorcycle_model_ids[];
+
 #endif

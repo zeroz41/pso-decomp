@@ -662,6 +662,7 @@ pso/map/FloorTransition.cpp
 pso/system/TTokenListParse.cpp
 pso/ui/hud/TLoadingCur.cpp
 pso/network/TLobby.cpp
+pso/network/TLobbyHelpers.cpp
 pso/object/lobby/TLobbyEventTheme.cpp
 pso/network/TLobbyAutoReply.cpp
 pso/enemy/BattleParamTables.cpp
@@ -702,6 +703,7 @@ pso/audio/MusicControl.cpp
 pso/audio/TSeSound.cpp
 pso/audio/SoundRequestVoice.cpp
 pso/network/GuildCardRecord.cpp
+pso/network/GuildCardRecordHelpers.cpp
 pso/quest/challenge/ChallengeModeState.cpp
 pso/quest/challenge/TChallenge4P.cpp
 pso/map/area/Dragon2Scene.cpp
@@ -1438,6 +1440,7 @@ pso/ui/window/TObjBagWarnWin.cpp
 pso/ui/charcreate/TObjCMHexTile.cpp
 pso/boss/darkfalz/TObjDFJisin.cpp
 pso/boss/darkfalz/DarkFalzUtil.cpp
+pso/boss/darkfalz/DarkFalzCommon.cpp
 pso/object/TObjLiveMonitor.cpp
 pso/weapon/TItemWpnMusashi.cpp
 pso/weapon/TItemWeaponPhotonLauncher.cpp

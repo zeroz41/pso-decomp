@@ -148,4 +148,7 @@ struct SlimeOneState {
     SlimeOneStateFn enter;
     SlimeOneStateFn update;
 };
+
+extern s32 slime_one_part_texture_index_table[];
+
 #endif

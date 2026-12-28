@@ -98,7 +98,6 @@ extern const s32 stelth_attack_param_ids[2] = { 6, 71 };
 extern const s32 stelth_resistance_param_ids[2] = { 6, 19 };
 extern const s32 stelth_movement_param_ids[2] = { 6, 16 };
 
-extern StelthBehaviorParams *stelth_movement_params[];
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
 s32 me3_stelth_render_node_index;

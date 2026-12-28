@@ -127,4 +127,6 @@ void set_lobby_id(int a0);
 
 void set_area_total(int a0);
 
+extern char qst_cstring_buffer[];
+
 #endif

@@ -155,7 +155,6 @@ s32 slime_tail_attack_param_ids[] = {
 Vec slime_tail_attack_zero_vec = { 0.0f, 0.0f, 0.0f };
 Vec slime_tail_attack_transform = { 0.0f, 0.0f, 0.0f };
 
-extern const char slime_tail_attack_class_name_string[];
 // .sdata: the class-name pointers the constructors store in TObject's name field.
 const char *slime_water_bomb_name = "TObjEneSlimeWaterBomb";
 const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
@@ -1400,7 +1399,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
     return hit;
 }
 
-extern "C" const char slime_tail_attack_class_name_string[] = "TObjEneSlimeTailAttack";
+const char slime_tail_attack_class_name_string[] = "TObjEneSlimeTailAttack";
 
 TObjEneSlimeTailAttack::TObjEneSlimeTailAttack(TObject *parent, const Vec *position, s32 angle, TObjEneSlimeOne *owner)
     : TObjEnemy(parent) {

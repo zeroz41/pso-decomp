@@ -110,4 +110,7 @@ void update_music_sequencer(void);
 
 void stop_all_audio_streams();
 
+extern const char *bgm_stream_files[];
+extern TLoadCtrlProgram *music_programs[];
+
 #endif

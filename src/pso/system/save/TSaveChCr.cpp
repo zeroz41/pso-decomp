@@ -27,8 +27,6 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/TextGroup.h"
 
-extern TSaveChCrStateActions save_chcr_state_actions[];
-
 const char *TSaveChCr::class_name = "TSaveChCr";
 
 // Message window position and size passed to the window create in open_message_window.

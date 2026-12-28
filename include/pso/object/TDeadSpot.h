@@ -42,7 +42,6 @@ public:
 void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind0_scale15(const Vec *point, s32 delay);
-void spawn_dead_spot_kind0_scale25(const Vec *point, s32 delay);
 void spawn_dead_spot_kind1_scale2_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind1_scale7_5(const Vec *point, s32 delay);
 void spawn_dead_spot_kind1_scale15(const Vec *point, s32 delay);

@@ -62,4 +62,6 @@ extern BmlResource *slime_bml_resource;
 
 void push_material_color_override(f32 alpha, f32 r, f32 g, f32 b);
 
+extern const char slime_tail_attack_class_name_string[];
+
 #endif

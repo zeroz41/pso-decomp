@@ -161,7 +161,7 @@ public:
     static s32 is_battle_mode_active();
     static void reset_ctrl_to_default();
     static void init();
-    // Plays the result jingle and shows the duel result window for duration frames.
+    // Plays the result jingle and lowers the music volume by 50 for duration frames.
     void notify_lobby(const char *file, s32 duration);
     void reset_score_counters();
     s32 check_score_reports();
@@ -203,4 +203,6 @@ LAYOUT_ASSERT(BattleCtrlOffset_battle_start_ticks, offsetof(TPlayerBattleCtrl4P,
 LAYOUT_ASSERT(BattleCtrlOffset_message_table, offsetof(TPlayerBattleCtrl4P, message_table) == 0x294);
 LAYOUT_ASSERT(BattleCtrlOffset_phase, offsetof(TPlayerBattleCtrl4P, phase) == 0x298);
 LAYOUT_ASSERT(BattleCtrlOffset_phase_state, offsetof(TPlayerBattleCtrl4P, phase_state) == 0x29C);
+extern const char *TPlayerBattleCtrl4P_player_name_formats[];
+
 #endif

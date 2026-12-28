@@ -17,10 +17,6 @@ LAYOUT_ASSERT(CreationInputState_size, sizeof(CreationInputState) == 0x18);
 extern CreationInputState creation_input_state;
 extern const CreationInputState default_creation_input_state;
 
-__declspec(section ".sdata2") extern const f32 creation_stick_range;
-__declspec(section ".sdata2") extern const f32 creation_stick_dead_zone;
-__declspec(section ".sdata2") extern const f32 creation_stick_zero;
-
 s32 creation_buttons_held(s32 mask);
 s32 creation_buttons_pressed(s32 mask);
 s32 creation_direction_repeated(s32 mask);

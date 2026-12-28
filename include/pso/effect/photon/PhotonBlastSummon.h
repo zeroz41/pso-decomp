@@ -150,4 +150,6 @@ void queue_photon_blast_support(u32 identity, s32 kind, s32 allow_duplicate);
 void spawn_photon_blast_opening_effects(s32 kind, s32 owner_id);
 void publish_photon_blast_joint_origins(NJS_OBJECT *);
 
+extern PhotonBlastJointList photon_blast_joint_origins[];
+
 #endif

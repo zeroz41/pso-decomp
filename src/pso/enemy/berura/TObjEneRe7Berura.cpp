@@ -103,10 +103,7 @@ s32 berura_attack_node_range_end;
 GC_Mtx *re7_berura_node_matrix_cursor;
 Vec *berura_attack_node_vec_ptr;
 SampledMotionPoints *belra_trail_buffer;
-extern TObjMotionAction re7_berura_animation_definitions[];
 }
-
-extern AttackParams *re7_berura_attack_params[];
 
 extern const NpcAnimationBinding ene_re7_berura_attack_def;
 // The battle-param row ids load_static_resources reads: stats (get_battle_stats_params),

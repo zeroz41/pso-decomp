@@ -9,8 +9,6 @@ s32 quest_bgm_ctrl_area_bgm_index;
 TQuestBgmCtrl *quest_bgm_ctrl_instance;
 extern "C" const char *quest_bgm_ctrl_class_name;
 
-extern const char *quest_bgm_area_filename_table[];
-
 extern "C" const char quest_bgm_epi1_filename[] = "epi1.adx";
 extern "C" const char quest_bgm_epi2_filename[] = "epi2.adx";
 extern "C" const char quest_bgm_ed_piano_filename[] = "ED_PIANO.adx";

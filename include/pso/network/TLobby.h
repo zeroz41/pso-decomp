@@ -308,7 +308,7 @@ extern TObject *lobby_player_construction_window;
 
 struct gc_tag;
 
-// Defined in TLobbyHelpers.h, which TLobby.cpp compiles.
+// TLobbyHelpers.cpp.
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
 void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
 void bswap_and_send_extended_subcommand(void *p, u32 client_id);
@@ -330,7 +330,7 @@ void begin_fade_in_from_black(void (*callback)());
 void send_find_user_self_tag(s32 gc_num);
 void reset_com_card_list_on_unload();
 
-// Online session helpers that keep none of TLobby's state (TLobby.cpp, TLobbyHelpers.h).
+// Online session helpers that keep none of TLobby's state (TLobby.cpp, TLobbyHelpers.cpp).
 s32 is_choice_search_disabled(s32 client_id);
 void set_lobby_player_count(int);
 char *get_serial_number_string();

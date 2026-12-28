@@ -18,7 +18,6 @@ extern "C" {
 extern s8 slime_one_animation_end_initialized;
 extern f32 slime_one_animation_end_frame;
 }
-extern s32 slime_one_part_texture_index_table[];
 #include "pso/player/PlayerAttackController.h"
 #include "pso/render/model_render_state.h"
 

@@ -72,8 +72,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 
-extern const f64 dolmolm_radians_to_angle[];
-
 const char *dolmolm_model_names[3] = {
     "abgc01_wola_body.nj",
     "abgc01l_wola_body.nj",
