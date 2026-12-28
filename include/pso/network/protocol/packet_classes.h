@@ -150,11 +150,12 @@ public:
 
 LAYOUT_ASSERT(TPlyJoinLobbyDataSize, sizeof(TPlyJoinLobbyData) == 0x20);
 
+inline TPlyJoinLobbyData::TPlyJoinLobbyData() {}
+
 // One player of a 65, 67 or 68 join: the TPlyJoinLobbyData fields and the character.
 class TPlyJoinLobbyEntry {
 public:
-    // Defined in TLobby.cpp, the only unit that default-constructs the records (lobby_join_entries).
-    inline TPlyJoinLobbyEntry();
+    TPlyJoinLobbyEntry();
     ~TPlyJoinLobbyEntry();
     TPlyJoinLobbyEntry &operator=(TPlyJoinLobbyEntry &src);
 
@@ -168,6 +169,8 @@ public:
 public:
     void bswap();
 };
+
+inline TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
 
 // The character follows the 0x20-byte join record: guild card tag, ip, client id, name.
 LAYOUT_ASSERT(TPlyJoinLobbyEntryCharDataOffset, offsetof(TPlyJoinLobbyEntry, char_data) == 0x20);

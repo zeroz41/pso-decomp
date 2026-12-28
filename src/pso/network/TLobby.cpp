@@ -181,8 +181,6 @@ LobbyServerAddress join_lobby_ss702_server_table[2] = { { "ss702.sonicteam.com",
 LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { "ddplanet.sega.co.jp", 0x2329 },
                                                            { "ddplanet.sega.co.jp", 0x2329 } };
 
-inline TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
-
 TPlyJoinLobbyEntry lobby_join_entries[CLIENT_SLOT_COUNT];
 char lobby_room_title[32];
 TPlyChallenge lobby_player_status_records[CLIENT_SLOT_COUNT];
@@ -190,9 +188,6 @@ char lobby_ship_name[40];
 char selected_game_name[20];
 LobbyPlayerName lobby_player_names[CLIENT_SLOT_COUNT];
 s32 game_join_pending_clients[4];
-
-// OnlineLobbyScene calls this copy, which sits after __sinit.
-SHARED_INLINE TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 
 TPlyJoinLobbyData game_join_player_records[4];
 char lobby_join_message_buffer[256];

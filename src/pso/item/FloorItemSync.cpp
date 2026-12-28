@@ -1,4 +1,5 @@
 #include "pso/network/protocol/ItemDropPacket.h"
+#include "pso/item/FloorItemSyncHelpers.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/memory.h"
 #include <string.h>
@@ -56,14 +57,12 @@ u16 *floor_item_next_sort_keys;
 FlagWord floor_items_synced_flag;
 void set_floor_items_synced_flag(void);
 }
-void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
 LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
               offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 
-#include "pso/item/FloorItemSyncHelpers.h"
 #include "pso/item/TItemIdCounters.h"
 
 void alloc_objects() {

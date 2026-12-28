@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "types.h"
 #include "pso/network/protocol/ItemDropPacket.h"
+#include "pso/item/FloorItemSyncHelpers.h"
 #include "pso/item/TItem.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

@@ -17,7 +17,4 @@ LAYOUT_ASSERT(ItemDropRequestSlot, offsetof(G_StandardDropItemRequest_PC_V3_BB_6
 // Byte-swaps a 6x5F drop packet: its header and its floor item.
 void bswap_item_packet(G_DropItem_DC_6x5F *packet);
 
-// Byte-swaps a floor item record (a 6x5F drop's or a 6x6D sync record).
-void bswap_item(FloorItem *item);
-
 #endif
