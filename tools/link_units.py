@@ -102,6 +102,7 @@ def unit_name(report_unit: dict) -> str:
 
 
 OBJ_DIR = ROOT / "build" / "GPOE8P" / "src"
+LINKER_VIEW_DIR = ROOT / "build" / "GPOE8P" / "linker_view" / "obj"
 SHF_ALLOC = 0x2
 
 
@@ -179,9 +180,27 @@ def elf_defined_globals(path: Path) -> dict[str, int]:
     return {name: typ for name, (_, typ) in elf_symbol_bindings(path).items()}
 
 
+def _linked_form(obj: Path) -> Path:
+    """The object as mwld leaves it, where tools/linker_view.py wrote one for the report: without the leading
+    weak data nothing refers to (the local statics of a header inline), without the literals whose only users
+    are weak functions mwld drops from this object, and without weak vtables whose copy the game keeps in another
+    file. The guards below ask what linking the object puts into the DOL, so they read that form: a literal that
+    a kept function or data refers to, and every other kept byte, still counts. extra_compiled_symbols tests that
+    mwld really drops those weak functions (discarded_weak_functions) and vtables (kept_weak_vtables). A view older
+    than the object is not used."""
+    view = LINKER_VIEW_DIR / obj.relative_to(ROOT)
+    if view.exists() and obj.exists() and view.stat().st_mtime_ns >= obj.stat().st_mtime_ns:
+        return view
+    return obj
+
+
 def _obj_path(u: dict) -> Path:
     n = unit_name(u)
     return OBJ_DIR / (n[:-len(Path(n).suffix)] + ".o")
+
+
+def _linked_obj_path(u: dict) -> Path:
+    return _linked_form(_obj_path(u))
 
 
 @functools.lru_cache(maxsize=1)
@@ -254,7 +273,7 @@ def extra_compiled_symbols(u: dict) -> list[str]:
     unit's split. objdiff ignores them, the linker does not: a body duplicated
     into a second unit or a name shared by two functions collides with the
     real definition at link time."""
-    obj = _obj_path(u)
+    obj = _linked_obj_path(u)
     if not obj.exists():
         return ["<no compiled object>"]
     own = {f["name"] for f in (u.get("functions") or [])}
@@ -279,7 +298,7 @@ def extra_compiled_symbols(u: dict) -> list[str]:
             # elsewhere is a real duplicate.
             continue
         extra.append(name)
-    return sorted(extra)
+    return sorted(extra + kept_weak_vtables(u))
 
 
 _DOL_NAMES: set[str] | None = None
@@ -296,10 +315,63 @@ SPLIT_OBJ_DIR = ROOT / "build" / "GPOE8P" / "obj"
 SPLIT_CONFIG = ROOT / "build" / "GPOE8P" / "config.json"
 
 
+def _split_config_key() -> tuple[Path, int, int]:
+    """What the caches of the split below are keyed by: the config dtk writes and its state."""
+    if not SPLIT_CONFIG.exists():
+        sys.exit(f"missing {SPLIT_CONFIG.relative_to(ROOT)} — run ninja first")
+    stat = SPLIT_CONFIG.stat()
+    return SPLIT_CONFIG, stat.st_mtime_ns, stat.st_size
+
+
 def _links_before(a: Path, b: Path) -> bool:
     """Whether split object `a` comes before `b` in dtk's link order."""
-    order = {o: i for i, o in enumerate(_split_objects())}
+    order = _link_order(*_split_config_key())
     return a in order and b in order and order[a] < order[b]
+
+
+@functools.lru_cache(maxsize=1)
+def _link_order(config: Path, mtime_ns: int, size: int) -> dict[Path, int]:
+    """Position of each split object in dtk's link order, refreshed when a build rewrites the split."""
+    return {o: i for i, o in enumerate(_split_objects())}
+
+
+@functools.lru_cache(maxsize=1)
+def _split_vtable_owners(config: Path, mtime_ns: int, size: int) -> dict[str, list[Path]]:
+    """The split objects that define each vtable, in link order."""
+    owners = {}
+    for o in _split_objects():
+        if o.exists():
+            for name in elf_defined_globals(o):
+                if name.startswith("__vt__"):
+                    owners.setdefault(name, []).append(o)
+    return owners
+
+
+def kept_weak_vtables(u: dict) -> list[str]:
+    """Weak vtables tools/linker_view.py left out of the object's linked form although mwld would keep this
+    object's copy: it takes the first weak definition, so another file's copy wins only if that one is strong
+    or is linked earlier. The copy that counts is the compiled one of a linked unit, else the split's."""
+    obj = _obj_path(u)
+    linked_form = _linked_form(obj)
+    if linked_form == obj:
+        return []
+    dropped = {n for n in elf_defined_globals(obj) if n.startswith("__vt__")} - set(elf_defined_globals(linked_form))
+    if not dropped:
+        return []
+    owners = _split_vtable_owners(*_split_config_key())
+    linked = {Path(n).with_suffix(".o") for n in _read_list(LINKED)}
+    this_split = SPLIT_OBJ_DIR / obj.relative_to(OBJ_DIR)
+    kept = []
+    for name in sorted(dropped):
+        for split in owners.get(name, []):
+            own = split.relative_to(SPLIT_OBJ_DIR) if split.is_relative_to(SPLIT_OBJ_DIR) else None
+            provider = OBJ_DIR / own if own in linked else split
+            binding = elf_symbol_bindings(provider).get(name) if provider.exists() else None
+            if binding and (binding[0] == 1 or _links_before(split, this_split)):
+                break
+        else:
+            kept.append(name)
+    return kept
 
 
 def _split_objects() -> list[Path]:
@@ -370,7 +442,7 @@ def global_data_layout_mismatch(u: dict) -> list[str]:
     """Reject moved named globals even when their unrelocated bytes are equal."""
     n = unit_name(u)
     split = SPLIT_OBJ_DIR / (n[:-len(Path(n).suffix)] + ".o")
-    obj = _obj_path(u)
+    obj = _linked_obj_path(u)
     if not split.exists() or not obj.exists():
         return []
     original, compiled = elf_global_object_layout(split), elf_global_object_layout(obj)
@@ -382,11 +454,53 @@ def global_data_layout_mismatch(u: dict) -> list[str]:
 
 def stripped_functions(u: dict, split: Path, obj: Path) -> dict[str, int]:
     """Compiled functions the original split lacks and mwld dead-strips
-    (unreferenced, not a DOL symbol, or a discarded weak copy): name -> size."""
+    (unreferenced, not a DOL symbol, a discarded weak copy, or a local function nothing refers to): name -> size."""
     in_split = set(elf_function_sizes(split, local=True))
     discarded = discarded_weak_functions(u)
+    unused_local = unreferenced_local_functions(obj)
     return {name: size for name, size in elf_function_sizes(obj, local=True).items()
-            if name not in in_split and (name not in _dol_symbol_names() or name in discarded)}
+            if name not in in_split
+            and (name not in _dol_symbol_names() or name in discarded or name in unused_local)}
+
+
+def unreferenced_local_functions(path: Path) -> set[str]:
+    """Names of the LOCAL functions of a BE ELF32 .o that nothing in the object refers to: the copy of a
+    `static` header function in a file that never calls it. A local name cannot collide with the copy the
+    DOL keeps under that name in another file, and mwld dead-strips the unused one.
+
+    A function counts only if no relocation of an allocated section names its symbol and none reaches its
+    bytes through the section symbol; a use from any code or data of the object, kept or not, keeps it."""
+    b = path.read_bytes()
+    if b[:4] != b"\x7fELF":
+        return set()
+    be = lambda o, n=4: int.from_bytes(b[o:o + n], "big")
+    shoff, shentsize, shnum = be(0x20), be(0x2E, 2), be(0x30, 2)
+    hdrs = [(be(shoff + i * shentsize + 4), be(shoff + i * shentsize + 16),
+             be(shoff + i * shentsize + 20), be(shoff + i * shentsize + 24)) for i in range(shnum)]
+    flags = [be(shoff + i * shentsize + 8) for i in range(shnum)]
+    rela_targets = [be(shoff + i * shentsize + 28) for i in range(shnum)]  # sh_info
+    # Only relocations of allocated sections count: debug information names every static, used or not.
+    referenced = set()  # (symbol index, addend)
+    for i, (typ, off, size, _) in enumerate(hdrs):
+        if typ == 4 and flags[rela_targets[i]] & SHF_ALLOC:  # SHT_RELA
+            for o in range(off, off + size, 12):
+                referenced.add((be(o + 4) >> 8, int.from_bytes(b[o + 8:o + 12], "big", signed=True)))
+    by_symbol = {index for index, _ in referenced}
+    out = set()
+    for typ, off, size, link in hdrs:
+        if typ != 2:  # SHT_SYMTAB
+            continue
+        strtab = b[hdrs[link][1]:hdrs[link][1] + hdrs[link][2]]
+        symbols = [(be(o), be(o + 4), be(o + 8), b[o + 12], be(o + 14, 2)) for o in range(off, off + size, 16)]
+        section_symbols = {shndx: i for i, (_, _, _, info, shndx) in enumerate(symbols) if info & 0xF == 3}
+        for i, (name_off, value, st_size, info, shndx) in enumerate(symbols):
+            if info >> 4 != 0 or info & 0xF != 2 or not 0 < shndx < 0xFF00 or not st_size or i in by_symbol:
+                continue
+            section = section_symbols.get(shndx)
+            if any(index == section and value <= addend < value + st_size for index, addend in referenced):
+                continue
+            out.add(strtab[name_off:strtab.index(b"\0", name_off)].decode())
+    return out
 
 
 def section_size_mismatch(u: dict) -> list[str]:
@@ -396,7 +510,7 @@ def section_size_mismatch(u: dict) -> list[str]:
     which shifts every later address and breaks the DOL hash."""
     n = unit_name(u)
     split = SPLIT_OBJ_DIR / (n[:-len(Path(n).suffix)] + ".o")
-    obj = _obj_path(u)
+    obj = _linked_obj_path(u)
     if not split.exists() or not obj.exists():
         return []
     a, b = elf_alloc_sections(split), elf_alloc_sections(obj)
@@ -454,7 +568,7 @@ def _following_section_alignment(section: str, start: int) -> int | None:
         return None
     # A scan can promote the next unit at the same time. Its compiled object
     # must recreate the tail too, even if the report still marks it unlinked.
-    compiled = OBJ_DIR / Path(owners[0]).with_suffix(".o")
+    compiled = _linked_form(OBJ_DIR / Path(owners[0]).with_suffix(".o"))
     if compiled.exists():
         actual = elf_alloc_section_layout(compiled).get(section, (0, 0))[1]
         if actual <= 0 or actual & (actual - 1):
@@ -648,7 +762,7 @@ def section_alignment_mismatch(u: dict) -> list[str]:
     size while MWCC aligns its data to eight bytes at an original address
     divisible only by four. objdiff cannot detect that linker insertion.
     """
-    obj = _obj_path(u)
+    obj = _linked_obj_path(u)
     if not obj.exists():
         return []
     compiled = elf_alloc_section_layout(obj)
@@ -726,7 +840,7 @@ def extra_compiled_sections(u: dict) -> list[str]:
     own (e.g. a class vtable in .data still living in the auto data unit).
     Linking such an object injects bytes / duplicate symbols, so it is not
     linkable until the split claims that data range."""
-    obj = OBJ_DIR / (unit_name(u)[:-len(Path(unit_name(u)).suffix)] + ".o")
+    obj = _linked_obj_path(u)
     if not obj.exists():
         return ["<no compiled object>"]
     have = {s["name"] for s in (u.get("sections") or []) if int(s.get("size", 0) or 0)}

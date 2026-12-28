@@ -15,7 +15,8 @@ SHARED_INLINE is `inline` for CodeWarrior and nothing elsewhere, so they link to
 
 A finding is a function that only weak copies define, that code in another unit calls or takes the
 address of (__construct_array's ctor; not an address in a table, which a vtable's emission keeps),
-and whose definition in its unit or a header the unit includes directly is spelled `inline`.
+and whose definition in its unit or a header the unit includes, directly or through other headers, is
+spelled `inline`.
 """
 from __future__ import annotations
 
@@ -24,8 +25,8 @@ import functools
 import re
 from pathlib import Path
 
-from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, configured_objects, find_unit,
-                         included_headers, map_objects, source_lines, tool_output)
+from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, configured_objects, find_unit, map_objects,
+                         reachable_headers, source_lines, tool_output)
 
 NM = BINUTILS / f"powerpc-eabi-nm{EXE}"
 
@@ -92,8 +93,8 @@ def text_of(path: Path) -> str:
 
 def inline_definition(unit: Path, mangled: str) -> str | None:
     """"file:line" of a definition of mangled spelled with `inline` (not SHARED_INLINE) in unit or a header it
-    includes directly, or None."""
-    for path in (unit, *included_headers(unit)):
+    includes, directly or through other headers, or None."""
+    for path in (unit, *reachable_headers(unit)):
         text = text_of(path)
         for pattern in spellings(mangled):
             for m in re.finditer(pattern, text):
@@ -103,8 +104,39 @@ def inline_definition(unit: Path, mangled: str) -> str | None:
                     tail = text[m.end():m.end() + 400]
                     if re.match(r"[^;{]*\{", tail):
                         line = text.count("\n", 0, m.start()) + 1
-                        return f"{path.relative_to(ROOT)}:{line}"
+                        return f"{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}:{line}"
     return None
+
+
+def find(scans: list[tuple[Path, dict[str, str], set[str], set[str]]], unit_of=find_unit) -> list[str]:
+    """One line per inline that an object of scans calls without holding a copy; unit_of gives an object's source."""
+    strong, weak, pointed = set(), {}, set()
+    for obj, defined, _, data in scans:
+        pointed |= data
+        for sym, kind in defined.items():
+            if kind == "W":
+                weak.setdefault(sym, []).append(obj)
+            elif kind in "TDBRSG":
+                strong.add(sym)
+    findings = []
+    for obj, defined, called, _ in scans:
+        for sym in sorted(called - set(defined)):
+            if sym not in weak or sym in strong or sym in pointed:
+                continue
+            for owner in weak[sym]:
+                unit = unit_of(owner)
+                where = unit and inline_definition(unit, sym)
+                if where:
+                    findings.append(f"{where}: {sym} is called from {name_of(obj)}")
+    return sorted(set(findings))
+
+
+def name_of(obj: Path) -> str:
+    return str(obj.relative_to(BUILD / "src") if obj.is_relative_to(BUILD / "src") else obj)
+
+
+def weak_count(scans: list[tuple[Path, dict[str, str], set[str], set[str]]]) -> int:
+    return len({sym for _, defined, _, _ in scans for sym, kind in defined.items() if kind == "W"})
 
 
 def main() -> int:
@@ -120,29 +152,11 @@ def main() -> int:
         scans = map_objects(scan, objects)
     except ToolError as e:
         parser.exit(2, f"{e}\n")
-    strong, weak, pointed = set(), {}, set()
-    for obj, defined, _, data in scans:
-        pointed |= data
-        for sym, kind in defined.items():
-            if kind == "W":
-                weak.setdefault(sym, []).append(obj)
-            elif kind in "TDBRSG":
-                strong.add(sym)
-    findings = []
-    for obj, defined, called, _ in scans:
-        for sym in sorted(called - set(defined)):
-            if sym not in weak or sym in strong or sym in pointed:
-                continue
-            for owner in weak[sym]:
-                unit = find_unit(owner)
-                where = unit and inline_definition(unit, sym)
-                if where:
-                    findings.append(f"{where}: {sym} is called from {obj.relative_to(BUILD / 'src')}")
-    findings = sorted(set(findings))
+    findings = find(scans, find_unit)
     for line in findings:
         print(line)
-    print(f"{len(objects)} objects, {len(weak)} weak-only functions, {len(findings)} inline(s) called from another "
-          "unit")
+    print(f"{len(objects)} objects, {weak_count(scans)} weak-only functions, {len(findings)} inline(s) called from "
+          "another unit")
     if findings:
         print("Spell each of these SHARED_INLINE (include/types.h) instead of inline: CodeWarrior still places it "
               "after __sinit, and other compilers emit the definition the other unit calls.")
