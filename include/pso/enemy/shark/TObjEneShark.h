@@ -53,7 +53,6 @@ LAYOUT_ASSERT(Shark_camera_fades_offset, offsetof(TObjEneShark, camera_fades) ==
 LAYOUT_ASSERT(SharkFadeStride, sizeof(TCloseUpAlpha) == 0x1C);
 LAYOUT_ASSERT(SharkSize, sizeof(TObjEneShark) == 0x43C);
 
-void moja_run_task_stub(void *);
 void update_particle_by_phase(NJS_OBJECT *);
 
 #endif

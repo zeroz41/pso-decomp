@@ -15,6 +15,7 @@
 
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/task/TMainTask.h"
 
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
@@ -125,4 +126,10 @@ TWindowMessage *TAdYesNoBaseGC::create_message_window() {
     TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
     window->append_line(get_message_text(), 1);
     return window;
+}
+
+void TAdYesNoBaseGC::render_dialog() {
+    if (TMainTask::get_render_pass() == 1) {
+        return;
+    }
 }

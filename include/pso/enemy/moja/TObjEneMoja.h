@@ -9,6 +9,9 @@ class TAttackTrace_Polygon;
 
 extern BmlResource *moja_bml_resource;
 
+// Empty; run_task calls it every frame with the Moja.
+void moja_run_task_stub(void *);
+
 struct TObjEneMoja : public TObjEnemy {
     // The mode numbers, named after their handlers in run_task; MISS and HIT are the reactions run_miss_reaction and
     // run_hit_reaction enter.

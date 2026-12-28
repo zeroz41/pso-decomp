@@ -308,3 +308,7 @@ void TObjWarpJungMain::render() {
         pop_matrix();
     }
 }
+
+TObjBase *TObjWarpJungMain::create(ObjectSetData *set_data) {
+    return new TObjWarpJungMain(tl_05, set_data);
+}

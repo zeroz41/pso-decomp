@@ -1362,3 +1362,26 @@ void TObjEneMoja::set_appearance_from_param() {
     }
     appearance = (s32)parameters[0];
 }
+
+s32 TObjEneMoja::calc_technique_level() {
+    player_stats *p = this->stat_block;
+    s32 v = 0;
+    if (p != 0) {
+        v = p->level;
+        if (v < 0) {
+            return 0;
+        }
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+            if (v > 29) {
+                v = 29;
+            }
+            return v;
+        }
+        if (v > 14) {
+            v = 14;
+        }
+    }
+    return v;
+}
+
+void moja_run_task_stub(void *) {}

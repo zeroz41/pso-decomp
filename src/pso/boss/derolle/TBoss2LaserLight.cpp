@@ -131,3 +131,35 @@ void TBoss2LaserTracePtcl::push_ring_point(const Vec *pos) {
         m_head = 0;
     }
 }
+
+void TBoss2LaserTracePtcl::run_task() {
+    if (m_particle == NULL) {
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
+        if (m_particle != NULL) {
+            m_particle->skip_next_run();
+        }
+    } else {
+        switch (m_state) {
+        case STATE_FILLING:
+            if (m_head >= m_limit) {
+                m_state = STATE_REPLAYING;
+                m_cur = 0;
+            }
+            m_particle->skip_next_run();
+            break;
+        case STATE_REPLAYING:
+            m_particle->set_position(&m_points[m_cur]);
+            m_cur++;
+            if (m_cur >= NUM_POINTS) {
+                m_cur = 0;
+            }
+            if (m_cur == m_head) {
+                m_state = STATE_DONE;
+            }
+            break;
+        case STATE_DONE:
+            m_particle->skip_next_run();
+            break;
+        }
+    }
+}

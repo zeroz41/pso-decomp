@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/camera/TCamStoreEvt.h"
 
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -302,6 +303,10 @@ inline void TCameraCtrl::set_camera_view_count(int count) {
 
 inline void TCameraCtrl::set_mode(int mode) {
     camera_mode = mode;
+}
+
+inline int TCameraCtrl::get_mode() {
+    return fixed_npc_camera_active;
 }
 
 inline s8 TCameraCtrl::get_view_state() {

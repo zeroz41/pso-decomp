@@ -12,10 +12,6 @@
 
 const char *TWindowSetLevelUp::class_name = "TWindowSetLevelUp";
 
-void TWindowShop::set_capacity(s32 capacity) {
-    this->capacity = capacity;
-}
-
 void PlayerLevelStats::copy_stat_block(const PlayerLevelStats *src) {
     __memcpy(this, src, sizeof(PlayerRequirementStats));
     hp_max = src->hp_max;

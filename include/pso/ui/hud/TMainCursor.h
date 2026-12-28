@@ -120,7 +120,6 @@ void load_target_cursor_models(void);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
 NJS_OBJECT *get_lock_on_cursor_model(void);
-int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
 
 #endif

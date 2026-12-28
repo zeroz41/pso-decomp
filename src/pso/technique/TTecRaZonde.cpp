@@ -46,30 +46,6 @@ extern const TechniqueEmitterSet razonde_band_emitter_table[TECHNIQUE_LEVEL_TIER
 };
 const char *TTecRaZonde_class_name = "TTecRaZonde";
 
-void TTecResta::play_launch_sound() {
-    s32 h;
-    switch (band) {
-    case 0:
-    case 1:
-        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, 0x100, 0);
-        }
-        break;
-    case 2:
-    case 3:
-        play_sound_effect(0x4002AB0E, &position, 0, 0);
-        break;
-    case 4:
-    case 5:
-        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x100, 0);
-        }
-        break;
-    }
-}
-
 TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecBomb(source, origin, origin, level) {
     s32 ang;
     s32 i;

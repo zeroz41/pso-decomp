@@ -54,7 +54,7 @@ static const DirectAttackPayload volopt_p01_zonde_attack = { ATTACK_KIND_THUNDER
 static player_stats *volopt_p01_stats_params;
 static AttackParams *volopt_p01_attack_params;
 static ActorParamBlock *volopt_p01_resistance_params;
-static TBoss3VoloptP01Params *volopt_p01_movement_params;
+TBoss3VoloptP01Params *TBoss3VoloptP01::movement_params;
 BmlResource *TBoss3VoloptP01::resource_bundle;
 TBreakUpMdlInfo *TBoss3VoloptP01::breakup_model;
 static NJS_OBJECT *volopt_p01_chunk_list;
@@ -74,33 +74,6 @@ static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f },
                                                     { 0.0f, 0.0f, 0.0f },
                                                     0.0f };
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
-
-void TBoss3VoloptP01::load_model(s32 index) {
-    model = resource_bundle->models[index].model;
-    texlist = resource_bundle->models[index].texlist;
-}
-
-s32 TBoss3VoloptP01::get_shared_value(s32 index) {
-    return volopt_p01_movement_params->values[index];
-}
-
-void TargetCursorRecord::init_cursor_record() {
-    id = NO_ENTITY_ID;
-    flag = 0;
-    value = 0.0f;
-}
-
-TargetCursorRecord::TargetCursorRecord() {
-    init_cursor_record();
-}
-
-TargetCursorList::TargetCursorList() {
-    clear_target_cursor_list(this);
-}
-
-void clear_target_cursor_list(TargetCursorList *list) {
-    list->count = 0;
-}
 
 TBoss3VoloptP01::TBoss3VoloptP01(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
     m_name = TBoss3VoloptP01_class_name;
@@ -169,7 +142,7 @@ void TBoss3VoloptP01::init_breakup_effect() {
     volopt_p01_stats_params = get_battle_stats_params(34);
     volopt_p01_attack_params = get_battle_attack_params(34);
     volopt_p01_resistance_params = get_battle_resistance_params(34);
-    volopt_p01_movement_params = (TBoss3VoloptP01Params *)get_battle_movement_params(34);
+    movement_params = (TBoss3VoloptP01Params *)get_battle_movement_params(34);
     volopt_p01_breakup_color_ptr = reinterpret_cast<u8 *>(volopt_p01_chunk_list->chunk_model->polygon_list);
 }
 

@@ -105,10 +105,6 @@ u8 TWindowSubCustomEquip::bank_ring_init_done;
 f32 ring_y_scale;
 u8 ring_y_scale_init_done;
 
-PaletteAction *TWindowSubCustomSelect::get_selected_action() {
-    return const_cast<PaletteAction *>(&action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3]);
-}
-
 TWindowSubCustomEquip::TWindowSubCustomEquip(s32 client)
     : TWindowBase(&custom_equip_window_descriptor, client, get_window_layout_position(15)) {
     WindowHeading *heading;

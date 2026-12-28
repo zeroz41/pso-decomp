@@ -131,11 +131,21 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
     s32 pulse_angle;
     TObjVoloptShutter *shutter;
     TargetCursorList targets;
+    static TBoss3VoloptP01Params *movement_params;
     static BmlResource *resource_bundle;
     static TBreakUpMdlInfo *breakup_model;
 };
 
 LAYOUT_ASSERT(TBoss3VoloptP01_size, sizeof(TBoss3VoloptP01) == 0x418);
+
+inline void TBoss3VoloptP01::load_model(s32 index) {
+    model = resource_bundle->models[index].model;
+    texlist = resource_bundle->models[index].texlist;
+}
+
+inline s32 TBoss3VoloptP01::get_shared_value(s32 index) {
+    return movement_params->values[index];
+}
 
 inline int TBoss3VoloptP01::is_broken() {
     return (behavior_flags & 0x40000) != 0;

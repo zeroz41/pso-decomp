@@ -43,6 +43,10 @@ WindowDescriptor TWindowSubCustomSelect::window_settings = {
 
 const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 
+PaletteAction *TWindowSubCustomSelect::get_selected_action() {
+    return const_cast<PaletteAction *>(&action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3]);
+}
+
 void TWindowSubCustomSelect::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);

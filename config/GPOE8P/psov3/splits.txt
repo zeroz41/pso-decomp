@@ -208,14 +208,14 @@ pso/boss/dragon/TObjBoss1Crater.cpp:
 	.sdata2     start:0x805D8160 end:0x805D8170
 
 pso/boss/dragon/TObjBoss1Floor.cpp:
-	.text       start:0x8002C838 end:0x8002CC48
+	.text       start:0x8002C838 end:0x8002CB7C
 	.rodata     start:0x80435590 end:0x804355A0
 	.data       start:0x80482030 end:0x80482048
 	.sdata      start:0x805D2690 end:0x805D2694
 	.sdata2     start:0x805D8170 end:0x805D8178
 
 pso/boss/dragon/TObjBoss1MokoHill.cpp:
-	.text       start:0x8002CC48 end:0x8002DF7C
+	.text       start:0x8002CB7C end:0x8002DF7C
 	.rodata     start:0x804355A0 end:0x804355D8
 	.data       start:0x80482048 end:0x80482078
 	.bss        start:0x804FE238 end:0x804FE266
@@ -260,14 +260,14 @@ pso/boss/derolle/TBoss2Fin.cpp:
 	.sdata2     start:0x805D8450 end:0x805D8468
 
 pso/boss/derolle/TBoss2Joint.cpp:
-	.text       start:0x80036848 end:0x80037178
+	.text       start:0x80036848 end:0x80037074
 	.rodata     start:0x80435A58 end:0x80435A98
 	.data       start:0x80482A50 end:0x80482C58
 	.sdata      start:0x805D26C0 end:0x805D26C8
 	.sdata2     start:0x805D8468 end:0x805D8498
 
 pso/boss/derolle/TBoss2LaserLight.cpp:
-	.text       start:0x80037178 end:0x800375C0
+	.text       start:0x80037074 end:0x800375C0
 	.rodata     start:0x80435A98 end:0x80435AB0
 	.data       start:0x80482C58 end:0x80482C88
 	.sdata      start:0x805D26C8 end:0x805D26D0
@@ -1273,7 +1273,7 @@ pso/enemy/dubchik/TObjDubParts.cpp:
 	.sdata2     start:0x805D9B68 end:0x805D9BA0
 
 pso/enemy/shark/TObjEneShark.cpp:
-	.text       start:0x800AB970 end:0x800ACA60
+	.text       start:0x800AB970 end:0x800ACA0C
 	.rodata     start:0x8043AD10 end:0x8043AEF8
 	.data       start:0x804914B0 end:0x80491828
 	.sdata      start:0x805D2A00 end:0x805D2A08
@@ -1281,7 +1281,7 @@ pso/enemy/shark/TObjEneShark.cpp:
 	.sdata2     start:0x805D9BA0 end:0x805D9BD8
 
 pso/enemy/moja/TObjEneMoja.cpp:
-	.text       start:0x800ACA60 end:0x800AFB60
+	.text       start:0x800ACA0C end:0x800AFB60
 	.rodata     start:0x8043AEF8 end:0x8043B0D0
 	.data       start:0x80491828 end:0x80491B30
 	.sdata      start:0x805D2A08 end:0x805D2A10
@@ -3374,7 +3374,7 @@ pso/object/cave/TODragonflyCave01.cpp:
 	.sdata2     start:0x805DB560 end:0x805DB598
 
 pso/object/mine/TODragonflyMachine01.cpp:
-	.text       start:0x80164F50 end:0x8016582C
+	.text       start:0x80164F50 end:0x8016570C
 	.rodata     start:0x804411B8 end:0x80441238
 	.data       start:0x804B1928 end:0x804B1994
 	.sdata      start:0x805D2FA0 end:0x805D2FA4
@@ -3382,7 +3382,7 @@ pso/object/mine/TODragonflyMachine01.cpp:
 	.sdata2     start:0x805DB598 end:0x805DB5D0
 
 pso/object/key/TODummyKeyCave01.cpp:
-	.text       start:0x8016582C end:0x80165F84
+	.text       start:0x8016570C end:0x80165F84
 	.rodata     start:0x80441238 end:0x80441268
 	.data       start:0x804B1998 end:0x804B1A74
 	.sdata      start:0x805D2FA8 end:0x805D2FB0
@@ -3912,7 +3912,7 @@ pso/object/TObjDoaEx01.cpp:
 	.sdata2     start:0x805DBDA0 end:0x805DBDC0
 
 pso/object/door/TObjDoor.cpp:
-	.text       start:0x8018E258 end:0x8018F458
+	.text       start:0x8018E258 end:0x8018F40C
 	.rodata     start:0x804454A0 end:0x80445598
 	.data       start:0x804B7618 end:0x804B7870
 	.bss        start:0x8050DC78 end:0x8050DC94
@@ -3921,7 +3921,7 @@ pso/object/door/TObjDoor.cpp:
 	.sdata2     start:0x805DBDC0 end:0x805DBDF4
 
 pso/object/door/TObjDoorJung.cpp:
-	.text       start:0x8018F458 end:0x8018FA6C
+	.text       start:0x8018F40C end:0x8018FA6C
 	.rodata     start:0x80445598 end:0x80445650
 	.data       start:0x804B7870 end:0x804B790C
 	.bss        start:0x8050DC98 end:0x8050DCA8
@@ -4132,14 +4132,14 @@ pso/object/warp/TObjWarpBoss.cpp:
 	.sdata2     start:0x805DC000 end:0x805DC030
 
 pso/object/warp/TObjWarpBoss03.cpp:
-	.text       start:0x8019F9E4 end:0x8019FB8C
+	.text       start:0x8019F9E4 end:0x8019FB40
 	.rodata     start:0x80446668 end:0x80446678
 	.data       start:0x804B95D0 end:0x804B9624
 	.sdata      start:0x805D3490 end:0x805D3498
 	.sdata2     start:0x805DC030 end:0x805DC03C
 
 pso/object/warp/TObjWarpJungMain.cpp:
-	.text       start:0x8019FB8C end:0x801A06A0
+	.text       start:0x8019FB40 end:0x801A06A0
 	.rodata     start:0x80446678 end:0x80446750
 	.data       start:0x804B9628 end:0x804B9710
 	.bss        start:0x8050DDC8 end:0x8050DDE0
@@ -5122,21 +5122,21 @@ pso/technique/TTecRaFoie.cpp:
 	.sdata2     start:0x805DC8C8 end:0x805DC8F0
 
 pso/technique/TTecRaZonde.cpp:
-	.text       start:0x80238C6C end:0x80239490
+	.text       start:0x80238C6C end:0x802393D0
 	.rodata     start:0x8044DB08 end:0x8044DB88
 	.data       start:0x804CCB68 end:0x804CCB90
 	.sdata      start:0x805D3808 end:0x805D380C
 	.sdata2     start:0x805DC8F0 end:0x805DC908
 
 pso/technique/TTecResta.cpp:
-	.text       start:0x80239490 end:0x80239D8C
+	.text       start:0x802393D0 end:0x80239CF4
 	.rodata     start:0x8044DB88 end:0x8044DBA0
 	.data       start:0x804CCB90 end:0x804CCBF8
 	.sdata      start:0x805D3810 end:0x805D3818
 	.sdata2     start:0x805DC908 end:0x805DC910
 
 pso/technique/TTecReverser.cpp:
-	.text       start:0x80239D8C end:0x8023A434
+	.text       start:0x80239CF4 end:0x8023A434
 	.rodata     start:0x8044DBA0 end:0x8044DC00
 	.data       start:0x804CCBF8 end:0x804CCC68
 	.sdata      start:0x805D3818 end:0x805D3820
@@ -5667,14 +5667,14 @@ pso/ui/window/WindowScrollBar.cpp:
 	.sdata2     start:0x805DD2F8 end:0x805DD334
 
 pso/ui/window/TWindowSetLevelUp.cpp:
-	.text       start:0x8026DA44 end:0x8026DE30
+	.text       start:0x8026DA44 end:0x8026DE28
 	.rodata     start:0x8044F520 end:0x8044F550
 	.data       start:0x804D0908 end:0x804D0948
 	.sdata      start:0x805D39C8 end:0x805D39D0
 	.sdata2     start:0x805DD338 end:0x805DD340
 
 pso/ui/window/TWindowShop.cpp:
-	.text       start:0x8026DE30 end:0x8026E1D4
+	.text       start:0x8026DE28 end:0x8026E1D4
 	.rodata     start:0x8044F550 end:0x8044F574
 	.data       start:0x804D0948 end:0x804D0964
 	.sdata      start:0x805D39D0 end:0x805D39D8
@@ -5716,18 +5716,17 @@ pso/ui/window/TWindowStatus.cpp:
 	.sdata2     start:0x805DD420 end:0x805DD478
 
 pso/ui/window/TWindowSubAreaMap.cpp:
-	.text       start:0x8027147C end:0x802717B8
+	.text       start:0x8027147C end:0x802715F0
 	.rodata     start:0x8044F660 end:0x8044F678
 	.data       start:0x804D0FA8 end:0x804D0FC0
 	.sdata      start:0x805D3A00 end:0x805D3A08
-	.sdata2     start:0x805DD478 end:0x805DD480
 
 pso/ui/window/TWindowSubAreaMapDisp.cpp:
-	.text       start:0x802717B8 end:0x80271E48
+	.text       start:0x802715F0 end:0x80271E48
 	.rodata     start:0x8044F678 end:0x8044F698
 	.data       start:0x804D0FC0 end:0x804D0FEC
 	.sdata      start:0x805D3A08 end:0x805D3A10
-	.sdata2     start:0x805DD480 end:0x805DD4F4
+	.sdata2     start:0x805DD478 end:0x805DD4F4
 
 pso/ui/window/TWindowSubComCard.cpp:
 	.text       start:0x80271E48 end:0x802752D8
@@ -5749,7 +5748,7 @@ pso/ui/window/TWindowSubCustom.cpp:
 	.data       start:0x804D1160 end:0x804D1198
 
 pso/ui/window/TWindowSubCustomEquip.cpp:
-	.text       start:0x80275DE8 end:0x802772B8
+	.text       start:0x80275DE8 end:0x80277290
 	.rodata     start:0x8044F720 end:0x8044F7F0
 	.data       start:0x804D1198 end:0x804D14B4
 	.sdata      start:0x805D3A20 end:0x805D3A28
@@ -5757,7 +5756,7 @@ pso/ui/window/TWindowSubCustomEquip.cpp:
 	.sdata2     start:0x805DD550 end:0x805DD5A8
 
 pso/ui/window/TWindowSubCustomSelect.cpp:
-	.text       start:0x802772B8 end:0x80277C70
+	.text       start:0x80277290 end:0x80277C70
 	.rodata     start:0x8044F7F0 end:0x8044F904
 	.data       start:0x804D14B8 end:0x804D1568
 	.sdata      start:0x805D3A28 end:0x805D3A30
@@ -6021,14 +6020,14 @@ pso/boss/galgryphon/TObjBoss5PillarSmoke.cpp:
 	.sbss       start:0x805D64D0 end:0x805D64D8
 
 pso/boss/galgryphon/TObjBoss5PillarCtrl.cpp:
-	.text       start:0x8028B0DC end:0x8028B400
+	.text       start:0x8028B0DC end:0x8028B3AC
 	.rodata     start:0x80450CE8 end:0x80450D00
 	.data       start:0x804D3620 end:0x804D3638
 	.sdata      start:0x805D3B38 end:0x805D3B40
 	.sdata2     start:0x805DD910 end:0x805DD914
 
 pso/boss/galgryphon/TObjBoss5Pillar.cpp:
-	.text       start:0x8028B400 end:0x8028B714
+	.text       start:0x8028B3AC end:0x8028B714
 	.rodata     start:0x80450D00 end:0x80450D18
 	.data       start:0x804D3638 end:0x804D3650
 	.sdata      start:0x805D3B40 end:0x805D3B48
@@ -7577,13 +7576,13 @@ pso/render/TEffParticleModelListCtrl.cpp:
 	.sbss       start:0x805D6CB8 end:0x805D6CBC
 
 pso/ui/frontend/TAdSnAkPassConfirmGC.cpp:
-	.text       start:0x8032BE50 end:0x8032C0B4
+	.text       start:0x8032BE50 end:0x8032C090
 	.rodata     start:0x804772A8 end:0x804772D8
 	.data       start:0x804EDAD8 end:0x804EDB10
 	.sdata      start:0x805D41F0 end:0x805D41F8
 
 pso/ui/frontend/TAdYesNoBaseGC.cpp:
-	.text       start:0x8032C0B4 end:0x8032C504
+	.text       start:0x8032C090 end:0x8032C504
 	.rodata     start:0x804772D8 end:0x804772F8
 	.data       start:0x804EDB10 end:0x804EDB48
 	.sdata      start:0x805D41F8 end:0x805D4200

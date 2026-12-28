@@ -7,7 +7,7 @@
 #include "pso/render/render_util.h"
 
 // A model draw in one constant colour: the colour (ahead of the vptr) and the save / restore of the model render
-// state around the draw (class name ours). TMainCursor sets the colour from its colour table and fades its alpha out.
+// state around the draw (class name inferred). TMainCursor sets the colour from its colour table and fades its alpha out.
 // Members of TMainCursor (+0x4C), TLockOnCursor (+0x48) and TPlyPhotonChair (+0xD0).
 class ConstantColorDraw {
 public:
@@ -45,6 +45,25 @@ inline ConstantColorDraw::ConstantColorDraw() {
 }
 
 inline ConstantColorDraw::~ConstantColorDraw() {}
+
+inline void ConstantColorDraw::set_color(NJS_ARGB *src) {
+    color = *src;
+}
+
+inline void ConstantColorDraw::set_alpha(f32 alpha) {
+    color.a = alpha;
+}
+
+inline f32 ConstantColorDraw::get_alpha() {
+    return color.a;
+}
+
+inline void ConstantColorDraw::clear_color() {
+    color.b = 0.0f;
+    color.g = 0.0f;
+    color.r = 0.0f;
+    color.a = 0.0f;
+}
 
 inline void ConstantColorDraw::set_global_draw_flag_bits(u32 bits) {
     model_render_flags |= bits;

@@ -185,6 +185,15 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand);
 void handle_6x3A_clear_photon_blast_ready_flag(game_subcommand *subcommand);
 void handle_6x3B_clear_temporary_photon_blast_state_flags(game_subcommand *subcommand);
 
+// The action entry value of a palette slot with nothing assigned.
+inline int get_empty_action_entry(void) {
+    return -1;
+}
+
+inline u8 PhotonBlastGauge::get_blast_level(s16 blast) {
+    return blast_levels[blast];
+}
+
 inline void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
     blast_levels[blast] = level;
 }
@@ -279,6 +288,7 @@ inline f32 PhotonBlastGauge::get_dist() {
     return complete_threshold;
 }
 
+// PlayerAttackController's constructor and destructor stand here to keep their place among the inline functions.
 inline PlayerAttackController::~PlayerAttackController() {}
 
 inline PlayerAttackController::PlayerAttackController() {

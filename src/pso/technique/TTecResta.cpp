@@ -24,6 +24,8 @@
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/SoundEffect.h"
+#include "pso/audio/SoundRequests.h"
 
 const char *TTecResta::class_name = "TTecResta";
 
@@ -33,14 +35,6 @@ RecoveryEffectRow resta_self_recovery_effect_table[3] = {
     { 0, 1, 0x2D, 1 },
     { 0x14, 1, 0x2E, 0 },
 };
-}
-
-void TTecReverser::apply_to_target(TObjAction *target) {
-    DirectAttackPayload hit;
-    hit.kind = ATTACK_KIND_REVIVE;
-    hit.power = params.power;
-    target->receive_direct_attack(source, hit, 0, -1, -1);
-    new TTecSE(&target->position, 45, 0x4002AD13, tl_07);
 }
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
@@ -207,4 +201,28 @@ f32 TTecResta::calc_heal_amount(s32 level) {
 
 void TTecResta::init_cast() {
     spawn_support_tec_range_effect();
+}
+
+void TTecResta::play_launch_sound() {
+    s32 h;
+    switch (band) {
+    case 0:
+    case 1:
+        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, 0x100, 0);
+        }
+        break;
+    case 2:
+    case 3:
+        play_sound_effect(0x4002AB0E, &position, 0, 0);
+        break;
+    case 4:
+    case 5:
+        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x100, 0);
+        }
+        break;
+    }
 }

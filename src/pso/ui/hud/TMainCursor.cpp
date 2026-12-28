@@ -929,8 +929,6 @@ int gc_tag::action_palette_tag_matches(u8 mode, u8 tag_slot) const {
     return matches_action_palette_tag(mode, tag_slot);
 }
 
-#include "pso/ui/hud/TMainCursorMiscHelpers.h"
-
 TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette,
                          s32 palette_slot, u16 client_id, f32 size)
     : TObject(parent) {
@@ -944,8 +942,6 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
 }
 
 TMainCursor::~TMainCursor() {}
-
-#include "pso/ui/hud/TMainCursorColorDrawHelpers.h"
 
 void TMainCursor::refresh_target_marker() {
     TObjPlayer *player = get_owner_player();

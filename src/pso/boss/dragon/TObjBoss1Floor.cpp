@@ -34,27 +34,6 @@
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 
-void TObjBoss1MokoHill_Solo::render() {
-    set_texture_list(TObjBoss1Common::texture_list);
-    update_dragon_trail_uvs(&position);
-    push_matrix();
-    translate_matrix(0, position.x, height, position.z);
-    if (v2_mode != 0) {
-        saved_model_render_flags = model_render_flags;
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags |= 0x800;
-        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
-        draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        model_render_flags = saved_model_render_flags;
-    } else {
-        draw_chunk_object(TObjBoss1Common::model_archive->models[3].model);
-    }
-    pop_matrix();
-}
-
 void TObjBoss1Floor::load_resources() {}
 
 void TObjBoss1Floor::create_instance() {

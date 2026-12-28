@@ -15,6 +15,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/SoundEffect.h"
 
 const char *TObjBoss5Pillar::class_name = "TObjBoss5Pillar";
 
@@ -92,5 +93,12 @@ void TObjBoss5Pillar::render() {
         }
         draw_ginja_model_with_motion(this->models[1], this->motions[1], this->frame);
         pop_matrix();
+    }
+}
+
+void TObjBoss5Pillar::play_sound_once() {
+    if (this->state == STATE_WAITING) {
+        play_sound_effect(0x4003A819, 0, 0, 0);
+        this->state = STATE_PLAYING;
     }
 }
