@@ -137,4 +137,8 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
 
 LAYOUT_ASSERT(TBoss3VoloptP01_size, sizeof(TBoss3VoloptP01) == 0x418);
 
+inline int TBoss3VoloptP01::is_broken() {
+    return (behavior_flags & 0x40000) != 0;
+}
+
 #endif

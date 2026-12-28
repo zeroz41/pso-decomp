@@ -1,4 +1,3 @@
-#define TOBJENEPANBARA_CPP
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/EnemyPlacement.h"
@@ -148,7 +147,6 @@ TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *set_data, s32 index)
     return new TObjEnePanBARA(new TObjControl(tl_04), set_data, index);
 }
 
-#include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
 #include "fused.h"
 
 TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 index) : TObjEnemy(parent) {

@@ -67,14 +67,6 @@ static const s16 open_times[4] = { 24, 30, 36, 0 };
 LAYOUT_ASSERT(WindowCtrlFlagsOffset, offsetof(TWindowCtrl, flags) == 0x1C);
 LAYOUT_ASSERT(WindowCtrlChildOffset, offsetof(TWindowCtrl, com_card_window) == 0x3C);
 
-s32 TWindowSimpleStatus::get_width() {
-    return this->client_index;
-}
-
-s16 TWindowFukidasi::get_client_index() {
-    return this->client_index;
-}
-
 s32 TWindowCtrlPlayer::is_suppressed() {
     return this->flags & FLAG_SUPPRESSED;
 }

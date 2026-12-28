@@ -1,4 +1,3 @@
-#define TNPCPLAYER_CPP
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TPlyCharData.h"
@@ -769,8 +768,6 @@ void TNpcPlayer::ensure_rock_singleton() {
         npc_player_char_data_buffer = new disp_data_part2[NPC_PLAYER_TEMPLATE_COUNT];
     }
 }
-
-#include "pso/npc/TNpcPlayerHelpers.h"
 
 TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     s32 mode;

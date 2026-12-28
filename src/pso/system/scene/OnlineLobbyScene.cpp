@@ -36,6 +36,8 @@
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/door/TObjDoor.h"
+#include "pso/object/door/TODoor.h"
+#include "pso/object/warp/ForestWarpResources.h"
 #include "pso/ui/frontend/TAdDialingGC.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/map/FloorArea.h"

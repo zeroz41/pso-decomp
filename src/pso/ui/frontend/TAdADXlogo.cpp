@@ -1,5 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
-
 #include "pso/system/TFadeOut.h"
 #include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdSEGAlogo.h"
@@ -17,14 +15,6 @@ const char *TAdADXlogo_name = "TAdADXlogo";
 NJS_TEXLIST *TAdADXlogo::texture;
 u32 TAdADXlogo::state;
 u32 TAdADXlogo::done;
-
-NJS_TEXLIST *get_logo_texture_e_handle() {
-    return logo_texture_e_handle;
-}
-
-void TObject::queue_destruction() {
-    m_flags |= QUEUE_DESTRUCTION;
-}
 
 void load_adx_logo_texture() {
     TAdADXlogo::texture = get_logo_texture_e_handle();

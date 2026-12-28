@@ -74,4 +74,21 @@ class TWindowBase;
 TWindowItemTexture *get_shortcut_icon_entry(TWindowBase *window, s32 index);
 
 LAYOUT_ASSERT(TWindowSubSymbolChatPartsSet_size, sizeof(TWindowSubSymbolChatPartsSet) == 0x98);
+
+inline s32 TWindowSubSymbolChatPartsSet::get_cursor_pos() {
+    return cursor_y;
+}
+
+inline s32 TWindowSubSymbolChatPartsSet::get_cursor_x() {
+    return cursor_x;
+}
+
+inline s32 TWindowSubSymbolChatPartsSet::is_active() {
+    return this->result_flags & 1;
+}
+
+inline s32 TWindowSubSymbolChatPartsSet::is_cancelled() {
+    return result_flags & 2;
+}
+
 #endif

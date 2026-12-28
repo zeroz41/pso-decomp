@@ -256,8 +256,7 @@ void TMedicalCenterMes::run_task() {
         set_shop_slot_active(player->get_entity_id());
         TWindowCtrl::suppress_slot(player->get_entity_id());
         NJS_POINT2 pos = { 332.0f, 80.0f };
-        s32 id = player->get_entity_id();
-        create_message_window(get_window_layout_position(44), &pos, id);
+        create_message_window(get_window_layout_position(44), &pos, player->get_entity_id());
         format_shop_message(SHOP_TEXT_MEDICAL_CENTER_ROUGH_TIME, 1);
         if (player != NULL) {
             player->begin_service_hold();

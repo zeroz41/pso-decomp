@@ -1,4 +1,3 @@
-#define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/quest/TQuestTask.h"
 #include "types.h"
@@ -599,8 +598,6 @@ void TAdSelectGameModeGC::enable_camera() {
     TCameraCtrl::set_camera_view_count(1);
     TCameraCtrl::reset_mode();
 }
-
-#include "pso/system/scene/OfflineGameSceneHelpers.h"
 
 void reset_quest_state() {
     TRaderMapCore::free_map_data();

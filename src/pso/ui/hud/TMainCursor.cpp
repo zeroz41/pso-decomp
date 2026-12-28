@@ -238,8 +238,8 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
     if (is_target_reticle_shown()) {
         player = get_player_by_client_id(get_target_id());
         if (player != NULL) {
-            color_index = TMainCursor::find_action_slot_for_target(&player->action_palettes.m_primary_palette, player,
-                                                                   mode, tag_slot);
+            color_index =
+                find_action_slot_for_target(&player->action_palettes.m_primary_palette, player, mode, tag_slot);
             if (color_index != -1) {
                 set_texture_list(&shared_effect_texture_list);
                 y = body->radius;
@@ -1352,8 +1352,6 @@ TLOC_ListClear::~TLOC_ListClear() {
         m_target.get_player()->lock_on_cursor->set_list_clear_task(NULL);
     }
 }
-
-#include "pso/ui/hud/TMainCursorTagHelpers.h"
 
 void TLOC_ListClear::run_task() {
     if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {

@@ -898,6 +898,7 @@ struct TObjPlayer : public TObjAction {
     TItem *get_equipped_shield();
     static s32 count_nearby_players_with_shield(u16 idx, const TItemData *item);
     void set_trap_vision_flag();
+    void clear_trap_vision_flag_unless_android();
     void set_state_flags(u32 v);
     s16 get_attack_kind();
     CapturedTargetList *get_lockon_targets();
@@ -2068,6 +2069,28 @@ inline s32 TObjPlayer::get_falz_phase() {
 
 inline int TObjPlayer::test_motion_blending() {
     return this->motion_flags & MOTION_BLENDING;
+}
+
+inline void TObjPlayer::clear_trap_vision_flag_unless_android() {
+    if (!(appearance.class_flags & CLASS_FLAG_ANDROID)) {
+        clear_state_flags(STATE_FLAG_TRAP_VISION);
+    }
+}
+
+inline void TObjPlayer::clear_state_flags(s32 mask) {
+    state_flags &= ~mask;
+}
+
+inline void TObjPlayer::set_trap_vision_flag() {
+    set_state_flags(STATE_FLAG_TRAP_VISION);
+}
+
+inline void TObjPlayer::set_state_flags(u32 v) {
+    state_flags |= v;
+}
+
+inline u16 TObjPlayer::get_npc_controller() {
+    return npc_control.controller_client_id;
 }
 
 #endif

@@ -47,4 +47,8 @@ LAYOUT_ASSERT(TODoorSize, sizeof(TODoor) == 0xD4);
 // clear_switch_doors_force_closed clears it).
 extern s32 switch_doors_force_closed;
 
+inline void clear_switch_doors_force_closed() {
+    switch_doors_force_closed = 0;
+}
+
 #endif

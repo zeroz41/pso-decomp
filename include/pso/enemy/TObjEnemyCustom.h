@@ -92,4 +92,18 @@ s32 collect_visible_nodes(NJS_OBJECT *root, NJS_OBJECT **out);
 // designated client on this floor, else the next client (in slot order) on this floor.
 s32 is_local_client_floor_leader(void);
 
+inline void TObjEnemyCustom::update_if_active(s32 action) {
+    if (!(behavior_flags & 1)) {
+        set_state(action);
+    }
+}
+
+inline void TObjEnemyCustom::set_state(s32 action) {
+    s16 current = mode;
+    if (current != action) {
+        previous_action = current;
+        next_action = action;
+    }
+}
+
 #endif

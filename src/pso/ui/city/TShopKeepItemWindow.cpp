@@ -221,8 +221,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         this->confirm_window =
             create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->confirm_window->disable_cursor_wrap();
-        f32 scale = get_scale();
-        this->confirm_window->set_position_xy(get_scale(), scale);
+        this->confirm_window->set_position_xy(get_scale(), get_scale());
         set_state(SHOP_KEEP_ITEM_CONFIRM);
     }
 }

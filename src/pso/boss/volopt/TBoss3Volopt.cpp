@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/camera/TCamZelda.h"
 #include "pso/object/TObjRoomId.h"
 #include "pso/system/memory.h"
@@ -193,46 +192,6 @@ static Vec boss3_volopt_seq2_camera_target;
 static Vec boss3_volopt_seq4_camera_position;
 static Vec boss3_volopt_seq4_camera_target;
 TObjPlayer *TBoss3Volopt::candidate_players[5];
-
-TBoss3VoloptCore *TBoss3VoloptCore::create(TBoss3Volopt *parent, u16 id, s32 group) {
-    return new TBoss3VoloptCore(parent, id, group);
-}
-
-BOOL TBoss3VoloptCore::is_frozen() {
-    return mode == MODE_FREEZE;
-}
-
-BOOL TBoss3VoloptP02::can_back_attack() {
-    return !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN);
-}
-
-BOOL TBoss3VoloptP02::can_attack() {
-    return !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN);
-}
-
-BOOL TBoss3VoloptP02::can_pillar_heal() {
-    return !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN);
-}
-
-BOOL TBoss3VoloptP02::can_front_attack() {
-    return !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN);
-}
-
-BOOL TBoss3VoloptP02::is_idle() {
-    return mode == MODE_IDLE;
-}
-
-int TBoss3VoloptP01::is_broken() {
-    return (behavior_flags & 0x40000) != 0;
-}
-
-void TObject::pause_update() {
-    m_flags |= PAUSE_UPDATE;
-}
-
-BOOL TObject::has_name(const char *name) const {
-    return m_name == name;
-}
 
 void clear_volopt_cage_flag() {
     boss3_volopt_cage_flag = 0;

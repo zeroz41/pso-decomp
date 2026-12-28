@@ -41,7 +41,11 @@ enum object_flags {
 class TObject {
 public:
     const char *m_name;
-    BOOL has_name(const char *name) const;
+
+    BOOL has_name(const char *name) const {
+        return m_name == name;
+    }
+
     u16 m_flags;
     u16 m_id;
     TObject *m_prev;
@@ -50,20 +54,6 @@ public:
     TObject *m_down;
 
 public:
-#ifdef TOBJECT_OUT_OF_LINE_HELPERS
-    void allow_rendering_shadows();
-    void disallow_rendering_shadows();
-    void clear_render_deferred();
-    void set_render_deferred();
-    u32 is_render_deferred();
-    void allow_rendering();
-    void disallow_rendering();
-    void resume_update();
-    void pause_update();
-    void toggle_pause();
-    void queue_destruction();
-    void suspend_update();
-#else
     void allow_rendering_shadows() {
         m_flags &= ~DISALLOW_RENDER_SHADOWS;
     }
@@ -109,8 +99,6 @@ public:
     void suspend_update() {
         m_flags |= SUSPEND_UPDATE;
     }
-
-#endif
 
     TObject(TObject *parent = NULL);
     virtual ~TObject();

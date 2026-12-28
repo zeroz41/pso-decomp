@@ -149,4 +149,16 @@ inline void TWindowFukidasi::clear_overlapped() {
     window_flags &= ~0x400;
 }
 
+inline int TWindowFukidasi::is_placed_in_slot() {
+    return ((u32)window_flags >> 9) & 0x1;
+}
+
+inline int TWindowFukidasi::is_overlapped() {
+    return ((u32)window_flags >> 10) & 0x1;
+}
+
+inline s16 TWindowFukidasi::get_client_index() {
+    return this->client_index;
+}
+
 #endif

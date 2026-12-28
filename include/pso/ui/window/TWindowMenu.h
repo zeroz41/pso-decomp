@@ -54,7 +54,7 @@ struct TWindowMenu : public TWindowAddition {
     s32 add_text_entry(const char *text, s32 flags, s32 id, s32 color);
     s32 add_text_entry(const char *text, s32 flags, s32 id);
     virtual void render();
-    // Flag bits: 1 no cursor wrap (disable_cursor_wrap), 2 decided, 4 cancelled, 8 no cancel, 0x200 loss, 0x400 silent cancel.
+    // Flag bits: 1 no cursor wrap (disable_cursor_wrap), 2 decided, 4 cancelled, 8 no cancel, 0x200 keyboard ignored (set_loss_flag), 0x400 silent cancel.
     u16 menu_flags;
     s16 entry_count;
     s16 row_cursor;
@@ -131,6 +131,18 @@ inline void TWindowMenu::show_selection_highlight() {
 
 inline void TWindowMenu::enable_input() {
     menu_flags &= ~0x40;
+}
+
+inline void TWindowMenu::set_silent_cancel() {
+    menu_flags |= 0x400;
+}
+
+inline void TWindowMenu::set_reveal_all_entries() {
+    this->menu_flags |= 0x100;
+}
+
+inline void TWindowMenu::clear_cancelled() {
+    menu_flags &= ~4;
 }
 
 #endif

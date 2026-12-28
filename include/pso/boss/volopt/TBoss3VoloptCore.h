@@ -109,4 +109,8 @@ struct TBoss3VoloptOrbitSpeeds {
     s32 speeds[1];
 };
 
+inline BOOL TBoss3VoloptCore::is_frozen() {
+    return mode == MODE_FREEZE;
+}
+
 #endif

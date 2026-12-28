@@ -1,4 +1,3 @@
-#define TBOSS4DARKFALZ_STATES_CPP
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -53,8 +52,6 @@ void TBoss4DarkFalz::update_leader_editor() {
         change_state(STATE_WAIT_CASKET);
     }
 }
-
-#include "pso/boss/darkfalz/TBoss4DarkFalz_StatesHelpers.h"
 
 void TBoss4DarkFalz::check_players_near_center() {
     Vec v;

@@ -9,68 +9,6 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-s32 TWindowSubSymbolChatFaceType::get_face_index() {
-    return (s8)cursor_col + (s8)cursor_row * 2;
-}
-
-s32 TWindowSubSymbolChatFaceType::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatFaceType::is_open() {
-    return this->result_flags & 1;
-}
-
-s32 TWindowSubSymbolChatParts::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatParts::is_confirmed() {
-    return this->result_flags & 1;
-}
-
-void TWindowSubSymbolChatHelp::enable_color_change() {
-    feature_flags |= 2;
-}
-
-void TWindowSubSymbolChatHelp::enable_add_part() {
-    feature_flags |= 1;
-}
-
-void TWindowSubSymbolChatHelp::disable_add_part() {
-    feature_flags &= ~1;
-}
-
-void TWindowSubSymbolChatHelp::set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag) {
-    flip_u = flip_u_flag;
-    flip_v = flip_v_flag;
-    feature_flags |= 4;
-}
-
-void TWindowSubSymbolChatHelp::disable_flip() {
-    feature_flags &= ~4;
-}
-
-void TWindowSubSymbolChatHelp::disable_color_change() {
-    feature_flags &= ~2;
-}
-
-s32 TWindowSubSymbolChatPartsSet::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatPartsSet::is_active() {
-    return this->result_flags & 1;
-}
-
-s32 TWindowSubSymbolChatPartsSet::get_cursor_x() {
-    return cursor_x;
-}
-
-s32 TWindowSubSymbolChatPartsSet::get_cursor_pos() {
-    return cursor_y;
-}
-
 void SymbolChatPreset::clear_being_edited() {
     flags &= ~0x2;
 }

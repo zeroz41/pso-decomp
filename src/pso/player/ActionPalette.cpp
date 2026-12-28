@@ -27,14 +27,6 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/player/TPlyCharData.h"
 
-s32 LockOnPaletteOverride::is_active() {
-    return active;
-}
-
-void gc_tag::bswap_disp_config_field() {
-    bswap_16((u16 *)&tag2);
-}
-
 gc_tag *ActionPalette::get_current_row() {
     if (bank == 0) {
         return m_tags;

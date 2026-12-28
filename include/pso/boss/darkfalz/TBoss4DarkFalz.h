@@ -221,4 +221,8 @@ inline int TBoss4DarkFalz::get_instance_count() {
     return dark_falz_form_index;
 }
 
+inline s32 TBoss4DarkFalz::get_live_minion_count() {
+    return minions_spawned - minions_lost;
+}
+
 #endif

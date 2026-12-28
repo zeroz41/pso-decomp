@@ -32,4 +32,8 @@ struct SnapShotWindowLayout {
     TextLayoutRecord rec_1;
 };
 
+inline int TWindowSnapShot::is_done() {
+    return result_flags & 0x1;
+}
+
 #endif

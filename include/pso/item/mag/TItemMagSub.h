@@ -8,6 +8,7 @@ struct NJS_MOTION;
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/item/MagStats.h"
+#include "AngleUnits.h"
 
 struct NJS_TEXLIST;
 
@@ -169,6 +170,38 @@ inline int TItemMagSub::is_growth_inactive() {
 
 inline u32 TItemMagSub::test_flags(u32 mask) {
     return flags & mask;
+}
+
+inline void TItemMagSub::clear_growth_flag() {
+    clear_flags(0x40);
+}
+
+inline void TItemMagSub::clear_flags(u32 mask) {
+    flags &= ~mask;
+}
+
+inline void TItemMagSub::set_growth_flag() {
+    set_flags(0x40);
+}
+
+inline int MagNodeOscillationState::uses_z() {
+    return ((u8)flags >> 7) & 1;
+}
+
+inline int MagNodeOscillationState::uses_y() {
+    return ((u8)flags >> 6) & 1;
+}
+
+inline s32 MagNodeOscillationState::get_angle() {
+    return DEGREES_TO_ANGLE * (f32)value;
+}
+
+inline int MagNodeOscillationState::uses_x() {
+    return ((u8)flags >> 5) & 1;
+}
+
+inline int MagNodeOscillationState::node_index() {
+    return flags & 7;
 }
 
 #endif

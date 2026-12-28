@@ -6,6 +6,7 @@ struct EnemyPlacement;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/TCloseUpAlpha.h"
+#include "pso/enemy/EnemyTargeting.h"
 
 class ModelNodePositionCapture;
 class TObjEnePanarms;
@@ -168,6 +169,42 @@ inline int TObjEnePanBARA::get_state_flag() {
 
 inline s32 TObjEnePanBARA::is_dying() {
     return state == STATE_DEAD || state == STATE_VANISHED;
+}
+
+inline s32 TObjEnePanBARA::is_chasing_or_attacking() {
+    return state == STATE_CHASE_TARGET || state == STATE_ATTACK;
+}
+
+inline int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 range) {
+    s32 target_id;
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
+    target_id = find_nearest_hittable_enemy(direction, range);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
+    return static_cast<u16>(target_id);
+}
+
+inline void TObjEnePanBARA::set_random_action_timer(int minimum, int range) {
+    action_timer = (s32)__fmadds((f32)range, random_ratio(), (f32)minimum);
+}
+
+inline s32 TObjEnePanBARA::is_below_half_hp() {
+    return half_index == 0 && !partner->is_dying() && heal_called == 0 && hp <= split_hp / 2;
+}
+
+inline s32 TObjEnePanBARA::has_reached_partner() {
+    return (u8)(state == 14);
+}
+
+inline s32 TObjEnePanBARA::is_moving_to_partner() {
+    return (u8)(state == STATE_MOVE_TO_PARTNER);
+}
+
+inline s32 TObjEnePanBARA::is_partner_newly_dead() {
+    return partner_death_seen == 0 && partner->is_dying();
+}
+
+inline s32 TObjEnePanBARA::is_calling_partner() {
+    return (u8)(state == STATE_CALL_PARTNER);
 }
 
 #endif

@@ -229,4 +229,13 @@ struct ModelFadeEntry {
     f32 f;
 };
 
+inline void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {
+    s32 i;
+    *a = local_attacker_id;
+    *b = attacker_id;
+    for (i = 0; i < 4; i++) {
+        out[i] = get_attack_credit_slot(i);
+    }
+}
+
 #endif

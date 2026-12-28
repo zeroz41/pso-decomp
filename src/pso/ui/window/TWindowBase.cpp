@@ -60,14 +60,6 @@ s16 window_scanline_timer;
 // The HUD texture archives, defined after their use so load_hud_palette_textures
 // addresses each one on its own.
 
-int TWindowFukidasi::is_overlapped() {
-    return ((u32)window_flags >> 10) & 0x1;
-}
-
-int TWindowFukidasi::is_placed_in_slot() {
-    return ((u32)window_flags >> 9) & 0x1;
-}
-
 int TWindowFukidasi::avoids_overlap() {
     return ((u32)window_flags >> 8) & 0x1;
 }

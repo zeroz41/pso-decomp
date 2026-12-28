@@ -656,4 +656,8 @@ inline player_stats *TObjAction::get_stats() {
     return stat_block;
 }
 
+inline void TObjMotion::clear_motion_flags(s32 flags) {
+    motion_flags &= ~flags;
+}
+
 #endif

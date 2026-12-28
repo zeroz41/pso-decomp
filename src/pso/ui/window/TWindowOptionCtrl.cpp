@@ -46,38 +46,6 @@ const vec2f sound_mode_menu_window_size = { 470.0f, 80.0f };
 const vec2f option_menu_window_size = { 470.0f, 80.0f };
 const vec2f serial_info_window_size = { 470.0f, 80.0f };
 
-int TWindowSoundBalance::is_cancelled() {
-    return result_flags & 0x2;
-}
-
-s32 TWindowSoundBalance::get_music_gain() {
-    return music_gain;
-}
-
-s32 TWindowSoundBalance::get_sound_effect_gain() {
-    return sound_effect_gain;
-}
-
-int TWindowSoundBalance::is_active() {
-    return this->result_flags & 0x1;
-}
-
-int TWindowSnapShot::is_done() {
-    return result_flags & 0x1;
-}
-
-void TWindowMenu::clear_cancelled() {
-    menu_flags &= ~4;
-}
-
-void TWindowMenu::set_reveal_all_entries() {
-    this->menu_flags |= 0x100;
-}
-
-void TWindowMenu::set_silent_cancel() {
-    menu_flags |= 0x400;
-}
-
 const char *TWindowOptionCtrl::get_saved_password() {
     return TAdSinglePlyChrSelectGC::get_instance()->password;
 }
@@ -237,12 +205,10 @@ void TWindowOptionCtrl::run_task() {
         state = STATE_SOUND_BALANCE;
     case STATE_SOUND_BALANCE:
         if (sound_balance_window->is_cancelled()) {
-            s16 b = sound_balance_window->get_sound_effect_gain();
-            set_sound_balance(sound_balance_window->get_music_gain(), b);
+            set_sound_balance(sound_balance_window->get_music_gain(), sound_balance_window->get_sound_effect_gain());
             state = STATE_OPEN_MAIN_MENU;
         } else if (sound_balance_window->is_active()) {
-            s16 b = sound_balance_window->get_sound_effect_gain();
-            set_sound_balance(sound_balance_window->get_music_gain(), b);
+            set_sound_balance(sound_balance_window->get_music_gain(), sound_balance_window->get_sound_effect_gain());
             state = STATE_OPEN_MAIN_MENU;
         }
         break;

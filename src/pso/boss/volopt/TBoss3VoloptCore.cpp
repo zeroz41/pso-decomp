@@ -63,20 +63,6 @@ static CollisionBody core_body_parts[1] = {
 };
 // clang-format on
 
-void TObjEnemyCustom::set_state(s32 action) {
-    s16 current = mode;
-    if (current != action) {
-        previous_action = current;
-        next_action = action;
-    }
-}
-
-void TObjEnemyCustom::update_if_active(s32 action) {
-    if (!(behavior_flags & 1)) {
-        set_state(action);
-    }
-}
-
 TObjAction *TObjPlayer::get_hit_actor(int index) {
     return (TObjAction *)hit_actor_table[index];
 }
@@ -680,4 +666,8 @@ void TBoss3VoloptCore::set_grabbed_state(s32 delay) {
         core->update_if_active(MODE_TOPPLE);
         core->delay = delay;
     }
+}
+
+TBoss3VoloptCore *TBoss3VoloptCore::create(TBoss3Volopt *parent, u16 id, s32 group) {
+    return new TBoss3VoloptCore(parent, id, group);
 }

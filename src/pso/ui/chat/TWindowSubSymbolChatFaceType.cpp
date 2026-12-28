@@ -226,3 +226,7 @@ void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
         this->result_flags |= 2;
     }
 }
+
+s32 TWindowSubSymbolChatFaceType::get_face_index() {
+    return (s8)cursor_col + (s8)cursor_row * 2;
+}

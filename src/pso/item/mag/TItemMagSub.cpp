@@ -1,6 +1,5 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/ChunkModelNodeCallback.h>
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/mag/TItemMagSub.h"
 #include <string.h>
 #include "pso/system/task/TObject.h"
@@ -48,49 +47,6 @@ s32 TItemMagSub::drawn_node;
 void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationParameters *axis);
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t);
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset);
-
-// Inline in the original: the one kept copy follows its first caller,
-// ~TItemMagSub, and the class vtable comes out with it.
-
-u32 TItemMag::is_inactive() {
-    return state & MAG_INACTIVE;
-}
-
-int MagNodeOscillationState::node_index() {
-    return flags & 7;
-}
-
-int MagNodeOscillationState::uses_x() {
-    return ((u8)flags >> 5) & 1;
-}
-
-s32 MagNodeOscillationState::get_angle() {
-    return DEGREES_TO_ANGLE * (f32)value;
-}
-
-int MagNodeOscillationState::uses_y() {
-    return ((u8)flags >> 6) & 1;
-}
-
-int MagNodeOscillationState::uses_z() {
-    return ((u8)flags >> 7) & 1;
-}
-
-void TItemMagSub::set_growth_flag() {
-    set_flags(0x40);
-}
-
-void TItemMagSub::clear_flags(u32 mask) {
-    flags &= ~mask;
-}
-
-void TItemMagSub::clear_growth_flag() {
-    clear_flags(0x40);
-}
-
-void TObject::disallow_rendering_shadows() {
-    m_flags |= DISALLOW_RENDER_SHADOWS;
-}
 
 #pragma fp_contract on
 

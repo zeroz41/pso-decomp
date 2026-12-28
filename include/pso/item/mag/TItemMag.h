@@ -229,4 +229,8 @@ inline int is_mag_full(TItemMag *mag) {
     return 1;
 }
 
+inline u32 TItemMag::is_inactive() {
+    return state & MAG_INACTIVE;
+}
+
 #endif

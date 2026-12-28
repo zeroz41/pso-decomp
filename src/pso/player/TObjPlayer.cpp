@@ -3259,8 +3259,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
     stat_block->esp = 40;
     stat_block->exp = get_current_state_field(cls, level);
     stat_block->meseta = 300;
-    f32 tp_factor = get_tp_class_factor();
-    recalc_combat_stats(NULL, NULL, NULL, get_class_hp_factor(), tp_factor);
+    recalc_combat_stats(NULL, NULL, NULL, get_class_hp_factor(), get_tp_class_factor());
     hp = hpmax;
     tp = tpmax;
     hide_items();

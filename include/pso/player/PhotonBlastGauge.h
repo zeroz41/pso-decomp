@@ -8,20 +8,6 @@
 
 class TObjAction;
 
-// One photon blast target: the entity id and its part index (find_entity_by_id
-// and set_cursor_pos read them).
-struct PhotonBlastTarget {
-    PhotonBlastTarget();
-    // No target: entity_id NO_ENTITY_ID, part 0.
-    void reset();
-    void set_entity_id(u16 id);
-    void set_index(s16 part);
-    void bswap();
-
-    u16 entity_id;
-    s16 index;
-};
-
 // The photon blast donation state at PhotonBlastGauge + 0x4C. donate_to_photon_blast
 // (the 6x38 donate path) sets state to 8 and adds one to count; is_ready needs
 // count below 3.

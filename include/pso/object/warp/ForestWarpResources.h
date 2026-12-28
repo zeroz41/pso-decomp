@@ -48,4 +48,12 @@ NJS_OBJECT *get_forest_warp_model(s32 index);  // get_bml_model of fs_obj_warp.b
 NJS_MOTION *get_forest_warp_motion(s32 index); // get_bml_motion of fs_obj_warp.bml
 NJS_TEXLIST *get_forest_warp_textures();       // the fs_obj_warp.gvm texture list
 
+inline void enable_quest_warp() {
+    quest_warp_enabled = 1;
+}
+
+inline void restore_warp_dest_floor() {
+    warp_dest_floor_overridden = 0;
+}
+
 #endif

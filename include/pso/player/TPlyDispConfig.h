@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/ui/window/ActionPaletteTag.h"
+#include "pso/system/byteswap.h"
 
 class TObjPlayer;
 
@@ -194,6 +195,50 @@ inline void CapturedTargetList::bswap_for_send() {
         entries[i].bswap();
     }
     bswap_32((u32 *)&count);
+}
+
+inline void gc_tag::set_action_channel_active() {
+    tag2 &= ~1;
+}
+
+inline int gc_tag::matches_action_palette_tag(u8 mode, u8 tag_slot) const {
+    s32 matched = 0;
+    if ((mode == get_action_palette_tag_mode()) && (tag_slot == get_action_palette_tag_slot())) {
+        matched = 1;
+    }
+    return (u8)matched;
+}
+
+inline void gc_tag::set_action_palette_tag_mode(u8 mode) {
+    tag0 = mode;
+}
+
+inline void gc_tag::set_action_palette_tag_slot(u8 slot) {
+    tag1 = slot;
+}
+
+inline u8 gc_tag::get_action_palette_tag_mode() const {
+    return tag0;
+}
+
+inline u8 gc_tag::get_action_palette_tag_slot() const {
+    return tag1;
+}
+
+inline s32 find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot) {
+    return palette->find_action_slot_for_target(player, mode, tag_slot);
+}
+
+inline s32 gc_tag::is_channel_active() const {
+    return (u8)((tag2 & 1) ^ 1);
+}
+
+inline void gc_tag::set_action_channel_inactive() {
+    tag2 |= 1;
+}
+
+inline void gc_tag::bswap_disp_config_field() {
+    bswap_16((u16 *)&tag2);
 }
 
 #endif

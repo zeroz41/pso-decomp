@@ -26,6 +26,10 @@
 
 ModelNodePositionCaptureState model_node_position_capture_state;
 
+void ModelNodePositionCapture::clear() {
+    set_chunk_model_node_callback(0);
+}
+
 void ModelNodePositionCapture::capture_node(NJS_OBJECT *) {
     const ModelNodePositionEntry *entry = model_node_position_capture_state.entries;
     Vec *position = model_node_position_capture_state.positions;

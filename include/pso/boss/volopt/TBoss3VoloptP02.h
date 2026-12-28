@@ -248,4 +248,24 @@ void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand);
 
 LAYOUT_ASSERT(TBoss3VoloptP02_size, sizeof(TBoss3VoloptP02) == 0x510);
 
+inline BOOL TBoss3VoloptP02::is_idle() {
+    return mode == MODE_IDLE;
+}
+
+inline BOOL TBoss3VoloptP02::can_front_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_pillar_heal() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_back_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN);
+}
+
 #endif

@@ -87,4 +87,9 @@ struct TObjDoor : public TObjColli {
 LAYOUT_ASSERT(TObjDoor_size, sizeof(TObjDoor) == 0xD4);
 // Set by the quest opcode masterkey_on; doors then run in TObjDoor::STATE_LOCKED.
 extern s32 door_masterkey_on;
+
+inline void TObjDoor::reset_instance() {
+    door_masterkey_on = 0;
+}
+
 #endif

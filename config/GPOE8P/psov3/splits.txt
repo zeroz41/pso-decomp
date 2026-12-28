@@ -344,7 +344,7 @@ pso/boss/derolle/TObjBoss2Tunnel.cpp:
 	.sdata2     start:0x805D85E0 end:0x805D8658
 
 pso/boss/volopt/TBoss3Volopt.cpp:
-	.text       start:0x8003C804 end:0x8003F4C0
+	.text       start:0x8003C804 end:0x8003F468
 	.rodata     start:0x80435ED0 end:0x80436338
 	.data       start:0x804835F0 end:0x80483974
 	.bss        start:0x804FEE68 end:0x804FEEC0
@@ -353,7 +353,7 @@ pso/boss/volopt/TBoss3Volopt.cpp:
 	.sdata2     start:0x805D8658 end:0x805D86B0
 
 pso/boss/volopt/TBoss3VoloptCore.cpp:
-	.text       start:0x8003F4C0 end:0x80040B80
+	.text       start:0x8003F468 end:0x80040B80
 	.rodata     start:0x80436338 end:0x80436358
 	.data       start:0x80483978 end:0x80483B88
 	.sdata      start:0x805D2728 end:0x805D272C
@@ -1542,7 +1542,7 @@ pso/enemy/panarms/TObjEnePanarms.cpp:
 	.sdata2     start:0x805DA490 end:0x805DA520
 
 pso/enemy/panarms/TObjEnePanBARA.cpp:
-	.text       start:0x800DFC18 end:0x800E2FFC
+	.text       start:0x800DFC18 end:0x800E2FD8
 	.ctors      start:0x80433F64 end:0x80433F68
 	.rodata     start:0x8043CD28 end:0x8043CDD8
 	.data       start:0x80495458 end:0x80495A80
@@ -1551,7 +1551,7 @@ pso/enemy/panarms/TObjEnePanBARA.cpp:
 	.sdata2     start:0x805DA520 end:0x805DA5A0
 
 pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp:
-	.text       start:0x800E2FFC end:0x800E3970
+	.text       start:0x800E2FD8 end:0x800E3970
 	.rodata     start:0x8043CDD8 end:0x8043CE00
 	.data       start:0x80495A80 end:0x80495BE0
 	.bss        start:0x80500FB0 end:0x80500FBC
@@ -5879,7 +5879,7 @@ pso/ui/window/TWindowSubStatusDisp.cpp:
 	.sdata2     start:0x805DD6E0 end:0x805DD710
 
 pso/ui/chat/TWindowSubSymbolChat.cpp:
-	.text       start:0x80281814 end:0x802839C0
+	.text       start:0x80281814 end:0x802839A4
 	.rodata     start:0x8044FB08 end:0x8044FB30
 	.data       start:0x804D2B48 end:0x804D2C14
 	.sdata      start:0x805D3AA8 end:0x805D3AB0
@@ -5887,7 +5887,7 @@ pso/ui/chat/TWindowSubSymbolChat.cpp:
 	.sdata2     start:0x805DD710 end:0x805DD750
 
 pso/ui/chat/TWindowSubSymbolChatFaceType.cpp:
-	.text       start:0x802839C0 end:0x8028429C
+	.text       start:0x802839A4 end:0x8028429C
 	.rodata     start:0x8044FB30 end:0x8044FB58
 	.data       start:0x804D2C18 end:0x804D2D0C
 	.sdata      start:0x805D3AB0 end:0x805D3AB8
