@@ -1172,12 +1172,12 @@ int TLobby::is_warning_aram_load_done() {
 }
 
 void G_SyncQuestRegister_6x77::init() {
-    header.subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
-    header.size = 3;
+    subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
+    size = 3;
 }
 
 void G_SyncQuestRegister_6x77::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&register_number);
     bswap_16(&unused);
     bswap_32(&value);
@@ -2422,7 +2422,7 @@ void qst_op_pl_walk(u8 regs) {
     obj = get_player_by_client_id(player);
     if (obj != NULL) {
         cmd.init();
-        cmd.header.client_id = player;
+        cmd.entity_id = player;
         cmd.pos.x = x;
         cmd.pos.z = z;
         cmd.flags = 0;
@@ -3246,7 +3246,7 @@ void qst_op_setevt(void) {
     G_FloorEvent_6x67 pkt;
     s32 x = qst_args[0].i;
     pkt.init();
-    pkt.header.client_id = 0;
+    pkt.entity_id = 0;
     pkt.floor = get_current_floor();
     pkt.event_id = x;
     pkt.sender_client_id = 0;
@@ -3391,7 +3391,7 @@ void qst_op_start_setevt() {
     s32 y = qst_args[1].i;
     pkt.init();
     pkt.floor = x;
-    pkt.header.client_id = 0;
+    pkt.entity_id = 0;
     pkt.event_id = y;
     pkt.sender_client_id = 0;
     pkt.send();
@@ -3417,7 +3417,7 @@ void qst_op_sw_send(u8 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
     pkt.client_id = 0;
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.switch_id = qst_registers[regs++].i;
     pkt.floor = qst_registers[regs++].i;
     pkt.flags = qst_registers[regs].i;
@@ -3732,7 +3732,7 @@ void qst_op_set_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3745,7 +3745,7 @@ void qst_op_clear_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -5174,7 +5174,7 @@ void qst_op_run_to_coord(u8 regs, u8) {
     id = qst_registers[i].i;
     if (get_player_by_client_id(id) != 0) {
         m.init();
-        m.header.client_id = id;
+        m.entity_id = id;
         m.pos.x = x;
         m.pos.z = z;
         m.send();

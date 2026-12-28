@@ -120,12 +120,12 @@ s16 get_gogo_ball_score(s32 team) {
 }
 
 void G_GoGoBall_6x79::init() {
-    header.subcommand = SUBCMD_6x79_GO_GO_BALL;
-    header.size = 6;
+    subcommand = SUBCMD_6x79_GO_GO_BALL;
+    size = 6;
 }
 
 void G_GoGoBall_6x79::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32((u32 *)&sequence);
     bswap_32((u32 *)&angle);
     bswap_32((u32 *)&x);
@@ -278,7 +278,7 @@ void TObjSoccer::send_local_player_walk() {
     pkt.init();
     p = get_player_by_client_id(local_client_id);
     if (p != 0) {
-        pkt.header.client_id = local_client_id;
+        pkt.entity_id = local_client_id;
         p->calc_movement_target(p->rotation.y, &x, &z);
         pkt.pos.x = x;
         pkt.pos.z = z;

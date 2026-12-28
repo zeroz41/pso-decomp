@@ -768,7 +768,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
             if (hiraisin->is_grounded()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_HIRAISIN_START_ATTACK;
                 packet.send();
             }

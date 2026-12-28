@@ -30,14 +30,14 @@ void CursorAction::set_use() {
 
 void G_SwitchStateChanged_6x05::init_6x04_packet() {
     unused2 = 0;
-    header.subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
-    header.size = 2;
+    subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
+    size = 2;
 }
 
 G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
     init_6x04_packet();
-    header.subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
-    header.size = 3;
+    subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
+    size = 3;
     return this;
 }
 
@@ -47,7 +47,7 @@ void G_SwitchStateChanged_6x05::send() {
 }
 
 void G_SwitchStateChanged_6x05::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&switch_id);
 }
 
@@ -361,7 +361,7 @@ s32 TOKey::is_any_player_in_range() {
 void TOKey::send_switch_on() {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
@@ -388,7 +388,7 @@ void handle_6x05_write_switch_flag(game_subcommand *subcommand) {
     TObjColli *entity;
 
     cmd->bswap();
-    entity = find_entity_by_id(cmd->header.client_id);
+    entity = find_entity_by_id(cmd->entity_id);
     if (entity != NULL) {
         ((TOKey *)entity)->handle_switch_trigger(cmd);
         return;

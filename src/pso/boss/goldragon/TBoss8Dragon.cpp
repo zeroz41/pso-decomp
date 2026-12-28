@@ -338,12 +338,12 @@ u16 boss8_dragon_control_client_id;
 // (from _802F4380)
 // (from _802F4480)
 void G_GolDragonBossActions_6xA8::init() {
-    header.subcommand = SUBCMD_6xA8_GOL_DRAGON_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xA8_GOL_DRAGON_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_GolDragonBossActions_6xA8::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
     bswap_32(&target_id);
@@ -1210,7 +1210,7 @@ void handle_6xA8_gol_dragon_boss_actions(game_subcommand *subcommand) {
     G_GolDragonBossActions_6xA8 *cmd = static_cast<G_GolDragonBossActions_6xA8 *>(subcommand);
     TBoss8Dragon *boss;
     cmd->bswap();
-    boss = (TBoss8Dragon *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss8Dragon *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->apply_6xA8_action(cmd);
     }
@@ -1234,7 +1234,7 @@ void TBoss8Dragon::send_6xA8_action() {
     G_GolDragonBossActions_6xA8 cmd;
     f32 t;
     cmd.init();
-    cmd.header.client_id = this->entity_id;
+    cmd.entity_id = this->entity_id;
     cmd.what = this->mode;
     cmd.action_index = this->sequenceCursor;
     cmd.target_id = this->target_id;
@@ -1250,7 +1250,7 @@ void TBoss8Dragon::send_action_packet(int action) {
     f32 t;
     this->dispatch_action(action, ENEMY_STATE_SEND_REQUEST);
     cmd.init();
-    cmd.header.client_id = this->entity_id;
+    cmd.entity_id = this->entity_id;
     cmd.what = action;
     cmd.action_index = this->sequenceCursor;
     cmd.target_id = this->target_id;

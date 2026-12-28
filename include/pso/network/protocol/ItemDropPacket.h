@@ -11,7 +11,6 @@ LAYOUT_ASSERT(ItemDropBaseSize, sizeof(G_DropItem_DC_6x5F) == 0x28);
 LAYOUT_ASSERT(ItemDropFloorOffset, offsetof(G_DropItem_DC_6x5F, item) == 4);
 LAYOUT_ASSERT(ItemDropPayloadOffset, offsetof(FloorItem, item) == 0x10);
 
-LAYOUT_ASSERT(ItemDropHeaderOffset, offsetof(G_DropItem_DC_6x5F, header) == 0);
 LAYOUT_ASSERT(ItemDropRequestSize, sizeof(G_StandardDropItemRequest_DC_6x60) == 0x14);
 LAYOUT_ASSERT(ItemDropRequestSlot, offsetof(G_StandardDropItemRequest_PC_V3_BB_6x60, effective_area) == 0x14);
 

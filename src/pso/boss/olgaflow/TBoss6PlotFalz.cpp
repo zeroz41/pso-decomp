@@ -874,7 +874,7 @@ void handle_6xA3_olga_flow_boss_actions(game_subcommand *subcommand) {
     s8 phase;
     s8 mode;
     message->swap_entity_id();
-    boss = (TBoss6PlotFalz *)get_enemy_entity(message->header.client_id);
+    boss = (TBoss6PlotFalz *)get_enemy_entity(message->entity_id);
     if (boss != NULL && boss == TBoss6PlotFalz::instance) {
         phase = message->phase;
         if (phase >= 0 && phase < TBoss6PlotFalz::STATE_COUNT && phase != boss->get_scene_state()) {
@@ -895,7 +895,7 @@ void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
 
     if (not_floor_leader == 0) {
         storage.message.initialize();
-        storage.message.header.client_id = entity_id;
+        storage.message.entity_id = entity_id;
         storage.message.phase = phase;
         storage.message.mode = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
         storage.message.send();

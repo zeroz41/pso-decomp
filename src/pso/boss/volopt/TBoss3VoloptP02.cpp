@@ -137,8 +137,8 @@ static u8 *node_27_color;
 static u8 *node_3f_color;
 
 void VoloptPartsMessage::init() {
-    header.subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
-    header.size = 3;
+    subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
+    size = 3;
 }
 
 void VoloptPartsMessage::send() {
@@ -148,15 +148,15 @@ void VoloptPartsMessage::send() {
 
 void VoloptPartsMessage::swap() {
     s32 i;
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
         bswap_16((u16 *)&part_hp[i]);
     }
 }
 
 void VoloptPhase2Message::init() {
-    header.subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
-    header.size = 5;
+    subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
+    size = 5;
 }
 
 void VoloptPhase2Message::send() {
@@ -1327,7 +1327,7 @@ void TBoss3VoloptP02::broadcast_values() {
     VoloptPartsMessage message;
     s32 i;
     message.init();
-    message.header.entity_id = entity_id;
+    message.entity_id = entity_id;
     for (i = 0; i < ARRAY_COUNT(message.part_hp); i++) {
         message.part_hp[i] = part_hp[i];
     }
@@ -1341,7 +1341,7 @@ void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand) {
     u32 bit;
     s32 j;
     message->swap();
-    boss = (TBoss3VoloptP02 *)find_entity_by_id(message->header.entity_id);
+    boss = (TBoss3VoloptP02 *)find_entity_by_id(message->entity_id);
     if (boss != NULL) {
         for (i = 0; i < ARRAY_COUNT(boss->part_hp); i++) {
             boss->part_hp[i] = message->part_hp[i];

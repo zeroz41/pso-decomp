@@ -110,12 +110,12 @@ void TEffIndFramePoly::show() {
 }
 
 G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
-    header.subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
+    size = sizeof(*this) / 4;
 }
 
 void G_SetTelepipeState_6x68::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&state.owner_client_id);
     bswap_16((u16 *)&state.floor);
     bswap_16((u16 *)&state.room_id); // only the high half: the room id is swapped as 16 bits

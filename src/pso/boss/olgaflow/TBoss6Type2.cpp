@@ -320,7 +320,7 @@ TBoss6Type2::~TBoss6Type2() {
 void TBoss6Type2::build_state_packet(OlgaFlowType2ActionMsg *message) {
     u16 first;
     u16 second;
-    message->header.client_id = entity_id;
+    message->entity_id = entity_id;
     message->random_factor = static_cast<u8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
     message->next_motion = choose_random_motion();
     message->target_mode = static_cast<s8>(target_mode);
@@ -508,7 +508,7 @@ void handle_6xA5_olga_flow_boss_actions(game_subcommand *subcommand) {
     TBoss6Type2 *boss;
     s32 state;
     packet->swap_entity_id();
-    boss = (TBoss6Type2 *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss6Type2 *)get_enemy_entity(packet->entity_id);
     if (boss == NULL) {
         return;
     }

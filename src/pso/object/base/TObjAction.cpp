@@ -1,3 +1,4 @@
+#define TOBJPLAYER_GET_FLOOR_OUT_OF_LINE
 #include <ginja/MatrixTransforms.h>
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerSlots.h"
@@ -224,8 +225,8 @@ void G_UpdateEntityStat_6x9A::init() {
     entity_index = NO_ENTITY_ID;
     what = 0;
     amount = 0;
-    header.subcommand = SUBCMD_6x9A_UPDATE_ENTITY_STAT;
-    header.size = sizeof(G_UpdateEntityStat_6x9A) / 4;
+    subcommand = SUBCMD_6x9A_UPDATE_ENTITY_STAT;
+    size = sizeof(G_UpdateEntityStat_6x9A) / 4;
 }
 
 void G_UpdateEntityStat_6x9A::send() {
@@ -233,12 +234,12 @@ void G_UpdateEntityStat_6x9A::send() {
     send_subcommand(this);
 }
 
-void G_ClientIDHeader::bswap() {
-    bswap_16(&client_id);
+void game_subcommand::bswap_header() {
+    bswap_16(&entity_id);
 }
 
 void G_UpdateEntityStat_6x9A::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&entity_index);
 }
 
@@ -3303,7 +3304,7 @@ void empty_post_damage_hook(void *defender, void *attacker) {}
 void TObjAction::send_update_entity_stat(u16 target, s32 which, s32 amount) {
     G_UpdateEntityStat_6x9A pkt;
     pkt.init();
-    pkt.header.client_id = entity_id;
+    pkt.entity_id = entity_id;
     pkt.entity_index = target;
     pkt.what = which;
     pkt.amount = amount;
@@ -3319,10 +3320,10 @@ void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
         return;
     }
     command->bswap();
-    if (command->header.client_id >= FIRST_ENEMY_ID) {
+    if (command->entity_id >= FIRST_ENEMY_ID) {
         return;
     }
-    player = get_player_by_client_id(command->header.client_id);
+    player = get_player_by_client_id(command->entity_id);
     if (player == NULL) {
         return;
     }

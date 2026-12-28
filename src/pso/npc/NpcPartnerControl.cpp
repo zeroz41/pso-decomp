@@ -37,8 +37,8 @@ PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 
 void G_NPCControl_6x69::init() {
-    header.subcommand = SUBCMD_6x69_NPC_CONTROL;
-    header.size = 3;
+    subcommand = SUBCMD_6x69_NPC_CONTROL;
+    size = 3;
 }
 
 void G_NPCControl_6x69::send() {
@@ -47,7 +47,7 @@ void G_NPCControl_6x69::send() {
 }
 
 void G_NPCControl_6x69::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&controller_id);
     bswap_16(&npc_client_id);
     bswap_16((u16 *)&command);
@@ -321,7 +321,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
                 near_enemy = 1;
             }
             cmd.init();
-            cmd.header.client_id = player->get_entity_id();
+            cmd.entity_id = player->get_entity_id();
             VecCopy(&cmd.pos, pos);
             cmd.angle = angle;
             cmd.is_near_enemy = near_enemy;
@@ -395,7 +395,7 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
         if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             near_enemy = 1;
         }
-        cmd.header.client_id = id;
+        cmd.entity_id = id;
         VecCopy(&cmd.pos, pos);
         cmd.angle = angle;
         cmd.is_near_enemy = near_enemy;
@@ -442,7 +442,7 @@ void quest_player_look_at_partner(u16 src) {
     }
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(partner->position.x - player->position.x, partner->position.z - player->position.z));
-    cmd.header.client_id = src;
+    cmd.entity_id = src;
     VecCopy(&cmd.pos, &player->position);
     cmd.angle = angle;
     cmd.is_near_enemy = near_enemy;
@@ -469,7 +469,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
     player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
-    cmd.header.client_id = src;
+    cmd.entity_id = src;
     VecCopy(&cmd.pos, &player->position);
     cmd.angle = angle;
     cmd.send();

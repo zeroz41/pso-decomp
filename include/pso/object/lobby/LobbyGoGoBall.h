@@ -22,8 +22,7 @@ enum gogo_ball_goal_flag {
 };
 
 // 6x79: where the lobby Go-Go ball was thrown from.
-struct G_GoGoBall_6x79 : game_subcommand {
-    G_ClientIDHeader header;
+struct G_GoGoBall_6x79 : G_ClientIDHeader {
     s32 sequence;
     s32 angle;
     f32 x;

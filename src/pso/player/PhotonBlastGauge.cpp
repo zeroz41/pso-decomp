@@ -19,181 +19,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-// amount weighted by the slot's per-target-kind factor: the bonus weight for
-// player targets (ACTOR_FLAG_PLAYER), the normal weight otherwise.
-f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
-    f32 v;
-    f32 k = (f32)amount;
-
-    v = slot->normal_weight;
-    if (static_cast<TObjColli *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        v = slot->bonus_weight;
-    }
-    return k * v;
-}
-
-s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount) {
-    f32 value;
-    f32 weighted;
-    value = (f32)amount;
-    slot->accumulated += value;
-    value = damage_weight(slot, target, amount);
-    weighted = value;
-    slot->total += weighted;
-    return (s32)weighted;
-}
-
-PlayerSubObjectSlots::PlayerSubObjectSlots() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(pad_0); i++) {
-        pad_0[i] = 0;
-    }
-    pad_10 = 0;
-    score = 0;
-}
-
-G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const G_SetPhotonBlastReadyFlag_6x39 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
-}
-
-void G_DonateToPhotonBlast_6x38::send_state() {
-    bswap_fields();
-    send_subcommand(this);
-}
-
-void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
-    target_client_id = NO_ENTITY_ID;
-    unused = 0;
-    header.subcommand = SUBCMD_6x38_DONATE_TO_PHOTON_BLAST;
-    header.size = 2;
-}
-
-void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_6x38 *src) {
-    copy_subcommand_header(&header, &src->header);
-    target_client_id = src->target_client_id;
-    unused = src->unused;
-    return this;
-}
-
-void G_DonateToPhotonBlast_6x38::bswap_fields() {
-    header.bswap();
-    bswap_16(&target_client_id);
-    bswap_16((u16 *)&unused);
-}
-
-void G_SetPhotonBlastReadyFlag_6x39::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand(this);
-}
-
-void G_SetPhotonBlastReadyFlag_6x39::init() {
-    header.subcommand = SUBCMD_6x39_SET_PHOTON_BLAST_READY_FLAG;
-    header.size = 1;
-}
-
-void G_ClearPhotonBlastReadyFlag_6x3A::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand(this);
-}
-
-void G_ClearPhotonBlastReadyFlag_6x3A::init() {
-    header.subcommand = SUBCMD_6x3A_CLEAR_PHOTON_BLAST_READY_FLAG;
-    header.size = 1;
-}
-
-void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand(this);
-}
-
-void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() {
-    header.subcommand = SUBCMD_6x3B_CLEAR_TEMPORARY_PHOTON_BLAST_STATE_FLAGS;
-    header.size = 1;
-}
-
-G_ClearTemporaryPhotonBlastStateFlags_6x3B &
-G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
-}
-
-void *PhotonBlastDonation::init_reset_fields() {
-    reset_fields();
-    return this;
-}
-
-void PhotonBlastGauge::reset_blast() {
-    blast = 6;
-}
-
-s32 PhotonBlastGauge::is_photon_blast_charge_full() {
-    return charge >= 100.0f;
-}
-
-u16 PhotonBlastGauge::get_type() {
-    return client_id;
-}
-
-void PhotonBlastGauge::set_charge_capped() {
-    flags.set(0x10);
-}
-
-void PhotonBlastGauge::clear_charge_capped() {
-    flags.clear(0x10);
-}
-
-void PhotonBlastGauge::set_donated() {
-    flags.set(0x20);
-}
-
-void PhotonBlastDonation::add_count(int n) {
-    count += n;
-}
-
-void PhotonBlastDonation::set_target_index(s32 v) {
-    state = v;
-}
-
-void PhotonBlastDonation::set_target_count(s32 v) {
-    count = v;
-}
-
-void PhotonBlastGauge::clear_donated() {
-    flags.clear(0x20);
-}
-
-s32 PhotonBlastDonation::get_count() {
-    return count;
-}
-
-s32 PhotonBlastDonation::get_state() {
-    return state;
-}
-
-void PhotonBlastGauge::set_ready_flag() {
-    flags.set(2);
-}
-
-G_ClearPhotonBlastReadyFlag_6x3A &
-G_ClearPhotonBlastReadyFlag_6x3A::operator=(const G_ClearPhotonBlastReadyFlag_6x3A &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
-}
-
-void PhotonBlastGauge::clear_ready_flag() {
-    flags.clear(2);
-}
-
-void PhotonBlastDonation::reset_fields() {
-    state = 0;
-    count = 0;
-}
-
-int PhotonBlastGauge::is_valid_index(s16 index) {
-    return ((index >= 0) && (index < 6)) || (index == -1);
-}
-
 PhotonBlastGauge::PhotonBlastGauge() {
     donation.init_reset_fields();
     reset_state();
@@ -306,7 +131,7 @@ void PhotonBlastGauge::donate_to_photon_blast(TObjAction *donor, u16 target_id) 
     TWindowCtrl::create_party_effect(donor->get_entity_id(), target_id);
     if ((donor == NULL) || !donor->is_remotely_controlled()) {
         pkt.init_subcommand_6x38();
-        pkt.header.client_id = donor->get_entity_id();
+        pkt.entity_id = donor->get_entity_id();
         pkt.target_client_id = target_id;
         pkt.send_state();
     }
@@ -317,13 +142,13 @@ void handle_6x38_donate_to_photon_blast(game_subcommand *subcommand) {
     G_DonateToPhotonBlast_6x38 cmd;
     TObjPlayer *player;
     cmd.init_subcommand_6x38();
-    cmd.copy_packet_header_6x38(src);
+    cmd = *src;
     cmd.bswap_fields();
     if (validate_6x38_donate_to_photon_blast(&cmd)) {
-        player = get_player_by_client_id(cmd.header.client_id);
+        player = get_player_by_client_id(cmd.entity_id);
         if ((player != NULL) && is_current_area_item_enabled()) {
             if (get_current_floor() == player->get_floor()) {
-                TObjPlayer::create_photon_blast_party_effects(cmd.header.client_id);
+                TObjPlayer::create_photon_blast_party_effects(cmd.entity_id);
             }
         }
     }
@@ -345,7 +170,7 @@ s32 PhotonBlastGauge::is_ready() {
 void PhotonBlastGauge::send_6x39_photon_blast_ready() {
     G_SetPhotonBlastReadyFlag_6x39 pk;
     pk.init();
-    pk.header.client_id = client_id;
+    pk.entity_id = client_id;
     pk.send();
 }
 
@@ -357,9 +182,9 @@ void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand) {
     s32 v;
     pkt.init();
     pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x39_set_photon_blast_ready_flag(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x39_set_photon_blast_ready_flag(&pkt)) {
+        player = get_player_by_client_id(pkt.entity_id);
         if ((player != NULL) && is_current_area_item_enabled()) {
             player_floor = player->get_floor();
             v = get_current_floor();
@@ -376,7 +201,7 @@ void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
     if (chara == NULL || !chara->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = client_id;
+        pkt.entity_id = client_id;
         pkt.send();
     }
 }
@@ -387,9 +212,9 @@ void handle_6x3A_clear_photon_blast_ready_flag(game_subcommand *subcommand) {
     TObjPlayer *player;
     pkt.init();
     pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt)) {
+        player = get_player_by_client_id(pkt.entity_id);
         if (player != NULL) {
             player->photon_blast_gauge.clear_ready_flag();
         }
@@ -401,7 +226,7 @@ void PhotonBlastGauge::reinit_photon_blast_gauge() {
     clear_photon_blast_state();
     donation.reset_fields();
     pkt.init();
-    pkt.header.client_id = client_id;
+    pkt.entity_id = client_id;
     pkt.send();
 }
 
@@ -412,9 +237,9 @@ void handle_6x3B_clear_temporary_photon_blast_state_flags(game_subcommand *subco
     TObjPlayer *player;
     pkt.init();
     pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt)) {
+        player = get_player_by_client_id(pkt.entity_id);
         if (player != NULL) {
             player->photon_blast_gauge.clear_photon_blast_state();
             if (player->is_locally_controlled()) {

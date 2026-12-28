@@ -17,8 +17,8 @@ void append_wave_member(TEnemyTaskList *list, TObjEnemy *enemy) {
 }
 
 void build_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *cmd) {
-    cmd->header.subcommand = SUBCMD_6x76_SET_ENTITY_SET_FLAGS;
-    cmd->header.size = sizeof(G_SetEntitySetFlags_6x76) / 4;
+    cmd->subcommand = SUBCMD_6x76_SET_ENTITY_SET_FLAGS;
+    cmd->size = sizeof(G_SetEntitySetFlags_6x76) / 4;
 }
 
 void G_SetEntitySetFlags_6x76::send() {
@@ -27,7 +27,7 @@ void G_SetEntitySetFlags_6x76::send() {
 }
 
 void G_SetEntitySetFlags_6x76::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&floor);
     bswap_16((u16 *)&flags);
 }

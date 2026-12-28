@@ -380,12 +380,12 @@ void TObjMotion::disable_motion_blend() {
 }
 
 void G_GalGryphonBossActions_6x9F::init() {
-    header.subcommand = SUBCMD_6x9F_GAL_GRYPHON_BOSS_ACTIONS;
-    header.size = 4;
+    subcommand = SUBCMD_6x9F_GAL_GRYPHON_BOSS_ACTIONS;
+    size = 4;
 }
 
 void G_GalGryphonBossActions_6x9F::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&target_id);
     bswap_32((u32 *)&x);
     bswap_32((u32 *)&z);
@@ -406,7 +406,7 @@ void Boss5GryphonMotionEntry::bswap() {
 }
 
 void G_GalGryphonBossActions_6xA0::bswap() {
-    header.bswap();
+    bswap_header();
     motion.bswap();
     bswap_32((u32 *)&pos.x);
     bswap_32((u32 *)&pos.y);
@@ -420,8 +420,8 @@ void G_GalGryphonBossActions_6xA0::send() {
 }
 
 void G_GalGryphonBossActions_6xA0::init() {
-    header.subcommand = SUBCMD_6xA0_GAL_GRYPHON_BOSS_ACTIONS;
-    header.size = 10;
+    subcommand = SUBCMD_6xA0_GAL_GRYPHON_BOSS_ACTIONS;
+    size = 10;
 }
 
 void TBoss5Gryphon::clear_harmful_statuses() {}
@@ -903,7 +903,7 @@ void handle_6x9F_gal_gryphon_boss_actions(game_subcommand *subcommand) {
     G_GalGryphonBossActions_6x9F *cmd = static_cast<G_GalGryphonBossActions_6x9F *>(subcommand);
     TBoss5Gryphon *boss;
     cmd->bswap();
-    boss = (TBoss5Gryphon *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss5Gryphon *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->set_target_from_action(cmd);
     }
@@ -919,7 +919,7 @@ void handle_6xA0_gal_gryphon_boss_actions(game_subcommand *subcommand) {
     G_GalGryphonBossActions_6xA0 *cmd = static_cast<G_GalGryphonBossActions_6xA0 *>(subcommand);
     TBoss5Gryphon *boss;
     cmd->bswap();
-    boss = (TBoss5Gryphon *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss5Gryphon *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->apply_remote_action(cmd);
     }
@@ -946,7 +946,7 @@ void TBoss5Gryphon::apply_remote_action(G_GalGryphonBossActions_6xA0 *packet) {
 void TBoss5Gryphon::send_target_update() {
     G_GalGryphonBossActions_6x9F p;
     p.init();
-    p.header.client_id = entity_id;
+    p.entity_id = entity_id;
     p.target_id = target_id;
     p.x = destination.x;
     p.z = destination.z;
@@ -954,7 +954,7 @@ void TBoss5Gryphon::send_target_update() {
 }
 
 void TBoss5Gryphon::copy_spawn_params(G_GalGryphonBossActions_6xA0 *packet) {
-    packet->header.client_id = entity_id;
+    packet->entity_id = entity_id;
     VecCopy(&packet->pos, &position);
     packet->angle_y = rotation.y;
     packet->send();

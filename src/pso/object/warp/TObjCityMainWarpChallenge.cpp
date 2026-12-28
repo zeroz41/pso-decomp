@@ -71,12 +71,12 @@ int TWindowSubTradeMain::get_warp_state() {
 }
 
 void G_SetBossWarpState_6x6A::init() {
-    header.subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
-    header.size = 2;
+    subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
+    size = 2;
 }
 
 void G_SetBossWarpState_6x6A::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&state);
     bswap_16(&unused);
 }
@@ -551,7 +551,7 @@ void TObjCityMainWarpChallenge::release_warp_effect(s32 client) {
 void TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_state(u16 value) {
     G_SetBossWarpState_6x6A pkt;
     pkt.init();
-    pkt.header.entity_id = entity_id;
+    pkt.entity_id = entity_id;
     pkt.state = value;
     pkt.send();
 }

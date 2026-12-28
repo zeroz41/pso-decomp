@@ -190,8 +190,8 @@ const Vec boss6_map_csn_offset = { 62.5f, 0.0f, -35.0f };
 const Vec boss6_map_csn_scale = { 30.0f, 25.0f, 30.0f };
 
 void OlgaFlowActionMsg::initialize() {
-    header.subcommand = SUBCMD_6xA4_OLGA_FLOW_BOSS_ACTIONS;
-    header.size = 5;
+    subcommand = SUBCMD_6xA4_OLGA_FLOW_BOSS_ACTIONS;
+    size = 5;
 }
 
 void OlgaFlowActionMsg::send() {
@@ -200,7 +200,7 @@ void OlgaFlowActionMsg::send() {
 }
 
 void OlgaFlowActionMsg::swap_entity_id() {
-    header.bswap();
+    bswap_header();
 }
 
 int TBoss6PlotFalz::is_idle() {
@@ -319,7 +319,7 @@ TBoss6Type1::~TBoss6Type1() {
 }
 
 void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
-    message->header.client_id = entity_id;
+    message->entity_id = entity_id;
     message->is_upside_down = static_cast<s8>(is_upside_down);
     message->target_mode = static_cast<s8>(target_mode);
     message->random_factor = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
@@ -533,7 +533,7 @@ void handle_6xA4_olga_flow_boss_actions(game_subcommand *subcommand) {
     s32 action;
 
     msg->swap_entity_id();
-    boss = (TBoss6Type1 *)get_enemy_entity(msg->header.client_id);
+    boss = (TBoss6Type1 *)get_enemy_entity(msg->entity_id);
     if (boss == NULL) {
         return;
     }

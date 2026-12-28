@@ -16,7 +16,7 @@
 
 // The header of a game subcommand (6x) inside a 60, 62, 6C or 6D command. The dispatchers pass it
 // to the handlers of pso_command_dispatch_table.
-struct game_command_header : game_subcommand {
+struct game_command_header {
     char command;
     u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
     u16 id;
@@ -29,22 +29,22 @@ struct game_command_header : game_subcommand {
 // The header of a subcommand whose game_command_header size is 0: size is the whole subcommand in
 // bytes. recv_pso_data_buf steps over such a subcommand by it.
 struct extended_game_command_header {
-    game_command_header header;
+    game_subcommand header;
     u32 size;
 
     void bswap() {
-        bswap_16(&header.id);
+        bswap_16(&header.entity_id);
         bswap_32(&size);
     };
 };
 
 // One 1460-byte piece of a long subcommand; TProtocol::SndPsoDataLong2 sends 6D in pieces of this size.
 struct long_game_command {
-    game_command_header header;
-    u8 data[1460 - sizeof(game_command_header)];
+    game_subcommand header;
+    u8 data[1460 - sizeof(game_subcommand)];
 
     void bswap() {
-        header.bswap();
+        bswap_16(&header.entity_id);
     };
 };
 

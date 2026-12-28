@@ -61,7 +61,7 @@ void TOSensor::update_armed_switch() {
             G_SwitchStateChanged_6x05 cmd;
             trigger_activate_sound();
             cmd.init();
-            cmd.header.client_id = entity_id;
+            cmd.entity_id = entity_id;
             cmd.client_id = local_client_id;
             cmd.switch_id = switch_id;
             cmd.floor = get_current_floor();

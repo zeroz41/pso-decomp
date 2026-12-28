@@ -6,7 +6,9 @@
 struct CapturedTarget;
 struct CapturedTargetList;
 struct G_AddBattleDamageScores_6x8F;
-struct G_Attack_6x43_6x44_6x45;
+struct G_Attack_6x43;
+struct G_Attack_6x44;
+struct G_Attack_6x45;
 struct G_AttackFinished_6x46;
 struct G_CastTechnique_6x47;
 struct G_CastTechniqueComplete_6x48;
@@ -19,7 +21,8 @@ struct G_DonateToPhotonBlast_6x38;
 struct G_DropItem_6x2A;
 struct G_ExecutePhotonBlastParams_6x49;
 struct G_EquipItem_6x25;
-struct G_HitByEnemy_6x4B_6x4C;
+struct G_HitByEnemy_6x4B;
+struct G_HitByEnemy_6x4C;
 struct G_ImposeHold_6x2C;
 struct G_InterLevelWarp_6x21;
 struct G_IntraMapWarp_6x55;
@@ -45,7 +48,7 @@ struct PlayerShrinkPacket;
 
 LAYOUT_ASSERT(SubcommandHeaderSizeCheck, sizeof(G_ClientIDHeader) == 4);
 #include <stddef.h>
-LAYOUT_ASSERT(SubcommandClientOffsetCheck, offsetof(G_ClientIDHeader, client_id) == 2);
+LAYOUT_ASSERT(SubcommandClientOffsetCheck, offsetof(G_ClientIDHeader, entity_id) == 2);
 
 s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet);
 s32 validate_6x0D_remove_status_effect(G_ClientIDHeader *packet);
@@ -64,8 +67,8 @@ s32 validate_6x4F_player_revived(G_ClientIDHeader *packet);
 s32 validate_6x4E_player_revivable(G_ClientIDHeader *packet);
 s32 validate_6x89_set_killer_entity_id(G_ClientIDHeader *packet);
 s32 validate_6x4D_player_died(G_ClientIDHeader *packet);
-s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet);
-s32 validate_6x4B_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet);
+s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4C *packet);
+s32 validate_6x4B_hit_by_enemy(G_HitByEnemy_6x4B *packet);
 s32 validate_6x4A_shield_attack(G_ClientIDHeader *packet);
 s32 validate_photon_blast_parameters(G_ExecutePhotonBlastParams_6x49 *params);
 s32 validate_6x48_cast_technique_complete(G_CastTechniqueComplete_6x48 *packet);

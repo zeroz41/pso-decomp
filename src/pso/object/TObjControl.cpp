@@ -676,7 +676,7 @@ void TObjEnemy::send_6x0A_enemy_state(EnemyStateRecord *state_in) {
         return;
     }
     init_6x0A_enemy_state_packet(&msg);
-    msg.header.entity_id = this->entity_id;
+    msg.entity_id = this->entity_id;
     msg.enemy_index = set_index;
     msg.total_damage = state.damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
@@ -709,7 +709,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
         sp.flags = command->game_flags;
     }
     TObjEnemy::apply_by_index(idx, &sp);
-    e = (TObjEnemy *)get_enemy_entity(command->header.entity_id);
+    e = (TObjEnemy *)get_enemy_entity(command->entity_id);
     if (e != NULL) {
         e->apply_hit_message_flags(&sp);
     }
@@ -718,7 +718,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
 void TObjEnemy::send_6x9C_enemy_low_game_flags(s32 arg) {
     G_SetEnemyLowGameFlagsUltimate_6x9C msg;
     init_6x9C_enemy_low_game_flags_packet(&msg);
-    msg.header.entity_id = entity_id;
+    msg.entity_id = entity_id;
     msg.status_effect_flags = arg;
     msg.send();
 }
@@ -734,13 +734,13 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) 
         return;
     }
     command->bswap();
-    if (command->header.entity_id < FIRST_ENEMY_ID) {
+    if (command->entity_id < FIRST_ENEMY_ID) {
         return;
     }
-    if (command->header.entity_id >= FIRST_OBJECT_ID) {
+    if (command->entity_id >= FIRST_OBJECT_ID) {
         return;
     }
-    e = (TObjAction *)find_active_entity_by_id(command->header.entity_id);
+    e = (TObjAction *)find_active_entity_by_id(command->entity_id);
     if (e == NULL) {
         return;
     }

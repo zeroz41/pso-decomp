@@ -237,7 +237,7 @@ void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
     TBoss4DarkFalz *boss;
     s32 arg;
     cmd->bswap();
-    boss = (TBoss4DarkFalz *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss4DarkFalz *)get_enemy_entity(cmd->entity_id);
     if (boss == NULL) {
         return;
     }
@@ -628,7 +628,7 @@ void TBoss4DarkFalz::change_state(s32 state) {
 void TBoss4DarkFalz::send_action_packet(s32 arg) {
     G_DarkFalzActions_6x19 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.state = arg;
     cmd.form_action = -1;
     cmd.send();
@@ -637,7 +637,7 @@ void TBoss4DarkFalz::send_action_packet(s32 arg) {
 void TBoss4DarkFalz::send_code_25_4(s32 arg) {
     G_DarkFalzActions_6x19 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.state = -1;
     cmd.form_action = arg;
     cmd.send();

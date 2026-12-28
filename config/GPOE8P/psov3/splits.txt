@@ -4493,14 +4493,14 @@ pso/player/PlayerTrapCounts.cpp:
 	.text       start:0x801C53D4 end:0x801C57D0
 
 pso/player/TPlyOnCountOver.cpp:
-	.text       start:0x801C57D0 end:0x801C7430
+	.text       start:0x801C57D0 end:0x801C73EC
 	.rodata     start:0x80447020 end:0x80447128
 	.data       start:0x804C3F60 end:0x804C4020
 	.sdata      start:0x805D3558 end:0x805D3568
 	.sdata2     start:0x805DC320 end:0x805DC360
 
 pso/player/TObjPlayerActions.cpp:
-	.text       start:0x801C7430 end:0x801D2E20
+	.text       start:0x801C73EC end:0x801D2E20
 	.rodata     start:0x80447128 end:0x80447150
 	.data       start:0x804C4020 end:0x804C43E8
 	.sdata2     start:0x805DC360 end:0x805DC3B8
@@ -4527,12 +4527,12 @@ pso/player/TPlyItem.cpp:
 	.sdata2     start:0x805DC3C8 end:0x805DC3D8
 
 pso/player/PhotonBlastGauge.cpp:
-	.text       start:0x801D5DDC end:0x801D6B3C
-	.rodata     start:0x80447170 end:0x80447178
+	.text       start:0x801D5DDC end:0x801D6A18
 	.sdata2     start:0x805DC3D8 end:0x805DC3F0
 
 pso/player/PlayerBattleScore.cpp:
-	.text       start:0x801D6B3C end:0x801D6D28
+	.text       start:0x801D6A18 end:0x801D6D28
+	.rodata     start:0x80447170 end:0x80447178
 
 pso/network/LobbyRuleSettings.cpp:
 	.text       start:0x801D6D28 end:0x801D7860

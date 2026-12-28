@@ -87,10 +87,8 @@ LAYOUT_ASSERT(WordSelectMessage_size, sizeof(WordSelectMessage) == 0x1C);
 // 6x74: A word-select chat message. Sent by G_WordSelect_6x74::send_message; received by
 // handle_6x74_word_select, which opens it in the word-select window. Size checked: init_header
 // sets the header size to 8 words.
-struct G_WordSelect_6x74 : game_subcommand {
-    u8 subcommand;
-    u8 size;
-    u16 client_id; // bswap_message swaps only the message, so this travels big-endian
+struct G_WordSelect_6x74 : G_ClientIDHeader {
+    // bswap_message swaps only the message, so entity_id travels big-endian
     WordSelectMessage message;
 
     void init_header();

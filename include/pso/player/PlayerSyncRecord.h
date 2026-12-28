@@ -80,8 +80,7 @@ LAYOUT_ASSERT(PlayerSyncRecordSize, sizeof(PlayerSyncRecord) == 0x48C);
 // header's size is 0 and total_size holds the packet's size in bytes. Sent by
 // TLobby::send_6x70_player_data; received by handle_6x70_sync_player_disp_and_inventory. Size checked:
 // the sender allocates and sends 0x494 bytes.
-struct PlayerSyncPacket : game_subcommand {
-    G_ClientIDHeader header;
+struct PlayerSyncPacket : G_ClientIDHeader {
     s32 total_size;
     PlayerSyncRecord record;
 };

@@ -249,8 +249,8 @@ BOOL TBoss3Volopt::is_v2_mode() {
 }
 
 void TBoss3VoloptAttackPacket::init() {
-    header.subcommand = SUBCMD_6x84_VOL_OPT_BOSS_ACTIONS;
-    header.size = 4;
+    subcommand = SUBCMD_6x84_VOL_OPT_BOSS_ACTIONS;
+    size = 4;
 }
 
 void TBoss3VoloptAttackPacket::send() {
@@ -259,8 +259,8 @@ void TBoss3VoloptAttackPacket::send() {
 }
 
 void TBoss3VoloptTargetsPacket::init() {
-    header.subcommand = SUBCMD_6x16_VOL_OPT_BOSS_ACTIONS;
-    header.size = 3;
+    subcommand = SUBCMD_6x16_VOL_OPT_BOSS_ACTIONS;
+    size = 3;
 }
 
 void TBoss3VoloptTargetsPacket::send() {
@@ -269,8 +269,8 @@ void TBoss3VoloptTargetsPacket::send() {
 }
 
 void TBoss3VoloptActionPacket::init() {
-    header.subcommand = SUBCMD_6x15_VOL_OPT_BOSS_ACTIONS;
-    header.size = 3;
+    subcommand = SUBCMD_6x15_VOL_OPT_BOSS_ACTIONS;
+    size = 3;
 }
 
 void TBoss3VoloptActionPacket::send() {
@@ -279,7 +279,7 @@ void TBoss3VoloptActionPacket::send() {
 }
 
 void TBoss3VoloptActionPacket::swap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&action);
     bswap_16(&target_id);
     bswap_16((u16 *)&param);
@@ -287,13 +287,13 @@ void TBoss3VoloptActionPacket::swap() {
 }
 
 void TBoss3VoloptTargetsPacket::swap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&count);
 }
 
 void TBoss3VoloptPositionPacket::init() {
-    header.subcommand = SUBCMD_6x17_SET_ENTITY_POSITION_AND_ANGLE;
-    header.size = 5;
+    subcommand = SUBCMD_6x17_SET_ENTITY_POSITION_AND_ANGLE;
+    size = 5;
 }
 
 void TBoss3VoloptPositionPacket::send() {
@@ -302,7 +302,7 @@ void TBoss3VoloptPositionPacket::send() {
 }
 
 void TBoss3VoloptPositionPacket::swap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_32((u32 *)&rotation_y);
     bswap_32((u32 *)&pos.x);
     bswap_32((u32 *)&pos.y);
@@ -310,7 +310,7 @@ void TBoss3VoloptPositionPacket::swap() {
 }
 
 void TBoss3VoloptAttackPacket::swap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&tech);
     bswap_16((u16 *)&count);
     bswap_16((u16 *)&reserved);
@@ -318,7 +318,7 @@ void TBoss3VoloptAttackPacket::swap() {
 
 void VoloptPhase2Message::swap() {
     s32 i;
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&mode);
     for (i = 0; i < ARRAY_COUNT(delays); i++) {
         bswap_16((u16 *)&delays[i]);
@@ -553,7 +553,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_frozen()) {
                         moves = (s32)(2.0f * random_ratio()) + 2;
                         move_core.init();
-                        move_core.header.entity_id = entity_id;
+                        move_core.entity_id = entity_id;
                         move_core.action = VOLOPT_ACTION_MOVE_CORE;
                         move_core.param = core_slot;
                         move_core.moves = moves;
@@ -583,7 +583,7 @@ void TBoss3Volopt::select_phase1_attack() {
                 if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
                     volopt_breakup_flag = 1;
                     release_core.init();
-                    release_core.header.entity_id = entity_id;
+                    release_core.entity_id = entity_id;
                     release_core.action = VOLOPT_ACTION_RELEASE_CORE;
                     release_core.send();
                     attack_step = PHASE1_ATTACK_STEP_MOVE_CORE;
@@ -592,7 +592,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     breakup_tries++;
                     count = shuffle_p01_order();
                     attack.init();
-                    attack.header.entity_id = entity_id;
+                    attack.entity_id = entity_id;
                     attack.count = max_targets < count ? max_targets : count;
                     attack.tech = VOLOPT_P01_TECH_COUNT * random_ratio();
                     move_data(attack.order, volopt_p01_order, sizeof(volopt_p01_order));
@@ -617,7 +617,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_frozen()) {
                         moves = (s32)(2.0f * random_ratio()) + 2;
                         move_core_v1.init();
-                        move_core_v1.header.entity_id = entity_id;
+                        move_core_v1.entity_id = entity_id;
                         move_core_v1.action = VOLOPT_ACTION_MOVE_CORE;
                         move_core_v1.param = core_slot;
                         move_core_v1.moves = moves;
@@ -647,7 +647,7 @@ void TBoss3Volopt::select_phase1_attack() {
                 if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
                     volopt_breakup_flag = 1;
                     release_core_v1.init();
-                    release_core_v1.header.entity_id = entity_id;
+                    release_core_v1.entity_id = entity_id;
                     release_core_v1.action = VOLOPT_ACTION_RELEASE_CORE;
                     release_core_v1.send();
                     attack_step = PHASE1_ATTACK_STEP_MOVE_CORE;
@@ -656,7 +656,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     breakup_tries++;
                     count_v1 = shuffle_p01_order();
                     targets.init();
-                    targets.header.entity_id = entity_id;
+                    targets.entity_id = entity_id;
                     targets.count = max_targets < count_v1 ? max_targets : count_v1;
                     move_data(targets.order, volopt_p01_order, sizeof(volopt_p01_order));
                     targets.send();
@@ -743,7 +743,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_back_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_BACK_ATTACK;
                 packet.target_id = target;
                 packet.send();
@@ -755,7 +755,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_attack() && targetId != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_ATTACK;
                 if (is_v2_mode()) {
                     TBoss3VoloptP02::send_random_params();
@@ -770,7 +770,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_pillar_heal()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_PILLAR_HEAL;
                 packet.send();
                 attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
@@ -781,7 +781,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_front_attack() && target != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_FRONT_ATTACK;
                 packet.target_id = target;
                 packet.send();
@@ -793,7 +793,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_RING_ATTACK;
                 packet.param = 40.0f * random_ratio();
                 packet.send();
@@ -807,7 +807,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_back_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_BACK_ATTACK;
                 packet.target_id = p02->find_facing_player();
                 packet.send();
@@ -821,7 +821,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
-                    packet.header.entity_id = entity_id;
+                    packet.entity_id = entity_id;
                     packet.action = VOLOPT_ACTION_P02_ATTACK;
                     if (is_v2_mode()) {
                         TBoss3VoloptP02::send_random_params();
@@ -837,7 +837,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_pillar_heal()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_PILLAR_HEAL;
                 packet.send();
                 attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
@@ -850,7 +850,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
-                    packet.header.entity_id = entity_id;
+                    packet.entity_id = entity_id;
                     packet.action = VOLOPT_ACTION_P02_FRONT_ATTACK;
                     packet.target_id = target;
                     packet.send();
@@ -863,7 +863,7 @@ void TBoss3Volopt::select_phase2_attack() {
             if (p02->can_attack()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
-                packet.header.entity_id = entity_id;
+                packet.entity_id = entity_id;
                 packet.action = VOLOPT_ACTION_P02_RING_ATTACK;
                 packet.param = 40.0f * random_ratio();
                 packet.send();
@@ -1378,7 +1378,7 @@ void TBoss3Volopt::send_position(TObjPlayer *player, Vec *pos, s32 rotation_y) {
     TBoss3VoloptPositionPacket packet;
     if (player != NULL) {
         packet.init();
-        packet.header.entity_id = player->get_entity_id();
+        packet.entity_id = player->get_entity_id();
         VecCopy(&packet.pos, pos);
         packet.rotation_y = rotation_y;
         packet.send();
@@ -1390,12 +1390,12 @@ void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
     TObjColli *actor;
 
     packet->swap();
-    actor = find_entity_by_id(packet->header.entity_id);
+    actor = find_entity_by_id(packet->entity_id);
     if (actor != NULL) {
         VecCopy(&actor->position, &packet->pos);
         actor->rotation.y = packet->rotation_y;
         refresh_collision_body_centers(actor);
-        if ((s32)packet->header.entity_id == local_client_id) {
+        if ((s32)packet->entity_id == local_client_id) {
             reset_cameras_to_actor(static_cast<TObjPlayer *>(actor), 0);
         }
     }

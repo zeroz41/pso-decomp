@@ -37,8 +37,8 @@ u16 LockOnTargetRecord::get_entity_id() {
 }
 
 void G_UseStarAtomizer_6x66::init_header() {
-    header.subcommand = SUBCMD_6x66_USE_STAR_ATOMIZER;
-    header.size = 3;
+    subcommand = SUBCMD_6x66_USE_STAR_ATOMIZER;
+    size = 3;
 }
 
 void G_UseStarAtomizer_6x66::send() {
@@ -47,7 +47,7 @@ void G_UseStarAtomizer_6x66::send() {
 }
 
 void G_UseStarAtomizer_6x66::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     {
         int i;
         for (i = 0; i < ARRAY_COUNT(target_client_ids); i++) {

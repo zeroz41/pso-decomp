@@ -893,7 +893,7 @@ void TObjPlayer::send_selected_spawn_position(u16 id) {
     }
     if (found != 0 && (this == NULL || !this->is_remotely_controlled())) {
         m.init();
-        m.header.client_id = get_entity_id();
+        m.entity_id = get_entity_id();
         m.angle = o->rotation.y;
         VecCopy((Vec *)&m.pos, &o->position);
         m.send();
@@ -953,7 +953,7 @@ void TObjPlayer::send_respawn_position() {
         VecCopy(&pos, &pick->position);
     }
     if (this == NULL || !is_remotely_controlled()) {
-        cmd.header.client_id = this->get_entity_id();
+        cmd.entity_id = this->get_entity_id();
         cmd.angle_y = area;
         VecCopy((Vec *)&cmd.pos, &pos);
         cmd.send();
@@ -1459,7 +1459,7 @@ void send_6x21_inter_level_warp(TObjPlayer *player, s32 floor) {
     if (player == 0 || !player->is_remotely_controlled()) {
         G_InterLevelWarp_6x21 m;
         m.init();
-        m.header.client_id = player->get_entity_id();
+        m.entity_id = player->get_entity_id();
         m.floor = floor;
         m.send();
     }
@@ -1474,7 +1474,7 @@ void handle_6x21_inter_level_warp(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x21_inter_level_warp(&m)) {
-        p = get_player_by_client_id(m.header.client_id);
+        p = get_player_by_client_id(m.entity_id);
         if (p != NULL) {
             if (p->is_remotely_controlled() && (m.floor != p->get_floor())) {
                 p->set_state_flags(0x40000);
@@ -1491,7 +1491,7 @@ void TObjPlayer::apply_state_transform() {
     ::set_flag_400000(this);
     if ((this == NULL) || !this->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.floor = this->get_floor();
         pkt.send();
     }
@@ -1508,7 +1508,7 @@ void handle_6x1F_set_player_floor(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x1F_set_player_floor(&m)) {
-        p = get_player_by_client_id(m.header.client_id);
+        p = get_player_by_client_id(m.entity_id);
         if (p != NULL) {
             p->set_floor_index(get_floor_area(m.floor));
             p->set_floor(m.floor);
@@ -1516,18 +1516,18 @@ void handle_6x1F_set_player_floor(game_subcommand *subcommand) {
         local = get_local_player();
         if (local != NULL && (local == NULL || !local->is_remotely_controlled())) {
             position.init();
-            position.header.client_id = local->get_entity_id();
+            position.entity_id = local->get_entity_id();
             position.floor = local->get_floor();
             VecCopy(&position.pos, &local->position);
             position.angle_y = local->rotation.y;
             position.send();
             if (TFontSmallLobby::is_current_area_lobby()) {
                 anim.init();
-                anim.header.client_id = local->get_entity_id();
+                anim.entity_id = local->get_entity_id();
                 anim.player_flags = local->get_state_flags();
                 anim.animation_number = local->get_requested_action();
                 anim.animation_timer = local->get_frame();
-                anim.send_to(m.header.client_id);
+                anim.send_to(m.entity_id);
             }
         }
     }
@@ -1541,7 +1541,7 @@ void handle_6x20_set_position(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x20_set_position(&m)) {
-        p = get_player_by_client_id(m.header.client_id);
+        p = get_player_by_client_id(m.entity_id);
         if (p != NULL) {
             p->set_position_from(&m.pos);
             p->set_floor_index(get_floor_area(m.floor));
@@ -1560,7 +1560,7 @@ void handle_6xAE_set_animation_state(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6xAE_set_animation_state(&m)) {
-        p = get_player_by_client_id(m.header.client_id);
+        p = get_player_by_client_id(m.entity_id);
         if (p != NULL && TFontSmallLobby::is_current_area_lobby() &&
             !p->test_action_mask(PLAYER_ACTION_MASK_LOBBY_CHAIR) && (m.player_flags & 0x04000000)) {
             p->set_state_flags(m.player_flags & 0x1C000000);
@@ -1735,7 +1735,7 @@ void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot) {
     G_EquipItem_6x25 packet;
     if (player->check_switch_available(item_id) != 0 && (player == NULL || !player->is_remotely_controlled())) {
         packet.init();
-        packet.header.client_id = player->get_entity_id();
+        packet.entity_id = player->get_entity_id();
         packet.item_id = item_id;
         packet.equip_slot = slot;
         packet.send();
@@ -1752,7 +1752,7 @@ void handle_6x25_equip_item(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x25_equip_item(&m)) {
-        player = get_player_by_client_id(m.header.client_id);
+        player = get_player_by_client_id(m.entity_id);
         if (player != NULL &&
             (slot = static_cast<TItemList *>(player->inventory_objects->start_inventory_update(m.item_id))) != NULL &&
             (item = slot->get_owner_if_alive()) != NULL) {
@@ -1789,18 +1789,11 @@ void TObjPlayer::send_6x26_unequip_item(u32 item_id) {
     if (this == NULL || !is_remotely_controlled()) {
         G_UnequipItem_6x26 packet;
         packet.init();
-        packet.header.client_id = this->get_entity_id();
+        packet.entity_id = this->get_entity_id();
         packet.item_id = item_id;
         packet.send();
         this->send_unequip_held_item();
     }
-}
-
-G_UnequipItem_6x26 &G_UnequipItem_6x26::operator=(G_UnequipItem_6x26 &src) {
-    copy_subcommand_header(&header, &src.header);
-    item_id = src.item_id;
-    equip_slot = src.equip_slot;
-    return *this;
 }
 
 void handle_6x26_unequip_item(game_subcommand *subcommand) {
@@ -1813,7 +1806,7 @@ void handle_6x26_unequip_item(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x26_unequip_item(&m)) {
-        player = get_player_by_client_id(m.header.client_id);
+        player = get_player_by_client_id(m.entity_id);
         if (player != NULL &&
             (slot = static_cast<TItemList *>(player->inventory_objects->start_inventory_update(m.item_id))) != NULL &&
             (item = slot->get_owner_if_alive()) != NULL) {
@@ -1974,7 +1967,7 @@ void TObjPlayer::send_unequip_held_item() {
         return;
     }
     cmd.init();
-    cmd.header.client_id = get_entity_id();
+    cmd.entity_id = get_entity_id();
     cmd.item_id = item->get_item_id();
     cmd.send();
 }
@@ -2198,7 +2191,7 @@ void TObjPlayer::send_6x29_delete_item(TObjPlayer *player, s32 item_id, s32 coun
         return;
     }
     cmd.init();
-    cmd.header.client_id = player->get_entity_id();
+    cmd.entity_id = player->get_entity_id();
     cmd.item_id = item_id;
     cmd.amount = count;
     cmd.send();
@@ -2211,8 +2204,8 @@ void handle_6x29_delete_inventory_item(game_subcommand *subcommand) {
     cmd.init();
     cmd = *command;
     cmd.bswap();
-    if (validate_6x29_delete_inventory_item(&cmd.header)) {
-        TObjPlayer *p = get_player_by_client_id(cmd.header.client_id);
+    if (validate_6x29_delete_inventory_item(&cmd)) {
+        TObjPlayer *p = get_player_by_client_id(cmd.entity_id);
         if (p != NULL && !p->is_in_lobby()) {
             p->remove_item_amount(cmd.item_id, cmd.amount);
         }
@@ -2230,7 +2223,7 @@ void handle_6xAC(game_subcommand *subcommand) {
     cmd = *command;
     cmd.bswap();
     if (validate_6xAC(&cmd)) {
-        TObjPlayer *p = get_player_by_client_id(cmd.header.client_id);
+        TObjPlayer *p = get_player_by_client_id(cmd.entity_id);
         if (p != NULL && !TFontSmallLobby::is_current_area_lobby()) {
             p->delete_multiple_inventory_items(reinterpret_cast<s32 *>(cmd.item_ids.id), cmd.num_items);
         }
@@ -2310,7 +2303,7 @@ s32 TObjPlayer::send_trap_packet(int kind) {
         return 0;
     }
     pkt.init();
-    pkt.header.client_id = get_entity_id();
+    pkt.entity_id = get_entity_id();
     pkt.trap_type = trap;
     pkt.trap_index = trap_counts.get_count(trap);
     pkt.send();
@@ -2324,7 +2317,7 @@ void handle_6x83_place_trap(game_subcommand *subcommand) {
     pkt = *command;
     pkt.bswap();
     if (validate_6x83_place_trap(&pkt)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL && TOMineTrap::create_placed_trap(p, pkt.trap_type, pkt.trap_index) != NULL) {
             p->trap_counts.consume(1, pkt.trap_type);
             if (p->is_locally_controlled()) {
@@ -2338,7 +2331,7 @@ void TObjPlayer::send_6x2A_drop_item(TObjPlayer *player, s32 item_id, Vec *pos, 
     G_DropItem_6x2A cmd;
     if (!player->is_in_lobby() && (player == NULL || !player->is_remotely_controlled())) {
         cmd.init();
-        cmd.header.client_id = player->get_entity_id();
+        cmd.entity_id = player->get_entity_id();
         cmd.item_id = item_id;
         cmd.amount = amount;
         cmd.floor = get_current_floor();
@@ -2356,7 +2349,7 @@ void handle_6x2A_drop_item(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x2A_drop_item(&m)) {
-        p = get_player_by_client_id((u16)m.header.client_id);
+        p = get_player_by_client_id((u16)m.entity_id);
         if ((p != NULL) && !p->is_in_lobby()) {
             p->inventory_objects->update_inventory_item(p, m.item_id, &m.pos.x, m.amount, m.floor);
         }
@@ -2436,7 +2429,7 @@ void TObjPlayer::request_inventory_item(TItemData *item) {
         }
         if (player == 0 || !((TObjAction *)player)->is_remotely_controlled()) {
             packet.init();
-            packet.header.client_id = player->get_entity_id();
+            packet.entity_id = player->get_entity_id();
             packet.item_data.copy_from(item);
             packet.item_data.encode_for_network();
             packet.send();
@@ -2453,10 +2446,10 @@ void handle_6x2B_create_inventory_item(game_subcommand *subcommand) {
     pkt.init();
     pkt = *command;
     pkt.bswap();
-    if (validate_6x2B_create_inventory_item(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
+    if (validate_6x2B_create_inventory_item(&pkt)) {
+        player = get_player_by_client_id(pkt.entity_id);
         if ((player != NULL) && !player->is_in_lobby()) {
-            if ((u32)(pkt.header.size * 4) == sizeof(G_CreateInventoryItem_DC_6x2B)) {
+            if ((u32)(pkt.size * 4) == sizeof(G_CreateInventoryItem_DC_6x2B)) {
                 kind = 0;
                 pkt.item_data.convert_from_version(0);
             } else {
@@ -2574,7 +2567,7 @@ s32 try_send_6x27_use_item(TObjPlayer *player, s32 key) {
         return 0;
     }
     cmd.init();
-    cmd.header.client_id = player->get_entity_id();
+    cmd.entity_id = player->get_entity_id();
     cmd.item_id = key;
     cmd.send();
     return 1;
@@ -2589,8 +2582,8 @@ void handle_6x27_use_item(game_subcommand *subcommand) {
     pkt.init();
     pkt = *command;
     pkt.bswap();
-    if (validate_6x27_use_item(&pkt.header)) {
-        player = get_player_by_client_id((u16)pkt.header.client_id);
+    if (validate_6x27_use_item(&pkt)) {
+        player = get_player_by_client_id((u16)pkt.entity_id);
         if ((player != NULL) && ((node = player->inventory_objects->start_inventory_update(pkt.item_id)) != NULL)) {
             owner_if_alive = node->get_owner_if_alive();
             if (owner_if_alive != NULL) {
@@ -2609,7 +2602,7 @@ void send_6x28_feed_mag(TObjAction *chara, s32 mag_id, s32 fed_item_id) {
     G_FeedMag_6x28 cmd;
     if (chara == 0 || !chara->is_remotely_controlled()) {
         cmd.init();
-        cmd.header.client_id = chara->get_entity_id();
+        cmd.entity_id = chara->get_entity_id();
         cmd.mag_item_id = mag_id;
         cmd.fed_item_id = fed_item_id;
         cmd.send();
@@ -2626,8 +2619,8 @@ void handle_6x28_feed_mag(game_subcommand *subcommand) {
     cmd.init();
     cmd = *command;
     cmd.bswap();
-    if (validate_6x28_feed_mag(&cmd.header)) {
-        p = get_player_by_client_id(cmd.header.client_id);
+    if (validate_6x28_feed_mag(&cmd)) {
+        p = get_player_by_client_id(cmd.entity_id);
         if (p != NULL && (node = p->inventory_objects->start_inventory_update(cmd.mag_item_id)) != NULL) {
             a = node->get_owner_if_alive();
             if (a != NULL && (node = p->inventory_objects->start_inventory_update(cmd.fed_item_id)) != NULL) {
@@ -3066,7 +3059,7 @@ void TObjPlayer::send_6x30_change_player_level() {
     player_stats *stats;
     if (this->is_item_area_enabled_here() && ((this == NULL) || !this->is_remotely_controlled())) {
         m.init();
-        m.header.client_id = this->get_entity_id();
+        m.entity_id = this->get_entity_id();
         stats = this->stat_block;
         m.atp = stats->stats.atp;
         m.mst = stats->stats.mst;
@@ -3080,19 +3073,6 @@ void TObjPlayer::send_6x30_change_player_level() {
     }
 }
 
-G_ChangePlayerLevel_6x30 &G_ChangePlayerLevel_6x30::operator=(G_ChangePlayerLevel_6x30 &src) {
-    copy_subcommand_header(&header, &src.header);
-    atp = src.atp;
-    mst = src.mst;
-    evp = src.evp;
-    hp = src.hp;
-    dfp = src.dfp;
-    ata = src.ata;
-    level = src.level;
-    is_level_down = src.is_level_down;
-    return *this;
-}
-
 void handle_6x30_change_player_level(game_subcommand *subcommand) {
     G_ChangePlayerLevel_6x30 *command = static_cast<G_ChangePlayerLevel_6x30 *>(subcommand);
     G_ChangePlayerLevel_6x30 pkt;
@@ -3104,7 +3084,7 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     if (!validate_6x30_change_player_level(&pkt)) {
         return;
     }
-    pl = get_player_by_client_id((u16)pkt.header.client_id);
+    pl = get_player_by_client_id((u16)pkt.entity_id);
     if (pl == NULL) {
         return;
     }
@@ -3337,8 +3317,8 @@ void handle_6x2E_set_or_clear_player_flags(game_subcommand *subcommand) {
     m.init();
     m = *command;
     m.bswap();
-    if (validate_6x2E_set_or_clear_player_flags(&m.header)) {
-        p = get_player_by_client_id(m.header.client_id);
+    if (validate_6x2E_set_or_clear_player_flags(&m)) {
+        p = get_player_by_client_id(m.entity_id);
         if (p != NULL) {
             p->actorFlags = p->actorFlags & m.and_mask;
             p->actorFlags = p->actorFlags | m.or_mask;
@@ -3726,7 +3706,7 @@ void send_6x2C_impose_hold(f32 radius, TObjPlayer *player, Vec *pos, s32 frames,
     G_ImposeHold_6x2C pkt;
     if (player == NULL || !player->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = player->get_entity_id();
+        pkt.entity_id = player->get_entity_id();
         pkt.effect_type = mode;
         pkt.frames = frames;
         pkt.pos.x = pos->x;
@@ -3746,7 +3726,7 @@ void handle_6x2C_impose_hold(game_subcommand *subcommand) {
     if (!validate_6x2C_impose_hold(&pkt)) {
         return;
     }
-    player = get_player_by_client_id(pkt.header.client_id);
+    player = get_player_by_client_id(pkt.entity_id);
     if (player == 0) {
         return;
     }
@@ -3765,14 +3745,9 @@ void send_release_hold(TObjPlayer *player) {
 
     if ((player == NULL) || !player->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = player->get_entity_id();
+        pkt.entity_id = player->get_entity_id();
         pkt.send();
     }
-}
-
-G_ReleaseHold_6x2D &G_ReleaseHold_6x2D::operator=(G_ReleaseHold_6x2D &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x2D_release_hold(game_subcommand *subcommand) {
@@ -3780,9 +3755,9 @@ void handle_6x2D_release_hold(game_subcommand *subcommand) {
     G_ReleaseHold_6x2D pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x2D_release_hold(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x2D_release_hold(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->clear_state_flags(1);
         }
@@ -4075,14 +4050,9 @@ void TObjPlayer::send_use_medical_center() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_UseMedicalCenter_6x31 &G_UseMedicalCenter_6x31::operator=(G_UseMedicalCenter_6x31 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x31_use_medical_center(game_subcommand *subcommand) {
@@ -4090,9 +4060,9 @@ void handle_6x31_use_medical_center(game_subcommand *subcommand) {
     G_UseMedicalCenter_6x31 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x31_use_medical_center(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x31_use_medical_center(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->recover_full();
         }
@@ -4111,7 +4081,7 @@ void TObjPlayer::send_medical_center_revive_all_players() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
 }
@@ -4133,14 +4103,9 @@ void TObjPlayer::send_6xA1_player_id() {
 
     if ((this == NULL) || !this->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_RevivePlayer_V3_BB_6xA1 &G_RevivePlayer_V3_BB_6xA1::operator=(G_RevivePlayer_V3_BB_6xA1 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6xA1_revive_player_v3(game_subcommand *subcommand) {
@@ -4148,9 +4113,9 @@ void handle_6xA1_revive_player_v3(game_subcommand *subcommand) {
     G_RevivePlayer_V3_BB_6xA1 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6xA1_revive_player_v3(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6xA1_revive_player_v3(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->revive();
         }
@@ -4710,7 +4675,7 @@ void TObjPlayer::send_status_effect_add(DirectAttackPayload effect) {
 
     if ((this == 0) || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = this->get_entity_id();
+        pkt.entity_id = this->get_entity_id();
         obj_copyVec2_0(&pkt.effect, &effect);
         pkt.send();
     }
@@ -4722,18 +4687,12 @@ void handle_6x0C_add_or_remove_status_effect(game_subcommand *subcommand) {
     pkt.init();
     pkt = *command;
     pkt.bswap();
-    if (validate_6x0C_add_status_effect(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    if (validate_6x0C_add_status_effect(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != 0) {
             p->dispatch_status_effect_msg(pkt.effect);
         }
     }
-}
-
-G_ClearNegativeStatusEffects_6x0E &
-G_ClearNegativeStatusEffects_6x0E::operator=(G_ClearNegativeStatusEffects_6x0E &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x0E_clear_negative_status_effects(game_subcommand *subcommand) {
@@ -4741,9 +4700,9 @@ void handle_6x0E_clear_negative_status_effects(game_subcommand *subcommand) {
     G_ClearNegativeStatusEffects_6x0E pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x0E_clear_negative_status_effects(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x0E_clear_negative_status_effects(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != 0) {
             p->clear_harmful_statuses();
         }
@@ -4755,7 +4714,7 @@ void TObjPlayer::send_status_effect_remove(DirectAttackPayload effect) {
 
     if ((this == 0) || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = this->get_entity_id();
+        pkt.entity_id = this->get_entity_id();
         obj_copyVec2_0(&pkt.effect, &effect);
         pkt.send();
     }
@@ -4767,8 +4726,8 @@ void handle_6x0D_remove_status_effect(game_subcommand *subcommand) {
     pkt.init();
     pkt = *command;
     pkt.bswap();
-    if (validate_6x0D_remove_status_effect(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    if (validate_6x0D_remove_status_effect(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != 0) {
             p->remove_status_effect(pkt.effect);
         }
@@ -5043,7 +5002,7 @@ void send_6x24_teleport_player(u16 slot, const Vec *pos, s32 heading) {
     pkt.init();
     TObjAction *chara = (TObjAction *)get_player_by_client_id(slot);
     if (chara != NULL && !chara->is_remotely_controlled()) {
-        pkt.header.client_id = slot;
+        pkt.entity_id = slot;
         pkt.angle_y = heading;
         VecCopy(&pkt.pos, pos);
         pkt.send();
@@ -5060,7 +5019,7 @@ void handle_6x24_teleport_player(game_subcommand *subcommand) {
     if (!validate_6x24_teleport_player(&pkt)) {
         return;
     }
-    player = get_player_by_client_id(pkt.header.client_id);
+    player = get_player_by_client_id(pkt.entity_id);
     if (player == NULL) {
         return;
     }
@@ -5083,7 +5042,7 @@ void send_6x2F_change_player_hp(u16 sender, u16 client, s16 hp) {
     if (((chara == NULL) || !chara->is_remotely_controlled()) &&
         (((target = get_player_by_client_id(client)) == NULL) || target->is_locally_controlled())) {
         m.init();
-        m.header.client_id = sender;
+        m.entity_id = sender;
         m.type = 0;
         m.amount = hp;
         m.client_id = client;
@@ -5143,7 +5102,7 @@ void TObjPlayer::send_local_player_invisible() {
     cmd.init();
     p = get_local_player();
     if (p != NULL && (p == NULL || !p->is_remotely_controlled())) {
-        cmd.header.client_id = p->get_entity_id();
+        cmd.entity_id = p->get_entity_id();
         cmd.send();
     }
 }
@@ -5153,9 +5112,9 @@ void handle_6x22_set_player_invisible(game_subcommand *subcommand) {
     G_SetPlayerInvisible_6x22 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x22_set_player_invisible(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x22_set_player_invisible(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL && !p->check_flag_4()) {
             p->set_state_flags(0x40000);
             p->set_hidden();
@@ -5170,14 +5129,9 @@ void TObjPlayer::send_local_player_visible() {
     cmd.init();
     p = get_local_player();
     if (p != NULL && (p == NULL || !p->is_remotely_controlled())) {
-        cmd.header.client_id = p->get_entity_id();
+        cmd.entity_id = p->get_entity_id();
         cmd.send();
     }
-}
-
-inline G_SetPlayerVisible_6x23 &G_SetPlayerVisible_6x23::operator=(const G_SetPlayerVisible_6x23 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x23_set_player_visible(game_subcommand *subcommand) {
@@ -5185,9 +5139,9 @@ void handle_6x23_set_player_visible(game_subcommand *subcommand) {
     G_SetPlayerVisible_6x23 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x23_set_player_visible(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x23_set_player_visible(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->clear_state_flags(0x40000);
         }
@@ -5289,14 +5243,9 @@ void TObjPlayer::send_enable_pk_mode(TObjPlayer *player) {
 
     if ((player == NULL) || !player->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = player->get_entity_id();
+        pkt.entity_id = player->get_entity_id();
         pkt.send();
     }
-}
-
-G_EnablePKModeForPlayer_6x1B &G_EnablePKModeForPlayer_6x1B::operator=(G_EnablePKModeForPlayer_6x1B &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x1B_enable_pk_mode_for_player(game_subcommand *subcommand) {
@@ -5304,9 +5253,9 @@ void handle_6x1B_enable_pk_mode_for_player(game_subcommand *subcommand) {
     G_EnablePKModeForPlayer_6x1B pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x1B_enable_pk_mode_for_player(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x1B_enable_pk_mode_for_player(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->enable_pk_mode();
         }
@@ -5328,14 +5277,9 @@ void TObjPlayer::send_disable_pk_mode(TObjPlayer *player) {
 
     if ((player == NULL) || !player->is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = player->get_entity_id();
+        pkt.entity_id = player->get_entity_id();
         pkt.send();
     }
-}
-
-G_DisablePKModeForPlayer_6x1C &G_DisablePKModeForPlayer_6x1C::operator=(G_DisablePKModeForPlayer_6x1C &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x1C_disable_pk_mode_for_player(game_subcommand *subcommand) {
@@ -5343,9 +5287,9 @@ void handle_6x1C_disable_pk_mode_for_player(game_subcommand *subcommand) {
     G_DisablePKModeForPlayer_6x1C pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x1C_disable_pk_mode_for_player(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x1C_disable_pk_mode_for_player(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->disable_pk_mode();
         }
@@ -5451,14 +5395,9 @@ void TObjPlayer::send_enable_stealth_suit_effect() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_EnableStealthSuitEffect_6x7A &G_EnableStealthSuitEffect_6x7A::operator=(G_EnableStealthSuitEffect_6x7A &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x7A_enable_stealth_suit_effect(game_subcommand *subcommand) {
@@ -5466,9 +5405,9 @@ void handle_6x7A_enable_stealth_suit_effect(game_subcommand *subcommand) {
     G_EnableStealthSuitEffect_6x7A pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x7A_enable_stealth_suit_effect(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x7A_enable_stealth_suit_effect(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->set_stealth_suit_flags();
         }
@@ -5485,14 +5424,9 @@ void TObjPlayer::send_disable_stealth_suit_effect() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_DisableStealthSuitEffect_6x7B &G_DisableStealthSuitEffect_6x7B::operator=(G_DisableStealthSuitEffect_6x7B &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x7B_disable_stealth_suit_effect(game_subcommand *subcommand) {
@@ -5500,9 +5434,9 @@ void handle_6x7B_disable_stealth_suit_effect(game_subcommand *subcommand) {
     G_DisableStealthSuitEffect_6x7B pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x7B_disable_stealth_suit_effect(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x7B_disable_stealth_suit_effect(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->clear_stealth_suit_flags();
         }
@@ -5734,14 +5668,9 @@ void TObjPlayer::send_disable_drop_weapon_on_death() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_DisableDropWeaponOnDeath_6x81 &G_DisableDropWeaponOnDeath_6x81::operator=(G_DisableDropWeaponOnDeath_6x81 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x81_disable_drop_weapon_on_death(game_subcommand *subcommand) {
@@ -5749,9 +5678,9 @@ void handle_6x81_disable_drop_weapon_on_death(game_subcommand *subcommand) {
     G_DisableDropWeaponOnDeath_6x81 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x81_disable_drop_weapon_on_death(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x81_disable_drop_weapon_on_death(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->disable_drop_weapon_on_death();
         }
@@ -5767,14 +5696,9 @@ void TObjPlayer::send_enable_drop_weapon_on_death() {
 
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.send();
     }
-}
-
-G_EnableDropWeaponOnDeath_6x82 &G_EnableDropWeaponOnDeath_6x82::operator=(G_EnableDropWeaponOnDeath_6x82 &src) {
-    copy_subcommand_header(&header, &src.header);
-    return *this;
 }
 
 void handle_6x82_enable_drop_weapon_on_death(game_subcommand *subcommand) {
@@ -5782,9 +5706,9 @@ void handle_6x82_enable_drop_weapon_on_death(game_subcommand *subcommand) {
     G_EnableDropWeaponOnDeath_6x82 pkt;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x82_enable_drop_weapon_on_death(&pkt.header)) {
-        TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
+    pkt.bswap();
+    if (validate_6x82_enable_drop_weapon_on_death(&pkt)) {
+        TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->set_flag_drop_weapon_on_death();
         }
@@ -5810,7 +5734,7 @@ void handle_6x90_set_player_battle_team(game_subcommand *subcommand) {
     if (!validate_6x90_set_player_battle_team(&cmd)) {
         return;
     }
-    p = get_player_by_client_id((u16)cmd.header.client_id);
+    p = get_player_by_client_id((u16)cmd.entity_id);
     if (p == NULL) {
         return;
     }
@@ -5897,7 +5821,7 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
             }
             if (TObjPlayer::is_online()) {
                 pkt.init();
-                pkt.header.client_id = source->get_entity_id();
+                pkt.entity_id = source->get_entity_id();
                 pkt.target_entity_id = victim->get_entity_id();
                 pkt.amount = damage;
                 pkt.send();
@@ -5933,7 +5857,7 @@ void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
     if (!validate_6x8F_add_battle_damage_scores(&pkt)) {
         return;
     }
-    player = get_player_by_client_id(pkt.header.client_id);
+    player = get_player_by_client_id(pkt.entity_id);
     if (player == NULL) {
         return;
     }
@@ -6288,7 +6212,7 @@ void TObjPlayer::send_level_up_all_techniques(u8 num_levels) {
     G_LevelUpAllTechniques_6x9B pkt;
     if (this == NULL || !is_remotely_controlled()) {
         pkt.init();
-        pkt.header.client_id = get_entity_id();
+        pkt.entity_id = get_entity_id();
         pkt.num_levels = num_levels;
         pkt.send();
     }
@@ -6300,9 +6224,9 @@ void handle_6x9B_level_up_all_techniques(game_subcommand *subcommand) {
     TObjPlayer *p;
     pkt.init();
     pkt = *command;
-    bswap_g_client_id_header(&pkt.header);
+    pkt.bswap();
     if (validate_6x9B_level_up_all_techniques(&pkt)) {
-        p = get_player_by_client_id(pkt.header.client_id);
+        p = get_player_by_client_id(pkt.entity_id);
         if (p != NULL) {
             p->technique_state.level_up_all_techniques(pkt.num_levels);
         }

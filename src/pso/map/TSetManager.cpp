@@ -1452,7 +1452,7 @@ void handle_6x76_set_entity_set_flags(game_subcommand *subcommand) {
     s32 i;
     u16 id;
     command->bswap();
-    id = command->header.entity_id;
+    id = command->entity_id;
     if (id >= FIRST_ENEMY_ID && id < FIRST_OBJECT_ID) {
         a = &floor_enemy_group_table[command->floor];
         if (a->enemy_rows != NULL) {
@@ -1466,14 +1466,14 @@ void handle_6x76_set_entity_set_flags(game_subcommand *subcommand) {
         }
         if (command->floor == get_current_floor()) {
             for (i = 0; i < current_floor_enemy_set_count; i++) {
-                if (command->header.entity_id == current_floor_enemy_set_rows[i].placement.id) {
+                if (command->entity_id == current_floor_enemy_set_rows[i].placement.id) {
                     current_floor_enemy_set_rows[i].flags |= command->flags;
                     break;
                 }
             }
         }
     }
-    id = command->header.entity_id;
+    id = command->entity_id;
     if (id >= FIRST_OBJECT_ID && id < NO_ENTITY_ID) {
         a2 = &floor_enemy_group_table[command->floor];
         if (a2->object_rows != NULL) {
@@ -1487,7 +1487,7 @@ void handle_6x76_set_entity_set_flags(game_subcommand *subcommand) {
         }
         if (command->floor == get_current_floor()) {
             for (i = 0; i < current_floor_object_set_count; i++) {
-                if (command->header.entity_id == current_floor_object_set_rows[i].placement.entity_id) {
+                if (command->entity_id == current_floor_object_set_rows[i].placement.entity_id) {
                     current_floor_object_set_rows[i].flags |= command->flags;
                     break;
                 }
@@ -1499,7 +1499,7 @@ void handle_6x76_set_entity_set_flags(game_subcommand *subcommand) {
 void send_6x76_set_entity_set_flags(TObjBase *object, s16 flags) {
     G_SetEntitySetFlags_6x76 pkt;
     build_6x76_set_entity_set_flags(&pkt);
-    pkt.header.entity_id = object->get_entity_id();
+    pkt.entity_id = object->get_entity_id();
     pkt.floor = (s16)get_current_floor();
     pkt.flags = flags;
     pkt.send();

@@ -1479,7 +1479,7 @@ void TNpcPlayer::send_walk_request() {
     G_WalkToPosition_6x40 m;
     m.init();
     if (self_view != 0) {
-        m.header.client_id = self_view->get_client_id();
+        m.entity_id = self_view->get_client_id();
         m.pos.x = move_target.x;
         m.pos.z = move_target.z;
         m.flags = 0;
@@ -1494,7 +1494,7 @@ void TNpcPlayer::send_run_request() {
     G_MoveToPosition_6x41_6x42 m;
     m.init();
     if (self_view != 0) {
-        m.header.client_id = self_view->get_client_id();
+        m.entity_id = self_view->get_client_id();
         m.pos.x = move_target.x;
         m.pos.z = move_target.z;
         m.send();
@@ -1568,7 +1568,7 @@ void TNpcPlayer::request_technique_cast(s32 kind) {
         request_chatter(PARTNER_REMARK_CAST_OTHER_TECHNIQUE);
     }
     if (player->try_camera_action(kind) != 0) {
-        cmd.header.client_id = self_view->get_client_id();
+        cmd.entity_id = self_view->get_client_id();
         cmd.params.technique_number = kind;
         cmd.params.target_count = 1;
         if (kind == TECHNIQUE_RESTA || kind == TECHNIQUE_ANTI) {
@@ -2707,7 +2707,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 0:
         cmd43.init();
         if (self_view != NULL) {
-            cmd43.header.client_id = self_view->get_client_id();
+            cmd43.entity_id = self_view->get_client_id();
             cmd43.action_type = PLAYER_ATTACK_KIND_NORMAL;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
@@ -2725,7 +2725,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 1:
         cmd44.init();
         if (self_view != NULL) {
-            cmd44.header.client_id = self_view->get_client_id();
+            cmd44.entity_id = self_view->get_client_id();
             cmd44.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
@@ -2743,7 +2743,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 2:
         cmd45.init();
         if (self_view != NULL) {
-            cmd45.header.client_id = self_view->get_client_id();
+            cmd45.entity_id = self_view->get_client_id();
             cmd45.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {

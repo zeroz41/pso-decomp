@@ -36,36 +36,40 @@ struct FloorItem {
     void clear();
 };
 
-// What every game subcommand (6x) is: pso_command_dispatch_table's handlers take one and read it as
-// their own packet. It starts with a game_command_header.
+// What every game subcommand (6x) is: the subcommand, its size in 4-byte words and the client, enemy
+// or object it is about (or a parameter). pso_command_dispatch_table's handlers take one and read
+// it as their own packet. The compiler-made operator= of every packet copies it first.
 struct game_subcommand {
+    u8 subcommand;
+    u8 size;
+    u16 entity_id;
     // Sends the subcommand to one client; this console's own id runs it here instead.
     void send_to_client(u32 client_id);
     // Sends the subcommand to the other clients without running it here.
     void send();
+    // Byte-swaps entity_id; a packet's own bswap calls it before it swaps its fields.
+    void bswap_header();
+    game_subcommand &operator=(const game_subcommand &src);
 };
 
-// The header of most game subcommands: the subcommand, its size in 4-byte words and the client it
-// is about. Used by our code.
-struct G_ClientIDHeader {
-    u8 subcommand;
-    u8 size;
-    u16 client_id;
+// Sends a 6x subcommand to every client and runs it here too (TGameProtocol.cpp).
+void send_subcommand(game_subcommand *cmd);
+
+// The header of most game subcommands: entity_id is the client the subcommand is about. Used by
+// our code.
+struct G_ClientIDHeader : game_subcommand {
     // Whether the command came from another client.
     s32 is_remote();
     s32 is_local(u16 client);
+    // The swap of a packet that has no fields of its own.
     void bswap();
+    G_ClientIDHeader &operator=(const G_ClientIDHeader &src);
 };
 
-// Header helpers of the 6x packets: send swaps the header, operator= copies it.
-void bswap_g_client_id_header(G_ClientIDHeader *header);
-void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src);
-G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src);
-
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
-struct G_SwitchStateChanged_6x05 : game_subcommand {
-    G_ClientIDHeader header; // client_id: the object that changed it
-    u16 client_id;           // the sender's client id, or 0; never read, and bswap leaves it big-endian
+struct G_SwitchStateChanged_6x05 : G_ClientIDHeader {
+    // entity_id: the object that changed it
+    u16 client_id; // the sender's client id, or 0; never read, and bswap leaves it big-endian
     u16 unused2;
     u16 switch_id;
     s8 floor;
@@ -78,26 +82,14 @@ struct G_SwitchStateChanged_6x05 : game_subcommand {
 
 // The header of subcommands about an enemy or object instead of a client. Used by our code (the
 // Vol Opt packets).
-struct G_EntityIDHeader {
-    u8 subcommand;
-    u8 size;
-    u16 entity_id;
-};
+struct G_EntityIDHeader : game_subcommand {};
 
 // A subcommand header whose third field is a parameter. Used by our code: dispatch_6x_subcommand
 // reads the number and size of every subcommand it runs through it.
-struct G_ParameterHeader : game_subcommand {
-    u8 subcommand;
-    u8 size;
-    u16 param;
-};
+struct G_ParameterHeader : game_subcommand {};
 
 // A subcommand header whose third field is not used. Used by our code.
-struct G_UnusedHeader {
-    u8 subcommand;
-    u8 size;
-    u16 unused;
-};
+struct G_UnusedHeader : game_subcommand {};
 
 // A player's records: our code carries them as TPlyChallenge (packet_classes.h).
 

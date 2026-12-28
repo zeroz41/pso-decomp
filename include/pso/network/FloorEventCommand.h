@@ -8,8 +8,8 @@
 // the enemy containers' receive_physical_attack and the quest opcodes setevt and start_setevt; received
 // by handle_6x67_trigger_set_event, which runs the event on the current floor or flags it on another.
 // Size checked: G_FloorEvent_6x67::init sets the header size to 4 words.
-struct G_FloorEvent_6x67 : game_subcommand {
-    G_ClientIDHeader header; // client_id is the event source entity or 0/NO_ENTITY_ID.
+struct G_FloorEvent_6x67 : G_ClientIDHeader {
+    // client_id is the event source entity or 0/NO_ENTITY_ID.
     s32 floor;
     s32 event_id;
     s32 sender_client_id;

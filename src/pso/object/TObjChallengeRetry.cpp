@@ -331,8 +331,8 @@ void ChallengeRecord::bswap() {
 }
 
 G_SetChallengeRecords_V3_6x7C::G_SetChallengeRecords_V3_6x7C() {
-    __base_G_SetChallengeRecordsBase_6x7C.header.subcommand = SUBCMD_6x7C_SET_CHALLENGE_RECORDS;
-    __base_G_SetChallengeRecordsBase_6x7C.header.size = 66;
+    subcommand = SUBCMD_6x7C_SET_CHALLENGE_RECORDS;
+    size = 66;
 }
 
 void G_SetChallengeRecords_V3_6x7C::send() {
@@ -341,14 +341,14 @@ void G_SetChallengeRecords_V3_6x7C::send() {
 }
 
 void G_SetChallengeRecords_V3_6x7C::bswap() {
-    __base_G_SetChallengeRecordsBase_6x7C.header.bswap();
-    bswap_16(&__base_G_SetChallengeRecordsBase_6x7C.client_id);
+    bswap_header();
+    bswap_16(&client_id);
     records.bswap();
 }
 
 void build_6x8A_packet(G_ShowChallengeTimeRecordsWindow_6x8A *packet) {
-    packet->header.subcommand = SUBCMD_6x8A_SHOW_CHALLENGE_TIME_RECORDS_WINDOW;
-    packet->header.size = sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) / 4;
+    packet->subcommand = SUBCMD_6x8A_SHOW_CHALLENGE_TIME_RECORDS_WINDOW;
+    packet->size = sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) / 4;
 }
 
 void G_ShowChallengeTimeRecordsWindow_6x8A::send() {
@@ -357,13 +357,13 @@ void G_ShowChallengeTimeRecordsWindow_6x8A::send() {
 }
 
 void G_ShowChallengeTimeRecordsWindow_6x8A::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32((u32 *)&which);
 }
 
 void build_6x95_packet(G_SetChallengeTime_6x95 *packet) {
-    packet->header.subcommand = SUBCMD_6x95_SET_CHALLENGE_TIME;
-    packet->header.size = sizeof(G_SetChallengeTime_6x95) / 4;
+    packet->subcommand = SUBCMD_6x95_SET_CHALLENGE_TIME;
+    packet->size = sizeof(G_SetChallengeTime_6x95) / 4;
 }
 
 void G_SetChallengeTime_6x95::send() {
@@ -372,7 +372,7 @@ void G_SetChallengeTime_6x95::send() {
 }
 
 void G_SetChallengeTime_6x95::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32((u32 *)&client_id);
     bswap_32((u32 *)&time);
     bswap_32(&unused[0]);
@@ -380,12 +380,12 @@ void G_SetChallengeTime_6x95::bswap() {
 }
 
 void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
-    packet->header.subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
-    packet->header.size = 5;
+    packet->subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
+    packet->size = 5;
 }
 
 void bswap_client_id_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_32(&packet->client_id);
     bswap_32(&packet->is_retry);
     bswap_32(&packet->unused1);
@@ -398,8 +398,8 @@ void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet)
 }
 
 void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet) {
-    packet->header.subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
-    packet->header.size = 2;
+    packet->subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
+    packet->size = 2;
 }
 
 void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {
@@ -408,6 +408,6 @@ void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {
 }
 
 void G_SetChallengeDeadFlag_6x9D::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&client_id);
 }

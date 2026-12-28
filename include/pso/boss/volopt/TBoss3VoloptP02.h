@@ -9,11 +9,10 @@
 #include "pso/system/BmlResource.h"
 
 // The 6x85 message: Vol Opt ver.2 phase-2 commands.
-struct VoloptPhase2Message : game_subcommand {
+struct VoloptPhase2Message : G_UnusedHeader {
     // mode: the one command there is, which carries the P02 wave delays.
     enum mode_id { WAVE_DELAYS = 0 };
 
-    G_UnusedHeader header;
     s16 mode;
     s16 delays[7];
 
@@ -33,8 +32,7 @@ enum TBoss3VoloptP02_part {
 };
 
 // The 6x18 message: the P02 part HP, which breaks the parts that reached zero.
-struct VoloptPartsMessage : game_subcommand {
-    G_EntityIDHeader header;
+struct VoloptPartsMessage : G_EntityIDHeader {
     s16 part_hp[VOLOPT_P02_PART_COUNT];
 
     void init();

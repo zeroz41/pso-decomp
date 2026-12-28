@@ -49,8 +49,8 @@ SymbolChatPreset *TWindowSubSymbolChat::get_instance() {
 }
 
 void init_symbol_chat_header(G_SymbolChat_6x07 *cmd) {
-    cmd->header.subcommand = SUBCMD_6x07_SYMBOL_CHAT;
-    cmd->header.size = sizeof(G_SymbolChat_6x07) / 4;
+    cmd->subcommand = SUBCMD_6x07_SYMBOL_CHAT;
+    cmd->size = sizeof(G_SymbolChat_6x07) / 4;
 }
 
 void G_SymbolChat_6x07::send() {
@@ -69,7 +69,7 @@ void SymbolChatPayload::byteswap_entry() {
 }
 
 void G_SymbolChat_6x07::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&client_id);
     data.byteswap_entry();
 }

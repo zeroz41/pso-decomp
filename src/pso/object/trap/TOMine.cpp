@@ -110,8 +110,8 @@ int mine_trap_count;
 
 // ---- functions
 void G_TriggerTrap_6x80::init() {
-    header.subcommand = SUBCMD_6x80_TRIGGER_TRAP;
-    header.size = 2;
+    subcommand = SUBCMD_6x80_TRIGGER_TRAP;
+    size = 2;
 }
 
 void G_TriggerTrap_6x80::send() {
@@ -120,7 +120,7 @@ void G_TriggerTrap_6x80::send() {
 }
 
 void G_TriggerTrap_6x80::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&trap_number);
     bswap_16(&what);
 }
@@ -973,7 +973,7 @@ void TOMineTrap::send_state_packet(u16 idx) {
     if (idx < COMMAND_COUNT) {
         G_TriggerTrap_6x80 packet;
         packet.init();
-        packet.header.client_id = this->entity_id;
+        packet.entity_id = this->entity_id;
         packet.trap_number = this->trap_number;
         packet.what = idx;
         packet.send();

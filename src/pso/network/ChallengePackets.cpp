@@ -22,7 +22,7 @@ enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };
 
 void TLobby::send_challenge_records(TChallenge *challenge) {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = (s16)local_client_id;
+    packet.client_id = (s16)local_client_id;
     packet.records = get_character_save_record(0xFFFF)->challenge;
     packet.send();
 }
@@ -42,7 +42,7 @@ void send_own_challenge_records(void) {
 
 void TChallenge::send_6x7c_request_all_records() {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = CHALLENGE_RECORDS_REQUEST_ALL;
+    packet.client_id = CHALLENGE_RECORDS_REQUEST_ALL;
     packet.send();
 }
 
@@ -54,7 +54,7 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     }
     G_SetChallengeRecords_V3_6x7C *command = static_cast<G_SetChallengeRecords_V3_6x7C *>(subcommand);
     command->bswap();
-    id = command->__base_G_SetChallengeRecordsBase_6x7C.client_id;
+    id = command->client_id;
     if (id == local_client_id) {
         return;
     }

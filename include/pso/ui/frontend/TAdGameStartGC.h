@@ -29,7 +29,7 @@ public:
     s32 is_active();
 
     static void bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
-        ((G_ClientIDHeader *)&cmd->header)->bswap();
+        cmd->bswap_header();
         bswap_32(&cmd->client_id);
         bswap_32((u32 *)&cmd->value);
     }
@@ -40,8 +40,8 @@ public:
     }
 
     static void init_6x92(G_SetEndingHexLineParam_6x92 *p) {
-        p->header.subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
-        p->header.size = 3;
+        p->subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
+        p->size = 3;
     }
 
     GameStartLetterLayout m_letters[8];

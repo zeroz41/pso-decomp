@@ -60,12 +60,12 @@ void G_WalkToPosition_6x40::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
     flags = 0;
-    header.subcommand = SUBCMD_6x40_WALK_TO_POSITION;
-    header.size = 4;
+    subcommand = SUBCMD_6x40_WALK_TO_POSITION;
+    size = 4;
 }
 
 void G_WalkToPosition_6x40::bswap() {
-    header.bswap();
+    bswap_header();
     pos.bswap();
     bswap_32(&flags);
 }
@@ -78,12 +78,12 @@ void G_WalkToPosition_6x40::send() {
 void G_MoveToPosition_6x41_6x42::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = SUBCMD_6x42_RUN_TO_POSITION;
-    header.size = 3;
+    subcommand = SUBCMD_6x42_RUN_TO_POSITION;
+    size = 3;
 }
 
 void G_MoveToPosition_6x41_6x42::bswap() {
-    header.bswap();
+    bswap_header();
     pos.bswap();
 }
 
@@ -100,8 +100,8 @@ G_CastTechniqueParams_6x47::G_CastTechniqueParams_6x47() {
 }
 
 G_CastTechnique_6x47::G_CastTechnique_6x47() {
-    header.subcommand = SUBCMD_6x47_CAST_TECHNIQUE;
-    header.size = sizeof(G_CastTechnique_6x47) / 4;
+    subcommand = SUBCMD_6x47_CAST_TECHNIQUE;
+    size = sizeof(G_CastTechnique_6x47) / 4;
 }
 
 u8 G_CastTechnique_6x47::get_size() {
@@ -110,14 +110,14 @@ u8 G_CastTechnique_6x47::get_size() {
 
 void G_CastTechnique_6x47::bswap() {
     s32 i;
-    header.bswap();
+    bswap_header();
     for (i = 0; i < params.target_count; i++) {
         targets[i].bswap();
     }
 }
 
 void G_CastTechnique_6x47::send() {
-    header.size = (get_size() >> 2) & 0x3F;
+    size = (get_size() >> 2) & 0x3F;
     bswap();
     send_subcommand(this);
 }
@@ -125,12 +125,12 @@ void G_CastTechnique_6x47::send() {
 void G_Attack_6x43::init() {
     angle_y = 0;
     action_type = PLAYER_ATTACK_KIND_NORMAL;
-    header.subcommand = SUBCMD_6x43_ATTACK;
-    header.size = 2;
+    subcommand = SUBCMD_6x43_ATTACK;
+    size = 2;
 }
 
 void G_Attack_6x43::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&angle_y);
     bswap_16((u16 *)&action_type);
 }
@@ -143,12 +143,12 @@ void G_Attack_6x43::send() {
 void G_Attack_6x44::init() {
     angle_y = 0;
     action_type = PLAYER_ATTACK_KIND_NORMAL;
-    header.subcommand = SUBCMD_6x44_ATTACK;
-    header.size = 2;
+    subcommand = SUBCMD_6x44_ATTACK;
+    size = 2;
 }
 
 void G_Attack_6x44::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&angle_y);
     bswap_16((u16 *)&action_type);
 }
@@ -161,12 +161,12 @@ void G_Attack_6x44::send() {
 void G_Attack_6x45::init() {
     angle_y = 0;
     action_type = PLAYER_ATTACK_KIND_NORMAL;
-    header.subcommand = SUBCMD_6x45_ATTACK;
-    header.size = 2;
+    subcommand = SUBCMD_6x45_ATTACK;
+    size = 2;
 }
 
 void G_Attack_6x45::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&angle_y);
     bswap_16((u16 *)&action_type);
 }

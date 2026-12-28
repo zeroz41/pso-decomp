@@ -450,7 +450,7 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjAction *, f32) {
         access_object_saved_state(&saved_state, 0);
         send_object_state_update(&saved_state);
         pkt.init();
-        pkt.header.client_id = this->entity_id;
+        pkt.entity_id = this->entity_id;
         pkt.floor = get_current_floor();
         pkt.event_id = this->set_params[0];
         pkt.sender_client_id = local_client_id;

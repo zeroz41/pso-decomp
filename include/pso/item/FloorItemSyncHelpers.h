@@ -30,8 +30,8 @@ SHARED_INLINE void set_floor_items_synced_flag(void) {
 
 SHARED_INLINE void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy) {
     destroy->item_id = -1;
-    destroy->header.subcommand = SUBCMD_6x63_DESTROY_FLOOR_ITEM;
-    destroy->header.size = sizeof(G_DestroyFloorItem_6x63) / 4;
+    destroy->subcommand = SUBCMD_6x63_DESTROY_FLOOR_ITEM;
+    destroy->size = sizeof(G_DestroyFloorItem_6x63) / 4;
 }
 
 SHARED_INLINE void G_DestroyFloorItem_6x63::send() {
@@ -40,7 +40,7 @@ SHARED_INLINE void G_DestroyFloorItem_6x63::send() {
 }
 
 SHARED_INLINE void G_DestroyFloorItem_6x63::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&item_id);
     bswap_32(&floor);
 }

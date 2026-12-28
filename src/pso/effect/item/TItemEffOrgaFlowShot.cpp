@@ -148,12 +148,12 @@ void TItemEffOrgaFlowShot::update_segments() {
 }
 
 void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet) {
-    packet->header.subcommand = SUBCMD_6xAD_OLGA_FLOW_SUBORDINATE_BOSS_ACTIONS;
-    packet->header.size = sizeof(*packet) / 4;
+    packet->subcommand = SUBCMD_6xAD_OLGA_FLOW_SUBORDINATE_BOSS_ACTIONS;
+    packet->size = sizeof(*packet) / 4;
 }
 
 void G_OlgaFlowSubordinateBossActions_6xAD::bswap() {
-    header.bswap();
+    bswap_header();
 }
 
 void G_OlgaFlowSubordinateBossActions_6xAD::send() {

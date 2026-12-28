@@ -432,7 +432,7 @@ void send_6x67_wave_trigger_event(s32 event_id) {
     wave_event_trigger_count++;
     set_destroy_event_id(1);
     pkt.init();
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.floor = get_current_floor();
     pkt.event_id = event_id;
     pkt.sender_client_id = local_client_id;

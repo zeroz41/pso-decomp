@@ -383,8 +383,8 @@ Vec derolle_capture_origin;     // the node-local point derolle_capture_node_poi
 NJS_OBJECT derolle_breakup_stub_nodes[11];
 
 void TBoss2DeRolLe::init_6x14(DeRolLeActionTargetPacket *packet) {
-    packet->header.subcommand = SUBCMD_6x14_DE_ROL_LE_BOSS_ACTIONS_WITH_TARGET;
-    packet->header.size = 3;
+    packet->subcommand = SUBCMD_6x14_DE_ROL_LE_BOSS_ACTIONS_WITH_TARGET;
+    packet->size = 3;
 }
 
 void TBoss2DeRolLe::update_and_send(DeRolLeActionTargetPacket *packet) {
@@ -393,8 +393,8 @@ void TBoss2DeRolLe::update_and_send(DeRolLeActionTargetPacket *packet) {
 }
 
 void TBoss2DeRolLe::init_6x13(DeRolLeActionPacket *packet) {
-    packet->header.subcommand = SUBCMD_6x13_DE_ROL_LE_BOSS_ACTIONS;
-    packet->header.size = 2;
+    packet->subcommand = SUBCMD_6x13_DE_ROL_LE_BOSS_ACTIONS;
+    packet->size = 2;
 }
 
 void TBoss2DeRolLe::send_6x13(DeRolLeActionPacket *packet) {
@@ -403,13 +403,13 @@ void TBoss2DeRolLe::send_6x13(DeRolLeActionPacket *packet) {
 }
 
 void TBoss2DeRolLe::swap_6x13_fields(DeRolLeActionPacket *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_16((u16 *)&packet->state);
     bswap_16((u16 *)&packet->sequence_index);
 }
 
 void TBoss2DeRolLe::swap_endian(DeRolLeActionTargetPacket *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_16((u16 *)&packet->state);
     bswap_16((u16 *)&packet->sequence_index);
     bswap_32((u32 *)&packet->target_id);
@@ -965,7 +965,7 @@ void TBoss2DeRolLe::set_state_and_send(s32 state) {
     dispatch_action(state, ENEMY_STATE_SEND_REQUEST);
     if (state == MODE_LAUNCH_TARGET_MINES || (state - MODE_TENTACLE_VOLLEY_AT_0) <= 1U || state == MODE_LASER_ATTACK) {
         init_6x14(&target_packet);
-        target_packet.header.client_id = entity_id;
+        target_packet.entity_id = entity_id;
         target_packet.state = state;
         target_packet.sequence_index = action_index;
         target_packet.target_id = target_id;
@@ -973,7 +973,7 @@ void TBoss2DeRolLe::set_state_and_send(s32 state) {
         return;
     }
     init_6x13(&packet);
-    packet.header.client_id = entity_id;
+    packet.entity_id = entity_id;
     packet.state = state;
     packet.sequence_index = action_index;
     send_6x13(&packet);
@@ -1364,7 +1364,7 @@ void handle_6x13_de_rol_le_boss_actions(game_subcommand *subcommand) {
     DeRolLeActionPacket *packet = static_cast<DeRolLeActionPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_6x13_fields(packet);
-    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->entity_id);
     if (boss != NULL) {
         boss->init_from_param(packet);
     }
@@ -1374,7 +1374,7 @@ void handle_6x14_de_rol_le_boss_actions_with_target(game_subcommand *subcommand)
     DeRolLeActionTargetPacket *packet = static_cast<DeRolLeActionTargetPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_endian(packet);
-    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->entity_id);
     if (boss != NULL) {
         boss->set_params(packet);
     }

@@ -16,14 +16,14 @@ s32 validate_attack_target_count(s32 *count) {
 }
 
 s32 validate_subcommand_client(G_ClientIDHeader *packet) {
-    if (find_entity_by_id(packet->client_id) == NULL) {
+    if (find_entity_by_id(packet->entity_id) == NULL) {
         return 0;
     }
-    return packet->is_local(packet->client_id) ? 0 : 1;
+    return packet->is_local(packet->entity_id) ? 0 : 1;
 }
 
 s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet) {
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     return packet->num_levels <= 29 ? 1 : 0;
@@ -46,7 +46,7 @@ s32 validate_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *packet)
 
 s32 validate_6x90_set_player_battle_team(G_SetPlayerBattleTeam_6x90 *packet) {
     s32 team;
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     team = packet->team_number;
@@ -74,7 +74,7 @@ s32 validate_6x82_enable_drop_weapon_on_death(G_ClientIDHeader *packet) {
 
 s32 validate_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *packet) {
     s32 floor;
-    if (packet->header.is_local(packet->header.client_id)) {
+    if (packet->is_local(packet->entity_id)) {
         return 0;
     }
     floor = packet->floor;
@@ -87,7 +87,7 @@ s32 validate_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *packet) {
 
 s32 validate_6x20_set_position(G_SetPosition_6x20 *packet) {
     s32 floor;
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     floor = packet->floor;
@@ -100,7 +100,7 @@ s32 validate_6x20_set_position(G_SetPosition_6x20 *packet) {
 
 s32 validate_6x21_inter_level_warp(G_InterLevelWarp_6x21 *packet) {
     s32 floor;
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     floor = packet->floor;

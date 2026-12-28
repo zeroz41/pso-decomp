@@ -1195,7 +1195,7 @@ void TBoss7DeRolLeC::set_state_and_send(s32 state) {
     if (((state - MODE_TENTACLE_ATTACK_AT_0) <= 1U) || ((state - MODE_TENTACLE_VOLLEY_AT_0) <= 1U) ||
         (state == MODE_TENTACLE_NEEDLE_BARRAGE) || (state == MODE_LASER_ATTACK)) {
         pa.init();
-        pa.header.client_id = this->entity_id;
+        pa.entity_id = this->entity_id;
         pa.what = state;
         pa.action_index = this->action_index;
         pa.target_client_id = this->target_id;
@@ -1203,7 +1203,7 @@ void TBoss7DeRolLeC::set_state_and_send(s32 state) {
         return;
     }
     pb.init();
-    pb.header.client_id = this->entity_id;
+    pb.entity_id = this->entity_id;
     pb.what = state;
     pb.action_index = this->action_index;
     pb.send();
@@ -1521,7 +1521,7 @@ void handle_6xA9_barba_ray_boss_actions(game_subcommand *subcommand) {
     G_BarbaRayBossActions_6xA9 *cmd = static_cast<G_BarbaRayBossActions_6xA9 *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
-    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->init_from_param(cmd);
     }
@@ -1531,7 +1531,7 @@ void handle_6xAA_barba_ray_boss_actions(game_subcommand *subcommand) {
     G_BarbaRayBossActions_6xAA *cmd = static_cast<G_BarbaRayBossActions_6xAA *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
-    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->set_params(cmd);
     }

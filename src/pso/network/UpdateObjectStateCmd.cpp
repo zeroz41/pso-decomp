@@ -6,8 +6,8 @@
 #include "pso/network/protocol/subcmd_6x.h"
 
 void G_UpdateObjectState_6x0B::init() {
-    header.subcommand = SUBCMD_6x0B_UPDATE_OBJECT_STATE;
-    header.size = 3;
+    subcommand = SUBCMD_6x0B_UPDATE_OBJECT_STATE;
+    size = 3;
 }
 
 void G_UpdateObjectState_6x0B::send() {
@@ -16,7 +16,7 @@ void G_UpdateObjectState_6x0B::send() {
 }
 
 void G_UpdateObjectState_6x0B::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_32(&flags);
     bswap_32(&object_index);
 }

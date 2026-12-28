@@ -2529,11 +2529,11 @@ void handle_6x74_word_select(game_subcommand *subcommand) {
     G_WordSelect_6x74 *cmd = static_cast<G_WordSelect_6x74 *>(subcommand);
     cmd->bswap_message();
     if (TWindowDD::word_select_lists != NULL) {
-        if ((s32)cmd->client_id != (s32)local_client_id) {
+        if ((s32)cmd->entity_id != (s32)local_client_id) {
             cmd->message.remember_selected_id();
         }
         TWindowDD::build_player_word_lists();
-        TWindowDD::open(&cmd->message, cmd->client_id);
+        TWindowDD::open(&cmd->message, cmd->entity_id);
     }
 }
 
@@ -2544,7 +2544,7 @@ void G_WordSelect_6x74::bswap_message() {
 void G_WordSelect_6x74::send_message(WordSelectMessage *data) {
     G_WordSelect_6x74 pkt;
     pkt.init_header();
-    pkt.client_id = local_client_id;
+    pkt.entity_id = local_client_id;
     TWindowDD::copy_chat_entry(&pkt.message, data);
     pkt.send();
 }

@@ -275,7 +275,7 @@ void TradeItemList::clear() {
 }
 
 void G_ModifyTradeProposal_6xA6::prepare() {
-    header.client_id = local_client_id;
+    entity_id = local_client_id;
     bswap();
 }
 
@@ -611,7 +611,7 @@ void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
     u16 client_id;
     u8 what;
     packet->bswap();
-    client_id = packet->header.client_id;
+    client_id = packet->entity_id;
     if (client_id < 4U && (what = packet->what) < 8U) {
         if (trade_partner_client_id != 4 && (s32)client_id != trade_partner_client_id) {
             if (what == TRADE_PROPOSAL_REQUEST && packet->result == TRADE_PROPOSAL_RESULT_PROPOSED) {
@@ -929,7 +929,7 @@ void handle_trade_item_amount(G_ModifyTradeProposal_6xA6 *proposal) {
     s32 t = proposal->result;
     switch (t) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
-        if (proposal->header.client_id == trade_partner_client_id) {
+        if (proposal->entity_id == trade_partner_client_id) {
             trade_window_state[1].transfer_trade_item_amount(proposal->item_id, proposal->amount);
             if (trade_main_window != 0) {
                 trade_main_window->update_trade_window();
@@ -946,7 +946,7 @@ void handle_trade_item_move(G_ModifyTradeProposal_6xA6 *proposal) {
     s32 t = proposal->result;
     switch (t) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
-        if (proposal->header.client_id == trade_partner_client_id) {
+        if (proposal->entity_id == trade_partner_client_id) {
             trade_window_state[1].move_trade_item_amount(proposal->item_id, proposal->amount);
             if (trade_main_window != 0) {
                 trade_main_window->update_trade_window();
@@ -1019,7 +1019,7 @@ void handle_trade_request_reply(G_ModifyTradeProposal_6xA6 *proposal) {
 void handle_incoming_trade_request(G_ModifyTradeProposal_6xA6 *proposal) {
     switch (proposal->result) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
-        trade_partner_client_id = proposal->header.client_id;
+        trade_partner_client_id = proposal->entity_id;
         trade_partner_meseta = proposal->amount;
         set_trade_active();
         trade_proposal_state = TRADE_PROPOSAL_STATE_REQUEST_RECEIVED;
@@ -1129,7 +1129,7 @@ void reset_trade_state_on_scene_load() {
 }
 
 void G_ModifyTradeProposal_6xA6::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&item_id);
     bswap_32(&amount);
 }
@@ -1140,8 +1140,8 @@ void G_ModifyTradeProposal_6xA6::prepare_and_send(u32 client_id) {
 }
 
 void build_6xA6_modify_trade_proposal(G_ModifyTradeProposal_6xA6 *cmd) {
-    cmd->header.subcommand = SUBCMD_6xA6_MODIFY_TRADE_PROPOSAL;
-    cmd->header.size = sizeof(G_ModifyTradeProposal_6xA6) / 4;
+    cmd->subcommand = SUBCMD_6xA6_MODIFY_TRADE_PROPOSAL;
+    cmd->size = sizeof(G_ModifyTradeProposal_6xA6) / 4;
 }
 
 void set_trade_active(void) {

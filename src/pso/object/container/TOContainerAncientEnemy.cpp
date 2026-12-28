@@ -146,12 +146,12 @@ static __declspec(section ".rodata") const char fe_obj_o_container_hahen02r_text
     "fe_obj_o_container_hahen02r.gvm";
 
 void G_FloorEvent_6x67::init() {
-    header.subcommand = SUBCMD_6x67_FLOOR_EVENT;
-    header.size = 4;
+    subcommand = SUBCMD_6x67_FLOOR_EVENT;
+    size = 4;
 }
 
 void G_FloorEvent_6x67::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(reinterpret_cast<u32 *>(&floor));
     bswap_32(reinterpret_cast<u32 *>(&event_id));
     bswap_32(reinterpret_cast<u32 *>(&sender_client_id));
@@ -469,7 +469,7 @@ f32 TOContainerAncientEnemy::receive_physical_attack(TObjAction *, f32) {
         access_object_saved_state(&saved_state, 0);
         send_object_state_update(&saved_state);
         pk.init();
-        pk.header.client_id = this->entity_id;
+        pk.entity_id = this->entity_id;
         pk.floor = get_current_floor();
         pk.event_id = this->set_params[0];
         pk.sender_client_id = local_client_id;

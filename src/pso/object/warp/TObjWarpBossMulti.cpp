@@ -663,7 +663,7 @@ void TObjWarpBoss::release_player(s32 client) {
 void TObjWarpBoss::send_cmd_6A(u16 value) {
     G_SetBossWarpState_6x6A pkt;
     pkt.init();
-    pkt.header.entity_id = entity_id;
+    pkt.entity_id = entity_id;
     pkt.state = value;
     pkt.send();
 }
@@ -673,7 +673,7 @@ void handle_6x6A_set_boss_warp_state(game_subcommand *subcommand) {
     TObjColli *entity;
 
     packet->bswap();
-    entity = find_entity_by_id(packet->header.entity_id);
+    entity = find_entity_by_id(packet->entity_id);
     if (entity != NULL) {
         ((TObjWarpBoss *)entity)->next_state = packet->state;
     }

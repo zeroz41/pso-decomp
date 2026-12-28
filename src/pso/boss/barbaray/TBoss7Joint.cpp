@@ -161,8 +161,8 @@ u32 TBoss7Joint::is_shell_broken() {
 }
 
 void G_BarbaRayBossActions_6xAA::init() {
-    header.subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_BarbaRayBossActions_6xAA::send() {
@@ -171,8 +171,8 @@ void G_BarbaRayBossActions_6xAA::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::init() {
-    header.subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_BarbaRayBossActions_6xA9::send() {
@@ -181,13 +181,13 @@ void G_BarbaRayBossActions_6xA9::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
 }
 
 void G_BarbaRayBossActions_6xAA::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
     bswap_32(&target_client_id);

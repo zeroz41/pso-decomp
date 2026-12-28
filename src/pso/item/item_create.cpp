@@ -442,14 +442,14 @@ void item_class_slot7_load(void) {
 
 G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init() {
     G_StandardDropItemRequest_PC_V3_BB_6x60::init();
-    G_UnusedHeader &header = __base_G_StandardDropItemRequest_DC_6x60.header;
+    G_UnusedHeader &header = *this;
     header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
     header.size = 10;
     return this;
 }
 
 void G_SpecializableItemDropRequest_6xA2::bswap() {
-    __base_G_StandardDropItemRequest_DC_6x60.bswap();
+    G_StandardDropItemRequest_DC_6x60::bswap();
     bswap_32(reinterpret_cast<u32 *>(&scale_z));
     bswap_32(reinterpret_cast<u32 *>(&set_params[0]));
     bswap_32(reinterpret_cast<u32 *>(&set_params[1]));
@@ -468,19 +468,19 @@ void G_StandardDropItemRequest_DC_6x60::init() {
     ignore_def = 0;
     rt_index = 0;
     floor = 0;
-    header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    header.size = 5;
+    subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
+    size = 5;
 }
 
 G_StandardDropItemRequest_PC_V3_BB_6x60 *G_StandardDropItemRequest_PC_V3_BB_6x60::init() {
-    __base_G_StandardDropItemRequest_DC_6x60.init();
-    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    __base_G_StandardDropItemRequest_DC_6x60.header.size = 6;
+    G_StandardDropItemRequest_DC_6x60::init();
+    subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
+    size = 6;
     return this;
 }
 
 void G_StandardDropItemRequest_DC_6x60::bswap() {
-    reinterpret_cast<G_ClientIDHeader *>(&header)->bswap();
+    bswap_header();
     bswap_16(reinterpret_cast<u16 *>(&entity_index));
     bswap_16(reinterpret_cast<u16 *>(&room));
     bswap_16(reinterpret_cast<u16 *>(&ignore_def));
@@ -489,7 +489,7 @@ void G_StandardDropItemRequest_DC_6x60::bswap() {
 }
 
 void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
-    __base_G_StandardDropItemRequest_DC_6x60.bswap();
+    bswap();
     send_subcommand_to_leader(this);
 }
 
@@ -586,7 +586,7 @@ void send_6xA2_box_drop_request(TObjAction *box, const Vec *, s32 random_item) {
                 if (e.drop_id_base != 0xFFFF) {
                     G_SpecializableItemDropRequest_6xA2 packet;
                     G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = packet;
-                    G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
+                    G_StandardDropItemRequest_DC_6x60 &drop = extended;
                     packet.init();
                     drop.floor = get_current_floor();
                     drop.rt_index = RT_INDEX_BOX;
@@ -620,7 +620,7 @@ void send_6x60_standard_drop_item_request(TObjEnemy *enemy) {
                     EnemyStateRecord e = enemy_state_records[enemy->set_index];
                     if (e.drop_id != 0xFFFF) {
                         G_StandardDropItemRequest_PC_V3_BB_6x60 pkt;
-                        G_StandardDropItemRequest_DC_6x60 &drop = pkt.__base_G_StandardDropItemRequest_DC_6x60;
+                        G_StandardDropItemRequest_DC_6x60 &drop = pkt;
                         pkt.init();
                         drop.floor = get_current_floor();
                         drop.rt_index = enemy->rt_index;

@@ -4,7 +4,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 
 s32 validate_6x46_attack_finished(G_AttackFinished_6x46 *packet) {
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     return validate_attack_target_list(&packet->targets) ? 1 : 0;

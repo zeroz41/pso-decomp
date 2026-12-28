@@ -32,7 +32,7 @@ void TObjEvtCollision::run_task() {
     if (--countdown <= 0) {
         if (is_any_player_in_range(trigger_radius * trigger_radius) == 1) {
             pkt.init();
-            pkt.header.client_id = entity_id;
+            pkt.entity_id = entity_id;
             pkt.floor = get_current_floor();
             pkt.event_id = set_params[0];
             pkt.sender_client_id = local_client_id;

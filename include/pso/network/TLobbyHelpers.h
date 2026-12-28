@@ -107,23 +107,23 @@ inline void TLobby::bswap_header_fields(extended_game_command_header *header) {
 }
 
 inline void TLobby::bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) {
-    bswap_client_id_header(&packet->header);
+    bswap_client_id_header(packet);
     packet->send_to_client(client_id);
 }
 
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
-    packet->header.subcommand = SUBCMD_6x6F_SET_QUEST_FLAGS;
-    packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
+    packet->subcommand = SUBCMD_6x6F_SET_QUEST_FLAGS;
+    packet->size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
 
 inline void TLobby::send_packet_60(G_ResumeGame_6x72 *packet) {
-    bswap_client_id_header(&packet->header);
+    bswap_client_id_header(packet);
     send_subcommand(packet);
 }
 
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
-    packet->header.subcommand = SUBCMD_6x72_RESUME_GAME;
-    packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
+    packet->subcommand = SUBCMD_6x72_RESUME_GAME;
+    packet->size = sizeof(G_ResumeGame_6x72) / 4;
 }
 
 inline TPlyJoinLobbyEntry &TPlyJoinLobbyEntry::operator=(TPlyJoinLobbyEntry &src) {

@@ -104,8 +104,8 @@ WallHitPacket *WallHitPacket::init() {
     init_collision_subcommand_header(this);
     update_reason = WALL_HIT_DAMAGED;
     remaining_hits = 0;
-    header.subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
-    header.size = 4;
+    subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
+    size = 4;
     return this;
 }
 
@@ -431,7 +431,7 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
         access_object_saved_state(&state, 0);
         entry = (FloorObjectSetRow *)set_entry;
         pkt.init();
-        pkt.header.entity_id = entity_id;
+        pkt.entity_id = entity_id;
         pkt.flags = state.flags;
         pkt.object_index = entry->placement.set_index;
         pkt.update_reason = update_reason;
@@ -449,7 +449,7 @@ void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
         return;
     }
     wall_hit_packet->byteswap();
-    id = wall_hit_packet->header.entity_id;
+    id = wall_hit_packet->entity_id;
     if (id == NO_ENTITY_ID) {
         return;
     }

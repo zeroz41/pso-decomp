@@ -83,58 +83,6 @@ const char *TPlyOnCreated::class_name = "TPlyOnCreated";
 const char *TPlyOnCountOver::class_name = "TPlyOnCountOver";
 const char *TForceOperate::class_name = "TForceOperate";
 
-s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
-    u16 from = from_angle;
-    u16 to = to_angle;
-    s16 diff;
-    s32 turn;
-    diff = to - from;
-    if (diff > -0x3000 && diff < 0x3000) {
-        turn = (diff >> 4) - (diff >> 5);
-    } else {
-        turn = diff >> 4;
-    }
-    *step = turn;
-    return (u16)(from + turn);
-}
-
-void PlayerShrinkPacket::send() {
-    byte_swap();
-    send_subcommand(this);
-}
-
-void PlayerShrinkPacket::initialize() {
-    scalar = 1.0f;
-    header.subcommand = SUBCMD_6x87_SHRINK_PLAYER;
-    header.size = 2;
-}
-
-PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
-    copy_subcommand_header(&header, &source.header);
-    scalar = source.scalar;
-    return this;
-}
-
-void PlayerShrinkPacket::byte_swap() {
-    header.bswap();
-    bswap_32((u32 *)&scalar);
-}
-
-void PlayerRestoreSizePacket::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand(this);
-}
-
-void PlayerRestoreSizePacket::initialize() {
-    header.subcommand = SUBCMD_6x88_RESTORE_SHRUNKEN_PLAYER;
-    header.size = 1;
-}
-
-PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
-    copy_subcommand_header(&header, &source.header);
-    return this;
-}
-
 s32 TObjPlayer::check_quest_control_flag() {
     return check_flag(0x8000);
 }
@@ -320,7 +268,7 @@ void PlayerScaleState::request_shrink() {
             update_camera();
         PlayerShrinkPacket packet;
         packet.initialize();
-        packet.header.client_id = get_actor_id();
+        packet.entity_id = get_actor_id();
         packet.scalar = scalar;
         packet.send();
     }
@@ -335,10 +283,10 @@ void handle_6x87_shrink_player(game_subcommand *subcommand) {
     const PlayerShrinkPacket *input = static_cast<const PlayerShrinkPacket *>(subcommand);
     PlayerShrinkPacket packet;
     packet.initialize();
-    packet.copy_from(*input);
+    packet = *input;
     packet.byte_swap();
     if (validate_6x87_shrink_player(&packet)) {
-        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
+        TObjPlayer *player = get_player_by_client_id(packet.entity_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.shrink(packet.scalar);
     }
@@ -349,7 +297,7 @@ void PlayerScaleState::request_size_restore() {
     if (!player || !player->is_remotely_controlled()) {
         PlayerRestoreSizePacket packet;
         packet.initialize();
-        packet.header.client_id = get_actor_id();
+        packet.entity_id = get_actor_id();
         packet.send();
     }
 }
@@ -362,10 +310,10 @@ void handle_6x88_restore_shrunken_player(game_subcommand *subcommand) {
     const PlayerRestoreSizePacket *input = static_cast<const PlayerRestoreSizePacket *>(subcommand);
     PlayerRestoreSizePacket packet;
     packet.initialize();
-    packet.copy_from(*input);
-    bswap_g_client_id_header(&packet.header);
-    if (validate_6x88_restore_shrunken_player(&packet.header)) {
-        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
+    packet = *input;
+    packet.bswap();
+    if (validate_6x88_restore_shrunken_player(&packet)) {
+        TObjPlayer *player = get_player_by_client_id(packet.entity_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.clear_shrink_flag();
     }

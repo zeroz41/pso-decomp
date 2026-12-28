@@ -110,13 +110,13 @@ void G_SetBattleModeData_6x7D::send_to_leader() {
 }
 
 void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd) {
-    cmd->header.subcommand = SUBCMD_6x7D_SET_BATTLE_MODE_DATA;
-    cmd->header.size = sizeof(G_SetBattleModeData_6x7D) / 4;
+    cmd->subcommand = SUBCMD_6x7D_SET_BATTLE_MODE_DATA;
+    cmd->size = sizeof(G_SetBattleModeData_6x7D) / 4;
 }
 
 void G_SetBattleModeData_6x7D::bswap() {
     int i;
-    header.bswap();
+    bswap_header();
     for (i = 0; i < ARRAY_COUNT(params); i++) {
         bswap_32((u32 *)&params[i]);
     }
@@ -877,7 +877,7 @@ void handle_6x7E(game_subcommand *) {}
 
 void handle_6x7F_battle_scores(game_subcommand *subcommand) {
     G_BattleScores_6x7F *cmd = static_cast<G_BattleScores_6x7F *>(subcommand);
-    bswap_client_id_header(&cmd->header);
+    bswap_client_id_header(cmd);
     memcpy(duel_result_table, cmd->rankings, sizeof(cmd->rankings));
     battle_scores_received = 1;
 }

@@ -122,6 +122,76 @@ struct PhotonBlastGauge {
 LAYOUT_ASSERT(PhotonBlastGaugeFlagOffset, offsetof(PhotonBlastGauge, flags) == 0x40);
 LAYOUT_ASSERT(PhotonBlastGaugeSize, sizeof(PhotonBlastGauge) == 0x54);
 
+inline void PhotonBlastDonation::reset_fields() {
+    state = 0;
+    count = 0;
+}
+
+inline s32 PhotonBlastDonation::get_state() {
+    return state;
+}
+
+inline s32 PhotonBlastDonation::get_count() {
+    return count;
+}
+
+inline void PhotonBlastDonation::set_target_count(s32 v) {
+    count = v;
+}
+
+inline void PhotonBlastDonation::set_target_index(s32 v) {
+    state = v;
+}
+
+inline void PhotonBlastDonation::add_count(int n) {
+    count += n;
+}
+
+inline void *PhotonBlastDonation::init_reset_fields() {
+    reset_fields();
+    return this;
+}
+
+inline int PhotonBlastGauge::is_valid_index(s16 index) {
+    return ((index >= 0) && (index < 6)) || (index == -1);
+}
+
+inline void PhotonBlastGauge::clear_ready_flag() {
+    flags.clear(2);
+}
+
+inline void PhotonBlastGauge::set_ready_flag() {
+    flags.set(2);
+}
+
+inline void PhotonBlastGauge::clear_donated() {
+    flags.clear(0x20);
+}
+
+inline void PhotonBlastGauge::set_donated() {
+    flags.set(0x20);
+}
+
+inline void PhotonBlastGauge::clear_charge_capped() {
+    flags.clear(0x10);
+}
+
+inline void PhotonBlastGauge::set_charge_capped() {
+    flags.set(0x10);
+}
+
+inline u16 PhotonBlastGauge::get_type() {
+    return client_id;
+}
+
+inline s32 PhotonBlastGauge::is_photon_blast_charge_full() {
+    return charge >= 100.0f;
+}
+
+inline void PhotonBlastGauge::reset_blast() {
+    blast = 6;
+}
+
 void add_photon_blast_chain_charge(PhotonBlastGauge *gauge, f32 amount);
 
 struct game_subcommand;

@@ -472,12 +472,12 @@ void TBoss4DarkFalz::update_ol_ending() {
 }
 
 void G_DarkFalzActions_6x19::init() {
-    header.subcommand = SUBCMD_6x19_DARK_FALZ_ACTIONS;
-    header.size = 4;
+    subcommand = SUBCMD_6x19_DARK_FALZ_ACTIONS;
+    size = 4;
 }
 
 void G_DarkFalzActions_6x19::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&state);
     bswap_16(&pad_06);
     bswap_32((u32 *)&form_action);

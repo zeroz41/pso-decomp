@@ -340,7 +340,7 @@ void TODoorAncient09::door_ancient09_sync_state(QuestObjectEntry *source) {
     if (entry != NULL) {
         G_UpdateObjectState_6x0B pkt;
         init_collision_subcommand_header(&pkt);
-        pkt.header.entity_id = entity_id;
+        pkt.entity_id = entity_id;
         pkt.flags = state.flags;
         pkt.object_index = entry->placement.set_index;
         send_object_state(&pkt);

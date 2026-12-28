@@ -1623,6 +1623,14 @@ struct TObjPlayer : public TObjAction {
     void queue_player_kill();
 };
 
+// TObjAction.cpp holds the game's copy; it and the units built with inlining on define
+// TOBJPLAYER_GET_FLOOR_OUT_OF_LINE and call that copy.
+#ifndef TOBJPLAYER_GET_FLOOR_OUT_OF_LINE
+inline s32 TObjPlayer::get_floor() {
+    return current_floor;
+}
+#endif
+
 s32 is_valid_technique_slot(u8 slot);
 
 // True when the technique level is unset (0xFF) or within the class's cap for that technique.

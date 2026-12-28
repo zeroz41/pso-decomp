@@ -316,7 +316,7 @@ void TItem::interact(u16 client) {
         if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && !has_interactor()) {
             TObjColli::interact(client);
             G_PickUpItemRequest_6x5A cmd;
-            cmd.header.client_id = client;
+            cmd.entity_id = client;
             cmd.item_id = get_item_id();
             cmd.floor = get_current_floor();
             cmd.send();
@@ -394,7 +394,7 @@ void send_drop_stacked_item(TItemData *data, u16 client, f32 *pos) {
         item_desync_detected = 1;
         return;
     }
-    cmd.header.client_id = client;
+    cmd.entity_id = client;
     cmd.floor = get_current_floor();
     cmd.room_id = player->get_room();
     cmd.pos.x = pos[0];
@@ -414,7 +414,7 @@ void handle_6x5D_drop_stacked_item(game_subcommand *subcommand) {
         drop.z = cmd->pos.z;
         drop.room_id = cmd->room_id;
         drop.item.copy_from(&cmd->item_data);
-        if (cmd->header.size * 4 == sizeof(G_DropStackedItem_DC_6x5D)) {
+        if (cmd->size * 4 == sizeof(G_DropStackedItem_DC_6x5D)) {
             cmd->item_data.convert_from_version(0);
         } else {
             cmd->item_data.convert_from_version(2);
@@ -435,7 +435,7 @@ void buy_item_for_client(TItemData *data, u16 client) {
 
 void send_buy_shop_item(TItemData *data, u16 client) {
     G_BuyShopItem_6x5E cmd;
-    cmd.header.client_id = client;
+    cmd.entity_id = client;
     cmd.item_data.copy_from(data);
     cmd.item_data.encode_for_network();
     cmd.send();
@@ -444,9 +444,9 @@ void send_buy_shop_item(TItemData *data, u16 client) {
 void handle_6x5E_buy_shop_item(game_subcommand *subcommand) {
     G_BuyShopItem_6x5E *cmd = static_cast<G_BuyShopItem_6x5E *>(subcommand);
     cmd->bswap();
-    if (cmd->header.is_remote()) {
+    if (cmd->is_remote()) {
         cmd->item_data.decode_from_network();
-        give_item_to_client(cmd->header.client_id, &cmd->item_data);
+        give_item_to_client(cmd->entity_id, &cmd->item_data);
     }
 }
 

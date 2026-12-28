@@ -3,7 +3,7 @@
 
 s32 validate_6x47_cast_technique(G_CastTechnique_6x47 *packet) {
     s32 i;
-    if (!validate_subcommand_client(&packet->header)) {
+    if (!validate_subcommand_client(packet)) {
         return 0;
     }
     if (!validate_technique_parameters(&packet->params)) {

@@ -493,7 +493,7 @@ void TLobby::send_6x71_to_player(s32 client_id) {
     G_ClientIDHeader packet;
     packet.subcommand = SUBCMD_6x71_UNBLOCK_GAME_JOIN;
     packet.size = 1;
-    packet.client_id = 0;
+    packet.entity_id = 0;
     bswap_client_id_header(&packet);
     ((game_subcommand *)&packet)->send_to_client(client_id);
 }
@@ -526,9 +526,9 @@ void TLobby::send_6x70_player_data(int client_id) {
     packet = (PlayerSyncPacket *)::operator new[](sizeof(PlayerSyncPacket));
     if (packet != NULL) {
         get_player_by_client_id(local_client_id)->fill_player_record(&packet->record);
-        packet->header.subcommand = SUBCMD_6x70_SYNC_PLAYER_DISP_AND_INVENTORY;
-        packet->header.size = 0;
-        packet->header.client_id = local_client_id;
+        packet->subcommand = SUBCMD_6x70_SYNC_PLAYER_DISP_AND_INVENTORY;
+        packet->size = 0;
+        packet->entity_id = local_client_id;
         packet->total_size = sizeof(PlayerSyncPacket);
         bswap_and_send_extended_subcommand(packet, client_id);
         ::operator delete[](packet);
@@ -680,9 +680,9 @@ void TLobby::send_6x6E_sync_game_state(int client_id) {
             }
             ::operator delete(hdr);
         }
-        buf->header.subcommand = SUBCMD_6x6E_SYNC_SET_FLAG_STATE;
-        buf->header.size = 0;
-        buf->header.unused = 0;
+        buf->subcommand = SUBCMD_6x6E_SYNC_SET_FLAG_STATE;
+        buf->size = 0;
+        buf->entity_id = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
         bswap_and_send_extended_subcommand(buf, client_id);
         ::operator delete[](buf);
@@ -709,9 +709,9 @@ void TLobby::send_6x6D_item_state(s32 client) {
             }
             ::operator delete[](src);
         }
-        buf->header.subcommand = SUBCMD_6x6D_SYNC_ITEM_STATE;
-        buf->header.size = 0;
-        buf->header.unused = 0;
+        buf->subcommand = SUBCMD_6x6D_SYNC_ITEM_STATE;
+        buf->size = 0;
+        buf->entity_id = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
         bswap_and_send_extended_subcommand(buf, client);
         ::operator delete[](buf);
@@ -743,9 +743,9 @@ void TLobby::send_compressed_packet_6c(s32 client) {
             len = lz->encode(p, size, buf->data);
             delete[] p;
             delete lz;
-            buf->header.subcommand = SUBCMD_6x6C_SYNC_OBJECT_STATE;
-            buf->header.size = 0;
-            buf->header.unused = 0;
+            buf->subcommand = SUBCMD_6x6C_SYNC_OBJECT_STATE;
+            buf->size = 0;
+            buf->entity_id = 0;
             buf->total_size = ((len + 3) & ~3) + 8;
             bswap_and_send_extended_subcommand(buf, client);
         }
@@ -778,9 +778,9 @@ void TLobby::send_cmd_6B(s32 client) {
             len = lz->encode(p, size, buf->data);
             delete[] p;
             delete lz;
-            buf->header.subcommand = SUBCMD_6x6B_SYNC_ENEMY_STATE;
-            buf->header.size = 0;
-            buf->header.unused = 0;
+            buf->subcommand = SUBCMD_6x6B_SYNC_ENEMY_STATE;
+            buf->size = 0;
+            buf->entity_id = 0;
             buf->total_size = ((len + 3) & ~3) + 8;
             bswap_and_send_extended_subcommand(buf, client);
         }

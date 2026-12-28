@@ -576,7 +576,7 @@ void TOTrapChainSawKey::select_model() {
 void TOTrapChainSawKey::hit_player(TObjPlayer *) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = NO_ENTITY_ID;
+    cmd.entity_id = NO_ENTITY_ID;
     cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();

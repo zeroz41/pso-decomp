@@ -163,7 +163,7 @@ void PlayerPadBinding::disable_buttons(u32 mask) {
 }
 
 void bswap_6x94_inter_level_warp(G_InterLevelWarp_6x94 *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_16(reinterpret_cast<u16 *>(&packet->floor));
 }
 
